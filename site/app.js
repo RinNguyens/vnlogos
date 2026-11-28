@@ -10,6 +10,8 @@
     ...DATA.banks.map((b) => ({ kind: "bank", id: b.id, name: b.name, group: "Banks", b, img: b.color && `${ROOT}logos/${b.color}`, hay: fold(`${b.id} ${b.name} bank`) })),
     ...DATA.brands.map((b) => ({ kind: "brand", id: b.id, name: b.name, group: b.category, b, img: `${ROOT}thumbs/brands/${b.id}.png`,
       hay: fold([b.id, b.name, ...b.aliases, b.category, ...b.mccs].join(" ")) })),
+    ...(DATA.dishes || []).map((d) => ({ kind: "dish", id: d.id, name: d.name, group: "Dishes", b: d, img: `${ROOT}logos/${d.icon}`,
+      hay: fold([d.id, d.name, d.english, d.place, "dish mon an food", d.region].join(" ")) })),
   ];
   const url = (it) => `${ROOT}logo/${it.id}/`;
 
@@ -105,7 +107,7 @@
   const pal = document.createElement("dialog");
   pal.className = "palette"; pal.setAttribute("aria-label", "Search logos");
   pal.innerHTML = `<div class="p-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" placeholder="Search ${items.length} logos: bank, brand, MCC…" aria-label="Search logos" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="p-list"><kbd>Esc</kbd></div>
+    <input type="search" placeholder="Search ${items.length} logos: bank, brand, dish, MCC…" aria-label="Search logos" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="p-list"><kbd>Esc</kbd></div>
     <ul class="p-list" id="p-list" role="listbox"></ul>
     <div class="p-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></div>`;
   document.body.append(pal);
@@ -115,9 +117,9 @@
     res = search(pin.value).slice(0, 40);
     sel = Math.min(sel, Math.max(0, res.length - 1));
     plist.innerHTML = res.length ? res.map((it, i) => {
-      const ico = it.kind === "brand" ? `<img class="sq" src="${it.img}" alt="">` : it.img ? `<img class="wm" src="${it.img}" alt="">` : `<b style="color:#111;font-size:10px">${esc(it.id.toUpperCase())}</b>`;
+      const ico = it.kind === "dish" ? `<img class="sq" src="${it.img}" alt="" style="background:${it.b.background}">` : it.kind === "brand" ? `<img class="sq" src="${it.img}" alt="">` : it.img ? `<img class="wm" src="${it.img}" alt="">` : `<b style="color:#111;font-size:10px">${esc(it.id.toUpperCase())}</b>`;
       return `<li><a href="${url(it)}" role="option" id="p-${i}" data-i="${i}" aria-selected="${i === sel}"><span class="p-ico">${ico}</span><span class="p-name">${esc(it.name)}</span>
-        <span class="p-meta">${esc(it.group)}${it.kind === "brand" ? `<br>MCC ${it.b.mccs[0]}` : ""}</span></a></li>`;
+        <span class="p-meta">${esc(it.group)}${it.kind === "brand" ? `<br>MCC ${it.b.mccs[0]}` : it.kind === "dish" ? `<br>${esc(it.b.place)}` : ""}</span></a></li>`;
     }).join("") : `<li class="p-empty">No logo matches “${esc(pin.value)}”.</li>`;
     pin.setAttribute("aria-activedescendant", `p-${sel}`);
   }

@@ -16,7 +16,8 @@ const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const SITE = "https://rinnguyens.github.io/vnlogos/";
 const REPO = "https://github.com/RinNguyens/vnlogos";
 const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}`;
-const { brands, banks } = meta;
+const { brands, banks, dishes } = meta;
+const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" };
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -56,8 +57,9 @@ const blk = (title, text, lang, extra = "") =>
   `<div class="blk"><div class="blk-head"><span>${esc(title)}</span><button class="ibtn" type="button" data-copy="@pre" aria-label="Copy ${esc(title)}">${icon.copy}</button></div>${lang ? code(text, lang) : `<pre><code>${esc(text)}</code></pre>`}${extra}</div>`;
 
 const bankFiles = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0);
-const TOTAL = brands.length + bankFiles; // files
-const COUNT = brands.length + banks.length; // logos
+const TOTAL = brands.length + bankFiles + dishes.length * 2; // files
+const COUNT = brands.length + banks.length; // bank and brand logos
+const ALL = COUNT + dishes.length; // everything in the grid
 const categories = [...new Set(brands.map((b) => b.category))];
 
 // ---------- Layout ----------
@@ -132,19 +134,23 @@ function mask(e, R, cls = "mask") {
   return `<span class="${cls}" aria-hidden="true" style="--m:url('${R}logos/${f.file}');aspect-ratio:${c.width} / ${c.height}"></span>`;
 }
 function cardArt(kind, e, R) {
+  if (kind === "dish") return `<img class="dish" src="${R}logos/${e.logos.icon.file}" alt="" width="76" height="76" loading="lazy" style="background:${e.background}">`;
   if (kind === "brand") return `<img class="sq" src="${R}thumbs/brands/${e.id}.png" alt="" width="58" height="58" loading="lazy" style="background:${e.background}">`;
   const f = e.logos.color;
   return `<span class="plate${e.oneColour ? " can-mono" : ""}">${f ? `<img src="${R}logos/${f.file}" alt="" loading="lazy">${mask(e, R)}` : `<b>${esc(e.name)}</b>`}</span>`;
 }
-const card = (kind, e, R) => `<a class="card" href="${R}logo/${e.id}/" data-kind="${kind}" data-cat="${esc(kind === "bank" ? "Banks" : e.category)}">
+const cardGroup = (kind, e) => (kind === "bank" ? "Banks" : kind === "dish" ? "Dishes" : e.category);
+const cardTag = (kind, e) => (kind === "bank" ? "BANK" : kind === "dish" ? { bac: "BẮC", trung: "TRUNG", nam: "NAM" }[e.region] : e.mccs[0]);
+const card = (kind, e, R) => `<a class="card" href="${R}logo/${e.id}/" data-kind="${kind}" data-cat="${esc(cardGroup(kind, e))}">
   <span class="stage">${cardArt(kind, e, R)}</span>${icon.out}
-  <span class="meta"><span>${esc(e.name)}</span><small>${kind === "bank" ? "BANK" : e.mccs[0]}</small></span></a>`;
+  <span class="meta"><span>${esc(e.name)}</span><small>${cardTag(kind, e)}</small></span></a>`;
 
 // ---------- data.js (search on every page) ----------
 const data = {
   version: pkg.version,
   brands: brands.map((b) => ({ id: b.id, name: b.name, category: b.category, mccs: b.mccs, aliases: b.aliases, background: b.background })),
   banks: banks.map((b) => ({ id: b.id, name: b.name, hex: b.color, color: b.logos.color?.file ?? null, mono: b.logos.mono?.file ?? null })),
+  dishes: dishes.map((d) => ({ id: d.id, name: d.name, english: d.english, place: d.place, region: d.region, background: d.background, icon: d.logos.icon.file })),
 };
 writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`);
 
@@ -226,7 +232,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const brandRail = brands.slice(0, 40).filter((_, i) => i % 2 === 0).map((b) => tag("brand", b));
 
   const counts = new Map(categories.map((c) => [c, brands.filter((b) => b.category === c).length]));
-  const chips = [["all", "All", banks.length + brands.length], ["Banks", "Banks", banks.length], ...categories.map((c) => [c, c, counts.get(c)])]
+  const chips = [["all", "All", ALL], ["Banks", "Banks", banks.length], ...categories.map((c) => [c, c, counts.get(c)]), ["Dishes", "Món ăn · Dishes", dishes.length]]
     .map(([k, label, n], i) => `<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${i === 0}">${esc(label)} <small>${n}</small></button>`).join("");
 
   const sample = banks.find((b) => b.id === "hsbc");
@@ -265,16 +271,23 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   </section>
 
   <section class="cross sec" id="logos" aria-labelledby="logos-title">
-    <div class="sec-head"><div><span class="eyebrow" lang="vi">Tra cứu · browse</span><h2 id="logos-title">Browse ${COUNT} logos</h2>
+    <div class="sec-head"><div><span class="eyebrow" lang="vi">Tra cứu · browse</span><h2 id="logos-title">Browse ${ALL} logos</h2>
       <p class="lead">Search by name, by how it is written on a statement, or by MCC. Open a logo for its colours, files and code.</p></div></div>
     <div class="bar">
-      <label class="find"><span class="sr-only">Search logos</span>${icon.search}<input id="q" type="search" placeholder="Search ${banks.length + brands.length} logos…" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+      <label class="find"><span class="sr-only">Search logos</span>${icon.search}<input id="q" type="search" placeholder="Search ${ALL} logos…" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
       <div class="seg" role="group" aria-label="Logo colour"><button type="button" data-mode="color" aria-pressed="true">Color</button><button type="button" data-mode="mono" aria-pressed="false">Mono</button></div>
-      <span class="count" id="count" aria-live="polite">${banks.length + brands.length} logos</span>
+      <span class="count" id="count" aria-live="polite">${ALL} logos</span>
     </div>
     <div class="chips cats" role="group" aria-label="Filter by category">${chips}</div>
-    <div class="grid" id="grid">${banks.map((b) => card("bank", b, R)).join("")}${brands.map((b) => card("brand", b, R)).join("")}
+    <div class="grid" id="grid">${banks.map((b) => card("bank", b, R)).join("")}${brands.map((b) => card("brand", b, R)).join("")}${dishes.map((d) => card("dish", d, R)).join("")}
       <p class="empty" id="empty" hidden>No logo matches that yet. <a href="${REPO}/issues/new?template=add-logo.yml">Suggest it</a>.</p></div>
+  </section>
+
+  <section class="cross sec" id="dishes" aria-labelledby="dishes-title">
+    <div class="sec-head"><div><span class="eyebrow" lang="vi">Món ăn · dishes</span><h2 id="dishes-title">${dishes.length} dishes, north to south</h2>
+      <p class="lead">Phở to cà phê sữa đá, drawn for vnlogos. Each dish has an icon on a clear ground and a round seal with its name and hometown, both SVG.</p></div></div>
+    <div class="regions">${Object.entries(REGION).map(([k, label]) => `<div class="region"><h3 lang="vi">${label}</h3><div class="seals">${dishes.filter((d) => d.region === k).map((d) => `<a href="logo/${d.id}/" title="${esc(d.name)} · ${esc(d.place)}"><img src="logos/${d.logos.seal.file}" alt="${esc(d.name)}" width="96" height="96" loading="lazy"></a>`).join("")}</div></div>`).join("")}</div>
+    ${blk("dish.tsx", `import { DishLogo } from "vnlogos/react";\n\n<DishLogo dish="pho-bo" size={48} tile />\n<DishLogo dish="bun-bo-hue" variant="seal" size={96} />`, "js")}
   </section>
 
   <section class="cross sec" aria-labelledby="ways-title">
@@ -430,11 +443,93 @@ for (const { kind, e } of all) {
   }
 }
 
+// ---------- Dish pages ----------
+for (const e of dishes) {
+  const R = "../../";
+  const dir = join(out, "logo", e.id);
+  mkdirSync(dir, { recursive: true });
+  const name = componentName(e.id);
+  const { icon: ic, seal } = e.logos;
+  const desc = `${e.name} (${e.english}) is a dish from ${e.place}, ${REGION[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`;
+  const swatch = (label, hex) => `<button class="swatch" type="button" data-copy="${hex}" data-copy-label="Copied ${hex}" aria-label="Copy ${label} ${hex}"><i style="background:${hex}"></i>${hex}</button>`;
+  const facts = [
+    ["Tên món", `<span lang="vi">${esc(e.name)}</span>`],
+    ["English", esc(e.english)],
+    ["Region", `<a class="mini" href="${R}./#logos" data-goto-cat="Dishes">${REGION[e.region]}</a> <span class="mini">${esc(e.place)}</span>`],
+    ["Tile colour", swatch("tile colour", e.background)],
+    ["Seal colour", swatch("seal colour", e.color)],
+    ["Files", `Icon SVG · ${kb(ic.bytes)} · Seal SVG · ${kb(seal.bytes)}`],
+  ];
+  const usage = `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} size={48} tile />\n<${name} variant="seal" size={96} />`;
+  const pkgUse = `import { getDish } from "vnlogos";\nimport { DishLogo } from "vnlogos/react";\nimport icon from "vnlogos/${ic.file}";\n\ngetDish("${e.id}");\n<DishLogo dish="${e.id}" size={48} />`;
+  const html = `<img src="${CDN}/logos/${ic.file}"\n     width="48" height="48" alt="${e.name}">`;
+  const related = dishes.filter((d) => d.region === e.region && d.id !== e.id).map((d) => card("dish", d, R)).join("");
+  const body = `<main id="main" class="frame">
+  <div class="page-head">
+    <nav class="crumbs" aria-label="Breadcrumb"><a class="back" href="${R}./#logos">${icon.back} Back</a><a href="${R}./#logos">Logos</a>/<a href="${R}./#logos" data-goto-cat="Dishes">Dishes</a>/<b>${esc(e.name)}</b></nav>
+    <h1 lang="vi">${esc(e.name)}</h1>
+    <p lang="vi">${esc(e.description)}</p>
+  </div>
+  <section class="show" aria-label="Preview and details" style="--brand:${e.background}">
+    <div class="viewer">
+      <div class="canvas" id="canvas" data-bg="brand"><img class="dish-art" id="art" src="${R}logos/${ic.file}" data-icon="${R}logos/${ic.file}" data-seal="${R}logos/${seal.file}" alt="${esc(e.name)}" width="240" height="240">
+        <div class="canvas-tools"><button class="ibtn" type="button" data-copy="${CDN}/logos/${ic.file}" data-copy-label="Copied the CDN link" aria-label="Copy CDN link">${icon.link}</button><a class="ibtn" id="dl" href="${R}logos/${ic.file}" download aria-label="Download">${icon.down}</a></div>
+      </div>
+      <div class="viewer-foot">
+        <div class="seg" role="group" aria-label="Variant"><button type="button" data-variant="icon" aria-pressed="true">Icon</button><button type="button" data-variant="seal" aria-pressed="false">Seal</button></div>
+        <div class="dots" role="group" aria-label="Background">
+          <button type="button" data-bg="light" aria-pressed="false" aria-label="White background"></button>
+          <button type="button" data-bg="dark" aria-pressed="false" aria-label="Black background"></button>
+          <button type="button" data-bg="grid" aria-pressed="false" aria-label="Checkered background"></button>
+          <button type="button" data-bg="brand" aria-pressed="true" aria-label="Tile colour background" style="background:${e.background}"></button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="facts">${facts.map(([k, v]) => `<div class="fact"><span>${k}</span><span class="val">${v}</span></div>`).join("")}</div>
+      <div class="side-cta"><img src="${R}assets/favicon-32.png" srcset="${R}assets/xu-512.png 4x" alt="" width="46" height="46"><p><b>Missing a dish?</b>Suggest one and we will draw it. <a href="${REPO}/issues/new?template=add-logo.yml">Open an issue</a></p></div>
+    </div>
+  </section>
+
+  <section class="cross sec" aria-labelledby="use-title">
+    <h2 id="use-title">Use the ${esc(e.name)} icon</h2>
+    <p class="lead" style="margin-bottom:22px">Add it as a component, import it from the package, or link the file.</p>
+    <div class="use">
+      <div class="col">
+        ${blk("CLI", `npx vnlogos add ${e.id}`)}
+        <p class="blk-note">Writes <code>components/logos/${e.id}.tsx</code> with the icon and the seal inside (<code>.jsx</code> without a tsconfig).</p>
+        ${blk("React", usage, "js")}
+        ${blk("shadcn", `npx shadcn@latest add ${SITE}r/${e.id}.json`)}
+      </div>
+      <div class="col">
+        ${blk("npm package", pkgUse, "js")}
+        ${blk("HTML · CDN", html, "js")}
+        <div class="downloads"><a class="btn" href="${R}logos/${ic.file}" download>${icon.down} Icon SVG</a><a class="btn" href="${R}logos/${seal.file}" download>${icon.down} Seal SVG</a><a class="btn" href="${R}docs/">Read the docs ${icon.arrow}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cross sec" aria-labelledby="rel-title"><div class="sec-head"><h2 id="rel-title" lang="vi">Món ${REGION[e.region].replace("Miền ", "miền ")} khác</h2></div><div class="grid">${related}</div>
+    <p class="tm">The dish drawings are original artwork made for vnlogos and are MIT licensed with the code.</p></section>
+</main>`;
+  writeFileSync(join(dir, "index.html"), page({
+    rootPath: R, active: "logos", canonical: `logo/${e.id}/`,
+    title: `${e.name} icon and logo · SVG and React · vnlogos`,
+    description: desc, body, scripts: ["logo.js"], image: `logos/${seal.file}`,
+  }));
+  mkdirSync(join(out, "r"), { recursive: true });
+  writeFileSync(join(out, "r", `${e.id}.json`), JSON.stringify({
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: e.id, type: "registry:component", title: `${e.name} icon`, description: desc,
+    files: [{ path: `logos/${e.id}.tsx`, type: "registry:component", content: componentSource(e, "dish", join(root, "logos"), { ts: true }) }],
+  }));
+}
+
 // ---------- Docs ----------
 {
   const R = "../";
   const tpl = readFileSync(join(root, "site/docs.html"), "utf8").replace(/\{\{(\w+)\}\}/g, (m, k) => ({
-    TOTAL, COUNT, BANKS: banks.length, BRANDS: brands.length, VERSION: pkg.version, SITE, REPO, CDN,
+    TOTAL, COUNT, BANKS: banks.length, BRANDS: brands.length, DISHES: dishes.length, VERSION: pkg.version, SITE, REPO, CDN,
   })[k] ?? m);
   // ```lang ... ``` fences in the template become copyable blocks.
   const body = tpl.replace(/<pre class="x" data-title="([^"]+)"(?: data-lang="(\w+)")?>([\s\S]*?)<\/pre>/g,
@@ -454,5 +549,5 @@ for (const { kind, e } of all) {
   }));
 }
 
-console.log(`_site: home, docs, ${all.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
+console.log(`_site: home, docs, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
 if (!existsSync(join(out, "index.html"))) process.exit(1);

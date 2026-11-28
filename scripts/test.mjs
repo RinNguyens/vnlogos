@@ -14,12 +14,17 @@ const inline = await import(join(pkgDir, "dist/inline/index.js"));
 assert.ok(esm.brands.length >= 99, "brands");
 assert.ok(esm.banks.length >= 39, "banks");
 assert.ok(esm.brands.every((b) => b.logo), "every brand has a tile");
+assert.ok(esm.dishes.length >= 36, "dishes");
+assert.ok(esm.dishes.every((d) => d.logos.icon && d.logos.seal), "every dish has an icon and a seal");
+assert.deepEqual(new Set(esm.dishes.map((d) => d.region)), new Set(["bac", "trung", "nam"]));
 assert.deepEqual(cjs.brands, esm.brands);
 assert.deepEqual(cjs.banks, esm.banks);
+assert.deepEqual(cjs.dishes, esm.dishes);
 
 const files = [
   ...esm.brands.map((b) => b.logo),
   ...esm.banks.flatMap((b) => Object.values(b.logos)),
+  ...esm.dishes.flatMap((d) => Object.values(d.logos)),
 ].filter(Boolean);
 for (const f of files) assert.ok(existsSync(join(pkgDir, "logos", f.file)), `missing ${f.file}`);
 assert.equal(files.length, Object.keys(inline).length, "one inline export per logo file");
@@ -29,6 +34,18 @@ assert.ok(inline.bankVcb.startsWith("data:image/png;base64,"));
 assert.ok(inline.bankAcb.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.bankHsbcMono);
 assert.ok(inline.brand7Eleven);
+assert.ok(inline.dishPhoBo.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.dishBunBoHueSeal.startsWith("data:image/svg+xml;base64,"));
+
+// Dish SVGs stand alone: every #ref points at an id in the same file, and ids carry the
+// dish prefix so several drawings can sit inline on one page.
+for (const d of esm.dishes) for (const f of Object.values(d.logos)) {
+  const svg = readFileSync(join(pkgDir, "logos", f.file), "utf8");
+  const ids = new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, ref] of svg.matchAll(/(?:href="#|url\(#)([^")]+)/g)) assert.ok(ids.has(ref), `${f.file}: #${ref} is not defined`);
+  for (const id of ids) assert.ok(id.startsWith(`${d.id}-`), `${f.file}: id ${id} lacks the ${d.id}- prefix`);
+  assert.equal(f.width, 200);
+}
 
 for (const mod of [esm, cjs]) {
   assert.equal(mod.matchBrand("MINISTOP Q.3")?.id, "ministop");
@@ -38,10 +55,14 @@ for (const mod of [esm, cjs]) {
   assert.equal(mod.logoUrl(mod.getBrand("gs25")), "/logos/brands/gs25.png");
   assert.equal(mod.logoUrl(mod.getBank("hsbc"), "https://cdn.example/x/", "mono"), "https://cdn.example/x/banks/hsbc-mono.svg");
   assert.equal(mod.logoUrl(mod.getBank("ncb")), undefined);
+  assert.equal(mod.getDish("pho-bo")?.name, "Phở bò");
+  assert.equal(mod.logoUrl(mod.getDish("pho-bo")), "/logos/dishes/pho-bo.svg");
+  assert.equal(mod.logoUrl(mod.getDish("com-tam"), "/l", "seal"), "/l/dishes/com-tam-seal.svg");
 }
 
 const meta = JSON.parse(readFileSync(join(pkgDir, "dist/meta.json"), "utf8"));
 assert.equal(meta.brands.length, esm.brands.length);
+assert.equal(meta.dishes.length, esm.dishes.length);
 console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inline exports`);
 
 // CLI: `add` writes components, refuses unknown ids and logos without a file.
@@ -51,7 +72,9 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   const { tmpdir } = await import("node:os");
   const dir = mkdtempSync(join(tmpdir(), "vnlogos-cli-"));
   const bin = join(pkgDir, "bin/vnlogos.js");
-  execFileSync("node", [bin, "add", "hsbc", "7-eleven"], { cwd: dir, stdio: "pipe" });
+  execFileSync("node", [bin, "add", "hsbc", "7-eleven", "pho-bo"], { cwd: dir, stdio: "pipe" });
+  const pho = read(join(dir, "components/logos/pho-bo.jsx"), "utf8");
+  assert.ok(pho.includes("export function PhoBoLogo") && pho.includes('variant === "seal"'));
   const hsbc = read(join(dir, "components/logos/hsbc.jsx"), "utf8");
   assert.ok(hsbc.includes("export function HsbcLogo") && hsbc.includes('variant === "mono"'));
   assert.ok(read(join(dir, "components/logos/7-eleven.jsx"), "utf8").includes("export function Logo7Eleven"));

@@ -15,6 +15,13 @@
     const mono = b.dataset.variant === "mono";
     document.querySelectorAll("[data-variant]").forEach((x) => x.setAttribute("aria-pressed", x === b));
     if (!art) return;
+    if (art.dataset.seal) {
+      const file = b.dataset.variant === "seal" ? art.dataset.seal : art.dataset.icon;
+      art.src = file;
+      const dl = document.getElementById("dl");
+      if (dl) dl.href = file;
+      return;
+    }
     if (art.classList.contains("wm")) canvas.classList.toggle("mono-on", mono);
     else art.classList.toggle("tile-mono", mono);
   }));
