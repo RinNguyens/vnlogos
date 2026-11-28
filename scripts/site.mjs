@@ -557,75 +557,80 @@ for (const e of dishes) {
 {
   const R = "../";
   const pro = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8"));
+  const eds = pro.editions;
+  const nIcons = eds.reduce((n, e) => n + e.icons.length, 0);
+  const nSeals = eds.reduce((n, e) => n + e.seals.length, 0);
   const vnd = (n) => n.toLocaleString("vi-VN");
   const from = Math.min(...pro.tiers.map((t) => t.price));
   const img = (id, alt, w = 320) => `<img src="img/${id}.png" alt="${esc(alt)}" width="${w}" height="${w}" loading="lazy" decoding="async">`;
-  const byProv = (p) => pro.icons.filter((i) => i.oldProvince === p).length;
+  const isLive = (url) => /^https:\/\/[\w.-]+\.lemonsqueezy\.com\//.test(url || "");
+  const buy = (url, label, solid) => isLive(url)
+    ? `<a class="btn${solid ? " solid" : ""}" href="${esc(url)}" rel="noopener">${esc(label)}</a>`
+    : `<a class="btn${solid ? " solid" : ""}" aria-disabled="true" role="link">Sắp mở bán</a>`;
   const tier = (t) => {
-    const live = /^https:\/\/[\w.-]+\.lemonsqueezy\.com\//.test(t.checkout);
-    const btn = live
-      ? `<a class="btn${t.featured ? " solid" : ""}" href="${esc(t.checkout)}" rel="noopener">Mua gói ${esc(t.name)}</a>`
-      : `<a class="btn${t.featured ? " solid" : ""}" aria-disabled="true" role="link">Sắp mở bán</a>`;
+    // the Cá nhân tier covers one region, so it has one checkout per region
+    const btns = typeof t.checkout === "object"
+      ? eds.map((e) => `<div class="buy-row"><span>${esc(e.short)}</span>${buy(t.checkout[e.id], `Mua ${e.short}`, t.featured)}</div>`).join("")
+      : buy(t.checkout, `Mua gói ${t.name}`, t.featured);
     return `<div class="tier${t.featured ? " featured" : ""}">
       <h3>${esc(t.name)}</h3>
       <div class="price">${vnd(t.price)}<small>đ</small></div>
       <p class="for">${esc(t.for)}</p>
       <ul>${t.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-      ${btn}
+      <div class="buy">${btns}</div>
     </div>`;
   };
+  const provinces = (e) => [...new Set(e.icons.map((i) => i.oldProvince))].map((p) => `${p} ${e.icons.filter((i) => i.oldProvince === p).length}`).join(" · ");
+  const edition = (e) => `<section class="sec cross pro-ed" id="${e.id}" aria-labelledby="h-${e.id}">
+    <div class="sec-head"><div><span class="eyebrow">${esc(e.batch)} · ${e.icons.length} CHỦ ĐỀ · ${e.seals.length} CON DẤU · BẢN ${esc(e.version)}</span><h2 id="h-${e.id}">${esc(e.name)}</h2>
+    <p class="lead">${esc(e.lead)}</p></div></div>
+    <div class="pro-strip pro-strip-in" role="img" aria-label="${e.icons.length} icon ${esc(e.short)} xếp liền một dải">${e.icons.map((i) => img(i.id, "", 320)).join("")}</div>
+    <h3 class="pro-sub">Icon minh hoạ <small>${esc(provinces(e))}</small></h3>
+    <div class="pro-grid">${e.icons.map((i) => `<figure class="pro-card">${img(i.id, i.name)}<figcaption><b>${esc(i.name)}<small>${String(i.no).padStart(2, "0")}</small></b><span class="where">${esc(i.oldProvince)}${i.place ? ` · ${esc(i.place)}` : ""}</span><span class="fact">${esc(i.fact)}</span></figcaption></figure>`).join("")}</div>
+    <h3 class="pro-sub">Con dấu <small>bản màu và bản một màu</small></h3>
+    <div class="pro-seal-row">${e.seals.map((s) => `<figure><div class="pair">${img(`seal-${s.id}`, `Con dấu ${s.name}`)}${img(`seal-${s.id}-mono`, `Con dấu ${s.name}, bản một màu`)}</div><figcaption><b>${esc(s.name)}</b>${esc(s.bottom)}</figcaption></figure>`).join("")}</div>
+    <h3 class="pro-sub">Line icon <small>24 px</small></h3>
+    <div class="pro-lines"><img src="img/line-sheet-${e.id}.png" alt="${e.icons.length} line icon của bộ ${esc(e.short)}" width="768" height="192" loading="lazy"></div>
+  </section>`;
   const faq = [
     ["Mua xong nhận file thế nào?", "Thanh toán xong, Lemon Squeezy gửi email xác nhận đơn hàng có link tải gói .zip và mã license của bạn."],
+    ["Gói Cá nhân được những vùng nào?", "Một vùng bạn chọn lúc mua, ví dụ chỉ Hà Nội. Gói Thương mại và Mở rộng gồm mọi vùng đã có và các vùng ra sau."],
     ["Thanh toán bằng gì?", "Thẻ quốc tế qua trang thanh toán của Lemon Squeezy. Giá trên trang tính bằng đồng; số tiền cuối cùng theo loại tiền của bạn hiện ở trang thanh toán trước khi bạn trả."],
     ["Ảnh trên trang này khác gì file trong gói?", "Ảnh ở đây là PNG nhỏ có đóng dấu vnlogos PRO để xem trước. Trong gói là SVG gốc, PNG nền trong suốt nhiều cỡ và component React, không có dấu."],
     ["Có được bán lại hay chia sẻ file không?", "Không. Bạn dùng hình trong sản phẩm của mình theo gói đã mua, nhưng không bán lại hay chia sẻ lại file gốc, kể cả khi đã chỉnh sửa, và không đăng ký hình làm nhãn hiệu."],
-    ["Biểu tượng tín ngưỡng dùng thế nào?", "Phủ Dầy, Bái Đính, Tam Chúc và Phát Diệm là nơi thờ tự. Không dùng các hình này cho đồ uống có cồn hay nội dung chế giễu."],
+    ["Biểu tượng tín ngưỡng dùng thế nào?", "Phủ Dầy, Bái Đính, Tam Chúc, Phát Diệm, Hội Gióng, chùa Một Cột và chùa Hương gắn với nơi thờ tự. Không dùng các hình này cho đồ uống có cồn hay nội dung chế giễu."],
+    ["Hình Khuê Văn Các có phải biểu tượng chính thức của Hà Nội không?", "Không. Luật Thủ đô lấy hình ảnh Khuê Văn Các làm biểu tượng của Thủ đô; hình trong bộ này là tranh vẽ riêng của vnlogos. Đừng trình bày nó như logo hay ấn phẩm của cơ quan nhà nước."],
     ["Logo ngân hàng, thương hiệu và món ăn có tính phí không?", "Không. Các bộ đó vẫn miễn phí và mã nguồn mở như trước. Chỉ bộ Di sản do vnlogos tự vẽ là trả phí."],
   ];
+  const heroSeals = ["ninh-binh", "trang-an", "ha-noi", "hoang-thanh"].map((id) => eds.flatMap((e) => e.seals).find((s) => s.id === id));
   const body = `<main id="main" class="frame" lang="vi">
   <section class="pro-hero">
     <div>
       <span class="pill"><i></i>vnlogos Pro · ${esc(pro.collection)}</span>
-      <h1>Văn hoá Ninh Bình, vẽ tay từng nét.</h1>
-      <p class="sub">${pro.icons.length} chủ đề văn hoá của Ninh Bình, Nam Định và Hà Nam cũ, ba tỉnh hợp thành Ninh Bình từ 1/7/2025. Mỗi chủ đề có icon minh hoạ, bản nhỏ và line icon; mỗi tỉnh cũ có thêm một con dấu.</p>
+      <h1>Văn hoá từng vùng, vẽ tay từng nét.</h1>
+      <p class="sub">${nIcons} chủ đề văn hoá và ${nSeals} con dấu, chia theo vùng: ${eds.map((e) => esc(e.name)).join(" và ")}. Mỗi chủ đề có icon minh hoạ, bản nhỏ và line icon, kèm mốc lịch sử đã đối chiếu nguồn.</p>
       <div class="pro-cta"><a class="btn solid" href="#gia">Xem giá · từ ${vnd(from)}đ</a><a class="btn" href="${R}#logos">Bộ miễn phí</a></div>
+      <nav class="pro-regions" aria-label="Các vùng">${eds.map((e) => `<a href="#${e.id}"><b>${esc(e.batch)}</b>${esc(e.name)}</a>`).join("")}</nav>
     </div>
-    <div class="pro-seals">${pro.seals.map((s) => img(`seal-${s.id}`, `Con dấu ${s.name}`)).join("")}</div>
+    <div class="pro-seals">${heroSeals.map((s) => img(`seal-${s.id}`, `Con dấu ${s.name}`)).join("")}</div>
   </section>
-  <div class="pro-strip" role="img" aria-label="Cả ${pro.icons.length} icon xếp liền một dải">${pro.icons.map((i) => img(i.id, "", 320)).join("")}</div>
-  <p class="pro-strip-note">Cảnh nào có nước hoặc đất thì chân trời đặt ở cùng một độ cao, nên xếp cả bộ cạnh nhau thành một dải liền.</p>
+  <p class="pro-strip-note">Cảnh nào có nước hoặc đất thì chân trời đặt ở cùng một độ cao, nên xếp các icon cạnh nhau thành một dải liền.</p>
 
-  <section class="sec cross" aria-labelledby="h-icons">
-    <div class="sec-head"><div><span class="eyebrow">${pro.icons.length} CHỦ ĐỀ</span><h2 id="h-icons">Icon minh hoạ</h2>
-    <p class="lead">Ninh Bình ${byProv("Ninh Bình")} · Nam Định ${byProv("Nam Định")} · Hà Nam ${byProv("Hà Nam")}. Nét mực đều, mảng màu phẳng, núi đá vôi có mảng cây trên đỉnh và vệt đá dọc.</p></div></div>
-    <div class="pro-grid">${pro.icons.map((i) => `<figure class="pro-card">${img(i.id, i.name)}<figcaption><b>${esc(i.name)}<small>${String(i.no).padStart(2, "0")}</small></b><span class="where">${esc(i.oldProvince)}${i.place ? ` · ${esc(i.place)}` : ""}</span><span class="fact">${esc(i.fact)}</span></figcaption></figure>`).join("")}</div>
-  </section>
-
-  <section class="sec cross" aria-labelledby="h-seals">
-    <div class="sec-head"><div><span class="eyebrow">${pro.seals.length} CON DẤU</span><h2 id="h-seals">Con dấu</h2>
-    <p class="lead">Chữ chạy vòng có dấu đầy đủ, đã chuyển thành nét nên máy nào cũng hiện đúng. Mỗi con dấu có bản màu, bản son và bản mực một màu với chữ khoét trong suốt.</p></div></div>
-    <div class="pro-seal-row">${pro.seals.map((s) => `<figure><div class="pair">${img(`seal-${s.id}`, `Con dấu ${s.name}`)}${img(`seal-${s.id}-mono`, `Con dấu ${s.name}, bản một màu`)}</div><figcaption><b>${esc(s.name)}</b>${esc(s.bottom)}</figcaption></figure>`).join("")}</div>
-  </section>
-
-  <section class="sec cross" aria-labelledby="h-lines">
-    <div class="sec-head"><div><span class="eyebrow">24 PX</span><h2 id="h-lines">Line icon</h2>
-    <p class="lead">Một màu theo currentColor, nét 1.75, cùng lưới 24 với Lucide. Dùng trong app du lịch, bản đồ, menu.</p></div></div>
-    <div class="pro-lines"><img src="img/line-sheet.png" alt="${pro.icons.length} line icon của bộ Ninh Bình" width="768" height="192" loading="lazy"></div>
-  </section>
+  ${eds.map(edition).join("\n")}
 
   <section class="sec cross" aria-labelledby="h-pack">
-    <div class="sec-head"><div><span class="eyebrow">TRONG GÓI .ZIP</span><h2 id="h-pack">Tải về là dùng được ngay</h2></div></div>
+    <div class="sec-head"><div><span class="eyebrow">TRONG MỖI GÓI .ZIP</span><h2 id="h-pack">Tải về là dùng được ngay</h2></div></div>
     <div class="pro-facts">
-      <div><b>${pro.icons.length * 3 + pro.seals.length * 3}</b><span>file SVG: icon, bản nhỏ, line icon, con dấu</span></div>
+      <div><b>60</b><span>file SVG mỗi vùng: icon, bản nhỏ, line icon, con dấu</span></div>
       <div><b>PNG</b><span>nền trong suốt, từ 24 đến 800 px</span></div>
-      <div><b>${pro.icons.length * 3 + pro.seals.length * 3}</b><span>component React, TypeScript, không cần thư viện</span></div>
-      <div><b>${esc(pro.version)}</b><span>phiên bản hiện tại</span></div>
+      <div><b>60</b><span>component React mỗi vùng, TypeScript, không cần thư viện</span></div>
+      <div><b>${eds.length}</b><span>vùng đã có: ${eds.map((e) => `${esc(e.short)} ${esc(e.version)}`).join(", ")}</span></div>
     </div>
-    ${blk("React", `import { TrangAnIcon, HoaLuLine, NinhBinhSeal } from "@/components/vnlogos-pro";
+    ${blk("React", `import { KhueVanCacIcon, DoanMonLine, HaNoiSeal } from "@/components/vnlogos-pro";
 
-<TrangAnIcon size={96} />
-<HoaLuLine size={24} style={{ color: "#A8541F" }} />
-<NinhBinhSeal size={160} title="Ninh Bình" />`, "tsx")}
+<KhueVanCacIcon size={96} />
+<DoanMonLine size={24} style={{ color: "#A8541F" }} />
+<HaNoiSeal size={160} title="Hà Nội" />`, "tsx")}
   </section>
 
   <section class="sec cross" id="gia" aria-labelledby="h-price">
@@ -643,8 +648,8 @@ for (const e of dishes) {
   mkdirSync(join(out, "pro"), { recursive: true });
   writeFileSync(join(out, "pro/index.html"), page({
     rootPath: R, active: "pro", canonical: "pro/", lang: "vi", styles: ["pro.css"], image: "pro/img/og.jpg",
-    title: "vnlogos Pro · Di sản Ninh Bình",
-    description: `${pro.icons.length} icon, line icon và con dấu văn hoá Ninh Bình, Nam Định, Hà Nam do vnlogos vẽ tay. SVG, PNG và React.`,
+    title: "vnlogos Pro · Di sản Ninh Bình, Hà Nội",
+    description: `${nIcons} icon, line icon và ${nSeals} con dấu văn hoá Ninh Bình và Hà Nội do vnlogos vẽ tay. SVG, PNG và React.`,
     body,
   }));
 }

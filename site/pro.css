@@ -68,3 +68,16 @@
   .pro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pro-card img { padding: 10px; }
 }
+
+/* regions */
+.pro-regions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.pro-regions a { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; min-height: 44px; box-sizing: border-box; }
+.pro-regions a b { font: 500 11px/1.4 var(--mono); color: var(--gold); }
+.pro-regions a:hover { border-color: var(--gold); }
+.pro-ed { scroll-margin-top: 72px; }
+.pro-strip-in { margin: 0 0 8px; border: 1px solid var(--line); border-radius: var(--radius); }
+.pro-sub { margin: 32px 0 14px; font-size: 17px; font-weight: 650; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.pro-sub small { font: 500 12px/1.4 var(--mono); color: var(--muted); }
+.tier .buy { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.tier .buy .btn { margin-top: 0; width: 100%; box-sizing: border-box; justify-content: center; }
+.buy-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); }
