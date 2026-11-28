@@ -21,10 +21,11 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const f of ["styles.css", "app.js", "home.js", "logo.js", "docs.js"]) cpSync(join(root, "site", f), join(out, f));
+for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js"]) cpSync(join(root, "site", f), join(out, f));
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 cpSync(join(root, "site/assets/favicon.ico"), join(out, "favicon.ico"));
 cpSync(join(root, "logos"), join(out, "logos"), { recursive: true });
+cpSync(join(root, "site/pro/img"), join(out, "pro/img"), { recursive: true });
 writeFileSync(join(out, "meta.json"), JSON.stringify(meta));
 writeFileSync(join(out, ".nojekyll"), "");
 
@@ -63,11 +64,11 @@ const ALL = COUNT + dishes.length; // everything in the grid
 const categories = [...new Set(brands.map((b) => b.category))];
 
 // ---------- Layout ----------
-function page({ rootPath, title, description, active, body, scripts = [], image = "assets/xu-512.png", canonical }) {
+function page({ rootPath, title, description, active, body, scripts = [], styles = [], lang = "en", image = "assets/xu-512.png", canonical }) {
   const R = rootPath;
   const v = (f) => `${R}${f}?v=${stamp(f)}`;
   return `<!doctype html>
-<html lang="en" data-root="${R}">
+<html lang="${lang}" data-root="${R}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -88,6 +89,7 @@ function page({ rootPath, title, description, active, body, scripts = [], image 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${v("styles.css")}">
+${styles.map((s) => `<link rel="stylesheet" href="${v(s)}">`).join("\n")}
 <script>try{var t=localStorage.getItem("vn-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -97,6 +99,7 @@ function page({ rootPath, title, description, active, body, scripts = [], image 
   <nav class="nav" aria-label="Main">
     <a href="${R}./#logos"${active === "logos" ? ' aria-current="page"' : ""}>Logos</a>
     <a href="${R}docs/"${active === "docs" ? ' aria-current="page"' : ""}>Docs</a>
+    <a href="${R}pro/"${active === "pro" ? ' aria-current="page"' : ""}>Pro</a>
   </nav>
   <div class="top-end">
     <button class="kbtn" type="button" data-palette aria-label="Search logos">${icon.search.replace("<svg", '<svg width="15" height="15"')}<span>Search logos</span><kbd><span data-mod>⌘</span>K</kbd></button>
@@ -112,6 +115,7 @@ ${body}
   <span>Logos are trademarks of their owners. Code and data are MIT. Mascot: Xu.</span>
   <nav aria-label="Footer">
     <a href="${R}docs/">Docs</a>
+    <a href="${R}pro/">Pro</a>
     <a href="https://www.npmjs.com/package/vnlogos">npm</a>
     <a href="${REPO}">GitHub</a>
     <a href="${REPO}/issues/new?template=add-logo.yml">Suggest a logo</a>
@@ -549,5 +553,101 @@ for (const e of dishes) {
   }));
 }
 
-console.log(`_site: home, docs, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
+// ---------- Pro (paid collection: watermarked previews only, files are sold through Lemon Squeezy) ----------
+{
+  const R = "../";
+  const pro = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8"));
+  const vnd = (n) => n.toLocaleString("vi-VN");
+  const from = Math.min(...pro.tiers.map((t) => t.price));
+  const img = (id, alt, w = 320) => `<img src="img/${id}.png" alt="${esc(alt)}" width="${w}" height="${w}" loading="lazy" decoding="async">`;
+  const byProv = (p) => pro.icons.filter((i) => i.oldProvince === p).length;
+  const tier = (t) => {
+    const live = /^https:\/\/[\w.-]+\.lemonsqueezy\.com\//.test(t.checkout);
+    const btn = live
+      ? `<a class="btn${t.featured ? " solid" : ""}" href="${esc(t.checkout)}" rel="noopener">Mua gói ${esc(t.name)}</a>`
+      : `<a class="btn${t.featured ? " solid" : ""}" aria-disabled="true" role="link">Sắp mở bán</a>`;
+    return `<div class="tier${t.featured ? " featured" : ""}">
+      <h3>${esc(t.name)}</h3>
+      <div class="price">${vnd(t.price)}<small>đ</small></div>
+      <p class="for">${esc(t.for)}</p>
+      <ul>${t.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      ${btn}
+    </div>`;
+  };
+  const faq = [
+    ["Mua xong nhận file thế nào?", "Thanh toán xong, Lemon Squeezy gửi email xác nhận đơn hàng có link tải gói .zip và mã license của bạn."],
+    ["Thanh toán bằng gì?", "Thẻ quốc tế qua trang thanh toán của Lemon Squeezy. Giá trên trang tính bằng đồng; số tiền cuối cùng theo loại tiền của bạn hiện ở trang thanh toán trước khi bạn trả."],
+    ["Ảnh trên trang này khác gì file trong gói?", "Ảnh ở đây là PNG nhỏ có đóng dấu vnlogos PRO để xem trước. Trong gói là SVG gốc, PNG nền trong suốt nhiều cỡ và component React, không có dấu."],
+    ["Có được bán lại hay chia sẻ file không?", "Không. Bạn dùng hình trong sản phẩm của mình theo gói đã mua, nhưng không bán lại hay chia sẻ lại file gốc, kể cả khi đã chỉnh sửa, và không đăng ký hình làm nhãn hiệu."],
+    ["Biểu tượng tín ngưỡng dùng thế nào?", "Phủ Dầy, Bái Đính, Tam Chúc và Phát Diệm là nơi thờ tự. Không dùng các hình này cho đồ uống có cồn hay nội dung chế giễu."],
+    ["Logo ngân hàng, thương hiệu và món ăn có tính phí không?", "Không. Các bộ đó vẫn miễn phí và mã nguồn mở như trước. Chỉ bộ Di sản do vnlogos tự vẽ là trả phí."],
+  ];
+  const body = `<main id="main" class="frame" lang="vi">
+  <section class="pro-hero">
+    <div>
+      <span class="pill"><i></i>vnlogos Pro · ${esc(pro.collection)}</span>
+      <h1>Văn hoá Ninh Bình, vẽ tay từng nét.</h1>
+      <p class="sub">${pro.icons.length} chủ đề văn hoá của Ninh Bình, Nam Định và Hà Nam cũ, ba tỉnh hợp thành Ninh Bình từ 1/7/2025. Mỗi chủ đề có icon minh hoạ, bản nhỏ và line icon; mỗi tỉnh cũ có thêm một con dấu.</p>
+      <div class="pro-cta"><a class="btn solid" href="#gia">Xem giá · từ ${vnd(from)}đ</a><a class="btn" href="${R}#logos">Bộ miễn phí</a></div>
+    </div>
+    <div class="pro-seals">${pro.seals.map((s) => img(`seal-${s.id}`, `Con dấu ${s.name}`)).join("")}</div>
+  </section>
+  <div class="pro-strip" role="img" aria-label="Cả ${pro.icons.length} icon xếp liền một dải">${pro.icons.map((i) => img(i.id, "", 320)).join("")}</div>
+  <p class="pro-strip-note">Cảnh nào có nước hoặc đất thì chân trời đặt ở cùng một độ cao, nên xếp cả bộ cạnh nhau thành một dải liền.</p>
+
+  <section class="sec cross" aria-labelledby="h-icons">
+    <div class="sec-head"><div><span class="eyebrow">${pro.icons.length} CHỦ ĐỀ</span><h2 id="h-icons">Icon minh hoạ</h2>
+    <p class="lead">Ninh Bình ${byProv("Ninh Bình")} · Nam Định ${byProv("Nam Định")} · Hà Nam ${byProv("Hà Nam")}. Nét mực đều, mảng màu phẳng, núi đá vôi có mảng cây trên đỉnh và vệt đá dọc.</p></div></div>
+    <div class="pro-grid">${pro.icons.map((i) => `<figure class="pro-card">${img(i.id, i.name)}<figcaption><b>${esc(i.name)}<small>${String(i.no).padStart(2, "0")}</small></b><span class="where">${esc(i.oldProvince)}${i.place ? ` · ${esc(i.place)}` : ""}</span><span class="fact">${esc(i.fact)}</span></figcaption></figure>`).join("")}</div>
+  </section>
+
+  <section class="sec cross" aria-labelledby="h-seals">
+    <div class="sec-head"><div><span class="eyebrow">${pro.seals.length} CON DẤU</span><h2 id="h-seals">Con dấu</h2>
+    <p class="lead">Chữ chạy vòng có dấu đầy đủ, đã chuyển thành nét nên máy nào cũng hiện đúng. Mỗi con dấu có bản màu, bản son và bản mực một màu với chữ khoét trong suốt.</p></div></div>
+    <div class="pro-seal-row">${pro.seals.map((s) => `<figure><div class="pair">${img(`seal-${s.id}`, `Con dấu ${s.name}`)}${img(`seal-${s.id}-mono`, `Con dấu ${s.name}, bản một màu`)}</div><figcaption><b>${esc(s.name)}</b>${esc(s.bottom)}</figcaption></figure>`).join("")}</div>
+  </section>
+
+  <section class="sec cross" aria-labelledby="h-lines">
+    <div class="sec-head"><div><span class="eyebrow">24 PX</span><h2 id="h-lines">Line icon</h2>
+    <p class="lead">Một màu theo currentColor, nét 1.75, cùng lưới 24 với Lucide. Dùng trong app du lịch, bản đồ, menu.</p></div></div>
+    <div class="pro-lines"><img src="img/line-sheet.png" alt="${pro.icons.length} line icon của bộ Ninh Bình" width="768" height="192" loading="lazy"></div>
+  </section>
+
+  <section class="sec cross" aria-labelledby="h-pack">
+    <div class="sec-head"><div><span class="eyebrow">TRONG GÓI .ZIP</span><h2 id="h-pack">Tải về là dùng được ngay</h2></div></div>
+    <div class="pro-facts">
+      <div><b>${pro.icons.length * 3 + pro.seals.length * 3}</b><span>file SVG: icon, bản nhỏ, line icon, con dấu</span></div>
+      <div><b>PNG</b><span>nền trong suốt, từ 24 đến 800 px</span></div>
+      <div><b>${pro.icons.length * 3 + pro.seals.length * 3}</b><span>component React, TypeScript, không cần thư viện</span></div>
+      <div><b>${esc(pro.version)}</b><span>phiên bản hiện tại</span></div>
+    </div>
+    ${blk("React", `import { TrangAnIcon, HoaLuLine, NinhBinhSeal } from "@/components/vnlogos-pro";
+
+<TrangAnIcon size={96} />
+<HoaLuLine size={24} style={{ color: "#A8541F" }} />
+<NinhBinhSeal size={160} title="Ninh Bình" />`, "tsx")}
+  </section>
+
+  <section class="sec cross" id="gia" aria-labelledby="h-price">
+    <div class="sec-head"><div><span class="eyebrow">GIÁ</span><h2 id="h-price">Chọn gói</h2>
+    <p class="lead">Trả một lần, dùng lâu dài. Thanh toán và giao file qua Lemon Squeezy.</p></div></div>
+    <div class="pro-tiers">${pro.tiers.map(tier).join("")}</div>
+    <p class="pro-note">Mọi gói đều không cho phép bán lại hay chia sẻ lại file gốc. Ảnh trên trang này có đóng dấu; file trong gói thì không.</p>
+  </section>
+
+  <section class="sec cross" aria-labelledby="h-faq">
+    <div class="sec-head"><div><h2 id="h-faq">Câu hỏi thường gặp</h2></div></div>
+    <div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+  </section>
+</main>`;
+  mkdirSync(join(out, "pro"), { recursive: true });
+  writeFileSync(join(out, "pro/index.html"), page({
+    rootPath: R, active: "pro", canonical: "pro/", lang: "vi", styles: ["pro.css"], image: "pro/img/og.jpg",
+    title: "vnlogos Pro · Di sản Ninh Bình",
+    description: `${pro.icons.length} icon, line icon và con dấu văn hoá Ninh Bình, Nam Định, Hà Nam do vnlogos vẽ tay. SVG, PNG và React.`,
+    body,
+  }));
+}
+
+console.log(`_site: home, docs, pro, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
 if (!existsSync(join(out, "index.html"))) process.exit(1);

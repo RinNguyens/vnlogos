@@ -436,3 +436,11 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
 .seals img { width: 100%; height: auto; display: block; }
 @media (max-width: 900px) { .regions { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .seals a, .card .stage img.dish { transition: none; } }
+
+/* Four header items (Logos, Docs, Pro, search) on the narrowest phones. */
+@media (max-width: 420px) {
+  .top-in { gap: 6px; }
+  .top-end { gap: 6px; }
+  .nav a { padding: 7px 5px; font-size: 13.5px; }
+  .brand .word { display: none; }
+}

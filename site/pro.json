@@ -1,0 +1,200 @@
+{
+ "_note": "Public data for the /pro/ page. Paste each Lemon Squeezy checkout link into its tier's \"checkout\"; an empty link shows 'Sắp mở bán'.",
+ "collection": "Di sản · Ninh Bình mới",
+ "version": "1.4.0",
+ "tiers": [
+  {
+   "id": "personal",
+   "name": "Cá nhân",
+   "price": 199000,
+   "checkout": "",
+   "for": "Blog, portfolio, đồ án, dự án không bán hàng.",
+   "features": [
+    "Đợt Ninh Bình mới: 16 chủ đề, 4 con dấu",
+    "SVG, PNG nền trong suốt, component React",
+    "Một người dùng"
+   ]
+  },
+  {
+   "id": "commercial",
+   "name": "Thương mại",
+   "price": 599000,
+   "checkout": "",
+   "featured": true,
+   "for": "App, website, quảng cáo, khách sạn, công ty du lịch.",
+   "features": [
+    "Mọi đợt, kể cả các vùng ra sau",
+    "Dùng trong sản phẩm và dịch vụ có thu tiền",
+    "Cả nhóm trong một công ty"
+   ]
+  },
+  {
+   "id": "extended",
+   "name": "Mở rộng",
+   "price": 1490000,
+   "checkout": "",
+   "for": "In lên hàng hoá để bán.",
+   "features": [
+    "Mọi quyền của gói Thương mại",
+    "Áo, cốc, bao bì đặc sản, quà lưu niệm",
+    "Bản một màu son và mực cho in ấn"
+   ]
+  }
+ ],
+ "icons": [
+  {
+   "id": "trang-an",
+   "no": 1,
+   "name": "Tràng An",
+   "oldProvince": "Ninh Bình",
+   "place": "Hoa Lư",
+   "fact": "Quần thể danh thắng Tràng An, di sản thế giới hỗn hợp UNESCO 2014."
+  },
+  {
+   "id": "tam-coc",
+   "no": 2,
+   "name": "Tam Cốc",
+   "oldProvince": "Ninh Bình",
+   "place": "Hoa Lư",
+   "fact": "Sông Ngô Đồng chảy qua ba hang, lúa chín vàng khoảng tháng 5–6."
+  },
+  {
+   "id": "hang-mua",
+   "no": 3,
+   "name": "Hang Múa",
+   "oldProvince": "Ninh Bình",
+   "place": "Hoa Lư",
+   "fact": "Núi Ngoạ Long, khoảng 500 bậc đá lên đỉnh."
+  },
+  {
+   "id": "hoa-lu",
+   "no": 4,
+   "name": "Cố đô Hoa Lư",
+   "oldProvince": "Ninh Bình",
+   "place": "Hoa Lư",
+   "fact": "Kinh đô nước Đại Cồ Việt 968–1010."
+  },
+  {
+   "id": "bai-dinh",
+   "no": 5,
+   "name": "Chùa Bái Đính",
+   "oldProvince": "Ninh Bình",
+   "place": "Gia Viễn",
+   "fact": "Quần thể chùa núi lớn, nổi tiếng với quả chuông đồng lớn."
+  },
+  {
+   "id": "phat-diem",
+   "no": 6,
+   "name": "Nhà thờ đá Phát Diệm",
+   "oldProvince": "Ninh Bình",
+   "place": "Kim Sơn",
+   "fact": "Xây 1875–1899 dưới sự chỉ đạo của cha Trần Lục."
+  },
+  {
+   "id": "com-chay",
+   "no": 7,
+   "name": "Cơm cháy",
+   "oldProvince": "Ninh Bình",
+   "place": "",
+   "fact": "Đặc sản Ninh Bình, ăn kèm sốt hoặc ruốc."
+  },
+  {
+   "id": "de-nui",
+   "no": 8,
+   "name": "Dê núi",
+   "oldProvince": "Ninh Bình",
+   "place": "",
+   "fact": "Đặc sản Ninh Bình, dê thả trên núi đá vôi."
+  },
+  {
+   "id": "phu-day",
+   "no": 9,
+   "name": "Phủ Dầy",
+   "oldProvince": "Nam Định",
+   "place": "Vụ Bản",
+   "fact": "Nơi thờ Mẫu Liễu Hạnh. Thực hành Tín ngưỡng thờ Mẫu Tam phủ là di sản UNESCO 2016."
+  },
+  {
+   "id": "thap-pho-minh",
+   "no": 10,
+   "name": "Tháp Phổ Minh",
+   "oldProvince": "Nam Định",
+   "place": "Thành Nam",
+   "fact": "Tháp 14 tầng ở chùa Phổ Minh, dựng năm 1305."
+  },
+  {
+   "id": "khai-an-den-tran",
+   "no": 11,
+   "name": "Khai ấn đền Trần",
+   "oldProvince": "Nam Định",
+   "place": "Thành Nam",
+   "fact": "Lễ khai ấn đêm 14 rạng sáng 15 tháng Giêng."
+  },
+  {
+   "id": "nha-tho-hai-ly",
+   "no": 12,
+   "name": "Nhà thờ đổ Hải Lý",
+   "oldProvince": "Nam Định",
+   "place": "Hải Hậu",
+   "fact": "Tàn tích nhà thờ ven biển bị sóng biển xâm thực."
+  },
+  {
+   "id": "trong-dong-ngoc-lu",
+   "no": 13,
+   "name": "Trống đồng Ngọc Lũ",
+   "oldProvince": "Hà Nam",
+   "place": "Lý Nhân",
+   "fact": "Tìm thấy năm 1893, Bảo vật quốc gia."
+  },
+  {
+   "id": "tam-chuc",
+   "no": 14,
+   "name": "Chùa Tam Chúc",
+   "oldProvince": "Hà Nam",
+   "place": "Kim Bảng",
+   "fact": "Quần thể chùa bên hồ giữa núi đá vôi."
+  },
+  {
+   "id": "tich-dien-doi-son",
+   "no": 15,
+   "name": "Tịch điền Đọi Sơn",
+   "oldProvince": "Hà Nam",
+   "place": "Duy Tiên",
+   "fact": "Tương truyền vua Lê Đại Hành cày ruộng tịch điền năm 987."
+  },
+  {
+   "id": "ca-kho-vu-dai",
+   "no": 16,
+   "name": "Cá kho Vũ Đại",
+   "oldProvince": "Hà Nam",
+   "place": "Lý Nhân",
+   "fact": "Đặc sản làng Vũ Đại, món quà Tết nổi tiếng."
+  }
+ ],
+ "seals": [
+  {
+   "id": "ninh-binh",
+   "name": "Ninh Bình",
+   "top": "NINH BÌNH",
+   "bottom": "CỐ ĐÔ HOA LƯ · 968"
+  },
+  {
+   "id": "trang-an",
+   "name": "Tràng An",
+   "top": "TRÀNG AN",
+   "bottom": "DI SẢN THẾ GIỚI · 2014"
+  },
+  {
+   "id": "nam-dinh",
+   "name": "Nam Định",
+   "top": "NAM ĐỊNH",
+   "bottom": "THÁP PHỔ MINH · 1305"
+  },
+  {
+   "id": "ha-nam",
+   "name": "Hà Nam",
+   "top": "HÀ NAM",
+   "bottom": "TRỐNG ĐỒNG NGỌC LŨ"
+  }
+ ]
+}
