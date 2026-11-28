@@ -1,0 +1,170 @@
+<div class="frame docs">
+  <aside class="side" id="side" aria-label="Docs navigation">
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-links">On this page
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="side-links" id="side-links">
+      <h5>Start</h5>
+      <a href="#getting-started">Getting started</a>
+      <a href="#cli">The npx CLI</a>
+      <a href="#components">Components</a>
+      <h5>Package</h5>
+      <a href="#install">Install</a>
+      <a href="#data">Data</a>
+      <a href="#match">Statement matching</a>
+      <a href="#files">Files and data URIs</a>
+      <a href="#react">React helpers</a>
+      <h5>More</h5>
+      <a href="#shadcn">shadcn registry</a>
+      <a href="#cdn">CDN and JSON</a>
+      <a href="#contributing">Contributing</a>
+      <a href="#trademarks">Trademarks</a>
+    </div>
+  </aside>
+
+  <main id="main" class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../">vnlogos</a>/<b>Docs</b></nav>
+    <h1>Docs</h1>
+    <p class="intro">{{COUNT}} logos of {{BANKS}} Vietnamese banks and {{BRANDS}} merchant brands, four ways to use them. Pick whichever fits.</p>
+
+    <h2 id="getting-started">Getting started</h2>
+    <p>The quickest way: add a logo to your React project as a component.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add vcb highlands</pre>
+    <p>That writes <code>components/logos/vcb.tsx</code> and <code>components/logos/highlands.tsx</code>. Each file holds the logo as a data URI, so there is nothing else to copy or configure.</p>
+    <pre class="x" data-title="page.tsx" data-lang="js">import { VcbLogo } from "@/components/logos/vcb";
+import { HighlandsLogo } from "@/components/logos/highlands";
+
+&lt;VcbLogo height={24} /&gt;
+&lt;HighlandsLogo size={40} /&gt;</pre>
+    <p>Not on React? Install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+
+    <h2 id="cli">The npx CLI</h2>
+    <p>No install needed. Every command works with <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> and <code>bunx</code>.</p>
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Writes one React component per logo into your project.</td></tr>
+        <tr><td><code>vnlogos list [query]</code></td><td>Lists ids and names. <code>--banks</code> or <code>--brands</code> narrows it.</td></tr>
+        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, MCCs, statement spellings and file paths.</td></tr>
+        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>.</td></tr>
+      </tbody>
+    </table>
+    <h3>Options for <code>add</code></h3>
+    <table>
+      <thead><tr><th>Option</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> when there is a <code>src</code> folder, else <code>components/logos</code></td></tr>
+        <tr><td><code>--js</code></td><td>Writes <code>.jsx</code>. Without a <code>tsconfig.json</code> this is already the default.</td></tr>
+        <tr><td><code>--overwrite</code></td><td>Replaces a file that already exists; otherwise it is kept.</td></tr>
+      </tbody>
+    </table>
+    <pre class="x" data-title="Terminal">npx vnlogos list coffee
+npx vnlogos info phuc-long
+npx vnlogos copy public/logos --banks</pre>
+    <div class="note">Ids are lower case without accents: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Banks use their short code: <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
+
+    <h2 id="components">Components</h2>
+    <p>Brand components draw a square tile; bank components draw the wordmark at a fixed height.</p>
+    <table>
+      <thead><tr><th>Prop</th><th>Applies to</th><th>Default</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>size</code></td><td>Brands</td><td><code>40</code></td><td>Tile side in px.</td></tr>
+        <tr><td><code>radius</code></td><td>Brands</td><td>24% of size</td><td>Corner radius in px.</td></tr>
+        <tr><td><code>height</code></td><td>Banks</td><td><code>24</code></td><td>Height in px; width follows the logo.</td></tr>
+        <tr><td><code>variant</code></td><td>Banks</td><td><code>"color"</code></td><td><code>"mono"</code> draws the logo in one colour through a CSS mask.</td></tr>
+        <tr><td><code>tint</code></td><td>Banks</td><td><code>currentColor</code></td><td>The colour for <code>variant="mono"</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Every other prop goes to the <code>&lt;img&gt;</code>: <code>className</code>, <code>alt</code>, <code>loading</code> and so on. Bank logos in colour are made for light backgrounds. On a dark one, use <code>variant="mono"</code> with a light <code>tint</code>, or put the logo on a white plate.</p>
+
+    <h2 id="install">Install the package</h2>
+    <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
+    <p>Node 18 or later. No dependencies; React is only needed for <code>vnlogos/react</code>. ESM, CommonJS and TypeScript types are included.</p>
+
+    <h2 id="data">Data</h2>
+    <pre class="x" data-title="data.ts" data-lang="js">import { brands, banks, getBrand, getBank } from "vnlogos";
+
+getBrand("gs25");
+// { id: "gs25", name: "GS25", mark: "GS25",
+//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   aliases: ["gs 25"], category: "Convenience", mccs: ["5499"],
+//   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
+
+getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
+    <table>
+      <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>mark</code></td><td>One to four characters to draw when there is no image.</td></tr>
+        <tr><td><code>background</code><br><code>foreground</code></td><td>Tile and mark colours, <code>#RRGGBB</code>. The background matches the edge of the logo.</td></tr>
+        <tr><td><code>aliases</code></td><td>Other ways the name is printed on receipts and statements.</td></tr>
+        <tr><td><code>category</code><br><code>mccs</code></td><td>The kind of merchant and the merchant category codes it usually charges under.</td></tr>
+        <tr><td><code>color</code><br><code>accent</code></td><td>A bank's two logo colours.</td></tr>
+        <tr><td><code>logos.color</code></td><td>The bank's logo file as published.</td></tr>
+        <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>To draw a bank logo in one colour, use <code>logos.mono ?? logos.color</code> as a mask. <code>mono</code> exists only where the colour file has a detail a fill would cover. <code>oneColour</code> is false when the file sits on a solid box.</td></tr>
+        <tr><td><code>cardsUrl</code></td><td>The bank's credit card page.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="match">Statement matching</h2>
+    <p><code>matchBrand()</code> finds the brand in the merchant name a bank prints. Accents and case don't matter.</p>
+    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
+
+matchBrand("POS GS25 HCM")?.id;        // "gs25"
+matchBrand("MINISTOP Q.3")?.id;        // "ministop"
+matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
+matchBrand("Corner shop");             // undefined</pre>
+    <ul>
+      <li>A name or alias must appear as whole words, so “Bé Mart” does not match Be.</li>
+      <li>When several brands match, the earliest one in the text wins, then the longest.</li>
+      <li>One- and two-letter aliases only match the whole text.</li>
+    </ul>
+
+    <h2 id="files">Files and data URIs</h2>
+    <p>Every logo is a file in the package. Vite, Next.js and webpack turn an import into a URL.</p>
+    <pre class="x" data-title="files.ts" data-lang="js">import gs25 from "vnlogos/brands/gs25.png";
+import vcb from "vnlogos/banks/vcb.png";
+import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
+    <p>For email, canvas or PDF work, import a <code>data:</code> URI instead. Each logo is its own module, so a bundler keeps only what you import.</p>
+    <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
+import tcb from "vnlogos/inline/banks/tcb";</pre>
+    <div class="note">Don't <code>import *</code> from <code>vnlogos/inline</code>: that pulls in all {{TOTAL}} logo files, about 10 MB.</div>
+
+    <h2 id="react">React helpers</h2>
+    <p>If you'd rather not copy components, the package has two that load files from a folder. Copy the files once, then point the provider at it.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+
+&lt;LogoProvider baseUrl="/logos"&gt;
+  &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BankLogo bank="vcb" height={24} /&gt;
+  &lt;BankLogo bank="hsbc" variant="mono" /&gt;
+&lt;/LogoProvider&gt;</pre>
+    <p><code>BrandTile</code> falls back to the brand's <code>mark</code> on its colour when the image is missing; <code>BankLogo</code> falls back to the bank's name. Both take <code>src</code> to use an imported URL or data URI.</p>
+
+    <h2 id="shadcn">shadcn registry</h2>
+    <p>Every logo is also a registry item, so the shadcn CLI can add the same component:</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add {{SITE}}r/vcb.json</pre>
+    <p>Swap <code>vcb</code> for any id. The file is the one <code>npx vnlogos add</code> writes.</p>
+
+    <h2 id="cdn">CDN and JSON</h2>
+    <p>No build step? Link a file from jsDelivr, pinned to a version:</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
+&lt;img src="{{CDN}}/logos/banks/vcb.png" height="24" alt="Vietcombank"&gt;</pre>
+    <p>All the data as one JSON file: <code>{{CDN}}/dist/meta.json</code>.</p>
+
+    <h2 id="contributing">Contributing</h2>
+    <p>Missing a bank or brand? <a href="{{REPO}}/issues/new?template=add-logo.yml">Suggest it</a>, or send a pull request:</p>
+    <ul>
+      <li>Brands: <code>logos/brands/&lt;id&gt;.png</code>, square, at least 512 px.</li>
+      <li>Banks: <code>logos/banks/&lt;id&gt;.svg</code> (preferred) or a PNG at most 240 px high; a mask for one-colour drawing is <code>&lt;id&gt;-mono</code>.</li>
+      <li>Add the entry to <code>data/brands.json</code> or <code>data/banks.json</code> and run <code>npm test</code>.</li>
+      <li>Official sources only: the brand's site or press kit, its App Store or Google Play icon, or Wikimedia Commons.</li>
+    </ul>
+    <p>Details in <a href="{{REPO}}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
+
+    <h2 id="trademarks">Trademarks</h2>
+    <p>Every logo is a trademark of its owner. vnlogos is not affiliated with or endorsed by any bank or brand in it, and the MIT license covers only the code and data. Use a logo to identify the bank or merchant, for example next to a card or a transaction, not to suggest a partnership.</p>
+    <p>Own a brand and want its logo changed or removed? <a href="{{REPO}}/issues/new?template=removal.yml">Open a removal request</a>. Full text in <a href="{{REPO}}/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>.</p>
+  </main>
+
+  <nav class="toc" aria-label="On this page"><h5>On this page</h5><div id="toc"></div></nav>
+</div>

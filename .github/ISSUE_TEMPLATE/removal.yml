@@ -1,0 +1,29 @@
+name: Logo removal or change · Yêu cầu gỡ / sửa logo
+description: For brand owners who want a logo changed or removed.
+title: "[Removal] "
+labels: ["removal"]
+body:
+  - type: input
+    id: brand
+    attributes:
+      label: Brand or bank · Thương hiệu / ngân hàng
+      placeholder: e.g. gs25, vcb
+    validations:
+      required: true
+  - type: dropdown
+    id: action
+    attributes:
+      label: Request · Yêu cầu
+      options:
+        - Remove the logo · Gỡ logo
+        - Replace with an official file · Thay bằng file chính thức
+        - Fix name or colours · Sửa tên hoặc màu
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details · Chi tiết
+      description: Your relationship to the brand, and a link to the official logo or brand guidelines if you are asking for a replacement.
+    validations:
+      required: true

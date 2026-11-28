@@ -1,0 +1,102 @@
+import { createContext, createElement, useContext, useState } from "react";
+import { getBank, getBrand, logoUrl } from "./index.js";
+
+const BaseUrl = createContext("/logos");
+
+/** Where the logo files are served from. Default "/logos" (see `npx vnlogos copy`). */
+export function LogoProvider({ baseUrl, children }) {
+  return createElement(BaseUrl.Provider, { value: baseUrl }, children);
+}
+
+/**
+ * Square brand tile, as in the app: the brand's logo on its colour, or its short mark
+ * when there is no logo or it fails to load.
+ * <BrandTile brand="gs25" size={44} />  ·  <BrandTile brand="gs25" src={importedUrl} />
+ */
+export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...rest }) {
+  const contextBase = useContext(BaseUrl);
+  const [failed, setFailed] = useState(false);
+  const entry = typeof brand === "string" ? getBrand(brand) : brand;
+  if (!entry) return null;
+  const url = src || logoUrl(entry, baseUrl || contextBase);
+  const corner = radius ?? Math.round(size * 0.24);
+  const ring = darkColour(entry.background) ? "inset 0 0 0 1px rgba(255,255,255,0.14)" : undefined;
+  const box = {
+    width: size,
+    height: size,
+    borderRadius: corner,
+    background: entry.background,
+    color: entry.foreground,
+    overflow: "hidden",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flex: "none",
+    boxShadow: ring,
+    fontWeight: 700,
+    fontSize: Math.round(size * (entry.mark.length > 2 ? 0.28 : 0.4)),
+    fontFamily: "system-ui, -apple-system, sans-serif",
+    letterSpacing: "-0.02em",
+    ...style,
+  };
+  const child =
+    url && !failed
+      ? createElement("img", {
+          src: url,
+          alt: "",
+          width: size,
+          height: size,
+          draggable: false,
+          onError: () => setFailed(true),
+          style: { width: "100%", height: "100%", objectFit: "cover", display: "block" },
+        })
+      : entry.mark;
+  return createElement("span", { role: "img", "aria-label": entry.name, title: entry.name, ...rest, style: box }, child);
+}
+
+/**
+ * Bank wordmark at a fixed height. `variant="mono"` draws it in one colour (the text
+ * colour, or `color`), using the bank's mask file as a CSS mask. Banks without a logo
+ * file (NCB) show the name.
+ * <BankLogo bank="vcb" height={24} />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />
+ */
+export function BankLogo({ bank, height = 24, variant = "color", color, src, baseUrl, style, ...rest }) {
+  const contextBase = useContext(BaseUrl);
+  const [failed, setFailed] = useState(false);
+  const entry = typeof bank === "string" ? getBank(bank) : bank;
+  if (!entry) return null;
+  if (variant === "mono" && entry.oneColour) {
+    const file = entry.logos.mono || entry.logos.color;
+    const mask = `url("${src || logoUrl(entry, baseUrl || contextBase, "mono")}") center / contain no-repeat`;
+    const ratio = file.width && file.height ? file.width / file.height : 4;
+    return createElement("span", {
+      role: "img",
+      "aria-label": entry.name,
+      ...rest,
+      style: { display: "inline-block", height, width: Math.round(height * ratio), backgroundColor: color || "currentColor", WebkitMask: mask, mask, ...style },
+    });
+  }
+  const url = src || logoUrl(entry, baseUrl || contextBase, "color");
+  if (!url || failed) {
+    return createElement(
+      "span",
+      { ...rest, style: { fontWeight: 700, fontSize: Math.round(height * 0.7), lineHeight: `${height}px`, color: entry.color, ...style } },
+      entry.name,
+    );
+  }
+  return createElement("img", {
+    src: url,
+    alt: entry.name,
+    height,
+    draggable: false,
+    onError: () => setFailed(true),
+    ...rest,
+    style: { height, width: "auto", display: "inline-block", ...style },
+  });
+}
+
+function darkColour(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.16;
+}

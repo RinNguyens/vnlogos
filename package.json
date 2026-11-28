@@ -1,0 +1,84 @@
+{
+  "name": "vnlogos",
+  "version": "0.1.0",
+  "description": "Logos of Vietnamese banks and everyday merchant brands, with colours, aliases and MCCs. PNG/SVG files, data URIs and React components.",
+  "keywords": [
+    "vietnam",
+    "logos",
+    "bank-logos",
+    "brand-logos",
+    "icons",
+    "mcc",
+    "fintech",
+    "react",
+    "viet-nam",
+    "ngan-hang"
+  ],
+  "homepage": "https://github.com/RinNguyens/vnlogos#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RinNguyens/vnlogos.git"
+  },
+  "bugs": "https://github.com/RinNguyens/vnlogos/issues",
+  "author": "Nguyễn Văn Rin",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "vnlogos": "./bin/vnlogos.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./inline": {
+      "types": "./dist/inline/index.d.ts",
+      "import": "./dist/inline/index.js"
+    },
+    "./inline/*": {
+      "types": "./dist/inline/item.d.ts",
+      "import": "./dist/inline/*.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./meta.json": "./dist/meta.json",
+    "./brands/*": "./logos/brands/*",
+    "./banks/*": "./logos/banks/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "logos",
+    "bin",
+    "TRADEMARKS.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs",
+    "readme": "node scripts/build.mjs && node scripts/readme.mjs",
+    "prepack": "node scripts/build.mjs && node scripts/test.mjs",
+    "site": "node scripts/build.mjs && node scripts/site.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

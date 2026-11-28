@@ -1,0 +1,92 @@
+// Lookup helpers shared by the ESM and CommonJS builds. `brands` and `banks` are
+// injected by scripts/build.mjs from data/*.json.
+
+/** Brand by id: `getBrand("gs25")`. */
+export function getBrand(id) {
+  return brandById.get(id);
+}
+
+/** Bank by id: `getBank("vcb")`. */
+export function getBank(id) {
+  return bankById.get(id);
+}
+
+/**
+ * Path or URL of a logo file. `entry` is a brand, a bank or a bank logo variant.
+ * `logoUrl(getBrand("gs25"), "/logos")` → "/logos/brands/gs25.png".
+ */
+export function logoUrl(entry, baseUrl = "/logos", variant = "color") {
+  if (!entry) return undefined;
+  const file = entry.logo
+    ? entry.logo.file
+    : entry.logos && (entry.logos[variant] || entry.logos.color)
+      ? (entry.logos[variant] || entry.logos.color).file
+      : undefined;
+  if (!file) return undefined;
+  return baseUrl.replace(/\/+$/, "") + "/" + file;
+}
+
+/** "Phở Thìn Lò Đúc" → ["pho", "thin", "lo", "duc"]; "Co.opmart" → ["co", "opmart"]. */
+export function tokens(text) {
+  return String(text)
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/đ/g, "d")
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+}
+
+/**
+ * The brand a merchant name belongs to: "MINISTOP Q.3" → Ministop, "POS GS25 HCM" → GS25.
+ * A name or alias must appear as whole words; the earliest match wins, then the longest;
+ * one- and two-letter aliases match only the whole text.
+ */
+export function matchBrand(merchant) {
+  const words = tokens(merchant);
+  if (words.length === 0) return undefined;
+  const compact = words.join("");
+  let best;
+  for (const entry of brandIndex()) {
+    for (const alias of entry.aliases) {
+      const joined = alias.join("");
+      let start;
+      if (joined.length <= 2) start = sameWords(words, alias) ? 0 : undefined;
+      else if (compact === joined) start = 0;
+      else start = firstIndex(alias, words);
+      if (start === undefined) continue;
+      const length = joined.length;
+      if (best && (start > best.start || (start === best.start && length <= best.length))) continue;
+      best = { brand: entry.brand, start, length };
+    }
+  }
+  return best && best.brand;
+}
+
+const brandById = new Map(brands.map((b) => [b.id, b]));
+const bankById = new Map(banks.map((b) => [b.id, b]));
+let cachedIndex;
+
+function brandIndex() {
+  if (!cachedIndex) {
+    cachedIndex = brands.map((brand) => {
+      const seen = new Set();
+      const aliases = [brand.name, ...brand.aliases]
+        .map(tokens)
+        .filter((t) => t.length > 0 && !seen.has(t.join(" ")) && seen.add(t.join(" ")));
+      return { brand, aliases };
+    });
+  }
+  return cachedIndex;
+}
+
+function sameWords(a, b) {
+  return a.length === b.length && a.every((w, i) => w === b[i]);
+}
+
+function firstIndex(needle, words) {
+  for (let start = 0; start + needle.length <= words.length; start++) {
+    if (needle.every((w, i) => words[start + i] === w)) return start;
+  }
+  return undefined;
+}

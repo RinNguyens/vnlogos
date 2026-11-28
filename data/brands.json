@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "gs25",
+    "name": "GS25",
+    "mark": "GS25",
+    "background": "#0A8FD1",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "gs 25"
+    ],
+    "category": "Convenience",
+    "mccs": [
+      "5499"
+    ]
+  },
+  {
+    "id": "circle-k",
+    "name": "Circle K",
+    "mark": "K",
+    "background": "#DA291C",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "circlek"
+    ],
+    "category": "Convenience",
+    "mccs": [
+      "5499"
+    ]
+  },
+  {
+    "id": "familymart",
+    "name": "FamilyMart",
+    "mark": "FM",
+    "background": "#0068B7",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "family mart"
+    ],
+    "category": "Convenience",
+    "mccs": [
+      "5499"
+    ]
+  },
+  {
+    "id": "7-eleven",
+    "name": "7-Eleven",
+    "mark": "7",
+    "background": "#008061",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "7eleven",
+      "seven eleven"
+    ],
+    "category": "Convenience",
+    "mccs": [
+      "5499"
+    ]
+  },
+  {
+    "id": "ministop",
+    "name": "Ministop",
+    "mark": "MS",
+    "background": "#1D3C8F",
+    "foreground": "#FFD100",
+    "aliases": [
+      "mini stop"
+    ],
+    "category": "Convenience",
+    "mccs": [
+      "5499"
+    ]
+  },
+  {
+    "id": "winmart",
+    "name": "WinMart",
+    "mark": "W",
+    "background": "#E1251B",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "win mart",
+      "winmart+",
+      "vinmart",
+      "vinmart+"
+    ],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ]
+  },
+  {
+    "id": "coopmart",
+    "name": "Co.opmart",
+    "mark": "Co",
+    "background": "#E30613",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "coopmart",
+      "co op mart",
+      "co.op food",
+      "coop food",
+      "co.opxtra",
+      "coopxtra"
+    ],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ]
+  },
+  {
+    "id": "bach-hoa-xanh",
+    "name": "Bách Hoá Xanh",
+    "mark": "BHX",
+    "background": "#009A44",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "bach hoa xanh",
+      "bhx"
+    ],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ]
+  },
+  {
+    "id": "aeon",
+    "name": "AEON",
+    "mark": "AE",
+    "background": "#B5007A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "aeon mall",
+      "aeon citimart"
+    ],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ]
+  },
+  {
+    "id": "lotte-mart",
+    "name": "Lotte Mart",
+    "mark": "LM",
+    "background": "#E60012",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "lottemart"
+    ],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ]
+  },
+  {
+    "id": "go",
+    "name": "GO!",
+    "mark": "GO!",
+    "background": "#00813E",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "big c",
+      "bigc",
+      "go mall"
+    ],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ]
+  },
+  {
+    "id": "mm-mega-market",
+    "name": "MM Mega Market",
+    "mark": "MM",
+    "background": "#00428E",
+    "foreground": "#FFD200",
+    "aliases": [
+      "mega market",
+      "megamarket",
+      "mm mega"
+    ],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ]
+  },
+  {
+    "id": "highlands",
+    "name": "Highlands Coffee",
+    "mark": "H",
+    "background": "#A6192E",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "highlands",
+      "highland coffee"
+    ],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "starbucks",
+    "name": "Starbucks",
+    "mark": "S",
+    "background": "#00704A",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "phuc-long",
+    "name": "Phúc Long",
+    "mark": "PL",
+    "background": "#0F5132",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "phuc long",
+      "phuclong"
+    ],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "kfc",
+    "name": "KFC",
+    "mark": "KFC",
+    "background": "#E4002B",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "lotteria",
+    "name": "Lotteria",
+    "mark": "L",
+    "background": "#E2001A",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "jollibee",
+    "name": "Jollibee",
+    "mark": "J",
+    "background": "#E31837",
+    "foreground": "#FFC522",
+    "aliases": [],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "mcdonalds",
+    "name": "McDonald's",
+    "mark": "M",
+    "background": "#DA291C",
+    "foreground": "#FFC72C",
+    "aliases": [
+      "mcdonald",
+      "mcdonalds"
+    ],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "pizza-4ps",
+    "name": "Pizza 4P's",
+    "mark": "4P",
+    "background": "#1C1C1C",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "pizza 4ps",
+      "4p's",
+      "4ps"
+    ],
+    "category": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ]
+  },
+  {
+    "id": "katinat",
+    "name": "Katinat",
+    "mark": "K",
+    "background": "#D5CFEB",
+    "foreground": "#111111",
+    "aliases": [
+      "katinat saigon kafe"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "the-coffee-house",
+    "name": "The Coffee House",
+    "mark": "TCH",
+    "background": "#DB622B",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "trung-nguyen-legend",
+    "name": "Trung Nguyên Legend",
+    "mark": "TN",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "trung nguyen legend",
+      "trung nguyen",
+      "e-coffee"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "koi-the",
+    "name": "Koi Thé",
+    "mark": "KOI",
+    "background": "#F5D8BA",
+    "foreground": "#111111",
+    "aliases": [
+      "koi the",
+      "payoo koi"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "gong-cha",
+    "name": "Gong Cha",
+    "mark": "GC",
+    "background": "#C90020",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "gongcha"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "mixue",
+    "name": "Mixue",
+    "mark": "MX",
+    "background": "#FC0001",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "phe-la",
+    "name": "Phê La",
+    "mark": "PL",
+    "background": "#E96736",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "phe la"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "cong-ca-phe",
+    "name": "Cộng Cà Phê",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "cong ca phe",
+      "cong caphe"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "tocotoco",
+    "name": "Tocotoco",
+    "mark": "TT",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "toco toco"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "ong-bau",
+    "name": "Cà phê Ông Bầu",
+    "mark": "ÔB",
+    "background": "#FFCC08",
+    "foreground": "#111111",
+    "aliases": [
+      "ong bau",
+      "ông bầu"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "arabica",
+    "name": "%Arabica",
+    "mark": "%",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "arabica"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "dominos",
+    "name": "Domino's Pizza",
+    "mark": "D",
+    "background": "#10597C",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "dominos",
+      "domino's"
+    ],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "pizza-hut",
+    "name": "Pizza Hut",
+    "mark": "PH",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "pizzahut"
+    ],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "pizza-company",
+    "name": "The Pizza Company",
+    "mark": "TPC",
+    "background": "#008556",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "pizza company"
+    ],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "popeyes",
+    "name": "Popeyes",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "texas-chicken",
+    "name": "Texas Chicken",
+    "mark": "TX",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "burger-king",
+    "name": "Burger King",
+    "mark": "BK",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "burgerking"
+    ],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "subway",
+    "name": "Subway",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "banh-mi-huynh-hoa",
+    "name": "Bánh mì Huỳnh Hoa",
+    "mark": "HH",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "banh mi huynh hoa",
+      "huynh hoa"
+    ],
+    "category": "Fast food",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
+    "id": "sushi-hokkaido-sachi",
+    "name": "Sushi Hokkaido Sachi",
+    "mark": "SHS",
+    "background": "#DCC64C",
+    "foreground": "#111111",
+    "aliases": [
+      "hokkaido sachi"
+    ],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "isushi",
+    "name": "iSushi",
+    "mark": "iS",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "tokyo-deli",
+    "name": "Tokyo Deli",
+    "mark": "TD",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "marukame-udon",
+    "name": "Marukame Udon",
+    "mark": "MU",
+    "background": "#C81332",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "marukame"
+    ],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "sushi-tei",
+    "name": "Sushi Tei",
+    "mark": "ST",
+    "background": "#005D28",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "al-frescos",
+    "name": "Al Fresco's",
+    "mark": "AF",
+    "background": "#0E0C0F",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "al frescos",
+      "alfresco"
+    ],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "nha-hang-ngon",
+    "name": "Nhà hàng Ngon",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "quan an ngon",
+      "nha hang ngon"
+    ],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "pho-thin",
+    "name": "Phở Thìn",
+    "mark": "PT",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "pho thin"
+    ],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "crystal-jade",
+    "name": "Crystal Jade",
+    "mark": "CJ",
+    "background": "#6C3BB8",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "wrap-roll",
+    "name": "Wrap & Roll",
+    "mark": "WR",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "wrap and roll",
+      "wrap roll"
+    ],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "quan-bui",
+    "name": "Quán Bụi",
+    "mark": "QB",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "quan bui"
+    ],
+    "category": "Restaurants",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "gogi",
+    "name": "Gogi House",
+    "mark": "GG",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "gogi"
+    ],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "manwah",
+    "name": "Manwah",
+    "mark": "MW",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "kichi-kichi",
+    "name": "Kichi-Kichi",
+    "mark": "KK",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "kichi kichi",
+      "kichikichi"
+    ],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "dookki",
+    "name": "Dookki",
+    "mark": "DK",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "sumo-bbq",
+    "name": "Sumo BBQ",
+    "mark": "SM",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "sumo yakiniku",
+      "sumogoya"
+    ],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "king-bbq",
+    "name": "King BBQ",
+    "mark": "KB",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "hutong",
+    "name": "Hutong",
+    "mark": "HT",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "lau-phan",
+    "name": "Lẩu Phan",
+    "mark": "LP",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "lau phan"
+    ],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "ashima",
+    "name": "Ashima",
+    "mark": "A",
+    "background": "#231F20",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "haidilao",
+    "name": "Haidilao",
+    "mark": "Hi",
+    "background": "#FF3334",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hai di lao"
+    ],
+    "category": "Hotpot & BBQ",
+    "mccs": [
+      "5812"
+    ]
+  },
+  {
+    "id": "breadtalk",
+    "name": "BreadTalk",
+    "mark": "BT",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "bread talk"
+    ],
+    "category": "Bakeries",
+    "mccs": [
+      "5462",
+      "5814"
+    ]
+  },
+  {
+    "id": "givral",
+    "name": "Givral",
+    "mark": "G",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Bakeries",
+    "mccs": [
+      "5462",
+      "5814"
+    ]
+  },
+  {
+    "id": "tous-les-jours",
+    "name": "Tous les Jours",
+    "mark": "TLJ",
+    "background": "#075837",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "tous les jour",
+      "tlj"
+    ],
+    "category": "Bakeries",
+    "mccs": [
+      "5462",
+      "5814"
+    ]
+  },
+  {
+    "id": "paris-baguette",
+    "name": "Paris Baguette",
+    "mark": "PB",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Bakeries",
+    "mccs": [
+      "5462",
+      "5814"
+    ]
+  },
+  {
+    "id": "abc-bakery",
+    "name": "ABC Bakery",
+    "mark": "ABC",
+    "background": "#C62125",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Bakeries",
+    "mccs": [
+      "5462",
+      "5814"
+    ]
+  },
+  {
+    "id": "banh-mi-nhu-lan",
+    "name": "Bánh mì Như Lan",
+    "mark": "NL",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "banh mi nhu lan",
+      "nhu lan"
+    ],
+    "category": "Bakeries",
+    "mccs": [
+      "5462",
+      "5814"
+    ]
+  },
+  {
+    "id": "pasteur-street",
+    "name": "Pasteur Street Brewing",
+    "mark": "PS",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "pasteur street"
+    ],
+    "category": "Bars & karaoke",
+    "mccs": [
+      "5813",
+      "5812"
+    ]
+  },
+  {
+    "id": "vuvuzela",
+    "name": "Vuvuzela",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Bars & karaoke",
+    "mccs": [
+      "5813",
+      "5812"
+    ]
+  },
+  {
+    "id": "chill-sky-bar",
+    "name": "Chill Sky Bar",
+    "mark": "CS",
+    "background": "#111111",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "chill skybar"
+    ],
+    "category": "Bars & karaoke",
+    "mccs": [
+      "5813",
+      "5812"
+    ]
+  },
+  {
+    "id": "icool",
+    "name": "ICOOL Karaoke",
+    "mark": "IC",
+    "background": "#1C1C34",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "icool"
+    ],
+    "category": "Bars & karaoke",
+    "mccs": [
+      "5813",
+      "5812"
+    ]
+  },
+  {
+    "id": "grab",
+    "name": "Grab",
+    "mark": "G",
+    "background": "#00B14F",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "grabfood",
+      "grabcar",
+      "grabbike",
+      "grab food"
+    ],
+    "category": "Ride-hailing",
+    "mccs": [
+      "4121"
+    ]
+  },
+  {
+    "id": "be",
+    "name": "Be",
+    "mark": "be",
+    "background": "#FFD400",
+    "foreground": "#111111",
+    "aliases": [
+      "be group",
+      "becar",
+      "bebike",
+      "be car",
+      "be bike"
+    ],
+    "category": "Ride-hailing",
+    "mccs": [
+      "4121"
+    ]
+  },
+  {
+    "id": "xanh-sm",
+    "name": "Xanh SM",
+    "mark": "SM",
+    "background": "#00A5B5",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "xanhsm",
+      "gsm xanh sm"
+    ],
+    "category": "Ride-hailing",
+    "mccs": [
+      "4121"
+    ]
+  },
+  {
+    "id": "shopee",
+    "name": "Shopee",
+    "mark": "S",
+    "background": "#EE4D2D",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "shopeepay",
+      "shopeefood"
+    ],
+    "category": "E-commerce",
+    "mccs": [
+      "5969",
+      "5399"
+    ]
+  },
+  {
+    "id": "lazada",
+    "name": "Lazada",
+    "mark": "Lz",
+    "background": "#0F146D",
+    "foreground": "#FF8A3D",
+    "aliases": [],
+    "category": "E-commerce",
+    "mccs": [
+      "5969",
+      "5399"
+    ]
+  },
+  {
+    "id": "tiki",
+    "name": "Tiki",
+    "mark": "tiki",
+    "background": "#1A94FF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "E-commerce",
+    "mccs": [
+      "5969",
+      "5399"
+    ]
+  },
+  {
+    "id": "tiktok-shop",
+    "name": "TikTok Shop",
+    "mark": "TT",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "tiktokshop",
+      "tik tok shop"
+    ],
+    "category": "E-commerce",
+    "mccs": [
+      "5969",
+      "5399"
+    ]
+  },
+  {
+    "id": "the-gioi-di-dong",
+    "name": "Thế Giới Di Động",
+    "mark": "TGDĐ",
+    "background": "#000000",
+    "foreground": "#FFD400",
+    "aliases": [
+      "the gioi di dong",
+      "thegioididong",
+      "tgdd"
+    ],
+    "category": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ]
+  },
+  {
+    "id": "fpt-shop",
+    "name": "FPT Shop",
+    "mark": "FPT",
+    "background": "#CB1C22",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "fptshop"
+    ],
+    "category": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ]
+  },
+  {
+    "id": "dien-may-xanh",
+    "name": "Điện Máy Xanh",
+    "mark": "ĐMX",
+    "background": "#0B5DAA",
+    "foreground": "#FFE500",
+    "aliases": [
+      "dien may xanh",
+      "dienmayxanh",
+      "dmx"
+    ],
+    "category": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ]
+  },
+  {
+    "id": "cellphones",
+    "name": "CellphoneS",
+    "mark": "CPS",
+    "background": "#D70018",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "cellphone s"
+    ],
+    "category": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ]
+  },
+  {
+    "id": "uniqlo",
+    "name": "Uniqlo",
+    "mark": "UQ",
+    "background": "#E60012",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ]
+  },
+  {
+    "id": "fahasa",
+    "name": "Fahasa",
+    "mark": "F",
+    "background": "#C92127",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ]
+  },
+  {
+    "id": "pharmacity",
+    "name": "Pharmacity",
+    "mark": "P",
+    "background": "#00A859",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ]
+  },
+  {
+    "id": "long-chau",
+    "name": "Long Châu",
+    "mark": "LC",
+    "background": "#1A4FA0",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "long chau",
+      "nha thuoc long chau",
+      "fpt long chau"
+    ],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ]
+  },
+  {
+    "id": "hasaki",
+    "name": "Hasaki",
+    "mark": "H",
+    "background": "#2E6B4F",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ]
+  },
+  {
+    "id": "guardian",
+    "name": "Guardian",
+    "mark": "G",
+    "background": "#E8502C",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ]
+  },
+  {
+    "id": "cgv",
+    "name": "CGV",
+    "mark": "CGV",
+    "background": "#E71A0F",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "cgv cinemas"
+    ],
+    "category": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ]
+  },
+  {
+    "id": "lotte-cinema",
+    "name": "Lotte Cinema",
+    "mark": "LC",
+    "background": "#ED1C24",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "lottecinema"
+    ],
+    "category": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ]
+  },
+  {
+    "id": "galaxy-cinema",
+    "name": "Galaxy Cinema",
+    "mark": "GX",
+    "background": "#F26B21",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "galaxy cinemas",
+      "galaxycine"
+    ],
+    "category": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ]
+  },
+  {
+    "id": "bhd-star",
+    "name": "BHD Star",
+    "mark": "BHD",
+    "background": "#5FA72E",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "bhd",
+      "bhd star cineplex"
+    ],
+    "category": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ]
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "mark": "N",
+    "background": "#000000",
+    "foreground": "#E50914",
+    "aliases": [
+      "netflix.com"
+    ],
+    "category": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ]
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "mark": "S",
+    "background": "#000000",
+    "foreground": "#1DB954",
+    "aliases": [],
+    "category": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ]
+  },
+  {
+    "id": "petrolimex",
+    "name": "Petrolimex",
+    "mark": "PLX",
+    "background": "#00519E",
+    "foreground": "#F58220",
+    "aliases": [
+      "plx"
+    ],
+    "category": "Fuel & travel",
+    "mccs": [
+      "5541",
+      "4511",
+      "4722"
+    ]
+  },
+  {
+    "id": "pvoil",
+    "name": "PVOIL",
+    "mark": "PV",
+    "background": "#E31E24",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "pv oil"
+    ],
+    "category": "Fuel & travel",
+    "mccs": [
+      "5541",
+      "4511",
+      "4722"
+    ]
+  },
+  {
+    "id": "vietnam-airlines",
+    "name": "Vietnam Airlines",
+    "mark": "VN",
+    "background": "#00677F",
+    "foreground": "#E3C27A",
+    "aliases": [
+      "vietnamairlines"
+    ],
+    "category": "Fuel & travel",
+    "mccs": [
+      "5541",
+      "4511",
+      "4722"
+    ]
+  },
+  {
+    "id": "vietjet",
+    "name": "Vietjet Air",
+    "mark": "VJ",
+    "background": "#E3242B",
+    "foreground": "#FFD200",
+    "aliases": [
+      "vietjet",
+      "vietjetair"
+    ],
+    "category": "Fuel & travel",
+    "mccs": [
+      "5541",
+      "4511",
+      "4722"
+    ]
+  },
+  {
+    "id": "bamboo-airways",
+    "name": "Bamboo Airways",
+    "mark": "B",
+    "background": "#006D3A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "bamboo air"
+    ],
+    "category": "Fuel & travel",
+    "mccs": [
+      "5541",
+      "4511",
+      "4722"
+    ]
+  },
+  {
+    "id": "traveloka",
+    "name": "Traveloka",
+    "mark": "T",
+    "background": "#1BA0E2",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "mccs": [
+      "5541",
+      "4511",
+      "4722"
+    ]
+  }
+]
