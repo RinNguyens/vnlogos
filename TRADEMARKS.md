@@ -10,7 +10,7 @@ Logo được tập hợp để ứng dụng *nhận diện* ngân hàng hoặc 
 
 ## Where the logos come from · Nguồn logo
 
-- **Brand tiles:** mostly the brand's official app icon on the Vietnamese App Store. Where there is no suitable icon, the brand's own logo file (its website, its group's website or Wikimedia Commons) is set on a square tile. Lotte Cinema and PVOIL tiles were redrawn from their logo parts. Passio, Phở 24, Gammer and Chênh Vênh are still letter tiles because no official logo was found.
+- **Brand tiles:** mostly the brand's official app icon on the Vietnamese App Store. Where there is no suitable icon, the brand's own logo file (its website, its group's website or Wikimedia Commons) is set on a square tile. Lotte Cinema and PVOIL tiles were redrawn from their logo parts. Passio, Phở 24, Gammer and Chênh Vênh are still letter tiles because no official logo was found. The 80 construction, materials, architecture, furniture, electronics and telecom companies come from Wikimedia Commons, the company's website or its official PDF report; 11 were redrawn as vector from the official PNG, and 19 are letter tiles. Each source is listed in `extra/sources.json`.
 - **Bank logos:** each bank's website or Wikimedia Commons. Very large PNGs were scaled down to 240 px high.
 
 ## Removal requests · Yêu cầu gỡ logo
