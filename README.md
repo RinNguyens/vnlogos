@@ -26,7 +26,7 @@
 
 ---
 
-vnlogos is an open library of **39 Vietnamese bank logos** and **99 merchant brand logos**: the names people actually see on their card statements, from Vietcombank and Techcombank to GS25, Highlands Coffee, Grab, Phúc Long and the bánh mì shop down the road. It also draws **36 famous Vietnamese dishes**, phở to cà phê sữa đá, each as an icon and a round seal logo.
+vnlogos is an open library of **39 Vietnamese bank logos** and **179 merchant brand logos**: the names people actually see on their card statements, from Vietcombank and Techcombank to GS25, Highlands Coffee, Grab, Phúc Long and the bánh mì shop down the road, plus contractors, building materials, architects, furniture, electronics and telecom companies. It also draws **36 famous Vietnamese dishes**, phở to cà phê sữa đá, each as an icon and a round seal logo.
 
 Every logo comes with the data you need around it:
 
@@ -314,8 +314,8 @@ All the data as one file: `https://cdn.jsdelivr.net/npm/vnlogos@0.1.0/dist/meta.
 ## What's inside
 
 - **39 banks** that issue credit cards in Vietnam, from Vietcombank, Techcombank, VPBank, BIDV, VietinBank and MB to HSBC, Standard Chartered, Shinhan, UOB, Woori and Cake. 46 files, SVG where the bank publishes one. NCB has no logo file yet.
-- **99 merchant brands** in 15 categories: convenience stores, supermarkets, coffee and tea, fast food, restaurants, hotpot and BBQ, bakeries, bars and karaoke, ride-hailing, e-commerce, electronics, pharmacy and beauty, entertainment, fuel and travel. Each is a 512 px square tile.
-- **20 MCCs** across the brands.
+- **179 merchant brands** in 23 categories: convenience stores, supermarkets, coffee and tea, fast food, restaurants, hotpot and BBQ, bakeries, bars and karaoke, ride-hailing, e-commerce, electronics, pharmacy and beauty, entertainment, fuel and travel, plus construction, building materials, architecture, furniture, electronics and appliances, computers, electronics chains and telecom. Each is a 512 px square tile. The vector sources of the 80 newer companies are in [extra/](extra/README.md); 19 of them are still letter tiles.
+- **31 MCCs** across the brands.
 - **36 Vietnamese dishes**, 12 per region, each as an SVG icon and an SVG seal logo.
 
 See them all on the [website](https://rinnguyens.github.io/vnlogos/) or in the [gallery](#gallery) below.
@@ -360,7 +360,7 @@ Own a brand and want its logo changed or removed? [Open a removal request](https
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo của **39 ngân hàng** và **99 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã **MCC** thường gặp. Không có dependency.
+**vnlogos** là thư viện mở gồm logo của **39 ngân hàng** và **179 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã **MCC** thường gặp. Không có dependency.
 
 Thư viện còn có **36 món ăn Việt** nổi tiếng khắp ba miền (12 món mỗi miền), mỗi món gồm một icon vẽ theo món thật và một logo con dấu, đều là SVG: `npx vnlogos add pho-bo`, hoặc `<DishLogo dish="bun-bo-hue" variant="seal" />`. Hình món ăn do vnlogos tự vẽ, dùng giấy phép MIT.
 
@@ -432,7 +432,7 @@ Lệnh này ghi `components/logos/vcb.tsx` và `components/logos/highlands.tsx` 
 | <img src="logos/banks/vikki.png" height="20" alt="Vikki Bank"> | `vikki` | Vikki Bank |
 | <img src="logos/banks/cake.png" height="20" alt="Cake"> | `cake` | Cake |
 
-### Brands · Thương hiệu (99)
+### Brands · Thương hiệu (179)
 
 **Convenience** · MCC 5499
 
@@ -493,6 +493,38 @@ Lệnh này ghi `components/logos/vcb.tsx` và `components/logos/highlands.tsx` 
 **Fuel & travel** · MCC 5541, 4511, 4722
 
 <img src="logos/brands/petrolimex.png" width="36" height="36" alt="Petrolimex" title="Petrolimex (petrolimex)"> <img src="logos/brands/pvoil.png" width="36" height="36" alt="PVOIL" title="PVOIL (pvoil)"> <img src="logos/brands/vietnam-airlines.png" width="36" height="36" alt="Vietnam Airlines" title="Vietnam Airlines (vietnam-airlines)"> <img src="logos/brands/vietjet.png" width="36" height="36" alt="Vietjet Air" title="Vietjet Air (vietjet)"> <img src="logos/brands/bamboo-airways.png" width="36" height="36" alt="Bamboo Airways" title="Bamboo Airways (bamboo-airways)"> <img src="logos/brands/traveloka.png" width="36" height="36" alt="Traveloka" title="Traveloka (traveloka)">
+
+**Construction** · MCC 1520, 1771
+
+<img src="logos/brands/coteccons.png" width="36" height="36" alt="Coteccons" title="Coteccons (coteccons)"> <img src="logos/brands/hoa-binh.png" width="36" height="36" alt="Hòa Bình" title="Hòa Bình (hoa-binh)"> <img src="logos/brands/ricons.png" width="36" height="36" alt="Ricons" title="Ricons (ricons)"> <img src="logos/brands/newtecons.png" width="36" height="36" alt="Newtecons" title="Newtecons (newtecons)"> <img src="logos/brands/delta-group.png" width="36" height="36" alt="Delta Group" title="Delta Group (delta-group)"> <img src="logos/brands/central-cons.png" width="36" height="36" alt="Central Cons" title="Central Cons (central-cons)"> <img src="logos/brands/vinaconex.png" width="36" height="36" alt="Vinaconex" title="Vinaconex (vinaconex)"> <img src="logos/brands/fecon.png" width="36" height="36" alt="FECON" title="FECON (fecon)"> <img src="logos/brands/licogi.png" width="36" height="36" alt="Licogi" title="Licogi (licogi)"> <img src="logos/brands/hung-thinh-incons.png" width="36" height="36" alt="Hưng Thịnh Incons" title="Hưng Thịnh Incons (hung-thinh-incons)"> <img src="logos/brands/unicons.png" width="36" height="36" alt="Unicons" title="Unicons (unicons)"> <img src="logos/brands/phuc-hung-holdings.png" width="36" height="36" alt="Phục Hưng Holdings" title="Phục Hưng Holdings (phuc-hung-holdings)"> <img src="logos/brands/cc1.png" width="36" height="36" alt="CC1" title="CC1 (cc1)"> <img src="logos/brands/song-da.png" width="36" height="36" alt="Sông Đà" title="Sông Đà (song-da)"> <img src="logos/brands/an-phong.png" width="36" height="36" alt="An Phong" title="An Phong (an-phong)"> <img src="logos/brands/searefico.png" width="36" height="36" alt="Searefico" title="Searefico (searefico)">
+
+**Building materials** · MCC 5211, 5039
+
+<img src="logos/brands/hoa-phat.png" width="36" height="36" alt="Hòa Phát" title="Hòa Phát (hoa-phat)"> <img src="logos/brands/hoa-sen.png" width="36" height="36" alt="Hoa Sen" title="Hoa Sen (hoa-sen)"> <img src="logos/brands/vicem.png" width="36" height="36" alt="Vicem" title="Vicem (vicem)"> <img src="logos/brands/viglacera.png" width="36" height="36" alt="Viglacera" title="Viglacera (viglacera)"> <img src="logos/brands/dong-tam.png" width="36" height="36" alt="Đồng Tâm" title="Đồng Tâm (dong-tam)"> <img src="logos/brands/prime.png" width="36" height="36" alt="Prime" title="Prime (prime)"> <img src="logos/brands/insee.png" width="36" height="36" alt="INSEE" title="INSEE (insee)"> <img src="logos/brands/toto.png" width="36" height="36" alt="TOTO" title="TOTO (toto)">
+
+**Architecture** · MCC 8911
+
+<img src="logos/brands/vtn-architects.png" width="36" height="36" alt="VTN Architects" title="VTN Architects (vtn-architects)"> <img src="logos/brands/mia-design-studio.png" width="36" height="36" alt="MIA Design Studio" title="MIA Design Studio (mia-design-studio)"> <img src="logos/brands/a21studio.png" width="36" height="36" alt="a21studio" title="a21studio (a21studio)"> <img src="logos/brands/kientruc-o.png" width="36" height="36" alt="Kientruc O" title="Kientruc O (kientruc-o)"> <img src="logos/brands/t3-architecture.png" width="36" height="36" alt="T3 Architecture" title="T3 Architecture (t3-architecture)"> <img src="logos/brands/1-1-2-architects.png" width="36" height="36" alt="1+1&gt;2 Architects" title="1+1&gt;2 Architects (1-1-2-architects)"> <img src="logos/brands/h-p-architects.png" width="36" height="36" alt="H&P Architects" title="H&P Architects (h-p-architects)"> <img src="logos/brands/tropical-space.png" width="36" height="36" alt="Tropical Space" title="Tropical Space (tropical-space)"> <img src="logos/brands/g8a-architecture.png" width="36" height="36" alt="G8A Architecture" title="G8A Architecture (g8a-architecture)"> <img src="logos/brands/ho-khue-architects.png" width="36" height="36" alt="Ho Khue Architects" title="Ho Khue Architects (ho-khue-architects)"> <img src="logos/brands/sanuki-daisuke.png" width="36" height="36" alt="Sanuki Daisuke" title="Sanuki Daisuke (sanuki-daisuke)"> <img src="logos/brands/archetype-vietnam.png" width="36" height="36" alt="Archetype Vietnam" title="Archetype Vietnam (archetype-vietnam)">
+
+**Furniture** · MCC 5712, 5719
+
+<img src="logos/brands/nha-xinh.png" width="36" height="36" alt="Nhà Xinh" title="Nhà Xinh (nha-xinh)"> <img src="logos/brands/jysk.png" width="36" height="36" alt="JYSK" title="JYSK (jysk)"> <img src="logos/brands/an-cuong.png" width="36" height="36" alt="An Cường" title="An Cường (an-cuong)"> <img src="logos/brands/index-living-mall.png" width="36" height="36" alt="Index Living Mall" title="Index Living Mall (index-living-mall)"> <img src="logos/brands/baya.png" width="36" height="36" alt="BAYA" title="BAYA (baya)"> <img src="logos/brands/kohler.png" width="36" height="36" alt="Kohler" title="Kohler (kohler)"> <img src="logos/brands/hafele.png" width="36" height="36" alt="Hafele" title="Hafele (hafele)"> <img src="logos/brands/malloca.png" width="36" height="36" alt="Malloca" title="Malloca (malloca)">
+
+**Electronics & appliances** · MCC 5722, 5732
+
+<img src="logos/brands/samsung.png" width="36" height="36" alt="Samsung" title="Samsung (samsung)"> <img src="logos/brands/lg.png" width="36" height="36" alt="LG" title="LG (lg)"> <img src="logos/brands/sony.png" width="36" height="36" alt="Sony" title="Sony (sony)"> <img src="logos/brands/panasonic.png" width="36" height="36" alt="Panasonic" title="Panasonic (panasonic)"> <img src="logos/brands/toshiba.png" width="36" height="36" alt="Toshiba" title="Toshiba (toshiba)"> <img src="logos/brands/sharp.png" width="36" height="36" alt="Sharp" title="Sharp (sharp)"> <img src="logos/brands/hitachi.png" width="36" height="36" alt="Hitachi" title="Hitachi (hitachi)"> <img src="logos/brands/daikin.png" width="36" height="36" alt="Daikin" title="Daikin (daikin)"> <img src="logos/brands/electrolux.png" width="36" height="36" alt="Electrolux" title="Electrolux (electrolux)"> <img src="logos/brands/philips.png" width="36" height="36" alt="Philips" title="Philips (philips)"> <img src="logos/brands/xiaomi.png" width="36" height="36" alt="Xiaomi" title="Xiaomi (xiaomi)"> <img src="logos/brands/apple.png" width="36" height="36" alt="Apple" title="Apple (apple)"> <img src="logos/brands/sunhouse.png" width="36" height="36" alt="Sunhouse" title="Sunhouse (sunhouse)"> <img src="logos/brands/kangaroo.png" width="36" height="36" alt="Kangaroo" title="Kangaroo (kangaroo)"> <img src="logos/brands/dien-quang.png" width="36" height="36" alt="Điện Quang" title="Điện Quang (dien-quang)"> <img src="logos/brands/rang-dong.png" width="36" height="36" alt="Rạng Đông" title="Rạng Đông (rang-dong)">
+
+**Computers** · MCC 5732, 5045
+
+<img src="logos/brands/dell.png" width="36" height="36" alt="Dell" title="Dell (dell)"> <img src="logos/brands/hp.png" width="36" height="36" alt="HP" title="HP (hp)"> <img src="logos/brands/lenovo.png" width="36" height="36" alt="Lenovo" title="Lenovo (lenovo)"> <img src="logos/brands/asus.png" width="36" height="36" alt="ASUS" title="ASUS (asus)"> <img src="logos/brands/acer.png" width="36" height="36" alt="Acer" title="Acer (acer)"> <img src="logos/brands/bkav.png" width="36" height="36" alt="BKAV" title="BKAV (bkav)"> <img src="logos/brands/canon.png" width="36" height="36" alt="Canon" title="Canon (canon)"> <img src="logos/brands/logitech.png" width="36" height="36" alt="Logitech" title="Logitech (logitech)">
+
+**Electronics chains** · MCC 5732
+
+<img src="logos/brands/nguyen-kim.png" width="36" height="36" alt="Nguyễn Kim" title="Nguyễn Kim (nguyen-kim)"> <img src="logos/brands/mediamart.png" width="36" height="36" alt="MediaMart" title="MediaMart (mediamart)"> <img src="logos/brands/pico.png" width="36" height="36" alt="Pico" title="Pico (pico)"> <img src="logos/brands/dien-may-hc.png" width="36" height="36" alt="Điện Máy HC" title="Điện Máy HC (dien-may-hc)"> <img src="logos/brands/hoang-ha-mobile.png" width="36" height="36" alt="Hoàng Hà Mobile" title="Hoàng Hà Mobile (hoang-ha-mobile)"> <img src="logos/brands/di-dong-viet.png" width="36" height="36" alt="Di Động Việt" title="Di Động Việt (di-dong-viet)"> <img src="logos/brands/phong-vu.png" width="36" height="36" alt="Phong Vũ" title="Phong Vũ (phong-vu)"> <img src="logos/brands/gearvn.png" width="36" height="36" alt="GearVN" title="GearVN (gearvn)">
+
+**Telecom** · MCC 4814, 4899
+
+<img src="logos/brands/viettel.png" width="36" height="36" alt="Viettel" title="Viettel (viettel)"> <img src="logos/brands/vnpt.png" width="36" height="36" alt="VNPT" title="VNPT (vnpt)"> <img src="logos/brands/mobifone.png" width="36" height="36" alt="MobiFone" title="MobiFone (mobifone)"> <img src="logos/brands/fpt-telecom.png" width="36" height="36" alt="FPT Telecom" title="FPT Telecom (fpt-telecom)">
 
 
 ### Dishes · Món ăn (36)
