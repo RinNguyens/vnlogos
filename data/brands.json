@@ -1438,5 +1438,1089 @@
       "4511",
       "4722"
     ]
+  },
+  {
+    "id": "coteccons",
+    "name": "Coteccons",
+    "mark": "CTD",
+    "background": "#121F48",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "hoa-binh",
+    "name": "Hòa Bình",
+    "mark": "HB",
+    "background": "#0B4EA2",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hoabinh"
+    ],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "ricons",
+    "name": "Ricons",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "newtecons",
+    "name": "Newtecons",
+    "mark": "NTC",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "delta-group",
+    "name": "Delta Group",
+    "mark": "Δ",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "deltagroup"
+    ],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "central-cons",
+    "name": "Central Cons",
+    "mark": "CC",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "centralcons"
+    ],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "vinaconex",
+    "name": "Vinaconex",
+    "mark": "VCG",
+    "background": "#1B4298",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "fecon",
+    "name": "FECON",
+    "mark": "FC",
+    "background": "#F0682E",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "licogi",
+    "name": "Licogi",
+    "mark": "LCG",
+    "background": "#D92F2F",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "hung-thinh-incons",
+    "name": "Hưng Thịnh Incons",
+    "mark": "HTN",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hungthinhincons"
+    ],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "unicons",
+    "name": "Unicons",
+    "mark": "U",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "phuc-hung-holdings",
+    "name": "Phục Hưng Holdings",
+    "mark": "PHC",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "phuchungholdings"
+    ],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "cc1",
+    "name": "CC1",
+    "mark": "CC1",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "song-da",
+    "name": "Sông Đà",
+    "mark": "SĐ",
+    "background": "#0072BC",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "songda"
+    ],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "an-phong",
+    "name": "An Phong",
+    "mark": "AP",
+    "background": "#DD121C",
+    "foreground": "#F4B400",
+    "aliases": [
+      "anphong"
+    ],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "searefico",
+    "name": "Searefico",
+    "mark": "SRF",
+    "background": "#B12029",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Construction",
+    "mccs": [
+      "1520",
+      "1771"
+    ]
+  },
+  {
+    "id": "hoa-phat",
+    "name": "Hòa Phát",
+    "mark": "HP",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hoaphat"
+    ],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "hoa-sen",
+    "name": "Hoa Sen",
+    "mark": "HS",
+    "background": "#8C110A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hoasen"
+    ],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "vicem",
+    "name": "Vicem",
+    "mark": "VC",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "viglacera",
+    "name": "Viglacera",
+    "mark": "V",
+    "background": "#0E4D92",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "dong-tam",
+    "name": "Đồng Tâm",
+    "mark": "ĐT",
+    "background": "#C8102E",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "dongtam"
+    ],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "prime",
+    "name": "Prime",
+    "mark": "P",
+    "background": "#00539F",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "insee",
+    "name": "INSEE",
+    "mark": "IN",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "toto",
+    "name": "TOTO",
+    "mark": "TOTO",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Building materials",
+    "mccs": [
+      "5211",
+      "5039"
+    ]
+  },
+  {
+    "id": "vtn-architects",
+    "name": "VTN Architects",
+    "mark": "VTN",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "vtnarchitects"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "mia-design-studio",
+    "name": "MIA Design Studio",
+    "mark": "MIA",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "miadesignstudio"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "a21studio",
+    "name": "a21studio",
+    "mark": "a21",
+    "background": "#9C4A2F",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "kientruc-o",
+    "name": "Kientruc O",
+    "mark": "O",
+    "background": "#ECECEC",
+    "foreground": "#111111",
+    "aliases": [
+      "kientruco"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "t3-architecture",
+    "name": "T3 Architecture",
+    "mark": "T3",
+    "background": "#1E1E1E",
+    "foreground": "#E8E2D6",
+    "aliases": [
+      "t3architecture"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "1-1-2-architects",
+    "name": "1+1>2 Architects",
+    "mark": "1+1",
+    "background": "#E4002B",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "112architects"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "h-p-architects",
+    "name": "H&P Architects",
+    "mark": "H&P",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hparchitects"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "tropical-space",
+    "name": "Tropical Space",
+    "mark": "TS",
+    "background": "#A0522D",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "tropicalspace"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "g8a-architecture",
+    "name": "G8A Architecture",
+    "mark": "G8A",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "g8aarchitecture"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "ho-khue-architects",
+    "name": "Ho Khue Architects",
+    "mark": "HK",
+    "background": "#5A6B5D",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hokhuearchitects"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "sanuki-daisuke",
+    "name": "Sanuki Daisuke",
+    "mark": "SD",
+    "background": "#2B2B2B",
+    "foreground": "#D9C7A7",
+    "aliases": [
+      "sanukidaisuke"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "archetype-vietnam",
+    "name": "Archetype Vietnam",
+    "mark": "AT",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "archetypevietnam"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ]
+  },
+  {
+    "id": "nha-xinh",
+    "name": "Nhà Xinh",
+    "mark": "NX",
+    "background": "#1D1D1B",
+    "foreground": "#C9A86A",
+    "aliases": [
+      "nhaxinh"
+    ],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "jysk",
+    "name": "JYSK",
+    "mark": "JYSK",
+    "background": "#143C8A",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "an-cuong",
+    "name": "An Cường",
+    "mark": "AC",
+    "background": "#5D5D5F",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "ancuong"
+    ],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "index-living-mall",
+    "name": "Index Living Mall",
+    "mark": "IL",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "indexlivingmall"
+    ],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "baya",
+    "name": "BAYA",
+    "mark": "BAYA",
+    "background": "#E95D2C",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "kohler",
+    "name": "Kohler",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "hafele",
+    "name": "Hafele",
+    "mark": "H",
+    "background": "#CC2229",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "malloca",
+    "name": "Malloca",
+    "mark": "M",
+    "background": "#163851",
+    "foreground": "#E8B04B",
+    "aliases": [],
+    "category": "Furniture",
+    "mccs": [
+      "5712",
+      "5719"
+    ]
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung",
+    "mark": "S",
+    "background": "#1428A0",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "lg",
+    "name": "LG",
+    "mark": "LG",
+    "background": "#A50034",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "sony",
+    "name": "Sony",
+    "mark": "SONY",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "panasonic",
+    "name": "Panasonic",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "toshiba",
+    "name": "Toshiba",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "sharp",
+    "name": "Sharp",
+    "mark": "SH",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "hitachi",
+    "name": "Hitachi",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#E60027",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "daikin",
+    "name": "Daikin",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "electrolux",
+    "name": "Electrolux",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "philips",
+    "name": "Philips",
+    "mark": "PH",
+    "background": "#0B5ED7",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "xiaomi",
+    "name": "Xiaomi",
+    "mark": "mi",
+    "background": "#FF6900",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "sunhouse",
+    "name": "Sunhouse",
+    "mark": "SUN",
+    "background": "#F7931E",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "kangaroo",
+    "name": "Kangaroo",
+    "mark": "K",
+    "background": "#0072BC",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "dien-quang",
+    "name": "Điện Quang",
+    "mark": "ĐQ",
+    "background": "#0054A6",
+    "foreground": "#FFDD00",
+    "aliases": [
+      "dienquang"
+    ],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "rang-dong",
+    "name": "Rạng Đông",
+    "mark": "RĐ",
+    "background": "#E31E24",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "rangdong"
+    ],
+    "category": "Electronics & appliances",
+    "mccs": [
+      "5722",
+      "5732"
+    ]
+  },
+  {
+    "id": "dell",
+    "name": "Dell",
+    "mark": "DELL",
+    "background": "#007DB8",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "hp",
+    "name": "HP",
+    "mark": "hp",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "lenovo",
+    "name": "Lenovo",
+    "mark": "L",
+    "background": "#E60012",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "asus",
+    "name": "ASUS",
+    "mark": "ASUS",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "acer",
+    "name": "Acer",
+    "mark": "acer",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "bkav",
+    "name": "BKAV",
+    "mark": "B",
+    "background": "#FF6E01",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "canon",
+    "name": "Canon",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "logitech",
+    "name": "Logitech",
+    "mark": "LO",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Computers",
+    "mccs": [
+      "5732",
+      "5045"
+    ]
+  },
+  {
+    "id": "nguyen-kim",
+    "name": "Nguyễn Kim",
+    "mark": "NK",
+    "background": "#FF383C",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "nguyenkim"
+    ],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "mediamart",
+    "name": "MediaMart",
+    "mark": "MM",
+    "background": "#E30613",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "pico",
+    "name": "Pico",
+    "mark": "PICO",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "dien-may-hc",
+    "name": "Điện Máy HC",
+    "mark": "HC",
+    "background": "#0066B3",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "dienmayhc"
+    ],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "hoang-ha-mobile",
+    "name": "Hoàng Hà Mobile",
+    "mark": "HH",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hoanghamobile"
+    ],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "di-dong-viet",
+    "name": "Di Động Việt",
+    "mark": "DĐV",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "didongviet"
+    ],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "phong-vu",
+    "name": "Phong Vũ",
+    "mark": "PV",
+    "background": "#1435C3",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "phongvu"
+    ],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "gearvn",
+    "name": "GearVN",
+    "mark": "GV",
+    "background": "#FFFFFF",
+    "foreground": "#E30019",
+    "aliases": [],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ]
+  },
+  {
+    "id": "viettel",
+    "name": "Viettel",
+    "mark": "V",
+    "background": "#EE0033",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Telecom",
+    "mccs": [
+      "4814",
+      "4899"
+    ]
+  },
+  {
+    "id": "vnpt",
+    "name": "VNPT",
+    "mark": "VNPT",
+    "background": "#1265B6",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Telecom",
+    "mccs": [
+      "4814",
+      "4899"
+    ]
+  },
+  {
+    "id": "mobifone",
+    "name": "MobiFone",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Telecom",
+    "mccs": [
+      "4814",
+      "4899"
+    ]
+  },
+  {
+    "id": "fpt-telecom",
+    "name": "FPT Telecom",
+    "mark": "FPT",
+    "background": "#FFFFFF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "fpttelecom"
+    ],
+    "category": "Telecom",
+    "mccs": [
+      "4814",
+      "4899"
+    ]
   }
 ]

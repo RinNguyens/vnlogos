@@ -1,8 +1,8 @@
 # Extra logos · Logo bổ sung
 
-61 logos of construction, building-material, architecture, furniture, electronics, computer, electronics-retail and telecom companies in Việt Nam. They are kept here, outside `logos/`, because they are not part of the npm package or the website yet: they have no entry in `data/brands.json` (aliases, statement spellings) and have not been checked against card statements.
+Vector sources for 61 logos of construction, building-material, architecture, furniture, electronics, computer, electronics-retail and telecom companies in Việt Nam. The library itself uses the 512 px PNG tiles rendered from these files (`logos/brands/<id>.png`, listed in `data/brands.json`); this folder keeps the full logo and the tile as SVG.
 
-61 logo của công ty xây dựng, vật liệu, kiến trúc, nội thất, điện tử, máy tính, chuỗi điện máy và viễn thông. Thư mục này nằm ngoài `logos/` nên chưa vào gói npm và website: các logo chưa có mục trong `data/brands.json` (alias, cách in trên sao kê).
+Bản vector gốc của 61 logo công ty xây dựng, vật liệu, kiến trúc, nội thất, điện tử, máy tính, chuỗi điện máy và viễn thông. Thư viện dùng ô PNG 512 px render từ các file này (`logos/brands/<id>.png`, có trong `data/brands.json`); thư mục này giữ logo đầy đủ và ô vuông dạng SVG.
 
 ## Files · Tệp
 
