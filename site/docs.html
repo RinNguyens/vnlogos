@@ -13,6 +13,7 @@
       <a href="#match">Statement matching</a>
       <a href="#files">Files and data URIs</a>
       <a href="#react">React helpers</a>
+      <a href="#dishes">Dishes</a>
       <h5>More</h5>
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN and JSON</a>
@@ -24,7 +25,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">vnlogos</a>/<b>Docs</b></nav>
     <h1>Docs</h1>
-    <p class="intro">{{COUNT}} logos of {{BANKS}} Vietnamese banks and {{BRANDS}} merchant brands, four ways to use them. Pick whichever fits.</p>
+    <p class="intro">{{COUNT}} logos of {{BANKS}} Vietnamese banks and {{BRANDS}} merchant brands, plus {{DISHES}} Vietnamese dishes, four ways to use them. Pick whichever fits.</p>
 
     <h2 id="getting-started">Getting started</h2>
     <p>The quickest way: add a logo to your React project as a component.</p>
@@ -140,6 +141,29 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
 &lt;/LogoProvider&gt;</pre>
     <p><code>BrandTile</code> falls back to the brand's <code>mark</code> on its colour when the image is missing; <code>BankLogo</code> falls back to the bank's name. Both take <code>src</code> to use an imported URL or data URI.</p>
 
+    <h2 id="dishes">Dishes</h2>
+    <p>{{DISHES}} dishes from the three regions, drawn for vnlogos. Each has an icon (<code>dishes/&lt;id&gt;.svg</code>, the dish on a clear ground) and a seal (<code>dishes/&lt;id&gt;-seal.svg</code>, a round stamp with its name and hometown). Both are SVG, 200 × 200.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add pho-bo bun-bo-hue com-tam</pre>
+    <pre class="x" data-title="dish.tsx" data-lang="js">import { getDish, logoUrl } from "vnlogos";
+import { DishLogo } from "vnlogos/react";
+
+getDish("bun-bo-hue").english;              // "Spicy lemongrass beef noodle soup"
+logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.svg"
+
+&lt;DishLogo dish="pho-bo" size={48} tile /&gt;
+&lt;DishLogo dish="bun-bo-hue" variant="seal" size={96} /&gt;</pre>
+    <table>
+      <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code><br><code>english</code></td><td>Vietnamese name with accents, and a short English gloss.</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>, <code>trung</code> or <code>nam</code>, and the town the dish is famous from.</td></tr>
+        <tr><td><code>description</code></td><td>One sentence in Vietnamese on what goes into it.</td></tr>
+        <tr><td><code>background</code><br><code>color</code></td><td>The region's tile colour and seal colour.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.seal</code></td><td>The two SVG files.</td></tr>
+      </tbody>
+    </table>
+    <p>The drawings are original artwork made for vnlogos and are MIT licensed with the code.</p>
+
     <h2 id="shadcn">shadcn registry</h2>
     <p>Every logo is also a registry item, so the shadcn CLI can add the same component:</p>
     <pre class="x" data-title="Terminal">npx shadcn@latest add {{SITE}}r/vcb.json</pre>
@@ -162,7 +186,7 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <p>Details in <a href="{{REPO}}/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</p>
 
     <h2 id="trademarks">Trademarks</h2>
-    <p>Every logo is a trademark of its owner. vnlogos is not affiliated with or endorsed by any bank or brand in it, and the MIT license covers only the code and data. Use a logo to identify the bank or merchant, for example next to a card or a transaction, not to suggest a partnership.</p>
+    <p>Every bank and brand logo is a trademark of its owner. vnlogos is not affiliated with or endorsed by any bank or brand in it, and the MIT license covers only the code, the data and the dish drawings. Use a logo to identify the bank or merchant, for example next to a card or a transaction, not to suggest a partnership.</p>
     <p>Own a brand and want its logo changed or removed? <a href="{{REPO}}/issues/new?template=removal.yml">Open a removal request</a>. Full text in <a href="{{REPO}}/blob/main/TRADEMARKS.md">TRADEMARKS.md</a>.</p>
   </main>
 

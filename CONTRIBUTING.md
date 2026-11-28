@@ -27,6 +27,15 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
 
 Only use official sources: the brand's website or press kit, its App Store / Google Play icon, or Wikimedia Commons. Don't submit redrawn, AI-generated or promotional (seasonal) versions.
 
+## Add a dish · Thêm món ăn
+
+Dishes are drawn for vnlogos, not taken from anyone's brand, so the rules differ:
+
+1. Draw `logos/dishes/<id>.svg`: `viewBox="0 0 200 200"`, the dish in three-quarter view on a clear ground, in the style of the others (white bowl with a cobalt band, soft shadow, real toppings).
+2. Draw `logos/dishes/<id>-seal.svg`: the same icon inside the round stamp, ring in the region's colour, name on the top arc and hometown on the bottom.
+3. Prefix every `id` in each file with `<id>-` so several drawings can sit inline on one page; `npm test` checks this and that every `#ref` resolves.
+4. Add the entry to `data/dishes.json`: `id`, `name`, `english`, `region` (`bac`, `trung` or `nam`), `place`, `description`, the region's `background` and `color`, and the two `seal` lines.
+
 ## Code · Mã nguồn
 
 The website lives in `site/`. `npm run site` builds it into `_site/`; serve that folder with any static server (for example `python3 -m http.server -d _site`).
