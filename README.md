@@ -26,7 +26,7 @@
 
 ---
 
-vnlogos is an open library of **39 Vietnamese bank logos** and **99 merchant brand logos**: the names people actually see on their card statements, from Vietcombank and Techcombank to GS25, Highlands Coffee, Grab, Phúc Long and the bánh mì shop down the road.
+vnlogos is an open library of **39 Vietnamese bank logos** and **99 merchant brand logos**: the names people actually see on their card statements, from Vietcombank and Techcombank to GS25, Highlands Coffee, Grab, Phúc Long and the bánh mì shop down the road. It also draws **36 famous Vietnamese dishes**, phở to cà phê sữa đá, each as an icon and a round seal logo.
 
 Every logo comes with the data you need around it:
 
@@ -47,6 +47,7 @@ Use it four ways: an `npx` command that writes React components into your projec
   - [Statement matching](#statement-matching)
   - [Files and data URIs](#files-and-data-uris)
   - [React helpers](#react-helpers)
+- [Dishes · Món ăn](#dishes--món-ăn)
 - [shadcn registry](#shadcn-registry)
 - [CDN and JSON](#cdn-and-json)
 - [What's inside](#whats-inside)
@@ -137,12 +138,13 @@ Also `pnpm add vnlogos`, `yarn add vnlogos` or `bun add vnlogos`. Node 18 or lat
 
 | Import | Gives you |
 | --- | --- |
-| `vnlogos` | `brands`, `banks`, `getBrand`, `getBank`, `matchBrand`, `logoUrl`, `tokens` |
+| `vnlogos` | `brands`, `banks`, `dishes`, `getBrand`, `getBank`, `getDish`, `matchBrand`, `logoUrl`, `tokens` |
 | `vnlogos/brands/<id>.png` | The brand tile file, for your bundler |
 | `vnlogos/banks/<id>.(svg\|png)` | The bank logo file; `<id>-mono` is its one-colour mask |
-| `vnlogos/inline` | Every logo as a `data:` URI, one module each: `brandGs25`, `bankVcb` |
+| `vnlogos/dishes/<id>.svg` | The dish icon; `<id>-seal.svg` is its round seal logo |
+| `vnlogos/inline` | Every logo as a `data:` URI, one module each: `brandGs25`, `bankVcb`, `dishPhoBo`, `dishPhoBoSeal` |
 | `vnlogos/inline/<kind>/<id>` | One logo as a `data:` URI (default export) |
-| `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<LogoProvider>` |
+| `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LogoProvider>` |
 | `vnlogos/meta.json` | All the data as JSON |
 
 ### Data
@@ -239,6 +241,55 @@ import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
 
 `BrandTile` falls back to the brand's `mark` on its colour when the image is missing; `BankLogo` falls back to the bank's name. Both take `src` to use an imported URL or data URI instead of `baseUrl`.
 
+## Dishes · Món ăn
+
+36 dishes from the three regions, drawn for vnlogos: 12 from Miền Bắc (phở bò, bún chả, chả cá Lã Vọng, bánh cuốn…), 12 from Miền Trung (bún bò Huế, mì Quảng, cao lầu, bánh bèo…) and 12 from Miền Nam (cơm tấm, bánh xèo, hủ tiếu Nam Vang, cà phê sữa đá…). Each dish has two SVG files, 200 × 200:
+
+- **Icon** (`logos/dishes/<id>.svg`): the dish in three-quarter view on a clear ground: the bowl, the broth, the toppings, the herbs and dipping sauce on the side.
+- **Seal** (`logos/dishes/<id>-seal.svg`): a round stamp in the region's colour, with the dish's name on top, its hometown below and the icon in the middle.
+
+```bash
+npx vnlogos add pho-bo bun-bo-hue com-tam
+```
+
+```tsx
+import { PhoBoLogo } from "@/components/logos/pho-bo";
+
+<PhoBoLogo size={48} />            // the icon
+<PhoBoLogo size={48} tile />       // on its region's tile colour
+<PhoBoLogo size={96} variant="seal" />
+```
+
+From the package:
+
+```ts
+import { dishes, getDish, logoUrl } from "vnlogos";
+import { DishLogo } from "vnlogos/react";
+
+getDish("bun-bo-hue");
+// { id: "bun-bo-hue", name: "Bún bò Huế", english: "Spicy lemongrass beef noodle soup",
+//   region: "trung", place: "Huế", description: "Nước dùng ninh xương với sả…",
+//   background: "#F4E6CB", color: "#5B2C6F", seal: ["BÚN BÒ HUẾ", "CỐ ĐÔ"],
+//   logos: { icon: { file: "dishes/bun-bo-hue.svg", … }, seal: { file: "dishes/bun-bo-hue-seal.svg", … } } }
+
+logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.svg"
+dishes.filter((d) => d.region === "nam");     // the 12 southern dishes
+
+<DishLogo dish="pho-bo" size={48} tile />
+<DishLogo dish="bun-bo-hue" variant="seal" size={96} />
+```
+
+| Field | Meaning |
+| --- | --- |
+| `name`<br>`english` | Vietnamese name with accents, and a short English gloss. |
+| `region`<br>`place` | `bac`, `trung` or `nam`, and the town the dish is famous from. |
+| `description` | One sentence in Vietnamese on what goes into it. |
+| `background`<br>`color` | The region's tile colour and seal colour: blue-and-white Bát Tràng glaze for the north, imperial yellow and Huế purple for the centre, coconut green for the south. |
+| `seal` | The two lines of text on the seal's ring. |
+| `logos.icon`<br>`logos.seal` | The two SVG files. |
+
+The seal text is live SVG text in Bricolage Grotesque, with Be Vietnam Pro, Arial Black and Arial as fallbacks, so it renders in whichever of those the viewer has. The drawings are original artwork made for vnlogos and are MIT licensed with the code.
+
 ## shadcn registry
 
 Every logo is also a shadcn registry item, holding the same component `npx vnlogos add` writes:
@@ -265,14 +316,15 @@ All the data as one file: `https://cdn.jsdelivr.net/npm/vnlogos@0.1.0/dist/meta.
 - **39 banks** that issue credit cards in Vietnam, from Vietcombank, Techcombank, VPBank, BIDV, VietinBank and MB to HSBC, Standard Chartered, Shinhan, UOB, Woori and Cake. 46 files, SVG where the bank publishes one. NCB has no logo file yet.
 - **99 merchant brands** in 15 categories: convenience stores, supermarkets, coffee and tea, fast food, restaurants, hotpot and BBQ, bakeries, bars and karaoke, ride-hailing, e-commerce, electronics, pharmacy and beauty, entertainment, fuel and travel. Each is a 512 px square tile.
 - **20 MCCs** across the brands.
+- **36 Vietnamese dishes**, 12 per region, each as an SVG icon and an SVG seal logo.
 
 See them all on the [website](https://rinnguyens.github.io/vnlogos/) or in the [gallery](#gallery) below.
 
 ## Development
 
 ```
-data/            brands.json, banks.json: names, colours, aliases, MCCs
-logos/           brands/<id>.png, banks/<id>.(svg|png), banks/<id>-mono.*
+data/            brands.json, banks.json, dishes.json: names, colours, aliases, MCCs, regions
+logos/           brands/<id>.png, banks/<id>.(svg|png), banks/<id>-mono.*, dishes/<id>.svg, dishes/<id>-seal.svg
 src/             core.js (lookups, matchBrand), react.js (components)
 bin/             vnlogos.js (the CLI), component.js (component writer)
 scripts/         build.mjs, test.mjs, readme.mjs, site.mjs
@@ -300,7 +352,7 @@ Only official sources: the brand's website or press kit, its App Store or Google
 
 ## Trademarks
 
-Every logo is a trademark of its owner. vnlogos is not affiliated with or endorsed by any bank or brand in it, and the MIT license covers only the code and data, not the logos. Use a logo to identify a bank or merchant, for example next to a card or a transaction, not to suggest a partnership. See [TRADEMARKS.md](TRADEMARKS.md).
+Every bank and brand logo is a trademark of its owner. vnlogos is not affiliated with or endorsed by any bank or brand in it, and the MIT license covers only the code, the data and the dish drawings, not the bank and brand logos. Use a logo to identify a bank or merchant, for example next to a card or a transaction, not to suggest a partnership. See [TRADEMARKS.md](TRADEMARKS.md).
 
 Own a brand and want its logo changed or removed? [Open a removal request](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
 
@@ -309,6 +361,8 @@ Own a brand and want its logo changed or removed? [Open a removal request](https
 ## Tiếng Việt
 
 **vnlogos** là thư viện mở gồm logo của **39 ngân hàng** và **99 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã **MCC** thường gặp. Không có dependency.
+
+Thư viện còn có **36 món ăn Việt** nổi tiếng khắp ba miền (12 món mỗi miền), mỗi món gồm một icon vẽ theo món thật và một logo con dấu, đều là SVG: `npx vnlogos add pho-bo`, hoặc `<DishLogo dish="bun-bo-hue" variant="seal" />`. Hình món ăn do vnlogos tự vẽ, dùng giấy phép MIT.
 
 **Thêm logo vào dự án React bằng một lệnh:**
 
@@ -327,7 +381,7 @@ Lệnh này ghi `components/logos/vcb.tsx` và `components/logos/highlands.tsx` 
 
 **Đóng góp:** thêm ngân hàng, thương hiệu hoặc file logo tốt hơn theo [CONTRIBUTING.md](CONTRIBUTING.md). Logo phải lấy từ nguồn chính thức.
 
-**Nhãn hiệu:** mọi logo thuộc về chủ sở hữu. vnlogos không liên kết với hay được bảo trợ bởi bất kỳ thương hiệu nào; giấy phép MIT chỉ áp dụng cho code và dữ liệu. Chủ thương hiệu có thể [yêu cầu sửa hoặc gỡ logo](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
+**Nhãn hiệu:** mọi logo ngân hàng và thương hiệu thuộc về chủ sở hữu. vnlogos không liên kết với hay được bảo trợ bởi bất kỳ thương hiệu nào; giấy phép MIT chỉ áp dụng cho code, dữ liệu và hình món ăn. Chủ thương hiệu có thể [yêu cầu sửa hoặc gỡ logo](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
 
 ---
 
@@ -439,6 +493,29 @@ Lệnh này ghi `components/logos/vcb.tsx` và `components/logos/highlands.tsx` 
 **Fuel & travel** · MCC 5541, 4511, 4722
 
 <img src="logos/brands/petrolimex.png" width="36" height="36" alt="Petrolimex" title="Petrolimex (petrolimex)"> <img src="logos/brands/pvoil.png" width="36" height="36" alt="PVOIL" title="PVOIL (pvoil)"> <img src="logos/brands/vietnam-airlines.png" width="36" height="36" alt="Vietnam Airlines" title="Vietnam Airlines (vietnam-airlines)"> <img src="logos/brands/vietjet.png" width="36" height="36" alt="Vietjet Air" title="Vietjet Air (vietjet)"> <img src="logos/brands/bamboo-airways.png" width="36" height="36" alt="Bamboo Airways" title="Bamboo Airways (bamboo-airways)"> <img src="logos/brands/traveloka.png" width="36" height="36" alt="Traveloka" title="Traveloka (traveloka)">
+
+
+### Dishes · Món ăn (36)
+
+Icon and seal for each dish. Original artwork, MIT.
+
+**Miền Bắc**
+
+<img src="logos/dishes/pho-bo.svg" width="56" height="56" alt="Phở bò" title="Phở bò (pho-bo)"> <img src="logos/dishes/bun-cha.svg" width="56" height="56" alt="Bún chả" title="Bún chả (bun-cha)"> <img src="logos/dishes/bun-thang.svg" width="56" height="56" alt="Bún thang" title="Bún thang (bun-thang)"> <img src="logos/dishes/cha-ca-la-vong.svg" width="56" height="56" alt="Chả cá Lã Vọng" title="Chả cá Lã Vọng (cha-ca-la-vong)"> <img src="logos/dishes/banh-cuon.svg" width="56" height="56" alt="Bánh cuốn" title="Bánh cuốn (banh-cuon)"> <img src="logos/dishes/bun-dau-mam-tom.svg" width="56" height="56" alt="Bún đậu mắm tôm" title="Bún đậu mắm tôm (bun-dau-mam-tom)"> <img src="logos/dishes/banh-chung.svg" width="56" height="56" alt="Bánh chưng" title="Bánh chưng (banh-chung)"> <img src="logos/dishes/nem-ran.svg" width="56" height="56" alt="Nem rán" title="Nem rán (nem-ran)"> <img src="logos/dishes/xoi-xeo.svg" width="56" height="56" alt="Xôi xéo" title="Xôi xéo (xoi-xeo)"> <img src="logos/dishes/ca-phe-trung.svg" width="56" height="56" alt="Cà phê trứng" title="Cà phê trứng (ca-phe-trung)"> <img src="logos/dishes/banh-da-cua.svg" width="56" height="56" alt="Bánh đa cua" title="Bánh đa cua (banh-da-cua)"> <img src="logos/dishes/cha-muc.svg" width="56" height="56" alt="Chả mực" title="Chả mực (cha-muc)">
+
+<img src="logos/dishes/pho-bo-seal.svg" width="56" height="56" alt="Phở bò seal" title="Phở bò · Hà Nội"> <img src="logos/dishes/bun-cha-seal.svg" width="56" height="56" alt="Bún chả seal" title="Bún chả · Hà Nội"> <img src="logos/dishes/bun-thang-seal.svg" width="56" height="56" alt="Bún thang seal" title="Bún thang · Hà Nội"> <img src="logos/dishes/cha-ca-la-vong-seal.svg" width="56" height="56" alt="Chả cá Lã Vọng seal" title="Chả cá Lã Vọng · Phố Chả Cá, Hà Nội"> <img src="logos/dishes/banh-cuon-seal.svg" width="56" height="56" alt="Bánh cuốn seal" title="Bánh cuốn · Thanh Trì, Hà Nội"> <img src="logos/dishes/bun-dau-mam-tom-seal.svg" width="56" height="56" alt="Bún đậu mắm tôm seal" title="Bún đậu mắm tôm · Hà Nội"> <img src="logos/dishes/banh-chung-seal.svg" width="56" height="56" alt="Bánh chưng seal" title="Bánh chưng · Đồng bằng Bắc Bộ"> <img src="logos/dishes/nem-ran-seal.svg" width="56" height="56" alt="Nem rán seal" title="Nem rán · Hà Nội"> <img src="logos/dishes/xoi-xeo-seal.svg" width="56" height="56" alt="Xôi xéo seal" title="Xôi xéo · Hà Nội"> <img src="logos/dishes/ca-phe-trung-seal.svg" width="56" height="56" alt="Cà phê trứng seal" title="Cà phê trứng · Phố cổ Hà Nội"> <img src="logos/dishes/banh-da-cua-seal.svg" width="56" height="56" alt="Bánh đa cua seal" title="Bánh đa cua · Hải Phòng"> <img src="logos/dishes/cha-muc-seal.svg" width="56" height="56" alt="Chả mực seal" title="Chả mực · Hạ Long, Quảng Ninh">
+
+**Miền Trung**
+
+<img src="logos/dishes/bun-bo-hue.svg" width="56" height="56" alt="Bún bò Huế" title="Bún bò Huế (bun-bo-hue)"> <img src="logos/dishes/mi-quang.svg" width="56" height="56" alt="Mì Quảng" title="Mì Quảng (mi-quang)"> <img src="logos/dishes/cao-lau.svg" width="56" height="56" alt="Cao lầu" title="Cao lầu (cao-lau)"> <img src="logos/dishes/banh-beo.svg" width="56" height="56" alt="Bánh bèo chén" title="Bánh bèo chén (banh-beo)"> <img src="logos/dishes/banh-bot-loc.svg" width="56" height="56" alt="Bánh bột lọc" title="Bánh bột lọc (banh-bot-loc)"> <img src="logos/dishes/com-hen.svg" width="56" height="56" alt="Cơm hến" title="Cơm hến (com-hen)"> <img src="logos/dishes/nem-lui.svg" width="56" height="56" alt="Nem lụi" title="Nem lụi (nem-lui)"> <img src="logos/dishes/banh-mi-hoi-an.svg" width="56" height="56" alt="Bánh mì Hội An" title="Bánh mì Hội An (banh-mi-hoi-an)"> <img src="logos/dishes/banh-can.svg" width="56" height="56" alt="Bánh căn" title="Bánh căn (banh-can)"> <img src="logos/dishes/bun-cha-ca.svg" width="56" height="56" alt="Bún chả cá" title="Bún chả cá (bun-cha-ca)"> <img src="logos/dishes/com-ga.svg" width="56" height="56" alt="Cơm gà" title="Cơm gà (com-ga)"> <img src="logos/dishes/banh-trang-cuon-thit-heo.svg" width="56" height="56" alt="Bánh tráng cuốn thịt heo" title="Bánh tráng cuốn thịt heo (banh-trang-cuon-thit-heo)">
+
+<img src="logos/dishes/bun-bo-hue-seal.svg" width="56" height="56" alt="Bún bò Huế seal" title="Bún bò Huế · Huế"> <img src="logos/dishes/mi-quang-seal.svg" width="56" height="56" alt="Mì Quảng seal" title="Mì Quảng · Quảng Nam"> <img src="logos/dishes/cao-lau-seal.svg" width="56" height="56" alt="Cao lầu seal" title="Cao lầu · Hội An"> <img src="logos/dishes/banh-beo-seal.svg" width="56" height="56" alt="Bánh bèo chén seal" title="Bánh bèo chén · Huế"> <img src="logos/dishes/banh-bot-loc-seal.svg" width="56" height="56" alt="Bánh bột lọc seal" title="Bánh bột lọc · Huế"> <img src="logos/dishes/com-hen-seal.svg" width="56" height="56" alt="Cơm hến seal" title="Cơm hến · Cồn Hến, Huế"> <img src="logos/dishes/nem-lui-seal.svg" width="56" height="56" alt="Nem lụi seal" title="Nem lụi · Huế"> <img src="logos/dishes/banh-mi-hoi-an-seal.svg" width="56" height="56" alt="Bánh mì Hội An seal" title="Bánh mì Hội An · Hội An"> <img src="logos/dishes/banh-can-seal.svg" width="56" height="56" alt="Bánh căn seal" title="Bánh căn · Phan Rang, Ninh Thuận"> <img src="logos/dishes/bun-cha-ca-seal.svg" width="56" height="56" alt="Bún chả cá seal" title="Bún chả cá · Đà Nẵng"> <img src="logos/dishes/com-ga-seal.svg" width="56" height="56" alt="Cơm gà seal" title="Cơm gà · Hội An · Tam Kỳ"> <img src="logos/dishes/banh-trang-cuon-thit-heo-seal.svg" width="56" height="56" alt="Bánh tráng cuốn thịt heo seal" title="Bánh tráng cuốn thịt heo · Đà Nẵng">
+
+**Miền Nam**
+
+<img src="logos/dishes/com-tam.svg" width="56" height="56" alt="Cơm tấm" title="Cơm tấm (com-tam)"> <img src="logos/dishes/banh-xeo.svg" width="56" height="56" alt="Bánh xèo" title="Bánh xèo (banh-xeo)"> <img src="logos/dishes/goi-cuon.svg" width="56" height="56" alt="Gỏi cuốn" title="Gỏi cuốn (goi-cuon)"> <img src="logos/dishes/hu-tieu-nam-vang.svg" width="56" height="56" alt="Hủ tiếu Nam Vang" title="Hủ tiếu Nam Vang (hu-tieu-nam-vang)"> <img src="logos/dishes/banh-khot.svg" width="56" height="56" alt="Bánh khọt" title="Bánh khọt (banh-khot)"> <img src="logos/dishes/lau-mam.svg" width="56" height="56" alt="Lẩu mắm" title="Lẩu mắm (lau-mam)"> <img src="logos/dishes/ca-loc-nuong-trui.svg" width="56" height="56" alt="Cá lóc nướng trui" title="Cá lóc nướng trui (ca-loc-nuong-trui)"> <img src="logos/dishes/ca-kho-to.svg" width="56" height="56" alt="Cá kho tộ" title="Cá kho tộ (ca-kho-to)"> <img src="logos/dishes/banh-canh-cua.svg" width="56" height="56" alt="Bánh canh cua" title="Bánh canh cua (banh-canh-cua)"> <img src="logos/dishes/che-ba-mau.svg" width="56" height="56" alt="Chè ba màu" title="Chè ba màu (che-ba-mau)"> <img src="logos/dishes/banh-tet.svg" width="56" height="56" alt="Bánh tét" title="Bánh tét (banh-tet)"> <img src="logos/dishes/ca-phe-sua-da.svg" width="56" height="56" alt="Cà phê sữa đá" title="Cà phê sữa đá (ca-phe-sua-da)">
+
+<img src="logos/dishes/com-tam-seal.svg" width="56" height="56" alt="Cơm tấm seal" title="Cơm tấm · Sài Gòn"> <img src="logos/dishes/banh-xeo-seal.svg" width="56" height="56" alt="Bánh xèo seal" title="Bánh xèo · Miền Tây"> <img src="logos/dishes/goi-cuon-seal.svg" width="56" height="56" alt="Gỏi cuốn seal" title="Gỏi cuốn · Sài Gòn"> <img src="logos/dishes/hu-tieu-nam-vang-seal.svg" width="56" height="56" alt="Hủ tiếu Nam Vang seal" title="Hủ tiếu Nam Vang · Sài Gòn"> <img src="logos/dishes/banh-khot-seal.svg" width="56" height="56" alt="Bánh khọt seal" title="Bánh khọt · Vũng Tàu"> <img src="logos/dishes/lau-mam-seal.svg" width="56" height="56" alt="Lẩu mắm seal" title="Lẩu mắm · Cần Thơ · miền Tây"> <img src="logos/dishes/ca-loc-nuong-trui-seal.svg" width="56" height="56" alt="Cá lóc nướng trui seal" title="Cá lóc nướng trui · Đồng bằng sông Cửu Long"> <img src="logos/dishes/ca-kho-to-seal.svg" width="56" height="56" alt="Cá kho tộ seal" title="Cá kho tộ · Miền Tây"> <img src="logos/dishes/banh-canh-cua-seal.svg" width="56" height="56" alt="Bánh canh cua seal" title="Bánh canh cua · Sài Gòn"> <img src="logos/dishes/che-ba-mau-seal.svg" width="56" height="56" alt="Chè ba màu seal" title="Chè ba màu · Sài Gòn"> <img src="logos/dishes/banh-tet-seal.svg" width="56" height="56" alt="Bánh tét seal" title="Bánh tét · Nam Bộ"> <img src="logos/dishes/ca-phe-sua-da-seal.svg" width="56" height="56" alt="Cà phê sữa đá seal" title="Cà phê sữa đá · Sài Gòn">
 
 <!-- GALLERY:END -->
 

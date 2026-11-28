@@ -17,16 +17,54 @@ function dataUri(logosDir, file) {
 }
 
 /**
- * entry: a brand or bank from meta.json; kind: "brand" | "bank".
+ * entry: a brand, bank or dish from meta.json; kind: "brand" | "bank" | "dish".
  * Returns the file's text, or null when there is no logo file yet.
  */
 export function componentSource(entry, kind, logosDir, { ts = true } = {}) {
   const name = componentName(entry.id);
+  const T = (s) => (ts ? s : "");
+  const quote = JSON.stringify;
+
+  if (kind === "dish") {
+    const head = `// ${entry.name} (${entry.english}) icon and seal, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Original artwork made for vnlogos, MIT licensed like the code.
+`;
+    return head + (ts ? `import type { ImgHTMLAttributes } from "react";\n` : "") + `
+const icon = ${quote(dataUri(logosDir, entry.logos.icon.file))};
+const seal = ${quote(dataUri(logosDir, entry.logos.seal.file))};
+${T(`
+export type ${name}Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" is the drawing; "seal" is the round stamp logo. */
+  variant?: "icon" | "seal";
+  /** Put the icon on its region's tile colour (${entry.background}). */
+  tile?: boolean;
+};
+`)}
+/** ${entry.name}, ${entry.place}. */
+export function ${name}({ size = 48, variant = "icon", tile = false, alt = ${quote(entry.name)}, style, ...props }${T(`: ${name}Props`)}) {
+  const onTile = tile && variant === "icon";
+  return (
+    <img
+      src={variant === "seal" ? seal : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={onTile ? { background: ${quote(entry.background)}, borderRadius: Math.round(size * 0.24), ...style } : style}
+      {...props}
+    />
+  );
+}
+
+export default ${name};
+`;
+  }
+
   const head = `// ${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // The logo is a trademark of its owner. Use it to identify ${kind === "bank" ? "the bank" : "the brand"}, not to suggest endorsement.
 `;
-  const T = (s) => (ts ? s : "");
-  const quote = JSON.stringify;
 
   if (kind === "brand") {
     if (!entry.logo) return null;

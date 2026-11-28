@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "coteccons",
+    "name": "Coteccons",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.coteccons.vn/media/0tja4kod/202606_profile-coteccons_vie.pdf",
+    "tile_background": "#121F48",
+    "files": {
+      "logo": "logos/xay-dung/coteccons.svg",
+      "tile": "logos/xay-dung/coteccons-tile.svg"
+    },
+    "notes": "Vector paths extracted from the cover of the official 2026 company profile PDF (white + teal #00B0AD version). Full logo recoloured white->#121F48 to match the site header PNG. Tile: navy with the white/teal logo, as on the cover. Site itself only serves a PNG."
+  },
+  {
+    "id": "hoa-binh",
+    "name": "Hòa Bình",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "not_found",
+    "notes": "Only raster found: hbcg.vn/img/logo1.png (563x563, logo on navy with drop shadow). Annual-report PDFs (2024-2026) are raster scans. No Commons SVG (File:Hbc_logo.svg is an unrelated Japanese broadcaster). The HB monogram is custom and cannot be faithfully redrawn by hand."
+  },
+  {
+    "id": "ricons",
+    "name": "Ricons",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.ricons.vn/wp-content/uploads/2025/04/Ricons.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/ricons.svg",
+      "tile": "logos/xay-dung/ricons-tile.svg"
+    },
+    "notes": "Official SVG from the site; CSS classes inlined."
+  },
+  {
+    "id": "newtecons",
+    "name": "Newtecons",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://newtecons.vn/wp-content/uploads/2026/11/newtecons-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/newtecons.svg",
+      "tile": "logos/xay-dung/newtecons-tile.svg"
+    },
+    "notes": "DOUBTFUL wordmark: this is the site's current header SVG, but it is a hand-built polygon approximation. The official wordmark (Commons Printing-Newtecons-Horizontal-Slogan.jpg) has a W/T ligature and different letterforms. The N symbol matches well. The tile uses only the red N symbol."
+  },
+  {
+    "id": "delta-group",
+    "name": "Delta Group",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://deltagroup.vn/wp-content/uploads/2020/06/tr4-1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/delta-group.svg",
+      "tile": "logos/xay-dung/delta-group-tile.svg"
+    },
+    "notes": "No vector source. Traced from the 1200px header PNG (3 blue triangles + DELTA); visually checked at zoom."
+  },
+  {
+    "id": "central-cons",
+    "name": "Central Cons",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.centralcons.vn/wp-content/uploads/2026/03/logo-web.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/central-cons.svg",
+      "tile": "logos/xay-dung/central-cons-tile.svg"
+    },
+    "notes": "No vector source. Traced from the 600px header PNG (2026), including the tagline 'BUILD TRUST, CREATE VALUE'. Colours #1D2B58 / #EF4823."
+  },
+  {
+    "id": "vinaconex",
+    "name": "Vinaconex",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://vinaconex.com.vn/themes/vinaconex/images/logo.svg",
+    "tile_background": "#1B4298",
+    "files": {
+      "logo": "logos/xay-dung/vinaconex.svg",
+      "tile": "logos/xay-dung/vinaconex-tile.svg"
+    },
+    "notes": "Official site SVG (blue #1B4298). Tile uses the brand's own yellow-on-blue treatment (#F4C44D, matching the site's logo_yellow.svg)."
+  },
+  {
+    "id": "fecon",
+    "name": "FECON",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Fecon.png",
+    "tile_background": "#F0682E",
+    "files": {
+      "logo": "logos/xay-dung/fecon.svg",
+      "tile": "logos/xay-dung/fecon-tile.svg"
+    },
+    "notes": "No SVG anywhere. Traced from the 1200x300 Commons PNG, which matches the site's logo. Coloured with the site's current orange #F0682E (the Commons PNG uses #EF4E2A). Tile: white logo on orange; the house-in-O knockout is kept."
+  },
+  {
+    "id": "licogi",
+    "name": "Licogi",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://licogi.vn/img/logo2.png",
+    "tile_background": "#D92F2F",
+    "files": {
+      "logo": "logos/xay-dung/licogi.svg",
+      "tile": "logos/xay-dung/licogi-tile.svg"
+    },
+    "notes": "No vector source; the annual-report logo is also raster. Traced from the 218x335 white header PNG and coloured with the red from the site's logo11.png (#D92F2F). Tile: white logo on red. The geometric mark traces cleanly."
+  },
+  {
+    "id": "hung-thinh-incons",
+    "name": "Hưng Thịnh Incons",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hungthinhincons.com.vn/images/logo.png?v=2",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/hung-thinh-incons.svg",
+      "tile": "logos/xay-dung/hung-thinh-incons-tile.svg"
+    },
+    "notes": "No vector source. Traced from a low-res 292x67 header PNG. The result matches the source closely, but the edges are approximate."
+  },
+  {
+    "id": "unicons",
+    "name": "Unicons",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://unicons.vn/wp-content/uploads/2024/01/logo-unicons-clr.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/unicons.svg",
+      "tile": "logos/xay-dung/unicons-tile.svg"
+    },
+    "notes": "Official site SVG; includes the small 'COTECCONS GROUP' line."
+  },
+  {
+    "id": "phuc-hung-holdings",
+    "name": "Phục Hưng Holdings",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://phuchung.com.vn/upload/logo/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/phuc-hung-holdings.svg",
+      "tile": "logos/xay-dung/phuc-hung-holdings-tile.svg"
+    },
+    "notes": "Official site SVG (Illustrator export, CSS inlined). The full logo includes the slogan 'Vì chất lượng sống mới'; the tile leaves the slogan out."
+  },
+  {
+    "id": "cc1",
+    "name": "CC1",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.cc1.vn/wp-content/uploads/2025/01/Rebranding_CC1-17-45-1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/cc1.svg",
+      "tile": "logos/xay-dung/cc1-tile.svg"
+    },
+    "notes": "No vector source; the PDFs are scans. Traced from the 1835px rebranding header PNG (2025). The full logo includes the slogan 'TẬN TÂM VÌ GIÁ TRỊ BỀN VỮNG'; the tile leaves it out."
+  },
+  {
+    "id": "song-da",
+    "name": "Sông Đà",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "not_found",
+    "notes": "Only a tiny 267x28 header PNG, with an emblem about 28px tall. The annual reports (2024/2025) are B/W scans. The emblem is too detailed to redraw faithfully."
+  },
+  {
+    "id": "an-phong",
+    "name": "An Phong",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.anphong.vn/assets/front/images/logo.png",
+    "tile_background": "#DD121C",
+    "files": {
+      "logo": "logos/xay-dung/an-phong.svg",
+      "tile": "logos/xay-dung/an-phong-tile.svg"
+    },
+    "notes": "DOUBTFUL fidelity: anphongconstruction.com does not resolve; the real site is anphong.vn (Công ty CP Xây dựng An Phong). Traced from a tiny 179x40 PNG, so the edges are slightly soft at large sizes. The site also uses a white version (logo-white.png), so the tile is white on red."
+  },
+  {
+    "id": "searefico",
+    "name": "Searefico",
+    "group": "Nhà thầu xây dựng",
+    "mccs": [
+      "1520",
+      "1771"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://searefico.com/wp-content/uploads/2026/04/2025-ANNUAL-REPORT-SEAREFICO.pdf",
+    "tile_background": "#B12029",
+    "files": {
+      "logo": "logos/xay-dung/searefico.svg",
+      "tile": "logos/xay-dung/searefico-tile.svg"
+    },
+    "notes": "Vector paths extracted from the cover of the official 2025 annual report PDF (wordmark only, without the site slogan). Tile: white wordmark on the brand red #B12029."
+  },
+  {
+    "id": "hoa-phat",
+    "name": "Hòa Phát",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/05/bao-cao-thuong-nien-nam-2025.pdf",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vat-lieu/hoa-phat.svg",
+      "tile": "logos/vat-lieu/hoa-phat-tile.svg"
+    },
+    "notes": "Vector paths extracted from the cover of Hoa Phat's official 2025 annual report (PDF, page 1, white version), recoloured to the brand blues #05428C / #0098D2 sampled from the official site logo (hoaphat.com.vn/assets/images/logo.png). Full logo is the horizontal lockup; tile uses the stacked lockup (mark above wordmark) as on the report's p.8."
+  },
+  {
+    "id": "hoa-sen",
+    "name": "Hoa Sen",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://ongthephoasen.vn/wp-content/uploads/2024/04/Group-1.svg",
+    "tile_background": "#8C110A",
+    "files": {
+      "logo": "logos/vat-lieu/hoa-sen.svg",
+      "tile": "logos/vat-lieu/hoa-sen-tile.svg"
+    },
+    "notes": "SYMBOL ONLY: the lotus mark taken from the official SVG logo of Hoa Sen's steel-pipe site (Ống Thép Hoa Sen). The full HSG lockup ('HOA SEN GROUP' wordmark on a red square) exists only as PNG (hoasengroup.vn/wp-content/uploads/2023/02/logo-hsg.png). Tile: red #8C110A (sampled from the PNG) with the gold mark."
+  },
+  {
+    "id": "vicem",
+    "name": "Vicem",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://vicem.vn/modules/frontend/themes/vicem/images/favicon/favicon.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vat-lieu/vicem.svg",
+      "tile": "logos/vat-lieu/vicem-tile.svg"
+    },
+    "notes": "SYMBOL ONLY, and the path looks auto-traced: the gold VICEM mark from the official site's favicon.svg. The full lockup with the 'VICEM' wordmark and the 'Thách thức thời gian' tagline exists only as a JPG (vicem_new_logo.JPG)."
+  },
+  {
+    "id": "viglacera",
+    "name": "Viglacera",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "not_found",
+    "notes": "No vector found. The site shows only a white PNG (50-year anniversary version); Commons has only Viglacera.png; the logo in the 2025 annual report PDF is raster; the cdn returns 403 for .svg guesses."
+  },
+  {
+    "id": "dong-tam",
+    "name": "Đồng Tâm",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "not_found",
+    "notes": "Only PNG/JPG logos on dongtam.com.vn and dongtamshop.com; the logo in the official e-catalogue PDF is raster. The striped mark and the italic 'Dongtam GROUP' wordmark are too complex to redraw faithfully."
+  },
+  {
+    "id": "prime",
+    "name": "Prime",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "not_found",
+    "notes": "prime.vn and www.prime.vn sit behind a Cloudflare challenge page (403), which was not bypassed. No Commons file."
+  },
+  {
+    "id": "insee",
+    "name": "INSEE",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://investor.siamcitycement.com/themes/default/assets/static/images/default/logo/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vat-lieu/insee.svg",
+      "tile": "logos/vat-lieu/insee-tile.svg"
+    },
+    "notes": "Official SVG (eagle, divider and INSEE wordmark) from the investor site of INSEE's parent Siam City Cement. insee.com.vn redirects to siamcitycement.com/vietnam, which serves only PNGs."
+  },
+  {
+    "id": "toto",
+    "name": "TOTO",
+    "group": "Vật liệu xây dựng",
+    "mccs": [
+      "5211",
+      "5039"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:TOTO_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vat-lieu/toto.svg",
+      "tile": "logos/vat-lieu/toto-tile.svg"
+    },
+    "notes": "Commons file; same shapes as toto.com/global_common_2019/images/logo.svg (white there). Blue #22439C wordmark."
+  },
+  {
+    "id": "vtn-architects",
+    "name": "VTN Architects",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vtnarchitects.net/images/config/logo_1626670038_1628752944.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/vtn-architects.svg",
+      "tile": "logos/kien-truc/vtn-architects-tile.svg"
+    },
+    "notes": "Official site is vtnarchitects.net (votrongnghia.com is now a dead Wix page). Only a 1383x536 PNG exists; three-square triangle mark and spaced monoline 'VTN ARCHITECTS' lettering redrawn from pixel measurements (letters as stroked paths). Tile uses the three-square mark only."
+  },
+  {
+    "id": "mia-design-studio",
+    "name": "MIA Design Studio",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://images.squarespace-cdn.com/content/v1/66b08470e26ef907871b7944/1722844362559-J9POC3L6CLRQHMX6D7MJ/MIA+LOGO.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/mia-design-studio.svg",
+      "tile": "logos/kien-truc/mia-design-studio-tile.svg"
+    },
+    "notes": "Header logo is a 1500px PNG of the letters 'MIA' in grey #595959 (straight-line glyphs); redrawn as polygons from pixel measurements."
+  },
+  {
+    "id": "a21studio",
+    "name": "a21studio",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "not_found",
+    "notes": "Only a 168x46 PNG wordmark 'a21studĩo' (custom typeface, red 'dĩ'); no vector source; lettering too specific to redraw faithfully."
+  },
+  {
+    "id": "kientruc-o",
+    "name": "Kientruc O",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "not_found",
+    "notes": "Only an 80x85 white PNG: hand-drawn circle over 'KIENTRUC O'. Cannot be redrawn faithfully."
+  },
+  {
+    "id": "t3-architecture",
+    "name": "T3 Architecture",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "not_found",
+    "notes": "Firm site is t3architects.com (t3architecture.com does not resolve). Only small PNGs (179x170) of a bold 'T3' + 'ARCHITECTS'; the curved '3' cannot be redrawn faithfully at this resolution."
+  },
+  {
+    "id": "1-1-2-architects",
+    "name": "1+1>2 Architects",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "not_found",
+    "notes": "No 1plus1greaterthan2 domain. The firm's site hoangthuchao.vn shows a white PNG text logo 'HOANG THUC HAO ARCHITECTS' (not a '1+1>2' mark). No vector; not redrawable faithfully."
+  },
+  {
+    "id": "h-p-architects",
+    "name": "H&P Architects",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hpa.vn/wp-content/themes/hpa/images/logo.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/h-p-architects.svg",
+      "tile": "logos/kien-truc/h-p-architects-tile.svg"
+    },
+    "notes": "hpa.vn Organization logo is a 365px JPG of a green (#429627) geometric 'hp' shape; redrawn exactly from measurements (lines + circular arcs)."
+  },
+  {
+    "id": "tropical-space",
+    "name": "Tropical Space",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "not_found",
+    "notes": "tropicalspace.vn is a blank stub; the firm site (tropicalspaceil.com per Archilovers) has only a 263x70 JPG 'TROPICAL SPACE' + tagline in a sans typeface. No vector."
+  },
+  {
+    "id": "g8a-architecture",
+    "name": "G8A Architecture",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://g8a-architects.com/wp-content/themes/G8A/dist/images/1.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/g8a-architecture.svg",
+      "tile": "logos/kien-truc/g8a-architecture-tile.svg"
+    },
+    "notes": "Official site is g8a-architects.com (the hinted domains do not resolve). Header SVG uses mix-blend-mode:multiply and a <style>; overlaps flattened into explicit black shapes (red x #00A0FF multiply = black), all fills inlined."
+  },
+  {
+    "id": "ho-khue-architects",
+    "name": "Ho Khue Architects",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "not_found",
+    "notes": "DOUBTFUL: hokhuearchitects.com header logo is a 90x126 PNG reading 'ALPES Green Design & Build', not a Ho Khue mark. No vector; left out."
+  },
+  {
+    "id": "sanuki-daisuke",
+    "name": "Sanuki Daisuke",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "not_found",
+    "notes": "s-d-a.jp is an unrelated firm (Suzuki Design Associates); sanukidaisuke.com does not resolve; ArchDaily lists sanukiar.com which is a 'Coming Soon' page. No logo found."
+  },
+  {
+    "id": "archetype-vietnam",
+    "name": "Archetype Vietnam",
+    "group": "Kiến trúc & thiết kế",
+    "mccs": [
+      "8911"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.archetype-group.com/wp-content/uploads/2022/08/Archetype-Group-Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/archetype-vietnam.svg",
+      "tile": "logos/kien-truc/archetype-vietnam-tile.svg"
+    },
+    "notes": "Site header SVG of the 'archetype group' logo (gradient swoosh kept as linearGradients). This is the parent Archetype Group mark; no separate Archetype Vietnam logo found."
+  },
+  {
+    "id": "nha-xinh",
+    "name": "Nhà Xinh",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "not_found",
+    "notes": "Only PNGs on nhaxinh.com (the 2025 logo is a 'nhà xinh' wordmark in a box outline). The lettering is a specific typeface and cannot be redrawn faithfully by hand."
+  },
+  {
+    "id": "jysk",
+    "name": "JYSK",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://jysk.vn/static/version1788941208/frontend/JYSK/default/vi_VN/images/logo.svg",
+    "tile_background": "#143C8A",
+    "files": {
+      "logo": "logos/noi-that/jysk.svg",
+      "tile": "logos/noi-that/jysk-tile.svg"
+    },
+    "notes": "Official logo.svg from jysk.vn (blue #143C8A; the Commons version uses an older #034694). Full logo includes the blue box; the tile puts the white goose and wordmark on a blue background."
+  },
+  {
+    "id": "an-cuong",
+    "name": "An Cường",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://ancuong.com/template/images/logo.svg",
+    "tile_background": "#5D5D5F",
+    "files": {
+      "logo": "logos/noi-that/an-cuong.svg",
+      "tile": "logos/noi-that/an-cuong-tile.svg"
+    },
+    "notes": "Official header logo.svg (referenced from app.css). The site file has a white wordmark for the dark header; it was recoloured to #5d5d5f to match the brand's on-white logo (og:image ancuong-logo.jpg). Tile uses the square mark alone on the brand grey."
+  },
+  {
+    "id": "index-living-mall",
+    "name": "Index Living Mall",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://investor.indexlivingmall.com/themes/default/assets/static/images/default/logo-ilm.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/noi-that/index-living-mall.svg",
+      "tile": "logos/noi-that/index-living-mall-tile.svg"
+    },
+    "notes": "Official SVG from Index Living Mall's investor site. The Vietnamese domain did not resolve."
+  },
+  {
+    "id": "baya",
+    "name": "BAYA",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "not_found",
+    "notes": "Only a PNG on baya.vn; no SVG in the HTML or CSS. The custom rounded 'baya' lettering is not something that can be redrawn faithfully."
+  },
+  {
+    "id": "kohler",
+    "name": "Kohler",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kohler_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/noi-that/kohler.svg",
+      "tile": "logos/noi-that/kohler-tile.svg"
+    },
+    "notes": "Commons file (black wordmark with ®), cross-checked against worldvectorlogo's kohler-1.svg. kohler.com returned 403, so the current colour was not confirmed on the official site."
+  },
+  {
+    "id": "hafele",
+    "name": "Hafele",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://cdn.worldvectorlogo.com/logos/hafele.svg",
+    "tile_background": "#CC2229",
+    "files": {
+      "logo": "logos/noi-that/hafele.svg",
+      "tile": "logos/noi-that/hafele-tile.svg"
+    },
+    "notes": "Third-party source (worldvectorlogo), because hafele.com and hafele.com.vn returned 403 and Wikipedia has only a PNG. Red #CC2229 is from that file and is not confirmed against an official brand spec. White background square removed. Tile: white wordmark on red."
+  },
+  {
+    "id": "malloca",
+    "name": "Malloca",
+    "group": "Nội thất",
+    "mccs": [
+      "5712",
+      "5719"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://bizweb.dktcdn.net/100/567/847/themes/1041000/assets/logo.svg",
+    "tile_background": "#163851",
+    "files": {
+      "logo": "logos/noi-that/malloca.svg",
+      "tile": "logos/noi-that/malloca-tile.svg"
+    },
+    "notes": "Official header logo.svg from malloca.com (gold mark and wordmark plus white tagline on a navy #163851 panel, which is kept in the full logo). Tile: navy background, mark and MALLOCA wordmark, no tagline."
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Samsung_wordmark.svg",
+    "tile_background": "#1428A0",
+    "files": {
+      "logo": "logos/dien-tu/samsung.svg",
+      "tile": "logos/dien-tu/samsung-tile.svg"
+    },
+    "notes": "Current blue wordmark (#1428A0). Tile: white wordmark on Samsung blue."
+  },
+  {
+    "id": "lg",
+    "name": "LG",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.lg.com/content/dam/lge/common/logo/logo-lg-100-44.svg",
+    "tile_background": "#A50034",
+    "files": {
+      "logo": "logos/dien-tu/lg.svg",
+      "tile": "logos/dien-tu/lg-tile.svg"
+    },
+    "notes": "Official header SVG from lg.com/vn (face #A50034 + grey #707070 LG). Tile: white face symbol only on LG red."
+  },
+  {
+    "id": "sony",
+    "name": "Sony",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sony_logo.svg",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/dien-tu/sony.svg",
+      "tile": "logos/dien-tu/sony-tile.svg"
+    },
+    "notes": "Black wordmark. Tile: white wordmark on black."
+  },
+  {
+    "id": "panasonic",
+    "name": "Panasonic",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Panasonic_logo_(Blue).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/panasonic.svg",
+      "tile": "logos/dien-tu/panasonic-tile.svg"
+    },
+    "notes": "Blue wordmark, source colour #0056A8 (not checked against panasonic.com, which blocks automated fetches). Tile: full-colour on white."
+  },
+  {
+    "id": "toshiba",
+    "name": "Toshiba",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Toshiba_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/toshiba.svg",
+      "tile": "logos/dien-tu/toshiba-tile.svg"
+    },
+    "notes": "Red wordmark #E61E1E on white."
+  },
+  {
+    "id": "sharp",
+    "name": "Sharp",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sharp_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/sharp.svg",
+      "tile": "logos/dien-tu/sharp-tile.svg"
+    },
+    "notes": "Red wordmark #E6000D on white."
+  },
+  {
+    "id": "hitachi",
+    "name": "Hitachi",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hitachi_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/hitachi.svg",
+      "tile": "logos/dien-tu/hitachi-tile.svg"
+    },
+    "notes": "Black wordmark on white."
+  },
+  {
+    "id": "daikin",
+    "name": "Daikin",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:DAIKIN_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/daikin.svg",
+      "tile": "logos/dien-tu/daikin-tile.svg"
+    },
+    "notes": "Full logo = triangle mark + DAIKIN wordmark. Tile: triangle symbol alone on white, as the brief allows; the full logo could go on the tile instead if the mark alone is too abstract."
+  },
+  {
+    "id": "electrolux",
+    "name": "Electrolux",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Electrolux_2015.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/electrolux.svg",
+      "tile": "logos/dien-tu/electrolux-tile.svg"
+    },
+    "notes": "Current (2015) logo, navy #041E41. Tile: navy square symbol alone on white (subpaths split from the source path)."
+  },
+  {
+    "id": "philips",
+    "name": "Philips",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Philips_logo_new.svg",
+    "tile_background": "#0B5ED7",
+    "files": {
+      "logo": "logos/dien-tu/philips.svg",
+      "tile": "logos/dien-tu/philips-tile.svg"
+    },
+    "notes": "Current wordmark #0B5ED7 (no shield). Tile: white wordmark on Philips blue."
+  },
+  {
+    "id": "xiaomi",
+    "name": "Xiaomi",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Xiaomi_logo_(2021-).svg",
+    "tile_background": "#FF6900",
+    "files": {
+      "logo": "logos/dien-tu/xiaomi.svg",
+      "tile": "logos/dien-tu/xiaomi-tile.svg"
+    },
+    "notes": "2021+ squircle logo. Tile: white mi glyph on #FF6900, same placement as in the original 512 box."
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/apple.svg",
+      "tile": "logos/dien-tu/apple-tile.svg"
+    },
+    "notes": "Black apple on white."
+  },
+  {
+    "id": "sunhouse",
+    "name": "Sunhouse",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "not_found",
+    "notes": "Only PNG on the official site (also /themes/1000000/assets/css/images/logoText.png). Nothing on Commons or worldvectorlogo. Custom wordmark in a red oval on a teal shield, which can't be redrawn faithfully."
+  },
+  {
+    "id": "kangaroo",
+    "name": "Kangaroo",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "not_found",
+    "notes": "Only a 316x60 PNG on kangaroo.vn. The worldvectorlogo kangaroo SVGs belong to other brands. Custom italic orange \"1K\" + green lettering, which can't be redrawn faithfully."
+  },
+  {
+    "id": "dien-quang",
+    "name": "Điện Quang",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "not_found",
+    "notes": "Only a 200x91 PNG on dienquang.com. vi.wikipedia has only Logo_Dien_Quang.jpg. Custom red lowercase wordmark, which can't be redrawn faithfully."
+  },
+  {
+    "id": "rang-dong",
+    "name": "Rạng Đông",
+    "group": "Điện tử & gia dụng",
+    "mccs": [
+      "5722",
+      "5732"
+    ],
+    "status": "not_found",
+    "notes": "Only PNG on rangdong.com.vn (logonew.png 424x134, logo.png). Red sun emblem + script wordmark, which can't be redrawn faithfully."
+  },
+  {
+    "id": "dell",
+    "name": "Dell",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dell_logo_2021.svg",
+    "tile_background": "#007DB8",
+    "files": {
+      "logo": "logos/may-tinh/dell.svg",
+      "tile": "logos/may-tinh/dell-tile.svg"
+    },
+    "notes": "Plain DELL wordmark (the grey \"Technologies\" path removed), Dell Blue #007DB8. Tile is the wordmark in white on Dell Blue. dell.com header now shows the black \"DELL Technologies\" lockup."
+  },
+  {
+    "id": "hp",
+    "name": "HP",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/hp.svg",
+      "tile": "logos/may-tinh/hp-tile.svg"
+    },
+    "notes": "2012 circle logo, #0096D6. The hp.com header uses the same glyph (inline symbol, currentColor)."
+  },
+  {
+    "id": "lenovo",
+    "name": "Lenovo",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lenovo_logo_2015.svg",
+    "tile_background": "#E60012",
+    "files": {
+      "logo": "logos/may-tinh/lenovo.svg",
+      "tile": "logos/may-tinh/lenovo-tile.svg"
+    },
+    "notes": "2015 wordmark. Tile is the wordmark in white on red, as in Lenovo's red-box logo."
+  },
+  {
+    "id": "asus",
+    "name": "ASUS",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:ASUS_Logo-neu.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/asus.svg",
+      "tile": "logos/may-tinh/asus-tile.svg"
+    },
+    "notes": "Current ASUS wordmark in black (asus.com uses mono versions). The blue tagline variant was not used."
+  },
+  {
+    "id": "acer",
+    "name": "Acer",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Acer_2011.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/acer.svg",
+      "tile": "logos/may-tinh/acer-tile.svg"
+    },
+    "notes": "2011 green wordmark #83B81A."
+  },
+  {
+    "id": "bkav",
+    "name": "BKAV",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.bkav.com/Bkav2021Theme/imageTheme/logo.svg",
+    "tile_background": "#FF6E01",
+    "files": {
+      "logo": "logos/may-tinh/bkav.svg",
+      "tile": "logos/may-tinh/bkav-tile.svg"
+    },
+    "notes": "bkav.com.vn redirects to bkav.com. Header logo SVG, orange #FF6E01 with the registered-trademark sign. Tile is the logo in white on orange. Matches Commons File:Logo_Bkav.svg."
+  },
+  {
+    "id": "canon",
+    "name": "Canon",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Canon_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/canon.svg",
+      "tile": "logos/may-tinh/canon-tile.svg"
+    },
+    "notes": "Red wordmark #CC0000. Matches the global.canon header logo."
+  },
+  {
+    "id": "logitech",
+    "name": "Logitech",
+    "group": "Máy tính & thiết bị",
+    "mccs": [
+      "5732",
+      "5045"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logitech_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/logitech.svg",
+      "tile": "logos/may-tinh/logitech-tile.svg"
+    },
+    "notes": "2015 lowercase \"logitech\" wordmark in black. The logitech.com header uses a PNG sprite, so Commons was used."
+  },
+  {
+    "id": "nguyen-kim",
+    "name": "Nguyễn Kim",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://cdn.nguyenkimmall.com/images/logo_webnk1.svg",
+    "tile_background": "#FF383C",
+    "files": {
+      "logo": "logos/chuoi-dien-may/nguyen-kim.svg",
+      "tile": "logos/chuoi-dien-may/nguyen-kim-tile.svg"
+    },
+    "notes": "Header logo SVG used by nguyenkim.com, red #FF383C. A \".com\" variant (logo_webnk.svg) also exists. Tile is the wordmark in white on red, as on the site header (Logo_NK.svg is the white version)."
+  },
+  {
+    "id": "mediamart",
+    "name": "MediaMart",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "not_found",
+    "notes": "Only a raster logo exists: a 259x39 white PNG set as a CSS background. favicon.svg just wraps a PNG. There is nothing on Commons or vi.wikipedia, and worldvectorlogo has nothing either. The italic script wordmark with its swirl symbol cannot be redrawn faithfully."
+  },
+  {
+    "id": "pico",
+    "name": "Pico",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://cdn.pico.vn/2025/07/02/175142513475598173946.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/chuoi-dien-may/pico.svg",
+      "tile": "logos/chuoi-dien-may/pico-tile.svg"
+    },
+    "notes": "Organization logo from the pico.vn JSON-LD (2025): red mark plus \"Pico\" wordmark with the registered-trademark sign."
+  },
+  {
+    "id": "dien-may-hc",
+    "name": "Điện Máy HC",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hc.com.vn/ords/r/website/888/files/static/v6368/logo_yellow_144.png",
+    "tile_background": "#0066B3",
+    "files": {
+      "logo": "logos/chuoi-dien-may/dien-may-hc.svg",
+      "tile": "logos/chuoi-dien-may/dien-may-hc-tile.svg"
+    },
+    "notes": "No vector source exists; hc.com.vn serves PNGs only. Redrawn from the 144x82 PNG as geometry: flagged H, C ring with an inner dot, and a thin gap arc. An overlay check matched within about 1px. The small registered-trademark sign was left out. The full logo is blue #0066B3. The tile is yellow #FFF100 on blue, matching the site favicon."
+  },
+  {
+    "id": "hoang-ha-mobile",
+    "name": "Hoàng Hà Mobile",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://hoanghamobile.com/Assets/img/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/chuoi-dien-may/hoang-ha-mobile.svg",
+      "tile": "logos/chuoi-dien-may/hoang-ha-mobile-tile.svg"
+    },
+    "notes": "Header SVG, served brotli-compressed. Its colours came from a <style> with nth-of-type rules, now inlined: mark #009981/#00483d, \"HOANGHA\" #00483d, \"MOBILE.COM\" #009981. The tile uses the full logo, so the text is small."
+  },
+  {
+    "id": "di-dong-viet",
+    "name": "Di Động Việt",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://didongviet.vn/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/chuoi-dien-may/di-dong-viet.svg",
+      "tile": "logos/chuoi-dien-may/di-dong-viet-tile.svg"
+    },
+    "notes": "Header logo: black and red D mark plus \"didongviet.vn\" wordmark. The source had no viewBox; one was added. The tile uses the D mark alone."
+  },
+  {
+    "id": "phong-vu",
+    "name": "Phong Vũ",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://shopfront-cdn.tekoapis.com/static/phongvu/logo-full.svg",
+    "tile_background": "#1435C3",
+    "files": {
+      "logo": "logos/chuoi-dien-may/phong-vu.svg",
+      "tile": "logos/chuoi-dien-may/phong-vu-tile.svg"
+    },
+    "notes": "Full logo from the phongvu.vn header (cyan #5FE7FF shapes plus blue #1435C3 \"PHONGVU.VN\"). The tile uses the 4-shape symbol (shopfront-cdn.tekoapis.com/static/phongvu/logo.svg) on the brand blue."
+  },
+  {
+    "id": "gearvn",
+    "name": "GearVN",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://gearvn.com/assets/images/logo-gearvn-color.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/chuoi-dien-may/gearvn.svg",
+      "tile": "logos/chuoi-dien-may/gearvn-tile.svg"
+    },
+    "notes": "Colour header logo: red G triangle, red \"GEARVN\" and dark \"GEARVN.COM\". Its <style> classes were inlined."
+  },
+  {
+    "id": "viettel",
+    "name": "Viettel",
+    "group": "Viễn thông",
+    "mccs": [
+      "4814",
+      "4899"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Viettel_Group_en_logo.svg",
+    "tile_background": "#EE0033",
+    "files": {
+      "logo": "logos/vien-thong/viettel.svg",
+      "tile": "logos/vien-thong/viettel-tile.svg"
+    },
+    "notes": "Current red 'viettel' wordmark (2021 identity). Black 'your way' tagline removed. Tile: white wordmark on Viettel red."
+  },
+  {
+    "id": "vnpt",
+    "name": "VNPT",
+    "group": "Viễn thông",
+    "mccs": [
+      "4814",
+      "4899"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://en.wikipedia.org/wiki/File:Logo_of_VNPT.svg",
+    "tile_background": "#1265B6",
+    "files": {
+      "logo": "logos/vien-thong/vnpt.svg",
+      "tile": "logos/vien-thong/vnpt-tile.svg"
+    },
+    "notes": "enwiki local file. Fills normalised to #1265B6; a stray outline-only overlay on the 'V' (fill none + 0.45 stroke) dropped. Tile: white globe symbol on VNPT blue."
+  },
+  {
+    "id": "mobifone",
+    "name": "MobiFone",
+    "group": "Viễn thông",
+    "mccs": [
+      "4814",
+      "4899"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:MobiFone_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/mobifone.svg",
+      "tile": "logos/vien-thong/mobifone-tile.svg"
+    },
+    "notes": "Blue 'mobi' + red 'fone' wordmark; two-colour so tile is white with full-colour logo."
+  },
+  {
+    "id": "fpt-telecom",
+    "name": "FPT Telecom",
+    "group": "Viễn thông",
+    "mccs": [
+      "4814",
+      "4899"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://fpt.vn/_next/static/media/logo-ftel.06605224.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/fpt-telecom.svg",
+      "tile": "logos/vien-thong/fpt-telecom-tile.svg"
+    },
+    "notes": "Full logo = 'FPT Telecom' lockup served by fpt.vn header (drop-shadow filter removed). Tile = FPT corporate mark from https://commons.wikimedia.org/wiki/File:FPT_logo_2010.svg."
+  }
+]

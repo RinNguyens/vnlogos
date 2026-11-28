@@ -1,0 +1,506 @@
+[
+  {
+    "id": "pho-bo",
+    "name": "Phở bò",
+    "english": "Beef noodle soup",
+    "region": "bac",
+    "place": "Hà Nội",
+    "description": "Nước dùng xương bò ninh trong, bánh phở mềm, thịt tái và chín, hành lá, rau mùi, chanh ớt.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "PHỞ BÒ",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "bun-cha",
+    "name": "Bún chả",
+    "english": "Grilled pork with rice vermicelli",
+    "region": "bac",
+    "place": "Hà Nội",
+    "description": "Chả viên và chả miếng nướng than hoa, ngâm nước mắm chua ngọt với đu đủ xanh, cà rốt; ăn cùng bún và rau sống.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "BÚN CHẢ",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "bun-thang",
+    "name": "Bún thang",
+    "english": "Chicken vermicelli soup with egg ribbons",
+    "region": "bac",
+    "place": "Hà Nội",
+    "description": "Bún trong nước gà ngọt thanh, xếp trứng tráng thái chỉ, gà xé, giò lụa, nấm hương, ruốc tôm, chấm chút mắm tôm.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "BÚN THANG",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "cha-ca-la-vong",
+    "name": "Chả cá Lã Vọng",
+    "english": "Turmeric fish with dill",
+    "region": "bac",
+    "place": "Phố Chả Cá, Hà Nội",
+    "description": "Cá lăng ướp nghệ, riềng, mẻ; rán xèo xèo trong chảo gang trên bếp than cùng thì là, hành lá, lạc rang.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "CHẢ CÁ LÃ VỌNG",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "banh-cuon",
+    "name": "Bánh cuốn",
+    "english": "Steamed rice rolls",
+    "region": "bac",
+    "place": "Thanh Trì, Hà Nội",
+    "description": "Lá bánh tráng hơi mỏng như lụa, cuộn nhân thịt băm mộc nhĩ, rắc hành phi; ăn kèm chả quế và nước chấm.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "BÁNH CUỐN",
+      "THANH TRÌ"
+    ]
+  },
+  {
+    "id": "bun-dau-mam-tom",
+    "name": "Bún đậu mắm tôm",
+    "english": "Fried tofu and vermicelli with shrimp paste",
+    "region": "bac",
+    "place": "Hà Nội",
+    "description": "Mẹt tre lót lá chuối: đậu rán vàng, bún lá, thịt luộc, chả cốm, dưa chuột, tía tô, bát mắm tôm đánh bọt.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "BÚN ĐẬU MẮM TÔM",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "banh-chung",
+    "name": "Bánh chưng",
+    "english": "Square sticky rice cake",
+    "region": "bac",
+    "place": "Đồng bằng Bắc Bộ",
+    "description": "Gạo nếp, đậu xanh, thịt ba chỉ gói lá dong vuông vức, buộc lạt giang, luộc gần mười tiếng đón Tết.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "BÁNH CHƯNG",
+      "BẮC BỘ"
+    ]
+  },
+  {
+    "id": "nem-ran",
+    "name": "Nem rán",
+    "english": "Fried spring rolls",
+    "region": "bac",
+    "place": "Hà Nội",
+    "description": "Bánh đa nem cuốn thịt, miến, mộc nhĩ, cà rốt, rán giòn vàng ruộm; chấm nước mắm pha có đu đủ, cà rốt.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "NEM RÁN",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "xoi-xeo",
+    "name": "Xôi xéo",
+    "english": "Turmeric sticky rice with mung bean",
+    "region": "bac",
+    "place": "Hà Nội",
+    "description": "Xôi nếp nhuộm nghệ vàng óng, đậu xanh đồ chín thái mỏng như lụa, mỡ nước và hành phi giòn trên lá chuối.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "XÔI XÉO",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "ca-phe-trung",
+    "name": "Cà phê trứng",
+    "english": "Egg coffee",
+    "region": "bac",
+    "place": "Phố cổ Hà Nội",
+    "description": "Lòng đỏ trứng đánh bông với sữa đặc phủ lên cà phê nóng; tách đặt trong bát nước ấm để giữ nhiệt.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "CÀ PHÊ TRỨNG",
+      "HÀ NỘI"
+    ]
+  },
+  {
+    "id": "banh-da-cua",
+    "name": "Bánh đa cua",
+    "english": "Red rice noodles in crab soup",
+    "region": "bac",
+    "place": "Hải Phòng",
+    "description": "Sợi bánh đa đỏ dai, nước riêu cua đồng gạch vàng, chả lá lốt, tóp mỡ, rau muống và hành phi.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "BÁNH ĐA CUA",
+      "HẢI PHÒNG"
+    ]
+  },
+  {
+    "id": "cha-muc",
+    "name": "Chả mực",
+    "english": "Fried squid cakes",
+    "region": "bac",
+    "place": "Hạ Long, Quảng Ninh",
+    "description": "Mực tươi giã tay bằng cối đá, nặn bánh rồi chiên vàng; vỏ giòn, ruột dai sần sật, chấm tương ớt.",
+    "background": "#E3E9F3",
+    "color": "#1C2541",
+    "seal": [
+      "CHẢ MỰC",
+      "HẠ LONG"
+    ]
+  },
+  {
+    "id": "bun-bo-hue",
+    "name": "Bún bò Huế",
+    "english": "Spicy lemongrass beef noodle soup",
+    "region": "trung",
+    "place": "Huế",
+    "description": "Nước dùng ninh xương với sả và mắm ruốc, sa tế đỏ; sợi bún to, bắp bò, giò heo, chả Huế, huyết.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "BÚN BÒ HUẾ",
+      "CỐ ĐÔ"
+    ]
+  },
+  {
+    "id": "mi-quang",
+    "name": "Mì Quảng",
+    "english": "Turmeric noodles with shrimp and pork",
+    "region": "trung",
+    "place": "Quảng Nam",
+    "description": "Sợi mì vàng nghệ, chan ít nước nhân; tôm, thịt, trứng cút, đậu phộng rang và bánh tráng mè bẻ giòn.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "MÌ QUẢNG",
+      "QUẢNG NAM"
+    ]
+  },
+  {
+    "id": "cao-lau",
+    "name": "Cao lầu",
+    "english": "Chewy noodles with char siu and croutons",
+    "region": "trung",
+    "place": "Hội An",
+    "description": "Sợi mì vàng nâu dai, xá xíu, tóp giòn, giá và rau Trà Quế; chan chút nước sốt đậm, ăn kèm chanh ớt.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "CAO LẦU",
+      "HỘI AN"
+    ]
+  },
+  {
+    "id": "banh-beo",
+    "name": "Bánh bèo chén",
+    "english": "Steamed rice cakes in little saucers",
+    "region": "trung",
+    "place": "Huế",
+    "description": "Bột gạo hấp trong chén nhỏ, rắc tôm chấy đỏ cam, tóp mỡ, mỡ hành; xếp mẹt, chan nước mắm ngọt.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "BÁNH BÈO",
+      "HUẾ"
+    ]
+  },
+  {
+    "id": "banh-bot-loc",
+    "name": "Bánh bột lọc",
+    "english": "Clear tapioca shrimp dumplings",
+    "region": "trung",
+    "place": "Huế",
+    "description": "Vỏ bột năng trong veo thấy cả tôm đỏ và thịt ba chỉ bên trong, gói lá chuối hấp, chấm nước mắm ớt.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "BÁNH BỘT LỌC",
+      "HUẾ"
+    ]
+  },
+  {
+    "id": "com-hen",
+    "name": "Cơm hến",
+    "english": "Rice with baby clams",
+    "region": "trung",
+    "place": "Cồn Hến, Huế",
+    "description": "Cơm nguội trộn hến xào, tóp mỡ, bắp chuối, khế, đậu phộng, bánh tráng, ớt tương; chan nước hến.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "CƠM HẾN",
+      "CỒN HẾN"
+    ]
+  },
+  {
+    "id": "nem-lui",
+    "name": "Nem lụi",
+    "english": "Pork on lemongrass skewers",
+    "region": "trung",
+    "place": "Huế",
+    "description": "Thịt heo quết nhuyễn quấn quanh que sả, nướng than; cuốn bánh tráng với rau sống, chấm nước lèo gan đậu phộng.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "NEM LỤI",
+      "HUẾ"
+    ]
+  },
+  {
+    "id": "banh-mi-hoi-an",
+    "name": "Bánh mì Hội An",
+    "english": "Hội An baguette sandwich",
+    "region": "trung",
+    "place": "Hội An",
+    "description": "Vỏ giòn rụm, ruột xốp; pa tê, xá xíu, chả lụa, dưa leo, đồ chua, rau mùi, ớt và nước sốt riêng của quán.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "BÁNH MÌ",
+      "HỘI AN"
+    ]
+  },
+  {
+    "id": "banh-can",
+    "name": "Bánh căn",
+    "english": "Clay-mould rice cakes",
+    "region": "trung",
+    "place": "Phan Rang, Ninh Thuận",
+    "description": "Bột gạo đổ vào khuôn đất nung trên bếp than, nhân trứng cút hoặc tôm mực; chấm nước mắm, mỡ hành.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "BÁNH CĂN",
+      "PHAN RANG"
+    ]
+  },
+  {
+    "id": "bun-cha-ca",
+    "name": "Bún chả cá",
+    "english": "Fish cake noodle soup",
+    "region": "trung",
+    "place": "Đà Nẵng",
+    "description": "Chả cá chiên và chả hấp, bí đỏ, cà chua, thơm trong nước dùng xương cá ngọt; thêm thì là, tiêu.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "BÚN CHẢ CÁ",
+      "ĐÀ NẴNG"
+    ]
+  },
+  {
+    "id": "com-ga",
+    "name": "Cơm gà",
+    "english": "Turmeric chicken rice",
+    "region": "trung",
+    "place": "Hội An · Tam Kỳ",
+    "description": "Cơm nấu nước luộc gà nhuộm nghệ, gà ta xé trộn hành tây, rau răm; ăn kèm gỏi đu đủ và tương ớt.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "CƠM GÀ",
+      "HỘI AN"
+    ]
+  },
+  {
+    "id": "banh-trang-cuon-thit-heo",
+    "name": "Bánh tráng cuốn thịt heo",
+    "english": "Boiled pork rice paper rolls",
+    "region": "trung",
+    "place": "Đà Nẵng",
+    "description": "Thịt heo luộc thái mỏng, cuốn bánh tráng cùng rau sống, dưa leo, chuối chát; chấm mắm nêm pha thơm.",
+    "background": "#F4E6CB",
+    "color": "#5B2C6F",
+    "seal": [
+      "BÁNH TRÁNG THỊT HEO",
+      "ĐÀ NẴNG"
+    ]
+  },
+  {
+    "id": "com-tam",
+    "name": "Cơm tấm",
+    "english": "Broken rice with grilled pork chop",
+    "region": "nam",
+    "place": "Sài Gòn",
+    "description": "Gạo tấm, sườn cốt lết nướng mật ong, bì, chả trứng, trứng ốp la, mỡ hành, đồ chua, chén nước mắm ngọt.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "CƠM TẤM",
+      "SÀI GÒN"
+    ]
+  },
+  {
+    "id": "banh-xeo",
+    "name": "Bánh xèo",
+    "english": "Crispy turmeric crêpe",
+    "region": "nam",
+    "place": "Miền Tây",
+    "description": "Bột gạo pha nghệ và nước cốt dừa đổ chảo giòn rụm, nhân tôm, thịt, giá; cuốn cải bẹ xanh, chấm nước mắm.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "BÁNH XÈO",
+      "MIỀN TÂY"
+    ]
+  },
+  {
+    "id": "goi-cuon",
+    "name": "Gỏi cuốn",
+    "english": "Fresh spring rolls",
+    "region": "nam",
+    "place": "Sài Gòn",
+    "description": "Bánh tráng cuốn tôm, thịt luộc, bún, xà lách, rau thơm, cọng hẹ; chấm tương đen đậu phộng.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "GỎI CUỐN",
+      "SÀI GÒN"
+    ]
+  },
+  {
+    "id": "hu-tieu-nam-vang",
+    "name": "Hủ tiếu Nam Vang",
+    "english": "Phnom Penh-style noodle soup",
+    "region": "nam",
+    "place": "Sài Gòn",
+    "description": "Sợi hủ tiếu dai, nước lèo xương ngọt; tôm, gan, thịt bằm, trứng cút, tỏi phi, cần tây và hẹ.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "HỦ TIẾU NAM VANG",
+      "SÀI GÒN"
+    ]
+  },
+  {
+    "id": "banh-khot",
+    "name": "Bánh khọt",
+    "english": "Mini coconut rice cakes with shrimp",
+    "region": "nam",
+    "place": "Vũng Tàu",
+    "description": "Bánh nhỏ đổ khuôn gang, đáy giòn, mặt mềm béo nước cốt dừa, con tôm tươi trên mặt; cuốn xà lách, cải.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "BÁNH KHỌT",
+      "VŨNG TÀU"
+    ]
+  },
+  {
+    "id": "lau-mam",
+    "name": "Lẩu mắm",
+    "english": "Fermented fish hotpot",
+    "region": "nam",
+    "place": "Cần Thơ · miền Tây",
+    "description": "Nước lẩu nấu mắm cá linh, cá sặc; nhúng bông súng, bông điên điển, cà tím, tôm, mực, cá, thịt ba rọi.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "LẨU MẮM",
+      "MIỀN TÂY"
+    ]
+  },
+  {
+    "id": "ca-loc-nuong-trui",
+    "name": "Cá lóc nướng trui",
+    "english": "Straw-grilled snakehead fish",
+    "region": "nam",
+    "place": "Đồng bằng sông Cửu Long",
+    "description": "Cá lóc đồng xiên que tre, nướng trui trên rơm đến cháy da, tách thịt trắng; cuốn bánh tráng, rau sống.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "CÁ LÓC NƯỚNG TRUI",
+      "MIỀN TÂY"
+    ]
+  },
+  {
+    "id": "ca-kho-to",
+    "name": "Cá kho tộ",
+    "english": "Caramelised fish in a clay pot",
+    "region": "nam",
+    "place": "Miền Tây",
+    "description": "Cá kho trong tộ đất với nước màu dừa, nước mắm, tiêu, ớt; kho lửa liu riu đến khi sệt kẹo, bóng nâu.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "CÁ KHO TỘ",
+      "MIỀN TÂY"
+    ]
+  },
+  {
+    "id": "banh-canh-cua",
+    "name": "Bánh canh cua",
+    "english": "Thick tapioca noodles in crab soup",
+    "region": "nam",
+    "place": "Sài Gòn",
+    "description": "Sợi bột lọc to dai, nước sệt cam đỏ màu gạch cua; càng cua, thịt cua, trứng cút, huyết, hành phi.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "BÁNH CANH CUA",
+      "SÀI GÒN"
+    ]
+  },
+  {
+    "id": "che-ba-mau",
+    "name": "Chè ba màu",
+    "english": "Three-colour bean dessert",
+    "region": "nam",
+    "place": "Sài Gòn",
+    "description": "Đậu đỏ, đậu xanh đánh nhuyễn, thạch lá dứa xanh, nước cốt dừa và đá bào xếp lớp trong ly cao.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "CHÈ BA MÀU",
+      "SÀI GÒN"
+    ]
+  },
+  {
+    "id": "banh-tet",
+    "name": "Bánh tét",
+    "english": "Cylindrical sticky rice cake",
+    "region": "nam",
+    "place": "Nam Bộ",
+    "description": "Nếp, đậu xanh, thịt mỡ cuộn tròn trong lá chuối, buộc lạt; cắt khoanh ăn cùng củ kiệu ngày Tết.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "BÁNH TÉT",
+      "NAM BỘ"
+    ]
+  },
+  {
+    "id": "ca-phe-sua-da",
+    "name": "Cà phê sữa đá",
+    "english": "Iced coffee with condensed milk",
+    "region": "nam",
+    "place": "Sài Gòn",
+    "description": "Cà phê Robusta nhỏ giọt qua phin nhôm xuống lớp sữa đặc, khuấy đều rồi đổ lên ly đá.",
+    "background": "#DCEAD3",
+    "color": "#2F5A2A",
+    "seal": [
+      "CÀ PHÊ SỮA ĐÁ",
+      "SÀI GÒN"
+    ]
+  }
+]
