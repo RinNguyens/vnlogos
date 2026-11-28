@@ -1,5 +1,5 @@
 import { createContext, createElement, useContext, useState } from "react";
-import { getBank, getBrand, logoUrl } from "./index.js";
+import { getBank, getBrand, getDish, logoUrl } from "./index.js";
 
 const BaseUrl = createContext("/logos");
 
@@ -92,6 +92,34 @@ export function BankLogo({ bank, height = 24, variant = "color", color, src, bas
     onError: () => setFailed(true),
     ...rest,
     style: { height, width: "auto", display: "inline-block", ...style },
+  });
+}
+
+/**
+ * Vietnamese dish logo, square. `variant="icon"` is the drawing (add `tile` to set it on
+ * its region's colour); `variant="seal"` is the round stamp with the dish's name.
+ * <DishLogo dish="pho-bo" size={48} />  ·  <DishLogo dish="bun-bo-hue" variant="seal" size={96} />
+ */
+export function DishLogo({ dish, size = 48, variant = "icon", tile = false, src, baseUrl, style, ...rest }) {
+  const contextBase = useContext(BaseUrl);
+  const entry = typeof dish === "string" ? getDish(dish) : dish;
+  if (!entry) return null;
+  const url = src || logoUrl(entry, baseUrl || contextBase, variant);
+  const onTile = tile && variant !== "seal";
+  return createElement("img", {
+    src: url,
+    alt: entry.name,
+    width: size,
+    height: size,
+    draggable: false,
+    ...rest,
+    style: {
+      width: size,
+      height: size,
+      display: "inline-block",
+      ...(onTile ? { background: entry.background, borderRadius: Math.round(size * 0.24) } : null),
+      ...style,
+    },
   });
 }
 

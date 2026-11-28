@@ -417,3 +417,22 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
 .canvas.mono-on .wm-mask { display: block; }
 .canvas.mono-on img.wm { display: none; }
 .canvas[data-bg="dark"] .wm-mask, .canvas[data-bg="brand"] .wm-mask { color: #fff; }
+
+/* Elements with display set (.card is flex) must still honour the hidden attribute. */
+[hidden] { display: none !important; }
+
+/* Dishes */
+.card .stage img.dish { width: 76px; height: 76px; border-radius: 16px; box-shadow: 0 8px 22px -12px rgb(0 0 0 / .6); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+.card:hover .stage img.dish { transform: scale(1.06); }
+.mono .card .stage img.dish { filter: grayscale(1) contrast(1.05); }
+.canvas img.dish-art { width: min(260px, 62%); height: auto; aspect-ratio: 1; }
+.regions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+.region { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 16px; min-width: 0; }
+.region h3 { margin: 0 0 12px; font-size: 15px; }
+.seals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.seals a { display: block; border-radius: 50%; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+.seals a:hover { transform: translateY(-2px) rotate(-4deg); }
+.seals a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.seals img { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) { .regions { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .seals a, .card .stage img.dish { transition: none; } }

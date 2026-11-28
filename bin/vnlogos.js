@@ -11,6 +11,7 @@ const meta = JSON.parse(readFileSync(join(pkgDir, "dist/meta.json"), "utf8"));
 const entries = [
   ...meta.banks.map((e) => ({ kind: "bank", e })),
   ...meta.brands.map((e) => ({ kind: "brand", e })),
+  ...meta.dishes.map((e) => ({ kind: "dish", e })),
 ];
 const byId = new Map(entries.map((x) => [x.e.id, x]));
 
@@ -45,13 +46,13 @@ function suggest(id) {
 
 const commands = {
   help() {
-    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks and ${meta.brands.length} brands from Vietnam
+    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands and ${meta.dishes.length} dishes from Vietnam
 
 ${bold("Usage")}
   npx vnlogos add <id...>       Write React logo components into your project
-  npx vnlogos list [query]      List ids (--banks or --brands to narrow)
+  npx vnlogos list [query]      List ids (--banks, --brands or --dishes to narrow)
   npx vnlogos info <id>         Colours, MCCs, files and aliases
-  npx vnlogos copy <dir>        Copy every logo file (PNG/SVG) into a folder
+  npx vnlogos copy <dir>        Copy every logo file (PNG/SVG) into a folder (--banks, --brands, --dishes)
 
 ${bold("add options")}
   --dir <path>      Where components go (default: src/components/logos or components/logos)
@@ -60,7 +61,9 @@ ${bold("add options")}
 
 ${bold("Examples")}
   npx vnlogos add vcb tcb highlands
+  npx vnlogos add pho-bo bun-bo-hue com-tam
   npx vnlogos list coffee
+  npx vnlogos list --dishes hue
   npx vnlogos copy public/logos --banks`);
   },
 
@@ -91,14 +94,14 @@ ${bold("Examples")}
 
   list() {
     const q = fold(args.join(" "));
-    const only = flags.has("banks") ? "bank" : flags.has("brands") ? "brand" : null;
+    const only = flags.has("banks") ? "bank" : flags.has("brands") ? "brand" : flags.has("dishes") ? "dish" : null;
     const rows = entries.filter(({ kind, e }) =>
       (!only || kind === only) &&
-      (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.mccs || [])].join(" ")).includes(q)));
+      (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.mccs || []), e.english || "", e.place || ""].join(" ")).includes(q)));
     if (!rows.length) fail(`Nothing matches "${args.join(" ")}".`);
     const width = Math.max(...rows.map(({ e }) => e.id.length));
     for (const { kind, e } of rows) {
-      const note = kind === "bank" ? "bank" : `${e.category} · MCC ${e.mccs.join(", ")}`;
+      const note = kind === "bank" ? "bank" : kind === "dish" ? `dish · ${e.place}` : `${e.category} · MCC ${e.mccs.join(", ")}`;
       console.log(`${cyan(e.id.padEnd(width))}  ${e.name}  ${dim(note)}`);
     }
     console.log(dim(`\n${rows.length} logos`));
@@ -116,6 +119,13 @@ ${bold("Examples")}
       line("Colours", `${e.background} tile, ${e.foreground} mark "${e.mark}"`);
       if (e.aliases.length) line("Statements", e.aliases.join(", "));
       line("File", e.logo ? `logos/${e.logo.file} (${e.logo.width}×${e.logo.height})` : "none yet");
+    } else if (kind === "dish") {
+      line("English", e.english);
+      line("From", `${e.place} · ${{ bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }[e.region]}`);
+      line("Colours", `${e.background} tile, ${e.color} seal ring`);
+      line("Icon", `logos/${e.logos.icon.file}`);
+      line("Seal", `logos/${e.logos.seal.file}`);
+      console.log(dim(`\n${e.description}`));
     } else {
       line("Colours", `${e.color} primary, ${e.accent} accent`);
       for (const [v, f] of Object.entries(e.logos)) line(v === "color" ? "Colour" : "Mono", `logos/${f.file}`);
@@ -128,8 +138,8 @@ ${bold("Examples")}
   copy() {
     const target = args[0];
     if (!target) fail("Name a folder: npx vnlogos copy public/logos");
-    const only = ["brands", "banks"].filter((k) => flags.has(k));
-    for (const kind of only.length ? only : ["brands", "banks"]) {
+    const only = ["brands", "banks", "dishes"].filter((k) => flags.has(k));
+    for (const kind of only.length ? only : ["brands", "banks", "dishes"]) {
       const dest = resolve(target, kind);
       cpSync(join(logosDir, kind), dest, { recursive: true });
       console.log(`${green("✓")} ${readdirSync(join(logosDir, kind)).length} ${kind} logos → ${relative(process.cwd(), dest) || "."}`);

@@ -1,4 +1,4 @@
-// Lookup helpers shared by the ESM and CommonJS builds. `brands` and `banks` are
+// Lookup helpers shared by the ESM and CommonJS builds. `brands`, `banks` and `dishes` are
 // injected by scripts/build.mjs from data/*.json.
 
 /** Brand by id: `getBrand("gs25")`. */
@@ -11,17 +11,21 @@ export function getBank(id) {
   return bankById.get(id);
 }
 
+/** Dish by id: `getDish("pho-bo")`. */
+export function getDish(id) {
+  return dishById.get(id);
+}
+
 /**
- * Path or URL of a logo file. `entry` is a brand, a bank or a bank logo variant.
+ * Path or URL of a logo file. `entry` is a brand, a bank or a dish; `variant` picks a
+ * bank's "color" or "mono" file, or a dish's "icon" or "seal".
  * `logoUrl(getBrand("gs25"), "/logos")` → "/logos/brands/gs25.png".
+ * `logoUrl(getDish("pho-bo"), "/logos", "seal")` → "/logos/dishes/pho-bo-seal.svg".
  */
 export function logoUrl(entry, baseUrl = "/logos", variant = "color") {
   if (!entry) return undefined;
-  const file = entry.logo
-    ? entry.logo.file
-    : entry.logos && (entry.logos[variant] || entry.logos.color)
-      ? (entry.logos[variant] || entry.logos.color).file
-      : undefined;
+  const pick = entry.logos && (entry.logos[variant] || entry.logos.color || entry.logos.icon);
+  const file = entry.logo ? entry.logo.file : pick ? pick.file : undefined;
   if (!file) return undefined;
   return baseUrl.replace(/\/+$/, "") + "/" + file;
 }
@@ -65,6 +69,7 @@ export function matchBrand(merchant) {
 
 const brandById = new Map(brands.map((b) => [b.id, b]));
 const bankById = new Map(banks.map((b) => [b.id, b]));
+const dishById = new Map(dishes.map((d) => [d.id, d]));
 let cachedIndex;
 
 function brandIndex() {
