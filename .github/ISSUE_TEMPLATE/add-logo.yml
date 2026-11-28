@@ -1,0 +1,30 @@
+name: Add a logo · Thêm logo
+description: Suggest a bank or brand that should be in vnlogos.
+title: "[Add] "
+labels: ["add-logo"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name · Tên
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind · Loại
+      options: [Bank · Ngân hàng, Merchant brand · Thương hiệu]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official logo source · Nguồn logo chính thức
+      description: The brand's website, press kit, App Store page or Wikimedia Commons file.
+    validations:
+      required: true
+  - type: input
+    id: mcc
+    attributes:
+      label: MCC (merchant brands)
+      placeholder: e.g. 5812

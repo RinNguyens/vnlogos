@@ -1,0 +1,38 @@
+# Contributing · Đóng góp
+
+Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
+
+## Add or update a logo · Thêm hoặc sửa logo
+
+1. **Pick an id.** Lower-case kebab-case, no diacritics: `phuc-long`, `bach-hoa-xanh`. Banks use their short code: `vcb`, `tcb`.
+2. **Add the file.**
+   - Merchant brand: `logos/brands/<id>.png`, square, at least 512 px. Use the brand's official app icon or its logo on a square in its own colour.
+   - Bank: `logos/banks/<id>.svg` (preferred) or `.png` at most 240 px high. If a one-colour fill would paint over a detail (HSBC's white square), add a mask version without it as `logos/banks/<id>-mono.svg`. If the logo sits on a solid box and can't be drawn in one colour, set `"oneColour": false`.
+   - SVGs must not contain scripts or event handlers.
+3. **Add the data.**
+   - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`, `mccs`.
+   - Bank, in `data/banks.json`: `id`, `name`, `color`, `accent`, `cardsUrl`.
+4. **Run the checks.**
+
+   ```bash
+   npm test
+   ```
+
+   ```bash
+   npm run readme
+   ```
+
+   The build fails on a missing file, a bad colour, a duplicate id or a non-square tile. `npm run readme` refreshes the logo gallery in the README.
+5. **Open a pull request** with a link to where the logo came from.
+
+Only use official sources: the brand's website or press kit, its App Store / Google Play icon, or Wikimedia Commons. Don't submit redrawn, AI-generated or promotional (seasonal) versions.
+
+## Code · Mã nguồn
+
+The website lives in `site/`. `npm run site` builds it into `_site/`; serve that folder with any static server (for example `python3 -m http.server -d _site`).
+
+Trang web nằm trong `site/`; `npm run site` build ra `_site/`.
+
+The package has no runtime dependencies. `scripts/build.mjs` turns `data/` and `logos/` into `dist/`; `src/` holds the hand-written parts. Keep it dependency-free.
+
+Gói không có dependency nào. `scripts/build.mjs` tạo `dist/` từ `data/` và `logos/`; `src/` là phần viết tay. Hãy giữ gói không cần dependency.
