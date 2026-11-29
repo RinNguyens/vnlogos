@@ -1,0 +1,16 @@
+// vnlogos.com: the _site/ build (npm run site) served as static assets by a Cloudflare Worker.
+// Deployed by .github/workflows/pages.yml on every push to main; by hand: npm run site && npx wrangler@4 deploy
+{
+  "name": "vnlogos",
+  "compatibility_date": "2026-11-27",
+  "assets": {
+    "directory": "./_site",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "vnlogos.com", "custom_domain": true },
+    { "pattern": "www.vnlogos.com", "custom_domain": true }
+  ],
+  "workers_dev": true
+}

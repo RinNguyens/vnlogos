@@ -7,3 +7,4 @@ _site/
 
 # Paid heritage collection: never published to GitHub or npm
 premium/
+.wrangler/
