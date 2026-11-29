@@ -851,7 +851,7 @@ for (const e of dishes) {
   }));
 }
 
-// ---------- Pro (paid collection: watermarked previews only, files are sold through Lemon Squeezy) ----------
+// ---------- Pro (paid collection: watermarked previews only, files are sold through Polar) ----------
 // site/pro.json is written by the private heritage repo (tools/publish_pro.py); edit tiers and checkout links here.
 {
   const pro = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8"));
@@ -862,7 +862,7 @@ for (const e of dishes) {
   const personal = pro.tiers.find((t) => typeof t.checkout === "object");
   const from = Math.min(...pro.tiers.map((t) => t.price));
   const img = (base, id, alt, w = 320) => `<img src="${base}${id}.png" alt="${esc(alt)}" width="${w}" height="${w}" loading="lazy" decoding="async">`;
-  const isLive = (url) => /^https:\/\/[\w.-]+\.lemonsqueezy\.com\//.test(url || "");
+  const isLive = (url) => /^https:\/\/(buy\.polar\.sh|sandbox-api\.polar\.sh|[\w.-]+\.lemonsqueezy\.com)\//.test(url || "");
   const buy = (url, label, solid) => isLive(url)
     ? `<a class="btn${solid ? " solid" : ""}" href="${esc(url)}" rel="noopener">${esc(label)}</a>`
     : `<a class="btn${solid ? " solid" : ""}" aria-disabled="true" role="link">Sắp mở bán</a>`;
@@ -881,9 +881,9 @@ for (const e of dishes) {
   };
   const provinces = (e) => [...new Set(e.icons.map((i) => i.oldProvince))].map((p) => `${p} ${e.icons.filter((i) => i.oldProvince === p).length}`).join(" · ");
   const faq = [
-    ["Mua xong nhận file thế nào?", "Thanh toán xong, Lemon Squeezy gửi email xác nhận đơn hàng có link tải gói .zip và mã license của bạn."],
+    ["Mua xong nhận file thế nào?", "Thanh toán xong, Polar gửi email xác nhận đơn hàng. Bạn tải gói .zip trong trang khách hàng của Polar, đăng nhập bằng chính email đã dùng để mua."],
     ["Gói Cá nhân được những vùng nào?", "Một vùng bạn chọn trên trang của vùng đó, ví dụ chỉ Huế. Gói Thương mại và Mở rộng gồm mọi vùng đã có và các vùng ra sau."],
-    ["Thanh toán bằng gì?", "Thẻ quốc tế qua trang thanh toán của Lemon Squeezy. Giá trên trang tính bằng đồng; số tiền cuối cùng theo loại tiền của bạn hiện ở trang thanh toán trước khi bạn trả."],
+    ["Thanh toán bằng gì?", "Thẻ quốc tế qua trang thanh toán của Polar. Mỗi gói có giá bằng đồng như trên trang và giá USD tương đương; số tiền và loại tiền bạn trả hiện rõ ở trang thanh toán trước khi bạn bấm trả."],
     ["Line icon có mất phí không?", `Không. ${lines.length} line icon của mọi vùng miễn phí theo giấy phép MIT, có trong gói npm vnlogos và trên trang Line icons. Gói trả phí là icon minh hoạ và con dấu.`],
     ["Ảnh trên trang này khác gì file trong gói?", "Ảnh ở đây là PNG nhỏ có đóng dấu vnlogos PRO để xem trước. Trong gói là SVG gốc, PNG nền trong suốt nhiều cỡ và component React, không có dấu."],
     ["Có được bán lại hay chia sẻ file không?", "Không. Bạn dùng hình trong sản phẩm của mình theo gói đã mua, nhưng không bán lại hay chia sẻ lại file gốc, kể cả khi đã chỉnh sửa, và không đăng ký hình làm nhãn hiệu."],
@@ -930,7 +930,7 @@ for (const e of dishes) {
 
   <section class="sec cross" id="gia" aria-labelledby="h-price">
     <div class="sec-head"><div><span class="eyebrow">GIÁ</span><h2 id="h-price">Chọn gói</h2>
-    <p class="lead">Trả một lần, dùng lâu dài. Thanh toán và giao file qua Lemon Squeezy.</p></div></div>
+    <p class="lead">Trả một lần, dùng lâu dài. Thanh toán và giao file qua Polar.</p></div></div>
     <div class="pro-tiers">${pro.tiers.map(tier).join("")}</div>
     <p class="pro-note">Mọi gói đều không cho phép bán lại hay chia sẻ lại file gốc. Ảnh trên trang này có đóng dấu; file trong gói thì không.</p>
   </section>
