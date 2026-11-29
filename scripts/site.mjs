@@ -482,27 +482,37 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     </div>
   </section>`;
 
-  // ---- What's inside: a few brand logos, each rebuilt from tiny dots, morphing one into the next.
-  // Pick 3 to 5 brands with bold shapes and different colours; home.js samples their logo files.
-  const DOT_BRANDS = ["highlands", "shopee", "grab", "vietnam-airlines", "be"];
-  const dotBrands = DOT_BRANDS.map((id) => brands.find((b) => b.id === id)).filter(Boolean);
-  const dotItem = (b) => ({ id: b.id, name: b.name, cat: catName(b.category), bg: b.background });
-  const dot0 = dotBrands[0];
+  // ---- What's inside: brand logos and line icons, each rebuilt from tiny dots, morphing one
+  // into the next. home.js picks 5 brands and 5 line icons at random on every visit and
+  // samples their files; this fixed list is only the first paint and the no-JS fallback.
+  const DOT_SHOW = [
+    ["brand", "highlands"], ["line", "chua-mot-cot"], ["brand", "shopee"], ["line", "den-long-hoi-an"], ["brand", "grab"],
+    ["line", "ngo-mon-hue"], ["brand", "vietnam-airlines"], ["line", "cho-ben-thanh"], ["brand", "be"], ["line", "trong-dong-ngoc-lu"],
+  ];
+  const dotItems = DOT_SHOW.map(([kind, id]) => {
+    if (kind === "brand") {
+      const b = brands.find((x) => x.id === id);
+      return b && { kind, id, name: b.name, meta: `${catName(b.category)} · ${b.background}`, href: `logo/${id}/`, pick: `<img src="thumbs/brands/${id}.png" alt="" width="40" height="40" loading="lazy" style="background:${b.background}">` };
+    }
+    const l = lines.find((x) => x.id === id);
+    return l && { kind, id, name: l.name, meta: `Line icon · ${l.provinceName.replace(/ mới$/, "")}`, href: `icons/#li-${id}`, pick: `<img class="ds-line" src="logos/lines/${id}.svg" alt="" width="40" height="40" loading="lazy">` };
+  }).filter(Boolean);
+  const dot0 = dotItems[0];
   const dotSec = dot0 ? `<section class="cross sec" id="inside" aria-labelledby="inside-title">
-    <div class="sec-head"><div><span class="eyebrow">${t("What's inside", "Bên trong")}</span><h2 id="inside-title">${t("Logos, rebuilt from tiny dots", "Logo dựng lại từ những chấm nhỏ")}</h2>
-      <p class="lead">${t("A few brands from the library, drawn again as a grid of dots sampled from their logo files. The dots move to the next logo every few seconds. Pick one to hold it.", "Vài thương hiệu trong thư viện, vẽ lại bằng một lưới chấm lấy mẫu từ chính file logo. Cứ vài giây các chấm lại chạy sang logo kế tiếp. Chọn một logo để giữ lại.")}</p></div></div>
+    <div class="sec-head"><div><span class="eyebrow">${t("What's inside", "Bên trong")}</span><h2 id="inside-title">${t("Logos and icons, rebuilt from tiny dots", "Logo và icon dựng lại từ những chấm nhỏ")}</h2>
+      <p class="lead">${t("Five brands and five line icons, picked at random from the library on every visit and drawn again as a grid of dots sampled from their files. The dots move to the next one every few seconds. Pick one to hold it.", "Năm thương hiệu và năm line icon, chọn ngẫu nhiên từ thư viện mỗi lần bạn ghé, vẽ lại bằng một lưới chấm lấy mẫu từ chính file của chúng. Cứ vài giây các chấm lại chạy sang hình kế tiếp. Chọn một hình để giữ lại.")}</p></div></div>
     <div class="dotshow" id="dotshow">
       <canvas class="ds-dots" aria-hidden="true"></canvas>
       <div class="ds-copy">
-        <span class="ds-eye" aria-hidden="true"><span id="ds-count">01 / ${String(dotBrands.length).padStart(2, "0")}</span></span>
+        <span class="ds-eye" aria-hidden="true"><span id="ds-count">01 / ${String(dotItems.length).padStart(2, "0")}</span></span>
         <b id="ds-name">${esc(dot0.name)}</b>
-        <small id="ds-cat">${esc(catName(dot0.category))} · ${dot0.background}</small>
-        <a class="ds-open" id="ds-open" href="logo/${dot0.id}/">${t("Open this logo", "Mở logo này")} <span aria-hidden="true">→</span></a>
-        <div class="ds-picks" role="group" aria-label="${t("Logos in the show", "Các logo đang trình chiếu")}">${dotBrands.map((b, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" title="${esc(b.name)}"><img src="thumbs/brands/${b.id}.png" alt="" width="40" height="40" loading="lazy" style="background:${b.background}"><span class="sr-only">${esc(b.name)}</span><i aria-hidden="true"></i></button>`).join("")}</div>
+        <small id="ds-cat">${esc(dot0.meta)}</small>
+        <a class="ds-open" id="ds-open" href="${dot0.href}">${t("Open it", "Mở hình này")} <span aria-hidden="true">→</span></a>
+        <div class="ds-picks" role="group" aria-label="${t("Logos and icons in the show", "Logo và icon đang trình chiếu")}">${dotItems.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" title="${esc(d.name)}">${d.pick}<span class="sr-only">${esc(d.name)}</span><i aria-hidden="true"></i></button>`).join("")}</div>
       </div>
       <div class="ds-art" role="img" aria-label="${esc(dot0.name)}" id="ds-art"></div>
     </div>
-    <script type="application/json" id="ds-data">${JSON.stringify(dotBrands.map(dotItem)).replace(/</g, "\\u003c")}</script>
+    <script type="application/json" id="ds-data">${JSON.stringify(dotItems.map(({ pick, ...d }) => d)).replace(/</g, "\\u003c")}</script>
   </section>` : "";
 
   // ---- Bảng màu: every brand and bank colour, sorted by hue.
