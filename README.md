@@ -186,7 +186,7 @@ site/      the website
 | `npm run site` | Builds the website into `_site/`. Serve it with `python3 -m http.server -d _site`. |
 | `npx wrangler@4 deploy` | Publishes `_site/` to vnlogos.com (Cloudflare), after `npm run site`. |
 
-GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/), and publish to npm on a `v*` tag.
+GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there), and publish to npm on a `v*` tag.
 
 ## Contributing and trademarks
 
