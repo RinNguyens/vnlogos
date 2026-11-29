@@ -202,6 +202,15 @@ New banks, brands and better files are welcome: add the file and its entry in `d
 
 Every bank and brand logo is a trademark of its owner, shown only to identify the bank or shop. vnlogos is not affiliated with any of them, and the MIT license covers the code, the data, the dishes and the line icons, not the bank and brand logos ([TRADEMARKS.md](TRADEMARKS.md)). Owners can [ask for a change or removal](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
 
+## Star history
+
+<a href="https://star-history.com/#RinNguyens/vnlogos&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=RinNguyens/vnlogos&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=RinNguyens/vnlogos&type=Date" width="600" alt="Star history chart of RinNguyens/vnlogos">
+  </picture>
+</a>
+
 ## License
 
 [MIT](LICENSE) © Nguyễn Văn Rin, for the code, the data, the dishes and the line icons. Bank and brand logos belong to their owners ([TRADEMARKS.md](TRADEMARKS.md)). vnlogos Pro previews on the website are not covered by the MIT license ([NOTICE](extra/pro/NOTICE.md)).
