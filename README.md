@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="https://rinnguyens.github.io/vnlogos/"><b>Website</b></a> ·
-  <a href="https://rinnguyens.github.io/vnlogos/icons/">Line icons</a> ·
-  <a href="https://rinnguyens.github.io/vnlogos/docs/">Docs</a> ·
+  <a href="https://vnlogos.com/"><b>Website</b></a> ·
+  <a href="https://vnlogos.com/icons/">Line icons</a> ·
+  <a href="https://vnlogos.com/docs/">Docs</a> ·
   <a href="#tiếng-việt">Tiếng Việt</a>
 </p>
 
@@ -71,7 +71,7 @@ getBrand("phuc-long").background;   // "#0F5132"
 <LineIcon icon="khue-van-cac" />    // takes the text colour
 ```
 
-Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their short code (`vcb`, `tcb`, `mbb`). Find any id on the [website](https://rinnguyens.github.io/vnlogos/) or with `npx vnlogos list`.
+Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their short code (`vcb`, `tcb`, `mbb`). Find any id on the [website](https://vnlogos.com/) or with `npx vnlogos list`.
 
 ## CLI
 
@@ -108,7 +108,7 @@ matchBrand("Corner shop");             // undefined
 
 **Components that load files.** `npx vnlogos copy public/logos`, then wrap the app in `<LogoProvider baseUrl="/logos">`. `BrandTile` falls back to the brand's letters on its colour, `BankLogo` to the bank's name, and every component also takes `src` for an imported URL or data URI.
 
-Every field is described in the [docs](https://rinnguyens.github.io/vnlogos/docs/#data).
+Every field is described in the [docs](https://vnlogos.com/docs/#data).
 
 ## Dishes · Món ăn
 
@@ -123,7 +123,7 @@ Every field is described in the [docs](https://rinnguyens.github.io/vnlogos/docs
 
 ## Line icons · Di sản
 
-496 line icons of landmarks, festivals, crafts and food, 16 for each of 31 provinces as they stand after the merger of 1 July 2025: Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://rinnguyens.github.io/vnlogos/icons/).
+496 line icons of landmarks, festivals, crafts and food, 16 for each of 31 provinces as they stand after the merger of 1 July 2025: Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://vnlogos.com/icons/).
 
 ```bash
 npx vnlogos list --lines "ha noi"         # the 16 icons of Hà Nội
@@ -142,17 +142,17 @@ Each entry has the province after the merger, the province before it and the pla
 
 ## Website
 
-[rinnguyens.github.io/vnlogos](https://rinnguyens.github.io/vnlogos/) has every logo, dish and line icon in one searchable grid (press <kbd>⌘K</kbd>), a page per logo with its colours, files and code, the [line icons](https://rinnguyens.github.io/vnlogos/icons/) by province, and the [docs](https://rinnguyens.github.io/vnlogos/docs/). Every logo is also a shadcn registry item:
+[vnlogos.com](https://vnlogos.com/) has every logo, dish and line icon in one searchable grid (press <kbd>⌘K</kbd>), a page per logo with its colours, files and code, the [line icons](https://vnlogos.com/icons/) by province, and the [docs](https://vnlogos.com/docs/). Every logo is also a shadcn registry item:
 
 ```bash
-npx shadcn@latest add https://rinnguyens.github.io/vnlogos/r/vcb.json
+npx shadcn@latest add https://vnlogos.com/r/vcb.json
 ```
 
 No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.1.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
 ## vnlogos Pro
 
-The full-colour illustrated icons and seals behind the line icons, one pack per province, are sold on [vnlogos Pro](https://rinnguyens.github.io/vnlogos/pro/). They are not in this repository or the npm package; the website shows watermarked previews only.
+The full-colour illustrated icons and seals behind the line icons, one pack per province, are sold on [vnlogos Pro](https://vnlogos.com/pro/). They are not in this repository or the npm package; the website shows watermarked previews only.
 
 ## Development
 
@@ -192,8 +192,8 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 ```
 
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
-- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem và copy cả 496 icon ở [trang Line icons](https://rinnguyens.github.io/vnlogos/icons/).
-- Bản minh hoạ màu và con dấu của từng tỉnh được bán riêng ở [vnlogos Pro](https://rinnguyens.github.io/vnlogos/pro/).
+- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem và copy cả 496 icon ở [trang Line icons](https://vnlogos.com/icons/).
+- Bản minh hoạ màu và con dấu của từng tỉnh được bán riêng ở [vnlogos Pro](https://vnlogos.com/pro/).
 
 Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép MIT chỉ áp dụng cho code, dữ liệu, hình món ăn và line icon. Đóng góp theo [CONTRIBUTING.md](CONTRIBUTING.md), logo phải lấy từ nguồn chính thức. Chủ thương hiệu có thể [yêu cầu sửa hoặc gỡ logo](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
 
@@ -372,7 +372,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 <details>
 <summary><b>Line icons · Di sản (496)</b></summary>
 
-Three of the 16 icons of each of the 31 provinces. All 496, with names and a copy button, are on the [icons page](https://rinnguyens.github.io/vnlogos/icons/).
+Three of the 16 icons of each of the 31 provinces. All 496, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/readme-lines-dark.svg"><img src="site/assets/readme-lines-light.svg" width="800" alt="93 line icons, three from each province: Tràng An, Tam Cốc, Hang Múa, Khuê Văn Các, Hồ Gươm · Tháp Rùa, Chùa Một Cột…"></picture>
 
