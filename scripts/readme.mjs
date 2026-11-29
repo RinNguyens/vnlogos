@@ -64,7 +64,7 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${glyphs}</svg>\n`);
   }
   out.push(...fold(`Line icons · Di sản (${icons.length})`, [
-    `Three of the 16 icons of each of the ${provinces.length} provinces. All ${icons.length}, with names and a copy button, are on the [icons page](https://rinnguyens.github.io/vnlogos/icons/).`,
+    `Three of the 16 icons of each of the ${provinces.length} provinces. All ${icons.length}, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).`,
     "",
     `<picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/readme-lines-dark.svg"><img src="site/assets/readme-lines-light.svg" width="${w}" alt="${pick.length} line icons, three from each province: ${esc(pick.slice(0, 6).map((l) => l.name).join(", "))}…"></picture>`,
     "",
