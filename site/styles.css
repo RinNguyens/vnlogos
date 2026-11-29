@@ -564,27 +564,26 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
 .sw-line { margin-left: 4px; }
 
 /* ---------- Mã MCC ---------- */
-.mcc { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 14px; align-items: start; }
-.mcc-list { display: grid; gap: 2px; max-height: 560px; overflow: auto; padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.mcc-list button { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: center; gap: 10px; text-align: left; padding: 8px 10px; border: 0; border-radius: 9px; background: none; cursor: pointer; transition: background .15s; }
-.mcc-list button:hover { background: var(--raise); }
-.mcc-list button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
-.mcc-list b { font: 500 13px/1 var(--mono); color: var(--gold); }
-.mcc-list button[aria-pressed="true"] b { color: inherit; }
-.mcc-list span { font-size: 13px; font-weight: 550; line-height: 1.25; min-width: 0; }
-.mcc-list small { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 400; line-height: 1.3; opacity: .62; text-wrap: balance; }
-.mcc-list em { font: normal 11px/1 var(--mono); opacity: .6; }
-.mcc-panel { display: grid; gap: 14px; min-width: 0; }
-.mcc-head { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 9%, transparent), transparent 60%), var(--panel); }
-.mcc-head > b { font: 600 clamp(30px, 4vw, 44px)/1 var(--mono); letter-spacing: -0.03em; color: var(--gold); }
-.mcc-head > span > span { display: block; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
-.mcc-head small { font: 12px var(--mono); color: var(--muted); }
-.mcc-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
-.mcc-tiles a { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 8px; min-height: 48px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-decoration: none; font-size: 12.5px; font-weight: 550; min-width: 0; transition: border-color .15s, transform .15s; }
-.mcc-tiles a:hover { border-color: var(--line-2); transform: translateY(-1px); }
-.mcc-tiles img { width: 30px; height: 30px; border-radius: 8px; flex: none; }
-/* Full brand names: wrap to a second line (balanced) instead of cutting with an ellipsis. */
-.mcc-tiles span { min-width: 0; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+/* What's inside: a dark stage, the same in both themes. The canvas draws brand logos in
+   tiny dots inside .ds-art and morphs them into each other; loose dust drifts around. */
+.dotshow { --st-ink: #f6eedf; --st-gold: #e7b14c; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; min-height: 480px; padding: 40px 56px 40px 44px; border: 1px solid var(--line); border-radius: 18px; color: var(--st-ink);
+  background: radial-gradient(circle, rgba(246, 238, 223, .07) .9px, transparent 1.4px) 0 0 / 12px 12px, radial-gradient(55% 85% at 78% 50%, rgba(231, 177, 76, .12), transparent 70%), #14100c; }
+.ds-dots { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.ds-copy { display: grid; justify-items: start; min-width: 0; }
+.ds-eye { display: inline-flex; align-items: center; gap: 9px; font: 500 12px/1 var(--mono); letter-spacing: .08em; color: rgba(246, 238, 223, .6); font-variant-numeric: tabular-nums; }
+.ds-eye::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--st-gold); box-shadow: 0 0 0 3px rgba(231, 177, 76, .2); }
+#ds-name { margin: 18px 0 8px; font-size: clamp(32px, 4.4vw, 56px); font-weight: 650; line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
+#ds-cat { font: 12.5px/1.4 var(--mono); color: rgba(246, 238, 223, .6); }
+.ds-open { margin-top: 22px; font-size: 13.5px; font-weight: 550; color: var(--st-ink); text-decoration: none; border-bottom: 1px solid rgba(246, 238, 223, .3); padding-bottom: 2px; transition: border-color .15s, color .15s; }
+.ds-open:hover { color: var(--st-gold); border-color: var(--st-gold); }
+.ds-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.ds-picks button { position: relative; padding: 4px; border: 1px solid rgba(246, 238, 223, .14); border-radius: 12px; background: rgba(246, 238, 223, .04); cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
+.ds-picks button:hover { border-color: rgba(246, 238, 223, .35); transform: translateY(-1px); }
+.ds-picks button[aria-pressed="true"] { border-color: var(--st-gold); background: rgba(231, 177, 76, .1); }
+.ds-picks img { display: block; width: 40px; height: 40px; border-radius: 8px; }
+.ds-picks i { position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--st-gold); opacity: 0; transition: opacity .2s; }
+.ds-picks button[aria-pressed="true"] i { opacity: 1; }
+.ds-art { width: 400px; aspect-ratio: 1; }
 
 /* ---------- Bảng màu ---------- */
 .cw { display: grid; gap: 12px; }
@@ -658,10 +657,12 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
   .stats dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stats dl > div:nth-child(4) { border-left: 0; }
   .stats dl > div:nth-child(n+4) { border-top: 1px solid var(--line); }
-  .ls, .mcc, .ideas, .help-in { grid-template-columns: minmax(0, 1fr); }
+  .ls, .ideas, .help-in { grid-template-columns: minmax(0, 1fr); }
   .ls-stage { position: static; }
   .help-in { gap: 36px; }
-  .mcc-list { max-height: 260px; }
+  .dotshow { grid-template-columns: minmax(0, 1fr); gap: 26px; min-height: 0; padding: 26px 20px 30px; }
+  .ds-art { width: min(100%, 320px); justify-self: center; grid-row: 1; }
+  .ds-picks { margin-top: 26px; }
   .phone { max-width: 360px; width: 100%; justify-self: center; }
 }
 @media (max-width: 560px) {
