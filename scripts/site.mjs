@@ -72,7 +72,7 @@ const installBlk = (cls = "") => tabBlk([["npm", "npm i vnlogos"], ["pnpm", "pnp
 const bankFiles = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0);
 const TOTAL = brands.length + bankFiles + dishes.length * 2; // files
 const COUNT = brands.length + banks.length; // bank and brand logos
-const ALL = COUNT + dishes.length; // everything in the grid
+const ALL = COUNT + dishes.length + lines.length; // everything in the grid
 const categories = [...new Set(brands.map((b) => b.category))];
 
 // ---------- Layout ----------
@@ -176,6 +176,10 @@ ${scripts.map((s) => `<script src="${v(s)}"></script>`).join("\n")}
 }
 
 // ---------- Shared pieces ----------
+/** A line icon as inline SVG, so it takes the text colour and needs no extra request. */
+const lineGlyph = (l) => readFileSync(join(root, "logos", l.logo.file), "utf8").trim()
+  .replace(/<title>[^<]*<\/title>\s*/, "").replace(/\s(role|aria-label)="[^"]*"/g, "")
+  .replace("<svg ", '<svg aria-hidden="true" focusable="false" ').replace(/\swidth="24" height="24"/, "").replace(/\n/g, "");
 /** One-colour drawing of a bank logo: its mask file (or colour file) as a CSS mask. */
 function mask(e, R, cls = "mask") {
   if (!e.oneColour) return "";
@@ -183,14 +187,15 @@ function mask(e, R, cls = "mask") {
   return `<span class="${cls}" aria-hidden="true" style="--m:url('${R}logos/${f.file}');aspect-ratio:${c.width} / ${c.height}"></span>`;
 }
 function cardArt(kind, e, R) {
+  if (kind === "line") return `<span class="lnart">${lineGlyph(e)}</span>`;
   if (kind === "dish") return `<img class="dish" src="${R}logos/${e.logos.icon.file}" alt="" width="76" height="76" loading="lazy" style="background:${e.background}">`;
   if (kind === "brand") return `<img class="sq" src="${R}thumbs/brands/${e.id}.png" alt="" width="58" height="58" loading="lazy" style="background:${e.background}">`;
   const f = e.logos.color;
   return `<span class="plate${e.oneColour ? " can-mono" : ""}">${f ? `<img src="${R}logos/${f.file}" alt="" loading="lazy">${mask(e, R)}` : `<b>${esc(e.name)}</b>`}</span>`;
 }
-const cardGroup = (kind, e) => (kind === "bank" ? "Banks" : kind === "dish" ? "Dishes" : e.category);
-const cardTag = (kind, e) => (kind === "bank" ? "BANK" : kind === "dish" ? { bac: "NORTH", trung: "CENTRAL", nam: "SOUTH" }[e.region] : e.mccs[0]);
-const card = (kind, e, R) => `<a class="card" href="${R}logo/${e.id}/" data-kind="${kind}" data-cat="${esc(cardGroup(kind, e))}">
+const cardGroup = (kind, e) => (kind === "bank" ? "Banks" : kind === "dish" ? "Dishes" : kind === "line" ? "Line icons" : e.category);
+const cardTag = (kind, e) => (kind === "line" ? esc(e.provinceName.replace(/ mới$/, "")).toUpperCase() : kind === "bank" ? "BANK" : kind === "dish" ? { bac: "NORTH", trung: "CENTRAL", nam: "SOUTH" }[e.region] : e.mccs[0]);
+const card = (kind, e, R) => `<a class="card" href="${R}${kind === "line" ? `icons/#li-${e.id}` : `logo/${e.id}/`}" data-key="${kind === "line" ? "line:" : ""}${e.id}" data-kind="${kind}" data-cat="${esc(cardGroup(kind, e))}">
   <span class="stage">${cardArt(kind, e, R)}</span>${icon.out}
   <span class="meta"><span>${esc(e.name)}</span><small>${cardTag(kind, e)}</small></span></a>`;
 
@@ -200,6 +205,7 @@ const data = {
   brands: brands.map((b) => ({ id: b.id, name: b.name, category: b.category, mccs: b.mccs, aliases: b.aliases, background: b.background })),
   banks: banks.map((b) => ({ id: b.id, name: b.name, hex: b.color, color: b.logos.color?.file ?? null, mono: b.logos.mono?.file ?? null })),
   dishes: dishes.map((d) => ({ id: d.id, name: d.name, english: d.english, place: d.place, region: d.region, background: d.background, icon: d.logos.icon.file })),
+  lines: lines.map((l) => ({ id: l.id, name: l.name, province: l.provinceName, old: l.oldProvince, place: l.place, region: l.region })),
 };
 writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`);
 
@@ -248,7 +254,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   if (outer.length < 10) for (const b of brands) if (outer.length < 12 && !outer.includes(b) && !inner.includes(b)) outer.push(b);
 
   // A card statement, as banks print it. Every line must match through matchBrand().
-  const lines = [
+  const stmt = [
     ["02/11", "POS GS25 NGUYEN TRAI Q1", 45000],
     ["04/11", "HIGHLANDS COFFEE BEN THANH", 59000],
     ["07/11", "GRAB* A-5XKQ2 HCMC", 87000],
@@ -258,13 +264,13 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     ["22/11", "PETROLIMEX CHXD SO 12", 100000],
     ["26/11", "CGV VINCOM DONG KHOI", 190000],
   ].map(([d, text, amount]) => ({ d, text, amount, brand: matchBrand(text) })).filter((l) => l.brand);
-  if (lines.length < 6) throw new Error("statement lines no longer match their brands");
+  if (stmt.length < 6) throw new Error("statement lines no longer match their brands");
   const vnd = (n) => `${n.toLocaleString("vi-VN")} ₫`;
-  const total = lines.reduce((n, l) => n + l.amount, 0);
+  const total = stmt.reduce((n, l) => n + l.amount, 0);
   const vcb = banks.find((b) => b.id === "vcb");
   const receipt = `<div class="receipt" aria-label="Sample card statement">
     <div class="rc-head"><span class="rc-bank"><img src="logos/${vcb.logos.color.file}" alt="Vietcombank" height="22"></span><span>CARD STATEMENT · 11/2026<br><b>VISA •••• 2048</b></span></div>
-    <ol class="rc-lines">${lines.map((l) => `<li><span class="rc-d">${l.d}</span><a class="rc-m" href="logo/${l.brand.id}/"><img src="thumbs/brands/${l.brand.id}.png" alt="" width="26" height="26" style="background:${l.brand.background}"><span><span class="rc-raw">${esc(l.text)}</span><small>${esc(l.brand.name)} · MCC ${l.brand.mccs[0]}</small></span></a><span class="rc-a">${vnd(l.amount)}</span></li>`).join("")}</ol>
+    <ol class="rc-lines">${stmt.map((l) => `<li><span class="rc-d">${l.d}</span><a class="rc-m" href="logo/${l.brand.id}/"><img src="thumbs/brands/${l.brand.id}.png" alt="" width="26" height="26" style="background:${l.brand.background}"><span><span class="rc-raw">${esc(l.text)}</span><small>${esc(l.brand.name)} · MCC ${l.brand.mccs[0]}</small></span></a><span class="rc-a">${vnd(l.amount)}</span></li>`).join("")}</ol>
     <div class="rc-total"><span>TOTAL</span><b>${vnd(total)}</b></div>
     <label class="rc-try"><span>Try a line</span><input id="match-in" type="text" value="KFC VINCOM THU DUC" autocomplete="off" spellcheck="false"></label>
     <div class="match-out" id="match-out" aria-live="polite"></div>
@@ -281,7 +287,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const brandRail = brands.slice(0, 40).filter((_, i) => i % 2 === 0).map((b) => tag("brand", b));
 
   const counts = new Map(categories.map((c) => [c, brands.filter((b) => b.category === c).length]));
-  const chips = [["all", "All", ALL], ["Banks", "Banks", banks.length], ...categories.map((c) => [c, c, counts.get(c)]), ["Dishes", "Dishes", dishes.length]]
+  const chips = [["all", "All", ALL], ["Banks", "Banks", banks.length], ...categories.map((c) => [c, c, counts.get(c)]), ["Dishes", "Dishes", dishes.length], ["Line icons", "Line icons", lines.length]]
     .map(([k, label, n], i) => `<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${i === 0}">${esc(label)} <small>${n}</small></button>`).join("");
 
   const sample = banks.find((b) => b.id === "hsbc");
@@ -292,6 +298,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     [banks.length, "Banks", "card issuers"],
     [brands.length, "Merchant brands", "shops, cafés and apps"],
     [dishes.length, "Dishes", "drawn for vnlogos"],
+    [lines.length, "Line icons", "places and culture, 31 provinces"],
     [mccCodes.length, "MCC codes", "merchant categories"],
     [brands.reduce((n, b) => n + b.aliases.length, 0), "Statement spellings", "aliases the matcher knows"],
     [0, "Dependencies", "in the package"],
@@ -400,12 +407,12 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   </section>`;
 
   // ---- Ý tưởng: what to build, starting from the statement above.
-  const byCat = [...lines.reduce((m, l) => m.set(l.brand.category, (m.get(l.brand.category) || 0) + l.amount), new Map())].sort((a, b) => b[1] - a[1]);
+  const byCat = [...stmt.reduce((m, l) => m.set(l.brand.category, (m.get(l.brand.category) || 0) + l.amount), new Map())].sort((a, b) => b[1] - a[1]);
   const top = byCat[0][1];
   const plate = (b) => `<span class="ib-plate"><img src="logos/${b.logos.color.file}" alt="${esc(b.name)}" loading="lazy"></span>`;
   const tiny = (b) => `<img class="ib-sq" src="thumbs/brands/${b.id}.png" alt="${esc(b.name)}" width="30" height="30" loading="lazy" style="background:${b.background}">`;
   const ideas = [
-    ["Expense tracker", "Turn raw statement lines into brands, logos and categories with one call, then group them by month.", "matchBrand(line.text)", lines.slice(0, 5).map((l) => tiny(l.brand)).join("")],
+    ["Expense tracker", "Turn raw statement lines into brands, logos and categories with one call, then group them by month.", "matchBrand(line.text)", stmt.slice(0, 5).map((l) => tiny(l.brand)).join("")],
     ["Bank picker", "A checkout or transfer form where people pick their bank by its logo, not by a code they have to remember.", "<BankLogo bank={id} height={20} />", ["vcb", "tcb", "mbb", "bidv"].map((id) => banks.find((b) => b.id === id)).filter((b) => b?.logos.color).map(plate).join("")],
     ["Cashback rules", "Show which shops a card's “5% on dining” really covers, using the MCCs each brand charges under.", 'b.mccs.includes("5812")', ["5812", "5814", "5411", "5541"].map((c) => `<span class="mini">${c}</span>`).join("")],
     ["Menus and food apps", "Drawn dish icons and round seals for menus, food blogs, recipe apps and travel guides, north to south.", '<DishLogo dish="pho-bo" tile />', dishes.slice(0, 5).map((d) => `<img class="ib-sq" src="logos/${d.logos.icon.file}" alt="${esc(d.name)}" width="30" height="30" loading="lazy" style="background:${d.background}">`).join("")],
@@ -417,7 +424,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
       <div class="phone" aria-label="Sample spending screen built from the statement above">
         <div class="ph-top"><span>Spending in November</span><b>${vnd(total)}</b></div>
         <ol class="ph-cats">${byCat.map(([c, n]) => `<li><span>${esc(c)}</span><em>${vnd(n)}</em><i style="--w:${Math.max(6, Math.round((n / top) * 100))}%"></i></li>`).join("")}</ol>
-        <ol class="ph-list">${lines.slice().sort((a, b) => b.amount - a.amount).slice(0, 5).map((l) => `<li><img src="thumbs/brands/${l.brand.id}.png" alt="" width="30" height="30" loading="lazy" style="background:${l.brand.background}"><span>${esc(l.brand.name)}<small>${l.d} · ${esc(l.brand.category)}</small></span><b>−${vnd(l.amount)}</b></li>`).join("")}</ol>
+        <ol class="ph-list">${stmt.slice().sort((a, b) => b.amount - a.amount).slice(0, 5).map((l) => `<li><img src="thumbs/brands/${l.brand.id}.png" alt="" width="30" height="30" loading="lazy" style="background:${l.brand.background}"><span>${esc(l.brand.name)}<small>${l.d} · ${esc(l.brand.category)}</small></span><b>−${vnd(l.amount)}</b></li>`).join("")}</ol>
       </div>
       <div class="idea-grid">${ideas.map(([title, text, api, art]) => `<div class="idea"><div class="ib-art">${art}</div><h3>${title}</h3><p>${text}</p><code>${esc(api)}</code></div>`).join("")}</div>
     </div>
@@ -497,7 +504,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
       <span class="count" id="count" aria-live="polite">${ALL} logos</span>
     </div>
     <div class="chips cats" role="group" aria-label="Filter by category">${chips}</div>
-    <div class="grid" id="grid">${banks.map((b) => card("bank", b, R)).join("")}${brands.map((b) => card("brand", b, R)).join("")}${dishes.map((d) => card("dish", d, R)).join("")}
+    <div class="grid" id="grid">${banks.map((b) => card("bank", b, R)).join("")}${brands.map((b) => card("brand", b, R)).join("")}${dishes.map((d) => card("dish", d, R)).join("")}${lines.map((l) => card("line", l, R)).join("")}
       <p class="empty" id="empty" hidden>No logo matches that yet. <a href="${REPO}/issues/new?template=add-logo.yml">Suggest it</a>.</p></div>
   </section>
 
@@ -782,8 +789,8 @@ for (const e of dishes) {
   const fold = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
   const provinces = [...new Map(lines.map((l) => [l.province, { id: l.province, name: l.provinceName, region: l.region }])).values()];
   const svgOf = (l) => readFileSync(join(root, "logos", l.logo.file), "utf8").trim();
-  const glyph = (l) => svgOf(l).replace(/<title>[^<]*<\/title>\s*/, "").replace(/\s(role|aria-label)="[^"]*"/g, "").replace("<svg ", '<svg aria-hidden="true" focusable="false" ').replace(/\swidth="24" height="24"/, "");
-  const tile = (l) => `<button class="li" type="button" data-copy-label="Copied the ${esc(l.name)} SVG" data-q="${esc(fold(`${l.name} ${l.id} ${l.provinceName} ${l.oldProvince} ${l.place}`))}" title="${esc(l.name)}${l.place ? ` · ${esc(l.place)}` : ""} · ${esc(l.oldProvince)}">${glyph(l)}<span>${esc(l.name)}</span></button>`;
+  const glyph = lineGlyph;
+  const tile = (l) => `<button class="li" id="li-${l.id}" type="button" data-copy-label="Copied the ${esc(l.name)} SVG" data-q="${esc(fold(`${l.name} ${l.id} ${l.provinceName} ${l.oldProvince} ${l.place}`))}" title="${esc(l.name)}${l.place ? ` · ${esc(l.place)}` : ""} · ${esc(l.oldProvince)}">${glyph(l)}<span>${esc(l.name)}</span></button>`;
   const sample = lines.find((l) => l.id === "khue-van-cac") || lines[0];
   const body = `<main id="main" class="frame">
   <section class="sec li-hero" aria-labelledby="h-icons">

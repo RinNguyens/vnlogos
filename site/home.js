@@ -4,15 +4,15 @@
   const $ = (s) => document.querySelector(s);
   const grid = $("#grid"), q = $("#q"), count = $("#count"), empty = $("#empty");
   const cards = [...grid.querySelectorAll(".card")];
-  const byHref = new Map(cards.map((c) => [c.getAttribute("href").split("/").filter(Boolean).pop(), c]));
+  const byKey = new Map(cards.map((c) => [c.dataset.key, c]));
   let cat = "all";
 
   function apply() {
     const pool = items.filter((it) => cat === "all" || it.group === cat);
     const hits = search(q.value, pool);
-    const keep = new Set(hits.map((it) => it.id));
+    const keep = new Set(hits.map((it) => it.key || it.id));
     for (const c of cards) c.hidden = true;
-    for (const it of hits) { const c = byHref.get(it.id); if (c) { c.hidden = false; grid.insertBefore(c, empty); } }
+    for (const it of hits) { const c = byKey.get(it.key || it.id); if (c) { c.hidden = false; grid.insertBefore(c, empty); } }
     empty.hidden = keep.size > 0;
     count.textContent = `${keep.size} logo${keep.size === 1 ? "" : "s"}`;
   }
