@@ -576,11 +576,12 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
 #ds-cat { font: 12.5px/1.4 var(--mono); color: rgba(246, 238, 223, .6); }
 .ds-open { margin-top: 22px; font-size: 13.5px; font-weight: 550; color: var(--st-ink); text-decoration: none; border-bottom: 1px solid rgba(246, 238, 223, .3); padding-bottom: 2px; transition: border-color .15s, color .15s; }
 .ds-open:hover { color: var(--st-gold); border-color: var(--st-gold); }
-.ds-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+.ds-picks { display: flex; flex-wrap: wrap; gap: 8px 7px; max-width: 290px; margin-top: 40px; }
 .ds-picks button { position: relative; padding: 4px; border: 1px solid rgba(246, 238, 223, .14); border-radius: 12px; background: rgba(246, 238, 223, .04); cursor: pointer; transition: border-color .2s, transform .2s, background .2s; }
 .ds-picks button:hover { border-color: rgba(246, 238, 223, .35); transform: translateY(-1px); }
 .ds-picks button[aria-pressed="true"] { border-color: var(--st-gold); background: rgba(231, 177, 76, .1); }
 .ds-picks img { display: block; width: 40px; height: 40px; border-radius: 8px; }
+.ds-picks img.ds-line { padding: 6px; box-sizing: border-box; background: #f6eedf; }
 .ds-picks i { position: absolute; left: 50%; bottom: -9px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--st-gold); opacity: 0; transition: opacity .2s; }
 .ds-picks button[aria-pressed="true"] i { opacity: 1; }
 .ds-art { width: 400px; aspect-ratio: 1; }
