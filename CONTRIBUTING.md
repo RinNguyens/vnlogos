@@ -25,7 +25,9 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
    The build fails on a missing file, a bad colour, a duplicate id or a non-square tile. `npm run readme` refreshes the logo gallery in the README.
 5. **Open a pull request** with a link to where the logo came from.
 
-Only use official sources: the brand's website or press kit, its App Store / Google Play icon, or Wikimedia Commons. Don't submit redrawn, AI-generated or promotional (seasonal) versions.
+Never add back a logo listed in `data/removed.json`: its owner asked for it to be removed, and `npm test` fails if it returns. Read [TRADEMARKS.md](TRADEMARKS.md) for what the logos may and may not be used for.
+
+Only use official sources: the brand's website or press kit, its App Store / Google Play icon, or Wikimedia Commons. Don't submit AI-generated, restyled or promotional (seasonal) versions. Redraw a logo only when the owner publishes no vector: trace the official image exactly, without changing shapes or colours, mark it `"method": "redrawn"` with the source link, and say so in the pull request.
 
 ## Add a dish · Thêm món ăn
 
