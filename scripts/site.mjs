@@ -4,7 +4,7 @@
 // can be indexed. On macOS, brand tiles also get 128 px thumbnails (sips).
 // English is built into _site/, then this script runs again with VNLOGOS_LANG=vi and builds
 // the same pages in Vietnamese into _site/vi/. Pro is Vietnamese only and stays at _site/pro/.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
@@ -54,12 +54,12 @@ if (VI) {
   // shared files, so every relative link in it works the same as in English.
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "dragon.js", "request.js", "meta.json", "favicon.ico"]) cpSync(join(base, f), join(out, f));
+  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "request.js", "meta.json", "favicon.ico"]) cpSync(join(base, f), join(out, f));
   for (const d of ["assets", "logos", "thumbs"]) cpSync(join(base, d), join(out, d), { recursive: true });
 } else {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "dragon.js", "request.js"]) cpSync(join(root, "site", f), join(out, f));
+  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "request.js"]) cpSync(join(root, "site", f), join(out, f));
   cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
   cpSync(join(root, "site/assets/favicon.ico"), join(out, "favicon.ico"));
   cpSync(join(root, "logos"), join(out, "logos"), { recursive: true });
@@ -186,7 +186,7 @@ ${styles.map((s) => `<link rel="stylesheet" href="${v(s)}">`).join("\n")}
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
-    <a class="gh" href="${REPO}" aria-label="${t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}">${icon.gh}<span>${t("Star on GitHub", "Gắn sao GitHub")}</span><b class="gh-count" data-stars${STARS === null ? " hidden" : ""} title="${t("Stars on GitHub", "Số sao trên GitHub")}">${STARS === null ? "" : starText(STARS)}</b><svg class="gh-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg></a>
+    <a class="gh" href="${REPO}" aria-label="${t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}">${icon.gh}<span>${t("Star on GitHub", "Gắn sao GitHub")}</span><b class="gh-count" data-stars${STARS === null ? " hidden" : ""} title="${t("Stars on GitHub", "Số sao trên GitHub")}">${STARS === null ? "" : starText(STARS)}</b><span class="gh-peace" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5.9" y="1.6" width="3.6" height="12.5" rx="1.8" transform="rotate(-13 7.7 13.5)"/><rect x="11.9" y="1.2" width="3.6" height="12.9" rx="1.8" transform="rotate(13 13.7 13.5)"/><path d="M5.4 13.8c0-1.5 1.1-2.4 2.5-2.4h7.6c2.2 0 3.6 1.4 3.6 3.6v3.2c0 2.6-2 4.4-4.6 4.4H9.6c-2.4 0-4.2-1.8-4.2-4.2Z"/><path class="fold" d="M12.4 12.2c2.2-.2 3.4.5 3.4 1.7s-1.2 1.8-3.4 1.6M12.6 15.6c2.6-.2 4 .6 4 1.8"/><rect x="4.6" y="14.6" width="9.2" height="3.6" rx="1.8" transform="rotate(-10 9.2 16.4)"/></svg><i>hi</i><i>hi</i></span></a>
   </div>
 </div></header>
 ${body}
@@ -235,7 +235,6 @@ ${body}
 <script src="${v("data.js")}"></script>
 <script src="${v("app.js")}"></script>
 <script src="${v("footer.js")}"></script>
-<script src="${v("dragon.js")}"></script>
 ${scripts.map((s) => `<script src="${v(s)}"></script>`).join("\n")}
 </body>
 </html>
@@ -911,6 +910,21 @@ for (const e of dishes) {
     name: e.id, type: "registry:component", title: `${e.name} icon`, description: desc,
     files: [{ path: `logos/${e.id}.tsx`, type: "registry:component", content: componentSource(e, "dish", join(root, "logos"), { ts: true }) }],
   }));
+}
+
+// ---------- shadcn registry index ----------
+// r/registry.json lists every item in r/ (without file content), as the
+// shadcn Registry Directory asks: https://ui.shadcn.com/docs/registry/registry-index
+if (!VI) {
+  const items = readdirSync(join(out, "r")).filter((f) => f.endsWith(".json") && f !== "registry.json").sort()
+    .map((f) => {
+      const { $schema, files, ...item } = JSON.parse(readFileSync(join(out, "r", f), "utf8"));
+      return { ...item, files: files.map(({ content, ...file }) => file) };
+    });
+  writeFileSync(join(out, "r", "registry.json"), JSON.stringify({
+    $schema: "https://ui.shadcn.com/schema/registry.json",
+    name: "vnlogos", homepage: SITE, items,
+  }, null, 2));
 }
 
 // ---------- Docs ----------
