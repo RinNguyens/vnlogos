@@ -250,7 +250,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (179)</b></summary>
+<summary><b>Brands · Thương hiệu (180)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -266,7 +266,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 
 **Coffee & tea** · MCC 5814
 
-<img src="logos/brands/katinat.png" width="36" height="36" alt="Katinat" title="Katinat (katinat)"> <img src="logos/brands/the-coffee-house.png" width="36" height="36" alt="The Coffee House" title="The Coffee House (the-coffee-house)"> <img src="logos/brands/trung-nguyen-legend.png" width="36" height="36" alt="Trung Nguyên Legend" title="Trung Nguyên Legend (trung-nguyen-legend)"> <img src="logos/brands/koi-the.png" width="36" height="36" alt="Koi Thé" title="Koi Thé (koi-the)"> <img src="logos/brands/gong-cha.png" width="36" height="36" alt="Gong Cha" title="Gong Cha (gong-cha)"> <img src="logos/brands/mixue.png" width="36" height="36" alt="Mixue" title="Mixue (mixue)"> <img src="logos/brands/phe-la.png" width="36" height="36" alt="Phê La" title="Phê La (phe-la)"> <img src="logos/brands/cong-ca-phe.png" width="36" height="36" alt="Cộng Cà Phê" title="Cộng Cà Phê (cong-ca-phe)"> <img src="logos/brands/tocotoco.png" width="36" height="36" alt="Tocotoco" title="Tocotoco (tocotoco)"> <img src="logos/brands/ong-bau.png" width="36" height="36" alt="Cà phê Ông Bầu" title="Cà phê Ông Bầu (ong-bau)"> <img src="logos/brands/arabica.png" width="36" height="36" alt="%Arabica" title="%Arabica (arabica)">
+<img src="logos/brands/katinat.png" width="36" height="36" alt="Katinat" title="Katinat (katinat)"> <img src="logos/brands/the-coffee-house.png" width="36" height="36" alt="The Coffee House" title="The Coffee House (the-coffee-house)"> <img src="logos/brands/trung-nguyen-legend.png" width="36" height="36" alt="Trung Nguyên Legend" title="Trung Nguyên Legend (trung-nguyen-legend)"> <img src="logos/brands/koi-the.png" width="36" height="36" alt="Koi Thé" title="Koi Thé (koi-the)"> <img src="logos/brands/gong-cha.png" width="36" height="36" alt="Gong Cha" title="Gong Cha (gong-cha)"> <img src="logos/brands/mixue.png" width="36" height="36" alt="Mixue" title="Mixue (mixue)"> <img src="logos/brands/phe-la.png" width="36" height="36" alt="Phê La" title="Phê La (phe-la)"> <img src="logos/brands/cong-ca-phe.png" width="36" height="36" alt="Cộng Cà Phê" title="Cộng Cà Phê (cong-ca-phe)"> <img src="logos/brands/tocotoco.png" width="36" height="36" alt="Tocotoco" title="Tocotoco (tocotoco)"> <img src="logos/brands/ong-bau.png" width="36" height="36" alt="Cà phê Ông Bầu" title="Cà phê Ông Bầu (ong-bau)"> <img src="logos/brands/arabica.png" width="36" height="36" alt="%Arabica" title="%Arabica (arabica)"> <img src="logos/brands/zangtee.png" width="36" height="36" alt="ZangTee" title="ZangTee (zangtee)">
 
 **Fast food** · MCC 5814
 

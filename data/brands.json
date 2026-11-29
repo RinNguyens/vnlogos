@@ -464,6 +464,22 @@
     ]
   },
   {
+    "id": "zangtee",
+    "name": "ZangTee",
+    "mark": "ZT",
+    "background": "#FFFFFF",
+    "foreground": "#7A4B2E",
+    "aliases": [
+      "zang tee",
+      "tiem tra zangtee",
+      "tiệm trà zangtee"
+    ],
+    "category": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ]
+  },
+  {
     "id": "dominos",
     "name": "Domino's Pizza",
     "mark": "D",
