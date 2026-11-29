@@ -1,6 +1,6 @@
 /* vnlogos site. Dark by default; the toggle switches to light. */
 /* Sơn mài (lacquer) by default: warm black, cream ink, gold leaf, vermilion.
-   Light theme is giấy dó, the mulberry paper of Đông Hồ prints. */
+   Light theme is white paper: white ground, warm-grey lines, the same gold and vermilion. */
 :root {
   --bg: #120d0a;
   --bg-2: #160f0c;
@@ -27,12 +27,12 @@
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f6efe2; --bg-2: #f1e8d8; --panel: #fbf6ec; --raise: #fffcf5; --ink: #22170f; --ink-2: #4a3a2c; --muted: #7d6a55;
-  --line: #e6d9c3; --line-2: #d6c5aa; --accent: #a8541f; --gold: #b07a1c; --red: #b3261e; --accent-ink: #fffaf0;
-  --plate: #ffffff; --code: #f3ead9;
-  --glow: 0 0 0 1px rgb(80 50 20 / .06), 0 18px 40px -22px rgb(80 50 20 / .35);
-  --tok-k: #b3261e; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #9a8770;
-  --nb-rock: #9a6a14; --nb-leaf: #4f7d34; --nb-rice: #bba65e; --nb-rice-2: #93a565; --nb-water: #2f7f93; --nb-red: #b3261e; --nb-cream: #4a3a2c;
+  --bg: #ffffff; --bg-2: #fbfaf8; --panel: #f8f7f4; --raise: #ffffff; --ink: #17120e; --ink-2: #3f362e; --muted: #6b6158;
+  --line: #ebe7e1; --line-2: #dcd5cb; --accent: #b04a17; --gold: #93650f; --red: #c0321f; --accent-ink: #ffffff;
+  --plate: #ffffff; --code: #f8f7f4;
+  --glow: 0 0 0 1px rgb(40 30 20 / .05), 0 16px 36px -20px rgb(40 30 20 / .22);
+  --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #8c8070;
+  --nb-rock: #9a6a14; --nb-leaf: #4f7d34; --nb-rice: #bba65e; --nb-rice-2: #93a565; --nb-water: #2f7f93; --nb-red: #c0321f; --nb-cream: #3f362e;
   color-scheme: light;
 }
 
