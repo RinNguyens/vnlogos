@@ -107,7 +107,7 @@
     const box = show.querySelector(".ds-picks");
     const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const brand = (b) => ({ kind: "brand", id: b.id, name: b.name, meta: `${cat(b.category)} · ${b.background}`, href: `logo/${b.id}/`, bg: b.background });
-    const line = (l) => ({ kind: "line", id: l.id, name: l.name, meta: `Line icon · ${l.province.replace(/ mới$/, "")}`, href: `icons/#li-${l.id}` });
+    const line = (l) => ({ kind: "line", id: l.id, name: l.name, meta: `Line icon · ${l.province.replace(/ mới$/, "")}`, href: `icons/${l.id}/` });
     const pool = DATA?.brands?.length && DATA?.lines?.length
       ? { brand: shuffle(DATA.brands).map(brand), line: shuffle(DATA.lines).map(line) }
       : null;

@@ -1,10 +1,11 @@
-// Line icons page: filter by text and region. Copying is done by app.js (data-copy); the
-// SVG source is filled in from the drawing on the tile just before app.js reads it.
+// Line icons page: filter by text and region. A tile links to the icon's page; copying is done
+// by app.js (data-copy), and the SVG source is filled in from the tile's drawing just before
+// app.js reads it.
 (() => {
   document.addEventListener("click", (e) => {
-    const b = e.target.closest(".li");
+    const b = e.target.closest(".li-copy");
     if (!b || b.dataset.copy) return;
-    const svg = b.querySelector("svg").cloneNode(true);
+    const svg = b.closest(".li-cell").querySelector(".li svg").cloneNode(true);
     svg.removeAttribute("aria-hidden");
     svg.removeAttribute("focusable");
     svg.setAttribute("width", "24");
@@ -13,7 +14,7 @@
   }, true);
   const input = document.querySelector("[data-li-filter]");
   if (!input) return;
-  const tiles = [...document.querySelectorAll(".li")];
+  const tiles = [...document.querySelectorAll(".li-cell")];
   const chips = [...document.querySelectorAll("[data-li-region]")];
   const count = document.querySelector("[data-li-count]");
   const empty = document.querySelector("[data-li-empty]");
@@ -27,7 +28,7 @@
       let secShown = 0;
       for (const prov of sec.querySelectorAll(".li-prov")) {
         let n = 0;
-        for (const t of prov.querySelectorAll(".li")) {
+        for (const t of prov.querySelectorAll(".li-cell")) {
           const ok = inRegion && words.every((w) => t.dataset.q.includes(w));
           t.hidden = !ok;
           if (ok) n++;
