@@ -1,0 +1,85 @@
+/* Styles for the home pages that Tailwind classes can't express (keyframes, masks, canvas). */
+
+/* ---- Drawn reel, dot show (hx-): the reel's paper, the strokes it builds by hand, the pen. */
+.hx-reel-screen {
+  background: radial-gradient(120% 90% at 30% 20%, #fffaf0, #f3e9d6 70%, #e9dcc2),
+    repeating-linear-gradient(0deg, transparent 0 27px, rgb(120 90 50 / .07) 27px 28px);
+  background-blend-mode: multiply;
+}
+.hx-reel-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgb(90 60 20 / .18); }
+.hx-reel-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hx-rl-line { stroke-width: .95; color: #231a13; }
+.hx-rl-line * { stroke-dashoffset: 0; }
+.hx-rl-ghost { opacity: .16; filter: grayscale(1) contrast(1.4); }
+.hx-pen { transition: opacity .3s; will-change: transform; }
+.hx-pen.off { opacity: 0; }
+.hx-rec { animation: hx-rec 1.6s ease-in-out infinite; }
+@keyframes hx-rec { 50% { opacity: .25; } }
+.hx-dotshow {
+  background: radial-gradient(circle, rgb(246 238 223 / .07) .9px, transparent 1.4px) 0 0 / 12px 12px,
+    radial-gradient(55% 85% at 78% 50%, rgb(231 177 76 / .12), transparent 70%), #14100c;
+}
+.hx-ds-eye::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e7b14c; box-shadow: 0 0 0 3px rgb(231 177 76 / .2); }
+.hx-ds-name { animation: hx-ds-in .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes hx-ds-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
+@media (prefers-reduced-motion: reduce) { .hx-rec, .hx-ds-name { animation: none; } .hx-pen { transition: none; } }
+
+/* ---- Home main sections (hm-). */
+/* Section rule with a gold diamond where it meets each side border (the old .cross). */
+.hm-cross::before, .hm-cross::after {
+  content: ""; position: absolute; top: -6px; width: 11px; height: 11px; pointer-events: none; z-index: 2;
+  background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); opacity: .7; transform: scale(.7);
+}
+.hm-cross::before { left: -6px; } .hm-cross::after { right: -6px; }
+@media (max-width: 560px) { .hm-cross::before, .hm-cross::after { display: none; } }
+
+/* Hero: a warm glow behind the drum, the copy rising in, the pill's red star. */
+.hm-hero { background: radial-gradient(60% 70% at 78% 50%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 70%); }
+.hm-enter > * { animation: hm-enter .7s cubic-bezier(.2, .8, .2, 1) both; }
+.hm-enter > :nth-child(2) { animation-delay: .05s; } .hm-enter > :nth-child(3) { animation-delay: .1s; }
+.hm-enter > :nth-child(4) { animation-delay: .15s; } .hm-enter > :nth-child(5) { animation-delay: .2s; } .hm-enter > :nth-child(6) { animation-delay: .25s; }
+@keyframes hm-enter { from { opacity: 0; transform: translateY(10px); } }
+.hm-star { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+
+/* The drum turns slowly; the two orbits turn the other ways and keep their tiles upright. */
+.hm-drum-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: hm-spin 400s linear infinite; }
+.hm-orbit { position: absolute; inset: 0; --spin: 120s; animation: hm-spin var(--spin) linear infinite; }
+.hm-orbit.hm-o2 { --spin: 180s; animation-direction: reverse; }
+.hm-t { position: absolute; width: 9.5%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hm-o2 .hm-t { width: 8.2%; }
+.hm-t img { width: 100%; height: 100%; border-radius: 26%; box-shadow: 0 0 0 2px var(--background), 0 10px 24px -10px rgb(0 0 0 / .8); animation: hm-spin var(--spin) linear infinite reverse; transition: scale .25s cubic-bezier(.2, .8, .2, 1); }
+.hm-o2 .hm-t img { animation-direction: normal; }
+.hm-t:hover img { scale: 1.12; }
+.hm-drum:hover .hm-orbit, .hm-drum:hover .hm-t img, .hm-drum:hover .hm-drum-svg { animation-play-state: paused; }
+@keyframes hm-spin { to { rotate: 360deg; } }
+
+/* Marquee rails: two copies side by side slide one width left (or right), and stop on hover. */
+.hm-rail { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.hm-rail + .hm-rail { margin-top: 10px; }
+.hm-rail-in { display: flex; gap: 10px; padding: 3px 10px 3px 0; flex: none; animation: hm-slide var(--t, 60s) linear infinite; }
+.hm-rail.hm-rev .hm-rail-in { animation-direction: reverse; }
+.hm-rail:hover .hm-rail-in, .hm-rail:focus-within .hm-rail-in { animation-play-state: paused; }
+@keyframes hm-slide { to { transform: translateX(-100%); } }
+
+/* Dish seals tilt a little on hover. */
+.hm-seal { transition: transform .18s cubic-bezier(.2, .8, .2, 1); }
+.hm-seal:hover { transform: translateY(-2px) rotate(-4deg); }
+
+/* The phone in Ideas: a bezel and a speaker slot. */
+.hm-phone { box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px var(--input), 0 40px 70px -40px rgb(0 0 0 / .9); }
+.hm-phone::before { content: ""; position: absolute; top: 9px; left: 50%; translate: -50% 0; width: 64px; height: 5px; border-radius: 9px; background: var(--input); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-enter > *, .hm-drum-svg, .hm-orbit, .hm-t img, .hm-rail-in { animation: none; }
+  .hm-seal, .hm-t img { transition: none; }
+}
+/* FAQ answers stay in the page (forceMount) for search engines; closed ones are not shown. */
+.hm-faq [data-slot="accordion-content"][data-state="closed"] { display: none; }
+/* Rail tags (a class, not utilities: the rails repeat them a few hundred times). */
+.hm-tag { display: inline-flex; flex: none; align-items: center; gap: 9px; height: 40px; padding: 0 14px 0 6px; border-radius: 10px; border: 1px solid var(--input); background: var(--panel); white-space: nowrap; font-size: 13.5px; font-weight: 550; transition: border-color .15s, translate .15s; }
+.hm-tag:hover { border-color: var(--muted-foreground); translate: 0 -2px; }
+.hm-tag:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.hm-tag > img { width: 28px; height: 28px; border-radius: 7px; }
+.hm-tag .hm-plate { height: 28px; padding: 0 8px; border-radius: 7px; background: var(--plate); display: grid; place-items: center; }
+.hm-tag .hm-plate img { height: 15px; width: auto; max-width: 80px; }
+@media (prefers-reduced-motion: reduce) { .hm-tag { transition: none; } }

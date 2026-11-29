@@ -167,12 +167,12 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   // Names match with their capitals, so "Thanh long Châu Thành" is not the Long Châu pharmacy.
   // Brand names that are also the name of a place, which the heritage drawings may name.
   const PLACES = new Set(["hoa-binh", "Hòa Bình"]);
-  if (existsSync(join(pkgDir, "site/pro.json"))) {
-    const pro = read("site/pro.json").replace(/https?:\/\/\S+/g, "");
+  if (existsSync(join(pkgDir, "extra/pro/pro.json"))) {
+    const pro = read("extra/pro/pro.json").replace(/https?:\/\/\S+/g, "");
     const names = [...esm.brands, ...esm.banks, ...sources.filter((s) => s.status === "ok")].flatMap((b) => [b.id, b.name]).filter((n) => n.length > 3 && !PLACES.has(n));
     for (const n of new Set(names)) {
       const re = new RegExp(`(?<![\\p{L}\\d-])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d-])`, "u");
-      assert.ok(!re.test(pro), `site/pro.json mentions "${n}": Pro must not use any bank or brand`);
+      assert.ok(!re.test(pro), `extra/pro/pro.json mentions "${n}": Pro must not use any bank or brand`);
     }
   }
   console.log(`ok · trademark guards (${removed.length} removed, ${sources.length} sourced companies)`);

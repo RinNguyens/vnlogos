@@ -1,5 +1,5 @@
 // Rewrites the gallery in README.md between the GALLERY markers, and draws the line icon
-// sheet it shows (site/assets/readme-lines-{light,dark}.svg). Run after build.
+// sheet it shows (.github/readme/readme-lines-{light,dark}.svg). Run after build.
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -60,13 +60,13 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
     return `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
   }).join("");
   for (const [theme, ink] of [["light", "#22170F"], ["dark", "#F6EEDF"]]) {
-    writeFileSync(join(root, `site/assets/readme-lines-${theme}.svg`),
+    writeFileSync(join(root, `.github/readme/readme-lines-${theme}.svg`),
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" fill="none" stroke="${ink}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${glyphs}</svg>\n`);
   }
   out.push(...fold(`Line icons · Di sản (${icons.length})`, [
     `Three of the 16 icons of each of the ${provinces.length} provinces. All ${icons.length}, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).`,
     "",
-    `<picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/readme-lines-dark.svg"><img src="site/assets/readme-lines-light.svg" width="${w}" alt="${pick.length} line icons, three from each province: ${esc(pick.slice(0, 6).map((l) => l.name).join(", "))}…"></picture>`,
+    `<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/readme-lines-dark.svg"><img src=".github/readme/readme-lines-light.svg" width="${w}" alt="${pick.length} line icons, three from each province: ${esc(pick.slice(0, 6).map((l) => l.name).join(", "))}…"></picture>`,
     "",
   ]));
 }

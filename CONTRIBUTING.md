@@ -40,9 +40,9 @@ Dishes are drawn for vnlogos, not taken from anyone's brand, so the rules differ
 
 ## Code · Mã nguồn
 
-The website lives in `site/`. `npm run site` builds it into `_site/`; serve that folder with any static server (for example `python3 -m http.server -d _site`).
+The website lives in `web/` (TanStack Start, React and shadcn/ui). Run `pnpm --dir web install` once, then `npm run web:assets` and `npm run web:dev` for a live preview at http://localhost:3000; `npm run site` builds every page into `web/dist/client/`.
 
-Trang web nằm trong `site/`; `npm run site` build ra `_site/`.
+Trang web nằm trong `web/` (TanStack Start, React, shadcn/ui). Chạy `pnpm --dir web install` một lần, rồi `npm run web:assets` và `npm run web:dev` để xem trực tiếp ở http://localhost:3000; `npm run site` build mọi trang ra `web/dist/client/`.
 
 The package has no runtime dependencies. `scripts/build.mjs` turns `data/` and `logos/` into `dist/`; `src/` holds the hand-written parts. Keep it dependency-free.
 

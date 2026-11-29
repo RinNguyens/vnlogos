@@ -1,0 +1,28 @@
+/* Styles for the text pages that Tailwind classes can't express (keyframes, masks, canvas). */
+
+/* Docs and the legal pages: HTML from the templates, inside .prose-vn. */
+.prose-vn.doc-prose > div > h2:first-child { margin-top: 0; }
+.prose-vn.doc-prose h2 { margin-top: 3rem; font-size: 1.5rem; scroll-margin-top: 0; } /* html already has scroll-padding-top */
+.prose-vn.doc-prose h2::before { content: ""; display: block; width: 28px; height: 2px; margin-bottom: 14px; border-radius: 2px; background: var(--gold); opacity: .7; }
+.prose-vn.doc-prose a { color: var(--foreground); text-decoration-color: color-mix(in srgb, var(--foreground) 30%, transparent); transition: text-decoration-color .15s; }
+.prose-vn.doc-prose a:hover { text-decoration-color: var(--gold); }
+.prose-vn.doc-prose td code, .prose-vn.doc-prose th code { white-space: nowrap; }
+.prose-vn.doc-prose .note {
+  margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+  border-radius: calc(var(--radius) * 0.8);
+  background: color-mix(in srgb, var(--gold) 6%, var(--card)); font-size: 0.9rem;
+}
+.prose-vn.doc-prose kbd, .doc-intro kbd {
+  display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; padding: 0 0.35rem;
+  font: 500 0.78rem/1 var(--font-mono); color: var(--foreground);
+  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; background: var(--muted);
+}
+.doc-intro code { font-family: var(--font-mono); font-size: 0.86em; }
+
+/* The request board: a gentle highlight for a request with votes. */
+.rq-votes-on { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); background: color-mix(in srgb, var(--gold) 8%, transparent); }
+
+/* 404: the seals lift a little. */
+.lost-seal { transition: transform .18s cubic-bezier(.2,.8,.2,1); }
+.lost-seal:hover, .lost-seal:focus-visible { transform: translateY(-3px) rotate(-5deg); }
+@media (prefers-reduced-motion: reduce) { .lost-seal { transition: none; } .lost-seal:hover, .lost-seal:focus-visible { transform: none; } }

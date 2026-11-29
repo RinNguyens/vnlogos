@@ -1,9 +1,10 @@
-// vnlogos.com Worker. Everything is static (_site/, served by the assets binding) except:
+// vnlogos.com Worker. Everything is static (web/dist/client/, the prerendered site, served by the assets binding) except:
 //   POST /e        counts a page view, Copy or Download sent by app.js (no cookies, no IP kept)
 //   /stats/        the private stats page, only behind Cloudflare Access
 //   /stats/api     the numbers it shows, gathered here so no token ever reaches the browser
 // What is counted is described on /privacy/. Setup steps: worker/README.md.
-import PAGE from "./stats.html";
+// The stats page itself is a prerendered static file (web/src/routes/stats.tsx); it is only
+// handed out from here, after the Access check.
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -21,7 +22,10 @@ export default {
       const who = await access(req, env);
       if (who === "setup") return html(setupPage(env), 503);
       if (!who) return new Response("Forbidden", { status: 403, headers: PRIVATE });
-      if (url.pathname === "/stats/") return html(PAGE);
+      if (url.pathname === "/stats/") {
+        const page = await env.ASSETS.fetch(new Request(new URL("/stats/", url), req));
+        return new Response(page.body, { status: page.status, headers: { ...Object.fromEntries(page.headers), ...PRIVATE } });
+      }
       if (url.pathname === "/stats/api") return stats(url, env);
       return new Response("Not found", { status: 404, headers: PRIVATE });
     }

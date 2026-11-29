@@ -1,7 +1,8 @@
 name: Website
-# Builds _site/ (npm run site) once, then publishes it to vnlogos.com (Cloudflare) and to the
-# old address on GitHub Pages, which stays up so existing links and shadcn URLs keep working.
-# Every page's canonical URL points at vnlogos.com.
+# Builds the web/ app (npm run site: TanStack Start, prerendered to web/dist/client) once, deploys it
+# to vnlogos.com (Cloudflare Worker), then publishes the old address on GitHub Pages: logo files,
+# the shadcn registry and meta.json as they are, and every page as a redirect to vnlogos.com
+# (scripts/pages-mirror.mjs), so existing links and shadcn URLs keep working.
 # One-time setup:
 #   - GitHub Pages: Settings → Pages → Source: GitHub Actions.
 #   - Cloudflare: add a repository secret CLOUDFLARE_API_TOKEN (Cloudflare dashboard → My Profile →
@@ -25,14 +26,21 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
       - run: npm test
+      - run: pnpm --dir web install --frozen-lockfile
       - run: npm run site
       - name: Deploy to vnlogos.com (Cloudflare)
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@4 deploy
+      - run: node scripts/pages-mirror.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
