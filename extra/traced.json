@@ -1,0 +1,1909 @@
+{
+  "_note": "SVGs vectorised from the library PNGs (logos/brands/*.png tiles, logos/banks/*.png wordmarks) with vtracer: colour, stacked, spline; the PNG was upscaled before tracing. The paths were then minified: relative commands, whole-number coordinates (one file keeps one decimal), neighbouring same-colour paths merged; each file was checked against the unminified trace (at most 0.5% of pixels differ). They match the PNG, not an official vector, so they are listed here and not in sources.json. `monograms` are the letter tiles the library uses for companies whose real logo was not found (status not_found in sources.json): they are placeholders, not those companies' logos.",
+  "method": "traced-png",
+  "brands": [
+    {
+      "id": "gs25",
+      "name": "GS25",
+      "group": "Convenience",
+      "mccs": [
+        "5499"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/gs25.png",
+      "files": {
+        "tile": "logos/tien-loi/gs25-tile.svg"
+      }
+    },
+    {
+      "id": "circle-k",
+      "name": "Circle K",
+      "group": "Convenience",
+      "mccs": [
+        "5499"
+      ],
+      "tile_background": "#F79A2E",
+      "from": "logos/brands/circle-k.png",
+      "files": {
+        "tile": "logos/tien-loi/circle-k-tile.svg"
+      }
+    },
+    {
+      "id": "familymart",
+      "name": "FamilyMart",
+      "group": "Convenience",
+      "mccs": [
+        "5499"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/familymart.png",
+      "files": {
+        "tile": "logos/tien-loi/familymart-tile.svg"
+      }
+    },
+    {
+      "id": "7-eleven",
+      "name": "7-Eleven",
+      "group": "Convenience",
+      "mccs": [
+        "5499"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/7-eleven.png",
+      "files": {
+        "tile": "logos/tien-loi/7-eleven-tile.svg"
+      }
+    },
+    {
+      "id": "ministop",
+      "name": "Ministop",
+      "group": "Convenience",
+      "mccs": [
+        "5499"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/ministop.png",
+      "files": {
+        "tile": "logos/tien-loi/ministop-tile.svg"
+      }
+    },
+    {
+      "id": "winmart",
+      "name": "WinMart",
+      "group": "Supermarkets",
+      "mccs": [
+        "5411",
+        "5300"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/winmart.png",
+      "files": {
+        "tile": "logos/sieu-thi/winmart-tile.svg"
+      }
+    },
+    {
+      "id": "coopmart",
+      "name": "Co.opmart",
+      "group": "Supermarkets",
+      "mccs": [
+        "5411",
+        "5300"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/coopmart.png",
+      "files": {
+        "tile": "logos/sieu-thi/coopmart-tile.svg"
+      }
+    },
+    {
+      "id": "bach-hoa-xanh",
+      "name": "Bách Hoá Xanh",
+      "group": "Supermarkets",
+      "mccs": [
+        "5411",
+        "5300"
+      ],
+      "tile_background": "#007E42",
+      "from": "logos/brands/bach-hoa-xanh.png",
+      "files": {
+        "tile": "logos/sieu-thi/bach-hoa-xanh-tile.svg"
+      }
+    },
+    {
+      "id": "aeon",
+      "name": "AEON",
+      "group": "Supermarkets",
+      "mccs": [
+        "5411",
+        "5300"
+      ],
+      "tile_background": "#B01E8C",
+      "from": "logos/brands/aeon.png",
+      "files": {
+        "tile": "logos/sieu-thi/aeon-tile.svg"
+      }
+    },
+    {
+      "id": "lotte-mart",
+      "name": "Lotte Mart",
+      "group": "Supermarkets",
+      "mccs": [
+        "5411",
+        "5300"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/lotte-mart.png",
+      "files": {
+        "tile": "logos/sieu-thi/lotte-mart-tile.svg"
+      }
+    },
+    {
+      "id": "go",
+      "name": "GO!",
+      "group": "Supermarkets",
+      "mccs": [
+        "5411",
+        "5300"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/go.png",
+      "files": {
+        "tile": "logos/sieu-thi/go-tile.svg"
+      }
+    },
+    {
+      "id": "mm-mega-market",
+      "name": "MM Mega Market",
+      "group": "Supermarkets",
+      "mccs": [
+        "5411",
+        "5300"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/mm-mega-market.png",
+      "files": {
+        "tile": "logos/sieu-thi/mm-mega-market-tile.svg"
+      }
+    },
+    {
+      "id": "highlands",
+      "name": "Highlands Coffee",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#B2282F",
+      "from": "logos/brands/highlands.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/highlands-tile.svg"
+      }
+    },
+    {
+      "id": "starbucks",
+      "name": "Starbucks",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#018D4C",
+      "from": "logos/brands/starbucks.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/starbucks-tile.svg"
+      }
+    },
+    {
+      "id": "phuc-long",
+      "name": "Phúc Long",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/phuc-long.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/phuc-long-tile.svg"
+      }
+    },
+    {
+      "id": "kfc",
+      "name": "KFC",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/kfc.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/kfc-tile.svg"
+      }
+    },
+    {
+      "id": "lotteria",
+      "name": "Lotteria",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#E20031",
+      "from": "logos/brands/lotteria.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/lotteria-tile.svg"
+      }
+    },
+    {
+      "id": "jollibee",
+      "name": "Jollibee",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#E31439",
+      "from": "logos/brands/jollibee.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/jollibee-tile.svg"
+      }
+    },
+    {
+      "id": "mcdonalds",
+      "name": "McDonald's",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/mcdonalds.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/mcdonalds-tile.svg"
+      }
+    },
+    {
+      "id": "pizza-4ps",
+      "name": "Pizza 4P's",
+      "group": "Coffee & fast food",
+      "mccs": [
+        "5812",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/pizza-4ps.png",
+      "files": {
+        "tile": "logos/ca-phe-do-an-nhanh/pizza-4ps-tile.svg"
+      }
+    },
+    {
+      "id": "katinat",
+      "name": "Katinat",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#ECC8FF",
+      "from": "logos/brands/katinat.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/katinat-tile.svg"
+      }
+    },
+    {
+      "id": "the-coffee-house",
+      "name": "The Coffee House",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#DB622B",
+      "from": "logos/brands/the-coffee-house.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/the-coffee-house-tile.svg"
+      }
+    },
+    {
+      "id": "trung-nguyen-legend",
+      "name": "Trung Nguyên Legend",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#ECECEC",
+      "from": "logos/brands/trung-nguyen-legend.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/trung-nguyen-legend-tile.svg"
+      }
+    },
+    {
+      "id": "koi-the",
+      "name": "Koi Thé",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#F5D8BA",
+      "from": "logos/brands/koi-the.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/koi-the-tile.svg"
+      }
+    },
+    {
+      "id": "gong-cha",
+      "name": "Gong Cha",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#C90020",
+      "from": "logos/brands/gong-cha.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/gong-cha-tile.svg"
+      }
+    },
+    {
+      "id": "mixue",
+      "name": "Mixue",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FC0001",
+      "from": "logos/brands/mixue.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/mixue-tile.svg"
+      }
+    },
+    {
+      "id": "phe-la",
+      "name": "Phê La",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FC7E4E",
+      "from": "logos/brands/phe-la.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/phe-la-tile.svg"
+      }
+    },
+    {
+      "id": "cong-ca-phe",
+      "name": "Cộng Cà Phê",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/cong-ca-phe.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/cong-ca-phe-tile.svg"
+      }
+    },
+    {
+      "id": "tocotoco",
+      "name": "Tocotoco",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/tocotoco.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/tocotoco-tile.svg"
+      }
+    },
+    {
+      "id": "ong-bau",
+      "name": "Cà phê Ông Bầu",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFCC08",
+      "from": "logos/brands/ong-bau.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/ong-bau-tile.svg"
+      }
+    },
+    {
+      "id": "arabica",
+      "name": "%Arabica",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/arabica.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/arabica-tile.svg"
+      }
+    },
+    {
+      "id": "dominos",
+      "name": "Domino's Pizza",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#10597C",
+      "from": "logos/brands/dominos.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/dominos-tile.svg"
+      }
+    },
+    {
+      "id": "pizza-hut",
+      "name": "Pizza Hut",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/pizza-hut.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/pizza-hut-tile.svg"
+      }
+    },
+    {
+      "id": "pizza-company",
+      "name": "The Pizza Company",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#008556",
+      "from": "logos/brands/pizza-company.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/pizza-company-tile.svg"
+      }
+    },
+    {
+      "id": "popeyes",
+      "name": "Popeyes",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/popeyes.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/popeyes-tile.svg"
+      }
+    },
+    {
+      "id": "texas-chicken",
+      "name": "Texas Chicken",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/texas-chicken.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/texas-chicken-tile.svg"
+      }
+    },
+    {
+      "id": "burger-king",
+      "name": "Burger King",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/burger-king.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/burger-king-tile.svg"
+      }
+    },
+    {
+      "id": "subway",
+      "name": "Subway",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/subway.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/subway-tile.svg"
+      }
+    },
+    {
+      "id": "banh-mi-huynh-hoa",
+      "name": "Bánh mì Huỳnh Hoa",
+      "group": "Fast food",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/banh-mi-huynh-hoa.png",
+      "files": {
+        "tile": "logos/do-an-nhanh/banh-mi-huynh-hoa-tile.svg"
+      }
+    },
+    {
+      "id": "sushi-hokkaido-sachi",
+      "name": "Sushi Hokkaido Sachi",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#DCC64C",
+      "from": "logos/brands/sushi-hokkaido-sachi.png",
+      "files": {
+        "tile": "logos/nha-hang/sushi-hokkaido-sachi-tile.svg"
+      }
+    },
+    {
+      "id": "isushi",
+      "name": "iSushi",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/isushi.png",
+      "files": {
+        "tile": "logos/nha-hang/isushi-tile.svg"
+      }
+    },
+    {
+      "id": "tokyo-deli",
+      "name": "Tokyo Deli",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/tokyo-deli.png",
+      "files": {
+        "tile": "logos/nha-hang/tokyo-deli-tile.svg"
+      }
+    },
+    {
+      "id": "marukame-udon",
+      "name": "Marukame Udon",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#C81332",
+      "from": "logos/brands/marukame-udon.png",
+      "files": {
+        "tile": "logos/nha-hang/marukame-udon-tile.svg"
+      }
+    },
+    {
+      "id": "sushi-tei",
+      "name": "Sushi Tei",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#005D28",
+      "from": "logos/brands/sushi-tei.png",
+      "files": {
+        "tile": "logos/nha-hang/sushi-tei-tile.svg"
+      }
+    },
+    {
+      "id": "al-frescos",
+      "name": "Al Fresco's",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#151416",
+      "from": "logos/brands/al-frescos.png",
+      "files": {
+        "tile": "logos/nha-hang/al-frescos-tile.svg"
+      }
+    },
+    {
+      "id": "nha-hang-ngon",
+      "name": "Nhà hàng Ngon",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/nha-hang-ngon.png",
+      "files": {
+        "tile": "logos/nha-hang/nha-hang-ngon-tile.svg"
+      }
+    },
+    {
+      "id": "pho-thin",
+      "name": "Phở Thìn",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/pho-thin.png",
+      "files": {
+        "tile": "logos/nha-hang/pho-thin-tile.svg"
+      }
+    },
+    {
+      "id": "crystal-jade",
+      "name": "Crystal Jade",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#6C3BB8",
+      "from": "logos/brands/crystal-jade.png",
+      "files": {
+        "tile": "logos/nha-hang/crystal-jade-tile.svg"
+      }
+    },
+    {
+      "id": "wrap-roll",
+      "name": "Wrap & Roll",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/wrap-roll.png",
+      "files": {
+        "tile": "logos/nha-hang/wrap-roll-tile.svg"
+      }
+    },
+    {
+      "id": "quan-bui",
+      "name": "Quán Bụi",
+      "group": "Restaurants",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/quan-bui.png",
+      "files": {
+        "tile": "logos/nha-hang/quan-bui-tile.svg"
+      }
+    },
+    {
+      "id": "gogi",
+      "name": "Gogi House",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/gogi.png",
+      "files": {
+        "tile": "logos/lau-nuong/gogi-tile.svg"
+      }
+    },
+    {
+      "id": "manwah",
+      "name": "Manwah",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/manwah.png",
+      "files": {
+        "tile": "logos/lau-nuong/manwah-tile.svg"
+      }
+    },
+    {
+      "id": "kichi-kichi",
+      "name": "Kichi-Kichi",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/kichi-kichi.png",
+      "files": {
+        "tile": "logos/lau-nuong/kichi-kichi-tile.svg"
+      }
+    },
+    {
+      "id": "dookki",
+      "name": "Dookki",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/dookki.png",
+      "files": {
+        "tile": "logos/lau-nuong/dookki-tile.svg"
+      }
+    },
+    {
+      "id": "sumo-bbq",
+      "name": "Sumo BBQ",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/sumo-bbq.png",
+      "files": {
+        "tile": "logos/lau-nuong/sumo-bbq-tile.svg"
+      }
+    },
+    {
+      "id": "king-bbq",
+      "name": "King BBQ",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/king-bbq.png",
+      "files": {
+        "tile": "logos/lau-nuong/king-bbq-tile.svg"
+      }
+    },
+    {
+      "id": "hutong",
+      "name": "Hutong",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/hutong.png",
+      "files": {
+        "tile": "logos/lau-nuong/hutong-tile.svg"
+      }
+    },
+    {
+      "id": "lau-phan",
+      "name": "Lẩu Phan",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/lau-phan.png",
+      "files": {
+        "tile": "logos/lau-nuong/lau-phan-tile.svg"
+      }
+    },
+    {
+      "id": "ashima",
+      "name": "Ashima",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#231F20",
+      "from": "logos/brands/ashima.png",
+      "files": {
+        "tile": "logos/lau-nuong/ashima-tile.svg"
+      }
+    },
+    {
+      "id": "haidilao",
+      "name": "Haidilao",
+      "group": "Hotpot & BBQ",
+      "mccs": [
+        "5812"
+      ],
+      "tile_background": "#FF3334",
+      "from": "logos/brands/haidilao.png",
+      "files": {
+        "tile": "logos/lau-nuong/haidilao-tile.svg"
+      }
+    },
+    {
+      "id": "breadtalk",
+      "name": "BreadTalk",
+      "group": "Bakeries",
+      "mccs": [
+        "5462",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/breadtalk.png",
+      "files": {
+        "tile": "logos/tiem-banh/breadtalk-tile.svg"
+      }
+    },
+    {
+      "id": "givral",
+      "name": "Givral",
+      "group": "Bakeries",
+      "mccs": [
+        "5462",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/givral.png",
+      "files": {
+        "tile": "logos/tiem-banh/givral-tile.svg"
+      }
+    },
+    {
+      "id": "tous-les-jours",
+      "name": "Tous les Jours",
+      "group": "Bakeries",
+      "mccs": [
+        "5462",
+        "5814"
+      ],
+      "tile_background": "#075837",
+      "from": "logos/brands/tous-les-jours.png",
+      "files": {
+        "tile": "logos/tiem-banh/tous-les-jours-tile.svg"
+      }
+    },
+    {
+      "id": "paris-baguette",
+      "name": "Paris Baguette",
+      "group": "Bakeries",
+      "mccs": [
+        "5462",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/paris-baguette.png",
+      "files": {
+        "tile": "logos/tiem-banh/paris-baguette-tile.svg"
+      }
+    },
+    {
+      "id": "abc-bakery",
+      "name": "ABC Bakery",
+      "group": "Bakeries",
+      "mccs": [
+        "5462",
+        "5814"
+      ],
+      "tile_background": "#C62125",
+      "from": "logos/brands/abc-bakery.png",
+      "files": {
+        "tile": "logos/tiem-banh/abc-bakery-tile.svg"
+      }
+    },
+    {
+      "id": "banh-mi-nhu-lan",
+      "name": "Bánh mì Như Lan",
+      "group": "Bakeries",
+      "mccs": [
+        "5462",
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/banh-mi-nhu-lan.png",
+      "files": {
+        "tile": "logos/tiem-banh/banh-mi-nhu-lan-tile.svg"
+      }
+    },
+    {
+      "id": "pasteur-street",
+      "name": "Pasteur Street Brewing",
+      "group": "Bars & karaoke",
+      "mccs": [
+        "5813",
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/pasteur-street.png",
+      "files": {
+        "tile": "logos/bar-karaoke/pasteur-street-tile.svg"
+      }
+    },
+    {
+      "id": "vuvuzela",
+      "name": "Vuvuzela",
+      "group": "Bars & karaoke",
+      "mccs": [
+        "5813",
+        "5812"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/vuvuzela.png",
+      "files": {
+        "tile": "logos/bar-karaoke/vuvuzela-tile.svg"
+      }
+    },
+    {
+      "id": "chill-sky-bar",
+      "name": "Chill Sky Bar",
+      "group": "Bars & karaoke",
+      "mccs": [
+        "5813",
+        "5812"
+      ],
+      "tile_background": "#111111",
+      "from": "logos/brands/chill-sky-bar.png",
+      "files": {
+        "tile": "logos/bar-karaoke/chill-sky-bar-tile.svg"
+      }
+    },
+    {
+      "id": "icool",
+      "name": "ICOOL Karaoke",
+      "group": "Bars & karaoke",
+      "mccs": [
+        "5813",
+        "5812"
+      ],
+      "tile_background": "#1C1C34",
+      "from": "logos/brands/icool.png",
+      "files": {
+        "tile": "logos/bar-karaoke/icool-tile.svg"
+      }
+    },
+    {
+      "id": "grab",
+      "name": "Grab",
+      "group": "Ride-hailing",
+      "mccs": [
+        "4121"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/grab.png",
+      "files": {
+        "tile": "logos/goi-xe/grab-tile.svg"
+      }
+    },
+    {
+      "id": "be",
+      "name": "Be",
+      "group": "Ride-hailing",
+      "mccs": [
+        "4121"
+      ],
+      "tile_background": "#FFD200",
+      "from": "logos/brands/be.png",
+      "files": {
+        "tile": "logos/goi-xe/be-tile.svg"
+      }
+    },
+    {
+      "id": "xanh-sm",
+      "name": "Xanh SM",
+      "group": "Ride-hailing",
+      "mccs": [
+        "4121"
+      ],
+      "tile_background": "#83F2F6",
+      "from": "logos/brands/xanh-sm.png",
+      "files": {
+        "tile": "logos/goi-xe/xanh-sm-tile.svg"
+      }
+    },
+    {
+      "id": "shopee",
+      "name": "Shopee",
+      "group": "E-commerce",
+      "mccs": [
+        "5969",
+        "5399"
+      ],
+      "tile_background": "#EE4D2D",
+      "from": "logos/brands/shopee.png",
+      "files": {
+        "tile": "logos/thuong-mai-dien-tu/shopee-tile.svg"
+      }
+    },
+    {
+      "id": "lazada",
+      "name": "Lazada",
+      "group": "E-commerce",
+      "mccs": [
+        "5969",
+        "5399"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/lazada.png",
+      "files": {
+        "tile": "logos/thuong-mai-dien-tu/lazada-tile.svg"
+      }
+    },
+    {
+      "id": "tiki",
+      "name": "Tiki",
+      "group": "E-commerce",
+      "mccs": [
+        "5969",
+        "5399"
+      ],
+      "tile_background": "#0A68FF",
+      "from": "logos/brands/tiki.png",
+      "files": {
+        "tile": "logos/thuong-mai-dien-tu/tiki-tile.svg"
+      }
+    },
+    {
+      "id": "tiktok-shop",
+      "name": "TikTok Shop",
+      "group": "E-commerce",
+      "mccs": [
+        "5969",
+        "5399"
+      ],
+      "tile_background": "#F5F5F5",
+      "from": "logos/brands/tiktok-shop.png",
+      "files": {
+        "tile": "logos/thuong-mai-dien-tu/tiktok-shop-tile.svg"
+      }
+    },
+    {
+      "id": "the-gioi-di-dong",
+      "name": "Thế Giới Di Động",
+      "group": "Electronics & retail",
+      "mccs": [
+        "5732",
+        "5651",
+        "5942"
+      ],
+      "tile_background": "#000000",
+      "from": "logos/brands/the-gioi-di-dong.png",
+      "files": {
+        "tile": "logos/ban-le/the-gioi-di-dong-tile.svg"
+      }
+    },
+    {
+      "id": "fpt-shop",
+      "name": "FPT Shop",
+      "group": "Electronics & retail",
+      "mccs": [
+        "5732",
+        "5651",
+        "5942"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/fpt-shop.png",
+      "files": {
+        "tile": "logos/ban-le/fpt-shop-tile.svg"
+      }
+    },
+    {
+      "id": "dien-may-xanh",
+      "name": "Điện Máy Xanh",
+      "group": "Electronics & retail",
+      "mccs": [
+        "5732",
+        "5651",
+        "5942"
+      ],
+      "tile_background": "#00AEEF",
+      "from": "logos/brands/dien-may-xanh.png",
+      "files": {
+        "tile": "logos/ban-le/dien-may-xanh-tile.svg"
+      }
+    },
+    {
+      "id": "cellphones",
+      "name": "CellphoneS",
+      "group": "Electronics & retail",
+      "mccs": [
+        "5732",
+        "5651",
+        "5942"
+      ],
+      "tile_background": "#E32D4C",
+      "from": "logos/brands/cellphones.png",
+      "files": {
+        "tile": "logos/ban-le/cellphones-tile.svg"
+      }
+    },
+    {
+      "id": "uniqlo",
+      "name": "Uniqlo",
+      "group": "Electronics & retail",
+      "mccs": [
+        "5732",
+        "5651",
+        "5942"
+      ],
+      "tile_background": "#FF0000",
+      "from": "logos/brands/uniqlo.png",
+      "files": {
+        "tile": "logos/ban-le/uniqlo-tile.svg"
+      }
+    },
+    {
+      "id": "fahasa",
+      "name": "Fahasa",
+      "group": "Electronics & retail",
+      "mccs": [
+        "5732",
+        "5651",
+        "5942"
+      ],
+      "tile_background": "#B51720",
+      "from": "logos/brands/fahasa.png",
+      "files": {
+        "tile": "logos/ban-le/fahasa-tile.svg"
+      }
+    },
+    {
+      "id": "pharmacity",
+      "name": "Pharmacity",
+      "group": "Pharmacy & beauty",
+      "mccs": [
+        "5912",
+        "5977"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/pharmacity.png",
+      "files": {
+        "tile": "logos/nha-thuoc-lam-dep/pharmacity-tile.svg"
+      }
+    },
+    {
+      "id": "long-chau",
+      "name": "Long Châu",
+      "group": "Pharmacy & beauty",
+      "mccs": [
+        "5912",
+        "5977"
+      ],
+      "tile_background": "#072D94",
+      "from": "logos/brands/long-chau.png",
+      "files": {
+        "tile": "logos/nha-thuoc-lam-dep/long-chau-tile.svg"
+      }
+    },
+    {
+      "id": "hasaki",
+      "name": "Hasaki",
+      "group": "Pharmacy & beauty",
+      "mccs": [
+        "5912",
+        "5977"
+      ],
+      "tile_background": "#306E51",
+      "from": "logos/brands/hasaki.png",
+      "files": {
+        "tile": "logos/nha-thuoc-lam-dep/hasaki-tile.svg"
+      }
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "group": "Pharmacy & beauty",
+      "mccs": [
+        "5912",
+        "5977"
+      ],
+      "tile_background": "#FF8300",
+      "from": "logos/brands/guardian.png",
+      "files": {
+        "tile": "logos/nha-thuoc-lam-dep/guardian-tile.svg"
+      }
+    },
+    {
+      "id": "cgv",
+      "name": "CGV",
+      "group": "Entertainment",
+      "mccs": [
+        "7832",
+        "5968"
+      ],
+      "tile_background": "#ED3024",
+      "from": "logos/brands/cgv.png",
+      "files": {
+        "tile": "logos/giai-tri/cgv-tile.svg"
+      }
+    },
+    {
+      "id": "lotte-cinema",
+      "name": "Lotte Cinema",
+      "group": "Entertainment",
+      "mccs": [
+        "7832",
+        "5968"
+      ],
+      "tile_background": "#ED1D24",
+      "from": "logos/brands/lotte-cinema.png",
+      "files": {
+        "tile": "logos/giai-tri/lotte-cinema-tile.svg"
+      }
+    },
+    {
+      "id": "galaxy-cinema",
+      "name": "Galaxy Cinema",
+      "group": "Entertainment",
+      "mccs": [
+        "7832",
+        "5968"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/galaxy-cinema.png",
+      "files": {
+        "tile": "logos/giai-tri/galaxy-cinema-tile.svg"
+      }
+    },
+    {
+      "id": "bhd-star",
+      "name": "BHD Star",
+      "group": "Entertainment",
+      "mccs": [
+        "7832",
+        "5968"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/bhd-star.png",
+      "files": {
+        "tile": "logos/giai-tri/bhd-star-tile.svg"
+      }
+    },
+    {
+      "id": "netflix",
+      "name": "Netflix",
+      "group": "Entertainment",
+      "mccs": [
+        "7832",
+        "5968"
+      ],
+      "tile_background": "#0B0B0B",
+      "from": "logos/brands/netflix.png",
+      "files": {
+        "tile": "logos/giai-tri/netflix-tile.svg"
+      }
+    },
+    {
+      "id": "spotify",
+      "name": "Spotify",
+      "group": "Entertainment",
+      "mccs": [
+        "7832",
+        "5968"
+      ],
+      "tile_background": "#000000",
+      "from": "logos/brands/spotify.png",
+      "files": {
+        "tile": "logos/giai-tri/spotify-tile.svg"
+      }
+    },
+    {
+      "id": "petrolimex",
+      "name": "Petrolimex",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#F25A1A",
+      "from": "logos/brands/petrolimex.png",
+      "files": {
+        "tile": "logos/xang-dau-du-lich/petrolimex-tile.svg"
+      }
+    },
+    {
+      "id": "pvoil",
+      "name": "PVOIL",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/pvoil.png",
+      "files": {
+        "tile": "logos/xang-dau-du-lich/pvoil-tile.svg"
+      }
+    },
+    {
+      "id": "vietnam-airlines",
+      "name": "Vietnam Airlines",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/vietnam-airlines.png",
+      "files": {
+        "tile": "logos/xang-dau-du-lich/vietnam-airlines-tile.svg"
+      }
+    },
+    {
+      "id": "vietjet",
+      "name": "Vietjet Air",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#E91119",
+      "from": "logos/brands/vietjet.png",
+      "files": {
+        "tile": "logos/xang-dau-du-lich/vietjet-tile.svg"
+      }
+    },
+    {
+      "id": "bamboo-airways",
+      "name": "Bamboo Airways",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#246703",
+      "from": "logos/brands/bamboo-airways.png",
+      "files": {
+        "tile": "logos/xang-dau-du-lich/bamboo-airways-tile.svg"
+      }
+    },
+    {
+      "id": "traveloka",
+      "name": "Traveloka",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#1BA0E2",
+      "from": "logos/brands/traveloka.png",
+      "files": {
+        "tile": "logos/xang-dau-du-lich/traveloka-tile.svg"
+      }
+    },
+    {
+      "id": "zangtee",
+      "name": "ZangTee",
+      "group": "Coffee & tea",
+      "mccs": [
+        "5814"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/zangtee.png",
+      "files": {
+        "tile": "logos/ca-phe-tra/zangtee-tile.svg"
+      }
+    }
+  ],
+  "banks": [
+    {
+      "id": "vcb",
+      "name": "Vietcombank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/vcb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/vcb.svg"
+      }
+    },
+    {
+      "id": "bidv",
+      "name": "BIDV",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/bidv.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/bidv.svg"
+      }
+    },
+    {
+      "id": "tpb",
+      "name": "TPBank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/tpb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/tpb.svg"
+      }
+    },
+    {
+      "id": "agribank",
+      "name": "Agribank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/agribank.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/agribank.svg"
+      }
+    },
+    {
+      "id": "shb",
+      "name": "SHB",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/shb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/shb.svg"
+      }
+    },
+    {
+      "id": "hdb",
+      "name": "HDBank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/hdb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/hdb.svg"
+      }
+    },
+    {
+      "id": "ocb",
+      "name": "OCB",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/ocb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/ocb.svg"
+      }
+    },
+    {
+      "id": "seab",
+      "name": "SeABank",
+      "group": "Ngân hàng",
+      "from": {
+        "mono": "logos/banks/seab-mono.png"
+      },
+      "files": {
+        "mono": "logos/ngan-hang/seab-mono.svg"
+      }
+    },
+    {
+      "id": "lpb",
+      "name": "LPBank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/lpb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/lpb.svg"
+      }
+    },
+    {
+      "id": "scb",
+      "name": "SCB",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/scb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/scb.svg"
+      }
+    },
+    {
+      "id": "shinhan",
+      "name": "Shinhan Bank",
+      "group": "Ngân hàng",
+      "from": {
+        "mono": "logos/banks/shinhan-mono.png"
+      },
+      "files": {
+        "mono": "logos/ngan-hang/shinhan-mono.svg"
+      }
+    },
+    {
+      "id": "woori",
+      "name": "Woori Bank",
+      "group": "Ngân hàng",
+      "from": {
+        "mono": "logos/banks/woori-mono.png"
+      },
+      "files": {
+        "mono": "logos/ngan-hang/woori-mono.svg"
+      }
+    },
+    {
+      "id": "pbvn",
+      "name": "Public Bank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/pbvn.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/pbvn.svg"
+      }
+    },
+    {
+      "id": "klb",
+      "name": "KienlongBank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/klb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/klb.svg"
+      }
+    },
+    {
+      "id": "abb",
+      "name": "ABBANK",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/abb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/abb.svg"
+      }
+    },
+    {
+      "id": "bab",
+      "name": "Bac A Bank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/bab.png",
+        "mono": "logos/banks/bab-mono.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/bab.svg",
+        "mono": "logos/ngan-hang/bab-mono.svg"
+      }
+    },
+    {
+      "id": "pvcb",
+      "name": "PVcomBank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/pvcb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/pvcb.svg"
+      }
+    },
+    {
+      "id": "vbb",
+      "name": "VietBank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/vbb.png",
+        "mono": "logos/banks/vbb-mono.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/vbb.svg",
+        "mono": "logos/ngan-hang/vbb-mono.svg"
+      }
+    },
+    {
+      "id": "bvb",
+      "name": "BVBank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/bvb.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/bvb.svg"
+      }
+    },
+    {
+      "id": "bvbh",
+      "name": "BaoViet Bank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/bvbh.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/bvbh.svg"
+      }
+    },
+    {
+      "id": "vikki",
+      "name": "Vikki Bank",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/vikki.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/vikki.svg"
+      }
+    },
+    {
+      "id": "cake",
+      "name": "Cake",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "logos/banks/cake.png"
+      },
+      "files": {
+        "logo": "logos/ngan-hang/cake.svg"
+      }
+    },
+    {
+      "id": "ncb",
+      "name": "NCB",
+      "group": "Ngân hàng",
+      "from": {
+        "logo": "https://www.ncb-bank.vn/website/static/images/logo.png"
+      },
+      "sha256": "ba3c057451e777cc1c4161801417a44ef0662a405eeba4c09aa703d7bcdbc0dc",
+      "files": {
+        "logo": "logos/ngan-hang/ncb.svg"
+      },
+      "notes": "The library has no NCB logo, so this one was traced from the official site header PNG (171x52, retrieved 2026-11-29). It is the white wordmark made for a dark header: put it on a dark ground. The pale centre diamond is semi-transparent in the PNG and was kept as opaque (alpha cut-off 48)."
+    }
+  ],
+  "monograms": [
+    {
+      "id": "hoa-binh",
+      "name": "Hòa Bình",
+      "group": "Construction",
+      "mccs": [
+        "1520",
+        "1771"
+      ],
+      "mark": "HB",
+      "tile_background": "#0B4EA2",
+      "from": "logos/brands/hoa-binh.png",
+      "files": {
+        "tile": "logos/xay-dung/hoa-binh-tile.svg"
+      }
+    },
+    {
+      "id": "song-da",
+      "name": "Sông Đà",
+      "group": "Construction",
+      "mccs": [
+        "1520",
+        "1771"
+      ],
+      "mark": "SĐ",
+      "tile_background": "#0072BC",
+      "from": "logos/brands/song-da.png",
+      "files": {
+        "tile": "logos/xay-dung/song-da-tile.svg"
+      }
+    },
+    {
+      "id": "viglacera",
+      "name": "Viglacera",
+      "group": "Building materials",
+      "mccs": [
+        "5211",
+        "5039"
+      ],
+      "mark": "V",
+      "tile_background": "#0E4D92",
+      "from": "logos/brands/viglacera.png",
+      "files": {
+        "tile": "logos/vat-lieu/viglacera-tile.svg"
+      }
+    },
+    {
+      "id": "dong-tam",
+      "name": "Đồng Tâm",
+      "group": "Building materials",
+      "mccs": [
+        "5211",
+        "5039"
+      ],
+      "mark": "ĐT",
+      "tile_background": "#C8102E",
+      "from": "logos/brands/dong-tam.png",
+      "files": {
+        "tile": "logos/vat-lieu/dong-tam-tile.svg"
+      }
+    },
+    {
+      "id": "prime",
+      "name": "Prime",
+      "group": "Building materials",
+      "mccs": [
+        "5211",
+        "5039"
+      ],
+      "mark": "P",
+      "tile_background": "#00539F",
+      "from": "logos/brands/prime.png",
+      "files": {
+        "tile": "logos/vat-lieu/prime-tile.svg"
+      }
+    },
+    {
+      "id": "a21studio",
+      "name": "a21studio",
+      "group": "Architecture",
+      "mccs": [
+        "8911"
+      ],
+      "mark": "a21",
+      "tile_background": "#9C4A2F",
+      "from": "logos/brands/a21studio.png",
+      "files": {
+        "tile": "logos/kien-truc/a21studio-tile.svg"
+      }
+    },
+    {
+      "id": "kientruc-o",
+      "name": "Kientruc O",
+      "group": "Architecture",
+      "mccs": [
+        "8911"
+      ],
+      "mark": "O",
+      "tile_background": "#ECECEC",
+      "from": "logos/brands/kientruc-o.png",
+      "files": {
+        "tile": "logos/kien-truc/kientruc-o-tile.svg"
+      }
+    },
+    {
+      "id": "t3-architecture",
+      "name": "T3 Architecture",
+      "group": "Architecture",
+      "mccs": [
+        "8911"
+      ],
+      "mark": "T3",
+      "tile_background": "#1E1E1E",
+      "from": "logos/brands/t3-architecture.png",
+      "files": {
+        "tile": "logos/kien-truc/t3-architecture-tile.svg"
+      }
+    },
+    {
+      "id": "1-1-2-architects",
+      "name": "1+1>2 Architects",
+      "group": "Architecture",
+      "mccs": [
+        "8911"
+      ],
+      "mark": "1+1",
+      "tile_background": "#E4002B",
+      "from": "logos/brands/1-1-2-architects.png",
+      "files": {
+        "tile": "logos/kien-truc/1-1-2-architects-tile.svg"
+      }
+    },
+    {
+      "id": "tropical-space",
+      "name": "Tropical Space",
+      "group": "Architecture",
+      "mccs": [
+        "8911"
+      ],
+      "mark": "TS",
+      "tile_background": "#A0522D",
+      "from": "logos/brands/tropical-space.png",
+      "files": {
+        "tile": "logos/kien-truc/tropical-space-tile.svg"
+      }
+    },
+    {
+      "id": "ho-khue-architects",
+      "name": "Ho Khue Architects",
+      "group": "Architecture",
+      "mccs": [
+        "8911"
+      ],
+      "mark": "HK",
+      "tile_background": "#5A6B5D",
+      "from": "logos/brands/ho-khue-architects.png",
+      "files": {
+        "tile": "logos/kien-truc/ho-khue-architects-tile.svg"
+      }
+    },
+    {
+      "id": "sanuki-daisuke",
+      "name": "Sanuki Daisuke",
+      "group": "Architecture",
+      "mccs": [
+        "8911"
+      ],
+      "mark": "SD",
+      "tile_background": "#2B2B2B",
+      "from": "logos/brands/sanuki-daisuke.png",
+      "files": {
+        "tile": "logos/kien-truc/sanuki-daisuke-tile.svg"
+      }
+    },
+    {
+      "id": "nha-xinh",
+      "name": "Nhà Xinh",
+      "group": "Furniture",
+      "mccs": [
+        "5712",
+        "5719"
+      ],
+      "mark": "NX",
+      "tile_background": "#1D1D1B",
+      "from": "logos/brands/nha-xinh.png",
+      "files": {
+        "tile": "logos/noi-that/nha-xinh-tile.svg"
+      }
+    },
+    {
+      "id": "baya",
+      "name": "BAYA",
+      "group": "Furniture",
+      "mccs": [
+        "5712",
+        "5719"
+      ],
+      "mark": "BAYA",
+      "tile_background": "#E95D2C",
+      "from": "logos/brands/baya.png",
+      "files": {
+        "tile": "logos/noi-that/baya-tile.svg"
+      }
+    },
+    {
+      "id": "sunhouse",
+      "name": "Sunhouse",
+      "group": "Electronics & appliances",
+      "mccs": [
+        "5722",
+        "5732"
+      ],
+      "mark": "SUN",
+      "tile_background": "#F7931E",
+      "from": "logos/brands/sunhouse.png",
+      "files": {
+        "tile": "logos/dien-tu/sunhouse-tile.svg"
+      }
+    },
+    {
+      "id": "kangaroo",
+      "name": "Kangaroo",
+      "group": "Electronics & appliances",
+      "mccs": [
+        "5722",
+        "5732"
+      ],
+      "mark": "K",
+      "tile_background": "#0072BC",
+      "from": "logos/brands/kangaroo.png",
+      "files": {
+        "tile": "logos/dien-tu/kangaroo-tile.svg"
+      }
+    },
+    {
+      "id": "dien-quang",
+      "name": "Điện Quang",
+      "group": "Electronics & appliances",
+      "mccs": [
+        "5722",
+        "5732"
+      ],
+      "mark": "ĐQ",
+      "tile_background": "#0054A6",
+      "from": "logos/brands/dien-quang.png",
+      "files": {
+        "tile": "logos/dien-tu/dien-quang-tile.svg"
+      }
+    },
+    {
+      "id": "rang-dong",
+      "name": "Rạng Đông",
+      "group": "Electronics & appliances",
+      "mccs": [
+        "5722",
+        "5732"
+      ],
+      "mark": "RĐ",
+      "tile_background": "#E31E24",
+      "from": "logos/brands/rang-dong.png",
+      "files": {
+        "tile": "logos/dien-tu/rang-dong-tile.svg"
+      }
+    },
+    {
+      "id": "mediamart",
+      "name": "MediaMart",
+      "group": "Electronics chains",
+      "mccs": [
+        "5732"
+      ],
+      "mark": "MM",
+      "tile_background": "#E30613",
+      "from": "logos/brands/mediamart.png",
+      "files": {
+        "tile": "logos/chuoi-dien-may/mediamart-tile.svg"
+      }
+    }
+  ]
+}
