@@ -554,69 +554,65 @@ for (const e of dishes) {
 }
 
 // ---------- Pro (paid collection: watermarked previews only, files are sold through Lemon Squeezy) ----------
+// site/pro.json is written by the private heritage repo (tools/publish_pro.py); edit tiers and checkout links here.
 {
-  const R = "../";
   const pro = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8"));
   const eds = pro.editions;
   const nIcons = eds.reduce((n, e) => n + e.icons.length, 0);
   const nSeals = eds.reduce((n, e) => n + e.seals.length, 0);
   const vnd = (n) => n.toLocaleString("vi-VN");
+  const personal = pro.tiers.find((t) => typeof t.checkout === "object");
   const from = Math.min(...pro.tiers.map((t) => t.price));
-  const img = (id, alt, w = 320) => `<img src="img/${id}.png" alt="${esc(alt)}" width="${w}" height="${w}" loading="lazy" decoding="async">`;
+  const img = (base, id, alt, w = 320) => `<img src="${base}${id}.png" alt="${esc(alt)}" width="${w}" height="${w}" loading="lazy" decoding="async">`;
   const isLive = (url) => /^https:\/\/[\w.-]+\.lemonsqueezy\.com\//.test(url || "");
   const buy = (url, label, solid) => isLive(url)
     ? `<a class="btn${solid ? " solid" : ""}" href="${esc(url)}" rel="noopener">${esc(label)}</a>`
     : `<a class="btn${solid ? " solid" : ""}" aria-disabled="true" role="link">Sắp mở bán</a>`;
   const tier = (t) => {
-    // the Cá nhân tier covers one region, so it has one checkout per region
-    const btns = typeof t.checkout === "object"
-      ? eds.map((e) => `<div class="buy-row"><span>${esc(e.short)}</span>${buy(t.checkout[e.id], `Mua ${e.short}`, t.featured)}</div>`).join("")
+    // the one-region tier is bought on each region's page
+    const btn = typeof t.checkout === "object"
+      ? `<a class="btn${t.featured ? " solid" : ""}" href="#vung">Chọn vùng để mua</a>`
       : buy(t.checkout, `Mua gói ${t.name}`, t.featured);
     return `<div class="tier${t.featured ? " featured" : ""}">
       <h3>${esc(t.name)}</h3>
       <div class="price">${vnd(t.price)}<small>đ</small></div>
       <p class="for">${esc(t.for)}</p>
       <ul>${t.features.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
-      <div class="buy">${btns}</div>
+      <div class="buy">${btn}</div>
     </div>`;
   };
   const provinces = (e) => [...new Set(e.icons.map((i) => i.oldProvince))].map((p) => `${p} ${e.icons.filter((i) => i.oldProvince === p).length}`).join(" · ");
-  const edition = (e) => `<section class="sec cross pro-ed" id="${e.id}" aria-labelledby="h-${e.id}">
-    <div class="sec-head"><div><span class="eyebrow">${esc(e.batch)} · ${e.icons.length} CHỦ ĐỀ · ${e.seals.length} CON DẤU · BẢN ${esc(e.version)}</span><h2 id="h-${e.id}">${esc(e.name)}</h2>
-    <p class="lead">${esc(e.lead)}</p></div></div>
-    <div class="pro-strip pro-strip-in" role="img" aria-label="${e.icons.length} icon ${esc(e.short)} xếp liền một dải">${e.icons.map((i) => img(i.id, "", 320)).join("")}</div>
-    <h3 class="pro-sub">Icon minh hoạ <small>${esc(provinces(e))}</small></h3>
-    <div class="pro-grid">${e.icons.map((i) => `<figure class="pro-card">${img(i.id, i.name)}<figcaption><b>${esc(i.name)}<small>${String(i.no).padStart(2, "0")}</small></b><span class="where">${esc(i.oldProvince)}${i.place ? ` · ${esc(i.place)}` : ""}</span><span class="fact">${esc(i.fact)}</span></figcaption></figure>`).join("")}</div>
-    <h3 class="pro-sub">Con dấu <small>bản màu và bản một màu</small></h3>
-    <div class="pro-seal-row">${e.seals.map((s) => `<figure><div class="pair">${img(`seal-${s.id}`, `Con dấu ${s.name}`)}${img(`seal-${s.id}-mono`, `Con dấu ${s.name}, bản một màu`)}</div><figcaption><b>${esc(s.name)}</b>${esc(s.bottom)}</figcaption></figure>`).join("")}</div>
-    <h3 class="pro-sub">Line icon <small>24 px</small></h3>
-    <div class="pro-lines"><img src="img/line-sheet-${e.id}.png" alt="${e.icons.length} line icon của bộ ${esc(e.short)}" width="768" height="192" loading="lazy"></div>
-  </section>`;
   const faq = [
     ["Mua xong nhận file thế nào?", "Thanh toán xong, Lemon Squeezy gửi email xác nhận đơn hàng có link tải gói .zip và mã license của bạn."],
-    ["Gói Cá nhân được những vùng nào?", "Một vùng bạn chọn lúc mua, ví dụ chỉ Hà Nội. Gói Thương mại và Mở rộng gồm mọi vùng đã có và các vùng ra sau."],
+    ["Gói Cá nhân được những vùng nào?", "Một vùng bạn chọn trên trang của vùng đó, ví dụ chỉ Huế. Gói Thương mại và Mở rộng gồm mọi vùng đã có và các vùng ra sau."],
     ["Thanh toán bằng gì?", "Thẻ quốc tế qua trang thanh toán của Lemon Squeezy. Giá trên trang tính bằng đồng; số tiền cuối cùng theo loại tiền của bạn hiện ở trang thanh toán trước khi bạn trả."],
     ["Ảnh trên trang này khác gì file trong gói?", "Ảnh ở đây là PNG nhỏ có đóng dấu vnlogos PRO để xem trước. Trong gói là SVG gốc, PNG nền trong suốt nhiều cỡ và component React, không có dấu."],
     ["Có được bán lại hay chia sẻ file không?", "Không. Bạn dùng hình trong sản phẩm của mình theo gói đã mua, nhưng không bán lại hay chia sẻ lại file gốc, kể cả khi đã chỉnh sửa, và không đăng ký hình làm nhãn hiệu."],
-    ["Biểu tượng tín ngưỡng dùng thế nào?", "Phủ Dầy, Bái Đính, Tam Chúc, Phát Diệm, Hội Gióng, chùa Một Cột và chùa Hương gắn với nơi thờ tự. Không dùng các hình này cho đồ uống có cồn hay nội dung chế giễu."],
-    ["Hình Khuê Văn Các có phải biểu tượng chính thức của Hà Nội không?", "Không. Luật Thủ đô lấy hình ảnh Khuê Văn Các làm biểu tượng của Thủ đô; hình trong bộ này là tranh vẽ riêng của vnlogos. Đừng trình bày nó như logo hay ấn phẩm của cơ quan nhà nước."],
+    ["Nơi thờ tự, di tích chiến tranh dùng thế nào?", "Hình nào gắn với nơi thờ tự, tín ngưỡng, di tích chiến tranh hay tưởng niệm đều có ghi chú sử dụng trong gói. Không dùng các hình này cho đồ uống có cồn, cờ bạc hay nội dung chế giễu."],
+    ["Có phải logo chính thức của tỉnh, thành phố không?", "Không. Mọi hình là tranh vẽ riêng của vnlogos. Đừng trình bày chúng như biểu tượng, logo hay ấn phẩm của cơ quan nhà nước, và không ghép với quốc kỳ, quốc huy hay bản đồ đường biên giới."],
     ["Logo ngân hàng, thương hiệu và món ăn có tính phí không?", "Không. Các bộ đó vẫn miễn phí và mã nguồn mở như trước. Chỉ bộ Di sản do vnlogos tự vẽ là trả phí."],
   ];
-  const heroSeals = ["ninh-binh", "trang-an", "ha-noi", "hoang-thanh"].map((id) => eds.flatMap((e) => e.seals).find((s) => s.id === id));
-  const body = `<main id="main" class="frame" lang="vi">
+  const areas = [...new Set(eds.map((e) => e.area))];
+  const regionCard = (e) => `<a class="pro-region" href="${e.id}/">${img(`img/${e.id}/`, `seal-${e.seals[0].id}`, "", 160)}<span><small>${esc(e.batch)}</small><b>${esc(e.name)}</b><em>${e.icons.length} icon · ${e.seals.length} con dấu</em></span></a>`;
+
+  const indexBody = `<main id="main" class="frame" lang="vi">
   <section class="pro-hero">
     <div>
       <span class="pill"><i></i>vnlogos Pro · ${esc(pro.collection)}</span>
       <h1>Văn hoá từng vùng, vẽ tay từng nét.</h1>
-      <p class="sub">${nIcons} chủ đề văn hoá và ${nSeals} con dấu, chia theo vùng: ${eds.map((e) => esc(e.name)).join(" và ")}. Mỗi chủ đề có icon minh hoạ, bản nhỏ và line icon, kèm mốc lịch sử đã đối chiếu nguồn.</p>
-      <div class="pro-cta"><a class="btn solid" href="#gia">Xem giá · từ ${vnd(from)}đ</a><a class="btn" href="${R}#logos">Bộ miễn phí</a></div>
-      <nav class="pro-regions" aria-label="Các vùng">${eds.map((e) => `<a href="#${e.id}"><b>${esc(e.batch)}</b>${esc(e.name)}</a>`).join("")}</nav>
+      <p class="sub">${eds.length} tỉnh, thành theo địa giới mới từ 1/7/2025. ${vnd(nIcons)} chủ đề văn hoá và ${nSeals} con dấu, mỗi chủ đề có icon minh hoạ, bản nhỏ và line icon, kèm mốc lịch sử đã đối chiếu nguồn.</p>
+      <div class="pro-cta"><a class="btn solid" href="#vung">Chọn vùng</a><a class="btn" href="#gia">Xem giá · từ ${vnd(from)}đ</a></div>
     </div>
-    <div class="pro-seals">${heroSeals.map((s) => img(`seal-${s.id}`, `Con dấu ${s.name}`)).join("")}</div>
+    <div class="pro-seals">${["ninh-binh", "ha-noi", "hue", "ho-chi-minh"].map((id) => eds.find((e) => e.id === id)).filter(Boolean).map((e) => img(`img/${e.id}/`, `seal-${e.seals[0].id}`, `Con dấu ${e.seals[0].name}`)).join("")}</div>
   </section>
-  <p class="pro-strip-note">Cảnh nào có nước hoặc đất thì chân trời đặt ở cùng một độ cao, nên xếp các icon cạnh nhau thành một dải liền.</p>
+  <p class="pro-strip-note">Cảnh nào có nước hoặc đất thì chân trời đặt ở cùng một độ cao, nên icon của mọi vùng xếp cạnh nhau thành một dải liền.</p>
 
-  ${eds.map(edition).join("\n")}
+  <section class="sec cross" id="vung" aria-labelledby="h-vung">
+    <div class="sec-head"><div><span class="eyebrow">${eds.length} VÙNG</span><h2 id="h-vung">Chọn vùng</h2>
+    <p class="lead">Mỗi vùng là một gói riêng: 16 icon minh hoạ, 16 line icon và 4 con dấu. Bấm vào một vùng để xem đủ hình và mốc lịch sử.</p></div></div>
+    ${areas.map((a) => `<h3 class="pro-sub">${esc(a)} <small>${eds.filter((e) => e.area === a).length} vùng</small></h3>
+    <div class="pro-regions-grid">${eds.filter((e) => e.area === a).map(regionCard).join("")}</div>`).join("\n    ")}
+  </section>
 
   <section class="sec cross" aria-labelledby="h-pack">
     <div class="sec-head"><div><span class="eyebrow">TRONG MỖI GÓI .ZIP</span><h2 id="h-pack">Tải về là dùng được ngay</h2></div></div>
@@ -624,7 +620,7 @@ for (const e of dishes) {
       <div><b>60</b><span>file SVG mỗi vùng: icon, bản nhỏ, line icon, con dấu</span></div>
       <div><b>PNG</b><span>nền trong suốt, từ 24 đến 800 px</span></div>
       <div><b>60</b><span>component React mỗi vùng, TypeScript, không cần thư viện</span></div>
-      <div><b>${eds.length}</b><span>vùng đã có: ${eds.map((e) => `${esc(e.short)} ${esc(e.version)}`).join(", ")}</span></div>
+      <div><b>${eds.length}</b><span>vùng đã có, thêm dần các vùng còn lại</span></div>
     </div>
     ${blk("React", `import { KhueVanCacIcon, DoanMonLine, HaNoiSeal } from "@/components/vnlogos-pro";
 
@@ -647,11 +643,63 @@ for (const e of dishes) {
 </main>`;
   mkdirSync(join(out, "pro"), { recursive: true });
   writeFileSync(join(out, "pro/index.html"), page({
-    rootPath: R, active: "pro", canonical: "pro/", lang: "vi", styles: ["pro.css"], image: "pro/img/og.jpg",
-    title: "vnlogos Pro · Di sản Ninh Bình, Hà Nội",
-    description: `${nIcons} icon, line icon và ${nSeals} con dấu văn hoá Ninh Bình và Hà Nội do vnlogos vẽ tay. SVG, PNG và React.`,
-    body,
+    rootPath: "../", active: "pro", canonical: "pro/", lang: "vi", styles: ["pro.css"], image: "pro/img/og.jpg",
+    title: "vnlogos Pro · Di sản văn hoá các tỉnh, thành",
+    description: `${vnd(nIcons)} icon, line icon và ${nSeals} con dấu văn hoá của ${eds.length} tỉnh, thành Việt Nam do vnlogos vẽ tay. SVG, PNG và React.`,
+    body: indexBody,
   }));
+
+  eds.forEach((e, k) => {
+    const base = `../img/${e.id}/`;
+    const prev = eds[k - 1], next = eds[k + 1];
+    const body = `<main id="main" class="frame" lang="vi">
+  <section class="pro-hero pro-hero-ed">
+    <div>
+      <nav class="crumbs" aria-label="Vị trí"><a href="../">Pro</a><span aria-hidden="true">/</span><a href="../#vung">${esc(e.area)}</a></nav>
+      <span class="pill"><i></i>${esc(e.batch)} · bản ${esc(e.version)}</span>
+      <h1>${esc(e.name)}</h1>
+      <p class="sub">${esc(e.lead)}</p>
+      <div class="pro-buybox">
+        <div><b>${vnd(personal.price)}<small>đ</small></b><span>Gói ${esc(personal.name)}: chỉ ${esc(e.short)}</span></div>
+        ${buy(personal.checkout[e.id], `Mua ${e.short}`, true)}
+        <a class="btn" href="../#gia">Mọi vùng · từ ${vnd(Math.min(...pro.tiers.filter((t) => t !== personal).map((t) => t.price)))}đ</a>
+      </div>
+    </div>
+    <div class="pro-seals">${e.seals.map((s) => img(base, `seal-${s.id}`, `Con dấu ${s.name}`)).join("")}</div>
+  </section>
+  <div class="pro-strip" role="img" aria-label="${e.icons.length} icon ${esc(e.short)} xếp liền một dải">${e.icons.map((i) => img(base, i.id, "", 320)).join("")}</div>
+
+  <section class="sec cross" aria-labelledby="h-icons">
+    <div class="sec-head"><div><span class="eyebrow">${e.icons.length} CHỦ ĐỀ</span><h2 id="h-icons">Icon minh hoạ</h2>
+    <p class="lead">${esc(provinces(e))}</p></div></div>
+    <div class="pro-grid">${e.icons.map((i) => `<figure class="pro-card">${img(base, i.id, i.name)}<figcaption><b>${esc(i.name)}<small>${String(i.no).padStart(2, "0")}</small></b><span class="where">${esc(i.oldProvince)}${i.place ? ` · ${esc(i.place)}` : ""}</span><span class="fact">${esc(i.fact)}</span></figcaption></figure>`).join("")}</div>
+  </section>
+
+  <section class="sec cross" aria-labelledby="h-seals">
+    <div class="sec-head"><div><span class="eyebrow">${e.seals.length} CON DẤU</span><h2 id="h-seals">Con dấu</h2>
+    <p class="lead">Bản màu và bản son một màu. Trong gói còn có bản mực, chữ khoét trong suốt.</p></div></div>
+    <div class="pro-seal-row">${e.seals.map((s) => `<figure><div class="pair">${img(base, `seal-${s.id}`, `Con dấu ${s.name}`)}${img(base, `seal-${s.id}-mono`, `Con dấu ${s.name}, bản một màu`)}</div><figcaption><b>${esc(s.name)}</b>${esc(s.bottom)}</figcaption></figure>`).join("")}</div>
+  </section>
+
+  <section class="sec cross" aria-labelledby="h-lines">
+    <div class="sec-head"><div><span class="eyebrow">24 PX</span><h2 id="h-lines">Line icon</h2>
+    <p class="lead">Một màu theo currentColor, nét 1.75, cùng lưới 24 với Lucide.</p></div></div>
+    <div class="pro-lines"><img src="${base}line-sheet.png" alt="${e.icons.length} line icon của bộ ${esc(e.short)}" width="768" height="192" loading="lazy"></div>
+  </section>
+
+  <nav class="sec cross pro-pager" aria-label="Vùng khác">
+    ${prev ? `<a href="../${prev.id}/"><small>← ${esc(prev.batch)}</small>${esc(prev.name)}</a>` : "<span></span>"}
+    ${next ? `<a href="../${next.id}/"><small>${esc(next.batch)} →</small>${esc(next.name)}</a>` : "<span></span>"}
+  </nav>
+</main>`;
+    mkdirSync(join(out, "pro", e.id), { recursive: true });
+    writeFileSync(join(out, "pro", e.id, "index.html"), page({
+      rootPath: "../../", active: "pro", canonical: `pro/${e.id}/`, lang: "vi", styles: ["pro.css"], image: `pro/img/${e.id}/seal-${e.seals[0].id}.png`,
+      title: `${e.name} · vnlogos Pro`,
+      description: `${e.icons.length} icon, line icon và ${e.seals.length} con dấu văn hoá ${e.name} do vnlogos vẽ tay: ${e.icons.slice(0, 5).map((i) => i.name).join(", ")}…`,
+      body,
+    }));
+  });
 }
 
 console.log(`_site: home, docs, pro, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
