@@ -420,9 +420,9 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const scenePlace = ({ kind, e }) => (kind === "line" ? e.provinceName.replace(/ mới$/, "") : e.place);
   const reel = `<section class="cross sec drawn" id="drawn" aria-labelledby="drawn-title">
     <div class="dr-copy">
-      <span class="eyebrow">${t("Drawn by hand", "Vẽ tay")}</span>
+      <span class="eyebrow">${t("Behind the icons", "Hậu trường")}</span>
       <h2 id="drawn-title">${t("Every dish and line icon is drawn by hand", "Từng món ăn, từng line icon đều được vẽ tay")}</h2>
-      <p class="lead">${t(`The ${dishes.length} dishes and ${lines.length} line icons were drawn for vnlogos, one stroke at a time, then cleaned up into SVGs that stay sharp at any size. Here are eight of them being made, from Hà Nội to Sài Gòn.`, `${dishes.length} món ăn và ${lines.length} line icon được vẽ riêng cho vnlogos, từng nét một, rồi làm sạch thành SVG sắc nét ở mọi kích thước. Đây là tám hình trong số đó đang được vẽ, từ Hà Nội vào Sài Gòn.`)}</p>
+      <p class="lead">${t(`The ${dishes.length} dishes and ${lines.length} line icons were drawn for vnlogos, one stroke at a time, then cleaned up into SVGs that stay sharp at any size. Watch eight of them being drawn, from Hà Nội to Sài Gòn.`, `${dishes.length} món ăn và ${lines.length} line icon được vẽ riêng cho vnlogos, từng nét một, rồi làm sạch thành SVG sắc nét ở mọi kích thước. Xem tám hình trong số đó được vẽ ra, từ Hà Nội vào Sài Gòn.`)}</p>
       <ol class="dr-chapters" id="dr-chapters">${scenes.map((sc, i) => `<li><button type="button" data-scene="${i}"><b>${String(i + 1).padStart(2, "0")}</b><span>${esc(sceneName(sc))}<small>${esc(scenePlace(sc))}</small></span><i></i></button></li>`).join("")}</ol>
     </div>
     <figure class="reel" id="reel" aria-label="${t("Animation: icons and dishes being drawn by hand", "Hoạt ảnh: icon và món ăn đang được vẽ tay")}">
@@ -510,7 +510,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const mccTiles = (c) => byMcc.get(c).map((b) => `<a href="logo/${b.id}/" title="${esc(b.name)}"><img src="thumbs/brands/${b.id}.png" alt="" width="44" height="44" loading="lazy" style="background:${b.background}"><span>${esc(b.name)}</span></a>`).join("");
   const mccCode = (c) => `import { brands } from "vnlogos";\n\n// MCC ${c}: ${mccName(c)[1]}\nconst list = brands.filter((b) => b.mccs.includes("${c}"));\n// → ${nBrands(byMcc.get(c).length)}: ${byMcc.get(c).slice(0, 3).map((b) => b.name).join(", ")}${byMcc.get(c).length > 3 ? ", …" : ""}`;
   const mccSec = `<section class="cross sec" id="mcc" aria-labelledby="mcc-title">
-    <div class="sec-head"><div><span class="eyebrow">${t("Merchant codes", "Mã ngành hàng")}</span><h2 id="mcc-title">${t("Look brands up by the code they charge under", "Tra thương hiệu theo mã MCC họ dùng khi tính tiền")}</h2>
+    <div class="sec-head"><div><span class="eyebrow">${t("Merchant codes", "Mã ngành hàng")}</span><h2 id="mcc-title">${t("Find brands by the merchant code they charge under", "Tra thương hiệu theo mã MCC họ dùng khi tính tiền")}</h2>
       <p class="lead">${t("Every card payment is filed under a four-digit merchant category code. Cashback rules, budgets and fraud checks run on it. Pick a code to see which brands in vnlogos use it.", "Mỗi giao dịch thẻ được xếp vào một mã ngành hàng (MCC) bốn chữ số. Hoàn tiền, quản lý chi tiêu và chống gian lận đều dựa vào mã này. Chọn một mã để xem thương hiệu nào trong vnlogos dùng nó.")}</p></div></div>
     <div class="mcc">
       <div class="mcc-list" role="group" aria-label="${t("Merchant category codes", "Mã ngành hàng")}" id="mcc-list">${mccCodes.map((c) => `<button type="button" data-mcc="${c}" aria-pressed="${c === mcc0}"><b>${c}</b><span>${mccName(c)[0]}<small>${mccName(c)[1]}</small></span><em>${byMcc.get(c).length}</em></button>`).join("")}</div>
@@ -571,7 +571,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     [t("Menus and food apps", "Thực đơn và app ẩm thực"), t("Drawn dish icons and round seals for menus, food blogs, recipe apps and travel guides, north to south.", "Icon món ăn vẽ tay và con dấu tròn cho thực đơn, blog ẩm thực, app công thức và cẩm nang du lịch, từ Bắc vào Nam."), '<DishLogo dish="pho-bo" tile />', dishes.slice(0, 5).map((d) => `<img class="ib-sq" src="logos/${d.logos.icon.file}" alt="${esc(d.name)}" width="30" height="30" loading="lazy" style="background:${d.background}">`).join("")],
   ];
   const build = `<section class="cross sec" id="ideas" aria-labelledby="ideas-title">
-    <div class="sec-head"><div><span class="eyebrow">${t("Build with it", "Làm gì với nó")}</span><h2 id="ideas-title">${t("What people build with it", "Người ta làm gì với vnlogos")}</h2>
+    <div class="sec-head"><div><span class="eyebrow">${t("Build with it", "Làm gì với nó")}</span><h2 id="ideas-title">${t("Ideas for your next app", "Ý tưởng cho app tiếp theo của bạn")}</h2>
       <p class="lead">${t("A month of card payments, matched to brands and grouped by category, is most of a budgeting app already. Here is that screen, and three more ideas the data is ready for.", "Một tháng giao dịch thẻ, khớp với thương hiệu và gom theo nhóm chi tiêu, đã gần thành một app quản lý tiền. Đây là màn hình đó, và thêm ba ý tưởng mà dữ liệu đã sẵn sàng.")}</p></div></div>
     <div class="ideas">
       <div class="phone" aria-label="${t("Sample spending screen built from a month of card payments", "Màn hình chi tiêu mẫu dựng từ một tháng giao dịch thẻ")}">
@@ -623,9 +623,9 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy" data-enter>
       <span class="pill"><i></i>${t(`Made in Vietnam · ${ALL} logos & icons · MIT`, `Làm tại Việt Nam · ${ALL} logo & icon · MIT`)}</span>
-      <h1 id="hero-title">${t("Vietnam’s logos and icons, all in one place", "Logo và icon Việt Nam, gom về một chỗ")}</h1>
+      <h1 id="hero-title">${t("Vietnamese logos and icons, ready for your app", "Logo và icon Việt Nam, sẵn sàng cho app của bạn")}</h1>
       <p class="viet">${t("Brands, food, cafés, banks and places", "Thương hiệu, quán ăn, cà phê, ngân hàng, địa danh")}</p>
-      <p class="sub">${t(`${brands.length} brands, from cafés, restaurants and street stalls to shops, airlines and apps, with ${banks.length} banks, ${dishes.length} drawn dishes and ${lines.length} line icons of places across the country. Download a file, restyle a dish or line icon in Logo Studio, or add a React component with one command.`, `${brands.length} thương hiệu, từ quán cà phê, nhà hàng, xe đồ ăn đường phố đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về, chỉnh món ăn hay line icon trong Logo Studio, hoặc thêm component React bằng một lệnh.`)}</p>
+      <p class="sub">${t(`${brands.length} brands, from street stalls and cafés to shops, airlines and apps, plus ${banks.length} banks, ${dishes.length} hand-drawn dishes and ${lines.length} line icons of places across the country. Download a file, restyle a dish or line icon in Logo Studio, or add a React component with one command.`, `${brands.length} thương hiệu, từ xe đồ ăn đường phố, quán cà phê đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về, chỉnh món ăn hay line icon trong Logo Studio, hoặc thêm component React bằng một lệnh.`)}</p>
       <form class="find" role="search" action="#logos" id="hero-find"><label class="sr-only" for="hero-q">${t("Search logos", "Tìm logo")}</label>${icon.search}
         <input id="hero-q" type="search" placeholder="${t("highlands, phở, áo dài…", "highlands, phở, áo dài…")}" autocomplete="off" spellcheck="false"><button type="submit">${t("Search", "Tìm")}</button></form>
       <div class="pm-row"><span class="pm-label" id="install-label">${t("Install vnlogos", "Cài vnlogos")}</span>${installBlk("hero-pm").replace("data-tabs>", 'data-tabs role="group" aria-labelledby="install-label">')}</div>
@@ -647,7 +647,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
 
 
   <section class="cross sec" id="logos" aria-labelledby="logos-title">
-    <div class="sec-head"><div><span class="eyebrow">${t("Browse", "Duyệt")}</span><h2 id="logos-title">${t(`${ALL} logos and icons`, `${ALL} logo và icon`)}</h2>
+    <div class="sec-head"><div><span class="eyebrow">${t("Browse", "Duyệt")}</span><h2 id="logos-title">${t(`Search ${ALL} logos and icons`, `Tìm trong ${ALL} logo và icon`)}</h2>
       <p class="lead">${t(`${SAMPLE} picked at random from the whole library. Search by name, place or MCC to find any of the rest, or shuffle for another ${SAMPLE}.`, `${SAMPLE} logo chọn ngẫu nhiên từ cả thư viện. Tìm theo tên, địa danh hay mã MCC để ra bất kỳ logo nào còn lại, hoặc xáo để xem ${SAMPLE} logo khác.`)}</p></div></div>
     <div class="bar">
       <label class="find"><span class="sr-only">${t("Search logos", "Tìm logo")}</span>${icon.search}<input id="q" type="search" placeholder="${t(`Search ${COUNT + dishes.length} logos and ${lines.length} icons…`, `Tìm trong ${COUNT + dishes.length} logo và ${lines.length} icon…`)}" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
@@ -676,7 +676,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   ${wall}
 
   <section class="cross sec" aria-labelledby="ways-title">
-    <div class="sec-head"><div><span class="eyebrow">${t("Use it", "Cách dùng")}</span><h2 id="ways-title">${t("One logo, every way you ship it", "Một logo, dùng theo mọi cách")}</h2>
+    <div class="sec-head"><div><span class="eyebrow">${t("Use it", "Cách dùng")}</span><h2 id="ways-title">${t("Three ways to put a logo in your app", "Ba cách đưa logo vào app")}</h2>
       <p class="lead">${t("Write a component into your project, import from the package, or link the file from a CDN.", "Ghi component vào dự án, import từ gói npm, hoặc dẫn file từ CDN.")}</p></div></div>
     <div class="ways">
       <div class="box">
@@ -1047,8 +1047,8 @@ for (const e of dishes) {
   const body = `<main id="main" class="frame">
   <section class="sec rq-hero" aria-labelledby="h-rq">
     <span class="eyebrow">${t("For startups and anyone building an app", "Cho startup và người đang làm app")}</span>
-    <h1 id="h-rq">${t("Need a logo that isn’t here? Ask for it", "Cần logo chưa có? Cứ yêu cầu")}</h1>
-    <p class="lead">${t("Building a payment flow, a food delivery MVP or a weekend vibe-coded app, and a Vietnamese brand, bank, dish or place is missing? Tell us what you need. Requests are public on GitHub, and the ones with the most 👍 are made first.", "Đang làm luồng thanh toán, MVP giao đồ ăn hay một app vibe code cuối tuần, mà thiếu logo thương hiệu, ngân hàng, món ăn hay địa danh Việt Nam? Cho chúng mình biết bạn cần gì. Yêu cầu được đăng công khai trên GitHub, cái nào nhiều 👍 nhất được làm trước.")}</p>
+    <h1 id="h-rq">${t("Ask for the logo your app is missing", "App còn thiếu logo nào? Cứ yêu cầu")}</h1>
+    <p class="lead">${t("Building a payment flow, a food delivery MVP or a weekend vibe-coded app, and can’t find the Vietnamese brand, bank, dish or place you need? Ask here. Every request is public on GitHub, and the ones with the most 👍 get made first.", "Đang làm luồng thanh toán, MVP giao đồ ăn hay app vibe code cuối tuần mà không tìm thấy thương hiệu, ngân hàng, món ăn hay địa danh Việt Nam bạn cần? Gửi yêu cầu ở đây. Mọi yêu cầu đều công khai trên GitHub, cái nào nhiều 👍 nhất được làm trước.")}</p>
   </section>
 
   <section class="sec cross rq-main" aria-label="${t("Request form and open requests", "Form yêu cầu và các yêu cầu đang mở")}">
