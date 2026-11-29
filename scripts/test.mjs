@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const esm = await import(join(pkgDir, "dist/index.js"));
+const esm = await import(pathToFileURL(join(pkgDir, "dist/index.js")).href);
 const cjs = createRequire(import.meta.url)(join(pkgDir, "dist/index.cjs"));
-const inline = await import(join(pkgDir, "dist/inline/index.js"));
+const inline = await import(pathToFileURL(join(pkgDir, "dist/inline/index.js")).href);
 
 assert.ok(esm.brands.length >= 99, "brands");
 assert.ok(esm.banks.length >= 39, "banks");
