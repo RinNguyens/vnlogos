@@ -129,3 +129,51 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   rmSync(dir, { recursive: true, force: true });
   console.log("ok · CLI add, list, info, copy");
 }
+
+// Trademark guards: the rules in TRADEMARKS.md, checked so a release can't break them by accident.
+{
+  const { readdirSync } = await import("node:fs");
+  const read = (p) => readFileSync(join(pkgDir, p), "utf8");
+  const pkg = JSON.parse(read("package.json"));
+  const license = read("LICENSE"), trademarks = read("TRADEMARKS.md");
+
+  // Every logo folder is named in LICENSE and TRADEMARKS.md, so a new folder can't ship
+  // without saying whose it is.
+  for (const dir of [...readdirSync(join(pkgDir, "logos")).map((d) => `logos/${d}/`), "extra/logos/"]) {
+    assert.ok(license.includes(dir), `LICENSE does not say who owns ${dir}`);
+    assert.ok(trademarks.includes(`\`${dir}\``), `TRADEMARKS.md does not say who owns ${dir}`);
+  }
+
+  // The npm package carries the trademark notice and never the paid collection or its previews.
+  assert.ok(pkg.files.includes("TRADEMARKS.md"), "package.json files must include TRADEMARKS.md");
+  for (const f of pkg.files) assert.ok(!/^(premium|site)\b/.test(f), `package.json files must not publish ${f}`);
+  assert.ok(/^premium\/$/m.test(read(".gitignore")), ".gitignore must keep premium/ out of git");
+
+  // Logos removed at the owner's request never come back.
+  const { removed } = JSON.parse(read("data/removed.json"));
+  const sources = JSON.parse(read("extra/sources.json"));
+  const shipped = new Set([...esm.brands.map((b) => b.id), ...esm.banks.map((b) => b.id), ...sources.map((s) => s.id)]);
+  for (const id of removed) assert.ok(!shipped.has(id), `${id} was removed at its owner's request; it can't be added back`);
+
+  // Every company logo in extra/ says where it came from; a redraw needs the official image it traced.
+  for (const s of sources) {
+    if (s.status !== "ok") { assert.ok(!s.files, `${s.id}: not_found but has files`); continue; }
+    assert.ok(["source-svg", "site-inline-svg", "redrawn"].includes(s.method), `${s.id}: unknown method ${s.method}`);
+    assert.ok(/^https:\/\//.test(s.source ?? ""), `${s.id}: needs an https source link`);
+    for (const f of Object.values(s.files ?? {})) assert.ok(existsSync(join(pkgDir, "extra", f)), `${s.id}: missing extra/${f}`);
+  }
+
+  // The paid Pro collection is hand-drawn only: its page data names no bank or brand.
+  // Names match with their capitals, so "Thanh long Châu Thành" is not the Long Châu pharmacy.
+  // Brand names that are also the name of a place, which the heritage drawings may name.
+  const PLACES = new Set(["hoa-binh", "Hòa Bình"]);
+  if (existsSync(join(pkgDir, "site/pro.json"))) {
+    const pro = read("site/pro.json").replace(/https?:\/\/\S+/g, "");
+    const names = [...esm.brands, ...esm.banks, ...sources.filter((s) => s.status === "ok")].flatMap((b) => [b.id, b.name]).filter((n) => n.length > 3 && !PLACES.has(n));
+    for (const n of new Set(names)) {
+      const re = new RegExp(`(?<![\\p{L}\\d-])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d-])`, "u");
+      assert.ok(!re.test(pro), `site/pro.json mentions "${n}": Pro must not use any bank or brand`);
+    }
+  }
+  console.log(`ok · trademark guards (${removed.length} removed, ${sources.length} sourced companies)`);
+}
