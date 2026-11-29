@@ -46,13 +46,13 @@ function suggest(id) {
 
 const commands = {
   help() {
-    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands and ${meta.dishes.length} dishes from Vietnam
+    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${(meta.lines || []).length} line icons from Vietnam
 
 ${bold("Usage")}
   npx vnlogos add <id...>       Write React logo components into your project
   npx vnlogos list [query]      List ids (--banks, --brands or --dishes to narrow)
   npx vnlogos info <id>         Colours, MCCs, files and aliases
-  npx vnlogos copy <dir>        Copy every logo file (PNG/SVG) into a folder (--banks, --brands, --dishes)
+  npx vnlogos copy <dir>        Copy every logo file (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines)
 
 ${bold("add options")}
   --dir <path>      Where components go (default: src/components/logos or components/logos)
@@ -64,7 +64,8 @@ ${bold("Examples")}
   npx vnlogos add pho-bo bun-bo-hue com-tam
   npx vnlogos list coffee
   npx vnlogos list --dishes hue
-  npx vnlogos copy public/logos --banks`);
+  npx vnlogos copy public/logos --banks
+  npx vnlogos copy public/logos --lines`);
   },
 
   add() {
@@ -138,11 +139,12 @@ ${bold("Examples")}
   copy() {
     const target = args[0];
     if (!target) fail("Name a folder: npx vnlogos copy public/logos");
-    const only = ["brands", "banks", "dishes"].filter((k) => flags.has(k));
-    for (const kind of only.length ? only : ["brands", "banks", "dishes"]) {
+    const kinds = ["brands", "banks", "dishes", "lines"];
+    const only = kinds.filter((k) => flags.has(k));
+    for (const kind of only.length ? only : kinds) {
       const dest = resolve(target, kind);
       cpSync(join(logosDir, kind), dest, { recursive: true });
-      console.log(`${green("✓")} ${readdirSync(join(logosDir, kind)).length} ${kind} logos → ${relative(process.cwd(), dest) || "."}`);
+      console.log(`${green("✓")} ${readdirSync(join(logosDir, kind)).length} ${kind === "lines" ? "line icons" : `${kind} logos`} → ${relative(process.cwd(), dest) || "."}`);
     }
   },
 };
