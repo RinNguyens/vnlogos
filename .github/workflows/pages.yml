@@ -1,11 +1,12 @@
 name: Website
-# Builds _site/ (npm run site) once, then publishes it to vnlogos.com (Cloudflare) and to the
-# old address on GitHub Pages, which stays up so existing links and shadcn URLs keep working.
-# Every page's canonical URL points at vnlogos.com.
+# Builds _site/ (npm run site) and publishes it to vnlogos.com on Cloudflare.
+# The old address, rinnguyens.github.io/vnlogos, only redirects: GitHub Pages serves _redirect/
+# (scripts/redirect.mjs), which sends every path to the same path on vnlogos.com and keeps the
+# shadcn registry files so old `npx shadcn add` URLs still work.
 # One-time setup:
-#   - GitHub Pages: Settings → Pages → Source: GitHub Actions.
 #   - Cloudflare: add a repository secret CLOUDFLARE_API_TOKEN (Cloudflare dashboard → My Profile →
-#     API Tokens → template "Edit Cloudflare Workers"). Without it the Cloudflare step is skipped.
+#     API Tokens → template "Edit Cloudflare Workers"). Without it vnlogos.com is not updated.
+#   - GitHub Pages: Settings → Pages → Source: GitHub Actions.
 on:
   push:
     branches: [main]
@@ -33,10 +34,14 @@ jobs:
       - name: Deploy to vnlogos.com (Cloudflare)
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@4 deploy
+      - name: Warn that vnlogos.com was not updated
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN is not set, so vnlogos.com was not updated. Add the secret, or run 'npm run site && npx wrangler@4 deploy' locally."
+      - run: node scripts/redirect.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
-  deploy:
+          path: _redirect
+  redirect:
     needs: build
     runs-on: ubuntu-latest
     environment:
