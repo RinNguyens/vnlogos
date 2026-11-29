@@ -40,7 +40,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 39 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 180 | 512 px square tile, in 23 categories | Trademark of each brand |
+| **Merchant brands** | 183 | 512 px square tile, in 24 categories | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 496 | 24 px SVG in `currentColor`, 16 per province for 31 provinces | MIT, drawn for vnlogos |
 
@@ -219,7 +219,7 @@ Every bank and brand logo is a trademark of its owner, shown only to identify th
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **180 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **496 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **183 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **496 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React vào dự án
@@ -287,7 +287,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (180)</b></summary>
+<summary><b>Brands · Thương hiệu (183)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -332,6 +332,10 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 **E-commerce** · MCC 5969, 5399
 
 <img src="logos/brands/shopee.png" width="36" height="36" alt="Shopee" title="Shopee (shopee)"> <img src="logos/brands/lazada.png" width="36" height="36" alt="Lazada" title="Lazada (lazada)"> <img src="logos/brands/tiki.png" width="36" height="36" alt="Tiki" title="Tiki (tiki)"> <img src="logos/brands/tiktok-shop.png" width="36" height="36" alt="TikTok Shop" title="TikTok Shop (tiktok-shop)">
+
+**E-wallets** · MCC 6540, 4829
+
+<img src="logos/brands/momo.png" width="36" height="36" alt="MoMo" title="MoMo (momo)"> <img src="logos/brands/zalopay.png" width="36" height="36" alt="ZaloPay" title="ZaloPay (zalopay)"> <img src="logos/brands/vnpay.png" width="36" height="36" alt="VNPAY" title="VNPAY (vnpay)">
 
 **Electronics & retail** · MCC 5732, 5651, 5942
 
