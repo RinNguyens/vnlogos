@@ -49,13 +49,6 @@
 .tier .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; pointer-events: none; }
 .pro-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
 
-.faq { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.faq details { border-bottom: 1px solid var(--line); }
-.faq summary { cursor: pointer; padding: 16px 4px; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; color: var(--muted); font: 500 18px/1 var(--mono); }
-.faq details[open] summary::after { content: "–"; }
-.faq p { margin: 0 4px 18px; color: var(--muted); max-width: 46em; }
 
 @media (max-width: 900px) {
   .pro-hero { grid-template-columns: 1fr; padding: 40px 20px; }
