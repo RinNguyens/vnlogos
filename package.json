@@ -33,26 +33,47 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "react": [
+        "dist/react.d.ts"
+      ],
+      "inline": [
+        "dist/inline/index.d.ts"
+      ],
+      "inline/*": [
+        "dist/inline/item.d.ts"
+      ],
+      "meta.json": [
+        "dist/meta.json"
+      ]
+    }
+  },
   "bin": {
     "vnlogos": "./bin/vnlogos.js"
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./inline": {
       "types": "./dist/inline/index.d.ts",
-      "import": "./dist/inline/index.js"
+      "default": "./dist/inline/index.js"
     },
     "./inline/*": {
       "types": "./dist/inline/item.d.ts",
-      "import": "./dist/inline/*.js"
+      "default": "./dist/inline/*.js"
     },
     "./react": {
       "types": "./dist/react.d.ts",
-      "import": "./dist/react.js"
+      "default": "./dist/react.js"
     },
     "./meta.json": "./dist/meta.json",
     "./brands/*": "./logos/brands/*",

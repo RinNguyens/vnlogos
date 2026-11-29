@@ -95,7 +95,8 @@
       card.style.setProperty("--a", b.accent);
       card.dataset.finish = fin;
       card.setAttribute("aria-label", `Card mockup with the ${b.name} logo`);
-      logo.style.setProperty("--m", `url('${ROOT}${b.m}')`);
+      logo.style.setProperty("-webkit-mask-image", `url('${ROOT}${b.m}')`);
+      logo.style.setProperty("mask-image", `url('${ROOT}${b.m}')`);
       logo.style.setProperty("--ar", b.ar);
       const [bg, tint] = FIN[fin](b);
       setCode(code, `import { BankLogo } from "vnlogos/react";\n\n<div className="card" style={{ background: "${bg}" }}>\n  <BankLogo bank="${b.bank}" variant="mono" tint="${tint}" height={28} />\n</div>`);

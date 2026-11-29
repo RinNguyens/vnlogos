@@ -32,11 +32,12 @@ export function logoUrl(entry, baseUrl = "/logos", variant = "color") {
   const pick = entry.logos && (entry.logos[variant] || entry.logos.color || entry.logos.icon);
   const file = entry.logo ? entry.logo.file : pick ? pick.file : undefined;
   if (!file) return undefined;
-  return baseUrl.replace(/\/+$/, "") + "/" + file;
+  return String(baseUrl ?? "/logos").replace(/\/+$/, "") + "/" + file;
 }
 
 /** "Phở Thìn Lò Đúc" → ["pho", "thin", "lo", "duc"]; "Co.opmart" → ["co", "opmart"]. */
 export function tokens(text) {
+  if (text == null) return [];
   return String(text)
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
@@ -49,7 +50,7 @@ export function tokens(text) {
 /**
  * The brand a merchant name belongs to: "MINISTOP Q.3" → Ministop, "POS GS25 HCM" → GS25.
  * A name or alias must appear as whole words; the earliest match wins, then the longest;
- * one- and two-letter aliases match only the whole text.
+ * one- and two-letter aliases match only the whole text; a brand's `notWith` words rule it out.
  */
 export function matchBrand(merchant) {
   const words = tokens(merchant);
@@ -57,6 +58,7 @@ export function matchBrand(merchant) {
   const compact = words.join("");
   let best;
   for (const entry of brandIndex()) {
+    if (entry.notWith.some((w) => firstIndex(w, words) !== undefined)) continue;
     for (const alias of entry.aliases) {
       const joined = alias.join("");
       let start;
@@ -85,7 +87,7 @@ function brandIndex() {
       const aliases = [brand.name, ...brand.aliases]
         .map(tokens)
         .filter((t) => t.length > 0 && !seen.has(t.join(" ")) && seen.add(t.join(" ")));
-      return { brand, aliases };
+      return { brand, aliases, notWith: (brand.notWith || []).map(tokens) };
     });
   }
   return cachedIndex;

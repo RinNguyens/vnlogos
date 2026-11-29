@@ -49,7 +49,9 @@
     "foreground": "#FFFFFF",
     "aliases": [
       "7eleven",
-      "seven eleven"
+      "seven eleven",
+      "711",
+      "7 11"
     ],
     "category": "Convenience",
     "mccs": [
@@ -1094,7 +1096,8 @@
     "foreground": "#FFFFFF",
     "aliases": [
       "tiktokshop",
-      "tik tok shop"
+      "tik tok shop",
+      "tiktok"
     ],
     "category": "E-commerce",
     "mccs": [
@@ -1248,6 +1251,10 @@
     "background": "#E8502C",
     "foreground": "#FFFFFF",
     "aliases": [],
+    "notWith": [
+      "news",
+      "media"
+    ],
     "category": "Pharmacy & beauty",
     "mccs": [
       "5912",
@@ -1472,7 +1479,7 @@
     "name": "Ricons",
     "mark": "R",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#1D5393",
     "aliases": [],
     "category": "Construction",
     "mccs": [
@@ -1485,7 +1492,7 @@
     "name": "Newtecons",
     "mark": "NTC",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#E83434",
     "aliases": [],
     "category": "Construction",
     "mccs": [
@@ -1498,7 +1505,7 @@
     "name": "Delta Group",
     "mark": "Δ",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#284A7C",
     "aliases": [
       "deltagroup"
     ],
@@ -1513,7 +1520,7 @@
     "name": "Central Cons",
     "mark": "CC",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#192755",
     "aliases": [
       "centralcons"
     ],
@@ -1567,7 +1574,7 @@
     "name": "Hưng Thịnh Incons",
     "mark": "HTN",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#956437",
     "aliases": [
       "hungthinhincons"
     ],
@@ -1582,7 +1589,7 @@
     "name": "Unicons",
     "mark": "U",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#235696",
     "aliases": [],
     "category": "Construction",
     "mccs": [
@@ -1595,7 +1602,7 @@
     "name": "Phục Hưng Holdings",
     "mark": "PHC",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#089646",
     "aliases": [
       "phuchungholdings"
     ],
@@ -1610,7 +1617,7 @@
     "name": "CC1",
     "mark": "CC1",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#106C3D",
     "aliases": [],
     "category": "Construction",
     "mccs": [
@@ -1666,7 +1673,7 @@
     "name": "Hòa Phát",
     "mark": "HP",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#05428C",
     "aliases": [
       "hoaphat"
     ],
@@ -1696,7 +1703,7 @@
     "name": "Vicem",
     "mark": "VC",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#1F1F1F",
     "aliases": [],
     "category": "Building materials",
     "mccs": [
@@ -1738,7 +1745,13 @@
     "mark": "P",
     "background": "#00539F",
     "foreground": "#FFFFFF",
-    "aliases": [],
+    "aliases": [
+      "prime group"
+    ],
+    "notWith": [
+      "amazon",
+      "video"
+    ],
     "category": "Building materials",
     "mccs": [
       "5211",
@@ -1750,7 +1763,7 @@
     "name": "INSEE",
     "mark": "IN",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#FF0101",
     "aliases": [],
     "category": "Building materials",
     "mccs": [
@@ -1763,7 +1776,7 @@
     "name": "TOTO",
     "mark": "TOTO",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#22439C",
     "aliases": [],
     "category": "Building materials",
     "mccs": [
@@ -1776,7 +1789,7 @@
     "name": "VTN Architects",
     "mark": "VTN",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#1F1F1F",
     "aliases": [
       "vtnarchitects"
     ],
@@ -1790,7 +1803,7 @@
     "name": "MIA Design Studio",
     "mark": "MIA",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#575757",
     "aliases": [
       "miadesignstudio"
     ],
@@ -1858,7 +1871,7 @@
     "name": "H&P Architects",
     "mark": "H&P",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#429627",
     "aliases": [
       "hparchitects"
     ],
@@ -1886,7 +1899,7 @@
     "name": "G8A Architecture",
     "mark": "G8A",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#FF0000",
     "aliases": [
       "g8aarchitecture"
     ],
@@ -1928,7 +1941,7 @@
     "name": "Archetype Vietnam",
     "mark": "AT",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#004447",
     "aliases": [
       "archetypevietnam"
     ],
@@ -1985,7 +1998,7 @@
     "name": "Index Living Mall",
     "mark": "IL",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#6A6768",
     "aliases": [
       "indexlivingmall"
     ],
@@ -2013,7 +2026,7 @@
     "name": "Kohler",
     "mark": "K",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#010101",
     "aliases": [],
     "category": "Furniture",
     "mccs": [
@@ -2066,7 +2079,10 @@
     "mark": "LG",
     "background": "#A50034",
     "foreground": "#FFFFFF",
-    "aliases": [],
+    "aliases": [
+      "lg electronics",
+      "lge"
+    ],
     "category": "Electronics & appliances",
     "mccs": [
       "5722",
@@ -2091,7 +2107,7 @@
     "name": "Panasonic",
     "mark": "P",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#0155A7",
     "aliases": [],
     "category": "Electronics & appliances",
     "mccs": [
@@ -2104,7 +2120,7 @@
     "name": "Toshiba",
     "mark": "T",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#E51919",
     "aliases": [],
     "category": "Electronics & appliances",
     "mccs": [
@@ -2117,7 +2133,7 @@
     "name": "Sharp",
     "mark": "SH",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#E50008",
     "aliases": [],
     "category": "Electronics & appliances",
     "mccs": [
@@ -2143,7 +2159,7 @@
     "name": "Daikin",
     "mark": "D",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#009DE3",
     "aliases": [],
     "category": "Electronics & appliances",
     "mccs": [
@@ -2156,7 +2172,7 @@
     "name": "Electrolux",
     "mark": "E",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#041E41",
     "aliases": [],
     "category": "Electronics & appliances",
     "mccs": [
@@ -2195,7 +2211,7 @@
     "name": "Apple",
     "mark": "A",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#000000",
     "aliases": [],
     "category": "Electronics & appliances",
     "mccs": [
@@ -2277,8 +2293,12 @@
     "name": "HP",
     "mark": "hp",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
-    "aliases": [],
+    "foreground": "#0096D6",
+    "aliases": [
+      "hp inc",
+      "hp store",
+      "hewlett packard"
+    ],
     "category": "Computers",
     "mccs": [
       "5732",
@@ -2303,7 +2323,7 @@
     "name": "ASUS",
     "mark": "ASUS",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#000000",
     "aliases": [],
     "category": "Computers",
     "mccs": [
@@ -2316,7 +2336,7 @@
     "name": "Acer",
     "mark": "acer",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#1F1F1F",
     "aliases": [],
     "category": "Computers",
     "mccs": [
@@ -2342,7 +2362,7 @@
     "name": "Canon",
     "mark": "C",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#CB0101",
     "aliases": [],
     "category": "Computers",
     "mccs": [
@@ -2394,7 +2414,7 @@
     "name": "Pico",
     "mark": "PICO",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#ED1C24",
     "aliases": [],
     "category": "Electronics chains",
     "mccs": [
@@ -2420,7 +2440,7 @@
     "name": "Hoàng Hà Mobile",
     "mark": "HH",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#00453A",
     "aliases": [
       "hoanghamobile"
     ],
@@ -2434,7 +2454,7 @@
     "name": "Di Động Việt",
     "mark": "DĐV",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#000000",
     "aliases": [
       "didongviet"
     ],
@@ -2500,7 +2520,7 @@
     "name": "MobiFone",
     "mark": "M",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#0059AB",
     "aliases": [],
     "category": "Telecom",
     "mccs": [
@@ -2513,7 +2533,7 @@
     "name": "FPT Telecom",
     "mark": "FPT",
     "background": "#FFFFFF",
-    "foreground": "#FFFFFF",
+    "foreground": "#08509F",
     "aliases": [
       "fpttelecom"
     ],

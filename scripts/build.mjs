@@ -75,9 +75,23 @@ const linesData = read("data/lines.json");
     owner.set(e.id, kind);
   }
 }
+/** WCAG contrast ratio of two "#RRGGBB" colours. */
+function contrast(x, y) {
+  const lum = (hex) => {
+    const n = parseInt(hex.slice(1), 16);
+    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [a, c] = [lum(x), lum(y)];
+  return (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+}
 for (const b of brandsData) {
   if (typeof b.mark !== "string" || b.mark.length < 1 || b.mark.length > 4) errors.push(`brand ${b.id}: mark must be 1-4 characters`);
   if (!Array.isArray(b.aliases)) errors.push(`brand ${b.id}: aliases must be an array`);
+  if (/^#[0-9A-F]{6}$/i.test(b.background) && /^#[0-9A-F]{6}$/i.test(b.foreground) && contrast(b.background, b.foreground) < 2)
+    errors.push(`brand ${b.id}: mark colour ${b.foreground} is unreadable on ${b.background}`);
+  if (b.notWith !== undefined && (!Array.isArray(b.notWith) || b.notWith.some((w) => typeof w !== "string" || !w.trim())))
+    errors.push(`brand ${b.id}: notWith must be an array of words`);
   if (!Array.isArray(b.mccs) || b.mccs.some((m) => !/^\d{4}$/.test(m))) errors.push(`brand ${b.id}: mccs must be 4-digit strings`);
 }
 
@@ -223,6 +237,8 @@ export interface Brand {
   foreground: string;
   /** Other spellings seen on receipts and bank statements. */
   aliases: string[];
+  /** Words that rule the brand out: Prime (tiles) is not "AMAZON PRIME". */
+  notWith?: string[];
   category: string;
   /** Merchant category codes the brand usually charges under. */
   mccs: string[];
@@ -296,6 +312,8 @@ export declare function tokens(text: string): string[];
 export declare function matchBrand(merchant: string): Brand | undefined;
 `,
 );
+// The same declarations as CommonJS types, so `require("vnlogos")` type-checks under node16/nodenext.
+writeFileSync(join(dist, "index.d.cts"), readFileSync(join(dist, "index.d.ts"), "utf8"));
 
 // Inline data URIs: one module per logo so bundlers keep only what is imported.
 const camel = (s) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
@@ -315,7 +333,8 @@ writeFileSync(join(dist, "inline/index.js"), banner + inline.map((e) => `export 
 writeFileSync(join(dist, "inline/index.d.ts"), banner + inline.map((e) => `/** data: URI */\nexport declare const ${e.name}: string;`).join("\n") + "\n");
 writeFileSync(join(dist, "inline/item.d.ts"), "/** data: URI of the logo. */\ndeclare const uri: string;\nexport default uri;\n");
 
-writeFileSync(join(dist, "react.js"), banner + readFileSync(join(root, "src/react.js"), "utf8"));
+// "use client" first: the components use context and state, so Next.js must not run them as Server Components.
+writeFileSync(join(dist, "react.js"), '"use client";\n' + banner + readFileSync(join(root, "src/react.js"), "utf8"));
 writeFileSync(
   join(dist, "react.d.ts"),
   banner +
