@@ -1,6 +1,8 @@
 name: Release
 # Push a tag such as v0.2.0 (matching package.json) to publish to npm.
-# Needs the repository secret NPM_TOKEN (an npm automation token).
+# Publishes through npm Trusted Publishing (OIDC): no npm token is stored.
+# npm trusts RinNguyens/vnlogos, workflow release.yml, in the vnlogos
+# package settings. Renaming this file breaks that trust.
 on:
   push:
     tags: ["v*"]
@@ -12,15 +14,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Trusted Publishing needs npm 11.5.1 or later; Node 24 ships with it.
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           registry-url: https://registry.npmjs.org
       - name: Tag matches package.json
         run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      - run: npm --version
       - run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       - run: gh release create "$GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
