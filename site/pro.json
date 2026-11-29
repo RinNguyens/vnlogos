@@ -1,5 +1,5 @@
 {
- "_note": "Public data for the /pro/ page. Paste each Lemon Squeezy checkout link into \"checkout\" (the Cá nhân tier has one per region); an empty link shows 'Sắp mở bán'.",
+ "_note": "Written by premium/heritage/tools/publish_pro.py. Edit tiers and checkout links here: the Cá nhân tier has one checkout per region (keyed by region id), the others one link each. An empty link shows 'Sắp mở bán'.",
  "collection": "Di sản",
  "tiers": [
   {
@@ -8,7 +8,36 @@
    "price": 199000,
    "checkout": {
     "ninh-binh": "",
-    "ha-noi": ""
+    "ha-noi": "",
+    "lai-chau": "",
+    "dien-bien": "",
+    "son-la": "",
+    "lao-cai": "",
+    "tuyen-quang": "",
+    "cao-bang": "",
+    "lang-son": "",
+    "thai-nguyen": "",
+    "phu-tho": "",
+    "bac-ninh": "",
+    "quang-ninh": "",
+    "hung-yen": "",
+    "thanh-hoa": "",
+    "nghe-an": "",
+    "quang-tri": "",
+    "hue": "",
+    "da-nang": "",
+    "quang-ngai": "",
+    "gia-lai": "",
+    "dak-lak": "",
+    "khanh-hoa": "",
+    "lam-dong": "",
+    "ho-chi-minh": "",
+    "dong-nai": "",
+    "tay-ninh": "",
+    "vinh-long": "",
+    "can-tho": "",
+    "an-giang": "",
+    "ca-mau": ""
    },
    "for": "Blog, portfolio, đồ án, dự án không bán hàng.",
    "features": [
@@ -25,7 +54,7 @@
    "featured": true,
    "for": "App, website, quảng cáo, khách sạn, công ty du lịch.",
    "features": [
-    "Mọi vùng: Ninh Bình, Hà Nội và các vùng ra sau",
+    "Mọi vùng: 31 tỉnh, thành đã có và các vùng ra sau",
     "Dùng trong sản phẩm và dịch vụ có thu tiền",
     "Cả nhóm trong một công ty"
    ]
@@ -46,11 +75,13 @@
  "editions": [
   {
    "id": "ninh-binh",
+   "order": 1,
+   "batch": "Đợt 1",
    "name": "Ninh Bình mới",
    "short": "Ninh Bình",
-   "batch": "Đợt 1",
-   "lead": "Ninh Bình, Nam Định và Hà Nam cũ, ba tỉnh hợp thành Ninh Bình từ 1/7/2025. Nét mực đều, mảng màu phẳng, núi đá vôi có mảng cây trên đỉnh và vệt đá dọc.",
+   "area": "Miền Bắc",
    "version": "1.4.0",
+   "lead": "Ninh Bình, Nam Định và Hà Nam cũ, ba tỉnh hợp thành Ninh Bình từ 1/7/2025. Nét mực đều, mảng màu phẳng, núi đá vôi có mảng cây trên đỉnh và vệt đá dọc.",
    "icons": [
     {
      "id": "trang-an",
@@ -210,11 +241,13 @@
   },
   {
    "id": "ha-noi",
+   "order": 2,
+   "batch": "Đợt 2",
    "name": "Hà Nội",
    "short": "Hà Nội",
-   "batch": "Đợt 2",
-   "lead": "Từ thành Cổ Loa đến Thăng Long. Hà Nội không sáp nhập năm 2025, nên tỉnh cũ ghi theo trước khi Hà Tây nhập vào năm 2008. Mốc nào các nguồn còn ghi khác nhau thì ghi khoảng năm.",
+   "area": "Miền Bắc",
    "version": "1.0.0",
+   "lead": "Từ thành Cổ Loa đến Thăng Long. Hà Nội không sáp nhập năm 2025, nên tỉnh cũ ghi theo trước khi Hà Tây nhập vào năm 2008. Mốc nào các nguồn còn ghi khác nhau thì ghi khoảng năm.",
    "icons": [
     {
      "id": "khue-van-cac",
@@ -369,6 +402,4820 @@
      "name": "Cổ Loa",
      "top": "CỔ LOA",
      "bottom": "KINH ĐÔ ÂU LẠC"
+    }
+   ]
+  },
+  {
+   "id": "lai-chau",
+   "order": 3,
+   "batch": "Đợt 3",
+   "name": "Lai Châu",
+   "short": "Lai Châu",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Lai Châu không sắp xếp trong đợt 1/7/2025 (Nghị quyết 202/2025/QH15), giữ nguyên địa giới. Tỉnh có 38 xã, phường theo Nghị quyết 1670/NQ-UBTVQH15. Địa danh ghi theo huyện cũ.",
+   "icons": [
+    {
+     "id": "deo-o-quy-ho-tam-duong",
+     "no": 1,
+     "name": "Đèo Ô Quy Hồ",
+     "oldProvince": "Lai Châu",
+     "place": "Quốc lộ 4D · Tam Đường cũ",
+     "fact": "Đèo dài khoảng 50 km trên dãy Hoàng Liên, phần lớn thuộc Lai Châu, đỉnh đèo cao khoảng 2.000 m."
+    },
+    {
+     "id": "putaleng-do-quyen-ta-leng",
+     "no": 2,
+     "name": "Đỗ quyên Putaleng",
+     "oldProvince": "Lai Châu",
+     "place": "Tả Lèng · Tam Đường cũ",
+     "fact": "Đỉnh Putaleng cao 3.049 m. Rừng đỗ quyên nở khoảng tháng 2 đến đầu tháng 4."
+    },
+    {
+     "id": "pu-si-lung-muong-te",
+     "no": 3,
+     "name": "Pu Si Lung",
+     "oldProvince": "Lai Châu",
+     "place": "Pa Vệ Sủ cũ · Mường Tè cũ",
+     "fact": "Đỉnh núi trên 3.000 m ở biên giới Việt – Trung, gần cột mốc 42. Lên đỉnh cần giấy phép của biên phòng."
+    },
+    {
+     "id": "dong-tien-son-binh-lu",
+     "no": 4,
+     "name": "Động Tiên Sơn",
+     "oldProvince": "Lai Châu",
+     "place": "Bình Lư · Tam Đường cũ",
+     "fact": "Hang đá vôi nhiều thạch nhũ cạnh quốc lộ 4D, được xếp hạng di tích quốc gia năm 1996."
+    },
+    {
+     "id": "pu-sam-cap-lai-chau",
+     "no": 5,
+     "name": "Pu Sam Cáp",
+     "oldProvince": "Lai Châu",
+     "place": "gần TP Lai Châu cũ",
+     "fact": "Tên tiếng Thái nghĩa là \"ba ngọn núi\". Quần thể hang động được xếp hạng danh lam thắng cảnh quốc gia năm 2011."
+    },
+    {
+     "id": "bia-le-loi-nam-nhun",
+     "no": 6,
+     "name": "Bia Lê Lợi",
+     "oldProvince": "Lai Châu",
+     "place": "Nậm Nhùn cũ · bờ sông Đà",
+     "fact": "Văn bia Lê Lợi cho khắc trên vách Pú Huổi Chỏ năm 1431. Di tích quốc gia năm 1981, Bảo vật quốc gia năm 2016."
+    },
+    {
+     "id": "thuy-dien-lai-chau-nam-nhun",
+     "no": 7,
+     "name": "Thuỷ điện Lai Châu",
+     "oldProvince": "Lai Châu",
+     "place": "sông Đà · Nậm Nhùn cũ",
+     "fact": "Bậc trên cùng của các thuỷ điện lớn trên sông Đà, công suất 1.200 MW, khánh thành ngày 20/12/2016."
+    },
+    {
+     "id": "sam-lai-chau-muong-te",
+     "no": 8,
+     "name": "Sâm Lai Châu",
+     "oldProvince": "Lai Châu",
+     "place": "Mường Tè, Sìn Hồ cũ",
+     "fact": "Panax vietnamensis var. fuscidiscus, cùng loài với sâm Ngọc Linh, mọc dưới tán rừng vùng cao Lai Châu."
+    },
+    {
+     "id": "then-kin-pang-khong-lao",
+     "no": 9,
+     "name": "Then Kin Pang",
+     "oldProvince": "Lai Châu",
+     "place": "Khổng Lào · Phong Thổ cũ",
+     "fact": "Lễ hội của người Thái trắng ngày 10 tháng 3 âm lịch, vào danh mục di sản văn hoá phi vật thể quốc gia năm 2025. Thực hành Then được UNESCO ghi danh năm 2019, Lai Châu là một trong 11 tỉnh của hồ sơ."
+    },
+    {
+     "id": "gau-tao-dao-san",
+     "no": 10,
+     "name": "Gầu Tào",
+     "oldProvince": "Lai Châu",
+     "place": "Dào San · Phong Thổ cũ",
+     "fact": "Lễ hội đầu xuân của người Mông cầu phúc, có cúng cây nêu, ném pao, leo cột. Lễ hội Gầu Tào ở Lai Châu nằm trong danh mục di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "det-tho-cam-lu-ban-hon",
+     "no": 11,
+     "name": "Dệt thổ cẩm Lự",
+     "oldProvince": "Lai Châu",
+     "place": "Bản Hon · Tam Đường cũ",
+     "fact": "Nghề dệt của người Lự là di sản văn hoá phi vật thể quốc gia. Vải bông tự trồng, nhuộm chàm, hoa văn sóng nước gọi là \"con suối uốn lượn\"."
+    },
+    {
+     "id": "xa-nha-ca-ha-nhi-thu-lum",
+     "no": 12,
+     "name": "Xa Nhà Ca Hà Nhì",
+     "oldProvince": "Lai Châu",
+     "place": "Thu Lũm · Mường Tè cũ",
+     "fact": "Trường ca truyền khẩu của người Hà Nhì, kể chuyện di cư và nguồn gốc vạn vật. Diễn xướng Xa Nhà Ca vào danh mục di sản văn hoá phi vật thể quốc gia năm 2025."
+    },
+    {
+     "id": "si-la-can-ho",
+     "no": 13,
+     "name": "Áo xu bạc Si La",
+     "oldProvince": "Lai Châu",
+     "place": "Can Hồ cũ · Mường Tè cũ",
+     "fact": "Si La là một trong những dân tộc ít người nhất Việt Nam, 909 người (2019). Áo phụ nữ cài nách phải, ngực áo gắn nhiều đồng xu bạc."
+    },
+    {
+     "id": "la-hu-pa-u",
+     "no": 14,
+     "name": "Khăn tua La Hủ",
+     "oldProvince": "Lai Châu",
+     "place": "Pa Ủ · Mường Tè cũ",
+     "fact": "Người La Hủ (12.113 người, 2019) sống gần như chỉ ở Mường Tè. Phụ nữ vấn khăn nhiều lớp có tua chỉ màu và cườm trắng."
+    },
+    {
+     "id": "gui-mang-nam-ban",
+     "no": 15,
+     "name": "Gùi và choàng Mảng",
+     "oldProvince": "Lai Châu",
+     "place": "Nặm Ban · Sìn Hồ cũ",
+     "fact": "Phụ nữ Mảng quấn tấm choàng vải trắng có một hàng chỉ đỏ ở giữa, mặc váy chàm. Cả nước có 4.650 người Mảng (2019)."
+    },
+    {
+     "id": "pa-pinh-top-lai-chau",
+     "no": 16,
+     "name": "Pa pỉnh tộp",
+     "oldProvince": "Lai Châu",
+     "place": "các bản Thái Phong Thổ, Tam Đường",
+     "fact": "Cá suối mổ lưng, nhồi sả, ớt, mắc khén, gập đôi, kẹp tre nướng than. Ẩm thực dân tộc Thái ở Lai Châu vào danh mục di sản văn hoá phi vật thể quốc gia năm 2025."
+    }
+   ],
+   "seals": [
+    {
+     "id": "lai-chau",
+     "name": "Lai Châu",
+     "top": "LAI CHÂU",
+     "bottom": "LẬP TỈNH 1909"
+    },
+    {
+     "id": "o-quy-ho",
+     "name": "Đèo Ô Quy Hồ",
+     "top": "Ô QUY HỒ",
+     "bottom": "ĐÈO MÂY · QUỐC LỘ 4D"
+    },
+    {
+     "id": "muong-te",
+     "name": "Mường Tè",
+     "top": "MƯỜNG TÈ",
+     "bottom": "HÀ NHÌ · LA HỦ · SI LA"
+    },
+    {
+     "id": "bia-le-loi",
+     "name": "Bia Lê Lợi",
+     "top": "BIA LÊ LỢI",
+     "bottom": "BẢO VẬT QUỐC GIA 2016"
+    }
+   ]
+  },
+  {
+   "id": "dien-bien",
+   "order": 4,
+   "batch": "Đợt 4",
+   "name": "Điện Biên",
+   "short": "Điện Biên",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Điện Biên không sắp xếp trong đợt 1/7/2025 (Nghị quyết 202/2025/QH15), giữ nguyên địa giới. Tỉnh có 45 xã, phường theo Nghị quyết 1661/NQ-UBTVQH15. Các icon chiến trường Điện Biên Phủ vẽ di tích ở dạng hôm nay.",
+   "icons": [
+    {
+     "id": "doi-a1-dien-bien-phu",
+     "no": 1,
+     "name": "Đồi A1",
+     "oldProvince": "Điện Biên",
+     "place": "phường Điện Biên Phủ",
+     "fact": "Một điểm của Di tích quốc gia đặc biệt Chiến trường Điện Biên Phủ (2009). Trên đỉnh còn hố bộc phá hình phễu từ đêm 6/5/1954."
+    },
+    {
+     "id": "ham-de-castries-dien-bien-phu",
+     "no": 2,
+     "name": "Hầm chỉ huy De Castries",
+     "oldProvince": "Điện Biên",
+     "place": "phường Điện Biên Phủ",
+     "fact": "Hầm chỉ huy tập đoàn cứ điểm Điện Biên Phủ. Chiều 7/5/1954, tướng De Castries và Bộ tham mưu bị bắt tại đây."
+    },
+    {
+     "id": "cau-muong-thanh-nam-rom",
+     "no": 3,
+     "name": "Cầu Mường Thanh",
+     "oldProvince": "Điện Biên",
+     "place": "sông Nậm Rốm · TP Điện Biên Phủ cũ",
+     "fact": "Cầu sắt lắp ghép dựng năm 1953, dài 40 m, rộng 5 m. Tu bổ năm 1999 và 2019, nay cho người đi bộ và xe máy qua."
+    },
+    {
+     "id": "dong-lua-muong-thanh",
+     "no": 4,
+     "name": "Cánh đồng Mường Thanh",
+     "oldProvince": "Điện Biên",
+     "place": "lòng chảo Mường Thanh",
+     "fact": "Cánh đồng lúa lớn nhất Tây Bắc trong lòng chảo Mường Thanh. Gạo Điện Biên được bảo hộ chỉ dẫn địa lý."
+    },
+    {
+     "id": "thanh-ban-phu-noong-het",
+     "no": 5,
+     "name": "Thành Bản Phủ",
+     "oldProvince": "Điện Biên",
+     "place": "Noong Hẹt cũ · huyện Điện Biên cũ",
+     "fact": "Căn cứ của nghĩa quân Hoàng Công Chất (khởi nghĩa 1739–1769) ở Mường Thanh, được xếp hạng di tích lịch sử quốc gia năm 1981."
+    },
+    {
+     "id": "tet-te-nuoc-lao-nua-ngam",
+     "no": 6,
+     "name": "Tết té nước người Lào",
+     "oldProvince": "Điện Biên",
+     "place": "Na Sang · Núa Ngam cũ",
+     "fact": "Tết té nước (Bun Huột Nặm) của người Lào ở Điện Biên vào dịp năm mới cổ truyền, được đưa vào danh mục di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "dan-may-tre-thai-na-tau",
+     "no": 7,
+     "name": "Đan mây tre Thái",
+     "oldProvince": "Điện Biên",
+     "place": "Nà Tấu",
+     "fact": "Kỹ thuật đan mây, tre của người Thái tỉnh Điện Biên vào danh mục di sản văn hoá phi vật thể quốc gia tháng 6/2025."
+    },
+    {
+     "id": "so-chi-huy-muong-phang",
+     "no": 8,
+     "name": "Rừng Mường Phăng",
+     "oldProvince": "Điện Biên",
+     "place": "xã Mường Phăng",
+     "fact": "Sở chỉ huy chiến dịch Điện Biên Phủ đặt trong rừng Mường Phăng từ 31/1 đến 15/5/1954, nay thuộc Di tích quốc gia đặc biệt Chiến trường Điện Biên Phủ."
+    },
+    {
+     "id": "hoa-ban-dien-bien",
+     "no": 9,
+     "name": "Hoa ban",
+     "oldProvince": "Điện Biên",
+     "place": "khắp tỉnh",
+     "fact": "Hoa ban (Bauhinia variegata) nở trắng núi rừng vào tháng 3. Lễ hội Hoa Ban tổ chức hằng năm vào trung tuần tháng 3 từ năm 2014."
+    },
+    {
+     "id": "ho-pa-khoang-muong-phang",
+     "no": 10,
+     "name": "Hồ Pá Khoang",
+     "oldProvince": "Điện Biên",
+     "place": "xã Mường Phăng",
+     "fact": "Hồ chứa nước lớn nhất tỉnh, cấp nước cho cánh đồng Mường Thanh, nay là điểm du lịch sinh thái gắn với khu di tích Mường Phăng."
+    },
+    {
+     "id": "khen-mong-tua-chua",
+     "no": 11,
+     "name": "Khèn H'Mông Tủa Chùa",
+     "oldProvince": "Điện Biên",
+     "place": "Kể Cải · Tủa Chùa",
+     "fact": "Nghệ thuật chế tác và múa khèn của người Mông tỉnh Điện Biên là di sản văn hoá phi vật thể quốc gia từ 12/1/2022. Khèn có sáu ống trúc cắm qua bầu gỗ pơ mu."
+    },
+    {
+     "id": "cot-moc-a-pa-chai",
+     "no": 12,
+     "name": "Cột mốc A Pa Chải",
+     "oldProvince": "Điện Biên",
+     "place": "Sín Thầu · Mường Nhé cũ",
+     "fact": "Mốc số 0 là ngã ba biên giới Việt Nam, Lào, Trung Quốc và là điểm cực Tây của Việt Nam. Mốc hình lăng trụ tam giác."
+    },
+    {
+     "id": "trang-phuc-lao-dien-bien",
+     "no": 13,
+     "name": "Trang phục người Lào",
+     "oldProvince": "Điện Biên",
+     "place": "Núa Ngam, Na Sang · huyện Điện Biên cũ",
+     "fact": "Nghệ thuật trang trí trên trang phục của người Lào ở Điện Biên là di sản văn hoá phi vật thể quốc gia từ năm 2024."
+    },
+    {
+     "id": "mua-cong-nam-ke",
+     "no": 14,
+     "name": "Múa của người Cống",
+     "oldProvince": "Điện Biên",
+     "place": "Nậm Kè · Mường Nhé cũ",
+     "fact": "Nghệ thuật múa của người Cống là di sản văn hoá phi vật thể quốc gia năm 2026. Các điệu múa mô phỏng gieo hạt, giã gạo, lên nương, mừng Tết hoa."
+    },
+    {
+     "id": "mua-kho-mu-muong-pon",
+     "no": 15,
+     "name": "Múa Khơ Mú",
+     "oldProvince": "Điện Biên",
+     "place": "Mường Pồn",
+     "fact": "Phụ nữ Khơ Mú múa gõ tam đao, ống tre dài đầu chẻ đôi, theo nhịp vào lòng bàn tay."
+    },
+    {
+     "id": "banh-khau-xen-muong-lay",
+     "no": 16,
+     "name": "Bánh khẩu xén",
+     "oldProvince": "Điện Biên",
+     "place": "Mường Lay",
+     "fact": "Tri thức làm bánh khẩu xén, chí chọp của người Thái trắng Mường Lay là di sản văn hoá phi vật thể quốc gia từ năm 2024. Bánh có bốn màu trắng, đỏ, vàng, tím."
+    }
+   ],
+   "seals": [
+    {
+     "id": "dien-bien",
+     "name": "Điện Biên",
+     "top": "ĐIỆN BIÊN",
+     "bottom": "TÊN GỌI TỪ 1841"
+    },
+    {
+     "id": "dien-bien-phu",
+     "name": "Điện Biên Phủ",
+     "top": "ĐIỆN BIÊN PHỦ",
+     "bottom": "7 · 5 · 1954"
+    },
+    {
+     "id": "muong-phang",
+     "name": "Mường Phăng",
+     "top": "MƯỜNG PHĂNG",
+     "bottom": "RỪNG PÚ ĐỒN · 1954"
+    },
+    {
+     "id": "a-pa-chai",
+     "name": "A Pa Chải",
+     "top": "A PA CHẢI",
+     "bottom": "CỰC TÂY TỔ QUỐC"
+    }
+   ]
+  },
+  {
+   "id": "son-la",
+   "order": 5,
+   "batch": "Đợt 5",
+   "name": "Sơn La",
+   "short": "Sơn La",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Sơn La không sắp xếp trong đợt 1/7/2025 (Nghị quyết 202/2025/QH15), giữ nguyên địa giới. Tỉnh có 75 xã, phường theo Nghị quyết 1681/NQ-UBTVQH15. Địa danh ghi theo huyện cũ và xã, phường mới đã đối chiếu.",
+   "icons": [
+    {
+     "id": "nha-tu-son-la",
+     "no": 1,
+     "name": "Nhà tù Sơn La",
+     "oldProvince": "Sơn La",
+     "place": "đồi Khau Cả · phường Tô Hiệu",
+     "fact": "Pháp xây năm 1908 trên đồi Khau Cả. Di tích quốc gia đặc biệt từ 31/12/2014."
+    },
+    {
+     "id": "bia-que-lam-ngu-che-son-la",
+     "no": 2,
+     "name": "Văn bia Quế Lâm ngự chế",
+     "oldProvince": "Sơn La",
+     "place": "động La · phường Tô Hiệu",
+     "fact": "Bài thơ của vua Lê Thái Tông khắc lên vách đá cửa động La năm 1440. Di tích quốc gia từ 5/2/1994."
+    },
+    {
+     "id": "thap-muong-va-sop-cop",
+     "no": 3,
+     "name": "Tháp Mường Và",
+     "oldProvince": "Sơn La",
+     "place": "Mường Và · Sốp Cộp",
+     "fact": "Tháp Phật giáo đặc, nhiều tầng thu nhỏ, do người Lào dựng, sát biên giới Việt – Lào. Đã được xếp hạng di tích quốc gia."
+    },
+    {
+     "id": "deo-pha-din-thuan-chau",
+     "no": 4,
+     "name": "Đèo Pha Đin",
+     "oldProvince": "Sơn La",
+     "place": "Bình Thuận · Thuận Châu cũ",
+     "fact": "Đỉnh đèo cao 1.648 m, năm 1954 là tuyến tiếp tế cho chiến dịch Điện Biên Phủ. Di tích quốc gia từ 27/10/2020."
+    },
+    {
+     "id": "song-lung-khung-long-ta-xua",
+     "no": 5,
+     "name": "Sống lưng khủng long Tà Xùa",
+     "oldProvince": "Sơn La",
+     "place": "xã Tà Xùa · Bắc Yên cũ",
+     "fact": "Dải núi hẹp nổi tiếng săn mây từ tháng 10 đến tháng 4. Đỉnh Tà Xùa cao 2.865 m nằm trên ranh giới với Lào Cai."
+    },
+    {
+     "id": "doi-che-moc-chau",
+     "no": 6,
+     "name": "Đồi chè Mộc Châu",
+     "oldProvince": "Sơn La",
+     "place": "cao nguyên Mộc Châu",
+     "fact": "Cao nguyên Mộc Châu cao trung bình khoảng 1.050 m. Mộc Châu là khu du lịch quốc gia từ năm 2024."
+    },
+    {
+     "id": "hoa-man-na-ka-moc-chau",
+     "no": 7,
+     "name": "Hoa mận Mộc Châu",
+     "oldProvince": "Sơn La",
+     "place": "Nà Ka, Mu Náu · Mộc Châu",
+     "fact": "Hoa mận trắng nở khoảng tháng 1 đến tháng 2 ở các thung lũng mận Nà Ka, Mu Náu."
+    },
+    {
+     "id": "cau-pa-uon-quynh-nhai",
+     "no": 8,
+     "name": "Cầu Pá Uôn",
+     "oldProvince": "Sơn La",
+     "place": "Quỳnh Nhai",
+     "fact": "Cầu bắc qua lòng hồ thuỷ điện Sơn La, thông xe tháng 8/2010. Trụ chính cao 98,6 m, được xác lập kỷ lục trụ cầu cao nhất Việt Nam năm 2015."
+    },
+    {
+     "id": "khan-pieu-thai-den-son-la",
+     "no": 9,
+     "name": "Khăn piêu Thái đen",
+     "oldProvince": "Sơn La",
+     "place": "các bản Thái đen Thuận Châu, Mai Sơn, Mường La",
+     "fact": "Khăn vải bông nhuộm chàm đen, hai đầu thêu hoa văn chỉ màu, mép viền đỏ đính các núm cút piêu."
+    },
+    {
+     "id": "khau-cut-nha-san-thai-den-son-la",
+     "no": 10,
+     "name": "Nhà sàn Thái đen",
+     "oldProvince": "Sơn La",
+     "place": "các bản Thái đen quanh TP Sơn La cũ",
+     "fact": "Mái nhà sàn Thái đen khum như mai rùa, hai đầu nóc đặt khau cút, hai thanh gỗ bắt chéo đầu cuộn. Nhà Thái trắng không có khau cút."
+    },
+    {
+     "id": "cay-neu-het-cha-moc-chau",
+     "no": 11,
+     "name": "Lễ hội Hết Chá",
+     "oldProvince": "Sơn La",
+     "place": "bản Áng · phường Mộc Sơn",
+     "fact": "Lễ hội của người Thái trắng tạ ơn thầy mo và cầu mùa, vào danh mục di sản văn hoá phi vật thể quốc gia ngày 8/6/2015."
+    },
+    {
+     "id": "nem-con-son-la",
+     "no": 12,
+     "name": "Ném còn",
+     "oldProvince": "Sơn La",
+     "place": "hội xuân các bản Thái, Mường",
+     "fact": "Trò chơi hội xuân của người Thái, Mường và nhiều dân tộc Tây Bắc: ném quả còn qua vòng tròn trên đỉnh cột tre."
+    },
+    {
+     "id": "giay-mong-son-la",
+     "no": 13,
+     "name": "Nghề làm giấy Mông",
+     "oldProvince": "Sơn La",
+     "place": "cộng đồng Mông nhiều huyện",
+     "fact": "Nghề làm giấy của người Mông ở Sơn La vào danh mục di sản văn hoá phi vật thể quốc gia năm 2025. Giấy dùng trong Tết và lễ nghi."
+    },
+    {
+     "id": "trang-phuc-dao-tien-son-la",
+     "no": 14,
+     "name": "Trang phục Dao Tiền",
+     "oldProvince": "Sơn La",
+     "place": "Vân Hồ, Mộc Châu, Phù Yên cũ",
+     "fact": "Nghệ thuật trang trí trên trang phục của người Dao Tiền là di sản văn hoá phi vật thể quốc gia từ 6/3/2023. Váy vẽ sáp ong rồi nhuộm chàm, áo đính đồng xu bạc."
+    },
+    {
+     "id": "cham-cheo-thai-son-la",
+     "no": 15,
+     "name": "Chẩm chéo",
+     "oldProvince": "Sơn La",
+     "place": "mâm cơm người Thái",
+     "fact": "Món chấm của người Thái: ớt nướng giã cùng tỏi, muối và mắc khén, ăn với xôi, rau, măng, cá."
+    },
+    {
+     "id": "thit-trau-gac-bep-son-la",
+     "no": 16,
+     "name": "Thịt trâu gác bếp",
+     "oldProvince": "Sơn La",
+     "place": "gian bếp nhà sàn Thái",
+     "fact": "Món của người Thái Tây Bắc: thịt trâu tẩm ớt, gừng, mắc khén rồi treo trên gác bếp hun khói củi."
+    }
+   ],
+   "seals": [
+    {
+     "id": "son-la",
+     "name": "Sơn La",
+     "top": "SƠN LA",
+     "bottom": "TỪ 10 · 10 · 1895"
+    },
+    {
+     "id": "moc-chau",
+     "name": "Mộc Châu",
+     "top": "MỘC CHÂU",
+     "bottom": "KHU DU LỊCH QG · 2024"
+    },
+    {
+     "id": "ta-xua",
+     "name": "Tà Xùa",
+     "top": "TÀ XÙA",
+     "bottom": "BẮC YÊN · ĐỈNH 2.865 M"
+    },
+    {
+     "id": "pha-din",
+     "name": "Đèo Pha Đin",
+     "top": "PHA ĐIN",
+     "bottom": "DI TÍCH QUỐC GIA 2020"
+    }
+   ]
+  },
+  {
+   "id": "lao-cai",
+   "order": 6,
+   "batch": "Đợt 6",
+   "name": "Lào Cai",
+   "short": "Lào Cai",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Tỉnh Lào Cai mới gồm Lào Cai và Yên Bái cũ, sáp nhập từ 1/7/2025 (Nghị quyết 202/2025/QH15), trung tâm hành chính đặt ở Yên Bái cũ. Tỉnh có 99 xã, phường theo Nghị quyết 1673/NQ-UBTVQH15.",
+   "icons": [
+    {
+     "id": "dinh-fansipan",
+     "no": 1,
+     "name": "Đỉnh Fansipan",
+     "oldProvince": "Lào Cai",
+     "place": "dãy Hoàng Liên · Sa Pa",
+     "fact": "Đỉnh cao nhất dãy Hoàng Liên, trên ranh giới Lào Cai – Lai Châu. Năm 2019 Cục Đo đạc công bố độ cao 3.147,3 m; số 3.143 m là kết quả đo năm 1909."
+    },
+    {
+     "id": "nha-tho-da-sa-pa",
+     "no": 2,
+     "name": "Nhà thờ đá Sa Pa",
+     "oldProvince": "Lào Cai",
+     "place": "trung tâm Sa Pa",
+     "fact": "Nhà thờ xây bằng đá, tháp chuông mái chóp nhọn. Giáo xứ Sa Pa lập năm 1902."
+    },
+    {
+     "id": "nha-trinh-tuong-y-ty",
+     "no": 3,
+     "name": "Nhà trình tường Hà Nhì",
+     "oldProvince": "Lào Cai",
+     "place": "Y Tý · Bát Xát",
+     "fact": "Người Hà Nhì ở Y Tý làm nhà tường đất trình dày, mái cỏ gianh bốn mái rất dốc."
+    },
+    {
+     "id": "dinh-hoang-a-tuong",
+     "no": 4,
+     "name": "Dinh thự họ Hoàng",
+     "oldProvince": "Lào Cai",
+     "place": "Bắc Hà",
+     "fact": "Xây từ 1914 đến 1921 cho cha con Hoàng Yến Chao, Hoàng A Tưởng (người Tày), lối kiến trúc pha Âu – Á. Di tích quốc gia năm 1999."
+    },
+    {
+     "id": "mong-hoa-bac-ha",
+     "no": 5,
+     "name": "Trang phục H'Mông hoa",
+     "oldProvince": "Lào Cai",
+     "place": "Bắc Hà",
+     "fact": "Nghệ thuật trang trí trên trang phục của người Mông Hoa (Bắc Hà) là di sản văn hoá phi vật thể quốc gia năm 2021: vẽ sáp ong, nhuộm chàm, thêu, đắp vải."
+    },
+    {
+     "id": "tam-la-dao-do-ta-phin",
+     "no": 6,
+     "name": "Tắm lá thuốc Dao đỏ",
+     "oldProvince": "Lào Cai",
+     "place": "Tả Phìn · Sa Pa",
+     "fact": "Người Dao đỏ nấu nước tắm từ hàng chục loại lá rừng, tắm trong thùng gỗ pơ mu."
+    },
+    {
+     "id": "keo-co-ta-van",
+     "no": 7,
+     "name": "Kéo co Tày, Giáy",
+     "oldProvince": "Lào Cai",
+     "place": "Tả Van · Sa Pa",
+     "fact": "Kéo co của người Tày, Giáy ở Lào Cai nằm trong hồ sơ \"Nghi lễ và trò chơi kéo co\" được UNESCO ghi danh năm 2015, hồ sơ chung của bốn nước."
+    },
+    {
+     "id": "thang-co-bac-ha",
+     "no": 8,
+     "name": "Thắng cố chợ phiên",
+     "oldProvince": "Lào Cai",
+     "place": "chợ Bắc Hà",
+     "fact": "Món của người H'Mông nấu trong chảo lớn, gắn với chợ phiên Bắc Hà họp sáng Chủ nhật."
+    },
+    {
+     "id": "ruong-bac-thang-mu-cang-chai",
+     "no": 9,
+     "name": "Ruộng bậc thang Mù Cang Chải",
+     "oldProvince": "Yên Bái",
+     "place": "La Pán Tẩn, Chế Cu Nha, Dế Xu Phình",
+     "fact": "Ruộng bậc thang do người H'Mông làm, được xếp hạng quốc gia năm 2007 và di tích quốc gia đặc biệt năm 2019."
+    },
+    {
+     "id": "xoe-thai-muong-lo",
+     "no": 10,
+     "name": "Xòe Thái Mường Lò",
+     "oldProvince": "Yên Bái",
+     "place": "Nghĩa Lộ",
+     "fact": "Nghệ thuật Xòe Thái được UNESCO ghi danh năm 2021, di sản chung của Yên Bái, Lai Châu, Sơn La, Điện Biên. Mường Lò là một trung tâm."
+    },
+    {
+     "id": "ho-thac-ba",
+     "no": 11,
+     "name": "Hồ Thác Bà",
+     "oldProvince": "Yên Bái",
+     "place": "Yên Bình",
+     "fact": "Hồ hình thành khi thuỷ điện Thác Bà trên sông Chảy khánh thành năm 1971. Di tích lịch sử và danh lam thắng cảnh quốc gia năm 1996."
+    },
+    {
+     "id": "che-shan-suoi-giang",
+     "no": 12,
+     "name": "Chè Shan tuyết Suối Giàng",
+     "oldProvince": "Yên Bái",
+     "place": "Suối Giàng · Văn Chấn",
+     "fact": "Người H'Mông ở Suối Giàng trồng chè Shan tuyết cổ thụ, búp có lông trắng như tuyết. Chè được bảo hộ chỉ dẫn địa lý năm 2022."
+    },
+    {
+     "id": "que-van-yen",
+     "no": 13,
+     "name": "Quế Văn Yên",
+     "oldProvince": "Yên Bái",
+     "place": "Văn Yên",
+     "fact": "Cây quế gắn với người Dao vùng cao Văn Yên. Quế Văn Yên được cấp chỉ dẫn địa lý ngày 7/1/2010."
+    },
+    {
+     "id": "den-dong-cuong",
+     "no": 14,
+     "name": "Đền Đông Cuông",
+     "oldProvince": "Yên Bái",
+     "place": "Đông Cuông · Văn Yên",
+     "fact": "Một trung tâm thờ Mẫu Thượng Ngàn bên sông Hồng. Lễ hội đền Đông Cuông vào danh mục di sản văn hoá phi vật thể quốc gia năm 2023."
+    },
+    {
+     "id": "com-tu-le",
+     "no": 15,
+     "name": "Cốm Tú Lệ",
+     "oldProvince": "Yên Bái",
+     "place": "Tú Lệ · Văn Chấn",
+     "fact": "Cốm làm từ lúa nếp non của thung lũng Tú Lệ, rang rồi giã, mùa cốm khoảng tháng 8 đến tháng 10."
+    },
+    {
+     "id": "du-luon-khau-pha",
+     "no": 16,
+     "name": "Dù lượn đèo Khau Phạ",
+     "oldProvince": "Yên Bái",
+     "place": "Cao Phạ · Mù Cang Chải",
+     "fact": "Đèo Khau Phạ trên quốc lộ 32 là nơi tổ chức festival dù lượn mùa lúa chín, thường vào tháng 9–10."
+    }
+   ],
+   "seals": [
+    {
+     "id": "lao-cai",
+     "name": "Lào Cai",
+     "top": "LÀO CAI",
+     "bottom": "TỈNH MỚI · 1.7.2025"
+    },
+    {
+     "id": "sa-pa",
+     "name": "Sa Pa",
+     "top": "SA PA",
+     "bottom": "DU LỊCH TỪ 1903"
+    },
+    {
+     "id": "mu-cang-chai",
+     "name": "Mù Cang Chải",
+     "top": "MÙ CANG CHẢI",
+     "bottom": "QG ĐẶC BIỆT · 2019"
+    },
+    {
+     "id": "muong-lo",
+     "name": "Mường Lò",
+     "top": "MƯỜNG LÒ",
+     "bottom": "XÒE THÁI · UNESCO 2021"
+    }
+   ]
+  },
+  {
+   "id": "tuyen-quang",
+   "order": 7,
+   "batch": "Đợt 7",
+   "name": "Tuyên Quang",
+   "short": "Tuyên Quang",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Tỉnh Tuyên Quang mới gồm Hà Giang và Tuyên Quang cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15. Tỉnh cũ ghi theo trước ngày này.",
+   "icons": [
+    {
+     "id": "cot-co-lung-cu",
+     "no": 1,
+     "name": "Cột cờ Lũng Cú",
+     "oldProvince": "Hà Giang",
+     "place": "Núi Rồng · Lũng Cú",
+     "fact": "Cột cờ hiện nay khánh thành ngày 25/9/2010, thân bát giác, lá cờ rộng 54 m² ứng với 54 dân tộc."
+    },
+    {
+     "id": "cao-nguyen-da-dong-van",
+     "no": 2,
+     "name": "Cao nguyên đá Đồng Văn",
+     "oldProvince": "Hà Giang",
+     "place": "Quản Bạ · Yên Minh · Đồng Văn · Mèo Vạc",
+     "fact": "Công viên địa chất toàn cầu UNESCO từ ngày 3/10/2010, đầu tiên ở Việt Nam. Người dân trồng ngô trong các hốc đá."
+    },
+    {
+     "id": "ma-pi-leng",
+     "no": 3,
+     "name": "Mã Pì Lèng · sông Nho Quế",
+     "oldProvince": "Hà Giang",
+     "place": "Đồng Văn – Mèo Vạc",
+     "fact": "Con đèo men vách núi trên hẻm sông Nho Quế, được xếp hạng danh lam thắng cảnh quốc gia năm 2009."
+    },
+    {
+     "id": "dinh-ho-vuong",
+     "no": 4,
+     "name": "Dinh thự họ Vương",
+     "oldProvince": "Hà Giang",
+     "place": "Sà Phìn · Đồng Văn",
+     "fact": "Dinh thự của dòng họ Vương, xây đầu thế kỷ XX bằng đá và gỗ, được xếp hạng di tích quốc gia năm 1993."
+    },
+    {
+     "id": "ruong-bac-thang-hoang-su-phi",
+     "no": 5,
+     "name": "Ruộng bậc thang Hoàng Su Phì",
+     "oldProvince": "Hà Giang",
+     "place": "Hoàng Su Phì",
+     "fact": "Ruộng bậc thang trên sườn núi đất, được xếp hạng danh lam thắng cảnh quốc gia theo quyết định ngày 1/11/2011."
+    },
+    {
+     "id": "lanh-lung-tam",
+     "no": 6,
+     "name": "Vải lanh Lùng Tám",
+     "oldProvince": "Hà Giang",
+     "place": "Lùng Tám · Quản Bạ",
+     "fact": "Người H'Mông trồng lanh, se sợi, dệt vải, vẽ sáp ong rồi nhuộm chàm. Kỹ thuật trồng lanh và dệt vải lanh là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "trong-dong-lo-lo",
+     "no": 7,
+     "name": "Trống đồng Lô Lô",
+     "oldProvince": "Hà Giang",
+     "place": "Lũng Cú",
+     "fact": "Trống đồng của người Lô Lô đi thành đôi, trống cái và trống đực, dùng trong lễ cúng tổ tiên. Lễ cúng tổ tiên của người Lô Lô là di sản văn hoá phi vật thể quốc gia năm 2012."
+    },
+    {
+     "id": "tam-giac-mach-ha-giang",
+     "no": 8,
+     "name": "Hoa tam giác mạch",
+     "oldProvince": "Hà Giang",
+     "place": "Cao nguyên đá",
+     "fact": "Cây tam giác mạch có lá hình tam giác, hoa nhỏ màu hồng trắng, trồng trên nương giữa núi đá."
+    },
+    {
+     "id": "dinh-tan-trao",
+     "no": 9,
+     "name": "Đình Tân Trào",
+     "oldProvince": "Tuyên Quang",
+     "place": "Tân Trào · Sơn Dương",
+     "fact": "Nơi họp Quốc dân Đại hội ngày 16–17/8/1945. Khu di tích Tân Trào là di tích quốc gia đặc biệt từ năm 2012."
+    },
+    {
+     "id": "cay-da-tan-trao",
+     "no": 10,
+     "name": "Cây đa Tân Trào",
+     "oldProvince": "Tuyên Quang",
+     "place": "Làng Tân Lập · Tân Trào",
+     "fact": "Chiều 16/8/1945, Giải phóng quân làm lễ xuất quân dưới gốc đa Tân Trào."
+    },
+    {
+     "id": "den-trung-thu-thanh-tuyen",
+     "no": 11,
+     "name": "Đèn Trung thu Thành Tuyên",
+     "oldProvince": "Tuyên Quang",
+     "place": "TP Tuyên Quang cũ",
+     "fact": "Lễ hội Thành Tuyên rước các mô hình đèn Trung thu lớn qua phố, bắt nguồn từ đèn giấy, nan tre các gia đình tự làm."
+    },
+    {
+     "id": "trong-sanh-cao-lan",
+     "no": 12,
+     "name": "Trống sành Cao Lan",
+     "oldProvince": "Tuyên Quang",
+     "place": "Sơn Dương · Yên Sơn",
+     "fact": "Trống đất nung hai đầu bịt da, đệm cho hát Sình ca của người Cao Lan. Hát Sình ca là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "cay-con-long-tong",
+     "no": 13,
+     "name": "Cây còn Lồng tông",
+     "oldProvince": "Tuyên Quang",
+     "place": "Lâm Bình",
+     "fact": "Trong lễ hội Lồng tông của người Tày, người chơi tung quả còn năm màu cho xuyên qua vòng còn trên ngọn cây tre. Lễ hội là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "nhay-lua-pa-then",
+     "no": 14,
+     "name": "Lửa Pà Thẻn",
+     "oldProvince": "Tuyên Quang, Hà Giang",
+     "place": "Lâm Bình · Quang Bình",
+     "fact": "Lễ nhảy lửa của người Pà Thẻn là di sản văn hoá phi vật thể quốc gia, có hồ sơ ở Hà Giang (2012) và Tuyên Quang (2023)."
+    },
+    {
+     "id": "na-hang-lam-binh",
+     "no": 15,
+     "name": "Na Hang · Lâm Bình",
+     "oldProvince": "Tuyên Quang",
+     "place": "Na Hang · Lâm Bình",
+     "fact": "Danh lam thắng cảnh quốc gia đặc biệt từ năm 2018, gồm lòng hồ và các núi đá ở Na Hang, Lâm Bình."
+    },
+    {
+     "id": "cam-sanh-ham-yen",
+     "no": 16,
+     "name": "Cam sành Hàm Yên",
+     "oldProvince": "Tuyên Quang",
+     "place": "Hàm Yên",
+     "fact": "Cam sành Hàm Yên được cấp chỉ dẫn địa lý năm 2020."
+    }
+   ],
+   "seals": [
+    {
+     "id": "tuyen-quang",
+     "name": "Tuyên Quang",
+     "top": "TUYÊN QUANG",
+     "bottom": "NA HANG · LÂM BÌNH"
+    },
+    {
+     "id": "ha-giang",
+     "name": "Hà Giang",
+     "top": "HÀ GIANG",
+     "bottom": "LŨNG CÚ · 2010"
+    },
+    {
+     "id": "dong-van",
+     "name": "Cao nguyên đá Đồng Văn",
+     "top": "ĐỒNG VĂN",
+     "bottom": "ĐỊA CHẤT TOÀN CẦU · 2010"
+    },
+    {
+     "id": "tan-trao",
+     "name": "Tân Trào",
+     "top": "TÂN TRÀO",
+     "bottom": "16 · 8 · 1945"
+    }
+   ]
+  },
+  {
+   "id": "cao-bang",
+   "order": 8,
+   "batch": "Đợt 8",
+   "name": "Cao Bằng",
+   "short": "Cao Bằng",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Cao Bằng không nhập với tỉnh nào trong đợt sắp xếp 1/7/2025. Cấp huyện không còn; địa danh ghi theo huyện cũ cho dễ nhận.",
+   "icons": [
+    {
+     "id": "thac-ban-gioc",
+     "no": 1,
+     "name": "Thác Bản Giốc",
+     "oldProvince": "Cao Bằng",
+     "place": "Đàm Thuỷ · Trùng Khánh cũ",
+     "fact": "Thác trên sông Quây Sơn, được xếp hạng danh thắng quốc gia năm 1998. Thác phụ nằm hoàn toàn trên đất Việt Nam."
+    },
+    {
+     "id": "nui-mat-than",
+     "no": 2,
+     "name": "Núi Mắt Thần",
+     "oldProvince": "Cao Bằng",
+     "place": "Gần hồ Nặm Trá",
+     "fact": "Khối núi đá vôi có lỗ thủng lớn gần đỉnh, trong vùng Công viên địa chất toàn cầu UNESCO Non nước Cao Bằng (2018)."
+    },
+    {
+     "id": "ho-thang-hen",
+     "no": 3,
+     "name": "Hồ Thang Hen",
+     "oldProvince": "Cao Bằng",
+     "place": "Quốc Toản · Quảng Hoà cũ",
+     "fact": "Chuỗi hồ giữa thung lũng đá vôi, được xếp hạng danh thắng quốc gia năm 2001. Trong tiếng Tày, Thang Hen nghĩa là đuôi ong."
+    },
+    {
+     "id": "dong-nguom-ngao",
+     "no": 4,
+     "name": "Động Ngườm Ngao",
+     "oldProvince": "Cao Bằng",
+     "place": "Bản Gun, Đàm Thuỷ",
+     "fact": "Hang đá vôi có nhiều nhũ đá và ruộng bậc thang đá, được xếp hạng danh thắng quốc gia năm 1998."
+    },
+    {
+     "id": "deo-khau-coc-cha",
+     "no": 5,
+     "name": "Đèo Khau Cốc Chà",
+     "oldProvince": "Cao Bằng",
+     "place": "QL4A · Bảo Lạc",
+     "fact": "Con đèo nối Xuân Trường với Bảo Lạc, nổi tiếng vì các khúc cua tay áo xếp chồng trên một sườn núi."
+    },
+    {
+     "id": "pac-bo",
+     "no": 6,
+     "name": "Pác Bó · suối Lê-nin",
+     "oldProvince": "Cao Bằng",
+     "place": "Trường Hà · Hà Quảng cũ",
+     "fact": "Ngày 28/1/1941 Nguyễn Ái Quốc về nước và ở hang Cốc Bó. Khu di tích Pác Bó là di tích quốc gia đặc biệt từ năm 2012."
+    },
+    {
+     "id": "bia-ma-nhai-cao-bang",
+     "no": 7,
+     "name": "Bia Ma nhai Lê Thái Tổ",
+     "oldProvince": "Cao Bằng",
+     "place": "Vách núi Phja Tém · Hoà An cũ",
+     "fact": "Bài thơ của Lê Thái Tổ khắc thẳng lên vách núi năm 1431. Bia Ma nhai là bảo vật quốc gia."
+    },
+    {
+     "id": "lang-da-khuoi-ky",
+     "no": 8,
+     "name": "Làng đá Khuổi Ky",
+     "oldProvince": "Cao Bằng",
+     "place": "Đàm Thuỷ · Trùng Khánh cũ",
+     "fact": "Làng của người Tày có các nhà sàn tường đá xếp, mái ngói âm dương, tựa lưng vào núi đá, nhìn ra suối Khuổi Ky."
+    },
+    {
+     "id": "dan-tinh-cao-bang",
+     "no": 9,
+     "name": "Đàn tính",
+     "oldProvince": "Cao Bằng",
+     "place": "",
+     "fact": "Đàn tính có bầu bằng nửa quả bầu khô và cần dài không phím. Thực hành Then của người Tày, Nùng, Thái được UNESCO ghi danh ngày 12/12/2019; Cao Bằng là một trong 11 tỉnh của hồ sơ."
+    },
+    {
+     "id": "chuong-vien-minh",
+     "no": 10,
+     "name": "Chuông chùa Viên Minh",
+     "oldProvince": "Cao Bằng",
+     "place": "Hưng Đạo · TP Cao Bằng",
+     "fact": "Chuông đồng đúc năm 1611, cùng chuông đền Quan Triều được công nhận bảo vật quốc gia."
+    },
+    {
+     "id": "dao-phuc-sen",
+     "no": 11,
+     "name": "Dao rèn Phúc Sen",
+     "oldProvince": "Cao Bằng",
+     "place": "Phúc Sen · Quảng Hoà cũ",
+     "fact": "Nghề rèn của người Nùng An ở Phúc Sen vào danh mục di sản văn hoá phi vật thể quốc gia ngày 29/1/2019."
+    },
+    {
+     "id": "huong-phja-thap",
+     "no": 12,
+     "name": "Hương Phja Thắp",
+     "oldProvince": "Cao Bằng",
+     "place": "Phúc Sen · Quảng Hoà cũ",
+     "fact": "Làng hương của người Nùng An, làm hương từ lá cây bâu hắt và vỏ cây gạo, phơi thành những bó xoè tròn."
+    },
+    {
+     "id": "sap-ong-dao-tien",
+     "no": 13,
+     "name": "Váy sáp ong Dao Tiền",
+     "oldProvince": "Cao Bằng",
+     "place": "Nguyên Bình cũ",
+     "fact": "Kỹ thuật in hoa văn bằng sáp ong của người Dao Tiền ở Cao Bằng là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "hat-de-trung-khanh",
+     "no": 14,
+     "name": "Hạt dẻ Trùng Khánh",
+     "oldProvince": "Cao Bằng",
+     "place": "Trùng Khánh",
+     "fact": "Hạt dẻ là đặc sản của Trùng Khánh, quả có lớp vỏ gai bao ngoài."
+    },
+    {
+     "id": "banh-cuon-cao-bang",
+     "no": 15,
+     "name": "Bánh cuốn canh",
+     "oldProvince": "Cao Bằng",
+     "place": "",
+     "fact": "Bánh cuốn Cao Bằng thả vào bát canh xương nóng thay cho chấm nước mắm, ăn kèm trứng, chả và rau."
+    },
+    {
+     "id": "banh-trung-kien",
+     "no": 16,
+     "name": "Bánh trứng kiến",
+     "oldProvince": "Cao Bằng",
+     "place": "",
+     "fact": "Món của người Tày: vỏ bột nếp, nhân trứng kiến, gói bằng lá vả rồi hấp."
+    }
+   ],
+   "seals": [
+    {
+     "id": "cao-bang",
+     "name": "Cao Bằng",
+     "top": "CAO BẰNG",
+     "bottom": "ĐỊA CHẤT TOÀN CẦU · 2018"
+    },
+    {
+     "id": "ban-gioc",
+     "name": "Thác Bản Giốc",
+     "top": "BẢN GIỐC",
+     "bottom": "DANH THẮNG · 1998"
+    },
+    {
+     "id": "pac-bo",
+     "name": "Pác Bó",
+     "top": "PÁC BÓ",
+     "bottom": "28 · 1 · 1941"
+    },
+    {
+     "id": "phuc-sen",
+     "name": "Phúc Sen",
+     "top": "PHÚC SEN",
+     "bottom": "NGHỀ RÈN NÙNG AN · 2019"
+    }
+   ]
+  },
+  {
+   "id": "lang-son",
+   "order": 9,
+   "batch": "Đợt 9",
+   "name": "Lạng Sơn",
+   "short": "Lạng Sơn",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Lạng Sơn không nhập với tỉnh nào trong đợt sắp xếp 1/7/2025. Cấp huyện không còn; địa danh ghi theo nơi chốn, tên huyện cũ chỉ để định vị.",
+   "icons": [
+    {
+     "id": "ai-chi-lang",
+     "no": 1,
+     "name": "Ải Chi Lăng",
+     "oldProvince": "Lạng Sơn",
+     "place": "Chi Lăng",
+     "fact": "Thung lũng hẹp dọc sông Thương, nơi quân Lam Sơn diệt viện binh nhà Minh năm 1427. Di tích quốc gia đặc biệt theo quyết định ngày 31/12/2019."
+    },
+    {
+     "id": "dong-tam-thanh",
+     "no": 2,
+     "name": "Động Tam Thanh",
+     "oldProvince": "Lạng Sơn",
+     "place": "Phường Tam Thanh",
+     "fact": "Động và chùa Tam Thanh thuộc quần thể di tích quốc gia xếp hạng năm 1962. Bậc đá dẫn từ cổng tam quan lên cửa động."
+    },
+    {
+     "id": "dong-nhi-thanh",
+     "no": 3,
+     "name": "Động Nhị Thanh",
+     "oldProvince": "Lạng Sơn",
+     "place": "Phường Tam Thanh",
+     "fact": "Đốc trấn Ngô Thì Sĩ khai mở động năm 1779, lập đền Tam Giáo bên cửa động. Suối Ngọc Tuyền chảy qua lòng động."
+    },
+    {
+     "id": "nang-to-thi",
+     "no": 4,
+     "name": "Nàng Tô Thị",
+     "oldProvince": "Lạng Sơn",
+     "place": "Núi Tô Thị",
+     "fact": "Tượng đá tự nhiên dáng người mẹ bồng con, gắn với truyền thuyết vọng phu. Tượng đổ do tự nhiên ngày 27/7/1991 và đã được phục chế."
+    },
+    {
+     "id": "thanh-nha-mac-lang-son",
+     "no": 5,
+     "name": "Thành nhà Mạc",
+     "oldProvince": "Lạng Sơn",
+     "place": "Chân núi Tô Thị",
+     "fact": "Tường thành đá dựa núi Tô Thị, do nhà Mạc xây cuối thế kỷ XVI. Di tích quốc gia năm 1962."
+    },
+    {
+     "id": "mau-son",
+     "no": 6,
+     "name": "Mẫu Sơn",
+     "oldProvince": "Lạng Sơn",
+     "place": "Mẫu Sơn",
+     "fact": "Vùng núi gần 80 đỉnh, cao nhất là Phia Pò 1.541 m; đỉnh Mẫu Sơn (Phia Mè) cao 1.520 m."
+    },
+    {
+     "id": "hoa-thach-rua-na-duong",
+     "no": 7,
+     "name": "Hoá thạch rùa Na Dương",
+     "oldProvince": "Lạng Sơn",
+     "place": "Trũng Na Dương",
+     "fact": "Hoá thạch rùa ở trũng Na Dương là một điểm nhấn của Công viên địa chất toàn cầu UNESCO Lạng Sơn, công nhận ngày 17/4/2025."
+    },
+    {
+     "id": "riu-bac-son",
+     "no": 8,
+     "name": "Rìu Bắc Sơn",
+     "oldProvince": "Lạng Sơn",
+     "place": "Bắc Sơn",
+     "fact": "Văn hoá Bắc Sơn (sơ kỳ đá mới) được Mansuy và Colani xác lập trong thập niên 1920. Đặc trưng là rìu chỉ mài phần lưỡi và bàn mài có rãnh gọi là \"dấu Bắc Sơn\"."
+    },
+    {
+     "id": "mua-su-tu-meo",
+     "no": 9,
+     "name": "Múa sư tử mèo",
+     "oldProvince": "Lạng Sơn",
+     "place": "",
+     "fact": "Múa sư tử của người Tày, Nùng xứ Lạng vào danh mục di sản văn hoá phi vật thể quốc gia ngày 8/5/2017. Đầu sư tử nặn bằng đất thó, bồi giấy, sơn màu."
+    },
+    {
+     "id": "ao-nung-phan-slinh",
+     "no": 10,
+     "name": "Áo Nùng Phàn Slình",
+     "oldProvince": "Lạng Sơn",
+     "place": "",
+     "fact": "Áo chàm của người Nùng Phàn Slình thêu chỉ vàng và xanh nõn chuối ở cổ và nẹp. Hát Sli của người Nùng Lạng Sơn là di sản văn hoá phi vật thể quốc gia năm 2019."
+    },
+    {
+     "id": "nha-trinh-tuong-lang-son",
+     "no": 11,
+     "name": "Nhà trình tường",
+     "oldProvince": "Lạng Sơn",
+     "place": "Bản Khiếng · Pò Cại",
+     "fact": "Nhà tường đất nện, mái ngói âm dương, có ở nhiều bản của người Tày, Nùng, Dao, Sán Chí."
+    },
+    {
+     "id": "hoa-hoi-lang-son",
+     "no": 12,
+     "name": "Hoa hồi Lạng Sơn",
+     "oldProvince": "Lạng Sơn",
+     "place": "Văn Quan · Bình Gia · Văn Lãng",
+     "fact": "Hồi Lạng Sơn được cấp chỉ dẫn địa lý năm 2007. Quả hồi có từ 5 đến 8 cánh."
+    },
+    {
+     "id": "hong-khong-hat-bao-lam",
+     "no": 13,
+     "name": "Hồng không hạt Bảo Lâm",
+     "oldProvince": "Lạng Sơn",
+     "place": "Bảo Lâm",
+     "fact": "Hồng không hạt Bảo Lâm được cấp chỉ dẫn địa lý ngày 14/11/2012."
+    },
+    {
+     "id": "na-chi-lang",
+     "no": 14,
+     "name": "Na Chi Lăng",
+     "oldProvince": "Lạng Sơn",
+     "place": "Chi Lăng",
+     "fact": "Na trồng trên sườn núi đá vôi Chi Lăng, quả to, nhiều mắt, ruột trắng."
+    },
+    {
+     "id": "mat-ong-van-thuy",
+     "no": 15,
+     "name": "Mật ong Vân Thuỷ",
+     "oldProvince": "Lạng Sơn",
+     "place": "Vân Thuỷ",
+     "fact": "Mật ong hoa ngũ gia bì Vân Thuỷ được cấp chỉ dẫn địa lý năm 2023."
+    },
+    {
+     "id": "vit-quay-lang-son",
+     "no": 16,
+     "name": "Vịt quay Lạng Sơn",
+     "oldProvince": "Lạng Sơn",
+     "place": "",
+     "fact": "Vịt quay xứ Lạng nhồi lá mắc mật trong bụng rồi quay vàng."
+    }
+   ],
+   "seals": [
+    {
+     "id": "lang-son",
+     "name": "Lạng Sơn",
+     "top": "LẠNG SƠN",
+     "bottom": "ĐỊA CHẤT TOÀN CẦU · 2025"
+    },
+    {
+     "id": "chi-lang",
+     "name": "Chi Lăng",
+     "top": "CHI LĂNG",
+     "bottom": "CHIẾN THẮNG · 1427"
+    },
+    {
+     "id": "tam-thanh",
+     "name": "Tam Thanh",
+     "top": "TAM THANH",
+     "bottom": "DI TÍCH QUỐC GIA · 1962"
+    },
+    {
+     "id": "bac-son",
+     "name": "Bắc Sơn",
+     "top": "BẮC SƠN",
+     "bottom": "27 · 9 · 1940"
+    }
+   ]
+  },
+  {
+   "id": "thai-nguyen",
+   "order": 10,
+   "batch": "Đợt 10",
+   "name": "Thái Nguyên",
+   "short": "Thái Nguyên",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Tỉnh Thái Nguyên mới gồm Thái Nguyên và Bắc Kạn cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15. Tỉnh cũ ghi theo trước ngày này.",
+   "icons": [
+    {
+     "id": "bup-che-tan-cuong",
+     "no": 1,
+     "name": "Chè Tân Cương",
+     "oldProvince": "Thái Nguyên",
+     "place": "Tân Cương",
+     "fact": "Tri thức trồng và chế biến chè Tân Cương vào danh mục di sản văn hoá phi vật thể quốc gia ngày 14/2/2023. Chè hái theo kiểu một tôm hai lá."
+    },
+    {
+     "id": "chao-sao-che-tan-cuong",
+     "no": 2,
+     "name": "Sao chè chảo gang",
+     "oldProvince": "Thái Nguyên",
+     "place": "Tân Cương",
+     "fact": "Chè Tân Cương truyền thống được sao trong chảo gang trên bếp củi và vò tay cho xoăn."
+    },
+    {
+     "id": "hang-phuong-hoang",
+     "no": 3,
+     "name": "Hang Phượng Hoàng · suối Mỏ Gà",
+     "oldProvince": "Thái Nguyên",
+     "place": "Phú Thượng · Võ Nhai",
+     "fact": "Hang đá vôi lòng rộng và dòng suối Mỏ Gà chảy ra từ chân núi, được xếp hạng di tích và danh thắng quốc gia năm 1994."
+    },
+    {
+     "id": "mai-da-nguom",
+     "no": 4,
+     "name": "Mái đá Ngườm",
+     "oldProvince": "Thái Nguyên",
+     "place": "Thần Sa · Võ Nhai",
+     "fact": "Di chỉ thời đá cũ dưới mái đá, được xếp hạng di tích quốc gia năm 1982."
+    },
+    {
+     "id": "lo-cao-gang-thep",
+     "no": 5,
+     "name": "Lò cao Gang thép",
+     "oldProvince": "Thái Nguyên",
+     "place": "Lưu Xá",
+     "fact": "Khu Gang thép Thái Nguyên thành lập năm 1959; mẻ gang đầu tiên ra lò năm 1963."
+    },
+    {
+     "id": "banh-chung-bo-dau",
+     "no": 6,
+     "name": "Bánh chưng Bờ Đậu",
+     "oldProvince": "Thái Nguyên",
+     "place": "Bờ Đậu · Phú Lương",
+     "fact": "Bánh chưng gói tay mà vẫn vuông, chắc, đều cạnh, là nghề của làng Bờ Đậu."
+    },
+    {
+     "id": "ho-nui-coc",
+     "no": 7,
+     "name": "Hồ Núi Cốc",
+     "oldProvince": "Thái Nguyên",
+     "place": "Đại Từ",
+     "fact": "Hồ chứa nước tạo bởi đập ngăn sông Công, xây từ năm 1973 đến 1982."
+    },
+    {
+     "id": "doi-tin-keo",
+     "no": 8,
+     "name": "Đồi Tỉn Keo · ATK Định Hoá",
+     "oldProvince": "Thái Nguyên",
+     "place": "Phú Đình · Định Hoá",
+     "fact": "Ngày 6/12/1953 Bộ Chính trị họp ở Tỉn Keo, quyết định mở chiến dịch Điện Biên Phủ. ATK Định Hoá là di tích quốc gia đặc biệt từ năm 2012."
+    },
+    {
+     "id": "ho-ba-be",
+     "no": 9,
+     "name": "Hồ Ba Bể",
+     "oldProvince": "Bắc Kạn",
+     "place": "Ba Bể",
+     "fact": "Hồ giữa núi đá vôi, có đảo nhỏ Pò Giả Mải (Bà Goá). Khu Ramsar thứ ba của Việt Nam (2/2/2011), danh thắng quốc gia đặc biệt (27/9/2012)."
+    },
+    {
+     "id": "thuyen-doc-moc-ba-be",
+     "no": 10,
+     "name": "Thuyền độc mộc Ba Bể",
+     "oldProvince": "Bắc Kạn",
+     "place": "Hồ Ba Bể",
+     "fact": "Thuyền khoét từ một thân gỗ, không đóng ghép, dùng để đua trong lễ hội Lồng tồng Ba Bể (di sản văn hoá phi vật thể quốc gia năm 2014)."
+    },
+    {
+     "id": "dong-puong",
+     "no": 11,
+     "name": "Động Puông",
+     "oldProvince": "Bắc Kạn",
+     "place": "Sông Năng · Ba Bể",
+     "fact": "Hang xuyên núi đá vôi, sông Năng chảy qua lòng hang."
+    },
+    {
+     "id": "nha-san-pac-ngoi",
+     "no": 12,
+     "name": "Nhà sàn Pác Ngòi",
+     "oldProvince": "Bắc Kạn",
+     "place": "Pác Ngòi · Ba Bể",
+     "fact": "Bản Tày bên hồ Ba Bể với khoảng 70 nhà sàn, nhiều nhà cổ lợp ngói âm dương."
+    },
+    {
+     "id": "ao-dao-do-cho-don",
+     "no": 13,
+     "name": "Áo Dao Đỏ Chợ Đồn",
+     "oldProvince": "Bắc Kạn",
+     "place": "Bản Cuôn · Ngọc Phái",
+     "fact": "Nghệ thuật trang trí hoa văn trên trang phục của người Dao Đỏ ở Bắc Kạn là di sản văn hoá phi vật thể quốc gia năm 2018. Áo luôn có bông len đỏ."
+    },
+    {
+     "id": "mua-bat-tay",
+     "no": 14,
+     "name": "Múa bát Tày",
+     "oldProvince": "Bắc Kạn",
+     "place": "",
+     "fact": "Múa bát của người Tày (Bắc Kạn) vào danh mục di sản văn hoá phi vật thể quốc gia ngày 4/4/2022."
+    },
+    {
+     "id": "mien-dong-bac-kan",
+     "no": 15,
+     "name": "Miến dong Bắc Kạn",
+     "oldProvince": "Bắc Kạn",
+     "place": "Côn Minh · Na Rì",
+     "fact": "Miến dong Bắc Kạn được cấp chỉ dẫn địa lý năm 2021."
+    },
+    {
+     "id": "quyt-bac-kan",
+     "no": 16,
+     "name": "Quýt Bắc Kạn",
+     "oldProvince": "Bắc Kạn",
+     "place": "Quang Thuận · Bạch Thông",
+     "fact": "Quýt Bắc Kạn là đặc sản có chỉ dẫn địa lý."
+    }
+   ],
+   "seals": [
+    {
+     "id": "thai-nguyen",
+     "name": "Thái Nguyên",
+     "top": "THÁI NGUYÊN",
+     "bottom": "CHÈ TÂN CƯƠNG · 2023"
+    },
+    {
+     "id": "bac-kan",
+     "name": "Bắc Kạn",
+     "top": "BẮC KẠN",
+     "bottom": "BA BỂ · RAMSAR 2011"
+    },
+    {
+     "id": "atk-thai-nguyen",
+     "name": "An toàn khu",
+     "top": "AN TOÀN KHU",
+     "bottom": "ĐỊNH HOÁ · CHỢ ĐỒN"
+    },
+    {
+     "id": "mai-da-nguom",
+     "name": "Mái đá Ngườm",
+     "top": "MÁI ĐÁ NGƯỜM",
+     "bottom": "DI TÍCH QUỐC GIA · 1982"
+    }
+   ]
+  },
+  {
+   "id": "phu-tho",
+   "order": 11,
+   "batch": "Đợt 11",
+   "name": "Phú Thọ mới",
+   "short": "Phú Thọ",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Tỉnh Phú Thọ mới gồm Phú Thọ, Vĩnh Phúc và Hoà Bình cũ, hợp nhất từ 1/7/2025 (Nghị quyết 202/2025/QH15).",
+   "icons": [
+    {
+     "id": "cong-den-hung-nghia-linh",
+     "no": 1,
+     "name": "Cổng Đền Hùng",
+     "oldProvince": "Phú Thọ",
+     "place": "Núi Nghĩa Lĩnh, Việt Trì",
+     "fact": "Cổng đền dựng năm 1917, hai tầng tám mái. Khu di tích lịch sử Đền Hùng là di tích quốc gia đặc biệt từ năm 2009."
+    },
+    {
+     "id": "doi-che-long-coc",
+     "no": 2,
+     "name": "Đồi chè Long Cốc",
+     "oldProvince": "Phú Thọ",
+     "place": "Long Cốc, Tân Sơn",
+     "fact": "Hàng trăm quả đồi bát úp phủ chè nối nhau. Rừng cọ, đồi chè là cảnh quen của trung du Phú Thọ."
+    },
+    {
+     "id": "nha-chuong-phung-nguyen",
+     "no": 3,
+     "name": "Nha chương Phùng Nguyên",
+     "oldProvince": "Phú Thọ",
+     "place": "Bảo tàng Hùng Vương, Việt Trì",
+     "fact": "Sưu tập nha chương đá ngọc của văn hoá Phùng Nguyên được công nhận bảo vật quốc gia năm 2020."
+    },
+    {
+     "id": "thap-binh-son-tam-son",
+     "no": 4,
+     "name": "Tháp Bình Sơn",
+     "oldProvince": "Vĩnh Phúc",
+     "place": "Chùa Vĩnh Khánh, Tam Sơn, Sông Lô",
+     "fact": "Tháp gạch nung còn 11 tầng, mất phần chóp. Di tích quốc gia năm 1962, di tích quốc gia đặc biệt năm 2015."
+    },
+    {
+     "id": "tam-dao-ba-dinh",
+     "no": 5,
+     "name": "Tam Đảo",
+     "oldProvince": "Vĩnh Phúc",
+     "place": "Tam Đảo",
+     "fact": "Ba đỉnh Thạch Bàn, Thiên Thị, Phù Nghĩa nổi trên biển mây. Tây Thiên – Tam Đảo là di tích quốc gia đặc biệt năm 2015."
+    },
+    {
+     "id": "dinh-tho-tang-vinh-tuong",
+     "no": 6,
+     "name": "Đình Thổ Tang",
+     "oldProvince": "Vĩnh Phúc",
+     "place": "Thổ Tang, Vĩnh Tường",
+     "fact": "Đình dựng thế kỷ XVII, nổi tiếng chạm gỗ. Di tích quốc gia đặc biệt năm 2018."
+    },
+    {
+     "id": "nha-san-muong-hoa-binh",
+     "no": 7,
+     "name": "Nhà sàn Mường",
+     "oldProvince": "Hoà Bình",
+     "place": "Thung Nai, Cao Phong",
+     "fact": "Nhà sàn Mường dựng bằng gỗ, dáng mái được ví như mai rùa. Tầng trên để ở, gầm sàn xưa để nuôi gia súc."
+    },
+    {
+     "id": "van-hoa-hoa-binh-xom-trai",
+     "no": 8,
+     "name": "Văn hoá Hoà Bình",
+     "oldProvince": "Hoà Bình",
+     "place": "Hang Xóm Trại, Lạc Sơn",
+     "fact": "Thuật ngữ \"Văn hoá Hoà Bình\" được hội nghị tiền sử học Viễn Đông công nhận năm 1932. Hang Xóm Trại là di tích quốc gia đặc biệt năm 2024."
+    },
+    {
+     "id": "banh-chung-banh-giay-den-hung",
+     "no": 9,
+     "name": "Bánh chưng, bánh giầy",
+     "oldProvince": "Phú Thọ",
+     "place": "Đền Hùng, Việt Trì",
+     "fact": "Bánh chưng, bánh giầy là lễ vật dâng Giỗ Tổ, nằm trong Tín ngưỡng thờ cúng Hùng Vương ở Phú Thọ, UNESCO ghi danh năm 2012."
+    },
+    {
+     "id": "hat-xoan-phu-tho",
+     "no": 10,
+     "name": "Hát Xoan",
+     "oldProvince": "Phú Thọ",
+     "place": "Kim Đức, Phượng Lâu, Vân Phú (Việt Trì)",
+     "fact": "UNESCO ghi danh năm 2011 vào danh sách cần bảo vệ khẩn cấp, năm 2017 chuyển sang danh sách đại diện của nhân loại."
+    },
+    {
+     "id": "buoi-doan-hung",
+     "no": 11,
+     "name": "Bưởi Đoan Hùng",
+     "oldProvince": "Phú Thọ",
+     "place": "Đoan Hùng",
+     "fact": "Bưởi Đoan Hùng được bảo hộ chỉ dẫn địa lý năm 2006. Quả tròn, vỏ chín vàng nhạt, mỏng."
+    },
+    {
+     "id": "trong-quan-duc-bac",
+     "no": 12,
+     "name": "Trống quân Đức Bác",
+     "oldProvince": "Vĩnh Phúc",
+     "place": "Đức Bác, Sông Lô",
+     "fact": "Lối hát đối đáp nam nữ mùa xuân trên bãi sông Lô. Bên nam đeo trống nhỏ quai lụa hồng."
+    },
+    {
+     "id": "ca-thinh-lap-thach",
+     "no": 13,
+     "name": "Cá thính Lập Thạch",
+     "oldProvince": "Vĩnh Phúc",
+     "place": "Lập Thạch",
+     "fact": "Cá ướp muối rồi xát thính, xếp lọ sành, nhét rơm miệng lọ, úp ngược vào bát nước, ủ chừng sáu tháng."
+    },
+    {
+     "id": "mo-muong-hoa-binh",
+     "no": 14,
+     "name": "Mo Mường",
+     "oldProvince": "Hoà Bình",
+     "place": "Tân Lạc, Lạc Sơn, Cao Phong, Kim Bôi",
+     "fact": "Mo là diễn xướng trong nghi lễ của người Mường, do thầy Mo thực hiện. Di sản văn hoá phi vật thể quốc gia năm 2016."
+    },
+    {
+     "id": "chieng-muong-hoa-binh",
+     "no": 15,
+     "name": "Chiêng Mường",
+     "oldProvince": "Hoà Bình",
+     "place": "Vùng Mường Hoà Bình",
+     "fact": "Chiêng Mường Hoà Bình vào danh mục di sản văn hoá phi vật thể quốc gia năm 2016. Chiêng có mặt trong lễ mừng nhà mới, cưới, Khai hạ."
+    },
+    {
+     "id": "cap-vay-muong-hoa-binh",
+     "no": 16,
+     "name": "Cạp váy Mường",
+     "oldProvince": "Hoà Bình",
+     "place": "Tân Lạc, Lạc Sơn, Yên Thuỷ",
+     "fact": "Cạp váy Mường có ba phần: rang trên hoa văn hình học, rang dưới chim và hoa, phần cao sọc màu. Nghệ thuật tạo hoa văn cạp váy là di sản văn hoá phi vật thể quốc gia."
+    }
+   ],
+   "seals": [
+    {
+     "id": "phu-tho",
+     "name": "Phú Thọ",
+     "top": "PHÚ THỌ",
+     "bottom": "ĐẤT TỔ VUA HÙNG"
+    },
+    {
+     "id": "den-hung",
+     "name": "Đền Hùng",
+     "top": "ĐỀN HÙNG",
+     "bottom": "MÙNG 10 THÁNG BA"
+    },
+    {
+     "id": "tam-dao",
+     "name": "Tây Thiên – Tam Đảo",
+     "top": "TAM ĐẢO",
+     "bottom": "DI TÍCH ĐẶC BIỆT · 2015"
+    },
+    {
+     "id": "hoa-binh",
+     "name": "Hoà Bình",
+     "top": "HOÀ BÌNH",
+     "bottom": "VĂN HOÁ HOÀ BÌNH · 1932"
+    }
+   ]
+  },
+  {
+   "id": "bac-ninh",
+   "order": 12,
+   "batch": "Đợt 12",
+   "name": "Bắc Ninh mới",
+   "short": "Bắc Ninh",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Bắc Ninh mới gồm Bắc Ninh và Bắc Giang cũ, hợp nhất từ 1/7/2025 (Nghị quyết 202/2025/QH15). Từ 20/9/2026 Bắc Ninh là thành phố trực thuộc Trung ương.",
+   "icons": [
+    {
+     "id": "quan-ho-bac-ninh",
+     "no": 1,
+     "name": "Quan họ Bắc Ninh",
+     "oldProvince": "Bắc Ninh",
+     "place": "Làng quan họ hai bờ sông Cầu",
+     "fact": "UNESCO ghi danh Dân ca Quan họ Bắc Ninh vào danh sách di sản văn hoá phi vật thể đại diện của nhân loại năm 2009. Làng quan họ có ở cả Bắc Ninh và Bắc Giang cũ."
+    },
+    {
+     "id": "tranh-dong-ho-thuan-thanh",
+     "no": 2,
+     "name": "Tranh Đông Hồ",
+     "oldProvince": "Bắc Ninh",
+     "place": "Đông Khê, Thuận Thành",
+     "fact": "UNESCO ghi danh Nghề làm tranh dân gian Đông Hồ vào danh sách cần bảo vệ khẩn cấp năm 2025. Tranh in ván gỗ trên giấy điệp, màu từ sỏi son, hoa hoè, lá chàm, tro lá tre."
+    },
+    {
+     "id": "cuu-pham-lien-hoa-but-thap",
+     "no": 3,
+     "name": "Cửu phẩm liên hoa",
+     "oldProvince": "Bắc Ninh",
+     "place": "Chùa Bút Tháp, Thuận Thành",
+     "fact": "Toà Cửu phẩm liên hoa là tháp gỗ tám mặt, chín tầng, thế kỷ XVII, bảo vật quốc gia năm 2020. Chùa Bút Tháp là di tích quốc gia đặc biệt năm 2013."
+    },
+    {
+     "id": "linh-thu-da-phat-tich",
+     "no": 4,
+     "name": "Linh thú đá Phật Tích",
+     "oldProvince": "Bắc Ninh",
+     "place": "Chùa Phật Tích, Tiên Du",
+     "fact": "Mười tượng linh thú đá thời Lý (sư tử, voi, tê giác, ngựa, trâu) xếp đôi trước chùa, bảo vật quốc gia năm 2017."
+    },
+    {
+     "id": "dinh-dinh-bang-tu-son",
+     "no": 5,
+     "name": "Đình Đình Bảng",
+     "oldProvince": "Bắc Ninh",
+     "place": "Đình Bảng, Từ Sơn",
+     "fact": "Đình gỗ lim hoàn thành năm 1736, kê trên đá tảng, có sàn gỗ. Di tích quốc gia đặc biệt năm 2024."
+    },
+    {
+     "id": "gom-phu-lang",
+     "no": 6,
+     "name": "Gốm Phù Lãng",
+     "oldProvince": "Bắc Ninh",
+     "place": "Phù Lãng, Quế Võ",
+     "fact": "Làng gốm bên sông Cầu làm chum, vại, chậu bằng đất sét đỏ, nung lò củi, men nâu da lươn."
+    },
+    {
+     "id": "dong-dai-bai-gia-binh",
+     "no": 7,
+     "name": "Đồng Đại Bái",
+     "oldProvince": "Bắc Ninh",
+     "place": "Đại Bái, Gia Bình",
+     "fact": "Làng gò, đúc đồng làm đỉnh, lư hương, tượng và tranh đồng chạm nổi."
+    },
+    {
+     "id": "banh-phu-the-dinh-bang",
+     "no": 8,
+     "name": "Bánh phu thê",
+     "oldProvince": "Bắc Ninh",
+     "place": "Đình Bảng, Từ Sơn",
+     "fact": "Vỏ bánh vàng trong rắc vừng, nhân đậu xanh, dừa, hạt sen, gói lá thành khối vuông. Bánh có trong cưới hỏi và lễ Tết."
+    },
+    {
+     "id": "moc-ban-vinh-nghiem",
+     "no": 9,
+     "name": "Mộc bản chùa Vĩnh Nghiêm",
+     "oldProvince": "Bắc Giang",
+     "place": "Chùa Vĩnh Nghiêm, Yên Dũng",
+     "fact": "Khoảng 3.000 ván khắc kinh sách, vào Danh mục Ký ức thế giới khu vực châu Á – Thái Bình Dương năm 2012. Chùa là một hợp phần của Di sản thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc (2025)."
+    },
+    {
+     "id": "vuon-thap-bo-da",
+     "no": 10,
+     "name": "Vườn tháp Bổ Đà",
+     "oldProvince": "Bắc Giang",
+     "place": "Chùa Bổ Đà, Việt Yên",
+     "fact": "Vườn tháp hơn một trăm tháp mộ sư sau tường đất nện. Chùa là di tích quốc gia đặc biệt năm 2016 và là hợp phần của Di sản thế giới chung năm 2025."
+    },
+    {
+     "id": "lang-co-tho-ha",
+     "no": 11,
+     "name": "Làng cổ Thổ Hà",
+     "oldProvince": "Bắc Giang",
+     "place": "Vân Hà, Việt Yên",
+     "fact": "Làng gốm cổ trên bãi sông Cầu, ngõ và tường xây gạch lẫn sành. Quần thể đình, chùa, từ chỉ Thổ Hà là di tích quốc gia đặc biệt năm 2026."
+    },
+    {
+     "id": "don-phon-xuong-yen-the",
+     "no": 12,
+     "name": "Đồn Phồn Xương",
+     "oldProvince": "Bắc Giang",
+     "place": "Phồn Xương, Yên Thế",
+     "fact": "Đồn đất dựng năm 1894, đại bản doanh của khởi nghĩa Yên Thế (1884–1913). Những địa điểm Khởi nghĩa Yên Thế là di tích quốc gia đặc biệt năm 2012."
+    },
+    {
+     "id": "vai-thieu-luc-ngan",
+     "no": 13,
+     "name": "Vải thiều Lục Ngạn",
+     "oldProvince": "Bắc Giang",
+     "place": "Lục Ngạn",
+     "fact": "Chỉ dẫn địa lý cấp năm 2008. Năm 2021 là chỉ dẫn địa lý đầu tiên của Việt Nam được bảo hộ tại Nhật Bản."
+    },
+    {
+     "id": "my-chu-luc-ngan",
+     "no": 14,
+     "name": "Mỳ Chũ",
+     "oldProvince": "Bắc Giang",
+     "place": "Nam Dương, Lục Ngạn",
+     "fact": "Mỳ gạo phơi khô làm từ gạo bao thai. \"Mỳ Chũ\" là nhãn hiệu tập thể của làng nghề Nam Dương."
+    },
+    {
+     "id": "tac-xinh-san-chay-son-dong",
+     "no": 15,
+     "name": "Tắc xình Sán Chay",
+     "oldProvince": "Bắc Giang",
+     "place": "Vĩnh An, Lệ Viễn (Sơn Động)",
+     "fact": "Điệu múa nghi lễ cầu mùa của người Sán Chay, mô phỏng việc nhà nông. Nhạc đệm là ống tre, ống mai dằn xuống đất và thanh tre gõ."
+    },
+    {
+     "id": "ho-cam-son-luc-ngan",
+     "no": 16,
+     "name": "Hồ Cấm Sơn",
+     "oldProvince": "Bắc Giang",
+     "place": "Lục Ngạn",
+     "fact": "Một trong những hồ chứa lớn nhất miền Bắc, dài khoảng 25–30 km, nhiều đảo nhỏ. Người dân chở vải bằng thuyền trên hồ."
+    }
+   ],
+   "seals": [
+    {
+     "id": "bac-ninh",
+     "name": "Bắc Ninh",
+     "top": "BẮC NINH",
+     "bottom": "KINH BẮC · SÔNG CẦU"
+    },
+    {
+     "id": "dau-luy-lau",
+     "name": "Dâu – Luy Lâu",
+     "top": "CHÙA DÂU",
+     "bottom": "LUY LÂU · THUẬN THÀNH"
+    },
+    {
+     "id": "vinh-nghiem",
+     "name": "Vĩnh Nghiêm",
+     "top": "VĨNH NGHIÊM",
+     "bottom": "DI SẢN THẾ GIỚI · 2025"
+    },
+    {
+     "id": "yen-the",
+     "name": "Yên Thế",
+     "top": "YÊN THẾ",
+     "bottom": "1884 – 1913"
+    }
+   ]
+  },
+  {
+   "id": "quang-ninh",
+   "order": 13,
+   "batch": "Đợt 13",
+   "name": "Quảng Ninh",
+   "short": "Quảng Ninh",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Quảng Ninh không nhập với tỉnh nào trong đợt sắp xếp 1/7/2025 (Nghị quyết 202/2025/QH15). Từ 1/7/2025 tỉnh có 54 đơn vị cấp xã, trong đó có hai đặc khu Vân Đồn và Cô Tô.",
+   "icons": [
+    {
+     "id": "hon-trong-mai-ha-long",
+     "no": 1,
+     "name": "Hòn Trống Mái",
+     "oldProvince": "Quảng Ninh",
+     "place": "Vịnh Hạ Long",
+     "fact": "Vịnh Hạ Long là di sản thiên nhiên thế giới, ghi danh năm 1994 và 2000; năm 2023 mở rộng thành Vịnh Hạ Long – quần đảo Cát Bà. Hòn Trống Mái là hai khối đá vôi thắt chân quay vào nhau."
+    },
+    {
+     "id": "thap-hue-quang-yen-tu",
+     "no": 2,
+     "name": "Tháp Huệ Quang",
+     "oldProvince": "Quảng Ninh",
+     "place": "Chùa Hoa Yên, Yên Tử",
+     "fact": "Tháp đá thời Trần trong vườn tháp Tổ, lưu giữ một phần xá lợi Phật hoàng Trần Nhân Tông. Một điểm thành phần của di sản thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc (2025)."
+    },
+    {
+     "id": "thai-mieu-nha-tran-dong-trieu",
+     "no": 3,
+     "name": "Thái Miếu nhà Trần",
+     "oldProvince": "Quảng Ninh",
+     "place": "An Sinh, Đông Triều",
+     "fact": "Nơi thờ các vua Trần trên đất quê gốc. Khu di tích nhà Trần ở Đông Triều là di tích quốc gia đặc biệt năm 2013. Một điểm thành phần của di sản thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc (2025)."
+    },
+    {
+     "id": "bai-coc-bach-dang-quang-yen",
+     "no": 4,
+     "name": "Bãi cọc Bạch Đằng",
+     "oldProvince": "Quảng Ninh",
+     "place": "Yên Giang, Quảng Yên",
+     "fact": "Cọc gỗ cắm ngầm chặn đường rút ra biển của quân Nguyên trong trận Bạch Đằng năm 1288. Di tích quốc gia đặc biệt năm 2012. Một điểm thành phần của di sản thế giới Yên Tử – Vĩnh Nghiêm – Côn Sơn, Kiếp Bạc (2025)."
+    },
+    {
+     "id": "den-cua-ong-cam-pha",
+     "no": 5,
+     "name": "Đền Cửa Ông",
+     "oldProvince": "Quảng Ninh",
+     "place": "Cửa Ông, Cẩm Phả",
+     "fact": "Đền thờ Hưng Nhượng Đại vương Trần Quốc Tảng trên sườn đồi nhìn ra biển. Di tích quốc gia đặc biệt năm 2017; lễ hội là di sản văn hoá phi vật thể quốc gia năm 2016."
+    },
+    {
+     "id": "thuong-cang-van-don",
+     "no": 6,
+     "name": "Thương cảng Vân Đồn",
+     "oldProvince": "Quảng Ninh",
+     "place": "Đặc khu Vân Đồn",
+     "fact": "Thương cảng mở năm 1149 thời Lý Anh Tông. Di tích quốc gia năm 2003, quốc gia đặc biệt năm 2023."
+    },
+    {
+     "id": "dinh-tra-co-mong-cai",
+     "no": 7,
+     "name": "Đình Trà Cổ",
+     "oldProvince": "Quảng Ninh",
+     "place": "Trà Cổ, Móng Cái",
+     "fact": "Đình gỗ của làng chài gốc Đồ Sơn, dựng thế kỷ XVII. Di tích quốc gia năm 1974, quốc gia đặc biệt năm 2023; lễ hội đình là di sản phi vật thể quốc gia năm 2019."
+    },
+    {
+     "id": "hai-dang-co-to",
+     "no": 8,
+     "name": "Hải đăng Cô Tô",
+     "oldProvince": "Quảng Ninh",
+     "place": "Đặc khu Cô Tô",
+     "fact": "Ngọn hải đăng trên đồi cao của đảo Cô Tô lớn, chỉ đường cho tàu thuyền vùng biển Đông Bắc. Cô Tô là đặc khu từ năm 2025."
+    },
+    {
+     "id": "tho-mo-cam-pha",
+     "no": 9,
+     "name": "Vùng mỏ",
+     "oldProvince": "Quảng Ninh",
+     "place": "Cẩm Phả, Hòn Gai, Vàng Danh",
+     "fact": "Ngày 12/11/1936, tổng bãi công của công nhân mỏ thắng lợi sau 17 ngày với khẩu hiệu \"Kỷ luật và đồng tâm\". Ngày này thành Ngày truyền thống công nhân vùng mỏ."
+    },
+    {
+     "id": "dua-boi-quan-lan-van-don",
+     "no": 10,
+     "name": "Chèo bơi Quan Lạn",
+     "oldProvince": "Quảng Ninh",
+     "place": "Quan Lạn, Vân Đồn",
+     "fact": "Lễ hội đình Quan Lạn tháng 6 âm lịch tưởng nhớ Trần Khánh Dư và trận đánh thuyền lương quân Nguyên năm 1288. Phần chính là thi chèo bơi giữa hai giáp. Di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "le-hoi-tien-cong-quang-yen",
+     "no": 11,
+     "name": "Lễ hội Tiên Công",
+     "oldProvince": "Quảng Ninh",
+     "place": "Đảo Hà Nam, Quảng Yên",
+     "fact": "Lễ hội tưởng nhớ các vị Tiên Công quai đê lấn biển lập vùng đảo Hà Nam, từ mùng 5 đến mùng 7 tháng Giêng. Có nghi lễ rước các cụ thượng thọ bằng võng đào. Di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "hat-soong-co-san-diu-quang-ninh",
+     "no": 12,
+     "name": "Hát Soọng cô",
+     "oldProvince": "Quảng Ninh",
+     "place": "Hạ Long, Cẩm Phả, Vân Đồn, Tiên Yên",
+     "fact": "Lối hát đối đáp nam nữ của người Sán Dìu. Nghệ thuật trình diễn dân gian hát Soọng cô của người Sán Dìu tỉnh Quảng Ninh là di sản văn hoá phi vật thể quốc gia năm 2023."
+    },
+    {
+     "id": "dan-tinh-tay-binh-lieu",
+     "no": 13,
+     "name": "Đàn tính Bình Liêu",
+     "oldProvince": "Quảng Ninh",
+     "place": "Bình Liêu",
+     "fact": "Đàn tính của người Tày Bình Liêu có hai dây, bầu đàn từ quả bầu khô. Then thuộc di sản UNESCO \"Thực hành Then của người Tày, Nùng, Thái\" (2019)."
+    },
+    {
+     "id": "khan-do-dao-thanh-phan-binh-lieu",
+     "no": 14,
+     "name": "Khăn đỏ Dao Thanh Phán",
+     "oldProvince": "Quảng Ninh",
+     "place": "Đồng Văn, Hoành Mô (Bình Liêu)",
+     "fact": "Phụ nữ Dao Thanh Phán ở Bình Liêu chọn màu đỏ làm màu chủ đạo của trang phục. Khăn đội đầu xếp nhiều lớp là phần cầu kỳ nhất."
+    },
+    {
+     "id": "tra-hoa-vang-ba-che",
+     "no": 15,
+     "name": "Trà hoa vàng Ba Chẽ",
+     "oldProvince": "Quảng Ninh",
+     "place": "Ba Chẽ",
+     "fact": "Cây dược liệu bản địa trồng gần 300 ha ở Ba Chẽ. Sản phẩm đạt OCOP 5 sao quốc gia năm 2024."
+    },
+    {
+     "id": "cha-muc-ha-long",
+     "no": 16,
+     "name": "Chả mực Hạ Long",
+     "oldProvince": "Quảng Ninh",
+     "place": "Hạ Long",
+     "fact": "Chả làm từ mực tươi giã dẻo, viên tròn rán vàng, đặc sản quen của Hạ Long."
+    }
+   ],
+   "seals": [
+    {
+     "id": "quang-ninh",
+     "name": "Quảng Ninh",
+     "top": "QUẢNG NINH",
+     "bottom": "THÀNH LẬP 30·10·1963"
+    },
+    {
+     "id": "vinh-ha-long",
+     "name": "Vịnh Hạ Long",
+     "top": "VỊNH HẠ LONG",
+     "bottom": "DI SẢN THẾ GIỚI · 1994"
+    },
+    {
+     "id": "yen-tu",
+     "name": "Yên Tử",
+     "top": "YÊN TỬ",
+     "bottom": "TRÚC LÂM · 1299"
+    },
+    {
+     "id": "van-don",
+     "name": "Vân Đồn",
+     "top": "VÂN ĐỒN",
+     "bottom": "THƯƠNG CẢNG · 1149"
+    }
+   ]
+  },
+  {
+   "id": "hung-yen",
+   "order": 15,
+   "batch": "Đợt 15",
+   "name": "Hưng Yên",
+   "short": "Hưng Yên",
+   "area": "Miền Bắc",
+   "version": "1.0.0",
+   "lead": "Hưng Yên mới gồm tỉnh Hưng Yên và tỉnh Thái Bình cũ, hợp nhất theo Nghị quyết 202/2025/QH15 từ ngày 1/7/2025. Tỉnh cũ ghi theo trước ngày sắp xếp, địa danh ghi theo huyện cũ cho dễ nhận.",
+   "icons": [
+    {
+     "id": "pho-hien-hung-yen",
+     "no": 1,
+     "name": "Thương cảng Phố Hiến",
+     "oldProvince": "Hưng Yên",
+     "place": "Phố Hiến",
+     "fact": "Thương cảng ven sông Hồng, thịnh nhất thế kỷ XVII, có thuyền buôn Nhật, Hoa, Hà Lan, Anh ghé. Khu di tích Phố Hiến là Di tích quốc gia đặc biệt từ năm 2014."
+    },
+    {
+     "id": "den-mau-hung-yen",
+     "no": 2,
+     "name": "Đền Mẫu Hưng Yên",
+     "oldProvince": "Hưng Yên",
+     "place": "Phố Hiến",
+     "fact": "Một di tích trong Khu di tích Phố Hiến, cạnh hồ Bán Nguyệt. Theo thần tích, đền thờ Dương Quý Phi. Trước đền có ba cây si, sanh, đa quấn vào nhau."
+    },
+    {
+     "id": "nhan-long-hung-yen",
+     "no": 3,
+     "name": "Nhãn lồng Hưng Yên",
+     "oldProvince": "Hưng Yên",
+     "place": "Phố Hiến · Khoái Châu",
+     "fact": "Tri thức trồng và chế biến nhãn lồng Hưng Yên vào Danh mục di sản văn hoá phi vật thể quốc gia tháng 1/2026. Tên \"lồng\" theo tích đan lồng tre bọc chùm quả cho chim, dơi khỏi ăn."
+    },
+    {
+     "id": "den-da-hoa-hung-yen",
+     "no": 4,
+     "name": "Chử Đồng Tử · gậy và nón",
+     "oldProvince": "Hưng Yên",
+     "place": "Đa Hoà · Dạ Trạch, Khoái Châu cũ",
+     "fact": "Khu di tích Đa Hoà – Dạ Trạch thờ Chử Đồng Tử, Tiên Dung, là Di tích quốc gia đặc biệt từ tháng 11/2024. Truyền thuyết kể cây gậy và chiếc nón là hai vật thần của Chử Đồng Tử."
+    },
+    {
+     "id": "trong-quan-hung-yen",
+     "no": 5,
+     "name": "Hát trống quân",
+     "oldProvince": "Hưng Yên",
+     "place": "Dạ Trạch, Khoái Châu cũ",
+     "fact": "Hát trống quân Hưng Yên vào Danh mục di sản văn hoá phi vật thể quốc gia năm 2017. Hát đối đáp nam nữ đêm trăng, đệm bằng trống đất: một dây căng trên hố đất, gõ bằng dùi gỗ."
+    },
+    {
+     "id": "ga-dong-tao",
+     "no": 6,
+     "name": "Gà Đông Tảo",
+     "oldProvince": "Hưng Yên",
+     "place": "Đông Tảo, Khoái Châu cũ",
+     "fact": "Giống gà của làng Đông Tảo, nổi tiếng vì đôi chân rất to, sần và nhiều vảy. Giống gà đang được bảo tồn nguồn gen và có nhãn hiệu tập thể."
+    },
+    {
+     "id": "tuong-ban-hung-yen",
+     "no": 7,
+     "name": "Tương Bần",
+     "oldProvince": "Hưng Yên",
+     "place": "Bần Yên Nhân, Mỹ Hào cũ",
+     "fact": "Tương làm từ xôi nếp ủ mốc, trộn đậu tương rang và nước muối, phơi nắng trong chum sành nhiều tháng."
+    },
+    {
+     "id": "cau-da-lang-nom",
+     "no": 8,
+     "name": "Cầu đá làng Nôm",
+     "oldProvince": "Hưng Yên",
+     "place": "Đại Đồng, Văn Lâm cũ",
+     "fact": "Cầu đá một vòm bắc qua sông Nguyệt Đức, nằm trong Quần thể di tích làng Nôm cùng cổng làng, đình, chùa, chợ. Quần thể là di tích quốc gia từ năm 2020."
+    },
+    {
+     "id": "chua-keo-thai-binh",
+     "no": 9,
+     "name": "Gác chuông chùa Keo",
+     "oldProvince": "Thái Bình",
+     "place": "Duy Nhất, Vũ Thư cũ",
+     "fact": "Chùa dựng năm 1630–1632, Di tích quốc gia đặc biệt từ năm 2012. Gác chuông gỗ ba tầng mái, liên kết bằng mộng không dùng đinh."
+    },
+    {
+     "id": "lang-vua-tran-thai-binh",
+     "no": 10,
+     "name": "Lăng các vua Trần",
+     "oldProvince": "Thái Bình",
+     "place": "Tiến Đức, Hưng Hà cũ",
+     "fact": "Khu lăng mộ và đền thờ các vị vua triều Trần là Di tích quốc gia đặc biệt từ năm 2014. Giữa đồng có ba gò mộ lớn, gắn với ba vua đầu triều Trần."
+    },
+    {
+     "id": "cheo-thai-binh",
+     "no": 11,
+     "name": "Chèo Thái Bình",
+     "oldProvince": "Thái Bình",
+     "place": "làng chèo Khuốc, Đông Hưng cũ",
+     "fact": "Nghệ thuật Chèo Thái Bình vào Danh mục di sản văn hoá phi vật thể quốc gia năm 2023. Hồ sơ Nghệ thuật Chèo trình UNESCO từ 3/2024, chưa được ghi danh."
+    },
+    {
+     "id": "cham-bac-dong-xam",
+     "no": 12,
+     "name": "Chạm bạc Đồng Xâm",
+     "oldProvince": "Thái Bình",
+     "place": "Hồng Thái, Kiến Xương cũ",
+     "fact": "Làng nghề chạm bạc, kim hoàn lâu đời, được công nhận làng nghề năm 2010."
+    },
+    {
+     "id": "chieu-hoi-thai-binh",
+     "no": 13,
+     "name": "Chiếu cói làng Hới",
+     "oldProvince": "Thái Bình",
+     "place": "Tân Lễ, Hưng Hà cũ",
+     "fact": "Làng dệt chiếu cói lâu đời ven sông Hồng, sông Luộc. Chiếu dệt từ cói và sợi đay, có dải hoa văn đỏ ở hai đầu."
+    },
+    {
+     "id": "banh-cay-lang-nguyen",
+     "no": 14,
+     "name": "Bánh cáy làng Nguyễn",
+     "oldProvince": "Thái Bình",
+     "place": "Nguyên Xá, Đông Hưng cũ",
+     "fact": "Bánh nén từ gạo nếp, mạch nha, lạc, vừng, gấc và dành dành. Bánh không làm từ con cáy: tên gọi theo những hạt đỏ vàng trông như trứng cáy."
+    },
+    {
+     "id": "canh-ca-quynh-coi",
+     "no": 15,
+     "name": "Canh cá Quỳnh Côi",
+     "oldProvince": "Thái Bình",
+     "place": "Quỳnh Côi, Quỳnh Phụ cũ",
+     "fact": "Canh cá rô đồng nấu với bánh đa sợi mỏng tráng tại chỗ, thêm cà chua, rau cần hoặc rau răm."
+    },
+    {
+     "id": "con-vanh-thai-binh",
+     "no": 16,
+     "name": "Cồn Vành · phi lao",
+     "oldProvince": "Thái Bình",
+     "place": "Nam Phú, Tiền Hải cũ",
+     "fact": "Bãi cồn ven biển Tiền Hải có rừng phi lao và rừng ngập mặn. Vùng ven biển Tiền Hải, Thái Thuỵ thuộc Khu dự trữ sinh quyển thế giới châu thổ sông Hồng, công nhận năm 2004."
+    }
+   ],
+   "seals": [
+    {
+     "id": "hung-yen",
+     "name": "Hưng Yên",
+     "top": "HƯNG YÊN",
+     "bottom": "PHỐ HIẾN · THÁI BÌNH"
+    },
+    {
+     "id": "pho-hien",
+     "name": "Phố Hiến",
+     "top": "PHỐ HIẾN",
+     "bottom": "THƯƠNG CẢNG · TK XVII"
+    },
+    {
+     "id": "thai-binh",
+     "name": "Thái Bình",
+     "top": "THÁI BÌNH",
+     "bottom": "QUÊ LÚA · CHIẾU CHÈO"
+    },
+    {
+     "id": "chua-keo-thai-binh",
+     "name": "Chùa Keo",
+     "top": "CHÙA KEO",
+     "bottom": "VŨ THƯ · 1630–1632"
+    }
+   ]
+  },
+  {
+   "id": "thanh-hoa",
+   "order": 16,
+   "batch": "Đợt 16",
+   "name": "Thanh Hoá",
+   "short": "Thanh Hoá",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Thanh Hoá giữ nguyên địa giới trong đợt sắp xếp 1/7/2025 (Nghị quyết 202/2025/QH15). Cấp huyện bỏ, địa danh ghi theo huyện cũ cho dễ nhận.",
+   "icons": [
+    {
+     "id": "thanh-nha-ho",
+     "no": 1,
+     "name": "Thành nhà Hồ",
+     "oldProvince": "Thanh Hoá",
+     "place": "Vĩnh Lộc",
+     "fact": "Thành đá do Hồ Quý Ly cho xây năm 1397, khi ông còn là Thái sư phụ chính nhà Trần. Di sản văn hoá thế giới từ ngày 27/6/2011."
+    },
+    {
+     "id": "bia-vinh-lang-lam-kinh",
+     "no": 2,
+     "name": "Bia Vĩnh Lăng · Lam Kinh",
+     "oldProvince": "Thanh Hoá",
+     "place": "Lam Sơn, Thọ Xuân",
+     "fact": "Bia lăng vua Lê Thái Tổ dựng ở Lam Kinh sau năm 1433, văn bia do Nguyễn Trãi soạn. Bia là Bảo vật quốc gia (12/2013); Lam Kinh là Di tích quốc gia đặc biệt (2012)."
+    },
+    {
+     "id": "lang-ba-trieu-nui-tung",
+     "no": 3,
+     "name": "Lăng Bà Triệu · núi Tùng",
+     "oldProvince": "Thanh Hoá",
+     "place": "Triệu Lộc, Hậu Lộc",
+     "fact": "Bà Triệu khởi nghĩa năm 248 chống quân Ngô và hy sinh ở núi Tùng. Khu di tích Bà Triệu (đền núi Gai, lăng núi Tùng) là Di tích quốc gia đặc biệt từ năm 2014."
+    },
+    {
+     "id": "cau-ham-rong",
+     "no": 4,
+     "name": "Cầu Hàm Rồng",
+     "oldProvince": "Thanh Hoá",
+     "place": "Hàm Rồng, sông Mã",
+     "fact": "Cầu xây lại khánh thành năm 1964. Ngày 3 và 4/4/1965, quân dân Hàm Rồng – Nam Ngạn đánh trả các đợt không kích và giữ được cầu."
+    },
+    {
+     "id": "hon-trong-mai-sam-son",
+     "no": 5,
+     "name": "Hòn Trống Mái · Sầm Sơn",
+     "oldProvince": "Thanh Hoá",
+     "place": "núi Trường Lệ, Sầm Sơn",
+     "fact": "Hai tảng đá chồng nghiêng nhau trên núi Trường Lệ nhìn ra biển. Khu di tích và danh thắng Sầm Sơn là Di tích quốc gia đặc biệt từ ngày 31/12/2019."
+    },
+    {
+     "id": "guong-nuoc-pu-luong",
+     "no": 6,
+     "name": "Guồng nước Pù Luông",
+     "oldProvince": "Thanh Hoá",
+     "place": "Pù Luông, Bá Thước",
+     "fact": "Guồng tre đặt dọc suối đưa nước lên ruộng bậc thang của người Thái, người Mường. Pù Luông là khu bảo tồn thiên nhiên thành lập năm 1999."
+    },
+    {
+     "id": "suoi-ca-than-cam-luong",
+     "no": 7,
+     "name": "Suối cá thần Cẩm Lương",
+     "oldProvince": "Thanh Hoá",
+     "place": "Cẩm Lương, Cẩm Thuỷ",
+     "fact": "Dòng suối chảy ra từ hang đá chân núi, có đàn cá dốc người dân giữ tục không bắt, không ăn. Bên suối có đền thờ thần."
+    },
+    {
+     "id": "ho-ben-en",
+     "no": 8,
+     "name": "Hồ Bến En",
+     "oldProvince": "Thanh Hoá",
+     "place": "Như Thanh",
+     "fact": "Vườn quốc gia Bến En thành lập ngày 27/1/1992. Lòng hồ Sông Mực có hàng chục đảo lớn nhỏ phủ rừng."
+    },
+    {
+     "id": "thap-dong-dong-son",
+     "no": 9,
+     "name": "Thạp đồng Đông Sơn",
+     "oldProvince": "Thanh Hoá",
+     "place": "làng Đông Sơn, Hàm Rồng",
+     "fact": "Năm 1924 ngư dân làng Đông Sơn tình cờ thấy đồ đồng bên sông Mã, sau đó L. Pajot khai quật. Tên \"văn hoá Đông Sơn\" có từ năm 1934."
+    },
+    {
+     "id": "mat-na-xuan-pha",
+     "no": 10,
+     "name": "Mặt nạ Trò Xuân Phả",
+     "oldProvince": "Thanh Hoá",
+     "place": "Xuân Phả, Thọ Xuân",
+     "fact": "Trò Xuân Phả là di sản văn hoá phi vật thể quốc gia từ năm 2016, gồm năm điệu múa diễn trong hội làng. Mặt nạ làm bằng gỗ hoặc da, tô sơn."
+    },
+    {
+     "id": "cay-bong-pon-poong",
+     "no": 11,
+     "name": "Cây bông Pồn Pôông",
+     "oldProvince": "Thanh Hoá",
+     "place": "Cao Ngọc, Ngọc Lặc",
+     "fact": "Pồn Pôông là lễ hội và trò diễn của người Mường. Giữa sân dựng cây bông bằng tre nhiều tầng, kết hoa bằng gỗ bấc nhuộm màu."
+    },
+    {
+     "id": "chieng-muong-thanh-hoa",
+     "no": 12,
+     "name": "Chiêng Mường xứ Thanh",
+     "oldProvince": "Thanh Hoá",
+     "place": "Mường Khô, Bá Thước",
+     "fact": "Chiêng Mường là chiêng có núm, một bộ thường 10 đến 12 chiếc, đánh bằng dùi gỗ trong lễ tết và việc làng. Lễ hội Mường Khô có chiêng là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "nha-san-thai-thanh-hoa",
+     "no": 13,
+     "name": "Nhà sàn Thái xứ Thanh",
+     "oldProvince": "Thanh Hoá",
+     "place": "bản Hiêu, Bá Thước",
+     "fact": "Nhà cổ truyền của người Thái ở Thanh Hoá có mái dày khum như mai rùa, đầu hồi ngắn và dốc, không có khau cút trên nóc như nhà Thái đen Tây Bắc."
+    },
+    {
+     "id": "chieu-coi-nga-son",
+     "no": 14,
+     "name": "Chiếu cói Nga Sơn",
+     "oldProvince": "Thanh Hoá",
+     "place": "Nga Sơn",
+     "fact": "Nga Sơn trồng cói trên bãi bồi nước lợ ven biển, sợi nhỏ, dai và óng. Nghề dệt chiếu có từ lâu đời."
+    },
+    {
+     "id": "nem-chua-thanh-hoa",
+     "no": 15,
+     "name": "Nem chua Thanh Hoá",
+     "oldProvince": "Thanh Hoá",
+     "place": "TP Thanh Hoá cũ",
+     "fact": "Thịt lợn nạc giã nhuyễn trộn bì thái sợi, mỗi viên đặt một lá đinh lăng, gói nhiều lớp lá chuối rồi tự lên men chua."
+    },
+    {
+     "id": "che-lam-phu-quang",
+     "no": 16,
+     "name": "Chè lam Phủ Quảng",
+     "oldProvince": "Thanh Hoá",
+     "place": "Vĩnh Lộc",
+     "fact": "Chè lam làm từ bột nếp, gạo nếp rang, mật mía, gừng và lạc, nấu mật rồi cán, cắt thành thanh giòn. Tên lấy từ phủ Quảng Hoá xưa."
+    }
+   ],
+   "seals": [
+    {
+     "id": "thanh-hoa",
+     "name": "Thanh Hoá",
+     "top": "THANH HOÁ",
+     "bottom": "PHỦ THANH HOÁ · 1029"
+    },
+    {
+     "id": "thanh-nha-ho",
+     "name": "Thành nhà Hồ",
+     "top": "THÀNH NHÀ HỒ",
+     "bottom": "DI SẢN THẾ GIỚI · 2011"
+    },
+    {
+     "id": "lam-kinh",
+     "name": "Lam Kinh",
+     "top": "LAM KINH",
+     "bottom": "LAM SƠN · 1418"
+    },
+    {
+     "id": "pu-luong",
+     "name": "Pù Luông",
+     "top": "PÙ LUÔNG",
+     "bottom": "KHU BẢO TỒN · 1999"
+    }
+   ]
+  },
+  {
+   "id": "nghe-an",
+   "order": 17,
+   "batch": "Đợt 17",
+   "name": "Nghệ An",
+   "short": "Nghệ An",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Nghệ An giữ nguyên địa giới trong đợt sắp xếp 1/7/2025 (Nghị quyết 202/2025/QH15). Cấp huyện bỏ, địa danh ghi theo huyện cũ cho dễ nhận.",
+   "icons": [
+    {
+     "id": "lang-sen-kim-lien",
+     "no": 1,
+     "name": "Nhà tranh làng Sen",
+     "oldProvince": "Nghệ An",
+     "place": "Kim Liên, Nam Đàn",
+     "fact": "Năm 1901, dân làng Sen góp tiền mừng ông Nguyễn Sinh Sắc đỗ Phó bảng một ngôi nhà tranh năm gian. Khu lưu niệm Chủ tịch Hồ Chí Minh tại Kim Liên là Di tích quốc gia đặc biệt từ năm 2012."
+    },
+    {
+     "id": "thanh-co-vinh",
+     "no": 2,
+     "name": "Cổng thành cổ Vinh",
+     "oldProvince": "Nghệ An",
+     "place": "Vinh",
+     "fact": "Thành Nghệ An được Minh Mạng cho xây lại bằng đá ong năm 1831, sáu cạnh theo kiểu Vauban, có hào bao quanh. Nay còn ba cổng."
+    },
+    {
+     "id": "den-cuong-dien-chau",
+     "no": 3,
+     "name": "Đền Cuông",
+     "oldProvince": "Nghệ An",
+     "place": "núi Mộ Dạ, Diễn Châu",
+     "fact": "Đền thờ An Dương Vương trên sườn núi Mộ Dạ, cạnh Quốc lộ 1. Di tích lịch sử – văn hoá quốc gia từ năm 1975."
+    },
+    {
+     "id": "truong-bon-do-luong",
+     "no": 4,
+     "name": "Khu tưởng niệm Truông Bồn",
+     "oldProvince": "Nghệ An",
+     "place": "Mỹ Sơn, Đô Lương",
+     "fact": "Sáng 31/10/1968, 13 chiến sĩ thanh niên xung phong Đại đội 317 hy sinh khi giữ tuyến đường qua Truông Bồn. Di tích lịch sử quốc gia từ năm 1996."
+    },
+    {
+     "id": "lan-chau-cua-lo",
+     "no": 5,
+     "name": "Đảo Lan Châu · Cửa Lò",
+     "oldProvince": "Nghệ An",
+     "place": "Cửa Lò",
+     "fact": "Lan Châu là đảo đá nhỏ sát bờ ở đầu bãi Cửa Lò, dân gọi là Rú Cóc vì dáng như con cóc ngồi nhoài ra biển. Xa ngoài khơi là đảo Song Ngư."
+    },
+    {
+     "id": "dao-che-thanh-chuong",
+     "no": 6,
+     "name": "Đảo chè Thanh Chương",
+     "oldProvince": "Nghệ An",
+     "place": "hồ Cầu Cau, Thanh Chương",
+     "fact": "Giữa hồ thuỷ lợi Cầu Cau có hàng chục đồi thấp trồng chè, hàng chè chạy vòng quanh đồi. Thanh Chương là vùng chè xanh lớn của tỉnh."
+    },
+    {
+     "id": "thac-khe-kem-pu-mat",
+     "no": 7,
+     "name": "Thác Khe Kèm · Pù Mát",
+     "oldProvince": "Nghệ An",
+     "place": "Pù Mát, Con Cuông",
+     "fact": "Thác Khe Kèm nằm trong Vườn quốc gia Pù Mát (lập năm 2001), vùng lõi của Khu dự trữ sinh quyển thế giới Tây Nghệ An được UNESCO công nhận năm 2007."
+    },
+    {
+     "id": "bia-ma-nhai-con-cuong",
+     "no": 8,
+     "name": "Bia Ma Nhai · sông Lam",
+     "oldProvince": "Nghệ An",
+     "place": "núi Thành Nam, Con Cuông",
+     "fact": "Năm 1335, Thái thượng hoàng Trần Minh Tông cho khắc bài văn ghi công lên vách đá bên sông Lam. Bia được công nhận Bảo vật quốc gia năm 2026."
+    },
+    {
+     "id": "le-hoi-den-qua-son",
+     "no": 9,
+     "name": "Rước thuyền đền Quả Sơn",
+     "oldProvince": "Nghệ An",
+     "place": "Bồi Sơn, Đô Lương",
+     "fact": "Đền thờ Uy Minh Vương Lý Nhật Quang, con thứ tám vua Lý Thái Tổ. Lễ hội tháng Giêng có rước thuyền trên sông Lam, là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "trong-te-yen-thanh",
+     "no": 10,
+     "name": "Trống tế Yên Thành",
+     "oldProvince": "Nghệ An",
+     "place": "Yên Thành",
+     "fact": "Nghệ thuật trống tế Yên Thành gồm các bài trống dùng trong tế lễ của dòng họ, làng xã, là di sản văn hoá phi vật thể quốc gia từ năm 2025. Một đội có trống cái, trống con, chiêng và nao bạt."
+    },
+    {
+     "id": "tho-cam-thai-nghe-an",
+     "no": 11,
+     "name": "Thổ cẩm Thái · nà pha",
+     "oldProvince": "Nghệ An",
+     "place": "Con Cuông, Quế Phong, Kỳ Sơn",
+     "fact": "Nghề dệt thổ cẩm của người Thái ở Nghệ An là di sản văn hoá phi vật thể quốc gia từ năm 2025. Mặt chăn nà pha dệt bằng tơ nhuộm, hoa văn hình thoi và hình con vật."
+    },
+    {
+     "id": "tieng-sam-o-du",
+     "no": 12,
+     "name": "Lễ đón tiếng sấm Ơ Đu",
+     "oldProvince": "Nghệ An",
+     "place": "Văng Môn, Tương Dương",
+     "fact": "Người Ơ Đu lấy tiếng sấm đầu tiên làm mốc mở năm mới: ra suối rửa nồi, gùi, dao, rửa trứng gà cầu sinh sôi, cúng bản. Lễ là di sản văn hoá phi vật thể quốc gia từ năm 2025."
+    },
+    {
+     "id": "sach-la-chu-thai-ky-son",
+     "no": 13,
+     "name": "Sách lá chữ Thái",
+     "oldProvince": "Nghệ An",
+     "place": "Kỳ Sơn",
+     "fact": "Chữ Thái Nghệ An là di sản văn hoá phi vật thể quốc gia từ năm 2025. Ở Kỳ Sơn còn những bộ sách chữ Lai Pao khắc trên lá dài, xâu bằng dây gai."
+    },
+    {
+     "id": "chao-luon-vinh",
+     "no": 14,
+     "name": "Món lươn xứ Nghệ",
+     "oldProvince": "Nghệ An",
+     "place": "Vinh",
+     "fact": "Lươn đồng xào nghệ, hành, ớt rồi chan cùng cháo, ăn kèm bánh đa nướng và rau răm. Tri thức chế biến món ăn từ lươn ở Nghệ An là di sản văn hoá phi vật thể quốc gia từ tháng 1/2026."
+    },
+    {
+     "id": "nhut-thanh-chuong",
+     "no": 15,
+     "name": "Nhút Thanh Chương",
+     "oldProvince": "Nghệ An",
+     "place": "Thanh Chương",
+     "fact": "Nhút làm từ mít non thái sợi bóp muối, nén chặt trong vại sành, ăn dần quanh năm. Người Nghệ có câu \"Nhút Thanh Chương, tương Nam Đàn\"."
+    },
+    {
+     "id": "banh-muot-dien-chau",
+     "no": 16,
+     "name": "Bánh mướt Diễn Châu",
+     "oldProvince": "Nghệ An",
+     "place": "Diễn Châu",
+     "fact": "Bột gạo tẻ tráng thật mỏng trên nồi hơi rồi cuộn thành khoanh nhỏ, ăn sáng với nước mắm và hành phi, có khi kèm cháo lươn."
+    }
+   ],
+   "seals": [
+    {
+     "id": "nghe-an",
+     "name": "Nghệ An",
+     "top": "NGHỆ AN",
+     "bottom": "CHÂU NGHỆ AN · 1030"
+    },
+    {
+     "id": "kim-lien",
+     "name": "Kim Liên",
+     "top": "KIM LIÊN",
+     "bottom": "DI TÍCH ĐẶC BIỆT · 2012"
+    },
+    {
+     "id": "tay-nghe-an",
+     "name": "Tây Nghệ An",
+     "top": "TÂY NGHỆ AN",
+     "bottom": "SINH QUYỂN · 2007"
+    },
+    {
+     "id": "vi-giam-nghe-tinh",
+     "name": "Ví, Giặm Nghệ Tĩnh",
+     "top": "VÍ, GIẶM",
+     "bottom": "DI SẢN NHÂN LOẠI · 2014"
+    }
+   ]
+  },
+  {
+   "id": "quang-tri",
+   "order": 19,
+   "batch": "Đợt 19",
+   "name": "Quảng Trị",
+   "short": "Quảng Trị",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Tỉnh Quảng Trị mới gồm tỉnh Quảng Bình và tỉnh Quảng Trị cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15. Trung tâm hành chính đặt tại Đồng Hới.",
+   "icons": [
+    {
+     "id": "dong-phong-nha",
+     "no": 1,
+     "name": "Động Phong Nha",
+     "oldProvince": "Quảng Bình",
+     "place": "Bố Trạch cũ, sông Son",
+     "fact": "Thuyền đi từ bến sông Son vào động. Vườn quốc gia Phong Nha – Kẻ Bàng là Di sản thiên nhiên thế giới năm 2003, ghi danh lần hai năm 2015, và năm 2025 thành di sản liên biên giới cùng Hin Nam No (Lào)."
+    },
+    {
+     "id": "hang-son-doong",
+     "no": 2,
+     "name": "Hang Sơn Đoòng",
+     "oldProvince": "Quảng Bình",
+     "place": "Bố Trạch cũ",
+     "fact": "Năm 1990 ông Hồ Khanh thấy cửa hang khi trú bão. Năm 2009 ông cùng đoàn Hội Nghiên cứu Hang động Anh (BCRA) do Howard Limbert dẫn đầu vào khảo sát, năm 2010 hang được công bố."
+    },
+    {
+     "id": "quang-binh-quan",
+     "no": 3,
+     "name": "Quảng Bình Quan",
+     "oldProvince": "Quảng Bình",
+     "place": "Đồng Hới",
+     "fact": "Cửa quan trên hệ thống Luỹ Thầy do Đào Duy Từ cho xây vào thế kỷ XVII. Cổng bị phá năm 1965 và nay đã được phục dựng."
+    },
+    {
+     "id": "ho-khoan-le-thuy",
+     "no": 4,
+     "name": "Hò khoan Lệ Thuỷ",
+     "oldProvince": "Quảng Bình",
+     "place": "Lệ Thuỷ cũ",
+     "fact": "Lối hát đối đáp giữa tốp nam và tốp nữ, sinh ra trong lao động. Di sản văn hoá phi vật thể quốc gia năm 2017."
+    },
+    {
+     "id": "dua-thuyen-kien-giang",
+     "no": 5,
+     "name": "Đua thuyền sông Kiến Giang",
+     "oldProvince": "Quảng Bình",
+     "place": "Lệ Thuỷ cũ",
+     "fact": "Lễ hội đua, bơi thuyền trên sông Kiến Giang tổ chức dịp 2/9, là di sản văn hoá phi vật thể quốc gia năm 2019."
+    },
+    {
+     "id": "dap-trong-ma-coong",
+     "no": 6,
+     "name": "Lễ hội Đập trống Ma Coong",
+     "oldProvince": "Quảng Bình",
+     "place": "Bố Trạch cũ",
+     "fact": "Người Ma Coong, một nhóm của dân tộc Bru – Vân Kiều, đập trống da trâu đến khi mặt trống vỡ vào tối 16 tháng Giêng để mừng năm mới. Di sản văn hoá phi vật thể quốc gia năm 2019."
+    },
+    {
+     "id": "banh-loc-quang-binh",
+     "no": 7,
+     "name": "Bánh lọc Quảng Bình",
+     "oldProvince": "Quảng Bình",
+     "place": "Đồng Hới",
+     "fact": "Vỏ bánh làm từ bột năng trong suốt, nhân tôm và thịt ba chỉ, gói lá chuối rồi hấp, ăn chấm nước mắm cay."
+    },
+    {
+     "id": "chao-canh-quang-binh",
+     "no": 8,
+     "name": "Cháo canh Quảng Bình",
+     "oldProvince": "Quảng Bình",
+     "place": "Đồng Hới",
+     "fact": "Sợi cháo canh làm từ bột gạo trộn bột mì, nước dùng ninh xương, có nơi thêm cá lóc đồng, ăn với hành, rau răm và tiêu."
+    },
+    {
+     "id": "thanh-co-quang-tri",
+     "no": 9,
+     "name": "Thành cổ Quảng Trị",
+     "oldProvince": "Quảng Trị",
+     "place": "Thị xã Quảng Trị cũ",
+     "fact": "Thành dựng từ năm 1809 thời Gia Long, hình vuông, có bốn cổng và hào nước. Năm 2013, Thành cổ và các địa điểm lưu niệm sự kiện 81 ngày đêm năm 1972 thành di tích quốc gia đặc biệt."
+    },
+    {
+     "id": "cau-hien-luong",
+     "no": 10,
+     "name": "Cầu Hiền Lương",
+     "oldProvince": "Quảng Trị",
+     "place": "Vĩnh Linh – Gio Linh cũ",
+     "fact": "Hiệp định Genève 1954 lấy sông Bến Hải làm giới tuyến quân sự tạm thời. Đôi bờ Hiền Lương – Bến Hải là di tích quốc gia đặc biệt từ năm 2013. Cầu được sơn nửa bờ Bắc xanh, nửa bờ Nam vàng."
+    },
+    {
+     "id": "dia-dao-vinh-moc",
+     "no": 11,
+     "name": "Địa đạo Vịnh Mốc",
+     "oldProvince": "Quảng Trị",
+     "place": "Vĩnh Linh cũ",
+     "fact": "Địa đạo đào từ năm 1965, ba tầng, có cửa mở ra biển. Địa đạo Vịnh Mốc và hệ thống làng hầm Vĩnh Linh là di tích quốc gia đặc biệt từ năm 2014."
+    },
+    {
+     "id": "cua-tung-quang-tri",
+     "no": 12,
+     "name": "Biển Cửa Tùng",
+     "oldProvince": "Quảng Trị",
+     "place": "Vĩnh Linh cũ",
+     "fact": "Bãi biển thoai thoải giáp vườn thông và mũi đất đỏ bazan, được gọi là \"Nữ hoàng của những bãi tắm\"."
+    },
+    {
+     "id": "la-vang-quang-tri",
+     "no": 13,
+     "name": "Linh địa La Vang",
+     "oldProvince": "Quảng Trị",
+     "place": "Hải Lăng cũ",
+     "fact": "Theo truyền thống Công giáo, Đức Mẹ hiện ra tại La Vang năm 1798. Năm 1961 La Vang được chọn làm Trung tâm Thánh Mẫu toàn quốc. Tháp chuông nhà thờ cũ còn lại sau năm 1972."
+    },
+    {
+     "id": "dan-ta-lu",
+     "no": 14,
+     "name": "Đàn ta lư",
+     "oldProvince": "Quảng Trị",
+     "place": "Đakrông, Hướng Hoá cũ",
+     "fact": "Nhạc cụ dây của người Vân Kiều và Pa Kô ở miền tây Quảng Trị. Đàn truyền thống làm từ một ống tre già, có hai dây."
+    },
+    {
+     "id": "ho-tieu-vinh-linh",
+     "no": 15,
+     "name": "Hồ tiêu Vĩnh Linh",
+     "oldProvince": "Quảng Trị",
+     "place": "Vĩnh Linh cũ",
+     "fact": "Hồ tiêu là cây chủ lực trên đất đỏ bazan Vĩnh Linh. Hạt tiêu Quảng Trị chắc, cay, thơm, đã có chỉ dẫn địa lý."
+    },
+    {
+     "id": "dac-khu-con-co",
+     "no": 16,
+     "name": "Đặc khu Cồn Cỏ",
+     "oldProvince": "Quảng Trị",
+     "place": "Huyện đảo Cồn Cỏ cũ",
+     "fact": "Từ 1/7/2025, huyện đảo Cồn Cỏ trở thành đặc khu Cồn Cỏ của tỉnh Quảng Trị mới."
+    }
+   ],
+   "seals": [
+    {
+     "id": "quang-tri",
+     "name": "Quảng Trị",
+     "top": "QUẢNG TRỊ",
+     "bottom": "QUẢNG BÌNH · QUẢNG TRỊ"
+    },
+    {
+     "id": "phong-nha",
+     "name": "Phong Nha – Kẻ Bàng",
+     "top": "PHONG NHA",
+     "bottom": "KẺ BÀNG · DI SẢN 2003"
+    },
+    {
+     "id": "hien-luong",
+     "name": "Đôi bờ Hiền Lương – Bến Hải",
+     "top": "HIỀN LƯƠNG",
+     "bottom": "BẾN HẢI · 2013"
+    },
+    {
+     "id": "le-thuy",
+     "name": "Hò khoan Lệ Thuỷ",
+     "top": "LỆ THUỶ",
+     "bottom": "HÒ KHOAN · 2017"
+    }
+   ]
+  },
+  {
+   "id": "hue",
+   "order": 20,
+   "batch": "Đợt 20",
+   "name": "Huế",
+   "short": "Huế",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Huế không nhập với tỉnh nào trong đợt sắp xếp 1/7/2025. Thành phố trực thuộc trung ương từ 1/1/2025 (Nghị quyết 175/2024/QH15), lập trên toàn bộ tỉnh Thừa Thiên Huế cũ.",
+   "icons": [
+    {
+     "id": "ngo-mon-hue",
+     "no": 1,
+     "name": "Ngọ Môn",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Hoàng thành Huế",
+     "fact": "Cổng chính phía nam Hoàng thành, Minh Mạng cho dựng năm 1833. Trên đài cổng là lầu Ngũ Phụng: bộ mái giữa lợp ngói vàng, các bộ mái bên lợp ngói xanh."
+    },
+    {
+     "id": "cuu-dinh-hue",
+     "no": 2,
+     "name": "Cửu đỉnh",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Sân Thế Tổ Miếu",
+     "fact": "Chín đỉnh đồng đúc tại Huế năm 1835–1837 thời Minh Mạng. Những bức đúc nổi trên Cửu đỉnh vào danh mục Ký ức thế giới khu vực châu Á – Thái Bình Dương năm 2024."
+    },
+    {
+     "id": "chua-thien-mu",
+     "no": 3,
+     "name": "Chùa Thiên Mụ",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Đồi Hà Khê, bờ sông Hương",
+     "fact": "Chúa Nguyễn Hoàng dựng chùa năm 1601. Tháp Phước Duyên bảy tầng, cao khoảng 21 m, xây năm 1844 thời Thiệu Trị."
+    },
+    {
+     "id": "lang-minh-mang",
+     "no": 4,
+     "name": "Lăng Minh Mạng",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Hương Trà cũ",
+     "fact": "Khởi công năm 1840, vua Thiệu Trị làm tiếp và xong năm 1843. Minh Lâu hai tầng đứng trên đồi Tam Tài, ba cây cầu đá bắc qua hồ Trừng Minh dẫn tới."
+    },
+    {
+     "id": "lang-khai-dinh",
+     "no": 5,
+     "name": "Lăng Khải Định",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Hương Thuỷ cũ",
+     "fact": "Xây từ năm 1920 đến 1931, dùng bê tông và ngói đá đen, pha kiến trúc Âu – Á. Cung Thiên Định bên trong trang trí bằng mảnh sành sứ và thuỷ tinh ghép."
+    },
+    {
+     "id": "nha-nhac-hue",
+     "no": 6,
+     "name": "Nhã nhạc cung đình",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Đại Nội Huế",
+     "fact": "UNESCO công bố Nhã nhạc là Kiệt tác truyền khẩu và phi vật thể năm 2003. Năm 2008 Nhã nhạc vào Danh sách đại diện di sản văn hoá phi vật thể của nhân loại."
+    },
+    {
+     "id": "le-hoi-dien-hue-nam",
+     "no": 7,
+     "name": "Lễ hội điện Huệ Nam",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Núi Ngọc Trản, Hương Trà cũ",
+     "fact": "Lễ hội thờ Thánh Mẫu Thiên Y A Na, mở vào tháng 3 và tháng 7 âm lịch, đoàn rước đi thuyền ngược sông Hương. Di sản văn hoá phi vật thể quốc gia năm 2024."
+    },
+    {
+     "id": "nha-ruong-phuoc-tich",
+     "no": 8,
+     "name": "Nhà rường Phước Tích",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Phong Điền cũ",
+     "fact": "Làng cổ ven sông Ô Lâu, lập khoảng năm 1470, là di tích kiến trúc nghệ thuật quốc gia từ năm 2009. Làng còn nhiều nhà rường gỗ và nghề gốm truyền thống."
+    },
+    {
+     "id": "cau-truong-tien",
+     "no": 9,
+     "name": "Cầu Trường Tiền",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Sông Hương",
+     "fact": "Cầu thép sáu nhịp vòm. Hãng Schneider et Cie & Letellier nhận thầu năm 1897, cầu khánh thành khoảng năm 1900."
+    },
+    {
+     "id": "ca-hue-song-huong",
+     "no": 10,
+     "name": "Ca Huế trên sông Hương",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Sông Hương",
+     "fact": "Ca Huế là di sản văn hoá phi vật thể quốc gia từ năm 2015, thường được diễn trên thuyền trên sông Hương."
+    },
+    {
+     "id": "ao-dai-hue",
+     "no": 11,
+     "name": "Áo dài Huế",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "",
+     "fact": "Tri thức may, mặc áo dài Huế là di sản văn hoá phi vật thể quốc gia từ năm 2024."
+    },
+    {
+     "id": "hoa-giay-thanh-tien",
+     "no": 12,
+     "name": "Hoa giấy Thanh Tiên",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Phú Vang cũ",
+     "fact": "Làng Thanh Tiên có nghề làm hoa giấy hơn 300 năm. Cành bằng tre chẻ vót, cánh bằng giấy nhuộm màu, chủ yếu để chưng Tết."
+    },
+    {
+     "id": "det-zeng-a-luoi",
+     "no": 13,
+     "name": "Dệt Zèng A Lưới",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "A Lưới cũ",
+     "fact": "Nghề dệt Zèng của người Tà Ôi là di sản văn hoá phi vật thể quốc gia từ năm 2016. Thợ cài hạt cườm ngay khi dệt để tạo hoa văn."
+    },
+    {
+     "id": "pha-tam-giang",
+     "no": 14,
+     "name": "Phá Tam Giang",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Phong Điền, Quảng Điền cũ",
+     "fact": "Hệ đầm phá Tam Giang – Cầu Hai rộng khoảng 22.000 ha, thông ra biển qua cửa Thuận An và cửa Tư Hiền."
+    },
+    {
+     "id": "vinh-lang-co",
+     "no": 15,
+     "name": "Vịnh Lăng Cô",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "Phú Lộc cũ",
+     "fact": "Năm 2009 vịnh Lăng Cô vào Câu lạc bộ những vịnh đẹp nhất thế giới, sau Hạ Long và Nha Trang."
+    },
+    {
+     "id": "bun-bo-hue",
+     "no": 16,
+     "name": "Bún bò Huế",
+     "oldProvince": "Thừa Thiên Huế",
+     "place": "",
+     "fact": "Tri thức dân gian về bún bò Huế vào danh mục di sản văn hoá phi vật thể quốc gia năm 2025. Nước dùng ninh xương bò, thơm sả và mắm ruốc, sợi bún to."
+    }
+   ],
+   "seals": [
+    {
+     "id": "hue",
+     "name": "Huế",
+     "top": "HUẾ",
+     "bottom": "TRỰC THUỘC TW · 2025"
+    },
+    {
+     "id": "dai-noi-hue",
+     "name": "Quần thể di tích Cố đô Huế",
+     "top": "CỐ ĐÔ HUẾ",
+     "bottom": "DI SẢN THẾ GIỚI · 1993"
+    },
+    {
+     "id": "nha-nhac-hue",
+     "name": "Nhã nhạc cung đình Huế",
+     "top": "NHÃ NHẠC",
+     "bottom": "CUNG ĐÌNH HUẾ · 2003"
+    },
+    {
+     "id": "song-huong",
+     "name": "Sông Hương · Ca Huế",
+     "top": "SÔNG HƯƠNG",
+     "bottom": "CA HUẾ · DI SẢN 2015"
+    }
+   ]
+  },
+  {
+   "id": "da-nang",
+   "order": 21,
+   "batch": "Đợt 21",
+   "name": "Đà Nẵng",
+   "short": "Đà Nẵng",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Thành phố Đà Nẵng mới gồm thành phố Đà Nẵng và tỉnh Quảng Nam cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15. Trung tâm hành chính đặt tại Đà Nẵng.",
+   "icons": [
+    {
+     "id": "cau-rong-da-nang",
+     "no": 1,
+     "name": "Cầu Rồng",
+     "oldProvince": "Đà Nẵng",
+     "place": "Sông Hàn",
+     "fact": "Cầu thép dáng rồng vượt sông Hàn, khởi công 19/7/2009, khánh thành 29/3/2013. Đầu rồng phun lửa và phun nước vào tối cuối tuần và ngày lễ."
+    },
+    {
+     "id": "ngu-hanh-son-da-nang",
+     "no": 2,
+     "name": "Ngũ Hành Sơn",
+     "oldProvince": "Đà Nẵng",
+     "place": "Ngũ Hành Sơn cũ",
+     "fact": "Cụm núi đá vôi – cẩm thạch Kim, Mộc, Thuỷ, Hoả, Thổ Sơn. Di tích quốc gia đặc biệt từ năm 2018."
+    },
+    {
+     "id": "hai-van-quan",
+     "no": 3,
+     "name": "Hải Vân Quan",
+     "oldProvince": "Đà Nẵng",
+     "place": "Đèo Hải Vân",
+     "fact": "Cửa ải trên đỉnh đèo Hải Vân, xây năm 1826 thời Minh Mạng. Di tích quốc gia từ năm 2017, do Huế và Đà Nẵng cùng quản lý."
+    },
+    {
+     "id": "thanh-dien-hai",
+     "no": 4,
+     "name": "Thành Điện Hải",
+     "oldProvince": "Đà Nẵng",
+     "place": "Hải Châu cũ",
+     "fact": "Đồn đắp năm 1813, năm 1823 Minh Mạng dời vào trong và xây bằng gạch. Nơi chống liên quân Pháp – Tây Ban Nha từ năm 1858. Di tích quốc gia đặc biệt từ năm 2017."
+    },
+    {
+     "id": "dai-tho-tra-kieu",
+     "no": 5,
+     "name": "Đài thờ Trà Kiệu",
+     "oldProvince": "Đà Nẵng",
+     "place": "Bảo tàng Điêu khắc Chăm",
+     "fact": "Đài thờ đá sa thạch thế kỷ VII–VIII, tìm thấy ở Trà Kiệu (Quảng Nam cũ), nay ở Bảo tàng Điêu khắc Chăm. Bảo vật quốc gia đợt đầu năm 2012."
+    },
+    {
+     "id": "le-hoi-quan-the-am",
+     "no": 6,
+     "name": "Lễ hội Quán Thế Âm",
+     "oldProvince": "Đà Nẵng",
+     "place": "Ngũ Hành Sơn cũ",
+     "fact": "Lễ hội ở chùa Quán Thế Âm, núi Kim Sơn, chính hội ngày 19 tháng Hai âm lịch. Di sản văn hoá phi vật thể quốc gia năm 2021."
+    },
+    {
+     "id": "vooc-cha-va-son-tra",
+     "no": 7,
+     "name": "Voọc chà vá chân nâu",
+     "oldProvince": "Đà Nẵng",
+     "place": "Bán đảo Sơn Trà",
+     "fact": "Loài linh trưởng quý hiếm trong Sách đỏ, sống thành đàn trong rừng bán đảo Sơn Trà."
+    },
+    {
+     "id": "nuoc-mam-nam-o",
+     "no": 8,
+     "name": "Nước mắm Nam Ô",
+     "oldProvince": "Đà Nẵng",
+     "place": "Liên Chiểu cũ",
+     "fact": "Nghề ủ chượp cá cơm trong chum của làng Nam Ô. Di sản văn hoá phi vật thể quốc gia năm 2019."
+    },
+    {
+     "id": "chua-cau-hoi-an",
+     "no": 9,
+     "name": "Chùa Cầu Hội An",
+     "oldProvince": "Quảng Nam",
+     "place": "Phố cổ Hội An",
+     "fact": "Cầu có mái dựng khoảng cuối thế kỷ XVI – đầu thế kỷ XVII. Năm 1719 chúa Nguyễn Phúc Chu đặt tên Lai Viễn Kiều. Đợt tu bổ gần nhất xong năm 2024."
+    },
+    {
+     "id": "thap-my-son",
+     "no": 10,
+     "name": "Thánh địa Mỹ Sơn",
+     "oldProvince": "Quảng Nam",
+     "place": "Duy Xuyên cũ",
+     "fact": "Quần thể đền tháp gạch của Chăm Pa, xây trong khoảng thế kỷ IV–XIII. Di sản văn hoá thế giới năm 1999."
+    },
+    {
+     "id": "cu-lao-cham",
+     "no": 11,
+     "name": "Cù Lao Chàm",
+     "oldProvince": "Quảng Nam",
+     "place": "Hội An cũ",
+     "fact": "Cụm đảo ngoài khơi Hội An. Cùng vùng ven biển Hội An, cụm đảo là Khu dự trữ sinh quyển thế giới từ năm 2009."
+    },
+    {
+     "id": "nha-guol-co-tu",
+     "no": 12,
+     "name": "Nhà gươl Cơ Tu",
+     "oldProvince": "Quảng Nam",
+     "place": "Tây Giang, Đông Giang cũ",
+     "fact": "Nhà gươl là nhà sinh hoạt cộng đồng của làng Cơ Tu, dựng trên sàn, mái lợp lá, chạm khắc gỗ hình trâu và gà trống."
+    },
+    {
+     "id": "bai-choi-hoi-an",
+     "no": 13,
+     "name": "Bài chòi Hội An",
+     "oldProvince": "Quảng Nam",
+     "place": "Phố cổ Hội An",
+     "fact": "Nghệ thuật Bài chòi Trung Bộ là di sản văn hoá phi vật thể đại diện của nhân loại từ năm 2017, chung chín tỉnh, thành. Ở Hội An, bài chòi được hô hát cho khách hằng đêm."
+    },
+    {
+     "id": "den-long-hoi-an",
+     "no": 14,
+     "name": "Đèn lồng Hội An",
+     "oldProvince": "Quảng Nam",
+     "place": "Phố cổ Hội An",
+     "fact": "Đèn lồng Hội An làm bằng khung tre bọc vải lụa. Nghề đang được lập hồ sơ di sản quốc gia, chưa được công nhận."
+    },
+    {
+     "id": "gom-thanh-ha",
+     "no": 15,
+     "name": "Gốm Thanh Hà",
+     "oldProvince": "Quảng Nam",
+     "place": "Hội An cũ",
+     "fact": "Làng gốm đất nung bên sông Thu Bồn, lập khoảng thế kỷ XVI–XVII. Nghề gốm Thanh Hà là di sản văn hoá phi vật thể quốc gia năm 2019."
+    },
+    {
+     "id": "mi-quang",
+     "no": 16,
+     "name": "Mì Quảng",
+     "oldProvince": "Quảng Nam",
+     "place": "",
+     "fact": "Sợi mì bản rộng từ bột gạo, nhân tôm thịt, chan ít nước, ăn với bánh tráng và đậu phộng. Tri thức dân gian Mỳ Quảng là di sản văn hoá phi vật thể quốc gia năm 2024."
+    }
+   ],
+   "seals": [
+    {
+     "id": "da-nang",
+     "name": "Đà Nẵng",
+     "top": "ĐÀ NẴNG",
+     "bottom": "ĐÀ NẴNG MỚI · 2025"
+    },
+    {
+     "id": "ngu-hanh-son",
+     "name": "Ngũ Hành Sơn",
+     "top": "NGŨ HÀNH SƠN",
+     "bottom": "DANH THẮNG · 2018"
+    },
+    {
+     "id": "hoi-an",
+     "name": "Đô thị cổ Hội An",
+     "top": "HỘI AN",
+     "bottom": "DI SẢN THẾ GIỚI · 1999"
+    },
+    {
+     "id": "my-son",
+     "name": "Thánh địa Mỹ Sơn",
+     "top": "MỸ SƠN",
+     "bottom": "THÁNH ĐỊA CHĂM PA · 1999"
+    }
+   ]
+  },
+  {
+   "id": "quang-ngai",
+   "order": 22,
+   "batch": "Đợt 22",
+   "name": "Quảng Ngãi",
+   "short": "Quảng Ngãi",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Tỉnh Quảng Ngãi mới gồm tỉnh Quảng Ngãi và tỉnh Kon Tum cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15. Trung tâm hành chính đặt tại thành phố Quảng Ngãi cũ.",
+   "icons": [
+    {
+     "id": "cong-to-vo-ly-son",
+     "no": 1,
+     "name": "Cổng Tò Vò",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Đặc khu Lý Sơn",
+     "fact": "Vòm đá bazan hình thành từ dung nham núi lửa, sóng biển bào mòn phần đá yếu ở giữa tạo thành lỗ xuyên qua. Di tích quốc gia (thắng cảnh) năm 2025."
+    },
+    {
+     "id": "toi-ly-son",
+     "no": 2,
+     "name": "Tỏi Lý Sơn",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Đặc khu Lý Sơn",
+     "fact": "Tỏi Lý Sơn có chỉ dẫn địa lý. Củ nhỏ, vỏ trắng, trồng trên đất đỏ bazan phủ lớp cát trắng."
+    },
+    {
+     "id": "khao-le-hoang-sa-ly-son",
+     "no": 3,
+     "name": "Lễ khao lề thế lính Hoàng Sa",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Đặc khu Lý Sơn",
+     "fact": "Lễ tưởng nhớ binh phu Hoàng Sa do các dòng họ trên đảo tổ chức hằng năm. Di sản văn hoá phi vật thể quốc gia năm 2013."
+    },
+    {
+     "id": "mo-chum-sa-huynh",
+     "no": 4,
+     "name": "Mộ chum Sa Huỳnh",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Đức Phổ cũ",
+     "fact": "Năm 1909, M. Vinet công bố khu mộ chum ven đầm An Khê, mở đầu nghiên cứu văn hoá Sa Huỳnh. Di tích khảo cổ Văn hoá Sa Huỳnh là di tích quốc gia đặc biệt từ năm 2022."
+    },
+    {
+     "id": "lo-nung-chau-sa",
+     "no": 5,
+     "name": "Thành cổ Châu Sa",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Sơn Tịnh cũ",
+     "fact": "Thành đất của người Chăm có hai vòng thành, là di tích quốc gia từ năm 1994. Từ năm 2022 khảo cổ phát lộ các lò nung gốm, ngói cổ."
+    },
+    {
+     "id": "truong-luy-quang-ngai",
+     "no": 6,
+     "name": "Trường Lũy Quảng Ngãi",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Nghĩa Hành, Ba Tơ cũ",
+     "fact": "Tuyến luỹ đất và đá dài khoảng 127–130 km chạy qua vùng núi phía tây. Di tích quốc gia từ năm 2011."
+    },
+    {
+     "id": "thien-an-song-tra",
+     "no": 7,
+     "name": "Núi Thiên Ấn · sông Trà",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Sơn Tịnh cũ",
+     "fact": "Núi Thiên Ấn đỉnh bằng như chiếc ấn soi bóng xuống sông Trà Khúc, cảnh xưa gọi là Thiên Ấn niêm hà."
+    },
+    {
+     "id": "tho-cam-hre-lang-teng",
+     "no": 8,
+     "name": "Thổ cẩm Hrê Làng Teng",
+     "oldProvince": "Quảng Ngãi",
+     "place": "Ba Tơ cũ",
+     "fact": "Nghề dệt thổ cẩm của người Hrê là di sản văn hoá phi vật thể quốc gia năm 2019. Màu chủ đạo đen, đỏ, trắng."
+    },
+    {
+     "id": "nha-rong-kon-klor",
+     "no": 9,
+     "name": "Nhà rông Kon Klor",
+     "oldProvince": "Kon Tum",
+     "place": "Thành phố Kon Tum cũ",
+     "fact": "Nhà rông làng Kon Klor bên sông Đăk Bla, một trong những nhà rông lớn ở Tây Nguyên. Nhà rông là nhà sinh hoạt chung của làng, mái tranh, sàn tre."
+    },
+    {
+     "id": "nha-tho-go-kon-tum",
+     "no": 10,
+     "name": "Nhà thờ gỗ Kon Tum",
+     "oldProvince": "Kon Tum",
+     "place": "Thành phố Kon Tum cũ",
+     "fact": "Xây từ năm 1913 đến 1918 do linh mục Joseph Décrouille khởi xướng, bằng gỗ cà chít, kết hợp lối Roman với nhà sàn Ba Na."
+    },
+    {
+     "id": "sam-ngoc-linh",
+     "no": 11,
+     "name": "Sâm Ngọc Linh",
+     "oldProvince": "Kon Tum",
+     "place": "Núi Ngọc Linh",
+     "fact": "Ngày 19/3/1973, đoàn của dược sĩ Đào Kim Long tìm thấy sâm ở độ cao khoảng 1.800 m trên núi Ngọc Linh (Kon Tum cũ). Sâm còn có ở Nam Trà My (Quảng Nam cũ)."
+    },
+    {
+     "id": "goi-la-kon-tum",
+     "no": 12,
+     "name": "Gỏi lá Kon Tum",
+     "oldProvince": "Kon Tum",
+     "place": "Thành phố Kon Tum cũ",
+     "fact": "Món gỏi cuốn từ vài chục loại lá rừng và lá vườn, ăn với thịt ba chỉ, tôm, chấm nước sệt làm từ gạo nếp lên men."
+    },
+    {
+     "id": "cau-treo-kon-klor",
+     "no": 13,
+     "name": "Cầu treo Kon Klor",
+     "oldProvince": "Kon Tum",
+     "place": "Sông Đăk Bla",
+     "fact": "Cầu treo thép dài khoảng 292 m bắc qua sông Đăk Bla gần làng Kon Klor, khánh thành năm 1994."
+    },
+    {
+     "id": "mang-den-kon-plong",
+     "no": 14,
+     "name": "Rừng thông Măng Đen",
+     "oldProvince": "Kon Tum",
+     "place": "Kon Plông cũ",
+     "fact": "Cao nguyên thông Măng Đen thuộc huyện Kon Plông cũ. Từ 1/7/2025 là xã Măng Đen."
+    },
+    {
+     "id": "det-ba-na-kon-ko-tu",
+     "no": 15,
+     "name": "Nhuộm sợi, dệt vải Ba Na",
+     "oldProvince": "Kon Tum",
+     "place": "Làng Kon Kơ Tu",
+     "fact": "Phụ nữ Ba Na kéo sợi bông và nhuộm bằng cây lá: đen, đỏ, vàng nghệ. Nghề dệt thổ cẩm Ba Na là di sản văn hoá phi vật thể quốc gia năm 2023."
+    },
+    {
+     "id": "kho-gie-trieng-dak-glei",
+     "no": 16,
+     "name": "Khố Gié Triêng",
+     "oldProvince": "Kon Tum",
+     "place": "Đăk Glei cũ",
+     "fact": "Nghề dệt của người Gié Triêng là di sản văn hoá phi vật thể quốc gia năm 2026. Khố nam hẹp và dài, hai đầu có hoa văn hạt thóc, hạt ngô."
+    }
+   ],
+   "seals": [
+    {
+     "id": "quang-ngai",
+     "name": "Quảng Ngãi",
+     "top": "QUẢNG NGÃI",
+     "bottom": "NÚI ẤN · SÔNG TRÀ · 2025"
+    },
+    {
+     "id": "ly-son",
+     "name": "Lý Sơn",
+     "top": "LÝ SƠN",
+     "bottom": "KHAO LỀ HOÀNG SA · 2013"
+    },
+    {
+     "id": "sa-huynh",
+     "name": "Văn hoá Sa Huỳnh",
+     "top": "SA HUỲNH",
+     "bottom": "PHÁT HIỆN · 1909"
+    },
+    {
+     "id": "kon-tum",
+     "name": "Kon Tum",
+     "top": "KON TUM",
+     "bottom": "NHÀ RÔNG · SÔNG ĐĂK BLA"
+    }
+   ]
+  },
+  {
+   "id": "gia-lai",
+   "order": 23,
+   "batch": "Đợt 23",
+   "name": "Gia Lai",
+   "short": "Gia Lai",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Gia Lai mới gồm tỉnh Gia Lai và tỉnh Bình Định cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15; trung tâm hành chính ở Quy Nhơn.",
+   "icons": [
+    {
+     "id": "bien-ho-pleiku",
+     "no": 1,
+     "name": "Biển Hồ",
+     "oldProvince": "Gia Lai",
+     "place": "Pleiku",
+     "fact": "Hồ tự nhiên trên miệng một núi lửa đã tắt, rộng khoảng 228 ha, người Jrai gọi là T'Nưng. Con đường nhỏ hai hàng thông chạy ra giữa hồ."
+    },
+    {
+     "id": "nui-lua-chu-dang-ya",
+     "no": 2,
+     "name": "Núi lửa Chư Đăng Ya",
+     "oldProvince": "Gia Lai",
+     "place": "Chư Păh",
+     "fact": "Núi lửa đã tắt cao khoảng 975 m, miệng hình phễu. Dã quỳ nở vàng chân núi vào khoảng tháng 11."
+    },
+    {
+     "id": "thac-phu-cuong",
+     "no": 3,
+     "name": "Thác Phú Cường",
+     "oldProvince": "Gia Lai",
+     "place": "Chư Sê",
+     "fact": "Dòng suối đổ qua nền nham thạch núi lửa thành thác cao chừng bốn chục mét."
+    },
+    {
+     "id": "nha-mo-jrai-gia-lai",
+     "no": 4,
+     "name": "Nhà mồ Jrai",
+     "oldProvince": "Gia Lai",
+     "place": "Pleiku · Chư Păh",
+     "fact": "Nhà mồ và tượng gỗ của người Jrai làm cho lễ pơ thi (bỏ mả), nghi lễ cuối cùng tiễn người chết. Tượng đặt ở các góc hàng rào mộ."
+    },
+    {
+     "id": "dan-trung-gia-lai",
+     "no": 5,
+     "name": "Đàn T'rưng",
+     "oldProvince": "Gia Lai",
+     "place": "",
+     "fact": "Đàn gõ bằng các ống tre, lồ ô dài ngắn khác nhau buộc thành dàn, của người Jrai và Bahnar."
+    },
+    {
+     "id": "tho-cam-jrai-gia-lai",
+     "no": 6,
+     "name": "Thổ cẩm Jrai",
+     "oldProvince": "Gia Lai",
+     "place": "Biển Hồ",
+     "fact": "Thổ cẩm Jrai lấy đen và đỏ làm chủ đạo, hoa văn nhỏ ghép thành mảng lớn: quả trám, hình thoi, chim, người cách điệu."
+    },
+    {
+     "id": "riu-tay-roc-tung",
+     "no": 7,
+     "name": "Rìu tay Rộc Tưng",
+     "oldProvince": "Gia Lai",
+     "place": "An Khê",
+     "fact": "Người tiền sử chế tác rìu tay ở Rộc Tưng – Gò Đá khoảng 800.000 năm trước. Di tích quốc gia đặc biệt năm 2022."
+    },
+    {
+     "id": "pho-kho-gia-lai",
+     "no": 8,
+     "name": "Phở khô Gia Lai",
+     "oldProvince": "Gia Lai",
+     "place": "Pleiku",
+     "fact": "Phở dọn thành hai tô: tô bánh phở sợi nhỏ trộn thịt băm, hành phi và tô nước dùng riêng, ăn kèm tương đen."
+    },
+    {
+     "id": "thap-duong-long",
+     "no": 9,
+     "name": "Tháp Dương Long",
+     "oldProvince": "Bình Định",
+     "place": "Tây Sơn",
+     "fact": "Ba tháp gạch Chăm khoảng cuối thế kỷ XII – đầu XIII, tháp giữa cao khoảng 39 m. Di tích quốc gia đặc biệt năm 2015."
+    },
+    {
+     "id": "chua-thap-thap-di-da",
+     "no": 10,
+     "name": "Chùa Thập Tháp",
+     "oldProvince": "Bình Định",
+     "place": "An Nhơn",
+     "fact": "Chùa lập vào thế kỷ XVII trong vùng thành Đồ Bàn xưa, xây bằng gạch của các tháp Chăm đã đổ nên có tên Thập Tháp."
+    },
+    {
+     "id": "eo-gio-quy-nhon",
+     "no": 11,
+     "name": "Eo Gió",
+     "oldProvince": "Bình Định",
+     "place": "Nhơn Lý · Quy Nhơn",
+     "fact": "Hai dãy núi đá ăn ra biển ôm lấy một eo nước nhỏ ở bán đảo Phương Mai, có lối đi bộ men sườn núi."
+    },
+    {
+     "id": "vo-co-truyen-binh-dinh",
+     "no": 12,
+     "name": "Võ cổ truyền Bình Định",
+     "oldProvince": "Bình Định",
+     "place": "An Nhơn · Tây Sơn",
+     "fact": "Di sản văn hoá phi vật thể quốc gia năm 2012. Hồ sơ đề nghị UNESCO đang chờ xét."
+    },
+    {
+     "id": "hat-boi-binh-dinh",
+     "no": 13,
+     "name": "Hát bội Bình Định",
+     "oldProvince": "Bình Định",
+     "place": "Quy Nhơn",
+     "fact": "Hát bội (tuồng) Bình Định là di sản văn hoá phi vật thể quốc gia. Đào Tấn là danh nhân tuồng của vùng."
+    },
+    {
+     "id": "non-ngua-phu-gia",
+     "no": 14,
+     "name": "Nón ngựa Phú Gia",
+     "oldProvince": "Bình Định",
+     "place": "Phù Cát",
+     "fact": "Nghề chằm nón ngựa Phú Gia vào danh mục di sản văn hoá phi vật thể quốc gia năm 2024. Nón lợp lá kè trắng, đỉnh gắn chụp bạc."
+    },
+    {
+     "id": "ruou-bau-da",
+     "no": 15,
+     "name": "Rượu Bàu Đá",
+     "oldProvince": "Bình Định",
+     "place": "An Nhơn",
+     "fact": "Rượu nấu ở làng Cù Lâm với nước bàu đá. \"Rượu Bàu Đá\" là nhãn hiệu tập thể của làng nghề."
+    },
+    {
+     "id": "banh-it-la-gai",
+     "no": 16,
+     "name": "Bánh ít lá gai",
+     "oldProvince": "Bình Định",
+     "place": "Tam Quan · An Nhơn",
+     "fact": "Vỏ bánh làm từ lá gai giã nhuyễn trộn bột nếp nên đen bóng, nhân đậu xanh dừa, gói lá chuối hình chóp."
+    }
+   ],
+   "seals": [
+    {
+     "id": "gia-lai",
+     "name": "Gia Lai",
+     "top": "GIA LAI",
+     "bottom": "ĐẠI NGÀN · BIỂN XANH"
+    },
+    {
+     "id": "tay-son",
+     "name": "Tây Sơn",
+     "top": "TÂY SƠN",
+     "bottom": "DỰNG CỜ NĂM 1771"
+    },
+    {
+     "id": "duong-long",
+     "name": "Tháp Dương Long",
+     "top": "DƯƠNG LONG",
+     "bottom": "THÁP CHĂM · VIJAYA"
+    },
+    {
+     "id": "roc-tung",
+     "name": "Rộc Tưng – Gò Đá",
+     "top": "RỘC TƯNG",
+     "bottom": "RÌU TAY ĐÁ CŨ"
+    }
+   ]
+  },
+  {
+   "id": "dak-lak",
+   "order": 24,
+   "batch": "Đợt 24",
+   "name": "Đắk Lắk",
+   "short": "Đắk Lắk",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Đắk Lắk mới gồm tỉnh Đắk Lắk và tỉnh Phú Yên cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15; trung tâm hành chính ở Buôn Ma Thuột.",
+   "icons": [
+    {
+     "id": "cong-chieng-dak-lak",
+     "no": 1,
+     "name": "Cồng chiêng Tây Nguyên",
+     "oldProvince": "Đắk Lắk",
+     "place": "Buôn Ma Thuột",
+     "fact": "Không gian văn hoá Cồng chiêng Tây Nguyên được UNESCO công nhận năm 2005, đưa vào Danh sách đại diện năm 2008. Di sản trải năm tỉnh cũ, có ở Đắk Lắk."
+    },
+    {
+     "id": "nha-dai-e-de",
+     "no": 2,
+     "name": "Nhà dài Ê Đê",
+     "oldProvince": "Đắk Lắk",
+     "place": "Buôn Ma Thuột",
+     "fact": "Nhà sàn dài bằng gỗ, tre, nứa, mái tranh. Đầu cầu thang lên hiên chạm trăng lưỡi liềm và đôi bầu vú, biểu tượng của chế độ mẫu hệ."
+    },
+    {
+     "id": "ca-phe-buon-ma-thuot",
+     "no": 3,
+     "name": "Cà phê Buôn Ma Thuột",
+     "oldProvince": "Đắk Lắk",
+     "place": "Buôn Ma Thuột",
+     "fact": "\"Buôn Ma Thuột\" là chỉ dẫn địa lý cho cà phê nhân Robusta từ năm 2005. Lễ hội Cà phê Buôn Ma Thuột cũng bắt đầu năm 2005."
+    },
+    {
+     "id": "voi-buon-don",
+     "no": 4,
+     "name": "Voi Buôn Đôn",
+     "oldProvince": "Đắk Lắk",
+     "place": "Buôn Đôn",
+     "fact": "Buôn Đôn có truyền thống thuần dưỡng voi. Đàn voi nhà còn khoảng ba chục con; tỉnh đang chuyển sang du lịch thân thiện với voi, bỏ dịch vụ cưỡi voi."
+    },
+    {
+     "id": "ho-lak",
+     "no": 5,
+     "name": "Hồ Lắk",
+     "oldProvince": "Đắk Lắk",
+     "place": "Lắk",
+     "fact": "Hồ nước ngọt tự nhiên ở huyện Lắk cũ, ven hồ có các buôn M'nông như buôn Jun. Người dân vẫn đi thuyền độc mộc trên hồ."
+    },
+    {
+     "id": "nha-day-buon-ma-thuot",
+     "no": 6,
+     "name": "Nhà đày Buôn Ma Thuột",
+     "oldProvince": "Đắk Lắk",
+     "place": "Buôn Ma Thuột",
+     "fact": "Thực dân Pháp xây năm 1930 để giam tù chính trị. Di tích quốc gia đặc biệt năm 2018."
+    },
+    {
+     "id": "tho-cam-e-de",
+     "no": 7,
+     "name": "Thổ cẩm Ê Đê",
+     "oldProvince": "Đắk Lắk",
+     "place": "",
+     "fact": "Thổ cẩm Ê Đê lấy đen làm nền, bốn màu chính đen, đỏ, vàng, trắng. Phụ nữ dệt trên khung dệt buộc lưng."
+    },
+    {
+     "id": "thac-dray-nur",
+     "no": 8,
+     "name": "Thác Dray Nur",
+     "oldProvince": "Đắk Lắk",
+     "place": "Krông Ana",
+     "fact": "Một trong cụm thác trên sông Sêrêpốk, thác bè rộng đổ qua bậc đá bazan đen."
+    },
+    {
+     "id": "ganh-da-dia",
+     "no": 9,
+     "name": "Gành Đá Đĩa",
+     "oldProvince": "Phú Yên",
+     "place": "Tuy An",
+     "fact": "Bãi cột đá bazan nhiều cạnh hình thành khi dung nham nguội nhanh. Di tích quốc gia đặc biệt năm 2020."
+    },
+    {
+     "id": "thap-nhan",
+     "no": 10,
+     "name": "Tháp Nhạn",
+     "oldProvince": "Phú Yên",
+     "place": "Tuy Hoà",
+     "fact": "Tháp gạch Chăm khoảng cuối thế kỷ XI – đầu XII trên núi Nhạn, bên sông Đà Rằng. Di tích quốc gia đặc biệt năm 2018."
+    },
+    {
+     "id": "hai-dang-mui-dien",
+     "no": 11,
+     "name": "Mũi Điện",
+     "oldProvince": "Phú Yên",
+     "place": "Đông Hoà",
+     "fact": "Mũi Điện là một trong hai nơi đón bình minh sớm trên đất liền. Hải đăng Đại Lãnh do người Pháp xây cuối thế kỷ XIX."
+    },
+    {
+     "id": "bai-choi-phu-yen",
+     "no": 12,
+     "name": "Bài chòi",
+     "oldProvince": "Phú Yên",
+     "place": "",
+     "fact": "Nghệ thuật Bài chòi Trung Bộ được UNESCO ghi danh năm 2017, di sản chung của chín tỉnh thành, có ở Phú Yên."
+    },
+    {
+     "id": "nha-tho-mang-lang",
+     "no": 13,
+     "name": "Nhà thờ Mằng Lăng",
+     "oldProvince": "Phú Yên",
+     "place": "Tuy An",
+     "fact": "Khởi công năm 1892 theo kiểu Gothic. Nhà thờ lưu giữ một cuốn Phép giảng tám ngày, sách in tại Roma năm 1651."
+    },
+    {
+     "id": "ca-ngu-dai-duong-phu-yen",
+     "no": 14,
+     "name": "Cá ngừ đại dương",
+     "oldProvince": "Phú Yên",
+     "place": "Tuy Hoà",
+     "fact": "Ngư dân Phú Yên câu cá ngừ đại dương xa bờ bằng câu tay kết hợp ánh sáng, cập cảng Đông Tác, Tiên Châu, Phú Lạc."
+    },
+    {
+     "id": "so-huyet-o-loan",
+     "no": 15,
+     "name": "Sò huyết đầm Ô Loan",
+     "oldProvince": "Phú Yên",
+     "place": "Tuy An",
+     "fact": "\"Sò huyết đầm Ô Loan\" là chỉ dẫn địa lý của Phú Yên cũ."
+    },
+    {
+     "id": "banh-trang-hoa-da",
+     "no": 16,
+     "name": "Bánh tráng Hoà Đa",
+     "oldProvince": "Phú Yên",
+     "place": "Tuy An",
+     "fact": "Làng Hoà Đa tráng bánh trên vải căng miệng nồi nước sôi rồi phơi trên vỉ tre dưới nắng."
+    }
+   ],
+   "seals": [
+    {
+     "id": "dak-lak",
+     "name": "Đắk Lắk",
+     "top": "ĐẮK LẮK",
+     "bottom": "BUÔN MA THUỘT · TUY HOÀ"
+    },
+    {
+     "id": "buon-ma-thuot",
+     "name": "Buôn Ma Thuột",
+     "top": "BUÔN MA THUỘT",
+     "bottom": "CÀ PHÊ ROBUSTA · 2005"
+    },
+    {
+     "id": "thap-nhan",
+     "name": "Tháp Nhạn",
+     "top": "THÁP NHẠN",
+     "bottom": "DI TÍCH ĐẶC BIỆT · 2018"
+    },
+    {
+     "id": "ganh-da-dia",
+     "name": "Gành Đá Đĩa",
+     "top": "GÀNH ĐÁ ĐĨA",
+     "bottom": "DI TÍCH ĐẶC BIỆT · 2020"
+    }
+   ]
+  },
+  {
+   "id": "khanh-hoa",
+   "order": 25,
+   "batch": "Đợt 25",
+   "name": "Khánh Hoà",
+   "short": "Khánh Hoà",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Khánh Hoà mới gồm tỉnh Khánh Hoà và tỉnh Ninh Thuận cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15; trung tâm hành chính ở Nha Trang.",
+   "icons": [
+    {
+     "id": "thap-ba-po-nagar",
+     "no": 1,
+     "name": "Tháp Bà Pô Nagar",
+     "oldProvince": "Khánh Hoà",
+     "place": "Nha Trang",
+     "fact": "Khu đền tháp Chăm dựng khoảng thế kỷ VIII–XIII trên đồi Cù Lao bên sông Cái. Di tích quốc gia đặc biệt năm 2025; Lễ hội Tháp Bà là di sản văn hoá phi vật thể quốc gia từ 2012."
+    },
+    {
+     "id": "hon-chong-nha-trang",
+     "no": 2,
+     "name": "Hòn Chồng",
+     "oldProvince": "Khánh Hoà",
+     "place": "Nha Trang",
+     "fact": "Mỏm đá tự nhiên ở đầu cung bờ biển phía bắc vịnh Nha Trang. Vịnh Nha Trang là danh thắng quốc gia từ năm 2005."
+    },
+    {
+     "id": "yen-sao-khanh-hoa",
+     "no": 3,
+     "name": "Yến sào Khánh Hoà",
+     "oldProvince": "Khánh Hoà",
+     "place": "Hòn Nội · vịnh Nha Trang",
+     "fact": "Tri thức khai thác, chế biến yến sào Khánh Hoà là di sản văn hoá phi vật thể quốc gia (2024); Lễ hội Yến sào cũng được ghi danh năm 2025. Cộng đồng kể nghề có gần 700 năm."
+    },
+    {
+     "id": "tram-huong-khanh-hoa",
+     "no": 4,
+     "name": "Trầm hương Khánh Hoà",
+     "oldProvince": "Khánh Hoà",
+     "place": "",
+     "fact": "Tri thức khai thác và chế biến trầm hương Khánh Hoà là di sản văn hoá phi vật thể quốc gia năm 2025."
+    },
+    {
+     "id": "vien-hai-duong-hoc-nha-trang",
+     "no": 5,
+     "name": "Viện Hải dương học",
+     "oldProvince": "Khánh Hoà",
+     "place": "Cầu Đá · Nha Trang",
+     "fact": "Tiền thân là Sở Hải dương học nghề cá Đông Dương, lập ngày 14/9/1922. Bảo tàng có bộ xương cá voi lưng gù dài gần 18 m."
+    },
+    {
+     "id": "thanh-co-dien-khanh",
+     "no": 6,
+     "name": "Thành cổ Diên Khánh",
+     "oldProvince": "Khánh Hoà",
+     "place": "Diên Khánh",
+     "fact": "Nguyễn Ánh cho xây năm 1793 theo kiểu Vauban; ban đầu sáu cửa, nay còn bốn. Di tích quốc gia năm 1988."
+    },
+    {
+     "id": "ruong-muoi-hon-khoi",
+     "no": 7,
+     "name": "Ruộng muối Hòn Khói",
+     "oldProvince": "Khánh Hoà",
+     "place": "Ninh Hoà",
+     "fact": "Cánh đồng muối hơn 400 ha ở Ninh Hoà, muối thu sau năm bảy ngày nắng."
+    },
+    {
+     "id": "nem-nuong-ninh-hoa",
+     "no": 8,
+     "name": "Nem nướng Ninh Hoà",
+     "oldProvince": "Khánh Hoà",
+     "place": "Ninh Hoà",
+     "fact": "Thịt nạc giã, nặn que, nướng than, cuốn bánh tráng với rau sống, chấm nước chấm sệt."
+    },
+    {
+     "id": "thap-po-klong-garai",
+     "no": 9,
+     "name": "Tháp Pô Klong Garai",
+     "oldProvince": "Ninh Thuận",
+     "place": "Phan Rang",
+     "fact": "Cụm tháp dựng cuối thế kỷ XIII – XIV thời vua Jaya Simhavarman III trên đồi Trầu, còn tháp Cổng, tháp Lửa, tháp Chính. Di tích quốc gia đặc biệt năm 2016."
+    },
+    {
+     "id": "gom-bau-truc",
+     "no": 10,
+     "name": "Gốm Bàu Trúc",
+     "oldProvince": "Ninh Thuận",
+     "place": "Ninh Phước",
+     "fact": "Nằm trong di sản Nghệ thuật làm gốm của người Chăm, UNESCO ghi vào Danh sách cần bảo vệ khẩn cấp ngày 29/11/2022. Phụ nữ đi vòng quanh để nặn, không dùng bàn xoay, nung lộ thiên bằng rơm củi."
+    },
+    {
+     "id": "le-kate-ninh-thuan",
+     "no": 11,
+     "name": "Lễ hội Katê",
+     "oldProvince": "Ninh Thuận",
+     "place": "Phan Rang · Ninh Phước",
+     "fact": "Lễ hội của người Chăm theo đạo Bà-la-môn vào tháng 7 lịch Chăm. \"Lễ hội Katê của người Chăm tỉnh Ninh Thuận\" là di sản văn hoá phi vật thể quốc gia năm 2017."
+    },
+    {
+     "id": "det-tho-cam-my-nghiep",
+     "no": 12,
+     "name": "Thổ cẩm Mỹ Nghiệp",
+     "oldProvince": "Ninh Thuận",
+     "place": "Ninh Phước",
+     "fact": "Làng dệt thổ cẩm của người Chăm, sản phẩm dệt hoàn toàn bằng tay."
+    },
+    {
+     "id": "dan-chapi-raglai",
+     "no": 13,
+     "name": "Đàn chapi",
+     "oldProvince": "Ninh Thuận",
+     "place": "Bác Ái",
+     "fact": "Đàn của người Raglai làm từ một ống lồ ô dài khoảng 40 cm, có sáu cặp dây vót từ chính vỏ tre, chế ra để mô phỏng tiếng mã la."
+    },
+    {
+     "id": "nui-chua",
+     "no": 14,
+     "name": "Núi Chúa",
+     "oldProvince": "Ninh Thuận",
+     "place": "Ninh Hải",
+     "fact": "Khu dự trữ sinh quyển thế giới từ tháng 9/2021, có rừng khô hạn ven biển; rùa biển lên bãi đẻ trứng hằng năm."
+    },
+    {
+     "id": "nho-ninh-thuan",
+     "no": 15,
+     "name": "Nho Ninh Thuận",
+     "oldProvince": "Ninh Thuận",
+     "place": "Phan Rang",
+     "fact": "Nho trồng trên giàn là cây ăn quả chủ lực của vùng nắng gió."
+    },
+    {
+     "id": "banh-can-phan-rang",
+     "no": 16,
+     "name": "Bánh căn Phan Rang",
+     "oldProvince": "Ninh Thuận",
+     "place": "Phan Rang",
+     "fact": "Bánh bột gạo nướng trong khuôn đất nung trên lò than, nhân trứng, mực hoặc tôm."
+    }
+   ],
+   "seals": [
+    {
+     "id": "khanh-hoa",
+     "name": "Khánh Hoà",
+     "top": "KHÁNH HOÀ",
+     "bottom": "NHA TRANG · PHAN RANG"
+    },
+    {
+     "id": "po-nagar",
+     "name": "Tháp Bà Pô Nagar",
+     "top": "THÁP BÀ",
+     "bottom": "PÔ NAGAR · 2025"
+    },
+    {
+     "id": "bau-truc",
+     "name": "Gốm Bàu Trúc",
+     "top": "BÀU TRÚC",
+     "bottom": "GỐM CHĂM · 2022"
+    },
+    {
+     "id": "truong-sa",
+     "name": "Đặc khu Trường Sa",
+     "top": "TRƯỜNG SA",
+     "bottom": "ĐẶC KHU · 2025"
+    }
+   ]
+  },
+  {
+   "id": "lam-dong",
+   "order": 26,
+   "batch": "Đợt 26",
+   "name": "Lâm Đồng",
+   "short": "Lâm Đồng",
+   "area": "Miền Trung",
+   "version": "1.0.0",
+   "lead": "Lâm Đồng mới gồm tỉnh Lâm Đồng, Đắk Nông và Bình Thuận cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15; trung tâm hành chính ở Đà Lạt.",
+   "icons": [
+    {
+     "id": "ga-da-lat",
+     "no": 1,
+     "name": "Ga Đà Lạt",
+     "oldProvince": "Lâm Đồng",
+     "place": "Đà Lạt",
+     "fact": "Ga xây từ 1932 đến 1938 theo thiết kế của kiến trúc sư Revéron, ba chóp mái nhọn nối liền. Di tích quốc gia năm 2001."
+    },
+    {
+     "id": "langbiang-lam-vien",
+     "no": 2,
+     "name": "Lang Biang",
+     "oldProvince": "Lâm Đồng",
+     "place": "Lạc Dương",
+     "fact": "Khu dự trữ sinh quyển thế giới Langbiang được UNESCO công nhận ngày 9/6/2015, khu đầu tiên ở Tây Nguyên."
+    },
+    {
+     "id": "mai-anh-dao-da-lat",
+     "no": 3,
+     "name": "Mai anh đào Đà Lạt",
+     "oldProvince": "Lâm Đồng",
+     "place": "Đà Lạt",
+     "fact": "Mai anh đào nở hồng khắp Đà Lạt khoảng tháng 1–2 dương lịch, mỗi năm lệch vài tuần."
+    },
+    {
+     "id": "tho-cam-k-ho-lang-biang",
+     "no": 4,
+     "name": "Thổ cẩm K'Ho",
+     "oldProvince": "Lâm Đồng",
+     "place": "Lang Biang",
+     "fact": "Phụ nữ K'Ho dưới chân Lang Biang vẫn giữ khung dệt trong nhà; tấm thổ cẩm có mặt trong nhiều nghi lễ truyền thống."
+    },
+    {
+     "id": "gom-chu-ru-don-duong",
+     "no": 5,
+     "name": "Gốm Chu Ru",
+     "oldProvince": "Lâm Đồng",
+     "place": "Đơn Dương",
+     "fact": "Người Chu Ru ở Đơn Dương làm gốm mộc ít hoa văn; sản phẩm lớn nặn hai nửa trên dưới rồi ghép lại."
+    },
+    {
+     "id": "tra-blao-bao-loc",
+     "no": 6,
+     "name": "Trà B'Lao",
+     "oldProvince": "Lâm Đồng",
+     "place": "Bảo Lộc",
+     "fact": "Người Pháp đưa chè lên trồng ở B'Lao năm 1927. Bảo Lộc nay là một trung tâm trà lớn của cả nước."
+    },
+    {
+     "id": "ho-ta-dung",
+     "no": 7,
+     "name": "Hồ Tà Đùng",
+     "oldProvince": "Đắk Nông",
+     "place": "Đắk Glong",
+     "fact": "Lòng hồ thuỷ điện Đồng Nai 3 rộng hơn 3.600 ha với hàng chục đảo nhỏ, nằm trong Vườn quốc gia Tà Đùng."
+    },
+    {
+     "id": "ot-ndrong-mnong",
+     "no": 8,
+     "name": "Sử thi Ot N'drong",
+     "oldProvince": "Đắk Nông",
+     "place": "Đắk Song · Krông Nô",
+     "fact": "Ot N'drong là sử thi hát kể của người M'Nông, có bài kể mấy đêm liền. Di sản văn hoá phi vật thể quốc gia năm 2014."
+    },
+    {
+     "id": "dan-da-dak-son",
+     "no": 9,
+     "name": "Đàn đá Đắk Sơn",
+     "oldProvince": "Đắk Nông",
+     "place": "Đắk Song",
+     "fact": "Bộ đàn đá Đắk Sơn được công nhận bảo vật quốc gia cuối năm 2024."
+    },
+    {
+     "id": "hang-c7-krong-no",
+     "no": 10,
+     "name": "Hang núi lửa C7",
+     "oldProvince": "Đắk Nông",
+     "place": "Krông Nô",
+     "fact": "Hang ống dung nham trong quần thể Chư B'Luk, khảo sát từ năm 2007. Danh lam thắng cảnh quốc gia năm 2025."
+    },
+    {
+     "id": "nui-lua-nam-blang",
+     "no": 11,
+     "name": "Núi lửa Nâm B'Lang",
+     "oldProvince": "Đắk Nông",
+     "place": "Krông Nô",
+     "fact": "Núi lửa cao khoảng 600 m, miệng phễu có khe thoát dung nham. Di tích quốc gia danh lam thắng cảnh năm 2024."
+    },
+    {
+     "id": "bau-trang-bac-binh",
+     "no": 12,
+     "name": "Bàu Trắng",
+     "oldProvince": "Bình Thuận",
+     "place": "Bắc Bình",
+     "fact": "Hai hồ nước ngọt giữa đồi cát trắng. Di tích quốc gia danh lam thắng cảnh năm 2019."
+    },
+    {
+     "id": "thap-po-sah-inu",
+     "no": 13,
+     "name": "Tháp Pô Sah Inư",
+     "oldProvince": "Bình Thuận",
+     "place": "Phan Thiết",
+     "fact": "Nhóm tháp Chăm phong cách Hoà Lai, cuối thế kỷ VIII – đầu IX, trên đồi Bà Nài. Di tích quốc gia năm 1991."
+    },
+    {
+     "id": "nuoc-mam-phan-thiet",
+     "no": 14,
+     "name": "Nước mắm Phan Thiết",
+     "oldProvince": "Bình Thuận",
+     "place": "Phan Thiết",
+     "fact": "Nước mắm ủ từ cá cơm và muối trong thùng lớn khoảng tám đến mười hai tháng."
+    },
+    {
+     "id": "thanh-long-binh-thuan",
+     "no": 15,
+     "name": "Thanh long Bình Thuận",
+     "oldProvince": "Bình Thuận",
+     "place": "Hàm Thuận",
+     "fact": "\"Bình Thuận\" là chỉ dẫn địa lý cho quả thanh long; Nhật Bản bảo hộ chỉ dẫn này từ năm 2021."
+    },
+    {
+     "id": "hai-dang-ke-ga",
+     "no": 16,
+     "name": "Hải đăng Kê Gà",
+     "oldProvince": "Bình Thuận",
+     "place": "Hàm Thuận Nam",
+     "fact": "Người Pháp xây hải đăng bằng đá từ 1897 đến 1899, tháp bát giác. Di tích cấp tỉnh năm 2025."
+    }
+   ],
+   "seals": [
+    {
+     "id": "lam-dong",
+     "name": "Lâm Đồng",
+     "top": "LÂM ĐỒNG",
+     "bottom": "NÚI · RỪNG · BIỂN"
+    },
+    {
+     "id": "da-lat",
+     "name": "Đà Lạt",
+     "top": "ĐÀ LẠT",
+     "bottom": "LANG BIANG · 1893"
+    },
+    {
+     "id": "dak-nong",
+     "name": "Đắk Nông",
+     "top": "ĐẮK NÔNG",
+     "bottom": "ĐỊA CHẤT TOÀN CẦU 2020"
+    },
+    {
+     "id": "bau-trang",
+     "name": "Bàu Trắng",
+     "top": "BÀU TRẮNG",
+     "bottom": "ĐỒI CÁT · 2019"
+    }
+   ]
+  },
+  {
+   "id": "ho-chi-minh",
+   "order": 27,
+   "batch": "Đợt 27",
+   "name": "TP. Hồ Chí Minh",
+   "short": "TP. Hồ Chí Minh",
+   "area": "Miền Nam",
+   "version": "1.0.0",
+   "lead": "TP. Hồ Chí Minh mới gồm TP.HCM, Bình Dương và Bà Rịa – Vũng Tàu cũ, hợp nhất từ ngày 1/7/2025 theo Nghị quyết 202/2025/QH15.",
+   "icons": [
+    {
+     "id": "cho-ben-thanh",
+     "no": 1,
+     "name": "Chợ Bến Thành",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Quận 1 cũ",
+     "fact": "Chợ mới xây 1912–1914, nhà thầu Brossard et Maupin. Di tích kiến trúc nghệ thuật cấp thành phố từ tháng 11/2024."
+    },
+    {
+     "id": "nha-tho-duc-ba-sai-gon",
+     "no": 2,
+     "name": "Nhà thờ Đức Bà Sài Gòn",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Quận 1 cũ",
+     "fact": "Đặt viên đá đầu tiên 7/10/1877, khánh thành 11/4/1880, KTS J. Bourard. Hai mái chóp tháp chuông lắp năm 1895. Đang trùng tu từ 2017, tranh vẽ theo hình dáng gốc."
+    },
+    {
+     "id": "buu-dien-sai-gon",
+     "no": 3,
+     "name": "Bưu điện Sài Gòn",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Quận 1 cũ",
+     "fact": "Xây 1886–1891 theo thiết kế của Marie-Alfred Foulhoux. Không phải công trình của Gustave Eiffel."
+    },
+    {
+     "id": "dinh-doc-lap",
+     "no": 4,
+     "name": "Dinh Độc Lập",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Quận 1 cũ",
+     "fact": "Khởi công 1/7/1962, khánh thành 31/10/1966, thiết kế Ngô Viết Thụ. Di tích quốc gia đặc biệt từ năm 2009."
+    },
+    {
+     "id": "ben-nha-rong",
+     "no": 5,
+     "name": "Bến Nhà Rồng",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Quận 4 cũ",
+     "fact": "Xây đầu những năm 1860 làm trụ sở hãng Messageries Impériales, tên gọi từ đôi rồng trên nóc. Năm 1911 Nguyễn Tất Thành ra đi tìm đường cứu nước từ bến này."
+    },
+    {
+     "id": "metro-ben-thanh-suoi-tien",
+     "no": 6,
+     "name": "Metro Bến Thành – Suối Tiên",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Bến Thành – Thủ Đức",
+     "fact": "Tuyến metro số 1 dài 19,7 km, 14 ga, chạy thương mại từ ngày 22/12/2024."
+    },
+    {
+     "id": "dia-dao-cu-chi",
+     "no": 7,
+     "name": "Địa đạo Củ Chi",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Củ Chi",
+     "fact": "Di tích quốc gia đặc biệt từ năm 2015. Hầm có đoạn nhiều tầng, nắp hầm và lỗ thông hơi nguỵ trang."
+    },
+    {
+     "id": "rung-sac-can-gio",
+     "no": 8,
+     "name": "Rừng Sác Cần Giờ",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "Cần Giờ",
+     "fact": "Khu dự trữ sinh quyển rừng ngập mặn Cần Giờ được UNESCO công nhận năm 2000, khu đầu tiên của Việt Nam."
+    },
+    {
+     "id": "ca-phe-phin-sai-gon",
+     "no": 9,
+     "name": "Cà phê phin Sài Gòn",
+     "oldProvince": "TP. Hồ Chí Minh",
+     "place": "",
+     "fact": "Cà phê pha phin nhỏ giọt, uống với sữa đặc, là thói quen buổi sáng quen thuộc ở Sài Gòn."
+    },
+    {
+     "id": "gom-lai-thieu",
+     "no": 10,
+     "name": "Gốm Lái Thiêu",
+     "oldProvince": "Bình Dương",
+     "place": "Lái Thiêu",
+     "fact": "Nghề gốm Bình Dương là di sản văn hoá phi vật thể quốc gia (công bố năm 2021). Gà, cá, hoa lá là đề tài vẽ tay quen trên chén dĩa Lái Thiêu."
+    },
+    {
+     "id": "son-mai-tuong-binh-hiep",
+     "no": 11,
+     "name": "Sơn mài Tương Bình Hiệp",
+     "oldProvince": "Bình Dương",
+     "place": "Thủ Dầu Một",
+     "fact": "Nghề sơn mài Tương Bình Hiệp là di sản văn hoá phi vật thể quốc gia từ năm 2016. Kỹ thuật cẩn trứng, cẩn ốc, dát vàng."
+    },
+    {
+     "id": "bach-dinh-vung-tau",
+     "no": 12,
+     "name": "Bạch Dinh Vũng Tàu",
+     "oldProvince": "Bà Rịa – Vũng Tàu",
+     "place": "Núi Lớn",
+     "fact": "Biệt thự khởi công năm 1898 trên nền pháo đài Phước Thắng. Di tích quốc gia từ năm 1992."
+    },
+    {
+     "id": "tuong-chua-kito-vua-vung-tau",
+     "no": 13,
+     "name": "Tượng Chúa Kitô Vua",
+     "oldProvince": "Bà Rịa – Vũng Tàu",
+     "place": "Núi Nhỏ",
+     "fact": "Tượng cao 32 m trên bệ 4 m, giang tay nhìn ra biển. Cấp phép xây năm 1974, khánh thành cuối năm 1994."
+    },
+    {
+     "id": "nghinh-ong-thang-tam",
+     "no": 14,
+     "name": "Nghinh Ông Thắng Tam",
+     "oldProvince": "Bà Rịa – Vũng Tàu",
+     "place": "Thắng Tam",
+     "fact": "Lễ hội Nghinh Ông Thắng Tam là di sản văn hoá phi vật thể quốc gia từ năm 2023. Ngư dân rước cá Ông, vị thần hộ biển."
+    },
+    {
+     "id": "rua-bien-con-dao",
+     "no": 15,
+     "name": "Rùa biển Côn Đảo",
+     "oldProvince": "Bà Rịa – Vũng Tàu",
+     "place": "Côn Đảo",
+     "fact": "Vườn quốc gia Côn Đảo lập năm 1993, khu Ramsar từ năm 2013. Bãi đẻ rùa biển lớn nhất Việt Nam."
+    },
+    {
+     "id": "banh-khot-vung-tau",
+     "no": 16,
+     "name": "Bánh khọt Vũng Tàu",
+     "oldProvince": "Bà Rịa – Vũng Tàu",
+     "place": "",
+     "fact": "Bánh bột gạo đổ khuôn gang, nhân tôm, ăn cuốn rau, chấm nước mắm chua ngọt."
+    }
+   ],
+   "seals": [
+    {
+     "id": "ho-chi-minh",
+     "name": "Hồ Chí Minh",
+     "top": "HỒ CHÍ MINH",
+     "bottom": "GIA ĐỊNH · 1698"
+    },
+    {
+     "id": "can-gio",
+     "name": "Cần Giờ",
+     "top": "CẦN GIỜ",
+     "bottom": "SINH QUYỂN · 2000"
+    },
+    {
+     "id": "binh-duong",
+     "name": "Bình Dương",
+     "top": "BÌNH DƯƠNG",
+     "bottom": "SƠN MÀI · 2016"
+    },
+    {
+     "id": "con-dao",
+     "name": "Côn Đảo",
+     "top": "CÔN ĐẢO",
+     "bottom": "VƯỜN QUỐC GIA · 1993"
+    }
+   ]
+  },
+  {
+   "id": "dong-nai",
+   "order": 28,
+   "batch": "Đợt 28",
+   "name": "Đồng Nai",
+   "short": "Đồng Nai",
+   "area": "Miền Nam",
+   "version": "1.0.0",
+   "lead": "Đồng Nai mới gồm Đồng Nai và Bình Phước cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15. Từ 30/4/2026 là thành phố trực thuộc Trung ương (Nghị quyết 30/2026/QH16).",
+   "icons": [
+    {
+     "id": "van-mieu-tran-bien",
+     "no": 1,
+     "name": "Văn miếu Trấn Biên",
+     "oldProvince": "Đồng Nai",
+     "place": "Biên Hoà cũ (phường Trấn Biên)",
+     "fact": "Dựng năm 1715, văn miếu đầu tiên ở Đàng Trong. Bị đốt phá năm 1861, phục dựng trên nền cũ 1998–2002, di tích quốc gia từ 2016."
+    },
+    {
+     "id": "chua-ong-cu-lao-pho",
+     "no": 2,
+     "name": "Chùa Ông Cù lao Phố",
+     "oldProvince": "Đồng Nai",
+     "place": "Cù lao Phố, Biên Hoà cũ",
+     "fact": "Thất phủ cổ miếu khởi dựng năm 1684, gắn với người Hoa đến Cù lao Phố từ 1679. Lễ hội chùa Ông là di sản văn hoá phi vật thể quốc gia (2023)."
+    },
+    {
+     "id": "mo-cu-thach-hang-gon",
+     "no": 3,
+     "name": "Mộ cự thạch Hàng Gòn",
+     "oldProvince": "Đồng Nai",
+     "place": "Hàng Gòn, Long Khánh cũ",
+     "fact": "Hầm mộ ghép từ những tấm đá lớn, kỹ sư J. Bouchot phát hiện năm 1927. Di tích quốc gia đặc biệt từ năm 2015."
+    },
+    {
+     "id": "dan-da-binh-da",
+     "no": 4,
+     "name": "Đàn đá Bình Đa",
+     "oldProvince": "Đồng Nai",
+     "place": "An Bình, Biên Hoà cũ",
+     "fact": "Sưu tập 51 thanh, đoạn đàn đá tìm thấy khi khai quật di chỉ Bình Đa năm 1979 và 1983. Bảo vật quốc gia năm 2023."
+    },
+    {
+     "id": "da-ba-chong-dinh-quan",
+     "no": 5,
+     "name": "Đá Ba Chồng",
+     "oldProvince": "Đồng Nai",
+     "place": "Định Quán",
+     "fact": "Ba khối đá lớn chồng lên nhau trên gò đá cạnh quốc lộ 20."
+    },
+    {
+     "id": "nui-ba-ra-thac-mo",
+     "no": 6,
+     "name": "Núi Bà Rá – Thác Mơ",
+     "oldProvince": "Bình Phước",
+     "place": "Phước Long",
+     "fact": "Khu di tích lịch sử – danh thắng Bà Rá – Thác Mơ được công nhận năm 1995. Hồ Thác Mơ cấp nước cho thuỷ điện Thác Mơ."
+    },
+    {
+     "id": "chay-gia-gao-bom-bo",
+     "no": 7,
+     "name": "Tiếng chày Bom Bo",
+     "oldProvince": "Bình Phước",
+     "place": "Bom Bo, Bù Đăng",
+     "fact": "Năm 1965 người S'tiêng sóc Bom Bo giã gạo ngày đêm phục vụ chiến dịch Đồng Xoài. Sóc Bom Bo là di tích quốc gia (2025)."
+    },
+    {
+     "id": "can-cu-ta-thiet",
+     "no": 8,
+     "name": "Căn cứ Tà Thiết",
+     "oldProvince": "Bình Phước",
+     "place": "Lộc Ninh",
+     "fact": "Căn cứ Bộ Chỉ huy Quân giải phóng miền Nam giữa rừng Tà Thiết. Di tích quốc gia đặc biệt từ năm 2015."
+    },
+    {
+     "id": "gom-bien-hoa",
+     "no": 9,
+     "name": "Gốm Biên Hoà",
+     "oldProvince": "Đồng Nai",
+     "place": "Tân Vạn, Hoá An (Biên Hoà cũ)",
+     "fact": "Gốm mỹ nghệ Biên Hoà gắn với trường Mỹ nghệ thực hành Biên Hoà lập năm 1903. Men xanh đồng làm từ tro và mạt đồng."
+    },
+    {
+     "id": "bau-sau-cat-tien",
+     "no": 10,
+     "name": "Bàu Sấu Cát Tiên",
+     "oldProvince": "Đồng Nai",
+     "place": "Nam Cát Tiên, Tân Phú cũ",
+     "fact": "Bàu Sấu trong Vườn quốc gia Cát Tiên là khu Ramsar từ năm 2005. Cát Tiên là vùng lõi Khu dự trữ sinh quyển Đồng Nai (UNESCO 2011)."
+    },
+    {
+     "id": "buoi-tan-trieu",
+     "no": 11,
+     "name": "Bưởi Tân Triều",
+     "oldProvince": "Đồng Nai",
+     "place": "Tân Triều, Vĩnh Cửu cũ",
+     "fact": "Bưởi đường lá cam trên cù lao Tân Triều, có chỉ dẫn địa lý năm 2012."
+    },
+    {
+     "id": "cay-neu-cho-ro-dong-nai",
+     "no": 12,
+     "name": "Cây nêu Sayangva",
+     "oldProvince": "Đồng Nai",
+     "place": "Xuân Lộc, Long Khánh cũ",
+     "fact": "Sayangva (cúng Thần Lúa) là lễ quan trọng nhất của người Chơ Ro, di sản văn hoá phi vật thể quốc gia năm 2025."
+    },
+    {
+     "id": "tho-cam-stieng-binh-phuoc",
+     "no": 13,
+     "name": "Thổ cẩm S'tiêng",
+     "oldProvince": "Bình Phước",
+     "place": "Bù Đăng, Bù Gia Mập",
+     "fact": "Nghề dệt thổ cẩm của người S'tiêng là di sản văn hoá phi vật thể quốc gia từ năm 2024."
+    },
+    {
+     "id": "hat-dieu-binh-phuoc",
+     "no": 14,
+     "name": "Hạt điều Bình Phước",
+     "oldProvince": "Bình Phước",
+     "place": "Bình Phước cũ",
+     "fact": "Chỉ dẫn địa lý \"Bình Phước\" cho hạt điều được bảo hộ năm 2018."
+    },
+    {
+     "id": "cha-va-bu-gia-map",
+     "no": 15,
+     "name": "Chà vá Bù Gia Mập",
+     "oldProvince": "Bình Phước",
+     "place": "Bù Gia Mập",
+     "fact": "Vườn quốc gia Bù Gia Mập lập năm 2002, nơi sống của voọc chà vá chân đen."
+    },
+    {
+     "id": "trang-co-bu-lach",
+     "no": 16,
+     "name": "Trảng cỏ Bù Lạch",
+     "oldProvince": "Bình Phước",
+     "place": "Bù Đăng",
+     "fact": "Thảo nguyên cỏ giữa rừng nguyên sinh, cỏ vàng mùa khô, xanh lại sau mưa."
+    }
+   ],
+   "seals": [
+    {
+     "id": "dong-nai",
+     "name": "Đồng Nai",
+     "top": "ĐỒNG NAI",
+     "bottom": "TRẤN BIÊN · 1698"
+    },
+    {
+     "id": "hang-gon",
+     "name": "Hàng Gòn",
+     "top": "HÀNG GÒN",
+     "bottom": "MỘ CỰ THẠCH · 1927"
+    },
+    {
+     "id": "bom-bo",
+     "name": "Sóc Bom Bo",
+     "top": "BOM BO",
+     "bottom": "SÓC S’TIÊNG · 2025"
+    },
+    {
+     "id": "binh-phuoc",
+     "name": "Bình Phước",
+     "top": "BÌNH PHƯỚC",
+     "bottom": "TÁI LẬP · 1997"
+    }
+   ]
+  },
+  {
+   "id": "tay-ninh",
+   "order": 29,
+   "batch": "Đợt 29",
+   "name": "Tây Ninh",
+   "short": "Tây Ninh",
+   "area": "Miền Nam",
+   "version": "1.0.0",
+   "lead": "Tây Ninh mới gồm Tây Ninh và Long An cũ, hợp nhất từ ngày 1/7/2025 theo Nghị quyết 202/2025/QH15.",
+   "icons": [
+    {
+     "id": "toa-thanh-tay-ninh",
+     "no": 1,
+     "name": "Toà Thánh Tây Ninh",
+     "oldProvince": "Tây Ninh",
+     "place": "Hoà Thành",
+     "fact": "Toà Thánh trung ương của đạo Cao Đài, xây chủ yếu 1933–1947, khánh thành năm 1955. Mặt tiền có hai tháp nhiều tầng."
+    },
+    {
+     "id": "nui-ba-den",
+     "no": 2,
+     "name": "Núi Bà Đen",
+     "oldProvince": "Tây Ninh",
+     "place": "Tây Ninh cũ",
+     "fact": "Cao 986 m, \"nóc nhà Nam Bộ\". Di tích lịch sử và danh lam thắng cảnh quốc gia từ năm 1989. Nơi thờ Linh Sơn Thánh Mẫu."
+    },
+    {
+     "id": "banh-trang-trang-bang",
+     "no": 3,
+     "name": "Bánh tráng phơi sương Trảng Bàng",
+     "oldProvince": "Tây Ninh",
+     "place": "Trảng Bàng",
+     "fact": "Bánh tráng hai lớp, phơi nắng trên vỉ tre, nướng rồi hấp sương đêm cho dẻo. Nghề làm bánh tráng phơi sương Trảng Bàng là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "muoi-tom-tay-ninh",
+     "no": 4,
+     "name": "Muối tôm Tây Ninh",
+     "oldProvince": "Tây Ninh",
+     "place": "Gò Dầu, Hoà Thành",
+     "fact": "Muối giã cùng tôm khô, ớt, tỏi, rang tới màu cam đỏ. Nghề thủ công làm muối ớt Tây Ninh là di sản văn hoá phi vật thể quốc gia (2023)."
+    },
+    {
+     "id": "ho-dau-tieng",
+     "no": 5,
+     "name": "Hồ Dầu Tiếng",
+     "oldProvince": "Tây Ninh",
+     "place": "Dương Minh Châu",
+     "fact": "Hồ thuỷ lợi trên thượng nguồn sông Sài Gòn, mặt nước khoảng 270 km², khởi công năm 1981."
+    },
+    {
+     "id": "thap-binh-thanh",
+     "no": 6,
+     "name": "Tháp cổ Bình Thạnh",
+     "oldProvince": "Tây Ninh",
+     "place": "Phước Chỉ (Trảng Bàng cũ)",
+     "fact": "Tháp gạch hậu kỳ văn hoá Óc Eo, khoảng thế kỷ VIII–IX, cao khoảng 10 m. Di tích quốc gia từ năm 1993."
+    },
+    {
+     "id": "trung-uong-cuc-tan-bien",
+     "no": 7,
+     "name": "Căn cứ Trung ương Cục",
+     "oldProvince": "Tây Ninh",
+     "place": "Tân Lập (Tân Biên cũ)",
+     "fact": "Trung ương Cục miền Nam đóng căn cứ ở rừng Rùm Đuôn – Chàng Riệc giai đoạn 1961–1975. Di tích quốc gia đặc biệt từ năm 2012."
+    },
+    {
+     "id": "mon-chay-tay-ninh",
+     "no": 8,
+     "name": "Món chay Tây Ninh",
+     "oldProvince": "Tây Ninh",
+     "place": "Tây Ninh cũ",
+     "fact": "Ẩm thực chay phổ biến ở Tây Ninh. Nghệ thuật chế biến món ăn chay Tây Ninh là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "nha-tram-cot-can-duoc",
+     "no": 9,
+     "name": "Nhà trăm cột Cần Đước",
+     "oldProvince": "Long An",
+     "place": "Long Hựu (Cần Đước cũ)",
+     "fact": "Nhà gỗ ba gian hai chái kiểu nhà rường Huế, dựng đầu thế kỷ XX, có 120 cột. Di tích quốc gia năm 1997."
+    },
+    {
+     "id": "lang-sen-tan-hung",
+     "no": 10,
+     "name": "Láng Sen",
+     "oldProvince": "Long An",
+     "place": "Tân Hưng",
+     "fact": "Vùng đất ngập nước Đồng Tháp Mười có rừng tràm, đầm sen súng, nhiều chim nước. Khu Ramsar thứ 7 của Việt Nam từ năm 2015."
+    },
+    {
+     "id": "trong-binh-an-tan-tru",
+     "no": 11,
+     "name": "Trống Bình An",
+     "oldProvince": "Long An",
+     "place": "Tân Trụ",
+     "fact": "Làng nghề trống hơn 150 năm bên sông Vàm Cỏ Tây, thân gỗ sao, mặt da trâu. Nghề làm trống Bình An là di sản văn hoá phi vật thể quốc gia (2025)."
+    },
+    {
+     "id": "lam-chay-tam-vu",
+     "no": 12,
+     "name": "Lễ hội Làm Chay Tầm Vu",
+     "oldProvince": "Long An",
+     "place": "Tầm Vu (Châu Thành cũ)",
+     "fact": "Lễ hội hơn 100 năm ở đình Tân Xuân quanh rằm tháng Giêng, có rước, múa lân, hát bội, xô giàn. Di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "go-xoai-duc-hoa",
+     "no": 13,
+     "name": "Gò Xoài · Óc Eo Bình Tả",
+     "oldProvince": "Long An",
+     "place": "Đức Hoà",
+     "fact": "Một trong ba gò của cụm di tích văn hoá Óc Eo Bình Tả, khai quật 1987–1988. Ở Gò Xoài tìm được lá vàng mỏng có khắc."
+    },
+    {
+     "id": "gao-cho-dao-can-duoc",
+     "no": 14,
+     "name": "Gạo nàng thơm Chợ Đào",
+     "oldProvince": "Long An",
+     "place": "Mỹ Lệ (Cần Đước cũ)",
+     "fact": "Giống lúa cổ truyền chỉ làm một vụ, hạt thon dài, cơm thơm dẻo."
+    },
+    {
+     "id": "thanh-long-chau-thanh",
+     "no": 15,
+     "name": "Thanh long Châu Thành",
+     "oldProvince": "Long An",
+     "place": "Châu Thành",
+     "fact": "Vùng trồng thanh long nổi tiếng nhất Long An cũ, có chỉ dẫn địa lý \"Châu Thành Long An\"."
+    },
+    {
+     "id": "khom-ben-luc",
+     "no": 16,
+     "name": "Khóm Bến Lức",
+     "oldProvince": "Long An",
+     "place": "Bến Lức",
+     "fact": "Khóm Queen trồng trên đất phèn Bến Lức, quả nhỏ, thịt vàng, ngọt thanh."
+    }
+   ],
+   "seals": [
+    {
+     "id": "tay-ninh",
+     "name": "Tây Ninh",
+     "top": "TÂY NINH",
+     "bottom": "HAI SÔNG VÀM CỎ"
+    },
+    {
+     "id": "nui-ba-den",
+     "name": "Núi Bà Đen",
+     "top": "NÚI BÀ ĐEN",
+     "bottom": "DANH THẮNG · 1989"
+    },
+    {
+     "id": "nha-tram-cot",
+     "name": "Nhà trăm cột",
+     "top": "TRĂM CỘT",
+     "bottom": "CẦN ĐƯỚC · 1997"
+    },
+    {
+     "id": "lang-sen",
+     "name": "Láng Sen",
+     "top": "LÁNG SEN",
+     "bottom": "RAMSAR · 2015"
+    }
+   ]
+  },
+  {
+   "id": "vinh-long",
+   "order": 31,
+   "batch": "Đợt 31",
+   "name": "Vĩnh Long",
+   "short": "Vĩnh Long",
+   "area": "Miền Nam",
+   "version": "1.0.0",
+   "lead": "Vĩnh Long mới gồm Vĩnh Long, Bến Tre và Trà Vinh cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15, trung tâm hành chính ở Vĩnh Long. Tỉnh cũ ghi theo trước 1/7/2025.",
+   "icons": [
+    {
+     "id": "van-thanh-mieu-vinh-long",
+     "no": 1,
+     "name": "Văn Thánh Miếu Vĩnh Long",
+     "oldProvince": "Vĩnh Long",
+     "place": "Vĩnh Long",
+     "fact": "Xây từ năm 1864 đến 1866, là di tích quốc gia từ năm 1991. Lễ hội Văn Thánh Miếu vào danh mục di sản văn hoá phi vật thể quốc gia năm 2024."
+    },
+    {
+     "id": "nha-co-cai-cuong",
+     "no": 2,
+     "name": "Nhà cổ Cái Cường",
+     "oldProvince": "Vĩnh Long",
+     "place": "Bình Hoà Phước · cù lao An Bình",
+     "fact": "Nhà hoàn thành năm 1885 bên kênh Cái Muối, kiểu \"nội Đông ngoại Tây\": mặt tiền kiểu Pháp, bên trong kiểu Việt."
+    },
+    {
+     "id": "lang-ong-tra-on",
+     "no": 3,
+     "name": "Lăng Ông Trà Ôn",
+     "oldProvince": "Vĩnh Long",
+     "place": "Thiện Mỹ · Trà Ôn",
+     "fact": "Lăng thờ Thống chế Điều bát Nguyễn Văn Tồn (1763–1820), người Khmer gốc Trà Vinh. Lễ hội Lăng Ông Trà Ôn là di sản văn hoá phi vật thể quốc gia năm 2020."
+    },
+    {
+     "id": "mo-nguyen-dinh-chieu-ba-tri",
+     "no": 4,
+     "name": "Nguyễn Đình Chiểu · Ba Tri",
+     "oldProvince": "Bến Tre",
+     "place": "An Đức · Ba Tri",
+     "fact": "Mộ và Khu lưu niệm Nguyễn Đình Chiểu ở Ba Tri là di tích quốc gia đặc biệt từ năm 2016."
+    },
+    {
+     "id": "dong-khoi-ben-tre",
+     "no": 5,
+     "name": "Đồng Khởi Bến Tre",
+     "oldProvince": "Bến Tre",
+     "place": "Định Thuỷ · Mỏ Cày",
+     "fact": "Phong trào Đồng Khởi nổ ra ngày 17/1/1960 ở ba xã Định Thuỷ, Phước Hiệp, Bình Khánh. Di tích Đồng Khởi Bến Tre là di tích quốc gia đặc biệt từ năm 2016."
+    },
+    {
+     "id": "chua-ang-tra-vinh",
+     "no": 6,
+     "name": "Chùa Âng",
+     "oldProvince": "Trà Vinh",
+     "place": "Trà Vinh",
+     "fact": "Chùa Khmer Phật giáo Nam tông cạnh Ao Bà Om, dựng lại bằng gỗ, ngói, gạch năm 1842. Là di tích quốc gia."
+    },
+    {
+     "id": "ao-ba-om",
+     "no": 7,
+     "name": "Ao Bà Om",
+     "oldProvince": "Trà Vinh",
+     "place": "Trà Vinh",
+     "fact": "Ao gần vuông, dài khoảng 500 m, rộng khoảng 300 m, bờ có cây sao, cây dầu cổ thụ rễ nổi. Gắn với truyền thuyết Khmer về cuộc thi đào ao."
+    },
+    {
+     "id": "lo-gach-mang-thit",
+     "no": 8,
+     "name": "Lò gạch gốm Mang Thít",
+     "oldProvince": "Vĩnh Long",
+     "place": "Mang Thít",
+     "fact": "Làng nghề gạch gốm đỏ hơn 100 năm dọc kênh Thầy Cai, làm từ đất sét địa phương. Thập niên 1980 có gần 3.000 lò."
+    },
+    {
+     "id": "buoi-nam-roi-binh-minh",
+     "no": 9,
+     "name": "Bưởi Năm Roi Bình Minh",
+     "oldProvince": "Vĩnh Long",
+     "place": "Bình Minh",
+     "fact": "Bưởi Năm Roi mang chỉ dẫn địa lý \"Bình Minh\". Quả hình quả lê, rất ít hoặc không hạt."
+    },
+    {
+     "id": "tau-hu-ky-my-hoa",
+     "no": 10,
+     "name": "Tàu hũ ky Mỹ Hoà",
+     "oldProvince": "Vĩnh Long",
+     "place": "Mỹ Hoà · Bình Minh",
+     "fact": "Nghề làm tàu hũ ky xã Mỹ Hoà là di sản văn hoá phi vật thể quốc gia năm 2022."
+    },
+    {
+     "id": "keo-dua-ben-tre",
+     "no": 11,
+     "name": "Dừa và kẹo dừa Bến Tre",
+     "oldProvince": "Bến Tre",
+     "place": "Mỏ Cày",
+     "fact": "Kẹo dừa gắn với Mỏ Cày, lúc đầu gọi là kẹo Mỏ Cày. Bến Tre có hơn 180 cơ sở làm kẹo dừa."
+    },
+    {
+     "id": "hoa-kieng-cai-mon",
+     "no": 12,
+     "name": "Mai vàng Cái Mơn",
+     "oldProvince": "Bến Tre",
+     "place": "Cái Mơn · Chợ Lách",
+     "fact": "Chợ Lách có hơn 6.000 hộ trồng hoa kiểng. Mai vàng Cái Mơn là hàng Tết quen của miền Tây."
+    },
+    {
+     "id": "banh-trang-my-long",
+     "no": 13,
+     "name": "Bánh tráng Mỹ Lồng",
+     "oldProvince": "Bến Tre",
+     "place": "Mỹ Thạnh · Giồng Trôm",
+     "fact": "Nghề làm bánh tráng Mỹ Lồng là di sản văn hoá phi vật thể quốc gia năm 2018, cùng đợt với bánh phồng Sơn Đốc."
+    },
+    {
+     "id": "ro-bam-tra-vinh",
+     "no": 14,
+     "name": "Rô băm Trà Vinh",
+     "oldProvince": "Trà Vinh",
+     "place": "Ba Se · Châu Thành",
+     "fact": "Kịch múa cổ của người Khmer dùng mặt nạ cho các vai chim thần, chằn, khỉ, ngựa. Là di sản văn hoá phi vật thể quốc gia năm 2017."
+    },
+    {
+     "id": "cham-rieng-cha-pay-tra-vinh",
+     "no": 15,
+     "name": "Chầm riêng chà pây",
+     "oldProvince": "Trà Vinh",
+     "place": "Tân Hiệp · Trà Cú",
+     "fact": "Hát kể chuyện đệm đàn chà pây của người Khmer. Là di sản văn hoá phi vật thể quốc gia năm 2013."
+    },
+    {
+     "id": "chol-chnam-thmay-nui-cat-tra-vinh",
+     "no": 16,
+     "name": "Núi cát Chôl Chnăm Thmây",
+     "oldProvince": "Trà Vinh",
+     "place": "Trà Vinh",
+     "fact": "Trong Tết Chôl Chnăm Thmây, người Khmer đắp những ngọn núi cát nhỏ ở sân chùa, một ngọn ở giữa và các ngọn toả ra quanh."
+    }
+   ],
+   "seals": [
+    {
+     "id": "vinh-long",
+     "name": "Vĩnh Long",
+     "top": "VĨNH LONG",
+     "bottom": "DINH LONG HỒ · 1732"
+    },
+    {
+     "id": "ben-tre",
+     "name": "Bến Tre",
+     "top": "BẾN TRE",
+     "bottom": "ĐỒNG KHỞI · 1960"
+    },
+    {
+     "id": "tra-vinh",
+     "name": "Trà Vinh",
+     "top": "TRÀ VINH",
+     "bottom": "AO BÀ OM"
+    },
+    {
+     "id": "mang-thit",
+     "name": "Mang Thít",
+     "top": "MANG THÍT",
+     "bottom": "GẠCH GỐM ĐỎ"
+    }
+   ]
+  },
+  {
+   "id": "can-tho",
+   "order": 32,
+   "batch": "Đợt 32",
+   "name": "Cần Thơ",
+   "short": "Cần Thơ",
+   "area": "Miền Nam",
+   "version": "1.0.0",
+   "lead": "Cần Thơ mới gồm TP Cần Thơ, Sóc Trăng và Hậu Giang cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15, là thành phố trực thuộc trung ương. Tỉnh cũ ghi theo trước 1/7/2025.",
+   "icons": [
+    {
+     "id": "cho-noi-cai-rang",
+     "no": 1,
+     "name": "Chợ nổi Cái Răng",
+     "oldProvince": "Cần Thơ",
+     "place": "Sông Cần Thơ · Cái Răng",
+     "fact": "Chợ nổi Cái Răng là di sản văn hoá phi vật thể quốc gia năm 2016. Ghe bán hàng dựng cây bẹo, treo mẫu thứ mình bán để người mua nhìn từ xa là biết."
+    },
+    {
+     "id": "cau-can-tho",
+     "no": 2,
+     "name": "Cầu Cần Thơ",
+     "oldProvince": "Cần Thơ",
+     "place": "Sông Hậu · Cái Răng",
+     "fact": "Khánh thành ngày 24/4/2010. Nhịp chính dây văng dài 550 m, khi khánh thành là nhịp dây văng dài nhất Đông Nam Á."
+    },
+    {
+     "id": "nha-co-binh-thuy",
+     "no": 3,
+     "name": "Nhà cổ Bình Thuỷ",
+     "oldProvince": "Cần Thơ",
+     "place": "Bình Thuỷ",
+     "fact": "Nhà của dòng họ Dương, khởi dựng khoảng năm 1870, hoàn thành năm 1911. Là di tích kiến trúc nghệ thuật quốc gia từ năm 2009."
+    },
+    {
+     "id": "dinh-binh-thuy",
+     "no": 4,
+     "name": "Đình Bình Thuỷ",
+     "oldProvince": "Cần Thơ",
+     "place": "Bình Thuỷ",
+     "fact": "Đình khởi dựng năm 1844, là di tích quốc gia từ năm 1989. Lễ hội Kỳ Yên đình Bình Thuỷ là di sản văn hoá phi vật thể quốc gia năm 2018."
+    },
+    {
+     "id": "vuon-co-bang-lang",
+     "no": 5,
+     "name": "Vườn cò Bằng Lăng",
+     "oldProvince": "Cần Thơ",
+     "place": "Thốt Nốt",
+     "fact": "Vườn cò hình thành tự phát từ năm 1983, là nơi trú của hàng vạn cò trắng, cò ruồi, cò quắm cùng vạc, diệc."
+    },
+    {
+     "id": "lung-ngoc-hoang",
+     "no": 6,
+     "name": "Lung Ngọc Hoàng",
+     "oldProvince": "Hậu Giang",
+     "place": "Phụng Hiệp",
+     "fact": "Khu bảo tồn thiên nhiên đất ngập nước thành lập năm 2002, có rừng tràm, rùa và khoảng 85 loài cá."
+    },
+    {
+     "id": "can-cu-tinh-uy-can-tho",
+     "no": 7,
+     "name": "Căn cứ Tỉnh uỷ Cần Thơ",
+     "oldProvince": "Hậu Giang",
+     "place": "Hoả Lựu · Vị Thanh",
+     "fact": "Tỉnh uỷ Cần Thơ đóng căn cứ ở Hoả Lựu từ năm 1965 đến 1968. Khu di tích được tôn tạo năm 2000, có nhà truyền thống và bia tưởng niệm."
+    },
+    {
+     "id": "banh-cong-can-tho",
+     "no": 8,
+     "name": "Bánh cống",
+     "oldProvince": "Cần Thơ",
+     "place": "Cái Răng · Ninh Kiều",
+     "fact": "Bánh chiên trong cái khuôn hình cống có cán dài, nhân đậu xanh, khoai môn, trên mặt có con tôm. Món nổi tiếng ở Cần Thơ."
+    },
+    {
+     "id": "ghe-ngo-soc-trang",
+     "no": 9,
+     "name": "Đua ghe ngo Sóc Trăng",
+     "oldProvince": "Sóc Trăng",
+     "place": "Sông Maspéro · Sóc Trăng",
+     "fact": "Lễ hội đua ghe ngo của đồng bào Khmer Sóc Trăng là di sản văn hoá phi vật thể quốc gia năm 2022. Đua vào dịp rằm tháng Mười âm lịch, sau lễ cúng Trăng Oóc Om Bóc."
+    },
+    {
+     "id": "chua-doi-soc-trang",
+     "no": 10,
+     "name": "Chùa Dơi",
+     "oldProvince": "Sóc Trăng",
+     "place": "Sóc Trăng",
+     "fact": "Chùa Khmer Mahatup, là di tích quốc gia từ năm 1999. Chính điện cháy năm 2008, phục dựng năm 2009. Vườn cây quanh chùa là nơi trú của đàn dơi."
+    },
+    {
+     "id": "chua-dat-set-soc-trang",
+     "no": 11,
+     "name": "Chùa Đất Sét",
+     "oldProvince": "Sóc Trăng",
+     "place": "Sóc Trăng",
+     "fact": "Ông Ngô Kim Tòng nặn tượng, tháp và đồ thờ bằng đất sét trong 42 năm (1929–1970). Chùa nổi tiếng với những cây nến rất lớn."
+    },
+    {
+     "id": "du-ke-soc-trang",
+     "no": 12,
+     "name": "Dù kê Sóc Trăng",
+     "oldProvince": "Sóc Trăng",
+     "place": "Sóc Trăng",
+     "fact": "Nghệ thuật sân khấu Dù kê của người Khmer Sóc Trăng là di sản văn hoá phi vật thể quốc gia năm 2014. Dù kê ra đời khoảng đầu những năm 1920."
+    },
+    {
+     "id": "banh-pia-soc-trang",
+     "no": 13,
+     "name": "Bánh pía Sóc Trăng",
+     "oldProvince": "Sóc Trăng",
+     "place": "Vũng Thơm · Châu Thành",
+     "fact": "Nghề làm bánh pía của người Hoa Sóc Trăng là di sản văn hoá phi vật thể quốc gia năm 2020."
+    },
+    {
+     "id": "hanh-tim-vinh-chau",
+     "no": 14,
+     "name": "Hành tím Vĩnh Châu",
+     "oldProvince": "Sóc Trăng",
+     "place": "Vĩnh Châu",
+     "fact": "Hành tím Vĩnh Châu được cấp chỉ dẫn địa lý năm 2019, là chỉ dẫn địa lý đầu tiên của Sóc Trăng."
+    },
+    {
+     "id": "khom-cau-duc",
+     "no": 15,
+     "name": "Khóm Cầu Đúc",
+     "oldProvince": "Hậu Giang",
+     "place": "Hoả Tiến · Vị Thanh",
+     "fact": "Tên gọi lấy từ cây cầu đúc bắc qua sông Cái Lớn, nơi nông dân mang khóm tới bán. Trái thon, lõi nhỏ, thịt vàng sậm."
+    },
+    {
+     "id": "ca-thac-lac-hau-giang",
+     "no": 16,
+     "name": "Cá thác lác Hậu Giang",
+     "oldProvince": "Hậu Giang",
+     "place": "Phụng Hiệp · Vị Thuỷ",
+     "fact": "Cá thác lác là đặc sản của Hậu Giang, nổi tiếng nhất là món chả cá."
+    }
+   ],
+   "seals": [
+    {
+     "id": "can-tho",
+     "name": "Cần Thơ",
+     "top": "CẦN THƠ",
+     "bottom": "TÂY ĐÔ · SÔNG HẬU"
+    },
+    {
+     "id": "cai-rang",
+     "name": "Cái Răng",
+     "top": "CÁI RĂNG",
+     "bottom": "CHỢ NỔI · 2016"
+    },
+    {
+     "id": "soc-trang",
+     "name": "Sóc Trăng",
+     "top": "SÓC TRĂNG",
+     "bottom": "ĐUA GHE NGO · 2022"
+    },
+    {
+     "id": "hau-giang",
+     "name": "Hậu Giang",
+     "top": "HẬU GIANG",
+     "bottom": "LUNG NGỌC HOÀNG · 2002"
+    }
+   ]
+  },
+  {
+   "id": "an-giang",
+   "order": 33,
+   "batch": "Đợt 33",
+   "name": "An Giang",
+   "short": "An Giang",
+   "area": "Miền Nam",
+   "version": "1.0.0",
+   "lead": "An Giang mới gồm An Giang và Kiên Giang cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15, trung tâm hành chính ở Rạch Giá. Tỉnh cũ ghi theo trước 1/7/2025.",
+   "icons": [
+    {
+     "id": "ba-chua-xu-nui-sam",
+     "no": 1,
+     "name": "Vía Bà Chúa Xứ núi Sam",
+     "oldProvince": "An Giang",
+     "place": "Núi Sam · Châu Đốc",
+     "fact": "Lễ hội diễn ra từ 23 đến 27 tháng Tư âm lịch ở miếu Bà dưới chân núi Sam. UNESCO ghi danh vào Danh sách di sản văn hoá phi vật thể đại diện của nhân loại ngày 4/12/2024."
+    },
+    {
+     "id": "oc-eo-ba-the",
+     "no": 2,
+     "name": "Óc Eo – Ba Thê",
+     "oldProvince": "An Giang",
+     "place": "Óc Eo · Thoại Sơn",
+     "fact": "Di tích khảo cổ và kiến trúc nghệ thuật Óc Eo – Ba Thê là di tích quốc gia đặc biệt từ năm 2012. Louis Malleret khai quật lần đầu ở gò Óc Eo năm 1944."
+    },
+    {
+     "id": "dua-bo-bay-nui",
+     "no": 3,
+     "name": "Hội đua bò Bảy Núi",
+     "oldProvince": "An Giang",
+     "place": "Tri Tôn · Tịnh Biên",
+     "fact": "Hội đua bò của đồng bào Khmer vùng Bảy Núi diễn ra dịp lễ Sene Dolta. Là di sản văn hoá phi vật thể quốc gia từ năm 2016."
+    },
+    {
+     "id": "thot-not-bay-nui",
+     "no": 4,
+     "name": "Thốt nốt Bảy Núi",
+     "oldProvince": "An Giang",
+     "place": "Tri Tôn · Tịnh Biên",
+     "fact": "Nghề làm đường thốt nốt của đồng bào Khmer ở Tri Tôn và Tịnh Biên là di sản văn hoá phi vật thể quốc gia năm 2024."
+    },
+    {
+     "id": "rung-tram-tra-su",
+     "no": 5,
+     "name": "Rừng tràm Trà Sư",
+     "oldProvince": "An Giang",
+     "place": "Văn Giáo · Tịnh Biên",
+     "fact": "Rừng tràm ngập nước theo mùa, khoảng 845 ha, nơi sống của hơn 70 loài chim. Mặt nước phủ bèo tấm xanh."
+    },
+    {
+     "id": "tho-cam-cham-chau-phong",
+     "no": 6,
+     "name": "Thổ cẩm Chăm Châu Phong",
+     "oldProvince": "An Giang",
+     "place": "Châu Phong · Tân Châu",
+     "fact": "Nghề dệt thổ cẩm của người Chăm ở xã Châu Phong là di sản văn hoá phi vật thể quốc gia năm 2023."
+    },
+    {
+     "id": "mam-chau-doc",
+     "no": 7,
+     "name": "Mắm Châu Đốc",
+     "oldProvince": "An Giang",
+     "place": "Châu Đốc",
+     "fact": "Châu Đốc là nơi tập trung các cơ sở làm mắm từ cá đồng như cá linh, cá sặc, cá lóc, có cả mắm thái trộn đu đủ."
+    },
+    {
+     "id": "chua-xa-ton-tri-ton",
+     "no": 8,
+     "name": "Chùa Xà Tón",
+     "oldProvince": "An Giang",
+     "place": "Tri Tôn",
+     "fact": "Chùa Phật giáo Nam tông Khmer ở Tri Tôn, nổi tiếng giữ nhiều bộ kinh lá buông."
+    },
+    {
+     "id": "nuoc-mam-phu-quoc",
+     "no": 9,
+     "name": "Nước mắm Phú Quốc",
+     "oldProvince": "Kiên Giang",
+     "place": "Phú Quốc",
+     "fact": "Tên gọi xuất xứ Phú Quốc của nước mắm được EU bảo hộ năm 2012. Nghề làm nước mắm ở Phú Quốc là di sản văn hoá phi vật thể quốc gia năm 2021."
+    },
+    {
+     "id": "dinh-cau-phu-quoc",
+     "no": 10,
+     "name": "Dinh Cậu Phú Quốc",
+     "oldProvince": "Kiên Giang",
+     "place": "Dương Đông · Phú Quốc",
+     "fact": "Miếu thờ Cậu trên ghềnh đá ở cửa sông Dương Đông, dạng hiện nay xây năm 1937. Ngư dân đến cầu bình an trước khi ra khơi."
+    },
+    {
+     "id": "ngoc-trai-phu-quoc",
+     "no": 11,
+     "name": "Ngọc trai Phú Quốc",
+     "oldProvince": "Kiên Giang",
+     "place": "An Thới · Phú Quốc",
+     "fact": "Nghề nuôi cấy ngọc trai tập trung ở quần đảo An Thới và Bãi Trường."
+    },
+    {
+     "id": "thach-dong-ha-tien",
+     "no": 12,
+     "name": "Thạch Động",
+     "oldProvince": "Kiên Giang",
+     "place": "Hà Tiên",
+     "fact": "Khối núi đá vôi đứng riêng ở Hà Tiên, là cảnh \"Thạch Động thôn vân\" trong mười cảnh Hà Tiên."
+    },
+    {
+     "id": "lang-mac-cuu-ha-tien",
+     "no": 13,
+     "name": "Lăng Mạc Cửu",
+     "oldProvince": "Kiên Giang",
+     "place": "Núi Bình San · Hà Tiên",
+     "fact": "Khu lăng mộ dòng họ Mạc trên núi Bình San. Núi Bình San là danh thắng quốc gia từ năm 1989."
+    },
+    {
+     "id": "chieu-anh-cac-ha-tien",
+     "no": 14,
+     "name": "Chiêu Anh Các",
+     "oldProvince": "Kiên Giang",
+     "place": "Hà Tiên",
+     "fact": "Khoảng năm 1736, Mạc Thiên Tích lập tao đàn Chiêu Anh Các ở Hà Tiên. Chùm thơ \"Hà Tiên thập vịnh\" vịnh mười cảnh Hà Tiên."
+    },
+    {
+     "id": "hon-chong-kien-luong",
+     "no": 15,
+     "name": "Hòn Chông",
+     "oldProvince": "Kiên Giang",
+     "place": "Bình An · Kiên Lương",
+     "fact": "Hòn Chông là danh thắng quốc gia từ năm 1989. Hòn Phụ của cặp đá Phụ Tử đổ xuống biển ngày 9/8/2006, hòn Tử còn đứng."
+    },
+    {
+     "id": "dinh-nguyen-trung-truc-rach-gia",
+     "no": 16,
+     "name": "Đình Nguyễn Trung Trực",
+     "oldProvince": "Kiên Giang",
+     "place": "Rạch Giá",
+     "fact": "Mộ và đình Nguyễn Trung Trực là di tích quốc gia từ năm 1988. Lễ hội đình thần Nguyễn Trung Trực là di sản văn hoá phi vật thể quốc gia năm 2023."
+    }
+   ],
+   "seals": [
+    {
+     "id": "an-giang",
+     "name": "An Giang",
+     "top": "AN GIANG",
+     "bottom": "LẬP TỈNH · 1832"
+    },
+    {
+     "id": "nui-sam",
+     "name": "Núi Sam",
+     "top": "NÚI SAM",
+     "bottom": "VÍA BÀ · UNESCO 2024"
+    },
+    {
+     "id": "oc-eo",
+     "name": "Óc Eo",
+     "top": "ÓC EO",
+     "bottom": "DI TÍCH ĐẶC BIỆT · 2012"
+    },
+    {
+     "id": "kien-giang",
+     "name": "Kiên Giang",
+     "top": "KIÊN GIANG",
+     "bottom": "SINH QUYỂN · 2006"
+    }
+   ]
+  },
+  {
+   "id": "ca-mau",
+   "order": 34,
+   "batch": "Đợt 34",
+   "name": "Cà Mau",
+   "short": "Cà Mau",
+   "area": "Miền Nam",
+   "version": "1.0.0",
+   "lead": "Cà Mau mới gồm Cà Mau và Bạc Liêu cũ, hợp nhất từ 1/7/2025 theo Nghị quyết 202/2025/QH15, trung tâm hành chính ở Cà Mau. Hai tỉnh từng là tỉnh Minh Hải (1976–1996). Tỉnh cũ ghi theo trước 1/7/2025.",
+   "icons": [
+    {
+     "id": "mui-ca-mau",
+     "no": 1,
+     "name": "Mũi Cà Mau",
+     "oldProvince": "Cà Mau",
+     "place": "Đất Mũi · Ngọc Hiển",
+     "fact": "Mũi đất cực Nam với bãi bồi và rừng đước, là vùng lõi Khu dự trữ sinh quyển thế giới Mũi Cà Mau, được UNESCO công nhận ngày 26/5/2009."
+    },
+    {
+     "id": "rung-tram-u-minh-ha",
+     "no": 2,
+     "name": "Rừng tràm U Minh Hạ",
+     "oldProvince": "Cà Mau",
+     "place": "U Minh · Trần Văn Thời",
+     "fact": "Rừng tràm trên đất than bùn. Vườn quốc gia U Minh Hạ lập năm 2006 từ Khu bảo tồn thiên nhiên Vồ Dơi."
+    },
+    {
+     "id": "gac-keo-ong-u-minh",
+     "no": 3,
+     "name": "Gác kèo ong U Minh",
+     "oldProvince": "Cà Mau",
+     "place": "U Minh · Trần Văn Thời",
+     "fact": "Người dân gác một cây kèo tràm để dụ ong rừng về làm tổ rồi lấy mật hoa tràm. Nghề gác kèo ong có từ thời khẩn hoang và là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "ba-khia-rach-goc",
+     "no": 4,
+     "name": "Ba khía muối Rạch Gốc",
+     "oldProvince": "Cà Mau",
+     "place": "Rạch Gốc · Ngọc Hiển",
+     "fact": "Ba khía là loài cua nhỏ sống trong rừng ngập mặn, mai có ba vạch. Nghề muối ba khía Rạch Gốc là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "cua-ca-mau",
+     "no": 5,
+     "name": "Cua Cà Mau",
+     "oldProvince": "Cà Mau",
+     "place": "Cà Mau",
+     "fact": "Chỉ dẫn địa lý \"Cua Cà Mau\" cho cua xanh được cấp năm 2022."
+    },
+    {
+     "id": "tom-kho-ca-mau",
+     "no": 6,
+     "name": "Tôm khô Cà Mau",
+     "oldProvince": "Cà Mau",
+     "place": "Rạch Gốc · Ngọc Hiển",
+     "fact": "Tôm luộc nước muối, phơi nắng khoảng hai ngày rồi tách vỏ; 10 kg tôm tươi được 1 kg tôm khô. Nghề làm tôm khô là di sản văn hoá phi vật thể quốc gia năm 2023."
+    },
+    {
+     "id": "nghinh-ong-song-doc",
+     "no": 7,
+     "name": "Nghinh Ông Sông Đốc",
+     "oldProvince": "Cà Mau",
+     "place": "Sông Đốc · Trần Văn Thời",
+     "fact": "Lễ hội cầu ngư thờ cá Ông của làng biển Sông Đốc, tổ chức từ 14 đến 16 tháng Hai âm lịch, là di sản văn hoá phi vật thể quốc gia, công bố năm 2021."
+    },
+    {
+     "id": "hai-dang-hon-khoai",
+     "no": 8,
+     "name": "Hải đăng Hòn Khoai",
+     "oldProvince": "Cà Mau",
+     "place": "Hòn Khoai · Ngọc Hiển",
+     "fact": "Ngọn hải đăng do người Pháp xây trên đỉnh đảo Hòn Khoai. Hòn Khoai là di tích quốc gia từ năm 1990, gắn với cuộc khởi nghĩa Hòn Khoai ngày 13/12/1940."
+    },
+    {
+     "id": "don-ca-tai-tu-bac-lieu",
+     "no": 9,
+     "name": "Đờn ca tài tử ở Bạc Liêu",
+     "oldProvince": "Bạc Liêu",
+     "place": "Bạc Liêu",
+     "fact": "Đờn ca tài tử Nam Bộ được UNESCO ghi danh ngày 5/12/2013, là di sản chung của 21 tỉnh, thành Nam Bộ, có ở Bạc Liêu. Bạc Liêu là quê nhạc sĩ Cao Văn Lầu, tác giả \"Dạ cổ hoài lang\"."
+    },
+    {
+     "id": "nha-cong-tu-bac-lieu",
+     "no": 10,
+     "name": "Nhà Công tử Bạc Liêu",
+     "oldProvince": "Bạc Liêu",
+     "place": "Sông Bạc Liêu",
+     "fact": "Ông Trần Trinh Trạch cho xây trong các năm 1917–1919 theo thiết kế của kiến trúc sư người Pháp. Nhà hai tầng và sân thượng bên sông Bạc Liêu."
+    },
+    {
+     "id": "dien-gio-bac-lieu",
+     "no": 11,
+     "name": "Điện gió Bạc Liêu",
+     "oldProvince": "Bạc Liêu",
+     "place": "Vĩnh Trạch Đông",
+     "fact": "Nhà máy điện gió trên bãi bồi ven biển Bạc Liêu khởi công năm 2010, giai đoạn 1 và 2 có 62 trụ tua-bin."
+    },
+    {
+     "id": "thap-vinh-hung",
+     "no": 12,
+     "name": "Tháp Vĩnh Hưng",
+     "oldProvince": "Bạc Liêu",
+     "place": "Vĩnh Hưng A · Vĩnh Lợi",
+     "fact": "Tháp gạch cổ thuộc văn hoá Óc Eo. Di tích khảo cổ Vĩnh Hưng là di tích quốc gia đặc biệt năm 2024."
+    },
+    {
+     "id": "chua-xiem-can",
+     "no": 13,
+     "name": "Chùa Xiêm Cán",
+     "oldProvince": "Bạc Liêu",
+     "place": "Vĩnh Trạch Đông",
+     "fact": "Chùa Phật giáo Nam tông Khmer dựng năm 1887, mọi hạng mục quay về hướng Đông."
+    },
+    {
+     "id": "muoi-bac-lieu",
+     "no": 14,
+     "name": "Muối Bạc Liêu",
+     "oldProvince": "Bạc Liêu",
+     "place": "Đông Hải · Hoà Bình",
+     "fact": "Nghề làm muối Bạc Liêu có từ đầu thế kỷ XX, phơi nước tĩnh qua bốn công đoạn. Năm 2020 nghề là di sản văn hoá phi vật thể quốc gia."
+    },
+    {
+     "id": "vuon-chim-bac-lieu",
+     "no": 15,
+     "name": "Vườn chim Bạc Liêu",
+     "oldProvince": "Bạc Liêu",
+     "place": "Nhà Mát · Bạc Liêu",
+     "fact": "Mảng rừng ngập mặn ven biển, nơi làm tổ của cò, diệc, vạc, cồng cộc."
+    },
+    {
+     "id": "banh-tam-ngan-dua",
+     "no": 16,
+     "name": "Bánh tằm Ngan Dừa",
+     "oldProvince": "Bạc Liêu",
+     "place": "Ngan Dừa · Hồng Dân",
+     "fact": "Bột gạo xe tay thành cọng to cỡ con tằm, hấp xửng, ăn cùng bì, xíu mại, dưa leo và nước sốt."
+    }
+   ],
+   "seals": [
+    {
+     "id": "ca-mau",
+     "name": "Cà Mau",
+     "top": "CÀ MAU",
+     "bottom": "HỢP NHẤT · 2025"
+    },
+    {
+     "id": "dat-mui",
+     "name": "Đất Mũi",
+     "top": "ĐẤT MŨI",
+     "bottom": "SINH QUYỂN · 2009"
+    },
+    {
+     "id": "u-minh-ha",
+     "name": "U Minh Hạ",
+     "top": "U MINH HẠ",
+     "bottom": "VƯỜN QUỐC GIA · 2006"
+    },
+    {
+     "id": "bac-lieu",
+     "name": "Bạc Liêu",
+     "top": "BẠC LIÊU",
+     "bottom": "LẬP HẠT · 1882"
     }
    ]
   }
