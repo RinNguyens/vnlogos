@@ -20,6 +20,7 @@ export default defineConfig({
         // Every page in English and in Vietnamese.
         ...pages.flatMap((p) => [`/${p}`, `/vi/${p}`]).map((path) => ({ path })),
         { path: "/stats/" },
+        { path: "/stats/login/" },
         { path: "/404", prerender: { enabled: true, outputPath: "/404.html" } },
       ],
     }),

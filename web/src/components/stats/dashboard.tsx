@@ -1,7 +1,7 @@
 // The private stats page (/stats/, behind Cloudflare Access): page views, copies and downloads
 // counted on vnlogos.com, Cloudflare visitors, jsDelivr and npm downloads, GitHub traffic.
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react"
-import { ArrowDownIcon, MoonIcon, RefreshCwIcon, SunIcon, TriangleAlertIcon } from "lucide-react"
+import { ArrowDownIcon, LogOutIcon, MoonIcon, RefreshCwIcon, SunIcon, TriangleAlertIcon } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -54,6 +54,9 @@ export function StatsDashboard() {
           <Button variant="outline" size="icon-sm" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}>
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </Button>
+          <form method="post" action="/stats/logout">
+            <Button variant="outline" size="sm" type="submit"><LogOutIcon /> Đăng xuất</Button>
+          </form>
         </div>
       </header>
 
@@ -61,7 +64,7 @@ export function StatsDashboard() {
         <Alert variant="destructive" className="mt-5">
           <TriangleAlertIcon />
           <AlertTitle>Không tải được số liệu</AlertTitle>
-          <AlertDescription>{error}. Nếu phiên Cloudflare Access đã hết hạn, tải lại trang để đăng nhập lại.</AlertDescription>
+          <AlertDescription>{error}. Nếu phiên đăng nhập đã hết hạn, tải lại trang để đăng nhập lại.</AlertDescription>
         </Alert>
       )}
       {data?.sample && <p className="mt-4 text-sm text-muted-foreground">Số bịa để xem giao diện khi chạy <code className="font-mono text-xs">wrangler dev</code>; trên vnlogos.com trang hiện số thật.</p>}
