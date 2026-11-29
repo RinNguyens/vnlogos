@@ -194,7 +194,7 @@ extra/     SVG sources for brand tiles and bank wordmarks, Pro previews
 | `npm run site` | Builds every page in both languages into `web/dist/client/` (about 1,500 pages, a few seconds). |
 | `npx wrangler@4 deploy` | Publishes `web/dist/client/` and the Worker to vnlogos.com (Cloudflare), after `npm run site`. |
 
-GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there, and keeps the shadcn registry files), and publish to npm on a `v*` tag. The private stats page and the counting are set up as described in [worker/README.md](worker/README.md).
+GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there, and keeps the shadcn registry files), and publish to npm on a `v*` tag. The private stats page (name and password) and the counting are set up as described in [worker/README.md](worker/README.md).
 
 ## Contributing and trademarks
 
