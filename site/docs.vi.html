@@ -1,0 +1,196 @@
+<div class="frame docs">
+  <aside class="side" id="side" aria-label="Mục lục tài liệu">
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-links">Trong trang này
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="side-links" id="side-links">
+      <h5>Bắt đầu</h5>
+      <a href="#getting-started">Bắt đầu nhanh</a>
+      <a href="#cli">CLI npx</a>
+      <a href="#components">Component</a>
+      <h5>Gói npm</h5>
+      <a href="#install">Cài đặt</a>
+      <a href="#data">Dữ liệu</a>
+      <a href="#match">Khớp dòng sao kê</a>
+      <a href="#files">File và data URI</a>
+      <a href="#react">Helper React</a>
+      <a href="#dishes">Món ăn</a>
+      <h5>Thêm</h5>
+      <a href="#shadcn">shadcn registry</a>
+      <a href="#cdn">CDN và JSON</a>
+      <a href="#contributing">Đóng góp</a>
+      <a href="#trademarks">Nhãn hiệu</a>
+    </div>
+  </aside>
+
+  <main id="main" class="doc">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="../">vnlogos</a>/<b>Tài liệu</b></nav>
+    <h1>Tài liệu</h1>
+    <p class="intro">{{COUNT}} logo của {{BANKS}} ngân hàng và {{BRANDS}} thương hiệu Việt Nam, cùng {{DISHES}} món ăn Việt, với bốn cách dùng. Chọn cách nào hợp với bạn.</p>
+
+    <h2 id="getting-started">Bắt đầu nhanh</h2>
+    <p>Cách nhanh nhất: thêm logo vào dự án React dưới dạng component.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add vcb highlands</pre>
+    <p>Lệnh này ghi <code>components/logos/vcb.tsx</code> và <code>components/logos/highlands.tsx</code>. Mỗi file chứa logo dạng data URI, nên không cần chép hay cấu hình gì thêm.</p>
+    <pre class="x" data-title="page.tsx" data-lang="js">import { VcbLogo } from "@/components/logos/vcb";
+import { HighlandsLogo } from "@/components/logos/highlands";
+
+&lt;VcbLogo height={24} /&gt;
+&lt;HighlandsLogo size={40} /&gt;</pre>
+    <p>Không dùng React? Cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+
+    <h2 id="cli">CLI npx</h2>
+    <p>Không cần cài. Mọi lệnh chạy được với <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> và <code>bunx</code>.</p>
+    <table>
+      <thead><tr><th>Lệnh</th><th>Làm gì</th></tr></thead>
+      <tbody>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Ghi một component React cho mỗi logo hoặc line icon vào dự án. <code>--lines</code> chọn line icon khi một id cũng là món ăn.</td></tr>
+        <tr><td><code>vnlogos list [query]</code></td><td>Liệt kê id và tên; từ khoá cũng khớp cả tên tỉnh. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code> hoặc <code>--lines</code> để thu hẹp.</td></tr>
+        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, mã MCC, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
+        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>.</td></tr>
+      </tbody>
+    </table>
+    <h3>Tuỳ chọn của <code>add</code></h3>
+    <table>
+      <thead><tr><th>Tuỳ chọn</th><th>Mặc định</th></tr></thead>
+      <tbody>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> nếu có thư mục <code>src</code>, nếu không thì <code>components/logos</code></td></tr>
+        <tr><td><code>--js</code></td><td>Ghi file <code>.jsx</code>. Không có <code>tsconfig.json</code> thì đây đã là mặc định.</td></tr>
+        <tr><td><code>--overwrite</code></td><td>Ghi đè file đã có; nếu không, file cũ được giữ.</td></tr>
+      </tbody>
+    </table>
+    <pre class="x" data-title="Terminal">npx vnlogos list coffee
+npx vnlogos info phuc-long
+npx vnlogos list --lines "ha noi"
+npx vnlogos copy public/logos --banks</pre>
+    <div class="note">Id viết thường, không dấu: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Ngân hàng dùng mã viết tắt: <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
+
+    <h2 id="components">Component</h2>
+    <p>Component thương hiệu vẽ một tile vuông; component ngân hàng vẽ logo chữ ở một chiều cao cố định.</p>
+    <table>
+      <thead><tr><th>Prop</th><th>Dùng cho</th><th>Mặc định</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td><code>size</code></td><td>Thương hiệu</td><td><code>40</code></td><td>Cạnh tile, tính bằng px.</td></tr>
+        <tr><td><code>radius</code></td><td>Thương hiệu</td><td>24% của size</td><td>Bo góc, tính bằng px.</td></tr>
+        <tr><td><code>height</code></td><td>Ngân hàng</td><td><code>24</code></td><td>Chiều cao px; chiều rộng theo tỉ lệ logo.</td></tr>
+        <tr><td><code>variant</code></td><td>Ngân hàng</td><td><code>"color"</code></td><td><code>"mono"</code> vẽ logo một màu qua CSS mask.</td></tr>
+        <tr><td><code>tint</code></td><td>Ngân hàng</td><td><code>currentColor</code></td><td>Màu cho <code>variant="mono"</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Mọi prop khác được chuyển xuống <code>&lt;img&gt;</code>: <code>className</code>, <code>alt</code>, <code>loading</code> và các prop khác. Logo ngân hàng bản màu làm cho nền sáng. Trên nền tối, dùng <code>variant="mono"</code> với <code>tint</code> sáng, hoặc đặt logo trên một tấm nền trắng.</p>
+
+    <h2 id="install">Cài gói npm</h2>
+    <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
+    <p>Cần Node 18 trở lên. Không có thư viện phụ thuộc; chỉ <code>vnlogos/react</code> mới cần React. Có sẵn ESM, CommonJS và kiểu TypeScript.</p>
+
+    <h2 id="data">Dữ liệu</h2>
+    <pre class="x" data-title="data.ts" data-lang="js">import { brands, banks, getBrand, getBank } from "vnlogos";
+
+getBrand("gs25");
+// { id: "gs25", name: "GS25", mark: "GS25",
+//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   aliases: ["gs 25"], category: "Convenience", mccs: ["5499"],
+//   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
+
+getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
+    <table>
+      <thead><tr><th>Trường</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td><code>mark</code></td><td>Một đến bốn ký tự để vẽ khi không có ảnh.</td></tr>
+        <tr><td><code>background</code><br><code>foreground</code></td><td>Màu tile và màu biểu tượng, dạng <code>#RRGGBB</code>. Màu nền khớp với mép của logo.</td></tr>
+        <tr><td><code>aliases</code></td><td>Những cách khác mà tên được in trên hoá đơn và sao kê.</td></tr>
+        <tr><td><code>category</code><br><code>mccs</code></td><td>Loại cửa hàng (bằng tiếng Anh) và các mã ngành hàng nó thường dùng khi tính tiền.</td></tr>
+        <tr><td><code>color</code><br><code>accent</code></td><td>Hai màu logo của một ngân hàng.</td></tr>
+        <tr><td><code>logos.color</code></td><td>File logo của ngân hàng như bản gốc.</td></tr>
+        <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>Để vẽ logo ngân hàng một màu, dùng <code>logos.mono ?? logos.color</code> làm mask. <code>mono</code> chỉ có khi file màu có chi tiết sẽ bị che nếu tô kín. <code>oneColour</code> là false khi file nằm trên một khối nền đặc.</td></tr>
+        <tr><td><code>cardsUrl</code></td><td>Trang thẻ tín dụng của ngân hàng.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="match">Khớp dòng sao kê</h2>
+    <p><code>matchBrand()</code> tìm thương hiệu trong tên cửa hàng mà ngân hàng in ra. Dấu và chữ hoa, chữ thường không ảnh hưởng.</p>
+    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
+
+matchBrand("POS GS25 HCM")?.id;        // "gs25"
+matchBrand("MINISTOP Q.3")?.id;        // "ministop"
+matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
+matchBrand("Corner shop");             // undefined</pre>
+    <ul>
+      <li>Tên hoặc bí danh phải xuất hiện thành nguyên từ, nên “Bé Mart” không khớp với Be.</li>
+      <li>Khi nhiều thương hiệu cùng khớp, thương hiệu xuất hiện sớm nhất trong chuỗi thắng, sau đó tới tên dài nhất.</li>
+      <li>Bí danh một hoặc hai chữ cái chỉ khớp khi là toàn bộ chuỗi.</li>
+      <li>Các từ trong <code>notWith</code> của một thương hiệu sẽ loại nó ra: <code>"AMAZON PRIME"</code> không phải Prime.</li>
+    </ul>
+
+    <h2 id="files">File và data URI</h2>
+    <p>Mỗi logo là một file trong gói. Vite, Next.js và webpack biến lệnh import thành một URL.</p>
+    <pre class="x" data-title="files.ts" data-lang="js">import gs25 from "vnlogos/brands/gs25.png";
+import vcb from "vnlogos/banks/vcb.png";
+import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
+    <p>Khi làm email, canvas hay PDF, hãy import một <code>data:</code> URI. Mỗi logo là một module riêng, nên bundler chỉ giữ những gì bạn import.</p>
+    <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
+import tcb from "vnlogos/inline/banks/tcb";</pre>
+    <div class="note">Đừng <code>import *</code> từ <code>vnlogos/inline</code>: làm vậy sẽ kéo vào cả {{TOTAL}} file logo, khoảng 5,5 MB.</div>
+
+    <h2 id="react">Helper React</h2>
+    <p>Nếu không muốn chép component, gói có sẵn hai component tải file từ một thư mục. Chép file một lần, rồi trỏ provider tới đó.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+
+&lt;LogoProvider baseUrl="/logos"&gt;
+  &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BankLogo bank="vcb" height={24} /&gt;
+  &lt;BankLogo bank="hsbc" variant="mono" /&gt;
+&lt;/LogoProvider&gt;</pre>
+    <p><code>BrandTile</code> vẽ <code>mark</code> của thương hiệu trên màu của nó khi thiếu ảnh; <code>BankLogo</code> in tên ngân hàng. Cả hai nhận <code>src</code> để dùng một URL đã import hoặc một data URI.</p>
+
+    <h2 id="dishes">Món ăn</h2>
+    <p>{{DISHES}} món ăn của ba miền, vẽ riêng cho vnlogos. Mỗi món có một icon (<code>dishes/&lt;id&gt;.svg</code>, món ăn trên nền trong) và một con dấu (<code>dishes/&lt;id&gt;-seal.svg</code>, con dấu tròn ghi tên món và quê của món). Cả hai là SVG, 200 × 200.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add pho-bo bun-bo-hue com-tam</pre>
+    <pre class="x" data-title="dish.tsx" data-lang="js">import { getDish, logoUrl } from "vnlogos";
+import { DishLogo } from "vnlogos/react";
+
+getDish("bun-bo-hue").english;              // "Spicy lemongrass beef noodle soup"
+logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.svg"
+
+&lt;DishLogo dish="pho-bo" size={48} tile /&gt;
+&lt;DishLogo dish="bun-bo-hue" variant="seal" size={96} /&gt;</pre>
+    <table>
+      <thead><tr><th>Trường</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code><br><code>english</code></td><td>Tên tiếng Việt có dấu, và một dòng giải nghĩa ngắn bằng tiếng Anh.</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>, <code>trung</code> hoặc <code>nam</code>, và nơi món ăn nổi tiếng.</td></tr>
+        <tr><td><code>description</code></td><td>Một câu tiếng Việt về nguyên liệu của món.</td></tr>
+        <tr><td><code>background</code><br><code>color</code></td><td>Màu tile và màu con dấu của vùng.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.seal</code></td><td>Hai file SVG.</td></tr>
+      </tbody>
+    </table>
+    <p>Hình món ăn là tranh vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.</p>
+
+    <h2 id="shadcn">shadcn registry</h2>
+    <p>Mỗi logo cũng là một mục registry, nên CLI shadcn thêm được đúng component đó:</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add {{SITE}}r/vcb.json</pre>
+    <p>Đổi <code>vcb</code> thành id bất kỳ. File nhận được giống hệt file <code>npx vnlogos add</code> ghi ra.</p>
+
+    <h2 id="cdn">CDN và JSON</h2>
+    <p>Không có bước build? Dẫn file từ jsDelivr, ghim theo phiên bản:</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
+&lt;img src="{{CDN}}/logos/banks/vcb.png" height="24" alt="Vietcombank"&gt;</pre>
+    <p>Toàn bộ dữ liệu trong một file JSON: <code>{{CDN}}/dist/meta.json</code>.</p>
+
+    <h2 id="contributing">Đóng góp</h2>
+    <p>Thiếu ngân hàng hay thương hiệu? <a href="{{REPO}}/issues/new?template=add-logo.yml">Đề xuất nó</a>, hoặc gửi một pull request:</p>
+    <ul>
+      <li>Thương hiệu: <code>logos/brands/&lt;id&gt;.png</code>, vuông, ít nhất 512 px.</li>
+      <li>Ngân hàng: <code>logos/banks/&lt;id&gt;.svg</code> (nên dùng) hoặc PNG cao tối đa 240 px; mask để vẽ một màu là <code>&lt;id&gt;-mono</code>.</li>
+      <li>Thêm mục vào <code>data/brands.json</code> hoặc <code>data/banks.json</code> rồi chạy <code>npm test</code>.</li>
+      <li>Chỉ nhận nguồn chính thức: website hoặc bộ tài liệu báo chí của thương hiệu, icon trên App Store hay Google Play, hoặc Wikimedia Commons.</li>
+    </ul>
+    <p>Chi tiết trong <a href="../contributing/">hướng dẫn đóng góp</a>.</p>
+
+    <h2 id="trademarks">Nhãn hiệu</h2>
+    <p>Mọi logo ngân hàng và thương hiệu là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được bảo trợ bởi ngân hàng hay thương hiệu nào trong đó, và giấy phép MIT chỉ áp dụng cho mã nguồn, dữ liệu và hình món ăn. Hãy dùng logo để nhận ra ngân hàng hay cửa hàng, ví dụ cạnh một thẻ hay một giao dịch, không phải để ngụ ý quan hệ đối tác.</p>
+    <p>Bạn là chủ thương hiệu và muốn sửa hoặc gỡ logo? <a href="{{REPO}}/issues/new?template=removal.yml">Mở yêu cầu gỡ logo</a>. Xem thêm <a href="../legal/">thông tin pháp lý</a> và <a href="../license/">giấy phép MIT</a>.</p>
+  </main>
+
+  <nav class="toc" aria-label="Trong trang này"><h5>Trong trang này</h5><div id="toc"></div></nav>
+</div>

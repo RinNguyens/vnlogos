@@ -116,7 +116,7 @@
   const boats = [-62, -34, -8, 18, 44, 68].map((x, i) => ({ x, v: (i % 2 ? -1 : 1) * (0.55 + i * 0.08) }));
 
   const total = pts.reduce((n, a) => n + a.length / 4, 0) + boats.length * boat.length;
-  host.querySelectorAll(".nb-n").forEach((b) => (b.textContent = total.toLocaleString("en-US")));
+  host.querySelectorAll(".nb-n").forEach((b) => (b.textContent = total.toLocaleString(document.documentElement.lang === "vi" ? "vi-VN" : "en-US")));
   const tallest = peaks.slice(1).filter((p) => p.x > -30 && p.x < 30).sort((a, b) => b.h - a.h)[0] || peaks[1];
   const LABELS = [[tallest.x, tallest.h + 2.5, tallest.z], [12, 1.5, river(12)], [mua.x, mua.h + 4, mua.z], [bai.x, stupaTop + 1.5, bai.z]];
 

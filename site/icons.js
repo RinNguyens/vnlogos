@@ -38,7 +38,7 @@
       sec.hidden = secShown === 0;
       shown += secShown;
     }
-    count.textContent = `${shown} icon${shown === 1 ? "" : "s"}`;
+    count.textContent = shown === 1 ? window.VN.tr("icon1") : window.VN.tr("icons", { n: shown });
     empty.hidden = shown > 0;
   }
   input.addEventListener("input", apply);
