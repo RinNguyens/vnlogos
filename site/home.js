@@ -36,6 +36,9 @@
     for (const c of cards) c.hidden = true;
     for (const it of hits) { const c = byKey.get(it.key || it.id); if (c) { c.hidden = false; grid.insertBefore(c, empty); } }
     empty.hidden = keep.size > 0;
+    // "Request it" carries the search to the request form.
+    const ask = $("#empty-ask");
+    if (ask && !empty.hidden) ask.search = `?name=${encodeURIComponent(q.value.trim())}`;
     count.textContent = sampled ? tr("sample", { n: SAMPLE, m: pool.length }) : keep.size === 1 ? tr("logo1") : tr("logos", { n: keep.size });
     if (shuffleBtn) shuffleBtn.hidden = !sampled;
   }

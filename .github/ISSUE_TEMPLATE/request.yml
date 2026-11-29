@@ -1,0 +1,38 @@
+name: Request a logo or icon · Yêu cầu logo, icon
+description: Ask for a brand, bank, dish or icon your app needs. Add a 👍 to the requests you need too.
+title: "[Request] "
+labels: ["request"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What do you need? · Bạn cần gì?
+      options:
+        - A brand or bank logo · Logo thương hiệu / ngân hàng
+        - My own startup's logo · Logo startup của tôi
+        - A new icon or drawing · Icon hoặc hình vẽ mới
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name · Tên
+      placeholder: e.g. Phúc Long, MoMo, Cầu Rồng Đà Nẵng
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official link · Link chính thức
+      description: The official logo, website or press kit. For a new drawing, a reference photo is enough. · Logo, website hoặc bộ tài liệu báo chí chính thức. Với hình vẽ mới, một ảnh tham khảo là đủ.
+  - type: textarea
+    id: use
+    attributes:
+      label: What is it for? · Dùng vào việc gì?
+      description: Your app or screen, and the size or style you need. · App hay màn hình của bạn, kích thước hoặc kiểu bạn cần.
+  - type: checkboxes
+    id: owner
+    attributes:
+      label: For your own logo · Với logo của bạn
+      options:
+        - label: I represent this brand and agree that vnlogos may publish its logo. · Tôi đại diện cho thương hiệu này và đồng ý để vnlogos đăng logo.

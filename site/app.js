@@ -148,7 +148,7 @@
       const ico = it.kind === "line" ? `<span class="p-line" style="--m:url('${ROOT}logos/lines/${it.id}.svg')"></span>` : it.kind === "dish" ? `<img class="sq" src="${it.img}" alt="" style="background:${it.b.background}">` : it.kind === "brand" ? `<img class="sq" src="${it.img}" alt="">` : it.img ? `<img class="wm" src="${it.img}" alt="">` : `<b style="color:#111;font-size:10px">${esc(it.id.toUpperCase())}</b>`;
       return `<li><a href="${url(it)}" role="option" id="p-${i}" data-i="${i}" aria-selected="${i === sel}"><span class="p-ico">${ico}</span><span class="p-name">${esc(it.name)}</span>
         <span class="p-meta">${esc(cat(it.group))}${it.kind === "brand" ? `<br>MCC ${it.b.mccs[0]}` : it.kind === "dish" ? `<br>${esc(it.b.place)}` : it.kind === "line" ? `<br>${esc(it.b.province)}` : ""}</span></a></li>`;
-    }).join("") : `<li class="p-empty">${esc(tr("noMatch", { q: pin.value }))}</li>`;
+    }).join("") : `<li class="p-empty">${esc(tr("noMatch", { q: pin.value }))} <a href="${ROOT}request/?name=${encodeURIComponent(pin.value.trim())}">${esc(tr("askIt"))}</a></li>`;
     pin.setAttribute("aria-activedescendant", `p-${sel}`);
   }
   function move(d) {
