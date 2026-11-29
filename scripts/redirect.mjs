@@ -7,12 +7,12 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const site = join(root, "_site");
+const site = join(root, "web/dist/client");
 const out = join(root, "_redirect");
 const TO = "https://vnlogos.com";
 const BASE = "/vnlogos";
 
-if (!existsSync(join(site, "r"))) throw new Error("_site/r is missing: run `npm run site` first");
+if (!existsSync(join(site, "r"))) throw new Error("web/dist/client/r is missing: run `npm run site` first");
 
 // Same path on vnlogos.com, without the /vnlogos base; query and hash are kept.
 const script = `(function(){var p=location.pathname.replace(/^${BASE.replace("/", "\\/")}(?=\\/|$)/,"")||"/";location.replace("${TO}"+p+location.search+location.hash);})();`;

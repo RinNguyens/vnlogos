@@ -4,12 +4,12 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const esm = await import(join(pkgDir, "dist/index.js"));
+const esm = await import(pathToFileURL(join(pkgDir, "dist/index.js")).href);
 const cjs = createRequire(import.meta.url)(join(pkgDir, "dist/index.cjs"));
-const inline = await import(join(pkgDir, "dist/inline/index.js"));
+const inline = await import(pathToFileURL(join(pkgDir, "dist/inline/index.js")).href);
 
 assert.ok(esm.brands.length >= 99, "brands");
 assert.ok(esm.banks.length >= 39, "banks");
@@ -167,12 +167,12 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   // Names match with their capitals, so "Thanh long Châu Thành" is not the Long Châu pharmacy.
   // Brand names that are also the name of a place, which the heritage drawings may name.
   const PLACES = new Set(["hoa-binh", "Hòa Bình"]);
-  if (existsSync(join(pkgDir, "site/pro.json"))) {
-    const pro = read("site/pro.json").replace(/https?:\/\/\S+/g, "");
+  if (existsSync(join(pkgDir, "extra/pro/pro.json"))) {
+    const pro = read("extra/pro/pro.json").replace(/https?:\/\/\S+/g, "");
     const names = [...esm.brands, ...esm.banks, ...sources.filter((s) => s.status === "ok")].flatMap((b) => [b.id, b.name]).filter((n) => n.length > 3 && !PLACES.has(n));
     for (const n of new Set(names)) {
       const re = new RegExp(`(?<![\\p{L}\\d-])${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\d-])`, "u");
-      assert.ok(!re.test(pro), `site/pro.json mentions "${n}": Pro must not use any bank or brand`);
+      assert.ok(!re.test(pro), `extra/pro/pro.json mentions "${n}": Pro must not use any bank or brand`);
     }
   }
   console.log(`ok · trademark guards (${removed.length} removed, ${sources.length} sourced companies)`);

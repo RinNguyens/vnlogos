@@ -1,0 +1,143 @@
+// The library, as the pages see it. src/generated/ is written by scripts/web-assets.mjs from
+// dist/meta.json (npm run build), so it always matches the package.
+import metaJson from "@/generated/meta.json"
+import siteJson from "@/generated/site.json"
+import type { Lang } from "@/lib/i18n"
+
+export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
+export type Brand = {
+  id: string; name: string; mark?: string; background: string; foreground: string
+  aliases: string[]; category: string; mccs: string[]; logo: LogoFile
+}
+export type Bank = {
+  id: string; name: string; color: string; accent: string; cardsUrl: string
+  logos: { color?: LogoFile; mono?: LogoFile }; oneColour?: boolean
+}
+export type Dish = {
+  id: string; name: string; english: string; region: Region; place: string; description?: string
+  background: string; color: string; seal: string[]; logos: { icon: LogoFile; seal: LogoFile }
+}
+export type Line = {
+  id: string; name: string; province: string; provinceName: string; region: Region
+  oldProvince: string; place?: string; logo: LogoFile
+}
+export type Region = "bac" | "trung" | "nam"
+export type Kind = "brand" | "bank" | "dish" | "line"
+
+const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; lines: Line[] }
+export const { brands, banks, dishes, lines } = meta
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; pages: string[] }
+
+export const SITE = "https://vnlogos.com/"
+export const REPO = "https://github.com/RinNguyens/vnlogos"
+export const NPM = "https://www.npmjs.com/package/vnlogos"
+export const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${site.version}`
+export const VERSION = site.version
+
+export const brandById = new Map(brands.map((b) => [b.id, b]))
+export const bankById = new Map(banks.map((b) => [b.id, b]))
+export const dishById = new Map(dishes.map((d) => [d.id, d]))
+export const lineById = new Map(lines.map((l) => [l.id, l]))
+export const categories = [...new Set(brands.map((b) => b.category))]
+export const bankFiles = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0)
+export const TOTAL_FILES = brands.length + bankFiles + dishes.length * 2
+export const COUNT = brands.length + banks.length
+export const ALL = COUNT + dishes.length + lines.length
+export const provinces = [...new Map(lines.map((l) => [l.province, { id: l.province, name: l.provinceName, region: l.region }])).values()]
+
+// ---- Words
+const CAT_VI: Record<string, string> = {
+  Banks: "Ngân hàng", Dishes: "Món ăn", "Line icons": "Line icon",
+  Convenience: "Cửa hàng tiện lợi", Supermarkets: "Siêu thị", "Coffee & fast food": "Cà phê & đồ ăn nhanh", "Coffee & tea": "Cà phê & trà",
+  "Fast food": "Đồ ăn nhanh", Restaurants: "Nhà hàng", "Hotpot & BBQ": "Lẩu & nướng", Bakeries: "Tiệm bánh", "Bars & karaoke": "Bar & karaoke",
+  "Ride-hailing": "Gọi xe", "E-commerce": "Thương mại điện tử", "Electronics & retail": "Điện máy & bán lẻ", "Pharmacy & beauty": "Nhà thuốc & làm đẹp",
+  Entertainment: "Giải trí", "Fuel & travel": "Xăng dầu & đi lại", Construction: "Xây dựng", "Building materials": "Vật liệu xây dựng",
+  Architecture: "Kiến trúc", Furniture: "Nội thất", "Electronics & appliances": "Điện tử & gia dụng", Computers: "Máy tính",
+  "Electronics chains": "Chuỗi điện máy", Telecom: "Viễn thông",
+}
+/** Brand categories are English in the data and stay the filter keys; they show translated. */
+export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : c)
+export const REGION = (lang: Lang): Record<Region, string> =>
+  lang === "vi" ? { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" } : { bac: "North", trung: "Central", nam: "South" }
+export const REGION_LONG = (lang: Lang): Record<Region, string> =>
+  lang === "vi" ? { bac: "miền Bắc", trung: "miền Trung", nam: "miền Nam" } : { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam" }
+export const shortProvince = (l: Line) => l.provinceName.replace(/ mới$/, "")
+
+// ---- Helpers
+export const fold = (s: string) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d")
+export const kb = (n: number) => (n < 1024 ? `${n} B` : `${Math.round(n / 1024)} KB`)
+export const starText = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n))
+/** CSS for an element that draws a file in its text colour (class "mask-art"). */
+export const maskVar = (url: string) => ({ "--m": `url("${url}")` }) as React.CSSProperties
+
+/** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; line "khue-van-cac" → "KhueVanCacIcon". Same as bin/component.js. */
+export function componentName(id: string, kind?: Kind) {
+  const pascal = id.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase())
+  const suffix = kind === "line" ? "Icon" : "Logo"
+  return /^\d/.test(pascal) ? `${suffix}${pascal}` : `${pascal}${suffix}`
+}
+export const componentFile = (id: string, kind?: Kind) => (kind === "line" ? `${id}-icon` : id)
+export const camel = (id: string) => id.replace(/-([a-z0-9])/g, (_, c: string) => c.toUpperCase())
+
+/** Where "Copy SVG" reads a logo from, or null when there is no SVG of it (site-relative, no leading slash). */
+export function svgSrc(kind: "brand" | "bank", e: Brand | Bank, variant: "color" | "mono" = "color"): string | null {
+  if (kind === "brand") return site.svg[`brands/${e.id}`] ?? null
+  const b = e as Bank
+  const own = variant === "mono" ? b.logos.mono : b.logos.color
+  if (own?.format === "svg") return `logos/${own.file}`
+  return site.svg[`banks/${variant === "mono" ? `${b.id}-mono` : b.id}`] ?? null
+}
+
+// ---- Search (⌘K palette, home grid, request form)
+export type Item = {
+  kind: Kind; id: string; key: string; name: string; group: string
+  img?: string; line?: string; bg?: string; meta: string; hay: string; url: string
+}
+export const items: Item[] = [
+  ...banks.map((b): Item => ({ kind: "bank", id: b.id, key: b.id, name: b.name, group: "Banks", img: b.logos.color && `/logos/${b.logos.color.file}`, meta: "", hay: fold(`${b.id} ${b.name} bank ngan hang`), url: `logo/${b.id}/` })),
+  ...brands.map((b): Item => ({ kind: "brand", id: b.id, key: b.id, name: b.name, group: b.category, img: `/thumbs/brands/${b.id}.png`, bg: b.background, meta: `MCC ${b.mccs[0]}`,
+    hay: fold([b.id, b.name, ...b.aliases, b.category, CAT_VI[b.category] || "", ...b.mccs].join(" ")), url: `logo/${b.id}/` })),
+  ...dishes.map((d): Item => ({ kind: "dish", id: d.id, key: d.id, name: d.name, group: "Dishes", img: `/logos/${d.logos.icon.file}`, bg: d.background, meta: d.place,
+    hay: fold([d.id, d.name, d.english, d.place, "dish mon an food", d.region].join(" ")), url: `logo/${d.id}/` })),
+  ...lines.map((l): Item => ({ kind: "line", id: l.id, key: `line:${l.id}`, name: l.name, group: "Line icons", line: `/logos/${l.logo.file}`, meta: shortProvince(l),
+    hay: fold([l.id, l.name, l.provinceName, l.oldProvince, l.place || "", "line icon di san", l.region].join(" ")), url: `icons/${l.id}/` })),
+]
+
+export function search(query: string, list: Item[] = items): Item[] {
+  const q = fold(query).trim()
+  if (!q) return list
+  const words = q.split(/\s+/)
+  return list
+    .filter((it) => words.every((w) => it.hay.includes(w)))
+    .map((it) => {
+      const n = fold(it.name)
+      const s = n === q || it.id === q ? 4 : n.startsWith(q) || it.id.startsWith(q) ? 3 : n.split(/\W+/).some((w) => w.startsWith(words[0])) ? 2 : 1
+      return [s, it] as const
+    })
+    .sort((a, b) => b[0] - a[0])
+    .map((x) => x[1])
+}
+
+// Same rules as matchBrand() in the package.
+const tokens = (t: string) => fold(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+const brandIndex = brands.map((brand) => {
+  const seen = new Set<string>()
+  return { brand, aliases: [brand.name, ...brand.aliases].map(tokens).filter((t) => t.length && !seen.has(t.join(" ")) && seen.add(t.join(" "))) }
+})
+export function matchBrand(text: string): Brand | null {
+  const words = tokens(text)
+  if (!words.length) return null
+  const compact = words.join("")
+  let best: { brand: Brand; start: number; len: number } | null = null
+  for (const { brand, aliases } of brandIndex) for (const a of aliases) {
+    const j = a.join("")
+    let start = -1
+    if (j.length <= 2) start = words.length === a.length && a.every((w, i) => w === words[i]) ? 0 : -1
+    else if (compact === j) start = 0
+    else for (let s = 0; s + a.length <= words.length; s++) if (a.every((w, i) => words[s + i] === w)) { start = s; break }
+    if (start < 0) continue
+    if (best && (start > best.start || (start === best.start && j.length <= best.len))) continue
+    best = { brand, start, len: j.length }
+  }
+  return best && best.brand
+}

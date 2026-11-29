@@ -2,10 +2,10 @@ node_modules/
 dist/
 *.tgz
 .DS_Store
-_site/
 _redirect/
 .claude/
 
 # Paid heritage collection: never published to GitHub or npm
 premium/
 .wrangler/
+.dev.vars
