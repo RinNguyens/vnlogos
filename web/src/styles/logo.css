@@ -1,0 +1,59 @@
+/* Styles for the logo pages that Tailwind classes can't express (keyframes, masks, canvas). */
+
+/* The preview stage: four grounds, the same in both themes. */
+.lg-canvas { transition: background .25s; }
+.lg-canvas[data-bg="light"] { background: #ffffff; }
+.lg-canvas[data-bg="dark"] { background: #0c0c0e; }
+.lg-canvas[data-bg="grid"] { background: repeating-conic-gradient(#e9e9ec 0 25%, #ffffff 0 50%) 0 0 / 20px 20px; }
+.lg-canvas[data-bg="brand"] { background: var(--brand); }
+.lg-dot[data-bg="light"] { background: #fff; }
+.lg-dot[data-bg="dark"] { background: #0c0c0e; }
+.lg-dot[data-bg="grid"] { background: repeating-conic-gradient(#d4d4d8 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
+
+/* Brand tile, bank wordmark (and its one-colour mask), dish, a bank with no file. */
+.lg-canvas .lg-sq { width: min(190px, 46%); aspect-ratio: 1; height: auto; border-radius: 22%; box-shadow: 0 22px 50px -24px rgb(0 0 0 / .55); transition: filter .2s; }
+.lg-canvas .lg-sq.is-mono { filter: grayscale(1) contrast(1.05); }
+.lg-canvas .lg-wm { width: min(420px, 82%); height: auto; max-height: 120px; object-fit: contain; }
+.lg-canvas[data-bg="dark"] .lg-wm { background: #fff; padding: 18px 22px; border-radius: 14px; }
+.lg-canvas .lg-wm-mask { display: none; width: min(420px, 82%); max-height: 120px; color: #111; }
+.lg-canvas.is-mono .lg-wm-mask { display: block; }
+.lg-canvas.is-mono .lg-wm { display: none; }
+.lg-canvas[data-bg="dark"] .lg-wm-mask, .lg-canvas[data-bg="brand"] .lg-wm-mask { color: #fff; }
+.lg-canvas .lg-dish { width: min(260px, 62%); height: auto; aspect-ratio: 1; }
+.lg-canvas .lg-none { font-size: 34px; font-weight: 700; color: #111; }
+.lg-canvas[data-bg="dark"] .lg-none, .lg-canvas[data-bg="brand"] .lg-none { color: #fff; }
+
+/* Line icons: 24, 48 or 128 px, ink on light grounds and white on dark ones. */
+.lg-line { display: grid; place-items: center; color: #17120e; }
+.lg-line svg { width: 128px; height: 128px; overflow: visible; transition: width .2s, height .2s; }
+.lg-canvas[data-size="48"] .lg-line svg { width: 48px; height: 48px; }
+.lg-canvas[data-size="24"] .lg-line svg { width: 24px; height: 24px; }
+.lg-canvas[data-bg="dark"] .lg-line, .lg-canvas[data-bg="brand"] .lg-line { color: #fff; }
+
+/* Customise: colour swatches (the "auto" one is half white, half ink) and the rainbow picker. */
+.lg-sw { position: relative; width: 24px; height: 24px; flex: none; border-radius: 50%; border: 1px solid var(--input); cursor: pointer; transition: transform .1s, box-shadow .15s; background: var(--c); }
+.lg-sw:active { transform: scale(.92); }
+.lg-sw[aria-pressed="true"], .lg-sw.is-on { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--muted-foreground); }
+.lg-sw:focus-visible, .lg-sw:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
+.lg-sw.is-auto { background: linear-gradient(135deg, #ffffff 0 50%, #17120e 50% 100%); }
+.lg-sw.is-pick { overflow: hidden; background: conic-gradient(#e5484d, #f5a524, #e7d84c, #46a758, #3e9bd6, #6e56cf, #d6409f, #e5484d); }
+.lg-sw.is-pick input { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); opacity: 0; cursor: pointer; }
+
+/* Icons page tiles (hundreds of them, so plain classes rather than long utility lists). The copy
+   button shows on hover or focus, and always on touch screens. */
+.lg-tile { position: relative; }
+.lg-tile > a { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; min-height: 96px; padding: 14px 8px 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); color: var(--foreground); outline: none; transition: border-color .15s, background .15s; }
+.lg-tile > a:hover { border-color: var(--gold); background: var(--popover); }
+.lg-tile > a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.lg-tile > a i { width: 32px; height: 32px; flex: none; }
+.lg-tile > a span { font-size: 12px; line-height: 1.3; text-align: center; color: var(--secondary-foreground); overflow-wrap: anywhere; }
+.lg-copy { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--muted-foreground); opacity: 0; transition: opacity .15s, background .15s, color .15s; }
+.lg-copy svg { width: 14px; height: 14px; }
+.lg-copy:hover { background: var(--accent); color: var(--foreground); }
+.lg-copy:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.lg-tile:hover .lg-copy, .lg-copy:focus-visible { opacity: 1; }
+@media (hover: none) { .lg-copy { opacity: 1; } }
+.lg-prov { scroll-margin-top: 80px; }
+.lg-prov:target h3 { color: var(--gold); }
+
+@media (prefers-reduced-motion: reduce) { .lg-line svg, .lg-sw, .lg-canvas { transition: none; } }

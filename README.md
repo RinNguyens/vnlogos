@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="site/assets/drum-512-light.png">
-    <img src="site/assets/drum-512.png" width="112" height="112" alt="vnlogos: a Đông Sơn bronze drum">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/drum-512-light.png">
+    <img src=".github/readme/drum-512.png" width="112" height="112" alt="vnlogos: a Đông Sơn bronze drum">
   </picture>
 </p>
 
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/"><img src="site/assets/readme-website.jpg" width="820" alt="The vnlogos.com home page: a searchable library of Vietnamese brand logos, banks, dishes and line icons"></a>
+  <a href="https://vnlogos.com/"><img src=".github/readme/readme-website.jpg" width="820" alt="The vnlogos.com home page: a searchable library of Vietnamese brand logos, banks, dishes and line icons"></a>
 </p>
 
 ---
@@ -151,9 +151,11 @@ Each entry has the province after the merger, the province before it and the pla
 
 **[vnlogos.com](https://vnlogos.com/)** is the home of the library, in English and [Vietnamese](https://vnlogos.com/vi/):
 
-- every logo, dish and line icon in one searchable grid (press <kbd>⌘K</kbd>);
-- a page per logo with its colours, files, SVG and code to copy;
-- the [line icons](https://vnlogos.com/icons/) by province, and the full [docs](https://vnlogos.com/docs/).
+- every logo, dish and line icon in one searchable grid, with accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>);
+- a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package or plain HTML;
+- the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
+- Logo Studio, to restyle a dish or a line icon and download it as SVG or PNG;
+- the [docs](https://vnlogos.com/docs/), and a [request page](https://vnlogos.com/request/) for the logo your app is missing.
 
 Every logo is also a shadcn registry item:
 
@@ -163,9 +165,11 @@ npx shadcn@latest add https://vnlogos.com/r/vcb.json
 
 No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.2.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
+The site has no accounts, cookies or ads. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
+
 ## vnlogos Pro
 
-The full-colour illustrated icons and seals behind the line icons, one pack per province, are sold on [vnlogos Pro](https://vnlogos.com/pro/). They are not in this repository or the npm package; the website shows watermarked previews only.
+The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package, and they are not on the website for now; `extra/pro/` keeps the watermarked previews and the catalogue for when the Pro pages come back.
 
 ## Development
 
@@ -174,8 +178,10 @@ data/      brands.json, banks.json, dishes.json, lines.json
 logos/     brands/, banks/, dishes/, lines/
 src/       core.js (lookups, matchBrand), react.js (components)
 bin/       the CLI and the component writer
-scripts/   build, test, readme, site
-site/      the website
+scripts/   build, test, readme, web-assets, pages-mirror
+web/       the website: TanStack Start, React and shadcn/ui, prerendered to static HTML
+worker/    the Cloudflare Worker: static files, counting, the private stats page
+extra/     SVG sources for brand tiles and bank wordmarks, Pro previews
 ```
 
 | | |
@@ -183,10 +189,12 @@ site/      the website
 | `npm run build` | Checks `data/` and `logos/` and writes `dist/`. Fails on a missing file, a bad colour, a duplicate id or a script in an SVG. |
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `npm run readme` | Rebuilds the gallery below. |
-| `npm run site` | Builds the website into `_site/`. Serve it with `python3 -m http.server -d _site`. |
-| `npx wrangler@4 deploy` | Publishes `_site/` to vnlogos.com (Cloudflare), after `npm run site`. |
+| `npm run web:assets` | Writes the website's files (logos, thumbnails, the shadcn registry, sitemap) and data into `web/`. |
+| `npm run web:dev` | Runs the website with hot reload at http://localhost:3000. Needs `pnpm --dir web install` once. |
+| `npm run site` | Builds every page in both languages into `web/dist/client/` (about 1,500 pages, a few seconds). |
+| `npx wrangler@4 deploy` | Publishes `web/dist/client/` and the Worker to vnlogos.com (Cloudflare), after `npm run site`. |
 
-GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/), and publish to npm on a `v*` tag.
+GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/), and publish to npm on a `v*` tag. The old address, rinnguyens.github.io/vnlogos, still serves the logo files and the shadcn registry, and sends every page on to vnlogos.com. The private stats page and the counting are set up as described in [worker/README.md](worker/README.md).
 
 ## Contributing and trademarks
 
@@ -196,7 +204,7 @@ Every bank and brand logo is a trademark of its owner, shown only to identify th
 
 ## License
 
-[MIT](LICENSE) © Nguyễn Văn Rin, for the code, the data, the dishes and the line icons. Bank and brand logos belong to their owners ([TRADEMARKS.md](TRADEMARKS.md)). vnlogos Pro previews on the website are not covered by the MIT license ([NOTICE](site/pro/NOTICE.md)).
+[MIT](LICENSE) © Nguyễn Văn Rin, for the code, the data, the dishes and the line icons. Bank and brand logos belong to their owners ([TRADEMARKS.md](TRADEMARKS.md)). vnlogos Pro previews on the website are not covered by the MIT license ([NOTICE](extra/pro/NOTICE.md)).
 
 ---
 
@@ -209,10 +217,11 @@ npx vnlogos add vcb highlands pho-bo    # ghi component React vào dự án
 npm install vnlogos                     # dữ liệu, file, data URI, component
 ```
 
-- Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm, xem màu, tải file và copy code cho mọi logo, món ăn và line icon.
+- Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
-- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem và copy cả 496 icon ở [trang Line icons](https://vnlogos.com/icons/).
-- Bản minh hoạ màu và con dấu của từng tỉnh được bán riêng ở [vnlogos Pro](https://vnlogos.com/pro/).
+- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 496 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
+- Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro), tạm thời chưa có trên website.
+- Website không có tài khoản, cookie hay quảng cáo; chỉ đếm lượt xem, chép và tải theo từng logo, không biết ai làm ([quyền riêng tư](https://vnlogos.com/vi/privacy/)).
 
 Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép MIT chỉ áp dụng cho code, dữ liệu, hình món ăn và line icon. Đóng góp theo [CONTRIBUTING.md](CONTRIBUTING.md), logo phải lấy từ nguồn chính thức. Chủ thương hiệu có thể [yêu cầu sửa hoặc gỡ logo](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
 
@@ -393,7 +402,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 
 Three of the 16 icons of each of the 31 provinces. All 496, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="site/assets/readme-lines-dark.svg"><img src="site/assets/readme-lines-light.svg" width="800" alt="93 line icons, three from each province: Tràng An, Tam Cốc, Hang Múa, Khuê Văn Các, Hồ Gươm · Tháp Rùa, Chùa Một Cột…"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/readme-lines-dark.svg"><img src=".github/readme/readme-lines-light.svg" width="800" alt="93 line icons, three from each province: Tràng An, Tam Cốc, Hang Múa, Khuê Văn Các, Hồ Gươm · Tháp Rùa, Chùa Một Cột…"></picture>
 
 </details>
 

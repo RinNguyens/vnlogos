@@ -1,11 +1,11 @@
 # vnlogos.com Worker
 
-`index.js` serves `_site/` as static files and handles three paths itself:
+`index.js` serves `web/dist/client/` (the prerendered site) as static files and handles three paths itself:
 
 | Path | What it does |
 |---|---|
-| `POST /e` | Counts a page view, Copy or Download sent by `site/app.js` into Workers Analytics Engine (dataset `vnlogos_events`). Only from vnlogos.com; no cookie, no IP. The privacy page lists every field. |
-| `/stats/` | The private stats page (`stats.html`). |
+| `POST /e` | Counts a page view, Copy or Download sent by the site (`web/src/lib/actions.ts`) into Workers Analytics Engine (dataset `vnlogos_events`). Only from vnlogos.com; no cookie, no IP. The privacy page lists every field. |
+| `/stats/` | The private stats page: the prerendered `web/dist/client/stats/` (source `web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only after the Access check. |
 | `/stats/api?days=1\|7\|30\|90` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, GitHub traffic. |
 
 `/stats/` opens only behind **Cloudflare Access**. The Worker also checks the Access signature
@@ -40,6 +40,7 @@ itself, so the page stays shut on `*.workers.dev` or if Access is ever turned of
 ## Local preview
 
 ```bash
+pnpm --dir web install
 npm run site
 printf 'STATS_DEV=1\n' > .dev.vars
 npx wrangler@4 dev
