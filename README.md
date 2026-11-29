@@ -29,7 +29,7 @@
 
 ---
 
-vnlogos is an open library of **39 Vietnamese bank logos** and **179 merchant brand logos**: the names people actually see on their card statements, from Vietcombank and Techcombank to GS25, Highlands Coffee, Grab, Phúc Long and the bánh mì shop down the road, plus contractors, building materials, architects, furniture, electronics and telecom companies. It also draws **36 famous Vietnamese dishes**, phở to cà phê sữa đá, each as an icon and a round seal logo.
+vnlogos is an open library of **39 Vietnamese bank logos** and **179 merchant brand logos**: the names people actually see on their card statements, from Vietcombank and Techcombank to GS25, Highlands Coffee, Grab, Phúc Long and the bánh mì shop down the road, plus contractors, building materials, architects, furniture, electronics and telecom companies. It also draws **36 famous Vietnamese dishes**, phở to cà phê sữa đá, each as an icon and a round seal logo, and **496 line icons** of landmarks, festivals, crafts and food from 31 provinces.
 
 Every logo comes with the data you need around it:
 
@@ -51,6 +51,7 @@ Use it four ways: an `npx` command that writes React components into your projec
   - [Files and data URIs](#files-and-data-uris)
   - [React helpers](#react-helpers)
 - [Dishes · Món ăn](#dishes--món-ăn)
+- [Line icons · Di sản](#line-icons--di-sản)
 - [shadcn registry](#shadcn-registry)
 - [CDN and JSON](#cdn-and-json)
 - [What's inside](#whats-inside)
@@ -141,13 +142,14 @@ Also `pnpm add vnlogos`, `yarn add vnlogos` or `bun add vnlogos`. Node 18 or lat
 
 | Import | Gives you |
 | --- | --- |
-| `vnlogos` | `brands`, `banks`, `dishes`, `getBrand`, `getBank`, `getDish`, `matchBrand`, `logoUrl`, `tokens` |
+| `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `getBrand`, `getBank`, `getDish`, `getLine`, `matchBrand`, `logoUrl`, `tokens` |
 | `vnlogos/brands/<id>.png` | The brand tile file, for your bundler |
 | `vnlogos/banks/<id>.(svg\|png)` | The bank logo file; `<id>-mono` is its one-colour mask |
 | `vnlogos/dishes/<id>.svg` | The dish icon; `<id>-seal.svg` is its round seal logo |
-| `vnlogos/inline` | Every logo as a `data:` URI, one module each: `brandGs25`, `bankVcb`, `dishPhoBo`, `dishPhoBoSeal` |
+| `vnlogos/lines/<id>.svg` | A 24 × 24 line icon in `currentColor` |
+| `vnlogos/inline` | Every logo as a `data:` URI, one module each: `brandGs25`, `bankVcb`, `dishPhoBo`, `dishPhoBoSeal`, `lineKhueVanCac` |
 | `vnlogos/inline/<kind>/<id>` | One logo as a `data:` URI (default export) |
-| `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LogoProvider>` |
+| `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<LogoProvider>` |
 | `vnlogos/meta.json` | All the data as JSON |
 
 ### Data
@@ -293,6 +295,25 @@ dishes.filter((d) => d.region === "nam");     // the 12 southern dishes
 
 The seal text is live SVG text in Bricolage Grotesque, with Be Vietnam Pro, Arial Black and Arial as fallbacks, so it renders in whichever of those the viewer has. The drawings are original artwork made for vnlogos and are MIT licensed with the code.
 
+## Line icons · Di sản
+
+496 line icons of places and culture, 16 for each of 31 provinces and cities as they stand after the merger of 1 July 2025: Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, chợ nổi Cái Răng, Thánh địa Mỹ Sơn and more. Each is a 24 × 24 stroke drawing in `currentColor` (stroke 1.75, the Lucide grid), so it takes the text colour. Browse and copy them at [rinnguyens.github.io/vnlogos/icons](https://rinnguyens.github.io/vnlogos/icons/).
+
+```tsx
+import { lines, getLine } from "vnlogos";
+import { LineIcon } from "vnlogos/react";
+
+getLine("khue-van-cac");
+// { id: "khue-van-cac", name: "Khuê Văn Các", province: "ha-noi", provinceName: "Hà Nội",
+//   region: "bac", oldProvince: "Hà Nội", place: "Văn Miếu – Quốc Tử Giám", logo: { file: "lines/khue-van-cac.svg", … } }
+lines.filter((l) => l.province === "hue");   // the 16 icons of Huế
+
+<LineIcon icon="khue-van-cac" />                         // 24 px, text colour
+<LineIcon icon="cho-noi-cai-rang" size={32} color="#A8541F" />
+```
+
+`LineIcon` draws the file through a CSS mask. An `<img>` would draw it black, because an image can't inherit `currentColor`; inline the SVG or use a mask instead. Line icon ids have their own namespace, so `bun-bo-hue` is both a dish and a line icon. The line icons are original artwork and MIT licensed. The full-colour illustrated versions and seals of each province are sold separately as [vnlogos Pro](https://rinnguyens.github.io/vnlogos/pro/).
+
 ## shadcn registry
 
 Every logo is also a shadcn registry item, holding the same component `npx vnlogos add` writes:
@@ -320,14 +341,15 @@ All the data as one file: `https://cdn.jsdelivr.net/npm/vnlogos@0.1.0/dist/meta.
 - **179 merchant brands** in 23 categories: convenience stores, supermarkets, coffee and tea, fast food, restaurants, hotpot and BBQ, bakeries, bars and karaoke, ride-hailing, e-commerce, electronics, pharmacy and beauty, entertainment, fuel and travel, plus construction, building materials, architecture, furniture, electronics and appliances, computers, electronics chains and telecom. Each is a 512 px square tile. The vector sources of the 80 newer companies are in [extra/](extra/README.md); 19 of them are still letter tiles.
 - **31 MCCs** across the brands.
 - **36 Vietnamese dishes**, 12 per region, each as an SVG icon and an SVG seal logo.
+- **496 line icons** of places and culture from 31 provinces, 24 × 24, `currentColor`.
 
 See them all on the [website](https://rinnguyens.github.io/vnlogos/) or in the [gallery](#gallery) below.
 
 ## Development
 
 ```
-data/            brands.json, banks.json, dishes.json: names, colours, aliases, MCCs, regions
-logos/           brands/<id>.png, banks/<id>.(svg|png), banks/<id>-mono.*, dishes/<id>.svg, dishes/<id>-seal.svg
+data/            brands.json, banks.json, dishes.json, lines.json: names, colours, aliases, MCCs, regions, provinces
+logos/           brands/<id>.png, banks/<id>.(svg|png), banks/<id>-mono.*, dishes/<id>.svg, dishes/<id>-seal.svg, lines/<id>.svg
 src/             core.js (lookups, matchBrand), react.js (components)
 bin/             vnlogos.js (the CLI), component.js (component writer)
 scripts/         build.mjs, test.mjs, readme.mjs, site.mjs

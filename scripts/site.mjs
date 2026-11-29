@@ -16,7 +16,7 @@ const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const SITE = "https://rinnguyens.github.io/vnlogos/";
 const REPO = "https://github.com/RinNguyens/vnlogos";
 const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}`;
-const { brands, banks, dishes } = meta;
+const { brands, banks, dishes, lines } = meta;
 // The bronze-drum mark, inlined so it takes the text colour and follows the theme.
 const DRUM = readFileSync(join(root, "site/assets/favicon.svg"), "utf8").match(/<g[\s\S]*<\/g>/)[0].replace(/\n\s*/g, "");
 const drum = (size) => `<svg class="vn-mark" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${DRUM}</svg>`;
@@ -25,7 +25,7 @@ const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "s
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js"]) cpSync(join(root, "site", f), join(out, f));
+for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js"]) cpSync(join(root, "site", f), join(out, f));
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 cpSync(join(root, "site/assets/favicon.ico"), join(out, "favicon.ico"));
 cpSync(join(root, "logos"), join(out, "logos"), { recursive: true });
@@ -110,6 +110,7 @@ ${styles.map((s) => `<link rel="stylesheet" href="${v(s)}">`).join("\n")}
   <a class="brand" href="${R}./" aria-label="vnlogos home">${drum(28)}<span class="word">vn<span>logos</span></span></a>
   <nav class="nav" aria-label="Main">
     <a href="${R}./#logos"${active === "logos" ? ' aria-current="page"' : ""}>Logos</a>
+    <a href="${R}icons/"${active === "icons" ? ' aria-current="page"' : ""}>Icons</a>
     <a href="${R}docs/"${active === "docs" ? ' aria-current="page"' : ""}>Docs</a>
     <a href="${R}pro/"${active === "pro" ? ' aria-current="page"' : ""}>Pro</a>
   </nav>
@@ -140,7 +141,7 @@ ${body}
       </div>
     </div>
     <nav aria-label="Library"><h4>Library</h4>
-      <a href="${R}./#logos">All logos</a><a href="${R}./#dishes">Dishes</a><a href="${R}./#cards">Card studio</a><a href="${R}./#mcc">MCC lookup</a><a href="${R}./#colours">Brand colours</a><a href="${R}./#ideas">Build ideas</a></nav>
+      <a href="${R}./#logos">All logos</a><a href="${R}./#dishes">Dishes</a><a href="${R}icons/">Line icons</a><a href="${R}./#cards">Card studio</a><a href="${R}./#mcc">MCC lookup</a><a href="${R}./#colours">Brand colours</a><a href="${R}./#ideas">Build ideas</a></nav>
     <nav aria-label="Developers"><h4>Developers</h4>
       <a href="${R}docs/">Docs</a><a href="${R}docs/#cli">CLI</a><a href="${R}docs/#components">React components</a><a href="https://www.npmjs.com/package/vnlogos">npm package</a><a href="${R}docs/#shadcn">shadcn registry</a><a href="${R}docs/#cdn">CDN and JSON</a></nav>
     <nav aria-label="Project"><h4>Project</h4>
@@ -149,7 +150,7 @@ ${body}
       <a href="${R}legal/">Legal notice</a><a href="${R}legal/#trademarks">Trademarks</a><a href="${R}license/">MIT license</a><a href="${R}privacy/">Privacy</a><a href="${R}legal/#removal">Request removal</a></nav>
   </div>
   <div class="fnote">
-    <p>Bank and brand names and logos belong to their owners. They are shown here only to identify the bank or shop, and their use does not imply endorsement. Owners can ask for a change or removal with a <a href="${R}legal/#removal">removal request</a>. The dish drawings are original and <a href="${R}license/">MIT licensed</a>.</p>
+    <p>Bank and brand names and logos belong to their owners. They are shown here only to identify the bank or shop, and their use does not imply endorsement. Owners can ask for a change or removal with a <a href="${R}legal/#removal">removal request</a>. The dish drawings and line icons are original and <a href="${R}license/">MIT licensed</a>.</p>
     <p>Code and data open source on <a href="${REPO}">GitHub</a> · Made in Vietnam by <a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> · v${pkg.version}</p>
   </div>
   <div class="foot">
@@ -774,6 +775,56 @@ for (const e of dishes) {
   }));
 }
 
+// ---------- Line icons (free, MIT) ----------
+{
+  const R = "../";
+  const REG = { bac: "North", trung: "Central", nam: "South" };
+  const fold = (t) => String(t).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
+  const provinces = [...new Map(lines.map((l) => [l.province, { id: l.province, name: l.provinceName, region: l.region }])).values()];
+  const svgOf = (l) => readFileSync(join(root, "logos", l.logo.file), "utf8").trim();
+  const glyph = (l) => svgOf(l).replace(/<title>[^<]*<\/title>\s*/, "").replace(/\s(role|aria-label)="[^"]*"/g, "").replace("<svg ", '<svg aria-hidden="true" focusable="false" ').replace(/\swidth="24" height="24"/, "");
+  const tile = (l) => `<button class="li" type="button" data-copy-label="Copied the ${esc(l.name)} SVG" data-q="${esc(fold(`${l.name} ${l.id} ${l.provinceName} ${l.oldProvince} ${l.place}`))}" title="${esc(l.name)}${l.place ? ` · ${esc(l.place)}` : ""} · ${esc(l.oldProvince)}">${glyph(l)}<span>${esc(l.name)}</span></button>`;
+  const sample = lines.find((l) => l.id === "khue-van-cac") || lines[0];
+  const body = `<main id="main" class="frame">
+  <section class="sec li-hero" aria-labelledby="h-icons">
+    <span class="eyebrow">Free · MIT</span>
+    <h1 id="h-icons">Line icons of every province</h1>
+    <p class="lead">${lines.length} line icons of places, festivals, crafts and food from ${provinces.length} provinces and cities of Vietnam, grouped by the provinces formed on 1 July 2025. Each is a 24 × 24 stroke drawing in <code>currentColor</code>, on the same grid as Lucide, so it takes your text colour. Click one to copy its SVG.</p>
+    <div class="li-tools">
+      <label class="li-search">${icon.search.replace("<svg", '<svg width="16" height="16"')}<span class="sr-only">Filter icons</span><input type="search" placeholder="Filter: chùa, cầu, Huế, chợ nổi…" data-li-filter autocomplete="off"></label>
+      <div class="li-chips" role="group" aria-label="Region">${[["all", "All"], ...Object.entries(REG)].map(([k, label], i) => `<button type="button" class="chip" data-li-region="${k}" aria-pressed="${i === 0}">${label}</button>`).join("")}</div>
+      <span class="li-count" data-li-count>${lines.length} icons</span>
+    </div>
+  </section>
+
+  <section class="sec cross" aria-labelledby="h-use">
+    <div class="sec-head"><div><h2 id="h-use">Use them</h2></div></div>
+    <div class="li-use">
+      ${blk("React", `import { LineIcon } from "vnlogos/react";\n\n<LineIcon icon="${sample.id}" />\n<LineIcon icon="${sample.id}" size={32} color="#A8541F" />`, "tsx")}
+      ${blk("Inline", `import ${sample.id.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())} from "vnlogos/inline/lines/${sample.id}";\n// data:image/svg+xml URI`, "js")}
+      ${blk("CDN", `${CDN}/logos/lines/${sample.id}.svg`, "")}
+    </div>
+    <p class="li-note">An <code>&lt;img&gt;</code> draws the icon black because images can't inherit <code>currentColor</code>. Paste the SVG inline, use <code>LineIcon</code> (a CSS mask), or set it as a mask yourself.</p>
+  </section>
+
+  ${Object.entries(REG).map(([k, label]) => `<section class="sec cross li-region" data-region="${k}" aria-labelledby="h-${k}">
+    <div class="sec-head"><div><span class="eyebrow">${label}</span><h2 id="h-${k}">${provinces.filter((p) => p.region === k).length} provinces</h2></div></div>
+    ${provinces.filter((p) => p.region === k).map((p) => `<div class="li-prov" id="${p.id}">
+      <h3>${esc(p.name)} <a href="${R}pro/${p.id}/">Full drawings in Pro ${icon.arrow.replace("<svg", '<svg width="14" height="14"')}</a></h3>
+      <div class="li-grid">${lines.filter((l) => l.province === p.id).map(tile).join("")}</div>
+    </div>`).join("\n    ")}
+  </section>`).join("\n  ")}
+  <p class="li-empty" data-li-empty hidden>No icon matches. Try a place, a province or a word like “chùa”.</p>
+</main>`;
+  mkdirSync(join(out, "icons"), { recursive: true });
+  writeFileSync(join(out, "icons/index.html"), page({
+    rootPath: R, active: "icons", canonical: "icons/", scripts: ["icons.js"],
+    title: `${lines.length} free line icons of Vietnam's provinces · vnlogos`,
+    description: `${lines.length} MIT line icons of landmarks, festivals, crafts and food from ${provinces.length} Vietnamese provinces and cities, in currentColor on a 24 px grid. SVG, React and data URIs.`,
+    body,
+  }));
+}
+
 // ---------- Pro (paid collection: watermarked previews only, files are sold through Lemon Squeezy) ----------
 // site/pro.json is written by the private heritage repo (tools/publish_pro.py); edit tiers and checkout links here.
 {
@@ -807,6 +858,7 @@ for (const e of dishes) {
     ["Mua xong nhận file thế nào?", "Thanh toán xong, Lemon Squeezy gửi email xác nhận đơn hàng có link tải gói .zip và mã license của bạn."],
     ["Gói Cá nhân được những vùng nào?", "Một vùng bạn chọn trên trang của vùng đó, ví dụ chỉ Huế. Gói Thương mại và Mở rộng gồm mọi vùng đã có và các vùng ra sau."],
     ["Thanh toán bằng gì?", "Thẻ quốc tế qua trang thanh toán của Lemon Squeezy. Giá trên trang tính bằng đồng; số tiền cuối cùng theo loại tiền của bạn hiện ở trang thanh toán trước khi bạn trả."],
+    ["Line icon có mất phí không?", `Không. ${lines.length} line icon của mọi vùng miễn phí theo giấy phép MIT, có trong gói npm vnlogos và trên trang Line icons. Gói trả phí là icon minh hoạ và con dấu.`],
     ["Ảnh trên trang này khác gì file trong gói?", "Ảnh ở đây là PNG nhỏ có đóng dấu vnlogos PRO để xem trước. Trong gói là SVG gốc, PNG nền trong suốt nhiều cỡ và component React, không có dấu."],
     ["Có được bán lại hay chia sẻ file không?", "Không. Bạn dùng hình trong sản phẩm của mình theo gói đã mua, nhưng không bán lại hay chia sẻ lại file gốc, kể cả khi đã chỉnh sửa, và không đăng ký hình làm nhãn hiệu."],
     ["Nơi thờ tự, di tích chiến tranh dùng thế nào?", "Hình nào gắn với nơi thờ tự, tín ngưỡng, di tích chiến tranh hay tưởng niệm đều có ghi chú sử dụng trong gói. Không dùng các hình này cho đồ uống có cồn, cờ bạc hay nội dung chế giễu."],
@@ -821,7 +873,7 @@ for (const e of dishes) {
     <div>
       <span class="pill"><i></i>vnlogos Pro · ${esc(pro.collection)}</span>
       <h1>Văn hoá từng vùng, vẽ tay từng nét.</h1>
-      <p class="sub">${eds.length} tỉnh, thành theo địa giới mới từ 1/7/2025. ${vnd(nIcons)} chủ đề văn hoá và ${nSeals} con dấu, mỗi chủ đề có icon minh hoạ, bản nhỏ và line icon, kèm mốc lịch sử đã đối chiếu nguồn.</p>
+      <p class="sub">${eds.length} tỉnh, thành theo địa giới mới từ 1/7/2025. ${vnd(nIcons)} icon minh hoạ vẽ tay và ${nSeals} con dấu, kèm mốc lịch sử đã đối chiếu nguồn. Line icon của mọi vùng thì <a href="../icons/">miễn phí</a>.</p>
       <div class="pro-cta"><a class="btn solid" href="#vung">Chọn vùng</a><a class="btn" href="#gia">Xem giá · từ ${vnd(from)}đ</a></div>
     </div>
     <div class="pro-seals">${["ninh-binh", "ha-noi", "hue", "ho-chi-minh"].map((id) => eds.find((e) => e.id === id)).filter(Boolean).map((e) => img(`img/${e.id}/`, `seal-${e.seals[0].id}`, `Con dấu ${e.seals[0].name}`)).join("")}</div>
@@ -830,7 +882,7 @@ for (const e of dishes) {
 
   <section class="sec cross" id="vung" aria-labelledby="h-vung">
     <div class="sec-head"><div><span class="eyebrow">${eds.length} VÙNG</span><h2 id="h-vung">Chọn vùng</h2>
-    <p class="lead">Mỗi vùng là một gói riêng: 16 icon minh hoạ, 16 line icon và 4 con dấu. Bấm vào một vùng để xem đủ hình và mốc lịch sử.</p></div></div>
+    <p class="lead">Mỗi vùng là một gói riêng: 16 icon minh hoạ (kèm bản nhỏ) và 4 con dấu. Bấm vào một vùng để xem đủ hình và mốc lịch sử.</p></div></div>
     ${areas.map((a) => `<h3 class="pro-sub">${esc(a)} <small>${eds.filter((e) => e.area === a).length} vùng</small></h3>
     <div class="pro-regions-grid">${eds.filter((e) => e.area === a).map(regionCard).join("")}</div>`).join("\n    ")}
   </section>
@@ -838,9 +890,9 @@ for (const e of dishes) {
   <section class="sec cross" aria-labelledby="h-pack">
     <div class="sec-head"><div><span class="eyebrow">TRONG MỖI GÓI .ZIP</span><h2 id="h-pack">Tải về là dùng được ngay</h2></div></div>
     <div class="pro-facts">
-      <div><b>60</b><span>file SVG mỗi vùng: icon, bản nhỏ, line icon, con dấu</span></div>
+      <div><b>44</b><span>file SVG mỗi vùng: icon, bản nhỏ, con dấu ba bản</span></div>
       <div><b>PNG</b><span>nền trong suốt, từ 24 đến 800 px</span></div>
-      <div><b>60</b><span>component React mỗi vùng, TypeScript, không cần thư viện</span></div>
+      <div><b>${lines.length}</b><span>line icon của mọi vùng: <a href="../icons/">miễn phí, MIT</a></span></div>
       <div><b>${eds.length}</b><span>vùng đã có, thêm dần các vùng còn lại</span></div>
     </div>
     ${blk("React", `import { KhueVanCacIcon, DoanMonLine, HaNoiSeal } from "@/components/vnlogos-pro";
@@ -866,7 +918,7 @@ for (const e of dishes) {
   writeFileSync(join(out, "pro/index.html"), page({
     rootPath: "../", active: "pro", canonical: "pro/", lang: "vi", styles: ["pro.css"], image: "pro/img/og.jpg",
     title: "vnlogos Pro · Di sản văn hoá các tỉnh, thành",
-    description: `${vnd(nIcons)} icon, line icon và ${nSeals} con dấu văn hoá của ${eds.length} tỉnh, thành Việt Nam do vnlogos vẽ tay. SVG, PNG và React.`,
+    description: `${vnd(nIcons)} icon minh hoạ và ${nSeals} con dấu văn hoá của ${eds.length} tỉnh, thành Việt Nam do vnlogos vẽ tay. SVG, PNG và React.`,
     body: indexBody,
   }));
 
@@ -903,9 +955,10 @@ for (const e of dishes) {
   </section>
 
   <section class="sec cross" aria-labelledby="h-lines">
-    <div class="sec-head"><div><span class="eyebrow">24 PX</span><h2 id="h-lines">Line icon</h2>
-    <p class="lead">Một màu theo currentColor, nét 1.75, cùng lưới 24 với Lucide.</p></div></div>
-    <div class="pro-lines"><img src="${base}line-sheet.png" alt="${e.icons.length} line icon của bộ ${esc(e.short)}" width="768" height="192" loading="lazy"></div>
+    <div class="sec-head"><div><span class="eyebrow">MIỄN PHÍ · MIT</span><h2 id="h-lines">Line icon</h2>
+    <p class="lead">Line icon 24 px của ${esc(e.short)} miễn phí cho mọi người, có sẵn trong gói npm <code>vnlogos</code>. Không cần mua gói nào.</p></div>
+    <a class="btn" href="../../icons/#${e.id}">Lấy line icon ${esc(e.short)}</a></div>
+    <div class="pro-li">${lines.filter((l) => l.province === e.id).map((l) => `<span title="${esc(l.name)}">${readFileSync(join(root, "logos", l.logo.file), "utf8").replace(/<title>[^<]*<\/title>\s*/, "").replace(/\s(role|aria-label)="[^"]*"/g, "").replace("<svg ", '<svg aria-hidden="true" ').replace(/\swidth="24" height="24"/, "")}</span>`).join("")}</div>
   </section>
 
   <nav class="sec cross pro-pager" aria-label="Vùng khác">
@@ -917,7 +970,7 @@ for (const e of dishes) {
     writeFileSync(join(out, "pro", e.id, "index.html"), page({
       rootPath: "../../", active: "pro", canonical: `pro/${e.id}/`, lang: "vi", styles: ["pro.css"], image: `pro/img/${e.id}/seal-${e.seals[0].id}.png`,
       title: `${e.name} · vnlogos Pro`,
-      description: `${e.icons.length} icon, line icon và ${e.seals.length} con dấu văn hoá ${e.name} do vnlogos vẽ tay: ${e.icons.slice(0, 5).map((i) => i.name).join(", ")}…`,
+      description: `${e.icons.length} icon minh hoạ và ${e.seals.length} con dấu văn hoá ${e.name} do vnlogos vẽ tay: ${e.icons.slice(0, 5).map((i) => i.name).join(", ")}…`,
       body,
     }));
   });
@@ -974,6 +1027,7 @@ textPage({
       ["Code, CLI, build scripts and this website", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       ["Data: names, colours, statement spellings, MCCs", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       [`Dish icons and seals (${dishes.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
+      [`Line icons of places and culture (${lines.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Bank logos (${banks.length})`, "Each bank", "Trademark. Use only to identify the bank"],
       [`Brand logos (${brands.length})`, "Each brand", "Trademark. Use only to identify the brand"],
     ])}
@@ -1018,6 +1072,7 @@ textPage({
       ["Source code, the CLI and build scripts", "Bank logos in <code>logos/banks/</code>"],
       ["The data in <code>data/*.json</code> and <code>dist/meta.json</code>", "Brand logos in <code>logos/brands/</code>"],
       ["The dish icons and seals in <code>logos/dishes/</code>", "Any bank or brand name used as a trademark"],
+      ["The line icons in <code>logos/lines/</code>", ""],
       ["This website and its bronze-drum mark", ""],
     ])}
     <p>The logos are trademarks of their owners. See the <a href="../legal/#trademarks">legal notice</a> for how to use them.</p>
@@ -1026,7 +1081,7 @@ textPage({
     <ul>
       <li>Use the package, the components and the data in personal, open-source and commercial projects.</li>
       <li>Copy, change and redistribute the code and data, alone or as part of something bigger.</li>
-      <li>Ship the dish drawings in your own app, edited or not.</li>
+      <li>Ship the dish drawings and line icons in your own app, edited or not.</li>
     </ul>
     <p>The one condition: keep the copyright and license notice with substantial copies. Components written by <code>npx vnlogos add</code> are yours to edit and need no notice of their own.</p>
 
@@ -1119,10 +1174,10 @@ textPage({
 // ---------- sitemap.xml, robots.txt ----------
 {
   const proIds = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8")).editions.map((e) => `pro/${e.id}/`);
-  const urls = ["", "docs/", "pro/", ...proIds, ...PAGES.map(([s]) => `${s}/`), ...all.map(({ e }) => `logo/${e.id}/`), ...dishes.map((d) => `logo/${d.id}/`)];
+  const urls = ["", "docs/", "icons/", "pro/", ...proIds, ...PAGES.map(([s]) => `${s}/`), ...all.map(({ e }) => `logo/${e.id}/`), ...dishes.map((d) => `logo/${d.id}/`)];
   writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 }
 
-console.log(`_site: home, docs, pro, ${PAGES.length} text pages, 404, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
+console.log(`_site: home, docs, icons (${lines.length}), pro, ${PAGES.length} text pages, 404, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
 if (!existsSync(join(out, "index.html"))) process.exit(1);

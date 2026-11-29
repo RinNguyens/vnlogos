@@ -1,5 +1,5 @@
 import { createContext, createElement, useContext, useState } from "react";
-import { getBank, getBrand, getDish, logoUrl } from "./index.js";
+import { getBank, getBrand, getDish, getLine, logoUrl } from "./index.js";
 
 const BaseUrl = createContext("/logos");
 
@@ -120,6 +120,24 @@ export function DishLogo({ dish, size = 48, variant = "icon", tile = false, src,
       ...(onTile ? { background: entry.background, borderRadius: Math.round(size * 0.24) } : null),
       ...style,
     },
+  });
+}
+
+/**
+ * Line icon of a place or a piece of culture, 24 × 24, drawn in one colour (the text
+ * colour, or `color`) through a CSS mask.
+ * <LineIcon icon="khue-van-cac" />  ·  <LineIcon icon="cho-noi-cai-rang" size={32} color="#A8541F" />
+ */
+export function LineIcon({ icon, size = 24, color, src, baseUrl, style, ...rest }) {
+  const contextBase = useContext(BaseUrl);
+  const entry = typeof icon === "string" ? getLine(icon) : icon;
+  if (!entry) return null;
+  const mask = `url("${src || logoUrl(entry, baseUrl || contextBase)}") center / contain no-repeat`;
+  return createElement("span", {
+    role: "img",
+    "aria-label": entry.name,
+    ...rest,
+    style: { display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color || "currentColor", WebkitMask: mask, mask, ...style },
   });
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "vnlogos",
   "version": "0.1.0",
-  "description": "Logos of Vietnamese banks, everyday merchant brands and famous dishes, with colours, aliases and MCCs. PNG/SVG files, data URIs and React components.",
+  "description": "Logos of Vietnamese banks, everyday merchant brands and famous dishes, plus line icons of places and culture in every province. PNG/SVG files, data URIs and React components.",
   "keywords": [
     "vietnam",
     "logos",
@@ -15,7 +15,10 @@
     "ngan-hang",
     "vietnamese-food",
     "food-icons",
-    "mon-an"
+    "mon-an",
+    "line-icons",
+    "vietnam-icons",
+    "di-san"
   ],
   "homepage": "https://github.com/RinNguyens/vnlogos#readme",
   "repository": {
@@ -55,6 +58,7 @@
     "./brands/*": "./logos/brands/*",
     "./banks/*": "./logos/banks/*",
     "./dishes/*": "./logos/dishes/*",
+    "./lines/*": "./logos/lines/*",
     "./package.json": "./package.json"
   },
   "files": [
