@@ -4,3 +4,6 @@ dist/
 .DS_Store
 _site/
 .claude/
+
+# Paid heritage collection: never published to GitHub or npm
+premium/

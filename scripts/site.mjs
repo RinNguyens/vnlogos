@@ -17,11 +17,15 @@ const SITE = "https://rinnguyens.github.io/vnlogos/";
 const REPO = "https://github.com/RinNguyens/vnlogos";
 const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}`;
 const { brands, banks, dishes } = meta;
-const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" };
+// The bronze-drum mark, inlined so it takes the text colour and follows the theme.
+const DRUM = readFileSync(join(root, "site/assets/favicon.svg"), "utf8").match(/<g[\s\S]*<\/g>/)[0].replace(/\n\s*/g, "");
+const drum = (size) => `<svg class="vn-mark" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${DRUM}</svg>`;
+const REGION = { bac: "North", trung: "Central", nam: "South" };
+const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam" };
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const f of ["styles.css", "app.js", "home.js", "logo.js", "docs.js"]) cpSync(join(root, "site", f), join(out, f));
+for (const f of ["styles.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js"]) cpSync(join(root, "site", f), join(out, f));
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 cpSync(join(root, "site/assets/favicon.ico"), join(out, "favicon.ico"));
 cpSync(join(root, "logos"), join(out, "logos"), { recursive: true });
@@ -56,6 +60,14 @@ const code = (text, lang = "js") => `<pre data-lang="${lang}"><code>${esc(text)}
 const blk = (title, text, lang, extra = "") =>
   `<div class="blk"><div class="blk-head"><span>${esc(title)}</span><button class="ibtn" type="button" data-copy="@pre" aria-label="Copy ${esc(title)}">${icon.copy}</button></div>${lang ? code(text, lang) : `<pre><code>${esc(text)}</code></pre>`}${extra}</div>`;
 
+// A command with npm / pnpm / yarn / bun tabs. app.js draws the tabs and remembers the pick.
+const PM = [["npm", "npx"], ["pnpm", "pnpm dlx"], ["yarn", "yarn dlx"], ["bun", "bunx"]];
+const tabBlk = (cmds, cls = "") =>
+  `<div class="blk pm${cls ? ` ${cls}` : ""}" data-tabs><div class="blk-head"><div class="tabs" role="tablist" aria-label="Package manager"></div><button class="ibtn" type="button" data-copy="@pre" data-copy-label="Copied the command" aria-label="Copy the command">${icon.copy}</button></div>${cmds.map(([t, cmd], i) => `<pre data-tab="${t}"${i ? " hidden" : ""}><code><span class="dim">$ </span>${cmd}</code></pre>`).join("")}</div>`;
+const pmBlk = (args, cls = "") => tabBlk(PM.map(([t, run]) => [t, `${run} vnlogos ${args}`]), cls);
+// Installing the package with each package manager.
+const installBlk = (cls = "") => tabBlk([["npm", "npm i vnlogos"], ["pnpm", "pnpm add vnlogos"], ["yarn", "yarn add vnlogos"], ["bun", "bun add vnlogos"]], cls);
+
 const bankFiles = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0);
 const TOTAL = brands.length + bankFiles + dishes.length * 2; // files
 const COUNT = brands.length + banks.length; // bank and brand logos
@@ -63,7 +75,7 @@ const ALL = COUNT + dishes.length; // everything in the grid
 const categories = [...new Set(brands.map((b) => b.category))];
 
 // ---------- Layout ----------
-function page({ rootPath, title, description, active, body, scripts = [], image = "assets/xu-512.png", canonical }) {
+function page({ rootPath, title, description, active, body, scripts = [], image = "assets/drum-og.png", canonical }) {
   const R = rootPath;
   const v = (f) => `${R}${f}?v=${stamp(f)}`;
   return `<!doctype html>
@@ -81,8 +93,8 @@ function page({ rootPath, title, description, active, body, scripts = [], image 
 <meta property="og:image" content="${SITE}${image}">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#120d0a">
-<link rel="icon" href="${R}assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" href="${R}assets/favicon-32.png" sizes="32x32">
+<link rel="icon" href="${R}assets/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="${R}assets/favicon.svg">
 <link rel="apple-touch-icon" href="${R}assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,7 +105,7 @@ function page({ rootPath, title, description, active, body, scripts = [], image 
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
-  <a class="brand" href="${R}./" aria-label="vnlogos home"><img src="${R}assets/favicon-32.png" srcset="${R}assets/xu-512.png 4x" alt="" width="28" height="28"><span class="word">vn<span>logos</span></span></a>
+  <a class="brand" href="${R}./" aria-label="vnlogos home">${drum(28)}<span class="word">vn<span>logos</span></span></a>
   <nav class="nav" aria-label="Main">
     <a href="${R}./#logos"${active === "logos" ? ' aria-current="page"' : ""}>Logos</a>
     <a href="${R}docs/"${active === "docs" ? ' aria-current="page"' : ""}>Docs</a>
@@ -108,18 +120,50 @@ function page({ rootPath, title, description, active, body, scripts = [], image 
   </div>
 </div></header>
 ${body}
-<footer class="frame cross foot">
-  <span>Logos are trademarks of their owners. Code and data are MIT. Mascot: Xu.</span>
+<footer class="frame cross site-foot">
+  <div class="nb">
+    <canvas role="img" aria-label="Ninh Bình drawn in dots: the limestone towers of Tràng An, boats on the river at Tam Cốc, the stairs and stone dragon of Hang Múa, and the pagoda tower of Bái Đính."></canvas>
+    <div class="nb-tags" aria-hidden="true"><span>Tràng An</span><span>Tam Cốc</span><span>Hang Múa</span><span>Bái Đính</span></div>
+    <div class="nb-cap"><span class="eyebrow">Ninh Bình</span><p>Tràng An, Tam Cốc, Hang Múa and Bái Đính, drawn in <b class="nb-n">thousands of</b> dots. Drag to look around.</p></div>
+  </div>
+  <div class="fcols">
+    <div class="fbrand">
+      <a class="brand" href="${R}./" aria-label="vnlogos home">${drum(28)}<span class="word">vn<span>logos</span></span></a>
+      <p>Open logos of Vietnamese banks, merchant brands and dishes, with their colours, statement spellings and MCCs. Add one with npx, import the package, or link a file from a CDN.</p>
+      <div class="fsocial">
+        <a class="ibtn" href="${REPO}" aria-label="vnlogos on GitHub">${icon.gh}</a>
+        <a class="ibtn" href="https://www.npmjs.com/package/vnlogos" aria-label="vnlogos on npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z"/></svg></a>
+        <a class="ibtn" href="${R}meta.json" aria-label="All the data as JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></svg></a>
+      </div>
+    </div>
+    <nav aria-label="Library"><h4>Library</h4>
+      <a href="${R}./#logos">All logos</a><a href="${R}./#dishes">Dishes</a><a href="${R}./#cards">Card studio</a><a href="${R}./#mcc">MCC lookup</a><a href="${R}./#colours">Brand colours</a><a href="${R}./#ideas">Build ideas</a></nav>
+    <nav aria-label="Developers"><h4>Developers</h4>
+      <a href="${R}docs/">Docs</a><a href="${R}docs/#cli">CLI</a><a href="${R}docs/#components">React components</a><a href="https://www.npmjs.com/package/vnlogos">npm package</a><a href="${R}docs/#shadcn">shadcn registry</a><a href="${R}docs/#cdn">CDN and JSON</a></nav>
+    <nav aria-label="Project"><h4>Project</h4>
+      <a href="${REPO}">GitHub</a><a href="${REPO}/issues/new?template=add-logo.yml">Suggest a logo</a><a href="${R}contributing/">Contributing</a><a href="${REPO}/issues/new">Report a problem</a></nav>
+    <nav aria-label="Legal"><h4>Legal</h4>
+      <a href="${R}legal/">Legal notice</a><a href="${R}legal/#trademarks">Trademarks</a><a href="${R}license/">MIT license</a><a href="${R}privacy/">Privacy</a><a href="${R}legal/#removal">Request removal</a></nav>
+  </div>
+  <div class="fnote">
+    <p>Bank and brand names and logos belong to their owners. They are shown here only to identify the bank or shop, and their use does not imply endorsement. Owners can ask for a change or removal with a <a href="${R}legal/#removal">removal request</a>. The dish drawings are original and <a href="${R}license/">MIT licensed</a>.</p>
+    <p>Code and data open source on <a href="${REPO}">GitHub</a> · Made in Vietnam by <a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> · v${pkg.version}</p>
+  </div>
+  <div class="foot">
+  <span>Logos are trademarks of their owners. Code and data are MIT.</span>
   <nav aria-label="Footer">
     <a href="${R}docs/">Docs</a>
     <a href="https://www.npmjs.com/package/vnlogos">npm</a>
     <a href="${REPO}">GitHub</a>
     <a href="${REPO}/issues/new?template=add-logo.yml">Suggest a logo</a>
-    <a href="${REPO}/blob/main/TRADEMARKS.md">Trademarks</a>
+    <a href="${R}legal/#trademarks">Trademarks</a>
+    <a href="${R}privacy/">Privacy</a>
   </nav>
+  </div>
 </footer>
 <script src="${v("data.js")}"></script>
 <script src="${v("app.js")}"></script>
+<script src="${v("footer.js")}"></script>
 ${scripts.map((s) => `<script src="${v(s)}"></script>`).join("\n")}
 </body>
 </html>
@@ -140,7 +184,7 @@ function cardArt(kind, e, R) {
   return `<span class="plate${e.oneColour ? " can-mono" : ""}">${f ? `<img src="${R}logos/${f.file}" alt="" loading="lazy">${mask(e, R)}` : `<b>${esc(e.name)}</b>`}</span>`;
 }
 const cardGroup = (kind, e) => (kind === "bank" ? "Banks" : kind === "dish" ? "Dishes" : e.category);
-const cardTag = (kind, e) => (kind === "bank" ? "BANK" : kind === "dish" ? { bac: "BẮC", trung: "TRUNG", nam: "NAM" }[e.region] : e.mccs[0]);
+const cardTag = (kind, e) => (kind === "bank" ? "BANK" : kind === "dish" ? { bac: "NORTH", trung: "CENTRAL", nam: "SOUTH" }[e.region] : e.mccs[0]);
 const card = (kind, e, R) => `<a class="card" href="${R}logo/${e.id}/" data-kind="${kind}" data-cat="${esc(cardGroup(kind, e))}">
   <span class="stage">${cardArt(kind, e, R)}</span>${icon.out}
   <span class="meta"><span>${esc(e.name)}</span><small>${cardTag(kind, e)}</small></span></a>`;
@@ -214,9 +258,9 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const total = lines.reduce((n, l) => n + l.amount, 0);
   const vcb = banks.find((b) => b.id === "vcb");
   const receipt = `<div class="receipt" aria-label="Sample card statement">
-    <div class="rc-head"><span class="rc-bank"><img src="logos/${vcb.logos.color.file}" alt="Vietcombank" height="22"></span><span>SAO KÊ THẺ · 11/2026<br><b>VISA •••• 2048</b></span></div>
+    <div class="rc-head"><span class="rc-bank"><img src="logos/${vcb.logos.color.file}" alt="Vietcombank" height="22"></span><span>CARD STATEMENT · 11/2026<br><b>VISA •••• 2048</b></span></div>
     <ol class="rc-lines">${lines.map((l) => `<li><span class="rc-d">${l.d}</span><a class="rc-m" href="logo/${l.brand.id}/"><img src="thumbs/brands/${l.brand.id}.png" alt="" width="26" height="26" style="background:${l.brand.background}"><span><span class="rc-raw">${esc(l.text)}</span><small>${esc(l.brand.name)} · MCC ${l.brand.mccs[0]}</small></span></a><span class="rc-a">${vnd(l.amount)}</span></li>`).join("")}</ol>
-    <div class="rc-total"><span>TỔNG CỘNG</span><b>${vnd(total)}</b></div>
+    <div class="rc-total"><span>TOTAL</span><b>${vnd(total)}</b></div>
     <label class="rc-try"><span>Try a line</span><input id="match-in" type="text" value="KFC VINCOM THU DUC" autocomplete="off" spellcheck="false"></label>
     <div class="match-out" id="match-out" aria-live="polite"></div>
   </div>`;
@@ -232,20 +276,185 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const brandRail = brands.slice(0, 40).filter((_, i) => i % 2 === 0).map((b) => tag("brand", b));
 
   const counts = new Map(categories.map((c) => [c, brands.filter((b) => b.category === c).length]));
-  const chips = [["all", "All", ALL], ["Banks", "Banks", banks.length], ...categories.map((c) => [c, c, counts.get(c)]), ["Dishes", "Món ăn · Dishes", dishes.length]]
+  const chips = [["all", "All", ALL], ["Banks", "Banks", banks.length], ...categories.map((c) => [c, c, counts.get(c)]), ["Dishes", "Dishes", dishes.length]]
     .map(([k, label, n], i) => `<button class="chip" type="button" data-cat="${esc(k)}" aria-pressed="${i === 0}">${esc(label)} <small>${n}</small></button>`).join("");
 
   const sample = banks.find((b) => b.id === "hsbc");
+
+  // ---- Con số: the library in numbers.
+  const mccCodes = [...new Set(brands.flatMap((b) => b.mccs))].sort();
+  const stats = [
+    [banks.length, "Banks", "card issuers"],
+    [brands.length, "Merchant brands", "shops, cafés and apps"],
+    [dishes.length, "Dishes", "drawn for vnlogos"],
+    [mccCodes.length, "MCC codes", "merchant categories"],
+    [brands.reduce((n, b) => n + b.aliases.length, 0), "Statement spellings", "aliases the matcher knows"],
+    [0, "Dependencies", "in the package"],
+  ];
+  const statsBand = `<section class="stats" aria-label="vnlogos in numbers"><dl>${stats.map(([n, vi, en]) => `<div><dt><span>${vi}</span><small>${en}</small></dt><dd data-count="${n}">${n}</dd></div>`).join("")}</dl></section>`;
+
+  // ---- Thẻ: a card mockup that takes any bank drawn in one colour.
+  const cardBanks = banks.filter((b) => b.oneColour && b.logos.color);
+  const first = cardBanks.find((b) => b.id === "tcb") || cardBanks[0];
+  const markFile = (b) => (b.logos.mono || b.logos.color).file;
+  const ar = (b) => +(b.logos.color.width / b.logos.color.height).toFixed(3);
+  // Same text as cardCode() in home.js.
+  const FIN = { bank: (b) => [b.color, "#ffffff"], black: () => ["#141210", "#ffffff"], gold: () => ["#d6ae5c", "#2a1d0c"], paper: (b) => ["#f6efe2", b.color] };
+  const cardCode = (b, f) => { const [bg, tint] = FIN[f](b); return `import { BankLogo } from "vnlogos/react";\n\n<div className="card" style={{ background: "${bg}" }}>\n  <BankLogo bank="${b.id}" variant="mono" tint="${tint}" height={28} />\n</div>`; };
+  const finishes = [["bank", "Bank colour"], ["black", "Black"], ["gold", "Gold"], ["paper", "Paper"]];
+  const studio = `<section class="cross sec" id="cards" aria-labelledby="studio-title">
+    <div class="sec-head"><div><span class="eyebrow">Card studio</span><h2 id="studio-title">Put any bank on a card</h2>
+      <p class="lead">Pick a bank and a finish. The logo is drawn in one colour through a CSS mask, the way issuers print it on plastic, and the code under the card follows what you pick.</p></div></div>
+    <div class="studio">
+      <div class="studio-stage">
+        <div class="vcard" id="vcard" data-finish="bank" style="--c:${first.color};--a:${first.accent}" role="img" aria-label="Card mockup with the ${esc(first.name)} logo">
+          <svg class="vc-drum" viewBox="0 0 64 64" aria-hidden="true">${DRUM}</svg>
+          <span class="vc-logo mask" id="vc-logo" style="--m:url('logos/${markFile(first)}');--ar:${ar(first)}"></span>
+          <span class="vc-tier">PLATINUM</span>
+          <span class="vc-chip"></span>
+          <svg class="vc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6.5 6.5 0 0 1 0 9M12 5a10 10 0 0 1 0 14M15.5 2.8a13 13 0 0 1 0 18.4"/></svg>
+          <span class="vc-num">9704 •••• •••• 2048</span>
+          <span class="vc-row"><span>NGUYEN VAN AN</span><span><small>VALID THRU</small>11/30</span></span>
+        </div>
+        <p class="vc-note">A mockup for previewing a logo, not any bank's real card design.</p>
+      </div>
+      <div class="studio-ctl">
+        <div class="seg" role="group" aria-label="Card finish" id="vc-finish">${finishes.map(([k, l], i) => `<button type="button" data-finish="${k}" aria-pressed="${i === 0}">${l}</button>`).join("")}</div>
+        <div class="bank-pick" role="group" aria-label="Bank" id="vc-banks">${cardBanks.map((b) => `<button type="button" data-bank="${b.id}" data-name="${esc(b.name)}" data-hex="${b.color}" data-accent="${b.accent}" data-m="logos/${markFile(b)}" data-ar="${ar(b)}" aria-pressed="${b === first}"><i style="background:${b.color}"></i>${esc(b.name)}</button>`).join("")}</div>
+        ${blk("card.tsx", cardCode(first, "bank"), "js").replace("<code>", '<code id="vc-code">')}
+      </div>
+    </div>
+  </section>`;
+
+  // ---- Mã MCC: who charges under each merchant category code.
+  const MCC = {
+    // [short name, the category's longer description]
+    1520: ["General contractors", "Residential and commercial"], 1771: ["Concrete work", "Special trade contractors"], 4121: ["Taxis and ride-hailing", "Taxicabs and limousines"],
+    4511: ["Airlines", "Air carriers"], 4722: ["Travel agencies", "Travel agencies and tour operators"], 4814: ["Telecom", "Telecommunication services"], 4899: ["Cable and streaming", "Cable, satellite and pay TV"],
+    5039: ["Construction materials", "Construction materials, wholesale"], 5045: ["Computers", "Computers and peripherals"], 5211: ["Building materials", "Lumber and building supply"],
+    5300: ["Wholesale clubs", "Warehouse stores"], 5399: ["General merchandise", "Miscellaneous general stores"], 5411: ["Supermarkets", "Grocery stores and supermarkets"], 5462: ["Bakeries", "Bread and pastry shops"],
+    5499: ["Convenience stores", "Miscellaneous food stores"], 5541: ["Fuel", "Service stations"], 5651: ["Clothing", "Family clothing stores"], 5712: ["Furniture", "Furniture and home equipment"],
+    5719: ["Home goods", "Miscellaneous home furnishings"], 5722: ["Appliances", "Household appliance stores"], 5732: ["Electronics", "Electronics stores"], 5812: ["Restaurants", "Eating places"],
+    5813: ["Bars and karaoke", "Drinking places and nightclubs"], 5814: ["Fast food and cafés", "Quick-service restaurants"], 5912: ["Pharmacies", "Drug stores and pharmacies"], 5942: ["Book stores", "Books"],
+    5968: ["Subscriptions", "Continuity and subscription merchants"], 5969: ["Online sellers", "Direct marketing, other"], 5977: ["Cosmetics", "Cosmetic stores"], 7832: ["Cinemas", "Motion picture theatres"],
+    8911: ["Architecture and engineering", "Architectural and engineering services"],
+  };
+  const mccName = (c) => MCC[c] || ["Other", "Other merchants"];
+  const byMcc = new Map(mccCodes.map((c) => [c, brands.filter((b) => b.mccs.includes(c))]));
+  const mcc0 = byMcc.has("5814") ? "5814" : mccCodes[0];
+  const mccTiles = (c) => byMcc.get(c).map((b) => `<a href="logo/${b.id}/" title="${esc(b.name)}"><img src="thumbs/brands/${b.id}.png" alt="" width="44" height="44" loading="lazy" style="background:${b.background}"><span>${esc(b.name)}</span></a>`).join("");
+  const mccCode = (c) => `import { brands } from "vnlogos";\n\n// MCC ${c}: ${mccName(c)[1]}\nconst list = brands.filter((b) => b.mccs.includes("${c}"));\n// → ${byMcc.get(c).length} brands: ${byMcc.get(c).slice(0, 3).map((b) => b.name).join(", ")}${byMcc.get(c).length > 3 ? ", …" : ""}`;
+  const mccSec = `<section class="cross sec" id="mcc" aria-labelledby="mcc-title">
+    <div class="sec-head"><div><span class="eyebrow">Merchant codes</span><h2 id="mcc-title">Look brands up by the code they charge under</h2>
+      <p class="lead">Every card payment is filed under a four-digit merchant category code. Cashback rules, budgets and fraud checks run on it. Pick a code to see which brands in vnlogos use it.</p></div></div>
+    <div class="mcc">
+      <div class="mcc-list" role="group" aria-label="Merchant category codes" id="mcc-list">${mccCodes.map((c) => `<button type="button" data-mcc="${c}" aria-pressed="${c === mcc0}"><b>${c}</b><span>${mccName(c)[0]}<small>${mccName(c)[1]}</small></span><em>${byMcc.get(c).length}</em></button>`).join("")}</div>
+      <div class="mcc-panel">
+        <div class="mcc-head"><b id="mcc-code">${mcc0}</b><span><span id="mcc-vi">${mccName(mcc0)[0]}</span><small id="mcc-en">${mccName(mcc0)[1]} · ${byMcc.get(mcc0).length} brands</small></span></div>
+        ${mccCodes.map((c) => `<div class="mcc-tiles" data-for="${c}"${c === mcc0 ? "" : " hidden"}>${mccTiles(c)}</div>`).join("")}
+        ${blk("mcc.ts", mccCode(mcc0), "js").replace("<code>", '<code id="mcc-snip">')}
+      </div>
+    </div>
+    <script type="application/json" id="mcc-data">${JSON.stringify(Object.fromEntries(mccCodes.map((c) => [c, { vi: mccName(c)[0], en: mccName(c)[1], n: byMcc.get(c).length, code: mccCode(c) }]))).replace(/</g, "\\u003c")}</script>
+  </section>`;
+
+  // ---- Bảng màu: every brand and bank colour, sorted by hue.
+  const hsl = (hex) => {
+    const n = parseInt(hex.slice(1), 16), r = (n >> 16 & 255) / 255, g = (n >> 8 & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    let h = 0;
+    if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [(h * 60 + 360) % 360, s, l];
+  };
+  // Identical colours share one swatch (dozens of tiles sit on plain white).
+  const shared = new Map();
+  for (const s of [
+    ...brands.map((b) => ({ id: b.id, name: b.name, hex: b.background.toUpperCase(), kind: b.category, img: `thumbs/brands/${b.id}.png` })),
+    ...banks.map((b) => ({ id: b.id, name: b.name, hex: b.color.toUpperCase(), kind: "Bank", img: b.logos.color ? `logos/${b.logos.color.file}` : "" })),
+  ]) shared.has(s.hex) ? shared.get(s.hex).more++ : shared.set(s.hex, { ...s, more: 0 });
+  const grey = (c) => c.hsl[1] < 0.15 || c.hsl[2] > 0.94 || c.hsl[2] < 0.08;
+  const swatches = [...shared.values()].map((s) => ({ ...s, hsl: hsl(s.hex) }))
+    .sort((a, b) => {
+      const ga = grey(a), gb = grey(b);
+      if (ga !== gb) return ga ? 1 : -1;
+      if (ga) return b.hsl[2] - a.hsl[2];
+      // Start the circle a little before red, so reds sit together at the front.
+      const ha = Math.floor(((a.hsl[0] + 20) % 360) / 12), hb = Math.floor(((b.hsl[0] + 20) % 360) / 12);
+      return ha - hb || b.hsl[2] - a.hsl[2];
+    });
+  const who = (s) => (s.more ? `${s.name} +${s.more}` : s.name);
+  const nLogos = brands.length + banks.length;
+  const wall = `<section class="cross sec" id="colours" aria-labelledby="cw-title">
+    <div class="sec-head"><div><span class="eyebrow">Colours</span><h2 id="cw-title">${swatches.length} colours from ${nLogos} logos, sorted by hue</h2>
+      <p class="lead">Every tile and bank colour in the library, with repeats merged. Point at one to see whose it is, click to copy the hex. Use it for a fallback tile, a chart series or a theme that matches the logo.</p></div></div>
+    <div class="cw">
+      <div class="cw-grid" id="cw-grid">${swatches.map((s) => `<button type="button" style="background:${s.hex}" data-copy="${s.hex}" data-copy-label="Copied ${s.hex} · ${esc(who(s))}" data-name="${esc(who(s))}" data-kind="${esc(s.more ? `${s.more + 1} logos` : s.kind)}" data-id="${s.id}" data-img="${s.img}" aria-label="${esc(who(s))} ${s.hex}"></button>`).join("")}</div>
+      <div class="cw-read" id="cw-read" aria-live="polite"><span class="cw-chip" style="background:${swatches[0].hex}"></span><span><b>${esc(who(swatches[0]))}</b><small>${swatches[0].hex} · ${esc(swatches[0].kind)}</small></span></div>
+    </div>
+  </section>`;
+
+  // ---- Ý tưởng: what to build, starting from the statement above.
+  const byCat = [...lines.reduce((m, l) => m.set(l.brand.category, (m.get(l.brand.category) || 0) + l.amount), new Map())].sort((a, b) => b[1] - a[1]);
+  const top = byCat[0][1];
+  const plate = (b) => `<span class="ib-plate"><img src="logos/${b.logos.color.file}" alt="${esc(b.name)}" loading="lazy"></span>`;
+  const tiny = (b) => `<img class="ib-sq" src="thumbs/brands/${b.id}.png" alt="${esc(b.name)}" width="30" height="30" loading="lazy" style="background:${b.background}">`;
+  const ideas = [
+    ["Expense tracker", "Turn raw statement lines into brands, logos and categories with one call, then group them by month.", "matchBrand(line.text)", lines.slice(0, 5).map((l) => tiny(l.brand)).join("")],
+    ["Bank picker", "A checkout or transfer form where people pick their bank by its logo, not by a code they have to remember.", "<BankLogo bank={id} height={20} />", ["vcb", "tcb", "mbb", "bidv"].map((id) => banks.find((b) => b.id === id)).filter((b) => b?.logos.color).map(plate).join("")],
+    ["Cashback rules", "Show which shops a card's “5% on dining” really covers, using the MCCs each brand charges under.", 'b.mccs.includes("5812")', ["5812", "5814", "5411", "5541"].map((c) => `<span class="mini">${c}</span>`).join("")],
+    ["Menus and food apps", "Drawn dish icons and round seals for menus, food blogs, recipe apps and travel guides, north to south.", '<DishLogo dish="pho-bo" tile />', dishes.slice(0, 5).map((d) => `<img class="ib-sq" src="logos/${d.logos.icon.file}" alt="${esc(d.name)}" width="30" height="30" loading="lazy" style="background:${d.background}">`).join("")],
+  ];
+  const build = `<section class="cross sec" id="ideas" aria-labelledby="ideas-title">
+    <div class="sec-head"><div><span class="eyebrow">Build with it</span><h2 id="ideas-title">What people build with it</h2>
+      <p class="lead">The statement above, grouped by category, is most of a budgeting app already. Here is that screen, and three more ideas the data is ready for.</p></div></div>
+    <div class="ideas">
+      <div class="phone" aria-label="Sample spending screen built from the statement above">
+        <div class="ph-top"><span>Spending in November</span><b>${vnd(total)}</b></div>
+        <ol class="ph-cats">${byCat.map(([c, n]) => `<li><span>${esc(c)}</span><em>${vnd(n)}</em><i style="--w:${Math.max(6, Math.round((n / top) * 100))}%"></i></li>`).join("")}</ol>
+        <ol class="ph-list">${lines.slice().sort((a, b) => b.amount - a.amount).slice(0, 5).map((l) => `<li><img src="thumbs/brands/${l.brand.id}.png" alt="" width="30" height="30" loading="lazy" style="background:${l.brand.background}"><span>${esc(l.brand.name)}<small>${l.d} · ${esc(l.brand.category)}</small></span><b>−${vnd(l.amount)}</b></li>`).join("")}</ol>
+      </div>
+      <div class="idea-grid">${ideas.map(([title, text, api, art]) => `<div class="idea"><div class="ib-art">${art}</div><h3>${title}</h3><p>${text}</p><code>${esc(api)}</code></div>`).join("")}</div>
+    </div>
+  </section>`;
+
+  // ---- Đóng góp & hỏi đáp.
+  const faq = [
+    ["Can I use these logos in a commercial app?", `The code and data are MIT. The bank and brand logos stay trademarks of their owners: use them to identify the bank or shop, as next to a card or a transaction, and follow the owner's brand guidelines. The dish drawings were made for vnlogos and are MIT with the code. <a href="${REPO}/blob/main/TRADEMARKS.md">Read the trademark notes</a>.`],
+    ["Where do the logos come from?", "Brand tiles are mostly the brand's own app icon from the Vietnamese App Store, or its official logo set on a square tile. Bank logos come from each bank's website or Wikimedia Commons."],
+    ["Do I have to type the accents to search?", "No. Search folds accents and đ, so <code>pho</code> finds Phở, <code>banh mi</code> finds Bánh mì Huỳnh Hoa, and a statement line in capitals still matches its brand. You can also search by MCC, like <code>5812</code>."],
+    ["Does it work offline?", "Yes. The files ship inside the npm package, <code>vnlogos/inline</code> gives every logo as a data URI, and <code>npx vnlogos add</code> writes the image into the component file itself. Nothing is fetched at runtime."],
+    ["I own a brand and want it changed or removed.", `Open a <a href="${REPO}/issues/new?template=removal.yml">removal request</a>. Requests from the owner are handled in the next release.`],
+  ];
+  const help = `<section class="cross sec help" id="contribute" aria-labelledby="help-title">
+    <div class="help-in">
+      <div>
+        <span class="eyebrow">Contribute</span><h2 id="help-title">Missing a logo? Bring it in</h2>
+        <p class="lead">The library grows one issue at a time. If you saw it on a statement and it is not here, it should be.</p>
+        <ol class="steps">
+          <li><b>Open an issue</b><span>Name the bank, brand or dish, and how it is printed on your statement.</span></li>
+          <li><b>Point to an official file</b><span>The brand's website, its app icon or its press kit. No redrawn or fan-made logos.</span></li>
+          <li><b>It ships in the next release</b><span>With colours, aliases and MCCs filled in, and <code>npx vnlogos add</code> picks it up.</span></li>
+        </ol>
+        <div class="downloads"><a class="btn solid" href="${REPO}/issues/new?template=add-logo.yml"><svg class="vn-mark" viewBox="0 0 64 64" width="16" height="16" aria-hidden="true">${DRUM}</svg>Suggest a logo</a><a class="btn" href="${REPO}/blob/main/CONTRIBUTING.md">Contributing guide ${icon.arrow}</a></div>
+      </div>
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <div class="faq">${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</div>
+      </div>
+    </div>
+  </section>`;
+
   const body = `<main id="main" class="frame">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy" data-enter>
-      <span class="pill"><i></i>Made in Việt Nam · ${COUNT} logos · MIT</span>
+      <span class="pill"><i></i>Made in Vietnam · ${COUNT} logos · MIT</span>
       <h1 id="hero-title">Every logo on a Vietnamese card statement</h1>
-      <p class="viet" lang="vi">Logo ngân hàng &amp; thương hiệu Việt</p>
+      <p class="viet">Vietnamese bank &amp; brand logos</p>
       <p class="sub">${banks.length} banks and ${brands.length} merchant brands, from Vietcombank to the bánh mì stall, with their colours, statement spellings and MCCs. Download a file, or add a React component with one command.</p>
       <form class="find" role="search" action="#logos" id="hero-find"><label class="sr-only" for="hero-q">Search logos</label>${icon.search}
         <input id="hero-q" type="search" placeholder="vietcombank, phở, 5812…" autocomplete="off" spellcheck="false"><button type="submit">Search</button></form>
-      <div class="cmd"><code>$ npx vnlogos add <b>vcb</b></code><button class="ibtn" type="button" data-copy="npx vnlogos add vcb" data-copy-label="Copied the command" aria-label="Copy the command">${icon.copy}</button><a class="hero-more" href="docs/">Docs ${icon.arrow}</a></div>
+      <div class="pm-row"><span class="pm-label" id="install-label">Install vnlogos</span>${installBlk("hero-pm").replace("data-tabs>", 'data-tabs role="group" aria-labelledby="install-label">')}</div>
     </div>
     <div class="drum" aria-hidden="true">
       ${drum()}
@@ -260,9 +469,11 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     ${rail(brandRail, true, 80)}
   </section>
 
+  ${statsBand}
+
   <section class="cross sec statement" aria-labelledby="st-title">
     <div class="st-copy">
-      <span class="eyebrow" lang="vi">Sao kê · the statement</span>
+      <span class="eyebrow">The statement</span>
       <h2 id="st-title">Reads the statement your bank prints</h2>
       <p class="lead">Banks print merchant names in capitals, without accents, with a terminal code tacked on. <code>matchBrand()</code> finds the brand anyway, and every brand comes with its logo, colours and MCC.</p>
       ${blk("statement.ts", `import { matchBrand } from "vnlogos";\n\nmatchBrand("POS GS25 NGUYEN TRAI Q1");\n// → { id: "gs25", name: "GS25", mccs: ["5499"], … }\n\nmatchBrand("Bánh mì Huỳnh Hoa")?.id;\n// → "banh-mi-huynh-hoa"`, "js")}
@@ -270,8 +481,10 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     ${receipt}
   </section>
 
+  ${studio}
+
   <section class="cross sec" id="logos" aria-labelledby="logos-title">
-    <div class="sec-head"><div><span class="eyebrow" lang="vi">Tra cứu · browse</span><h2 id="logos-title">Browse ${ALL} logos</h2>
+    <div class="sec-head"><div><span class="eyebrow">Browse</span><h2 id="logos-title">Browse ${ALL} logos</h2>
       <p class="lead">Search by name, by how it is written on a statement, or by MCC. Open a logo for its colours, files and code.</p></div></div>
     <div class="bar">
       <label class="find"><span class="sr-only">Search logos</span>${icon.search}<input id="q" type="search" placeholder="Search ${ALL} logos…" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
@@ -283,15 +496,19 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
       <p class="empty" id="empty" hidden>No logo matches that yet. <a href="${REPO}/issues/new?template=add-logo.yml">Suggest it</a>.</p></div>
   </section>
 
+  ${mccSec}
+
   <section class="cross sec" id="dishes" aria-labelledby="dishes-title">
-    <div class="sec-head"><div><span class="eyebrow" lang="vi">Món ăn · dishes</span><h2 id="dishes-title">${dishes.length} dishes, north to south</h2>
-      <p class="lead">Phở to cà phê sữa đá, drawn for vnlogos. Each dish has an icon on a clear ground and a round seal with its name and hometown, both SVG.</p></div></div>
-    <div class="regions">${Object.entries(REGION).map(([k, label]) => `<div class="region"><h3 lang="vi">${label}</h3><div class="seals">${dishes.filter((d) => d.region === k).map((d) => `<a href="logo/${d.id}/" title="${esc(d.name)} · ${esc(d.place)}"><img src="logos/${d.logos.seal.file}" alt="${esc(d.name)}" width="96" height="96" loading="lazy"></a>`).join("")}</div></div>`).join("")}</div>
+    <div class="sec-head"><div><span class="eyebrow">Dishes</span><h2 id="dishes-title">${dishes.length} dishes, north to south</h2>
+      <p class="lead">From beef noodle soup to iced milk coffee, drawn for vnlogos. Each dish has an icon on a clear ground and a round seal with its name and hometown, both SVG.</p></div></div>
+    <div class="regions">${Object.entries(REGION).map(([k, label]) => `<div class="region"><h3>${label}</h3><div class="seals">${dishes.filter((d) => d.region === k).map((d) => `<a href="logo/${d.id}/" title="${esc(d.name)} · ${esc(d.place)}"><img src="logos/${d.logos.seal.file}" alt="${esc(d.name)}" width="96" height="96" loading="lazy"></a>`).join("")}</div></div>`).join("")}</div>
     ${blk("dish.tsx", `import { DishLogo } from "vnlogos/react";\n\n<DishLogo dish="pho-bo" size={48} tile />\n<DishLogo dish="bun-bo-hue" variant="seal" size={96} />`, "js")}
   </section>
 
+  ${wall}
+
   <section class="cross sec" aria-labelledby="ways-title">
-    <div class="sec-head"><div><span class="eyebrow" lang="vi">Cách dùng · use it</span><h2 id="ways-title">One logo, every way you ship it</h2>
+    <div class="sec-head"><div><span class="eyebrow">Use it</span><h2 id="ways-title">One logo, every way you ship it</h2>
       <p class="lead">Write a component into your project, import from the package, or link the file from a CDN.</p></div></div>
     <div class="ways">
       <div class="box">
@@ -308,6 +525,10 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
       </div>
     </div>
   </section>
+
+  ${build}
+
+  ${help}
 </main>`;
   writeFileSync(join(out, "index.html"), page({
     rootPath: R, active: "logos", canonical: "",
@@ -398,7 +619,7 @@ for (const { kind, e } of all) {
     </div>
     <div>
       <div class="facts">${facts.map(([k, v]) => `<div class="fact"><span>${k}</span><span class="val">${v}</span></div>`).join("")}</div>
-      <div class="side-cta"><img src="${R}assets/favicon-32.png" srcset="${R}assets/xu-512.png 4x" alt="" width="46" height="46"><p><b>Missing a logo?</b>Suggest a bank or brand and we will add it. <a href="${REPO}/issues/new?template=add-logo.yml">Open an issue</a></p></div>
+      <div class="side-cta">${drum(46)}<p><b>Missing a logo?</b>Suggest a bank or brand and we will add it. <a href="${REPO}/issues/new?template=add-logo.yml">Open an issue</a></p></div>
     </div>
   </section>
 
@@ -407,7 +628,7 @@ for (const { kind, e } of all) {
     <p class="lead" style="margin-bottom:22px">${color ? `Add it as a component, import it from the package, or link the file.` : `There is no file yet. The package components print the name until one is added.`}</p>
     ${color ? `<div class="use">
       <div class="col">
-        ${blk("CLI", `npx vnlogos add ${e.id}`)}
+        ${pmBlk(`add ${e.id}`)}
         <p class="blk-note">Writes <code>components/logos/${e.id}.${"tsx"}</code> with the logo inside (<code>.jsx</code> without a tsconfig). Also <code>pnpm dlx</code>, <code>yarn dlx</code>, <code>bunx</code>.</p>
         ${blk("React", usage, "js")}
         ${blk("shadcn", `npx shadcn@latest add ${SITE}r/${e.id}.json`)}
@@ -450,10 +671,10 @@ for (const e of dishes) {
   mkdirSync(dir, { recursive: true });
   const name = componentName(e.id);
   const { icon: ic, seal } = e.logos;
-  const desc = `${e.name} (${e.english}) is a dish from ${e.place}, ${REGION[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`;
+  const desc = `${e.name} (${e.english}) is a dish from ${e.place}, in ${REGION_LONG[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`;
   const swatch = (label, hex) => `<button class="swatch" type="button" data-copy="${hex}" data-copy-label="Copied ${hex}" aria-label="Copy ${label} ${hex}"><i style="background:${hex}"></i>${hex}</button>`;
   const facts = [
-    ["Tên món", `<span lang="vi">${esc(e.name)}</span>`],
+    ["Name", `<span lang="vi">${esc(e.name)}</span>`],
     ["English", esc(e.english)],
     ["Region", `<a class="mini" href="${R}./#logos" data-goto-cat="Dishes">${REGION[e.region]}</a> <span class="mini">${esc(e.place)}</span>`],
     ["Tile colour", swatch("tile colour", e.background)],
@@ -468,7 +689,7 @@ for (const e of dishes) {
   <div class="page-head">
     <nav class="crumbs" aria-label="Breadcrumb"><a class="back" href="${R}./#logos">${icon.back} Back</a><a href="${R}./#logos">Logos</a>/<a href="${R}./#logos" data-goto-cat="Dishes">Dishes</a>/<b>${esc(e.name)}</b></nav>
     <h1 lang="vi">${esc(e.name)}</h1>
-    <p lang="vi">${esc(e.description)}</p>
+    <p>${esc(desc)}</p>
   </div>
   <section class="show" aria-label="Preview and details" style="--brand:${e.background}">
     <div class="viewer">
@@ -487,7 +708,7 @@ for (const e of dishes) {
     </div>
     <div>
       <div class="facts">${facts.map(([k, v]) => `<div class="fact"><span>${k}</span><span class="val">${v}</span></div>`).join("")}</div>
-      <div class="side-cta"><img src="${R}assets/favicon-32.png" srcset="${R}assets/xu-512.png 4x" alt="" width="46" height="46"><p><b>Missing a dish?</b>Suggest one and we will draw it. <a href="${REPO}/issues/new?template=add-logo.yml">Open an issue</a></p></div>
+      <div class="side-cta">${drum(46)}<p><b>Missing a dish?</b>Suggest one and we will draw it. <a href="${REPO}/issues/new?template=add-logo.yml">Open an issue</a></p></div>
     </div>
   </section>
 
@@ -496,7 +717,7 @@ for (const e of dishes) {
     <p class="lead" style="margin-bottom:22px">Add it as a component, import it from the package, or link the file.</p>
     <div class="use">
       <div class="col">
-        ${blk("CLI", `npx vnlogos add ${e.id}`)}
+        ${pmBlk(`add ${e.id}`)}
         <p class="blk-note">Writes <code>components/logos/${e.id}.tsx</code> with the icon and the seal inside (<code>.jsx</code> without a tsconfig).</p>
         ${blk("React", usage, "js")}
         ${blk("shadcn", `npx shadcn@latest add ${SITE}r/${e.id}.json`)}
@@ -509,7 +730,7 @@ for (const e of dishes) {
     </div>
   </section>
 
-  <section class="cross sec" aria-labelledby="rel-title"><div class="sec-head"><h2 id="rel-title" lang="vi">Món ${REGION[e.region].replace("Miền ", "miền ")} khác</h2></div><div class="grid">${related}</div>
+  <section class="cross sec" aria-labelledby="rel-title"><div class="sec-head"><h2 id="rel-title">More dishes from ${REGION_LONG[e.region]}</h2></div><div class="grid">${related}</div>
     <p class="tm">The dish drawings are original artwork made for vnlogos and are MIT licensed with the code.</p></section>
 </main>`;
   writeFileSync(join(dir, "index.html"), page({
@@ -549,5 +770,205 @@ for (const e of dishes) {
   }));
 }
 
-console.log(`_site: home, docs, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
+// ---------- Legal, license, privacy, contributing ----------
+// One layout for the small text pages: a side menu of all of them, the page, and its contents.
+const UPDATED = "28 November 2026";
+const PAGES = [
+  ["legal", "Legal notice"],
+  ["license", "MIT license"],
+  ["privacy", "Privacy"],
+  ["contributing", "Contributing"],
+];
+const tbl = (head, rows) => `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+function textPage({ slug, title, description, intro, body }) {
+  const R = "../";
+  const side = `<aside class="side" id="side" aria-label="Pages">
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-links">${esc(title)}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="side-links" id="side-links">
+      <h5>Legal and project</h5>
+      ${PAGES.map(([s, t]) => `<a href="${R}${s}/"${s === slug ? ' class="on" aria-current="page"' : ""}>${t}</a>`).join("")}
+      <h5>Elsewhere</h5>
+      <a href="${R}docs/">Docs</a>
+      <a href="${REPO}">GitHub</a>
+    </div>
+  </aside>`;
+  const html = `<div class="frame docs text-page">
+  ${side}
+  <main id="main" class="doc">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${R}">vnlogos</a>/<b>${esc(title)}</b></nav>
+    <h1>${esc(title)}</h1>
+    <p class="intro">${intro}</p>
+    <p class="updated">Last updated ${UPDATED}</p>
+    ${body}
+  </main>
+  <nav class="toc" aria-label="On this page"><h5>On this page</h5><div id="toc"></div></nav>
+</div>`;
+  mkdirSync(join(out, slug), { recursive: true });
+  writeFileSync(join(out, slug, "index.html"), page({ rootPath: R, active: "", canonical: `${slug}/`, title: `${title} · vnlogos`, description, body: html, scripts: ["docs.js"] }));
+}
+
+const removalUrl = `${REPO}/issues/new?template=removal.yml`;
+const addUrl = `${REPO}/issues/new?template=add-logo.yml`;
+
+textPage({
+  slug: "legal", title: "Legal notice",
+  description: "What the MIT license covers in vnlogos, how bank and brand logos may be used, where they come from, and how owners can ask for a change or removal.",
+  intro: "The short version: the code, the data and the dish drawings are MIT licensed. Every bank and brand logo belongs to its owner and is here only so apps can show which bank or shop they mean.",
+  body: `
+    <h2 id="summary">What is covered by what</h2>
+    ${tbl(["Part", "Belongs to", "Terms"], [
+      ["Code, CLI, build scripts and this website", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
+      ["Data: names, colours, statement spellings, MCCs", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
+      [`Dish icons and seals (${dishes.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
+      [`Bank logos (${banks.length})`, "Each bank", "Trademark. Use only to identify the bank"],
+      [`Brand logos (${brands.length})`, "Each brand", "Trademark. Use only to identify the brand"],
+    ])}
+
+    <h2 id="trademarks">Trademarks and logo use</h2>
+    <p>Every logo in <code>logos/banks/</code> and <code>logos/brands/</code> is a trademark or registered trademark of its owner. The MIT license grants no rights to any of them.</p>
+    <p>The logos are collected so an app can identify a bank or merchant, for example next to a card, a payment or a line on a statement. That is the use they are meant for.</p>
+    <ul>
+      <li><b>Do</b> show a logo beside the bank or shop it stands for, at a size and colour that keeps it recognisable.</li>
+      <li><b>Do</b> read the owner's brand guidelines before you ship, and follow them where they are stricter than this page.</li>
+      <li><b>Don't</b> use a logo to suggest a partnership, sponsorship or endorsement that does not exist.</li>
+      <li><b>Don't</b> alter a logo in a way that misrepresents the brand, or use it as your own product's mark.</li>
+    </ul>
+
+    <h2 id="sources">Where the logos come from</h2>
+    <p><b>Brand tiles</b> are mostly the brand's official app icon on the Vietnamese App Store. Where there is no suitable icon, the brand's own logo file from its website, its group's website or Wikimedia Commons is set on a square tile in the brand colour. A few were redrawn as vector from the official file, and a handful are letter tiles because no official logo was found. Each source is listed in <code>extra/sources.json</code> in the repository.</p>
+    <p><b>Bank logos</b> come from each bank's website or Wikimedia Commons. Very large PNGs were scaled down to 240 px high.</p>
+
+    <h2 id="affiliation">No affiliation</h2>
+    <p>vnlogos is an independent open-source project. It is not affiliated with, endorsed by or sponsored by any bank, card network or brand it includes, and none of them has reviewed this site.</p>
+
+    <h2 id="accuracy">Accuracy of the data</h2>
+    <p>Colours, statement spellings and merchant category codes are collected from public sources and real statements. They can be incomplete or out of date, and a merchant may charge under a different MCC at a different terminal. Use them for display, grouping and search, and check with your bank or acquirer before you rely on an MCC for payments, rewards or compliance.</p>
+    <p>Everything is provided as is, without warranty of any kind, as the <a href="../license/">MIT license</a> says.</p>
+
+    <h2 id="removal">Removal requests</h2>
+    <p>If you own a brand and want its logo changed or removed, <a href="${removalUrl}">open a removal request</a>. Say which logo, what you would like done, and how you are connected to the brand. Requests from the owner are handled in the next release, and the logo is also removed from this website.</p>
+    <p>Spotted a wrong colour, an outdated logo or a bad statement spelling? <a href="${REPO}/issues/new">Open an issue</a> instead; anyone can report those.</p>
+
+    <h2 id="contact">Contact</h2>
+    <p>vnlogos is run in the open on <a href="${REPO}">GitHub</a>. Issues are the fastest way to reach the maintainer, and every change is visible in the repository history.</p>`,
+});
+
+const licenseText = readFileSync(join(root, "LICENSE"), "utf8").trim();
+textPage({
+  slug: "license", title: "MIT license",
+  description: "The MIT license for vnlogos: what it covers (code, data, dish drawings), what it does not (bank and brand logos), and the full license text.",
+  intro: "vnlogos is free to use, copy, change and sell, in open-source and commercial projects alike, as long as the copyright notice comes along. The bank and brand logos are the exception.",
+  body: `
+    <h2 id="covers">What it covers</h2>
+    ${tbl(["Covered by MIT", "Not covered"], [
+      ["Source code, the CLI and build scripts", "Bank logos in <code>logos/banks/</code>"],
+      ["The data in <code>data/*.json</code> and <code>dist/meta.json</code>", "Brand logos in <code>logos/brands/</code>"],
+      ["The dish icons and seals in <code>logos/dishes/</code>", "Any bank or brand name used as a trademark"],
+      ["This website and its bronze-drum mark", ""],
+    ])}
+    <p>The logos are trademarks of their owners. See the <a href="../legal/#trademarks">legal notice</a> for how to use them.</p>
+
+    <h2 id="you-can">What you can do</h2>
+    <ul>
+      <li>Use the package, the components and the data in personal, open-source and commercial projects.</li>
+      <li>Copy, change and redistribute the code and data, alone or as part of something bigger.</li>
+      <li>Ship the dish drawings in your own app, edited or not.</li>
+    </ul>
+    <p>The one condition: keep the copyright and license notice with substantial copies. Components written by <code>npx vnlogos add</code> are yours to edit and need no notice of their own.</p>
+
+    <h2 id="text">License text</h2>
+    ${blk("LICENSE", licenseText)}`,
+});
+
+textPage({
+  slug: "privacy", title: "Privacy",
+  description: "vnlogos has no accounts, cookies, analytics or ads. What the website stores in your browser, which third parties it loads, and what the npm package does on your machine.",
+  intro: "This website has no accounts, no forms, no cookies, no analytics and no ads. The npm package and the CLI make no network requests of their own.",
+  body: `
+    <h2 id="collect">What this site collects</h2>
+    <p>Nothing about you. There is no sign-in, no tracking script, no advertising and nothing you can submit. Searching, filtering and copying all happen in your browser.</p>
+
+    <h2 id="storage">Stored in your browser</h2>
+    <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
+    ${tbl(["Key", "What it remembers"], [
+      ["<code>vn-theme</code>", "Dark or light theme, once you switch it"],
+      ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
+    ])}
+    <p>Clear your site data in the browser to remove them.</p>
+
+    <h2 id="third-parties">Third parties</h2>
+    <ul>
+      <li><b>GitHub Pages</b> hosts the site. Like any web server it receives your IP address and browser details when a page loads; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+      <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
+      <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
+    </ul>
+
+    <h2 id="package">The package and the CLI</h2>
+    <p>The <code>vnlogos</code> package is data, files and components. It has no dependencies, no telemetry and no network code. <code>npx vnlogos add</code> writes files into your project and does nothing else; npm, pnpm, yarn or bun download the package from the npm registry as for any other package.</p>
+
+    <h2 id="changes">Changes</h2>
+    <p>If this ever changes, for example if the site adds privacy-friendly analytics, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>.</p>`,
+});
+
+textPage({
+  slug: "contributing", title: "Contributing",
+  description: "How to suggest a logo, add or update a bank or brand, draw a dish, and work on the vnlogos code.",
+  intro: "vnlogos grows one logo at a time. If you saw a bank or shop on a statement and it is not here, it should be. You can suggest it in a minute, or add it yourself with a pull request.",
+  body: `
+    <h2 id="suggest">Suggest a logo</h2>
+    <p>The quickest way: <a href="${addUrl}">open an issue</a> with the name of the bank, brand or dish, how it is printed on your statement, and a link to an official logo if you have one. That is all the maintainer needs.</p>
+
+    <h2 id="add">Add or update a logo</h2>
+    <ol>
+      <li><b>Pick an id.</b> Lower case, kebab-case, no diacritics: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Banks use their short code: <code>vcb</code>, <code>tcb</code>.</li>
+      <li><b>Add the file.</b> A brand is <code>logos/brands/&lt;id&gt;.png</code>, square and at least 512 px. A bank is <code>logos/banks/&lt;id&gt;.svg</code> (preferred) or a PNG at most 240 px high; if a one-colour fill would cover a detail, add a mask as <code>&lt;id&gt;-mono.svg</code>. SVGs must not contain scripts.</li>
+      <li><b>Add the data</b> to <code>data/brands.json</code> or <code>data/banks.json</code>: name, colours, statement spellings, category and MCCs for a brand; colours and the credit-card page for a bank.</li>
+      <li><b>Run the checks.</b> The build fails on a missing file, a bad colour, a duplicate id or a tile that is not square.</li>
+      <li><b>Open a pull request</b> with a link to where the logo came from.</li>
+    </ol>
+    ${blk("Terminal", "npm test\nnpm run readme")}
+
+    <h2 id="sources">Sources we accept</h2>
+    <ul>
+      <li>The brand's own website or press kit.</li>
+      <li>Its official App Store or Google Play icon.</li>
+      <li>Wikimedia Commons.</li>
+    </ul>
+    <p>No redrawn, fan-made, AI-generated or seasonal versions. The <a href="../legal/#sources">legal notice</a> explains why.</p>
+
+    <h2 id="dishes">Draw a dish</h2>
+    <p>Dishes are drawn for vnlogos, so the rules are about style rather than sources. Each dish has two SVGs on a 200 × 200 view box: <code>logos/dishes/&lt;id&gt;.svg</code>, the dish in three-quarter view on a clear ground, and <code>&lt;id&gt;-seal.svg</code>, the same drawing in a round stamp with the region's colour, the name on top and the hometown below. Prefix every internal id with <code>&lt;id&gt;-</code> so drawings can share a page, then add the entry to <code>data/dishes.json</code>.</p>
+
+    <h2 id="code">Work on the code</h2>
+    <p>The package has no runtime dependencies; keep it that way. <code>scripts/build.mjs</code> turns <code>data/</code> and <code>logos/</code> into <code>dist/</code>, and <code>src/</code> holds the hand-written parts. The website lives in <code>site/</code>.</p>
+    ${blk("Terminal", "npm run site\npython3 -m http.server -d _site")}
+    <p>By contributing you agree that your code and data are released under the <a href="../license/">MIT license</a>.</p>`,
+});
+
+// ---------- 404 ----------
+// GitHub Pages serves this for any missing path, so links here are absolute to the site root.
+{
+  const R = new URL(SITE).pathname;
+  const pick = dishes.filter((_, i) => i % 6 === 0).slice(0, 6);
+  const body = `<main id="main" class="frame lost">
+    <div class="lost-in">
+      <span class="eyebrow">404 · page not found</span>
+      <h1>This page took a wrong turn</h1>
+      <p class="lead">The link may be old, or the logo may have a new id. Search the library, or start from one of these.</p>
+      <div class="downloads"><button class="btn solid" type="button" data-palette>${icon.search} Search logos</button><a class="btn" href="${R}">Home</a><a class="btn" href="${R}docs/">Docs</a><a class="btn" href="${addUrl}">Suggest a logo</a></div>
+      <div class="lost-seals">${pick.map((d) => `<a href="${R}logo/${d.id}/" title="${esc(d.name)}"><img src="${R}logos/${d.logos.seal.file}" alt="${esc(d.name)}" width="84" height="84"></a>`).join("")}</div>
+    </div>
+  </main>`;
+  writeFileSync(join(out, "404.html"), page({ rootPath: R, active: "", canonical: "404.html", title: "Page not found · vnlogos", description: "This page does not exist.", body }));
+}
+
+// ---------- sitemap.xml, robots.txt ----------
+{
+  const urls = ["", "docs/", ...PAGES.map(([s]) => `${s}/`), ...all.map(({ e }) => `logo/${e.id}/`), ...dishes.map((d) => `logo/${d.id}/`)];
+  writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+  writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
+}
+
+console.log(`_site: home, docs, ${PAGES.length} text pages, 404, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
 if (!existsSync(join(out, "index.html"))) process.exit(1);

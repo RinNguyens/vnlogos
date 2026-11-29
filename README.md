@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="site/assets/xu-512.png" width="112" height="112" alt="Xu, the vnlogos mascot">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/drum-512-light.png">
+    <img src="site/assets/drum-512.png" width="112" height="112" alt="vnlogos: a Đông Sơn bronze drum">
+  </picture>
 </p>
 
 <h1 align="center">vnlogos</h1>
@@ -328,7 +331,7 @@ logos/           brands/<id>.png, banks/<id>.(svg|png), banks/<id>-mono.*, dishe
 src/             core.js (lookups, matchBrand), react.js (components)
 bin/             vnlogos.js (the CLI), component.js (component writer)
 scripts/         build.mjs, test.mjs, readme.mjs, site.mjs
-site/            the website: styles, scripts, docs page, Xu favicon
+site/            the website: styles, scripts, docs page, bronze-drum favicon
 ```
 
 | Command | Does |
@@ -553,4 +556,4 @@ Icon and seal for each dish. Original artwork, MIT.
 
 ---
 
-<p align="center"><sub>Mascot: Xu. Code and data: MIT. Logos: their owners.</sub></p>
+<p align="center"><sub>Code and data: MIT. Logos: their owners.</sub></p>

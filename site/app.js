@@ -66,7 +66,8 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-copy]");
     if (!b) return;
-    const from = b.dataset.copy === "@pre" ? b.closest(".blk").querySelector("pre:not([hidden])").textContent : b.dataset.copy;
+    // A shell prompt ("$ ") is shown, never copied.
+    const from = b.dataset.copy === "@pre" ? b.closest(".blk").querySelector("pre:not([hidden])").textContent.replace(/^\$ /gm, "") : b.dataset.copy;
     copy(from, b.dataset.copyLabel || "Copied");
   });
 
@@ -84,15 +85,33 @@
   }
   document.querySelectorAll("pre[data-lang] code").forEach(paint);
 
-  // Tabbed code blocks (package managers), remembered.
+  // Tabbed code blocks (package managers): remembered, and every block on the page follows one pick.
+  const PM_ICON = {
+    npm: '<path fill="currentColor" fill-rule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z"/>',
+    npx: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="17" rx="2.5"/><path d="m7 9.5 3 2.5-3 2.5M12.5 15h4.5"/></g>',
+    pnpm: '<g fill="currentColor"><path d="M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM16 9h6v6h-6z"/><path opacity=".45" d="M9 9h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z"/></g>',
+    yarn: '<g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="12" cy="12" r="9.2" stroke-width="2"/><path stroke-width="1.6" d="M6.4 9.6c3 .7 7.4-.2 10.6-3M5.6 13.4c3.6.8 8.6-.1 12.6-3.3M7.6 17.4c3 .1 6.8-1 9.6-3.6"/></g>',
+    bun: '<path fill="currentColor" fill-rule="evenodd" d="M12 4.5c5.2 0 9.5 3.3 9.5 7.9S17.2 19.5 12 19.5 2.5 17 2.5 12.4 6.8 4.5 12 4.5zM9.1 11.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm5.8 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/>',
+  };
   let pm = "npm";
   try { pm = localStorage.getItem("vn-pm") || "npm"; } catch {}
+  const pickers = [];
   document.querySelectorAll(".blk[data-tabs]").forEach((blk) => {
     const tabs = blk.querySelector(".tabs"), pres = [...blk.querySelectorAll("pre[data-tab]")];
-    tabs.innerHTML = pres.map((p) => `<button type="button" role="tab" data-tab="${p.dataset.tab}">${p.dataset.tab}</button>`).join("");
-    const pick = (n) => { tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === n)); pres.forEach((p) => (p.hidden = p.dataset.tab !== n)); };
+    tabs.innerHTML = pres.map((p) => { const t = p.dataset.tab; return `<button type="button" role="tab" data-tab="${t}">${PM_ICON[t] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${PM_ICON[t]}</svg>` : ""}${t}</button>`; }).join("");
+    const pick = (n) => {
+      if (!pres.some((p) => p.dataset.tab === n)) return;
+      tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === n));
+      pres.forEach((p) => (p.hidden = p.dataset.tab !== n));
+    };
+    pickers.push(pick);
     pick(pres.some((p) => p.dataset.tab === pm) ? pm : pres[0].dataset.tab);
-    tabs.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; pick(b.dataset.tab); try { localStorage.setItem("vn-pm", b.dataset.tab); } catch {} });
+    tabs.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      pickers.forEach((f) => f(b.dataset.tab));
+      try { localStorage.setItem("vn-pm", b.dataset.tab); } catch {}
+    });
   });
 
   // ---------- Theme ----------
@@ -150,5 +169,5 @@
   });
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll("[data-mod]").forEach((k) => (k.textContent = "Ctrl"));
 
-  window.VN = { DATA, ROOT, items, search, matchBrand, esc, fold, url, copy, say, openPalette };
+  window.VN = { DATA, ROOT, items, search, matchBrand, esc, fold, url, copy, say, openPalette, paint };
 })();
