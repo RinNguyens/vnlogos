@@ -207,7 +207,7 @@ ${body}
       </div>
     </div>
     <nav aria-label="${t("Library", "Thư viện")}"><h4>${t("Library", "Thư viện")}</h4>
-      <a href="${R}./#logos">${t("All logos", "Mọi logo")}</a><a href="${R}./#dishes">${t("Dishes", "Món ăn")}</a><a href="${R}icons/">Line icon${t("s", "")}</a><a href="${R}./#studio">Logo Studio</a><a href="${R}./#mcc">${t("MCC lookup", "Tra mã MCC")}</a><a href="${R}./#colours">${t("Brand colours", "Bảng màu thương hiệu")}</a><a href="${R}./#ideas">${t("Build ideas", "Ý tưởng làm app")}</a></nav>
+      <a href="${R}./#logos">${t("All logos", "Mọi logo")}</a><a href="${R}./#dishes">${t("Dishes", "Món ăn")}</a><a href="${R}icons/">Line icon${t("s", "")}</a><a href="${R}./#studio">Logo Studio</a><a href="${R}./#inside">${t("Logos in dots", "Logo bằng chấm")}</a><a href="${R}./#colours">${t("Brand colours", "Bảng màu thương hiệu")}</a><a href="${R}./#ideas">${t("Build ideas", "Ý tưởng làm app")}</a></nav>
     <nav aria-label="${t("Developers", "Lập trình")}"><h4>${t("Developers", "Lập trình")}</h4>
       <a href="${R}docs/">${t("Docs", "Tài liệu")}</a><a href="${R}docs/#cli">CLI</a><a href="${R}docs/#components">${t("React components", "Component React")}</a><a href="https://www.npmjs.com/package/vnlogos">${t("npm package", "Gói npm")}</a><a href="${R}docs/#shadcn">shadcn registry</a><a href="${R}docs/#cdn">${t("CDN and JSON", "CDN và JSON")}</a></nav>
     <nav aria-label="${t("Project", "Dự án")}"><h4>${t("Project", "Dự án")}</h4>
@@ -482,46 +482,28 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     </div>
   </section>`;
 
-  // ---- Mã MCC: who charges under each merchant category code.
-  const MCC = {
-    // [short name, the category's longer description]
-    1520: ["General contractors", "Residential and commercial"], 1771: ["Concrete work", "Special trade contractors"], 4121: ["Taxis and ride-hailing", "Taxicabs and limousines"],
-    4511: ["Airlines", "Air carriers"], 4722: ["Travel agencies", "Travel agencies and tour operators"], 4814: ["Telecom", "Telecommunication services"], 4899: ["Cable and streaming", "Cable, satellite and pay TV"],
-    5039: ["Construction materials", "Construction materials, wholesale"], 5045: ["Computers", "Computers and peripherals"], 5211: ["Building materials", "Lumber and building supply"],
-    5300: ["Wholesale clubs", "Warehouse stores"], 5399: ["General merchandise", "Miscellaneous general stores"], 5411: ["Supermarkets", "Grocery stores and supermarkets"], 5462: ["Bakeries", "Bread and pastry shops"],
-    5499: ["Convenience stores", "Miscellaneous food stores"], 5541: ["Fuel", "Service stations"], 5651: ["Clothing", "Family clothing stores"], 5712: ["Furniture", "Furniture and home equipment"],
-    5719: ["Home goods", "Miscellaneous home furnishings"], 5722: ["Appliances", "Household appliance stores"], 5732: ["Electronics", "Electronics stores"], 5812: ["Restaurants", "Eating places"],
-    5813: ["Bars and karaoke", "Drinking places and nightclubs"], 5814: ["Fast food and cafés", "Quick-service restaurants"], 5912: ["Pharmacies", "Drug stores and pharmacies"], 5942: ["Book stores", "Books"],
-    5968: ["Subscriptions", "Continuity and subscription merchants"], 5969: ["Online sellers", "Direct marketing, other"], 5977: ["Cosmetics", "Cosmetic stores"], 7832: ["Cinemas", "Motion picture theatres"],
-    8911: ["Architecture and engineering", "Architectural and engineering services"],
-  };
-  const MCC_VI = {
-    1520: "Nhà thầu xây dựng", 1771: "Thi công bê tông", 4121: "Taxi và gọi xe", 4511: "Hãng hàng không", 4722: "Đại lý du lịch", 4814: "Viễn thông",
-    4899: "Truyền hình và streaming", 5039: "Vật liệu xây dựng, bán sỉ", 5045: "Máy tính", 5211: "Vật liệu xây dựng", 5300: "Kho bán sỉ", 5399: "Hàng tổng hợp",
-    5411: "Siêu thị", 5462: "Tiệm bánh", 5499: "Cửa hàng tiện lợi", 5541: "Cây xăng", 5651: "Quần áo", 5712: "Nội thất", 5719: "Đồ trang trí nhà",
-    5722: "Đồ điện gia dụng", 5732: "Điện tử", 5812: "Nhà hàng", 5813: "Bar và karaoke", 5814: "Đồ ăn nhanh và cà phê", 5912: "Nhà thuốc", 5942: "Nhà sách",
-    5968: "Gói thuê bao", 5969: "Bán hàng trực tuyến", 5977: "Mỹ phẩm", 7832: "Rạp chiếu phim", 8911: "Kiến trúc và kỹ thuật",
-  };
-  // [short name, the category's official English description]
-  const mccName = (c) => { const [en, long] = MCC[c] || ["Other", "Other merchants"]; return [VI ? MCC_VI[c] || "Khác" : en, long]; };
-  const nBrands = (n) => (n === 1 ? UI.brand1 : UI.brands.replace("{n}", n));
-  const byMcc = new Map(mccCodes.map((c) => [c, brands.filter((b) => b.mccs.includes(c))]));
-  const mcc0 = byMcc.has("5814") ? "5814" : mccCodes[0];
-  const mccTiles = (c) => byMcc.get(c).map((b) => `<a href="logo/${b.id}/" title="${esc(b.name)}"><img src="thumbs/brands/${b.id}.png" alt="" width="44" height="44" loading="lazy" style="background:${b.background}"><span>${esc(b.name)}</span></a>`).join("");
-  const mccCode = (c) => `import { brands } from "vnlogos";\n\n// MCC ${c}: ${mccName(c)[1]}\nconst list = brands.filter((b) => b.mccs.includes("${c}"));\n// → ${nBrands(byMcc.get(c).length)}: ${byMcc.get(c).slice(0, 3).map((b) => b.name).join(", ")}${byMcc.get(c).length > 3 ? ", …" : ""}`;
-  const mccSec = `<section class="cross sec" id="mcc" aria-labelledby="mcc-title">
-    <div class="sec-head"><div><span class="eyebrow">${t("Merchant codes", "Mã ngành hàng")}</span><h2 id="mcc-title">${t("Find brands by the merchant code they charge under", "Tra thương hiệu theo mã MCC họ dùng khi tính tiền")}</h2>
-      <p class="lead">${t("Every card payment is filed under a four-digit merchant category code. Cashback rules, budgets and fraud checks run on it. Pick a code to see which brands in vnlogos use it.", "Mỗi giao dịch thẻ được xếp vào một mã ngành hàng (MCC) bốn chữ số. Hoàn tiền, quản lý chi tiêu và chống gian lận đều dựa vào mã này. Chọn một mã để xem thương hiệu nào trong vnlogos dùng nó.")}</p></div></div>
-    <div class="mcc">
-      <div class="mcc-list" role="group" aria-label="${t("Merchant category codes", "Mã ngành hàng")}" id="mcc-list">${mccCodes.map((c) => `<button type="button" data-mcc="${c}" aria-pressed="${c === mcc0}"><b>${c}</b><span>${mccName(c)[0]}<small>${mccName(c)[1]}</small></span><em>${byMcc.get(c).length}</em></button>`).join("")}</div>
-      <div class="mcc-panel">
-        <div class="mcc-head"><b id="mcc-code">${mcc0}</b><span><span id="mcc-vi">${mccName(mcc0)[0]}</span><small id="mcc-en">${mccName(mcc0)[1]} · ${nBrands(byMcc.get(mcc0).length)}</small></span></div>
-        ${mccCodes.map((c) => `<div class="mcc-tiles" data-for="${c}"${c === mcc0 ? "" : " hidden"}>${mccTiles(c)}</div>`).join("")}
-        ${blk("mcc.ts", mccCode(mcc0), "js").replace("<code>", '<code id="mcc-snip">')}
+  // ---- What's inside: a few brand logos, each rebuilt from tiny dots, morphing one into the next.
+  // Pick 3 to 5 brands with bold shapes and different colours; home.js samples their logo files.
+  const DOT_BRANDS = ["highlands", "shopee", "grab", "vietnam-airlines", "be"];
+  const dotBrands = DOT_BRANDS.map((id) => brands.find((b) => b.id === id)).filter(Boolean);
+  const dotItem = (b) => ({ id: b.id, name: b.name, cat: catName(b.category), bg: b.background });
+  const dot0 = dotBrands[0];
+  const dotSec = dot0 ? `<section class="cross sec" id="inside" aria-labelledby="inside-title">
+    <div class="sec-head"><div><span class="eyebrow">${t("What's inside", "Bên trong")}</span><h2 id="inside-title">${t("Logos, rebuilt from tiny dots", "Logo dựng lại từ những chấm nhỏ")}</h2>
+      <p class="lead">${t("A few brands from the library, drawn again as a grid of dots sampled from their logo files. The dots move to the next logo every few seconds. Pick one to hold it.", "Vài thương hiệu trong thư viện, vẽ lại bằng một lưới chấm lấy mẫu từ chính file logo. Cứ vài giây các chấm lại chạy sang logo kế tiếp. Chọn một logo để giữ lại.")}</p></div></div>
+    <div class="dotshow" id="dotshow">
+      <canvas class="ds-dots" aria-hidden="true"></canvas>
+      <div class="ds-copy">
+        <span class="ds-eye" aria-hidden="true"><span id="ds-count">01 / ${String(dotBrands.length).padStart(2, "0")}</span></span>
+        <b id="ds-name">${esc(dot0.name)}</b>
+        <small id="ds-cat">${esc(catName(dot0.category))} · ${dot0.background}</small>
+        <a class="ds-open" id="ds-open" href="logo/${dot0.id}/">${t("Open this logo", "Mở logo này")} <span aria-hidden="true">→</span></a>
+        <div class="ds-picks" role="group" aria-label="${t("Logos in the show", "Các logo đang trình chiếu")}">${dotBrands.map((b, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" title="${esc(b.name)}"><img src="thumbs/brands/${b.id}.png" alt="" width="40" height="40" loading="lazy" style="background:${b.background}"><span class="sr-only">${esc(b.name)}</span><i aria-hidden="true"></i></button>`).join("")}</div>
       </div>
+      <div class="ds-art" role="img" aria-label="${esc(dot0.name)}" id="ds-art"></div>
     </div>
-    <script type="application/json" id="mcc-data">${JSON.stringify(Object.fromEntries(mccCodes.map((c) => [c, { vi: mccName(c)[0], en: mccName(c)[1], n: byMcc.get(c).length, code: mccCode(c) }]))).replace(/</g, "\\u003c")}</script>
-  </section>`;
+    <script type="application/json" id="ds-data">${JSON.stringify(dotBrands.map(dotItem)).replace(/</g, "\\u003c")}</script>
+  </section>` : "";
 
   // ---- Bảng màu: every brand and bank colour, sorted by hue.
   const hsl = (hex) => {
@@ -671,7 +653,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
 
   ${reel}
 
-  ${mccSec}
+  ${dotSec}
 
   ${wall}
 
