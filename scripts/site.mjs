@@ -23,7 +23,7 @@ const base = join(root, "_site");
 const out = VI ? join(base, "vi") : base;
 const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-const SITE = "https://rinnguyens.github.io/vnlogos/";
+const SITE = "https://vnlogos.com/";
 const REPO = "https://github.com/RinNguyens/vnlogos";
 const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}`;
 const { brands, banks, dishes, lines } = meta;
@@ -300,7 +300,7 @@ const lineGlyph = (l) => readFileSync(join(root, "logos", l.logo.file), "utf8").
 /**
  * Inline CSS mask for a file. Written out in full rather than as `--m`: a url() inside a custom
  * property resolves against the stylesheet that uses it, which breaks relative paths on pages
- * below the site root (the GitHub Pages /vnlogos/ base).
+ * below the site root (the old GitHub Pages /vnlogos/ base).
  */
 const maskStyle = (href) => `-webkit-mask:url('${href}') center / contain no-repeat;mask:url('${href}') center / contain no-repeat`;
 /** width/height attributes from a logo file, so the browser reserves its box before it loads. */
@@ -1571,7 +1571,7 @@ const TEXT_VI = {
 
     <h2 id="third-parties">Bên thứ ba</h2>
     <ul>
-      <li><b>GitHub Pages</b> lưu trữ website. Như mọi máy chủ web, nó nhận địa chỉ IP và thông tin trình duyệt khi trang tải; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách quyền riêng tư của GitHub</a>.</li>
+      <li><b>Cloudflare</b> lưu trữ website ở vnlogos.com. Như mọi máy chủ web, nó nhận địa chỉ IP và thông tin trình duyệt khi trang tải; xem <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>. Địa chỉ cũ rinnguyens.github.io/vnlogos vẫn chạy trên <b>GitHub Pages</b>; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách quyền riêng tư của GitHub</a>.</li>
       <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi. Trang <a href="../request/">Yêu cầu</a> cũng hỏi API này để lấy các yêu cầu công khai đang mở, tối đa một lần mỗi 10 phút. Form trên trang đó không gửi gì: nó chỉ mở GitHub với nội dung bạn điền, và bạn tự quyết có đăng hay không.</li>
       <li><b>Google Fonts</b> cung cấp phông Be Vietnam Pro và JetBrains Mono, nên trình duyệt của bạn kết nối tới máy chủ phông của Google; xem <a href="https://developers.google.com/fonts/faq/privacy">hỏi đáp quyền riêng tư của Google Fonts</a>.</li>
       <li><b>GitHub, npm và jsDelivr</b> chỉ được kết nối khi bạn bấm link tới đó, hoặc khi app của bạn tải logo từ CDN jsDelivr.</li>
@@ -1710,7 +1710,7 @@ textPage(VI ? TEXT_VI.privacy : {
 
     <h2 id="third-parties">Third parties</h2>
     <ul>
-      <li><b>GitHub Pages</b> hosts the site. Like any web server it receives your IP address and browser details when a page loads; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+      <li><b>Cloudflare</b> hosts the site at vnlogos.com. Like any web server it receives your IP address and browser details when a page loads; see <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. The old address, rinnguyens.github.io/vnlogos, still runs on <b>GitHub Pages</b>; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
       <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries. The <a href="../request/">Request</a> page also asks it for the public open requests, at most once every 10 minutes. The form on that page sends nothing: it only opens GitHub with what you typed, and you decide there whether to post it.</li>
       <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
       <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
@@ -1759,10 +1759,10 @@ textPage(VI ? TEXT_VI.contributing : {
 });
 
 // ---------- 404 ----------
-// GitHub Pages serves this for any missing path, so links here are absolute to the site root.
+// Cloudflare (and GitHub Pages, at the old address) serves this for any missing path, so links here are absolute to the site root.
 // One 404 for the site, in English, built with the English pages.
 if (!VI) {
-  const R = new URL(SITE).pathname;
+  const R = SITE; // full URLs, so the 404 also works on the old GitHub Pages address
   const pick = dishes.filter((_, i) => i % 6 === 0).slice(0, 6);
   const body = `<main id="main" class="frame lost">
     <div class="lost-in">
