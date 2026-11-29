@@ -4,10 +4,66 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-/** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo". */
-export function componentName(id) {
+/** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; a line icon "khue-van-cac" → "KhueVanCacIcon". */
+export function componentName(id, kind) {
   const pascal = id.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
-  return /^\d/.test(pascal) ? `Logo${pascal}` : `${pascal}Logo`;
+  const suffix = kind === "line" ? "Icon" : "Logo";
+  return /^\d/.test(pascal) ? `${suffix}${pascal}` : `${pascal}${suffix}`;
+}
+
+/** File name for a component: line icons get "-icon" so they never clash with a dish of the same id. */
+export function componentFile(id, kind) {
+  return kind === "line" ? `${id}-icon` : id;
+}
+
+/** A line icon as an inline SVG component: crisp at any size, drawn in the text colour or `color`. */
+function lineSource(entry, logosDir, ts) {
+  const name = componentName(entry.id, "line");
+  const svg = readFileSync(join(logosDir, entry.logo.file), "utf8");
+  const body = svg.replace(/^[\s\S]*?<\/title>\s*/, "").replace(/\s*<\/svg>\s*$/, "").trim();
+  if (/<[a-z]+[^>]*\s[a-z]+-[a-z]+=/i.test(body)) throw new Error(`${entry.logo.file}: hyphenated attribute in the drawing; add a JSX rename.`);
+  const quote = JSON.stringify;
+  const where = [entry.place, entry.provinceName].filter(Boolean).join(" · ");
+  return `// ${entry.name} line icon (${where}), from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawn for vnlogos, MIT licensed like the code.
+${ts ? `import type { SVGProps } from "react";\n` : ""}${ts ? `
+export type ${name}Props = Omit<SVGProps<SVGSVGElement>, "color"> & {
+  /** Side in px. Default 24. */
+  size?: number;
+  /** Stroke colour. Default: the text colour. */
+  color?: string;
+  /** Default 1.75, on the 24 px grid. */
+  strokeWidth?: number;
+  /** Accessible name. Default ${quote(entry.name)}. */
+  title?: string;
+};
+` : ""}
+/** ${entry.name}, ${where}. Line icon on the 24 px grid. */
+export function ${name}({ size = 24, color, strokeWidth = 1.75, title = ${quote(entry.name)}, ...props }${ts ? `: ${name}Props` : ""}) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      width={size}
+      height={size}
+      fill="none"
+      stroke="currentColor"
+      color={color}
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      role="img"
+      aria-label={title}
+      {...props}
+    >
+      <title>{title}</title>
+      ${body.split("\n").join("\n      ")}
+    </svg>
+  );
+}
+
+export default ${name};
+`;
 }
 
 function dataUri(logosDir, file) {
@@ -17,10 +73,11 @@ function dataUri(logosDir, file) {
 }
 
 /**
- * entry: a brand, bank or dish from meta.json; kind: "brand" | "bank" | "dish".
+ * entry: a brand, bank, dish or line icon from meta.json; kind: "brand" | "bank" | "dish" | "line".
  * Returns the file's text, or null when there is no logo file yet.
  */
 export function componentSource(entry, kind, logosDir, { ts = true } = {}) {
+  if (kind === "line") return entry.logo ? lineSource(entry, logosDir, ts) : null;
   const name = componentName(entry.id);
   const T = (s) => (ts ? s : "");
   const quote = JSON.stringify;

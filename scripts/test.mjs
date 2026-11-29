@@ -97,6 +97,17 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.ok(read(join(dir, "components/logos/7-eleven.jsx"), "utf8").includes("export function Logo7Eleven"));
   assert.equal(spawnSync("node", [bin, "add", "ncb"], { cwd: dir }).status, 1, "ncb has no file");
   assert.equal(spawnSync("node", [bin, "add", "nope"], { cwd: dir }).status, 1, "unknown id");
+
+  // Line icons: their own file and name; a dish id stays the dish unless --lines.
+  execFileSync("node", [bin, "add", "khue-van-cac", "bun-bo-hue"], { cwd: dir, stdio: "pipe" });
+  const khue = read(join(dir, "components/logos/khue-van-cac-icon.jsx"), "utf8");
+  assert.ok(khue.includes("export function KhueVanCacIcon") && khue.includes("<path d="), "line icon component");
+  assert.ok(read(join(dir, "components/logos/bun-bo-hue.jsx"), "utf8").includes("BunBoHueLogo"), "dish wins without --lines");
+  execFileSync("node", [bin, "add", "bun-bo-hue", "--lines"], { cwd: dir, stdio: "pipe" });
+  assert.ok(read(join(dir, "components/logos/bun-bo-hue-icon.jsx"), "utf8").includes("BunBoHueIcon"), "--lines picks the icon");
+  assert.ok(execFileSync("node", [bin, "info", "khue-van-cac"], { cwd: dir }).toString().includes("Hà Nội"), "info line icon");
+  const listed = execFileSync("node", [bin, "list", "--lines", "ha noi"], { cwd: dir }).toString();
+  assert.ok(listed.includes("khue-van-cac") && listed.includes("16 line icons") && !listed.includes("dish ·"), "list --lines");
   rmSync(dir, { recursive: true, force: true });
-  console.log("ok · CLI add");
+  console.log("ok · CLI add, list, info");
 }

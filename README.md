@@ -80,9 +80,9 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 
 | Command | |
 | --- | --- |
-| `vnlogos add <id...>` | One React component per logo. `--dir <path>`, `--js`, `--overwrite`. |
-| `vnlogos list [query]` | Ids and names. `--banks`, `--brands` or `--dishes` narrows it. |
-| `vnlogos info <id>` | Colours, MCCs, statement spellings and files. |
+| `vnlogos add <id...>` | One React component per logo or line icon. `--dir <path>`, `--js`, `--overwrite`. |
+| `vnlogos list [query]` | Ids and names; the query also matches provinces. `--banks`, `--brands`, `--dishes` or `--lines` narrows it. |
+| `vnlogos info <id>` | Colours, MCCs, statement spellings, provinces and files. |
 | `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes` or `--lines` picks one kind. |
 
 Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. Other props go to the `<img>`.
@@ -126,14 +126,20 @@ Every field is described in the [docs](https://rinnguyens.github.io/vnlogos/docs
 
 496 line icons of landmarks, festivals, crafts and food, 16 for each of 31 provinces as they stand after the merger of 1 July 2025: Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://rinnguyens.github.io/vnlogos/icons/).
 
+```bash
+npx vnlogos list --lines "ha noi"         # the 16 icons of Hà Nội
+npx vnlogos add khue-van-cac              # writes khue-van-cac-icon.tsx: <KhueVanCacIcon />
+```
+
 ```tsx
 <LineIcon icon="khue-van-cac" />
 <LineIcon icon="cho-noi-cai-rang" size={32} color="#A8541F" />
+<KhueVanCacIcon size={32} strokeWidth={1.5} />          // inline SVG, no file to copy
 
 lines.filter((l) => l.province === "hue");   // the 16 icons of Huế
 ```
 
-Each entry has the province after the merger, the province before it and the place. `LineIcon` draws through a CSS mask; a plain `<img>` would draw the icon black, so inline the SVG or use a mask. Line icons have their own ids, so `bun-bo-hue` is both a dish and a line icon.
+Each entry has the province after the merger, the province before it and the place. `LineIcon` draws through a CSS mask; a plain `<img>` would draw the icon black, so inline the SVG or use a mask. Line icons have their own ids, so `bun-bo-hue` is both a dish and a line icon; the CLI takes the dish unless you add `--lines`.
 
 ## Website
 
