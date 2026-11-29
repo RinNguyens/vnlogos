@@ -20,11 +20,16 @@ assert.deepEqual(new Set(esm.dishes.map((d) => d.region)), new Set(["bac", "trun
 assert.deepEqual(cjs.brands, esm.brands);
 assert.deepEqual(cjs.banks, esm.banks);
 assert.deepEqual(cjs.dishes, esm.dishes);
+assert.ok(esm.lines.length >= 496, "line icons");
+assert.deepEqual(cjs.lines, esm.lines);
+assert.deepEqual(new Set(esm.lines.map((l) => l.region)), new Set(["bac", "trung", "nam"]));
+assert.ok(new Set(esm.lines.map((l) => l.province)).size >= 31, "line icons cover the provinces");
 
 const files = [
   ...esm.brands.map((b) => b.logo),
   ...esm.banks.flatMap((b) => Object.values(b.logos)),
   ...esm.dishes.flatMap((d) => Object.values(d.logos)),
+  ...esm.lines.map((l) => l.logo),
 ].filter(Boolean);
 for (const f of files) assert.ok(existsSync(join(pkgDir, "logos", f.file)), `missing ${f.file}`);
 assert.equal(files.length, Object.keys(inline).length, "one inline export per logo file");
@@ -36,6 +41,16 @@ assert.ok(inline.bankHsbcMono);
 assert.ok(inline.brand7Eleven);
 assert.ok(inline.dishPhoBo.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.dishBunBoHueSeal.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.lineKhueVanCac.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.lineBunBoHue && inline.dishBunBoHue, "a line icon and a dish may share an id");
+
+// Line icons are one-colour 24 × 24 drawings with no ids, so any number can sit on a page.
+for (const l of esm.lines) {
+  const svg = readFileSync(join(pkgDir, "logos", l.logo.file), "utf8");
+  assert.equal(l.logo.width, 24, l.id);
+  assert.ok(svg.includes('stroke="currentColor"'), `${l.id}: currentColor`);
+  assert.ok(!/<(text|image|style|script)\b/.test(svg), `${l.id}: plain paths only`);
+}
 
 // Dish SVGs stand alone: every #ref points at an id in the same file, and ids carry the
 // dish prefix so several drawings can sit inline on one page.
@@ -56,6 +71,8 @@ for (const mod of [esm, cjs]) {
   assert.equal(mod.logoUrl(mod.getBank("hsbc"), "https://cdn.example/x/", "mono"), "https://cdn.example/x/banks/hsbc-mono.svg");
   assert.equal(mod.logoUrl(mod.getBank("ncb")), undefined);
   assert.equal(mod.getDish("pho-bo")?.name, "Phở bò");
+  assert.equal(mod.getLine("khue-van-cac")?.province, "ha-noi");
+  assert.equal(mod.logoUrl(mod.getLine("khue-van-cac")), "/logos/lines/khue-van-cac.svg");
   assert.equal(mod.logoUrl(mod.getDish("pho-bo")), "/logos/dishes/pho-bo.svg");
   assert.equal(mod.logoUrl(mod.getDish("com-tam"), "/l", "seal"), "/l/dishes/com-tam-seal.svg");
 }

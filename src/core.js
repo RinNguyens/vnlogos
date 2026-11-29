@@ -1,4 +1,4 @@
-// Lookup helpers shared by the ESM and CommonJS builds. `brands`, `banks` and `dishes` are
+// Lookup helpers shared by the ESM and CommonJS builds. `brands`, `banks`, `dishes` and `lines` are
 // injected by scripts/build.mjs from data/*.json.
 
 /** Brand by id: `getBrand("gs25")`. */
@@ -14,6 +14,11 @@ export function getBank(id) {
 /** Dish by id: `getDish("pho-bo")`. */
 export function getDish(id) {
   return dishById.get(id);
+}
+
+/** Line icon by id: `getLine("khue-van-cac")`. */
+export function getLine(id) {
+  return lineById.get(id);
 }
 
 /**
@@ -70,6 +75,7 @@ export function matchBrand(merchant) {
 const brandById = new Map(brands.map((b) => [b.id, b]));
 const bankById = new Map(banks.map((b) => [b.id, b]));
 const dishById = new Map(dishes.map((d) => [d.id, d]));
+const lineById = new Map(lines.map((l) => [l.id, l]));
 let cachedIndex;
 
 function brandIndex() {
