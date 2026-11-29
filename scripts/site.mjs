@@ -25,7 +25,7 @@ const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "s
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
-for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js"]) cpSync(join(root, "site", f), join(out, f));
+for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "dragon.js"]) cpSync(join(root, "site", f), join(out, f));
 cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
 cpSync(join(root, "site/assets/favicon.ico"), join(out, "favicon.ico"));
 cpSync(join(root, "logos"), join(out, "logos"), { recursive: true });
@@ -178,6 +178,7 @@ ${body}
 <script src="${v("data.js")}"></script>
 <script src="${v("app.js")}"></script>
 <script src="${v("footer.js")}"></script>
+<script src="${v("dragon.js")}"></script>
 ${scripts.map((s) => `<script src="${v(s)}"></script>`).join("\n")}
 </body>
 </html>
