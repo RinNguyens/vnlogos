@@ -81,7 +81,7 @@
 
 // Numbers, MCC lookup and colour wall.
 (() => {
-  const { ROOT, esc, tr } = window.VN;
+  const { ROOT, esc, tr, cat, DATA } = window.VN;
   const $ = (s) => document.querySelector(s);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -100,24 +100,48 @@
     nums.forEach((n) => io.observe(n));
   }
 
-  // What's inside: a few brand logos drawn in dots, morphing from one to the next.
+  // What's inside: 5 brands and 5 line icons picked at random on each visit, drawn in dots
+  // and morphing from one to the next. The server's picks only cover the first paint.
   const show = $("#dotshow");
   if (show) {
-    const items = JSON.parse($("#ds-data").textContent);
-    const picks = [...show.querySelectorAll(".ds-picks button")];
+    const box = show.querySelector(".ds-picks");
+    const shuffle = (a) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const brand = (b) => ({ kind: "brand", id: b.id, name: b.name, meta: `${cat(b.category)} · ${b.background}`, href: `logo/${b.id}/`, bg: b.background });
+    const line = (l) => ({ kind: "line", id: l.id, name: l.name, meta: `Line icon · ${l.province.replace(/ mới$/, "")}`, href: `icons/#li-${l.id}` });
+    const pool = DATA?.brands?.length && DATA?.lines?.length
+      ? { brand: shuffle(DATA.brands).map(brand), line: shuffle(DATA.lines).map(line) }
+      : null;
+    const items = pool
+      ? Array.from({ length: 10 }, (_, i) => pool[i % 2 ? "line" : "brand"].shift()).filter(Boolean)
+      : JSON.parse($("#ds-data").textContent);
+    const pickHTML = (it, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}" title="${esc(it.name)}">${it.kind === "line"
+      ? `<img class="ds-line" src="${ROOT}logos/lines/${it.id}.svg" alt="" width="40" height="40">`
+      : `<img src="${ROOT}thumbs/brands/${it.id}.png" alt="" width="40" height="40" style="background:${it.bg}">`}<span class="sr-only">${esc(it.name)}</span><i aria-hidden="true"></i></button>`;
+    const drawPicks = () => { box.innerHTML = items.map(pickHTML).join(""); };
+    if (pool) drawPicks();
     const pad = (n) => String(n).padStart(2, "0");
     const label = (i) => {
       const it = items[i];
       $("#ds-count").textContent = `${pad(i + 1)} / ${pad(items.length)}`;
       $("#ds-name").textContent = it.name;
-      $("#ds-cat").textContent = `${it.cat} · ${it.bg}`;
-      $("#ds-open").href = `${ROOT}logo/${it.id}/`;
+      $("#ds-cat").textContent = it.meta;
+      $("#ds-open").href = `${ROOT}${it.href}`;
       $("#ds-art").setAttribute("aria-label", it.name);
-      picks.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+      box.querySelectorAll("button").forEach((b, k) => b.setAttribute("aria-pressed", k === i));
     };
-    const ds = dotShow(show, items, ROOT, calm, label);
+    // A logo that doesn't read as dots (a photo, a gradient, almost empty) gets swapped for
+    // another of the same kind, in place.
+    const swap = (k) => {
+      const next = pool?.[items[k].kind].shift();
+      if (!next) return false;
+      items[k] = next;
+      const old = box.querySelector(`[data-i="${k}"]`);
+      if (old) old.outerHTML = pickHTML(next, k);
+      return true;
+    };
+    const ds = dotShow(show, items, ROOT, calm, label, swap);
     if (ds) {
-      picks.forEach((b) => b.addEventListener("click", () => ds.pick(+b.dataset.i)));
+      box.addEventListener("click", (e) => { const b = e.target.closest("button[data-i]"); if (b) ds.pick(+b.dataset.i); });
       // A pick holds its logo until the pointer or focus leaves the stage.
       show.addEventListener("pointerleave", () => ds.release());
       show.addEventListener("focusout", (e) => { if (!show.contains(e.relatedTarget)) ds.release(); });
@@ -446,16 +470,16 @@
   render(t);
 })();
 
-// Dot show: brand logos rebuilt from a grid of tiny dots. Two layers share the grid: a
+// Dot show: brand logos and line icons rebuilt from a grid of tiny dots. Two layers share the grid: a
 // faint tile of dots in the brand colour, and the logo's own dots, which fly to the next
 // logo along a Hilbert curve so neighbours stay neighbours and the morph reads as a flow.
-function dotShow(root, items, ROOT, calm, onLabel) {
+function dotShow(root, items, ROOT, calm, onLabel, onBad) {
   const cv = root.querySelector("canvas"), art = root.querySelector(".ds-art");
   const ctx = cv?.getContext("2d");
   if (!ctx || !art || !items.length) return null;
 
   const G = 46, S = 8, N = G * S, DUST = 110, DWELL = 3400, DUR = 1500;
-  const INK = [246, 238, 223];
+  const INK = [246, 238, 223], GOLD = [231, 177, 76];
   const cells = [];
   for (let gy = 0; gy < G; gy++) for (let gx = 0; gx < G; gx++) {
     const u = (gx + 0.5) / G, v = (gy + 0.5) / G, rr = 0.2;
@@ -488,6 +512,8 @@ function dotShow(root, items, ROOT, calm, onLabel) {
     const px = (x, y) => { const i = (y * N + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
     const corners = [px(2, 2), px(N - 3, 2), px(2, N - 3), px(N - 3, N - 3)];
     const bg = [0, 1, 2].map((k) => corners.map((c) => c[k]).sort((a, b) => a - b)[1]);
+    // Corners that disagree mean a photo or a gradient: no flat tile to lift the logo off.
+    if (Math.max(...corners.map((c) => Math.hypot(c[0] - bg[0], c[1] - bg[1], c[2] - bg[2]))) > 60) return null;
     const dots = [];
     cells.forEach(([gx, gy], i) => {
       let n = 0, r = 0, g = 0, b = 0;
@@ -498,16 +524,51 @@ function dotShow(root, items, ROOT, calm, onLabel) {
       const cov = n / 16;
       if (cov > 0.3) dots.push({ i, r: 0.55 + 0.45 * cov, c: lift([r / n, g / n, b / n].map(Math.round)), h: hil(gx * 64 / G | 0, gy * 64 / G | 0) });
     });
+    // Too few dots is a speck; too many is a filled square with no shape in it.
+    if (dots.length < C * 0.05 || dots.length > C * 0.6) return null;
     dots.sort((a, b) => a.h - b.h);
-    return { tile: lift(bg), dots };
+    return { tile: lift(bg), alpha: 0.85, dots };
   }
-  const frames = items.map(() => null);
-  const load = (k) => frames[k] || (frames[k] = new Promise((res) => {
+  // A line icon: the stroke's coverage per cell becomes gold dots on a faint cream tile.
+  function sampleLine(img) {
+    octx.clearRect(0, 0, N, N);
+    const m = N * 0.14;
+    octx.drawImage(img, m, m, N - 2 * m, N - 2 * m);
+    const d = octx.getImageData(0, 0, N, N).data;
+    const dots = [];
+    cells.forEach(([gx, gy], i) => {
+      let s = 0;
+      for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) s += d[((gy * S + y) * N + gx * S + x) * 4 + 3];
+      const cov = s / (S * S * 255);
+      if (cov > 0.16) dots.push({ i, r: 0.5 + 0.5 * Math.min(1, cov * 1.6), c: GOLD, h: hil(gx * 64 / G | 0, gy * 64 / G | 0) });
+    });
+    if (dots.length < C * 0.03) return null;
+    dots.sort((a, b) => a.h - b.h);
+    return { tile: INK, alpha: 0.2, dots };
+  }
+  // The SVG is drawn at full size, so its strokes stay sharp before they are sampled.
+  const lineImg = (id) => fetch(`${ROOT}logos/lines/${id}.svg`).then((r) => (r.ok ? r.text() : Promise.reject(r.status))).then((svg) => new Promise((res, rej) => {
+    const url = URL.createObjectURL(new Blob([svg.replace(/ width="24" height="24"/, ` width="${N}" height="${N}"`).replace(/currentColor/g, "#000")], { type: "image/svg+xml" }));
     const img = new Image();
-    img.onload = () => { try { res(sample(img)); } catch { res(null); } };
-    img.onerror = () => res(null);
-    img.src = `${ROOT}logos/brands/${items[k].id}.png`;
-  }).then((f) => (frames[k] = f || "bad")));
+    img.onload = () => { URL.revokeObjectURL(url); res(img); };
+    img.onerror = (e) => { URL.revokeObjectURL(url); rej(e); };
+    img.src = url;
+  }));
+  const frames = items.map(() => null);
+  const read = (it) => (it.kind === "line"
+    ? lineImg(it.id).then(sampleLine)
+    : new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => res(sample(img));
+      img.onerror = rej;
+      img.src = `${ROOT}logos/brands/${it.id}.png`;
+    })).catch(() => null);
+  // A frame that can't be read or doesn't read well asks onBad for a replacement item.
+  const load = (k) => frames[k] || (frames[k] = read(items[k]).then((f) => {
+    if (f) return (frames[k] = f);
+    if (onBad?.(k)) { frames[k] = null; return load(k); }
+    return (frames[k] = "bad");
+  }));
   const got = (k) => (frames[k] && !(frames[k] instanceof Promise) && frames[k] !== "bad" ? frames[k] : null);
 
   // Layout.
@@ -549,7 +610,7 @@ function dotShow(root, items, ROOT, calm, onLabel) {
       last = tg.i;
     });
     cells.forEach((_, i) => { tileFrom[i] = tileTo[i]; tileTo[i] = f.tile; });
-    tileA0 = tileA1; tileA1 = 0.85;
+    tileA0 = mix(tileA0, tileA1, ease(Math.min(1, Math.max(0, (now - t0) / DUR)))); tileA1 = f.alpha;
     if (calm) t0 = -1e9; else if (!seen) { pending = true; t0 = Infinity; } else t0 = now;
     nextAt = now + DWELL + (calm ? 0 : DUR);
     load((k + 1) % items.length);
