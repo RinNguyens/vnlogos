@@ -172,6 +172,7 @@
       e.preventDefault();
       const url = URL.createObjectURL(new Blob([tuned(await textOf(a.getAttribute("href")))], { type: "image/svg+xml" }));
       const link = Object.assign(document.createElement("a"), { href: url, download: `${id}.svg` });
+      link.dataset.counted = ""; // already counted as the click on the real link
       document.body.append(link); link.click(); link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 2000);
     });

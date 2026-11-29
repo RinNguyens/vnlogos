@@ -209,5 +209,39 @@
     if (location.hash) a.href = a.href.split("#")[0] + location.hash;
   }));
 
-  window.VN = { DATA, ROOT, items, search, matchBrand, esc, fold, url, copy, say, openPalette, paint, tr, cat };
+  // ---------- Counting ----------
+  // On vnlogos.com only: a page view, and each Copy or Download, with the logo or icon it was
+  // for. No cookie, no id, nothing stored in the browser; the Worker keeps no IP address.
+  // What is sent is listed on /privacy/.
+  const COUNT = /^(www\.)?vnlogos\.com$/.test(location.hostname);
+  const here = location.pathname.match(/\/(logo|icons)\/([a-z0-9-]+)\/$/);
+  const pageId = here ? (here[1] === "icons" ? `line:${here[2]}` : here[2]) : "";
+  const fromFile = (s) => {
+    const m = String(s || "").match(/logos\/(brands|banks|dishes|lines|seals|wordmarks)\/([a-z0-9-]+?)(-(mono|color|seal|wordmark))?\.(png|svg|webp)/);
+    return m ? (m[1] === "lines" ? `line:${m[2]}` : m[2]) : "";
+  };
+  const idOf = (el) => {
+    const cell = el.closest(".li-cell"); // a tile on the Icons page
+    if (cell) return `line:${cell.id.slice(3)}`;
+    const tile = el.closest("[data-id]:not(#tune)"); // a swatch on the colour wall
+    if (tile) return tile.dataset.id;
+    return pageId || fromFile(el.dataset.copy || el.getAttribute("href"));
+  };
+  function count(a, id = "") {
+    if (!COUNT) return;
+    let r = "";
+    try { r = document.referrer ? new URL(document.referrer).hostname : ""; } catch {}
+    try { navigator.sendBeacon(`${location.origin}/e`, JSON.stringify({ a, id: String(id).slice(0, 70), p: location.pathname.slice(0, 160), r })); } catch {}
+  }
+  count("view", pageId);
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("#copysvg, [data-copy-svg], [data-copy], .li-copy, a[download]");
+    if (!b || b.hasAttribute("data-counted")) return;
+    if (b.matches("a[download]")) return count("download", idOf(b) || fromFile(b.getAttribute("href")));
+    if (!b.matches("[data-copy]")) return count("copy-svg", idOf(b));
+    const v = b.dataset.copy || "";
+    count(v === "@pre" ? "copy-code" : /^#[0-9a-f]{3,8}$/i.test(v) ? "copy-hex" : /^https?:/.test(v) ? "copy-url" : "copy-svg", idOf(b));
+  }, true);
+
+  window.VN = { DATA, ROOT, items, search, matchBrand, esc, fold, url, copy, say, openPalette, paint, tr, cat, count };
 })();

@@ -307,7 +307,8 @@
   for (const id of ["radius", "pad", "border", "stroke"]) on(`ls-${id}`, "input", (e) => { st[id] = +e.target.value; draw(); });
 
   // ---- Downloads.
-  const save = (href, name) => { const a = document.createElement("a"); a.href = href; a.download = name; document.body.append(a); a.click(); a.remove(); };
+  // Not in the page, so app.js never sees the click: count the download here.
+  const save = (href, name) => { window.VN.count?.("download", st.it.key || st.it.id); const a = document.createElement("a"); a.href = href; a.download = name; a.dataset.counted = ""; document.body.append(a); a.click(); a.remove(); };
   const fileName = () => (st.it.key || st.it.id).replace(":", "-");
   on("ls-svg", "click", () => {
     const u = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
