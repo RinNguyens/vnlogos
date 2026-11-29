@@ -43,9 +43,9 @@ import { HighlandsLogo } from "@/components/logos/highlands";
     <table>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Writes one React component per logo into your project.</td></tr>
-        <tr><td><code>vnlogos list [query]</code></td><td>Lists ids and names. <code>--banks</code> or <code>--brands</code> narrows it.</td></tr>
-        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, MCCs, statement spellings and file paths.</td></tr>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Writes one React component per logo or line icon into your project. <code>--lines</code> picks the icon when an id is also a dish.</td></tr>
+        <tr><td><code>vnlogos list [query]</code></td><td>Lists ids and names; the query also matches provinces. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code> or <code>--lines</code> narrows it.</td></tr>
+        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, MCCs, statement spellings, provinces and file paths.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>.</td></tr>
       </tbody>
     </table>
@@ -60,6 +60,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
     </table>
     <pre class="x" data-title="Terminal">npx vnlogos list coffee
 npx vnlogos info phuc-long
+npx vnlogos list --lines "ha noi"
 npx vnlogos copy public/logos --banks</pre>
     <div class="note">Ids are lower case without accents: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Banks use their short code: <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
 
