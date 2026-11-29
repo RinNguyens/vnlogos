@@ -1,13 +1,20 @@
-// vnlogos.com: the _site/ build (npm run site) served as static assets by a Cloudflare Worker.
+// vnlogos.com: the web/ app (TanStack Start, prerendered to web/dist/client by `npm run site`)
+// served as static assets by a Cloudflare Worker.
 // Deployed by .github/workflows/pages.yml on every push to main; by hand: npm run site && npx wrangler@4 deploy
+// worker/index.js runs only for /e (counting) and /stats (private, behind Cloudflare Access);
+// every other path is a plain static file. Setup for the stats page: worker/README.md.
 {
   "name": "vnlogos",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-27",
   "assets": {
-    "directory": "./_site",
+    "directory": "./web/dist/client",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/e", "/stats", "/stats/*"]
   },
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "vnlogos_events" }],
   "routes": [
     { "pattern": "vnlogos.com", "custom_domain": true },
     { "pattern": "www.vnlogos.com", "custom_domain": true }
