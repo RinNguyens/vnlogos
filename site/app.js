@@ -1,7 +1,9 @@
 // Shared by every page: theme, ⌘K search, copy buttons, code colour, statement matching.
 (() => {
   const DATA = window.VN_DATA;
-  const ROOT = document.documentElement.dataset.root || "";
+  // Absolute, so URLs built from it also work inside CSS custom properties (url() in --m
+  // resolves against the stylesheet, not the page).
+  const ROOT = new URL(document.documentElement.dataset.root || "./", location.href).href;
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
@@ -129,7 +131,7 @@
   const pal = document.createElement("dialog");
   pal.className = "palette"; pal.setAttribute("aria-label", "Search logos");
   pal.innerHTML = `<div class="p-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input type="search" placeholder="Search ${items.length} logos: bank, brand, dish, MCC…" aria-label="Search logos" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="p-list"><kbd>Esc</kbd></div>
+    <input type="search" placeholder="Search ${items.filter((it) => it.kind !== "line").length} logos and ${items.filter((it) => it.kind === "line").length} icons: bank, brand, dish, place…" aria-label="Search logos" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="p-list"><kbd>Esc</kbd></div>
     <ul class="p-list" id="p-list" role="listbox"></ul>
     <div class="p-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span></div>`;
   document.body.append(pal);
@@ -155,7 +157,9 @@
   function openPalette(q = "") { pin.value = q; sel = 0; draw(); pal.showModal(); pin.focus(); }
   pin.addEventListener("input", () => { sel = 0; draw(); });
   pin.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
+    // Esc closes at once: a search field would otherwise spend the first press clearing itself.
+    if (e.key === "Escape") { e.preventDefault(); pal.close(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); move(1); }
     else if (e.key === "ArrowUp") { e.preventDefault(); move(-1); }
     else if (e.key === "Enter" && res[sel]) { e.preventDefault(); location.href = url(res[sel]); }
   });

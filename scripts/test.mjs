@@ -108,6 +108,24 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.ok(execFileSync("node", [bin, "info", "khue-van-cac"], { cwd: dir }).toString().includes("Hà Nội"), "info line icon");
   const listed = execFileSync("node", [bin, "list", "--lines", "ha noi"], { cwd: dir }).toString();
   assert.ok(listed.includes("khue-van-cac") && listed.includes("16 line icons") && !listed.includes("dish ·"), "list --lines");
+  // --lines still finds logos that have no line icon.
+  execFileSync("node", [bin, "add", "--lines", "mi-quang", "tcb"], { cwd: dir, stdio: "pipe" });
+  assert.ok(read(join(dir, "components/logos/tcb.jsx"), "utf8").includes("TcbLogo"), "--lines keeps logo ids");
+  // Bad input fails loudly and writes nothing.
+  const status = (...a) => spawnSync("node", [bin, ...a], { cwd: dir }).status;
+  assert.equal(status("add", "vcb", "--dir"), 1, "--dir without a value");
+  assert.equal(status("add", "vcb", "--dir", "--js"), 1, "--dir followed by a flag");
+  assert.equal(status("add", "vcb", "--overwite"), 1, "unknown option");
+  assert.equal(status("toString"), 1, "Object.prototype names are not commands");
+  assert.equal(status("info"), 1, "info without an id");
+  assert.equal(status("info", "ncb"), 0, "info on a logo without a file");
+  assert.equal(status("add", "-h"), 0, "-h after a command shows help");
+  // copy keeps files that are already there.
+  execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
+  const { writeFileSync: write } = await import("node:fs");
+  write(join(dir, "out/banks/vcb.png"), "mine");
+  execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
+  assert.equal(read(join(dir, "out/banks/vcb.png"), "utf8"), "mine", "copy keeps existing files");
   rmSync(dir, { recursive: true, force: true });
-  console.log("ok · CLI add, list, info");
+  console.log("ok · CLI add, list, info, copy");
 }

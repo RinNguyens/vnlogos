@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // vnlogos command line. Run `npx vnlogos help`.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve } from "node:path";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { componentFile, componentName, componentSource } from "./component.js";
 
@@ -18,56 +18,141 @@ const byId = new Map(entries.map((x) => [x.e.id, x]));
 const lineById = new Map(lineEntries.map((x) => [x.e.id, x]));
 const all = [...entries, ...lineEntries];
 const regions = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" };
+const kindFlags = { banks: "bank", brands: "brand", dishes: "dish", lines: "line" };
 
-const tty = process.stdout.isTTY && !process.env.NO_COLOR;
-const paint = (code) => (s) => (tty ? `\x1b[${code}m${s}\x1b[0m` : String(s));
-const dim = paint(2), bold = paint(1), green = paint(32), red = paint(31), cyan = paint(36);
+const colour = (stream) => Boolean(stream.isTTY) && !process.env.NO_COLOR;
+const paint = (on) => (code) => (s) => (on ? `\x1b[${code}m${s}\x1b[0m` : String(s));
+const out = paint(colour(process.stdout));
+const err = paint(colour(process.stderr));
+const dim = out(2), bold = out(1), green = out(32), cyan = out(36);
+const red = err(31), errCyan = err(36);
 const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
-
-const [command = "help", ...rest] = process.argv.slice(2);
-const flags = new Map();
-const args = [];
-for (let i = 0; i < rest.length; i++) {
-  const a = rest[i];
-  if (a.startsWith("--")) {
-    const [k, v] = a.slice(2).split("=");
-    if (v !== undefined) flags.set(k, v);
-    else if (["dir", "public"].includes(k)) flags.set(k, rest[++i]);
-    else flags.set(k, true);
-  } else args.push(a);
-}
+/** " Phở-Bò " → "pho-bo": ids are written without accents, in lower case. */
+const normalize = (id) => fold(String(id ?? "").trim()).replace(/\s+/g, "-");
+const posix = (p) => p.split(sep).join("/");
 
 function fail(message) {
   console.error(red("✗ ") + message);
   process.exit(1);
 }
 
-// A logo id wins over a line icon with the same id (bun-bo-hue, mi-quang); --lines picks the icon.
+// ---------- Arguments ----------
+
+const known = {
+  add: { dir: "value", js: true, ts: true, overwrite: true, lines: true },
+  list: { banks: true, brands: true, dishes: true, lines: true },
+  info: { lines: true },
+  copy: { banks: true, brands: true, dishes: true, lines: true, overwrite: true },
+};
+const [rawCommand = "help", ...rest] = process.argv.slice(2);
+const command = rawCommand === "-h" || rawCommand === "--help" ? "help" : rawCommand;
+if (command !== "help" && !Object.hasOwn(known, command)) fail(`Unknown command "${rawCommand}". Run npx vnlogos help.`);
+const flags = new Map();
+const args = [];
+for (let i = 0; i < rest.length; i++) {
+  const a = rest[i];
+  if (a === "-h" || a === "--help") { flags.set("help", true); continue; }
+  if (!a.startsWith("-") || a === "-") { args.push(a); continue; }
+  const eq = a.indexOf("=");
+  const key = a.slice(a.startsWith("--") ? 2 : 1, eq === -1 ? undefined : eq);
+  const spec = known[command]?.[key];
+  if (!spec) fail(`Unknown option "${a}" for ${command}. Run npx vnlogos help.`);
+  if (spec === "value") {
+    const value = eq === -1 ? rest[++i] : a.slice(eq + 1);
+    if (!value || value.startsWith("-")) fail(`--${key} needs a value, e.g. --${key} src/components/logos`);
+    flags.set(key, value);
+  } else {
+    if (eq !== -1) fail(`--${key} takes no value.`);
+    flags.set(key, true);
+  }
+}
+
+// A logo id wins over a line icon with the same id (bun-bo-hue, mi-quang); --lines prefers the icon.
 function find(id) {
-  const key = String(id || "").toLowerCase();
-  return flags.has("lines") ? lineById.get(key) : byId.get(key) || lineById.get(key);
+  const key = normalize(id);
+  return flags.has("lines") ? lineById.get(key) || byId.get(key) : byId.get(key) || lineById.get(key);
 }
 
 function suggest(id) {
-  const q = fold(id);
-  const near = (flags.has("lines") ? lineEntries : all).filter(({ e }) => e.id.includes(q) || fold(e.name).includes(q)).slice(0, 5).map(({ e }) => e.id);
-  return near.length ? ` Did you mean ${near.map(cyan).join(", ")}?` : " Run `npx vnlogos list` to see every id.";
+  const q = normalize(id);
+  if (!q) return " Run `npx vnlogos list` to see every id.";
+  const words = q.split("-");
+  const near = all
+    .filter(({ e }) => e.id.includes(q) || words.every((w) => e.id.includes(w) || fold(e.name).includes(w)))
+    .slice(0, 5)
+    .map(({ e }) => e.id);
+  return near.length ? ` Did you mean ${near.map(errCyan).join(", ")}?` : " Run `npx vnlogos list` to see every id.";
 }
+
+function hasFile({ kind, e }) {
+  if (kind === "brand" || kind === "line") return Boolean(e.logo);
+  return Boolean(e.logos && (e.logos.color || e.logos.icon));
+}
+
+/** Folder holding the nearest package.json (or the current one), where tsconfig.json and src/ live. */
+function projectRoot() {
+  for (let dir = process.cwd(); ; dir = dirname(dir)) {
+    if (existsSync(join(dir, "package.json"))) return dir;
+    if (dirname(dir) === dir) return process.cwd();
+  }
+}
+
+/** compilerOptions from tsconfig.json or jsconfig.json, comments and trailing commas allowed. */
+function compilerOptions(root) {
+  for (const name of ["tsconfig.json", "jsconfig.json"]) {
+    const file = join(root, name);
+    if (!existsSync(file)) continue;
+    try {
+      const text = readFileSync(file, "utf8")
+        .replace(/("(?:[^"\\]|\\.)*")|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (m, str) => str || "")
+        .replace(/,(\s*[}\]])/g, "$1");
+      return JSON.parse(text).compilerOptions || {};
+    } catch {
+      return {};
+    }
+  }
+  return null;
+}
+
+/** How to import a component written into `dir`: through the project's "@/*" alias when it has one. */
+function importPath(root, dir, base) {
+  const options = compilerOptions(root);
+  const target = options?.paths?.["@/*"]?.[0];
+  if (target && target.endsWith("/*")) {
+    const aliasRoot = resolve(root, options.baseUrl || ".", target.slice(0, -2));
+    const inside = relative(aliasRoot, dir);
+    if (!inside.startsWith("..") && !isAbsolute(inside)) return posix(join("@", inside, base));
+  }
+  const rel = posix(relative(root, join(dir, base)));
+  return rel.startsWith(".") ? rel : `./${rel}`;
+}
+
+function ensureDir(dir) {
+  if (existsSync(dir) && !statSync(dir).isDirectory()) fail(`${relative(process.cwd(), dir) || dir} is a file, not a folder.`);
+  try {
+    mkdirSync(dir, { recursive: true });
+  } catch (e) {
+    fail(`Cannot create ${dir}: ${e.code || e.message}`);
+  }
+}
+
+// ---------- Commands ----------
 
 const commands = {
   help() {
-    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${(meta.lines || []).length} line icons from Vietnam
+    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${lineEntries.length} line icons from Vietnam
 
 ${bold("Usage")}
   npx vnlogos add <id...>       Write React components (logos and line icons) into your project
   npx vnlogos list [query]      List ids (--banks, --brands, --dishes or --lines to narrow)
-  npx vnlogos info <id>         Colours, MCCs, provinces, files and aliases
-  npx vnlogos copy <dir>        Copy every logo file (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines)
+  npx vnlogos info <id...>      Colours, MCCs, provinces, files and aliases
+  npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines)
 
 ${bold("add options")}
   --dir <path>      Where components go (default: src/components/logos or components/logos)
-  --js              Write .jsx instead of .tsx (default when there is no tsconfig.json)
-  --overwrite       Replace files that already exist
+  --js              Write .jsx (default when the project has no tsconfig.json)
+  --ts              Write .tsx even without a tsconfig.json
+  --overwrite       Replace files that already exist (also for copy)
   --lines           Take the line icon when an id is also a dish (bun-bo-hue, mi-quang)
 
 ${bold("Examples")}
@@ -83,15 +168,30 @@ ${bold("Examples")}
 
   add() {
     if (!args.length) fail("Name at least one logo or icon: npx vnlogos add vcb highlands khue-van-cac");
-    const ts = flags.has("js") ? false : flags.has("ts") || existsSync("tsconfig.json");
-    const dir = resolve(flags.get("dir") || (existsSync("src") ? "src/components/logos" : "components/logos"));
-    mkdirSync(dir, { recursive: true });
-    let first = null;
+    if (flags.has("js") && flags.has("ts")) fail("Pick one of --js and --ts.");
+    const root = projectRoot();
+    const ts = flags.has("js") ? false : flags.has("ts") || existsSync(join(root, "tsconfig.json"));
+    const dir = flags.has("dir")
+      ? resolve(flags.get("dir"))
+      : resolve(root, existsSync(join(root, "src")) ? "src/components/logos" : "components/logos");
+
+    const jobs = [];
+    const seen = new Set();
     for (const id of args) {
       const hit = find(id);
       if (!hit) { console.error(red("✗ ") + `No logo or line icon "${id}".` + suggest(id)); process.exitCode = 1; continue; }
+      const key = `${hit.kind}:${hit.e.id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
       const source = componentSource(hit.e, hit.kind, logosDir, { ts });
       if (!source) { console.error(red("✗ ") + `${hit.e.name} has no logo file yet.`); process.exitCode = 1; continue; }
+      jobs.push({ hit, source });
+    }
+    if (!jobs.length) return;
+
+    ensureDir(dir);
+    let first = null;
+    for (const { hit, source } of jobs) {
       const base = componentFile(hit.e.id, hit.kind);
       const file = join(dir, `${base}.${ts ? "tsx" : "jsx"}`);
       const rel = relative(process.cwd(), file);
@@ -101,26 +201,24 @@ ${bold("Examples")}
       const also = hit.kind !== "line" && lineById.has(hit.e.id) ? dim(`  (also a line icon: add --lines)`) : "";
       console.log(`${green("✓")} ${rel}  ${dim(`<${componentName(hit.e.id, hit.kind)} />`)}${also}`);
     }
-    if (first) {
-      const imp = relative(process.cwd(), dir).replace(/^src\//, "@/");
-      console.log(dim(`\nimport { ${first.name} } from "${imp.startsWith("@/") ? imp : "./" + imp}/${first.base}";`));
-    }
+    if (first) console.log(dim(`\nimport { ${first.name} } from "${importPath(root, dir, first.base)}";`));
   },
 
   list() {
     const q = fold(args.join(" "));
-    const only = ["banks", "brands", "dishes", "lines"].filter((k) => flags.has(k)).map((k) => ({ banks: "bank", brands: "brand", dishes: "dish", lines: "line" })[k]);
+    const only = Object.keys(kindFlags).filter((k) => flags.has(k)).map((k) => kindFlags[k]);
     const rows = all.filter(({ kind, e }) =>
       (!only.length || only.includes(kind)) &&
       (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.mccs || []), e.english || "", e.place || "",
         e.province || "", e.provinceName || "", e.oldProvince || ""].join(" ")).includes(q)));
     if (!rows.length) fail(`Nothing matches "${args.join(" ")}".`);
     const width = Math.max(...rows.map(({ e }) => e.id.length));
-    for (const { kind, e } of rows) {
+    for (const row of rows) {
+      const { kind, e } = row;
       const note = kind === "bank" ? "bank" : kind === "dish" ? `dish · ${e.place}`
         : kind === "line" ? `line icon · ${[e.place, e.provinceName].filter(Boolean).join(", ")}`
         : `${e.category} · MCC ${e.mccs.join(", ")}`;
-      console.log(`${cyan(e.id.padEnd(width))}  ${e.name}  ${dim(note)}`);
+      console.log(`${cyan(e.id.padEnd(width))}  ${e.name}  ${dim(note + (hasFile(row) ? "" : " · no file yet"))}`);
     }
     const icons = rows.filter((r) => r.kind === "line").length;
     const logos = rows.length - icons;
@@ -128,53 +226,72 @@ ${bold("Examples")}
   },
 
   info() {
-    const hit = find(args[0]);
-    if (!hit) fail(`No logo or line icon "${args[0] || ""}".` + suggest(args[0] || ""));
-    const { e, kind } = hit;
-    const line = (k, v) => console.log(`${dim(k.padEnd(11))} ${v}`);
-    console.log(bold(e.name) + dim(`  ${e.id} · ${kind === "line" ? "line icon" : kind}`));
-    if (kind === "line") {
-      line("Province", e.provinceName + (e.oldProvince && fold(e.oldProvince) !== fold(e.provinceName) ? dim(` (before 1 Jul 2025: ${e.oldProvince})`) : ""));
-      if (e.place) line("Place", e.place);
-      line("Region", regions[e.region] || e.region);
-      line("File", `logos/${e.logo.file} (24×24, stroke currentColor)`);
-      line("React", `<LineIcon icon="${e.id}" />  ${dim('from "vnlogos/react"')}`);
-    } else if (kind === "brand") {
-      line("Category", e.category);
-      line("MCC", e.mccs.join(", "));
-      line("Colours", `${e.background} tile, ${e.foreground} mark "${e.mark}"`);
-      if (e.aliases.length) line("Statements", e.aliases.join(", "));
-      line("File", e.logo ? `logos/${e.logo.file} (${e.logo.width}×${e.logo.height})` : "none yet");
-    } else if (kind === "dish") {
-      line("English", e.english);
-      line("From", `${e.place} · ${regions[e.region]}`);
-      line("Colours", `${e.background} tile, ${e.color} seal ring`);
-      line("Icon", `logos/${e.logos.icon.file}`);
-      line("Seal", `logos/${e.logos.seal.file}`);
-      console.log(dim(`\n${e.description}`));
-    } else {
-      line("Colours", `${e.color} primary, ${e.accent} accent`);
-      for (const [v, f] of Object.entries(e.logos)) line(v === "color" ? "Colour" : "Mono", `logos/${f.file}`);
-      if (!e.logos.color) line("File", "none yet");
-      line("Cards", e.cardsUrl);
-    }
-    const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
-    if (clash) console.log(dim(`\nAlso a ${kind === "line" ? byId.get(e.id).kind : "line icon"}: ${kind === "line" ? "drop" : "add"} --lines to see it.`));
-    console.log(dim(`\nnpx vnlogos add ${e.id}${kind === "line" && clash ? " --lines" : ""}`));
+    if (!args.length) fail("Name an id: npx vnlogos info vcb");
+    args.forEach((id, i) => {
+      const hit = find(id);
+      if (!hit) { console.error(red("✗ ") + `No logo or line icon "${id}".` + suggest(id)); process.exitCode = 1; return; }
+      if (i > 0) console.log("");
+      const { e, kind } = hit;
+      const line = (k, v) => console.log(`${dim(k.padEnd(11))} ${v}`);
+      console.log(bold(e.name) + dim(`  ${e.id} · ${kind === "line" ? "line icon" : kind}`));
+      if (kind === "line") {
+        line("Province", e.provinceName + (e.oldProvince && fold(e.oldProvince) !== fold(e.provinceName) ? dim(` (before 1 Jul 2025: ${e.oldProvince})`) : ""));
+        if (e.place) line("Place", e.place);
+        line("Region", regions[e.region] || e.region);
+        line("File", `logos/${e.logo.file} (24×24, stroke currentColor)`);
+        line("React", `<LineIcon icon="${e.id}" />  ${dim('from "vnlogos/react"')}`);
+      } else if (kind === "brand") {
+        line("Category", e.category);
+        line("MCC", e.mccs.join(", "));
+        line("Colours", `${e.background} tile, ${e.foreground} mark "${e.mark}"`);
+        if (e.aliases.length) line("Statements", e.aliases.join(", "));
+        line("File", e.logo ? `logos/${e.logo.file} (${e.logo.width}×${e.logo.height})` : "none yet");
+      } else if (kind === "dish") {
+        line("English", e.english);
+        line("From", `${e.place} · ${regions[e.region]}`);
+        line("Colours", `${e.background} tile, ${e.color} seal ring`);
+        line("Icon", `logos/${e.logos.icon.file}`);
+        line("Seal", `logos/${e.logos.seal.file}`);
+        console.log(dim(`\n${e.description}`));
+      } else {
+        line("Colours", `${e.color} primary, ${e.accent} accent`);
+        for (const [v, f] of Object.entries(e.logos)) line(v === "color" ? "Colour" : "Mono", `logos/${f.file}`);
+        if (!e.logos.color) line("File", "none yet");
+        line("Cards", e.cardsUrl);
+      }
+      const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
+      if (clash) console.log(dim(`\nAlso a ${kind === "line" ? byId.get(e.id).kind : "line icon"}: ${kind === "line" ? "drop" : "add"} --lines to see it.`));
+      if (hasFile(hit)) console.log(dim(`\nnpx vnlogos add ${e.id}${kind === "line" && clash ? " --lines" : ""}`));
+      else console.log(dim(`\nNo file yet, so there is nothing to add.`));
+    });
   },
 
   copy() {
     const target = args[0];
     if (!target) fail("Name a folder: npx vnlogos copy public/logos");
-    const kinds = ["brands", "banks", "dishes", "lines"];
+    if (args.length > 1) fail(`copy takes one folder; got ${args.join(", ")}.`);
+    const counts = { brands: meta.brands.length, banks: meta.banks.length, dishes: meta.dishes.length, lines: lineEntries.length };
+    const nouns = { brands: "brand logos", banks: "bank logos", dishes: "dishes", lines: "line icons" };
+    const kinds = Object.keys(kindFlags);
     const only = kinds.filter((k) => flags.has(k));
+    ensureDir(resolve(target));
     for (const kind of only.length ? only : kinds) {
       const dest = resolve(target, kind);
-      cpSync(join(logosDir, kind), dest, { recursive: true });
-      console.log(`${green("✓")} ${readdirSync(join(logosDir, kind)).length} ${kind === "lines" ? "line icons" : `${kind} logos`} → ${relative(process.cwd(), dest) || "."}`);
+      ensureDir(dest);
+      const names = readdirSync(join(logosDir, kind));
+      let kept = 0;
+      for (const name of names) {
+        const to = join(dest, name);
+        if (existsSync(to) && !flags.has("overwrite")) { kept++; continue; }
+        cpSync(join(logosDir, kind, name), to);
+      }
+      const files = names.length !== counts[kind] ? ` (${names.length} files)` : "";
+      const note = kept ? dim(`, ${kept} existing files kept (use --overwrite)`) : "";
+      console.log(`${green("✓")} ${counts[kind]} ${nouns[kind]}${files} → ${relative(process.cwd(), dest) || "."}${note}`);
     }
   },
 };
 
-commands["--help"] = commands["-h"] = commands.help;
-(commands[command] || (() => fail(`Unknown command "${command}". Run npx vnlogos help.`)))();
+if (flags.has("help") || command === "help") commands.help();
+else if (Object.hasOwn(commands, command)) commands[command]();
+else fail(`Unknown command "${rawCommand}". Run npx vnlogos help.`);

@@ -76,7 +76,15 @@ const ALL = COUNT + dishes.length + lines.length; // everything in the grid
 const categories = [...new Set(brands.map((b) => b.category))];
 
 // ---------- Layout ----------
-function page({ rootPath, title, description, active, body, scripts = [], styles = [], lang = "en", image = "assets/drum-og.png", canonical }) {
+/** Search results show about 160 characters: end on a sentence, else a word, under that. */
+function snippet(text, max = 160) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "));
+  if (stop > max * 0.6) return cut.slice(0, stop + 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,:;·–-]+$/, "") + "…";
+}
+function page({ rootPath, title, description, active, body, scripts = [], styles = [], lang = "en", image = "assets/drum-og.png", canonical, noindex = false }) {
   const R = rootPath;
   const v = (f) => `${R}${f}?v=${stamp(f)}`;
   return `<!doctype html>
@@ -85,8 +93,9 @@ function page({ rootPath, title, description, active, body, scripts = [], styles
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${SITE}${canonical}">
+<meta name="description" content="${esc(snippet(description))}">${noindex ? `
+<meta name="robots" content="noindex">` : `
+<link rel="canonical" href="${SITE}${canonical}">`}
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -180,18 +189,26 @@ ${scripts.map((s) => `<script src="${v(s)}"></script>`).join("\n")}
 const lineGlyph = (l) => readFileSync(join(root, "logos", l.logo.file), "utf8").trim()
   .replace(/<title>[^<]*<\/title>\s*/, "").replace(/\s(role|aria-label)="[^"]*"/g, "")
   .replace("<svg ", '<svg aria-hidden="true" focusable="false" ').replace(/\swidth="24" height="24"/, "").replace(/\n/g, "");
+/**
+ * Inline CSS mask for a file. Written out in full rather than as `--m`: a url() inside a custom
+ * property resolves against the stylesheet that uses it, which breaks relative paths on pages
+ * below the site root (the GitHub Pages /vnlogos/ base).
+ */
+const maskStyle = (href) => `-webkit-mask:url('${href}') center / contain no-repeat;mask:url('${href}') center / contain no-repeat`;
+/** width/height attributes from a logo file, so the browser reserves its box before it loads. */
+const wh = (f) => (f && f.width && f.height ? ` width="${f.width}" height="${f.height}"` : "");
 /** One-colour drawing of a bank logo: its mask file (or colour file) as a CSS mask. */
 function mask(e, R, cls = "mask") {
   if (!e.oneColour) return "";
   const f = e.logos.mono || e.logos.color, c = e.logos.color;
-  return `<span class="${cls}" aria-hidden="true" style="--m:url('${R}logos/${f.file}');aspect-ratio:${c.width} / ${c.height}"></span>`;
+  return `<span class="${cls}" aria-hidden="true" style="${maskStyle(`${R}logos/${f.file}`)};aspect-ratio:${c.width} / ${c.height}"></span>`;
 }
 function cardArt(kind, e, R) {
   if (kind === "line") return `<span class="lnart">${lineGlyph(e)}</span>`;
   if (kind === "dish") return `<img class="dish" src="${R}logos/${e.logos.icon.file}" alt="" width="76" height="76" loading="lazy" style="background:${e.background}">`;
   if (kind === "brand") return `<img class="sq" src="${R}thumbs/brands/${e.id}.png" alt="" width="58" height="58" loading="lazy" style="background:${e.background}">`;
   const f = e.logos.color;
-  return `<span class="plate${e.oneColour ? " can-mono" : ""}">${f ? `<img src="${R}logos/${f.file}" alt="" loading="lazy">${mask(e, R)}` : `<b>${esc(e.name)}</b>`}</span>`;
+  return `<span class="plate${e.oneColour ? " can-mono" : ""}">${f ? `<img src="${R}logos/${f.file}" alt=""${wh(f)} loading="lazy">${mask(e, R)}` : `<b>${esc(e.name)}</b>`}</span>`;
 }
 const cardGroup = (kind, e) => (kind === "bank" ? "Banks" : kind === "dish" ? "Dishes" : kind === "line" ? "Line icons" : e.category);
 const cardTag = (kind, e) => (kind === "line" ? esc(e.provinceName.replace(/ mới$/, "")).toUpperCase() : kind === "bank" ? "BANK" : kind === "dish" ? { bac: "NORTH", trung: "CENTRAL", nam: "SOUTH" }[e.region] : e.mccs[0]);
@@ -247,7 +264,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const orbit = (list, r, cls) => list.map((b, i) => {
     const a = (i / list.length) * 2 * Math.PI - Math.PI / 2;
     const x = (50 + (r * Math.cos(a)) / 6).toFixed(2), y = (50 + (r * Math.sin(a)) / 6).toFixed(2);
-    return `<a class="t" href="logo/${b.id}/" tabindex="-1" style="left:${x}%;top:${y}%" title="${esc(b.name)}"><img src="thumbs/brands/${b.id}.png" alt="" width="52" height="52" style="background:${b.background}"></a>`;
+    return `<a class="t" href="logo/${b.id}/" tabindex="-1" style="left:${x}%;top:${y}%" title="${esc(b.name)}"><img src="thumbs/brands/${b.id}.png" alt="${esc(b.name)}" width="52" height="52" style="background:${b.background}"></a>`;
   }).join("");
   const inner = pick(["highlands", "gs25", "grab", "phuc-long", "shopee", "banh-mi-huynh-hoa"]);
   const outer = pick(["pho-thin", "circle-k", "the-coffee-house", "vietnam-airlines", "katinat", "be", "winmart", "pizza-4ps", "cgv", "petrolimex", "mixue", "lotteria"]);
@@ -269,7 +286,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   const total = stmt.reduce((n, l) => n + l.amount, 0);
   const vcb = banks.find((b) => b.id === "vcb");
   const receipt = `<div class="receipt" aria-label="Sample card statement">
-    <div class="rc-head"><span class="rc-bank"><img src="logos/${vcb.logos.color.file}" alt="Vietcombank" height="22"></span><span>CARD STATEMENT · 11/2026<br><b>VISA •••• 2048</b></span></div>
+    <div class="rc-head"><span class="rc-bank"><img src="logos/${vcb.logos.color.file}" alt="Vietcombank"${wh(vcb.logos.color)}></span><span>CARD STATEMENT · 11/2026<br><b>VISA •••• 2048</b></span></div>
     <ol class="rc-lines">${stmt.map((l) => `<li><span class="rc-d">${l.d}</span><a class="rc-m" href="logo/${l.brand.id}/"><img src="thumbs/brands/${l.brand.id}.png" alt="" width="26" height="26" style="background:${l.brand.background}"><span><span class="rc-raw">${esc(l.text)}</span><small>${esc(l.brand.name)} · MCC ${l.brand.mccs[0]}</small></span></a><span class="rc-a">${vnd(l.amount)}</span></li>`).join("")}</ol>
     <div class="rc-total"><span>TOTAL</span><b>${vnd(total)}</b></div>
     <label class="rc-try"><span>Try a line</span><input id="match-in" type="text" value="KFC VINCOM THU DUC" autocomplete="off" spellcheck="false"></label>
@@ -278,7 +295,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
 
   const tag = (kind, e) => kind === "brand"
     ? `<a class="tag" href="logo/${e.id}/"><img class="sq" src="thumbs/brands/${e.id}.png" alt="" width="28" height="28" loading="lazy">${esc(e.name)}</a>`
-    : `<a class="tag" href="logo/${e.id}/"><span class="plate"><img src="logos/${e.logos.color.file}" alt="" loading="lazy"></span>${esc(e.name)}</a>`;
+    : `<a class="tag" href="logo/${e.id}/"><span class="plate"><img src="logos/${e.logos.color.file}" alt=""${wh(e.logos.color)} loading="lazy"></span>${esc(e.name)}</a>`;
   const rail = (list, rev, t) => {
     const items = list.join("");
     return `<div class="rail${rev ? " rev" : ""}" style="--t:${t}s"><div class="rail-in">${items}</div><div class="rail-in" aria-hidden="true">${items.replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
@@ -321,7 +338,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
       <div class="studio-stage">
         <div class="vcard" id="vcard" data-finish="bank" style="--c:${first.color};--a:${first.accent}" role="img" aria-label="Card mockup with the ${esc(first.name)} logo">
           <svg class="vc-drum" viewBox="0 0 64 64" aria-hidden="true">${DRUM}</svg>
-          <span class="vc-logo mask" id="vc-logo" style="--m:url('logos/${markFile(first)}');--ar:${ar(first)}"></span>
+          <span class="vc-logo mask" id="vc-logo" style="${maskStyle(`logos/${markFile(first)}`)};--ar:${ar(first)}"></span>
           <span class="vc-tier">PLATINUM</span>
           <span class="vc-chip"></span>
           <svg class="vc-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6.5 6.5 0 0 1 0 9M12 5a10 10 0 0 1 0 14M15.5 2.8a13 13 0 0 1 0 18.4"/></svg>
@@ -409,7 +426,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   // ---- Ý tưởng: what to build, starting from the statement above.
   const byCat = [...stmt.reduce((m, l) => m.set(l.brand.category, (m.get(l.brand.category) || 0) + l.amount), new Map())].sort((a, b) => b[1] - a[1]);
   const top = byCat[0][1];
-  const plate = (b) => `<span class="ib-plate"><img src="logos/${b.logos.color.file}" alt="${esc(b.name)}" loading="lazy"></span>`;
+  const plate = (b) => `<span class="ib-plate"><img src="logos/${b.logos.color.file}" alt="${esc(b.name)}"${wh(b.logos.color)} loading="lazy"></span>`;
   const tiny = (b) => `<img class="ib-sq" src="thumbs/brands/${b.id}.png" alt="${esc(b.name)}" width="30" height="30" loading="lazy" style="background:${b.background}">`;
   const ideas = [
     ["Expense tracker", "Turn raw statement lines into brands, logos and categories with one call, then group them by month.", "matchBrand(line.text)", stmt.slice(0, 5).map((l) => tiny(l.brand)).join("")],
@@ -499,7 +516,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     <div class="sec-head"><div><span class="eyebrow">Browse</span><h2 id="logos-title">Browse ${ALL} logos</h2>
       <p class="lead">Search by name, by how it is written on a statement, or by MCC. Open a logo for its colours, files and code.</p></div></div>
     <div class="bar">
-      <label class="find"><span class="sr-only">Search logos</span>${icon.search}<input id="q" type="search" placeholder="Search ${ALL} logos…" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+      <label class="find"><span class="sr-only">Search logos</span>${icon.search}<input id="q" type="search" placeholder="Search ${COUNT + dishes.length} logos and ${lines.length} icons…" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
       <div class="seg" role="group" aria-label="Logo colour"><button type="button" data-mode="color" aria-pressed="true">Color</button><button type="button" data-mode="mono" aria-pressed="false">Mono</button></div>
       <span class="count" id="count" aria-live="polite">${ALL} logos</span>
     </div>
@@ -528,7 +545,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
         <h3>Add it as a component</h3><p>One file per logo, the image inside it. Yours to edit, nothing to keep updated. Works with npx, pnpm dlx, yarn dlx and bunx.</p>
       </div>
       <div class="box">
-        <div class="duo"><span class="plate"><img src="logos/${sample.logos.color.file}" alt="HSBC logo in colour"></span><span class="plate dark" role="img" aria-label="HSBC logo in one colour">${mask(sample, "")}</span></div>
+        <div class="duo"><span class="plate"><img src="logos/${sample.logos.color.file}" alt="HSBC logo in colour"${wh(sample.logos.color)}></span><span class="plate dark" role="img" aria-label="HSBC logo in one colour">${mask(sample, "")}</span></div>
         <h3>Colour or mono</h3><p>Bank wordmarks as published, or drawn in any one colour, the way a card prints them.</p>
       </div>
       <div class="box">
@@ -574,7 +591,7 @@ for (const { kind, e } of all) {
     ? `<span class="none">${esc(e.name)}</span>`
     : kind === "brand"
       ? `<img class="sq" id="art" src="${R}logos/${color.file}" alt="${esc(e.name)} logo" width="190" height="190">`
-      : `<img class="wm" id="art" src="${R}logos/${color.file}" alt="${esc(e.name)} logo">${mask(e, R, "mask wm-mask")}`;
+      : `<img class="wm" id="art" src="${R}logos/${color.file}" alt="${esc(e.name)} logo"${wh(color)}>${mask(e, R, "mask wm-mask")}`;
   const brandBg = kind === "brand" ? e.background : e.color;
 
   const swatch = (label, hex) => `<button class="swatch" type="button" data-copy="${hex}" data-copy-label="Copied ${hex}" aria-label="Copy ${label} ${hex}"><i style="background:${hex}"></i>${hex}</button>`;
@@ -644,6 +661,7 @@ for (const { kind, e } of all) {
         <p class="blk-note">Writes <code>components/logos/${e.id}.${"tsx"}</code> with the logo inside (<code>.jsx</code> without a tsconfig). Also <code>pnpm dlx</code>, <code>yarn dlx</code>, <code>bunx</code>.</p>
         ${blk("React", usage, "js")}
         ${blk("shadcn", `npx shadcn@latest add ${SITE}r/${e.id}.json`)}
+        <p class="blk-note">shadcn writes it to your components folder, so the import is <code>@/components/${e.id}</code>.</p>
       </div>
       <div class="col">
         ${blk("npm package", pkgUse, "js")}
@@ -733,6 +751,7 @@ for (const e of dishes) {
         <p class="blk-note">Writes <code>components/logos/${e.id}.tsx</code> with the icon and the seal inside (<code>.jsx</code> without a tsconfig).</p>
         ${blk("React", usage, "js")}
         ${blk("shadcn", `npx shadcn@latest add ${SITE}r/${e.id}.json`)}
+        <p class="blk-note">shadcn writes it to your components folder, so the import is <code>@/components/${e.id}</code>.</p>
       </div>
       <div class="col">
         ${blk("npm package", pkgUse, "js")}
@@ -1175,7 +1194,7 @@ textPage({
       <div class="lost-seals">${pick.map((d) => `<a href="${R}logo/${d.id}/" title="${esc(d.name)}"><img src="${R}logos/${d.logos.seal.file}" alt="${esc(d.name)}" width="84" height="84"></a>`).join("")}</div>
     </div>
   </main>`;
-  writeFileSync(join(out, "404.html"), page({ rootPath: R, active: "", canonical: "404.html", title: "Page not found · vnlogos", description: "This page does not exist.", body }));
+  writeFileSync(join(out, "404.html"), page({ rootPath: R, active: "", canonical: "404.html", noindex: true, title: "Page not found · vnlogos", description: "This page does not exist.", body }));
 }
 
 // ---------- sitemap.xml, robots.txt ----------

@@ -80,10 +80,10 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 
 | Command | |
 | --- | --- |
-| `vnlogos add <id...>` | One React component per logo or line icon. `--dir <path>`, `--js`, `--overwrite`. |
+| `vnlogos add <id...>` | One React component per logo or line icon. `--dir <path>`, `--js` or `--ts`, `--overwrite`. |
 | `vnlogos list [query]` | Ids and names; the query also matches provinces. `--banks`, `--brands`, `--dishes` or `--lines` narrows it. |
-| `vnlogos info <id>` | Colours, MCCs, statement spellings, provinces and files. |
-| `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes` or `--lines` picks one kind. |
+| `vnlogos info <id...>` | Colours, MCCs, statement spellings, provinces and files. |
+| `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes` or `--lines` picks one kind. Existing files are kept unless `--overwrite`. |
 
 Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. Other props go to the `<img>`.
 
@@ -97,7 +97,7 @@ Brand components draw a square tile (`size`, `radius`); bank components draw the
 | `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI, one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac` |
 | `vnlogos/meta.json` | All the data as JSON |
 
-ESM, CommonJS and TypeScript types, Node 18+. React is an optional peer. Import single modules from `vnlogos/inline`: all of it together is about 13 MB.
+ESM, CommonJS and TypeScript types, Node 18+. React is an optional peer. Import single modules from `vnlogos/inline`: all of it together is about 5.5 MB.
 
 **Statement matching.** `matchBrand()` finds the brand in a merchant name as banks print it, ignoring accents and case. Names and aliases must appear as whole words, the earliest match wins, then the longest.
 

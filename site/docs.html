@@ -118,6 +118,7 @@ matchBrand("Corner shop");             // undefined</pre>
       <li>A name or alias must appear as whole words, so “Bé Mart” does not match Be.</li>
       <li>When several brands match, the earliest one in the text wins, then the longest.</li>
       <li>One- and two-letter aliases only match the whole text.</li>
+      <li>A brand's <code>notWith</code> words rule it out: <code>"AMAZON PRIME"</code> is not Prime.</li>
     </ul>
 
     <h2 id="files">Files and data URIs</h2>
@@ -128,7 +129,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>For email, canvas or PDF work, import a <code>data:</code> URI instead. Each logo is its own module, so a bundler keeps only what you import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">Don't <code>import *</code> from <code>vnlogos/inline</code>: that pulls in all {{TOTAL}} logo files, about 10 MB.</div>
+    <div class="note">Don't <code>import *</code> from <code>vnlogos/inline</code>: that pulls in all {{TOTAL}} logo files, about 5.5 MB.</div>
 
     <h2 id="react">React helpers</h2>
     <p>If you'd rather not copy components, the package has two that load files from a folder. Copy the files once, then point the provider at it.</p>
