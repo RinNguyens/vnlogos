@@ -54,12 +54,12 @@ if (VI) {
   // shared files, so every relative link in it works the same as in English.
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "dragon.js", "meta.json", "favicon.ico"]) cpSync(join(base, f), join(out, f));
+  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "dragon.js", "request.js", "meta.json", "favicon.ico"]) cpSync(join(base, f), join(out, f));
   for (const d of ["assets", "logos", "thumbs"]) cpSync(join(base, d), join(out, d), { recursive: true });
 } else {
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "dragon.js"]) cpSync(join(root, "site", f), join(out, f));
+  for (const f of ["styles.css", "pro.css", "app.js", "home.js", "logo.js", "docs.js", "footer.js", "icons.js", "dragon.js", "request.js"]) cpSync(join(root, "site", f), join(out, f));
   cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
   cpSync(join(root, "site/assets/favicon.ico"), join(out, "favicon.ico"));
   cpSync(join(root, "logos"), join(out, "logos"), { recursive: true });
@@ -176,6 +176,7 @@ ${styles.map((s) => `<link rel="stylesheet" href="${v(s)}">`).join("\n")}
     <a href="${R}./#logos"${active === "logos" ? ' aria-current="page"' : ""}>Logo${t("s", "")}</a>
     <a href="${R}icons/"${active === "icons" ? ' aria-current="page"' : ""}>Icon${t("s", "")}</a>
     <a href="${R}docs/"${active === "docs" ? ' aria-current="page"' : ""}>${t("Docs", "Tài liệu")}</a>
+    <a class="nav-req" href="${R}request/"${active === "request" ? ' aria-current="page"' : ""}>${t("Request", "Yêu cầu")}</a>
     ${SHOW_PRO ? `<a href="${PRO}"${active === "pro" ? ' aria-current="page"' : ""}>Pro</a>` : ""}
   </nav>
   <div class="top-end">
@@ -210,7 +211,7 @@ ${body}
     <nav aria-label="${t("Developers", "Lập trình")}"><h4>${t("Developers", "Lập trình")}</h4>
       <a href="${R}docs/">${t("Docs", "Tài liệu")}</a><a href="${R}docs/#cli">CLI</a><a href="${R}docs/#components">${t("React components", "Component React")}</a><a href="https://www.npmjs.com/package/vnlogos">${t("npm package", "Gói npm")}</a><a href="${R}docs/#shadcn">shadcn registry</a><a href="${R}docs/#cdn">${t("CDN and JSON", "CDN và JSON")}</a></nav>
     <nav aria-label="${t("Project", "Dự án")}"><h4>${t("Project", "Dự án")}</h4>
-      <a href="${REPO}">GitHub</a><a href="${REPO}/issues/new?template=add-logo.yml">${t("Suggest a logo", "Đề xuất logo")}</a><a href="${R}contributing/">${t("Contributing", "Đóng góp")}</a><a href="${REPO}/issues/new">${t("Report a problem", "Báo lỗi")}</a></nav>
+      <a href="${REPO}">GitHub</a><a href="${R}request/">${t("Request a logo or icon", "Yêu cầu logo, icon")}</a><a href="${R}contributing/">${t("Contributing", "Đóng góp")}</a><a href="${REPO}/issues/new">${t("Report a problem", "Báo lỗi")}</a></nav>
     <nav aria-label="${t("Legal", "Pháp lý")}"><h4>${t("Legal", "Pháp lý")}</h4>
       <a href="${R}legal/">${t("Legal notice", "Thông tin pháp lý")}</a><a href="${R}legal/#trademarks">${t("Trademarks", "Nhãn hiệu")}</a><a href="${R}license/">${t("MIT license", "Giấy phép MIT")}</a><a href="${R}privacy/">${t("Privacy", "Quyền riêng tư")}</a><a href="${R}legal/#removal">${t("Request removal", "Yêu cầu gỡ logo")}</a></nav>
   </div>
@@ -225,7 +226,7 @@ ${body}
     ${SHOW_PRO ? `<a href="${PRO}">Pro</a>` : ""}
     <a href="https://www.npmjs.com/package/vnlogos">npm</a>
     <a href="${REPO}">GitHub</a>
-    <a href="${REPO}/issues/new?template=add-logo.yml">${t("Suggest a logo", "Đề xuất logo")}</a>
+    <a href="${R}request/">${t("Request a logo", "Yêu cầu logo")}</a>
     <a href="${R}legal/#trademarks">${t("Trademarks", "Nhãn hiệu")}</a>
     <a href="${R}privacy/">${t("Privacy", "Quyền riêng tư")}</a>
   </nav>
@@ -290,6 +291,7 @@ const UI = t({
   logos: "{n} logos", logo1: "1 logo", icons: "{n} icons", icon1: "1 icon", brands: "{n} brands", brand1: "1 brand",
   noBrand: "No brand in “{q}” yet", openLogo: "Open", sample: "{n} of {m}, at random",
   studioOf: "{q}, restyled in Logo Studio", noPick: "No dish or line icon matches “{q}”.",
+  askIt: "Request it",
 }, {
   copied: "Đã chép", copyFail: "Không chép được. Hãy bôi đen để chép.",
   toLight: "Chuyển sang nền sáng", toDark: "Chuyển sang nền tối",
@@ -298,6 +300,7 @@ const UI = t({
   logos: "{n} logo", logo1: "1 logo", icons: "{n} icon", icon1: "1 icon", brands: "{n} thương hiệu", brand1: "1 thương hiệu",
   noBrand: "Chưa có thương hiệu nào trong “{q}”", openLogo: "Mở", sample: "{n} / {m}, chọn ngẫu nhiên",
   studioOf: "{q}, chỉnh trong Logo Studio", noPick: "Không có món ăn hay line icon nào khớp “{q}”.",
+  askIt: "Gửi yêu cầu",
 });
 data.lang = LANG;
 data.ui = UI;
@@ -600,14 +603,14 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
         <span class="eyebrow">${t("Contribute", "Đóng góp")}</span><h2 id="help-title">${t("Missing a logo? Bring it in", "Thiếu logo? Thêm vào nhé")}</h2>
         <p class="lead">${t("The library grows one issue at a time. If you saw it on a shop sign, a menu or a statement and it is not here, it should be.", "Thư viện lớn dần theo từng issue. Bạn thấy nó trên biển hiệu, thực đơn hay sao kê mà ở đây chưa có, thì nó nên có.")}</p>
         <ol class="steps">${t(`
-          <li><b>Open an issue</b><span>Name the bank, brand or dish, and how it is printed on your statement.</span></li>
+          <li><b>Send a request</b><span>Name the bank, brand, dish or icon you need. Startups can bring their own logo.</span></li>
           <li><b>Point to an official file</b><span>The brand's website, its app icon or its press kit. No redrawn or fan-made logos.</span></li>
           <li><b>It ships in the next release</b><span>With colours, aliases and MCCs filled in, and <code>npx vnlogos add</code> picks it up.</span></li>`, `
-          <li><b>Mở một issue</b><span>Ghi tên ngân hàng, thương hiệu hay món ăn, và cách nó được in trên sao kê của bạn.</span></li>
+          <li><b>Gửi yêu cầu</b><span>Ghi tên ngân hàng, thương hiệu, món ăn hay icon bạn cần. Startup có thể gửi logo của chính mình.</span></li>
           <li><b>Chỉ ra file chính thức</b><span>Website của thương hiệu, icon ứng dụng hoặc bộ tài liệu báo chí. Không nhận logo vẽ lại hay tự chế.</span></li>
           <li><b>Có trong bản phát hành kế tiếp</b><span>Kèm đủ màu, bí danh và mã MCC, và <code>npx vnlogos add</code> dùng được ngay.</span></li>`)}
         </ol>
-        <div class="downloads"><a class="btn solid" href="${REPO}/issues/new?template=add-logo.yml"><svg class="vn-mark" viewBox="0 0 64 64" width="16" height="16" aria-hidden="true">${DRUM}</svg>${t("Suggest a logo", "Đề xuất logo")}</a><a class="btn" href="${REPO}/blob/main/CONTRIBUTING.md">${t("Contributing guide", "Hướng dẫn đóng góp")} ${icon.arrow}</a></div>
+        <div class="downloads"><a class="btn solid" href="${R}request/"><svg class="vn-mark" viewBox="0 0 64 64" width="16" height="16" aria-hidden="true">${DRUM}</svg>${t("Request a logo or icon", "Yêu cầu logo, icon")}</a><a class="btn" href="${REPO}/blob/main/CONTRIBUTING.md">${t("Contributing guide", "Hướng dẫn đóng góp")} ${icon.arrow}</a></div>
       </div>
       <div>
         <span class="eyebrow">${t("FAQ", "Hỏi đáp")}</span>
@@ -654,7 +657,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     </div>
     <div class="chips cats" role="group" aria-label="${t("Filter by category", "Lọc theo nhóm")}">${chips}</div>
     <div class="grid" id="grid" data-sample="${SAMPLE}">${gridCards}
-      <p class="empty" id="empty" hidden>${t("No logo matches that yet.", "Chưa có logo nào khớp.")} <a href="${REPO}/issues/new?template=add-logo.yml">${t("Suggest it", "Đề xuất nó")}</a>.</p></div>
+      <p class="empty" id="empty" hidden>${t("No logo matches that yet.", "Chưa có logo nào khớp.")} <a href="${R}request/" id="empty-ask">${t("Request it", "Gửi yêu cầu")}</a>.</p></div>
   </section>
 
   ${studio}
@@ -787,7 +790,7 @@ for (const { kind, e } of all) {
     </div>
     <div>
       <div class="facts">${facts.map(([k, v]) => `<div class="fact"><span>${k}</span><span class="val">${v}</span></div>`).join("")}</div>
-      <div class="side-cta">${drum(46)}<p><b>${t("Missing a logo?", "Thiếu logo?")}</b>${t("Suggest a bank or brand and we will add it.", "Đề xuất ngân hàng hay thương hiệu, chúng tôi sẽ thêm vào.")} <a href="${REPO}/issues/new?template=add-logo.yml">${t("Open an issue", "Mở issue")}</a></p></div>
+      <div class="side-cta">${drum(46)}<p><b>${t("Missing a logo?", "Thiếu logo?")}</b>${t("Ask for a bank or brand and we will add it.", "Yêu cầu ngân hàng hay thương hiệu, chúng tôi sẽ thêm vào.")} <a href="${R}request/">${t("Request a logo", "Gửi yêu cầu")}</a></p></div>
     </div>
   </section>
 
@@ -878,7 +881,7 @@ for (const e of dishes) {
     </div>
     <div>
       <div class="facts">${facts.map(([k, v]) => `<div class="fact"><span>${k}</span><span class="val">${v}</span></div>`).join("")}</div>
-      <div class="side-cta">${drum(46)}<p><b>${t("Missing a dish?", "Thiếu món?")}</b>${t("Suggest one and we will draw it.", "Đề xuất một món, chúng tôi sẽ vẽ.")} <a href="${REPO}/issues/new?template=add-logo.yml">${t("Open an issue", "Mở issue")}</a></p></div>
+      <div class="side-cta">${drum(46)}<p><b>${t("Missing a dish?", "Thiếu món?")}</b>${t("Ask for one and we will draw it.", "Yêu cầu một món, chúng tôi sẽ vẽ.")} <a href="${R}request/?kind=icon">${t("Request a dish", "Gửi yêu cầu")}</a></p></div>
     </div>
   </section>
 
@@ -988,6 +991,115 @@ for (const e of dishes) {
     rootPath: R, active: "icons", canonical: "icons/", scripts: ["icons.js"],
     title: t(`${lines.length} free line icons of Vietnam's provinces · vnlogos`, `${lines.length} line icon miễn phí của các tỉnh, thành Việt Nam · vnlogos`),
     description: t(`${lines.length} MIT line icons of landmarks, festivals, crafts and food from ${provinces.length} Vietnamese provinces and cities, in currentColor on a 24 px grid. SVG, React and data URIs.`, `${lines.length} line icon MIT về danh thắng, lễ hội, nghề thủ công và món ăn của ${provinces.length} tỉnh, thành Việt Nam, vẽ bằng currentColor trên lưới 24 px. SVG, React và data URI.`),
+    body,
+  }));
+}
+
+// ---------- Request a logo or icon ----------
+// For startups and people building apps: a form that opens a pre-filled GitHub issue
+// (.github/ISSUE_TEMPLATE/request.yml), and the open requests, most 👍 first (request.js).
+{
+  const R = "../";
+  const thumb = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v10H4a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h3l4-8a2.5 2.5 0 0 1 2.5 2.5V10h5.6a2 2 0 0 1 2 2.3l-1.2 7A2 2 0 0 1 17.9 21H7"/></svg>';
+  // The dropdown options of request.yml, word for word: GitHub pre-selects the one that matches.
+  const KINDS = [
+    ["brand", "A brand or bank logo · Logo thương hiệu / ngân hàng", t("A brand or bank logo", "Logo thương hiệu, ngân hàng"), t("It exists, and you can point to the official file.", "Đã có sẵn, và bạn chỉ được ra file chính thức.")],
+    ["own", "My own startup's logo · Logo startup của tôi", t("My startup's logo", "Logo startup của tôi"), t("You own the brand and want it in the library.", "Bạn sở hữu thương hiệu và muốn nó có trong thư viện.")],
+    ["icon", "A new icon or drawing · Icon hoặc hình vẽ mới", t("A new icon or drawing", "Icon hay hình vẽ mới"), t("A place, a dish or an object, drawn for vnlogos under MIT.", "Một địa danh, món ăn hay đồ vật, vẽ riêng cho vnlogos theo MIT.")],
+  ];
+  const ui = t({
+    repo: REPO,
+    kinds: Object.fromEntries(KINDS.map(([k, opt]) => [k, opt])),
+    kindShort: { brand: "Logo", own: "Startup", icon: "Icon" },
+    ph: { brand: "Phúc Long, MoMo, Vietjet…", own: "Your startup's name", icon: "Cầu Rồng Đà Nẵng, bánh xèo, VietQR…" },
+    src: { brand: "Link to the official logo", own: "Your website or press kit", icon: "A reference photo or link" },
+    srcPh: { brand: "https://… the brand's site, app icon or press kit", own: "https://yourstartup.vn/press", icon: "https://… optional" },
+    have: "Already in vnlogos:", needName: "Give it a name first.", needSrc: "Add a link to the official file or website.",
+    votes: "{n} 👍", comments1: "1 comment", comments: "{n} comments", empty: "No open requests yet. Yours can be the first.",
+    error: "Couldn't load the list from GitHub right now.", errorLink: "See the requests on GitHub",
+    opened: "Your request is open in a new tab. Press Create on GitHub to post it.",
+  }, {
+    repo: REPO,
+    kinds: Object.fromEntries(KINDS.map(([k, opt]) => [k, opt])),
+    kindShort: { brand: "Logo", own: "Startup", icon: "Icon" },
+    ph: { brand: "Phúc Long, MoMo, Vietjet…", own: "Tên startup của bạn", icon: "Cầu Rồng Đà Nẵng, bánh xèo, VietQR…" },
+    src: { brand: "Link tới logo chính thức", own: "Website hoặc bộ tài liệu báo chí", icon: "Ảnh hoặc link tham khảo" },
+    srcPh: { brand: "https://… website, icon app hoặc press kit của thương hiệu", own: "https://startupcuaban.vn/press", icon: "https://… không bắt buộc" },
+    have: "Đã có trong vnlogos:", needName: "Hãy ghi tên trước đã.", needSrc: "Thêm link tới file hoặc website chính thức.",
+    votes: "{n} 👍", comments1: "1 bình luận", comments: "{n} bình luận", empty: "Chưa có yêu cầu nào đang mở. Yêu cầu của bạn có thể là cái đầu tiên.",
+    error: "Lúc này chưa tải được danh sách từ GitHub.", errorLink: "Xem các yêu cầu trên GitHub",
+    opened: "Yêu cầu đã mở ở tab mới. Bấm Create trên GitHub để đăng.",
+  });
+  const listUrl = `${REPO}/issues?q=${encodeURIComponent("is:issue is:open label:request")}`;
+  const faq = t([
+    ["Is it free?", `Yes. Asking costs nothing and so do the files. Drawn icons are MIT; bank and brand logos stay trademarks of their owners, so use them to identify the brand. <a href="${R}legal/#trademarks">Read the trademark notes</a>.`],
+    ["How long does it take?", "A logo with an official file usually goes out in the next release. A new drawing takes longer. Requests with the most 👍 are made first."],
+    ["Can I add my own startup's logo?", "Yes. Pick “My startup's logo”, link the official file (an SVG, or a square PNG of at least 512 px), and tick the box on GitHub that says you represent the brand."],
+    ["I don't have a GitHub account.", `Requests live on GitHub so anyone can follow them and vote, and a free account takes a minute. If you already have the file, you can also send it as a pull request: see the <a href="${R}contributing/">contributing guide</a>.`],
+    ["What can't be requested?", "A redrawn or fan-made version of a brand's logo, or a logo with no official source. A new drawing of a place, a dish or an object is fine."],
+  ], [
+    ["Có mất phí không?", `Không. Gửi yêu cầu và dùng file đều miễn phí. Hình vẽ theo MIT; logo ngân hàng và thương hiệu vẫn là nhãn hiệu của chủ sở hữu, nên hãy dùng để nhận diện thương hiệu. <a href="${R}legal/#trademarks">Đọc ghi chú về nhãn hiệu</a>.`],
+    ["Bao lâu thì có?", "Logo có file chính thức thường có trong bản phát hành kế tiếp. Hình vẽ mới mất lâu hơn. Yêu cầu nhiều 👍 nhất được làm trước."],
+    ["Tôi thêm logo startup của mình được không?", "Được. Chọn “Logo startup của tôi”, gửi link file chính thức (SVG, hoặc PNG vuông tối thiểu 512 px), và đánh dấu ô xác nhận bạn đại diện cho thương hiệu trên GitHub."],
+    ["Tôi chưa có tài khoản GitHub.", `Yêu cầu nằm trên GitHub để ai cũng theo dõi và bình chọn được, và tạo tài khoản miễn phí chỉ mất một phút. Nếu đã có file, bạn cũng có thể gửi pull request: xem <a href="${R}contributing/">hướng dẫn đóng góp</a>.`],
+    ["Những gì không nhận?", "Bản vẽ lại hay bản tự chế logo của một thương hiệu, hoặc logo không có nguồn chính thức. Hình vẽ mới về địa danh, món ăn hay đồ vật thì được."],
+  ]);
+  const body = `<main id="main" class="frame">
+  <section class="sec rq-hero" aria-labelledby="h-rq">
+    <span class="eyebrow">${t("For startups and anyone building an app", "Cho startup và người đang làm app")}</span>
+    <h1 id="h-rq">${t("Need a logo that isn’t here? Ask for it", "Cần logo chưa có? Cứ yêu cầu")}</h1>
+    <p class="lead">${t("Building a payment flow, a food delivery MVP or a weekend vibe-coded app, and a Vietnamese brand, bank, dish or place is missing? Tell us what you need. Requests are public on GitHub, and the ones with the most 👍 are made first.", "Đang làm luồng thanh toán, MVP giao đồ ăn hay một app vibe code cuối tuần, mà thiếu logo thương hiệu, ngân hàng, món ăn hay địa danh Việt Nam? Cho chúng mình biết bạn cần gì. Yêu cầu được đăng công khai trên GitHub, cái nào nhiều 👍 nhất được làm trước.")}</p>
+  </section>
+
+  <section class="sec cross rq-main" aria-label="${t("Request form and open requests", "Form yêu cầu và các yêu cầu đang mở")}">
+    <form class="rq-form" id="rq-form" novalidate>
+      <fieldset class="rq-kinds"><legend>${t("What do you need?", "Bạn cần gì?")}</legend>
+        ${KINDS.map(([k, , label, hint], i) => `<label class="rq-kind"><input type="radio" name="kind" value="${k}"${i ? "" : " checked"}><span><b>${label}</b><small>${hint}</small></span></label>`).join("\n        ")}
+      </fieldset>
+      <label class="rq-field"><span>${t("Name", "Tên")}</span><input name="name" id="rq-name" required autocomplete="off" spellcheck="false" placeholder="${esc(ui.ph.brand)}"></label>
+      <p class="rq-have" id="rq-have" hidden></p>
+      <label class="rq-field"><span data-rq-src>${esc(ui.src.brand)}</span><input name="source" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="${esc(ui.srcPh.brand)}"></label>
+      <label class="rq-field"><span>${t("What is it for?", "Dùng vào việc gì?")} <i>${t("optional", "không bắt buộc")}</i></span><textarea name="use" rows="3" placeholder="${t("The app or screen, and the size or style you need", "App hay màn hình nào, kích thước hoặc kiểu bạn cần")}"></textarea></label>
+      <p class="rq-err" id="rq-err" role="alert" hidden></p>
+      <div class="rq-go"><button class="btn solid" type="submit">${icon.gh}${t("Continue on GitHub", "Tiếp tục trên GitHub")}</button>
+        <span>${t("Opens a pre-filled issue in a new tab. Nothing is posted until you press Create there.", "Mở một issue đã điền sẵn trong tab mới. Chưa có gì được đăng cho tới khi bạn bấm Create ở đó.")}</span></div>
+      <p class="rq-ok" id="rq-ok" role="status" hidden></p>
+    </form>
+
+    <aside class="rq-board" aria-labelledby="h-open">
+      <div class="rq-board-head"><h2 id="h-open">${t("Open requests", "Yêu cầu đang mở")}</h2><a href="${listUrl}">${t("All on GitHub", "Xem trên GitHub")} ${icon.out}</a></div>
+      <p class="rq-board-sub">${thumb}${t("Most 👍 first. Need one of these too? Add a 👍 to it on GitHub.", "Nhiều 👍 nhất ở trên. Bạn cũng cần? Thả 👍 cho nó trên GitHub.")}</p>
+      <ol class="rq-list" id="rq-list" aria-busy="true">${'<li class="rq-skel"></li>'.repeat(4)}</ol>
+      <div class="rq-shipped" id="rq-shipped" hidden><h3>${t("Recently made", "Mới làm xong")}</h3><ul></ul></div>
+    </aside>
+  </section>
+
+  <section class="cross sec help" aria-labelledby="h-how">
+    <div class="help-in">
+      <div>
+        <span class="eyebrow">${t("How it works", "Cách hoạt động")}</span><h2 id="h-how">${t("From request to <code>npx vnlogos add</code>", "Từ yêu cầu tới <code>npx vnlogos add</code>")}</h2>
+        <ol class="steps">${t(`
+          <li><b>Ask</b><span>Fill in the form. It opens a GitHub issue with everything filled in, ready to post.</span></li>
+          <li><b>Vote</b><span>Others who need the same logo add a 👍. The list on this page is sorted by them.</span></li>
+          <li><b>Ship</b><span>It goes out in the next npm release with colours and aliases, and the issue is closed with its id, so <code>npx vnlogos add &lt;id&gt;</code> works.</span></li>`, `
+          <li><b>Yêu cầu</b><span>Điền form. Nó mở một issue GitHub đã điền sẵn, chỉ việc đăng.</span></li>
+          <li><b>Bình chọn</b><span>Ai cần cùng logo thì thả 👍. Danh sách trên trang này xếp theo số 👍.</span></li>
+          <li><b>Phát hành</b><span>Logo có trong bản npm kế tiếp, kèm màu và bí danh, và issue được đóng kèm id, để <code>npx vnlogos add &lt;id&gt;</code> chạy được.</span></li>`)}
+        </ol>
+      </div>
+      <div>
+        <span class="eyebrow">${t("FAQ", "Hỏi đáp")}</span>
+        <div class="faq">${faq.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</div>
+      </div>
+    </div>
+  </section>
+  <script type="application/json" id="rq-ui">${JSON.stringify(ui).replace(/</g, "\\u003c")}</script>
+</main>`;
+  mkdirSync(join(out, "request"), { recursive: true });
+  writeFileSync(join(out, "request/index.html"), page({
+    rootPath: R, active: "request", canonical: "request/", scripts: ["request.js"],
+    title: t("Request a Vietnamese logo or icon · vnlogos", "Yêu cầu logo, icon Việt Nam · vnlogos"),
+    description: t("Missing a Vietnamese brand, bank, dish or place icon for your app? Ask for it. Requests are public on GitHub, and the most-voted are made first.", "Thiếu logo thương hiệu, ngân hàng, món ăn hay icon địa danh Việt Nam cho app của bạn? Gửi yêu cầu. Yêu cầu được đăng công khai trên GitHub, cái nào nhiều bình chọn nhất được làm trước."),
     body,
   }));
 }
@@ -1147,7 +1259,7 @@ if (VI && SHOW_PRO) {
 
 // ---------- Legal, license, privacy, contributing ----------
 // One layout for the small text pages: a side menu of all of them, the page, and its contents.
-const UPDATED = t("28 November 2026", "28/11/2026");
+const UPDATED = t("29 November 2026", "29/11/2026");
 const PAGES = [
   ["legal", t("Legal notice", "Thông tin pháp lý")],
   ["license", t("MIT license", "Giấy phép MIT")],
@@ -1280,7 +1392,7 @@ const TEXT_VI = {
     <h2 id="third-parties">Bên thứ ba</h2>
     <ul>
       <li><b>GitHub Pages</b> lưu trữ website. Như mọi máy chủ web, nó nhận địa chỉ IP và thông tin trình duyệt khi trang tải; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách quyền riêng tư của GitHub</a>.</li>
-      <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi.</li>
+      <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi. Trang <a href="../request/">Yêu cầu</a> cũng hỏi API này để lấy các yêu cầu công khai đang mở, tối đa một lần mỗi 10 phút. Form trên trang đó không gửi gì: nó chỉ mở GitHub với nội dung bạn điền, và bạn tự quyết có đăng hay không.</li>
       <li><b>Google Fonts</b> cung cấp phông Be Vietnam Pro và JetBrains Mono, nên trình duyệt của bạn kết nối tới máy chủ phông của Google; xem <a href="https://developers.google.com/fonts/faq/privacy">hỏi đáp quyền riêng tư của Google Fonts</a>.</li>
       <li><b>GitHub, npm và jsDelivr</b> chỉ được kết nối khi bạn bấm link tới đó, hoặc khi app của bạn tải logo từ CDN jsDelivr.</li>
     </ul>
@@ -1419,7 +1531,7 @@ textPage(VI ? TEXT_VI.privacy : {
     <h2 id="third-parties">Third parties</h2>
     <ul>
       <li><b>GitHub Pages</b> hosts the site. Like any web server it receives your IP address and browser details when a page loads; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
-      <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries.</li>
+      <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries. The <a href="../request/">Request</a> page also asks it for the public open requests, at most once every 10 minutes. The form on that page sends nothing: it only opens GitHub with what you typed, and you decide there whether to post it.</li>
       <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
       <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
     </ul>
@@ -1477,7 +1589,7 @@ if (!VI) {
       <span class="eyebrow">404 · page not found</span>
       <h1>This page took a wrong turn</h1>
       <p class="lead">The link may be old, or the logo may have a new id. Search the library, or start from one of these.</p>
-      <div class="downloads"><button class="btn solid" type="button" data-palette>${icon.search} Search logos</button><a class="btn" href="${R}">Home</a><a class="btn" href="${R}docs/">Docs</a><a class="btn" href="${addUrl}">Suggest a logo</a></div>
+      <div class="downloads"><button class="btn solid" type="button" data-palette>${icon.search} Search logos</button><a class="btn" href="${R}">Home</a><a class="btn" href="${R}docs/">Docs</a><a class="btn" href="${R}request/">Request a logo</a></div>
       <div class="lost-seals">${pick.map((d) => `<a href="${R}logo/${d.id}/" title="${esc(d.name)}"><img src="${R}logos/${d.logos.seal.file}" alt="${esc(d.name)}" width="84" height="84"></a>`).join("")}</div>
     </div>
   </main>`;
@@ -1487,7 +1599,7 @@ if (!VI) {
 // ---------- sitemap.xml, robots.txt ----------
 if (!VI) {
   const proIds = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8")).editions.map((e) => `pro/${e.id}/`);
-  const both = ["", "docs/", "icons/", ...PAGES.map(([s]) => `${s}/`), ...all.map(({ e }) => `logo/${e.id}/`), ...dishes.map((d) => `logo/${d.id}/`)];
+  const both = ["", "docs/", "icons/", "request/", ...PAGES.map(([s]) => `${s}/`), ...all.map(({ e }) => `logo/${e.id}/`), ...dishes.map((d) => `logo/${d.id}/`)];
   const urls = [...both, ...both.map((u) => `vi/${u}`), ...(SHOW_PRO ? ["pro/", ...proIds] : [])];
   writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
