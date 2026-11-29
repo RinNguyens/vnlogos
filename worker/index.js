@@ -1,0 +1,212 @@
+// vnlogos.com Worker. Everything is static (_site/, served by the assets binding) except:
+//   POST /e        counts a page view, Copy or Download sent by app.js (no cookies, no IP kept)
+//   /stats/        the private stats page, only behind Cloudflare Access
+//   /stats/api     the numbers it shows, gathered here so no token ever reaches the browser
+// What is counted is described on /privacy/. Setup steps: worker/README.md.
+import PAGE from "./stats.html";
+
+const DATASET = "vnlogos_events";
+const PKG = "vnlogos";
+const REPO = "RinNguyens/vnlogos";
+const ZONE = "vnlogos.com";
+const ORIGINS = new Set(["https://vnlogos.com", "https://www.vnlogos.com"]);
+const ACTIONS = new Set(["view", "copy-svg", "copy-url", "copy-hex", "copy-code", "download"]);
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (url.pathname === "/e") return event(req, env);
+    if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
+    if (url.pathname.startsWith("/stats/")) {
+      const who = await access(req, env);
+      if (who === "setup") return html(setupPage(env), 503);
+      if (!who) return new Response("Forbidden", { status: 403, headers: PRIVATE });
+      if (url.pathname === "/stats/") return html(PAGE);
+      if (url.pathname === "/stats/api") return stats(url, env);
+      return new Response("Not found", { status: 404, headers: PRIVATE });
+    }
+    return env.ASSETS.fetch(req);
+  },
+};
+
+const PRIVATE = { "cache-control": "private, no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" };
+const html = (body, status = 200) => new Response(body, { status, headers: { ...PRIVATE, "content-type": "text/html; charset=utf-8" } });
+const json = (data) => new Response(JSON.stringify(data), { headers: { ...PRIVATE, "content-type": "application/json" } });
+
+// ---------- Counting ----------
+// One data point per event: what happened, to which logo or icon, on which page, from which
+// site (host only) and country. The IP address and the browser string are never written.
+async function event(req, env) {
+  const none = new Response(null, { status: 204 });
+  if (req.method !== "POST" || !ORIGINS.has(req.headers.get("origin") || "")) return none;
+  let e;
+  try {
+    const text = await req.text();
+    if (text.length > 600) return none;
+    e = JSON.parse(text);
+  } catch { return none; }
+  const a = String(e.a || ""), id = String(e.id || ""), p = String(e.p || "/"), r = String(e.r || "");
+  if (!ACTIONS.has(a) || !/^(line:)?[a-z0-9-]{0,64}$/.test(id) || !/^\/[\w\-/.]{0,160}$/.test(p) || !/^[a-z0-9.-]{0,80}$/.test(r)) return none;
+  env.EVENTS?.writeDataPoint({
+    blobs: [a, id, p, r === "vnlogos.com" || r === "www.vnlogos.com" ? "" : r, req.cf?.country || ""],
+    doubles: [1],
+    indexes: [a],
+  });
+  return none;
+}
+
+// ---------- Cloudflare Access ----------
+// Access sits in front of /stats/ and signs every request it lets through. The Worker checks that
+// signature too, so the page stays shut if Access is ever switched off, and on workers.dev.
+let certs = null;
+async function access(req, env) {
+  if (env.STATS_DEV === "1") return "dev";
+  const team = String(env.ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
+  if (!team || !env.ACCESS_AUD) return "setup";
+  const tok = req.headers.get("cf-access-jwt-assertion");
+  if (!tok) return null;
+  try {
+    const [h, p, s] = tok.split(".");
+    const head = JSON.parse(b64text(h)), body = JSON.parse(b64text(p));
+    const auds = [].concat(body.aud || []);
+    if (body.iss !== `https://${team}` || !auds.includes(env.ACCESS_AUD) || !(body.exp > Date.now() / 1000)) return null;
+    const load = async () => (await (await fetch(`https://${team}/cdn-cgi/access/certs`)).json()).keys || [];
+    if (!certs || certs.team !== team || !certs.keys.some((k) => k.kid === head.kid)) certs = { team, keys: await load() };
+    const jwk = certs.keys.find((k) => k.kid === head.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64bytes(s), new TextEncoder().encode(`${h}.${p}`));
+    return ok ? body.email || "ok" : null;
+  } catch { return null; }
+}
+const b64bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
+const b64text = (s) => new TextDecoder().decode(b64bytes(s));
+
+function setupPage(env) {
+  const need = [
+    ["ACCESS_TEAM_DOMAIN", "your team domain, e.g. yourteam.cloudflareaccess.com"],
+    ["ACCESS_AUD", "the Application Audience (AUD) tag of the Access application for /stats"],
+  ].filter(([k]) => !env[k]);
+  return `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Stats · setup</title>
+<body style="font:15px/1.6 system-ui;max-width:620px;margin:60px auto;padding:0 16px;background:#120d0a;color:#f6eedf">
+<h1 style="font-size:20px">The stats page is locked</h1>
+<p>It opens only behind Cloudflare Access. Missing Worker secrets:</p>
+<ul>${need.map(([k, d]) => `<li><code>${k}</code>: ${d}</li>`).join("")}</ul>
+<p>Steps are in <code>worker/README.md</code> in the repository.</p></body>`;
+}
+
+// ---------- Numbers ----------
+async function stats(url, env) {
+  const days = [1, 7, 30, 90].includes(+url.searchParams.get("days")) ? +url.searchParams.get("days") : 30;
+  if (env.STATS_DEV === "1" && !env.CF_API_TOKEN) return json(sample(days));
+  const parts = { events: siteEvents(env, days), zone: zoneTraffic(env, days), cdn: jsdelivr(days), npm: npm(days), github: github(env) };
+  const out = { days, generated: new Date().toISOString() };
+  const done = await Promise.allSettled(Object.values(parts));
+  Object.keys(parts).forEach((k, i) => (out[k] = done[i].status === "fulfilled" ? done[i].value : { error: String(done[i].reason?.message || done[i].reason) }));
+  return json(out);
+}
+
+const since = (days) => new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+const num = (x) => Number(x) || 0;
+
+async function siteEvents(env, days) {
+  if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) throw new Error("Set the CF_ACCOUNT_ID and CF_API_TOKEN secrets");
+  const sql = async (q) => {
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, {
+      method: "POST", headers: { authorization: `Bearer ${env.CF_API_TOKEN}` }, body: `${q} FORMAT JSON`,
+    });
+    if (!r.ok) throw new Error(`Analytics Engine ${r.status}: ${(await r.text()).slice(0, 160)}`);
+    return (await r.json()).data || [];
+  };
+  const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${days}' DAY`;
+  const N = "SUM(_sample_interval)";
+  const [daily, items, pages, refs, countries] = await Promise.all([
+    sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n ${W} GROUP BY d, a ORDER BY d`),
+    sql(`SELECT blob2 AS id, blob1 AS a, ${N} AS n ${W} AND blob2 != '' GROUP BY id, a ORDER BY n DESC LIMIT 3000`),
+    sql(`SELECT blob3 AS p, ${N} AS n ${W} AND blob1 = 'view' GROUP BY p ORDER BY n DESC LIMIT 30`),
+    sql(`SELECT blob4 AS r, ${N} AS n ${W} AND blob1 = 'view' AND blob4 != '' GROUP BY r ORDER BY n DESC LIMIT 20`),
+    sql(`SELECT blob5 AS c, ${N} AS n ${W} AND blob1 = 'view' GROUP BY c ORDER BY n DESC LIMIT 20`),
+  ]);
+  return {
+    daily: daily.map((x) => ({ d: String(x.d).slice(0, 10), a: x.a, n: num(x.n) })),
+    items: items.map((x) => ({ id: x.id, a: x.a, n: num(x.n) })),
+    pages: pages.map((x) => ({ k: x.p, n: num(x.n) })),
+    refs: refs.map((x) => ({ k: x.r, n: num(x.n) })),
+    countries: countries.map((x) => ({ k: x.c || "?", n: num(x.n) })),
+  };
+}
+
+let zoneId = null;
+async function zoneTraffic(env, days) {
+  if (!env.CF_API_TOKEN) throw new Error("Set the CF_API_TOKEN secret");
+  const auth = { authorization: `Bearer ${env.CF_API_TOKEN}`, "content-type": "application/json" };
+  zoneId ||= env.CF_ZONE_ID || (await (await fetch(`https://api.cloudflare.com/client/v4/zones?name=${ZONE}`, { headers: auth })).json()).result?.[0]?.id;
+  if (!zoneId) throw new Error("Zone not found: give the token Zone › Zone › Read, or set CF_ZONE_ID");
+  const query = `query($z:String!,$a:Date!,$b:Date!){viewer{zones(filter:{zoneTag:$z}){httpRequests1dGroups(limit:100,filter:{date_geq:$a,date_leq:$b},orderBy:[date_ASC]){dimensions{date}sum{requests pageViews bytes}uniq{uniques}}}}}`;
+  const r = await fetch("https://api.cloudflare.com/client/v4/graphql", {
+    method: "POST", headers: auth, body: JSON.stringify({ query, variables: { z: zoneId, a: since(days - 1), b: new Date().toISOString().slice(0, 10) } }),
+  });
+  const j = await r.json();
+  if (j.errors?.length) throw new Error(j.errors[0].message);
+  return (j.data?.viewer?.zones?.[0]?.httpRequests1dGroups || []).map((g) => ({
+    d: g.dimensions.date, requests: g.sum.requests, pageViews: g.sum.pageViews, bytes: g.sum.bytes, uniques: g.uniq.uniques,
+  }));
+}
+
+// Public numbers. Cached at the edge for 10 minutes.
+const pub = async (u) => {
+  const r = await fetch(u, { cf: { cacheTtl: 600, cacheEverything: true }, headers: { "user-agent": "vnlogos-stats" } });
+  if (!r.ok) throw new Error(`${new URL(u).host} ${r.status}`);
+  return r.json();
+};
+async function jsdelivr(days) {
+  const period = { 1: "day", 7: "week", 30: "month", 90: "quarter" }[days];
+  const base = `https://data.jsdelivr.com/v1/stats/packages/npm/${PKG}`;
+  const [sum, versions] = await Promise.all([pub(`${base}?period=${period}`), pub(`${base}/versions?period=${period}`)]);
+  const top = versions.filter((v) => v.hits?.total > 0).slice(0, 4);
+  const files = new Map();
+  for (const list of await Promise.all(top.map((v) => pub(`${base}@${v.version}/files?period=${period}&limit=100`))))
+    for (const f of list) files.set(f.name, (files.get(f.name) || 0) + num(f.hits?.total));
+  return {
+    total: num(sum.hits?.total),
+    daily: Object.entries(sum.hits?.dates || {}).map(([d, n]) => ({ d, n: num(n) })),
+    versions: top.map((v) => ({ k: v.version, n: num(v.hits.total) })),
+    files: [...files].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n),
+  };
+}
+async function npm(days) {
+  const r = await fetch(`https://api.npmjs.org/downloads/range/${since(days)}:${new Date().toISOString().slice(0, 10)}/${PKG}`, { cf: { cacheTtl: 600 } });
+  const j = await r.json();
+  if (j.error) return { total: 0, daily: [], note: j.error };
+  const daily = (j.downloads || []).map((x) => ({ d: x.day, n: x.downloads }));
+  return { total: daily.reduce((s, x) => s + x.n, 0), daily };
+}
+async function github(env) {
+  if (!env.GITHUB_TOKEN) return { note: "Set the GITHUB_TOKEN secret (fine-grained, this repository, Administration: read) to see repository traffic" };
+  const gh = (p) => fetch(`https://api.github.com/repos/${REPO}/${p}`, { headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "vnlogos-stats" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`GitHub ${r.status}`))));
+  const [views, clones, paths, refs] = await Promise.all([gh("traffic/views"), gh("traffic/clones"), gh("traffic/popular/paths"), gh("traffic/popular/referrers")]);
+  return {
+    views: views.count, uniques: views.uniques, clones: clones.count,
+    paths: paths.map((x) => ({ k: x.path, n: x.count })), refs: refs.map((x) => ({ k: x.referrer, n: x.count })),
+  };
+}
+
+// Made-up numbers for `wrangler dev`, so the page can be looked at before anything is counted.
+function sample(days) {
+  let seed = 7;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const ids = ["vcb", "tcb", "gs25", "highlands", "pho-bo", "line:trang-an", "line:ho-guom", "circle-k", "grab", "line:hang-mua", "banh-mi-huynh-hoa", "7-eleven"];
+  const dates = Array.from({ length: days }, (_, i) => new Date(Date.now() - (days - 1 - i) * 864e5).toISOString().slice(0, 10));
+  const daily = dates.flatMap((d, i) => [{ d, a: "view", n: Math.round(80 + i * 3 + rnd() * 60) }, { d, a: "copy-svg", n: Math.round(6 + rnd() * 14) }, { d, a: "download", n: Math.round(3 + rnd() * 8) }, { d, a: "copy-url", n: Math.round(rnd() * 5) }]);
+  const items = ids.flatMap((id, i) => [{ id, a: "view", n: Math.round((400 - i * 28) * (0.6 + rnd())) }, { id, a: "copy-svg", n: Math.round((60 - i * 4) * rnd()) }, { id, a: "download", n: Math.round((40 - i * 3) * rnd()) }]);
+  return {
+    days, generated: new Date().toISOString(), sample: true,
+    events: { daily, items, pages: [{ k: "/", n: 1800 }, { k: "/logo/vcb/", n: 420 }, { k: "/icons/", n: 380 }, { k: "/vi/", n: 300 }, { k: "/docs/", n: 210 }],
+      refs: [{ k: "github.com", n: 220 }, { k: "www.google.com", n: 160 }, { k: "facebook.com", n: 40 }], countries: [{ k: "VN", n: 2400 }, { k: "US", n: 210 }, { k: "SG", n: 90 }, { k: "JP", n: 40 }] },
+    zone: dates.map((d, i) => ({ d, requests: 3000 + i * 90, pageViews: 300 + i * 9, bytes: 9e7 + i * 1e6, uniques: Math.round(120 + i * 4 + rnd() * 40) })),
+    cdn: { total: 940, daily: dates.map((d) => ({ d, n: Math.round(rnd() * 60) })), versions: [{ k: "0.1.1", n: 900 }, { k: "0.1.0", n: 40 }], files: [{ k: "/logos/banks/vcb.png", n: 310 }, { k: "/logos/brands/grab.png", n: 190 }, { k: "/logos/lines/trang-an.svg", n: 80 }] },
+    npm: { total: 132, daily: dates.map((d) => ({ d, n: Math.round(rnd() * 9) })) },
+    github: { views: 512, uniques: 140, clones: 22, paths: [{ k: "/RinNguyens/vnlogos", n: 400 }], refs: [{ k: "news.ycombinator.com", n: 60 }] },
+  };
+}

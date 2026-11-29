@@ -1554,11 +1554,22 @@ const TEXT_VI = {
   },
   privacy: {
     slug: "privacy", title: "Quyền riêng tư",
-    description: "vnlogos không có tài khoản, cookie, công cụ phân tích hay quảng cáo. Website lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
-    intro: "Website này không có tài khoản, không có form, không cookie, không công cụ phân tích và không quảng cáo. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
+    description: "vnlogos không có tài khoản, cookie hay quảng cáo. Website đếm gì (lượt xem, Copy, Tải, không gì về bạn), lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
+    intro: "Website này không có tài khoản, không có form, không cookie và không quảng cáo. Nó đếm lượt xem trang và lượt Copy, Tải cho từng logo, mà không biết ai đã làm. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
     body: `
     <h2 id="collect">Website thu thập gì</h2>
-    <p>Không gì về bạn. Không đăng nhập, không script theo dõi, không quảng cáo và không có gì để bạn gửi đi. Tìm kiếm, lọc và chép đều chạy trong trình duyệt của bạn.</p>
+    <p>Không gì về bạn. Không đăng nhập, không quảng cáo và không có gì để bạn gửi đi. Tìm kiếm và lọc chạy trong trình duyệt của bạn.</p>
+
+    <h2 id="counting">Website đếm gì</h2>
+    <p>Từ ngày 29/11/2026, để biết logo và icon nào được dùng nhiều, vnlogos.com gửi một dòng ngắn về máy chủ của chính nó (<code>vnlogos.com/e</code>) khi bạn mở một trang, và khi bạn bấm Copy hay Tải. Mỗi dòng gồm:</p>
+    ${tbl(["Mục", "Ví dụ"], [
+      ["Việc vừa làm", "xem trang, copy SVG, copy link, copy mã màu, copy đoạn mã, tải về"],
+      ["Logo hay icon đó", "<code>vcb</code>, <code>line:trang-an</code>"],
+      ["Đường dẫn trang", "<code>/logo/vcb/</code>"],
+      ["Trang dẫn bạn tới, chỉ tên miền", "<code>github.com</code>"],
+      ["Quốc gia, do Cloudflare suy ra", "<code>VN</code>"],
+    ])}
+    <p>Không có cookie, không có mã định danh, không gì được lưu trong trình duyệt, và địa chỉ IP cùng thông tin trình duyệt không được ghi lại, nên không thể ghép các dòng thành một người. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng, và chỉ người duy trì xem được. Địa chỉ cũ trên GitHub Pages và bản chạy trên máy bạn không đếm gì.</p>
 
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Hai cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
@@ -1581,7 +1592,7 @@ const TEXT_VI = {
     <p>Gói <code>vnlogos</code> chỉ có dữ liệu, file và component. Nó không có thư viện phụ thuộc, không thu thập dữ liệu sử dụng và không có mã mạng. <code>npx vnlogos add</code> ghi file vào dự án của bạn và không làm gì khác; npm, pnpm, yarn hay bun tải gói từ npm registry như mọi gói khác.</p>
 
     <h2 id="changes">Thay đổi</h2>
-    <p>Nếu điều này thay đổi, ví dụ website thêm công cụ phân tích tôn trọng quyền riêng tư, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>.</p>`,
+    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026.</p>`,
   },
   contributing: {
     slug: "contributing", title: "Đóng góp",
@@ -1693,11 +1704,22 @@ textPage(VI ? TEXT_VI.license : {
 
 textPage(VI ? TEXT_VI.privacy : {
   slug: "privacy", title: "Privacy",
-  description: "vnlogos has no accounts, cookies, analytics or ads. What the website stores in your browser, which third parties it loads, and what the npm package does on your machine.",
-  intro: "This website has no accounts, no forms, no cookies, no analytics and no ads. The npm package and the CLI make no network requests of their own.",
+  description: "vnlogos has no accounts, cookies or ads. What the website counts (views, copies and downloads, nothing about you), what it stores in your browser, which third parties it loads, and what the npm package does on your machine.",
+  intro: "This website has no accounts, no forms, no cookies and no ads. It counts page views, and copies and downloads of each logo, without knowing who did them. The npm package and the CLI make no network requests of their own.",
   body: `
     <h2 id="collect">What this site collects</h2>
-    <p>Nothing about you. There is no sign-in, no tracking script, no advertising and nothing you can submit. Searching, filtering and copying all happen in your browser.</p>
+    <p>Nothing about you. There is no sign-in, no advertising and nothing you can submit. Searching and filtering happen in your browser.</p>
+
+    <h2 id="counting">What this site counts</h2>
+    <p>Since 29 November 2026, to learn which logos and icons are used most, vnlogos.com sends a short line to its own server (<code>vnlogos.com/e</code>) when you open a page, and when you press Copy or Download. Each line holds:</p>
+    ${tbl(["Field", "Example"], [
+      ["What happened", "page view, copy SVG, copy link, copy colour, copy code, download"],
+      ["Which logo or icon", "<code>vcb</code>, <code>line:trang-an</code>"],
+      ["The page path", "<code>/logo/vcb/</code>"],
+      ["The site that sent you, domain only", "<code>github.com</code>"],
+      ["Country, as Cloudflare infers it", "<code>VN</code>"],
+    ])}
+    <p>There is no cookie, no identifier and nothing stored in your browser, and your IP address and browser details are not written down, so the lines cannot be joined up into a person. The counts live in Cloudflare Workers Analytics Engine for about three months, and only the maintainer can see them. The old GitHub Pages address and copies of the site running on your own machine count nothing.</p>
 
     <h2 id="storage">Stored in your browser</h2>
     <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
@@ -1720,7 +1742,7 @@ textPage(VI ? TEXT_VI.privacy : {
     <p>The <code>vnlogos</code> package is data, files and components. It has no dependencies, no telemetry and no network code. <code>npx vnlogos add</code> writes files into your project and does nothing else; npm, pnpm, yarn or bun download the package from the npm registry as for any other package.</p>
 
     <h2 id="changes">Changes</h2>
-    <p>If this ever changes, for example if the site adds privacy-friendly analytics, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>.</p>`,
+    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026.</p>`,
 });
 
 textPage(VI ? TEXT_VI.contributing : {
