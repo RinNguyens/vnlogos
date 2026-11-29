@@ -180,6 +180,25 @@
   });
   if (!/Mac|iPhone|iPad/.test(navigator.platform)) document.querySelectorAll("[data-mod]").forEach((k) => (k.textContent = "Ctrl"));
 
+  // ---------- GitHub stars ----------
+  // The build prints the count it saw; this brings it up to date, at most once per session.
+  const starEls = document.querySelectorAll("[data-stars]");
+  if (starEls.length) {
+    const short = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n));
+    const show = (n) => starEls.forEach((el) => { el.textContent = short(n); el.hidden = false; });
+    let cached = null;
+    try { cached = sessionStorage.getItem("vn-stars"); } catch {}
+    if (cached !== null && !isNaN(+cached)) show(+cached);
+    else fetch("https://api.github.com/repos/RinNguyens/vnlogos", { headers: { accept: "application/vnd.github+json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (typeof j?.stargazers_count !== "number") return;
+        show(j.stargazers_count);
+        try { sessionStorage.setItem("vn-stars", j.stargazers_count); } catch {}
+      })
+      .catch(() => {});
+  }
+
   // ---------- Language ----------
   // The other language's copy of a page has the same sections, so keep the #anchor.
   document.querySelectorAll(".lang a[href]").forEach((a) => a.addEventListener("click", () => {

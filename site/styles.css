@@ -80,6 +80,8 @@ kbd { font: 500 11px/1 var(--mono); border: 1px solid var(--line-2); background:
 .gh:hover { border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 14%, transparent); }
 .gh:active { transform: scale(.97); }
 .gh > svg:first-child { width: 17px; height: 17px; }
+.gh-count { margin-left: 2px; padding-left: 10px; border-left: 1px solid var(--line-2); font: 600 12.5px/1 var(--mono); color: var(--gold); font-variant-numeric: tabular-nums; }
+.gh-count[hidden] { display: none; }
 .gh-star { position: absolute; top: -9px; right: -9px; width: 19px; height: 19px; fill: #f6c445; stroke: #c98f14; stroke-width: 1.2; stroke-linejoin: round; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); transform-origin: 50% 55%; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .gh:hover .gh-star { transform: rotate(72deg) scale(1.15); }
 /* The dragon (site/dragon.js) replaces the star once it runs: a shaded, scaled body with a cream belly,
@@ -435,7 +437,7 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
   .show { padding: 0 20px 40px; }
   .page-head { padding: 28px 20px 22px; }
   .kbtn { min-width: 0; width: 36px; padding: 0; justify-content: center; }
-  .kbtn span, .kbtn kbd, .gh span { display: none; }
+  .kbtn span, .kbtn kbd, .gh span, .gh .gh-count { display: none; }
   .gh { width: 36px; padding: 0; justify-content: center; }
   .lang { padding: 0; border-color: transparent; background: none; }
   .lang a { width: 36px; height: 34px; }
@@ -539,10 +541,8 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
 .ls-picks button:hover { border-color: var(--muted); color: var(--ink); }
 .ls-picks button:active { transform: scale(.97); }
 .ls-picks button[aria-pressed="true"] { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 12%, var(--panel)); color: var(--ink); }
-.ls-picks img, .ls-picks .mask, .lp-plate { width: 24px; height: 24px; border-radius: 6px; flex: none; object-fit: cover; }
+.ls-picks img, .ls-picks .mask { width: 24px; height: 24px; border-radius: 6px; flex: none; object-fit: cover; }
 .ls-picks .mask { color: var(--ink); border-radius: 0; }
-.lp-plate { display: grid; place-items: center; background: #fff; padding: 2px; }
-.lp-plate img { width: 100%; height: 100%; object-fit: contain; border-radius: 0; }
 .ls-none { margin: 0; font-size: 13px; color: var(--muted); align-self: center; }
 .ls-rows { display: grid; gap: 2px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
 .ls-row { display: flex; align-items: center; gap: 12px; min-height: 46px; flex-wrap: wrap; }
