@@ -15,6 +15,9 @@ const VI = process.env.VNLOGOS_LANG === "vi";
 const LANG = VI ? "vi" : "en";
 /** The English or the Vietnamese text, for the language being built. */
 const t = (en, vi) => (VI ? vi : en);
+// Pro (the paid heritage collection) is hidden for now: no pages, no links, not in the sitemap.
+// Set it back to true, or build with VNLOGOS_PRO=1, to bring it back.
+const SHOW_PRO = process.env.VNLOGOS_PRO === "1" || false;
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const base = join(root, "_site");
 const out = VI ? join(base, "vi") : base;
@@ -24,6 +27,11 @@ const SITE = "https://rinnguyens.github.io/vnlogos/";
 const REPO = "https://github.com/RinNguyens/vnlogos";
 const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}`;
 const { brands, banks, dishes, lines } = meta;
+// Stars on the repo, for the GitHub button. app.js refreshes it in the browser; offline builds show none.
+const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(5000) })
+  .then((r) => (r.ok ? r.json() : null)).then((j) => j?.stargazers_count ?? null).catch(() => null);
+/** 19 → "19", 1234 → "1.2k": the way GitHub shortens it. */
+const starText = (n) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n));
 // The bronze-drum mark, inlined so it takes the text colour and follows the theme.
 const DRUM = readFileSync(join(root, "site/assets/favicon.svg"), "utf8").match(/<g[\s\S]*<\/g>/)[0].replace(/\n\s*/g, "");
 const drum = (size) => `<svg class="vn-mark" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${DRUM}</svg>`;
@@ -55,7 +63,7 @@ if (VI) {
   cpSync(join(root, "site/assets"), join(out, "assets"), { recursive: true });
   cpSync(join(root, "site/assets/favicon.ico"), join(out, "favicon.ico"));
   cpSync(join(root, "logos"), join(out, "logos"), { recursive: true });
-  cpSync(join(root, "site/pro/img"), join(out, "pro/img"), { recursive: true });
+  if (SHOW_PRO) cpSync(join(root, "site/pro/img"), join(out, "pro/img"), { recursive: true });
   writeFileSync(join(out, "meta.json"), JSON.stringify(meta));
   writeFileSync(join(out, ".nojekyll"), "");
 }
@@ -168,7 +176,7 @@ ${styles.map((s) => `<link rel="stylesheet" href="${v(s)}">`).join("\n")}
     <a href="${R}./#logos"${active === "logos" ? ' aria-current="page"' : ""}>Logo${t("s", "")}</a>
     <a href="${R}icons/"${active === "icons" ? ' aria-current="page"' : ""}>Icon${t("s", "")}</a>
     <a href="${R}docs/"${active === "docs" ? ' aria-current="page"' : ""}>${t("Docs", "Tài liệu")}</a>
-    <a href="${PRO}"${active === "pro" ? ' aria-current="page"' : ""}>Pro</a>
+    ${SHOW_PRO ? `<a href="${PRO}"${active === "pro" ? ' aria-current="page"' : ""}>Pro</a>` : ""}
   </nav>
   <div class="top-end">
     <button class="kbtn" type="button" data-palette aria-label="${t("Search logos", "Tìm logo")}">${icon.search.replace("<svg", '<svg width="15" height="15"')}<span>${t("Search logos", "Tìm logo")}</span><kbd><span data-mod>⌘</span>K</kbd></button>
@@ -177,7 +185,7 @@ ${styles.map((s) => `<link rel="stylesheet" href="${v(s)}">`).join("\n")}
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     </button>
-    <a class="gh" href="${REPO}" aria-label="${t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}">${icon.gh}<span>${t("Star on GitHub", "Gắn sao GitHub")}</span><svg class="gh-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg></a>
+    <a class="gh" href="${REPO}" aria-label="${t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}">${icon.gh}<span>${t("Star on GitHub", "Gắn sao GitHub")}</span><b class="gh-count" data-stars${STARS === null ? " hidden" : ""} title="${t("Stars on GitHub", "Số sao trên GitHub")}">${STARS === null ? "" : starText(STARS)}</b><svg class="gh-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17l-5.7 3.1 1.2-6.4L2.8 9.3l6.4-.8z"/></svg></a>
   </div>
 </div></header>
 ${body}
@@ -214,7 +222,7 @@ ${body}
   <span>${t("Logos are trademarks of their owners. Code and data are MIT.", "Logo là nhãn hiệu của chủ sở hữu. Mã nguồn và dữ liệu theo MIT.")}</span>
   <nav aria-label="${t("Footer", "Chân trang")}">
     <a href="${R}docs/">${t("Docs", "Tài liệu")}</a>
-    <a href="${PRO}">Pro</a>
+    ${SHOW_PRO ? `<a href="${PRO}">Pro</a>` : ""}
     <a href="https://www.npmjs.com/package/vnlogos">npm</a>
     <a href="${REPO}">GitHub</a>
     <a href="${REPO}/issues/new?template=add-logo.yml">${t("Suggest a logo", "Đề xuất logo")}</a>
@@ -281,7 +289,7 @@ const UI = t({
   move: "move", open: "open", noMatch: "No logo matches “{q}”.",
   logos: "{n} logos", logo1: "1 logo", icons: "{n} icons", icon1: "1 icon", brands: "{n} brands", brand1: "1 brand",
   noBrand: "No brand in “{q}” yet", openLogo: "Open", sample: "{n} of {m}, at random",
-  studioOf: "{q}, restyled in Logo Studio", noPick: "Nothing matches “{q}”.",
+  studioOf: "{q}, restyled in Logo Studio", noPick: "No dish or line icon matches “{q}”.",
 }, {
   copied: "Đã chép", copyFail: "Không chép được. Hãy bôi đen để chép.",
   toLight: "Chuyển sang nền sáng", toDark: "Chuyển sang nền tối",
@@ -289,7 +297,7 @@ const UI = t({
   move: "chọn", open: "mở", noMatch: "Chưa có logo nào khớp “{q}”.",
   logos: "{n} logo", logo1: "1 logo", icons: "{n} icon", icon1: "1 icon", brands: "{n} thương hiệu", brand1: "1 thương hiệu",
   noBrand: "Chưa có thương hiệu nào trong “{q}”", openLogo: "Mở", sample: "{n} / {m}, chọn ngẫu nhiên",
-  studioOf: "{q}, chỉnh trong Logo Studio", noPick: "Không có gì khớp “{q}”.",
+  studioOf: "{q}, chỉnh trong Logo Studio", noPick: "Không có món ăn hay line icon nào khớp “{q}”.",
 });
 data.lang = LANG;
 data.ui = UI;
@@ -431,16 +439,17 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
     </figure>
   </section>`;
 
-  // ---- Logo Studio: restyle any logo or icon and take it away as SVG, PNG or HTML.
-  // home.js draws the tile; this is the frame and the controls, with Highlands picked to start.
+  // ---- Logo Studio: restyle a dish or line icon and take it away as SVG, PNG or HTML.
+  // Only the drawings made for vnlogos: brand and bank logos stay as their owners made them.
+  // home.js draws the tile; this is the frame and the controls, with Phở bò picked to start.
   const swatch = (k, c, label) => `<button type="button" class="sw" data-${k}="${c}" style="--sw:${c}" aria-label="${label}" title="${label}"></button>`;
   const lsTints = [["#FFFFFF", t("White", "Trắng")], ["#17120E", t("Ink", "Mực")], ["#DA251D", t("Red", "Đỏ")], ["#E7B14C", t("Gold", "Vàng")], ["#0A8FD1", t("Blue", "Xanh dương")], ["#2F7D4F", t("Green", "Xanh lá")]];
   const lsGrounds = [["#FFFFFF", t("White", "Trắng")], ["#F6EEDF", t("Cream", "Kem")], ["#17120E", t("Ink", "Mực")], ["#DA251D", t("Red", "Đỏ")], ["#FFCD00", t("Yellow", "Vàng")], ["#0E3B2E", t("Forest", "Xanh rêu")]];
-  const lsPicks = ["highlands", "pho-bo", "line:trang-an", "vcb", "phuc-long", "banh-mi-huynh-hoa", "grab", "line:ao-dai-hue", "katinat", "tcb", "bun-bo-hue", "pizza-4ps"];
+  const lsPicks = ["pho-bo", "line:chua-mot-cot", "bun-bo-hue", "line:ao-dai-hue", "banh-mi-hoi-an", "line:chua-cau-hoi-an", "com-tam", "line:cho-ben-thanh", "ca-phe-sua-da", "line:trang-an", "banh-xeo", "line:den-long-hoi-an"];
   const range = (id, label, min, max, val, step = 1) => `<label class="ls-row ls-range" id="${id}-row"><span>${label}</span><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output for="${id}" id="${id}-out">${val}</output></label>`;
   const studio = `<section class="cross sec" id="studio" aria-labelledby="studio-title">
-    <div class="sec-head"><div><span class="eyebrow">Logo Studio</span><h2 id="studio-title">${t("Make any logo your own", "Chỉnh logo theo ý bạn")}</h2>
-      <p class="lead">${t("Pick a brand, a dish, a bank or a line icon, then set its colour, background, shape and border. Take it away as SVG or PNG, or copy the HTML.", "Chọn một thương hiệu, món ăn, ngân hàng hay line icon, rồi đổi màu, nền, hình dạng và viền. Tải về dạng SVG hoặc PNG, hoặc chép mã HTML.")}</p></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Logo Studio</span><h2 id="studio-title">${t("Make an icon your own", "Chỉnh icon theo ý bạn")}</h2>
+      <p class="lead">${t("Pick a dish or a line icon drawn for vnlogos, then set its colour, background, shape and border. Take it away as SVG or PNG, or copy the HTML. Brand and bank logos belong to their owners, so they stay as they are and are not in the studio.", "Chọn một món ăn hoặc line icon vẽ riêng cho vnlogos, rồi đổi màu, nền, hình dạng và viền. Tải về dạng SVG hoặc PNG, hoặc chép mã HTML. Logo thương hiệu và ngân hàng thuộc về chủ sở hữu nên được giữ nguyên, không chỉnh ở đây.")}</p></div></div>
     <div class="ls" id="ls" data-cdn="${CDN}">
       <div class="ls-stage">
         <div class="ls-canvas"><img id="ls-big" alt="" width="280" height="280"></div>
@@ -453,13 +462,12 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
       </div>
       <div class="ls-ctl">
         <div class="ls-pick">
-          <label class="find"><span class="sr-only">${t("Find a logo or icon", "Tìm logo hoặc icon")}</span>${icon.search}<input id="ls-q" type="search" placeholder="${t("Find a logo: highlands, phở, áo dài…", "Tìm logo: highlands, phở, áo dài…")}" autocomplete="off" spellcheck="false"></label>
-          <div class="ls-picks" id="ls-picks" role="group" aria-label="${t("Logos to restyle", "Logo để chỉnh")}" data-start="${lsPicks.join(" ")}"></div>
+          <label class="find"><span class="sr-only">${t("Find a dish or line icon", "Tìm món ăn hoặc line icon")}</span>${icon.search}<input id="ls-q" type="search" placeholder="${t("Find a dish or icon: phở, áo dài, hội an…", "Tìm món ăn hoặc icon: phở, áo dài, hội an…")}" autocomplete="off" spellcheck="false"></label>
+          <div class="ls-picks" id="ls-picks" role="group" aria-label="${t("Icons to restyle", "Icon để chỉnh")}" data-start="${lsPicks.join(" ")}"></div>
         </div>
         <div class="ls-rows">
-          <div class="ls-row" id="ls-mode-row"><span>${t("Logo", "Logo")}</span><div class="seg" role="group" aria-label="${t("Logo colour", "Màu logo")}" id="ls-mode"><button type="button" data-mode="orig" aria-pressed="true">${t("Original", "Gốc")}</button><button type="button" data-mode="mono" aria-pressed="false">${t("One colour", "Một màu")}</button></div></div>
-          <div class="ls-row" id="ls-tint-row"><span>${t("Colour", "Màu logo")}</span><div class="sws" id="ls-tints"><button type="button" class="sw sw-own" data-tint="" aria-label="${t("The logo's own colour", "Màu của logo")}" title="${t("The logo's own colour", "Màu của logo")}"></button>${lsTints.map(([c, l]) => swatch("tint", c, l)).join("")}<label class="sw sw-pick" title="${t("Any colour", "Màu bất kỳ")}"><input type="color" id="ls-tint" value="#ffffff" aria-label="${t("Any logo colour", "Chọn màu logo")}"></label></div></div>
-          <div class="ls-row"><span>${t("Background", "Nền")}</span><div class="sws" id="ls-grounds"><button type="button" class="sw sw-own" data-bg="" aria-label="${t("The brand colour", "Màu thương hiệu")}" title="${t("The brand colour", "Màu thương hiệu")}"></button>${lsGrounds.map(([c, l]) => swatch("bg", c, l)).join("")}<button type="button" class="sw sw-none" data-bg="none" aria-label="${t("No background", "Không nền")}" title="${t("No background", "Không nền")}"></button><label class="sw sw-pick" title="${t("Any colour", "Màu bất kỳ")}"><input type="color" id="ls-bg" value="#ffffff" aria-label="${t("Any background colour", "Chọn màu nền")}"></label></div></div>
+          <div class="ls-row" id="ls-tint-row"><span>${t("Colour", "Màu nét")}</span><div class="sws" id="ls-tints"><button type="button" class="sw sw-own" data-tint="" aria-label="${t("The icon's own colour", "Màu gốc của icon")}" title="${t("The icon's own colour", "Màu gốc của icon")}"></button>${lsTints.map(([c, l]) => swatch("tint", c, l)).join("")}<label class="sw sw-pick" title="${t("Any colour", "Màu bất kỳ")}"><input type="color" id="ls-tint" value="#ffffff" aria-label="${t("Any logo colour", "Chọn màu logo")}"></label></div></div>
+          <div class="ls-row"><span>${t("Background", "Nền")}</span><div class="sws" id="ls-grounds"><button type="button" class="sw sw-own" data-bg="" aria-label="${t("The drawing's own colour", "Màu gốc của hình")}" title="${t("The drawing's own colour", "Màu gốc của hình")}"></button>${lsGrounds.map(([c, l]) => swatch("bg", c, l)).join("")}<button type="button" class="sw sw-none" data-bg="none" aria-label="${t("No background", "Không nền")}" title="${t("No background", "Không nền")}"></button><label class="sw sw-pick" title="${t("Any colour", "Màu bất kỳ")}"><input type="color" id="ls-bg" value="#ffffff" aria-label="${t("Any background colour", "Chọn màu nền")}"></label></div></div>
           <div class="ls-row"><span>${t("Shape", "Hình")}</span><div class="seg" role="group" aria-label="${t("Shape", "Hình dạng")}" id="ls-shape"><button type="button" data-shape="square" aria-pressed="false">${t("Square", "Vuông")}</button><button type="button" data-shape="rounded" aria-pressed="true">${t("Rounded", "Bo góc")}</button><button type="button" data-shape="circle" aria-pressed="false">${t("Circle", "Tròn")}</button></div></div>
           ${range("ls-radius", t("Corners", "Bo góc"), 0, 50, 22)}
           ${range("ls-pad", t("Padding", "Lề trong"), 0, 40, 0)}
@@ -614,7 +622,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
       <span class="pill"><i></i>${t(`Made in Vietnam · ${ALL} logos & icons · MIT`, `Làm tại Việt Nam · ${ALL} logo & icon · MIT`)}</span>
       <h1 id="hero-title">${t("Vietnam’s logos and icons, all in one place", "Logo và icon Việt Nam, gom về một chỗ")}</h1>
       <p class="viet">${t("Brands, food, cafés, banks and places", "Thương hiệu, quán ăn, cà phê, ngân hàng, địa danh")}</p>
-      <p class="sub">${t(`${brands.length} brands, from cafés, restaurants and street stalls to shops, airlines and apps, with ${banks.length} banks, ${dishes.length} drawn dishes and ${lines.length} line icons of places across the country. Download a file, restyle it in Logo Studio, or add a React component with one command.`, `${brands.length} thương hiệu, từ quán cà phê, nhà hàng, xe đồ ăn đường phố đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về, chỉnh lại trong Logo Studio, hoặc thêm component React bằng một lệnh.`)}</p>
+      <p class="sub">${t(`${brands.length} brands, from cafés, restaurants and street stalls to shops, airlines and apps, with ${banks.length} banks, ${dishes.length} drawn dishes and ${lines.length} line icons of places across the country. Download a file, restyle a dish or line icon in Logo Studio, or add a React component with one command.`, `${brands.length} thương hiệu, từ quán cà phê, nhà hàng, xe đồ ăn đường phố đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về, chỉnh món ăn hay line icon trong Logo Studio, hoặc thêm component React bằng một lệnh.`)}</p>
       <form class="find" role="search" action="#logos" id="hero-find"><label class="sr-only" for="hero-q">${t("Search logos", "Tìm logo")}</label>${icon.search}
         <input id="hero-q" type="search" placeholder="${t("highlands, phở, áo dài…", "highlands, phở, áo dài…")}" autocomplete="off" spellcheck="false"><button type="submit">${t("Search", "Tìm")}</button></form>
       <div class="pm-row"><span class="pm-label" id="install-label">${t("Install vnlogos", "Cài vnlogos")}</span>${installBlk("hero-pm").replace("data-tabs>", 'data-tabs role="group" aria-labelledby="install-label">')}</div>
@@ -690,7 +698,7 @@ writeFileSync(join(out, "data.js"), `window.VN_DATA=${JSON.stringify(data)};\n`)
   writeFileSync(join(out, "index.html"), page({
     rootPath: R, active: "logos", canonical: "",
     title: t("vnlogos · Vietnamese logos and icons: brands, food, cafés, banks", "vnlogos · Logo và icon Việt Nam: thương hiệu, ẩm thực, cà phê, ngân hàng"),
-    description: t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lines.length} line icons of places. Restyle any of them in Logo Studio, or add one with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lines.length} line icon địa danh. Chỉnh màu, nền, viền trong Logo Studio, hoặc thêm bằng npx vnlogos add.`),
+    description: t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lines.length} line icons of places. Restyle the dishes and line icons in Logo Studio, or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lines.length} line icon địa danh. Chỉnh màu, nền, viền cho món ăn và line icon trong Logo Studio, hoặc thêm logo bằng npx vnlogos add.`),
     body, scripts: ["home.js"],
   }));
 }
@@ -969,7 +977,7 @@ for (const e of dishes) {
   ${Object.entries(REG).map(([k, label]) => `<section class="sec cross li-region" data-region="${k}" aria-labelledby="h-${k}">
     <div class="sec-head"><div><span class="eyebrow">${label}</span><h2 id="h-${k}">${provinces.filter((p) => p.region === k).length} ${t("provinces", "tỉnh, thành")}</h2></div></div>
     ${provinces.filter((p) => p.region === k).map((p) => `<div class="li-prov" id="${p.id}">
-      <h3>${esc(p.name)} <a href="${t(`${R}pro/`, `${R}../pro/`)}${p.id}/">${t("Full drawings in Pro", "Tranh vẽ đầy đủ trong Pro")} ${icon.arrow.replace("<svg", '<svg width="14" height="14"')}</a></h3>
+      <h3>${esc(p.name)}${SHOW_PRO ? ` <a href="${t(`${R}pro/`, `${R}../pro/`)}${p.id}/">${t("Full drawings in Pro", "Tranh vẽ đầy đủ trong Pro")} ${icon.arrow.replace("<svg", '<svg width="14" height="14"')}</a>` : ""}</h3>
       <div class="li-grid">${lines.filter((l) => l.province === p.id).map(tile).join("")}</div>
     </div>`).join("\n    ")}
   </section>`).join("\n  ")}
@@ -988,7 +996,7 @@ for (const e of dishes) {
 // site/pro.json is written by the private heritage repo (tools/publish_pro.py); edit tiers and checkout links here.
 // Pro is in Vietnamese only: it is built with the Vietnamese pages but stays at _site/pro/, and
 // its header and footer link into _site/vi/.
-if (VI) {
+if (VI && SHOW_PRO) {
   const pro = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8"));
   const eds = pro.editions;
   const nIcons = eds.reduce((n, e) => n + e.icons.length, 0);
@@ -1266,11 +1274,13 @@ const TEXT_VI = {
       ["<code>vn-theme</code>", "Nền tối hay sáng, khi bạn đã đổi"],
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
     ])}
+    <p>Số sao GitHub được giữ trong session storage dưới khoá <code>vn-stars</code> để không phải hỏi lại trên mỗi trang. Nó mất khi bạn đóng tab.</p>
     <p>Xoá dữ liệu trang web trong trình duyệt để xoá chúng.</p>
 
     <h2 id="third-parties">Bên thứ ba</h2>
     <ul>
       <li><b>GitHub Pages</b> lưu trữ website. Như mọi máy chủ web, nó nhận địa chỉ IP và thông tin trình duyệt khi trang tải; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách quyền riêng tư của GitHub</a>.</li>
+      <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi.</li>
       <li><b>Google Fonts</b> cung cấp phông Be Vietnam Pro và JetBrains Mono, nên trình duyệt của bạn kết nối tới máy chủ phông của Google; xem <a href="https://developers.google.com/fonts/faq/privacy">hỏi đáp quyền riêng tư của Google Fonts</a>.</li>
       <li><b>GitHub, npm và jsDelivr</b> chỉ được kết nối khi bạn bấm link tới đó, hoặc khi app của bạn tải logo từ CDN jsDelivr.</li>
     </ul>
@@ -1403,11 +1413,13 @@ textPage(VI ? TEXT_VI.privacy : {
       ["<code>vn-theme</code>", "Dark or light theme, once you switch it"],
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
     ])}
+    <p>The GitHub star count is kept in session storage under <code>vn-stars</code>, so it is not asked for again on every page. It goes when you close the tab.</p>
     <p>Clear your site data in the browser to remove them.</p>
 
     <h2 id="third-parties">Third parties</h2>
     <ul>
       <li><b>GitHub Pages</b> hosts the site. Like any web server it receives your IP address and browser details when a page loads; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
+      <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries.</li>
       <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
       <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
     </ul>
@@ -1476,14 +1488,14 @@ if (!VI) {
 if (!VI) {
   const proIds = JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8")).editions.map((e) => `pro/${e.id}/`);
   const both = ["", "docs/", "icons/", ...PAGES.map(([s]) => `${s}/`), ...all.map(({ e }) => `logo/${e.id}/`), ...dishes.map((d) => `logo/${d.id}/`)];
-  const urls = [...both, ...both.map((u) => `vi/${u}`), "pro/", ...proIds];
+  const urls = [...both, ...both.map((u) => `vi/${u}`), ...(SHOW_PRO ? ["pro/", ...proIds] : [])];
   writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
   writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 }
 
 if (!existsSync(join(out, "index.html"))) process.exit(1);
 if (VI) {
-  console.log(`_site/vi: the same pages in Vietnamese, and pro (${JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8")).editions.length + 1} pages)`);
+  console.log(`_site/vi: the same pages in Vietnamese${SHOW_PRO ? `, and pro (${JSON.parse(readFileSync(join(root, "site/pro.json"), "utf8")).editions.length + 1} pages)` : " (pro hidden)"}`);
 } else {
   console.log(`_site: home, docs, icons (${lines.length}), ${PAGES.length} text pages, 404, ${all.length + dishes.length} logo pages, ${TOTAL} logo files${sips ? "" : " (no sips: full-size thumbnails)"}`);
   execFileSync(process.execPath, [fileURLToPath(import.meta.url)], { stdio: "inherit", env: { ...process.env, VNLOGOS_LANG: "vi" } });

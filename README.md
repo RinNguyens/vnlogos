@@ -23,7 +23,6 @@
   <a href="https://rinnguyens.github.io/vnlogos/"><b>Website</b></a> ·
   <a href="https://rinnguyens.github.io/vnlogos/icons/">Line icons</a> ·
   <a href="https://rinnguyens.github.io/vnlogos/docs/">Docs</a> ·
-  <a href="https://rinnguyens.github.io/vnlogos/pro/">Pro</a> ·
   <a href="#tiếng-việt">Tiếng Việt</a>
 </p>
 

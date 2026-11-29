@@ -132,6 +132,8 @@
 })();
 
 // Logo Studio: one SVG string drives the preview, the SVG and PNG downloads, and the HTML.
+// It takes only the drawings made for vnlogos (dishes and line icons): brand and bank logos
+// belong to their owners and are shown as they made them.
 (() => {
   const box = document.getElementById("ls");
   if (!box) return;
@@ -142,17 +144,13 @@
   const LINE_BG = "#F6EEDF", LINE_INK = "#B04A17";
 
   // What can be restyled, and how each kind behaves.
-  const pickable = items.filter((it) => it.kind !== "bank" || it.b.color);
+  const pickable = items.filter((it) => it.kind === "dish" || it.kind === "line");
   const byKey = new Map(pickable.map((it) => [it.key || it.id, it]));
-  function kindOf(it) {
-    const b = it.b;
-    if (it.kind === "brand") return { file: b.file, bg: b.background, clip: true, pad: 0 };
-    if (it.kind === "bank") return { file: b.color, monoFile: b.mono || b.color, bg: b.hex, startBg: "#FFFFFF", tint: b.hex, canMono: b.one, pad: 14 };
-    if (it.kind === "dish") return { file: b.icon, bg: b.background, pad: 8 };
-    return { file: b.file, bg: LINE_BG, tint: LINE_INK, line: true, pad: 20 };
-  }
+  const kindOf = (it) => it.kind === "dish"
+    ? { file: it.b.icon, bg: it.b.background, pad: 8 }
+    : { file: it.b.file, bg: LINE_BG, tint: LINE_INK, line: true, pad: 20 };
 
-  const st = { it: null, k: null, mode: "orig", tint: "", bg: "", radius: 22, pad: 0, border: 0, bcolor: "#e7b14c", stroke: 1.75, px: 512 };
+  const st = { it: null, k: null, tint: "", bg: "", radius: 22, pad: 0, border: 0, bcolor: "#e7b14c", stroke: 1.75, px: 512 };
 
   // Files, loaded once each: SVG as text, PNG as a data URL (an SVG drawn as an image can't fetch).
   const cache = new Map();
@@ -170,23 +168,19 @@
   // Geometry shared by the SVG and the HTML.
   function geo() {
     const b = st.border, rx = (st.radius / 100) * S, inner = S - 2 * b, pad = (st.pad / 100) * inner, size = inner - 2 * pad;
-    return { b, rx, inner, pad, size, x: b + pad, innerRx: Math.max(0, rx - b) * (size / inner) };
+    return { b, rx, pad, size, x: b + pad };
   }
-  const mono = () => st.k.canMono && st.mode === "mono";
   const tint = () => st.tint || st.k.tint;
   const ground = () => (st.bg === "none" ? "none" : st.bg || st.k.bg);
   const n = (v) => +v.toFixed(2);
 
   function svg(art) {
     const g = geo(), bg = ground();
-    let defs = "", attrs = "";
-    if (st.k.clip) { defs += `<clipPath id="c"><rect x="${n(g.x)}" y="${n(g.x)}" width="${n(g.size)}" height="${n(g.size)}" rx="${n(g.innerRx)}"/></clipPath>`; attrs += ' clip-path="url(#c)"'; }
-    if (mono()) { defs += `<filter id="t" color-interpolation-filters="sRGB"><feFlood flood-color="${tint()}"/><feComposite in2="SourceGraphic" operator="in"/></filter>`; attrs += ' filter="url(#t)"'; }
     const frame = `<rect x="${n(g.b / 2)}" y="${n(g.b / 2)}" width="${n(S - g.b)}" height="${n(S - g.b)}" rx="${n(Math.max(0, g.rx - g.b / 2))}" fill="${bg}"${g.b ? ` stroke="${st.bcolor}" stroke-width="${g.b}"` : ""}/>`;
     const logo = st.k.line
       ? `<svg x="${n(g.x)}" y="${n(g.x)}" width="${n(g.size)}" height="${n(g.size)}" viewBox="0 0 24 24" fill="none" stroke="${tint()}" stroke-width="${st.stroke}" stroke-linecap="round" stroke-linejoin="round">${lineInner(art.text).replace(/currentColor/g, tint())}</svg>`
-      : `<image x="${n(g.x)}" y="${n(g.x)}" width="${n(g.size)}" height="${n(g.size)}" preserveAspectRatio="xMidYMid meet" href="${art.uri}"${attrs}/>`;
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><title>${esc(st.it.name)}</title>${defs ? `<defs>${defs}</defs>` : ""}${frame}${logo}</svg>`;
+      : `<image x="${n(g.x)}" y="${n(g.x)}" width="${n(g.size)}" height="${n(g.size)}" preserveAspectRatio="xMidYMid meet" href="${art.uri}"/>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}"><title>${esc(st.it.name)}</title>${frame}${logo}</svg>`;
   }
 
   // The same tile as plain HTML at 128 px, pointing at the files on the CDN.
@@ -195,15 +189,12 @@
     const css = ["width:128px; height:128px; box-sizing:border-box;", `display:grid; place-items:center;${g.pad ? ` padding:${px(g.pad)};` : ""}`];
     const look = [bg !== "none" && `background:${bg};`, g.b && `border:${px(g.b)} solid ${st.bcolor};`, g.rx && `border-radius:${g.rx >= S / 2 ? "50%" : px(g.rx)};`, "overflow:hidden"].filter(Boolean).join(" ");
     css.push(look);
-    const src = `${CDN}/logos/${mono() ? st.k.monoFile : st.k.file}`;
+    const src = `${CDN}/logos/${st.k.file}`;
     let inside;
     if (st.k.line) {
       inside = `  <svg viewBox="0 0 24 24" width="100%" height="100%" fill="none"\n    stroke="${tint()}" stroke-width="${st.stroke}" stroke-linecap="round"\n    stroke-linejoin="round" role="img" aria-label="${name}">\n    ${lineInner(art.text).replace(/currentColor/g, tint()).replace(/>\s*</g, ">\n    <")}\n  </svg>`;
-    } else if (mono()) {
-      inside = `  <span role="img" aria-label="${name}" style="width:100%; height:100%;\n    background:${tint()};\n    -webkit-mask:url(${src}) center / contain no-repeat;\n    mask:url(${src}) center / contain no-repeat"></span>`;
     } else {
-      const r = st.k.clip && g.pad && g.innerRx ? `; border-radius:${px(g.innerRx)}` : "";
-      inside = `  <img src="${src}"\n    alt="${name}" style="width:100%; height:100%; object-fit:contain${r}">`;
+      inside = `  <img src="${src}"\n    alt="${name}" style="width:100%; height:100%; object-fit:contain">`;
     }
     return `<div style="${css[0]}\n  ${css[1]}\n  ${css[2]}">\n${inside}\n</div>`;
   }
@@ -214,7 +205,7 @@
   async function draw() {
     const my = ++token;
     let art;
-    try { art = await load(mono() ? st.k.monoFile : st.k.file); } catch { return; }
+    try { art = await load(st.k.file); } catch { return; }
     if (my !== token) return;
     text = svg(art);
     const next = URL.createObjectURL(new Blob([text], { type: "image/svg+xml" }));
@@ -231,11 +222,9 @@
   const press = (sel, on) => box.querySelectorAll(sel).forEach((b) => b.setAttribute("aria-pressed", on(b)));
   const show = (id, on) => { $(id).hidden = !on; };
   function sync() {
-    show("ls-mode-row", !!st.k.canMono);
-    show("ls-tint-row", !!(st.k.line || mono()));
+    show("ls-tint-row", !!st.k.line);
     show("ls-radius-row", st.radius > 0 && st.radius < 50);
     show("ls-stroke-row", !!st.k.line);
-    press("#ls-mode button", (b) => b.dataset.mode === st.mode);
     press("#ls-shape button", (b) => b.dataset.shape === (st.radius <= 0 ? "square" : st.radius >= 50 ? "circle" : "rounded"));
     press("#ls-px button", (b) => +b.dataset.px === st.px);
     press("#ls-tints .sw[data-tint]", (b) => b.dataset.tint.toLowerCase() === st.tint.toLowerCase());
@@ -252,7 +241,7 @@
   function pick(it) {
     st.it = it;
     st.k = kindOf(it);
-    st.mode = "orig"; st.tint = ""; st.bg = st.k.startBg || ""; st.pad = st.k.pad;
+    st.tint = ""; st.bg = ""; st.pad = st.k.pad;
     draw();
   }
 
@@ -261,8 +250,7 @@
   const start = picks.dataset.start.split(" ").map((k) => byKey.get(k)).filter(Boolean);
   const thumb = (it) => it.kind === "line"
     ? `<i class="mask" style="--m:url('${ROOT}logos/${it.b.file}')"></i>`
-    : it.kind === "bank" ? `<span class="lp-plate"><img src="${ROOT}logos/${it.b.color}" alt="" loading="lazy"></span>`
-    : `<img src="${it.img}" alt="" loading="lazy"${it.kind === "brand" ? ` style="background:${it.b.background}"` : ""}>`;
+    : `<img src="${it.img}" alt="" loading="lazy" style="background:${it.b.background}">`;
   function list() {
     const found = lq.value.trim() ? search(lq.value, pickable).slice(0, 12) : start;
     picks.innerHTML = found.length
@@ -276,7 +264,6 @@
 
   // ---- Every other control.
   const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
-  on("ls-mode", "click", (e) => { const b = e.target.closest("button"); if (b) { st.mode = b.dataset.mode; draw(); } });
   on("ls-shape", "click", (e) => { const b = e.target.closest("button"); if (b) { st.radius = { square: 0, rounded: 22, circle: 50 }[b.dataset.shape]; draw(); } });
   on("ls-px", "click", (e) => { const b = e.target.closest("button"); if (b) { st.px = +b.dataset.px; sync(); } });
   on("ls-tints", "click", (e) => { const b = e.target.closest("button[data-tint]"); if (b) { st.tint = b.dataset.tint; draw(); } });
