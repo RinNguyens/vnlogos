@@ -22,7 +22,7 @@
     ...(DATA.lines || []).map((l) => ({ kind: "line", id: l.id, key: `line:${l.id}`, name: l.name, group: "Line icons", b: l,
       hay: fold([l.id, l.name, l.province, l.old, l.place, "line icon di san", l.region].join(" ")) })),
   ];
-  const url = (it) => (it.kind === "line" ? `${ROOT}icons/#li-${it.id}` : `${ROOT}logo/${it.id}/`);
+  const url = (it) => (it.kind === "line" ? `${ROOT}icons/${it.id}/` : `${ROOT}logo/${it.id}/`);
 
   function search(query, list = items) {
     const q = fold(query).trim();
@@ -76,7 +76,8 @@
     const b = e.target.closest("[data-copy]");
     if (!b) return;
     // A shell prompt ("$ ") is shown, never copied.
-    const from = b.dataset.copy === "@pre" ? b.closest(".blk").querySelector("pre:not([hidden])").textContent.replace(/^\$ /gm, "") : b.dataset.copy;
+    const shown = b.dataset.copy === "@pre" && [...b.closest(".blk").querySelectorAll("pre")].find((p) => !p.closest("[hidden]"));
+    const from = shown ? shown.textContent.replace(/^\$ /gm, "") : b.dataset.copy;
     copy(from, b.dataset.copyLabel || tr("copied"));
   });
 
@@ -104,20 +105,23 @@
   };
   let pm = "npm";
   try { pm = localStorage.getItem("vn-pm") || "npm"; } catch {}
+  // data-tabs="code" blocks (React, shadcn, npm, HTML) switch on their own and aren't remembered.
   const pickers = [];
   document.querySelectorAll(".blk[data-tabs]").forEach((blk) => {
-    const tabs = blk.querySelector(".tabs"), pres = [...blk.querySelectorAll("pre[data-tab]")];
+    const group = blk.dataset.tabs || "pm";
+    const tabs = blk.querySelector(".tabs"), pres = [...blk.querySelectorAll(":scope > [data-tab]")];
     tabs.innerHTML = pres.map((p) => { const t = p.dataset.tab; return `<button type="button" role="tab" data-tab="${t}">${PM_ICON[t] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${PM_ICON[t]}</svg>` : ""}${t}</button>`; }).join("");
     const pick = (n) => {
       if (!pres.some((p) => p.dataset.tab === n)) return;
       tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.tab === n));
       pres.forEach((p) => (p.hidden = p.dataset.tab !== n));
     };
-    pickers.push(pick);
-    pick(pres.some((p) => p.dataset.tab === pm) ? pm : pres[0].dataset.tab);
+    if (group === "pm") pickers.push(pick);
+    pick(group === "pm" && pres.some((p) => p.dataset.tab === pm) ? pm : pres[0].dataset.tab);
     tabs.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
+      if (group !== "pm") return pick(b.dataset.tab);
       pickers.forEach((f) => f(b.dataset.tab));
       try { localStorage.setItem("vn-pm", b.dataset.tab); } catch {}
     });
