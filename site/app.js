@@ -12,8 +12,11 @@
       hay: fold([b.id, b.name, ...b.aliases, b.category, ...b.mccs].join(" ")) })),
     ...(DATA.dishes || []).map((d) => ({ kind: "dish", id: d.id, name: d.name, group: "Dishes", b: d, img: `${ROOT}logos/${d.icon}`,
       hay: fold([d.id, d.name, d.english, d.place, "dish mon an food", d.region].join(" ")) })),
+    // Line icons share ids with dishes (bun-bo-hue), so they are keyed apart and open on the icons page.
+    ...(DATA.lines || []).map((l) => ({ kind: "line", id: l.id, key: `line:${l.id}`, name: l.name, group: "Line icons", b: l,
+      hay: fold([l.id, l.name, l.province, l.old, l.place, "line icon di san", l.region].join(" ")) })),
   ];
-  const url = (it) => `${ROOT}logo/${it.id}/`;
+  const url = (it) => (it.kind === "line" ? `${ROOT}icons/#li-${it.id}` : `${ROOT}logo/${it.id}/`);
 
   function search(query, list = items) {
     const q = fold(query).trim();
@@ -136,9 +139,9 @@
     res = search(pin.value).slice(0, 40);
     sel = Math.min(sel, Math.max(0, res.length - 1));
     plist.innerHTML = res.length ? res.map((it, i) => {
-      const ico = it.kind === "dish" ? `<img class="sq" src="${it.img}" alt="" style="background:${it.b.background}">` : it.kind === "brand" ? `<img class="sq" src="${it.img}" alt="">` : it.img ? `<img class="wm" src="${it.img}" alt="">` : `<b style="color:#111;font-size:10px">${esc(it.id.toUpperCase())}</b>`;
+      const ico = it.kind === "line" ? `<span class="p-line" style="--m:url('${ROOT}logos/lines/${it.id}.svg')"></span>` : it.kind === "dish" ? `<img class="sq" src="${it.img}" alt="" style="background:${it.b.background}">` : it.kind === "brand" ? `<img class="sq" src="${it.img}" alt="">` : it.img ? `<img class="wm" src="${it.img}" alt="">` : `<b style="color:#111;font-size:10px">${esc(it.id.toUpperCase())}</b>`;
       return `<li><a href="${url(it)}" role="option" id="p-${i}" data-i="${i}" aria-selected="${i === sel}"><span class="p-ico">${ico}</span><span class="p-name">${esc(it.name)}</span>
-        <span class="p-meta">${esc(it.group)}${it.kind === "brand" ? `<br>MCC ${it.b.mccs[0]}` : it.kind === "dish" ? `<br>${esc(it.b.place)}` : ""}</span></a></li>`;
+        <span class="p-meta">${esc(it.group)}${it.kind === "brand" ? `<br>MCC ${it.b.mccs[0]}` : it.kind === "dish" ? `<br>${esc(it.b.place)}` : it.kind === "line" ? `<br>${esc(it.b.province)}` : ""}</span></a></li>`;
     }).join("") : `<li class="p-empty">No logo matches “${esc(pin.value)}”.</li>`;
     pin.setAttribute("aria-activedescendant", `p-${sel}`);
   }
