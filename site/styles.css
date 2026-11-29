@@ -665,3 +665,11 @@ dialog.palette[open] { animation: pop .16s cubic-bezier(.2,.8,.2,1); }
 .lost-seals a { border-radius: 50%; transition: transform .18s cubic-bezier(.2,.8,.2,1); }
 .lost-seals a:hover { transform: translateY(-3px) rotate(-5deg); }
 @media (max-width: 560px) { .lost-seals img { width: 64px; height: 64px; } }
+
+/* Four header items (Logos, Docs, Pro, search) on the narrowest phones. */
+@media (max-width: 420px) {
+  .top-in { gap: 6px; }
+  .top-end { gap: 6px; }
+  .nav a { padding: 7px 5px; font-size: 13.5px; }
+  .brand .word { display: none; }
+}
