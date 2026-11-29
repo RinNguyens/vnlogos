@@ -81,10 +81,9 @@
 
 // Numbers, MCC lookup and colour wall.
 (() => {
-  const { ROOT, esc, paint, tr } = window.VN;
+  const { ROOT, esc, tr } = window.VN;
   const $ = (s) => document.querySelector(s);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const setCode = (el, text) => { if (!el) return; el.textContent = text; paint?.(el); };
 
   // Numbers count up once they scroll into view.
   const nums = [...document.querySelectorAll(".stats [data-count]")];
@@ -101,21 +100,28 @@
     nums.forEach((n) => io.observe(n));
   }
 
-  // MCC explorer.
-  const list = $("#mcc-list");
-  if (list) {
-    const info = JSON.parse($("#mcc-data").textContent);
-    list.addEventListener("click", (e) => {
-      const btn = e.target.closest("button[data-mcc]");
-      if (!btn) return;
-      const c = btn.dataset.mcc, m = info[c];
-      list.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === btn));
-      document.querySelectorAll(".mcc-tiles").forEach((t) => (t.hidden = t.dataset.for !== c));
-      $("#mcc-code").textContent = c;
-      $("#mcc-vi").textContent = m.vi;
-      $("#mcc-en").textContent = `${m.en} · ${m.n === 1 ? tr("brand1") : tr("brands", { n: m.n })}`;
-      setCode($("#mcc-snip"), m.code);
-    });
+  // What's inside: a few brand logos drawn in dots, morphing from one to the next.
+  const show = $("#dotshow");
+  if (show) {
+    const items = JSON.parse($("#ds-data").textContent);
+    const picks = [...show.querySelectorAll(".ds-picks button")];
+    const pad = (n) => String(n).padStart(2, "0");
+    const label = (i) => {
+      const it = items[i];
+      $("#ds-count").textContent = `${pad(i + 1)} / ${pad(items.length)}`;
+      $("#ds-name").textContent = it.name;
+      $("#ds-cat").textContent = `${it.cat} · ${it.bg}`;
+      $("#ds-open").href = `${ROOT}logo/${it.id}/`;
+      $("#ds-art").setAttribute("aria-label", it.name);
+      picks.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    };
+    const ds = dotShow(show, items, ROOT, calm, label);
+    if (ds) {
+      picks.forEach((b) => b.addEventListener("click", () => ds.pick(+b.dataset.i)));
+      // A pick holds its logo until the pointer or focus leaves the stage.
+      show.addEventListener("pointerleave", () => ds.release());
+      show.addEventListener("focusout", (e) => { if (!show.contains(e.relatedTarget)) ds.release(); });
+    }
   }
 
   // Colour wall: the readout follows the pointer and keyboard focus.
@@ -439,3 +445,181 @@
   play.setAttribute("aria-label", play.dataset.play);
   render(t);
 })();
+
+// Dot show: brand logos rebuilt from a grid of tiny dots. Two layers share the grid: a
+// faint tile of dots in the brand colour, and the logo's own dots, which fly to the next
+// logo along a Hilbert curve so neighbours stay neighbours and the morph reads as a flow.
+function dotShow(root, items, ROOT, calm, onLabel) {
+  const cv = root.querySelector("canvas"), art = root.querySelector(".ds-art");
+  const ctx = cv?.getContext("2d");
+  if (!ctx || !art || !items.length) return null;
+
+  const G = 46, S = 8, N = G * S, DUST = 110, DWELL = 3400, DUR = 1500;
+  const INK = [246, 238, 223];
+  const cells = [];
+  for (let gy = 0; gy < G; gy++) for (let gx = 0; gx < G; gx++) {
+    const u = (gx + 0.5) / G, v = (gy + 0.5) / G, rr = 0.2;
+    const dx = Math.max(rr - u, 0, u - 1 + rr), dy = Math.max(rr - v, 0, v - 1 + rr);
+    if (dx * dx + dy * dy <= rr * rr) cells.push([gx, gy]);
+  }
+  const C = cells.length;
+
+  // Hilbert index of a point on a 64×64 grid.
+  const hil = (x, y) => {
+    let d = 0;
+    for (let s = 32; s > 0; s >>= 1) {
+      const rx = (x & s) > 0 ? 1 : 0, ry = (y & s) > 0 ? 1 : 0;
+      d += s * s * ((3 * rx) ^ ry);
+      if (!ry) { if (rx) { x = s - 1 - x; y = s - 1 - y; } [x, y] = [y, x]; }
+    }
+    return d;
+  };
+
+  // Sample a logo into { tile: colour per cell, dots: [{i, r, c}] for the logo's own dots }.
+  const off = document.createElement("canvas");
+  off.width = off.height = N;
+  const octx = off.getContext("2d", { willReadFrequently: true });
+  const lum = (c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+  const lift = (c) => { const l = lum(c); if (l >= 0.16) return c; const k = 0.1 + (0.16 - l) * 1.4; return c.map((x) => Math.round(x + (255 - x) * k)); };
+  function sample(img) {
+    octx.clearRect(0, 0, N, N);
+    octx.drawImage(img, 0, 0, N, N);
+    const d = octx.getImageData(0, 0, N, N).data;
+    const px = (x, y) => { const i = (y * N + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+    const corners = [px(2, 2), px(N - 3, 2), px(2, N - 3), px(N - 3, N - 3)];
+    const bg = [0, 1, 2].map((k) => corners.map((c) => c[k]).sort((a, b) => a - b)[1]);
+    const dots = [];
+    cells.forEach(([gx, gy], i) => {
+      let n = 0, r = 0, g = 0, b = 0;
+      for (let y = 1; y < S; y += 2) for (let x = 1; x < S; x += 2) {
+        const p = px(gx * S + x, gy * S + y);
+        if (Math.hypot(p[0] - bg[0], p[1] - bg[1], p[2] - bg[2]) > 70) { n++; r += p[0]; g += p[1]; b += p[2]; }
+      }
+      const cov = n / 16;
+      if (cov > 0.3) dots.push({ i, r: 0.55 + 0.45 * cov, c: lift([r / n, g / n, b / n].map(Math.round)), h: hil(gx * 64 / G | 0, gy * 64 / G | 0) });
+    });
+    dots.sort((a, b) => a.h - b.h);
+    return { tile: lift(bg), dots };
+  }
+  const frames = items.map(() => null);
+  const load = (k) => frames[k] || (frames[k] = new Promise((res) => {
+    const img = new Image();
+    img.onload = () => { try { res(sample(img)); } catch { res(null); } };
+    img.onerror = () => res(null);
+    img.src = `${ROOT}logos/brands/${items[k].id}.png`;
+  }).then((f) => (frames[k] = f || "bad")));
+  const got = (k) => (frames[k] && !(frames[k] instanceof Promise) && frames[k] !== "bad" ? frames[k] : null);
+
+  // Layout.
+  let W = 0, H = 0, box = { x: 0, y: 0, s: 0 }, pitch = 0;
+  const cellXY = (i) => [box.x + (cells[i][0] + 0.5) * pitch, box.y + (cells[i][1] + 0.5) * pitch];
+  function layout() {
+    const rb = root.getBoundingClientRect(), ab = art.getBoundingClientRect();
+    W = rb.width; H = rb.height;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    box = { x: ab.left - rb.left, y: ab.top - rb.top, s: ab.width };
+    pitch = box.s / G;
+    dust.forEach((p) => { p.x = Math.random() * W; p.y = Math.random() * H; });
+  }
+
+  // Pools. Logo dots: one per cell at most; when the next logo has fewer dots, several
+  // stack on one target (and split again later), so nothing pops in or out.
+  const rnd = Math.random;
+  const dust = Array.from({ length: DUST }, () => ({ x: 0, y: 0, ph: rnd() * 6.3, r: 0.5 + rnd() * 0.8, a: 0.1 + rnd() * 0.25 }));
+  const ps = Array.from({ length: C }, () => ({ x: 0, y: 0, r: 0, c: INK, fx: 0, fy: 0, fr: 0, fc: INK, t: -1, tr: 0, tc: INK, dl: 0, dup: false, sw: rnd() < 0.5 ? 1 : -1, ph: rnd() * 6.3 }));
+  const tileFrom = cells.map(() => INK), tileTo = cells.map(() => INK);
+  let tileA0 = 0, tileA1 = 0.18;
+  let cur = -1, t0 = -1e9, nextAt = Infinity, held = false, seen = false, pending = false, visible = false, ptr = null, raf = 0;
+
+  function to(k) {
+    const f = got(k);
+    if (!f) { nextAt = Infinity; load(k).then(() => { if (got(k)) to(k); else if (items.length > 1) to((k + 1) % items.length); }); return; }
+    cur = k; onLabel(k);
+    const now = performance.now();
+    // Pair the dots in Hilbert order: the n-th dot by position goes to the n-th target.
+    const key = (p) => hil(Math.max(0, Math.min(63, ((p.x - box.x) / box.s) * 64 | 0)), Math.max(0, Math.min(63, ((p.y - box.y) / box.s) * 64 | 0)));
+    const order = ps.map((p) => [key(p), p]).sort((a, b) => a[0] - b[0]).map((e) => e[1]);
+    const n = f.dots.length;
+    let last = -1;
+    order.forEach((p, j) => {
+      const tg = f.dots[Math.min(n - 1, Math.floor((j * n) / C))];
+      Object.assign(p, { fx: p.x, fy: p.y, fr: p.r, fc: p.c, t: tg.i, tr: tg.r, tc: tg.c, dup: tg.i === last, dl: (j / C) * 420 });
+      last = tg.i;
+    });
+    cells.forEach((_, i) => { tileFrom[i] = tileTo[i]; tileTo[i] = f.tile; });
+    tileA0 = tileA1; tileA1 = 0.85;
+    if (calm) t0 = -1e9; else if (!seen) { pending = true; t0 = Infinity; } else t0 = now;
+    nextAt = now + DWELL + (calm ? 0 : DUR);
+    load((k + 1) % items.length);
+    kick();
+  }
+  const pick = (k) => { held = true; if (k !== cur) to(k); };
+  const release = () => { held = false; nextAt = Math.max(nextAt, performance.now() + 1800); };
+
+  const ease = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+  const mix = (a, b, k) => a + (b - a) * k;
+  function draw(now) {
+    raf = 0;
+    if (!visible) return;
+    if (pending) { pending = false; t0 = now; nextAt = now + DWELL + DUR; }
+    seen = true;
+    if (!held && !calm && now >= nextAt && items.length > 1) to((cur + 1) % items.length);
+    ctx.clearRect(0, 0, W, H);
+    const kt = ease(Math.min(1, Math.max(0, (now - t0) / DUR)));
+    // Dust.
+    for (const p of dust) {
+      ctx.globalAlpha = p.a * (0.7 + 0.3 * Math.sin(now * 0.0012 + p.ph));
+      ctx.fillStyle = "rgb(246,238,223)";
+      ctx.beginPath(); ctx.arc(p.x + Math.sin(now * 0.00031 + p.ph) * 10, p.y + Math.cos(now * 0.00027 + p.ph * 1.7) * 8, p.r, 0, 6.2832); ctx.fill();
+    }
+    // Tile layer.
+    const tr = pitch * 0.25;
+    ctx.globalAlpha = mix(tileA0, tileA1, kt);
+    for (let i = 0; i < C; i++) {
+      const a = tileFrom[i], b = tileTo[i];
+      ctx.fillStyle = kt >= 1 ? `rgb(${b[0]},${b[1]},${b[2]})` : `rgb(${mix(a[0], b[0], kt) | 0},${mix(a[1], b[1], kt) | 0},${mix(a[2], b[2], kt) | 0})`;
+      const [x, y] = cellXY(i);
+      ctx.beginPath(); ctx.arc(x, y, tr, 0, 6.2832); ctx.fill();
+    }
+    // Logo dots.
+    ctx.globalAlpha = 1;
+    for (const p of ps) {
+      if (p.t < 0) continue;
+      const k = Math.min(1, Math.max(0, (now - t0 - p.dl) / DUR)), e = ease(k);
+      if (k >= 1 && p.dup && !ptr) { const [x, y] = cellXY(p.t); p.x = x; p.y = y; p.r = p.tr * pitch * 0.48; p.c = p.tc; continue; }
+      const [tx, ty] = cellXY(p.t);
+      let x = mix(p.fx, tx, e), y = mix(p.fy, ty, e);
+      // A sideways swing mid-flight, so the dots curve instead of sliding in straight lines.
+      const dx = tx - p.fx, dy = ty - p.fy, sw = Math.sin(Math.PI * e) * 0.22 * p.sw;
+      x += -dy * sw; y += dx * sw;
+      if (ptr) {
+        const qx = x - ptr[0], qy = y - ptr[1], d = Math.hypot(qx, qy), R = 80;
+        if (d < R && d > 0.01) { const f = (1 - d / R) ** 2 * 18; x += (qx / d) * f; y += (qy / d) * f; }
+      }
+      p.x = x; p.y = y;
+      p.r = mix(p.fr, p.tr * pitch * 0.48, e) * (k >= 1 ? 1 + Math.sin(now * 0.002 + p.ph) * 0.05 : 1);
+      p.c = k >= 1 ? p.tc : [0, 1, 2].map((j) => mix(p.fc[j], p.tc[j], e) | 0);
+      ctx.fillStyle = `rgb(${p.c[0]},${p.c[1]},${p.c[2]})`;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(p.r, 0.4), 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    if (!calm || now - t0 < DUR + 600 || ptr) kick();
+  }
+  const kick = () => { if (!raf && visible) raf = requestAnimationFrame(draw); };
+
+  if (!calm) {
+    root.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const b = root.getBoundingClientRect(); ptr = [e.clientX - b.left, e.clientY - b.top]; kick(); });
+    root.addEventListener("pointerleave", () => { ptr = null; });
+  }
+  layout();
+  // Before the first logo, the dots wait scattered over the stage and gather when it scrolls in.
+  ps.forEach((p) => { p.x = rnd() * W; p.y = rnd() * H; p.r = 0.6 + rnd() * 0.6; p.c = INK; });
+  new ResizeObserver(() => { layout(); kick(); }).observe(root);
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) kick(); }, { threshold: 0.2 }).observe(root);
+  else visible = true;
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  to(0);
+  return { pick, release };
+}
