@@ -9,3 +9,5 @@ _redirect/
 premium/
 .wrangler/
 .dev.vars
+.env
+.env.*
