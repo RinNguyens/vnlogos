@@ -4320,6 +4320,15 @@
     "place": "Rạch Giá"
   },
   {
+    "id": "cau-khi-vinh-trach",
+    "name": "Cầu khỉ",
+    "province": "an-giang",
+    "provinceName": "An Giang",
+    "region": "nam",
+    "oldProvince": "An Giang",
+    "place": "Vĩnh Trạch · Thoại Sơn"
+  },
+  {
     "id": "mui-ca-mau",
     "name": "Mũi Cà Mau",
     "province": "ca-mau",

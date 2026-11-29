@@ -42,7 +42,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | **Banks** | 39 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
 | **Merchant brands** | 180 | 512 px square tile, in 23 categories | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
-| **Line icons** | 496 | 24 px SVG in `currentColor`, 16 per province for 31 provinces | MIT, drawn for vnlogos |
+| **Line icons** | 497 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces | MIT, drawn for vnlogos |
 
 ## Quick start
 
@@ -130,7 +130,7 @@ Every field is described in the [docs](https://vnlogos.com/docs/#data).
 
 ## Line icons · Di sản
 
-496 line icons of landmarks, festivals, crafts and food, 16 for each of 31 provinces as they stand after the merger of 1 July 2025: Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://vnlogos.com/icons/).
+497 line icons of landmarks, festivals, crafts and food, 16 or more for each of 31 provinces as they stand after the merger of 1 July 2025: Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://vnlogos.com/icons/).
 
 ```bash
 npx vnlogos list --lines "ha noi"         # the 16 icons of Hà Nội
@@ -219,7 +219,7 @@ Every bank and brand logo is a trademark of its owner, shown only to identify th
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **180 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **496 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **180 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React vào dự án
@@ -228,7 +228,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
-- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 496 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
+- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 497 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
 - Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro), tạm thời chưa có trên website.
 - Website không có tài khoản, cookie hay quảng cáo; chỉ đếm lượt xem, chép và tải theo từng logo, không biết ai làm ([quyền riêng tư](https://vnlogos.com/vi/privacy/)).
 
@@ -407,9 +407,9 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Line icons · Di sản (496)</b></summary>
+<summary><b>Line icons · Di sản (497)</b></summary>
 
-Three of the 16 icons of each of the 31 provinces. All 496, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).
+Three icons from each of the 31 provinces. All 497, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).
 
 <picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/readme-lines-dark.svg"><img src=".github/readme/readme-lines-light.svg" width="800" alt="93 line icons, three from each province: Tràng An, Tam Cốc, Hang Múa, Khuê Văn Các, Hồ Gươm · Tháp Rùa, Chùa Một Cột…"></picture>
 
