@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
+import { Route as StatsLoginRouteImport } from './routes/stats_.login'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
@@ -36,6 +37,11 @@ const StatsRoute = StatsRouteImport.update({
 const Char123LangChar125RouteRoute = Char123LangChar125RouteRouteImport.update({
   id: '/{-$lang}',
   path: '/{-$lang}',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatsLoginRoute = StatsLoginRouteImport.update({
+  id: '/stats_/login',
+  path: '/stats/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
   '/404': typeof R404Route
   '/stats': typeof StatsRoute
+  '/stats/login': typeof StatsLoginRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
@@ -114,6 +121,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/stats': typeof StatsRoute
+  '/stats/login': typeof StatsLoginRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
@@ -130,6 +138,7 @@ export interface FileRoutesById {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
   '/404': typeof R404Route
   '/stats': typeof StatsRoute
+  '/stats_/login': typeof StatsLoginRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
@@ -147,6 +156,7 @@ export interface FileRouteTypes {
     | '/{-$lang}'
     | '/404'
     | '/stats'
+    | '/stats/login'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
@@ -161,6 +171,7 @@ export interface FileRouteTypes {
   to:
     | '/404'
     | '/stats'
+    | '/stats/login'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
@@ -176,6 +187,7 @@ export interface FileRouteTypes {
     | '/{-$lang}'
     | '/404'
     | '/stats'
+    | '/stats_/login'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
@@ -192,6 +204,7 @@ export interface RootRouteChildren {
   Char123LangChar125RouteRoute: typeof Char123LangChar125RouteRouteWithChildren
   R404Route: typeof R404Route
   StatsRoute: typeof StatsRoute
+  StatsLoginRoute: typeof StatsLoginRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -215,6 +228,13 @@ declare module '@tanstack/react-router' {
       path: '/{-$lang}'
       fullPath: '/{-$lang}'
       preLoaderRoute: typeof Char123LangChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stats_/login': {
+      id: '/stats_/login'
+      path: '/stats/login'
+      fullPath: '/stats/login'
+      preLoaderRoute: typeof StatsLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/': {
@@ -326,6 +346,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125RouteRoute: Char123LangChar125RouteRouteWithChildren,
   R404Route: R404Route,
   StatsRoute: StatsRoute,
+  StatsLoginRoute: StatsLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

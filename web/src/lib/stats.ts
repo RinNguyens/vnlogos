@@ -32,6 +32,8 @@ export type Stats = {
 
 export async function fetchStats(days: number): Promise<Stats> {
   const r = await fetch(`/stats/api?days=${days}`, { credentials: "same-origin" })
+  // The session ran out: back to the sign-in page.
+  if (r.status === 401) location.assign("/stats/login/")
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
   return r.json()
 }

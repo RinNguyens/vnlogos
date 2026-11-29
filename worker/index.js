@@ -1,10 +1,12 @@
 // vnlogos.com Worker. Everything is static (web/dist/client/, the prerendered site, served by the assets binding) except:
-//   POST /e        counts a page view, Copy or Download sent by app.js (no cookies, no IP kept)
-//   /stats/        the private stats page, only behind Cloudflare Access
-//   /stats/api     the numbers it shows, gathered here so no token ever reaches the browser
+//   POST /e              counts a page view, Copy or Download (no cookies, no IP kept)
+//   /stats/              the private stats page, after signing in
+//   /stats/login/        the sign-in page (POST checks the name and password, sets a session cookie)
+//   POST /stats/logout   signs out
+//   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
 // What is counted is described on /privacy/. Setup steps: worker/README.md.
-// The stats page itself is a prerendered static file (web/src/routes/stats.tsx); it is only
-// handed out from here, after the Access check.
+// The stats and sign-in pages are prerendered static files (web/src/routes/stats*.tsx); the
+// stats page is only handed out from here, after the check.
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -18,20 +20,28 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/e") return event(req, env);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
-    if (url.pathname.startsWith("/stats/")) {
-      const who = await access(req, env);
-      if (who === "setup") return html(setupPage(env), 503);
-      if (!who) return new Response("Forbidden", { status: 403, headers: PRIVATE });
-      if (url.pathname === "/stats/") {
-        const page = await env.ASSETS.fetch(new Request(new URL("/stats/", url), req));
-        return new Response(page.body, { status: page.status, headers: { ...Object.fromEntries(page.headers), ...PRIVATE } });
-      }
-      if (url.pathname === "/stats/api") return stats(url, env);
-      return new Response("Not found", { status: 404, headers: PRIVATE });
-    }
+    if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
     return env.ASSETS.fetch(req);
   },
 };
+
+async function statsRoutes(req, env, url) {
+  const p = url.pathname;
+  if (!configured(env)) return html(setupPage(), 503);
+  if (p === "/stats/login" || p === "/stats/login/") {
+    if (req.method === "POST") return login(req, env, url);
+    if (await signedIn(req, env)) return to(url, "/stats/");
+    return asset(req, env, url, "/stats/login/");
+  }
+  if (p === "/stats/logout") return to(url, "/stats/login/?e=out", { "set-cookie": cookie("", 0) });
+  if (!(await signedIn(req, env))) {
+    if (p === "/stats/api") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
+    return to(url, "/stats/login/");
+  }
+  if (p === "/stats/") return asset(req, env, url, "/stats/");
+  if (p === "/stats/api") return stats(url, env);
+  return new Response("Not found", { status: 404, headers: PRIVATE });
+}
 
 const PRIVATE = { "cache-control": "private, no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" };
 const html = (body, status = 200) => new Response(body, { status, headers: { ...PRIVATE, "content-type": "text/html; charset=utf-8" } });
@@ -59,16 +69,66 @@ async function event(req, env) {
   return none;
 }
 
-// ---------- Cloudflare Access ----------
-// Access sits in front of /stats/ and signs every request it lets through. The Worker checks that
-// signature too, so the page stays shut if Access is ever switched off, and on workers.dev.
+// ---------- Signing in ----------
+// A name and password, set as the Worker secrets STATS_USER and STATS_PASSWORD (never in the
+// repository). A right pair gets a signed session cookie for 30 days, scoped to /stats/; changing
+// the password signs every session out. Five tries a minute per address (LOGIN_LIMIT), and a
+// wrong pair waits a second. Cloudflare Access still works instead, if it is set up.
+const enc = new TextEncoder();
+const DAY = 86400;
+const configured = (env) => env.STATS_DEV === "1" || (env.STATS_USER && env.STATS_PASSWORD) || accessOn(env);
+const accessOn = (env) => Boolean(env.ACCESS_TEAM_DOMAIN && env.ACCESS_AUD);
+const to = (url, path, headers = {}) => new Response(null, { status: 303, headers: { ...PRIVATE, location: `${url.origin}${path}`, ...headers } });
+async function asset(req, env, url, path) {
+  const page = await env.ASSETS.fetch(new Request(new URL(path, url), { headers: req.headers }));
+  return new Response(page.body, { status: page.status, headers: { ...Object.fromEntries(page.headers), ...PRIVATE } });
+}
+const cookie = (value, maxAge) => `vn_stats=${value}; Path=/stats/; Max-Age=${maxAge}; HttpOnly; Secure; SameSite=Strict`;
+const b64url = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const sha = async (text) => new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(text)));
+async function sign(env, exp) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(`${env.STATS_USER}\n${env.STATS_PASSWORD}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64url(await crypto.subtle.sign("HMAC", key, enc.encode(`vnlogos-stats:${exp}`)));
+}
+/** Compares two strings in constant time (through their hashes, so lengths don't leak). */
+async function same(a, b) {
+  const [x, y] = await Promise.all([sha(a), sha(b)]);
+  return crypto.subtle.timingSafeEqual ? crypto.subtle.timingSafeEqual(x, y) : x.every((v, i) => v === y[i]);
+}
+
+async function signedIn(req, env) {
+  if (env.STATS_DEV === "1") return true;
+  if (accessOn(env) && (await access(req, env))) return true;
+  if (!env.STATS_USER || !env.STATS_PASSWORD) return false;
+  const m = (req.headers.get("cookie") || "").match(/(?:^|;\s*)vn_stats=(\d+)\.([\w-]+)/);
+  if (!m || +m[1] < Date.now() / 1000) return false;
+  return same(m[2], await sign(env, m[1]));
+}
+
+async function login(req, env, url) {
+  if (!env.STATS_USER || !env.STATS_PASSWORD) return to(url, "/stats/login/?e=1");
+  const ip = req.headers.get("cf-connecting-ip") || "local";
+  if (env.LOGIN_LIMIT && !(await env.LOGIN_LIMIT.limit({ key: ip })).success) return to(url, "/stats/login/?e=rate");
+  let form;
+  try { form = await req.formData(); } catch { return to(url, "/stats/login/?e=1"); }
+  const user = String(form.get("username") || ""), pass = String(form.get("password") || "");
+  const ok = (await same(user, env.STATS_USER)) & (await same(pass, env.STATS_PASSWORD));
+  if (!ok) {
+    await new Promise((r) => setTimeout(r, 1000));
+    return to(url, "/stats/login/?e=1");
+  }
+  const exp = Math.floor(Date.now() / 1000) + 30 * DAY;
+  return to(url, "/stats/", { "set-cookie": cookie(`${exp}.${await sign(env, exp)}`, 30 * DAY) });
+}
+
+// ---------- Cloudflare Access (optional) ----------
+// If Access sits in front of /stats/, it signs every request it lets through; a valid signature
+// counts as signed in. The Worker checks the signature itself, so a forged header gets nothing.
 let certs = null;
 async function access(req, env) {
-  if (env.STATS_DEV === "1") return "dev";
   const team = String(env.ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//, "").replace(/\/+$/, "");
-  if (!team || !env.ACCESS_AUD) return "setup";
   const tok = req.headers.get("cf-access-jwt-assertion");
-  if (!tok) return null;
+  if (!team || !env.ACCESS_AUD || !tok) return null;
   try {
     const [h, p, s] = tok.split(".");
     const head = JSON.parse(b64text(h)), body = JSON.parse(b64text(p));
@@ -79,23 +139,20 @@ async function access(req, env) {
     const jwk = certs.keys.find((k) => k.kid === head.kid);
     if (!jwk) return null;
     const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64bytes(s), new TextEncoder().encode(`${h}.${p}`));
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64bytes(s), enc.encode(`${h}.${p}`));
     return ok ? body.email || "ok" : null;
   } catch { return null; }
 }
 const b64bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
 const b64text = (s) => new TextDecoder().decode(b64bytes(s));
 
-function setupPage(env) {
-  const need = [
-    ["ACCESS_TEAM_DOMAIN", "your team domain, e.g. yourteam.cloudflareaccess.com"],
-    ["ACCESS_AUD", "the Application Audience (AUD) tag of the Access application for /stats"],
-  ].filter(([k]) => !env[k]);
+function setupPage() {
   return `<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Stats · setup</title>
 <body style="font:15px/1.6 system-ui;max-width:620px;margin:60px auto;padding:0 16px;background:#120d0a;color:#f6eedf">
 <h1 style="font-size:20px">The stats page is locked</h1>
-<p>It opens only behind Cloudflare Access. Missing Worker secrets:</p>
-<ul>${need.map(([k, d]) => `<li><code>${k}</code>: ${d}</li>`).join("")}</ul>
+<p>Set a name and a password for it as Worker secrets, from the repository folder:</p>
+<pre style="background:#1a130f;padding:12px;border-radius:8px">npx wrangler@4 secret put STATS_USER
+npx wrangler@4 secret put STATS_PASSWORD</pre>
 <p>Steps are in <code>worker/README.md</code> in the repository.</p></body>`;
 }
 
