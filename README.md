@@ -13,17 +13,24 @@
 </p>
 
 <p align="center">
+  <a href="https://vnlogos.com/"><img src="https://img.shields.io/badge/website-vnlogos.com-e7b14c" alt="Website: vnlogos.com"></a>
   <a href="https://www.npmjs.com/package/vnlogos"><img src="https://img.shields.io/npm/v/vnlogos?color=e7b14c&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/vnlogos"><img src="https://img.shields.io/npm/dm/vnlogos?color=3c2e24&label=downloads" alt="npm downloads"></a>
   <a href="https://github.com/RinNguyens/vnlogos/actions/workflows/ci.yml"><img src="https://github.com/RinNguyens/vnlogos/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-d8402c" alt="MIT license for code and data"></a>
   <img src="https://img.shields.io/badge/dependencies-0-3c2e24" alt="No dependencies">
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/"><b>Website</b></a> ·
+  <a href="https://vnlogos.com/"><b>vnlogos.com</b></a> ·
   <a href="https://vnlogos.com/icons/">Line icons</a> ·
   <a href="https://vnlogos.com/docs/">Docs</a> ·
+  <a href="https://www.npmjs.com/package/vnlogos">npm</a> ·
   <a href="#tiếng-việt">Tiếng Việt</a>
+</p>
+
+<p align="center">
+  <a href="https://vnlogos.com/"><img src="site/assets/readme-website.jpg" width="820" alt="The vnlogos.com home page: a searchable library of Vietnamese brand logos, banks, dishes and line icons"></a>
 </p>
 
 ---
@@ -33,7 +40,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 39 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 179 | 512 px square tile, in 23 categories | Trademark of each brand |
+| **Merchant brands** | 180 | 512 px square tile, in 23 categories | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 496 | 24 px SVG in `currentColor`, 16 per province for 31 provinces | MIT, drawn for vnlogos |
 
@@ -142,13 +149,19 @@ Each entry has the province after the merger, the province before it and the pla
 
 ## Website
 
-[vnlogos.com](https://vnlogos.com/) has every logo, dish and line icon in one searchable grid (press <kbd>⌘K</kbd>), a page per logo with its colours, files and code, the [line icons](https://vnlogos.com/icons/) by province, and the [docs](https://vnlogos.com/docs/). Every logo is also a shadcn registry item:
+**[vnlogos.com](https://vnlogos.com/)** is the home of the library, in English and [Vietnamese](https://vnlogos.com/vi/):
+
+- every logo, dish and line icon in one searchable grid (press <kbd>⌘K</kbd>);
+- a page per logo with its colours, files, SVG and code to copy;
+- the [line icons](https://vnlogos.com/icons/) by province, and the full [docs](https://vnlogos.com/docs/).
+
+Every logo is also a shadcn registry item:
 
 ```bash
 npx shadcn@latest add https://vnlogos.com/r/vcb.json
 ```
 
-No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.1.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
+No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.2.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
 ## vnlogos Pro
 
@@ -171,8 +184,9 @@ site/      the website
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `npm run readme` | Rebuilds the gallery below. |
 | `npm run site` | Builds the website into `_site/`. Serve it with `python3 -m http.server -d _site`. |
+| `npx wrangler@4 deploy` | Publishes `_site/` to vnlogos.com (Cloudflare), after `npm run site`. |
 
-GitHub Actions test on Node 18, 20 and 22, deploy the website from `main`, and publish to npm on a `v*` tag.
+GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/), and publish to npm on a `v*` tag.
 
 ## Contributing and trademarks
 
@@ -180,17 +194,22 @@ New banks, brands and better files are welcome: add the file and its entry in `d
 
 Every bank and brand logo is a trademark of its owner, shown only to identify the bank or shop. vnlogos is not affiliated with any of them, and the MIT license covers the code, the data, the dishes and the line icons, not the bank and brand logos ([TRADEMARKS.md](TRADEMARKS.md)). Owners can [ask for a change or removal](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
 
+## License
+
+[MIT](LICENSE) © Nguyễn Văn Rin, for the code, the data, the dishes and the line icons. Bank and brand logos belong to their owners ([TRADEMARKS.md](TRADEMARKS.md)). vnlogos Pro previews on the website are not covered by the MIT license ([NOTICE](site/pro/NOTICE.md)).
+
 ---
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **179 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **496 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **180 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **496 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React vào dự án
 npm install vnlogos                     # dữ liệu, file, data URI, component
 ```
 
+- Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm, xem màu, tải file và copy code cho mọi logo, món ăn và line icon.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
 - `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem và copy cả 496 icon ở [trang Line icons](https://vnlogos.com/icons/).
 - Bản minh hoạ màu và con dấu của từng tỉnh được bán riêng ở [vnlogos Pro](https://vnlogos.com/pro/).
