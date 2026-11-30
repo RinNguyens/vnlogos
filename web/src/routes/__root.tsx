@@ -17,7 +17,10 @@ export const Route = createRootRoute({
       { title: "vnlogos" },
     ],
     links: [
-      { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
+      // Google Search wants a square favicon at a multiple of 48px.
+      { rel: "icon", href: "/favicon.ico", sizes: "48x48" },
+      { rel: "icon", type: "image/png", sizes: "96x96", href: "/assets/favicon-96.png" },
+      { rel: "icon", type: "image/png", sizes: "192x192", href: "/assets/favicon-192.png" },
       { rel: "icon", type: "image/svg+xml", href: "/assets/favicon.svg" },
       { rel: "apple-touch-icon", href: "/assets/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
