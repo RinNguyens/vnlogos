@@ -1,7 +1,7 @@
 // /sponsor/ and /vi/sponsor/: the three ways to support vnlogos (a sponsor card, the Di sản packs,
 // a gift by VietQR), who sees the card, and the rules for it. Settings: web/src/content/sponsor.ts.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import pro from "../../../../extra/pro/pro.json"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
@@ -67,12 +67,28 @@ function Ticks({ items }: { items: ReactNode[] }) {
   )
 }
 
+/** The label every sponsor card carries: paid ("Tài trợ") or given in kind ("Hiện vật"). */
+function KindBadge({ kind, small = false }: { kind: "paid" | "kind"; small?: boolean }) {
+  const t = useT()
+  const Icon = kind === "paid" ? MegaphoneIcon : GiftIcon
+  return (
+    <span className={cn(
+      "inline-flex shrink-0 items-center gap-1 rounded-full font-mono font-semibold tracking-wider",
+      small ? "px-1.5 py-0.5 text-[9.5px]" : "px-2.5 py-1 text-[11px]",
+      kind === "paid" ? "bg-gold text-[#2a1d0c]" : "border border-vermilion/60 text-vermilion",
+    )}>
+      <Icon className={small ? "size-2.5" : "size-3"} aria-hidden="true" />
+      {kind === "paid" ? t("SPONSOR", "TÀI TRỢ") : t("IN KIND", "HIỆN VẬT")}
+    </span>
+  )
+}
+
 /** What a booked card looks like: same size and place as a logo card, marked as a sponsor. */
 function SponsorCardPreview() {
   const t = useT()
   return (
     <div className="lc relative border-dashed border-gold/70 bg-[color-mix(in_srgb,var(--gold)_7%,var(--card))]" aria-label={t("Example sponsor card", "Ví dụ thẻ tài trợ")}>
-      <span className="absolute top-2 left-2 rounded-full border border-gold/50 px-1.5 py-0.5 font-mono text-[9.5px] tracking-wider text-gold">{t("SPONSOR", "TÀI TRỢ")}</span>
+      <span className="absolute top-2 left-2"><KindBadge kind="paid" small /></span>
       <span className="lc-stage !bg-none">
         <span className="grid size-[58px] place-items-center rounded-[14px] border border-dashed border-gold/60 font-mono text-[11px] text-gold">LOGO</span>
       </span>
@@ -260,7 +276,7 @@ function Sponsor() {
             <div className="mt-5">
               <Ticks items={[
                 t("Your logo, one line and a direct link (rel=\"sponsored\")", "Logo, một dòng giới thiệu và link thẳng (rel=\"sponsored\")"),
-                t("Marked “Sponsor”, the same size as a logo card", "Ghi rõ “Tài trợ”, cùng cỡ với một thẻ logo"),
+                t("Labelled “Sponsor” or “In kind”, the same size as a logo card", "Ghi rõ “Tài trợ” hoặc “Hiện vật”, cùng cỡ với một thẻ logo"),
                 t("No tracking pixel or script: the site stays cookie-free", "Không pixel hay script theo dõi: site vẫn không cookie"),
                 t(`${card.days} full days from the day it goes live`, `${card.days} ngày tính từ ngày thẻ lên`),
               ]} />
@@ -277,7 +293,31 @@ function Sponsor() {
           </div>
         </div>
 
-        <div className="mt-12 rounded-2xl border border-dashed p-6 sm:p-7">
+        <div className="mt-12">
+          <h3 className="text-[15px] font-semibold">{t("Two kinds of cards", "Hai loại thẻ")}</h3>
+          <p className="mt-1.5 max-w-[46em] text-[14px] leading-relaxed text-muted-foreground">
+            {t("Every card says which kind it is, so a visitor always knows who is on the page and why.",
+              "Thẻ nào cũng ghi rõ mình thuộc loại nào, để người xem luôn biết ai đang có mặt trên trang và vì sao.")}
+          </p>
+          <dl className="mt-5 grid gap-3 md:grid-cols-2">
+            {([
+              ["paid", t(`A paid slot, booked for ${card.days} days at the price above.`, `Một ô trả tiền, đặt theo ${card.days} ngày với giá ở trên.`),
+                t("For a product that wants to reach developers in Vietnam.", "Dành cho sản phẩm muốn đến tay dev ở Việt Nam.")],
+              ["kind", t("A company that supports vnlogos with its open-source program instead of money: hosting, CI, design tools, fonts or API credits that keep the project running.", "Một công ty ủng hộ vnlogos bằng chương trình cho dự án mã nguồn mở thay vì tiền: hosting, CI, công cụ thiết kế, font hay credit API giúp dự án chạy."),
+                t("Same card, same place, as long as the support lasts.", "Cùng thẻ, cùng chỗ, trong suốt thời gian còn ủng hộ.")],
+            ] as ["paid" | "kind", string, string][]).map(([kind, what, note]) => (
+              <div key={kind} className="grid gap-3 rounded-xl border bg-card p-5 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-4">
+                <dt className="pt-0.5"><KindBadge kind={kind} /></dt>
+                <dd>
+                  <p className="text-[14.5px] leading-relaxed">{what}</p>
+                  <p className="mt-1 text-[13px] text-muted-foreground">{note}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-dashed p-6 sm:p-7">
           <h3 className="text-[15px] font-semibold">{t("House rules", "Nội quy")}</h3>
           <ul className="mt-4 grid gap-x-10 gap-y-3 text-[14px] leading-relaxed text-muted-foreground md:grid-cols-2">
             <li>{t("Products for people who build: tools, APIs, hosting, courses, communities, tech jobs.", "Sản phẩm cho người làm sản phẩm: công cụ, API, hosting, khoá học, cộng đồng, tuyển dụng IT.")}</li>
