@@ -1,7 +1,7 @@
 // The top bar: brand, sections, ⌘K search, language, theme, and the GitHub star count.
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
-import { MenuIcon, MoonIcon, SearchIcon, SunIcon } from "lucide-react"
+import { MegaphoneIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Kbd } from "@/components/ui/kbd"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
@@ -37,7 +37,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "icons" | "docs" | "request" | ""
+export type Section = "logos" | "icons" | "docs" | "request" | "sponsor" | ""
 
 export function SiteHeader() {
   const t = useT()
@@ -46,16 +46,17 @@ export function SiteHeader() {
   const stars = useStars()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
-  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : ""
+  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const [mac, setMac] = useState(true)
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), [])
-  const nav: [Section, string, string][] = [
+  const nav: [Section, string, ReactNode][] = [
     ["logos", "#logos", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
+    ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><MegaphoneIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
   ]
-  const link = (s: Section, to: string, label: string, cls = "") => (
+  const link = (s: Section, to: string, label: ReactNode, cls = "") => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
       className={cn("rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
       {label}
