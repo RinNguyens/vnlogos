@@ -1446,6 +1446,19 @@
       "files": {
         "tile": "logos/mang-xa-hoi/tiktok-tile.svg"
       }
+    },
+    {
+      "id": "threads",
+      "name": "Threads",
+      "group": "Social & ads",
+      "mccs": [
+        "7311"
+      ],
+      "tile_background": "#000000",
+      "from": "logos/brands/threads.png",
+      "files": {
+        "tile": "logos/mang-xa-hoi/threads-tile.svg"
+      }
     }
   ],
   "banks": [
