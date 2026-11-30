@@ -1,7 +1,7 @@
 // /sponsor/ and /vi/sponsor/: the three ways to support vnlogos (a sponsor card, the Di sản packs,
 // a gift by VietQR), who sees the card, and the rules for it. Settings: web/src/content/sponsor.ts.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, SearchIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import pro from "../../../../extra/pro/pro.json"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
@@ -65,23 +65,6 @@ function Ticks({ items }: { items: ReactNode[] }) {
         </li>
       ))}
     </ul>
-  )
-}
-
-/** What a booked card looks like: same size and place as a logo card, marked as a sponsor. */
-function SponsorCardPreview() {
-  const t = useT()
-  return (
-    <div className="lc relative border-dashed border-gold/70 bg-[color-mix(in_srgb,var(--gold)_7%,var(--card))]" aria-label={t("Example sponsor card", "Ví dụ thẻ tài trợ")}>
-      <span className="absolute top-2 left-2"><KindBadge kind="paid" small /></span>
-      <span className="lc-stage !bg-none">
-        <span className="grid size-[58px] place-items-center rounded-[14px] border border-dashed border-gold/60 font-mono text-[11px] text-gold">LOGO</span>
-      </span>
-      <span className="lc-meta">
-        <small>{t("YOUR PRODUCT", "SẢN PHẨM CỦA BẠN")}</small>
-        <span className="!font-medium !text-muted-foreground">{t("One line about it", "Một dòng giới thiệu")}</span>
-      </span>
-    </div>
   )
 }
 
@@ -165,14 +148,27 @@ function Sponsor() {
             </a>
           </div>
         </div>
-        <figure className="rounded-2xl border bg-muted/40 p-4 sm:p-5">
-          <LogoGrid className="grid-cols-2 sm:grid-cols-3 [&>*:nth-child(n+5)]:hidden sm:[&>*:nth-child(n+5)]:flex">
-            <SponsorCardPreview />
-            {sample.map((entry) => <LogoCard key={entry.e.id} entry={entry} />)}
-          </LogoGrid>
-          <figcaption className="mt-3.5 font-mono text-[11.5px] text-muted-foreground">
-            {t("The first card in the grid, marked as a sponsor. Same size as every logo.", "Ô đầu tiên trong lưới, ghi rõ là tài trợ. Cùng cỡ với mọi logo.")}
-          </figcaption>
+        <figure className="overflow-hidden rounded-2xl border bg-muted/40">
+          <div aria-hidden="true" className="flex items-center gap-2.5 border-b bg-background/60 px-4 py-2.5 sm:px-5">
+            <span className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border bg-panel px-3 py-1.5 text-[12.5px] text-muted-foreground">
+              <SearchIcon className="size-3.5 shrink-0" />
+              <span className="truncate">{t(`Search ${ALL} logos and icons…`, `Tìm trong ${ALL} logo và icon…`)}</span>
+            </span>
+            <span className="rounded-full bg-foreground px-2.5 py-1 text-[11.5px] font-medium text-background">{t("All", "Tất cả")}</span>
+          </div>
+          <div className="p-4 sm:p-5">
+            <LogoGrid className="grid-cols-2 sm:grid-cols-3 [&>*:nth-child(n+5)]:hidden sm:[&>*:nth-child(n+5)]:flex">
+              <SponsorTile preview s={{
+                id: "example", name: t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: "",
+                tagline: { en: "One line about it, and a direct link", vi: "Một dòng giới thiệu, kèm link thẳng" }, from: "", to: "",
+              }} />
+              {sample.map((entry) => <LogoCard key={entry.e.id} entry={entry} />)}
+            </LogoGrid>
+            <figcaption className="mt-4 flex items-start gap-2 text-[12.5px] leading-snug text-muted-foreground">
+              <span aria-hidden="true" className="mt-1 size-2 shrink-0 rounded-full bg-gold" />
+              {t("Your card comes first in the grid, the same size as every logo, with its label always on.", "Thẻ của bạn đứng đầu lưới, cùng cỡ với mọi logo, và luôn có nhãn đi kèm.")}
+            </figcaption>
+          </div>
         </figure>
       </section>
 

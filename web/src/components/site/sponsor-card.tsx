@@ -28,7 +28,7 @@ export function KindBadge({ kind, small = false }: { kind: Sponsor["kind"]; smal
     <span className={cn(
       "inline-flex shrink-0 items-center gap-1 rounded-full font-mono font-semibold tracking-wider",
       small ? "px-1.5 py-0.5 text-[9.5px]" : "px-2.5 py-1 text-[11px]",
-      kind === "paid" ? "bg-gold text-[#2a1d0c]" : "border border-vermilion/60 text-vermilion",
+      kind === "paid" ? "bg-gold text-background" : "border border-vermilion/60 text-vermilion",
     )}>
       <Icon className={small ? "size-2.5" : "size-3"} aria-hidden="true" />
       {kind === "paid" ? t("SPONSOR", "TÀI TRỢ") : t("IN KIND", "HIỆN VẬT")}
@@ -38,23 +38,41 @@ export function KindBadge({ kind, small = false }: { kind: Sponsor["kind"]; smal
 
 const TINT = "border-gold/45 bg-[linear-gradient(170deg,color-mix(in_srgb,var(--gold)_10%,transparent),transparent_55%),var(--card)]"
 
-/** A booked card, the same size as a logo card in the grid. */
-export function SponsorTile({ s }: { s: Sponsor }) {
+/** Stand-in for a sponsor's logo on the example card: an app-icon square with a megaphone. */
+function LogoStandIn() {
+  return (
+    <span aria-hidden="true" className="grid size-[58px] place-items-center rounded-[14px] bg-[linear-gradient(140deg,var(--gold),color-mix(in_srgb,var(--gold)_45%,var(--vermilion)))] text-background shadow-[0_8px_22px_-10px_rgb(0_0_0/.7)]">
+      <MegaphoneIcon className="size-6" strokeWidth={2.2} />
+    </span>
+  )
+}
+
+/**
+ * A booked card, the same size as a logo card in the grid: the logo alone on the stage, then the
+ * label where a logo card has its tag, the name and one line. `preview` draws it without a link,
+ * for the example on /sponsor/.
+ */
+export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: boolean }) {
   const lang = useLang()
   const line = s.tagline[lang] || s.tagline.en
-  return (
-    <a href={s.url} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={cn("lc", TINT)}>
-      <span className="absolute top-2 left-2 z-[1]"><KindBadge kind={s.kind} small /></span>
-      <ArrowUpRightIcon className="lc-go !opacity-100" aria-hidden="true" />
+  const body = (
+    <>
+      <ArrowUpRightIcon className="lc-go !text-gold !opacity-100" aria-hidden="true" />
       <span className="lc-stage !bg-none">
-        <img src={s.logo} alt="" width={58} height={58} loading="lazy" className="size-[58px] rounded-[14px] object-contain" />
+        {s.logo
+          ? <img src={s.logo} alt="" width={58} height={58} loading="lazy" className="size-[58px] rounded-[14px] object-contain" />
+          : <LogoStandIn />}
       </span>
-      <span className="lc-meta">
-        <span>{s.name}</span>
-        <small className="line-clamp-2 !font-sans !text-[12px] !tracking-normal">{line}</small>
+      <span className="lc-meta !gap-1.5">
+        <KindBadge kind={s.kind} small />
+        <span className="mt-0.5">{s.name}</span>
+        <small className="line-clamp-2 !font-sans !text-[12px] !leading-snug !tracking-normal">{line}</small>
       </span>
-    </a>
+    </>
   )
+  return preview
+    ? <div className={cn("lc", TINT)}>{body}</div>
+    : <a href={s.url} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={cn("lc", TINT)}>{body}</a>
 }
 
 /** The empty slot: an invitation to book, with the price. */
