@@ -9,6 +9,28 @@
 | `POST /stats/logout` | Signs out. |
 | `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
 | `/stats/api?days=1\|7\|30\|90` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, GitHub traffic. 401 without a session. |
+| `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
+
+## Drawings kept off GitHub and npm
+
+The line icons and dishes are MIT and stay in `logos/`. Drawings that are not free to take as a
+set (the paid Di sản collection, and any new collection drawn for the site only) never go into the
+repository or the npm package. They live in two git-ignored folders on the drawing machine and in
+the private R2 bucket `vnlogos-art` (binding `ART`):
+
+| Folder here | Key in R2 | Served |
+|---|---|---|
+| `art/` | `art/…` | At `/art/…`, one file per request, 120 files a minute per address (`ART_LIMIT`). |
+| `premium/` | `premium/…` | Never. It is the backup of the paid originals and release zips. |
+
+Push what changed with `node scripts/art-push.mjs` (`--dry` to look first, `--only art|premium`,
+`--local` for the bucket `wrangler dev` uses). Only paths of lower-case kebab-case names ending in
+`.svg`, `.png`, `.webp` or `.jpg` are served, with `nosniff`, a no-script CSP for SVG, and a day of
+browser cache. A file deleted locally stays in the bucket until removed with
+`npx wrangler@4 r2 object delete vnlogos-art/<key> --remote`.
+
+This only slows down taking the whole set: anything a page shows can still be saved one file at a
+time.
 
 ## Signing in
 
@@ -45,6 +67,13 @@ From the repository folder; each command asks for the value and the Worker picks
    Optional, for GitHub repository traffic: a fine-grained token for this repository with
    *Administration: Read*, as `GITHUB_TOKEN`.
 3. Open https://vnlogos.com/stats/ and sign in.
+4. **The drawings bucket**, before the first deploy that has `r2_buckets` in `wrangler.jsonc`
+   (a deploy fails while the bucket is missing):
+
+   ```bash
+   npx wrangler@4 r2 bucket create vnlogos-art
+   node scripts/art-push.mjs
+   ```
 
 ## Local preview
 

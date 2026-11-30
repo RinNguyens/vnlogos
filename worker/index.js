@@ -4,6 +4,7 @@
 //   /stats/login/        the sign-in page (POST checks the name and password, sets a session cookie)
 //   POST /stats/logout   signs out
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
+//   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 // What is counted is described on /privacy/. Setup steps: worker/README.md.
 // The stats and sign-in pages are prerendered static files (web/src/routes/stats*.tsx); the
 // stats page is only handed out from here, after the check.
@@ -19,6 +20,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/e") return event(req, env);
+    if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
     return env.ASSETS.fetch(req);
@@ -67,6 +69,52 @@ async function event(req, env) {
     indexes: [a],
   });
   return none;
+}
+
+// ---------- Drawings from R2 ----------
+// Drawings that are not in the repository or the npm package live in the private bucket
+// vnlogos-art (binding ART), pushed by scripts/art-push.mjs. Only keys under art/ are served,
+// one file per request; premium/ (the paid originals) never is. Each address gets 120 files a
+// minute (ART_LIMIT): enough for any page, slow for a script that walks the whole collection.
+// Browsers keep a file for a day, so a page seen again costs nothing.
+const ART_TYPES = { svg: "image/svg+xml", png: "image/png", webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg" };
+const ART_PATH = /^\/art\/((?:[a-z0-9]+(?:-[a-z0-9]+)*\/)*[a-z0-9]+(?:-[a-z0-9]+)*\.(svg|png|webp|jpe?g))$/;
+const ART_HEADERS = { "x-content-type-options": "nosniff", "x-robots-tag": "noimageindex", "cross-origin-resource-policy": "same-site" };
+const gone = (status, text, headers = {}) => new Response(text, { status, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", ...headers } });
+
+async function art(req, env, ctx, url) {
+  if (req.method !== "GET" && req.method !== "HEAD") return gone(405, "Method not allowed", { allow: "GET, HEAD" });
+  const m = url.pathname.match(ART_PATH);
+  if (!m || !env.ART) return gone(404, "Not found");
+  const ip = req.headers.get("cf-connecting-ip") || "local";
+  if (env.ART_LIMIT && !(await env.ART_LIMIT.limit({ key: ip })).success) return gone(429, "Too many files at once. Try again in a minute.", { "retry-after": "60" });
+
+  const download = url.searchParams.has("dl");
+  const finish = (res) => {
+    if (!download) return res;
+    const out = new Response(res.body, res);
+    out.headers.set("content-disposition", `attachment; filename="${m[1].split("/").pop()}"`);
+    return out;
+  };
+  // The edge cache holds the plain file, keyed without the query, so R2 is read once per place.
+  const cache = caches.default, cacheKey = new Request(`${url.origin}${url.pathname}`);
+  const hit = await cache.match(cacheKey);
+  if (hit) return finish(hit.headers.get("etag") && hit.headers.get("etag") === req.headers.get("if-none-match") ? new Response(null, { status: 304, headers: hit.headers }) : hit);
+
+  const obj = await env.ART.get(`art/${m[1]}`);
+  if (!obj) return gone(404, "Not found");
+  const headers = new Headers({
+    ...ART_HEADERS,
+    "content-type": ART_TYPES[m[2]],
+    "cache-control": "public, max-age=86400",
+    etag: obj.httpEtag,
+  });
+  // An SVG opened on its own must not run anything, whatever is inside it.
+  if (m[2] === "svg") headers.set("content-security-policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:");
+  const res = new Response(obj.body, { headers });
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  if (req.headers.get("if-none-match") === obj.httpEtag) return finish(new Response(null, { status: 304, headers }));
+  return finish(req.method === "HEAD" ? new Response(null, { headers }) : res);
 }
 
 // ---------- Signing in ----------
