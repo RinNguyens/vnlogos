@@ -1122,6 +1122,57 @@
     ]
   },
   {
+    "id": "momo",
+    "name": "MoMo",
+    "mark": "MoMo",
+    "background": "#A50064",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "vi momo",
+      "mservice",
+      "m service"
+    ],
+    "category": "E-wallets",
+    "mccs": [
+      "6540",
+      "4829"
+    ]
+  },
+  {
+    "id": "zalopay",
+    "name": "Zalopay",
+    "mark": "ZP",
+    "background": "#FFFFFF",
+    "foreground": "#0033C9",
+    "aliases": [
+      "zalo pay",
+      "vi zalopay",
+      "zion jsc"
+    ],
+    "category": "E-wallets",
+    "mccs": [
+      "6540",
+      "4829"
+    ]
+  },
+  {
+    "id": "vnpay",
+    "name": "VNPAY",
+    "mark": "VNP",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [
+      "vn pay",
+      "vnpayqr",
+      "vi vnpay"
+    ],
+    "category": "E-wallets",
+    "mccs": [
+      "6540",
+      "4829"
+    ]
+  },
+  {
     "id": "the-gioi-di-dong",
     "name": "Thế Giới Di Động",
     "mark": "TGDĐ",

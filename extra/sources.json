@@ -1285,5 +1285,23 @@
       "tile": "logos/vien-thong/fpt-telecom-tile.svg"
     },
     "notes": "Full logo = 'FPT Telecom' lockup served by fpt.vn header (drop-shadow filter removed). Tile = FPT corporate mark from https://commons.wikimedia.org/wiki/File:FPT_logo_2010.svg."
+  },
+  {
+    "id": "vnpay",
+    "name": "VNPAY",
+    "group": "Ví điện tử",
+    "mccs": [
+      "6540",
+      "4829"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://1889324617.cloud.edgevnpay.vn/assets/images/logo-icon/logo-primary.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vi-dien-tu/vnpay.svg",
+      "tile": "logos/vi-dien-tu/vnpay-tile.svg"
+    },
+    "notes": "Official vector from the vnpay.vn header (logo-primary.svg), classes turned into fill attributes. Tile: the mark stacked above the VNPAY wordmark on white, as on the Google Play icon, without the tagline, the \"APP\" label, the fingerprint watermark and the swoosh. logos/brands/vnpay.png is rendered from the tile."
   }
 ]
