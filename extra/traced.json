@@ -1392,6 +1392,21 @@
       "files": {
         "tile": "logos/vi-dien-tu/zalopay-tile.svg"
       }
+    },
+    {
+      "id": "vinfast",
+      "name": "VinFast",
+      "group": "Cars & motorbikes",
+      "mccs": [
+        "5511",
+        "5571",
+        "7538"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/vinfast.png",
+      "files": {
+        "tile": "logos/o-to-xe-may/vinfast-tile.svg"
+      }
     }
   ],
   "banks": [
