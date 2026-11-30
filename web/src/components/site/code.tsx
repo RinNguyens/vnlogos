@@ -111,11 +111,11 @@ const PM_ICON: Record<Pm, ReactNode> = {
 
 function TabRow<TKey extends string>({ keys, value, onChange, icons, label }: { keys: readonly TKey[]; value: TKey; onChange: (k: TKey) => void; icons?: Partial<Record<TKey, ReactNode>>; label: string }) {
   return (
-    <div role="tablist" aria-label={label} className="-mb-px flex gap-1 self-stretch">
+    <div role="tablist" aria-label={label} className="-mb-px flex min-w-0 gap-1 self-stretch overflow-x-auto [scrollbar-width:none]">
       {keys.map((k) => (
         <button
           key={k} type="button" role="tab" aria-selected={k === value} onClick={() => onChange(k)}
-          className="inline-flex items-center gap-1.5 border-b-2 border-transparent px-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground aria-selected:border-primary aria-selected:text-foreground"
+          className="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground aria-selected:border-primary aria-selected:text-foreground"
         >
           {icons?.[k] && <svg viewBox="0 0 24 24" className="size-3.5" aria-hidden="true">{icons[k]}</svg>}
           {k}

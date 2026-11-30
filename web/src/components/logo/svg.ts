@@ -31,7 +31,7 @@ export const isTuned = (T: Tune) => Boolean(T.color || T.shadow)
 // The shadow is an feDropShadow in the drawing's own 24-unit space, so the preview and the file match.
 const fe = (T: Tune) => `<feDropShadow dx="${T.x}" dy="${T.y}" stdDeviation="${T.blur / 2}" flood-color="${T.sc}" flood-opacity="${T.opacity / 100}"/>`
 const filter = (T: Tune, fid: string) => `<defs><filter id="${fid}" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">${fe(T)}</filter></defs>`
-const rgba = (hex: string, a: number) => { const n = parseInt(hex.slice(1), 16); return `rgb(${n >> 16} ${(n >> 8) & 255} ${n & 255} / ${a})` }
+export const rgba = (hex: string, a: number) => { const n = parseInt(hex.slice(1), 16); return `rgb(${n >> 16} ${(n >> 8) & 255} ${n & 255} / ${a})` }
 
 /** The file as Copy SVG, Download and the source panel give it out. The viewBox grows so the shadow isn't cut off. */
 export function tuneSvg(s: string, T: Tune, id: string) {
