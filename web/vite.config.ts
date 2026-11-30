@@ -11,7 +11,8 @@ const { pages } = JSON.parse(readFileSync(new URL("./src/generated/site.json", i
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
-  server: { port: 3000 },
+  // /art/* is served by the Worker from R2, not from public/: in `pnpm dev` it comes from the live site.
+  server: { port: 3000, proxy: { "/art": { target: "https://vnlogos.com", changeOrigin: true } } },
   plugins: [
     tailwindcss(),
     tanstackStart({
