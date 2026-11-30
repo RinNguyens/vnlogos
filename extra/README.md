@@ -1,14 +1,14 @@
 # Extra logos · Logo bổ sung
 
-Vector sources for 61 logos of construction, building-material, architecture, furniture, electronics, computer, electronics-retail and telecom companies in Việt Nam. The library itself uses the 512 px PNG tiles rendered from these files (`logos/brands/<id>.png`, listed in `data/brands.json`); this folder keeps the full logo and the tile as SVG.
+Vector sources for 62 logos of construction, building-material, architecture, furniture, electronics, computer, electronics-retail and telecom companies in Việt Nam, and of the VNPAY e-wallet. The library itself uses the 512 px PNG tiles rendered from these files (`logos/brands/<id>.png`, listed in `data/brands.json`); this folder keeps the full logo and the tile as SVG.
 
-Bản vector gốc của 61 logo công ty xây dựng, vật liệu, kiến trúc, nội thất, điện tử, máy tính, chuỗi điện máy và viễn thông. Thư viện dùng ô PNG 512 px render từ các file này (`logos/brands/<id>.png`, có trong `data/brands.json`); thư mục này giữ logo đầy đủ và ô vuông dạng SVG.
+Bản vector gốc của 62 logo công ty xây dựng, vật liệu, kiến trúc, nội thất, điện tử, máy tính, chuỗi điện máy, viễn thông và ví điện tử VNPAY. Thư viện dùng ô PNG 512 px render từ các file này (`logos/brands/<id>.png`, có trong `data/brands.json`); thư mục này giữ logo đầy đủ và ô vuông dạng SVG.
 
 ## Files · Tệp
 
 - `logos/<group>/<id>.svg`: the full logo, pure vector, tight viewBox.
 - `logos/<group>/<id>-tile.svg`: a 512×512 tile with 30% rounded corners, like the brand tiles.
-- `sources.json`: every company (80), its MCCs, where the logo came from, and how it was made.
+- `sources.json`: every company (81), its MCCs, where the logo came from, and how it was made.
 
 Every file is plain vector: no scripts, no `<style>`, no embedded images, no live text.
 
@@ -23,9 +23,9 @@ Each logo is a trademark of its owner; see [TRADEMARKS.md](../TRADEMARKS.md).
 
 ## Traced from the library PNGs · Vector hoá từ PNG của thư viện
 
-The other 100 brand tiles and 20 bank wordmarks in the library only existed as PNG. Their SVGs were vectorised from those PNGs with [vtracer](https://github.com/visioncortex/vtracer) (colour, stacked, spline; the PNG upscaled first), then minified (relative path commands, whole-number coordinates, same-colour neighbours merged: about half the size, at most 0.5% of pixels differ), and are listed in `traced.json`, not `sources.json`, because they follow the PNG rather than an official vector.
+The other 102 brand tiles and 20 bank wordmarks in the library only existed as PNG. Their SVGs were vectorised from those PNGs with [vtracer](https://github.com/visioncortex/vtracer) (colour, stacked, spline; the PNG upscaled first), then minified (relative path commands, whole-number coordinates, same-colour neighbours merged: about half the size, at most 0.5% of pixels differ), and are listed in `traced.json`, not `sources.json`, because they follow the PNG rather than an official vector.
 
-100 ô thương hiệu và 20 logo ngân hàng còn lại trong thư viện trước chỉ có PNG. Bản SVG của chúng được vector hoá từ chính các PNG đó bằng vtracer (màu, xếp lớp, đường cong; phóng to PNG trước khi trace), rồi nén path (lệnh tương đối, toạ độ số nguyên, gộp path liền nhau cùng màu: nhẹ khoảng một nửa, lệch tối đa 0,5% điểm ảnh) và được liệt kê trong `traced.json`, không phải `sources.json`, vì chúng bám theo PNG chứ không phải file vector chính thức.
+102 ô thương hiệu và 20 logo ngân hàng còn lại trong thư viện trước chỉ có PNG. Bản SVG của chúng được vector hoá từ chính các PNG đó bằng vtracer (màu, xếp lớp, đường cong; phóng to PNG trước khi trace), rồi nén path (lệnh tương đối, toạ độ số nguyên, gộp path liền nhau cùng màu: nhẹ khoảng một nửa, lệch tối đa 0,5% điểm ảnh) và được liệt kê trong `traced.json`, không phải `sources.json`, vì chúng bám theo PNG chứ không phải file vector chính thức.
 
 - `logos/<group>/<id>-tile.svg`: brand tiles (shops, food, ride-hailing, e-commerce, entertainment, fuel and travel); only the tile, since the library has no full logo for them.
 - `logos/ngan-hang/<id>.svg` and `<id>-mono.svg`: bank wordmarks with a clear ground, the same size as the PNG.

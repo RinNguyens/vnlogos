@@ -1140,7 +1140,7 @@
   },
   {
     "id": "zalopay",
-    "name": "ZaloPay",
+    "name": "Zalopay",
     "mark": "ZP",
     "background": "#FFFFFF",
     "foreground": "#0033C9",
@@ -1160,7 +1160,7 @@
     "name": "VNPAY",
     "mark": "VNP",
     "background": "#FFFFFF",
-    "foreground": "#ED1B24",
+    "foreground": "#ED1C24",
     "aliases": [
       "vn pay",
       "vnpayqr",

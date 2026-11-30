@@ -340,7 +340,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 
 **E-wallets** · MCC 6540, 4829
 
-<img src="logos/brands/momo.png" width="36" height="36" alt="MoMo" title="MoMo (momo)"> <img src="logos/brands/zalopay.png" width="36" height="36" alt="ZaloPay" title="ZaloPay (zalopay)"> <img src="logos/brands/vnpay.png" width="36" height="36" alt="VNPAY" title="VNPAY (vnpay)">
+<img src="logos/brands/momo.png" width="36" height="36" alt="MoMo" title="MoMo (momo)"> <img src="logos/brands/zalopay.png" width="36" height="36" alt="Zalopay" title="Zalopay (zalopay)"> <img src="logos/brands/vnpay.png" width="36" height="36" alt="VNPAY" title="VNPAY (vnpay)">
 
 **Electronics & retail** · MCC 5732, 5651, 5942
 
