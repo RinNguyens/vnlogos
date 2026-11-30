@@ -35,7 +35,7 @@
 
 ---
 
-The logos people see on Vietnamese card statements, with the data around them: brand colours, the spellings banks print, merchant category codes and a matcher that turns `POS GS25 HCM` into GS25. Plus dishes and line icons of every province, drawn for vnlogos. Add them with one `npx` command, import the npm package (React, Vue and Svelte components included), or link a file from a CDN. No dependencies.
+The logos people see on Vietnamese card statements, with the data around them: brand colours, the spellings banks print, merchant category codes and a matcher that turns `POS GS25 HCM` into GS25. Plus dishes and line icons of every province, drawn for vnlogos. Add them with one `npx` command, import the npm package (React, Vue and Svelte components included), add the [Swift package or Android library](#swift-and-android), or link a file from a CDN. No dependencies.
 
 | | | Files | License |
 | --- | ---: | --- | --- |
@@ -125,6 +125,34 @@ matchBrand("Corner shop");             // undefined
 
 Every field is described in the [docs](https://vnlogos.com/docs/#data).
 
+## Swift and Android
+
+The same logos for SwiftUI and Jetpack Compose. Bank and brand logos and dishes come as PNG; line icons are vector paths that take any colour and stroke width.
+
+```swift
+// Xcode: File › Add Package Dependencies… https://github.com/RinNguyens/vnlogos
+import VNLogos
+
+BrandTile("gs25")
+BankLogo("hsbc", variant: .mono, tint: .white)
+DishLogo("pho-bo", tile: true)
+LineIcon("khue-van-cac", size: 32, color: .orange)
+VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
+```
+
+```kotlin
+// settings.gradle.kts: maven("https://jitpack.io")
+// implementation("com.github.RinNguyens:vnlogos:v0.4.0")
+import com.vnlogos.*
+
+BrandTile("gs25")
+BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
+LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
+VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"
+```
+
+iOS 15, macOS 12, tvOS 15, watchOS 8 and visionOS 1; Android minSdk 21. Details in [native/README.md](native/README.md).
+
 ## Dishes · Món ăn
 
 36 dishes, 12 from each region: phở bò, bún chả, bún bò Huế, mì Quảng, cơm tấm, cà phê sữa đá… Each is an SVG icon in three-quarter view and a round seal with its name and hometown, 200 × 200.
@@ -190,6 +218,7 @@ scripts/   build, test, readme, web-assets, redirect
 web/       the website: TanStack Start, React and shadcn/ui, prerendered to static HTML
 worker/    the Cloudflare Worker: static files, counting, the private stats page
 extra/     SVG sources for brand tiles and bank wordmarks, Pro previews
+native/    the Swift package (swift/) and Android library (android/), and the files they share (assets/)
 ```
 
 | | |
@@ -197,12 +226,13 @@ extra/     SVG sources for brand tiles and bank wordmarks, Pro previews
 | `npm run build` | Checks `data/` and `logos/` and writes `dist/`. Fails on a missing file, a bad colour, a duplicate id or a script in an SVG. |
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `npm run readme` | Rebuilds the gallery below. |
+| `npm run native` | Writes `native/assets/` for Swift and Android (on a Mac: SVGs are drawn to PNG with AppKit). Commit it after changing a logo. |
 | `npm run web:assets` | Writes the website's files (logos, thumbnails, the shadcn registry, sitemap) and data into `web/`. |
 | `npm run web:dev` | Runs the website with hot reload at http://localhost:3000. Needs `pnpm --dir web install` once. |
 | `npm run site` | Builds every page in both languages into `web/dist/client/` (about 1,500 pages, a few seconds). |
 | `npx wrangler@4 deploy` | Publishes `web/dist/client/` and the Worker to vnlogos.com (Cloudflare), after `npm run site`. |
 
-GitHub Actions test on Node 18, 20 and 22, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there, and keeps the shadcn registry files), and publish to npm on a `v*` tag. The private stats page (name and password) and the counting are set up as described in [worker/README.md](worker/README.md).
+GitHub Actions test on Node 18, 20 and 22, run `swift test` on macOS and the Android tests, check `native/assets` is up to date, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there, and keeps the shadcn registry files), and publish to npm on a `v*` tag. The private stats page (name and password) and the counting are set up as described in [worker/README.md](worker/README.md).
 
 ## Contributing and trademarks
 
@@ -237,6 +267,8 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
 npm install vnlogos                     # dữ liệu, file, data URI, component React / Vue / Svelte
 ```
+
+- iOS, macOS (SwiftUI) và Android (Jetpack Compose): thêm Swift Package `https://github.com/RinNguyens/vnlogos` hoặc `com.github.RinNguyens:vnlogos` qua JitPack, rồi dùng `BrandTile("gs25")`, `LineIcon("khue-van-cac")`. Xem [phần Swift và Android](#swift-and-android).
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
