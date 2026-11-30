@@ -1,63 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Bánh đa cua · Hải Phòng">
 <title>Bánh đa cua · Hải Phòng</title>
-<defs>
-<symbol id="banh-da-cua-d-banhdacua" viewBox="0 0 200 200">
-<use href="#banh-da-cua-sSteam" xlink:href="#banh-da-cua-sSteam" x="66" y="0" width="60" height="60"/>
-<use href="#banh-da-cua-sBowl" xlink:href="#banh-da-cua-sBowl" width="200" height="200"/>
-<ellipse cx="100" cy="93" rx="72" ry="21" fill="url(#banh-da-cua-gCrab)"/>
-<g clip-path="url(#banh-da-cua-cIn)" fill="none" stroke-linecap="round"><path d="M34 100 C58 92 80 104 104 97 C124 91 142 100 166 94" stroke="#9B4A2E" stroke-width="4.5"/><path d="M44 108 C68 101 92 111 118 104 C136 99 152 105 168 101" stroke="#A8573A" stroke-width="4"/><path d="M38 92 C60 86 76 94 96 90" stroke="#B66446" stroke-width="3.5"/><path d="M110 108 C126 104 140 110 156 106" stroke="#8E4228" stroke-width="3.5"/></g>
-<g fill="#F9C27E" opacity=".7"><ellipse cx="150" cy="88" rx="3" ry="1.1"/><ellipse cx="60" cy="104" rx="2.6" ry="1"/><ellipse cx="132" cy="106" rx="2" ry=".8"/></g>
-<path d="M56 84 c4 -7 16 -7 20 0 c4 6 -4 11 -10 10 c-7 1 -14 -4 -10 -10z" fill="#C7763B"/>
-<path d="M96 78 c5 -8 18 -7 22 0 c3 6 -5 11 -11 10 c-7 1 -15 -4 -11 -10z" fill="#BF6E36"/>
-<path d="M124 92 c4 -6 14 -6 17 0 c3 5 -4 9 -9 8 c-6 1 -12 -3 -8 -8z" fill="#C97A40"/>
-<g fill="#EDB06E"><circle cx="62" cy="84" r="1.6"/><circle cx="68" cy="82" r="1.3"/><circle cx="102" cy="78" r="1.6"/><circle cx="110" cy="77" r="1.3"/><circle cx="130" cy="92" r="1.4"/><circle cx="70" cy="88" r="1.2"/></g>
-<g fill="#8F4A20"><circle cx="65" cy="88" r="1"/><circle cx="106" cy="83" r="1"/><circle cx="134" cy="96" r=".9"/></g>
-<g transform="rotate(-10 84 98)"><rect x="70" y="92" width="30" height="11" rx="5.5" fill="#3E6B2C" stroke="#28481C" stroke-width=".7"/><path d="M76 93 c1 3 1 6 0 9 M84 93 c1 3 1 6 0 9 M92 93 c1 3 1 6 0 9" stroke="#5E8E42" stroke-width=".8" fill="none"/><ellipse cx="100" cy="97.5" rx="2.6" ry="5.2" fill="#8A5A3A"/></g>
-<g transform="rotate(8 140 102)"><rect x="126" y="97" width="28" height="10" rx="5" fill="#44732F" stroke="#28481C" stroke-width=".7"/><path d="M132 98 c1 3 1 5 0 8 M140 98 c1 3 1 5 0 8" stroke="#5E8E42" stroke-width=".8" fill="none"/></g>
-<use href="#banh-da-cua-sLeaf" xlink:href="#banh-da-cua-sLeaf" x="34" y="88" width="28" height="12" style="color:#5E9E3A"/>
-<use href="#banh-da-cua-sLeaf" xlink:href="#banh-da-cua-sLeaf" x="140" y="74" width="26" height="11" style="color:#4F8F33"/>
-<path d="M40 96 l20 -4 M142 82 l18 -2" stroke="#7DB84A" stroke-width="2.4" stroke-linecap="round"/>
-<use href="#banh-da-cua-sTop" xlink:href="#banh-da-cua-sTop" x="88" y="104" width="11" height="9"/><use href="#banh-da-cua-sTop" xlink:href="#banh-da-cua-sTop" x="112" y="96" width="11" height="9"/>
-<use href="#banh-da-cua-sScallion" xlink:href="#banh-da-cua-sScallion" x="76" y="104" width="10" height="7"/><use href="#banh-da-cua-sScallion" xlink:href="#banh-da-cua-sScallion" x="116" y="104" width="10" height="7"/><use href="#banh-da-cua-sScallion" xlink:href="#banh-da-cua-sScallion" x="58" y="96" width="10" height="7"/>
-<g fill="none" stroke="#9C5A1E" stroke-width="1.6" stroke-linecap="round"><path d="M84 88 q2 -2 4 0"/><path d="M122 86 q2 -2 4 0"/><path d="M104 100 q2 -2 4 0"/></g>
-<use href="#banh-da-cua-sChop" xlink:href="#banh-da-cua-sChop" width="200" height="200"/>
-<use href="#banh-da-cua-sChili" xlink:href="#banh-da-cua-sChili" x="148" y="94" width="10" height="7"/>
-</symbol>
-<symbol id="banh-da-cua-sSteam" viewBox="0 0 60 60"><g fill="none" stroke="#9AA6BD" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M15 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -24"/><path d="M30 58 c-8 -12 8 -18 0 -30 c-5 -8 4 -14 2 -26"/><path d="M45 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -22"/></g></symbol>
-<symbol id="banh-da-cua-sBowl" viewBox="0 0 200 200">
-<ellipse cx="100" cy="174" rx="82" ry="12" fill="url(#banh-da-cua-gShadow)"/>
-<path d="M72 160 L76 175 H124 L128 160 Z" fill="#C9D0DB"/>
-<path d="M20 92 C22 138 52 166 100 168 C148 166 178 138 180 92 Z" fill="url(#banh-da-cua-gBowl)" stroke="#C3CAD6"/>
-<path d="M27 112 C48 140 152 140 173 112" fill="none" stroke="#2A4C9C" stroke-width="3"/>
-<path d="M40 134 C64 152 136 152 160 134" fill="none" stroke="#2A4C9C" stroke-width="1.2"/>
-<path d="M72 137 q5 -4 10 0 q5 4 10 0 q5 -4 10 0 q5 4 10 0 q5 -4 10 0 q5 4 10 0" fill="none" stroke="#2A4C9C" stroke-width="1.1"/>
-<path d="M30 100 C36 128 60 150 90 157" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-<ellipse cx="100" cy="92" rx="80" ry="26" fill="#FFFFFF" stroke="#C3CAD6"/>
-<ellipse cx="100" cy="92" rx="76.5" ry="24" fill="none" stroke="#2A4C9C" stroke-width=".9"/>
-<ellipse cx="100" cy="93" rx="72" ry="21" fill="#E6EAF0"/>
-</symbol>
-<radialGradient id="banh-da-cua-gShadow"><stop offset="0" stop-color="#1C2541" stop-opacity=".32"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
-<linearGradient id="banh-da-cua-gBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3D9E4"/></linearGradient>
-<radialGradient id="banh-da-cua-gCrab" cx=".42" cy=".35" r=".72"><stop offset="0" stop-color="#F9B066"/><stop offset=".6" stop-color="#E06A2C"/><stop offset="1" stop-color="#A9421A"/></radialGradient>
-<clipPath id="banh-da-cua-cIn"><ellipse cx="100" cy="93" rx="72" ry="21"/></clipPath>
-<symbol id="banh-da-cua-sLeaf" viewBox="0 0 40 24">
-<path d="M2 12 C10 1 28 0 38 12 C28 24 10 23 2 12Z" fill="currentColor"/>
-<path d="M2 12 H36 M12 12 l4 -5 M12 12 l4 5 M20 12 l4 -6 M20 12 l4 6 M28 12 l3 -4 M28 12 l3 4" stroke="#000000" stroke-opacity=".22" stroke-width=".8" fill="none"/>
-<path d="M6 10 C14 4 26 4 34 10" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="1.2" fill="none"/>
-</symbol>
-<symbol id="banh-da-cua-sTop" viewBox="0 0 14 12"><path d="M2 4 C2 1 6 0 8 1 C11 0 13 3 12 6 C13 9 10 11 7 10 C4 11 1 9 2 6Z" fill="#F0CF86" stroke="#C48E3E" stroke-width=".7"/><circle cx="5" cy="4.5" r="1" fill="#FBE9BC"/><circle cx="9" cy="6" r=".8" fill="#FBE9BC"/></symbol>
-<symbol id="banh-da-cua-sScallion" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#7DBB3F" stroke="#3E7A22" stroke-width="1.2"/><circle cx="10" cy="10" r="3.6" fill="#DDF0C2"/></symbol>
-<symbol id="banh-da-cua-sChop" viewBox="0 0 200 200"><path d="M118 96 L192 22" stroke="#7A4A22" stroke-width="5" stroke-linecap="round"/><path d="M126 100 L196 34" stroke="#94602F" stroke-width="5" stroke-linecap="round"/><path d="M174 40 L192 22 M180 50 L196 34" stroke="#C8372D" stroke-width="5.4" stroke-linecap="round"/></symbol>
-<symbol id="banh-da-cua-sChili" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#D82A20" stroke="#9E1A12" stroke-width="1"/><circle cx="10" cy="10" r="4.2" fill="#F26A4C"/><circle cx="9" cy="8.4" r=".9" fill="#F8DA7A"/><circle cx="11.6" cy="10.2" r=".9" fill="#F8DA7A"/><circle cx="9.2" cy="12" r=".9" fill="#F8DA7A"/></symbol>
-<path id="banh-da-cua-arcT" d="M30 100 A70 70 0 0 1 170 100"/>
-<path id="banh-da-cua-arcB" d="M20 100 A80 80 0 0 0 180 100"/>
-</defs>
+<defs><clipPath id="banh-da-cua-seal-in"><circle cx="100" cy="100" r="61"/></clipPath></defs>
 <circle cx="100" cy="100" r="97" fill="#1C2541"/>
 <circle cx="100" cy="100" r="91" fill="none" stroke="#E3E9F3" stroke-width="1.2"/>
 <circle cx="100" cy="100" r="61" fill="#E3E9F3"/>
-<use href="#banh-da-cua-d-banhdacua" xlink:href="#banh-da-cua-d-banhdacua" x="40" y="38" width="120" height="120"/>
-<text font-family="'Bricolage Grotesque','Be Vietnam Pro','Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="2.4" fill="#FFFFFF"><textPath href="#banh-da-cua-arcT" xlink:href="#banh-da-cua-arcT" startOffset="50%" text-anchor="middle">BÁNH ĐA CUA</textPath></text>
-<text font-family="'Bricolage Grotesque','Be Vietnam Pro','Arial Black','Helvetica Neue',Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="2.4" fill="#FFFFFF"><textPath href="#banh-da-cua-arcB" xlink:href="#banh-da-cua-arcB" startOffset="50%" text-anchor="middle">HẢI PHÒNG</textPath></text>
+<g clip-path="url(#banh-da-cua-seal-in)"><g transform="translate(40 40) scale(.6)">
+<defs>
+<radialGradient id="banh-da-cua-seal-bong"><stop offset="0" stop-color="#1C2541" stop-opacity=".28"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
+<clipPath id="banh-da-cua-seal-long"><ellipse cx="100" cy="88" rx="73" ry="28.5"/></clipPath>
+<path id="banh-da-cua-seal-la" d="M0 0 C4 -4 12 -5 20 -2 C12 1 5 2 0 0 Z"/>
+</defs>
+<ellipse cx="100" cy="174" rx="72" ry="10" fill="url(#banh-da-cua-seal-bong)"/>
+<path d="M71 161 L74 171 Q100 176 126 171 L129 161 Z" fill="#DDE3EC" stroke="#A9B4C6" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M20 90 C23 133 56 164 100 165 C144 164 177 133 180 90 Z" fill="#FFFFFF" stroke="#A9B4C6" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M180 90 C177 133 144 164 100 165 C128 158 158 133 165 100 Z" fill="#DDE3EC"/>
+<path d="M28 121 C54 144 146 144 172 121" fill="none" stroke="#2A4C9C" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M42 139 C68 153 132 153 158 139" fill="none" stroke="#2A4C9C" stroke-width="1.3" stroke-linecap="round"/>
+<ellipse cx="100" cy="88" rx="80" ry="32" fill="#FFFFFF" stroke="#A9B4C6" stroke-width="1.4"/>
+<ellipse cx="100" cy="88" rx="76.5" ry="30.2" fill="none" stroke="#2A4C9C" stroke-width="1"/>
+<ellipse cx="100" cy="88" rx="73" ry="28.5" fill="#DCA858"/>
+<g clip-path="url(#banh-da-cua-seal-long)">
+<path d="M20 74 C50 86 150 86 180 74 L180 56 L20 56 Z" fill="#C08A3E"/>
+
+</g>
+<g fill="none" stroke-linecap="butt" stroke-linejoin="round"><path d="M34 102 C36 80 54 66 72 68 C84 70 90 80 90 96" stroke="#7A3A20" stroke-width="9"/><path d="M34 102 C36 80 54 66 72 68 C84 70 90 80 90 96" stroke="#BE6E4A" stroke-width="6.8"/><path d="M34 102 C36 80 54 66 72 68 C84 70 90 80 90 96" stroke="#E0A080" stroke-width="1.6" transform="translate(-1.4 -1.4)"/><path d="M54 108 C56 76 78 56 100 58 C116 60 124 76 122 100" stroke="#7A3A20" stroke-width="9"/><path d="M54 108 C56 76 78 56 100 58 C116 60 124 76 122 100" stroke="#BE6E4A" stroke-width="6.8"/><path d="M54 108 C56 76 78 56 100 58 C116 60 124 76 122 100" stroke="#E0A080" stroke-width="1.6" transform="translate(-1.4 -1.4)"/><path d="M44 94 C48 72 68 54 88 54 C102 54 110 64 112 78" stroke="#7A3A20" stroke-width="9"/><path d="M44 94 C48 72 68 54 88 54 C102 54 110 64 112 78" stroke="#BE6E4A" stroke-width="6.8"/><path d="M44 94 C48 72 68 54 88 54 C102 54 110 64 112 78" stroke="#E0A080" stroke-width="1.6" transform="translate(-1.4 -1.4)"/><path d="M84 110 C88 94 102 86 114 90 C124 94 128 104 126 112" stroke="#7A3A20" stroke-width="9"/><path d="M84 110 C88 94 102 86 114 90 C124 94 128 104 126 112" stroke="#BE6E4A" stroke-width="6.8"/><path d="M84 110 C88 94 102 86 114 90 C124 94 128 104 126 112" stroke="#E0A080" stroke-width="1.6" transform="translate(-1.4 -1.4)"/></g>
+<g fill="#C9822E" stroke="#94561A" stroke-width="1" stroke-linejoin="round"><path d="M84 98 C82 92 90 88 96 91 C100 86 110 88 110 94 C116 95 116 102 110 104 C106 108 96 108 92 104 C86 105 82 102 84 98 Z"/><path d="M52 92 C50 87 56 84 61 86 C64 82 72 84 72 89 C76 91 74 96 70 97 C66 100 58 99 56 96 C52 97 50 95 52 92 Z"/></g><g fill="#EDB25E"><ellipse cx="94" cy="95" rx="5" ry="2.4"/><ellipse cx="104" cy="98" rx="3.4" ry="1.8"/><ellipse cx="62" cy="90" rx="4" ry="2"/></g>
+<g fill="#3E8A2C" stroke="#235818" stroke-width=".9" stroke-linejoin="round">
+<use href="#banh-da-cua-seal-la" transform="translate(122 80) rotate(-30) scale(2)"/>
+<use href="#banh-da-cua-seal-la" transform="translate(124 90) rotate(-6) scale(2.1)"/>
+<use href="#banh-da-cua-seal-la" transform="translate(132 78) rotate(-58) scale(1.7)"/>
+<use href="#banh-da-cua-seal-la" transform="translate(132 98) rotate(14) scale(2)"/>
+<use href="#banh-da-cua-seal-la" transform="translate(136 72) rotate(-14) scale(1.9)"/>
+</g>
+<g fill="none" stroke-linecap="round">
+<path d="M126 88 L158 74 M130 96 L162 92 M128 80 L150 64" stroke="#3E7E2A" stroke-width="4.6"/>
+<path d="M126 88 L158 74 M130 96 L162 92 M128 80 L150 64" stroke="#9CCB6A" stroke-width="2.6"/>
+</g>
+<g fill="#6CA448"><circle cx="158" cy="74" r="2.3"/><circle cx="162" cy="92" r="2.3"/><circle cx="150" cy="64" r="2.3"/></g>
+<g fill="#EEF5DC"><circle cx="158" cy="74" r="1"/><circle cx="162" cy="92" r="1"/><circle cx="150" cy="64" r="1"/></g>
+<g transform="translate(76 66) rotate(-8)">
+<rect x="-14" y="-5.6" width="28" height="11.2" rx="5.6" fill="#2F4A22" stroke="#1C2E14" stroke-width="1"/>
+<path d="M-9 -3 L-5 0 L-9 3 M-1 -3 L3 0 L-1 3 M7 -3 L11 0 L7 3" fill="none" stroke="#5B7A3C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(150 104) rotate(16)">
+<rect x="-13" y="-5.4" width="26" height="10.8" rx="5.4" fill="#2F4A22" stroke="#1C2E14" stroke-width="1"/>
+<path d="M-8 -3 L-4 0 L-8 3 M0 -3 L4 0 L0 3" fill="none" stroke="#5B7A3C" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(110 70) rotate(20) scale(1.05)"><path d="M-12 2 C-12 -8 -2 -13 8 -10 C13 -8 14 -3 11 0 C6 -4 -2 -3 -4 4 C-5 8 -2 11 2 12 C-4 14 -12 10 -12 2 Z" fill="#EC6A34" stroke="#A8401A" stroke-width="1.1" stroke-linejoin="round"/><path d="M-8 -4 L-4 -1 M-3 -8 L-1 -4 M3 -9 L4 -5" stroke="#F8AE82" stroke-width="1.3" stroke-linecap="round"/><path d="M2 12 L6 16 L0 15 Z" fill="#D2552A" stroke="#A8401A" stroke-width=".9" stroke-linejoin="round"/></g>
+<g><circle cx="96" cy="90" r="4" fill="#D92E22" stroke="#9A1A12" stroke-width="1"/><circle cx="96" cy="90" r="1.7" fill="#F6C66A"/><circle cx="52" cy="98" r="3.6" fill="#D92E22" stroke="#9A1A12" stroke-width="1"/><circle cx="52" cy="98" r="1.5" fill="#F6C66A"/></g>
+<g fill="#7E4018"><path d="M66 86 l3 -1 l1 2.4 l-3 1 Z"/><path d="M84 98 l3 -1.4 l1 2.2 l-3 1.2 Z"/><path d="M108 94 l3 -.6 l.4 2.4 l-3 .6 Z"/><path d="M60 106 l2.6 -1.6 l1.4 2 l-2.6 1.6 Z"/><path d="M118 104 l3 -1 l.8 2.4 l-3 1 Z"/></g>
+</g></g>
+<g fill="#FFFFFF"><path transform="translate(47.57 49.20) rotate(-45.91) scale(0.01450 -0.01450) translate(-354.5 0)" d="M68 0V740H410Q482 740 531.5 715.0Q581 690 607.0 648.5Q633 607 633 557Q633 508 615.0 475.5Q597 443 571.5 423.5Q546 404 522 397V389Q549 383 582.0 363.0Q615 343 639.0 306.0Q663 269 663 210Q663 158 638.5 110.0Q614 62 559.5 31.0Q505 0 418 0ZM384 611H222V439H384Q436 439 460.0 464.0Q484 489 484 525Q484 560 460.0 585.5Q436 611 384 611ZM396 321H222V129H396Q455 129 481.5 157.5Q508 186 508 226Q508 265 481.5 293.0Q455 321 396 321Z"/><path transform="translate(57.33 40.77) rotate(-35.77) scale(0.01450 -0.01450) translate(-384.5 0)" d="M442 813 329 814 410 994H551ZM30 0 282 740H487L739 0H577L529 145H240L192 0ZM282 279H487L385 588Z"/><path transform="translate(68.68 34.06) rotate(-25.40) scale(0.01450 -0.01450) translate(-374.5 0)" d="M68 0V740H209L528 268V740H681V0H538L221 459V0Z"/><path transform="translate(80.80 29.57) rotate(-15.25) scale(0.01450 -0.01450) translate(-366.0 0)" d="M68 0V740H222V445H510V740H664V0H510V311H222V0Z"/><path transform="translate(99.30 27.00) rotate(-0.55) scale(0.01450 -0.01450) translate(-392.0 0)" d="M102 0V308H19V432H102V740H381Q472 740 540.0 708.5Q608 677 653.5 624.0Q699 571 721.5 505.0Q744 439 744 370Q744 301 721.5 235.0Q699 169 653.5 116.0Q608 63 540.0 31.5Q472 0 381 0ZM395 308H256V137H374Q447 137 495.0 171.0Q543 205 566.0 259.0Q589 313 589 371Q589 429 566.0 482.5Q543 536 495.0 570.5Q447 605 374 605H256V432H395Z"/><path transform="translate(112.69 28.11) rotate(10.01) scale(0.01450 -0.01450) translate(-384.5 0)" d="M30 0 282 740H487L739 0H577L530 145H240L192 0ZM283 279H487L385 588Z"/><path transform="translate(130.73 33.78) rotate(24.90) scale(0.01450 -0.01450) translate(-390.0 0)" d="M407 -10Q315 -10 246.5 22.5Q178 55 132.0 109.5Q86 164 63.0 232.0Q40 300 40 371Q40 441 63.0 509.0Q86 577 132.0 631.5Q178 686 246.5 718.0Q315 750 407 750Q484 750 538.5 730.5Q593 711 629.5 680.5Q666 650 688.5 615.5Q711 581 722.0 550.5Q733 520 736.5 500.5Q740 481 740 481H587Q587 481 583.5 494.5Q580 508 570.0 527.5Q560 547 540.5 566.0Q521 585 488.5 598.5Q456 612 408 612Q339 612 292.5 576.5Q246 541 222.5 486.0Q199 431 199 371Q199 311 222.5 255.5Q246 200 292.5 164.5Q339 129 408 129Q456 129 488.5 142.0Q521 155 540.5 174.5Q560 194 570.0 213.5Q580 233 583.5 246.0Q587 259 587 259H740Q740 259 736.5 239.5Q733 220 722.0 189.5Q711 159 688.5 124.5Q666 90 629.5 59.5Q593 29 538.5 9.5Q484 -10 407 -10Z"/><path transform="translate(142.14 40.39) rotate(35.26) scale(0.01450 -0.01450) translate(-369.0 0)" d="M369 -10Q288 -10 219.5 21.0Q151 52 109.5 117.0Q68 182 68 286V740H222V286Q222 222 258.0 178.5Q294 135 369 135Q444 135 479.5 178.5Q515 222 515 286V740H670V286Q670 182 628.5 117.0Q587 52 518.0 21.0Q449 -10 369 -10Z"/><path transform="translate(152.12 48.89) rotate(45.56) scale(0.01450 -0.01450) translate(-384.5 0)" d="M30 0 282 740H487L739 0H577L530 145H240L192 0ZM283 279H487L385 588Z"/><path transform="translate(63.60 177.36) rotate(25.20) scale(0.01200 -0.01200) translate(-366.0 0)" d="M68 0V740H222V445H510V740H664V0H510V311H222V0Z"/><path transform="translate(73.64 181.34) rotate(17.96) scale(0.01200 -0.01200) translate(-384.5 0)" d="M342 802V835Q342 848 347.5 859.5Q353 871 367 877L382 885Q403 896 414.0 906.5Q425 917 425 932Q425 945 415.5 955.0Q406 965 388 965Q370 965 361.5 956.0Q353 947 351.0 937.0Q349 927 349 925H262Q261 952 273.5 978.5Q286 1005 314.0 1023.0Q342 1041 387 1041Q447 1041 482.0 1009.5Q517 978 517 936Q517 900 493.5 875.5Q470 851 434 833L429 830V802ZM30 0 282 740H487L739 0H577L529 145H240L192 0ZM282 279H487L385 588Z"/><path transform="translate(81.51 183.48) rotate(12.49) scale(0.01200 -0.01200) translate(-145.0 0)" d="M68 0V740H222V0Z"/><path transform="translate(93.54 185.26) rotate(4.33) scale(0.01200 -0.01200) translate(-339.5 0)" d="M68 0V740H373Q464 740 524.5 704.0Q585 668 615.5 611.5Q646 555 646 494Q646 431 615.5 374.5Q585 318 524.5 282.0Q464 246 373 246H222V0ZM373 605H222V380H373Q412 380 438.0 396.5Q464 413 477.5 438.5Q491 464 491 493Q491 521 477.5 547.0Q464 573 438.0 589.0Q412 605 373 605Z"/><path transform="translate(103.80 185.42) rotate(-2.55) scale(0.01200 -0.01200) translate(-366.0 0)" d="M68 0V740H222V445H510V740H664V0H510V311H222V0Z"/><path transform="translate(114.88 184.19) rotate(-10.02) scale(0.01200 -0.01200) translate(-414.0 0)" d="M361 823 251 1004H392L473 824ZM414 -10Q322 -10 252.0 22.5Q182 55 134.5 109.5Q87 164 63.5 232.0Q40 300 40 371Q40 442 63.5 509.5Q87 577 134.5 631.0Q182 685 252.0 717.5Q322 750 414 750Q507 750 577.0 717.5Q647 685 694.0 631.0Q741 577 764.5 509.5Q788 442 788 371Q788 300 764.5 232.0Q741 164 694.0 109.5Q647 55 577.0 22.5Q507 -10 414 -10ZM414 129Q484 129 532.0 164.0Q580 199 604.0 254.5Q628 310 628 371Q628 432 604.0 487.0Q580 542 532.0 577.0Q484 612 414 612Q344 612 296.5 577.0Q249 542 225.0 487.0Q201 432 201 371Q201 310 225.0 254.5Q249 199 296.5 164.0Q344 129 414 129Z"/><path transform="translate(125.81 181.51) rotate(-17.57) scale(0.01200 -0.01200) translate(-374.5 0)" d="M68 0V740H209L528 268V740H681V0H538L221 459V0Z"/><path transform="translate(136.09 177.51) rotate(-24.96) scale(0.01200 -0.01200) translate(-395.0 0)" d="M412 -10Q319 -10 249.0 22.0Q179 54 132.5 108.5Q86 163 63.0 230.5Q40 298 40 369Q40 440 63.5 508.0Q87 576 133.5 630.5Q180 685 251.0 717.5Q322 750 417 750Q491 750 544.5 731.5Q598 713 634.0 683.5Q670 654 691.5 621.0Q713 588 724.5 558.5Q736 529 739.5 510.5Q743 492 743 492H590Q590 492 584.0 510.0Q578 528 560.0 552.5Q542 577 507.5 595.5Q473 614 417 614Q344 614 295.5 578.5Q247 543 222.5 487.5Q198 432 198 372Q198 310 223.0 253.5Q248 197 296.5 161.5Q345 126 418 126Q498 126 544.5 167.0Q591 208 600 278H408V399H752V342Q752 226 707.5 147.5Q663 69 586.5 29.5Q510 -10 412 -10Z"/></g>
 <circle cx="18" cy="100" r="3" fill="#E3A23B"/>
 <circle cx="182" cy="100" r="3" fill="#E3A23B"/>
 </svg>
