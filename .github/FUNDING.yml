@@ -1,0 +1,5 @@
+# The "Sponsor" button on the GitHub repository page.
+# Uncomment the github line once the GitHub Sponsors profile is live (https://github.com/sponsors),
+# and set the same user in web/src/content/sponsor.ts.
+# github: RinNguyens
+custom: ["https://vnlogos.com/sponsor/"]
