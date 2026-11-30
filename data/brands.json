@@ -1184,8 +1184,7 @@
     "foreground": "#FFFFFF",
     "aliases": [
       "tiktokshop",
-      "tik tok shop",
-      "tiktok"
+      "tik tok shop"
     ],
     "category": "E-commerce",
     "mccs": [
@@ -1193,6 +1192,55 @@
       "5399"
     ],
     "website": "https://shop.tiktok.com/vn"
+  },
+  {
+    "id": "facebook",
+    "name": "Facebook",
+    "mark": "f",
+    "background": "#0866FF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "facebk",
+      "facebook ads",
+      "meta platforms"
+    ],
+    "category": "Social & ads",
+    "mccs": [
+      "7311"
+    ],
+    "website": "https://www.facebook.com/"
+  },
+  {
+    "id": "instagram",
+    "name": "Instagram",
+    "mark": "IG",
+    "background": "#FF005F",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "instagram ads"
+    ],
+    "category": "Social & ads",
+    "mccs": [
+      "7311"
+    ],
+    "website": "https://www.instagram.com/"
+  },
+  {
+    "id": "tiktok",
+    "name": "TikTok",
+    "mark": "TK",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "tik tok",
+      "tiktok ads",
+      "tiktok pte"
+    ],
+    "category": "Social & ads",
+    "mccs": [
+      "7311"
+    ],
+    "website": "https://www.tiktok.com/"
   },
   {
     "id": "momo",
