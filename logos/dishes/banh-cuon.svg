@@ -1,39 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Bánh cuốn">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Bánh cuốn">
 <title>Bánh cuốn</title>
 <defs>
-<symbol id="banh-cuon-sSteam" viewBox="0 0 60 60"><g fill="none" stroke="#9AA6BD" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M15 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -24"/><path d="M30 58 c-8 -12 8 -18 0 -30 c-5 -8 4 -14 2 -26"/><path d="M45 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -22"/></g></symbol>
-<symbol id="banh-cuon-sPlate" viewBox="0 0 200 200">
-<ellipse cx="100" cy="142" rx="94" ry="16" fill="url(#banh-cuon-gShadow)"/>
-<ellipse cx="100" cy="127" rx="92" ry="35" fill="#C9D0DB"/>
-<ellipse cx="100" cy="122" rx="92" ry="35" fill="url(#banh-cuon-gPlate)" stroke="#C3CAD6"/>
-<ellipse cx="100" cy="122" rx="86" ry="31.5" fill="none" stroke="#2A4C9C" stroke-width="1.6"/>
-<ellipse cx="100" cy="124" rx="68" ry="23" fill="#EEF1F5" stroke="#DCE1E9"/>
-</symbol>
-<radialGradient id="banh-cuon-gShadow"><stop offset="0" stop-color="#1C2541" stop-opacity=".32"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
-<linearGradient id="banh-cuon-gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E1E6EE"/></linearGradient>
-<symbol id="banh-cuon-sCuon" viewBox="0 0 100 34"><path d="M6 22 C4 14 12 8 20 10 L84 3 C92 2 98 8 96 15 C95 21 90 24 84 24 L22 31 C12 32 7 28 6 22Z" fill="url(#banh-cuon-gRoll)" stroke="#D3C9B2" stroke-width=".8"/><path d="M18 21 L86 13" stroke="#7B5A44" stroke-width="7" stroke-linecap="round" opacity=".16"/><path d="M14 14 L84 7" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><g fill="#6B4C38" opacity=".22"><circle cx="30" cy="20" r="1.4"/><circle cx="46" cy="17" r="1.2"/><circle cx="62" cy="16" r="1.5"/><circle cx="76" cy="14" r="1.1"/></g><path d="M22 31 C30 27 30 14 20 10" stroke="#D3C9B2" stroke-width=".8" fill="none"/></symbol>
-<linearGradient id="banh-cuon-gRoll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6DFCF"/></linearGradient>
-<symbol id="banh-cuon-sHerb" viewBox="0 0 40 40">
-<path d="M20 38 C20 30 19 24 16 18 M20 30 C24 26 27 22 30 20" stroke="#5E8F35" stroke-width="1.4" fill="none"/>
-<path d="M16 18 c-6 -1 -9 -6 -7 -10 c3 1 4 -3 7 -2 c2 -3 6 -2 6 1 c3 0 5 3 3 6 c-1 4 -5 6 -9 5z" fill="#5FA83A"/>
-<path d="M30 20 c4 -3 8 -1 8 3 c-1 3 -4 3 -5 5 c-3 1 -6 -1 -6 -3 c-2 -2 0 -5 3 -5z" fill="#4E9A30"/>
-<path d="M16 18 l-2 -7 M16 18 l4 -8 M16 18 l6 -3" stroke="#3F7D24" stroke-width=".7" fill="none"/>
-</symbol>
-<symbol id="banh-cuon-sDip" viewBox="0 0 60 50"><ellipse cx="30" cy="45" rx="24" ry="4" fill="url(#banh-cuon-gShadow)"/><path d="M4 20 C6 38 18 44 30 44 C42 44 54 38 56 20Z" fill="url(#banh-cuon-gBowl)" stroke="#C3CAD6" stroke-width=".8"/><path d="M8 30 C18 40 42 40 52 30" stroke="#2A4C9C" stroke-width="1.3" fill="none"/><ellipse cx="30" cy="20" rx="26" ry="8" fill="#FFFFFF" stroke="#C3CAD6" stroke-width=".8"/><ellipse cx="30" cy="20.5" rx="22.5" ry="6.2" fill="currentColor"/><ellipse cx="24" cy="18.5" rx="7" ry="1.6" fill="#FFFFFF" opacity=".35"/></symbol>
-<linearGradient id="banh-cuon-gBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3D9E4"/></linearGradient>
-<symbol id="banh-cuon-sChili" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#D82A20" stroke="#9E1A12" stroke-width="1"/><circle cx="10" cy="10" r="4.2" fill="#F26A4C"/><circle cx="9" cy="8.4" r=".9" fill="#F8DA7A"/><circle cx="11.6" cy="10.2" r=".9" fill="#F8DA7A"/><circle cx="9.2" cy="12" r=".9" fill="#F8DA7A"/></symbol>
+<radialGradient id="banh-cuon-bong"><stop offset="0" stop-color="#1C2541" stop-opacity=".28"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
+<symbol id="banh-cuon-cuon" viewBox="0 0 100 24"><path d="M8 3 H92 C97 3 99 8 99 12 C99 17 97 21 92 21 H8 Z" fill="#FBF8F1" stroke="#B9AF9C" stroke-width="1.1" stroke-linejoin="round"/><path d="M8 15 H92 C96 15 98 17 98 15 C98 19 96 21 92 21 H8 Z" fill="#D3C9B5"/><path d="M14 6 H86" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><path d="M16 10.4 C40 9.4 70 11.4 90 10 M18 13.6 C44 14.6 66 12.6 88 14" fill="none" stroke="#DCD3C0" stroke-width=".9"/><ellipse cx="8" cy="12" rx="6.4" ry="9" fill="#EFE8D8" stroke="#A89E8A" stroke-width="1.2"/><path d="M8 12 C10 10 11 14 8 15.4 C5 16.4 3.6 12 5 9.6 C6.6 6.6 11.4 7 12.4 11 C13.2 15 10.6 19 7 19" fill="none" stroke="#9C927E" stroke-width="1.3"/></symbol>
 </defs>
-<use href="#banh-cuon-sSteam" xlink:href="#banh-cuon-sSteam" x="64" y="20" width="50" height="50"/>
-<use href="#banh-cuon-sPlate" xlink:href="#banh-cuon-sPlate" width="200" height="200"/>
-<use href="#banh-cuon-sCuon" xlink:href="#banh-cuon-sCuon" x="34" y="86" width="104" height="35"/>
-<use href="#banh-cuon-sCuon" xlink:href="#banh-cuon-sCuon" x="40" y="100" width="104" height="35"/>
-<use href="#banh-cuon-sCuon" xlink:href="#banh-cuon-sCuon" x="48" y="114" width="104" height="35"/>
-<g fill="none" stroke="#B8702A" stroke-width="1.8" stroke-linecap="round"><path d="M60 104 q2 -2 4 0"/><path d="M76 100 q2 -2 4 0"/><path d="M92 112 q2 -2 4 0"/><path d="M110 108 q2 -2 4 0"/><path d="M70 120 q2 -2 4 0"/><path d="M120 120 q2 -2 4 0"/><path d="M100 126 q2 -2 4 0"/><path d="M84 132 q2 -2 4 0"/><path d="M128 106 q2 -2 4 0"/></g>
-<g fill="none" stroke="#7E4618" stroke-width="1.4" stroke-linecap="round"><path d="M66 112 q2 -2 4 0"/><path d="M98 104 q2 -2 4 0"/><path d="M114 128 q2 -2 4 0"/><path d="M78 126 q2 -2 4 0"/></g>
-<use href="#banh-cuon-sHerb" xlink:href="#banh-cuon-sHerb" x="118" y="82" width="28" height="28"/>
-<ellipse cx="156" cy="130" rx="13" ry="7.5" fill="#6E4226"/><ellipse cx="156" cy="129" rx="10.5" ry="5.6" fill="#C8935F"/>
-<ellipse cx="146" cy="121" rx="13" ry="7.5" fill="#7A4A2A"/><ellipse cx="146" cy="120" rx="10.5" ry="5.6" fill="#CF9B66"/>
-<g fill="#8A5A36"><circle cx="143" cy="119" r=".9"/><circle cx="149" cy="121" r=".9"/><circle cx="146" cy="118" r=".7"/><circle cx="153" cy="128" r=".9"/><circle cx="159" cy="130" r=".8"/></g>
-<use href="#banh-cuon-sDip" xlink:href="#banh-cuon-sDip" x="4" y="140" width="56" height="46" style="color:#E2A85A"/>
-<use href="#banh-cuon-sChili" xlink:href="#banh-cuon-sChili" x="24" y="156" width="8" height="5.5"/>
+<ellipse cx="100" cy="176" rx="88" ry="10" fill="url(#banh-cuon-bong)"/>
+<ellipse cx="100" cy="142" rx="90" ry="34" fill="#DDE3EC" stroke="#A9B4C6" stroke-width="1.3"/>
+<ellipse cx="100" cy="138" rx="90" ry="34" fill="#FFFFFF" stroke="#A9B4C6" stroke-width="1.3"/>
+<ellipse cx="100" cy="138" rx="83" ry="30.6" fill="none" stroke="#2A4C9C" stroke-width="2.6"/>
+<ellipse cx="100" cy="139" rx="74" ry="26" fill="#D5DEEA"/>
+<ellipse cx="102" cy="122" rx="58" ry="4.4" fill="#AAB6C7"/>
+<use href="#banh-cuon-cuon" x="40" y="96" width="124" height="28"/>
+<ellipse cx="90" cy="141" rx="58" ry="4.4" fill="#AAB6C7"/>
+<use href="#banh-cuon-cuon" x="28" y="115" width="124" height="28"/>
+<ellipse cx="78" cy="160" rx="58" ry="4.4" fill="#AAB6C7"/>
+<use href="#banh-cuon-cuon" x="16" y="134" width="124" height="28"/>
+<g fill="none" stroke-linecap="round"><path d="M101.8 104.6 l3.2 0.8 M74.3 106.0 l3.8 -2.7 M105.2 105.5 l4.4 1.2 M61.6 101.3 l3.4 2.2 M147.1 103.3 l4.3 -0.3 M107.5 105.9 l4.9 0.4 M92.0 103.8 l3.6 1.7 M78.3 123.5 l3.2 -2.3 M77.9 122.5 l4.5 1.3 M132.1 120.9 l3.1 2.1 M63.8 124.4 l3.5 0.0 M77.0 124.7 l3.8 0.8 M100.6 141.9 l2.4 -1.8 M102.9 141.3 l4.8 0.6 M50.2 142.8 l2.7 -1.4 M51.5 140.2 l3.9 0.7" stroke="#6E3010" stroke-width="3"/><path d="M80.0 101.0 l4.9 0.9 M67.3 102.1 l3.2 1.4 M136.2 103.1 l3.4 -0.9 M67.4 120.4 l3.7 -1.2 M115.4 121.2 l4.8 0.7 M134.6 125.5 l3.0 0.0 M92.2 122.7 l4.3 -0.9 M126.7 120.9 l4.5 -1.4 M47.6 143.9 l3.5 -0.4 M77.5 139.3 l4.4 0.4 M115.0 144.0 l4.6 0.2 M97.7 141.2 l3.6 -1.3 M43.2 140.8 l4.3 1.1 M97.2 143.2 l4.7 1.1" stroke="#A85A22" stroke-width="3"/><path d="M147.7 103.7 l3.8 0.8 M108.9 103.8 l3.5 -2.3 M112.4 103.6 l3.0 -0.5 M81.5 124.7 l2.4 -1.9 M85.6 122.1 l3.0 1.2 M125.6 123.7 l3.1 -1.0 M87.1 140.9 l4.4 -0.8 M105.7 142.9 l3.2 -1.5 M96.4 141.7 l3.4 0.5" stroke="#D89040" stroke-width="2.8"/></g>
+<g transform="translate(96 104) scale(.85) translate(-89 -100)"><path d="M66 104 C68 92 82 88 92 90 C102 88 114 94 112 104 C104 110 76 111 66 104 Z" fill="#A85A22" stroke="#6E3410" stroke-width="1" stroke-linejoin="round"/>
+<g fill="none" stroke-linecap="round"><path d="M72 100 l4 -3 M82 94 l4 1 M92 97 l4 -2 M78 104 l4 -1 M96 103 l4 -2 M88 100 l3 1 M104 98 l3 -2" stroke="#E2A050" stroke-width="2.2"/><path d="M76 98 l3 -1 M88 94 l3 2 M100 96 l3 -1 M86 105 l3 -1" stroke="#4E2008" stroke-width="2"/></g>
+</g>
+<g stroke-linejoin="round">
+<g transform="translate(160 122) rotate(-16)"><ellipse rx="17" ry="9" fill="#8E4A22" stroke="#6A3416" stroke-width="1.2"/><ellipse cx="-1" cy="-.8" rx="14" ry="6.6" fill="#EBB9A2"/><path d="M-8 -2 l3 1 M2 -3 l2 2 M6 1 l3 -1" stroke="#D7967C" stroke-width="1.2" stroke-linecap="round"/></g>
+<g transform="translate(166 138) rotate(-6)"><ellipse rx="17" ry="9" fill="#8E4A22" stroke="#6A3416" stroke-width="1.2"/><ellipse cx="-1" cy="-.8" rx="14" ry="6.6" fill="#EFC2AC"/><path d="M-7 -1 l3 1 M3 -3 l2 2" stroke="#D7967C" stroke-width="1.2" stroke-linecap="round"/></g>
+<g transform="translate(160 154) rotate(4)"><ellipse rx="17" ry="9" fill="#8E4A22" stroke="#6A3416" stroke-width="1.2"/><ellipse cx="-1" cy="-.8" rx="14" ry="6.6" fill="#EBB9A2"/><path d="M-6 -2 l3 1 M4 0 l3 -1" stroke="#D7967C" stroke-width="1.2" stroke-linecap="round"/></g>
+</g>
+<path d="M14 160 C15 174 26 180 40 180 C54 180 65 174 66 160 Z" fill="#FFFFFF" stroke="#A9B4C6" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M66 160 C65 174 54 180 40 180 C52 176 60 170 61 162 Z" fill="#DDE3EC"/>
+<path d="M17 168 C26 175 54 175 63 168" fill="none" stroke="#2A4C9C" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="40" cy="160" rx="26" ry="9.6" fill="#FFFFFF" stroke="#A9B4C6" stroke-width="1.2"/>
+<ellipse cx="40" cy="160.6" rx="22" ry="7.6" fill="#E3A85C"/>
+<path d="M20 158 C30 156 50 156 60 158 C52 155 28 155 20 158 Z" fill="#C98A3E"/>
+<g fill="#D7322A"><circle cx="32" cy="161" r="1.8"/><circle cx="46" cy="163" r="1.6"/></g>
+<path d="M48 158 C50 156 54 156 55 159 C53 161 50 161 48 158 Z" fill="#EEF2B8" stroke="#A3AE5C" stroke-width=".8"/>
 </svg>
