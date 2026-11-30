@@ -18,6 +18,7 @@ todos.json
 # Written by scripts/web-assets.mjs
 /public/logos
 /public/thumbs
+/public/sponsor/di-san
 /public/svg
 /public/r
 /public/meta.json

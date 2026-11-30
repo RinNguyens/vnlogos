@@ -5,6 +5,7 @@
 //   public/thumbs/brands/ 128 px brand tiles for grids (sips on macOS, else a copy)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
 //   public/r/             the shadcn registry: one item per logo and icon, and registry.json
+//   public/sponsor/di-san/ a few Di sản previews for /sponsor/
 //   public/meta.json, sitemap.xml, robots.txt, .nojekyll
 //   src/generated/        meta.json (every entry), site.json (version, stars, svg map)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -37,6 +38,11 @@ for (const b of brands) {
   const src = join(root, "logos", b.logo.file), dest = join(pub, "thumbs/brands", `${b.id}.png`);
   sips ? execFileSync("sips", ["-Z", "128", src, "--out", dest], { stdio: "ignore" }) : cpSync(src, dest);
 }
+
+// A few watermarked Di sản previews (extra/pro/img/) for the /sponsor/ page.
+const PREVIEWS = ["ha-noi/khue-van-cac", "ninh-binh/trang-an", "cao-bang/thac-ban-gioc", "hue/cau-truong-tien", "da-nang/bai-choi-hoi-an", "an-giang/mam-chau-doc"];
+mkdirSync(join(pub, "sponsor/di-san"), { recursive: true });
+for (const p of PREVIEWS) cpSync(join(root, "extra/pro/img", `${p}.png`), join(pub, "sponsor/di-san", `${p.split("/")[1]}.png`));
 
 // SVGs for Copy SVG: brand tiles ship as PNG, and some bank wordmarks too; their SVG comes from
 // extra/logos/ (the tile, or the bank wordmark in ngan-hang/).

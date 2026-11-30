@@ -1,21 +1,45 @@
-// Ways to give money to vnlogos, shown on /sponsor/ (web/src/content/text-pages.ts). Only the ways
-// filled in here appear; with none, the page lists the free ways to help and says money is coming.
+// Settings for /sponsor/ (web/src/routes/{-$lang}/sponsor.tsx): the sponsor card, the ways to give,
+// and the audience numbers. Change them here; the page reads nothing else.
 //
-// github: the GitHub user with a live Sponsors profile (sign up at https://github.com/sponsors).
-//         Also uncomment the github line in .github/FUNDING.yml.
-// qr:     a VietQR image exported from the bank app, under web/public/, with its size in pixels.
-//         It is published as is, with the account name and number printed on it.
-// qrNote: an optional line under the QR, in both languages.
-export const SPONSOR: {
+// Polar sells the Di sản packs only. Its acceptable use policy forbids donations, sponsorship and
+// advertising, so the sponsor card and gifts are paid by bank transfer, never through Polar.
+
+type Settings = {
+  /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */
+  contact: string
+  /** The paid card at the start of the logo grids and on every logo and icon page. */
+  card: { vnd: number; usd: number; days: number; slots: number }
+  /** GitHub user with a live Sponsors profile; empty hides it. Also uncomment .github/FUNDING.yml. */
   github: string
-  qr: { src: string; width: number; height: number } | null
-  qrNote: { en: string; vi: string }
-} = {
-  github: "",
-  // Techcombank, cropped from the app's "share QR" screen.
-  qr: { src: "/sponsor/vietqr.png", width: 680, height: 1035 },
-  qrNote: { en: "Techcombank · VietQR · Napas 247", vi: "Techcombank · VietQR · Napas 247" },
+  /** VietQR from the bank app, under web/public/, with its size in pixels. Published as is. */
+  qr: { src: string; width: number; height: number; bank: string } | null
+  /** Numbers from the stats page and the dates they cover. Updated by hand. */
+  audience: { en: string; vi: string; views: number; vn: number; acted: number }
 }
 
+export const SPONSOR: Settings = {
+  contact: "",
+  card: { vnd: 990000, usd: 39, days: 30, slots: 2 },
+  github: "",
+  // Techcombank, cropped from the app's "share QR" screen.
+  qr: { src: "/sponsor/vietqr.png", width: 680, height: 1035, bank: "Techcombank" },
+  audience: {
+    en: "29–30 November 2026, the first two days after launch",
+    vi: "29–30/11/2026, hai ngày đầu sau khi ra mắt",
+    views: 1468,
+    vn: 97,
+    acted: 12,
+  },
+}
+
+/** Di sản previews copied to public/sponsor/di-san/ by scripts/web-assets.mjs, with their names. */
+export const PREVIEWS: [file: string, vi: string, en: string][] = [
+  ["khue-van-cac", "Khuê Văn Các, Hà Nội", "Khuê Văn Các, Hà Nội"],
+  ["trang-an", "Tràng An, Ninh Bình", "Tràng An, Ninh Bình"],
+  ["thac-ban-gioc", "Thác Bản Giốc, Cao Bằng", "Bản Giốc Falls, Cao Bằng"],
+  ["cau-truong-tien", "Cầu Trường Tiền, Huế", "Trường Tiền Bridge, Huế"],
+  ["bai-choi-hoi-an", "Bài chòi, Hội An", "Bài chòi, Hội An"],
+  ["mam-chau-doc", "Mắm Châu Đốc, An Giang", "Châu Đốc fish sauce, An Giang"],
+]
+
 export const sponsorUrl = (user: string) => `https://github.com/sponsors/${user}`
-export const hasMoney = () => Boolean(SPONSOR.github || SPONSOR.qr)
