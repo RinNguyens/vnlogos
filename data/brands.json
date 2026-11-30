@@ -2334,8 +2334,8 @@
     "id": "dien-quang",
     "name": "Điện Quang",
     "mark": "ĐQ",
-    "background": "#0054A6",
-    "foreground": "#FFDD00",
+    "background": "#FFFFFF",
+    "foreground": "#EB1C24",
     "aliases": [
       "dienquang"
     ],
