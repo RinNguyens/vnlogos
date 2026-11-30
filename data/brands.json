@@ -1173,6 +1173,24 @@
     ]
   },
   {
+    "id": "vinfast",
+    "name": "VinFast",
+    "mark": "VF",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "vin fast",
+      "vinfast auto",
+      "vinfastauto"
+    ],
+    "category": "Cars & motorbikes",
+    "mccs": [
+      "5511",
+      "5571",
+      "7538"
+    ]
+  },
+  {
     "id": "the-gioi-di-dong",
     "name": "Thế Giới Di Động",
     "mark": "TGDĐ",

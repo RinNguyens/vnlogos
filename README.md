@@ -301,7 +301,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (183)</b></summary>
+<summary><b>Brands · Thương hiệu (184)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -350,6 +350,10 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 **E-wallets** · MCC 6540, 4829
 
 <img src="logos/brands/momo.png" width="36" height="36" alt="MoMo" title="MoMo (momo)"> <img src="logos/brands/zalopay.png" width="36" height="36" alt="Zalopay" title="Zalopay (zalopay)"> <img src="logos/brands/vnpay.png" width="36" height="36" alt="VNPAY" title="VNPAY (vnpay)">
+
+**Cars & motorbikes** · MCC 5511, 5571, 7538
+
+<img src="logos/brands/vinfast.png" width="36" height="36" alt="VinFast" title="VinFast (vinfast)">
 
 **Electronics & retail** · MCC 5732, 5651, 5942
 
