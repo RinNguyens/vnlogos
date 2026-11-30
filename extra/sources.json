@@ -4308,5 +4308,42 @@
       "tile": "logos/thoi-trang/nem-tile.svg"
     },
     "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn nem-1.png (logo header nem.vn, 109x26 px): wordmark NEM đen nét đơn, N có nét chéo xuống chân phải, M chữ V nông; dựng lại bằng hình học theo số đo pixel. src/nem.png cũ là logo NEM.vn nhà phân phối nệm (sai hãng), dời sang src/old/; -2 là ảnh quảng cáo."
+  },
+  {
+    "id": "honda",
+    "name": "Honda",
+    "group": "Ô tô & xe máy",
+    "mccs": [
+      "5511",
+      "5571",
+      "7538"
+    ],
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://global.honda/en/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/honda.svg",
+      "tile": "logos/o-to-xe-may/honda-tile.svg"
+    },
+    "notes": "Official vector from the global.honda header (inline SVG, class l-header__logo__img). Kept only the five red #c00 paths of the HONDA wordmark, filled #CC0000; the taglines \"The Power of Dreams\" and \"How we move you.\" are left out, as is the divider. honda.com.vn serves the same lockup as a PNG (images/logo_honda_v1.png). Tile: the wordmark 400 px wide on white. logos/brands/honda.png is rendered from the tile."
+  },
+  {
+    "id": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "group": "Ô tô & xe máy",
+    "mccs": [
+      "5511",
+      "7538"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://group.mercedes-benz.com/bilder/misc/markenlogos/mercedes-benz-star-logo-svg.svg",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/o-to-xe-may/mercedes-benz.svg",
+      "tile": "logos/o-to-xe-may/mercedes-benz-tile.svg"
+    },
+    "notes": "Official star from the Mercedes-Benz Group brand logos (STERN_WARENZEICHEN, white), class turned into a fill attribute. Tile: the white star 340 px wide on black. logos/brands/mercedes-benz.png is rendered from the tile."
   }
 ]

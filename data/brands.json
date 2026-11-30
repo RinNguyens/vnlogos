@@ -1268,6 +1268,59 @@
     "website": "https://vinfastauto.com/vn_vi"
   },
   {
+    "id": "honda",
+    "name": "Honda",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#CC0000",
+    "aliases": [
+      "honda viet nam",
+      "honda oto",
+      "head honda"
+    ],
+    "category": "Cars & motorbikes",
+    "mccs": [
+      "5511",
+      "5571",
+      "7538"
+    ],
+    "website": "https://www.honda.com.vn/"
+  },
+  {
+    "id": "hyundai",
+    "name": "Hyundai",
+    "mark": "HY",
+    "background": "#003469",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "hyundai thanh cong",
+      "hyundai tc motor",
+      "tc motor"
+    ],
+    "category": "Cars & motorbikes",
+    "mccs": [
+      "5511",
+      "7538"
+    ]
+  },
+  {
+    "id": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "mark": "MB",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "mercedes",
+      "mercedes benz viet nam"
+    ],
+    "category": "Cars & motorbikes",
+    "mccs": [
+      "5511",
+      "7538"
+    ],
+    "website": "https://www.mercedes-benz.com.vn/"
+  },
+  {
     "id": "the-gioi-di-dong",
     "name": "Thế Giới Di Động",
     "mark": "TGDĐ",
