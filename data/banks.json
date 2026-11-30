@@ -272,5 +272,12 @@
     "color": "#FF4C97",
     "accent": "#1A1A3A",
     "cardsUrl": "https://cake.vn/the-tin-dung-2in1"
+  },
+  {
+    "id": "coopbank",
+    "name": "Co-opBank",
+    "color": "#EA1D24",
+    "accent": "#004AA1",
+    "cardsUrl": "https://www.co-opbank.vn/ca-nhan/the"
   }
 ]

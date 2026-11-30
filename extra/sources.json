@@ -927,8 +927,15 @@
       "5722",
       "5732"
     ],
-    "status": "not_found",
-    "notes": "Only a 200x91 PNG on dienquang.com. vi.wikipedia has only Logo_Dien_Quang.jpg. Custom red lowercase wordmark, which can't be redrawn faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://theme.hstatic.net/1000253446/1001267922/14/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/dien-quang.svg",
+      "tile": "logos/dien-tu/dien-quang-tile.svg"
+    },
+    "notes": "No vector source: dienquang.com has only this 200x91 header PNG, with a tagline. Traced with vtracer from a clean 1024 px copy of the same logo snapped to the brand red #EB1C24 (red lowercase wordmark with the long đ bar, and the compass-star emblem), then checked against the header PNG. Tile: the emblem stacked above the wordmark on white; logos/brands/dien-quang.png is rendered from the tile."
   },
   {
     "id": "rang-dong",

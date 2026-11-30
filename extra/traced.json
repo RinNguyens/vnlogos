@@ -1429,17 +1429,6 @@
       }
     },
     {
-      "id": "agribank",
-      "name": "Agribank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/agribank.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/agribank.svg"
-      }
-    },
-    {
       "id": "shb",
       "name": "SHB",
       "group": "Ngân hàng",
@@ -1887,21 +1876,6 @@
       "from": "logos/brands/kangaroo.png",
       "files": {
         "tile": "logos/dien-tu/kangaroo-tile.svg"
-      }
-    },
-    {
-      "id": "dien-quang",
-      "name": "Điện Quang",
-      "group": "Electronics & appliances",
-      "mccs": [
-        "5722",
-        "5732"
-      ],
-      "mark": "ĐQ",
-      "tile_background": "#0054A6",
-      "from": "logos/brands/dien-quang.png",
-      "files": {
-        "tile": "logos/dien-tu/dien-quang-tile.svg"
       }
     },
     {
