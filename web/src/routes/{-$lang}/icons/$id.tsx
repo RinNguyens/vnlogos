@@ -9,6 +9,7 @@ import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, Seg, Show, SideCta, SvgSource,
   UseBlock, UseSection, ViewerFoot, copySvg, saveSvg, type Bg, type Fact,
 } from "@/components/logo/parts"
+import { frameworkPanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
 import { TunePanel, useTune } from "@/components/logo/tune"
 import { CDN, REGION, REGION_LONG, SITE, bankById, brandById, camel, componentFile, componentName, dishById, kb, lineById, lines, shortProvince, type Line } from "@/lib/data"
@@ -100,6 +101,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
           cliNote={<Note html={t(`Writes <code>components/logos/${file}.tsx</code>, an inline SVG with <code>size</code>, <code>color</code> and <code>strokeWidth</code>.${clash ? ` <code>--lines</code> because a dish has the same id.` : ""}`, `Ghi file <code>components/logos/${file}.tsx</code>, SVG nội tuyến có <code>size</code>, <code>color</code> và <code>strokeWidth</code>.${clash ? ` Cần <code>--lines</code> vì có món ăn trùng id.` : ""}`)} />}
           panes={[
             { tab: "React", code: tuneJsx(`import { ${name} } from "@/components/logos/${file}";\n\n<${name} />\n<${name} size={32} color="#A8541F" />`, T) },
+            ...frameworkPanes(t, { add: `${l.id}${clash}`, name, own: [[], [["size", 32], ["color", "#A8541F"], ["strokeWidth", 1.5]]], pkg: ["LineIcon", [[["icon", l.id], ["size", 32]]]], tune: T }),
             { tab: "shadcn", code: `npx shadcn@latest add ${SITE}r/${file}.json`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${file}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${file}</code>.`)} /> },
             { tab: t("Package", "Gói npm"), code: tuneJsx(`import { LineIcon } from "vnlogos/react";\nimport ${camel(l.id)} from "vnlogos/inline/lines/${l.id}";\n\n<LineIcon icon="${l.id}" />\n<LineIcon icon="${l.id}" size={32} color="#A8541F" />`, T) },
             { tab: "HTML", code: `<img src="${CDN}/logos/${l.logo.file}"\n     width="24" height="24" alt="${l.name}">`, note: <Note html={t("An <code>&lt;img&gt;</code> draws it black: images can't take <code>currentColor</code>. Paste the SVG inline to colour it.", "Thẻ <code>&lt;img&gt;</code> vẽ icon màu đen vì ảnh không nhận <code>currentColor</code>. Dán thẳng SVG để đổi màu.")} /> },

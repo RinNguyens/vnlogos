@@ -9,6 +9,7 @@ import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, Seg, Show, SideCta, Swatch, SvgSource,
   UseBlock, UseSection, ViewerFoot, copySvg, useFileText, type Bg, type Download, type Fact,
 } from "@/components/logo/parts"
+import { frameworkPanes } from "@/components/logo/frameworks"
 import {
   CDN, REGION, REGION_LONG, REPO, SITE, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, svgSrc,
   type Bank, type Brand, type Dish,
@@ -178,6 +179,9 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
             cliNote={<Note html={t(`Writes <code>components/logos/${e.id}.tsx</code> with the logo inside (<code>.jsx</code> without a tsconfig).`, `Ghi file <code>components/logos/${e.id}.tsx</code> có sẵn logo bên trong (<code>.jsx</code> nếu không có tsconfig).`)} />}
             panes={[
               { tab: "React", code: usage },
+              ...frameworkPanes(t, brand
+                ? { add: e.id, name, own: [[["size", 40]], [["size", 24], ["radius", 6]]], pkg: ["BrandTile", [[["brand", e.id], ["size", 44]]]] }
+                : { add: e.id, name, own: [[["height", 24]], ...(bank!.oneColour ? [[["variant", "mono"], ["tint", "#ffffff"]] as [string, string][]] : [])], pkg: ["BankLogo", [[["bank", e.id], ["height", 24]]]] }),
               { tab: "shadcn", code: `npx shadcn@latest add ${SITE}r/${e.id}.json`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
               { tab: t("Package", "Gói npm"), code: pkgUse },
               { tab: "HTML", code: html },
@@ -255,6 +259,7 @@ function DishPage({ e }: { e: Dish }) {
           cliNote={<Note html={t(`Writes <code>components/logos/${e.id}.tsx</code> with the icon and the seal inside (<code>.jsx</code> without a tsconfig).`, `Ghi file <code>components/logos/${e.id}.tsx</code> có sẵn icon và con dấu bên trong (<code>.jsx</code> nếu không có tsconfig).`)} />}
           panes={[
             { tab: "React", code: usage },
+            ...frameworkPanes(t, { add: e.id, name, own: [[["size", 48], ["tile", true]], [["variant", "seal"], ["size", 96]]], pkg: ["DishLogo", [[["dish", e.id], ["size", 48]]]] }),
             { tab: "shadcn", code: `npx shadcn@latest add ${SITE}r/${e.id}.json`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
             { tab: t("Package", "Gói npm"), code: pkgUse },
             { tab: "HTML", code: html },
