@@ -11,7 +11,8 @@
     "category": "Convenience",
     "mccs": [
       "5499"
-    ]
+    ],
+    "website": "https://gs25.com.vn/vi"
   },
   {
     "id": "circle-k",
@@ -25,7 +26,8 @@
     "category": "Convenience",
     "mccs": [
       "5499"
-    ]
+    ],
+    "website": "https://www.circlek.com.vn/vi/"
   },
   {
     "id": "familymart",
@@ -39,7 +41,8 @@
     "category": "Convenience",
     "mccs": [
       "5499"
-    ]
+    ],
+    "website": "https://www.famima.vn/"
   },
   {
     "id": "7-eleven",
@@ -56,7 +59,8 @@
     "category": "Convenience",
     "mccs": [
       "5499"
-    ]
+    ],
+    "website": "https://7-eleven.vn/"
   },
   {
     "id": "ministop",
@@ -70,7 +74,8 @@
     "category": "Convenience",
     "mccs": [
       "5499"
-    ]
+    ],
+    "website": "https://ministop.vn/"
   },
   {
     "id": "winmart",
@@ -88,7 +93,8 @@
     "mccs": [
       "5411",
       "5300"
-    ]
+    ],
+    "website": "https://winmart.vn/"
   },
   {
     "id": "coopmart",
@@ -108,7 +114,8 @@
     "mccs": [
       "5411",
       "5300"
-    ]
+    ],
+    "website": "https://www.co-opmart.com.vn/"
   },
   {
     "id": "bach-hoa-xanh",
@@ -124,7 +131,8 @@
     "mccs": [
       "5411",
       "5300"
-    ]
+    ],
+    "website": "https://www.bachhoaxanh.com/"
   },
   {
     "id": "aeon",
@@ -140,7 +148,8 @@
     "mccs": [
       "5411",
       "5300"
-    ]
+    ],
+    "website": "https://www.aeon.com.vn/"
   },
   {
     "id": "lotte-mart",
@@ -155,7 +164,8 @@
     "mccs": [
       "5411",
       "5300"
-    ]
+    ],
+    "website": "https://www.lottemart.vn/"
   },
   {
     "id": "go",
@@ -172,7 +182,8 @@
     "mccs": [
       "5411",
       "5300"
-    ]
+    ],
+    "website": "https://go-vietnam.vn/"
   },
   {
     "id": "mm-mega-market",
@@ -189,7 +200,8 @@
     "mccs": [
       "5411",
       "5300"
-    ]
+    ],
+    "website": "https://mmvietnam.com/"
   },
   {
     "id": "highlands",
@@ -205,7 +217,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://highlandscoffee.com.vn/"
   },
   {
     "id": "starbucks",
@@ -218,7 +231,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://www.starbucks.vn/"
   },
   {
     "id": "phuc-long",
@@ -234,7 +248,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://www.phuclong.com.vn/"
   },
   {
     "id": "kfc",
@@ -247,7 +262,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://kfcvietnam.com.vn/"
   },
   {
     "id": "lotteria",
@@ -260,7 +276,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://www.lotteria.vn/"
   },
   {
     "id": "jollibee",
@@ -273,7 +290,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://jollibee.com.vn/"
   },
   {
     "id": "mcdonalds",
@@ -289,7 +307,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://mcdonalds.vn/"
   },
   {
     "id": "pizza-4ps",
@@ -306,7 +325,8 @@
     "mccs": [
       "5812",
       "5814"
-    ]
+    ],
+    "website": "https://pizza4ps.com/vn"
   },
   {
     "id": "katinat",
@@ -320,7 +340,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://katinat.vn/"
   },
   {
     "id": "the-coffee-house",
@@ -332,7 +353,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://thecoffeehouse.com/"
   },
   {
     "id": "trung-nguyen-legend",
@@ -348,7 +370,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://trungnguyenlegend.com/"
   },
   {
     "id": "koi-the",
@@ -363,7 +386,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://www.koithe.com/en/"
   },
   {
     "id": "gong-cha",
@@ -377,7 +401,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://gongcha.com.vn/"
   },
   {
     "id": "mixue",
@@ -403,7 +428,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://phela.vn/"
   },
   {
     "id": "cong-ca-phe",
@@ -418,7 +444,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://congcaphe.com/"
   },
   {
     "id": "tocotoco",
@@ -432,7 +459,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://tocotocotea.com/"
   },
   {
     "id": "ong-bau",
@@ -447,7 +475,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://cafeongbau.com/"
   },
   {
     "id": "arabica",
@@ -461,7 +490,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://arabica.com/en"
   },
   {
     "id": "zangtee",
@@ -477,7 +507,8 @@
     "category": "Coffee & tea",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://zangtee.vn/"
   },
   {
     "id": "dominos",
@@ -492,7 +523,8 @@
     "category": "Fast food",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://dominos.vn/"
   },
   {
     "id": "pizza-hut",
@@ -506,7 +538,8 @@
     "category": "Fast food",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://pizzahut.vn/"
   },
   {
     "id": "pizza-company",
@@ -520,7 +553,8 @@
     "category": "Fast food",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://thepizzacompany.vn/"
   },
   {
     "id": "popeyes",
@@ -532,7 +566,8 @@
     "category": "Fast food",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://popeyes.vn/"
   },
   {
     "id": "texas-chicken",
@@ -558,7 +593,8 @@
     "category": "Fast food",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://www.burgerking.vn/"
   },
   {
     "id": "subway",
@@ -570,7 +606,8 @@
     "category": "Fast food",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://www.subway.com/"
   },
   {
     "id": "banh-mi-huynh-hoa",
@@ -585,7 +622,8 @@
     "category": "Fast food",
     "mccs": [
       "5814"
-    ]
+    ],
+    "website": "https://banhmihuynhhoa.vn/"
   },
   {
     "id": "sushi-hokkaido-sachi",
@@ -599,7 +637,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://sushihokkaidosachi.com.vn/"
   },
   {
     "id": "isushi",
@@ -611,7 +650,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://isushi.com.vn/"
   },
   {
     "id": "tokyo-deli",
@@ -623,7 +663,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://tokyodeli.com.vn/"
   },
   {
     "id": "marukame-udon",
@@ -637,7 +678,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://marugameudon.vn/"
   },
   {
     "id": "sushi-tei",
@@ -649,7 +691,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://www.sushitei.com/"
   },
   {
     "id": "al-frescos",
@@ -664,7 +707,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://alfrescos.com.vn/"
   },
   {
     "id": "nha-hang-ngon",
@@ -679,7 +723,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://nhahangngon.com.vn/"
   },
   {
     "id": "pho-thin",
@@ -705,7 +750,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://www.crystaljade.com/"
   },
   {
     "id": "wrap-roll",
@@ -720,7 +766,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://wrap-roll.com/"
   },
   {
     "id": "quan-bui",
@@ -734,7 +781,8 @@
     "category": "Restaurants",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://quan-bui.com/"
   },
   {
     "id": "gogi",
@@ -748,7 +796,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://gogi.com.vn/"
   },
   {
     "id": "manwah",
@@ -760,7 +809,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://manwah.com.vn/"
   },
   {
     "id": "kichi-kichi",
@@ -775,7 +825,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://kichi.com.vn/"
   },
   {
     "id": "dookki",
@@ -787,7 +838,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://dookkivietnam.vn/"
   },
   {
     "id": "sumo-bbq",
@@ -802,7 +854,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://sumogoya.com.vn/"
   },
   {
     "id": "king-bbq",
@@ -814,7 +867,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://kingbbq.vn/"
   },
   {
     "id": "hutong",
@@ -826,7 +880,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://hutong.com.vn/"
   },
   {
     "id": "lau-phan",
@@ -840,7 +895,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://lauphan.com/"
   },
   {
     "id": "ashima",
@@ -852,7 +908,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://ashima.com.vn/"
   },
   {
     "id": "haidilao",
@@ -866,7 +923,8 @@
     "category": "Hotpot & BBQ",
     "mccs": [
       "5812"
-    ]
+    ],
+    "website": "https://www.haidilao.com/vn/"
   },
   {
     "id": "breadtalk",
@@ -881,7 +939,8 @@
     "mccs": [
       "5462",
       "5814"
-    ]
+    ],
+    "website": "https://breadtalkvietnam.com/"
   },
   {
     "id": "givral",
@@ -894,7 +953,8 @@
     "mccs": [
       "5462",
       "5814"
-    ]
+    ],
+    "website": "https://givralbakery.com.vn/"
   },
   {
     "id": "tous-les-jours",
@@ -923,7 +983,8 @@
     "mccs": [
       "5462",
       "5814"
-    ]
+    ],
+    "website": "https://parisbaguette.com.vn/"
   },
   {
     "id": "abc-bakery",
@@ -936,7 +997,8 @@
     "mccs": [
       "5462",
       "5814"
-    ]
+    ],
+    "website": "https://abcbakery.vn/"
   },
   {
     "id": "banh-mi-nhu-lan",
@@ -952,7 +1014,8 @@
     "mccs": [
       "5462",
       "5814"
-    ]
+    ],
+    "website": "https://nhulan.vn/"
   },
   {
     "id": "pasteur-street",
@@ -967,7 +1030,8 @@
     "mccs": [
       "5813",
       "5812"
-    ]
+    ],
+    "website": "https://pasteurstreet.com/"
   },
   {
     "id": "vuvuzela",
@@ -995,7 +1059,8 @@
     "mccs": [
       "5813",
       "5812"
-    ]
+    ],
+    "website": "https://chillsaigon.com/"
   },
   {
     "id": "icool",
@@ -1010,7 +1075,8 @@
     "mccs": [
       "5813",
       "5812"
-    ]
+    ],
+    "website": "https://karaoke.com.vn/"
   },
   {
     "id": "grab",
@@ -1027,7 +1093,8 @@
     "category": "Ride-hailing",
     "mccs": [
       "4121"
-    ]
+    ],
+    "website": "https://www.grab.com/vn/"
   },
   {
     "id": "be",
@@ -1045,7 +1112,8 @@
     "category": "Ride-hailing",
     "mccs": [
       "4121"
-    ]
+    ],
+    "website": "https://be.com.vn/"
   },
   {
     "id": "xanh-sm",
@@ -1060,7 +1128,8 @@
     "category": "Ride-hailing",
     "mccs": [
       "4121"
-    ]
+    ],
+    "website": "https://www.xanhsm.com/"
   },
   {
     "id": "shopee",
@@ -1076,7 +1145,8 @@
     "mccs": [
       "5969",
       "5399"
-    ]
+    ],
+    "website": "https://shopee.vn/"
   },
   {
     "id": "lazada",
@@ -1089,7 +1159,8 @@
     "mccs": [
       "5969",
       "5399"
-    ]
+    ],
+    "website": "https://www.lazada.vn/"
   },
   {
     "id": "tiki",
@@ -1102,7 +1173,8 @@
     "mccs": [
       "5969",
       "5399"
-    ]
+    ],
+    "website": "https://tiki.vn/"
   },
   {
     "id": "tiktok-shop",
@@ -1119,7 +1191,8 @@
     "mccs": [
       "5969",
       "5399"
-    ]
+    ],
+    "website": "https://shop.tiktok.com/vn"
   },
   {
     "id": "momo",
@@ -1136,7 +1209,8 @@
     "mccs": [
       "6540",
       "4829"
-    ]
+    ],
+    "website": "https://momo.vn/"
   },
   {
     "id": "zalopay",
@@ -1153,7 +1227,8 @@
     "mccs": [
       "6540",
       "4829"
-    ]
+    ],
+    "website": "https://zalopay.vn/"
   },
   {
     "id": "vnpay",
@@ -1170,7 +1245,8 @@
     "mccs": [
       "6540",
       "4829"
-    ]
+    ],
+    "website": "https://vnpay.vn/"
   },
   {
     "id": "vinfast",
@@ -1188,7 +1264,8 @@
       "5511",
       "5571",
       "7538"
-    ]
+    ],
+    "website": "https://vinfastauto.com/vn_vi"
   },
   {
     "id": "the-gioi-di-dong",
@@ -1206,7 +1283,8 @@
       "5732",
       "5651",
       "5942"
-    ]
+    ],
+    "website": "https://www.thegioididong.com/"
   },
   {
     "id": "fpt-shop",
@@ -1222,7 +1300,8 @@
       "5732",
       "5651",
       "5942"
-    ]
+    ],
+    "website": "https://fptshop.com.vn/"
   },
   {
     "id": "dien-may-xanh",
@@ -1240,7 +1319,8 @@
       "5732",
       "5651",
       "5942"
-    ]
+    ],
+    "website": "https://www.dienmayxanh.com/"
   },
   {
     "id": "cellphones",
@@ -1256,7 +1336,8 @@
       "5732",
       "5651",
       "5942"
-    ]
+    ],
+    "website": "https://cellphones.com.vn/"
   },
   {
     "id": "uniqlo",
@@ -1270,7 +1351,8 @@
       "5732",
       "5651",
       "5942"
-    ]
+    ],
+    "website": "https://www.uniqlo.com/vn/"
   },
   {
     "id": "fahasa",
@@ -1284,7 +1366,8 @@
       "5732",
       "5651",
       "5942"
-    ]
+    ],
+    "website": "https://www.fahasa.com/"
   },
   {
     "id": "pharmacity",
@@ -1297,7 +1380,8 @@
     "mccs": [
       "5912",
       "5977"
-    ]
+    ],
+    "website": "https://www.pharmacity.vn/"
   },
   {
     "id": "long-chau",
@@ -1314,7 +1398,8 @@
     "mccs": [
       "5912",
       "5977"
-    ]
+    ],
+    "website": "https://nhathuoclongchau.com.vn/"
   },
   {
     "id": "hasaki",
@@ -1327,7 +1412,8 @@
     "mccs": [
       "5912",
       "5977"
-    ]
+    ],
+    "website": "https://hasaki.vn/"
   },
   {
     "id": "guardian",
@@ -1344,7 +1430,8 @@
     "mccs": [
       "5912",
       "5977"
-    ]
+    ],
+    "website": "https://guardian.com.vn/"
   },
   {
     "id": "cgv",
@@ -1359,7 +1446,8 @@
     "mccs": [
       "7832",
       "5968"
-    ]
+    ],
+    "website": "https://www.cgv.vn/"
   },
   {
     "id": "lotte-cinema",
@@ -1374,7 +1462,8 @@
     "mccs": [
       "7832",
       "5968"
-    ]
+    ],
+    "website": "https://www.lottecinemavn.com/"
   },
   {
     "id": "galaxy-cinema",
@@ -1390,7 +1479,8 @@
     "mccs": [
       "7832",
       "5968"
-    ]
+    ],
+    "website": "https://www.galaxycine.vn/"
   },
   {
     "id": "bhd-star",
@@ -1406,7 +1496,8 @@
     "mccs": [
       "7832",
       "5968"
-    ]
+    ],
+    "website": "https://www.bhdstar.vn/"
   },
   {
     "id": "netflix",
@@ -1421,7 +1512,8 @@
     "mccs": [
       "7832",
       "5968"
-    ]
+    ],
+    "website": "https://www.netflix.com/vn/"
   },
   {
     "id": "spotify",
@@ -1434,7 +1526,8 @@
     "mccs": [
       "7832",
       "5968"
-    ]
+    ],
+    "website": "https://www.spotify.com/vn-vi/"
   },
   {
     "id": "petrolimex",
@@ -1450,7 +1543,8 @@
       "5541",
       "4511",
       "4722"
-    ]
+    ],
+    "website": "https://www.petrolimex.com.vn/"
   },
   {
     "id": "pvoil",
@@ -1466,7 +1560,8 @@
       "5541",
       "4511",
       "4722"
-    ]
+    ],
+    "website": "https://pvoil.com.vn/"
   },
   {
     "id": "vietnam-airlines",
@@ -1482,7 +1577,8 @@
       "5541",
       "4511",
       "4722"
-    ]
+    ],
+    "website": "https://www.vietnamairlines.com/vn/vi/"
   },
   {
     "id": "vietjet",
@@ -1499,7 +1595,8 @@
       "5541",
       "4511",
       "4722"
-    ]
+    ],
+    "website": "https://www.vietjetair.com/"
   },
   {
     "id": "bamboo-airways",
@@ -1515,7 +1612,8 @@
       "5541",
       "4511",
       "4722"
-    ]
+    ],
+    "website": "https://www.bambooairways.com/"
   },
   {
     "id": "traveloka",
@@ -1529,7 +1627,8 @@
       "5541",
       "4511",
       "4722"
-    ]
+    ],
+    "website": "https://www.traveloka.com/vi-vn"
   },
   {
     "id": "coteccons",
@@ -1542,7 +1641,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://www.coteccons.vn/"
   },
   {
     "id": "hoa-binh",
@@ -1557,7 +1657,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://hbcg.vn/"
   },
   {
     "id": "ricons",
@@ -1570,7 +1671,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://www.ricons.vn/"
   },
   {
     "id": "newtecons",
@@ -1583,7 +1685,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://newtecons.vn/"
   },
   {
     "id": "delta-group",
@@ -1598,7 +1701,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://deltagroup.vn/"
   },
   {
     "id": "central-cons",
@@ -1613,7 +1717,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://www.centralcons.vn/"
   },
   {
     "id": "vinaconex",
@@ -1626,7 +1731,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://vinaconex.com.vn/"
   },
   {
     "id": "fecon",
@@ -1639,7 +1745,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://fecon.com.vn/"
   },
   {
     "id": "licogi",
@@ -1652,7 +1759,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://licogi.vn/"
   },
   {
     "id": "hung-thinh-incons",
@@ -1667,7 +1775,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://www.hungthinhincons.com.vn/"
   },
   {
     "id": "unicons",
@@ -1680,7 +1789,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://unicons.vn/"
   },
   {
     "id": "phuc-hung-holdings",
@@ -1695,7 +1805,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://phuchung.com.vn/"
   },
   {
     "id": "cc1",
@@ -1708,7 +1819,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://www.cc1.vn/"
   },
   {
     "id": "song-da",
@@ -1723,7 +1835,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://songda.vn/"
   },
   {
     "id": "an-phong",
@@ -1738,7 +1851,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://www.anphong.vn/"
   },
   {
     "id": "searefico",
@@ -1751,7 +1865,8 @@
     "mccs": [
       "1520",
       "1771"
-    ]
+    ],
+    "website": "https://searefico.com/"
   },
   {
     "id": "hoa-phat",
@@ -1766,7 +1881,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://www.hoaphat.com.vn/"
   },
   {
     "id": "hoa-sen",
@@ -1781,7 +1897,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://hoasengroup.vn/"
   },
   {
     "id": "vicem",
@@ -1794,7 +1911,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://vicem.vn/"
   },
   {
     "id": "viglacera",
@@ -1807,7 +1925,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://viglacera.com.vn/"
   },
   {
     "id": "dong-tam",
@@ -1822,7 +1941,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://dongtam.com.vn/"
   },
   {
     "id": "prime",
@@ -1841,7 +1961,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://www.prime.vn/"
   },
   {
     "id": "insee",
@@ -1854,7 +1975,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://www.insee.com.vn/"
   },
   {
     "id": "toto",
@@ -1867,7 +1989,8 @@
     "mccs": [
       "5211",
       "5039"
-    ]
+    ],
+    "website": "https://vn.toto.com/"
   },
   {
     "id": "vtn-architects",
@@ -1881,7 +2004,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://vtnarchitects.net/en"
   },
   {
     "id": "mia-design-studio",
@@ -1895,7 +2019,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://www.miadesignstudio.com/"
   },
   {
     "id": "a21studio",
@@ -1907,7 +2032,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://a21studio.com.vn/"
   },
   {
     "id": "kientruc-o",
@@ -1921,7 +2047,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://kientruco.com/"
   },
   {
     "id": "t3-architecture",
@@ -1935,7 +2062,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://www.t3architects.com/"
   },
   {
     "id": "1-1-2-architects",
@@ -1963,7 +2091,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://hpa.vn/"
   },
   {
     "id": "tropical-space",
@@ -1991,7 +2120,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://g8a-architects.com/"
   },
   {
     "id": "ho-khue-architects",
@@ -2033,7 +2163,8 @@
     "category": "Architecture",
     "mccs": [
       "8911"
-    ]
+    ],
+    "website": "https://www.archetype-group.com/"
   },
   {
     "id": "nha-xinh",
@@ -2048,7 +2179,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://nhaxinh.com/"
   },
   {
     "id": "jysk",
@@ -2061,7 +2193,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://jysk.vn/"
   },
   {
     "id": "an-cuong",
@@ -2076,7 +2209,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://ancuong.com/"
   },
   {
     "id": "index-living-mall",
@@ -2091,7 +2225,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://www.indexlivingmall.com/"
   },
   {
     "id": "baya",
@@ -2104,7 +2239,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://baya.vn/"
   },
   {
     "id": "kohler",
@@ -2117,7 +2253,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://www.kohler.com.vn/vn"
   },
   {
     "id": "hafele",
@@ -2130,7 +2267,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://www.hafele.com.vn/"
   },
   {
     "id": "malloca",
@@ -2143,7 +2281,8 @@
     "mccs": [
       "5712",
       "5719"
-    ]
+    ],
+    "website": "https://malloca.com/"
   },
   {
     "id": "samsung",
@@ -2156,7 +2295,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.samsung.com/vn/"
   },
   {
     "id": "lg",
@@ -2172,7 +2312,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.lg.com/vn/"
   },
   {
     "id": "sony",
@@ -2185,7 +2326,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.sony.com.vn/"
   },
   {
     "id": "panasonic",
@@ -2198,7 +2340,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.panasonic.com/vn/"
   },
   {
     "id": "toshiba",
@@ -2211,7 +2354,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.toshiba-lifestyle.com/vn"
   },
   {
     "id": "sharp",
@@ -2224,7 +2368,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://vn.sharp/"
   },
   {
     "id": "hitachi",
@@ -2237,7 +2382,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.hitachi.com/vi-vn/"
   },
   {
     "id": "daikin",
@@ -2250,7 +2396,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.daikin.com.vn/"
   },
   {
     "id": "electrolux",
@@ -2263,7 +2410,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.electrolux.vn/"
   },
   {
     "id": "philips",
@@ -2276,7 +2424,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.philips.com.vn/"
   },
   {
     "id": "xiaomi",
@@ -2289,7 +2438,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.mi.com/vn"
   },
   {
     "id": "apple",
@@ -2302,7 +2452,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://www.apple.com/vn/"
   },
   {
     "id": "sunhouse",
@@ -2315,7 +2466,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://sunhouse.com.vn/"
   },
   {
     "id": "kangaroo",
@@ -2328,7 +2480,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://kangaroo.vn/"
   },
   {
     "id": "dien-quang",
@@ -2343,7 +2496,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://dienquang.com/"
   },
   {
     "id": "rang-dong",
@@ -2358,7 +2512,8 @@
     "mccs": [
       "5722",
       "5732"
-    ]
+    ],
+    "website": "https://rangdong.com.vn/"
   },
   {
     "id": "dell",
@@ -2371,7 +2526,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://www.dell.com/vi-vn"
   },
   {
     "id": "hp",
@@ -2388,7 +2544,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://www.hp.com/vn-vi/home.html"
   },
   {
     "id": "lenovo",
@@ -2401,7 +2558,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://www.lenovo.com/vn/vi/"
   },
   {
     "id": "asus",
@@ -2414,7 +2572,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://www.asus.com/vn/"
   },
   {
     "id": "acer",
@@ -2427,7 +2586,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://www.acer.com/vn-vi/"
   },
   {
     "id": "bkav",
@@ -2440,7 +2600,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://www.bkav.com/"
   },
   {
     "id": "canon",
@@ -2453,7 +2614,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://vn.canon/vi/"
   },
   {
     "id": "logitech",
@@ -2466,7 +2628,8 @@
     "mccs": [
       "5732",
       "5045"
-    ]
+    ],
+    "website": "https://www.logitech.com/vi-vn"
   },
   {
     "id": "nguyen-kim",
@@ -2480,7 +2643,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://www.nguyenkim.com/"
   },
   {
     "id": "mediamart",
@@ -2492,7 +2656,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://mediamart.vn/"
   },
   {
     "id": "pico",
@@ -2504,7 +2669,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://pico.vn/"
   },
   {
     "id": "dien-may-hc",
@@ -2518,7 +2684,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://www.hc.com.vn/"
   },
   {
     "id": "hoang-ha-mobile",
@@ -2532,7 +2699,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://hoanghamobile.com/"
   },
   {
     "id": "di-dong-viet",
@@ -2546,7 +2714,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://didongviet.vn/"
   },
   {
     "id": "phong-vu",
@@ -2560,7 +2729,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://phongvu.vn/"
   },
   {
     "id": "gearvn",
@@ -2572,7 +2742,8 @@
     "category": "Electronics chains",
     "mccs": [
       "5732"
-    ]
+    ],
+    "website": "https://gearvn.com/"
   },
   {
     "id": "viettel",
@@ -2585,7 +2756,8 @@
     "mccs": [
       "4814",
       "4899"
-    ]
+    ],
+    "website": "https://viettel.vn/"
   },
   {
     "id": "vnpt",
@@ -2598,7 +2770,8 @@
     "mccs": [
       "4814",
       "4899"
-    ]
+    ],
+    "website": "https://vnpt.vn/"
   },
   {
     "id": "mobifone",
@@ -2611,7 +2784,8 @@
     "mccs": [
       "4814",
       "4899"
-    ]
+    ],
+    "website": "https://www.mobifone.vn/"
   },
   {
     "id": "fpt-telecom",
@@ -2626,6 +2800,2571 @@
     "mccs": [
       "4814",
       "4899"
+    ],
+    "website": "https://fpt.vn/vi"
+  },
+  {
+    "id": "hust",
+    "name": "Đại học Bách khoa Hà Nội",
+    "mark": "HUST",
+    "background": "#FFFFFF",
+    "foreground": "#CD1628",
+    "aliases": [
+      "Hanoi University of Science and Technology",
+      "HUST"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hust.edu.vn"
+  },
+  {
+    "id": "ftu",
+    "name": "Đại học Ngoại thương",
+    "mark": "FTU",
+    "background": "#FFFFFF",
+    "foreground": "#C20B11",
+    "aliases": [
+      "Foreign Trade University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ftu.edu.vn"
+  },
+  {
+    "id": "vnu",
+    "name": "Đại học Quốc gia Hà Nội",
+    "mark": "VNU",
+    "background": "#FFFFFF",
+    "foreground": "#038141",
+    "aliases": [
+      "Vietnam National University, Hanoi"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vnu.edu.vn"
+  },
+  {
+    "id": "vnu-uet",
+    "name": "Trường Đại học Công nghệ (ĐHQGHN)",
+    "mark": "CN(",
+    "background": "#FFFFFF",
+    "foreground": "#154DAE",
+    "aliases": [
+      "VNU University of Engineering and Technology",
+      "VNU-UET"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://uet.vnu.edu.vn"
+  },
+  {
+    "id": "vnu-ump",
+    "name": "Trường Đại học Y Dược (ĐHQGHN)",
+    "mark": "YD(",
+    "background": "#FFFFFF",
+    "foreground": "#1C2A5C",
+    "aliases": [
+      "VNU University of Medicine and Pharmacy",
+      "VNU-UMP"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ump.vnu.edu.vn"
+  },
+  {
+    "id": "vnu-vju",
+    "name": "Trường Đại học Việt Nhật (ĐHQGHN)",
+    "mark": "VN(",
+    "background": "#17120E",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "Vietnam Japan University",
+      "VNU-VJU"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vju.ac.vn"
+  },
+  {
+    "id": "vnu-sis",
+    "name": "Trường Khoa học liên ngành và Nghệ thuật (ĐHQGHN)",
+    "mark": "KHL",
+    "background": "#FFFFFF",
+    "foreground": "#E28F27",
+    "aliases": [
+      "VNU School of Interdisciplinary Studies and Arts",
+      "VNU-SIS"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://sis.vnu.edu.vn"
+  },
+  {
+    "id": "utc",
+    "name": "Đại học Giao thông Vận tải",
+    "mark": "UTC",
+    "background": "#FFFFFF",
+    "foreground": "#271756",
+    "aliases": [
+      "University of Transport and Communications"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://utc.edu.vn"
+  },
+  {
+    "id": "hou",
+    "name": "Đại học Mở Hà Nội",
+    "mark": "HOU",
+    "background": "#FFFFFF",
+    "foreground": "#007DC6",
+    "aliases": [
+      "Hanoi Open University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hou.edu.vn"
+  },
+  {
+    "id": "uad",
+    "name": "Đại học Mỹ thuật Công nghiệp",
+    "mark": "UAD",
+    "background": "#FFFFFF",
+    "foreground": "#FF3300",
+    "aliases": [
+      "University of Art and Design"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://uad.edu.vn"
+  },
+  {
+    "id": "hnue",
+    "name": "Đại học Sư phạm Hà Nội",
+    "mark": "HNUE",
+    "background": "#FFFFFF",
+    "foreground": "#183885",
+    "aliases": [
+      "Hanoi National University of Education",
+      "HNUE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://www.hnue.edu.vn"
+  },
+  {
+    "id": "hupes",
+    "name": "Đại học Sư phạm Thể dục Thể thao Hà Nội",
+    "mark": "SPT",
+    "background": "#FFFFFF",
+    "foreground": "#044AA0",
+    "aliases": [
+      "Hanoi University of Physical Education and Sports",
+      "HUPES"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hupes.edu.vn"
+  },
+  {
+    "id": "tmu",
+    "name": "Đại học Thương mại",
+    "mark": "TMU",
+    "background": "#FFFFFF",
+    "foreground": "#F48220",
+    "aliases": [
+      "Thuongmai University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://tmu.edu.vn"
+  },
+  {
+    "id": "haui",
+    "name": "Đại học Công nghiệp Hà Nội",
+    "mark": "HAUI",
+    "background": "#FFFFFF",
+    "foreground": "#153C88",
+    "aliases": [
+      "Hanoi University of Industry",
+      "HaUI"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://haui.edu.vn"
+  },
+  {
+    "id": "naem",
+    "name": "Học viện Quản lý giáo dục",
+    "mark": "NAEM",
+    "background": "#FFFFFF",
+    "foreground": "#1D2951",
+    "aliases": [
+      "National Academy of Education Management",
+      "NAEM"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://naem.edu.vn"
+  },
+  {
+    "id": "vnam",
+    "name": "Học viện Âm nhạc Quốc gia Việt Nam",
+    "mark": "VNAM",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "Vietnam National Academy of Music",
+      "VNAM"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vnam.edu.vn"
+  },
+  {
+    "id": "huc",
+    "name": "Đại học Văn hóa Hà Nội",
+    "mark": "HUC",
+    "background": "#FFFFFF",
+    "foreground": "#C03243",
+    "aliases": [
+      "Hanoi University of Culture"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://huc.edu.vn"
+  },
+  {
+    "id": "skda",
+    "name": "Đại học Sân khấu – Điện ảnh Hà Nội",
+    "mark": "SKDA",
+    "background": "#FFFFFF",
+    "foreground": "#BE1E2D",
+    "aliases": [
+      "Hanoi University of Theatre and Cinema",
+      "SKDA"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://skda.edu.vn"
+  },
+  {
+    "id": "viu",
+    "name": "Đại học Công nghiệp Việt – Hung",
+    "mark": "VIU",
+    "background": "#FFFFFF",
+    "foreground": "#0183BD",
+    "aliases": [
+      "Viet Hung Industrial University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://viu.edu.vn"
+  },
+  {
+    "id": "uneti",
+    "name": "Đại học Kinh tế – Kỹ thuật Công nghiệp",
+    "mark": "KTK",
+    "background": "#FFFFFF",
+    "foreground": "#1856A6",
+    "aliases": [
+      "University of Economics - Technology for Industries",
+      "UNETI"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://uneti.edu.vn"
+  },
+  {
+    "id": "epu",
+    "name": "Đại học Điện lực",
+    "mark": "EPU",
+    "background": "#FFFFFF",
+    "foreground": "#04457E",
+    "aliases": [
+      "Electric Power University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://epu.edu.vn"
+  },
+  {
+    "id": "vaa",
+    "name": "Học viện Hàng không Việt Nam",
+    "mark": "VAA",
+    "background": "#FFFFFF",
+    "foreground": "#002244",
+    "aliases": [
+      "Vietnam Aviation Academy"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vau.edu.vn"
+  },
+  {
+    "id": "apd",
+    "name": "Học viện Chính sách và Phát triển",
+    "mark": "APD",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [
+      "Academy of Policy and Development"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://apd.edu.vn"
+  },
+  {
+    "id": "tlu",
+    "name": "Đại học Thủy lợi",
+    "mark": "TLU",
+    "background": "#FFFFFF",
+    "foreground": "#1B4996",
+    "aliases": [
+      "Thuyloi University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://tlu.edu.vn"
+  },
+  {
+    "id": "hunre",
+    "name": "Đại học Tài nguyên và Môi trường Hà Nội",
+    "mark": "TNV",
+    "background": "#FFFFFF",
+    "foreground": "#00933B",
+    "aliases": [
+      "Hanoi University of Natural Resources and Environment",
+      "HUNRE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hunre.edu.vn"
+  },
+  {
+    "id": "hvnh",
+    "name": "Học viện Ngân hàng",
+    "mark": "BAV",
+    "background": "#FFFFFF",
+    "foreground": "#282A75",
+    "aliases": [
+      "Banking Academy of Vietnam"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hvnh.edu.vn"
+  },
+  {
+    "id": "usth",
+    "name": "Trường Đại học Khoa học và Công nghệ Hà Nội",
+    "mark": "USTH",
+    "background": "#FFFFFF",
+    "foreground": "#2B3C96",
+    "aliases": [
+      "University of Science and Technology of Hanoi",
+      "USTH"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://usth.edu.vn"
+  },
+  {
+    "id": "ajc",
+    "name": "Học viện Báo chí và Tuyên truyền",
+    "mark": "AJC",
+    "background": "#FFFFFF",
+    "foreground": "#2A276D",
+    "aliases": [
+      "Academy of Journalism and Communication"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ajc.edu.vn"
+  },
+  {
+    "id": "ptit",
+    "name": "Học viện Công nghệ Bưu chính Viễn thông",
+    "mark": "PTIT",
+    "background": "#FFFFFF",
+    "foreground": "#DE221A",
+    "aliases": [
+      "Posts and Telecommunications Institute of Technology",
+      "PTIT"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ptit.edu.vn"
+  },
+  {
+    "id": "dav",
+    "name": "Học viện Ngoại giao",
+    "mark": "DAV",
+    "background": "#FFFFFF",
+    "foreground": "#3466B5",
+    "aliases": [
+      "Diplomatic Academy of Vietnam"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://dav.edu.vn"
+  },
+  {
+    "id": "hlu",
+    "name": "Trường Đại học Luật Hà Nội",
+    "mark": "HLU",
+    "background": "#FFFFFF",
+    "foreground": "#34598C",
+    "aliases": [
+      "Hanoi Law University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hlu.edu.vn"
+  },
+  {
+    "id": "hnmu",
+    "name": "Trường Đại học Thủ đô Hà Nội",
+    "mark": "HNMU",
+    "background": "#FFFFFF",
+    "foreground": "#28285C",
+    "aliases": [
+      "Hanoi Metropolitan University",
+      "HNMU"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hnmu.edu.vn"
+  },
+  {
+    "id": "utt",
+    "name": "Trường Đại học Công nghệ Giao thông Vận tải",
+    "mark": "UTT",
+    "background": "#FFFFFF",
+    "foreground": "#C75F20",
+    "aliases": [
+      "University of Transport Technology"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://utt.edu.vn"
+  },
+  {
+    "id": "cmcu",
+    "name": "Trường Đại học CMC",
+    "mark": "CMC",
+    "background": "#FFFFFF",
+    "foreground": "#1C9AD6",
+    "aliases": [
+      "CMC University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://cmcu.edu.vn"
+  },
+  {
+    "id": "ntu",
+    "name": "Trường Đại học Nguyễn Trãi",
+    "mark": "NTU",
+    "background": "#FFFFFF",
+    "foreground": "#EB272C",
+    "aliases": [
+      "Nguyen Trai University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://daihocnguyentrai.edu.vn"
+  },
+  {
+    "id": "tdu",
+    "name": "Trường Đại học Thành Đô",
+    "mark": "TDU",
+    "background": "#FFFFFF",
+    "foreground": "#183B96",
+    "aliases": [
+      "Thanh Do University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://thanhdo.edu.vn"
+  },
+  {
+    "id": "thanglong",
+    "name": "Trường Đại học Thăng Long",
+    "mark": "TLU2",
+    "background": "#FFFFFF",
+    "foreground": "#111847",
+    "aliases": [
+      "Thang Long University",
+      "TLU2"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://thanglong.edu.vn"
+  },
+  {
+    "id": "vinuni",
+    "name": "Trường Đại học VinUni",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#2F4F83",
+    "aliases": [
+      "VinUniversity",
+      "VinUni"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vinuni.edu.vn"
+  },
+  {
+    "id": "hpu2",
+    "name": "Trường Đại học Sư phạm Hà Nội 2",
+    "mark": "HPU2",
+    "background": "#FFFFFF",
+    "foreground": "#96251F",
+    "aliases": [
+      "Hanoi Pedagogical University 2",
+      "HPU2"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hpu2.edu.vn"
+  },
+  {
+    "id": "hvcnm",
+    "name": "Học viện Kỹ thuật Mật mã",
+    "mark": "ACT",
+    "background": "#FFFFFF",
+    "foreground": "#EE2F2B",
+    "aliases": [
+      "Academy of Cryptography Techniques"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://actvn.edu.vn"
+  },
+  {
+    "id": "naue",
+    "name": "Trường Đại học Kinh tế Nghệ An",
+    "mark": "NAUE",
+    "background": "#FFFFFF",
+    "foreground": "#AE1F24",
+    "aliases": [
+      "Nghe An University of Economics",
+      "NAUE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://naue.edu.vn"
+  },
+  {
+    "id": "vui",
+    "name": "Trường Đại học Công nghiệp Việt Trì",
+    "mark": "VUI",
+    "background": "#FFFFFF",
+    "foreground": "#B15246",
+    "aliases": [
+      "Viet Tri University of Industry"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vui.edu.vn"
+  },
+  {
+    "id": "tbump",
+    "name": "Trường Đại học Y Dược Thái Bình",
+    "mark": "YDT",
+    "background": "#FFFFFF",
+    "foreground": "#0470D6",
+    "aliases": [
+      "Thai Binh University of Medicine and Pharmacy",
+      "TBUMP"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://tbump.edu.vn"
+  },
+  {
+    "id": "hyute",
+    "name": "Trường Đại học Công nghệ Kỹ thuật Hưng Yên",
+    "mark": "CNK",
+    "background": "#FFFFFF",
+    "foreground": "#00A859",
+    "aliases": [
+      "Hung Yen University of Technology and Education",
+      "HYUTE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://utehy.edu.vn"
+  },
+  {
+    "id": "nute",
+    "name": "Trường Đại học Sư phạm Kỹ thuật Nam Định",
+    "mark": "NUTE",
+    "background": "#FFFFFF",
+    "foreground": "#C71B22",
+    "aliases": [
+      "Nam Dinh University of Technology Education",
+      "NUTE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://nute.edu.vn"
+  },
+  {
+    "id": "thanhdong",
+    "name": "Trường Đại học Thành Đông",
+    "mark": "TĐ",
+    "background": "#FFFFFF",
+    "foreground": "#272C63",
+    "aliases": [
+      "Thanh Dong University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://thanhdong.edu.vn"
+  },
+  {
+    "id": "uhl",
+    "name": "Trường Đại học Hạ Long",
+    "mark": "UHL",
+    "background": "#FFFFFF",
+    "foreground": "#034DA2",
+    "aliases": [
+      "Ha Long University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://uhl.edu.vn"
+  },
+  {
+    "id": "ictu",
+    "name": "Trường Đại học Công nghệ Thông tin và Truyền thông (ĐH Thái Nguyên)",
+    "mark": "ICTU",
+    "background": "#FFFFFF",
+    "foreground": "#0073BA",
+    "aliases": [
+      "Thai Nguyen University of Information and Communication Technology",
+      "ICTU"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ictu.edu.vn"
+  },
+  {
+    "id": "tnut",
+    "name": "Trường Đại học Kỹ thuật Công nghiệp (ĐH Thái Nguyên)",
+    "mark": "TNUT",
+    "background": "#FFFFFF",
+    "foreground": "#F64533",
+    "aliases": [
+      "Thai Nguyen University of Technology",
+      "TNUT"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://tnut.edu.vn"
+  },
+  {
+    "id": "tump",
+    "name": "Trường Đại học Y Dược (ĐH Thái Nguyên)",
+    "mark": "TUMP",
+    "background": "#FFFFFF",
+    "foreground": "#0000FC",
+    "aliases": [
+      "Thai Nguyen University of Medicine and Pharmacy",
+      "TUMP"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://tump.edu.vn"
+  },
+  {
+    "id": "hdiu",
+    "name": "Trường Đại học Đông Đô",
+    "mark": "HDIU",
+    "background": "#FFFFFF",
+    "foreground": "#116736",
+    "aliases": [
+      "Dong Do University",
+      "HDIU"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hdiu.edu.vn"
+  },
+  {
+    "id": "hpuq",
+    "name": "Trường Đại học Quản lý và Công nghệ Hải Phòng",
+    "mark": "QLV",
+    "background": "#FFFFFF",
+    "foreground": "#0083C2",
+    "aliases": [
+      "Hai Phong Management and Technology University",
+      "HPMTU"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://www.hpu.edu.vn"
+  },
+  {
+    "id": "hue-university",
+    "name": "Đại học Huế",
+    "mark": "HUE",
+    "background": "#FFFFFF",
+    "foreground": "#EE1C24",
+    "aliases": [
+      "Hue University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hueuni.edu.vn"
+  },
+  {
+    "id": "husc",
+    "name": "Trường Đại học Khoa học, Đại học Huế",
+    "mark": "HUSC",
+    "background": "#FFFFFF",
+    "foreground": "#143980",
+    "aliases": [
+      "Hue University of Sciences",
+      "HUSC"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://husc.edu.vn"
+  },
+  {
+    "id": "hce",
+    "name": "Trường Đại học Kinh tế, Đại học Huế",
+    "mark": "HCE",
+    "background": "#FFFFFF",
+    "foreground": "#264093",
+    "aliases": [
+      "Hue University College of Economics"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hce.edu.vn"
+  },
+  {
+    "id": "hul",
+    "name": "Trường Đại học Luật, Đại học Huế",
+    "mark": "HUL",
+    "background": "#FFFFFF",
+    "foreground": "#BC2F00",
+    "aliases": [
+      "Hue University of Law"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hul.edu.vn"
+  },
+  {
+    "id": "hua",
+    "name": "Trường Đại học Nghệ thuật, Đại học Huế",
+    "mark": "HUA",
+    "background": "#FFFFFF",
+    "foreground": "#AE1325",
+    "aliases": [
+      "Hue University of Arts"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
     ]
+  },
+  {
+    "id": "hucfl",
+    "name": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "mark": "NNH",
+    "background": "#FFFFFF",
+    "foreground": "#F21D1D",
+    "aliases": [
+      "Hue University College of Foreign Languages",
+      "HUFLIS"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://huflis.edu.vn"
+  },
+  {
+    "id": "huaf",
+    "name": "Trường Đại học Nông Lâm, Đại học Huế",
+    "mark": "HUAF",
+    "background": "#FFFFFF",
+    "foreground": "#028001",
+    "aliases": [
+      "Hue University of Agriculture and Forestry",
+      "HUAF"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://huaf.edu.vn"
+  },
+  {
+    "id": "huce",
+    "name": "Trường Đại học Sư phạm, Đại học Huế",
+    "mark": "HUCE",
+    "background": "#FFFFFF",
+    "foreground": "#D9251D",
+    "aliases": [
+      "Hue University College of Education",
+      "HUCE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://dhsphue.edu.vn"
+  },
+  {
+    "id": "hume",
+    "name": "Trường Đại học Y Dược, Đại học Huế",
+    "mark": "YDH",
+    "background": "#FFFFFF",
+    "foreground": "#1B61A4",
+    "aliases": [
+      "Hue University of Medicine and Pharmacy"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://huemed-univ.edu.vn"
+  },
+  {
+    "id": "huht",
+    "name": "Trường Du lịch, Đại học Huế",
+    "mark": "HUHT",
+    "background": "#FFFFFF",
+    "foreground": "#314D90",
+    "aliases": [
+      "Hue University School of Tourism",
+      "HUHT"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ]
+  },
+  {
+    "id": "udn",
+    "name": "Đại học Đà Nẵng",
+    "mark": "UDN",
+    "background": "#FFFFFF",
+    "foreground": "#054770",
+    "aliases": [
+      "The University of Danang"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://udn.vn"
+  },
+  {
+    "id": "dut",
+    "name": "Trường Đại học Bách khoa, Đại học Đà Nẵng",
+    "mark": "DUT",
+    "background": "#FFFFFF",
+    "foreground": "#CC0102",
+    "aliases": [
+      "Danang University of Science and Technology"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://dut.udn.vn"
+  },
+  {
+    "id": "dnufl",
+    "name": "Trường Đại học Ngoại ngữ, Đại học Đà Nẵng",
+    "mark": "DUFL",
+    "background": "#FFFFFF",
+    "foreground": "#062A7A",
+    "aliases": [
+      "Danang University of Foreign Language Studies",
+      "DUFL"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ufl.udn.vn"
+  },
+  {
+    "id": "dnute",
+    "name": "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng",
+    "mark": "SPK",
+    "background": "#FFFFFF",
+    "foreground": "#035ABB",
+    "aliases": [
+      "Danang University of Technology and Education",
+      "DNUTE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ute.udn.vn"
+  },
+  {
+    "id": "vku",
+    "name": "Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn",
+    "mark": "VKU",
+    "background": "#FFFFFF",
+    "foreground": "#262626",
+    "aliases": [
+      "Vietnam-Korea University of Information and Communication Technology"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vku.udn.vn"
+  },
+  {
+    "id": "dumtp",
+    "name": "Trường Đại học Kỹ thuật Y Dược Đà Nẵng",
+    "mark": "KTY",
+    "background": "#FFFFFF",
+    "foreground": "#E82028",
+    "aliases": [
+      "Danang University of Medical Technology and Pharmacy",
+      "DUMTP"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ydn.edu.vn"
+  },
+  {
+    "id": "dsu",
+    "name": "Trường Đại học Thể dục Thể thao Đà Nẵng",
+    "mark": "DSU",
+    "background": "#FFFFFF",
+    "foreground": "#202A7D",
+    "aliases": [
+      "Danang Sport University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://dsu.edu.vn"
+  },
+  {
+    "id": "dtu",
+    "name": "Đại học Duy Tân",
+    "mark": "DTU",
+    "background": "#FFFFFF",
+    "foreground": "#C7383E",
+    "aliases": [
+      "Duy Tan University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://duytan.edu.vn"
+  },
+  {
+    "id": "adu",
+    "name": "Trường Đại học Kiến trúc Đà Nẵng",
+    "mark": "KTĐ",
+    "background": "#FFFFFF",
+    "foreground": "#BD230A",
+    "aliases": [
+      "Danang Architecture University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ]
+  },
+  {
+    "id": "pxu",
+    "name": "Trường Đại học Phú Xuân",
+    "mark": "PXU",
+    "background": "#FFFFFF",
+    "foreground": "#A51D31",
+    "aliases": [
+      "Phu Xuan University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://pxu.edu.vn"
+  },
+  {
+    "id": "pyu",
+    "name": "Trường Đại học Phú Yên",
+    "mark": "PYU",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [
+      "Phu Yen University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://pyu.edu.vn"
+  },
+  {
+    "id": "muce",
+    "name": "Trường Đại học Xây dựng Miền Trung",
+    "mark": "MUCE",
+    "background": "#FFFFFF",
+    "foreground": "#00447D",
+    "aliases": [
+      "Mien Trung University of Civil Engineering",
+      "MUCE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://muce.edu.vn"
+  },
+  {
+    "id": "hue-academy-of-music",
+    "name": "Học viện Âm nhạc Huế",
+    "mark": "HAM",
+    "background": "#FFFFFF",
+    "foreground": "#832D72",
+    "aliases": [
+      "Hue Academy of Music"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ]
+  },
+  {
+    "id": "vnuhcm",
+    "name": "Đại học Quốc gia Thành phố Hồ Chí Minh",
+    "mark": "QGT",
+    "background": "#FFFFFF",
+    "foreground": "#282F69",
+    "aliases": [
+      "Vietnam National University Ho Chi Minh City",
+      "VNU-HCM"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vnuhcm.edu.vn"
+  },
+  {
+    "id": "hcmut",
+    "name": "Trường Đại học Bách khoa, ĐHQG-HCM",
+    "mark": "BKĐ",
+    "background": "#FFFFFF",
+    "foreground": "#148BDB",
+    "aliases": [
+      "VNUHCM-University of Technology",
+      "HCMUT"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hcmut.edu.vn"
+  },
+  {
+    "id": "hcmus",
+    "name": "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
+    "mark": "KHT",
+    "background": "#FFFFFF",
+    "foreground": "#003F88",
+    "aliases": [
+      "VNUHCM-University of Science",
+      "HCMUS"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hcmus.edu.vn"
+  },
+  {
+    "id": "uel",
+    "name": "Trường Đại học Kinh tế - Luật, ĐHQG-HCM",
+    "mark": "UEL",
+    "background": "#FFFFFF",
+    "foreground": "#134F8C",
+    "aliases": [
+      "VNUHCM-University of Economics and Law"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://uel.edu.vn"
+  },
+  {
+    "id": "hcmue",
+    "name": "Trường Đại học Sư phạm Thành phố Hồ Chí Minh",
+    "mark": "SPT",
+    "background": "#FFFFFF",
+    "foreground": "#0C4874",
+    "aliases": [
+      "Ho Chi Minh City University of Education",
+      "HCMUE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hcmue.edu.vn"
+  },
+  {
+    "id": "ump",
+    "name": "Đại học Y Dược Thành phố Hồ Chí Minh",
+    "mark": "YDS",
+    "background": "#FFFFFF",
+    "foreground": "#3796D0",
+    "aliases": [
+      "Ho Chi Minh City University of Medicine and Pharmacy"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ump.edu.vn"
+  },
+  {
+    "id": "iuh",
+    "name": "Trường Đại học Công nghiệp Thành phố Hồ Chí Minh",
+    "mark": "IUH",
+    "background": "#FFFFFF",
+    "foreground": "#153898",
+    "aliases": [
+      "Industrial University of Ho Chi Minh City"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://iuh.edu.vn"
+  },
+  {
+    "id": "huit",
+    "name": "Trường Đại học Công Thương Thành phố Hồ Chí Minh",
+    "mark": "HUIT",
+    "background": "#FFFFFF",
+    "foreground": "#04549F",
+    "aliases": [
+      "Ho Chi Minh City University of Industry and Trade",
+      "HUIT"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://huit.edu.vn"
+  },
+  {
+    "id": "uth",
+    "name": "Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh",
+    "mark": "UTH",
+    "background": "#FFFFFF",
+    "foreground": "#E81820",
+    "aliases": [
+      "University of Transport Ho Chi Minh City"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ut.edu.vn"
+  },
+  {
+    "id": "uah",
+    "name": "Trường Đại học Kiến trúc Thành phố Hồ Chí Minh",
+    "mark": "UAH",
+    "background": "#FFFFFF",
+    "foreground": "#8D3132",
+    "aliases": [
+      "University of Architecture Ho Chi Minh City"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://uah.edu.vn"
+  },
+  {
+    "id": "ush",
+    "name": "Trường Đại học Thể dục Thể thao Thành phố Hồ Chí Minh",
+    "mark": "USH",
+    "background": "#FFFFFF",
+    "foreground": "#ED3235",
+    "aliases": [
+      "University of Sports Ho Chi Minh City"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ush.edu.vn"
+  },
+  {
+    "id": "vhs",
+    "name": "Trường Đại học Văn hóa Thành phố Hồ Chí Minh",
+    "mark": "VHS",
+    "background": "#FFFFFF",
+    "foreground": "#204098",
+    "aliases": [
+      "Ho Chi Minh City University of Culture"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ]
+  },
+  {
+    "id": "hca",
+    "name": "Học viện Cán bộ Thành phố Hồ Chí Minh",
+    "mark": "HCA",
+    "background": "#FFFFFF",
+    "foreground": "#E8211F",
+    "aliases": [
+      "Ho Chi Minh Cadre Academy"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ]
+  },
+  {
+    "id": "stu",
+    "name": "Trường Đại học Công nghệ Sài Gòn",
+    "mark": "STU",
+    "background": "#FFFFFF",
+    "foreground": "#ED1B23",
+    "aliases": [
+      "Saigon Technology University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://stu.edu.vn"
+  },
+  {
+    "id": "gdu",
+    "name": "Trường Đại học Gia Định",
+    "mark": "GDU",
+    "background": "#FFFFFF",
+    "foreground": "#1C3861",
+    "aliases": [
+      "Gia Dinh University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://giadinh.edu.vn"
+  },
+  {
+    "id": "hsu",
+    "name": "Trường Đại học Hoa Sen",
+    "mark": "HSU",
+    "background": "#FFFFFF",
+    "foreground": "#005DAC",
+    "aliases": [
+      "Hoa Sen University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hoasen.edu.vn"
+  },
+  {
+    "id": "dhv",
+    "name": "Trường Đại học Hùng Vương Thành phố Hồ Chí Minh",
+    "mark": "DHV",
+    "background": "#FFFFFF",
+    "foreground": "#182B65",
+    "aliases": [
+      "Hung Vuong University Ho Chi Minh City"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ]
+  },
+  {
+    "id": "huflit",
+    "name": "Trường Đại học Ngoại ngữ - Tin học Thành phố Hồ Chí Minh",
+    "mark": "NNT",
+    "background": "#FFFFFF",
+    "foreground": "#17469E",
+    "aliases": [
+      "Ho Chi Minh City University of Foreign Language and Information Technology",
+      "HUFLIT"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://huflit.edu.vn"
+  },
+  {
+    "id": "umt",
+    "name": "Trường Đại học Quản lý và Công nghệ Thành phố Hồ Chí Minh",
+    "mark": "UMT",
+    "background": "#FFFFFF",
+    "foreground": "#1D376C",
+    "aliases": [
+      "University of Management and Technology Ho Chi Minh City"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://umt.edu.vn"
+  },
+  {
+    "id": "hiu",
+    "name": "Trường Đại học Quốc tế Hồng Bàng",
+    "mark": "HIU",
+    "background": "#FFFFFF",
+    "foreground": "#C4161C",
+    "aliases": [
+      "Hong Bang International University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hiu.vn"
+  },
+  {
+    "id": "tdmu",
+    "name": "Trường Đại học Thủ Dầu Một",
+    "mark": "TDMU",
+    "background": "#FFFFFF",
+    "foreground": "#32409A",
+    "aliases": [
+      "Thu Dau Mot University",
+      "TDMU"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://tdmu.edu.vn"
+  },
+  {
+    "id": "vgu",
+    "name": "Trường Đại học Việt Đức",
+    "mark": "VGU",
+    "background": "#FFFFFF",
+    "foreground": "#F5821F",
+    "aliases": [
+      "Vietnamese-German University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vgu.edu.vn"
+  },
+  {
+    "id": "eiu",
+    "name": "Trường Đại học Quốc tế Miền Đông",
+    "mark": "EIU",
+    "background": "#FFFFFF",
+    "foreground": "#134169",
+    "aliases": [
+      "Eastern International University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://eiu.edu.vn"
+  },
+  {
+    "id": "lhu",
+    "name": "Trường Đại học Lạc Hồng",
+    "mark": "LHU",
+    "background": "#FFFFFF",
+    "foreground": "#8D1D41",
+    "aliases": [
+      "Lac Hong University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://lhu.edu.vn"
+  },
+  {
+    "id": "bvu",
+    "name": "Trường Đại học Bà Rịa - Vũng Tàu",
+    "mark": "BVU",
+    "background": "#FFFFFF",
+    "foreground": "#0C3F6A",
+    "aliases": [
+      "Ba Ria - Vung Tau University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://bvu.edu.vn"
+  },
+  {
+    "id": "dthu",
+    "name": "Trường Đại học Đồng Tháp",
+    "mark": "DTU",
+    "background": "#FFFFFF",
+    "foreground": "#0176BE",
+    "aliases": [
+      "Dong Thap University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://dthu.edu.vn"
+  },
+  {
+    "id": "vlute",
+    "name": "Trường Đại học Công nghệ Kỹ thuật Vĩnh Long",
+    "mark": "CNK",
+    "background": "#FFFFFF",
+    "foreground": "#00BB2C",
+    "aliases": [
+      "Vinh Long University of Technology Education",
+      "VLUTE"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://vlute.edu.vn"
+  },
+  {
+    "id": "mku",
+    "name": "Trường Đại học Cửu Long",
+    "mark": "MKU",
+    "background": "#FFFFFF",
+    "foreground": "#D9161C",
+    "aliases": [
+      "Mekong University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://mku.edu.vn"
+  },
+  {
+    "id": "mtu",
+    "name": "Trường Đại học Xây dựng Miền Tây",
+    "mark": "MTU",
+    "background": "#FFFFFF",
+    "foreground": "#3062AC",
+    "aliases": [
+      "Mien Tay University of Civil Engineering"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://mtu.edu.vn"
+  },
+  {
+    "id": "ctut",
+    "name": "Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
+    "mark": "CTUT",
+    "background": "#FFFFFF",
+    "foreground": "#264580",
+    "aliases": [
+      "Can Tho University of Technology",
+      "CTUT"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://ctut.edu.vn"
+  },
+  {
+    "id": "taydo",
+    "name": "Trường Đại học Tây Đô",
+    "mark": "TDU",
+    "background": "#FFFFFF",
+    "foreground": "#CD0046",
+    "aliases": [
+      "Tay Do University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://tdu.edu.vn"
+  },
+  {
+    "id": "dirtycoins",
+    "name": "DirtyCoins (DICO)",
+    "mark": "D(",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://dico.vn"
+  },
+  {
+    "id": "swe",
+    "name": "SWE",
+    "mark": "SWE",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://swe.vn"
+  },
+  {
+    "id": "degrey",
+    "name": "Degrey",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://degrey.vn"
+  },
+  {
+    "id": "levents",
+    "name": "Levents",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://levents.asia/"
+  },
+  {
+    "id": "hades",
+    "name": "HADES",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://hades.vn"
+  },
+  {
+    "id": "paradox",
+    "name": "Paradox",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://paradox.vn"
+  },
+  {
+    "id": "tsun",
+    "name": "TSUN",
+    "mark": "TSUN",
+    "background": "#FFFFFF",
+    "foreground": "#007A37",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://tsun.vn"
+  },
+  {
+    "id": "owen",
+    "name": "Owen",
+    "mark": "OWEN",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://owen.vn"
+  },
+  {
+    "id": "lider",
+    "name": "LIDER",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://www.lider.vn"
+  },
+  {
+    "id": "teelab",
+    "name": "Teelab",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://teelab.vn"
+  },
+  {
+    "id": "street-gang",
+    "name": "Street Gang",
+    "mark": "SG",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://streetgang.vn"
+  },
+  {
+    "id": "cocosin",
+    "name": "COCOSIN",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#404041",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://cocosin.vn"
+  },
+  {
+    "id": "clownz",
+    "name": "ClownZ",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://clownz.vn"
+  },
+  {
+    "id": "dottie",
+    "name": "Dottie",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://dottie.vn"
+  },
+  {
+    "id": "floralpunk",
+    "name": "Floralpunk",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://floralpunk.com"
+  },
+  {
+    "id": "bad-rabbit",
+    "name": "Bad Rabbit",
+    "mark": "BR",
+    "background": "#FFFFFF",
+    "foreground": "#ED2C7F",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://badrabbit.vn/"
+  },
+  {
+    "id": "lee-and-tee",
+    "name": "Lee & Tee",
+    "mark": "LT",
+    "background": "#FFFFFF",
+    "foreground": "#002C3F",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://leeandtee.vn/"
+  },
+  {
+    "id": "lamer",
+    "name": "Lamer",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#1F1A17",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://lamerfashion.com/"
+  },
+  {
+    "id": "canifa",
+    "name": "Canifa",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#E2231A",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://canifa.com"
+  },
+  {
+    "id": "elise",
+    "name": "Elise",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#A68242",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://elise.vn"
+  },
+  {
+    "id": "yody",
+    "name": "Yody",
+    "mark": "YODY",
+    "background": "#FFFFFF",
+    "foreground": "#2A2A86",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://yody.vn"
+  },
+  {
+    "id": "coolmate",
+    "name": "Coolmate",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://www.coolmate.me"
+  },
+  {
+    "id": "viet-tien",
+    "name": "Việt Tiến",
+    "mark": "VT",
+    "background": "#FFFFFF",
+    "foreground": "#2F4F89",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://viettien.vn"
+  },
+  {
+    "id": "aristino",
+    "name": "Aristino",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#241E20",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://aristino.com"
+  },
+  {
+    "id": "vascara",
+    "name": "Vascara",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#25282B",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5661"
+    ],
+    "website": "https://www.vascara.com"
+  },
+  {
+    "id": "juno",
+    "name": "Juno",
+    "mark": "JUNO",
+    "background": "#FFFFFF",
+    "foreground": "#EC3129",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5661"
+    ],
+    "website": "https://juno.vn"
+  },
+  {
+    "id": "ananas",
+    "name": "Ananas",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#231F20",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5661"
+    ],
+    "website": "https://ananas.vn"
+  },
+  {
+    "id": "eva-de-eva",
+    "name": "Eva de Eva",
+    "mark": "EDE",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://evadeeva.com.vn/"
+  },
+  {
+    "id": "may-10",
+    "name": "May 10",
+    "mark": "M1",
+    "background": "#FFFFFF",
+    "foreground": "#0A66AE",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://may10.vn"
+  },
+  {
+    "id": "novelty",
+    "name": "Novelty",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#13233D",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://novelty.com.vn"
+  },
+  {
+    "id": "bitis",
+    "name": "Biti's",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#034EA0",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5661"
+    ],
+    "website": "https://bitis.com.vn/"
+  },
+  {
+    "id": "sixdo",
+    "name": "Sixdo",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://sixdo.vn"
+  },
+  {
+    "id": "couple-tx",
+    "name": "Couple TX",
+    "mark": "CT",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://coupletx.com"
+  },
+  {
+    "id": "4men",
+    "name": "4MEN",
+    "mark": "4MEN",
+    "background": "#FFFFFF",
+    "foreground": "#213529",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://4men.com.vn"
+  },
+  {
+    "id": "marc-fashion",
+    "name": "Marc Fashion",
+    "mark": "MF",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://marcfashion.vn"
+  },
+  {
+    "id": "highway-menswear",
+    "name": "Highway Menswear",
+    "mark": "HM",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://highwaymenswear.com/"
+  },
+  {
+    "id": "torano",
+    "name": "Torano",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://torano.vn/"
+  },
+  {
+    "id": "ninomaxx",
+    "name": "Ninomaxx",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://ninomaxxconcept.com/"
+  },
+  {
+    "id": "vina-giay",
+    "name": "Vina-Giầy",
+    "mark": "VG",
+    "background": "#FFFFFF",
+    "foreground": "#ED3237",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5661"
+    ],
+    "website": "https://vinagiay.vn"
+  },
+  {
+    "id": "libe-workshop",
+    "name": "Libé Workshop",
+    "mark": "LW",
+    "background": "#FFFFFF",
+    "foreground": "#231F20",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://libeworkshop.com/"
+  },
+  {
+    "id": "pnj",
+    "name": "PNJ",
+    "mark": "PNJ",
+    "background": "#FFFFFF",
+    "foreground": "#003068",
+    "aliases": [],
+    "category": "Jewelry",
+    "mccs": [
+      "5944"
+    ],
+    "website": "https://www.pnj.com.vn"
+  },
+  {
+    "id": "doji",
+    "name": "DOJI",
+    "mark": "DOJI",
+    "background": "#FFFFFF",
+    "foreground": "#D71F30",
+    "aliases": [],
+    "category": "Jewelry",
+    "mccs": [
+      "5944"
+    ],
+    "website": "https://doji.vn"
+  },
+  {
+    "id": "phu-quy",
+    "name": "Phú Quý",
+    "mark": "PQ",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Jewelry",
+    "mccs": [
+      "5944"
+    ],
+    "website": "https://phuquygroup.vn"
+  },
+  {
+    "id": "vincom-retail",
+    "name": "Vincom Retail",
+    "mark": "VR",
+    "background": "#FFFFFF",
+    "foreground": "#D02028",
+    "aliases": [],
+    "category": "Malls",
+    "mccs": [
+      "5311"
+    ],
+    "website": "https://vincom.com.vn"
+  },
+  {
+    "id": "hacom",
+    "name": "Hacom",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#EE1C25",
+    "aliases": [],
+    "category": "Electronics chains",
+    "mccs": [
+      "5732"
+    ],
+    "website": "https://hacom.vn"
+  },
+  {
+    "id": "satra",
+    "name": "Satra",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#E81820",
+    "aliases": [],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411"
+    ],
+    "website": "https://www.satra.com.vn"
+  },
+  {
+    "id": "bsmart",
+    "name": "B's Mart",
+    "mark": "BM",
+    "background": "#FFFFFF",
+    "foreground": "#626366",
+    "aliases": [],
+    "category": "Convenience",
+    "mccs": [
+      "5499"
+    ],
+    "website": "https://www.bsmart.vn"
+  },
+  {
+    "id": "hung-vuong-plaza",
+    "name": "Hùng Vương Plaza",
+    "mark": "HVP",
+    "background": "#FFFFFF",
+    "foreground": "#0B119B",
+    "aliases": [],
+    "category": "Malls",
+    "mccs": [
+      "5311"
+    ],
+    "website": "https://hungvuongplaza.vn"
+  },
+  {
+    "id": "medicare",
+    "name": "Medicare",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#652C89",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "website": "https://www.medicare.vn"
+  },
+  {
+    "id": "innisfree",
+    "name": "Innisfree",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#357D52",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "website": "https://www.innisfree.com.vn"
+  },
+  {
+    "id": "owndays",
+    "name": "OWNDAYS",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Eyewear",
+    "mccs": [
+      "8043"
+    ],
+    "website": "https://www.owndays.com"
+  },
+  {
+    "id": "watsons",
+    "name": "Watsons",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#E42313",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "website": "https://www.watsonsasia.com"
+  },
+  {
+    "id": "muji",
+    "name": "MUJI",
+    "mark": "MUJI",
+    "background": "#FFFFFF",
+    "foreground": "#7F0019",
+    "aliases": [],
+    "category": "Furniture",
+    "mccs": [
+      "5712"
+    ],
+    "website": "https://www.ryohin-keikaku.jp"
+  },
+  {
+    "id": "takashimaya",
+    "name": "Takashimaya",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#EE1D23",
+    "aliases": [],
+    "category": "Malls",
+    "mccs": [
+      "5311"
+    ],
+    "website": "https://www.takashimaya.co.jp"
+  },
+  {
+    "id": "kingfoodmart",
+    "name": "Kingfoodmart",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#F16420",
+    "aliases": [],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411"
+    ],
+    "website": "https://kingfoodmart.com/"
+  },
+  {
+    "id": "hapro",
+    "name": "Hapro",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#117C49",
+    "aliases": [],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411"
+    ],
+    "website": "https://haprogroup.vn/"
+  },
+  {
+    "id": "meat-deli",
+    "name": "Meat Deli",
+    "mark": "MD",
+    "background": "#FFFFFF",
+    "foreground": "#ED2327",
+    "aliases": [],
+    "category": "Supermarkets",
+    "mccs": [
+      "5411"
+    ],
+    "website": "https://meatdeli.com.vn/"
+  },
+  {
+    "id": "the-gioi-skinfood",
+    "name": "Thế Giới Skinfood",
+    "mark": "TGS",
+    "background": "#FFFFFF",
+    "foreground": "#1F3A7D",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "website": "https://thegioiskinfood.com/"
+  },
+  {
+    "id": "con-cung",
+    "name": "Con Cưng",
+    "mark": "CC",
+    "background": "#FFFFFF",
+    "foreground": "#EE3E80",
+    "aliases": [],
+    "category": "Mom & baby",
+    "mccs": [
+      "5641"
+    ],
+    "website": "https://concung.com/"
+  },
+  {
+    "id": "kids-plaza",
+    "name": "Kids Plaza",
+    "mark": "KP",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Mom & baby",
+    "mccs": [
+      "5641"
+    ],
+    "website": "https://www.kidsplaza.vn/"
+  },
+  {
+    "id": "crescent-mall",
+    "name": "Crescent Mall",
+    "mark": "CM",
+    "background": "#FFFFFF",
+    "foreground": "#E61D23",
+    "aliases": [],
+    "category": "Malls",
+    "mccs": [
+      "5311"
+    ],
+    "website": "https://www.crescentmall.com.vn/"
+  },
+  {
+    "id": "pet-mart",
+    "name": "Pet Mart",
+    "mark": "PM",
+    "background": "#FFFFFF",
+    "foreground": "#DA1F24",
+    "aliases": [],
+    "category": "Pets",
+    "mccs": [
+      "5995"
+    ],
+    "website": "https://www.petmart.vn/"
+  },
+  {
+    "id": "dnu",
+    "name": "Trường Đại học Đại Nam",
+    "mark": "DNU",
+    "background": "#FFFFFF",
+    "foreground": "#F57200",
+    "aliases": [
+      "Dai Nam University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://dainam.edu.vn"
+  },
+  {
+    "id": "hcmussh",
+    "name": "Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG-HCM",
+    "mark": "USSH",
+    "background": "#FFFFFF",
+    "foreground": "#1F4696",
+    "aliases": [
+      "VNUHCM-University of Social Sciences and Humanities",
+      "USSH"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hcmussh.edu.vn"
+  },
+  {
+    "id": "hub",
+    "name": "Trường Đại học Ngân hàng Thành phố Hồ Chí Minh",
+    "mark": "HUB",
+    "background": "#FFFFFF",
+    "foreground": "#1F3368",
+    "aliases": [
+      "Ho Chi Minh City University of Banking"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://hub.edu.vn"
+  },
+  {
+    "id": "siu",
+    "name": "Trường Đại học Quốc tế Sài Gòn",
+    "mark": "SIU",
+    "background": "#FFFFFF",
+    "foreground": "#ED3237",
+    "aliases": [
+      "Saigon International University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://siu.edu.vn"
+  },
+  {
+    "id": "kgu",
+    "name": "Trường Đại học Kiên Giang",
+    "mark": "KGU",
+    "background": "#FFFFFF",
+    "foreground": "#1A6680",
+    "aliases": [
+      "Kien Giang University"
+    ],
+    "category": "Universities",
+    "mccs": [
+      "8220"
+    ],
+    "website": "https://kgu.edu.vn"
+  },
+  {
+    "id": "nem",
+    "name": "NEM",
+    "mark": "NEM",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "website": "https://nem.vn"
   }
 ]

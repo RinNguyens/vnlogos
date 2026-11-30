@@ -14,6 +14,8 @@ const inline = await import(pathToFileURL(join(pkgDir, "dist/inline/index.js")).
 assert.ok(esm.brands.length >= 99, "brands");
 assert.ok(esm.banks.length >= 39, "banks");
 assert.ok(esm.brands.every((b) => b.logo), "every brand has a tile");
+assert.ok(esm.banks.every((b) => b.website), "every bank has its official homepage");
+assert.ok(esm.brands.filter((b) => b.website).length >= 170, "most brands have their official homepage");
 assert.ok(esm.dishes.length >= 36, "dishes");
 assert.ok(esm.dishes.every((d) => d.logos.icon && d.logos.seal), "every dish has an icon and a seal");
 assert.deepEqual(new Set(esm.dishes.map((d) => d.region)), new Set(["bac", "trung", "nam"]));

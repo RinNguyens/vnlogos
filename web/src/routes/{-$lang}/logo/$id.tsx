@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { LogoCard } from "@/components/site/logo-card"
 import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, Seg, Show, SideCta, Swatch, SvgSource,
-  UseBlock, UseSection, ViewerFoot, copySvg, useFileText, type Bg, type Download, type Fact,
+  UseBlock, UseSection, ViewerFoot, copySvg, siteLabel, useFileText, type Bg, type Download, type Fact,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
@@ -114,9 +114,12 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     ? [["color", "Tile"], ["mono", t("Mono", "Một màu")]]
     : color ? [["color", t("Colour", "Màu")], ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
 
+  const siteLink = (url: string) => <a href={url} rel="noopener" target="_blank" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{siteLabel(url)} <ArrowUpRightIcon className="size-[13px]" /></a>
+  const websiteFact: Fact[] = e.website ? [[t("Website", "Website"), siteLink(e.website)]] : []
   const facts: Fact[] = brand ? [
     [t("Brand colour", "Màu thương hiệu"), <Swatch label={t("brand colour", "màu thương hiệu")} hex={brand.background} id={e.id} />],
     [t("Mark colour", "Màu biểu tượng"), <Swatch label={t("mark colour", "màu biểu tượng")} hex={brand.foreground} id={e.id} />],
+    ...websiteFact,
     [t("Category", "Nhóm"), <Mini to={cats(brand.category)}>{catName(lang, brand.category)}</Mini>],
     ["MCC", brand.mccs.map((m) => <Mini key={m}>{m}</Mini>)],
     ...(brand.aliases.length ? [[t("On statements", "Trên sao kê"), brand.aliases.slice(0, 4).map((a) => <Mini key={a}>{a}</Mini>)] as Fact] : []),
@@ -124,6 +127,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   ] : [
     [t("Brand colour", "Màu thương hiệu"), <Swatch label={t("brand colour", "màu thương hiệu")} hex={bank!.color} id={e.id} />],
     [t("Accent", "Màu phụ"), <Swatch label={t("accent colour", "màu phụ")} hex={bank!.accent} id={e.id} />],
+    ...websiteFact,
     [t("Category", "Nhóm"), <Mini to={cats("Banks")}>{catName(lang, "Banks")}</Mini>],
     [t("Files", "File"), files.length ? files.map(([v, x]) => `${v} ${x.format.toUpperCase()}`).join(" · ") : t("None yet", "Chưa có")],
     [t("One colour", "Một màu"), bank!.oneColour ? t("Yes, as a CSS mask", "Có, qua CSS mask") : color ? t("No, the file has a solid box", "Không, file có nền đặc") : t("None yet", "Chưa có")],
@@ -155,7 +159,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   return (
     <main id="main" className={FRAME}>
-      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), cats(group)], [e.name, ""]]} title={`${e.name} logo`} desc={desc} />
+      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), cats(group)], [e.name, ""]]} title={`${e.name} logo`} desc={desc} website={e.website} />
       <Show brand={brandBg} side={<>
         <Facts facts={facts} />
         <SponsorSide />

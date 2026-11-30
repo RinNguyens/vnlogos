@@ -31,3 +31,9 @@ The other 102 brand tiles and 19 bank wordmarks in the library only existed as P
 - `logos/ngan-hang/<id>.svg` and `<id>-mono.svg`: bank wordmarks with a clear ground, the same size as the PNG.
 - The 18 `not_found` companies above now have `logos/<group>/<id>-tile.svg` too, listed under `monograms` in `traced.json`: it is the library's letter tile (e.g. "HB"), a placeholder, not the company's logo. Their entries in `sources.json` stay `not_found`.
 - `logos/ngan-hang/ncb.svg`: the library has no NCB logo, so it was traced from the official PNG in the ncb-bank.vn header (white wordmark, for a dark ground); the link and SHA-256 are in `traced.json`.
+
+## Universities, fashion labels and shop chains · Đại học, thời trang, chuỗi cửa hàng (12/2026)
+
+174 more logos, listed in `sources.json` with `"method": "redrawn"`: 111 universities and academies (`logos/dai-hoc/`), 41 Vietnamese fashion and shoe labels (`logos/thoi-trang/`) and 22 shop chains, malls and jewellers (in their shop groups). Each was redrawn by hand as vector from the logo image on the school's or brand's own website or its Wikipedia infobox, checked side by side with that image, with lettering turned into paths. Only exact redraws are here: logos that had to be simplified, seasonal or anniversary versions, logos whose colours had to be guessed from a white-only source, and emblems built on the national emblem or army or police insignia were left out.
+
+Thêm 174 logo vẽ lại (`"method": "redrawn"`): 111 trường đại học, học viện, 41 nhãn thời trang và giày Việt, 22 chuỗi cửa hàng, trung tâm thương mại, trang sức. Mỗi logo được vẽ tay thành vector từ ảnh logo trên website chính thức hoặc infobox Wikipedia, so cạnh nhau với ảnh gốc, chữ đổi thành path. Chỉ những bản vẽ đúng nguyên mẫu được đưa vào; bản phải giản lược, logo kỷ niệm, logo phải đoán màu vì nguồn chỉ có bản trắng, và huy hiệu có quốc huy, quân hiệu, công an hiệu thì không đưa vào.
