@@ -16,3 +16,32 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: npm pack --dry-run
+
+  # native/assets must match data/ and logos/: run `npm run native` on a Mac and commit.
+  native-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - run: node scripts/native.mjs --check
+
+  swift:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Unit tests, Compose snapshots and the release AAR
+        working-directory: native/android
+        run: ./gradlew --no-daemon :vnlogos:testDebugUnitTest :vnlogos:assembleRelease

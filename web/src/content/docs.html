@@ -14,6 +14,7 @@
       <a href="#files">Files and data URIs</a>
       <a href="#react">React helpers</a>
       <a href="#vue-svelte">Vue and Svelte</a>
+      <a href="#native">Swift and Android</a>
       <a href="#dishes">Dishes</a>
       <h5>More</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -37,7 +38,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 
 &lt;VcbLogo height={24} /&gt;
 &lt;HighlandsLogo size={40} /&gt;</pre>
-    <p>On Vue or Svelte? The same command writes <code>.vue</code> or <code>.svelte</code> files, and the package has <a href="#vue-svelte">components for both</a>. For anything else, install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+    <p>On Vue or Svelte? The same command writes <code>.vue</code> or <code>.svelte</code> files, and the package has <a href="#vue-svelte">components for both</a>. On iOS or Android, use the <a href="#native">Swift package or Android library</a>. For anything else, install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">The npx CLI</h2>
     <p>No install needed. Every command works with <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> and <code>bunx</code>.</p>
@@ -165,6 +166,35 @@ app.use(vnlogos, { baseUrl: "/logos" });</pre>
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" size={32} /&gt;</pre>
     <p>Vue also has <code>&lt;LogoProvider base-url="/logos"&gt;</code>, and Svelte <code>&lt;LogoProvider baseUrl="/logos"&gt;</code>, for one part of a page. The Svelte components ship as <code>.svelte</code> files that your app compiles, as Svelte libraries do. To embed the logo in a file of your own instead, run <code>npx vnlogos add</code>: in a Vue or Svelte project it writes <code>VcbLogo.vue</code> or <code>VcbLogo.svelte</code>.</p>
+
+    <h2 id="native">Swift and Android</h2>
+    <p>The same logos for SwiftUI (iOS 15, macOS 12, tvOS, watchOS, visionOS) and Jetpack Compose (Android 5.0, minSdk 21). Logos and dishes come as PNG; line icons are vector paths, so they take any colour and stroke width.</p>
+    <p>In Xcode, choose <b>File › Add Package Dependencies…</b> and paste <code>https://github.com/RinNguyens/vnlogos</code>.</p>
+    <pre class="x" data-title="ContentView.swift" data-lang="js">import VNLogos
+
+BrandTile("gs25")
+BankLogo("hsbc", variant: .mono, tint: .white)
+DishLogo("pho-bo", size: 48, tile: true)
+LineIcon("khue-van-cac", size: 32, color: .orange)
+
+VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>On Android, add the library from JitPack:</p>
+    <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
+dependencyResolutionManagement {
+  repositories { maven("https://jitpack.io") }
+}
+
+// build.gradle.kts
+implementation("com.github.RinNguyens:vnlogos:v0.4.0")</pre>
+    <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
+
+BrandTile("gs25")
+BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
+DishLogo("pho-bo", tile = true)
+LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
+
+VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>Line icons follow the foreground colour (SwiftUI) or <code>LocalContentColor</code> (Compose) unless you pass a colour. <code>BankLogo</code> in mono draws the wordmark in one colour; banks without a file show their name.</p>
 
     <h2 id="dishes">Dishes</h2>
     <p>{{DISHES}} dishes from the three regions, drawn for vnlogos. Each has an icon (<code>dishes/&lt;id&gt;.svg</code>, the dish on a clear ground) and a seal (<code>dishes/&lt;id&gt;-seal.svg</code>, a round stamp with its name and hometown). Both are SVG, 200 × 200.</p>

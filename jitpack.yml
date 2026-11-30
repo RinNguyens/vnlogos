@@ -1,0 +1,5 @@
+# JitPack builds the Android library from native/android for a tag: com.github.RinNguyens:vnlogos:<tag>
+jdk:
+  - openjdk17
+install:
+  - cd native/android && ./gradlew :vnlogos:publishReleasePublicationToMavenLocal
