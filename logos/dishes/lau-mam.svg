@@ -1,42 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Lẩu mắm">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Lẩu mắm">
 <title>Lẩu mắm</title>
 <defs>
-<symbol id="lau-mam-sSteam" viewBox="0 0 60 60"><g fill="none" stroke="#9AA6BD" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M15 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -24"/><path d="M30 58 c-8 -12 8 -18 0 -30 c-5 -8 4 -14 2 -26"/><path d="M45 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -22"/></g></symbol>
-<radialGradient id="lau-mam-gShadow"><stop offset="0" stop-color="#1C2541" stop-opacity=".32"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
-<linearGradient id="lau-mam-gMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A929F"/><stop offset=".35" stop-color="#EEF1F5"/><stop offset="1" stop-color="#959DAA"/></linearGradient>
-<radialGradient id="lau-mam-gMam" cx=".42" cy=".35" r=".72"><stop offset="0" stop-color="#C39A62"/><stop offset="1" stop-color="#6A4022"/></radialGradient>
-<symbol id="lau-mam-sShrimp" viewBox="0 0 40 30">
-<path d="M34 6 C22 0 6 4 4 16 C3 24 10 29 17 27 C13 24 12 19 16 16 C20 13 28 14 34 6Z" fill="#F07A4A" stroke="#C24A22" stroke-width="1"/>
-<path d="M30 9 C24 6 14 7 10 14 C8 18 9 22 12 25" fill="none" stroke="#FFC9A6" stroke-width="2" opacity=".8"/>
-<path d="M27 6 l-3 7 M21 5 l-1 8 M14 7 l2 8 M9 12 l5 5 M6 18 l7 2" stroke="#C24A22" stroke-width=".8"/>
-<path d="M17 27 l-5 2 l1 -4z" fill="#E0582E"/>
-</symbol>
-<symbol id="lau-mam-sChili" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#D82A20" stroke="#9E1A12" stroke-width="1"/><circle cx="10" cy="10" r="4.2" fill="#F26A4C"/><circle cx="9" cy="8.4" r=".9" fill="#F8DA7A"/><circle cx="11.6" cy="10.2" r=".9" fill="#F8DA7A"/><circle cx="9.2" cy="12" r=".9" fill="#F8DA7A"/></symbol>
+<radialGradient id="lau-mam-bong"><stop offset="0" stop-color="#1C2541" stop-opacity=".28"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
+<g id="lau-mam-ca-tim">
+<path d="M-19 -3 C-13 -9 11 -9 19 -4 C21 -1 20 3 17 4.4 C7 6.6 -11 6.6 -18 3.4 C-20.6 1.8 -20.6 -1.4 -19 -3 Z" fill="#5B2D78" stroke="#3E1A56" stroke-width=".9" stroke-linejoin="round"/>
+<path d="M-18 .4 C-9 2.8 9 2.8 18 .4 C17 3.4 14.6 4.6 11 5 C2 6 -11 5.6 -17 3 Z" fill="#ECE6C4" stroke="#B9AF84" stroke-width=".6"/>
+<path d="M-13 -5 C-4 -6.8 7 -6.6 13 -4.8" fill="none" stroke="#8A5AA8" stroke-width="1.6" stroke-linecap="round"/>
+</g>
+<g id="lau-mam-bong-sung">
+<path d="M-34 2 C-20 1 -8 -1 0 -2" fill="none" stroke="#6E8A4A" stroke-width="3.6" stroke-linecap="round"/>
+<path d="M-34 2 C-20 1 -8 -1 0 -2" fill="none" stroke="#A9C47E" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M-1 -2 C2 -8 12 -10 22 -6 C14 -2 8 1 -1 -2 Z" fill="#B4569A" stroke="#7E2E6A" stroke-width=".9" stroke-linejoin="round"/>
+<path d="M-1 -2 C4 2 14 2 22 -6 C12 -4 6 -3 -1 -2 Z" fill="#8E3A7A" stroke="#7E2E6A" stroke-width=".9" stroke-linejoin="round"/>
+<path d="M3 -5 C8 -7.6 14 -8 19 -6.4" fill="none" stroke="#E4A2D0" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M-2 -2 C1 -6 5 -7 8 -6.6 C5 -4.6 3 -2.6 -2 -2 Z M-2 -2 C1 1 5 1.6 8 .6 C5 -.6 3 -1.4 -2 -2 Z" fill="#5E9E3A" stroke="#3E7A28" stroke-width=".7"/>
+</g>
+<g id="lau-mam-dien-dien">
+<path d="M-4 0 l2.4 -3.6 l2.4 1.4 l2.4 -2.6 l2.2 3.2 l-1.2 3.4 l-3.4 .8 l-3 -.4 Z" fill="#F4C21E" stroke="#C98E0E" stroke-width=".7" stroke-linejoin="round"/>
+</g>
 </defs>
-<use href="#lau-mam-sSteam" xlink:href="#lau-mam-sSteam" x="40" y="0" width="50" height="50"/><use href="#lau-mam-sSteam" xlink:href="#lau-mam-sSteam" x="110" y="4" width="50" height="50"/>
-<ellipse cx="100" cy="182" rx="74" ry="9" fill="url(#lau-mam-gShadow)"/>
-<path d="M44 150 L52 180 H148 L156 150Z" fill="#2C2F36"/>
-<path d="M52 162 H148" stroke="#454A54" stroke-width="2"/>
-<rect x="128" y="166" width="12" height="7" rx="2" fill="#C8372D"/>
-<g fill="#5B8DEF"><path d="M70 152 c-3 -4 0 -8 2 -10 c1 4 4 6 2 10z"/><path d="M92 154 c-3 -4 0 -8 2 -10 c1 4 4 6 2 10z"/><path d="M114 154 c-3 -4 0 -8 2 -10 c1 4 4 6 2 10z"/><path d="M134 152 c-3 -4 0 -8 2 -10 c1 4 4 6 2 10z"/></g>
-<path d="M26 98 c-12 0 -14 12 -2 14" fill="none" stroke="#5E6672" stroke-width="5" stroke-linecap="round"/>
-<path d="M174 98 c12 0 14 12 2 14" fill="none" stroke="#5E6672" stroke-width="5" stroke-linecap="round"/>
-<path d="M28 96 C28 132 40 150 100 152 C160 150 172 132 172 96Z" fill="url(#lau-mam-gMetal)" stroke="#6E7682"/>
-<path d="M34 120 C60 134 140 134 166 120" stroke="#B9C0CA" stroke-width="1" fill="none"/>
-<ellipse cx="100" cy="96" rx="72" ry="23" fill="#DDE2E8" stroke="#8E96A3"/>
-<ellipse cx="100" cy="97" rx="65" ry="19" fill="url(#lau-mam-gMam)"/>
-<g stroke-linecap="round"><path d="M50 96 L18 52" stroke="#B5658E" stroke-width="4"/><path d="M58 94 L34 46" stroke="#9E5880" stroke-width="4"/><path d="M50 96 L18 52" stroke="#E2A7C4" stroke-width="1.2"/><path d="M58 94 L34 46" stroke="#D99ABA" stroke-width="1.2"/></g>
-<path d="M14 54 c-4 -8 2 -16 6 -16 c4 4 4 12 -2 18z" fill="#C46A9A"/>
-<g fill="none" stroke="#E9CFA0" stroke-width=".8"><circle cx="50" cy="100" r="2"/><circle cx="150" cy="102" r="2.4"/><circle cx="140" cy="108" r="1.4"/><circle cx="62" cy="106" r="1.6"/></g>
-<ellipse cx="66" cy="94" rx="11" ry="5" fill="#5E2E6E"/><ellipse cx="66" cy="93.6" rx="8.6" ry="3.6" fill="#E6D9BC"/>
-<ellipse cx="118" cy="104" rx="10" ry="4.6" fill="#5E2E6E"/><ellipse cx="118" cy="103.6" rx="7.8" ry="3.3" fill="#E6D9BC"/>
-<g fill="#B9A67A"><circle cx="63" cy="93" r=".7"/><circle cx="68" cy="94" r=".7"/><circle cx="116" cy="103" r=".7"/><circle cx="121" cy="104" r=".7"/></g>
-<path d="M82 102 c2 -6 16 -8 22 -2 c2 6 -8 9 -14 8 c-6 0 -9 -3 -8 -6z" fill="#F6F0E4" stroke="#8E8A84" stroke-width="1.6"/>
-<g fill="none" stroke="#FBF3EC" stroke-width="3"><ellipse cx="136" cy="92" rx="7" ry="3.6"/><ellipse cx="102" cy="88" rx="6" ry="3"/></g>
-<path d="M42 104 l16 -4 l2 4 l-16 4z" fill="#F1DCC9" stroke="#C99A7E" stroke-width=".6"/>
-<use href="#lau-mam-sShrimp" xlink:href="#lau-mam-sShrimp" x="80" y="74" width="32" height="24"/><use href="#lau-mam-sShrimp" xlink:href="#lau-mam-sShrimp" x="140" y="96" width="26" height="19"/>
-<g stroke="#4F8A2E" stroke-width="1.2"><path d="M150 84 L162 68 M156 86 L170 74"/></g>
-<g fill="#F5C518" stroke="#C99A0A" stroke-width=".5"><ellipse cx="160" cy="68" rx="4" ry="2.6" transform="rotate(-20 160 68)"/><ellipse cx="166" cy="64" rx="4" ry="2.6" transform="rotate(30 166 64)"/><ellipse cx="170" cy="72" rx="4" ry="2.6" transform="rotate(-40 170 72)"/><ellipse cx="174" cy="66" rx="3.6" ry="2.4"/><ellipse cx="156" cy="74" rx="3.6" ry="2.4" transform="rotate(50 156 74)"/><ellipse cx="148" cy="80" rx="3.6" ry="2.4" transform="rotate(10 148 80)"/><ellipse cx="164" cy="78" rx="3.4" ry="2.2" transform="rotate(-10 164 78)"/></g>
-<path d="M118 82 c6 -6 14 -2 10 4 c-4 4 -12 2 -10 -4z" fill="none" stroke="#D9E6AE" stroke-width="3"/>
-<use href="#lau-mam-sChili" xlink:href="#lau-mam-sChili" x="72" y="104" width="10" height="7"/>
+<ellipse cx="100" cy="171" rx="94" ry="10" fill="url(#lau-mam-bong)"/>
+<ellipse cx="100" cy="135" rx="92" ry="36" fill="#8E99A8"/>
+<ellipse cx="100" cy="130" rx="92" ry="36" fill="#C9D1DC" stroke="#7F8A9A" stroke-width="1.2"/>
+<ellipse cx="100" cy="131" rx="85" ry="32" fill="#E4E9F0"/>
+<path d="M22 112 C30 100 50 94 70 96 L66 112 C50 112 36 116 26 124 Z" fill="#5E9E3A" stroke="#3E7A28" stroke-width="1" stroke-linejoin="round"/>
+<g fill="none" stroke="#8CC260" stroke-width="1.2" stroke-linecap="round"><path d="M30 108 C40 102 52 100 64 100"/><path d="M28 116 C38 110 50 106 62 106"/></g>
+<path d="M134 96 C152 94 170 100 178 112 L172 122 C164 114 150 110 134 110 Z" fill="#4F9A38" stroke="#2F7228" stroke-width="1" stroke-linejoin="round"/>
+<use href="#lau-mam-dien-dien" transform="translate(146 102)"/>
+<use href="#lau-mam-dien-dien" transform="translate(158 104) scale(.9)"/>
+<use href="#lau-mam-dien-dien" transform="translate(168 109)"/>
+<g transform="translate(100 102) scale(1.3) translate(-100 -112)">
+<path d="M57 108 L60 131 C65 142 135 142 140 131 L143 108 Z" fill="#B9C2CE" stroke="#7F8A9A" stroke-width="1.1" stroke-linejoin="round"/>
+<path d="M124 108 L143 108 L140 131 C138 136 131 139 122 140 C127 130 127 118 124 108 Z" fill="#9BA5B3"/>
+<path d="M56 111 C48 110 46 117 53 118 L58 117" fill="none" stroke="#7F8A9A" stroke-width="3" stroke-linecap="round"/>
+<path d="M144 111 C152 110 154 117 147 118 L142 117" fill="none" stroke="#7F8A9A" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="100" cy="107" rx="43.5" ry="16.4" fill="#EEF1F5" stroke="#7F8A9A" stroke-width="1.1"/>
+<ellipse cx="100" cy="108" rx="39" ry="13.6" fill="#5A2E16"/>
+<path d="M65 106 C76 99 120 98 134 104 C118 102 86 102 65 106 Z" fill="#7E4626"/>
+<path d="M70 111 C80 106 92 106 98 110 C94 114 78 116 70 111 Z" fill="#E9DFC6" stroke="#A8936A" stroke-width=".8"/>
+<path d="M74 110.4 C80 108.4 88 108.4 94 110.2" fill="none" stroke="#8A7A62" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M104 114 C103 107 115 105.4 119 110 C117 111.6 115.6 109.6 112.6 109.8 C109.6 110 109 112 109.4 113.6 Z" fill="#E9703A" stroke="#B54A1E" stroke-width=".8"/>
+<path d="M112 101.6 C117 99.8 125 100.6 128 103.4 C123 105.2 115 104.6 112 101.6 Z" fill="#5B2D78" stroke="#3E1A56" stroke-width=".7"/>
+<path d="M78 101 C82 99.4 88 99.6 91 101.4 C87 103 81 103 78 101 Z" fill="#5B2D78" stroke="#3E1A56" stroke-width=".7"/>
+<g fill="#F4C21E" stroke="#C98E0E" stroke-width=".5"><circle cx="97" cy="102" r="1.8"/><circle cx="124" cy="111" r="1.7"/><circle cx="90" cy="115.6" r="1.6"/><circle cx="133" cy="106" r="1.4"/></g>
+<g fill="#4E9A30"><rect x="100" y="104" width="4" height="1.8" rx=".8" transform="rotate(-20 102 105)"/><rect x="66" y="105" width="4" height="1.8" rx=".8" transform="rotate(25 68 106)"/><rect x="120" y="115" width="4" height="1.8" rx=".8" transform="rotate(10 122 116)"/></g>
+<path d="M90 92 C85 85 94 80 89 72 M112 90 C107 83 116 78 111 70" fill="none" stroke="#C9D1DC" stroke-width="2.4" stroke-linecap="round"/>
+</g>
+<path d="M16 128 C16 120 22 114 32 112 L52 118 L44 136 C30 138 18 136 16 128 Z" fill="#5E9E3A" stroke="#3E7A28" stroke-width="1" stroke-linejoin="round"/>
+<g fill="none" stroke="#8CC260" stroke-width="1.1" stroke-linecap="round"><path d="M20 127 C28 124 36 124 44 127"/><path d="M24 120 C32 120 40 122 48 125"/></g>
+<use href="#lau-mam-ca-tim" transform="translate(46 140) rotate(22) scale(1.15)"/>
+<use href="#lau-mam-ca-tim" transform="translate(62 151) rotate(12) scale(1.2)"/>
+<use href="#lau-mam-ca-tim" transform="translate(80 158) rotate(2) scale(1.15)"/>
+<use href="#lau-mam-bong-sung" transform="translate(130 156) rotate(-6) scale(1.1)"/>
+<use href="#lau-mam-bong-sung" transform="translate(124 164) rotate(-2) scale(1.1)"/>
+<g transform="translate(20 8) scale(.9)">
+<path d="M124 146 C126 134 142 124 160 122 C176 121 186 128 184 138 C182 150 166 158 148 158 C134 158 122 154 124 146 Z" fill="#5E9E3A" stroke="#3E7A28" stroke-width="1" stroke-linejoin="round"/>
+<use href="#lau-mam-dien-dien" transform="translate(134 148) scale(1.2)"/>
+<use href="#lau-mam-dien-dien" transform="translate(146 140) scale(1.25)"/>
+<use href="#lau-mam-dien-dien" transform="translate(158 132) scale(1.2)"/>
+<use href="#lau-mam-dien-dien" transform="translate(170 130) scale(1.1)"/>
+<use href="#lau-mam-dien-dien" transform="translate(176 139) scale(1.1)"/>
+<use href="#lau-mam-dien-dien" transform="translate(164 142) scale(1.25)"/>
+<use href="#lau-mam-dien-dien" transform="translate(150 152) scale(1.2)"/>
+<use href="#lau-mam-dien-dien" transform="translate(163 152) scale(1.1)"/>
+<use href="#lau-mam-dien-dien" transform="translate(138 140) scale(1)"/>
+<use href="#lau-mam-dien-dien" transform="translate(152 128) scale(1)"/>
+</g>
 </svg>
