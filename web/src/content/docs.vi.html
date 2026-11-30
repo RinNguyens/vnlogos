@@ -106,6 +106,7 @@ getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
         <tr><td><code>logos.color</code></td><td>File logo của ngân hàng như bản gốc.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>Để vẽ logo ngân hàng một màu, dùng <code>logos.mono ?? logos.color</code> làm mask. <code>mono</code> chỉ có khi file màu có chi tiết sẽ bị che nếu tô kín. <code>oneColour</code> là false khi file nằm trên một khối nền đặc.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>Trang thẻ tín dụng của ngân hàng.</td></tr>
+        <tr><td><code>website</code></td><td>Trang chủ chính thức của thương hiệu hay ngân hàng, đã kiểm tra tay. Bỏ trống khi chưa xác nhận được.</td></tr>
       </tbody>
     </table>
 
@@ -185,7 +186,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.4.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.5.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

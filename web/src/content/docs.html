@@ -106,6 +106,7 @@ getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
         <tr><td><code>logos.color</code></td><td>The bank's logo file as published.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>To draw a bank logo in one colour, use <code>logos.mono ?? logos.color</code> as a mask. <code>mono</code> exists only where the colour file has a detail a fill would cover. <code>oneColour</code> is false when the file sits on a solid box.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>The bank's credit card page.</td></tr>
+        <tr><td><code>website</code></td><td>The brand's or bank's official homepage, checked by hand. Missing where we couldn't confirm one.</td></tr>
       </tbody>
     </table>
 
@@ -185,7 +186,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.4.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.5.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

@@ -7,10 +7,10 @@ import type { Lang } from "@/lib/i18n"
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
-  aliases: string[]; category: string; mccs: string[]; logo: LogoFile
+  aliases: string[]; category: string; mccs: string[]; logo: LogoFile; website?: string
 }
 export type Bank = {
-  id: string; name: string; color: string; accent: string; cardsUrl: string
+  id: string; name: string; color: string; accent: string; cardsUrl: string; website?: string
   logos: { color?: LogoFile; mono?: LogoFile }; oneColour?: boolean
 }
 export type Dish = {
@@ -55,6 +55,8 @@ const CAT_VI: Record<string, string> = {
   Architecture: "Kiến trúc", Furniture: "Nội thất", "Electronics & appliances": "Điện tử & gia dụng", Computers: "Máy tính",
   "Electronics chains": "Chuỗi điện máy", Telecom: "Viễn thông", "E-wallets": "Ví điện tử",
   "Cars & motorbikes": "Ô tô & xe máy",
+  Universities: "Đại học", Fashion: "Thời trang", Malls: "Trung tâm thương mại", Jewelry: "Vàng bạc & trang sức",
+  Eyewear: "Mắt kính", "Mom & baby": "Mẹ & bé", Pets: "Thú cưng",
 }
 /** Brand categories are English in the data and stay the filter keys; they show translated. */
 export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : c)

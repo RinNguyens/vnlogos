@@ -1310,5 +1310,3003 @@
       "tile": "logos/vi-dien-tu/vnpay-tile.svg"
     },
     "notes": "Official vector from the vnpay.vn header (logo-primary.svg), classes turned into fill attributes. Tile: the mark stacked above the VNPAY wordmark on white, as on the Google Play icon, without the tagline, the \"APP\" label, the fingerprint watermark and the swoosh. logos/brands/vnpay.png is rendered from the tile."
+  },
+  {
+    "id": "hust",
+    "name": "Đại học Bách khoa Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hust.edu.vn/uploads/sys/logobk-pc-1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hust.svg",
+      "tile": "logos/dai-hoc/hust-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chỉ vẽ huy hiệu (khung đỏ, sao, compa trên bánh răng, BÁCH KHOA); dòng chữ trong nguồn màu trắng cho nền tối nên bỏ."
+  },
+  {
+    "id": "ftu",
+    "name": "Đại học Ngoại thương",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ftu.edu.vn/images/stories/joomlart/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ftu.svg",
+      "tile": "logos/dai-hoc/ftu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Con dấu đỏ chữ FTU + chữ vòng hai thứ tiếng, wordmark đỏ, gạch đỏ nhạt, dòng tiếng Anh xám giãn chữ."
+  },
+  {
+    "id": "vnu",
+    "name": "Đại học Quốc gia Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdnportal.vnu.edu.vn/data/0/images/2025/03/06/upload_1/logo-vnu.svg?w=auto&amp;dpi=150&amp;quality=100&amp;mode=crop&amp;anchor=topcenter",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vnu.svg",
+      "tile": "logos/dai-hoc/vnu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn SVG sạch: viết lại gọn, làm tròn 1 chữ số, gộp theo màu."
+  },
+  {
+    "id": "vnu-uet",
+    "name": "Trường Đại học Công nghệ (ĐHQGHN)",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://2679558515.e.cdneverest.net/uet.edu.vn/2026/01/Logo1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vnu-uet.svg",
+      "tile": "logos/dai-hoc/vnu-uet-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu chữ T sọc ngang, chữ ĐẠI HỌC CÔNG NGHỆ nghiêng đổi màu qua thân T; hai dòng chữ xanh."
+  },
+  {
+    "id": "vnu-ump",
+    "name": "Trường Đại học Y Dược (ĐHQGHN)",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ump.vnu.edu.vn/images/logo-wide.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vnu-ump.svg",
+      "tile": "logos/dai-hoc/vnu-ump-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu gậy rắn có cánh và cành nguyệt quế dò viền từ nguồn; vòng chữ hai thứ tiếng, UMP, ĐHQGHN-VNU 1906; bỏ bóng đổ và hộp trắng sau chữ."
+  },
+  {
+    "id": "vnu-vju",
+    "name": "Trường Đại học Việt Nhật (ĐHQGHN)",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vju.ac.vn/wp-content/uploads/2023/07/logo-footer.svg",
+    "tile_background": "#17120E",
+    "files": {
+      "logo": "logos/dai-hoc/vnu-vju.svg",
+      "tile": "logos/dai-hoc/vnu-vju-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn là bản một màu trắng (footer nền tối): vẽ đúng bản trắng, hoa sen và hoa anh đào khoét rỗng bằng mask; cả logo một <g fill> nên đổi màu dễ."
+  },
+  {
+    "id": "vnu-sis",
+    "name": "Trường Khoa học liên ngành và Nghệ thuật (ĐHQGHN)",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://sis.vnu.edu.vn/img/VNU-SIS-logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vnu-sis.svg",
+      "tile": "logos/dai-hoc/vnu-sis-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vòng cam đứt đoạn, chữ VNU cam theo vòng, SiS xanh với chấm i cam; dò viền từ ảnh JPEG lớn."
+  },
+  {
+    "id": "utc",
+    "name": "Đại học Giao thông Vận tải",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://utc.edu.vn/assets/flatsome/images/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/utc.svg",
+      "tile": "logos/dai-hoc/utc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn SVG bọc ảnh PNG: dò viền huy hiệu (vành vàng, chữ vòng hai thứ tiếng, biểu tượng đường ray/sách); dòng chữ bên phải màu trắng cho nền tối nên bỏ."
+  },
+  {
+    "id": "hou",
+    "name": "Đại học Mở Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/95/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_M%E1%BB%9F_H%C3%A0_N%E1%BB%99i.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hou.svg",
+      "tile": "logos/dai-hoc/hou-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Bầu dục trắng, vòm xanh, Khuê Văn Các trắng; chữ vòng trên Arial Bold nén 0.69 (nguồn là chữ hẹp, Arial Narrow thiếu glyph Việt), chữ dưới chạy theo dải chữ U"
+  },
+  {
+    "id": "uad",
+    "name": "Đại học Mỹ thuật Công nghiệp",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/2/21/Dai-hoc-my-thuat-cong-nghiep.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/uad.svg",
+      "tile": "logos/dai-hoc/uad-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khung vuông đỏ cam, chữ MTCN khối cách điệu theo nguồn 150 px: 8 khối, chấm tròn, thanh treo trên khung."
+  },
+  {
+    "id": "hnue",
+    "name": "Đại học Sư phạm Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/1/1e/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_H%C3%A0_N%E1%BB%99i.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hnue.svg",
+      "tile": "logos/dai-hoc/hnue-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Tròn xanh viền đậm, 4 lớp trang sách và sách mở hình học, HNUE Arial Bold, chữ vòng dưới"
+  },
+  {
+    "id": "hupes",
+    "name": "Đại học Sư phạm Thể dục Thể thao Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hupes.edu.vn/upload/img/logo/logo_moi.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hupes.svg",
+      "tile": "logos/dai-hoc/hupes-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu tròn: đuốc đỏ, sách trắng chữ HUPES 1961, đường chạy đỏ vàng, chữ vòng đỏ hai thứ tiếng trên vành vàng; dò viền từ JPEG 500 px."
+  },
+  {
+    "id": "tmu",
+    "name": "Đại học Thương mại",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tmu.edu.vn/template_dhtm_v2/images/common/logo_image.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/tmu.svg",
+      "tile": "logos/dai-hoc/tmu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn SVG sạch: viết lại gọn, giữ thứ tự lớp, làm tròn 2 chữ số."
+  },
+  {
+    "id": "haui",
+    "name": "Đại học Công nghiệp Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.haui.edu.vn/dnn/web/haui/assets/images/logo-ngang.svg?v=1.2",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/haui.svg",
+      "tile": "logos/dai-hoc/haui-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn SVG sạch: viết lại gọn (đổi lệnh tương đối sang tuyệt đối), giữ evenodd."
+  },
+  {
+    "id": "naem",
+    "name": "Học viện Quản lý giáo dục",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://naem.edu.vn/uploads/files/2026/Logo/369.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/naem.svg",
+      "tile": "logos/dai-hoc/naem-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Dò viền từ PNG 1920 px: vành vàng, chữ vòng, người cách điệu, sách mở, NAEM, SINCE 1976; ánh kim gradient thành vàng phẳng, trang sách tối gộp vào màu xanh than."
+  },
+  {
+    "id": "vnam",
+    "name": "Học viện Âm nhạc Quốc gia Việt Nam",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vnam.edu.vn/assets/img/vnam-logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vnam.svg",
+      "tile": "logos/dai-hoc/vnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. đàn lia + vòng nguyệt quế đối xứng, chữ VNAM Arial Bold nén 0.88"
+  },
+  {
+    "id": "huc",
+    "name": "Đại học Văn hóa Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://huc.edu.vn/img/logo/logohuc.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/huc.svg",
+      "tile": "logos/dai-hoc/huc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Đĩa trắng, chữ vòng Arial nén, ngòi bút + sách đỏ, 1959 Times, HUC trắng nén"
+  },
+  {
+    "id": "skda",
+    "name": "Đại học Sân khấu – Điện ảnh Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://skda.edu.vn",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/skda.svg",
+      "tile": "logos/dai-hoc/skda-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. sách mở: trang trái đặc có lỗ phim, trang phải viền với mắt mặt nạ"
+  },
+  {
+    "id": "viu",
+    "name": "Đại học Công nghiệp Việt – Hung",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://viu.edu.vn/media/XrayXMjDbzu62ldU1rHdDH66infa-zGGZjFzt_UWdfMMbnsONPkZLC3vZg_YedLO.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/viu.svg",
+      "tile": "logos/dai-hoc/viu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. lấy lockup đầu banner: dấu VH + 2 dòng chữ; dòng 1 Helvetica Bold nén thay font slab condensed gốc"
+  },
+  {
+    "id": "uneti",
+    "name": "Đại học Kinh tế – Kỹ thuật Công nghiệp",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://uneti.edu.vn/wp-content/uploads/2025/06/Logo-nen-trang-1.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/uneti.svg",
+      "tile": "logos/dai-hoc/uneti-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. khiên sách + vòng, đĩa với đai ốc lục giác và chữ Y, quả địa cầu, chữ UNETI; chữ vòng Helvetica Bold nén 0.74"
+  },
+  {
+    "id": "epu",
+    "name": "Đại học Điện lực",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f5/EPUlogo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/epu.svg",
+      "tile": "logos/dai-hoc/epu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ C cung + 3 cuốn sách (khe trắng làm bằng mask), dòng ĐẠI HỌC ĐIỆN LỰC vẽ tay bằng nét 7.5 theo kiểu chữ hình học của nguồn, dòng 2 Arial Narrow Bold giãn"
+  },
+  {
+    "id": "vaa",
+    "name": "Học viện Hàng không Việt Nam",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/61/VAA_Logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vaa.svg",
+      "tile": "logos/dai-hoc/vaa-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khối xanh than, chữ VAA cắt chéo theo hình học nguồn, 'Aerospace University' Futura Bold nghiêng 12° (nguồn là chữ hình học nghiêng)"
+  },
+  {
+    "id": "apd",
+    "name": "Học viện Chính sách và Phát triển",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apd.edu.vn/img/logo1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/apd.svg",
+      "tile": "logos/dai-hoc/apd-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Thoi đỏ có khe ngòi bút, sách xanh với APD âm bản (phần trắng là trong suốt như nguồn), khẩu hiệu Arial nén"
+  },
+  {
+    "id": "tlu",
+    "name": "Đại học Thủy lợi",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cms.tlu.edu.vn/wp-content/uploads/2026/10/Logo-Truong-1.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/tlu.svg",
+      "tile": "logos/dai-hoc/tlu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khiên nửa xanh nửa đỏ, đường mạch, đập tràn 3 vòm, TLU xoay dọc vẽ nét, 3 sọc trắng, 1959; chữ Arial Bold khớp từng từ theo nguồn"
+  },
+  {
+    "id": "hunre",
+    "name": "Đại học Tài nguyên và Môi trường Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hunre.edu.vn/media/data/logo-hunre.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hunre.svg",
+      "tile": "logos/dai-hoc/hunre-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. lockup huy hiệu + 2 dòng chữ; quả cầu kẻ sọc dùng clipPath hunre-g; chữ Be Vietnam Pro nén nhẹ; 32 KB do nhiều chữ"
+  },
+  {
+    "id": "hvnh",
+    "name": "Học viện Ngân hàng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/d/d1/Ph%C3%B9_hi%E1%BB%87u_H%E1%BB%8Dc_vi%E1%BB%87n_Ng%C3%A2n_h%C3%A0ng.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hvnh.svg",
+      "tile": "logos/dai-hoc/hvnh-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khiên xanh tím, BAV và sách trang cong vẽ tay theo hình nguồn, sao 4 cánh cam, 1961 Futura Bold"
+  },
+  {
+    "id": "usth",
+    "name": "Trường Đại học Khoa học và Công nghệ Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://usth.edu.vn/wp-content/uploads/2021/11/logo-number.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/usth.svg",
+      "tile": "logos/dai-hoc/usth-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. chữ USTH dựng tay + mầm lá đỏ/xanh"
+  },
+  {
+    "id": "ajc",
+    "name": "Học viện Báo chí và Tuyên truyền",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/c/cd/Logo_b%C3%A1o_ch%C3%AD.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ajc.svg",
+      "tile": "logos/dai-hoc/ajc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vòng đỏ, vòng xanh, 5 cung đỏ, sách mở, nửa dưới xanh với AJC vàng; chữ vòng Times Bold đen"
+  },
+  {
+    "id": "ptit",
+    "name": "Học viện Công nghệ Bưu chính Viễn thông",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ptit.edu.vn/wp-content/uploads/2024/05/logo-ptit-1.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ptit.svg",
+      "tile": "logos/dai-hoc/ptit-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. nguồn SVG sạch: giữ hình học, bỏ clipPath/fill none, đổi H/V sang path tương đối 2 số lẻ"
+  },
+  {
+    "id": "dav",
+    "name": "Học viện Ngoại giao",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://static.dav.edu.vn/App_themes/images/logo.png?v=0.0.2",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dav.svg",
+      "tile": "logos/dai-hoc/dav-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. lockup quả cầu + cờ đỏ + trang sách xanh, chữ vòng, 2 dòng chữ; bỏ viền trắng/đổ bóng 3D của chữ, dòng 2 dùng Helvetica Bold nén + nét cùng màu thay font black condensed"
+  },
+  {
+    "id": "hlu",
+    "name": "Trường Đại học Luật Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hlu.edu.vn/Content/Site/images/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hlu.svg",
+      "tile": "logos/dai-hoc/hlu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. huy hiệu: nửa đĩa đậm, cân công lý + ngòi bút + sách đảo màu theo hai nửa (clipPath hlu-l/hlu-r), nguyệt quế, 1979"
+  },
+  {
+    "id": "hnmu",
+    "name": "Trường Đại học Thủ đô Hà Nội",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hnmu.edu.vn/sites/default/files/logo/logo_nen-trong_2.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hnmu.svg",
+      "tile": "logos/dai-hoc/hnmu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. chim + khiên chữ U, vòng Khuê Văn Các (hình thuộc logo trường), chữ vòng, 1959, 2 dòng chữ Be Vietnam Pro"
+  },
+  {
+    "id": "utt",
+    "name": "Trường Đại học Công nghệ Giao thông Vận tải",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d1/LogoUttSmall.jpg?utm_source=vi.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/utt.svg",
+      "tile": "logos/dai-hoc/utt-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khung bo góc viền cam, biểu tượng cầu (2 trụ, dây võng, vòm), 2 vạch, chữ Arial Bold khớp khung"
+  },
+  {
+    "id": "cmcu",
+    "name": "Trường Đại học CMC",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cmcu.edu.vn/wp-content/uploads/2024/03/logo-CMC-Uni-xanh-ngang-400x71.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/cmcu.svg",
+      "tile": "logos/dai-hoc/cmcu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Mây ba vòng + chữ V dựng hình học theo nguồn 400 px; CMC UNIVERSITY (Be Vietnam SemiBold) và câu khẩu hiệu (Avenir Next Medium), #1c9ad6."
+  },
+  {
+    "id": "ntu",
+    "name": "Trường Đại học Nguyễn Trãi",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://daihocnguyentrai.edu.vn/wp-content/uploads/2024/03/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ntu.svg",
+      "tile": "logos/dai-hoc/ntu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hai vòng cong đỏ xanh, vòng tròn Khuê Văn Các có khe dưới chân, 05-02 2008, ĐẠI HỌC NGUYỄN TRÃI (Be Vietnam Bold), TRUNG THỰC (Helvetica Light)."
+  },
+  {
+    "id": "tdu",
+    "name": "Trường Đại học Thành Đô",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://thanhdo.edu.vn/wp-content/uploads/2026/10/Logo-Thanh-Do-University-chu-xanh-768x256.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/tdu.svg",
+      "tile": "logos/dai-hoc/tdu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn được thay giữa phiên (lúc đầu là logo ĐH Tây Đô). Bản đúng: biểu tượng sen-sách vàng #fba20c đối xứng, THANH DO (Arial Black) và UNIVERSITY xanh #183b96."
+  },
+  {
+    "id": "thanglong",
+    "name": "Trường Đại học Thăng Long",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/a/ad/LogoTLU.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/thanglong.svg",
+      "tile": "logos/dai-hoc/thanglong-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nét số 1 xanh than + vệt đỏ cong vẽ tay theo mép nguồn; THANG LONG / UNIVERSITY Arial Black khớp từng chữ (nguồn là chữ rộng kiểu Microgramma)"
+  },
+  {
+    "id": "vinuni",
+    "name": "Trường Đại học VinUni",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/4/4b/Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_VinUni_logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vinuni.svg",
+      "tile": "logos/dai-hoc/vinuni-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ V nhiều mặt tam giác xanh (màu lấy mẫu từng mặt), tam giác đỏ, VIN đỏ + UNIVERSITY đen Helvetica Bold khớp từng chữ"
+  },
+  {
+    "id": "hpu2",
+    "name": "Trường Đại học Sư phạm Hà Nội 2",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/d/d1/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_H%C3%A0_N%E1%BB%99i_2.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hpu2.svg",
+      "tile": "logos/dai-hoc/hpu2-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Đĩa trắng viền đỏ nâu, chữ vòng, đĩa đỏ với 8 tia trắng, trang sách trắng, HPU2, hai cành nguyệt quế, 1967 Times Bold"
+  },
+  {
+    "id": "hvcnm",
+    "name": "Học viện Kỹ thuật Mật mã",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/77/KMA_logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hvcnm.svg",
+      "tile": "logos/dai-hoc/hvcnm-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vòng đỏ, dải trắng chữ vòng Arial Bold đỏ, vòng vàng, đĩa đỏ, khiên trắng với 3 khối lập phương và nét khoá, KMASC, 2 sao vàng"
+  },
+  {
+    "id": "naue",
+    "name": "Trường Đại học Kinh tế Nghệ An",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://naue.edu.vn/Images/new_layout/logo_dhktna_2022.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/naue.svg",
+      "tile": "logos/dai-hoc/naue-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vòng xanh, NAU nghiêng dựng theo số đo nguồn 3698 px, ba cánh đỏ, hai dòng chữ. Hai sắc đỏ trong cánh gộp thành một."
+  },
+  {
+    "id": "vui",
+    "name": "Trường Đại học Công nghiệp Việt Trì",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vui.edu.vn/img/vui_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vui.svg",
+      "tile": "logos/dai-hoc/vui-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại gọn từ SVG chính thức (bỏ style/class, làm tròn 2 số lẻ), giữ nguyên hình và chữ."
+  },
+  {
+    "id": "tbump",
+    "name": "Trường Đại học Y Dược Thái Bình",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tbump.edu.vn/uploads/logo_1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/tbump.svg",
+      "tile": "logos/dai-hoc/tbump-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Đĩa xanh #0470d6, ba cung trắng, hình chữ Y chim trắng, bông lúa, chữ vòng ĐẠI HỌC Y DƯỢC THÁI BÌNH. Bông lúa giản lược."
+  },
+  {
+    "id": "hyute",
+    "name": "Trường Đại học Công nghệ Kỹ thuật Hưng Yên",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/2/23/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_K%E1%BB%B9_thu%E1%BA%ADt_H%C6%B0ng_Y%C3%AAn.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hyute.svg",
+      "tile": "logos/dai-hoc/hyute-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn là SVG: giữ hình học, viết lại gọn (bỏ style, làm tròn 1 số lẻ, gom theo màu vàng/xanh/trắng)"
+  },
+  {
+    "id": "nute",
+    "name": "Trường Đại học Sư phạm Kỹ thuật Nam Định",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://nute.edu.vn/uploads/logos/NUTE_LOGO.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/nute.svg",
+      "tile": "logos/dai-hoc/nute-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Bộ chữ đầy đủ: con dấu vàng (chữ vòng đỏ, nguyên tử, sách, bánh răng 5 răng) + 3 dòng chữ. Chữ condensed giả bằng Arial Bold ép ngang. 33 KB vì 3 dòng chữ lớn."
+  },
+  {
+    "id": "thanhdong",
+    "name": "Trường Đại học Thành Đông",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://media.thanhdong.edu.vn/Media\\2_TH1087\\FolderFunc\\202607\\Images/logo-header-truong-tdu-20260706090159-e.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/thanhdong.svg",
+      "tile": "logos/dai-hoc/thanhdong-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Con dấu (chữ vòng Times, tia nắng, sách-địa cầu, T.D.U) + 3 dòng chữ và gạch ngang."
+  },
+  {
+    "id": "uhl",
+    "name": "Trường Đại học Hạ Long",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://uhl.edu.vn/Content/assets/images/header/logo_halong.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/uhl.svg",
+      "tile": "logos/dai-hoc/uhl-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Buồm-ngòi bút có gradient như nguồn, 3 dải sách, 3 dòng chữ."
+  },
+  {
+    "id": "ictu",
+    "name": "Trường Đại học Công nghệ Thông tin và Truyền thông (ĐH Thái Nguyên)",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ictu.edu.vn/wp-content/uploads/2025/05/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ictu.svg",
+      "tile": "logos/dai-hoc/ictu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Con dấu: chữ vòng, ba vệt sáng, sách-lá, ICTU và chấm."
+  },
+  {
+    "id": "tnut",
+    "name": "Trường Đại học Kỹ thuật Công nghiệp (ĐH Thái Nguyên)",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tnut.edu.vn/img/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/tnut.svg",
+      "tile": "logos/dai-hoc/tnut-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Con dấu: cầu vồng xanh-đỏ-vàng, nguyên tử, ĐẠI HỌC, sao xanh tia chớp, chuỗi thoi, bánh răng navy 4 lỗ, chữ vòng KỸ THUẬT CÔNG NGHIỆP."
+  },
+  {
+    "id": "tump",
+    "name": "Trường Đại học Y Dược (ĐH Thái Nguyên)",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tump.edu.vn/public/img/logo_new.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/tump.svg",
+      "tile": "logos/dai-hoc/tump-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Con dấu (ngọn lửa, sách, YP, núi, chữ vòng) + 3 dòng chữ xám. Dòng 1 nguồn là font loe nét kiểu Optima, thay bằng Arial."
+  },
+  {
+    "id": "hdiu",
+    "name": "Trường Đại học Đông Đô",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Logo_Dong_Do.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hdiu.svg",
+      "tile": "logos/dai-hoc/hdiu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hoa sen 3 cánh hồng + 2 lá xanh vẽ tay; DONG DO / UNIVERSITY Times Bold, Be International Arial, khớp bề rộng nguồn"
+  },
+  {
+    "id": "hpuq",
+    "name": "Trường Đại học Quản lý và Công nghệ Hải Phòng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/12/Logo-hpu-mau-xanh-nen-trang.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hpuq.svg",
+      "tile": "logos/dai-hoc/hpuq-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Sách 3 dải chéo vẽ theo hình học nguồn, HPU chữ khối vẽ tay"
+  },
+  {
+    "id": "hue-university",
+    "name": "Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/e/e8/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hue-university.svg",
+      "tile": "logos/dai-hoc/hue-university-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khiên đỏ #ee1c24, rồng, pháp luân, sách, chữ ĐẠI HỌC HUẾ: viết lại từ SVG chính thức, bỏ các đốm khử răng cưa, nắn lại đường cong (25 KB vì rồng nhiều nét)."
+  },
+  {
+    "id": "husc",
+    "name": "Trường Đại học Khoa học, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/3/33/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Khoa_h%E1%BB%8Dc%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/husc.svg",
+      "tile": "logos/dai-hoc/husc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khiên xanh #143980, chữ S và Ngọ Môn đỏ, nguyên tử. Viết lại từ SVG nguồn, thêm nền trắng theo dáng khiên để chữ khoét vẫn đọc được trên nền tối."
+  },
+  {
+    "id": "hce",
+    "name": "Trường Đại học Kinh tế, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bi%E1%BB%83u_tr%C6%B0ng_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_H%E1%BB%8Dc_Kinh_T%E1%BA%BF_Hu%E1%BA%BF_n%C4%83m_2025_%C4%91%C6%B0%E1%BB%A3c_d%C3%B9ng_%C4%91%E1%BA%BFn_nay.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hce.svg",
+      "tile": "logos/dai-hoc/hce-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn JPG 2048 px. Vòng xanh #264093 và đĩa trắng dựng hình học, chữ vòng, cánh sách, cầu vồng vàng #ecc434 và ngòi bút dò nét từ ảnh."
+  },
+  {
+    "id": "hul",
+    "name": "Trường Đại học Luật, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/0/04/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Lu%E1%BA%ADt%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hul.svg",
+      "tile": "logos/dai-hoc/hul-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu vàng, chữ HUL, sách, cầu Trường Tiền, dải chữ xanh #036: viết lại từ SVG nguồn (101 hình, 25 KB)."
+  },
+  {
+    "id": "hua",
+    "name": "Trường Đại học Nghệ thuật, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/1/18/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Ngh%E1%BB%87_thu%E1%BA%ADt%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hua.svg",
+      "tile": "logos/dai-hoc/hua-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ A và R đỏ #ae1325, bỏ nền trắng của nguồn."
+  },
+  {
+    "id": "hucfl",
+    "name": "Trường Đại học Ngoại ngữ, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/5/55/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Ngo%E1%BA%A1i_ng%E1%BB%AF%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hucfl.svg",
+      "tile": "logos/dai-hoc/hucfl-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hình thoi xanh #0c89d1, quả địa cầu đỏ. Thêm nền trắng theo hình thoi."
+  },
+  {
+    "id": "huaf",
+    "name": "Trường Đại học Nông Lâm, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Hue_University_of_Agriculture_and_Forestry.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/huaf.svg",
+      "tile": "logos/dai-hoc/huaf-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn PNG 2048 px. Khung xanh lá #028001 viền vàng #fbde05, bông lúa, hồi văn, chữ vòng, 1967 HUAF: dò nét từ ảnh."
+  },
+  {
+    "id": "huce",
+    "name": "Trường Đại học Sư phạm, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/c/c9/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/huce.svg",
+      "tile": "logos/dai-hoc/huce-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vòng xanh #0092dc, chữ vòng, biểu tượng đỏ, 1957. Thêm đĩa trắng bên dưới (nguồn để trong suốt)."
+  },
+  {
+    "id": "hume",
+    "name": "Trường Đại học Y Dược, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/4/42/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hume.svg",
+      "tile": "logos/dai-hoc/hume-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn SVG chỉ bọc một PNG 800 px nên dò nét: vòng xanh #1b61a4, cây gậy có rắn và cánh, toà nhà, 1957, hai sao, HUẾ."
+  },
+  {
+    "id": "huht",
+    "name": "Trường Du lịch, Đại học Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/c/ca/Logo_Tr%C6%B0%E1%BB%9Dng_Du_l%E1%BB%8Bch%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/huht.svg",
+      "tile": "logos/dai-hoc/huht-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khiên viền cam #ed9b49 / xanh #314d90. Đã bỏ hai ô mẫu màu nằm ngoài khung trong nguồn, thêm nền trắng theo dáng khiên."
+  },
+  {
+    "id": "udn",
+    "name": "Đại học Đà Nẵng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/f/f4/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/udn.svg",
+      "tile": "logos/dai-hoc/udn-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khung vuông xanh #054770, các vòng cung, dấu ĐN."
+  },
+  {
+    "id": "dut",
+    "name": "Trường Đại học Bách khoa, Đại học Đà Nẵng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/7/72/Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_B%C3%A1ch_khoa%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dut.svg",
+      "tile": "logos/dai-hoc/dut-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khung vàng, chữ BÁCH KHOA đỏ, chữ dọc ĐÀ NẴNG xanh, chữ P. Giữ nền trắng trong khung vì nó là một phần của logo."
+  },
+  {
+    "id": "dnufl",
+    "name": "Trường Đại học Ngoại ngữ, Đại học Đà Nẵng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/3/3a/Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Ngo%E1%BA%A1i_ng%E1%BB%AF%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dnufl.svg",
+      "tile": "logos/dai-hoc/dnufl-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ ĐHNN, các vòng cung xanh #062a7a, địa cầu đỏ. Chữ xanh đậm chìm trên nền tối, đó là màu gốc."
+  },
+  {
+    "id": "dnute",
+    "name": "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/5/5b/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_K%E1%BB%B9_thu%E1%BA%ADt%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dnute.svg",
+      "tile": "logos/dai-hoc/dnute-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn là ảnh dò nét lốm đốm, 57 sắc màu. Vòng và đĩa dựng hình học; chữ vòng vẽ lại bằng chu.py (Arial Bold) theo đúng góc và bán kính đo được; phần giữa (bánh răng, lá, UTE, sách, nguyên tử, dấu ĐN) lấy từ nguồn, gom về 4 màu. 152 KB còn 15 KB."
+  },
+  {
+    "id": "vku",
+    "name": "Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vku.udn.vn/wp-content/uploads/2023/08/Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vku.svg",
+      "tile": "logos/dai-hoc/vku-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Cả bộ chữ ngang: VKU, slogan, tên tiếng Việt, tiếng Anh, tiếng Hàn, viết lại từ SVG nguồn. 28 KB vì nhiều dòng chữ."
+  },
+  {
+    "id": "dumtp",
+    "name": "Trường Đại học Kỹ thuật Y Dược Đà Nẵng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/89/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_K%E1%BB%B9_thu%E1%BA%ADt_Y_-_D%C6%B0%E1%BB%A3c_%C4%90%C3%A0_N%E1%BA%B5ng.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dumtp.svg",
+      "tile": "logos/dai-hoc/dumtp-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn JPG 1080 px. Vòng xanh #067dc4 dựng hình học; chữ vòng, khiên, quỹ đạo trắng, chữ thập đỏ #e82028 có rắn, 1963 dò nét."
+  },
+  {
+    "id": "dsu",
+    "name": "Trường Đại học Thể dục Thể thao Đà Nẵng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Th%E1%BB%83_d%E1%BB%A5c_Th%E1%BB%83_thao_%C4%90%C3%A0_N%E1%BA%B5ng.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dsu.svg",
+      "tile": "logos/dai-hoc/dsu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu tròn xanh viền cam, người chạy cầm đuốc đỏ, dải trắng; chữ vòng DIN Condensed Bold (gần nét chữ hẹp gốc)."
+  },
+  {
+    "id": "dtu",
+    "name": "Đại học Duy Tân",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/1/12/Logo_dtu_footer.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dtu.svg",
+      "tile": "logos/dai-hoc/dtu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Biểu tượng xoắn vuông + chữ S vẽ tay theo đo đạc; wordmark DUY TÂN vẽ tay (ligature UY, Â có mũ tách); UNIVERSITY dùng Avenir Next Regular."
+  },
+  {
+    "id": "adu",
+    "name": "Trường Đại học Kiến trúc Đà Nẵng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/64/Logo_dhktdn.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/adu.svg",
+      "tile": "logos/dai-hoc/adu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hình thoi viền đỏ nền trắng, khiên chữ KT viền trắng, cánh hồi văn đối xứng; hình học đo từ nguồn 288px."
+  },
+  {
+    "id": "pxu",
+    "name": "Trường Đại học Phú Xuân",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/80/Logo_PXU_%C4%91%E1%BB%8F_-_navy.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/pxu.svg",
+      "tile": "logos/dai-hoc/pxu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. PXU slab serif vẽ tay theo đo đạc; UNIVERSITY Helvetica Neue Medium dãn chữ."
+  },
+  {
+    "id": "pyu",
+    "name": "Trường Đại học Phú Yên",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://pyu.edu.vn/Resources/Images/Subdomain/HomePage/logo/logo%20(1).png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/pyu.svg",
+      "tile": "logos/dai-hoc/pyu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu tròn: vòm đỏ và 4 tia trang sách mỗi bên, nửa dưới xanh tím có chữ trắng (DIN Condensed), kèm dòng tên xanh đậm và PHU YEN UNIVERSITY đỏ (Arial Bold thay Roboto). Nguồn 460x99."
+  },
+  {
+    "id": "muce",
+    "name": "Trường Đại học Xây dựng Miền Trung",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://muce.edu.vn/Content/img/logo/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/muce.svg",
+      "tile": "logos/dai-hoc/muce-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu chữ M xếp tầng (5 khe trắng bo góc), sao trắng, MUCE 1976, chữ TRƯỜNG ĐẠI HỌC / XÂY (xoay chéo) / DỰNG MIỀN TRUNG (dọc) quanh mép; dòng BỘ XÂY DỰNG, tên đỏ (Avenir Next Condensed Demi Bold thay font gốc nét đậm hơn) và dòng tiếng Anh (Avenir Next). Chữ XÂY ở góc đặt gần đúng."
+  },
+  {
+    "id": "hue-academy-of-music",
+    "name": "Học viện Âm nhạc Huế",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/6/6c/Logo_hoc_vien_am_nhac_Hue.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hue-academy-of-music.svg",
+      "tile": "logos/dai-hoc/hue-academy-of-music-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Đĩa tím với chữ A–khóa nhạc xoắn và khuông nhạc dựng bằng đường viền đo từ nguồn 447px phóng 2x rồi làm trơn; cung tím mở phía trên, vòng ngoài nhạt; chữ vòng HỌC VIỆN ÂM NHẠC HUẾ (Times), HUE ACADEMY OF MUSIC trắng (Arial)."
+  },
+  {
+    "id": "vnuhcm",
+    "name": "Đại học Quốc gia Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vnuhcm.edu.vn/res/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vnuhcm.svg",
+      "tile": "logos/dai-hoc/vnuhcm-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ V năm sọc xanh #2992d0 và năm dải xanh than #282f69 cong như trang sách, dựng lại hình học từ PNG 1590 px."
+  },
+  {
+    "id": "hcmut",
+    "name": "Trường Đại học Bách khoa, ĐHQG-HCM",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hcmut.edu.vn",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hcmut.svg",
+      "tile": "logos/dai-hoc/hcmut-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn hcmut-w.svg (Wikipedia HCMUT.svg, bản dò lởm chởm): dựng lại hình học sáu hình thoi cạnh bằng nhau quanh lục giác trắng, BK xanh đậm #042b94, TP.HCM xanh nhạt #148bdb bằng helvetica-bold. Hai sắc xanh đậm hơi khác nhau trong nguồn (#04249c / #042b94) là nhiễu dò, gộp thành một."
+  },
+  {
+    "id": "hcmus",
+    "name": "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hcmus.edu.vn/wp-content/uploads/2023/04/Logo-chinh-e1681638380305.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hcmus.svg",
+      "tile": "logos/dai-hoc/hcmus-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Cánh buồm KHTN có nguyên tử, chữ vòng TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN và ĐHQG-HCM, xanh #003f88. Chữ vòng Arial Bold đậm thêm nét 1.6 cho khớp độ đậm nguồn."
+  },
+  {
+    "id": "uel",
+    "name": "Trường Đại học Kinh tế - Luật, ĐHQG-HCM",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://uel.edu.vn/storage/home/uel.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/uel.svg",
+      "tile": "logos/dai-hoc/uel-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu tròn: vòng xanh #134f8c, chữ vòng trắng tiếng Việt/tiếng Anh, hai sao, UEL và sách mở ba sọc. Nguồn nhỏ 180 px nên chữ vòng dựng bằng Arial Bold."
+  },
+  {
+    "id": "hcmue",
+    "name": "Trường Đại học Sư phạm Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hcmue.edu.vn/images/Logo_Banner_SP/Logo-HCMUE---ENG-2.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hcmue.svg",
+      "tile": "logos/dai-hoc/hcmue-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khiên sách xanh than #0c4874 trên nền xám nhạt #f5f4f9, nguyên tử và SP đỏ #d1373d, ba dòng chữ (Georgia Bold/Georgia khớp bề ngang nguồn). File 33 KB vì chữ có chân."
+  },
+  {
+    "id": "ump",
+    "name": "Đại học Y Dược Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/6/64/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c_Th%C3%A0nh_ph%E1%BB%91_H%E1%BB%93_Ch%C3%AD_Minh.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ump.svg",
+      "tile": "logos/dai-hoc/ump-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn SVG vẽ dò (149 path, 224 KB) nên vẽ lại: vòng xanh viền đen, chữ vòng trắng, sách mở xanh, ADN xám, ống nghe, VIỆT NAM, 1947 và hai sao."
+  },
+  {
+    "id": "iuh",
+    "name": "Trường Đại học Công nghiệp Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://iuh.edu.vn/assets/images/icons/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/iuh.svg",
+      "tile": "logos/dai-hoc/iuh-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại gọn từ SVG chính thức: chữ U ghép mũi tên xanh #153898 và vàng #f9b200, ba dòng Industrial University of Ho Chi Minh City; gộp path theo màu, toạ độ tương đối."
+  },
+  {
+    "id": "huit",
+    "name": "Trường Đại học Công Thương Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://huit.edu.vn/Images/Documents/N00CT/logo-huit-web-chinh-moi-mau-xanh-02.svg?h=80",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/huit.svg",
+      "tile": "logos/dai-hoc/huit-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại từ SVG chính thức: huy hiệu tròn trắng, chữ vòng, sách xanh #04549f, chữ HUIT đỏ #ed203e, ba dòng chữ và vạch; bỏ style/class, gộp path theo màu."
+  },
+  {
+    "id": "uth",
+    "name": "Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Logo_UTH.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/uth.svg",
+      "tile": "logos/dai-hoc/uth-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. UTH serif xanh mòng két viền kem (bỏ bóng kính), ba dòng chữ đỏ giãn chữ có bóng cam lệch như nguồn."
+  },
+  {
+    "id": "uah",
+    "name": "Trường Đại học Kiến trúc Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://uah.edu.vn/media/1/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/uah.svg",
+      "tile": "logos/dai-hoc/uah-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ K với êke tam giác và ba vạch chéo 45°, dựng lại bằng hình học từ nguồn 42×56 px; màu #8d3132; chữ UAH bằng Helvetica Bold."
+  },
+  {
+    "id": "ush",
+    "name": "Trường Đại học Thể dục Thể thao Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ush.edu.vn/uploads/logo-dh.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ush.svg",
+      "tile": "logos/dai-hoc/ush-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Huy hiệu tròn: nền xanh lá #85c026, quyển sách mở, ba dải chéo màu tím than #250e6f. Chữ vòng tiếng Việt màu đỏ, chữ vòng tiếng Anh màu tím than, hai ngôi sao. Chữ vòng dùng Arial Bold, nét mảnh hơn bản gốc một chút."
+  },
+  {
+    "id": "vhs",
+    "name": "Trường Đại học Văn hóa Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/a/a5/Logo-Dai-hoc-Van-hoa-TPHCM.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vhs.svg",
+      "tile": "logos/dai-hoc/vhs-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hai vòng xanh, chữ vòng hai thứ tiếng chữ hẹp, hai chấm; biểu tượng ba cánh cong (hình chữ V-H) dựng lại theo đo từng hàng điểm ảnh."
+  },
+  {
+    "id": "hca",
+    "name": "Học viện Cán bộ Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/c/c1/Logo_h%E1%BB%8Dc_vi%E1%BB%87n_C%C3%A1n_b%E1%BB%99.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hca.svg",
+      "tile": "logos/dai-hoc/hca-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Có quốc kỳ (cờ đỏ sao vàng bay) nhưng không có quốc huy, huy hiệu Đảng: vẽ. Nửa đỏ nửa xanh, toà nhà trắng cửa xám giản lược, HCA trắng, chữ vòng hai thứ tiếng."
+  },
+  {
+    "id": "stu",
+    "name": "Trường Đại học Công nghệ Sài Gòn",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://stu.edu.vn/upload/images/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/stu.svg",
+      "tile": "logos/dai-hoc/stu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hai dòng chữ bên phải lấy lại từ path vector của nguồn. Khối STU trong nguồn là ảnh PNG nhúng, đã dựng lại thành vector: ba hình bình hành xanh nhạt và dòng chữ xám nghiêng. Lưu ý: rasterize.swift (AppKit) vẽ ảnh nhúng của nguồn bị lộn ngược; bản vẽ để chiều đứng đúng."
+  },
+  {
+    "id": "gdu",
+    "name": "Trường Đại học Gia Định",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://giadinh.edu.vn/upload/photo/logo-tren-luoi-24-2296.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/gdu.svg",
+      "tile": "logos/dai-hoc/gdu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khiên xanh đậm #1c3861, vòng nguyệt quế, hoạ tiết GD, dải băng POPULARIS và chữ GIA DINH UNIVERSITY, dựng theo nguồn 1326 px. Màu vàng phẳng #ceaa52."
+  },
+  {
+    "id": "hsu",
+    "name": "Trường Đại học Hoa Sen",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.hoasen.edu.vn/wp-content/uploads/2025/01/HSU.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hsu.svg",
+      "tile": "logos/dai-hoc/hsu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Biểu tượng hoa sen hình chữ M, chữ ĐẠI HỌC HOA SEN #005dac, dải đỏ #ed1c24 có khẩu hiệu chữ trắng, ô vuông vàng; dựng theo nguồn 1055 px."
+  },
+  {
+    "id": "dhv",
+    "name": "Trường Đại học Hùng Vương Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/e7/DHV_Logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dhv.svg",
+      "tile": "logos/dai-hoc/dhv-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Biểu tượng lâu đài đỏ, sách đỏ/xanh, chữ V xanh; DHV và dòng TRƯỜNG ĐẠI HỌC HÙNG VƯƠNG TP. HCM bằng Be Vietnam Pro (gần nét gốc)."
+  },
+  {
+    "id": "huflit",
+    "name": "Trường Đại học Ngoại ngữ - Tin học Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://huflit.edu.vn/wp-content/uploads/huflit-brand/logo-huflit-vi-400.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/huflit.svg",
+      "tile": "logos/dai-hoc/huflit-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Elip vàng #ffde00 có kinh vĩ tuyến địa cầu, chữ HUFLIT đỏ, chữ chạy theo elip màu xanh #17469e; dựng theo nguồn 400 px."
+  },
+  {
+    "id": "umt",
+    "name": "Trường Đại học Quản lý và Công nghệ Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://umt.edu.vn/_next/image?url=https%3A%2F%2Fsdn.umt.edu.vn%2FGUIDE_LOGO_2025_49444f13ff.png&w=2048&q=75",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/umt.svg",
+      "tile": "logos/dai-hoc/umt-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ UMT và dấu cộng hai màu lấy theo nguồn. Hai dòng chữ tên trường dùng Be Vietnam Pro Bold, mảnh hơn bản gốc một chút."
+  },
+  {
+    "id": "hiu",
+    "name": "Trường Đại học Quốc tế Hồng Bàng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hiu.vn/wp-content/uploads/2022/02/cropped-cropped-Logo-HBU-Final.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hiu.svg",
+      "tile": "logos/dai-hoc/hiu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ H đỏ #c4161c, chữ HONGBANG INTERNATIONAL UNIVERSITY màu đen; dựng theo nguồn 3697 px."
+  },
+  {
+    "id": "tdmu",
+    "name": "Trường Đại học Thủ Dầu Một",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tdmu.edu.vn/img/brand/Logo_TDMU_2024_nguyen_ban.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/tdmu.svg",
+      "tile": "logos/dai-hoc/tdmu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại gọn từ SVG chính thức (class thành fill, toạ độ tương đối làm tròn 1 chữ số). 15,7 KB."
+  },
+  {
+    "id": "vgu",
+    "name": "Trường Đại học Việt Đức",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vgu.edu.vn/cms-vgu-theme-4/images/cms/vgu_logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vgu.svg",
+      "tile": "logos/dai-hoc/vgu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ VGU cam #f5821f dựng lại bằng hình học; dòng 'Vietnamese-German University' xám #6a6e6e dùng Arial (font gốc kiểu Open Sans)."
+  },
+  {
+    "id": "eiu",
+    "name": "Trường Đại học Quốc tế Miền Đông",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://eiu.edu.vn/wp-content/uploads/2026/01/cropped-EIU-LOGO-1-1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/eiu.svg",
+      "tile": "logos/dai-hoc/eiu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Bảy hàng vạch bo tròn vàng đồng #a68556 và xanh #134169, chữ EIU serif dò từ nguồn."
+  },
+  {
+    "id": "lhu",
+    "name": "Trường Đại học Lạc Hồng",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://lhu.edu.vn/ViewPage/LHUVNB4/_default/image/Logo_LHU_Vi_ASU.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/lhu.svg",
+      "tile": "logos/dai-hoc/lhu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chim Lạc vàng #e0b341 dò từ nguồn (bỏ chuyển sắc rất nhẹ), tên dùng Be Vietnam Pro SemiBold xanh #274f9d, dòng 'Powered by Arizona State University®' Arial #8d1d41."
+  },
+  {
+    "id": "bvu",
+    "name": "Trường Đại học Bà Rịa - Vũng Tàu",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bvu.edu.vn/wp-content/uploads/2024/10/image/png/230727-BVU-Logo-Tagline-VIE-02.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/bvu.svg",
+      "tile": "logos/dai-hoc/bvu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn PNG 1481 px hai màu sạch (#0c3f6a, #fecd08): dò khiên và chữ. 23,9 KB."
+  },
+  {
+    "id": "dthu",
+    "name": "Trường Đại học Đồng Tháp",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://dthu.edu.vn/img/logo_icon.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dthu.svg",
+      "tile": "logos/dai-hoc/dthu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vòng xanh #0176be chữ trắng (Arial), cánh buồm, chấm lưới và thuyền đỏ dò từ nguồn 200 px."
+  },
+  {
+    "id": "vlute",
+    "name": "Trường Đại học Công nghệ Kỹ thuật Vĩnh Long",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vlute.edu.vn/themes/images/logo_en.png?v=1493845072",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/vlute.svg",
+      "tile": "logos/dai-hoc/vlute-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khung thoi xanh #00bb2c và đường viền trắng dựng lại (thoi hơi cao, đỉnh trái/phải hơi lệch lên như nguồn), bên trong dò từ nguồn 1254 px: đuốc đỏ, cờ VLU TE, bánh răng, EST. 1960."
+  },
+  {
+    "id": "mku",
+    "name": "Trường Đại học Cửu Long",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://mku.edu.vn/dist/2020/08/logo-DHCL.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/mku.svg",
+      "tile": "logos/dai-hoc/mku-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khung chữ nhật, nền chuyển trắng sang xanh lá như nguồn, các vòng cung xanh đan nhau dò từ nguồn; hai dòng chữ dùng Arial Bold/Arial (nguồn JPG 236 px)."
+  },
+  {
+    "id": "mtu",
+    "name": "Trường Đại học Xây dựng Miền Tây",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/vi/f/f9/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_X%C3%A2y_d%E1%BB%B1ng_Mi%E1%BB%81n_T%C3%A2y.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/mtu.svg",
+      "tile": "logos/dai-hoc/mtu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khung xanh, chữ m-T đỏ có vạch nghiêng, ba vạch sách xanh gãy giữa, dòng chữ trắng hẹp MIEN TAY CONSTRUCTION UNIVERSITY."
+  },
+  {
+    "id": "ctut",
+    "name": "Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Logo_ctuet.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/ctut.svg",
+      "tile": "logos/dai-hoc/ctut-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hai vòng xanh than, chữ vòng hai đoạn có dấu, hai hình thoi; nguyên tử, CTUT chữ đậm, sách sọc và bánh răng trắng trên nền xanh."
+  },
+  {
+    "id": "taydo",
+    "name": "Trường Đại học Tây Đô",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tdu.edu.vn/storage/images/ic-logos/ic-logo-full.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/taydo.svg",
+      "tile": "logos/dai-hoc/taydo-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chỉ lấy phần trái băng ngang: huy hiệu vòng xanh lá + cánh hồng #cd0046 và chữ TRƯỜNG ĐẠI HỌC / TAY DO đỏ #cd1522. Bỏ 'MÃ TRƯỜNG DTD' và logo đối tác kiểm định. Chữ nhỏ trong huy hiệu dùng Be Vietnam Pro."
+  },
+  {
+    "id": "dirtycoins",
+    "name": "DirtyCoins (DICO)",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdn.hstatic.net/themes/200001142340/1001493770/14/logo.png?v=460",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/dirtycoins.svg",
+      "tile": "logos/thoi-trang/dirtycoins-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Can theo nguồn dico.png 1503 px: DICO + DirtyCoins nghiêng, đen #000."
+  },
+  {
+    "id": "swe",
+    "name": "SWE",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdn.hstatic.net/themes/200001108416/1001438792/14/logo.png?v=94",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/swe.svg",
+      "tile": "logos/thoi-trang/swe-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chữ swe trắng viền đen dày, dựng theo nguồn PNG 1709 px; lòng chữ e vẽ đúng thứ tự lớp."
+  },
+  {
+    "id": "degrey",
+    "name": "Degrey",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://file.hstatic.net/1000281824/file/artboard_1_d0b1ee0551c34aa0b846e62d14a33666.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/degrey.svg",
+      "tile": "logos/thoi-trang/degrey-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Wordmark DEGREY chữ riêng, lấy hình nét từ nguồn 1134 px, màu đen."
+  },
+  {
+    "id": "levents",
+    "name": "Levents",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://levents.asia/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/levents.svg",
+      "tile": "logos/thoi-trang/levents-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn levents-2.png: ba ngôi sao + LEVENTS đen. Trong svg/ chưa có bản cũ, đây là bản mới. Nguồn cũ sai src/levents.webp đã dời sang src/old/ để sheet.py lấy đúng file mới. -1 là icon menu, -3/-4 ảnh áo."
+  },
+  {
+    "id": "hades",
+    "name": "HADES",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdn.hstatic.net/themes/1000306633/1001529525/14/logo.png?v=47",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/hades.svg",
+      "tile": "logos/thoi-trang/hades-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. HADES™ có sao bốn cánh trong chữ A, lấy từ khung đầu của GIF động 800 px."
+  },
+  {
+    "id": "paradox",
+    "name": "Paradox",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://paradox.vn/wp-content/uploads/2026/10/logo-paradox-m.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/paradox.svg",
+      "tile": "logos/thoi-trang/paradox-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. PARADOX sans đậm, nguồn nhỏ 275 px; cạnh đứng và ngang đã nắn thẳng."
+  },
+  {
+    "id": "tsun",
+    "name": "TSUN",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tsun.vn",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/tsun.svg",
+      "tile": "logos/thoi-trang/tsun-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. TsunVietnam xanh #007a37, chữ thập đỏ #d8231c trên chữ V. Nguồn từ năm 2020, có thể đã cũ."
+  },
+  {
+    "id": "owen",
+    "name": "Owen",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://owen.cdn.vccloud.vn/static/version1787908650/frontend/Owen/owen2021/vi_VN/images/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/owen.svg",
+      "tile": "logos/thoi-trang/owen-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại gọn từ SVG chính thức (O hai nửa, W E N). Nguồn tô trắng cho header tối, ở đây vẽ bản đen."
+  },
+  {
+    "id": "lider",
+    "name": "LIDER",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdn.hstatic.net/themes/1000201524/1001512958/14/logo.png?v=118",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/lider.svg",
+      "tile": "logos/thoi-trang/lider-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. LIDER® sans đậm hình học, màu đen."
+  },
+  {
+    "id": "teelab",
+    "name": "Teelab",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bizweb.dktcdn.net/100/575/016/themes/1111006/assets/logo.png?1795055440178",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/teelab.svg",
+      "tile": "logos/thoi-trang/teelab-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn hiện hành là 'TEELAB ALTER' kèm dấu sao chữ T trong vòng hở, giữ đúng như vậy."
+  },
+  {
+    "id": "street-gang",
+    "name": "Street Gang",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://streetgang.vn/wp-content/uploads/2026/03/street-gang-logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/street-gang.svg",
+      "tile": "logos/thoi-trang/street-gang-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Street Gang® nghiêng đậm, lấy hình nét từ nguồn 1393 px."
+  },
+  {
+    "id": "cocosin",
+    "name": "COCOSIN",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://theme.hstatic.net/200000036162/1001222027/14/logo.png?v=744",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/cocosin.svg",
+      "tile": "logos/thoi-trang/cocosin-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. COCOSIN chữ hẹp cao, chân loe, màu #404041."
+  },
+  {
+    "id": "clownz",
+    "name": "ClownZ",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bizweb.dktcdn.net/100/414/728/themes/867455/assets/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/clownz.svg",
+      "tile": "logos/thoi-trang/clownz-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Can theo nguồn 300x37 (nhỏ), làm mượt nét; chữ rộng đậm đúng dáng gốc, đen."
+  },
+  {
+    "id": "dottie",
+    "name": "Dottie",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://theme.hstatic.net/1000324561/1001250011/14/logo.png?v=1955",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/dottie.svg",
+      "tile": "logos/thoi-trang/dottie-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Can theo nguồn 2316 px, hồng #ea9ac0, giữ trái tim trên chữ i."
+  },
+  {
+    "id": "floralpunk",
+    "name": "Floralpunk",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://theme.hstatic.net/1000160277/1000977163/14/logo.png?v=2590",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/floralpunk.svg",
+      "tile": "logos/thoi-trang/floralpunk-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Can theo nguồn 1133 px, chữ hoa serif, đen."
+  },
+  {
+    "id": "bad-rabbit",
+    "name": "Bad Rabbit",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://badrabbit.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/bad-rabbit.svg",
+      "tile": "logos/thoi-trang/bad-rabbit-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn bad-rabbit-1.jpg (5000 px, logo trên nền đen): ô hồng #ed2c7f thỏ trắng mắt X giữ màu, chữ Bad Rabbit trắng đổi sang đen, dấu X trong hai chữ b là lỗ khoét như nguồn; bỏ nền đen."
+  },
+  {
+    "id": "lee-and-tee",
+    "name": "Lee & Tee",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://leeandtee.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/lee-and-tee.svg",
+      "tile": "logos/thoi-trang/lee-and-tee-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn lee-and-tee-1.png: LEE & TEE xanh đen #002c3f, chữ nét kép, mũi tên ở chữ E cuối. -4 là bản có SINCE 2009 / SEE YOU IN ME, -2 bản trắng, -3 dấu BCT."
+  },
+  {
+    "id": "lamer",
+    "name": "Lamer",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://lamerfashion.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/lamer.svg",
+      "tile": "logos/thoi-trang/lamer-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn lamer-1.png: hình thoi gấp góc + LAMER, #1f1a17. Danh sách ghi thương hiệu chưa xác minh là Việt Nam; logo lấy đúng từ header lamerfashion.com."
+  },
+  {
+    "id": "canifa",
+    "name": "Canifa",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://canifa.com/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/canifa.svg",
+      "tile": "logos/thoi-trang/canifa-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Khối đỏ #e2231a phủ kín viewBox (nền là một phần logo, không chừa lề), chữ CANIFA trắng (trong nguồn là chữ khoét rỗng)."
+  },
+  {
+    "id": "elise",
+    "name": "Elise",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://elise.vn/media/logo/default/logo_color.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/elise.svg",
+      "tile": "logos/thoi-trang/elise-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Hai vòng chữ e lồng nhau dựng lại bằng cung tròn nét vàng #A68242, có đúng các chỗ ngắt đan dưới/trên; chữ ELISE dùng Avenir Next Demi Bold đặt theo hộp chữ đo từ nguồn"
+  },
+  {
+    "id": "yody",
+    "name": "Yody",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://yody.vn",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/yody.svg",
+      "tile": "logos/thoi-trang/yody-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại từ SVG gốc, làm tròn 2 chữ số, thêm viewBox"
+  },
+  {
+    "id": "coolmate",
+    "name": "Coolmate",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.coolmate.me/images/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/coolmate.svg",
+      "tile": "logos/thoi-trang/coolmate-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Biểu tượng dấu cộng tách đôi dựng hình học (nửa dưới là nửa trên xoay 180°); COOL và MATE trong ô đen bo góc dùng Avenir Next Bold"
+  },
+  {
+    "id": "viet-tien",
+    "name": "Việt Tiến",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://viettien.vn/UploadImages/logo-vt.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/viet-tien.svg",
+      "tile": "logos/thoi-trang/viet-tien-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Wordmark viettien #2F4F89, Helvetica Neue Condensed Black kéo theo bề ngang từng chữ đo từ nguồn"
+  },
+  {
+    "id": "aristino",
+    "name": "Aristino",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://file.hstatic.net/200000887901/file/aris-logo_9ad845d98edc4ce3b88a704b4a72e2c2.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/aristino.svg",
+      "tile": "logos/thoi-trang/aristino-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. DIN Condensed Bold #241E20 đặt theo hộp từng chữ"
+  },
+  {
+    "id": "vascara",
+    "name": "Vascara",
+    "group": "Thời trang",
+    "mccs": [
+      "5661"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vascara.com/uploads/web/900/Logo/vascara.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/vascara.svg",
+      "tile": "logos/thoi-trang/vascara-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vẽ tay theo đường tâm nét đơn 4.6 với chữ a hình ə riêng của hãng, v là mảng đặc"
+  },
+  {
+    "id": "juno",
+    "name": "Juno",
+    "group": "Thời trang",
+    "mccs": [
+      "5661"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://juno.vn/images/logo/juno-new-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/juno.svg",
+      "tile": "logos/thoi-trang/juno-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn là SVG dò tự động gồm 57 mảnh lệch màu: dựng lại hình học từng chữ (móc J, khía ở u và n, o vuông vức) một màu #EC3129"
+  },
+  {
+    "id": "ananas",
+    "name": "Ananas",
+    "group": "Thời trang",
+    "mccs": [
+      "5661"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ananas.vn/wp-content/themes/ananas/fe-assets/images/svg/ananas_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/ananas.svg",
+      "tile": "logos/thoi-trang/ananas-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại từ SVG gốc, gộp một path, giữ cả ®"
+  },
+  {
+    "id": "eva-de-eva",
+    "name": "Eva de Eva",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://evadeeva.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/eva-de-eva.svg",
+      "tile": "logos/thoi-trang/eva-de-eva-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn eva-de-eva-1.png: EVA DE EVA đen nét mảnh, A không gạch ngang. -2 bản trắng, -3 dấu Bộ Công Thương, -4 banner."
+  },
+  {
+    "id": "may-10",
+    "name": "May 10",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://theme.hstatic.net/1000392339/1000843287/14/logo.png?v=3036",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/may-10.svg",
+      "tile": "logos/thoi-trang/may-10-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn JPEG 180x44: dựng chữ MAY10 bằng đa giác bo góc ở dạng đứng rồi nghiêng 0.24 cho khớp; màu xanh #0A66AE lấy mẫu"
+  },
+  {
+    "id": "novelty",
+    "name": "Novelty",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://novelty.com.vn/public/uploads/images/logo-novelty-2025-2.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/novelty.svg",
+      "tile": "logos/thoi-trang/novelty-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Dò từ PNG 855 px, màu #13233D, chữ n đậm giữ nguyên"
+  },
+  {
+    "id": "bitis",
+    "name": "Biti's",
+    "group": "Thời trang",
+    "mccs": [
+      "5661"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bitis.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/bitis.svg",
+      "tile": "logos/thoi-trang/bitis-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn bitis-1.svg: biti's xanh #034ea0, chấm và vệt đỏ #ec1b24, ®, dòng Nâng niu bàn chân Việt như header. Viết lại gọn từ SVG nguồn, vẽ đè bản cũ."
+  },
+  {
+    "id": "sixdo",
+    "name": "Sixdo",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://sixdo.vn/images/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/sixdo.svg",
+      "tile": "logos/thoi-trang/sixdo-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn svg chứa PNG 1613 px; can lại: SIX nét mảnh + DO đậm, đen."
+  },
+  {
+    "id": "couple-tx",
+    "name": "Couple TX",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://file.hstatic.net/1000364782/file/cptx_logo_322969f688f54576a5c7f777389ca844.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/couple-tx.svg",
+      "tile": "logos/thoi-trang/couple-tx-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn là svg sạch: viết lại path, polygon thành path, làm tròn 2 số, giữ khe cắt ở chữ X. Đen (class st0 không kèm màu, nguồn hiển thị đen)."
+  },
+  {
+    "id": "4men",
+    "name": "4MEN",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://4men.com.vn/logo.png?v=3",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/4men.svg",
+      "tile": "logos/thoi-trang/4men-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Can đa giác từ nguồn 176x52, xanh rêu #213529; dấu ® vẽ lại bằng vòng tròn + chữ R nét."
+  },
+  {
+    "id": "marc-fashion",
+    "name": "Marc Fashion",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdn.hstatic.net/themes/1000197303/1001389401/14/logo.png?v=2074",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/marc-fashion.svg",
+      "tile": "logos/thoi-trang/marc-fashion-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vẽ lại hoàn toàn bằng nét monoline 7, đầu tròn, đo chồng khớp trên ảnh nguồn: M, A dạng tam giác có gạch chéo xuyên xuống dưới, R hở, C. Đen."
+  },
+  {
+    "id": "highway-menswear",
+    "name": "Highway Menswear",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://highwaymenswear.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/highway-menswear.svg",
+      "tile": "logos/thoi-trang/highway-menswear-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn highway-menswear-1.jpg (chữ trắng trên ô đen, 300 px): HIGHWAY / MENSWEAR vẽ màu đen, bỏ khối nền."
+  },
+  {
+    "id": "torano",
+    "name": "Torano",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://torano.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/torano.svg",
+      "tile": "logos/thoi-trang/torano-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn torano-3.jpg (logo trắng trên ô đen, ảnh share): ngựa có cánh + TORANO, vẽ màu đen, bỏ nền. -1/-2 là ảnh sản phẩm."
+  },
+  {
+    "id": "ninomaxx",
+    "name": "Ninomaxx",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ninomaxxconcept.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/ninomaxx.svg",
+      "tile": "logos/thoi-trang/ninomaxx-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn ninomaxx-1.svg: NINOMAXX serif đen, viết lại gọn từ SVG nguồn. -2 là banner."
+  },
+  {
+    "id": "vina-giay",
+    "name": "Vina-Giầy",
+    "group": "Thời trang",
+    "mccs": [
+      "5661"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vinagiay.vn/wp-content/uploads/2024/07/logo-VINA-GIAY.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/vina-giay.svg",
+      "tile": "logos/thoi-trang/vina-giay-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Can theo nguồn 2348 px: Vina-Giầy đỏ #ed3237, dấu mũ và huyền kiểu mái nhà trên chữ a giữ đúng nguồn, ® xanh #3e4095."
+  },
+  {
+    "id": "libe-workshop",
+    "name": "Libé Workshop",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://libeworkshop.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/libe-workshop.svg",
+      "tile": "logos/thoi-trang/libe-workshop-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn libe-workshop-1.png: LIBÉ đen #231f20, dấu sắc trên É. -2 là ảnh bộ sưu tập."
+  },
+  {
+    "id": "pnj",
+    "name": "PNJ",
+    "group": "Vàng bạc, trang sức",
+    "mccs": [
+      "5944"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.pnj.com.vn/images/logo/logo_pnj.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trang-suc/pnj.svg",
+      "tile": "logos/trang-suc/pnj-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Năm cánh buồm vàng gradient ngang (kem nhạt mờ dần ở mũi trái sang nâu đồng), chữ PNJ serif loe #003068. Bỏ các vệt sáng mảnh trong cánh."
+  },
+  {
+    "id": "doji",
+    "name": "DOJI",
+    "group": "Vàng bạc, trang sức",
+    "mccs": [
+      "5944"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://doji.vn/wp-content/themes/main/assets/images/home/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trang-suc/doji.svg",
+      "tile": "logos/trang-suc/doji-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Dấu đỏ #d71f30 sáu mảnh cắt và chữ DOJI serif vẽ tay. Nguồn là ảnh header có dải lụa trắng-vàng-đỏ trang trí: bỏ dải đó, chỉ giữ logo."
+  },
+  {
+    "id": "phu-quy",
+    "name": "Phú Quý",
+    "group": "Vàng bạc, trang sức",
+    "mccs": [
+      "5944"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://phuquygroup.vn/publics/images/logo-07.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trang-suc/phu-quy.svg",
+      "tile": "logos/trang-suc/phu-quy-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Lục giác ngôi sao và PHÚ QUÝ® gradient vàng ngang lấy mẫu từ nguồn 1129 px. Bỏ dòng khẩu hiệu trắng 'Trung tâm giao dịch vàng miếng được NHNN cấp phép' (chữ trắng cho header tối, không thuộc logo)."
+  },
+  {
+    "id": "vincom-retail",
+    "name": "Vincom Retail",
+    "group": "Trung tâm thương mại",
+    "mccs": [
+      "5311"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://statics.vincom.com.vn/http/vincom-ho/anh_logo_vincom/logo.png/a1a7d00fa868bf6d0919727d6bf52998.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trung-tam-thuong-mai/vincom-retail.svg",
+      "tile": "logos/trung-tam-thuong-mai/vincom-retail-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. VINCOM serif kiểu Trajan #d02028. Nguồn xén sát mép trên dưới nên đỉnh C, O hơi phẳng như nguồn."
+  },
+  {
+    "id": "hacom",
+    "name": "Hacom",
+    "group": "Chuỗi điện máy",
+    "mccs": [
+      "5732"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hanoicomputercdn.com/media/lib/15-07-2024/logo-hacom-since-2001.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/chuoi-dien-may/hacom.svg",
+      "tile": "logos/chuoi-dien-may/hacom-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. HA đỏ #ee1c25, vòng cung + C có chấm đỏ + OM xanh #2c2b7a, SINCE 2001 (Helvetica Bold). Nguồn chỉ 137 px nên dựng lại bằng hình học (cung tròn, đa giác)."
+  },
+  {
+    "id": "satra",
+    "name": "Satra",
+    "group": "Siêu thị",
+    "mccs": [
+      "5411"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://satra.com.vn/wp-content/uploads/2024/03/cropped-logo-SATRA-3-192x192.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/satra.svg",
+      "tile": "logos/sieu-thi/satra-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Elip đỏ #e81820 nền trắng, SATRA đặt từng chữ theo nguồn bằng Helvetica Neue Condensed Bold (chân R hơi khác nguồn). Nguồn là icon 192 px."
+  },
+  {
+    "id": "bsmart",
+    "name": "B's Mart",
+    "group": "Cửa hàng tiện lợi",
+    "mccs": [
+      "5499"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.bsmart.vn/wp-content/uploads/2023/04/logo-vi-black.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tien-loi/bsmart.svg",
+      "tile": "logos/tien-loi/bsmart-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại gọn từ SVG chính thức (Illustrator), xám #626366, bỏ các mảnh rác và thẻ line không nét."
+  },
+  {
+    "id": "hung-vuong-plaza",
+    "name": "Hùng Vương Plaza",
+    "group": "Trung tâm thương mại",
+    "mccs": [
+      "5311"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hungvuongplaza.com.vn/wp-content/uploads/2023/08/Hung-Vuong-Plaza-logo-web2-1400x265.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trung-tam-thuong-mai/hung-vuong-plaza.svg",
+      "tile": "logos/trung-tam-thuong-mai/hung-vuong-plaza-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Vòng tròn mặt cười chữ H, HungVuong xanh #0b119b, plaza và nụ cười hồng #e2148f, khẩu hiệu 'Nơi niềm vui bắt đầu' xám #414042. Bỏ một mảnh bị xén ở mép dưới nguồn."
+  },
+  {
+    "id": "medicare",
+    "name": "Medicare",
+    "group": "Nhà thuốc, làm đẹp",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.medicare.vn/vendor/medicare/images/medicare-logo-01.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/medicare.svg",
+      "tile": "logos/nha-thuoc-lam-dep/medicare-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại gọn từ SVG chính thức: hai ô tím #652c89, tim đỏ #e3262c, chữ trắng. 16,7 KB (trên mức 15 vì giữ đủ nét viền chữ của nguồn)."
+  },
+  {
+    "id": "innisfree",
+    "name": "Innisfree",
+    "group": "Nhà thuốc, làm đẹp",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://innisfree.com.vn/wp-content/uploads/2026/10/innisfree-vietnam-logo-chinh-hang.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/innisfree.svg",
+      "tile": "logos/nha-thuoc-lam-dep/innisfree-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. innisfree và Việt Nam xanh #357d52 từ nguồn 1024 px; không vẽ ô nền trắng của ảnh nguồn."
+  },
+  {
+    "id": "owndays",
+    "name": "OWNDAYS",
+    "group": "Mắt kính",
+    "mccs": [
+      "8043"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/58/Owndays_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/mat-kinh/owndays.svg",
+      "tile": "logos/mat-kinh/owndays-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại gọn từ SVG Wikimedia Commons, đen. Ghi chú danh sách: chưa xác minh OWNDAYS có cửa hàng ở Việt Nam."
+  },
+  {
+    "id": "watsons",
+    "name": "Watsons",
+    "group": "Nhà thuốc, làm đẹp",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Watsons_logotype.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/watsons.svg",
+      "tile": "logos/nha-thuoc-lam-dep/watsons-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn Commons là SVG dò từ ảnh bitmap (36 KB, hàng nghìn đoạn): dựng lại từ bản render 2400 px thành ba lớp gọn (viền trắng, khối xanh #00a0a0 khoét chữ watsons, vạch đỏ #e42313), 5 KB."
+  },
+  {
+    "id": "muji",
+    "name": "MUJI",
+    "group": "Nội thất",
+    "mccs": [
+      "5712"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/MUJI_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/noi-that/muji.svg",
+      "tile": "logos/noi-that/muji-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Viết lại từ SVG Commons, đỏ rượu #7f0019; chữ 無印良品 giữ nguyên hình nét của nguồn (polygon đổi thành path)."
+  },
+  {
+    "id": "takashimaya",
+    "name": "Takashimaya",
+    "group": "Trung tâm thương mại",
+    "mccs": [
+      "5311"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Takashimaya-Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trung-tam-thuong-mai/takashimaya.svg",
+      "tile": "logos/trung-tam-thuong-mai/takashimaya-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn Commons lồng nhiều transform: dựng lại từ bản render 2500 px, đỏ #ee1d23; dấu tròn chữ 高 giữ đúng hình nét nguồn."
+  },
+  {
+    "id": "kingfoodmart",
+    "name": "Kingfoodmart",
+    "group": "Siêu thị",
+    "mccs": [
+      "5411"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://kingfoodmart.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/kingfoodmart.svg",
+      "tile": "logos/sieu-thi/kingfoodmart-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn kingfoodmart-2.png (logo header, KINGFOOD cam có vương miện trong OO, mart xanh navy). Hình nét dựng từ kingfoodmart-3.jpg (cùng logo, 2440 px, bỏ dòng tagline), màu lấy từ -2: #f16420, #073762. -1 là bản trắng."
+  },
+  {
+    "id": "hapro",
+    "name": "Hapro",
+    "group": "Siêu thị",
+    "mccs": [
+      "5411"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://haprogroup.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/hapro.svg",
+      "tile": "logos/sieu-thi/hapro-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn hapro-4.png: Hapro xanh lá + HOLDINGS đỏ (logo tập đoàn trên haprogroup.vn). -1 Hapro DC, -2 Duty Free, -3 Info là đơn vị con. Nguồn chỉ 200 px nên nét chữ hơi mềm."
+  },
+  {
+    "id": "meat-deli",
+    "name": "Meat Deli",
+    "group": "Siêu thị",
+    "mccs": [
+      "5411"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://meatdeli.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/meat-deli.svg",
+      "tile": "logos/sieu-thi/meat-deli-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn meat-deli-1.png: khối thịt đỏ viền trắng, MEAT trắng, Deli đen, chấm i đỏ. Nguồn 211 px."
+  },
+  {
+    "id": "the-gioi-skinfood",
+    "name": "Thế Giới Skinfood",
+    "group": "Nhà thuốc, làm đẹp",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://thegioiskinfood.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/the-gioi-skinfood.svg",
+      "tile": "logos/nha-thuoc-lam-dep/the-gioi-skinfood-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn the-gioi-skinfood-1.png (trùng -2). Vòng tròn navy #1f3a7d vẽ hình học, hình cô gái và chữ là phần khoét rỗng như nguồn (nguồn trong suốt ở đó). -3 là banner."
+  },
+  {
+    "id": "con-cung",
+    "name": "Con Cưng",
+    "group": "Mẹ và bé",
+    "mccs": [
+      "5641"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://concung.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/me-va-be/con-cung.svg",
+      "tile": "logos/me-va-be/con-cung-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn con-cung-1.png: dải hồng #ee3e80 chữ concung .com trắng, giữ viền trắng quanh dải như nguồn. -2..-4 là logo đối tác (Animo, MetaCare, Alphagen)."
+  },
+  {
+    "id": "kids-plaza",
+    "name": "Kids Plaza",
+    "group": "Mẹ và bé",
+    "mccs": [
+      "5641"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.kidsplaza.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/me-va-be/kids-plaza.svg",
+      "tile": "logos/me-va-be/kids-plaza-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn kids-plaza-1.png, là bản trắng cho nền tối (không có bản thường): icon K xanh #00bdf8 vàng #ffbb00 giữ màu, chữ KidsPlaza đổi sang đen vì không chắc màu chữ bản thường. Bỏ dấu ® li ti (ở cỡ nguồn chỉ còn một chấm). -2..-4 là logo đối tác."
+  },
+  {
+    "id": "crescent-mall",
+    "name": "Crescent Mall",
+    "group": "Trung tâm thương mại",
+    "mccs": [
+      "5311"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.crescentmall.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trung-tam-thuong-mai/crescent-mall.svg",
+      "tile": "logos/trung-tam-thuong-mai/crescent-mall-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn crescent-mall-1.webp: chữ C vàng #d7b924 với chùm chấm 9 màu và chữ crescent mall. 72 chấm vẽ thành circle. -3, -4 là icon Facebook, TikTok."
+  },
+  {
+    "id": "pet-mart",
+    "name": "Pet Mart",
+    "group": "Thú cưng",
+    "mccs": [
+      "5995"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.petmart.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thu-cung/pet-mart.svg",
+      "tile": "logos/thu-cung/pet-mart-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn pet-mart-1.png: chó đỏ ôm mèo xanh viền đen, ® vẽ lại. Đây là biểu tượng (icon trang), nguồn không có chữ Pet Mart nên không thêm chữ."
+  },
+  {
+    "id": "dnu",
+    "name": "Trường Đại học Đại Nam",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://dainam.edu.vn/img/logo/logo-ios-3.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/dnu.svg",
+      "tile": "logos/dai-hoc/dnu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Nguồn dnu-1.svg (trùng src/dnu.svg, 230 KB) đúng là bọc một ảnh PNG 2410x2187 (logo dọc: mặt trời 16 tia + vòng chấm, ĐẠI NAM cam, UNIVERSITY xanh); header cắt ảnh đó thành bản ngang qua pattern nên renderer vẽ lật ngược. Tách PNG ra làm src/dnu.png (src/dnu.svg dời sang src/old/), dò bản dọc: cam #f57200, xanh #013ea5."
+  },
+  {
+    "id": "hcmussh",
+    "name": "Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG-HCM",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cms.hcmussh.edu.vn/api/file/1beaa8d5-ebfc-41d8-a66b-c26256c997a8.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hcmussh.svg",
+      "tile": "logos/dai-hoc/hcmussh-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn hcmussh-4.webp (1920 px): huy hiệu bầu dục xanh #1f4696, quả địa cầu đỏ #d52429, Khuê Văn Các và USSH VNU HCM vàng #f7dc08, chữ vòng trắng. Dò từ nguồn thu về 960 px. src/hcmussh.webp cũ là logo ĐHQG-HCM chung, dời sang src/old/; -1 là wordmark trắng, -2/-3 logo ĐHQG. 35 KB vì chữ vòng dò."
+  },
+  {
+    "id": "hub",
+    "name": "Trường Đại học Ngân hàng Thành phố Hồ Chí Minh",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hub.edu.vn/static/hub_v2/img/Logo-CEA-SAIGON.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/hub.svg",
+      "tile": "logos/dai-hoc/hub-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn hub-1.svg (vector header hub.edu.vn): khiên HUB xanh #1f3368 dải đỏ #a71b29, năm 1976, chữ TRƯỜNG ĐẠI HỌC NGÂN HÀNG / THÀNH PHỐ HỒ CHÍ MINH. Viết lại gọn từ SVG nguồn (gộp theo màu, làm tròn, toạ độ tương đối). src/hub.png cũ là logo CEA-SAIGON (đối tác), dời sang src/old/. Lưu ý: nguồn viết viewbox chữ thường nên bảng sheet.py vẽ nguồn bị kéo thành vuông; bản vẽ giữ đúng tỷ lệ 2387x819."
+  },
+  {
+    "id": "siu",
+    "name": "Trường Đại học Quốc tế Sài Gòn",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://siu.edu.vn",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/siu.svg",
+      "tile": "logos/dai-hoc/siu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn siu-1.png (logo header 12097 px gồm huy hiệu và chữ tên trường trắng/cam cho nền tối); chỉ vẽ huy hiệu (src/siu.png là phần cắt huy hiệu): vòng nguyệt quế cam, chữ vòng THE SAIGON INTERNATIONAL UNIVERSITY đỏ, địa cầu xanh #00afef, dải vàng SIU, 2007, ®. Hai sắc cam gần trùng gộp thành #f6b23a; dải vàng nguồn có gradient nhạt dần, vẽ phẳng. Dò từ nguồn, 38 KB. -2/-3 bản trắng, -4 logo tập đoàn GAIE."
+  },
+  {
+    "id": "kgu",
+    "name": "Trường Đại học Kiên Giang",
+    "group": "Trường đại học, học viện",
+    "mccs": [
+      "8220"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://kgu.edu.vn",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dai-hoc/kgu.svg",
+      "tile": "logos/dai-hoc/kgu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn kgu-1.png (1000 px): bánh răng xanh #1a6680, bông lúa hai sắc #dba405/#b16607, lá hai sắc xanh lá, sóng nước, chữ ĐẠI HỌC KIÊN GIANG và KIEN GIANG UNIVERSITY nâu #664932 giữa hai vạch #a19382. Dò từ nguồn, hai vạch dựng hình học."
+  },
+  {
+    "id": "nem",
+    "name": "NEM",
+    "group": "Thời trang",
+    "mccs": [
+      "5651",
+      "5699"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bizweb.dktcdn.net/100/260/337/themes/594078/assets/logo.png?1795408487783",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/nem.svg",
+      "tile": "logos/thoi-trang/nem-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn nem-1.png (logo header nem.vn, 109x26 px): wordmark NEM đen nét đơn, N có nét chéo xuống chân phải, M chữ V nông; dựng lại bằng hình học theo số đo pixel. src/nem.png cũ là logo NEM.vn nhà phân phối nệm (sai hãng), dời sang src/old/; -2 là ảnh quảng cáo."
   }
 ]

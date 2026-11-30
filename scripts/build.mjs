@@ -75,6 +75,13 @@ const linesData = read("data/lines.json");
     owner.set(e.id, kind);
   }
 }
+// The brand's own homepage, shown on its logo page as the official site. A bare https URL.
+for (const [kind, list] of [["bank", banksData], ["brand", brandsData]]) for (const e of list) {
+  if (e.website === undefined) continue;
+  let u = null;
+  try { u = new URL(e.website); } catch {}
+  if (!u || u.protocol !== "https:" || u.search || u.hash || u.username) errors.push(`${kind} ${e.id}: website must be an https URL without a query`);
+}
 /** WCAG contrast ratio of two "#RRGGBB" colours. */
 function contrast(x, y) {
   const lum = (hex) => {
@@ -242,6 +249,8 @@ export interface Brand {
   category: string;
   /** Merchant category codes the brand usually charges under. */
   mccs: string[];
+  /** The brand's official homepage in Vietnam. */
+  website?: string;
   /** Square PNG tile. */
   logo: LogoFile | null;
 }
@@ -253,6 +262,8 @@ export interface Bank {
   accent: string;
   /** The bank's credit-card page. */
   cardsUrl: string;
+  /** The bank's official homepage. */
+  website?: string;
   /** \`color\` as published; \`mono\` is a mask source for one-colour drawing (see oneColour). */
   logos: { color?: LogoFile; mono?: LogoFile };
   /** True when the logo can be drawn in one colour by using \`logos.mono ?? logos.color\` as a mask. */

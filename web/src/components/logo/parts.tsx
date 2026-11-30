@@ -2,7 +2,7 @@
 // its switches, the facts list, the side call to action, the "Use the X logo" block with its SVG
 // source panel and downloads, and the related logos.
 import { useEffect, useState, type ReactNode } from "react"
-import { ArrowLeftIcon, ArrowRightIcon, CopyIcon, DownloadIcon, LinkIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CopyIcon, DownloadIcon, LinkIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { Button } from "@/components/ui/button"
@@ -22,8 +22,8 @@ export const FRAME = "mx-auto max-w-[1180px] border-x"
 export const SEC = "border-t px-4 py-12 sm:px-8 md:py-16"
 
 // ---- Page head
-export function PageHead({ back, crumbs, title, titleLang, desc }: {
-  back: string; crumbs: [string, string][]; title: string; titleLang?: string; desc: string
+export function PageHead({ back, crumbs, title, titleLang, desc, website }: {
+  back: string; crumbs: [string, string][]; title: string; titleLang?: string; desc: string; website?: string
 }) {
   const t = useT()
   const last = crumbs.length - 1
@@ -48,7 +48,45 @@ export function PageHead({ back, crumbs, title, titleLang, desc }: {
         </BreadcrumbList>
       </Breadcrumb>
       <h1 lang={titleLang} className="mt-6 mb-3 text-[clamp(34px,4.4vw,50px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">{title}</h1>
+      {website && <SiteBadge url={website} />}
       <p className="max-w-[42em] text-[15.5px] text-muted-foreground">{desc}</p>
+    </div>
+  )
+}
+
+/** "https://www.grab.com/vn/" → "grab.com/vn": what the official-site link shows. */
+export const siteLabel = (url: string) => {
+  const u = new URL(url)
+  return (u.host.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "")
+}
+
+/** Con dấu son: the red seal a Vietnamese paper gets when it is official, with a tick inside. */
+function Seal() {
+  return (
+    <svg viewBox="0 0 24 24" className="lg-seal size-[22px] shrink-0" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="11.2" fill="var(--vermilion)" />
+      <circle cx="12" cy="12" r="8.7" fill="none" stroke="#fff8ec" strokeWidth="0.9" opacity=".75" />
+      <path d="M7.7 12.4l2.9 2.8 5.7-6" fill="none" stroke="#fff8ec" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+/** The brand's official homepage under the title, under a red seal: we confirmed the link by hand. */
+function SiteBadge({ url }: { url: string }) {
+  const t = useT()
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-2 text-[13.5px]">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <a href={url} rel="noopener" target="_blank"
+            className="lg-official group inline-flex items-center gap-2 rounded-full border bg-card py-[3px] pr-3 pl-[3px] font-medium text-foreground transition-colors outline-none hover:border-vermilion/50 focus-visible:ring-3 focus-visible:ring-ring/50">
+            <Seal />
+            <span className="sr-only">{t("Official website:", "Website chính thức:")} </span>{siteLabel(url)}
+            <ArrowUpRightIcon className="size-[13px] text-muted-foreground transition-transform group-hover:translate-x-px group-hover:-translate-y-px" aria-hidden="true" />
+          </a>
+        </TooltipTrigger>
+        <TooltipContent>{t("Official website, checked by vnlogos", "Website chính thức, vnlogos đã kiểm tra")}</TooltipContent>
+      </Tooltip>
     </div>
   )
 }
