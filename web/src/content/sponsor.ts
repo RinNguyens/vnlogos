@@ -32,7 +32,7 @@ export type Sponsor = {
 
 export const SPONSOR: Settings = {
   contact: "",
-  card: { vnd: 690000, usd: 27, days: 30, slots: 2 },
+  card: { vnd: 500000, usd: 20, days: 30, slots: 2 },
   github: "",
   // Techcombank, cropped from the app's "share QR" screen.
   qr: { src: "/sponsor/vietqr.png", width: 680, height: 1035, bank: "Techcombank" },
