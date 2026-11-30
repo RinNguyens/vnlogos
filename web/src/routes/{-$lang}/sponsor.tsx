@@ -1,7 +1,7 @@
 // /sponsor/ and /vi/sponsor/: the three ways to support vnlogos (a sponsor card, the Di sản packs,
 // a gift by VietQR), who sees the card, and the rules for it. Settings: web/src/content/sponsor.ts.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon, SearchIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, ExternalLinkIcon, SearchIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import pro from "../../../../extra/pro/pro.json"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
@@ -267,7 +267,7 @@ function Sponsor() {
             </p>
             <div className="mt-5">
               <Ticks items={[
-                t("Your logo, one line and a direct link (rel=\"sponsored\")", "Logo, một dòng giới thiệu và link thẳng (rel=\"sponsored\")"),
+                t(<>Your logo, one line and a direct link to your site<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px text-gold" aria-hidden="true" /></>, <>Logo, một dòng giới thiệu và link thẳng tới trang của bạn<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px text-gold" aria-hidden="true" /></>),
                 t("Labelled “Sponsor” or “In kind”, the same size as a logo card", "Ghi rõ “Tài trợ” hoặc “Hiện vật”, cùng cỡ với một thẻ logo"),
                 t("No tracking pixel or script: the site stays cookie-free", "Không pixel hay script theo dõi: site vẫn không cookie"),
                 t(`${card.days} full days from the day it goes live`, `${card.days} ngày tính từ ngày thẻ lên`),
