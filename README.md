@@ -16,6 +16,8 @@
   <a href="https://vnlogos.com/"><img src="https://img.shields.io/badge/website-vnlogos.com-e7b14c" alt="Website: vnlogos.com"></a>
   <a href="https://www.npmjs.com/package/vnlogos"><img src="https://img.shields.io/npm/v/vnlogos?color=e7b14c&label=npm" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/vnlogos"><img src="https://img.shields.io/npm/dm/vnlogos?color=3c2e24&label=downloads" alt="npm downloads"></a>
+  <a href="#swift-and-android"><img src="https://img.shields.io/github/v/tag/RinNguyens/vnlogos?sort=semver&label=Swift%20Package&logo=swift&logoColor=white&color=e7b14c" alt="Swift Package: iOS, macOS, tvOS, watchOS, visionOS"></a>
+  <a href="https://jitpack.io/#RinNguyens/vnlogos"><img src="https://img.shields.io/jitpack/version/com.github.RinNguyens/vnlogos?label=Android&logo=android&logoColor=white&color=3c2e24" alt="Android library on JitPack"></a>
   <a href="https://github.com/RinNguyens/vnlogos/actions/workflows/ci.yml"><img src="https://github.com/RinNguyens/vnlogos/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/code-MIT-d8402c" alt="MIT license for code and data"></a>
   <img src="https://img.shields.io/badge/dependencies-0-3c2e24" alt="No dependencies">
@@ -26,6 +28,7 @@
   <a href="https://vnlogos.com/icons/">Line icons</a> ·
   <a href="https://vnlogos.com/docs/">Docs</a> ·
   <a href="https://www.npmjs.com/package/vnlogos">npm</a> ·
+  <a href="#swift-and-android">Swift &amp; Android</a> ·
   <a href="#tiếng-việt">Tiếng Việt</a>
 </p>
 
