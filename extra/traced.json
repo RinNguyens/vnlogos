@@ -1407,6 +1407,45 @@
       "files": {
         "tile": "logos/o-to-xe-may/vinfast-tile.svg"
       }
+    },
+    {
+      "id": "facebook",
+      "name": "Facebook",
+      "group": "Social & ads",
+      "mccs": [
+        "7311"
+      ],
+      "tile_background": "#0866FF",
+      "from": "logos/brands/facebook.png",
+      "files": {
+        "tile": "logos/mang-xa-hoi/facebook-tile.svg"
+      }
+    },
+    {
+      "id": "instagram",
+      "name": "Instagram",
+      "group": "Social & ads",
+      "mccs": [
+        "7311"
+      ],
+      "tile_background": "#FF005F",
+      "from": "logos/brands/instagram.png",
+      "files": {
+        "tile": "logos/mang-xa-hoi/instagram-tile.svg"
+      }
+    },
+    {
+      "id": "tiktok",
+      "name": "TikTok",
+      "group": "Social & ads",
+      "mccs": [
+        "7311"
+      ],
+      "tile_background": "#000000",
+      "from": "logos/brands/tiktok.png",
+      "files": {
+        "tile": "logos/mang-xa-hoi/tiktok-tile.svg"
+      }
     }
   ],
   "banks": [

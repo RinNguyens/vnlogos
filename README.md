@@ -43,7 +43,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 358 | 512 px square tile, in 32 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
+| **Merchant brands** | 361 | 512 px square tile, in 33 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 497 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces | MIT, drawn for vnlogos |
 
@@ -264,7 +264,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **358 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **361 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
@@ -336,7 +336,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (358)</b></summary>
+<summary><b>Brands · Thương hiệu (361)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -381,6 +381,10 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 **E-commerce** · MCC 5969, 5399
 
 <img src="logos/brands/shopee.png" width="36" height="36" alt="Shopee" title="Shopee (shopee)"> <img src="logos/brands/lazada.png" width="36" height="36" alt="Lazada" title="Lazada (lazada)"> <img src="logos/brands/tiki.png" width="36" height="36" alt="Tiki" title="Tiki (tiki)"> <img src="logos/brands/tiktok-shop.png" width="36" height="36" alt="TikTok Shop" title="TikTok Shop (tiktok-shop)">
+
+**Social & ads** · MCC 7311
+
+<img src="logos/brands/facebook.png" width="36" height="36" alt="Facebook" title="Facebook (facebook)"> <img src="logos/brands/instagram.png" width="36" height="36" alt="Instagram" title="Instagram (instagram)"> <img src="logos/brands/tiktok.png" width="36" height="36" alt="TikTok" title="TikTok (tiktok)">
 
 **E-wallets** · MCC 6540, 4829
 
