@@ -1,59 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Bánh canh cua">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Bánh canh cua">
 <title>Bánh canh cua</title>
 <defs>
-<symbol id="banh-canh-cua-sSteam" viewBox="0 0 60 60"><g fill="none" stroke="#9AA6BD" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M15 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -24"/><path d="M30 58 c-8 -12 8 -18 0 -30 c-5 -8 4 -14 2 -26"/><path d="M45 56 c-8 -10 8 -16 0 -26 c-6 -8 4 -14 2 -22"/></g></symbol>
-<symbol id="banh-canh-cua-sBowl" viewBox="0 0 200 200">
-<ellipse cx="100" cy="174" rx="82" ry="12" fill="url(#banh-canh-cua-gShadow)"/>
-<path d="M72 160 L76 175 H124 L128 160 Z" fill="#C9D0DB"/>
-<path d="M20 92 C22 138 52 166 100 168 C148 166 178 138 180 92 Z" fill="url(#banh-canh-cua-gBowl)" stroke="#C3CAD6"/>
-<path d="M27 112 C48 140 152 140 173 112" fill="none" stroke="#2A4C9C" stroke-width="3"/>
-<path d="M40 134 C64 152 136 152 160 134" fill="none" stroke="#2A4C9C" stroke-width="1.2"/>
-<path d="M72 137 q5 -4 10 0 q5 4 10 0 q5 -4 10 0 q5 4 10 0 q5 -4 10 0 q5 4 10 0" fill="none" stroke="#2A4C9C" stroke-width="1.1"/>
-<path d="M30 100 C36 128 60 150 90 157" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
-<ellipse cx="100" cy="92" rx="80" ry="26" fill="#FFFFFF" stroke="#C3CAD6"/>
-<ellipse cx="100" cy="92" rx="76.5" ry="24" fill="none" stroke="#2A4C9C" stroke-width=".9"/>
-<ellipse cx="100" cy="93" rx="72" ry="21" fill="#E6EAF0"/>
-</symbol>
-<radialGradient id="banh-canh-cua-gShadow"><stop offset="0" stop-color="#1C2541" stop-opacity=".32"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
-<linearGradient id="banh-canh-cua-gBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D3D9E4"/></linearGradient>
-<radialGradient id="banh-canh-cua-gCrab" cx=".42" cy=".35" r=".72"><stop offset="0" stop-color="#F9B066"/><stop offset=".6" stop-color="#E06A2C"/><stop offset="1" stop-color="#A9421A"/></radialGradient>
-<clipPath id="banh-canh-cua-cIn"><ellipse cx="100" cy="93" rx="72" ry="21"/></clipPath>
-<symbol id="banh-canh-cua-sHuyet" viewBox="0 0 18 14"><path d="M1 4 L9 1 L17 4 L9 7Z" fill="#7E2C2E"/><path d="M1 4 L9 7 V13 L1 10Z" fill="#4E1618"/><path d="M9 7 L17 4 V10 L9 13Z" fill="#611D20"/><ellipse cx="7" cy="3.6" rx="2" ry=".7" fill="#A8484A"/></symbol>
-<symbol id="banh-canh-cua-sHerb" viewBox="0 0 40 40">
-<path d="M20 38 C20 30 19 24 16 18 M20 30 C24 26 27 22 30 20" stroke="#5E8F35" stroke-width="1.4" fill="none"/>
-<path d="M16 18 c-6 -1 -9 -6 -7 -10 c3 1 4 -3 7 -2 c2 -3 6 -2 6 1 c3 0 5 3 3 6 c-1 4 -5 6 -9 5z" fill="#5FA83A"/>
-<path d="M30 20 c4 -3 8 -1 8 3 c-1 3 -4 3 -5 5 c-3 1 -6 -1 -6 -3 c-2 -2 0 -5 3 -5z" fill="#4E9A30"/>
-<path d="M16 18 l-2 -7 M16 18 l4 -8 M16 18 l6 -3" stroke="#3F7D24" stroke-width=".7" fill="none"/>
-</symbol>
-<symbol id="banh-canh-cua-sScallion" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" fill="#7DBB3F" stroke="#3E7A22" stroke-width="1.2"/><circle cx="10" cy="10" r="3.6" fill="#DDF0C2"/></symbol>
-<symbol id="banh-canh-cua-sChop" viewBox="0 0 200 200"><path d="M118 96 L192 22" stroke="#7A4A22" stroke-width="5" stroke-linecap="round"/><path d="M126 100 L196 34" stroke="#94602F" stroke-width="5" stroke-linecap="round"/><path d="M174 40 L192 22 M180 50 L196 34" stroke="#C8372D" stroke-width="5.4" stroke-linecap="round"/></symbol>
-<symbol id="banh-canh-cua-sLime" viewBox="0 0 60 40">
-<path d="M4 14 C10 34 50 34 56 14 Z" fill="#5E9E2E"/>
-<path d="M8 14 C14 29 46 29 52 14 Z" fill="#E4F0A8"/>
-<path d="M10 14 C16 26 44 26 50 14 Z" fill="#C5E06A"/>
-<path d="M30 14 V25 M30 14 L18 23 M30 14 L42 23 M30 14 L13 18 M30 14 L47 18" stroke="#EEF6C6" stroke-width="1"/>
-<path d="M4 14 H56" stroke="#4A8424" stroke-width="2"/>
-</symbol>
+<radialGradient id="banh-canh-cua-bong"><stop offset="0" stop-color="#1C2541" stop-opacity=".28"/><stop offset="1" stop-color="#1C2541" stop-opacity="0"/></radialGradient>
+<clipPath id="banh-canh-cua-long"><ellipse cx="100" cy="84" rx="73" ry="28.5"/></clipPath>
+<g id="banh-canh-cua-cang">
+<path d="M-7 0 C-8.5 -10 -8 -20 -6 -28 L7 -28 C8.5 -20 8.5 -10 6.5 0 C3 3.5 -4 3.5 -7 0 Z" fill="#FCEBDD" stroke="#D3AE94" stroke-width="1" stroke-linejoin="round"/>
+<path d="M-3 -6 C-1 -8 2 -8 4 -6 M-4 -14 C-1 -16 2 -16 5 -14 M-4 -22 C-1 -24 2 -24 5 -22" fill="none" stroke="#E9C9B0" stroke-width=".9" stroke-linecap="round"/>
+<path d="M-8 -25 C-14 -30 -15 -42 -11 -49 C-10 -55 -8.5 -60 -6 -66 C-2.6 -61 -1.4 -55 -1 -50 C2 -53 6.6 -58 12.4 -62 C14 -55 13.6 -49 12.4 -45 C14.6 -38 13 -30 8 -25 C3 -22.6 -3 -22.6 -8 -25 Z" fill="#D9452A" stroke="#962814" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M-10 -32 C-11.4 -38 -10.6 -44 -8.2 -48" fill="none" stroke="#F38E66" stroke-width="2" stroke-linecap="round"/>
+<path d="M-7 -61.6 L-6 -66 M10.6 -60 L12.4 -62" fill="none" stroke="#3A1008" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M-3.4 -50.6 L-2 -54 M1 -51.6 L3 -54.4" fill="none" stroke="#962814" stroke-width="1" stroke-linecap="round"/>
+<g fill="#F7A383"><circle cx="2" cy="-36" r="1.1"/><circle cx="6" cy="-42" r=".9"/><circle cx="-4" cy="-40" r=".9"/></g>
+</g>
 </defs>
-<use href="#banh-canh-cua-sSteam" xlink:href="#banh-canh-cua-sSteam" x="72" y="0" width="56" height="56"/>
-<use href="#banh-canh-cua-sBowl" xlink:href="#banh-canh-cua-sBowl" width="200" height="200"/>
-<ellipse cx="100" cy="93" rx="72" ry="21" fill="url(#banh-canh-cua-gCrab)"/>
-<g clip-path="url(#banh-canh-cua-cIn)" fill="none" stroke-linecap="round"><path d="M34 100 C58 92 80 104 104 97 C124 91 142 100 166 94" stroke="#C9B597" stroke-width="7"/><path d="M34 100 C58 92 80 104 104 97 C124 91 142 100 166 94" stroke="#F3EAD6" stroke-width="5"/><path d="M44 109 C68 102 92 112 118 105 C136 100 152 106 168 102" stroke="#C9B597" stroke-width="7"/><path d="M44 109 C68 102 92 112 118 105 C136 100 152 106 168 102" stroke="#EFE4CC" stroke-width="5"/><path d="M36 99 C58 91 80 103 104 96" stroke="#FFFFFF" stroke-width="1.4" opacity=".8"/></g>
-<g fill="#F2502A" opacity=".7"><ellipse cx="50" cy="88" rx="4" ry="1.3"/><ellipse cx="152" cy="86" rx="4" ry="1.4"/><ellipse cx="146" cy="104" rx="3" ry="1.1"/></g>
-<path d="M58 88 C58 72 76 64 90 70 L98 60 L104 70 L96 78 C96 90 80 96 68 94 C62 93 58 92 58 88Z" fill="#E0532A" stroke="#9E2E12" stroke-width="1"/>
-<path d="M98 60 L104 70" stroke="#2A1A16" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M90 70 L94 64" stroke="#2A1A16" stroke-width="2" stroke-linecap="round"/>
-<g fill="#F7A27E"><circle cx="70" cy="78" r="2"/><circle cx="78" cy="74" r="1.6"/><circle cx="66" cy="86" r="1.4"/></g>
-<path d="M64 82 c6 -8 16 -10 22 -8" stroke="#FFD2BC" stroke-width="1.4" fill="none" opacity=".8"/>
-<g fill="#F6E9DC" stroke="#E2C7B4" stroke-width=".6"><path d="M108 82 c4 -6 14 -6 18 0 c-2 5 -14 6 -18 0z"/><path d="M128 92 c4 -5 12 -5 16 0 c-2 4 -12 5 -16 0z"/><path d="M90 98 c3 -4 10 -4 13 0 c-2 3 -10 4 -13 0z"/></g>
-<g stroke="#F2A88A" stroke-width="1" fill="none"><path d="M110 82 l14 -1"/><path d="M130 92 l12 -1"/></g>
-<ellipse cx="74" cy="100" rx="7" ry="5" fill="#F8F2E6" stroke="#D9CCB4" stroke-width=".6"/><ellipse cx="72" cy="98.5" rx="2.4" ry="1.2" fill="#FFFFFF"/>
-<ellipse cx="148" cy="96" rx="7" ry="5" fill="#F8F2E6" stroke="#D9CCB4" stroke-width=".6"/><ellipse cx="146" cy="94.5" rx="2.4" ry="1.2" fill="#FFFFFF"/>
-<use href="#banh-canh-cua-sHuyet" xlink:href="#banh-canh-cua-sHuyet" x="114" y="100" width="16" height="12"/>
-<use href="#banh-canh-cua-sHerb" xlink:href="#banh-canh-cua-sHerb" x="132" y="62" width="26" height="26"/>
-<use href="#banh-canh-cua-sScallion" xlink:href="#banh-canh-cua-sScallion" x="100" y="104" width="10" height="7"/><use href="#banh-canh-cua-sScallion" xlink:href="#banh-canh-cua-sScallion" x="56" y="98" width="10" height="7"/><use href="#banh-canh-cua-sScallion" xlink:href="#banh-canh-cua-sScallion" x="126" y="104" width="9" height="6"/>
-<g fill="none" stroke="#9C5A1E" stroke-width="1.6" stroke-linecap="round"><path d="M84 106 q2 -2 4 0"/><path d="M120 86 q2 -2 4 0"/><path d="M140 104 q2 -2 4 0"/></g>
-<g fill="#2A2320"><circle cx="96" cy="90" r=".7"/><circle cx="116" cy="94" r=".7"/><circle cx="84" cy="96" r=".7"/></g>
-<use href="#banh-canh-cua-sChop" xlink:href="#banh-canh-cua-sChop" width="200" height="200"/>
-<use href="#banh-canh-cua-sLime" xlink:href="#banh-canh-cua-sLime" x="20" y="156" width="44" height="29"/>
+<ellipse cx="100" cy="172" rx="72" ry="10" fill="url(#banh-canh-cua-bong)"/>
+<path d="M71 158 L74 168 Q100 173 126 168 L129 158 Z" fill="#DDE3EC" stroke="#A9B4C6" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M20 86 C23 130 56 161 100 162 C144 161 177 130 180 86 Z" fill="#FFFFFF" stroke="#A9B4C6" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M180 86 C177 130 144 161 100 162 C128 155 158 130 165 96 Z" fill="#DDE3EC"/>
+<path d="M28 117 C54 141 146 141 172 117" fill="none" stroke="#2A4C9C" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M42 136 C68 151 132 151 158 136" fill="none" stroke="#2A4C9C" stroke-width="1.3" stroke-linecap="round"/>
+<ellipse cx="100" cy="84" rx="80" ry="32" fill="#FFFFFF" stroke="#A9B4C6" stroke-width="1.4"/>
+<ellipse cx="100" cy="84" rx="76.5" ry="30.2" fill="none" stroke="#2A4C9C" stroke-width="1"/>
+<ellipse cx="100" cy="84" rx="73" ry="28.5" fill="#EDB64E"/>
+<g clip-path="url(#banh-canh-cua-long)">
+<path d="M20 67 C50 82 150 82 180 67 L180 50 L20 50 Z" fill="#DA9A36"/>
+<g fill="none" stroke-linecap="round">
+<g stroke="#D6C1A0" stroke-width="10"><path d="M30 92 C42 82 56 88 62 102"/><path d="M76 109 C88 98 106 100 114 112"/><path d="M118 104 C130 96 146 98 156 106"/><path d="M146 86 C156 80 168 82 176 90"/><path d="M40 74 C50 70 60 72 66 78"/></g>
+<g stroke="#FFFBF2" stroke-width="7.4"><path d="M30 92 C42 82 56 88 62 102"/><path d="M76 109 C88 98 106 100 114 112"/><path d="M118 104 C130 96 146 98 156 106"/><path d="M146 86 C156 80 168 82 176 90"/><path d="M40 74 C50 70 60 72 66 78"/></g>
+</g>
+</g>
+<path d="M84 64 L102 60 L108 72 L90 77 Z" fill="#4E2328" stroke="#33161A" stroke-width="1" stroke-linejoin="round"/>
+<path d="M102 60 L108 72 L110.5 70 L105 58.5 Z" fill="#33161A"/>
+<ellipse cx="100" cy="95" rx="10" ry="7.8" fill="#FFFFFF" stroke="#CFC3AE" stroke-width="1"/>
+<path d="M100 102.8 C105.5 102.8 110 99 110 95 C108 98.6 104.4 100.6 100 100.6 Z" fill="#ECE4D4"/>
+<ellipse cx="150" cy="100" rx="8.6" ry="6.6" fill="#FFFFFF" stroke="#CFC3AE" stroke-width="1"/>
+<path d="M150 106.6 C154.8 106.6 158.6 103.4 158.6 100 C156.8 103 153.6 104.8 150 104.8 Z" fill="#ECE4D4"/>
+<g fill="#B5752F"><circle cx="72" cy="76" r="1.6"/><circle cx="78" cy="72" r="1.4"/><circle cx="118" cy="90" r="1.5"/><circle cx="126" cy="80" r="1.6"/><circle cx="48" cy="98" r="1.4"/><circle cx="86" cy="100" r="1.4"/><circle cx="140" cy="94" r="1.5"/></g>
+<g fill="#FFFFFF" stroke="#4E9A38" stroke-width="1.7">
+<circle cx="74" cy="92" r="2.4"/><circle cx="80" cy="96" r="2.2"/><circle cx="118" cy="80" r="2.3"/><circle cx="114" cy="98" r="2.1"/><circle cx="66" cy="70" r="2.2"/><circle cx="136" cy="102" r="2.2"/><circle cx="92" cy="86" r="2.2"/><circle cx="150" cy="96" r="2.1"/>
+</g>
+<use href="#banh-canh-cua-cang" transform="translate(84 104) rotate(-70) scale(.8)"/>
+<use href="#banh-canh-cua-cang" transform="translate(128 98) rotate(24) scale(1.18)"/>
 </svg>
