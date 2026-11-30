@@ -4308,5 +4308,22 @@
       "tile": "logos/thoi-trang/nem-tile.svg"
     },
     "notes": "Redrawn by hand as vector from the official logo image (2026-12); checked side by side with the source at the same size. Chọn nem-1.png (logo header nem.vn, 109x26 px): wordmark NEM đen nét đơn, N có nét chéo xuống chân phải, M chữ V nông; dựng lại bằng hình học theo số đo pixel. src/nem.png cũ là logo NEM.vn nhà phân phối nệm (sai hãng), dời sang src/old/; -2 là ảnh quảng cáo."
+  },
+  {
+    "id": "x",
+    "name": "X",
+    "group": "Mạng xã hội & quảng cáo",
+    "mccs": [
+      "7311"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://cdn.sanity.io/files/kjy2lb0k/production/8fb0ef0697f1fe34ca956ac86ec6ac25466d5dcc.svg",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/mang-xa-hoi/x.svg",
+      "tile": "logos/mang-xa-hoi/x-tile.svg"
+    },
+    "notes": "Official X logo (1200x1227) linked from about.x.com, served from X's Sanity CMS; fill turned white. Tile: the logo 303 px wide on black, the size and place of the X on the Google Play icon (com.twitter.android, X Corp.). The Play icon draws a heavier X, and is only published as a JPEG, so the tile follows the official vector. logos/brands/x.png is rendered from the tile."
   }
 ]

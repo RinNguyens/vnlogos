@@ -1243,6 +1243,39 @@
     "website": "https://www.tiktok.com/"
   },
   {
+    "id": "threads",
+    "name": "Threads",
+    "mark": "Th",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "threads app"
+    ],
+    "category": "Social & ads",
+    "mccs": [
+      "7311"
+    ],
+    "website": "https://www.threads.com/"
+  },
+  {
+    "id": "x",
+    "name": "X",
+    "mark": "X",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "twitter",
+      "twitter ads",
+      "x corp",
+      "x com"
+    ],
+    "category": "Social & ads",
+    "mccs": [
+      "7311"
+    ],
+    "website": "https://x.com/"
+  },
+  {
     "id": "momo",
     "name": "MoMo",
     "mark": "MoMo",
