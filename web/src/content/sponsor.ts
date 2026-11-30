@@ -64,14 +64,14 @@ export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { 
   { icon: "cho-ben-thanh", name: { en: "Tech hiring", vi: "Tuyển dụng IT" }, line: { en: "Reach developers while they work.", vi: "Gặp dev đúng lúc họ đang làm việc." } },
 ]
 
-/** Di sản previews copied to public/sponsor/di-san/ by scripts/web-assets.mjs, with their names. */
+/** Di sản previews, served from the private R2 bucket at /art/pro/<path>.png (worker/index.js), with their names. */
 export const PREVIEWS: [file: string, vi: string, en: string][] = [
-  ["khue-van-cac", "Khuê Văn Các, Hà Nội", "Khuê Văn Các, Hà Nội"],
-  ["trang-an", "Tràng An, Ninh Bình", "Tràng An, Ninh Bình"],
-  ["thac-ban-gioc", "Thác Bản Giốc, Cao Bằng", "Bản Giốc Falls, Cao Bằng"],
-  ["cau-truong-tien", "Cầu Trường Tiền, Huế", "Trường Tiền Bridge, Huế"],
-  ["bai-choi-hoi-an", "Bài chòi, Hội An", "Bài chòi, Hội An"],
-  ["mam-chau-doc", "Mắm Châu Đốc, An Giang", "Châu Đốc fish sauce, An Giang"],
+  ["ha-noi/khue-van-cac", "Khuê Văn Các, Hà Nội", "Khuê Văn Các, Hà Nội"],
+  ["ninh-binh/trang-an", "Tràng An, Ninh Bình", "Tràng An, Ninh Bình"],
+  ["cao-bang/thac-ban-gioc", "Thác Bản Giốc, Cao Bằng", "Bản Giốc Falls, Cao Bằng"],
+  ["hue/cau-truong-tien", "Cầu Trường Tiền, Huế", "Trường Tiền Bridge, Huế"],
+  ["da-nang/bai-choi-hoi-an", "Bài chòi, Hội An", "Bài chòi, Hội An"],
+  ["an-giang/mam-chau-doc", "Mắm Châu Đốc, An Giang", "Châu Đốc fish sauce, An Giang"],
 ]
 
 export const sponsorUrl = (user: string) => `https://github.com/sponsors/${user}`
