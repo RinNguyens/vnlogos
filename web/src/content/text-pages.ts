@@ -33,11 +33,14 @@ function money(lang: Lang) {
   if (SPONSOR.github) out.push(vi
     ? `<h3 id="github-sponsors">GitHub Sponsors</h3><p>Hằng tháng hoặc một lần, bằng thẻ, qua <a href="${sponsorUrl(SPONSOR.github)}">GitHub Sponsors</a>. GitHub không thu phí phần ủng hộ từ tài khoản cá nhân.</p>`
     : `<h3 id="github-sponsors">GitHub Sponsors</h3><p>Monthly or once, by card, through <a href="${sponsorUrl(SPONSOR.github)}">GitHub Sponsors</a>. GitHub takes no fee on sponsorships from personal accounts.</p>`)
-  if (SPONSOR.qr) {
+  const qr = SPONSOR.qr
+  if (qr) {
+    const w = 260, h = Math.round((qr.height / qr.width) * w)
+    const img = (alt: string) => `<img src="${esc(qr.src)}" width="${w}" height="${h}" alt="${alt}" loading="lazy" style="border-radius:12px;background:#fff">`
     const note = esc(SPONSOR.qrNote[lang] || SPONSOR.qrNote.en)
     out.push(vi
-      ? `<h3 id="vietqr">Chuyển khoản VietQR</h3><p>Quét bằng app ngân hàng hoặc ví bất kỳ ở Việt Nam. Số tiền tuỳ bạn.</p><p><img src="${esc(SPONSOR.qr)}" width="240" height="240" alt="Mã VietQR để ủng hộ vnlogos" loading="lazy"></p>${note ? `<p>${note}</p>` : ""}`
-      : `<h3 id="vietqr">Bank transfer (VietQR)</h3><p>Scan with any Vietnamese bank or wallet app. Any amount.</p><p><img src="${esc(SPONSOR.qr)}" width="240" height="240" alt="VietQR code to support vnlogos" loading="lazy"></p>${note ? `<p>${note}</p>` : ""}`)
+      ? `<h3 id="vietqr">Chuyển khoản VietQR</h3><p>Quét bằng app ngân hàng hoặc ví bất kỳ ở Việt Nam. Số tiền tuỳ bạn.</p><p>${img("Mã VietQR để ủng hộ vnlogos")}</p>${note ? `<p>${note}</p>` : ""}`
+      : `<h3 id="vietqr">Bank transfer (VietQR)</h3><p>Scan with any Vietnamese bank or wallet app. Any amount.</p><p>${img("VietQR code to support vnlogos")}</p>${note ? `<p>${note}</p>` : ""}`)
   }
   return out.join("\n")
 }
