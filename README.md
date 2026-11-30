@@ -40,7 +40,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 39 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 183 | 512 px square tile, in 24 categories | Trademark of each brand |
+| **Merchant brands** | 184 | 512 px square tile, in 25 categories | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 497 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces | MIT, drawn for vnlogos |
 
@@ -223,7 +223,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **183 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **184 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React vào dự án
@@ -292,7 +292,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (183)</b></summary>
+<summary><b>Brands · Thương hiệu (184)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -341,6 +341,10 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 **E-wallets** · MCC 6540, 4829
 
 <img src="logos/brands/momo.png" width="36" height="36" alt="MoMo" title="MoMo (momo)"> <img src="logos/brands/zalopay.png" width="36" height="36" alt="Zalopay" title="Zalopay (zalopay)"> <img src="logos/brands/vnpay.png" width="36" height="36" alt="VNPAY" title="VNPAY (vnpay)">
+
+**Cars & motorbikes** · MCC 5511, 5571, 7538
+
+<img src="logos/brands/vinfast.png" width="36" height="36" alt="VinFast" title="VinFast (vinfast)">
 
 **Electronics & retail** · MCC 5732, 5651, 5942
 
