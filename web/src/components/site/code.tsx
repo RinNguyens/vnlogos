@@ -54,7 +54,7 @@ function Frame({ head, children, foot, className }: { head: ReactNode; children:
     <div className={cn("overflow-hidden rounded-xl border bg-code", className)}>
       <div className="flex min-h-10 items-center gap-2 border-b px-3 py-1">{head}</div>
       {children}
-      {foot && <p className="border-t px-4 py-2.5 text-xs text-muted-foreground [&_code]:font-mono [&_code]:text-foreground/80">{foot}</p>}
+      {foot && <p className="border-t px-4 py-2.5 text-xs text-muted-foreground [overflow-wrap:anywhere] [&_code]:font-mono [&_code]:text-foreground/80">{foot}</p>}
     </div>
   )
 }
