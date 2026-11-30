@@ -1,9 +1,10 @@
 // Sponsor cards: the label, a booked card in a logo grid, the empty "your brand here" slot, and the
 // short list beside logo and icon pages. Who is on and when: web/src/content/sponsor.ts.
-import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
+import { ArrowUpRightIcon, EyeIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
-import { SPONSOR, runningOn, type Sponsor } from "@/content/sponsor"
+import { SAMPLES, SPONSOR, runningOn, type Sponsor } from "@/content/sponsor"
+import { lineById, maskVar } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -92,12 +93,39 @@ export function SponsorSlot({ className }: { className?: string }) {
   )
 }
 
-/** For a logo grid: the running sponsors, then one empty slot while there is room. */
-export function SponsorCells() {
+// A silver coin for sample cards: clearly not a sponsor.
+const SILVER = "bg-[linear-gradient(180deg,#f1efea,#c4bdb1)] text-[#2b2620] ring-1 ring-[#9d958a]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.6),0_3px_8px_-3px_rgb(0_0_0/.35)]"
+
+/** A sample card: a kind of product that fits, with a line icon, labelled MẪU. Links to /sponsor/. */
+function SampleTile({ sample, className }: { sample: (typeof SAMPLES)[number]; className?: string }) {
+  const t = useT()
+  const lang = useLang()
+  const icon = lineById.get(sample.icon)
+  return (
+    <SiteLink to={BOOK} className={cn(TILE, "border-border bg-[radial-gradient(120%_65%_at_50%_0%,color-mix(in_srgb,var(--foreground)_6%,transparent),transparent_72%),var(--card)] hover:-translate-y-0.5 hover:border-gold/60", className)}>
+      <span className={cn("absolute top-3 left-3 inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10.5px] font-bold tracking-wider", SILVER)}>
+        <EyeIcon className="size-3.5" strokeWidth={2.2} aria-hidden="true" />{t("SAMPLE", "MẪU")}
+      </span>
+      <ArrowUpRightIcon aria-hidden="true"
+        className="absolute top-3.5 right-3.5 size-4 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
+      {icon && <span className="mask-art size-14 text-foreground" style={maskVar(`/logos/${icon.logo.file}`)} aria-hidden="true" />}
+      <span className="mt-3.5 text-[15px] leading-tight font-semibold tracking-tight">{sample.name[lang]}</span>
+      <span className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{sample.line[lang]}</span>
+    </SiteLink>
+  )
+}
+
+/**
+ * For a logo grid: the running sponsors, then one empty slot while there is room. With `samples`
+ * (the home grid), sample cards fill up to five sponsor cards; phones show three at most.
+ */
+export function SponsorCells({ samples = false }: { samples?: boolean }) {
   const list = useSponsors()
+  const fill = samples ? SAMPLES.slice(0, Math.max(0, SAMPLES.length - list.length)) : []
   return (
     <>
       {list.map((s) => <SponsorTile key={s.id} s={s} />)}
+      {fill.map((x, i) => <SampleTile key={x.icon} sample={x} className={cn(list.length + i >= 3 && "max-sm:hidden")} />)}
       {list.length < SPONSOR.card.slots && <SponsorSlot />}
     </>
   )
