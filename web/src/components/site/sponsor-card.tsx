@@ -20,59 +20,63 @@ export function useSponsors(): Sponsor[] {
   return list
 }
 
-/** The label every sponsor card carries: paid ("Tài trợ") or given in kind ("Hiện vật"). */
-export function KindBadge({ kind, small = false }: { kind: Sponsor["kind"]; small?: boolean }) {
-  const t = useT()
-  const Icon = kind === "paid" ? MegaphoneIcon : GiftIcon
-  return (
-    <span className={cn(
-      "inline-flex shrink-0 items-center gap-1 rounded-full font-mono font-semibold tracking-wider",
-      small ? "px-1.5 py-0.5 text-[9.5px]" : "px-2.5 py-1 text-[11px]",
-      kind === "paid" ? "bg-gold text-background" : "border border-vermilion/60 text-vermilion",
-    )}>
-      <Icon className={small ? "size-2.5" : "size-3"} aria-hidden="true" />
-      {kind === "paid" ? t("SPONSOR", "TÀI TRỢ") : t("IN KIND", "HIỆN VẬT")}
-    </span>
-  )
-}
-
-const TINT = "border-gold/45 bg-[linear-gradient(170deg,color-mix(in_srgb,var(--gold)_10%,transparent),transparent_55%),var(--card)]"
-
-/** Stand-in for a sponsor's logo on the example card: an app-icon square with a megaphone. */
-function LogoStandIn() {
-  return (
-    <span aria-hidden="true" className="grid size-[58px] place-items-center rounded-[14px] bg-[linear-gradient(140deg,var(--gold),color-mix(in_srgb,var(--gold)_45%,var(--vermilion)))] text-background shadow-[0_8px_22px_-10px_rgb(0_0_0/.7)]">
-      <MegaphoneIcon className="size-6" strokeWidth={2.2} />
-    </span>
-  )
-}
+// A gold coin, the same in light and dark: it reads as an object, not as page colour.
+const COIN = "bg-[linear-gradient(180deg,#f7dc8a,#d6a13a)] text-[#3b2706] ring-1 ring-[#b07f22]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.55),0_3px_8px_-3px_rgb(110_70_10/.55)]"
 
 /**
- * A booked card, the same size as a logo card in the grid: the logo alone on the stage, then the
- * label where a logo card has its tag, the name and one line. `preview` draws it without a link,
- * for the example on /sponsor/.
+ * The label every sponsor card carries: a gold coin with a megaphone (paid, "Tài trợ") or a gift
+ * (in kind, "Hiện vật"), and the word. With `collapse`, only the coin shows until the card is
+ * hovered or focused; the word is still read out to screen readers.
+ */
+export function KindBadge({ kind, small = false, collapse = false }: { kind: Sponsor["kind"]; small?: boolean; collapse?: boolean }) {
+  const t = useT()
+  const Icon = kind === "paid" ? MegaphoneIcon : GiftIcon
+  const word = kind === "paid" ? t("SPONSOR", "TÀI TRỢ") : t("IN KIND", "HIỆN VẬT")
+  return (
+    <span className={cn("inline-flex shrink-0 items-center rounded-full font-mono font-bold tracking-wider", COIN,
+      collapse ? "h-8 gap-0 px-[7px] text-[11px] transition-[gap,padding] duration-200 group-hover:gap-1.5 group-hover:pr-3 group-focus-visible:gap-1.5 group-focus-visible:pr-3"
+        : small ? "h-5 gap-1 px-1.5 text-[9.5px]" : "h-7 gap-1.5 px-2.5 text-[11px]")}>
+      <Icon className={small ? "size-3" : collapse ? "size-[17px]" : "size-3.5"} strokeWidth={2.2} aria-hidden="true" />
+      <span className={cn(collapse && "max-w-0 overflow-hidden whitespace-nowrap transition-[max-width] duration-200 group-hover:max-w-[7rem] group-focus-visible:max-w-[7rem]")}>{word}</span>
+    </span>
+  )
+}
+
+/** Stand-in for a sponsor's logo on the example card. */
+function LogoStandIn() {
+  return (
+    <span aria-hidden="true" className="grid size-14 place-items-center rounded-2xl bg-foreground text-background">
+      <span className="font-mono text-[13px] font-bold tracking-wider">LOGO</span>
+    </span>
+  )
+}
+
+const TILE = "group relative flex min-h-[200px] flex-col items-center rounded-[var(--radius)] border px-3 pt-12 pb-5 text-center sm:px-4 transition-[transform,border-color,box-shadow] duration-200"
+const GLOW = "border-gold/45 bg-[radial-gradient(120%_65%_at_50%_0%,color-mix(in_srgb,var(--gold)_16%,transparent),transparent_72%),var(--card)]"
+
+/**
+ * A booked card in a logo grid, centred: the coin top left, an arrow top right, the logo, the name
+ * and one line. `preview` draws it without a link, for the example on /sponsor/.
  */
 export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: boolean }) {
   const lang = useLang()
   const line = s.tagline[lang] || s.tagline.en
   const body = (
     <>
-      <ArrowUpRightIcon className="lc-go !text-gold !opacity-100" aria-hidden="true" />
-      <span className="lc-stage !bg-none">
-        {s.logo
-          ? <img src={s.logo} alt="" width={58} height={58} loading="lazy" className="size-[58px] rounded-[14px] object-contain" />
-          : <LogoStandIn />}
-      </span>
-      <span className="lc-meta !gap-1.5">
-        <KindBadge kind={s.kind} small />
-        <span className="mt-0.5">{s.name}</span>
-        <small className="line-clamp-2 !font-sans !text-[12px] !leading-snug !tracking-normal">{line}</small>
-      </span>
+      <span className="absolute top-3 left-3">{preview ? <KindBadge kind={s.kind} /> : <KindBadge kind={s.kind} collapse />}</span>
+      <ArrowUpRightIcon aria-hidden="true"
+        className="absolute top-3.5 right-3.5 size-4 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
+      {s.logo
+        ? <img src={s.logo} alt="" width={56} height={56} loading="lazy" className="size-14 object-contain" />
+        : <LogoStandIn />}
+      <span className="mt-3.5 text-[15px] leading-tight font-semibold tracking-tight">{s.name}</span>
+      <span className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{line}</span>
     </>
   )
   return preview
-    ? <div className={cn("lc", TINT)}>{body}</div>
-    : <a href={s.url} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={cn("lc", TINT)}>{body}</a>
+    ? <div className={cn(TILE, GLOW)}>{body}</div>
+    : <a href={s.url} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`}
+        className={cn(TILE, GLOW, "hover:-translate-y-0.5 hover:border-gold/80 hover:shadow-[0_14px_30px_-18px_rgb(110_70_10/.6)]")}>{body}</a>
 }
 
 /** The empty slot: an invitation to book, with the price. */
@@ -80,10 +84,10 @@ export function SponsorSlot({ className }: { className?: string }) {
   const t = useT()
   const { card } = SPONSOR
   return (
-    <SiteLink to={BOOK} className={cn("lc items-center justify-center gap-2 border-dashed px-3 py-6 text-center hover:border-gold", className)}>
-      <MegaphoneIcon className="size-6 text-muted-foreground" aria-hidden="true" />
-      <span className="text-[14px] font-semibold">{t("Your brand here", "Thương hiệu của bạn ở đây")}</span>
-      <span className="font-mono text-[11.5px] text-muted-foreground">{vnd(card.vnd)} / {card.days} {t("days", "ngày")}</span>
+    <SiteLink to={BOOK} className={cn(TILE, "justify-center border-dashed border-input pt-5 hover:border-gold", className)}>
+      <MegaphoneIcon className="size-7 text-muted-foreground transition-colors group-hover:text-gold" strokeWidth={1.8} aria-hidden="true" />
+      <span className="mt-3 text-[15px] font-semibold tracking-tight">{t("Your brand here", "Thương hiệu của bạn ở đây")}</span>
+      <span className="mt-2 font-mono text-[11px] whitespace-nowrap text-muted-foreground sm:text-[12px]">{vnd(card.vnd)} / {card.days} {t("days", "ngày")}</span>
     </SiteLink>
   )
 }
@@ -116,7 +120,7 @@ export function SponsorSide() {
       </SiteLink>
     )
   return (
-    <div className={cn("grid gap-2 rounded-2xl border p-3", TINT)}>
+    <div className={cn("grid gap-2 rounded-2xl border p-3", GLOW)}>
       {list.map((s) => (
         <a key={s.id} href={s.url} target="_blank" rel="sponsored noopener" className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
           <img src={s.logo} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-[10px] object-contain" />
