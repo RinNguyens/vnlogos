@@ -13,6 +13,7 @@
       <a href="#match">Statement matching</a>
       <a href="#files">Files and data URIs</a>
       <a href="#react">React helpers</a>
+      <a href="#vue-svelte">Vue and Svelte</a>
       <a href="#dishes">Dishes</a>
       <h5>More</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -36,14 +37,14 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 
 &lt;VcbLogo height={24} /&gt;
 &lt;HighlandsLogo size={40} /&gt;</pre>
-    <p>Not on React? Install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+    <p>On Vue or Svelte? The same command writes <code>.vue</code> or <code>.svelte</code> files, and the package has <a href="#vue-svelte">components for both</a>. For anything else, install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">The npx CLI</h2>
     <p>No install needed. Every command works with <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> and <code>bunx</code>.</p>
     <table>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
-        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Writes one React component per logo or line icon into your project. <code>--lines</code> picks the icon when an id is also a dish.</td></tr>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Writes one React, Vue or Svelte component per logo or line icon into your project, matching what your <code>package.json</code> uses. <code>--lines</code> picks the icon when an id is also a dish.</td></tr>
         <tr><td><code>vnlogos list [query]</code></td><td>Lists ids and names; the query also matches provinces. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code> or <code>--lines</code> narrows it.</td></tr>
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, MCCs, statement spellings, provinces and file paths.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>.</td></tr>
@@ -53,8 +54,9 @@ import { HighlandsLogo } from "@/components/logos/highlands";
     <table>
       <thead><tr><th>Option</th><th>Default</th></tr></thead>
       <tbody>
-        <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> when there is a <code>src</code> folder, else <code>components/logos</code></td></tr>
-        <tr><td><code>--js</code></td><td>Writes <code>.jsx</code>. Without a <code>tsconfig.json</code> this is already the default.</td></tr>
+        <tr><td><code>--react</code>, <code>--vue</code>, <code>--svelte</code></td><td>The framework your <code>package.json</code> depends on, else React</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> when there is a <code>src</code> folder, else <code>components/logos</code>; <code>src/lib/components/logos</code> in SvelteKit</td></tr>
+        <tr><td><code>--js</code></td><td>Writes JavaScript (<code>.jsx</code>, or a <code>.vue</code> or <code>.svelte</code> file without <code>lang="ts"</code>). Without a <code>tsconfig.json</code> this is already the default.</td></tr>
         <tr><td><code>--overwrite</code></td><td>Replaces a file that already exists; otherwise it is kept.</td></tr>
       </tbody>
     </table>
@@ -80,7 +82,7 @@ npx vnlogos copy public/logos --banks</pre>
 
     <h2 id="install">Install the package</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
-    <p>Node 18 or later. No dependencies; React is only needed for <code>vnlogos/react</code>. ESM, CommonJS and TypeScript types are included.</p>
+    <p>Node 18 or later. No dependencies; React, Vue or Svelte is only needed for <code>vnlogos/react</code>, <code>vnlogos/vue</code> or <code>vnlogos/svelte</code>. ESM, CommonJS and TypeScript types are included.</p>
 
     <h2 id="data">Data</h2>
     <pre class="x" data-title="data.ts" data-lang="js">import { brands, banks, getBrand, getBank } from "vnlogos";
@@ -142,6 +144,27 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
     <p><code>BrandTile</code> falls back to the brand's <code>mark</code> on its colour when the image is missing; <code>BankLogo</code> falls back to the bank's name. Both take <code>src</code> to use an imported URL or data URI.</p>
+
+    <h2 id="vue-svelte">Vue and Svelte</h2>
+    <p>The same components ship for Vue 3 and Svelte 5, with the same props. They load files from a folder like the React ones.</p>
+    <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
+app.use(vnlogos, { baseUrl: "/logos" });</pre>
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon } from "vnlogos/vue";
+
+&lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" :size="32" /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { BrandTile, BankLogo, DishLogo, LineIcon, setLogoBaseUrl } from "vnlogos/svelte";
+  setLogoBaseUrl("/logos"); // once, e.g. in +layout.svelte
+&lt;/script&gt;
+
+&lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;</pre>
+    <p>Vue also has <code>&lt;LogoProvider base-url="/logos"&gt;</code>, and Svelte <code>&lt;LogoProvider baseUrl="/logos"&gt;</code>, for one part of a page. The Svelte components ship as <code>.svelte</code> files that your app compiles, as Svelte libraries do. To embed the logo in a file of your own instead, run <code>npx vnlogos add</code>: in a Vue or Svelte project it writes <code>VcbLogo.vue</code> or <code>VcbLogo.svelte</code>.</p>
 
     <h2 id="dishes">Dishes</h2>
     <p>{{DISHES}} dishes from the three regions, drawn for vnlogos. Each has an icon (<code>dishes/&lt;id&gt;.svg</code>, the dish on a clear ground) and a seal (<code>dishes/&lt;id&gt;-seal.svg</code>, a round stamp with its name and hometown). Both are SVG, 200 × 200.</p>
