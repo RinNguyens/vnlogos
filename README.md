@@ -202,6 +202,10 @@ New banks, brands and better files are welcome: add the file and its entry in `d
 
 Every bank and brand logo is a trademark of its owner, shown only to identify the bank or shop. vnlogos is not affiliated with any of them, and the MIT license covers the code, the data, the dishes and the line icons, not the bank and brand logos ([TRADEMARKS.md](TRADEMARKS.md)). Owners can [ask for a change or removal](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
 
+## Support
+
+vnlogos is free and has no ads. Every line icon and dish is drawn by hand; support pays for more of them, more logos and the time to keep the data right. The ways to give, and the free ways to help (a star, a share, a logo request), are on [vnlogos.com/sponsor](https://vnlogos.com/sponsor/).
+
 ## Star history
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
@@ -230,6 +234,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
 - `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 497 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
 - Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro), tạm thời chưa có trên website.
+- Muốn ủng hộ dự án? Xem [vnlogos.com/vi/sponsor](https://vnlogos.com/vi/sponsor/): ủng hộ bằng tiền, hoặc thả sao, chia sẻ, gửi yêu cầu logo.
 - Website không có tài khoản, cookie hay quảng cáo; chỉ đếm lượt xem, chép và tải theo từng logo, không biết ai làm ([quyền riêng tư](https://vnlogos.com/vi/privacy/)).
 
 Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép MIT chỉ áp dụng cho code, dữ liệu, hình món ăn và line icon. Đóng góp theo [CONTRIBUTING.md](CONTRIBUTING.md), logo phải lấy từ nguồn chính thức. Chủ thương hiệu có thể [yêu cầu sửa hoặc gỡ logo](https://github.com/RinNguyens/vnlogos/issues/new?template=removal.yml).
