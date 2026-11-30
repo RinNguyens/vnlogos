@@ -1,12 +1,13 @@
-// The four text pages (legal, license, privacy, contributing), in English and Vietnamese, word for
+// The text pages (legal, license, privacy, contributing, sponsor), in English and Vietnamese, word for
 // word from the old scripts/site.mjs. Bodies are HTML; blk() and tbl() mark code blocks and tables
 // for parse(), and "../x/" links point into the page's language.
 import licenseRaw from "../../../LICENSE?raw"
-import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
+import { blk, esc, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
+import { SPONSOR, hasMoney, sponsorUrl } from "@/content/sponsor"
 import { REPO, banks, brands, dishes, lines } from "@/lib/data"
 import type { Lang } from "@/lib/i18n"
 
-export type Slug = "legal" | "license" | "privacy" | "contributing"
+export type Slug = "legal" | "license" | "privacy" | "contributing" | "sponsor"
 type Text = { slug: Slug; title: string; description: string; intro: string; body: string }
 
 export const UPDATED: Record<Lang, string> = { en: "29 November 2026", vi: "29/11/2026" }
@@ -15,11 +16,31 @@ export const PAGES: [Slug, Record<Lang, string>][] = [
   ["license", { en: "MIT license", vi: "Giấy phép MIT" }],
   ["privacy", { en: "Privacy", vi: "Quyền riêng tư" }],
   ["contributing", { en: "Contributing", vi: "Đóng góp" }],
+  ["sponsor", { en: "Support vnlogos", vi: "Ủng hộ vnlogos" }],
 ]
 
 const removalUrl = `${REPO}/issues/new?template=removal.yml`
 const addUrl = `${REPO}/issues/new?template=add-logo.yml`
 const licenseText = licenseRaw.trim()
+
+/** The ways to give money that are set in content/sponsor.ts, or a note that they are coming. */
+function money(lang: Lang) {
+  const vi = lang === "vi"
+  if (!hasMoney()) return vi
+    ? `<p>Kênh ủng hộ bằng tiền đang được mở. Trong lúc chờ, những cách bên dưới giúp dự án nhiều nhất.</p>`
+    : `<p>Ways to give money are being set up. Until then, the free ways below help the most.</p>`
+  const out: string[] = []
+  if (SPONSOR.github) out.push(vi
+    ? `<h3 id="github-sponsors">GitHub Sponsors</h3><p>Hằng tháng hoặc một lần, bằng thẻ, qua <a href="${sponsorUrl(SPONSOR.github)}">GitHub Sponsors</a>. GitHub không thu phí phần ủng hộ từ tài khoản cá nhân.</p>`
+    : `<h3 id="github-sponsors">GitHub Sponsors</h3><p>Monthly or once, by card, through <a href="${sponsorUrl(SPONSOR.github)}">GitHub Sponsors</a>. GitHub takes no fee on sponsorships from personal accounts.</p>`)
+  if (SPONSOR.qr) {
+    const note = esc(SPONSOR.qrNote[lang] || SPONSOR.qrNote.en)
+    out.push(vi
+      ? `<h3 id="vietqr">Chuyển khoản VietQR</h3><p>Quét bằng app ngân hàng hoặc ví bất kỳ ở Việt Nam. Số tiền tuỳ bạn.</p><p><img src="${esc(SPONSOR.qr)}" width="240" height="240" alt="Mã VietQR để ủng hộ vnlogos" loading="lazy"></p>${note ? `<p>${note}</p>` : ""}`
+      : `<h3 id="vietqr">Bank transfer (VietQR)</h3><p>Scan with any Vietnamese bank or wallet app. Any amount.</p><p><img src="${esc(SPONSOR.qr)}" width="240" height="240" alt="VietQR code to support vnlogos" loading="lazy"></p>${note ? `<p>${note}</p>` : ""}`)
+  }
+  return out.join("\n")
+}
 
 // The text pages in Vietnamese. The English pages below are the reference text.
 const TEXT_VI: Record<Slug, Text> = {
@@ -169,6 +190,34 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>Gói không có thư viện phụ thuộc lúc chạy; hãy giữ như vậy. <code>scripts/build.mjs</code> biến <code>data/</code> và <code>logos/</code> thành <code>dist/</code>, còn <code>src/</code> chứa phần viết tay. Website nằm trong <code>site/</code>.</p>
     ${blk("Terminal", "npm run site\npython3 -m http.server -d _site")}
     <p>Khi đóng góp, bạn đồng ý rằng mã nguồn và dữ liệu của bạn được phát hành theo <a href="../license/">giấy phép MIT</a>.</p>`,
+  },
+  sponsor: {
+    slug: "sponsor", title: "Ủng hộ vnlogos",
+    description: "vnlogos miễn phí và mã nguồn mở. Ủng hộ để có thêm line icon, món ăn và logo cho mọi tỉnh, hoặc giúp bằng một ngôi sao, một lượt chia sẻ hay một yêu cầu logo.",
+    intro: "vnlogos miễn phí, không quảng cáo, và sẽ tiếp tục như vậy. Mỗi line icon và món ăn đều được vẽ tay, và phần ủng hộ trả cho thời gian đó.",
+    body: `
+    <h2 id="why">Tiền ủng hộ dùng vào đâu</h2>
+    <ul>
+      <li>Vẽ thêm line icon và món ăn cho các tỉnh còn ít hình, theo thứ tự trên <a href="../request/">trang yêu cầu</a>.</li>
+      <li>Thêm logo ngân hàng và thương hiệu, giữ màu và cách in trên sao kê luôn đúng.</li>
+      <li>Tên miền, và thời gian trả lời issue và pull request.</li>
+    </ul>
+    <p>Ủng hộ không mua thêm quyền gì: mọi thứ miễn phí hôm nay vẫn miễn phí cho tất cả mọi người, dù có ủng hộ hay không.</p>
+
+    <h2 id="money">Ủng hộ bằng tiền</h2>
+    ${money("vi")}
+
+    <h2 id="free">Giúp mà không tốn tiền</h2>
+    <ul>
+      <li><b>Thả một ngôi sao</b> cho <a href="${REPO}">repository trên GitHub</a>. Đó là cách người khác tìm ra dự án.</li>
+      <li><b>Chia sẻ</b> vnlogos với người đang làm app, website hay thiết kế có yếu tố Việt Nam.</li>
+      <li><b>Yêu cầu</b> logo hay icon còn thiếu, và thả 👍 cho yêu cầu bạn cũng cần, trên <a href="../request/">trang yêu cầu</a>.</li>
+      <li><b>Báo lỗi</b> khi thấy màu sai, logo cũ hay cách in sao kê sai: <a href="${REPO}/issues/new">mở một issue</a>.</li>
+      <li><b>Đóng góp</b> logo hay mã nguồn theo <a href="../contributing/">hướng dẫn đóng góp</a>.</li>
+    </ul>
+
+    <h2 id="brands">Về logo của ngân hàng và thương hiệu</h2>
+    <p>Tiền ủng hộ không trả cho logo ngân hàng hay thương hiệu nào, và không cho người ủng hộ quyền gì với chúng. Các logo đó vẫn là nhãn hiệu của chủ sở hữu (xem <a href="../legal/#trademarks">thông tin pháp lý</a>). Không ngân hàng hay thương hiệu nào tài trợ vnlogos.</p>`,
   },
 };
 
@@ -320,6 +369,34 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>The package has no runtime dependencies; keep it that way. <code>scripts/build.mjs</code> turns <code>data/</code> and <code>logos/</code> into <code>dist/</code>, and <code>src/</code> holds the hand-written parts. The website lives in <code>site/</code>.</p>
     ${blk("Terminal", "npm run site\npython3 -m http.server -d _site")}
     <p>By contributing you agree that your code and data are released under the <a href="../license/">MIT license</a>.</p>`,
+  },
+  sponsor: {
+  slug: "sponsor", title: "Support vnlogos",
+  description: "vnlogos is free and open source. Support it to get more line icons, dishes and logos for every province, or help with a star, a share or a logo request.",
+  intro: "vnlogos is free, has no ads, and will stay that way. Every line icon and dish is drawn by hand, and support pays for that time.",
+  body: `
+    <h2 id="why">Where the money goes</h2>
+    <ul>
+      <li>More line icons and dishes for the provinces that have few, in the order of the <a href="../request/">requests page</a>.</li>
+      <li>More bank and brand logos, with their colours and statement spellings kept right.</li>
+      <li>The domain, and time to answer issues and pull requests.</li>
+    </ul>
+    <p>Support buys no extra rights: everything that is free today stays free for everyone, sponsor or not.</p>
+
+    <h2 id="money">Give money</h2>
+    ${money("en")}
+
+    <h2 id="free">Help for free</h2>
+    <ul>
+      <li><b>Star</b> the <a href="${REPO}">repository on GitHub</a>. That is how other people find it.</li>
+      <li><b>Share</b> vnlogos with people building Vietnamese apps, websites or designs.</li>
+      <li><b>Ask</b> for a missing logo or icon, and add a 👍 to the requests you need too, on the <a href="../request/">requests page</a>.</li>
+      <li><b>Report</b> a wrong colour, an old logo or a wrong statement spelling: <a href="${REPO}/issues/new">open an issue</a>.</li>
+      <li><b>Contribute</b> logos or code, as the <a href="../contributing/">contributing guide</a> explains.</li>
+    </ul>
+
+    <h2 id="brands">About bank and brand logos</h2>
+    <p>Support does not pay for any bank or brand logo and gives sponsors no rights to them. Those logos stay trademarks of their owners (see the <a href="../legal/#trademarks">legal notice</a>). No bank or brand sponsors vnlogos.</p>`,
   },
 }
 

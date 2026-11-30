@@ -35,7 +35,7 @@ export function SiteFooter() {
   const cols: [string, [string, string][]][] = [
     [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["#studio", "Logo Studio"], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#colours", t("Brand colours", "Bảng màu thương hiệu")], ["#ideas", t("Build ideas", "Ý tưởng làm app")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")]]],
-    [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ["contributing/", t("Contributing", "Đóng góp")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
+    [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ["contributing/", t("Contributing", "Đóng góp")], ["sponsor/", t("Support vnlogos", "Ủng hộ vnlogos")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
     [t("Legal", "Pháp lý"), [["legal/", t("Legal notice", "Thông tin pháp lý")], ["legal/#trademarks", t("Trademarks", "Nhãn hiệu")], ["license/", t("MIT license", "Giấy phép MIT")], ["privacy/", t("Privacy", "Quyền riêng tư")], ["legal/#removal", t("Request removal", "Yêu cầu gỡ logo")]]],
   ]
   const a = (to: string, label: string) => /^https?:/.test(to)
