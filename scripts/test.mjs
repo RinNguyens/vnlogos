@@ -77,6 +77,22 @@ for (const mod of [esm, cjs]) {
   assert.equal(mod.logoUrl(mod.getDish("com-tam"), "/l", "seal"), "/l/dishes/com-tam-seal.svg");
 }
 
+// Vue and Svelte entry points exist where package.json points, with the same components as React.
+{
+  const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+  for (const sub of ["./react", "./vue", "./svelte"]) {
+    const target = pkg.exports[sub];
+    for (const file of Object.values(target)) assert.ok(existsSync(join(pkgDir, file)), `${sub} → ${file}`);
+  }
+  const names = ["LogoProvider", "BrandTile", "BankLogo", "DishLogo", "LineIcon"];
+  const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
+  const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
+  for (const n of names) {
+    assert.ok(vue.includes(`export const ${n} = defineComponent(`), `vue ${n}`);
+    assert.ok(svelte.includes(`as ${n} } from "./${n}.svelte"`) && existsSync(join(pkgDir, `dist/svelte/${n}.svelte`)), `svelte ${n}`);
+  }
+}
+
 const meta = JSON.parse(readFileSync(join(pkgDir, "dist/meta.json"), "utf8"));
 assert.equal(meta.brands.length, esm.brands.length);
 assert.equal(meta.dishes.length, esm.dishes.length);
@@ -126,8 +142,29 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   write(join(dir, "out/banks/vcb.png"), "mine");
   execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
   assert.equal(read(join(dir, "out/banks/vcb.png"), "utf8"), "mine", "copy keeps existing files");
+  // Vue and Svelte: picked from package.json, or by flag; files are named after the component.
+  const vueDir = join(dir, "vue-app");
+  const { mkdirSync: mkdir } = await import("node:fs");
+  mkdir(join(vueDir, "src"), { recursive: true });
+  write(join(vueDir, "package.json"), JSON.stringify({ dependencies: { vue: "^3.5.0" } }));
+  execFileSync("node", [bin, "add", "hsbc", "khue-van-cac", "pho-bo"], { cwd: vueDir, stdio: "pipe" });
+  const hsbcVue = read(join(vueDir, "src/components/logos/HsbcLogo.vue"), "utf8");
+  assert.ok(hsbcVue.includes("<script setup>") && hsbcVue.includes("v-if=\"variant === 'mono'\"") && hsbcVue.includes("'-webkit-mask': mask"), "Vue SFC");
+  assert.ok(read(join(vueDir, "src/components/logos/KhueVanCacIcon.vue"), "utf8").includes(':stroke-width="strokeWidth"'), "Vue line icon");
+  const kitDir = join(dir, "kit-app");
+  mkdir(join(kitDir, "src/lib"), { recursive: true });
+  write(join(kitDir, "package.json"), JSON.stringify({ devDependencies: { "@sveltejs/kit": "^2.0.0", svelte: "^5.0.0" } }));
+  write(join(kitDir, "tsconfig.json"), "{}");
+  const kitOut = execFileSync("node", [bin, "add", "hsbc", "khue-van-cac"], { cwd: kitDir }).toString();
+  assert.ok(kitOut.includes('from "$lib/components/logos/HsbcLogo.svelte"'), "SvelteKit import through $lib");
+  const hsbcSvelte = read(join(kitDir, "src/lib/components/logos/HsbcLogo.svelte"), "utf8");
+  assert.ok(hsbcSvelte.includes('<script lang="ts">') && hsbcSvelte.includes("$props()") && hsbcSvelte.includes('{#if variant === "mono"}'), "Svelte component");
+  execFileSync("node", [bin, "add", "gs25", "--vue", "--dir", "forced"], { cwd: kitDir, stdio: "pipe" });
+  assert.ok(existsSync(join(kitDir, "forced/Gs25Logo.vue")), "--vue wins over package.json");
+  assert.equal(status("add", "gs25", "--vue", "--svelte"), 1, "one framework at a time");
+
   rmSync(dir, { recursive: true, force: true });
-  console.log("ok · CLI add, list, info, copy");
+  console.log("ok · CLI add (React, Vue, Svelte), list, info, copy");
 }
 
 // Trademark guards: the rules in TRADEMARKS.md, checked so a release can't break them by accident.

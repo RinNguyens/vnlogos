@@ -35,7 +35,7 @@
 
 ---
 
-The logos people see on Vietnamese card statements, with the data around them: brand colours, the spellings banks print, merchant category codes and a matcher that turns `POS GS25 HCM` into GS25. Plus dishes and line icons of every province, drawn for vnlogos. Add them with one `npx` command, import the npm package, or link a file from a CDN. No dependencies.
+The logos people see on Vietnamese card statements, with the data around them: brand colours, the spellings banks print, merchant category codes and a matcher that turns `POS GS25 HCM` into GS25. Plus dishes and line icons of every province, drawn for vnlogos. Add them with one `npx` command, import the npm package (React, Vue and Svelte components included), or link a file from a CDN. No dependencies.
 
 | | | Files | License |
 | --- | ---: | --- | --- |
@@ -59,6 +59,12 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 <VcbLogo height={24} />
 <VcbLogo variant="mono" tint="#fff" />
 <HighlandsLogo size={40} />
+```
+
+The same command writes `.vue` or `.svelte` files when your `package.json` uses Vue or Svelte (or pass `--vue`, `--svelte`):
+
+```bash
+npx vnlogos add vcb pho-bo khue-van-cac    # Vue: src/components/logos/VcbLogo.vue …
 ```
 
 Or install the package for data, files and components:
@@ -86,7 +92,7 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 
 | Command | |
 | --- | --- |
-| `vnlogos add <id...>` | One React component per logo or line icon. `--dir <path>`, `--js` or `--ts`, `--overwrite`. |
+| `vnlogos add <id...>` | One React, Vue or Svelte component per logo or line icon, picked from `package.json` or by `--react`, `--vue`, `--svelte`. `--dir <path>`, `--js` or `--ts`, `--overwrite`. |
 | `vnlogos list [query]` | Ids and names; the query also matches provinces. `--banks`, `--brands`, `--dishes` or `--lines` narrows it. |
 | `vnlogos info <id...>` | Colours, MCCs, statement spellings, provinces and files. |
 | `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes` or `--lines` picks one kind. Existing files are kept unless `--overwrite`. |
@@ -99,11 +105,13 @@ Brand components draw a square tile (`size`, `radius`); bank components draw the
 | --- | --- |
 | `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `getBrand`, `getBank`, `getDish`, `getLine`, `matchBrand`, `logoUrl`, `tokens` |
 | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<LogoProvider>` |
+| `vnlogos/vue` | The same components for Vue 3, plus `app.use(vnlogos, { baseUrl })` |
+| `vnlogos/svelte` | The same components for Svelte 5, plus `setLogoBaseUrl()` |
 | `vnlogos/{brands,banks,dishes,lines}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |
 | `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI, one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac` |
 | `vnlogos/meta.json` | All the data as JSON |
 
-ESM, CommonJS and TypeScript types, Node 18+. React is an optional peer. Import single modules from `vnlogos/inline`: all of it together is about 5.5 MB.
+ESM, CommonJS and TypeScript types, Node 18+. React, Vue and Svelte are optional peers; the Svelte components ship as `.svelte` files your app compiles. Import single modules from `vnlogos/inline`: all of it together is about 5.5 MB.
 
 **Statement matching.** `matchBrand()` finds the brand in a merchant name as banks print it, ignoring accents and case. Names and aliases must appear as whole words, the earliest match wins, then the longest.
 
@@ -113,7 +121,7 @@ matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
 matchBrand("Corner shop");             // undefined
 ```
 
-**Components that load files.** `npx vnlogos copy public/logos`, then wrap the app in `<LogoProvider baseUrl="/logos">`. `BrandTile` falls back to the brand's letters on its colour, `BankLogo` to the bank's name, and every component also takes `src` for an imported URL or data URI.
+**Components that load files.** `npx vnlogos copy public/logos`, then wrap the app in `<LogoProvider baseUrl="/logos">` (Vue: `app.use(vnlogos, { baseUrl: "/logos" })`; Svelte: `setLogoBaseUrl("/logos")` in your root layout). `BrandTile` falls back to the brand's letters on its colour, `BankLogo` to the bank's name, and every component also takes `src` for an imported URL or data URI.
 
 Every field is described in the [docs](https://vnlogos.com/docs/#data).
 
@@ -226,8 +234,8 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 **vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **183 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
-npx vnlogos add vcb highlands pho-bo    # ghi component React vào dự án
-npm install vnlogos                     # dữ liệu, file, data URI, component
+npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
+npm install vnlogos                     # dữ liệu, file, data URI, component React / Vue / Svelte
 ```
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.

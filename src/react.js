@@ -31,7 +31,7 @@ export function LogoProvider({ baseUrl, children }) {
  */
 export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(null);
   const entry = resolve(brand, getBrand);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase);
@@ -56,14 +56,14 @@ export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...re
     ...style,
   };
   const child =
-    url && !failed
+    url && failed !== url
       ? createElement("img", {
           src: url,
           alt: "",
           width: size,
           height: size,
           draggable: false,
-          onError: () => setFailed(true),
+          onError: () => setFailed(url),
           style: { width: "100%", height: "100%", objectFit: "cover", display: "block" },
         })
       : entry.mark;
@@ -78,7 +78,7 @@ export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...re
  */
 export function BankLogo({ bank, height = 24, width, variant = "color", color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(null);
   const entry = resolve(bank, getBank);
   if (!entry) return null;
   if (variant === "mono" && entry.oneColour) {
@@ -93,7 +93,7 @@ export function BankLogo({ bank, height = 24, width, variant = "color", color, s
     });
   }
   const url = src || logoUrl(entry, baseUrl || contextBase, "color");
-  if (!url || failed) {
+  if (!url || failed === url) {
     return createElement(
       "span",
       { ...spanProps(rest), style: { fontWeight: 700, fontSize: Math.round(height * 0.7), lineHeight: `${height}px`, color: entry.color, ...style } },
@@ -105,7 +105,7 @@ export function BankLogo({ bank, height = 24, width, variant = "color", color, s
     alt: entry.name,
     height,
     draggable: false,
-    onError: () => setFailed(true),
+    onError: () => setFailed(url),
     ...rest,
     style: { height, width: width ?? "auto", display: "inline-block", ...style },
   });
