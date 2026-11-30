@@ -11,3 +11,7 @@ premium/
 .dev.vars
 .env
 .env.*
+
+# Drawings kept off GitHub and npm: pushed to the private R2 bucket by scripts/art-push.mjs
+/art/
+.art-push*.json

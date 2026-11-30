@@ -1,0 +1,77 @@
+// Settings for /sponsor/ (web/src/routes/{-$lang}/sponsor.tsx): the sponsor card, the ways to give,
+// and the audience numbers. Change them here; the page reads nothing else.
+//
+// Polar sells the Di sản packs only. Its acceptable use policy forbids donations, sponsorship and
+// advertising, so the sponsor card and gifts are paid by bank transfer, never through Polar.
+
+type Settings = {
+  /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */
+  contact: string
+  /** The paid card at the start of the logo grids and on every logo and icon page. */
+  card: { vnd: number; usd: number; days: number; slots: number }
+  /** GitHub user with a live Sponsors profile; empty hides it. Also uncomment .github/FUNDING.yml. */
+  github: string
+  /** VietQR from the bank app, under web/public/, with its size in pixels. Published as is. */
+  qr: { src: string; width: number; height: number; bank: string } | null
+  /** Numbers from the stats page and the dates they cover. Updated by hand. */
+  audience: { en: string; vi: string; views: number; vn: number; acted: number }
+  /** The booked cards, shown from `from` to `to` (inclusive, YYYY-MM-DD). Logo under web/public/. */
+  sponsors: Sponsor[]
+}
+
+export type Sponsor = {
+  id: string
+  name: string
+  kind: "paid" | "kind"
+  url: string
+  logo: string
+  tagline: { en: string; vi: string }
+  from: string
+  to: string
+}
+
+export const SPONSOR: Settings = {
+  contact: "",
+  card: { vnd: 500000, usd: 20, days: 30, slots: 2 },
+  github: "",
+  // Techcombank, cropped from the app's "share QR" screen.
+  qr: { src: "/sponsor/vietqr.png", width: 680, height: 1035, bank: "Techcombank" },
+  audience: {
+    en: "29–30 November 2026, the first two days after launch",
+    vi: "29–30/11/2026, hai ngày đầu sau khi ra mắt",
+    views: 1468,
+    vn: 97,
+    acted: 12,
+  },
+  // Example, kept out of the list:
+  // { id: "acme", name: "Acme", kind: "paid", url: "https://acme.dev", logo: "/sponsor/logos/acme.svg",
+  //   tagline: { en: "Deploy in one command", vi: "Deploy bằng một lệnh" }, from: "2026-12-01", to: "2026-12-30" },
+  sponsors: [],
+}
+
+/** Sponsors running on `day` (YYYY-MM-DD). */
+export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from <= day && day <= s.to)
+
+/**
+ * Sample cards for the home grid while there are few sponsors: what kind of product fits, each with
+ * one of our line icons as its logo, labelled MẪU / SAMPLE. Real sponsors take their place.
+ */
+export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { en: string; vi: string } }[] = [
+  { icon: "khue-van-cac", name: { en: "Coding courses", vi: "Khoá học lập trình" }, line: { en: "Your course or bootcamp could sit here.", vi: "Khoá học, bootcamp của bạn có thể ở đây." } },
+  { icon: "cau-long-bien", name: { en: "Hosting & cloud", vi: "Hosting & cloud" }, line: { en: "Where Vietnamese developers deploy.", vi: "Nơi dev Việt deploy sản phẩm." } },
+  { icon: "gom-bat-trang", name: { en: "Developer tools", vi: "Công cụ cho dev" }, line: { en: "APIs, SDKs and tools people build with.", vi: "API, SDK và công cụ để làm sản phẩm." } },
+  { icon: "dinh-dinh-bang-tu-son", name: { en: "Communities & events", vi: "Cộng đồng & sự kiện" }, line: { en: "Meetups, conferences, hackathons.", vi: "Meetup, hội thảo, hackathon." } },
+  { icon: "cho-ben-thanh", name: { en: "Tech hiring", vi: "Tuyển dụng IT" }, line: { en: "Reach developers while they work.", vi: "Gặp dev đúng lúc họ đang làm việc." } },
+]
+
+/** Di sản previews, served from the private R2 bucket at /art/pro/<path>.png (worker/index.js), with their names. */
+export const PREVIEWS: [file: string, vi: string, en: string][] = [
+  ["ha-noi/khue-van-cac", "Khuê Văn Các, Hà Nội", "Khuê Văn Các, Hà Nội"],
+  ["ninh-binh/trang-an", "Tràng An, Ninh Bình", "Tràng An, Ninh Bình"],
+  ["cao-bang/thac-ban-gioc", "Thác Bản Giốc, Cao Bằng", "Bản Giốc Falls, Cao Bằng"],
+  ["hue/cau-truong-tien", "Cầu Trường Tiền, Huế", "Trường Tiền Bridge, Huế"],
+  ["da-nang/bai-choi-hoi-an", "Bài chòi, Hội An", "Bài chòi, Hội An"],
+  ["an-giang/mam-chau-doc", "Mắm Châu Đốc, An Giang", "Châu Đốc fish sauce, An Giang"],
+]
+
+export const sponsorUrl = (user: string) => `https://github.com/sponsors/${user}`

@@ -9,7 +9,7 @@
 | `extra/logos/` | Vector sources of company logos | Trademark and copyright of each company. No licence is granted. |
 | `logos/dishes/` | Dish icons and seals | Original artwork drawn for vnlogos. MIT, with the code. |
 | `logos/lines/` | 24 px line icons of places and culture | Original artwork drawn for vnlogos. MIT, with the code. |
-| `extra/pro/` | Watermarked previews of the paid Pro collection | © Nguyễn Văn Rin, all rights reserved. See `extra/pro/NOTICE.md`. |
+| `extra/pro/`, `vnlogos.com/art/pro/` | Catalogue and watermarked previews of the paid Pro collection (previews in `extra/pro/img/` in earlier commits) | © Nguyễn Văn Rin, all rights reserved. See `extra/pro/NOTICE.md`. |
 
 **English.** The MIT license in `LICENSE` covers the code, the data, the dishes and the line icons. It grants no rights at all to any bank or brand logo: those stay the property of their owners, and vnlogos only gathers them in one place. vnlogos is not affiliated with, endorsed by or sponsored by any bank or brand it includes, and no owner has reviewed or approved how its logo appears here.
 
