@@ -3,7 +3,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { componentFile, componentName, componentSource } from "./component.js";
+import { componentFile, componentName, componentSource, sfcFile, svelteSource, vueSource } from "./component.js";
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const logosDir = join(pkgDir, "logos");
@@ -39,7 +39,7 @@ function fail(message) {
 // ---------- Arguments ----------
 
 const known = {
-  add: { dir: "value", js: true, ts: true, overwrite: true, lines: true },
+  add: { dir: "value", js: true, ts: true, overwrite: true, lines: true, react: true, vue: true, svelte: true },
   list: { banks: true, brands: true, dishes: true, lines: true },
   info: { lines: true },
   copy: { banks: true, brands: true, dishes: true, lines: true, overwrite: true },
@@ -127,6 +127,22 @@ function importPath(root, dir, base) {
   return rel.startsWith(".") ? rel : `./${rel}`;
 }
 
+/** react, vue or svelte: the flag if one is given, else what the project's package.json depends on. */
+function framework(root) {
+  const picked = ["react", "vue", "svelte"].filter((f) => flags.has(f));
+  if (picked.length > 1) fail(`Pick one of ${picked.map((f) => `--${f}`).join(", ")}.`);
+  if (picked.length) return picked[0];
+  let pkg = {};
+  try {
+    pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+  } catch {}
+  const deps = { ...pkg.peerDependencies, ...pkg.devDependencies, ...pkg.dependencies };
+  if (deps.react || deps.next || deps["react-dom"]) return "react";
+  if (deps.svelte || deps["@sveltejs/kit"]) return "svelte";
+  if (deps.vue || deps.nuxt) return "vue";
+  return "react";
+}
+
 function ensureDir(dir) {
   if (existsSync(dir) && !statSync(dir).isDirectory()) fail(`${relative(process.cwd(), dir) || dir} is a file, not a folder.`);
   try {
@@ -143,15 +159,18 @@ const commands = {
     console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${lineEntries.length} line icons from Vietnam
 
 ${bold("Usage")}
-  npx vnlogos add <id...>       Write React components (logos and line icons) into your project
+  npx vnlogos add <id...>       Write React, Vue or Svelte components (logos and line icons) into your project
   npx vnlogos list [query]      List ids (--banks, --brands, --dishes or --lines to narrow)
   npx vnlogos info <id...>      Colours, MCCs, provinces, files and aliases
   npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines)
 
 ${bold("add options")}
-  --dir <path>      Where components go (default: src/components/logos or components/logos)
-  --js              Write .jsx (default when the project has no tsconfig.json)
-  --ts              Write .tsx even without a tsconfig.json
+  --react, --vue, --svelte
+                    The kind of component (default: what package.json depends on, else React)
+  --dir <path>      Where components go (default: src/components/logos or components/logos,
+                    src/lib/components/logos in SvelteKit)
+  --js              Write JavaScript (default when the project has no tsconfig.json)
+  --ts              Write TypeScript even without a tsconfig.json
   --overwrite       Replace files that already exist (also for copy)
   --lines           Take the line icon when an id is also a dish (bun-bo-hue, mi-quang)
 
@@ -159,6 +178,7 @@ ${bold("Examples")}
   npx vnlogos add vcb tcb highlands
   npx vnlogos add pho-bo bun-bo-hue com-tam
   npx vnlogos add khue-van-cac cho-noi-cai-rang
+  npx vnlogos add vcb pho-bo --vue
   npx vnlogos list coffee
   npx vnlogos list --dishes hue
   npx vnlogos list --lines "ha noi"
@@ -170,10 +190,15 @@ ${bold("Examples")}
     if (!args.length) fail("Name at least one logo or icon: npx vnlogos add vcb highlands khue-van-cac");
     if (flags.has("js") && flags.has("ts")) fail("Pick one of --js and --ts.");
     const root = projectRoot();
+    const fw = framework(root);
+    // SvelteKit and Nuxt keep a generated tsconfig in .svelte-kit/ or .nuxt/ that the root one extends.
     const ts = flags.has("js") ? false : flags.has("ts") || existsSync(join(root, "tsconfig.json"));
+    const kit = fw === "svelte" && existsSync(join(root, "src/lib"));
     const dir = flags.has("dir")
       ? resolve(flags.get("dir"))
-      : resolve(root, existsSync(join(root, "src")) ? "src/components/logos" : "components/logos");
+      : resolve(root, kit ? "src/lib/components/logos" : existsSync(join(root, "src")) ? "src/components/logos" : "components/logos");
+    const write = { react: componentSource, vue: vueSource, svelte: svelteSource }[fw];
+    const ext = fw === "react" ? (ts ? "tsx" : "jsx") : fw;
 
     const jobs = [];
     const seen = new Set();
@@ -183,7 +208,7 @@ ${bold("Examples")}
       const key = `${hit.kind}:${hit.e.id}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      const source = componentSource(hit.e, hit.kind, logosDir, { ts });
+      const source = write(hit.e, hit.kind, logosDir, { ts });
       if (!source) { console.error(red("✗ ") + `${hit.e.name} has no logo file yet.`); process.exitCode = 1; continue; }
       jobs.push({ hit, source });
     }
@@ -192,8 +217,8 @@ ${bold("Examples")}
     ensureDir(dir);
     let first = null;
     for (const { hit, source } of jobs) {
-      const base = componentFile(hit.e.id, hit.kind);
-      const file = join(dir, `${base}.${ts ? "tsx" : "jsx"}`);
+      const base = fw === "react" ? componentFile(hit.e.id, hit.kind) : sfcFile(hit.e.id, hit.kind);
+      const file = join(dir, `${base}.${ext}`);
       const rel = relative(process.cwd(), file);
       if (existsSync(file) && !flags.has("overwrite")) { console.log(dim(`• ${rel} exists, kept (use --overwrite)`)); continue; }
       writeFileSync(file, source);
@@ -201,7 +226,13 @@ ${bold("Examples")}
       const also = hit.kind !== "line" && lineById.has(hit.e.id) ? dim(`  (also a line icon: add --lines)`) : "";
       console.log(`${green("✓")} ${rel}  ${dim(`<${componentName(hit.e.id, hit.kind)} />`)}${also}`);
     }
-    if (first) console.log(dim(`\nimport { ${first.name} } from "${importPath(root, dir, first.base)}";`));
+    if (!first) return;
+    if (fw === "react") console.log(dim(`\nimport { ${first.name} } from "${importPath(root, dir, first.base)}";`));
+    else {
+      const inside = relative(join(root, "src/lib"), dir);
+      const from = kit && !inside.startsWith("..") && !isAbsolute(inside) ? posix(join("$lib", inside, first.base)) : importPath(root, dir, first.base);
+      console.log(dim(`\nimport ${first.name} from "${from}.${ext}";`));
+    }
   },
 
   list() {

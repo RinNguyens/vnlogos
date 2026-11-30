@@ -395,6 +395,103 @@ export declare function LineIcon(props: LineIconProps): ReactElement | null;
 `,
 );
 
+// Vue 3: render functions, so the file needs no compiler. Types share the React props' shape.
+writeFileSync(join(dist, "vue.js"), banner + readFileSync(join(root, "src/vue.js"), "utf8"));
+const sharedProps = `
+export interface BrandTileProps {
+  brand: BrandId | Brand | (string & {});
+  /** Tile side in px. Default 44. */
+  size?: number;
+  /** Corner radius in px. Default 24% of size. */
+  radius?: number;
+  /** Logo URL to use instead of baseUrl + file (an imported asset or a data URI). */
+  src?: string;
+  baseUrl?: string;
+}
+
+export interface BankLogoProps {
+  bank: BankId | Bank | (string & {});
+  /** Height in px. Default 24. */
+  height?: number;
+  /** Width in px. Default: follows the logo. */
+  width?: number;
+  /** "mono" draws the logo in one colour through a CSS mask (banks with oneColour). */
+  variant?: "color" | "mono";
+  /** Colour for variant="mono". Default: currentColor. */
+  color?: string;
+  alt?: string;
+  src?: string;
+  baseUrl?: string;
+}
+
+export interface DishLogoProps {
+  dish: DishId | Dish | (string & {});
+  /** Side in px. Default 48. */
+  size?: number;
+  /** "icon" (default) is the drawing; "seal" is the round stamp logo. */
+  variant?: "icon" | "seal";
+  /** For variant="icon": put the drawing on its region's tile colour. Default false. */
+  tile?: boolean;
+  alt?: string;
+  src?: string;
+  baseUrl?: string;
+}
+
+export interface LineIconProps {
+  icon: LineId | Line | (string & {});
+  /** Side in px. Default 24. */
+  size?: number;
+  /** Stroke colour. Default: currentColor (the text colour). */
+  color?: string;
+  src?: string;
+  baseUrl?: string;
+}
+`;
+writeFileSync(
+  join(dist, "vue.d.ts"),
+  banner +
+    `import type { DefineComponent, Plugin } from "vue";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId } from "./index.js";
+${sharedProps}
+/** Where the logo files are served from, for everything inside it. Default "/logos". */
+export declare const LogoProvider: DefineComponent<{ baseUrl: string }>;
+/** \`app.use(vnlogos, { baseUrl: "/logos" })\` sets the base URL for the whole app. */
+export declare const vnlogos: Plugin<[{ baseUrl?: string }?]>;
+export declare const BrandTile: DefineComponent<BrandTileProps>;
+export declare const BankLogo: DefineComponent<BankLogoProps>;
+export declare const DishLogo: DefineComponent<DishLogoProps>;
+/** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
+export declare const LineIcon: DefineComponent<LineIconProps>;
+`,
+);
+
+// Svelte 5: the .svelte sources ship as they are and the app's Svelte compiler builds them
+// (the "svelte" export condition), the way Svelte libraries are published.
+mkdirSync(join(dist, "svelte"), { recursive: true });
+for (const name of readdirSync(join(root, "src/svelte"))) {
+  const text = readFileSync(join(root, "src/svelte", name), "utf8");
+  writeFileSync(join(dist, "svelte", name), name.endsWith(".js") ? banner + text : text);
+}
+writeFileSync(
+  join(dist, "svelte/index.d.ts"),
+  banner +
+    `import type { Component, Snippet } from "svelte";
+import type { HTMLAttributes, HTMLImgAttributes } from "svelte/elements";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId } from "../index.js";
+${sharedProps.replace(/export interface (\w+) \{/g, (_, name) =>
+  `export interface ${name} extends Omit<${name === "BrandTileProps" || name === "LineIconProps" ? "HTMLAttributes<HTMLSpanElement>" : "HTMLImgAttributes"}, "src" | "width" | "height" | "color" | "style"> {\n  style?: string;`)}
+/** Where the logo files are served from, for everything inside it. Default "/logos". */
+export declare const LogoProvider: Component<{ baseUrl: string; children?: Snippet }>;
+/** Sets the base URL from a component's script, e.g. in +layout.svelte. Pass a function to keep it reactive. */
+export declare function setLogoBaseUrl(url: string | (() => string)): void;
+export declare const BrandTile: Component<BrandTileProps>;
+export declare const BankLogo: Component<BankLogoProps>;
+export declare const DishLogo: Component<DishLogoProps>;
+/** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
+export declare const LineIcon: Component<LineIconProps>;
+`,
+);
+
 const bankLogos = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0);
 const missing = banks.filter((b) => !b.logos.color).map((b) => b.id);
 console.log(`vnlogos ${pkg.version}: ${brands.length} brands, ${banks.length} banks (${bankLogos} logo files), ${dishes.length} dishes, ${lines.length} line icons` +

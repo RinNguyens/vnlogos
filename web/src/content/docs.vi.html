@@ -13,6 +13,7 @@
       <a href="#match">Khớp dòng sao kê</a>
       <a href="#files">File và data URI</a>
       <a href="#react">Helper React</a>
+      <a href="#vue-svelte">Vue và Svelte</a>
       <a href="#dishes">Món ăn</a>
       <h5>Thêm</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -36,14 +37,14 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 
 &lt;VcbLogo height={24} /&gt;
 &lt;HighlandsLogo size={40} /&gt;</pre>
-    <p>Không dùng React? Cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+    <p>Dùng Vue hay Svelte? Cùng lệnh đó sẽ ghi file <code>.vue</code> hoặc <code>.svelte</code>, và gói có sẵn <a href="#vue-svelte">component cho cả hai</a>. Framework khác thì cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">CLI npx</h2>
     <p>Không cần cài. Mọi lệnh chạy được với <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> và <code>bunx</code>.</p>
     <table>
       <thead><tr><th>Lệnh</th><th>Làm gì</th></tr></thead>
       <tbody>
-        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Ghi một component React cho mỗi logo hoặc line icon vào dự án. <code>--lines</code> chọn line icon khi một id cũng là món ăn.</td></tr>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Ghi một component React, Vue hoặc Svelte cho mỗi logo hoặc line icon vào dự án, theo framework trong <code>package.json</code>. <code>--lines</code> chọn line icon khi một id cũng là món ăn.</td></tr>
         <tr><td><code>vnlogos list [query]</code></td><td>Liệt kê id và tên; từ khoá cũng khớp cả tên tỉnh. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code> hoặc <code>--lines</code> để thu hẹp.</td></tr>
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, mã MCC, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>.</td></tr>
@@ -53,8 +54,9 @@ import { HighlandsLogo } from "@/components/logos/highlands";
     <table>
       <thead><tr><th>Tuỳ chọn</th><th>Mặc định</th></tr></thead>
       <tbody>
-        <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> nếu có thư mục <code>src</code>, nếu không thì <code>components/logos</code></td></tr>
-        <tr><td><code>--js</code></td><td>Ghi file <code>.jsx</code>. Không có <code>tsconfig.json</code> thì đây đã là mặc định.</td></tr>
+        <tr><td><code>--react</code>, <code>--vue</code>, <code>--svelte</code></td><td>Framework mà <code>package.json</code> đang dùng, nếu không có thì React</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> nếu có thư mục <code>src</code>, nếu không thì <code>components/logos</code>; với SvelteKit là <code>src/lib/components/logos</code></td></tr>
+        <tr><td><code>--js</code></td><td>Ghi JavaScript (<code>.jsx</code>, hoặc file <code>.vue</code>, <code>.svelte</code> không có <code>lang="ts"</code>). Không có <code>tsconfig.json</code> thì đây đã là mặc định.</td></tr>
         <tr><td><code>--overwrite</code></td><td>Ghi đè file đã có; nếu không, file cũ được giữ.</td></tr>
       </tbody>
     </table>
@@ -80,7 +82,7 @@ npx vnlogos copy public/logos --banks</pre>
 
     <h2 id="install">Cài gói npm</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
-    <p>Cần Node 18 trở lên. Không có thư viện phụ thuộc; chỉ <code>vnlogos/react</code> mới cần React. Có sẵn ESM, CommonJS và kiểu TypeScript.</p>
+    <p>Cần Node 18 trở lên. Không có thư viện phụ thuộc; chỉ <code>vnlogos/react</code>, <code>vnlogos/vue</code>, <code>vnlogos/svelte</code> mới cần React, Vue hoặc Svelte tương ứng. Có sẵn ESM, CommonJS và kiểu TypeScript.</p>
 
     <h2 id="data">Dữ liệu</h2>
     <pre class="x" data-title="data.ts" data-lang="js">import { brands, banks, getBrand, getBank } from "vnlogos";
@@ -142,6 +144,27 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
     <p><code>BrandTile</code> vẽ <code>mark</code> của thương hiệu trên màu của nó khi thiếu ảnh; <code>BankLogo</code> in tên ngân hàng. Cả hai nhận <code>src</code> để dùng một URL đã import hoặc một data URI.</p>
+
+    <h2 id="vue-svelte">Vue và Svelte</h2>
+    <p>Gói có sẵn cùng bộ component cho Vue 3 và Svelte 5, cùng prop với bản React, và cũng nạp file từ một thư mục.</p>
+    <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
+app.use(vnlogos, { baseUrl: "/logos" });</pre>
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon } from "vnlogos/vue";
+
+&lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" :size="32" /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { BrandTile, BankLogo, DishLogo, LineIcon, setLogoBaseUrl } from "vnlogos/svelte";
+  setLogoBaseUrl("/logos"); // một lần, ví dụ trong +layout.svelte
+&lt;/script&gt;
+
+&lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;</pre>
+    <p>Muốn đặt đường dẫn cho riêng một phần trang thì Vue có <code>&lt;LogoProvider base-url="/logos"&gt;</code>, Svelte có <code>&lt;LogoProvider baseUrl="/logos"&gt;</code>. Component Svelte được phát hành dạng file <code>.svelte</code> để ứng dụng của bạn tự biên dịch, như các thư viện Svelte khác. Muốn nhúng logo vào file của chính bạn thì chạy <code>npx vnlogos add</code>: trong dự án Vue hay Svelte, lệnh sẽ ghi <code>VcbLogo.vue</code> hoặc <code>VcbLogo.svelte</code>.</p>
 
     <h2 id="dishes">Món ăn</h2>
     <p>{{DISHES}} món ăn của ba miền, vẽ riêng cho vnlogos. Mỗi món có một icon (<code>dishes/&lt;id&gt;.svg</code>, món ăn trên nền trong) và một con dấu (<code>dishes/&lt;id&gt;-seal.svg</code>, con dấu tròn ghi tên món và quê của món). Cả hai là SVG, 200 × 200.</p>
