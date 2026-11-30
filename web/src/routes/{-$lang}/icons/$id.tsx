@@ -15,6 +15,7 @@ import { CDN, REGION, REGION_LONG, SITE, bankById, brandById, camel, componentFi
 import { count } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
+import { SponsorSide } from "@/components/site/sponsor-card"
 
 function descOf(lang: Lang, l: Line) {
   const t = tFor(lang)
@@ -79,6 +80,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
       <PageHead back="icons/" crumbs={[["Icons", "icons/"], [prov, `icons/#${l.province}`], [l.name, ""]]} title={l.name} titleLang="vi" desc={descOf(lang, l)} />
       <Show brand="var(--primary)" side={<>
         <Facts facts={facts} />
+        <SponsorSide />
         <SideCta title={t("Missing a place?", "Thiếu địa danh?")} text={t("Ask for an icon and we will draw it.", "Yêu cầu một icon, chúng tôi sẽ vẽ.")} link={t("Request an icon", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>
         <Canvas bg={bg} data-size={size}

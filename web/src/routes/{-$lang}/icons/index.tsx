@@ -6,6 +6,7 @@ import { CopyIcon, SearchIcon } from "lucide-react"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Toggle } from "@/components/ui/toggle"
 import { SiteLink } from "@/components/site/site-link"
+import { SponsorCells } from "@/components/site/sponsor-card"
 import { FRAME, Note, SEC, SvgSource, UseBlock, copySvg } from "@/components/logo/parts"
 import { publicText, tileSvg } from "@/components/logo/svg"
 import { CDN, REGION, camel, componentFile, fold, lines, maskVar, provinces, type Line, type Region } from "@/lib/data"
@@ -72,6 +73,9 @@ function IconsPage() {
           </div>
           <span className="font-mono text-[12.5px] text-muted-foreground" aria-live="polite">{n === 1 ? t("1 icon", "1 icon") : t(`${n} icons`, `${n} icon`)}</span>
         </div>
+        {!q.trim() && region === "all" && (
+          <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(156px,1fr))]"><SponsorCells /></div>
+        )}
       </section>
 
       <section className={SEC} aria-labelledby="h-use">
