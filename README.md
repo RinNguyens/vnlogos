@@ -169,7 +169,7 @@ The site has no accounts, cookies or ads. It counts page views, copies and downl
 
 ## vnlogos Pro
 
-The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package, and they are not on the website for now; `extra/pro/` keeps the watermarked previews and the catalogue for when the Pro pages come back.
+The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package. `extra/pro/` keeps the catalogue; the watermarked previews are served from a private bucket at `vnlogos.com/art/pro/`, and a few of them appear on the sponsor page.
 
 ## Development
 

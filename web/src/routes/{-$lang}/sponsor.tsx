@@ -331,7 +331,7 @@ function Sponsor() {
         <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-6">
           {PREVIEWS.map(([file, nameVi, nameEn]) => (
             <li key={file}>
-              <img src={`/sponsor/di-san/${file}.png`} alt={vi ? nameVi : nameEn} width={320} height={320} loading="lazy" className="aspect-square w-full rounded-2xl" />
+              <img src={`/art/pro/${file}.png`} alt={vi ? nameVi : nameEn} width={320} height={320} loading="lazy" className="aspect-square w-full rounded-2xl" />
               <span className="mt-1.5 block text-[11.5px] leading-snug text-muted-foreground">{vi ? nameVi : nameEn}</span>
             </li>
           ))}
