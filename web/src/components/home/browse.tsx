@@ -9,6 +9,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
+import { SponsorCells } from "@/components/site/sponsor-card"
 import { ALL, COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items, lineById, lines, search, type Item } from "@/lib/data"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -139,6 +140,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       </ToggleGroup>
 
       <LogoGrid className={cn("grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(156px,1fr))]")}>
+        {cat === "all" && !q.trim() && <SponsorCells />}
         {shown.map((it) => <LogoCard key={it.key} entry={entryOf(it)} mono={mono} />)}
         {shown.length === 0 && (
           <p id="empty" className="col-span-full py-14 text-center text-muted-foreground">
