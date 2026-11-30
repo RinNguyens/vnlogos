@@ -14,6 +14,7 @@
       <a href="#files">File và data URI</a>
       <a href="#react">Helper React</a>
       <a href="#vue-svelte">Vue và Svelte</a>
+      <a href="#native">Swift và Android</a>
       <a href="#dishes">Món ăn</a>
       <h5>Thêm</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -37,7 +38,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 
 &lt;VcbLogo height={24} /&gt;
 &lt;HighlandsLogo size={40} /&gt;</pre>
-    <p>Dùng Vue hay Svelte? Cùng lệnh đó sẽ ghi file <code>.vue</code> hoặc <code>.svelte</code>, và gói có sẵn <a href="#vue-svelte">component cho cả hai</a>. Framework khác thì cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+    <p>Dùng Vue hay Svelte? Cùng lệnh đó sẽ ghi file <code>.vue</code> hoặc <code>.svelte</code>, và gói có sẵn <a href="#vue-svelte">component cho cả hai</a>. Với iOS hay Android, dùng <a href="#native">Swift package hoặc thư viện Android</a>. Framework khác thì cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">CLI npx</h2>
     <p>Không cần cài. Mọi lệnh chạy được với <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> và <code>bunx</code>.</p>
@@ -165,6 +166,35 @@ app.use(vnlogos, { baseUrl: "/logos" });</pre>
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" size={32} /&gt;</pre>
     <p>Muốn đặt đường dẫn cho riêng một phần trang thì Vue có <code>&lt;LogoProvider base-url="/logos"&gt;</code>, Svelte có <code>&lt;LogoProvider baseUrl="/logos"&gt;</code>. Component Svelte được phát hành dạng file <code>.svelte</code> để ứng dụng của bạn tự biên dịch, như các thư viện Svelte khác. Muốn nhúng logo vào file của chính bạn thì chạy <code>npx vnlogos add</code>: trong dự án Vue hay Svelte, lệnh sẽ ghi <code>VcbLogo.vue</code> hoặc <code>VcbLogo.svelte</code>.</p>
+
+    <h2 id="native">Swift và Android</h2>
+    <p>Cùng bộ logo cho SwiftUI (iOS 15, macOS 12, tvOS, watchOS, visionOS) và Jetpack Compose (Android 5.0, minSdk 21). Logo và món ăn là ảnh PNG; line icon là đường vector, nên đổi được màu và độ dày nét.</p>
+    <p>Trong Xcode, chọn <b>File › Add Package Dependencies…</b> rồi dán <code>https://github.com/RinNguyens/vnlogos</code>.</p>
+    <pre class="x" data-title="ContentView.swift" data-lang="js">import VNLogos
+
+BrandTile("gs25")
+BankLogo("hsbc", variant: .mono, tint: .white)
+DishLogo("pho-bo", size: 48, tile: true)
+LineIcon("khue-van-cac", size: 32, color: .orange)
+
+VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>Với Android, thêm thư viện từ JitPack:</p>
+    <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
+dependencyResolutionManagement {
+  repositories { maven("https://jitpack.io") }
+}
+
+// build.gradle.kts
+implementation("com.github.RinNguyens:vnlogos:v0.4.0")</pre>
+    <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
+
+BrandTile("gs25")
+BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
+DishLogo("pho-bo", tile = true)
+LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
+
+VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>Line icon lấy màu chữ hiện tại (SwiftUI) hoặc <code>LocalContentColor</code> (Compose) nếu bạn không truyền màu. <code>BankLogo</code> ở chế độ mono vẽ logo bằng một màu; ngân hàng chưa có file sẽ hiện tên.</p>
 
     <h2 id="dishes">Món ăn</h2>
     <p>{{DISHES}} món ăn của ba miền, vẽ riêng cho vnlogos. Mỗi món có một icon (<code>dishes/&lt;id&gt;.svg</code>, món ăn trên nền trong) và một con dấu (<code>dishes/&lt;id&gt;-seal.svg</code>, con dấu tròn ghi tên món và quê của món). Cả hai là SVG, 200 × 200.</p>
