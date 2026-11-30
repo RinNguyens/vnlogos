@@ -1364,6 +1364,34 @@
       "files": {
         "tile": "logos/ca-phe-tra/zangtee-tile.svg"
       }
+    },
+    {
+      "id": "momo",
+      "name": "MoMo",
+      "group": "E-wallets",
+      "mccs": [
+        "6540",
+        "4829"
+      ],
+      "tile_background": "#A50064",
+      "from": "logos/brands/momo.png",
+      "files": {
+        "tile": "logos/vi-dien-tu/momo-tile.svg"
+      }
+    },
+    {
+      "id": "zalopay",
+      "name": "Zalopay",
+      "group": "E-wallets",
+      "mccs": [
+        "6540",
+        "4829"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/zalopay.png",
+      "files": {
+        "tile": "logos/vi-dien-tu/zalopay-tile.svg"
+      }
     }
   ],
   "banks": [
