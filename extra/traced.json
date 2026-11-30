@@ -1381,7 +1381,7 @@
     },
     {
       "id": "zalopay",
-      "name": "ZaloPay",
+      "name": "Zalopay",
       "group": "E-wallets",
       "mccs": [
         "6540",
@@ -1391,20 +1391,6 @@
       "from": "logos/brands/zalopay.png",
       "files": {
         "tile": "logos/vi-dien-tu/zalopay-tile.svg"
-      }
-    },
-    {
-      "id": "vnpay",
-      "name": "VNPAY",
-      "group": "E-wallets",
-      "mccs": [
-        "6540",
-        "4829"
-      ],
-      "tile_background": "#FFFFFF",
-      "from": "logos/brands/vnpay.png",
-      "files": {
-        "tile": "logos/vi-dien-tu/vnpay-tile.svg"
       }
     }
   ],
