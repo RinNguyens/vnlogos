@@ -140,7 +140,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       </ToggleGroup>
 
       <LogoGrid className={cn("grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(156px,1fr))]")}>
-        {cat === "all" && !q.trim() && <SponsorCells />}
+        {cat === "all" && !q.trim() && <SponsorCells samples />}
         {shown.map((it) => <LogoCard key={it.key} entry={entryOf(it)} mono={mono} />)}
         {shown.length === 0 && (
           <p id="empty" className="col-span-full py-14 text-center text-muted-foreground">

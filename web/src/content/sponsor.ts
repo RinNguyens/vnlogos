@@ -52,6 +52,18 @@ export const SPONSOR: Settings = {
 /** Sponsors running on `day` (YYYY-MM-DD). */
 export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from <= day && day <= s.to)
 
+/**
+ * Sample cards for the home grid while there are few sponsors: what kind of product fits, each with
+ * one of our line icons as its logo, labelled MẪU / SAMPLE. Real sponsors take their place.
+ */
+export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { en: string; vi: string } }[] = [
+  { icon: "khue-van-cac", name: { en: "Coding courses", vi: "Khoá học lập trình" }, line: { en: "Your course or bootcamp could sit here.", vi: "Khoá học, bootcamp của bạn có thể ở đây." } },
+  { icon: "cau-long-bien", name: { en: "Hosting & cloud", vi: "Hosting & cloud" }, line: { en: "Where Vietnamese developers deploy.", vi: "Nơi dev Việt deploy sản phẩm." } },
+  { icon: "gom-bat-trang", name: { en: "Developer tools", vi: "Công cụ cho dev" }, line: { en: "APIs, SDKs and tools people build with.", vi: "API, SDK và công cụ để làm sản phẩm." } },
+  { icon: "dinh-dinh-bang-tu-son", name: { en: "Communities & events", vi: "Cộng đồng & sự kiện" }, line: { en: "Meetups, conferences, hackathons.", vi: "Meetup, hội thảo, hackathon." } },
+  { icon: "cho-ben-thanh", name: { en: "Tech hiring", vi: "Tuyển dụng IT" }, line: { en: "Reach developers while they work.", vi: "Gặp dev đúng lúc họ đang làm việc." } },
+]
+
 /** Di sản previews copied to public/sponsor/di-san/ by scripts/web-assets.mjs, with their names. */
 export const PREVIEWS: [file: string, vi: string, en: string][] = [
   ["khue-van-cac", "Khuê Văn Các, Hà Nội", "Khuê Văn Các, Hà Nội"],
