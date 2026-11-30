@@ -15,6 +15,19 @@ type Settings = {
   qr: { src: string; width: number; height: number; bank: string } | null
   /** Numbers from the stats page and the dates they cover. Updated by hand. */
   audience: { en: string; vi: string; views: number; vn: number; acted: number }
+  /** The booked cards, shown from `from` to `to` (inclusive, YYYY-MM-DD). Logo under web/public/. */
+  sponsors: Sponsor[]
+}
+
+export type Sponsor = {
+  id: string
+  name: string
+  kind: "paid" | "kind"
+  url: string
+  logo: string
+  tagline: { en: string; vi: string }
+  from: string
+  to: string
 }
 
 export const SPONSOR: Settings = {
@@ -30,7 +43,14 @@ export const SPONSOR: Settings = {
     vn: 97,
     acted: 12,
   },
+  // Example, kept out of the list:
+  // { id: "acme", name: "Acme", kind: "paid", url: "https://acme.dev", logo: "/sponsor/logos/acme.svg",
+  //   tagline: { en: "Deploy in one command", vi: "Deploy bằng một lệnh" }, from: "2026-12-01", to: "2026-12-30" },
+  sponsors: [],
 }
+
+/** Sponsors running on `day` (YYYY-MM-DD). */
+export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from <= day && day <= s.to)
 
 /** Di sản previews copied to public/sponsor/di-san/ by scripts/web-assets.mjs, with their names. */
 export const PREVIEWS: [file: string, vi: string, en: string][] = [

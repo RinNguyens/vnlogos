@@ -17,6 +17,7 @@ import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
+import { SponsorSide } from "@/components/site/sponsor-card"
 
 type Found = { kind: "bank"; e: Bank } | { kind: "brand"; e: Brand } | { kind: "dish"; e: Dish }
 function find(id: string): Found | null {
@@ -156,6 +157,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
       <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), cats(group)], [e.name, ""]]} title={`${e.name} logo`} desc={desc} />
       <Show brand={brandBg} side={<>
         <Facts facts={facts} />
+        <SponsorSide />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a bank or brand and we will add it.", "Yêu cầu ngân hàng hay thương hiệu, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
       </>}>
         <Canvas bg={bg} className={cn(bank && variant === "mono" && "is-mono")}
@@ -235,6 +237,7 @@ function DishPage({ e }: { e: Dish }) {
       <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, "Dishes"), cats("Dishes")], [e.name, ""]]} title={e.name} titleLang="vi" desc={desc} />
       <Show brand={e.background} side={<>
         <Facts facts={facts} />
+        <SponsorSide />
         <SideCta title={t("Missing a dish?", "Thiếu món?")} text={t("Ask for one and we will draw it.", "Yêu cầu một món, chúng tôi sẽ vẽ.")} link={t("Request a dish", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>
         <Canvas bg={bg} tools={<CanvasTools name={e.name} id={e.id} svg={() => fileText(`/${src}`)} cdnFile={ic.file} download={`/${src}`} />}>

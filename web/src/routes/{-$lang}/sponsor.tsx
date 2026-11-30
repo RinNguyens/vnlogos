@@ -1,11 +1,12 @@
 // /sponsor/ and /vi/sponsor/: the three ways to support vnlogos (a sponsor card, the Di sản packs,
 // a gift by VietQR), who sees the card, and the rules for it. Settings: web/src/content/sponsor.ts.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import type { ReactNode } from "react"
 import pro from "../../../../extra/pro/pro.json"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
+import { KindBadge, SponsorSlot, SponsorTile, useSponsors } from "@/components/site/sponsor-card"
 import { PREVIEWS, SPONSOR, sponsorUrl } from "@/content/sponsor"
 import { ALL, REPO, bankById, brandById, dishById, lineById, site } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
@@ -67,22 +68,6 @@ function Ticks({ items }: { items: ReactNode[] }) {
   )
 }
 
-/** The label every sponsor card carries: paid ("Tài trợ") or given in kind ("Hiện vật"). */
-function KindBadge({ kind, small = false }: { kind: "paid" | "kind"; small?: boolean }) {
-  const t = useT()
-  const Icon = kind === "paid" ? MegaphoneIcon : GiftIcon
-  return (
-    <span className={cn(
-      "inline-flex shrink-0 items-center gap-1 rounded-full font-mono font-semibold tracking-wider",
-      small ? "px-1.5 py-0.5 text-[9.5px]" : "px-2.5 py-1 text-[11px]",
-      kind === "paid" ? "bg-gold text-[#2a1d0c]" : "border border-vermilion/60 text-vermilion",
-    )}>
-      <Icon className={small ? "size-2.5" : "size-3"} aria-hidden="true" />
-      {kind === "paid" ? t("SPONSOR", "TÀI TRỢ") : t("IN KIND", "HIỆN VẬT")}
-    </span>
-  )
-}
-
 /** What a booked card looks like: same size and place as a logo card, marked as a sponsor. */
 function SponsorCardPreview() {
   const t = useT()
@@ -105,6 +90,7 @@ function Sponsor() {
   const lang = useLang()
   const vi = lang === "vi"
   const { card, qr, audience } = SPONSOR
+  const running = useSponsors()
 
   const sample: Entry[] = [
     { kind: "bank", e: bankById.get("vcb")! },
@@ -204,6 +190,16 @@ function Sponsor() {
           </a>
         ))}
       </section>
+
+      {/* Who is on now: the running cards and the free slots. */}
+      {running.length > 0 && (
+        <Section id="dang-tai-tro" eyebrow={t("On now", "Đang tài trợ")} title={t("The companies keeping vnlogos free", "Những đơn vị đang giữ vnlogos miễn phí")}>
+          <LogoGrid className="mt-8 grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(156px,1fr))]">
+            {running.map((s) => <SponsorTile key={s.id} s={s} />)}
+            {Array.from({ length: Math.max(0, card.slots - running.length) }, (_, i) => <SponsorSlot key={i} />)}
+          </LogoGrid>
+        </Section>
+      )}
 
       {/* Who sees it: real numbers, dated. */}
       <Section id="ai-thay" eyebrow={t("Who sees it", "Ai sẽ thấy")} title={t("Developers in Vietnam, while they build", "Dev ở Việt Nam, đúng lúc họ đang làm sản phẩm")}>
