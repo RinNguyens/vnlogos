@@ -39,7 +39,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 
 | | | Files | License |
 | --- | ---: | --- | --- |
-| **Banks** | 39 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
+| **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
 | **Merchant brands** | 183 | 512 px square tile, in 24 categories | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 497 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces | MIT, drawn for vnlogos |
@@ -223,7 +223,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **39 ngân hàng** và **183 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **183 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam, kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **497 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React vào dự án
@@ -245,7 +245,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 
 <!-- GALLERY:START -->
 <details>
-<summary><b>Banks · Ngân hàng (39)</b></summary>
+<summary><b>Banks · Ngân hàng (40)</b></summary>
 
 | | id | Name |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 | <img src="logos/banks/stb.svg" height="20" alt="Sacombank"> | `stb` | Sacombank |
 | <img src="logos/banks/hsbc.svg" height="20" alt="HSBC Vietnam"> | `hsbc` | HSBC Vietnam |
 | <img src="logos/banks/sc.svg" height="20" alt="Standard Chartered"> | `sc` | Standard Chartered |
-| <img src="logos/banks/agribank.png" height="20" alt="Agribank"> | `agribank` | Agribank |
+| <img src="logos/banks/agribank.svg" height="20" alt="Agribank"> | `agribank` | Agribank |
 | <img src="logos/banks/shb.png" height="20" alt="SHB"> | `shb` | SHB |
 | <img src="logos/banks/hdb.png" height="20" alt="HDBank"> | `hdb` | HDBank |
 | <img src="logos/banks/ocb.png" height="20" alt="OCB"> | `ocb` | OCB |
@@ -288,6 +288,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 | <img src="logos/banks/bvbh.png" height="20" alt="BaoViet Bank"> | `bvbh` | BaoViet Bank |
 | <img src="logos/banks/vikki.png" height="20" alt="Vikki Bank"> | `vikki` | Vikki Bank |
 | <img src="logos/banks/cake.png" height="20" alt="Cake"> | `cake` | Cake |
+| <img src="logos/banks/coopbank.svg" height="20" alt="Co-opBank"> | `coopbank` | Co-opBank |
 
 </details>
 
