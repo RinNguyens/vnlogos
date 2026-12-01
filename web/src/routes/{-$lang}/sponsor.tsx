@@ -6,8 +6,8 @@ import type { ReactNode } from "react"
 import pro from "../../../../extra/pro/pro.json"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { KindBadge, SponsorSlot, SponsorTile, useSponsors } from "@/components/site/sponsor-card"
-import { PREVIEWS, SPONSOR, sponsorUrl } from "@/content/sponsor"
+import { IconCoin, KindBadge, SponsorSlot, SponsorTile, useSponsors } from "@/components/site/sponsor-card"
+import { PREVIEWS, SAMPLES, SPONSOR, sponsorUrl } from "@/content/sponsor"
 import { ALL, REPO, bankById, brandById, dishById, lineById, site } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -129,6 +129,19 @@ function Sponsor() {
       {/* Hero: the pitch on the left, the card where it would sit on the right. */}
       <section aria-labelledby="h-sp" className="grid items-center gap-10 px-5 pt-14 pb-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12">
         <div>
+          {/* The five line icons of the home sample cards, struck as gold coins. Each opens its icon page. */}
+          <ul aria-label={t("Line icons from the library", "Line icon trong thư viện")} className="mb-6 flex flex-wrap gap-2.5">
+            {SAMPLES.map(({ icon: id }) => {
+              const name = lineById.get(id)?.name ?? id
+              return (
+                <li key={id}>
+                  <SiteLink to={`icons/${id}/`} title={name} aria-label={name} className="block rounded-full transition-transform hover:-translate-y-0.5">
+                    <IconCoin id={id} />
+                  </SiteLink>
+                </li>
+              )
+            })}
+          </ul>
           <span className="eyebrow">{t("Sponsor · Support", "Tài trợ · Ủng hộ")}</span>
           <h1 id="h-sp" className="mt-3 max-w-[14em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
             {t("Sponsor the logo library Vietnamese developers open every day", "Tài trợ thư viện logo mà dev Việt mở mỗi ngày")}
