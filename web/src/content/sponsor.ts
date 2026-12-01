@@ -12,7 +12,7 @@ type Settings = {
   /** GitHub user with a live Sponsors profile; empty hides it. Also uncomment .github/FUNDING.yml. */
   github: string
   /** VietQR from the bank app, under web/public/, with its size in pixels. Published as is. */
-  qr: { src: string; width: number; height: number; bank: string } | null
+  qr: { src: string; width: number; height: number; bank: string; amounts: { vnd: number; en: string; vi: string }[] } | null
   /** Numbers from the stats page and the dates they cover. Updated by hand. */
   audience: { en: string; vi: string; views: number; vn: number; acted: number }
   /** The booked cards, shown from `from` to `to` (inclusive, YYYY-MM-DD). Logo under web/public/. */
@@ -32,10 +32,18 @@ export type Sponsor = {
 
 export const SPONSOR: Settings = {
   contact: "",
-  card: { vnd: 500000, usd: 20, days: 30, slots: 2 },
+  card: { vnd: 299000, usd: 12, days: 30, slots: 2 },
   github: "",
   // Techcombank, cropped from the app's "share QR" screen.
-  qr: { src: "/sponsor/vietqr.png", width: 680, height: 1035, bank: "Techcombank" },
+  // `amounts` are only suggestions shown beside the code: the QR itself carries no amount.
+  qr: {
+    src: "/sponsor/vietqr.png", width: 680, height: 1035, bank: "Techcombank",
+    amounts: [
+      { vnd: 20000, en: "an iced coffee", vi: "một ly cà phê đá" },
+      { vnd: 50000, en: "a bowl of phở", vi: "một bát phở" },
+      { vnd: 100000, en: "a new line icon", vi: "một line icon mới" },
+    ],
+  },
   audience: {
     en: "29–30 November 2026, the first two days after launch",
     vi: "29–30/11/2026, hai ngày đầu sau khi ra mắt",
