@@ -29,7 +29,7 @@ export const Route = createFileRoute("/{-$lang}/sponsor")({
 
 type Tier = { id: string; name: string; price: number; checkout: string | Record<string, string> }
 const TIERS = pro.tiers as Tier[]
-const USD: Partial<Record<string, number>> = { personal: 8, commercial: 24, extended: 59 }
+const USD: Partial<Record<string, number>> = { personal: 4, commercial: 14, extended: 35 }
 const TIER_EN: Partial<Record<string, [name: string, use: string]>> = {
   personal: ["Personal", "One province. Blogs, portfolios, school work, projects that sell nothing."],
   commercial: ["Commercial", "Every province, and those still to come. Apps, websites, ads, hotels, travel. The whole team."],
@@ -393,6 +393,14 @@ function Sponsor() {
             <p className="text-[15.5px] leading-relaxed text-muted-foreground">
               {t("Scan with any Vietnamese bank or wallet app and pick the amount. Add “vnlogos” to the message if you like.", "Quét bằng app ngân hàng hay ví nào cũng được, số tiền tuỳ bạn. Ghi “vnlogos” vào nội dung nếu muốn.")}
             </p>
+            {qr && <ul aria-label={t("Suggested amounts", "Gợi ý số tiền")} className="-mt-2 flex flex-wrap gap-2">
+              {qr.amounts.map((a) => (
+                <li key={a.vnd} className="rounded-full border bg-card px-3 py-1.5 text-[13px]">
+                  <span className="font-semibold">{vnd(a.vnd)}</span>
+                  <span className="text-muted-foreground"> · {vi ? a.vi : a.en}</span>
+                </li>
+              ))}
+            </ul>}
             {SPONSOR.github && (
               <p className="text-[15.5px] leading-relaxed text-muted-foreground">
                 {t(<>Outside Vietnam, or by card: <a href={sponsorUrl(SPONSOR.github)} className="text-foreground underline underline-offset-3">GitHub Sponsors</a>, monthly or once.</>,
