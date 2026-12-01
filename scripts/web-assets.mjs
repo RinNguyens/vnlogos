@@ -20,6 +20,8 @@ const gen = join(web, "src/generated");
 const SITE = "https://vnlogos.com/";
 const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+// Di sản provinces on sale (each has a page at /di-san/<id>/); written by premium/heritage/tools/publish_pro.py.
+const heritage = JSON.parse(readFileSync(join(root, "extra/pro/pro.json"), "utf8")).editions;
 const { brands, banks, dishes, lines } = meta;
 
 for (const d of ["logos", "thumbs", "svg", "r"]) rmSync(join(pub, d), { recursive: true, force: true });
@@ -90,7 +92,7 @@ items.sort((a, b) => a.name.localeCompare(b.name));
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "icons/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/",
+const paths = ["", "docs/", "icons/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`)];
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.flatMap((p) => [p, `vi/${p}`]).map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: ${SITE}sitemap.xml\n`);
