@@ -21,7 +21,7 @@ export const Route = createFileRoute("/{-$lang}/di-san/")({
     const vi = params.lang === "vi"
     return seo({
       lang: vi ? "vi" : "en", path: "di-san/",
-      title: vi ? `Bộ icon Di sản vẽ tay của ${EDITIONS.length} tỉnh, thành · vnlogos` : `Di sản: hand-drawn icons of ${EDITIONS.length} Vietnamese provinces · vnlogos`,
+      title: vi ? `Bộ icon Di sản vẽ tay của ${EDITIONS.length} tỉnh, thành · vnlogos` : `Heritage: hand-drawn icons of ${EDITIONS.length} Vietnamese provinces · vnlogos`,
       description: vi
         ? `Icon minh hoạ màu và con dấu của ${EDITIONS.length} tỉnh, thành Việt Nam, vẽ tay: ${ICON_COUNT} icon, ${SEAL_COUNT} con dấu, SVG và PNG nền trong suốt. Xem đủ từng bộ rồi mua một tỉnh từ ${vnd(fromPrice)}, hoặc cả bộ cho dự án thương mại.`
         : `Full-colour illustrated icons and seals of ${EDITIONS.length} Vietnamese provinces, drawn by hand: ${ICON_COUNT} icons, ${SEAL_COUNT} seals, SVG and transparent PNG. See every drawing, then buy one province or the whole set for commercial work.`,
@@ -78,7 +78,7 @@ function Shop() {
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x">
       <section aria-labelledby="h-ds" className="px-5 pt-14 pb-12 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("Di sản · drawn by hand", "Di sản · vẽ tay")}</span>
+        <span className="eyebrow">{t("Heritage · drawn by hand", "Di sản · vẽ tay")}</span>
         <h1 id="h-ds" className="mt-3 max-w-[17em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t(`The places, food and festivals of ${EDITIONS.length} provinces, in full colour`, `Danh thắng, món ăn, lễ hội của ${EDITIONS.length} tỉnh, thành, vẽ màu`)}
         </h1>
@@ -207,7 +207,7 @@ function Shop() {
           </dl>
         </div>
         <p className="mt-10 max-w-[52em] text-[13px] leading-relaxed text-muted-foreground">
-          {t(<>Di sản is not MIT licensed: the zip carries its license, and each pack allows its own range of uses. Questions before buying: <SiteLink to="license/" className="underline underline-offset-2">license</SiteLink>.</>,
+          {t(<>The Heritage packs (Di sản) are not MIT licensed: the zip carries its license, and each pack allows its own range of uses. Questions before buying: <SiteLink to="license/" className="underline underline-offset-2">license</SiteLink>.</>,
             <>Bộ Di sản không theo giấy phép MIT: giấy phép nằm trong file zip, mỗi gói cho một phạm vi dùng riêng. Cần hỏi trước khi mua: xem <SiteLink to="license/" className="underline underline-offset-2">giấy phép</SiteLink>.</>)}
         </p>
       </Section>

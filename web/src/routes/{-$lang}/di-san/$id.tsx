@@ -32,7 +32,7 @@ export const Route = createFileRoute("/{-$lang}/di-san/$id")({
     if (!e) return {}
     return seo({
       lang, path: `di-san/${e.id}/`, description: descOf(lang, e),
-      title: tFor(lang)(`${e.short} illustrated icons and seals · Di sản · vnlogos`, `Bộ icon minh hoạ ${e.short} · Di sản · vnlogos`),
+      title: tFor(lang)(`${e.short} illustrated icons and seals · Heritage · vnlogos`, `Bộ icon minh hoạ ${e.short} · Di sản · vnlogos`),
     })
   },
   component: () => {
@@ -66,7 +66,7 @@ function Province({ e }: { e: Edition }) {
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x">
       <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="px-5 pt-6 font-mono text-[12px] text-muted-foreground sm:px-8 lg:px-12">
-        <SiteLink to="di-san/" className="hover:text-foreground">{t("Di sản", "Di sản")}</SiteLink>
+        <SiteLink to="di-san/" className="hover:text-foreground">{t("Heritage", "Di sản")}</SiteLink>
         <span className="mx-2 opacity-50">/</span>
         <SiteLink to="di-san/#tinh" className="hover:text-foreground">{areaName(lang, e.area)}</SiteLink>
         <span className="mx-2 opacity-50">/</span>
