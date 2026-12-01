@@ -1,0 +1,183 @@
+{
+ "_note": "The Tết Đinh Mùi 2027 pack (premium/heritage/editions/tet-dinh-mui.json). Previews are served from /art/pro/tet-dinh-mui/ (R2). An empty checkout link shows 'Coming soon'.",
+ "id": "tet-dinh-mui",
+ "name": "Tết Đinh Mùi 2027",
+ "version": "1.0.0",
+ "tiers": [
+  {
+   "id": "personal",
+   "name": "Cá nhân",
+   "price": 99000,
+   "usd": 4,
+   "checkout": ""
+  },
+  {
+   "id": "commercial",
+   "name": "Thương mại",
+   "price": 249000,
+   "usd": 10,
+   "checkout": ""
+  }
+ ],
+ "bundle": {
+  "price": 349000,
+  "usd": 14
+ },
+ "icons": [
+  {
+   "id": "de-dong-ho",
+   "no": 1,
+   "name": "Dê tranh Đông Hồ",
+   "oldProvince": "Bắc Bộ",
+   "place": "Làng Đông Hồ (Bắc Ninh)",
+   "fact": "Tranh Đông Hồ in khắc gỗ, mỗi màu một bản, bản nét đen in sau cùng trên giấy dó quét điệp. Năm Mùi của Việt Nam là năm con dê."
+  },
+  {
+   "id": "de-me-de-con",
+   "no": 2,
+   "name": "Dê mẹ và dê con",
+   "oldProvince": "Cả nước",
+   "place": "Dê cỏ Việt Nam",
+   "fact": "Dê cỏ là giống dê bản địa Việt Nam, nhỏ con, lông vàng nâu hay đen loang, sừng ngắn và có râu cằm."
+  },
+  {
+   "id": "banh-chung-tet",
+   "no": 3,
+   "name": "Luộc bánh chưng đêm 30",
+   "oldProvince": "Bắc Bộ",
+   "place": "Đêm giao thừa",
+   "fact": "Bánh chưng luộc 8 đến 12 tiếng, nên nhà nhà thức canh nồi bánh trong đêm cuối năm."
+  },
+  {
+   "id": "banh-tet-mien-nam",
+   "no": 4,
+   "name": "Bánh tét",
+   "oldProvince": "Nam Bộ",
+   "place": "Miền Tây",
+   "fact": "Chữ \"tét\" được giải là cắt đòn bánh thành khoanh bằng sợi lạt; bánh tét lá cẩm nếp tím là đặc sản miền Tây."
+  },
+  {
+   "id": "canh-dao-tet",
+   "no": 5,
+   "name": "Cành đào Tết",
+   "oldProvince": "Bắc Bộ",
+   "place": "Nhật Tân, Hà Nội",
+   "fact": "Đào bích Nhật Tân màu thắm, cánh kép dày; người Hà Nội chưng cành đào trong nhà ngày Tết."
+  },
+  {
+   "id": "mai-vang-tet",
+   "no": 6,
+   "name": "Chậu mai vàng",
+   "oldProvince": "Nam Bộ",
+   "place": "Miền Nam",
+   "fact": "Mai vàng thường năm cánh; người chơi lặt lá trước Tết để mai nở đúng dịp."
+  },
+  {
+   "id": "cay-quat-tet",
+   "no": 7,
+   "name": "Cây quất Tết",
+   "oldProvince": "Bắc Bộ",
+   "place": "Tứ Liên, Hà Nội",
+   "fact": "Quất cảnh Tứ Liên đẹp khi có cả quả xanh lẫn quả chín, trồng trong chậu gốm cao."
+  },
+  {
+   "id": "cay-neu-tet",
+   "no": 8,
+   "name": "Cây nêu ngày Tết",
+   "oldProvince": "Cả nước",
+   "place": "Sân nhà",
+   "fact": "Người Việt dựng cây nêu từ 23 tháng Chạp đến mùng 7 tháng Giêng, treo khánh đất kêu trong gió và rắc vôi hình cung tên để trừ tà."
+  },
+  {
+   "id": "mam-ngu-qua-bac",
+   "no": 9,
+   "name": "Mâm ngũ quả miền Bắc",
+   "oldProvince": "Bắc Bộ",
+   "place": "Bàn thờ gia tiên",
+   "fact": "Mâm ngũ quả miền Bắc đặt nải chuối xanh dưới cùng làm đế đỡ, bưởi hoặc phật thủ ở giữa, xen quýt và ớt."
+  },
+  {
+   "id": "mam-ngu-qua-nam",
+   "no": 10,
+   "name": "Mâm ngũ quả miền Nam",
+   "oldProvince": "Nam Bộ",
+   "place": "Bàn thờ gia tiên",
+   "fact": "\"Cầu vừa đủ xài\" đọc chệch từ mãng cầu, dừa, đu đủ, xoài; mâm miền Nam thường không bày chuối."
+  },
+  {
+   "id": "ong-do-cau-doi",
+   "no": 11,
+   "name": "Ông đồ viết câu đối",
+   "oldProvince": "Bắc Bộ",
+   "place": "Phố ông đồ, Văn Miếu (Hà Nội)",
+   "fact": "Dịp Tết, ông đồ bày giấy điều cho chữ cạnh Văn Miếu; nhiều người viết thư pháp chữ Quốc ngữ."
+  },
+  {
+   "id": "bao-li-xi",
+   "no": 12,
+   "name": "Bao lì xì",
+   "oldProvince": "Cả nước",
+   "place": "Mừng tuổi đầu năm",
+   "fact": "Đầu năm người lớn mừng tuổi trẻ nhỏ bằng phong bao lì xì, phần lớn màu đỏ cho may mắn."
+  },
+  {
+   "id": "khay-mut-tet",
+   "no": 13,
+   "name": "Hộp mứt Tết",
+   "oldProvince": "Cả nước",
+   "place": "Bàn khách ngày Tết",
+   "fact": "Hộp mứt sơn mài lục giác với mứt sen, gừng, bí, dừa là đồ mời khách ngày Tết từ xưa đến nay."
+  },
+  {
+   "id": "dua-hanh",
+   "no": 14,
+   "name": "Dưa hành",
+   "oldProvince": "Bắc Bộ",
+   "place": "Mâm cỗ Tết",
+   "fact": "\"Thịt mỡ, dưa hành, câu đối đỏ\": dưa hành muối là món ăn kèm không thể thiếu của Tết miền Bắc."
+  },
+  {
+   "id": "thit-kho-trung",
+   "no": 15,
+   "name": "Thịt kho trứng",
+   "oldProvince": "Nam Bộ",
+   "place": "Mâm cỗ Tết",
+   "fact": "Thịt kho hột vịt nước dừa là món Tết cổ truyền Nam Bộ, kho lâu cho thịt mềm, trứng thấm màu."
+  },
+  {
+   "id": "ca-chep-ong-tao",
+   "no": 16,
+   "name": "Cá chép tiễn ông Táo",
+   "oldProvince": "Cả nước",
+   "place": "23 tháng Chạp",
+   "fact": "Ngày 23 tháng Chạp, gia đình Việt cúng ông Công ông Táo với mũ áo hài giấy và cá chép, rồi thả cá ra sông hồ để tiễn Táo quân về trời."
+  }
+ ],
+ "seals": [
+  {
+   "id": "xuan-dinh-mui",
+   "name": "Xuân Đinh Mùi",
+   "top": "XUÂN ĐINH MÙI",
+   "bottom": "TẾT NGUYÊN ĐÁN · 2027"
+  },
+  {
+   "id": "an-khang",
+   "name": "An khang",
+   "top": "AN KHANG",
+   "bottom": "THỊNH VƯỢNG"
+  },
+  {
+   "id": "van-su-nhu-y",
+   "name": "Vạn sự như ý",
+   "top": "VẠN SỰ NHƯ Ý",
+   "bottom": "XUÂN ĐINH MÙI"
+  },
+  {
+   "id": "phuc-xuan",
+   "name": "Phúc",
+   "top": "NGŨ PHÚC",
+   "bottom": "LÂM MÔN · ĐINH MÙI 2027"
+  }
+ ],
+ "patterns": 2
+}

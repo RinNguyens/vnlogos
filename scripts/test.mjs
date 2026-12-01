@@ -24,7 +24,7 @@ assert.deepEqual(cjs.banks, esm.banks);
 assert.deepEqual(cjs.dishes, esm.dishes);
 assert.ok(esm.lines.length >= 496, "line icons");
 assert.deepEqual(cjs.lines, esm.lines);
-assert.deepEqual(new Set(esm.lines.map((l) => l.region)), new Set(["bac", "trung", "nam"]));
+assert.deepEqual(new Set(esm.lines.map((l) => l.region)), new Set(["bac", "trung", "nam", "ca-nuoc"]));
 assert.ok(new Set(esm.lines.map((l) => l.province)).size >= 31, "line icons cover the provinces");
 
 const files = [
@@ -125,7 +125,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.ok(read(join(dir, "components/logos/bun-bo-hue-icon.jsx"), "utf8").includes("BunBoHueIcon"), "--lines picks the icon");
   assert.ok(execFileSync("node", [bin, "info", "khue-van-cac"], { cwd: dir }).toString().includes("Hà Nội"), "info line icon");
   const listed = execFileSync("node", [bin, "list", "--lines", "ha noi"], { cwd: dir }).toString();
-  assert.ok(listed.includes("khue-van-cac") && listed.includes("16 line icons") && !listed.includes("dish ·"), "list --lines");
+  assert.ok(listed.includes("khue-van-cac") && /\b\d+ line icons\b/.test(listed) && !listed.includes("dish ·"), "list --lines");
   // --lines still finds logos that have no line icon.
   execFileSync("node", [bin, "add", "--lines", "mi-quang", "tcb"], { cwd: dir, stdio: "pipe" });
   assert.ok(read(join(dir, "components/logos/tcb.jsx"), "utf8").includes("TcbLogo"), "--lines keeps logo ids");

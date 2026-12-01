@@ -42,6 +42,8 @@ public enum Region: String, Hashable, Sendable, Decodable {
   case trung
   /// Miền Nam
   case nam
+  /// Cả nước: a nationwide set of line icons, such as Tết (line icons only, never a dish)
+  case caNuoc = "ca-nuoc"
 }
 
 /// A Vietnamese dish, drawn for vnlogos.
