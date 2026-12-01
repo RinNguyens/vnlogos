@@ -27,6 +27,8 @@ jobs:
           node-version: 22
       - run: npm run build
       - run: node scripts/native.mjs --check
+      # registry.json and registry/ (the shadcn GitHub registry) must match too: run `npm run registry` and commit.
+      - run: node scripts/registry.mjs --check
 
   swift:
     runs-on: macos-latest
