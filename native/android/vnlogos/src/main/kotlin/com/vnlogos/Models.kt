@@ -37,7 +37,8 @@ data class Bank(
   val aspect: Float?,
 )
 
-enum class Region { Bac, Trung, Nam }
+/** [CaNuoc] ("ca-nuoc") is a nationwide set of line icons, such as Tết; dishes are always Bac, Trung or Nam. */
+enum class Region { Bac, Trung, Nam, CaNuoc }
 
 /** A Vietnamese dish, drawn for vnlogos. */
 data class Dish(
