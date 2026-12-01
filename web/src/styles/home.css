@@ -1,18 +1,28 @@
 /* Styles for the home pages that Tailwind classes can't express (keyframes, masks, canvas). */
 
 /* ---- Drawn reel, dot show (hx-): the reel's paper, the strokes it builds by hand, the pen. */
+/* Paper: warm, a little uneven, with the fibres of giấy dó showing under a raking light. */
 .hx-reel-screen {
-  background: radial-gradient(120% 90% at 30% 20%, #fffaf0, #f3e9d6 70%, #e9dcc2),
-    repeating-linear-gradient(0deg, transparent 0 27px, rgb(120 90 50 / .07) 27px 28px);
-  background-blend-mode: multiply;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 30% 20%, #fffaf0, #f4ead7 70%, #eadcc1);
 }
 .hx-reel-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgb(90 60 20 / .18); }
 .hx-reel-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hx-rl-line { stroke-width: .95; color: #231a13; }
-.hx-rl-line * { stroke-dashoffset: 0; }
-.hx-rl-ghost { opacity: .16; filter: grayscale(1) contrast(1.4); }
-.hx-pen { transition: opacity .3s; will-change: transform; }
-.hx-pen.off { opacity: 0; }
+.hx-rl-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.hx-rl-line .hx-rl-ink { stroke: #231a13; stroke-width: .95; }
+.hx-rl-line .hx-rl-sketch { stroke: #4e463e; stroke-width: .22; opacity: .9; }
+.hx-rl-line .hx-rl-block { stroke: #5f8fc4; stroke-width: .13; }
+.hx-rl-anchors rect { fill: #fffaf0; stroke: #2f74c0; stroke-width: .13; opacity: 0; }
+.hx-rl-dish .hx-rl-block { fill: none; stroke: #5f8fc4; stroke-width: .9; stroke-linecap: round; }
+.hx-rl-dish .hx-rl-under { fill: none; stroke: #4e463e; stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; }
+/* The tools: drop shadow grows as the tool is lifted off the paper. */
+.hx-tool { --lift: 0; transform-origin: 2.75px 41.25px; will-change: transform; transition: opacity .25s;
+  filter: drop-shadow(calc(5px + var(--lift) * 6px) calc(9px + var(--lift) * 8px) calc(5px + var(--lift) * 4px) rgb(60 40 20 / calc(.32 - var(--lift) * .12))); }
+.hx-tool.off { opacity: 0; }
+.hx-brush .hx-tip { fill: var(--paint, #8a5a3a); }
+.hx-seal { transform-origin: 50% 50%; mix-blend-mode: multiply; }
 .hx-rec { animation: hx-rec 1.6s ease-in-out infinite; }
 @keyframes hx-rec { 50% { opacity: .25; } }
 .hx-dotshow {
@@ -22,7 +32,7 @@
 .hx-ds-eye::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e7b14c; box-shadow: 0 0 0 3px rgb(231 177 76 / .2); }
 .hx-ds-name { animation: hx-ds-in .5s cubic-bezier(.2, .8, .2, 1); }
 @keyframes hx-ds-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
-@media (prefers-reduced-motion: reduce) { .hx-rec, .hx-ds-name { animation: none; } .hx-pen { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hx-rec, .hx-ds-name { animation: none; } .hx-tool { transition: none; } }
 
 /* ---- Home main sections (hm-). */
 /* Section rule with a gold diamond where it meets each side border (the old .cross). */
