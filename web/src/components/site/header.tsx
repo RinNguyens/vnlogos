@@ -52,14 +52,14 @@ export function SiteHeader() {
   const nav: [Section, string, ReactNode][] = [
     ["logos", "#logos", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
-    ["heritage", "di-san/", "Di sản"],
+    ["heritage", "di-san/", t("Heritage", "Di sản")],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
     ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><MegaphoneIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
   ]
   const link = (s: Section, to: string, label: ReactNode, cls = "") => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className={cn("rounded-lg px-3 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
+      className={cn("rounded-lg px-3 py-2 text-sm whitespace-nowrap md:px-2 lg:px-3 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
       {label}
     </SiteLink>
   )

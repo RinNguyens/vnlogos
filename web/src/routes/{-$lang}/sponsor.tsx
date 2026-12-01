@@ -21,7 +21,7 @@ export const Route = createFileRoute("/{-$lang}/sponsor")({
       title: vi ? "Tài trợ và ủng hộ vnlogos" : "Sponsor and support vnlogos",
       description: vi
         ? "Đặt thẻ tài trợ trong thư viện logo mà dev Việt mở mỗi ngày, mua bộ icon Di sản, hoặc ủng hộ tuỳ tâm qua VietQR. Mọi thứ khác trên vnlogos vẫn miễn phí."
-        : "Book a sponsor card in the logo library Vietnamese developers open every day, buy the Di sản icon packs, or give any amount by VietQR. Everything else on vnlogos stays free.",
+        : "Book a sponsor card in the logo library Vietnamese developers open every day, buy the Heritage icon packs, or give any amount by VietQR. Everything else on vnlogos stays free.",
     })
   },
   component: Sponsor,
@@ -92,7 +92,7 @@ function Sponsor() {
       cta: t("Book a slot", "Đặt chỗ"), href: "#the-tai-tro",
     },
     {
-      id: "pack", tag: t("For designers and teams", "Cho người làm thiết kế"), title: t("Di sản packs", "Bộ Di sản"),
+      id: "pack", tag: t("For designers and teams", "Cho người làm thiết kế"), title: t("Heritage packs", "Bộ Di sản"),
       price: <>{t("from", "từ")} {vnd(fromPrice)}</>,
       text: t("Full-colour icons and seals of 31 provinces, drawn by hand. You get files you can use, and the project gets paid.", "Icon minh hoạ màu và con dấu của 31 tỉnh, thành, vẽ tay. Bạn có file để dùng, dự án có tiền để vẽ tiếp."),
       cta: t("See the packs", "Xem các gói"), href: "#di-san",
@@ -315,10 +315,10 @@ function Sponsor() {
       </Section>
 
       {/* Di sản: previews, packs, one link per province. */}
-      <Section id="di-san" eyebrow={t("Di sản packs", "Bộ Di sản")} title={t("Buy the drawings behind the free line icons", "Mua bản vẽ màu đứng sau bộ line icon miễn phí")}>
+      <Section id="di-san" eyebrow={t("Heritage packs", "Bộ Di sản")} title={t("Buy the drawings behind the free line icons", "Mua bản vẽ màu đứng sau bộ line icon miễn phí")}>
         <p className="mt-4 max-w-[46em] text-[15.5px] leading-relaxed text-muted-foreground">
           {t(
-            <>Each province has 16 illustrated icons and 4 seals, as SVG and transparent PNG. The free <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icons</SiteLink> are line versions of the same drawings. Pay by card through Polar and download the zip right away. Di sản is not MIT licensed: each pack allows its own range of uses.</>,
+            <>Each province has 16 illustrated icons and 4 seals, as SVG and transparent PNG. The free <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icons</SiteLink> are line versions of the same drawings. Pay by card through Polar and download the zip right away. The Heritage packs (Di sản) are not MIT licensed: each pack allows its own range of uses.</>,
             <>Mỗi tỉnh có 16 icon minh hoạ và 4 con dấu, dạng SVG và PNG nền trong suốt. Bộ <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icon</SiteLink> miễn phí là bản nét của chính các hình này. Trả bằng thẻ qua Polar, tải file zip ngay sau đó. Bộ Di sản không theo giấy phép MIT: mỗi gói cho một phạm vi dùng riêng.</>,
           )}
         </p>
