@@ -23,6 +23,7 @@ export type GitHub = { views: number; uniques: number; clones: number; paths: Ro
 
 export type Stats = {
   days: number
+  launch?: string
   generated: string
   sample?: boolean
   events: Events | Failed
@@ -41,9 +42,11 @@ export async function fetchStats(days: number): Promise<Stats> {
 }
 
 export const fmt = (n: number | null | undefined) => (n == null ? "–" : n.toLocaleString("vi-VN"))
-/** The earliest of the sources' last counted days, for a chart that adds them up. */
-export const earliest = (...days: (string | undefined)[]) => days.filter(Boolean).sort()[0]
 export const dayLabel = (d: string) => d.slice(5).split("-").reverse().join("/")
+
+/** The day vnlogos.com went public and npm first published the package (UTC). Days before it
+ *  are left off every chart and total. Same date as LAUNCH in worker/index.js. */
+export const LAUNCH = "2026-11-29"
 
 /** Every day of the period, so a quiet day shows as 0 instead of disappearing. Days after
  *  `through` (the last day the source has counted) are null: not counted yet, not zero. */
@@ -51,10 +54,9 @@ export function series(days: number, list: DayCount[], through?: string): Day[] 
   const len = days === 1 ? 2 : days
   const m = new Map<string, number>()
   for (const r of list) m.set(r.d, (m.get(r.d) || 0) + r.n)
-  return Array.from({ length: len }, (_, i) => {
-    const d = new Date(Date.now() - (len - 1 - i) * 864e5).toISOString().slice(0, 10)
-    return { d, n: through && d > through ? null : m.get(d) || 0 }
-  })
+  return Array.from({ length: len }, (_, i) => new Date(Date.now() - (len - 1 - i) * 864e5).toISOString().slice(0, 10))
+    .filter((d) => d >= LAUNCH)
+    .map((d) => ({ d, n: through && d > through ? null : m.get(d) || 0 }))
 }
 
 let region: Intl.DisplayNames | null = null
