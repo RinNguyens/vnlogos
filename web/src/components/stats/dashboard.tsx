@@ -15,8 +15,8 @@ import { BarRanking, LineChart } from "@/components/stats/charts"
 import { maskVar, type Kind } from "@/lib/data"
 import { setTheme, useTheme } from "@/lib/theme"
 import {
-  countryName, failed, fetchStats, fmt, itemHref, itemRows, KIND_LABEL, series,
-  type Failed, type ItemRow, type Row, type Stats,
+  countryName, dayLabel, earliest, failed, fetchStats, fmt, itemHref, itemRows, KIND_LABEL, series,
+  type Cdn, type Failed, type ItemRow, type Npm, type Row, type Stats,
 } from "@/lib/stats"
 
 const PERIODS = [["1", "24 giờ"], ["7", "7 ngày"], ["30", "30 ngày"], ["90", "90 ngày"]] as const
@@ -88,14 +88,17 @@ function Dashboard({ data, days }: { data: Stats; days: number }) {
   const evDaily = failed(ev) ? [] : ev.daily
   const evErr = failed(ev) ? ev.error : ""
   const sum = (pick: (a: string) => boolean) => (failed(ev) ? null : evDaily.filter((r) => pick(r.a)).reduce((s, r) => s + r.n, 0))
+  // jsDelivr and npm count a day only after it ends, so their numbers stop a day or two back.
+  const upTo = (x: Cdn | Npm | Failed) => (!failed(x) && x.through ? `, đến ${dayLabel(x.through)}` : "")
+  const dlThrough = earliest(failed(cdn) ? undefined : cdn.through, failed(npm) ? undefined : npm.through)
   const tiles: [string, number | null, string][] = [
     ["Lượt xem trang", sum((a) => a === "view"), evErr ? "chưa cài" : "vnlogos.com"],
     ["Khách", failed(zone) ? null : zone.reduce((s, r) => s + r.uniques, 0), failed(zone) ? "chưa cài" : "Cloudflare, cộng theo ngày"],
     ["Copy SVG", sum((a) => a === "copy-svg"), "trên site"],
     ["Copy link / màu", sum((a) => a === "copy-url" || a === "copy-hex" || a === "copy-code"), "link CDN, mã màu, đoạn mã"],
     ["Tải về", sum((a) => a === "download"), "file SVG / PNG"],
-    ["jsDelivr", failed(cdn) ? null : cdn.total, "lượt tải file qua CDN"],
-    ["npm", failed(npm) ? null : npm.total, !failed(npm) && npm.note ? "npm chưa có số" : "lượt tải gói"],
+    ["jsDelivr", failed(cdn) ? null : cdn.total, `lượt tải file qua CDN${upTo(cdn)}`],
+    ["npm", failed(npm) ? null : npm.total, !failed(npm) && npm.note ? "npm chưa có số" : `lượt tải gói${upTo(npm)}`],
   ]
   return (
     <>
@@ -121,8 +124,8 @@ function Dashboard({ data, days }: { data: Stats; days: number }) {
         <ChartCard title="Khách mỗi ngày" desc="Cloudflare đếm khách duy nhất theo ngày, kể cả bot" error={failed(zone) ? zone.error : ""}>
           <LineChart series="chart-1" label="Khách" data={series(days, failed(zone) ? [] : zone.map((z) => ({ d: z.d, n: z.uniques })))} />
         </ChartCard>
-        <ChartCard title="Lượt tải qua CDN và npm mỗi ngày" desc="jsDelivr cộng npm" error={failed(cdn) && failed(npm) ? `${cdn.error}; ${npm.error}` : ""}>
-          <LineChart series="chart-2" label="Lượt tải" data={series(days, [...(failed(cdn) ? [] : cdn.daily), ...(failed(npm) ? [] : npm.daily)])} />
+        <ChartCard title="Lượt tải qua CDN và npm mỗi ngày" desc={`jsDelivr cộng npm${dlThrough ? `, đã đếm đến ${dayLabel(dlThrough)}` : ""}`} error={failed(cdn) && failed(npm) ? `${cdn.error}; ${npm.error}` : ""}>
+          <LineChart series="chart-2" label="Lượt tải" data={series(days, [...(failed(cdn) ? [] : cdn.daily), ...(failed(npm) ? [] : npm.daily)], dlThrough)} />
         </ChartCard>
       </div>
 

@@ -53,9 +53,37 @@ const crosshair: Plugin<"line"> = {
   },
 }
 
+// Days the source has not counted yet (null values at the end) get a faint band and a label,
+// so the line stopping there does not read as downloads dropping to zero.
+const pending: Plugin<"line"> = {
+  id: "pending",
+  beforeDatasetsDraw(chart) {
+    const values = chart.data.datasets[0]?.data ?? []
+    const first = values.findIndex((v) => v == null)
+    if (first < 0) return
+    const { ctx, chartArea, scales: { x } } = chart
+    const step = values.length > 1 ? x.getPixelForValue(1) - x.getPixelForValue(0) : chartArea.width
+    const left = Math.max(chartArea.left, x.getPixelForValue(first) - step / 2)
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- scales and ticks may be unset at runtime
+    const color = (chart.options.scales?.x?.ticks as { color?: string })?.color || "#888"
+    ctx.save()
+    ctx.fillStyle = color
+    ctx.globalAlpha = 0.08
+    ctx.fillRect(left, chartArea.top, chartArea.right - left, chartArea.bottom - chartArea.top)
+    ctx.globalAlpha = 1
+    ctx.font = `11px ${ChartJS.defaults.font.family}`
+    ctx.textAlign = "center"
+    ctx.textBaseline = "top"
+    const label = "chưa có số"
+    if (ctx.measureText(label).width < chartArea.right - left - 4) ctx.fillText(label, (left + chartArea.right) / 2, chartArea.top + 4)
+    ctx.restore()
+  },
+}
+
 export function LineChart({ data, series, label }: { data: Day[]; series: Series; label: string }) {
   const p = usePalette(series)
-  const max = Math.max(0, ...data.map((d) => d.n))
+  const max = Math.max(0, ...data.map((d) => d.n ?? 0))
+  const counted = data.filter((d) => d.n != null).length
   const options: ChartOptions<"line"> = {
     responsive: true, maintainAspectRatio: false, animation: false,
     interaction: { mode: "index", intersect: false },
@@ -80,8 +108,8 @@ export function LineChart({ data, series, label }: { data: Day[]; series: Series
     },
   }
   return (
-    <div className="h-48" role="img" aria-label={`${label}: cao nhất ${fmt(max)} trong một ngày`}>
-      <Line key={p.theme + p.color} options={options} plugins={[crosshair]} data={{
+    <div className="h-48" role="img" aria-label={`${label}: cao nhất ${fmt(max)} trong một ngày${counted < data.length ? `; ${data.length - counted} ngày cuối chưa có số` : ""}`}>
+      <Line key={p.theme + p.color} options={options} plugins={[pending, crosshair]} data={{
         labels: data.map((d) => d.d),
         datasets: [{
           label, data: data.map((d) => d.n), borderColor: p.color, backgroundColor: p.fill, fill: "origin",
