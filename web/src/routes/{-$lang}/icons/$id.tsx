@@ -12,7 +12,7 @@ import {
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
 import { TunePanel, useTune } from "@/components/logo/tune"
-import { CDN, REGION, REGION_LONG, SITE, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, lineById, lines, setPage, shortProvince, type Line } from "@/lib/data"
+import { CDN, REGION, REGION_LONG, SHADCN, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, lineById, lines, setPage, shortProvince, type Line } from "@/lib/data"
 import { count } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -108,7 +108,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
             { tab: "React", code: tuneJsx(`import { ${name} } from "@/components/logos/${file}";\n\n<${name} />\n<${name} size={32} color="#A8541F" />`, T) },
             ...frameworkPanes(t, { add: `${l.id}${clash}`, name, own: [[], [["size", 32], ["color", "#A8541F"], ["strokeWidth", 1.5]]], pkg: ["LineIcon", [[["icon", l.id], ["size", 32]]]], tune: T }),
             ...nativePanes(t, { view: "LineIcon", id: l.id, version: VERSION, tune: T, uses: [[], [["size", "dp", 32], ["strokeWidth", "float", 1.5], ["color", "color", "#A8541F"]]] }),
-            { tab: "shadcn", code: `npx shadcn@latest add ${SITE}r/${file}.json`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${file}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${file}</code>.`)} /> },
+            { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${file}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${file}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${file}</code>.`)} /> },
             { tab: t("Package", "Gói npm"), code: tuneJsx(`import { LineIcon } from "vnlogos/react";\nimport ${camel(l.id)} from "vnlogos/inline/lines/${l.id}";\n\n<LineIcon icon="${l.id}" />\n<LineIcon icon="${l.id}" size={32} color="#A8541F" />`, T) },
             { tab: "HTML", code: `<img src="${CDN}/logos/${l.logo.file}"\n     width="24" height="24" alt="${l.name}">`, note: <Note html={t("An <code>&lt;img&gt;</code> draws it black: images can't take <code>currentColor</code>. Paste the SVG inline to colour it.", "Thẻ <code>&lt;img&gt;</code> vẽ icon màu đen vì ảnh không nhận <code>currentColor</code>. Dán thẳng SVG để đổi màu.")} /> },
           ]}

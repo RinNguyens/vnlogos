@@ -32,6 +32,8 @@ export const site = siteJson as { version: string; stars: number | null; svg: Re
 
 export const SITE = "https://vnlogos.com/"
 export const REPO = "https://github.com/RinNguyens/vnlogos"
+/** The shadcn GitHub registry: `npx shadcn add ${SHADCN}/<name>` reads registry.json at the repo root. */
+export const SHADCN = "RinNguyens/vnlogos"
 export const NPM = "https://www.npmjs.com/package/vnlogos"
 export const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${site.version}`
 export const VERSION = site.version

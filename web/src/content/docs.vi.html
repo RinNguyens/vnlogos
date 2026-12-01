@@ -221,9 +221,9 @@ logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.sv
     <p>Hình món ăn là tranh vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.</p>
 
     <h2 id="shadcn">shadcn registry</h2>
-    <p>Mỗi logo cũng là một mục registry, nên CLI shadcn thêm được đúng component đó:</p>
-    <pre class="x" data-title="Terminal">npx shadcn@latest add {{SITE}}r/vcb.json</pre>
-    <p>Đổi <code>vcb</code> thành id bất kỳ. File nhận được giống hệt file <code>npx vnlogos add</code> ghi ra.</p>
+    <p>Mỗi logo và line icon cũng là một mục registry. Registry chính là repo GitHub, nên CLI shadcn thêm đúng component đó thẳng từ repo:</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/vcb</pre>
+    <p>Đổi <code>vcb</code> thành id bất kỳ; line icon có đuôi <code>-icon</code>. File nhận được giống hệt file <code>npx vnlogos add</code> ghi ra. Thêm <code>#v{{VERSION}}</code> để ghim một bản phát hành, và chạy <code>npx shadcn@latest list RinNguyens/vnlogos</code> để xem mọi mục.</p>
 
     <h2 id="cdn">CDN và JSON</h2>
     <p>Không có bước build? Dẫn file từ jsDelivr, ghim theo phiên bản:</p>
