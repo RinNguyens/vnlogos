@@ -11,7 +11,7 @@ import {
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, REGION, REGION_LONG, REPO, SITE, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, svgSrc,
+  CDN, REGION, REGION_LONG, REPO, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { fileText } from "@/lib/actions"
@@ -189,7 +189,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
               ...nativePanes(t, brand
                 ? { view: "BrandTile", id: e.id, version: VERSION, uses: [[["size", "dp", 44]], [["size", "dp", 24], ["radius", "dp", 6]]] }
                 : { view: "BankLogo", id: e.id, version: VERSION, uses: [[["height", "dp", 24]], ...(bank!.oneColour ? [[["variant", "variant", "BankLogoVariant.Mono"], ["tint", "color", "#ffffff"]] as NativeArg[]] : [])] }),
-              { tab: "shadcn", code: `npx shadcn@latest add ${SITE}r/${e.id}.json`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
+              { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${e.id}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
               { tab: t("Package", "Gói npm"), code: pkgUse },
               { tab: "HTML", code: html },
             ]}
@@ -268,7 +268,7 @@ function DishPage({ e }: { e: Dish }) {
             { tab: "React", code: usage },
             ...frameworkPanes(t, { add: e.id, name, own: [[["size", 48], ["tile", true]], [["variant", "seal"], ["size", 96]]], pkg: ["DishLogo", [[["dish", e.id], ["size", 48]]]] }),
             ...nativePanes(t, { view: "DishLogo", id: e.id, version: VERSION, uses: [[["size", "dp", 48], ["tile", "bool", true]], [["size", "dp", 96], ["variant", "variant", "DishLogoVariant.Seal"]]] }),
-            { tab: "shadcn", code: `npx shadcn@latest add ${SITE}r/${e.id}.json`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
+            { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${e.id}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
             { tab: t("Package", "Gói npm"), code: pkgUse },
             { tab: "HTML", code: html },
           ]}

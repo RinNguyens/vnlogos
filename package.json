@@ -114,6 +114,7 @@
     "test": "node scripts/build.mjs && node scripts/test.mjs",
     "readme": "node scripts/build.mjs && node scripts/readme.mjs",
     "native": "node scripts/build.mjs && node scripts/native.mjs",
+    "registry": "node scripts/build.mjs && node scripts/registry.mjs",
     "prepack": "node scripts/build.mjs && node scripts/test.mjs",
     "site": "node scripts/build.mjs && node scripts/web-assets.mjs && pnpm --dir web build",
     "web:assets": "node scripts/build.mjs && node scripts/web-assets.mjs",
