@@ -54,7 +54,7 @@ export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from 
 
 /**
  * Sample cards for the home grid while there are few sponsors: what kind of product fits, each with
- * one of our line icons as its logo, labelled MẪU / SAMPLE. Real sponsors take their place.
+ * one of our line icons on a gold coin as its logo, under the sponsor label. Real sponsors take their place.
  */
 export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { en: string; vi: string } }[] = [
   { icon: "khue-van-cac", name: { en: "Coding courses", vi: "Khoá học lập trình" }, line: { en: "Your course or bootcamp could sit here.", vi: "Khoá học, bootcamp của bạn có thể ở đây." } },

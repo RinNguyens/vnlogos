@@ -1,6 +1,6 @@
 // Sponsor cards: the label, a booked card in a logo grid, the empty "your brand here" slot, and the
 // short list beside logo and icon pages. Who is on and when: web/src/content/sponsor.ts.
-import { ArrowUpRightIcon, EyeIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
+import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { SAMPLES, SPONSOR, runningOn, type Sponsor } from "@/content/sponsor"
@@ -39,6 +39,17 @@ export function KindBadge({ kind, small = false, collapse = false }: { kind: Spo
         : small ? "h-5 gap-1 px-1.5 text-[9.5px]" : "h-7 gap-1.5 px-2.5 text-[11px]")}>
       <Icon className={small ? "size-3" : collapse ? "size-[17px]" : "size-3.5"} strokeWidth={2.2} aria-hidden="true" />
       <span className={cn(collapse && "max-w-0 overflow-hidden whitespace-nowrap transition-[max-width] duration-200 group-hover:max-w-[7rem] group-focus-visible:max-w-[7rem]")}>{word}</span>
+    </span>
+  )
+}
+
+/** A line icon struck on a gold coin: the sample cards on home, and the row atop /sponsor/. */
+export function IconCoin({ id, className, iconClassName }: { id: string; className?: string; iconClassName?: string }) {
+  const icon = lineById.get(id)
+  if (!icon) return null
+  return (
+    <span aria-hidden="true" className={cn("grid size-12 shrink-0 place-items-center rounded-full", COIN, className)}>
+      <span className={cn("mask-art size-7", iconClassName)} style={maskVar(`/logos/${icon.logo.file}`)} />
     </span>
   )
 }
@@ -93,22 +104,18 @@ export function SponsorSlot({ className }: { className?: string }) {
   )
 }
 
-// A silver coin for sample cards: clearly not a sponsor.
-const SILVER = "bg-[linear-gradient(180deg,#f1efea,#c4bdb1)] text-[#2b2620] ring-1 ring-[#9d958a]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.6),0_3px_8px_-3px_rgb(0_0_0/.35)]"
-
-/** A sample card: a kind of product that fits, with a line icon, labelled MẪU. Links to /sponsor/. */
+/**
+ * A sample card: a kind of product that fits, with a line icon on a gold coin. It wears the same
+ * sponsor label and gold frame as a booked card, and links to /sponsor/ to book one.
+ */
 function SampleTile({ sample, className }: { sample: (typeof SAMPLES)[number]; className?: string }) {
-  const t = useT()
   const lang = useLang()
-  const icon = lineById.get(sample.icon)
   return (
-    <SiteLink to={BOOK} className={cn(TILE, "border-border bg-[radial-gradient(120%_65%_at_50%_0%,color-mix(in_srgb,var(--foreground)_6%,transparent),transparent_72%),var(--card)] hover:-translate-y-0.5 hover:border-gold/60", className)}>
-      <span className={cn("absolute top-3 left-3 inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 font-mono text-[10.5px] font-bold tracking-wider", SILVER)}>
-        <EyeIcon className="size-3.5" strokeWidth={2.2} aria-hidden="true" />{t("SAMPLE", "MẪU")}
-      </span>
+    <SiteLink to={BOOK} className={cn(TILE, GLOW, "hover:-translate-y-0.5 hover:border-gold/80 hover:shadow-[0_14px_30px_-18px_rgb(110_70_10/.6)]", className)}>
+      <span className="absolute top-3 left-3"><KindBadge kind="paid" /></span>
       <ArrowUpRightIcon aria-hidden="true"
         className="absolute top-3.5 right-3.5 size-4 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
-      {icon && <span className="mask-art size-14 text-foreground" style={maskVar(`/logos/${icon.logo.file}`)} aria-hidden="true" />}
+      <IconCoin id={sample.icon} className="size-16" iconClassName="size-9" />
       <span className="mt-3.5 text-[15px] leading-tight font-semibold tracking-tight">{sample.name[lang]}</span>
       <span className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{sample.line[lang]}</span>
     </SiteLink>
