@@ -1,5 +1,5 @@
 {
- "_note": "The Tết Đinh Mùi 2027 pack (premium/heritage/editions/tet-dinh-mui.json). Previews are served from /art/pro/tet-dinh-mui/ (R2). An empty checkout link shows 'Coming soon'.",
+ "_note": "The Tết Đinh Mùi 2027 pack (premium/heritage/editions/tet-dinh-mui.json). Previews are served from /art/pro/tet-dinh-mui/ (R2). Checkout links are the Polar products made by premium/heritage/tools/polar_setup.py --special; an empty one shows 'Coming soon'.",
  "id": "tet-dinh-mui",
  "name": "Tết Đinh Mùi 2027",
  "version": "1.0.0",
@@ -9,14 +9,14 @@
    "name": "Cá nhân",
    "price": 99000,
    "usd": 4,
-   "checkout": ""
+   "checkout": "https://buy.polar.sh/polar_cl_ErQJjtQNqssP4sHZ165pQAVotQLPUUj9lK9xQ0jesxH"
   },
   {
    "id": "commercial",
    "name": "Thương mại",
    "price": 249000,
    "usd": 10,
-   "checkout": ""
+   "checkout": "https://buy.polar.sh/polar_cl_y5hdo72ltolqu0ME1XowQqEhWmmryta1BW6hQ0CMsuW"
   }
  ],
  "bundle": {
