@@ -13,6 +13,9 @@ const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
 const REPO = "RinNguyens/vnlogos";
 const ZONE = "vnlogos.com";
+// The day vnlogos.com went public (and npm first published the package). Nothing before it is counted.
+// Same date as LAUNCH in web/src/lib/stats.ts.
+const LAUNCH = "2026-11-29";
 const ORIGINS = new Set(["https://vnlogos.com", "https://www.vnlogos.com"]);
 const ACTIONS = new Set(["view", "copy-svg", "copy-url", "copy-hex", "copy-code", "download"]);
 
@@ -209,13 +212,17 @@ async function stats(url, env) {
   const days = [1, 7, 30, 90].includes(+url.searchParams.get("days")) ? +url.searchParams.get("days") : 30;
   if (env.STATS_DEV === "1" && !env.CF_API_TOKEN) return json(sample(days));
   const parts = { events: siteEvents(env, days), zone: zoneTraffic(env, days), cdn: jsdelivr(days), npm: npm(days), github: github(env) };
-  const out = { days, generated: new Date().toISOString() };
+  const out = { days, launch: LAUNCH, generated: new Date().toISOString() };
   const done = await Promise.allSettled(Object.values(parts));
   Object.keys(parts).forEach((k, i) => (out[k] = done[i].status === "fulfilled" ? done[i].value : { error: String(done[i].reason?.message || done[i].reason) }));
   return json(out);
 }
 
-const since = (days) => new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+// The first day of the period, never before LAUNCH.
+const since = (days) => {
+  const d = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
+  return d < LAUNCH ? LAUNCH : d;
+};
 const num = (x) => Number(x) || 0;
 
 async function siteEvents(env, days) {
@@ -227,7 +234,9 @@ async function siteEvents(env, days) {
     if (!r.ok) throw new Error(`Analytics Engine ${r.status}: ${(await r.text()).slice(0, 160)}`);
     return (await r.json()).data || [];
   };
-  const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${days}' DAY`;
+  // The last `days` days, cut at the start of LAUNCH (UTC) so test events from before it never count.
+  const hours = Math.min(days * 24, Math.ceil((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 36e5));
+  const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${hours}' HOUR`;
   const N = "SUM(_sample_interval)";
   const [daily, items, pages, refs, countries] = await Promise.all([
     sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n ${W} GROUP BY d, a ORDER BY d`),
@@ -276,11 +285,11 @@ async function jsdelivr(days) {
   const files = new Map();
   for (const list of await Promise.all(top.map((v) => pub(`${base}@${v.version}/files?period=${period}&limit=100`))))
     for (const f of list) files.set(f.name, (files.get(f.name) || 0) + num(f.hits?.total));
-  const daily = Object.entries(sum.hits?.dates || {}).map(([d, n]) => ({ d, n: num(n) }));
+  const daily = Object.entries(sum.hits?.dates || {}).filter(([d]) => d >= LAUNCH).map(([d, n]) => ({ d, n: num(n) }));
   return {
     total: num(sum.hits?.total),
     daily,
-    // jsDelivr's window ends on the last day it has counted, usually yesterday or the day before.
+    // jsDelivr publishes a day's numbers 48 hours late, so its window ends two days back.
     through: daily.at(-1)?.d,
     versions: top.map((v) => ({ k: v.version, n: num(v.hits.total) })),
     files: [...files].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n),
