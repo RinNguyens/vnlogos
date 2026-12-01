@@ -2,8 +2,10 @@
 import { bankById, brandById, dishById, lineById, shortProvince, type Kind } from "@/lib/data"
 
 export type Row = { k: string; n: number }
-export type Day = { d: string; n: number }
+/** n is null for a day the source has not counted yet. */
+export type Day = { d: string; n: number | null }
 export type Failed = { error: string }
+type DayCount = { d: string; n: number }
 export const failed = (x: unknown): x is Failed => Boolean(x && typeof x === "object" && "error" in x)
 
 export type Action = "view" | "copy-svg" | "copy-url" | "copy-hex" | "copy-code" | "download"
@@ -15,8 +17,8 @@ export type Events = {
   countries: Row[]
 }
 export type ZoneDay = { d: string; requests: number; pageViews: number; bytes: number; uniques: number }
-export type Cdn = { total: number; daily: Day[]; versions: Row[]; files: Row[] }
-export type Npm = { total: number; daily: Day[]; note?: string }
+export type Cdn = { total: number; daily: DayCount[]; versions: Row[]; files: Row[]; through?: string }
+export type Npm = { total: number; daily: DayCount[]; note?: string; through?: string }
 export type GitHub = { views: number; uniques: number; clones: number; paths: Row[]; refs: Row[] } | { note: string }
 
 export type Stats = {
@@ -39,16 +41,19 @@ export async function fetchStats(days: number): Promise<Stats> {
 }
 
 export const fmt = (n: number | null | undefined) => (n == null ? "–" : n.toLocaleString("vi-VN"))
+/** The earliest of the sources' last counted days, for a chart that adds them up. */
+export const earliest = (...days: (string | undefined)[]) => days.filter(Boolean).sort()[0]
 export const dayLabel = (d: string) => d.slice(5).split("-").reverse().join("/")
 
-/** Every day of the period, so a quiet day shows as 0 instead of disappearing. */
-export function series(days: number, list: { d: string; n: number }[]): Day[] {
+/** Every day of the period, so a quiet day shows as 0 instead of disappearing. Days after
+ *  `through` (the last day the source has counted) are null: not counted yet, not zero. */
+export function series(days: number, list: DayCount[], through?: string): Day[] {
   const len = days === 1 ? 2 : days
   const m = new Map<string, number>()
   for (const r of list) m.set(r.d, (m.get(r.d) || 0) + r.n)
   return Array.from({ length: len }, (_, i) => {
     const d = new Date(Date.now() - (len - 1 - i) * 864e5).toISOString().slice(0, 10)
-    return { d, n: m.get(d) || 0 }
+    return { d, n: through && d > through ? null : m.get(d) || 0 }
   })
 }
 
