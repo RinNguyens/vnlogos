@@ -5,7 +5,7 @@
   {
    "id": "personal",
    "name": "Cá nhân",
-   "price": 199000,
+   "price": 99000,
    "checkout": {
     "ninh-binh": "https://buy.polar.sh/polar_cl_zVBbEPdf7Mu5UG0rkjYYiyDfgQxKOon9TkQdn2aDrsQ",
     "ha-noi": "https://buy.polar.sh/polar_cl_g2tP1AViInm7YsNI9CARZl42f0BQ4yeJE5a3o2mdH3y",
@@ -49,7 +49,7 @@
   {
    "id": "commercial",
    "name": "Thương mại",
-   "price": 599000,
+   "price": 349000,
    "checkout": "https://buy.polar.sh/polar_cl_WxeMyYZPhipFWm2oXNmDSEXA3pjCK8nXHkmDE0vm64o",
    "featured": true,
    "for": "App, website, quảng cáo, khách sạn, công ty du lịch.",
@@ -62,7 +62,7 @@
   {
    "id": "extended",
    "name": "Mở rộng",
-   "price": 1490000,
+   "price": 890000,
    "checkout": "https://buy.polar.sh/polar_cl_0eodtwDdMotcpID8BQdlfQRQKOJkJG5IDY3xy3I6i6G",
    "for": "In lên hàng hoá để bán.",
    "features": [
