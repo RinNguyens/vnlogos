@@ -1473,6 +1473,19 @@
       "files": {
         "tile": "logos/mang-xa-hoi/threads-tile.svg"
       }
+    },
+    {
+      "id": "ghn",
+      "name": "GHN",
+      "group": "Delivery & logistics",
+      "mccs": [
+        "4215"
+      ],
+      "tile_background": "#FF5200",
+      "from": "logos/brands/ghn.png",
+      "files": {
+        "tile": "logos/giao-hang/ghn-tile.svg"
+      }
     }
   ],
   "banks": [

@@ -4108,6 +4108,18 @@
       ]
     },
     {
+      "name": "ghn",
+      "type": "registry:component",
+      "title": "GHN logo",
+      "description": "GHN shows up on Vietnamese card statements under delivery & logistics, usually with MCC 4215. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ghn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "giay-mong-son-la-icon",
       "type": "registry:component",
       "title": "Nghề làm giấy Mông line icon",
@@ -10907,6 +10919,18 @@
       "files": [
         {
           "path": "registry/viettel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "viettel-post",
+      "type": "registry:component",
+      "title": "Viettel Post logo",
+      "description": "Viettel Post shows up on Vietnamese card statements under delivery & logistics, usually with MCC 4215. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/viettel-post.tsx",
           "type": "registry:component"
         }
       ]
