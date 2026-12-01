@@ -4362,5 +4362,22 @@
       "tile": "logos/mang-xa-hoi/x-tile.svg"
     },
     "notes": "Official X logo (1200x1227) linked from about.x.com, served from X's Sanity CMS; fill turned white. Tile: the logo 303 px wide on black, the size and place of the X on the Google Play icon (com.twitter.android, X Corp.). The Play icon draws a heavier X, and is only published as a JPEG, so the tile follows the official vector. logos/brands/x.png is rendered from the tile."
+  },
+  {
+    "id": "thien-long",
+    "name": "Thiên Long",
+    "group": "Electronics & retail",
+    "mccs": [
+      "5943"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://thienlonggroup.com/icon.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/ban-le/thien-long.svg",
+      "tile": "logos/ban-le/thien-long-tile.svg"
+    },
+    "notes": "No vector source. Traced from the 291x169 site icon of thienlonggroup.com (the TL mark with ®), upscaled 8x, smoothed and snapped to the two brand colours #1F4396 / #EB2027 (the same colours as the THIÊNLONG header logo on that site and the TL favicon on thienlong.vn); only 1-px antialiased edges differ from the source. Tile: the mark 400 px wide on white. logos/brands/thien-long.png is rendered from the tile."
   }
 ]

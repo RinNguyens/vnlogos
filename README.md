@@ -43,7 +43,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 366 | 512 px square tile, in 33 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
+| **Merchant brands** | 367 | 512 px square tile, in 33 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 513 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces, plus a Tết set | MIT, drawn for vnlogos |
 
@@ -268,7 +268,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **366 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **367 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
@@ -340,7 +340,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (366)</b></summary>
+<summary><b>Brands · Thương hiệu (367)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -400,7 +400,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 
 **Electronics & retail** · MCC 5732, 5651, 5942
 
-<img src="logos/brands/the-gioi-di-dong.png" width="36" height="36" alt="Thế Giới Di Động" title="Thế Giới Di Động (the-gioi-di-dong)"> <img src="logos/brands/fpt-shop.png" width="36" height="36" alt="FPT Shop" title="FPT Shop (fpt-shop)"> <img src="logos/brands/dien-may-xanh.png" width="36" height="36" alt="Điện Máy Xanh" title="Điện Máy Xanh (dien-may-xanh)"> <img src="logos/brands/cellphones.png" width="36" height="36" alt="CellphoneS" title="CellphoneS (cellphones)"> <img src="logos/brands/uniqlo.png" width="36" height="36" alt="Uniqlo" title="Uniqlo (uniqlo)"> <img src="logos/brands/fahasa.png" width="36" height="36" alt="Fahasa" title="Fahasa (fahasa)">
+<img src="logos/brands/the-gioi-di-dong.png" width="36" height="36" alt="Thế Giới Di Động" title="Thế Giới Di Động (the-gioi-di-dong)"> <img src="logos/brands/fpt-shop.png" width="36" height="36" alt="FPT Shop" title="FPT Shop (fpt-shop)"> <img src="logos/brands/dien-may-xanh.png" width="36" height="36" alt="Điện Máy Xanh" title="Điện Máy Xanh (dien-may-xanh)"> <img src="logos/brands/cellphones.png" width="36" height="36" alt="CellphoneS" title="CellphoneS (cellphones)"> <img src="logos/brands/uniqlo.png" width="36" height="36" alt="Uniqlo" title="Uniqlo (uniqlo)"> <img src="logos/brands/fahasa.png" width="36" height="36" alt="Fahasa" title="Fahasa (fahasa)"> <img src="logos/brands/thien-long.png" width="36" height="36" alt="Thiên Long" title="Thiên Long (thien-long)">
 
 **Pharmacy & beauty** · MCC 5912, 5977
 

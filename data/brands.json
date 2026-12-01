@@ -1504,6 +1504,28 @@
     "website": "https://www.fahasa.com/"
   },
   {
+    "id": "thien-long",
+    "name": "Thiên Long",
+    "mark": "TL",
+    "background": "#FFFFFF",
+    "foreground": "#1F4396",
+    "aliases": [
+      "thienlong",
+      "thien long group",
+      "tap doan thien long"
+    ],
+    "notWith": [
+      "bat bo",
+      "mobile",
+      "vng"
+    ],
+    "category": "Electronics & retail",
+    "mccs": [
+      "5943"
+    ],
+    "website": "https://thienlong.vn/"
+  },
+  {
     "id": "pharmacity",
     "name": "Pharmacity",
     "mark": "P",
