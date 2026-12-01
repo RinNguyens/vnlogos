@@ -145,7 +145,7 @@ VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
 
 ```kotlin
 // settings.gradle.kts: maven("https://jitpack.io")
-// implementation("com.github.RinNguyens:vnlogos:v0.5.0")
+// implementation("com.github.RinNguyens:vnlogos:v0.5.1")
 import com.vnlogos.*
 
 BrandTile("gs25")
@@ -202,7 +202,7 @@ Every logo is also a shadcn registry item:
 npx shadcn@latest add https://vnlogos.com/r/vcb.json
 ```
 
-No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.5.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
+No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.5.1/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
 The site has no accounts, cookies or ads. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
 

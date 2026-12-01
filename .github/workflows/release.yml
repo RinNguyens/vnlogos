@@ -1,5 +1,5 @@
 name: Release
-# Push a tag such as v0.5.0 (matching package.json) to publish to npm.
+# Push a tag such as v0.5.1 (matching package.json) to publish to npm.
 # Publishes through npm Trusted Publishing (OIDC): no npm token is stored.
 # npm trusts RinNguyens/vnlogos, workflow release.yml, in the vnlogos
 # package settings. Renaming this file breaks that trust.
