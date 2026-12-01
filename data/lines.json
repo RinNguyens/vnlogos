@@ -4471,5 +4471,149 @@
     "region": "nam",
     "oldProvince": "Bạc Liêu",
     "place": "Ngan Dừa · Hồng Dân"
+  },
+  {
+    "id": "de-dong-ho",
+    "name": "Dê tranh Đông Hồ",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Làng Đông Hồ (Bắc Ninh)"
+  },
+  {
+    "id": "de-me-de-con",
+    "name": "Dê mẹ và dê con",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Dê cỏ Việt Nam"
+  },
+  {
+    "id": "banh-chung-tet",
+    "name": "Luộc bánh chưng đêm 30",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Đêm giao thừa"
+  },
+  {
+    "id": "banh-tet-mien-nam",
+    "name": "Bánh tét",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Nam Bộ",
+    "place": "Miền Tây"
+  },
+  {
+    "id": "canh-dao-tet",
+    "name": "Cành đào Tết",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Nhật Tân, Hà Nội"
+  },
+  {
+    "id": "mai-vang-tet",
+    "name": "Chậu mai vàng",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Nam Bộ",
+    "place": "Miền Nam"
+  },
+  {
+    "id": "cay-quat-tet",
+    "name": "Cây quất Tết",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Tứ Liên, Hà Nội"
+  },
+  {
+    "id": "cay-neu-tet",
+    "name": "Cây nêu ngày Tết",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Sân nhà"
+  },
+  {
+    "id": "mam-ngu-qua-bac",
+    "name": "Mâm ngũ quả miền Bắc",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Bàn thờ gia tiên"
+  },
+  {
+    "id": "mam-ngu-qua-nam",
+    "name": "Mâm ngũ quả miền Nam",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Nam Bộ",
+    "place": "Bàn thờ gia tiên"
+  },
+  {
+    "id": "ong-do-cau-doi",
+    "name": "Ông đồ viết câu đối",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Phố ông đồ, Văn Miếu (Hà Nội)"
+  },
+  {
+    "id": "bao-li-xi",
+    "name": "Bao lì xì",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Mừng tuổi đầu năm"
+  },
+  {
+    "id": "khay-mut-tet",
+    "name": "Hộp mứt Tết",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Bàn khách ngày Tết"
+  },
+  {
+    "id": "dua-hanh",
+    "name": "Dưa hành",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Mâm cỗ Tết"
+  },
+  {
+    "id": "thit-kho-trung",
+    "name": "Thịt kho trứng",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Nam Bộ",
+    "place": "Mâm cỗ Tết"
+  },
+  {
+    "id": "ca-chep-ong-tao",
+    "name": "Cá chép tiễn ông Táo",
+    "province": "tet-dinh-mui",
+    "provinceName": "Tết Đinh Mùi 2027",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "23 tháng Chạp"
   }
 ]

@@ -56,7 +56,7 @@ for (const g of readdirSync(join(root, "extra/logos"))) {
 
 // ---- shadcn registry
 mkdirSync(join(pub, "r"), { recursive: true });
-const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam" };
+const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam", "ca-nuoc": "all of Vietnam" };
 const items = [];
 const item = (name, title, description, content) => {
   const file = { path: `logos/${name}.tsx`, type: "registry:component" };
@@ -82,14 +82,15 @@ for (const e of dishes) {
 for (const l of lines) {
   const prov = l.provinceName.replace(/ mới$/, "");
   const where = [...new Set([l.place, l.oldProvince].filter(Boolean))].join(", ");
-  item(componentFile(l.id, "line"), `${l.name} line icon`, `${l.name} is a line icon from ${where}${prov !== l.oldProvince ? ` (now part of ${prov})` : ""}, in ${REGION_LONG[l.region]}. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.`,
+  const from = l.region === "ca-nuoc" ? `the ${prov} set${l.place ? ` (${l.place})` : ""}, for` : `${where}${prov !== l.oldProvince ? ` (now part of ${prov})` : ""}, in`;
+  item(componentFile(l.id, "line"), `${l.name} line icon`, `${l.name} is a line icon from ${from} ${REGION_LONG[l.region]}. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.`,
     componentSource(l, "line", join(root, "logos"), { ts: true }));
 }
 items.sort((a, b) => a.name.localeCompare(b.name));
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "icons/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/",
+const paths = ["", "docs/", "icons/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`)];
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.flatMap((p) => [p, `vi/${p}`]).map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: ${SITE}sitemap.xml\n`);
