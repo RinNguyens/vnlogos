@@ -1407,6 +1407,20 @@
       "files": {
         "tile": "logos/o-to-xe-may/vinfast-tile.svg"
       }
+    },
+    {
+      "id": "hyundai",
+      "name": "Hyundai",
+      "group": "Cars & motorbikes",
+      "mccs": [
+        "5511",
+        "7538"
+      ],
+      "tile_background": "#003469",
+      "from": "logos/brands/hyundai.png",
+      "files": {
+        "tile": "logos/o-to-xe-may/hyundai-tile.svg"
+      }
     }
   ],
   "banks": [
