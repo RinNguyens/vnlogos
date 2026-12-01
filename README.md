@@ -196,11 +196,13 @@ Each entry has the province after the merger, the province before it and the pla
 - Logo Studio, to restyle a dish or a line icon and download it as SVG or PNG;
 - the [docs](https://vnlogos.com/docs/), and a [request page](https://vnlogos.com/request/) for the logo your app is missing.
 
-Every logo is also a shadcn registry item:
+Every logo and line icon is also a shadcn registry item. The registry is this repository ([`registry.json`](registry.json)), so the shadcn CLI reads it from GitHub:
 
 ```bash
-npx shadcn@latest add https://vnlogos.com/r/vcb.json
+npx shadcn@latest add RinNguyens/vnlogos/vcb
 ```
+
+Pin a release with `#v0.5.1` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item.
 
 No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.5.1/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
@@ -217,7 +219,8 @@ data/      brands.json, banks.json, dishes.json, lines.json
 logos/     brands/, banks/, dishes/, lines/
 src/       core.js (lookups, matchBrand), react.js (components)
 bin/       the CLI and the component writer
-scripts/   build, test, readme, web-assets, redirect
+scripts/   build, test, readme, native, registry, web-assets, redirect
+registry/  the shadcn registry items, one React component each (registry.json lists them)
 web/       the website: TanStack Start, React and shadcn/ui, prerendered to static HTML
 worker/    the Cloudflare Worker: static files, counting, the private stats page
 extra/     SVG sources for brand tiles and bank wordmarks, Pro previews
@@ -230,12 +233,13 @@ native/    the Swift package (swift/) and Android library (android/), and the fi
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `npm run readme` | Rebuilds the gallery below. |
 | `npm run native` | Writes `native/assets/` for Swift and Android (on a Mac: SVGs are drawn to PNG with AppKit). Commit it after changing a logo. |
-| `npm run web:assets` | Writes the website's files (logos, thumbnails, the shadcn registry, sitemap) and data into `web/`. |
+| `npm run registry` | Writes `registry.json` and `registry/`, the shadcn GitHub registry. Commit it after changing a logo. |
+| `npm run web:assets` | Writes the website's files (logos, thumbnails, hosted copies of the shadcn registry, sitemap) and data into `web/`. |
 | `npm run web:dev` | Runs the website with hot reload at http://localhost:3000. Needs `pnpm --dir web install` once. |
 | `npm run site` | Builds every page in both languages into `web/dist/client/` (about 1,500 pages, a few seconds). |
 | `npx wrangler@4 deploy` | Publishes `web/dist/client/` and the Worker to vnlogos.com (Cloudflare), after `npm run site`. |
 
-GitHub Actions test on Node 18, 20 and 22, run `swift test` on macOS and the Android tests, check `native/assets` is up to date, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there, and keeps the shadcn registry files), and publish to npm on a `v*` tag. The private stats page (name and password) and the counting are set up as described in [worker/README.md](worker/README.md).
+GitHub Actions test on Node 18, 20 and 22, run `swift test` on macOS and the Android tests, check `native/assets` and the shadcn registry are up to date, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there, and keeps the shadcn registry files), and publish to npm on a `v*` tag. The private stats page (name and password) and the counting are set up as described in [worker/README.md](worker/README.md).
 
 ## Contributing and trademarks
 

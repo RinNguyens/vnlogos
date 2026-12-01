@@ -221,9 +221,9 @@ logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.sv
     <p>The drawings are original artwork made for vnlogos and are MIT licensed with the code.</p>
 
     <h2 id="shadcn">shadcn registry</h2>
-    <p>Every logo is also a registry item, so the shadcn CLI can add the same component:</p>
-    <pre class="x" data-title="Terminal">npx shadcn@latest add {{SITE}}r/vcb.json</pre>
-    <p>Swap <code>vcb</code> for any id. The file is the one <code>npx vnlogos add</code> writes.</p>
+    <p>Every logo and line icon is also a registry item. The registry is the GitHub repository, so the shadcn CLI adds the same component straight from it:</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/vcb</pre>
+    <p>Swap <code>vcb</code> for any id; line icons end in <code>-icon</code>. The file is the one <code>npx vnlogos add</code> writes. Add <code>#v{{VERSION}}</code> to pin a release, and run <code>npx shadcn@latest list RinNguyens/vnlogos</code> to see every item.</p>
 
     <h2 id="cdn">CDN and JSON</h2>
     <p>No build step? Link a file from jsDelivr, pinned to a version:</p>

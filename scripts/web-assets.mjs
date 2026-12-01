@@ -4,14 +4,14 @@
 //   public/logos/         the logo files, as in the package
 //   public/thumbs/brands/ 128 px brand tiles for grids (sips on macOS, else a copy)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
-//   public/r/             the shadcn registry: one item per logo and icon, and registry.json
+//   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs
 //   public/meta.json, sitemap.xml, robots.txt, .nojekyll
 //   src/generated/        meta.json (every entry), site.json (version, stars, svg map)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { componentFile, componentSource } from "../bin/component.js";
+import { registryItems } from "./registry.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
@@ -54,39 +54,17 @@ for (const g of readdirSync(join(root, "extra/logos"))) {
   }
 }
 
-// ---- shadcn registry
+// ---- shadcn registry, hosted copies: the source is registry.json and registry/ in the repo
+// (installed as RinNguyens/vnlogos/<name>); these keep older vnlogos.com/r/<name>.json commands working.
 mkdirSync(join(pub, "r"), { recursive: true });
-const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam", "ca-nuoc": "all of Vietnam" };
 const items = [];
-const item = (name, title, description, content) => {
+for (const { name, title, description, content } of registryItems(root, meta)) {
   const file = { path: `logos/${name}.tsx`, type: "registry:component" };
   writeFileSync(join(pub, "r", `${name}.json`), JSON.stringify({
     $schema: "https://ui.shadcn.com/schema/registry-item.json", name, type: "registry:component", title, description, files: [{ ...file, content }],
   }));
   items.push({ name, type: "registry:component", title, description, files: [file] });
-};
-for (const e of banks) {
-  const color = e.logos.color;
-  const src = componentSource(e, "bank", join(root, "logos"), { ts: true });
-  if (!src) continue;
-  item(e.id, `${e.name} logo`, `${e.name} is one of ${banks.length} banks in vnlogos that issue credit cards in Vietnam. ${color ? `Its wordmark comes as ${color.format.toUpperCase()}${e.oneColour ? " and draws in any one colour" : ""}, ready to copy, download, or add to a React app as a component.` : ""}`.trim(), src);
 }
-for (const e of brands) {
-  item(e.id, `${e.name} logo`, `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}, usually with MCC ${e.mccs.join(" or ")}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.`,
-    componentSource(e, "brand", join(root, "logos"), { ts: true }));
-}
-for (const e of dishes) {
-  item(e.id, `${e.name} icon`, `${e.name} (${e.english}) is a dish from ${e.place}, in ${REGION_LONG[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`,
-    componentSource(e, "dish", join(root, "logos"), { ts: true }));
-}
-for (const l of lines) {
-  const prov = l.provinceName.replace(/ mới$/, "");
-  const where = [...new Set([l.place, l.oldProvince].filter(Boolean))].join(", ");
-  const from = l.region === "ca-nuoc" ? `the ${prov} set${l.place ? ` (${l.place})` : ""}, for` : `${where}${prov !== l.oldProvince ? ` (now part of ${prov})` : ""}, in`;
-  item(componentFile(l.id, "line"), `${l.name} line icon`, `${l.name} is a line icon from ${from} ${REGION_LONG[l.region]}. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.`,
-    componentSource(l, "line", join(root, "logos"), { ts: true }));
-}
-items.sort((a, b) => a.name.localeCompare(b.name));
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
