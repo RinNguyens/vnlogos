@@ -37,7 +37,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "icons" | "docs" | "request" | "sponsor" | ""
+export type Section = "logos" | "icons" | "heritage" | "docs" | "request" | "sponsor" | ""
 
 export function SiteHeader() {
   const t = useT()
@@ -46,19 +46,20 @@ export function SiteHeader() {
   const stars = useStars()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
-  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const [mac, setMac] = useState(true)
   useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), [])
   const nav: [Section, string, ReactNode][] = [
     ["logos", "#logos", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
+    ["heritage", "di-san/", "Di sản"],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
     ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><MegaphoneIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
   ]
   const link = (s: Section, to: string, label: ReactNode, cls = "") => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className={cn("rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
+      className={cn("rounded-lg px-3 py-2 text-sm whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
       {label}
     </SiteLink>
   )
@@ -74,9 +75,9 @@ export function SiteHeader() {
 
         <div className="ml-auto flex items-center gap-2">
           <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-3 text-[13px] text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground sm:min-w-52">
-            <SearchIcon className="size-4" /><span className="hidden sm:inline">{t("Search logos", "Tìm logo")}</span>
-            <Kbd className="ml-auto hidden sm:inline-flex">{mac ? "⌘" : "Ctrl"}K</Kbd>
+            className="inline-flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-3 text-[13px] text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground sm:min-w-52 md:min-w-0 xl:min-w-52">
+            <SearchIcon className="size-4" /><span className="hidden sm:inline md:hidden xl:inline">{t("Search logos", "Tìm logo")}</span>
+            <Kbd className="ml-auto hidden sm:inline-flex md:hidden xl:inline-flex">{mac ? "⌘" : "Ctrl"}K</Kbd>
           </button>
           <nav aria-label={t("Language", "Ngôn ngữ")} className="hidden items-center rounded-lg border border-input p-0.5 text-xs font-semibold sm:flex">
             {(["en", "vi"] as const).map((code) => code === lang ? (

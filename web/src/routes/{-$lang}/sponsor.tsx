@@ -3,11 +3,11 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, CheckIcon, ExternalLinkIcon, SearchIcon } from "lucide-react"
 import type { ReactNode } from "react"
-import pro from "../../../../extra/pro/pro.json"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { IconCoin, KindBadge, SponsorSlot, SponsorTile, useSponsors } from "@/components/site/sponsor-card"
 import { PREVIEWS, SAMPLES, SPONSOR, sponsorUrl } from "@/content/sponsor"
+import { EDITIONS, TIERS, USD, areaName, directCheckout, fromPrice, regionCheckout, tierName, tierUse, vnd } from "@/content/heritage"
 import { ALL, REPO, bankById, brandById, dishById, lineById, site } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -27,22 +27,6 @@ export const Route = createFileRoute("/{-$lang}/sponsor")({
   component: Sponsor,
 })
 
-type Tier = { id: string; name: string; price: number; checkout: string | Record<string, string> }
-const TIERS = pro.tiers as Tier[]
-const USD: Partial<Record<string, number>> = { personal: 4, commercial: 14, extended: 35 }
-const TIER_EN: Partial<Record<string, [name: string, use: string]>> = {
-  personal: ["Personal", "One province. Blogs, portfolios, school work, projects that sell nothing."],
-  commercial: ["Commercial", "Every province, and those still to come. Apps, websites, ads, hotels, travel. The whole team."],
-  extended: ["Extended", "All of Commercial, plus printing on goods for sale: shirts, mugs, packaging, souvenirs."],
-}
-const TIER_VI: Partial<Record<string, string>> = {
-  personal: "Một vùng tự chọn. Blog, portfolio, đồ án, dự án không bán hàng.",
-  commercial: "Mọi vùng, kể cả vùng ra sau. App, website, quảng cáo, khách sạn, du lịch. Cả nhóm dùng chung.",
-  extended: "Mọi quyền của gói Thương mại, thêm quyền in lên hàng hoá để bán: áo, cốc, bao bì, quà lưu niệm.",
-}
-const AREA_EN: Partial<Record<string, string>> = { "Miền Bắc": "North", "Miền Trung": "Centre", "Miền Nam": "South" }
-
-const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 const PAGES = ALL // one page per bank, brand, dish and line icon
 
 function Section({ id, eyebrow, title, children, className }: { id: string; eyebrow: string; title: ReactNode; children: ReactNode; className?: string }) {
@@ -92,16 +76,13 @@ function Sponsor() {
     ? `mailto:${SPONSOR.contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`
     : `${REPO}/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`
 
-  const personal = TIERS.find((x) => typeof x.checkout === "object")
-  const regionLinks: Record<string, string> = personal && typeof personal.checkout === "object" ? personal.checkout : {}
   const areas = new Map<string, { id: string; name: string; url: string }[]>()
-  for (const e of pro.editions) {
-    const url = regionLinks[e.id]
+  for (const e of EDITIONS) {
+    const url = regionCheckout(e.id)
     if (!url) continue
-    const area = vi ? e.area : (AREA_EN[e.area] ?? e.area)
+    const area = areaName(lang, e.area)
     areas.set(area, [...(areas.get(area) ?? []), { id: e.id, name: e.short, url }])
   }
-  const fromPrice = Math.min(...TIERS.map((x) => x.price))
 
   const ways: { id: string; tag: string; title: string; price: ReactNode; text: string; cta: string; href: string }[] = [
     {
@@ -341,9 +322,14 @@ function Sponsor() {
             <>Mỗi tỉnh có 16 icon minh hoạ và 4 con dấu, dạng SVG và PNG nền trong suốt. Bộ <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icon</SiteLink> miễn phí là bản nét của chính các hình này. Trả bằng thẻ qua Polar, tải file zip ngay sau đó. Bộ Di sản không theo giấy phép MIT: mỗi gói cho một phạm vi dùng riêng.</>,
           )}
         </p>
-        <SiteLink to="tet/" className="mt-5 inline-flex items-center gap-2 rounded-lg border border-gold/60 bg-card px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-muted">
+        <div className="mt-5 flex flex-wrap gap-2.5">
+        <SiteLink to="di-san/" className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+          {t("See every province's drawings", "Xem hình của từng tỉnh")} <ArrowRightIcon className="size-4" aria-hidden="true" />
+        </SiteLink>
+        <SiteLink to="tet/" className="inline-flex items-center gap-2 rounded-lg border border-gold/60 bg-card px-4 py-2.5 text-[14px] font-medium transition-colors hover:bg-muted">
           {t("New: the Tết Đinh Mùi 2027 pack, with 16 free Tết line icons", "Mới: bộ Tết Đinh Mùi 2027, kèm 16 line icon Tết miễn phí")} <ArrowRightIcon className="size-4" aria-hidden="true" />
         </SiteLink>
+        </div>
         <ul className="mt-8 grid grid-cols-3 gap-3 sm:grid-cols-6">
           {PREVIEWS.map(([file, nameVi, nameEn]) => (
             <li key={file}>
@@ -356,9 +342,9 @@ function Sponsor() {
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {TIERS.map((tier) => {
-            const name = vi ? tier.name : (TIER_EN[tier.id]?.[0] ?? tier.name)
-            const use = vi ? TIER_VI[tier.id] : TIER_EN[tier.id]?.[1]
-            const direct = typeof tier.checkout === "string" && tier.checkout ? tier.checkout : null
+            const name = tierName(lang, tier)
+            const use = tierUse(lang, tier)
+            const direct = directCheckout(tier)
             const featured = tier.id === "commercial"
             return (
               <div key={tier.id} className={cn("flex flex-col rounded-2xl border bg-card p-5", featured && "border-gold/60 ring-1 ring-gold/30")}>
