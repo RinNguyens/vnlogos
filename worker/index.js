@@ -276,19 +276,28 @@ async function jsdelivr(days) {
   const files = new Map();
   for (const list of await Promise.all(top.map((v) => pub(`${base}@${v.version}/files?period=${period}&limit=100`))))
     for (const f of list) files.set(f.name, (files.get(f.name) || 0) + num(f.hits?.total));
+  const daily = Object.entries(sum.hits?.dates || {}).map(([d, n]) => ({ d, n: num(n) }));
   return {
     total: num(sum.hits?.total),
-    daily: Object.entries(sum.hits?.dates || {}).map(([d, n]) => ({ d, n: num(n) })),
+    daily,
+    // jsDelivr's window ends on the last day it has counted, usually yesterday or the day before.
+    through: daily.at(-1)?.d,
     versions: top.map((v) => ({ k: v.version, n: num(v.hits.total) })),
     files: [...files].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n),
   };
 }
+// npm counts a UTC day only after it ends, often hours later, and the range API returns 0 for the
+// days it has not counted yet. The last-day point says which day it counted last; later days are dropped.
 async function npm(days) {
-  const r = await fetch(`https://api.npmjs.org/downloads/range/${since(days)}:${new Date().toISOString().slice(0, 10)}/${PKG}`, { cf: { cacheTtl: 600 } });
-  const j = await r.json();
-  if (j.error) return { total: 0, daily: [], note: j.error };
-  const daily = (j.downloads || []).map((x) => ({ d: x.day, n: x.downloads }));
-  return { total: daily.reduce((s, x) => s + x.n, 0), daily };
+  const opts = { cf: { cacheTtl: 600 } };
+  const [r, last] = await Promise.all([
+    fetch(`https://api.npmjs.org/downloads/range/${since(days)}:${new Date().toISOString().slice(0, 10)}/${PKG}`, opts).then((x) => x.json()),
+    fetch(`https://api.npmjs.org/downloads/point/last-day/${PKG}`, opts).then((x) => x.json()).catch(() => ({})),
+  ]);
+  if (r.error) return { total: 0, daily: [], note: r.error };
+  const through = /^\d{4}-\d{2}-\d{2}$/.test(last.end) ? last.end : undefined;
+  const daily = (r.downloads || []).filter((x) => !through || x.day <= through).map((x) => ({ d: x.day, n: x.downloads }));
+  return { total: daily.reduce((s, x) => s + x.n, 0), daily, through };
 }
 async function github(env) {
   if (!env.GITHUB_TOKEN) return { note: "Set the GITHUB_TOKEN secret (fine-grained, this repository, Administration: read) to see repository traffic" };
@@ -314,8 +323,8 @@ function sample(days) {
     events: { daily, items, pages: [{ k: "/", n: 1800 }, { k: "/logo/vcb/", n: 420 }, { k: "/icons/", n: 380 }, { k: "/vi/", n: 300 }, { k: "/docs/", n: 210 }],
       refs: [{ k: "github.com", n: 220 }, { k: "www.google.com", n: 160 }, { k: "facebook.com", n: 40 }], countries: [{ k: "VN", n: 2400 }, { k: "US", n: 210 }, { k: "SG", n: 90 }, { k: "JP", n: 40 }] },
     zone: dates.map((d, i) => ({ d, requests: 3000 + i * 90, pageViews: 300 + i * 9, bytes: 9e7 + i * 1e6, uniques: Math.round(120 + i * 4 + rnd() * 40) })),
-    cdn: { total: 940, daily: dates.map((d) => ({ d, n: Math.round(rnd() * 60) })), versions: [{ k: "0.1.1", n: 900 }, { k: "0.1.0", n: 40 }], files: [{ k: "/logos/banks/vcb.png", n: 310 }, { k: "/logos/brands/grab.png", n: 190 }, { k: "/logos/lines/trang-an.svg", n: 80 }] },
-    npm: { total: 132, daily: dates.map((d) => ({ d, n: Math.round(rnd() * 9) })) },
+    cdn: { total: 940, daily: dates.slice(0, -1).map((d) => ({ d, n: Math.round(rnd() * 60) })), through: dates.at(-2), versions: [{ k: "0.1.1", n: 900 }, { k: "0.1.0", n: 40 }], files: [{ k: "/logos/banks/vcb.png", n: 310 }, { k: "/logos/brands/grab.png", n: 190 }, { k: "/logos/lines/trang-an.svg", n: 80 }] },
+    npm: { total: 132, daily: dates.slice(0, -2).map((d) => ({ d, n: Math.round(rnd() * 9) })), through: dates.at(-3) },
     github: { views: 512, uniques: 140, clones: 22, paths: [{ k: "/RinNguyens/vnlogos", n: 400 }], refs: [{ k: "news.ycombinator.com", n: 60 }] },
   };
 }
