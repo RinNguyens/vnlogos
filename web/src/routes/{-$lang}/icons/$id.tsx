@@ -12,7 +12,7 @@ import {
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
 import { TunePanel, useTune } from "@/components/logo/tune"
-import { CDN, REGION, REGION_LONG, SITE, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, lineById, lines, shortProvince, type Line } from "@/lib/data"
+import { CDN, REGION, REGION_LONG, SITE, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, lineById, lines, setPage, shortProvince, type Line } from "@/lib/data"
 import { count } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -21,6 +21,9 @@ import { SponsorSide } from "@/components/site/sponsor-card"
 function descOf(lang: Lang, l: Line) {
   const t = tFor(lang)
   const prov = shortProvince(l)
+  if (l.region === "ca-nuoc")
+    return t(`${l.name} is a line icon from the ${prov} set${l.place ? ` (${l.place})` : ""}, for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.`,
+      `${l.name} là line icon trong bộ ${prov}${l.place ? ` (${l.place})` : ""}, dùng cho cả nước. Nét vẽ 24 × 24 bằng currentColor, cùng lưới với Lucide, giấy phép MIT: chép SVG, tải về hoặc thêm vào app React.`)
   const where = [...new Set([l.place, l.oldProvince].filter(Boolean))].join(", ")
   const now = prov !== l.oldProvince ? t(` (now part of ${prov})`, ` (nay thuộc ${prov})`) : ""
   return t(`${l.name} is a line icon from ${where}${now}, in ${REGION_LONG(lang)[l.region]}. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.`,
@@ -67,8 +70,10 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
   }
 
   const facts: Fact[] = [
-    [t("Province", "Tỉnh, thành"), <Mini to={`icons/#${l.province}`}>{prov}</Mini>],
-    ...(prov !== l.oldProvince ? [[t("Before 1 Jul 2025", "Trước 1/7/2025"), <Mini>{l.oldProvince}</Mini>] as Fact] : []),
+    l.region === "ca-nuoc"
+      ? [t("Set", "Bộ"), <Mini to={setPage(l.province)}>{prov}</Mini>] as Fact
+      : [t("Province", "Tỉnh, thành"), <Mini to={`icons/#${l.province}`}>{prov}</Mini>] as Fact,
+    ...(l.region !== "ca-nuoc" && prov !== l.oldProvince ? [[t("Before 1 Jul 2025", "Trước 1/7/2025"), <Mini>{l.oldProvince}</Mini>] as Fact] : []),
     ...(l.place ? [[t("Place", "Địa danh"), <Mini lang="vi">{l.place}</Mini>] as Fact] : []),
     [t("Region", "Vùng"), <Mini>{REGION(lang)[l.region]}</Mini>],
     [t("Grid", "Lưới"), `24 × 24 · ${t("stroke", "nét")} 1.75 · currentColor`],

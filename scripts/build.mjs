@@ -47,6 +47,8 @@ check("brand", brandsData, ["background", "foreground"]);
 check("bank", banksData, ["color", "accent"]);
 check("dish", dishesData, ["background", "color"]);
 const REGIONS = ["bac", "trung", "nam"];
+// Line icons also have "ca-nuoc": nationwide sets such as Tết, whose "province" is the set.
+const LINE_REGIONS = [...REGIONS, "ca-nuoc"];
 for (const d of dishesData) {
   if (!REGIONS.includes(d.region)) errors.push(`dish ${d.id}: region must be one of ${REGIONS.join(", ")}`);
   for (const k of ["english", "place", "description"]) if (typeof d[k] !== "string" || !d[k]) errors.push(`dish ${d.id}: missing ${k}`);
@@ -64,7 +66,7 @@ const linesData = read("data/lines.json");
     for (const k of ["name", "provinceName", "oldProvince"]) if (typeof l[k] !== "string" || !l[k]) errors.push(`${where}: missing ${k}`);
     if (typeof l.place !== "string") errors.push(`${where}: place must be a string`);
     if (!ID.test(l.province || "")) errors.push(`${where}: province must be a kebab-case id`);
-    if (!REGIONS.includes(l.region)) errors.push(`${where}: region must be one of ${REGIONS.join(", ")}`);
+    if (!LINE_REGIONS.includes(l.region)) errors.push(`${where}: region must be one of ${LINE_REGIONS.join(", ")}`);
   }
 }
 // Ids are shared by the CLI and the website's logo pages, so they must not repeat across kinds.
@@ -300,8 +302,8 @@ export interface Line {
   province: string;
   /** Province name: "Hà Nội", "Ninh Bình mới". */
   provinceName: string;
-  /** Bắc (north), Trung (centre) or Nam (south). */
-  region: "bac" | "trung" | "nam";
+  /** Bắc (north), Trung (centre), Nam (south), or "ca-nuoc" for a nationwide set such as Tết. */
+  region: "bac" | "trung" | "nam" | "ca-nuoc";
   /** Province before the 2025 merger (or before 2008 for Hà Tây). */
   oldProvince: string;
   /** Town, district or site, may be empty. */

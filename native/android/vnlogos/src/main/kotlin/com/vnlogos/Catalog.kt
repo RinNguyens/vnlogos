@@ -102,7 +102,7 @@ class Catalog internal constructor(
       fun JSONObject.strOrNull(k: String) = if (has(k)) getString(k) else null
       fun JSONObject.list(k: String): List<String> = optJSONArray(k)?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList()
       fun <T> JSONArray.map(f: (JSONObject) -> T): List<T> = List(length()) { f(getJSONObject(it)) }
-      fun region(s: String) = Region.entries.first { it.name.lowercase() == s }
+      fun region(s: String) = Region.entries.first { it.name.lowercase() == s.replace("-", "") }
       return Catalog(
         version = root.getString("version"),
         brands = root.getJSONArray("brands").map {
