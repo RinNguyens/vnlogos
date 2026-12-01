@@ -4345,5 +4345,22 @@
       "tile": "logos/o-to-xe-may/mercedes-benz-tile.svg"
     },
     "notes": "Official star from the Mercedes-Benz Group brand logos (STERN_WARENZEICHEN, white), class turned into a fill attribute. Tile: the white star 340 px wide on black. logos/brands/mercedes-benz.png is rendered from the tile."
+  },
+  {
+    "id": "x",
+    "name": "X",
+    "group": "Mạng xã hội & quảng cáo",
+    "mccs": [
+      "7311"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://cdn.sanity.io/files/kjy2lb0k/production/8fb0ef0697f1fe34ca956ac86ec6ac25466d5dcc.svg",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/mang-xa-hoi/x.svg",
+      "tile": "logos/mang-xa-hoi/x-tile.svg"
+    },
+    "notes": "Official X logo (1200x1227) linked from about.x.com, served from X's Sanity CMS; fill turned white. Tile: the logo 303 px wide on black, the size and place of the X on the Google Play icon (com.twitter.android, X Corp.). The Play icon draws a heavier X, and is only published as a JPEG, so the tile follows the official vector. logos/brands/x.png is rendered from the tile."
   }
 ]
