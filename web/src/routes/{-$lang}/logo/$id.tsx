@@ -11,7 +11,7 @@ import {
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, REGION, REGION_LONG, REPO, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, svgSrc,
+  CDN, REGION, REGION_LONG, REPO, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { fileText } from "@/lib/actions"
@@ -144,9 +144,11 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   const related = bank
     ? banks.filter((b) => b.id !== e.id && b.logos.color).slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "bank", e: b }} />)
-    : brands.filter((b) => b.category === brand!.category && b.id !== e.id)
-      .concat(brands.filter((b) => b.category !== brand!.category && b.mccs.some((m) => brand!.mccs.includes(m))))
-      .slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "brand", e: b }} />)
+    : [...new Set([
+        ...brands.filter((b) => sameCompany(brand!, b)),
+        ...brands.filter((b) => b.category === brand!.category && b.id !== e.id),
+        ...brands.filter((b) => b.category !== brand!.category && b.mccs.some((m) => brand!.mccs.includes(m))),
+      ])].slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "brand", e: b }} />)
 
   const art = !color
     ? <span className="lg-none">{e.name}</span>
