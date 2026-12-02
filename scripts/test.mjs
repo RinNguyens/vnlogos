@@ -176,10 +176,14 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   const pkg = JSON.parse(read("package.json"));
   const license = read("LICENSE"), trademarks = read("TRADEMARKS.md");
 
-  // Every logo folder is named in LICENSE and TRADEMARKS.md, so a new folder can't ship
+  // LICENSE stays the plain MIT text so GitHub and package registries detect it as MIT;
+  // which folders it covers is spelled out in TRADEMARKS.md instead.
+  assert.ok(license.startsWith("MIT License\n\nCopyright (c) "), "LICENSE must stay the plain MIT text");
+  assert.ok(!/logos\//.test(license), "say which folders MIT covers in TRADEMARKS.md, not in LICENSE");
+
+  // Every logo folder is named in TRADEMARKS.md, so a new folder can't ship
   // without saying whose it is.
   for (const dir of [...readdirSync(join(pkgDir, "logos")).map((d) => `logos/${d}/`), "extra/logos/"]) {
-    assert.ok(license.includes(dir), `LICENSE does not say who owns ${dir}`);
     assert.ok(trademarks.includes(`\`${dir}\``), `TRADEMARKS.md does not say who owns ${dir}`);
   }
 
