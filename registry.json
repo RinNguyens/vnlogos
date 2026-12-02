@@ -9808,6 +9808,18 @@
       ]
     },
     {
+      "name": "thien-long",
+      "type": "registry:component",
+      "title": "Thiên Long logo",
+      "description": "Thiên Long shows up on Vietnamese card statements under electronics & retail, usually with MCC 5943. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/thien-long.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "thit-kho-trung-icon",
       "type": "registry:component",
       "title": "Thịt kho trứng line icon",

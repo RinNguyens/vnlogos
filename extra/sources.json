@@ -4379,5 +4379,22 @@
       "tile": "logos/giao-hang/viettel-post-tile.svg"
     },
     "notes": "Red 'viettel' and black 'post' wordmark, vectorised on Commons from the Viettel Post 2021 annual report (https://viettelpost.com.vn/bao-cao-thuong-nien/bao-cao-thuong-nien-nam-2021/). Inkscape metadata and the page-sized clip path removed; paths and colours unchanged (#EC1B2E, #000000). Tile: the whole wordmark white, 400 px wide on Viettel Post red #EC1B2E, like the Viettel tile. logos/brands/viettel-post.png is rendered from the tile."
+  },
+  {
+    "id": "thien-long",
+    "name": "Thiên Long",
+    "group": "Electronics & retail",
+    "mccs": [
+      "5943"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://thienlonggroup.com/icon.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/ban-le/thien-long.svg",
+      "tile": "logos/ban-le/thien-long-tile.svg"
+    },
+    "notes": "No vector source. Traced from the 291x169 site icon of thienlonggroup.com (the TL mark with ®), upscaled 8x, smoothed and snapped to the two brand colours #1F4396 / #EB2027 (the same colours as the THIÊNLONG header logo on that site and the TL favicon on thienlong.vn); only 1-px antialiased edges differ from the source. Tile: the mark 400 px wide on white. logos/brands/thien-long.png is rendered from the tile."
   }
 ]
