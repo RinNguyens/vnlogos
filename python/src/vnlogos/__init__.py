@@ -1,0 +1,170 @@
+"""Vietnamese logos, dishes, line icons and merchant statement matching."""
+
+import json
+import unicodedata
+from collections.abc import Mapping
+from copy import deepcopy
+from functools import cache
+from importlib.metadata import version
+from importlib.resources import files
+from itertools import groupby
+from typing import Any
+
+__all__ = [
+    "__version__",
+    "banks",
+    "brands",
+    "dishes",
+    "get_bank",
+    "get_brand",
+    "get_dish",
+    "get_line",
+    "lines",
+    "logo_url",
+    "match_brand",
+    "read_logo",
+    "tokens",
+]
+
+__version__ = version("vnlogos")
+
+Entry = dict[str, Any]
+KINDS = ("brands", "banks", "dishes", "lines")
+
+
+@cache
+def _catalog() -> dict[str, dict[str, Entry]]:
+    data = json.loads(files(__name__).joinpath("meta.json").read_text(encoding="utf-8"))
+    return {kind: {entry["id"]: entry for entry in data[kind]} for kind in KINDS}
+
+
+def brands() -> list[Entry]:
+    """List merchant brands in catalog order."""
+    return deepcopy(list(_catalog()["brands"].values()))
+
+
+def banks() -> list[Entry]:
+    """List banks in catalog order."""
+    return deepcopy(list(_catalog()["banks"].values()))
+
+
+def dishes() -> list[Entry]:
+    """List dishes in catalog order."""
+    return deepcopy(list(_catalog()["dishes"].values()))
+
+
+def lines() -> list[Entry]:
+    """List line icons in catalog order."""
+    return deepcopy(list(_catalog()["lines"].values()))
+
+
+def get_brand(id: str) -> Entry | None:
+    """Look up a brand by its catalog ID."""
+    return deepcopy(_catalog()["brands"].get(id))
+
+
+def get_bank(id: str) -> Entry | None:
+    """Look up a bank by its short code."""
+    return deepcopy(_catalog()["banks"].get(id))
+
+
+def get_dish(id: str) -> Entry | None:
+    """Look up a dish by its catalog ID."""
+    return deepcopy(_catalog()["dishes"].get(id))
+
+
+def get_line(id: str) -> Entry | None:
+    """Look up a line icon by its catalog ID."""
+    return deepcopy(_catalog()["lines"].get(id))
+
+
+def _logo_file(entry: Mapping[str, Any] | None, variant: str) -> str | None:
+    if not entry:
+        return None
+    logos = entry.get("logos", {})
+    logo = entry.get("logo") or logos.get(variant) or logos.get("color") or logos.get("icon")
+    return logo["file"] if logo else None
+
+
+def logo_url(
+    entry: Mapping[str, Any] | None, base_url: str = "/logos", variant: str = "color"
+) -> str | None:
+    """Join a logo's catalog path to the given base URL or path."""
+    file = _logo_file(entry, variant)
+    return f"{base_url.rstrip('/')}/{file}" if file else None
+
+
+@cache
+def _asset_files() -> frozenset[str]:
+    paths = set()
+    for entries in _catalog().values():
+        for entry in entries.values():
+            logo = entry.get("logo")
+            if logo:
+                paths.add(logo["file"])
+            paths.update(logo["file"] for logo in entry.get("logos", {}).values())
+    return frozenset(paths)
+
+
+def read_logo(entry: Mapping[str, Any] | None, variant: str = "color") -> bytes | None:
+    """Read the selected PNG or SVG from the installed package."""
+    file = _logo_file(entry, variant)
+    if file is None or file not in _asset_files():
+        return None
+    return files(__name__).joinpath("logos", *file.split("/")).read_bytes()
+
+
+def tokens(text: str | None) -> list[str]:
+    """Split text into lowercase words without Vietnamese accents."""
+    if text is None:
+        return []
+    plain = "".join(
+        char for char in unicodedata.normalize("NFD", text) if not "\u0300" <= char <= "\u036f"
+    )
+    lower = plain.lower().replace("đ", "d")
+    return ["".join(chars) for is_word, chars in groupby(lower, str.isalnum) if is_word]
+
+
+@cache
+def _brand_index():
+    index = []
+    for brand in _catalog()["brands"].values():
+        aliases = dict.fromkeys(tuple(tokens(name)) for name in (brand["name"], *brand["aliases"]))
+        exclusions = [tuple(tokens(name)) for name in brand.get("notWith", ())]
+        index.append((brand, [(alias, "".join(alias)) for alias in aliases if alias], exclusions))
+    return index
+
+
+def _first_index(needle: tuple[str, ...], words: tuple[str, ...]) -> int | None:
+    length = len(needle)
+    for start in range(len(words) - length + 1):
+        if words[start : start + length] == needle:
+            return start
+    return None
+
+
+def match_brand(merchant: str | None) -> Entry | None:
+    """Match a statement name by earliest token position, then longest alias."""
+    words = tuple(tokens(merchant))
+    if not words:
+        return None
+
+    compact = "".join(words)
+    best = None
+    best_rank = None
+    for brand, aliases, exclusions in _brand_index():
+        if any(_first_index(exclusion, words) is not None for exclusion in exclusions):
+            continue
+        for alias, joined in aliases:
+            if len(joined) <= 2:
+                start = 0 if words == alias else None
+            elif compact == joined:
+                start = 0
+            else:
+                start = _first_index(alias, words)
+            if start is None:
+                continue
+            rank = (start, -len(joined))
+            if best_rank is None or rank < best_rank:
+                best, best_rank = brand, rank
+    return deepcopy(best)
