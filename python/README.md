@@ -1,29 +1,29 @@
 # vnlogos for Python
 
-Look up Vietnamese bank and merchant logos, dishes, and line icons. The Python SDK includes the
-same catalog and PNG/SVG files as the JavaScript package and works offline with no runtime dependencies.
+Look up Vietnamese bank and merchant logos, dishes, and line icons, and match the merchant names
+on card statements to brands. The package includes the same catalog and PNG/SVG files as the
+JavaScript package, works offline and has no dependencies.
 
 ## Install
 
-From the repository root, with Python 3.10+ and Node.js 18+:
-
 ```sh
-python -m pip install .
+python -m pip install vnlogos
 ```
 
-Node.js generates the catalog during a source build. To install a prebuilt wheel, pass its file
-path to `python -m pip install`. Using the installed package requires only Python.
+Python 3.10 or newer.
 
 ## Use
 
 ```python
 from pathlib import Path
 
-from vnlogos import get_dish, logo_url, match_brand, read_logo
+from vnlogos import data_uri, get_dish, get_line, inline_svg, logo_url, match_brand, read_logo
 
 brand = match_brand("Bách hoá xanh Q7")
 if brand:
-    print(brand["name"])
+    print(brand["name"])  # Bách Hoá Xanh
+    # For HTML email, PDF reports and notebooks: no file to host.
+    html = f'<img src="{data_uri(brand)}" width="32" alt="{brand["name"]}">'
 
 dish = get_dish("pho-bo")
 print(logo_url(dish, base_url="/static/logos", variant="seal"))
@@ -32,6 +32,15 @@ print(logo_url(dish, base_url="/static/logos", variant="seal"))
 seal = read_logo(dish, variant="seal")
 if seal is not None:
     Path("pho-bo-seal.svg").write_bytes(seal)
+
+# Line icons draw in currentColor, so inline markup takes the text colour around it.
+icon = inline_svg(get_line("khue-van-cac"))
+```
+
+Match a whole statement, for example with pandas:
+
+```python
+df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))
 ```
 
 | API | Result |
@@ -42,18 +51,25 @@ if seal is not None:
 | `tokens(text)` | Lowercase words with Vietnamese accents removed |
 | `logo_url(entry, base_url="/logos", variant="color")` | A URL or path under `base_url`, or `None` if there is no logo |
 | `read_logo(entry, variant="color")` | The bundled SVG or PNG as bytes, or `None` if there is no logo |
+| `data_uri(entry, variant="color")` | The logo as a base64 `data:` URI, or `None` if there is no logo |
+| `inline_svg(entry, variant="color")` | The SVG markup as a string, or `None` for a PNG or a missing logo |
 
-Dictionary keys match the shared catalog, including `notWith` and `provinceName`. Bank variants are
-`color` and `mono`, with `color` as the fallback. Dish variants are `icon` and `seal`, with `icon`
-as the fallback. Brands and line icons have one file each.
+Dictionary keys match the shared catalog, including `notWith` and `provinceName`. The package is
+typed: `Brand`, `Bank`, `Dish`, `Line` and `LogoFile` are `TypedDict`s, so editors and type checkers
+know the keys. Bank variants are `color` and `mono`, with `color` as the fallback. Dish variants are
+`icon` and `seal`, with `icon` as the fallback. Brands and line icons have one file each.
 
 Merchant matching ignores case and Vietnamese accents. It checks whole words, picks the earliest match,
 and breaks ties with the longest alias. It also accepts compact spellings that span the full input.
 One- and two-letter aliases require the full input to match. An entry's `notWith` terms can exclude it.
 
-## Build and test
+## Build from source
+
+Building needs Node.js 18 or newer as well, because the catalog comes from the same generator as
+the npm package. From the repository root:
 
 ```sh
+python -m pip install .        # or -e . for an editable install
 python -m pip install build
 python -m build --outdir dist/python
 ```
@@ -64,4 +80,5 @@ Install the wheel from `dist/python` into your test environment, then run:
 python -m unittest discover -s python/tests
 ```
 
-Bank and brand logos belong to their owners. See [TRADEMARKS.md](../TRADEMARKS.md) for usage terms.
+Bank and brand logos belong to their owners. See
+[TRADEMARKS.md](https://github.com/RinNguyens/vnlogos/blob/main/TRADEMARKS.md) for usage terms.
