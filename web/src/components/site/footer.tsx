@@ -38,10 +38,10 @@ const ANIMAL_NAMES: Record<string, [string, string]> = {
   "ca-voi": ["Bryde's whale", "Cá voi Bryde"], "ca-heo": ["Bottlenose dolphin", "Cá heo mũi chai"], "ca-map": ["Blacktip reef shark", "Cá mập vây đen"],
   "ca-duoi": ["Reef manta ray", "Cá đuối manta"], vich: ["Green sea turtle", "Vích"], "ca-ngu": ["Yellowfin tuna", "Cá ngừ vây vàng"],
   "muc-ong": ["Squid", "Mực ống"], "bach-tuoc": ["Octopus", "Bạch tuộc"], sua: ["Jellyfish", "Sứa"], "ca-ngua": ["Seahorse", "Cá ngựa"],
-  cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"],
+  cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"], khi: ["Red-shanked douc", "Voọc chà vá chân nâu"], chim: ["Red-whiskered bulbul", "Chào mào"], seu: ["Sarus crane", "Sếu đầu đỏ"], en: ["Barn swallow", "Chim én"],
 }
 
-// On the Di sản pages the footer shows Muôn loài instead: eighteen stippled animals, forest to sea.
+// On the Di sản pages the footer shows Muôn loài instead: twenty-two stippled animals, forest to sea and sky.
 function MuonLoai() {
   const t = useT()
   const lang = useLang()
@@ -57,7 +57,7 @@ function MuonLoai() {
       <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px]">
         <span className="eyebrow mb-1.5">{t("Animals of Vietnam", "Muôn loài")}</span>
         <p className="text-xs text-muted-foreground sm:text-[13px] [&_b]:font-semibold [&_b]:text-secondary-foreground [&_b]:tabular-nums">
-          {t(<>Eighteen animals from forest to sea, drawn in {n} dots. Drag to look around.</>, <>Mười tám loài từ rừng ra biển, vẽ bằng {n} chấm. Kéo để xoay xem.</>)}
+          {t(<>Twenty-two animals from forest to sea and sky, drawn in {n} dots. Drag to look around.</>, <>Hai mươi hai loài từ rừng ra biển, lên trời, vẽ bằng {n} chấm. Kéo để xoay xem.</>)}
         </p>
       </div>
     </div>
