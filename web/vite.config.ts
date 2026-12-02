@@ -1,7 +1,8 @@
 // vnlogos.com: TanStack Start, prerendered to static HTML (dist/client/), served by the
 // Cloudflare Worker in ../worker/ (and mirrored on GitHub Pages).
 // Run `npm run web:assets` in the repository root first: it writes public/ files and src/generated/.
-import { readFileSync } from "node:fs"
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs"
+import type { Plugin } from "vite"
 import { defineConfig } from "vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
@@ -9,11 +10,30 @@ import tailwindcss from "@tailwindcss/vite"
 
 const { pages } = JSON.parse(readFileSync(new URL("./src/generated/site.json", import.meta.url), "utf8")) as { pages: string[] }
 
+// In `pnpm dev`, /art/* comes from ../art/ when the file is there (new previews show before
+// `node scripts/art-push.mjs`), and from the live site otherwise.
+const ART_TYPES: Record<string, string> = { svg: "image/svg+xml", png: "image/png", webp: "image/webp", jpg: "image/jpeg", jpeg: "image/jpeg" }
+const localArt = (): Plugin => ({
+  name: "vnlogos-local-art",
+  apply: "serve",
+  configureServer(server) {
+    server.middlewares.use((req, res, next) => {
+      const path = req.url?.split("?")[0] ?? ""
+      const m = path.match(/^\/art\/((?:[a-z0-9-]+\/)*[a-z0-9-]+\.(svg|png|webp|jpe?g))$/)
+      const file = m && new URL(`../art/${m[1]}`, import.meta.url)
+      if (!m || !file || !existsSync(file) || !statSync(file).isFile()) return next()
+      res.setHeader("content-type", ART_TYPES[m[2]])
+      createReadStream(file).pipe(res)
+    })
+  },
+})
+
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   // /art/* is served by the Worker from R2, not from public/: in `pnpm dev` it comes from the live site.
   server: { port: 3000, proxy: { "/art": { target: "https://vnlogos.com", changeOrigin: true } } },
   plugins: [
+    localArt(),
     tailwindcss(),
     tanstackStart({
       prerender: { enabled: true, crawlLinks: false, autoSubfolderIndex: true, failOnError: true, autoStaticPathsDiscovery: false },

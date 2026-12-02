@@ -22,6 +22,8 @@ import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}
 import { Route as Char123LangChar125RequestRouteImport } from './routes/{-$lang}/request'
 import { Route as Char123LangChar125SponsorRouteImport } from './routes/{-$lang}/sponsor'
 import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet'
+import { Route as Char123LangChar125DiSanIndexRouteImport } from './routes/{-$lang}/di-san/index'
+import { Route as Char123LangChar125DiSanIdRouteImport } from './routes/{-$lang}/di-san/$id'
 import { Route as Char123LangChar125IconsIndexRouteImport } from './routes/{-$lang}/icons/index'
 import { Route as Char123LangChar125IconsIdRouteImport } from './routes/{-$lang}/icons/$id'
 import { Route as Char123LangChar125LogoIdRouteImport } from './routes/{-$lang}/logo/$id'
@@ -96,6 +98,18 @@ const Char123LangChar125TetRoute = Char123LangChar125TetRouteImport.update({
   path: '/tet',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
+const Char123LangChar125DiSanIndexRoute =
+  Char123LangChar125DiSanIndexRouteImport.update({
+    id: '/di-san/',
+    path: '/di-san/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125DiSanIdRoute =
+  Char123LangChar125DiSanIdRouteImport.update({
+    id: '/di-san/$id',
+    path: '/di-san/$id',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125IconsIndexRoute =
   Char123LangChar125IconsIndexRouteImport.update({
     id: '/icons/',
@@ -129,8 +143,10 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/di-san/': typeof Char123LangChar125DiSanIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -146,8 +162,10 @@ export interface FileRoutesByTo {
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/di-san': typeof Char123LangChar125DiSanIndexRoute
   '/{-$lang}/icons': typeof Char123LangChar125IconsIndexRoute
 }
 export interface FileRoutesById {
@@ -165,8 +183,10 @@ export interface FileRoutesById {
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/di-san/': typeof Char123LangChar125DiSanIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
 }
 export interface FileRouteTypes {
@@ -185,8 +205,10 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/'
+    | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/di-san/'
     | '/{-$lang}/icons/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -202,8 +224,10 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}'
+    | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/di-san'
     | '/{-$lang}/icons'
   id:
     | '__root__'
@@ -220,8 +244,10 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/'
+    | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/di-san/'
     | '/{-$lang}/icons/'
   fileRoutesById: FileRoutesById
 }
@@ -325,6 +351,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125TetRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/di-san/': {
+      id: '/{-$lang}/di-san/'
+      path: '/di-san'
+      fullPath: '/{-$lang}/di-san/'
+      preLoaderRoute: typeof Char123LangChar125DiSanIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/di-san/$id': {
+      id: '/{-$lang}/di-san/$id'
+      path: '/di-san/$id'
+      fullPath: '/{-$lang}/di-san/$id'
+      preLoaderRoute: typeof Char123LangChar125DiSanIdRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/icons/': {
       id: '/{-$lang}/icons/'
       path: '/icons'
@@ -359,8 +399,10 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125SponsorRoute: typeof Char123LangChar125SponsorRoute
   Char123LangChar125TetRoute: typeof Char123LangChar125TetRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  Char123LangChar125DiSanIdRoute: typeof Char123LangChar125DiSanIdRoute
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
   Char123LangChar125LogoIdRoute: typeof Char123LangChar125LogoIdRoute
+  Char123LangChar125DiSanIndexRoute: typeof Char123LangChar125DiSanIndexRoute
   Char123LangChar125IconsIndexRoute: typeof Char123LangChar125IconsIndexRoute
 }
 
@@ -375,8 +417,10 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125SponsorRoute: Char123LangChar125SponsorRoute,
     Char123LangChar125TetRoute: Char123LangChar125TetRoute,
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+    Char123LangChar125DiSanIdRoute: Char123LangChar125DiSanIdRoute,
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,
     Char123LangChar125LogoIdRoute: Char123LangChar125LogoIdRoute,
+    Char123LangChar125DiSanIndexRoute: Char123LangChar125DiSanIndexRoute,
     Char123LangChar125IconsIndexRoute: Char123LangChar125IconsIndexRoute,
   }
 
