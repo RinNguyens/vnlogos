@@ -1,5 +1,7 @@
+import base64
 import json
 import unittest
+from importlib.resources import files
 from pathlib import Path
 
 import vnlogos
@@ -58,6 +60,46 @@ class CatalogTests(unittest.TestCase):
                     with self.subTest(file=logo["file"], variant=variant):
                         expected = (ROOT / "logos" / logo["file"]).read_bytes()
                         self.assertEqual(vnlogos.read_logo(entry, variant), expected)
+
+    def test_entries_match_their_types(self):
+        types = {
+            vnlogos.brands: vnlogos.Brand,
+            vnlogos.banks: vnlogos.Bank,
+            vnlogos.dishes: vnlogos.Dish,
+            vnlogos.lines: vnlogos.Line,
+        }
+        for list_entries, kind in types.items():
+            for entry in list_entries():
+                with self.subTest(kind=kind.__name__, id=entry["id"]):
+                    self.assertLessEqual(kind.__required_keys__, entry.keys())
+                    self.assertLessEqual(entry.keys(), kind.__required_keys__ | kind.__optional_keys__)
+        self.assertTrue(files("vnlogos").joinpath("py.typed").is_file())
+
+
+class InlineTests(unittest.TestCase):
+    def test_data_uri(self):
+        bank = vnlogos.get_bank("hsbc")
+        uri = vnlogos.data_uri(bank, "mono")
+        self.assertTrue(uri.startswith("data:image/svg+xml;base64,"))
+        self.assertEqual(base64.b64decode(uri.split(",", 1)[1]), vnlogos.read_logo(bank, "mono"))
+        self.assertTrue(vnlogos.data_uri(vnlogos.get_brand("gs25")).startswith("data:image/png;base64,"))
+        self.assertIsNone(vnlogos.data_uri(vnlogos.get_bank("ncb")))
+        self.assertIsNone(vnlogos.data_uri(None))
+
+    def test_inline_svg(self):
+        icon = vnlogos.inline_svg(vnlogos.get_line("khue-van-cac"))
+        self.assertTrue(icon.startswith("<svg"))
+        self.assertIn('stroke="currentColor"', icon)
+        self.assertTrue(vnlogos.inline_svg(vnlogos.get_dish("pho-bo"), "seal").startswith("<svg"))
+        self.assertIsNone(vnlogos.inline_svg(vnlogos.get_brand("gs25")))
+        self.assertIsNone(vnlogos.inline_svg(None))
+        for list_entries in (vnlogos.banks, vnlogos.dishes, vnlogos.lines):
+            for entry in list_entries():
+                for variant in entry.get("logos", {"color": None}):
+                    svg = vnlogos.inline_svg(entry, variant)
+                    if svg is not None:
+                        with self.subTest(id=entry["id"], variant=variant):
+                            self.assertTrue(svg.startswith("<svg"))
 
 
 class MatchingTests(unittest.TestCase):
