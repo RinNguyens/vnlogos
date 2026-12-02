@@ -110,7 +110,7 @@ function Sponsor() {
       {/* Hero: the pitch on the left, the card where it would sit on the right. */}
       <section aria-labelledby="h-sp" className="grid items-center gap-10 px-5 pt-14 pb-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12">
         <div>
-          {/* The five line icons of the home sample cards, struck as gold coins. Each opens its icon page. */}
+          {/* The six line icons of the home sample cards, struck as gold coins. Each opens its icon page. */}
           <ul aria-label={t("Line icons from the library", "Line icon trong thư viện")} className="mb-6 flex flex-wrap gap-2.5">
             {SAMPLES.map(({ icon: id }) => {
               const name = lineById.get(id)?.name ?? id

@@ -1,8 +1,7 @@
-// A card in a logo grid: the art on a stage, the name, and a small tag (MCC, region, province).
+// A card in a logo grid: the art on a stage and the name under it, every card the same size.
 import { ArrowUpRightIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
-import { maskVar, shortProvince, type Bank, type Brand, type Dish, type Line } from "@/lib/data"
-import { useLang, useT } from "@/lib/i18n"
+import { maskVar, type Bank, type Brand, type Dish, type Line } from "@/lib/data"
 import { cn } from "@/lib/utils"
 
 export type Entry = { kind: "brand"; e: Brand } | { kind: "bank"; e: Bank } | { kind: "dish"; e: Dish } | { kind: "line"; e: Line }
@@ -37,16 +36,10 @@ export const entryGroup = (entry: Entry) =>
   entry.kind === "bank" ? "Banks" : entry.kind === "dish" ? "Dishes" : entry.kind === "line" ? "Line icons" : entry.e.category
 
 export function LogoCard({ entry, mono, hidden, className }: { entry: Entry; mono?: boolean; hidden?: boolean; className?: string }) {
-  const t = useT()
-  useLang()
   const { kind, e } = entry
-  const tag = kind === "line" ? shortProvince(e).toUpperCase()
-    : kind === "bank" ? t("BANK", "NGÂN HÀNG")
-    : kind === "dish" ? t({ bac: "NORTH", trung: "CENTRAL", nam: "SOUTH" }, { bac: "BẮC", trung: "TRUNG", nam: "NAM" })[e.region]
-    : e.mccs[0]
   return (
     <SiteLink
-      to={entryHref(entry)} hidden={hidden} data-kind={kind}
+      to={entryHref(entry)} hidden={hidden} data-kind={kind} title={e.name}
       className={cn("lc", className)}
     >
       <span className="lc-stage">
@@ -54,7 +47,6 @@ export function LogoCard({ entry, mono, hidden, className }: { entry: Entry; mon
       </span>
       <ArrowUpRightIcon className="lc-go" aria-hidden="true" />
       <span className="lc-meta">
-        <small>{tag}</small>
         <span>{e.name}</span>
       </span>
     </SiteLink>
