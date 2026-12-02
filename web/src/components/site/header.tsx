@@ -1,12 +1,10 @@
-// The top bar: brand, sections, ⌘K search, language, theme, and the GitHub star count.
+// The top bar: brand, sections, language, theme, and the GitHub star count.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
-import { MegaphoneIcon, MenuIcon, MoonIcon, SearchIcon, SunIcon } from "lucide-react"
+import { MegaphoneIcon, MenuIcon, MoonIcon, SunIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Kbd } from "@/components/ui/kbd"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { DrumMark } from "@/components/site/drum"
-import { openPalette } from "@/components/site/palette"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, site, starText } from "@/lib/data"
 import { otherLang, useLang, useT } from "@/lib/i18n"
@@ -47,8 +45,6 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
   const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
-  const [mac, setMac] = useState(true)
-  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), [])
   const nav: [Section, string, ReactNode][] = [
     ["logos", "#logos", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
@@ -74,11 +70,6 @@ export function SiteHeader() {
         <nav aria-label={t("Main", "Chính")} className="hidden gap-0.5 md:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-input bg-card px-3 text-[13px] text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground sm:min-w-52 md:min-w-0 xl:min-w-52">
-            <SearchIcon className="size-4" /><span className="hidden sm:inline md:hidden xl:inline">{t("Search logos", "Tìm logo")}</span>
-            <Kbd className="ml-auto hidden sm:inline-flex md:hidden xl:inline-flex">{mac ? "⌘" : "Ctrl"}K</Kbd>
-          </button>
           <nav aria-label={t("Language", "Ngôn ngữ")} className="hidden items-center rounded-lg border border-input p-0.5 text-xs font-semibold sm:flex">
             {(["en", "vi"] as const).map((code) => code === lang ? (
               <span key={code} aria-current="true" lang={code} className="rounded-md bg-accent px-2 py-1 text-foreground">{code.toUpperCase()}</span>
