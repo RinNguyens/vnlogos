@@ -1,13 +1,15 @@
-// The footer: Ninh Bình in dots, link columns, the trademark note.
-import { useEffect, useRef } from "react"
+// The footer: Ninh Bình in dots (Muôn loài on the Di sản pages), link columns, the trademark note.
+import { useEffect, useRef, useState } from "react"
+import { useRouterState } from "@tanstack/react-router"
 import { BracesIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DrumMark } from "@/components/site/drum"
 import { GitHubIcon } from "@/components/site/header"
+import { ANIMALS, startMuonLoai } from "@/components/site/muon-loai"
 import { startNinhBinh } from "@/components/site/ninh-binh"
 import { SiteLink } from "@/components/site/site-link"
 import { NPM, REPO, VERSION } from "@/lib/data"
-import { useT } from "@/lib/i18n"
+import { useLang, useT } from "@/lib/i18n"
 
 const NpmIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z" /></svg>
 
@@ -30,8 +32,41 @@ function NinhBinh() {
   )
 }
 
+const ANIMAL_NAMES: Record<string, [string, string]> = {
+  ho: ["Indochinese tiger", "Hổ Đông Dương"], voi: ["Asian elephant", "Voi châu Á"], trau: ["Swamp buffalo", "Trâu ta"],
+  "co-trang": ["Little egret", "Cò trắng"], ran: ["King cobra", "Rắn hổ mang chúa"], "ca-chep": ["Carp", "Cá chép"],
+  "ca-voi": ["Bryde's whale", "Cá voi Bryde"], "ca-heo": ["Bottlenose dolphin", "Cá heo mũi chai"], "ca-map": ["Blacktip reef shark", "Cá mập vây đen"],
+  "ca-duoi": ["Reef manta ray", "Cá đuối manta"], vich: ["Green sea turtle", "Vích"], "ca-ngu": ["Yellowfin tuna", "Cá ngừ vây vàng"],
+  "muc-ong": ["Squid", "Mực ống"], "bach-tuoc": ["Octopus", "Bạch tuộc"], sua: ["Jellyfish", "Sứa"], "ca-ngua": ["Seahorse", "Cá ngựa"],
+  cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"],
+}
+
+// On the Di sản pages the footer shows Muôn loài instead: eighteen stippled animals, forest to sea.
+function MuonLoai() {
+  const t = useT()
+  const lang = useLang()
+  const ref = useRef<HTMLDivElement>(null)
+  const [count, setCount] = useState(0)
+  useEffect(() => (ref.current ? startMuonLoai(ref.current, "/art/muon-loai/dan.svg", setCount) : undefined), [])
+  const k = lang === "vi" ? 1 : 0
+  const n = <b>{count ? count.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") : t("thousands of", "hàng chục nghìn")}</b>
+  return (
+    <div className="nb" ref={ref}>
+      <canvas role="img" aria-label={t(`Animals of Vietnam drawn in dots, from forest to sea: ${ANIMALS.map((id) => ANIMAL_NAMES[id][0]).join(", ")}.`, `Muôn loài Việt Nam vẽ bằng chấm, từ rừng ra biển: ${ANIMALS.map((id) => ANIMAL_NAMES[id][1]).join(", ")}.`)} />
+      <div className="nb-tags" aria-hidden="true">{ANIMALS.map((id) => <span key={id} data-tag={id}>{ANIMAL_NAMES[id][k]}</span>)}</div>
+      <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px]">
+        <span className="eyebrow mb-1.5">{t("Animals of Vietnam", "Muôn loài")}</span>
+        <p className="text-xs text-muted-foreground sm:text-[13px] [&_b]:font-semibold [&_b]:text-secondary-foreground [&_b]:tabular-nums">
+          {t(<>Eighteen animals from forest to sea, drawn in {n} dots. Drag to look around.</>, <>Mười tám loài từ rừng ra biển, vẽ bằng {n} chấm. Kéo để xoay xem.</>)}
+        </p>
+      </div>
+    </div>
+  )
+}
+
 export function SiteFooter() {
   const t = useT()
+  const heritage = useRouterState({ select: (s) => /\/di-san(\/|$)/.test(s.location.pathname) })
   const cols: [string, [string, string][]][] = [
     [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["di-san/", t("Heritage packs", "Bộ Di sản")], ["#studio", "Logo Studio"], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#colours", t("Brand colours", "Bảng màu thương hiệu")], ["#ideas", t("Build ideas", "Ý tưởng làm app")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")]]],
@@ -43,7 +78,7 @@ export function SiteFooter() {
     : <SiteLink key={to} to={to} className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</SiteLink>
   return (
     <footer className="mx-auto mt-10 max-w-[1180px] border-x border-t">
-      <NinhBinh />
+      {heritage ? <MuonLoai key="muon-loai" /> : <NinhBinh key="ninh-binh" />}
       <div className="grid gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
         <div className="max-w-sm">
           <SiteLink to="" className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
