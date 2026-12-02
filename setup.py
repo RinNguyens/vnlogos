@@ -14,7 +14,11 @@ ROOT = Path(__file__).resolve().parent
 class BuildPython(build_py):
     def run(self):
         super().run()
-        package = Path(self.build_lib).resolve() / "vnlogos"
+        # An editable install imports from the source tree, so the generated files go there.
+        if self.editable_mode:
+            package = ROOT / "python" / "src" / "vnlogos"
+        else:
+            package = Path(self.build_lib).resolve() / "vnlogos"
         metadata = package / "meta.json"
         node = shutil.which("node")
         if node is None:

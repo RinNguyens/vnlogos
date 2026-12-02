@@ -15,6 +15,7 @@
       <a href="#react">Helper React</a>
       <a href="#vue-svelte">Vue và Svelte</a>
       <a href="#native">Swift và Android</a>
+      <a href="#python">Python</a>
       <a href="#dishes">Món ăn</a>
       <h5>Thêm</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -38,7 +39,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 
 &lt;VcbLogo height={24} /&gt;
 &lt;HighlandsLogo size={40} /&gt;</pre>
-    <p>Dùng Vue hay Svelte? Cùng lệnh đó sẽ ghi file <code>.vue</code> hoặc <code>.svelte</code>, và gói có sẵn <a href="#vue-svelte">component cho cả hai</a>. Với iOS hay Android, dùng <a href="#native">Swift package hoặc thư viện Android</a>. Framework khác thì cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+    <p>Dùng Vue hay Svelte? Cùng lệnh đó sẽ ghi file <code>.vue</code> hoặc <code>.svelte</code>, và gói có sẵn <a href="#vue-svelte">component cho cả hai</a>. Với iOS hay Android, dùng <a href="#native">Swift package hoặc thư viện Android</a>; với Python, dùng <a href="#python">gói Python</a>. Framework khác thì cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">CLI npx</h2>
     <p>Không cần cài. Mọi lệnh chạy được với <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> và <code>bunx</code>.</p>
@@ -196,6 +197,19 @@ LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
 
 VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
     <p>Line icon lấy màu chữ hiện tại (SwiftUI) hoặc <code>LocalContentColor</code> (Compose) nếu bạn không truyền màu. <code>BankLogo</code> ở chế độ mono vẽ logo bằng một màu; ngân hàng chưa có file sẽ hiện tên.</p>
+
+    <h2 id="python">Python</h2>
+    <p>Cùng dữ liệu, file logo và bộ nhận diện sao kê cho Python 3.10 trở lên. Gói chứa sẵn mọi file, dùng được offline và không cần thư viện nào khác.</p>
+    <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+
+match_brand("POS GS25 HCM")["id"]               # "gs25"
+logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
+data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
+inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
+    <p><code>data_uri()</code> dùng cho email HTML, báo cáo PDF và notebook; <code>inline_svg()</code> trả về mã SVG nhận màu chữ xung quanh. <code>read_logo()</code> trả về nội dung file. Gắn thương hiệu cho cả file sao kê bằng pandas:</p>
+    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p>Mỗi mục là một dictionary có cùng các key như gói npm, kèm kiểu <code>Brand</code>, <code>Bank</code>, <code>Dish</code> và <code>Line</code>. Toàn bộ API có trong <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">README của gói Python</a>.</p>
 
     <h2 id="dishes">Món ăn</h2>
     <p>{{DISHES}} món ăn của ba miền, vẽ riêng cho vnlogos. Mỗi món có một icon (<code>dishes/&lt;id&gt;.svg</code>, món ăn trên nền trong) và một con dấu (<code>dishes/&lt;id&gt;-seal.svg</code>, con dấu tròn ghi tên món và quê của món). Cả hai là SVG, 200 × 200.</p>

@@ -39,7 +39,7 @@
 
 ---
 
-The logos people see on Vietnamese card statements, with the data around them: brand colours, the spellings banks print, merchant category codes and a matcher that turns `POS GS25 HCM` into GS25. Plus dishes and line icons of every province, drawn for vnlogos. Add them with one `npx` command, import the npm package (React, Vue and Svelte components included), add the [Swift package or Android library](#swift-and-android), or link a file from a CDN. No dependencies.
+The logos people see on Vietnamese card statements, with the data around them: brand colours, the spellings banks print, merchant category codes and a matcher that turns `POS GS25 HCM` into GS25. Plus dishes and line icons of every province, drawn for vnlogos. Add them with one `npx` command, import the npm package (React, Vue and Svelte components included), add the [Swift package or Android library](#swift-and-android), install the [Python package](#python), or link a file from a CDN. No dependencies.
 
 | | | Files | License |
 | --- | ---: | --- | --- |
@@ -159,8 +159,8 @@ iOS 15, macOS 12, tvOS 15, watchOS 8 and visionOS 1; Android minSdk 21. Details 
 
 ## Python
 
-From the repository root, run `python -m pip install .` with Python 3.10+ and Node.js 18+.
-The installed SDK includes the catalog and logo files for offline use.
+`python -m pip install vnlogos` on Python 3.10+. The package includes the catalog and every logo
+file, works offline and has no dependencies.
 
 ```python
 from vnlogos import get_bank, logo_url, match_brand
@@ -172,7 +172,7 @@ if brand:
 print(logo_url(get_bank("hsbc"), variant="mono"))  # /logos/banks/hsbc-mono.svg
 ```
 
-See the [Python SDK documentation](python/README.md) for the full API and wheel build instructions.
+`data_uri()` gives a `data:` URI for HTML email, PDF reports and notebooks, and `inline_svg()` gives SVG markup. Types come with it. See the [Python SDK documentation](python/README.md) for the full API and building from source.
 
 ## Dishes · Món ăn
 
@@ -295,6 +295,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 ```
 
 - iOS, macOS (SwiftUI) và Android (Jetpack Compose): thêm Swift Package `https://github.com/RinNguyens/vnlogos` hoặc `com.github.RinNguyens:vnlogos` qua JitPack, rồi dùng `BrandTile("gs25")`, `LineIcon("khue-van-cac")`. Xem [phần Swift và Android](#swift-and-android).
+- Python: `pip install vnlogos`, dùng được offline, có sẵn `match_brand()` để gắn thương hiệu cho cả file sao kê. Xem [phần Python](#python).
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
