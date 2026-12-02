@@ -4396,5 +4396,23 @@
       "tile": "logos/ban-le/thien-long-tile.svg"
     },
     "notes": "No vector source. Traced from the 291x169 site icon of thienlonggroup.com (the TL mark with ®), upscaled 8x, smoothed and snapped to the two brand colours #1F4396 / #EB2027 (the same colours as the THIÊNLONG header logo on that site and the TL favicon on thienlong.vn); only 1-px antialiased edges differ from the source. Tile: the mark 400 px wide on white. logos/brands/thien-long.png is rendered from the tile."
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "group": "Giải trí",
+    "mccs": [
+      "7832",
+      "5968"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2024).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/youtube.svg",
+      "tile": "logos/giai-tri/youtube-tile.svg"
+    },
+    "notes": "Current (2024) red play-button icon, #FF0033, public domain on Commons. Checked against the official App Store icon of the YouTube app (com.google.ios.youtube, Google LLC): same colour, 0.41% of pixels differ. youtube.com still serves the older 2017 vector (gstatic youtubelogo.svg, #FF0000), so it is not used. Inkscape metadata removed. Tile: the icon 400 px wide on white, like the app icon. logos/brands/youtube.png is rendered from the tile."
   }
 ]
