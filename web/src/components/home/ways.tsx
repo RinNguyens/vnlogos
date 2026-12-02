@@ -95,7 +95,11 @@ export function Ways() {
         <Way
           art={
             <div className={cn(ART, "relative flex items-center px-4 pr-10")}>
-              <pre className="font-mono text-[12.5px] leading-[1.8] break-words whitespace-pre-wrap"><code dangerouslySetInnerHTML={{ __html: paint(PKG) }} /></pre>
+              <pre className="font-mono text-[12.5px] leading-[1.8] break-words whitespace-pre-wrap"><code>{PKG.split("\n").map((line, i) => (
+                // One block per line: a line too long for the card wraps with a hanging indent, and
+                // "/>" stays on the line with the last prop.
+                <span key={i} className="block pl-[2ch] -indent-[2ch]" dangerouslySetInnerHTML={{ __html: paint(line).replace(" /&gt;", "&nbsp;/&gt;") || "&nbsp;" }} />
+              ))}</code></pre>
               <CopyButton className="absolute top-2 right-2" text={PKG} label={t("Copy the code", "Chép code")} track={["copy-code", ""]} />
             </div>
           }
