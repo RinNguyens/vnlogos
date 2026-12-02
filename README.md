@@ -29,6 +29,7 @@
   <a href="https://vnlogos.com/docs/">Docs</a> ·
   <a href="https://www.npmjs.com/package/vnlogos">npm</a> ·
   <a href="#swift-and-android">Swift &amp; Android</a> ·
+  <a href="#python">Python</a> ·
   <a href="#tiếng-việt">Tiếng Việt</a>
 </p>
 
@@ -156,6 +157,23 @@ VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"
 
 iOS 15, macOS 12, tvOS 15, watchOS 8 and visionOS 1; Android minSdk 21. Details in [native/README.md](native/README.md).
 
+## Python
+
+From the repository root, run `python -m pip install .` with Python 3.10+ and Node.js 18+.
+The installed SDK includes the catalog and logo files for offline use.
+
+```python
+from vnlogos import get_bank, logo_url, match_brand
+
+brand = match_brand("POS GS25 HCM")
+if brand:
+    print(brand["id"])  # gs25
+
+print(logo_url(get_bank("hsbc"), variant="mono"))  # /logos/banks/hsbc-mono.svg
+```
+
+See the [Python SDK documentation](python/README.md) for the full API and wheel build instructions.
+
 ## Dishes · Món ăn
 
 36 dishes, 12 from each region: phở bò, bún chả, bún bò Huế, mì Quảng, cơm tấm, cà phê sữa đá… Each is an SVG icon in three-quarter view and a round seal with its name and hometown, 200 × 200.
@@ -225,6 +243,7 @@ web/       the website: TanStack Start, React and shadcn/ui, prerendered to stat
 worker/    the Cloudflare Worker: static files, counting, the private stats page
 extra/     SVG sources for brand tiles and bank wordmarks, Pro previews
 native/    the Swift package (swift/) and Android library (android/), and the files they share (assets/)
+python/    the Python SDK and its tests
 ```
 
 | | |
