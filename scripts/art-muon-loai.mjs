@@ -3,9 +3,12 @@
 // the dot scene on the home page reads (web/src/components/home/muon-loai.ts).
 //   node scripts/art-muon-loai.mjs [plates-dir]
 // plates-dir holds <id>-mau.svg from the nghe-nhan drawing skill (default: its assets/cham/loai/).
-// Writes art/muon-loai/dan.svg (git-ignored; pushed to R2 with scripts/art-push.mjs --only art).
+// Writes art/muon-loai/dan-<hash>.svg (git-ignored; pushed to R2 with scripts/art-push.mjs --only art).
+// The name changes with the content because the Worker's edge cache keeps each /art/ path for a day:
+// put the new name in DOTS in web/src/components/site/footer.tsx.
 // Each plate becomes <g data-id="<id>" data-w data-h> with one path per ink, dot size and part, each dot a
 // zero-length round-capped stroke at its place on the plate (plate pixels).
+import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -54,7 +57,9 @@ for (const [id, src, keep] of PLATES) {
   console.log(`${id.padEnd(10)} ${String(n).padStart(5)} of ${dots.length}`);
 }
 
-const file = join(root, "art/muon-loai/dan.svg");
+const body = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1500" stroke-linecap="round" fill="none"><title>Muôn loài, vẽ chấm</title>\n${out}</svg>\n`;
+const name = `dan-${createHash("sha256").update(body).digest("hex").slice(0, 8)}.svg`;
+const file = join(root, "art/muon-loai", name);
 mkdirSync(dirname(file), { recursive: true });
-writeFileSync(file, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1500" stroke-linecap="round" fill="none"><title>Muôn loài, vẽ chấm</title>\n${out}</svg>\n`);
-console.log(`${total} dots → ${file}`);
+writeFileSync(file, body);
+console.log(`${total} dots → ${file}\nSet DOTS in web/src/components/site/footer.tsx to "/art/muon-loai/${name}".`);
