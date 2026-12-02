@@ -1486,6 +1486,19 @@
       "files": {
         "tile": "logos/giao-hang/ghn-tile.svg"
       }
+    },
+    {
+      "id": "zalo",
+      "name": "Zalo",
+      "group": "Social & ads",
+      "mccs": [
+        "7311"
+      ],
+      "tile_background": "#0068FF",
+      "from": "logos/brands/zalo.png",
+      "files": {
+        "tile": "logos/mang-xa-hoi/zalo-tile.svg"
+      }
     }
   ],
   "banks": [
