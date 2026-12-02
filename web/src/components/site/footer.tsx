@@ -41,13 +41,16 @@ const ANIMAL_NAMES: Record<string, [string, string]> = {
   cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"], khi: ["Red-shanked douc", "Voọc chà vá chân nâu"], chim: ["Red-whiskered bulbul", "Chào mào"], seu: ["Sarus crane", "Sếu đầu đỏ"], en: ["Barn swallow", "Chim én"],
 }
 
+// The dots, named by their content (scripts/art-muon-loai.mjs prints the name to put here).
+const DOTS = "/art/muon-loai/dan-56b7a0c6.svg"
+
 // On the Di sản pages the footer shows Muôn loài instead: twenty-two stippled animals, forest to sea and sky.
 function MuonLoai() {
   const t = useT()
   const lang = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const [count, setCount] = useState(0)
-  useEffect(() => (ref.current ? startMuonLoai(ref.current, "/art/muon-loai/dan.svg", setCount) : undefined), [])
+  useEffect(() => (ref.current ? startMuonLoai(ref.current, DOTS, setCount) : undefined), [])
   const k = lang === "vi" ? 1 : 0
   const n = <b>{count ? count.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") : t("thousands of", "hàng chục nghìn")}</b>
   return (
