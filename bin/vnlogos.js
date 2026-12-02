@@ -2,6 +2,7 @@
 // vnlogos command line. Run `npx vnlogos help`.
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { componentFile, componentName, componentSource, sfcFile, svelteSource, vueSource } from "./component.js";
 
@@ -40,8 +41,9 @@ function fail(message) {
 
 const known = {
   add: { dir: "value", js: true, ts: true, overwrite: true, lines: true, react: true, vue: true, svelte: true },
-  list: { banks: true, brands: true, dishes: true, lines: true },
-  info: { lines: true },
+  list: { banks: true, brands: true, dishes: true, lines: true, json: true },
+  info: { lines: true, json: true },
+  skill: { dir: "value", global: true, overwrite: true },
   copy: { banks: true, brands: true, dishes: true, lines: true, overwrite: true },
 };
 const [rawCommand = "help", ...rest] = process.argv.slice(2);
@@ -88,6 +90,43 @@ function hasFile({ kind, e }) {
   if (kind === "brand" || kind === "line") return Boolean(e.logo);
   return Boolean(e.logos && (e.logos.color || e.logos.icon));
 }
+
+/** Every file of an entry: its path in the package and a jsDelivr URL pinned to this version. */
+function files({ kind, e }) {
+  const list = kind === "brand" || kind === "line" ? (e.logo ? [["logo", e.logo]] : []) : Object.entries(e.logos || {});
+  return list.map(([variant, f]) => ({
+    variant,
+    path: `logos/${f.file}`,
+    url: `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/${f.file}`,
+    format: f.format,
+    width: f.width,
+    height: f.height,
+  }));
+}
+
+/** One entry as plain data for --json: what `info` shows, without colour codes. */
+function record(hit, full) {
+  const { kind, e } = hit;
+  const { logo, logos, ...fields } = e;
+  const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
+  const base = full ? { kind, ...fields } : {
+    kind, id: e.id, name: e.name,
+    ...Object.fromEntries(["category", "mccs", "aliases", "english", "place", "province", "provinceName", "region"]
+      .filter((k) => e[k] !== undefined).map((k) => [k, e[k]])),
+  };
+  return {
+    ...base,
+    hasFile: hasFile(hit),
+    ...(full ? { files: files(hit) } : {}),
+    add: hasFile(hit) ? `npx vnlogos add ${e.id}${kind === "line" && clash ? " --lines" : ""}` : null,
+    // The same id is also a line icon (bun-bo-hue, mi-quang): how to get that one instead.
+    ...(clash && kind !== "line" ? { addLineIcon: `npx vnlogos add ${e.id} --lines` } : {}),
+  };
+}
+
+/** info prints indented JSON; list prints one entry per line, which keeps the whole catalogue short. */
+const json = (value, oneLine) =>
+  console.log(oneLine ? (value.length ? `[\n${value.map((v) => JSON.stringify(v)).join(",\n")}\n]` : "[]") : JSON.stringify(value, null, 2));
 
 /** Folder holding the nearest package.json (or the current one), where tsconfig.json and src/ live. */
 function projectRoot() {
@@ -163,6 +202,7 @@ ${bold("Usage")}
   npx vnlogos list [query]      List ids (--banks, --brands, --dishes or --lines to narrow)
   npx vnlogos info <id...>      Colours, MCCs, provinces, files and aliases
   npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines)
+  npx vnlogos skill             Teach your coding agent vnlogos: writes .claude/skills/vnlogos/SKILL.md
 
 ${bold("add options")}
   --react, --vue, --svelte
@@ -174,6 +214,14 @@ ${bold("add options")}
   --overwrite       Replace files that already exist (also for copy)
   --lines           Take the line icon when an id is also a dish (bun-bo-hue, mi-quang)
 
+${bold("list and info")}
+  --json            Print JSON for scripts and agents (info adds files with jsDelivr URLs)
+
+${bold("skill options")}
+  --global          Install for every project, in ~/.claude/skills
+  --dir <path>      Another skills folder, e.g. .agents/skills or .cursor/skills
+  --overwrite       Replace a skill installed earlier
+
 ${bold("Examples")}
   npx vnlogos add vcb tcb highlands
   npx vnlogos add pho-bo bun-bo-hue com-tam
@@ -183,7 +231,9 @@ ${bold("Examples")}
   npx vnlogos list --dishes hue
   npx vnlogos list --lines "ha noi"
   npx vnlogos copy public/logos --banks
-  npx vnlogos copy public/logos --lines`);
+  npx vnlogos copy public/logos --lines
+  npx vnlogos info vcb --json
+  npx vnlogos skill`);
   },
 
   add() {
@@ -242,6 +292,7 @@ ${bold("Examples")}
       (!only.length || only.includes(kind)) &&
       (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.mccs || []), e.english || "", e.place || "",
         e.province || "", e.provinceName || "", e.oldProvince || ""].join(" ")).includes(q)));
+    if (flags.has("json")) return json(rows.map((row) => record(row, false)), true);
     if (!rows.length) fail(`Nothing matches "${args.join(" ")}".`);
     const width = Math.max(...rows.map(({ e }) => e.id.length));
     for (const row of rows) {
@@ -258,6 +309,15 @@ ${bold("Examples")}
 
   info() {
     if (!args.length) fail("Name an id: npx vnlogos info vcb");
+    if (flags.has("json")) {
+      const found = [];
+      for (const id of args) {
+        const hit = find(id);
+        if (hit) found.push(record(hit, true));
+        else { console.error(red("✗ ") + `No logo or line icon "${id}".` + suggest(id)); process.exitCode = 1; }
+      }
+      return json(found);
+    }
     args.forEach((id, i) => {
       const hit = find(id);
       if (!hit) { console.error(red("✗ ") + `No logo or line icon "${id}".` + suggest(id)); process.exitCode = 1; return; }
@@ -320,6 +380,25 @@ ${bold("Examples")}
       const note = kept ? dim(`, ${kept} existing files kept (use --overwrite)`) : "";
       console.log(`${green("✓")} ${counts[kind]} ${nouns[kind]}${files} → ${relative(process.cwd(), dest) || "."}${note}`);
     }
+  },
+
+  skill() {
+    if (args.length) fail(`skill takes no ids; got ${args.join(", ")}. Use --dir <path> to choose the folder.`);
+    if (flags.has("global") && flags.has("dir")) fail("Pick one of --global and --dir.");
+    const source = join(pkgDir, "skills/vnlogos");
+    const parent = flags.has("dir") ? resolve(flags.get("dir"))
+      : flags.has("global") ? join(homedir(), ".claude/skills")
+      : join(projectRoot(), ".claude/skills");
+    const dest = join(parent, "vnlogos");
+    const shown = flags.has("global") ? posix(join("~", relative(homedir(), dest))) : relative(process.cwd(), dest) || ".";
+    if (existsSync(join(dest, "SKILL.md")) && !flags.has("overwrite")) {
+      console.log(dim(`• ${shown}/SKILL.md exists, kept (use --overwrite to update it to ${meta.version})`));
+      return;
+    }
+    ensureDir(dest);
+    cpSync(source, dest, { recursive: true });
+    console.log(`${green("✓")} ${shown}/SKILL.md  ${dim(`vnlogos ${meta.version}`)}`);
+    console.log(dim(`\nYour agent now finds logos with npx vnlogos list --json. Other agents: npx skills add RinNguyens/vnlogos`));
   },
 };
 

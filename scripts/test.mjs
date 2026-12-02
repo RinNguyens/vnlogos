@@ -164,9 +164,57 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   execFileSync("node", [bin, "add", "gs25", "--vue", "--dir", "forced"], { cwd: kitDir, stdio: "pipe" });
   assert.ok(existsSync(join(kitDir, "forced/Gs25Logo.vue")), "--vue wins over package.json");
   assert.equal(status("add", "gs25", "--vue", "--svelte"), 1, "one framework at a time");
+  // --json: plain data for scripts and agents, no colour codes, the same ids as the text output.
+  const runJson = (...a) => JSON.parse(execFileSync("node", [bin, ...a], { cwd: dir }).toString());
+  const hueRows = runJson("list", "hue", "--json");
+  assert.ok(hueRows.some((r) => r.kind === "line" && r.id === "bun-bo-hue" && r.add.endsWith("--lines")), "list --json line twin");
+  const dishRow = hueRows.find((r) => r.kind === "dish" && r.id === "bun-bo-hue");
+  assert.equal(dishRow.addLineIcon, "npx vnlogos add bun-bo-hue --lines", "list --json points to the line icon");
+  assert.equal(runJson("list", "--banks", "--json").length, meta.banks.length, "list --banks --json");
+  assert.deepEqual(runJson("list", "zzzz-nothing", "--json"), [], "list --json with no match is an empty array");
+  const [vcbInfo, ncbInfo] = runJson("info", "vcb", "ncb", "--json");
+  assert.equal(vcbInfo.files[0].path, "logos/banks/vcb.png");
+  assert.equal(vcbInfo.files[0].url, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/banks/vcb.png`);
+  assert.ok(existsSync(join(pkgDir, vcbInfo.files[0].path)), "info --json paths point at real files");
+  assert.equal(ncbInfo.hasFile, false);
+  assert.equal(ncbInfo.add, null, "no add command without a file");
+  const badInfo = spawnSync("node", [bin, "info", "vcb", "nope", "--json"], { cwd: dir });
+  assert.equal(badInfo.status, 1, "info --json with an unknown id");
+  assert.equal(JSON.parse(badInfo.stdout.toString()).length, 1, "known ids are still printed");
+  // skill: writes SKILL.md where the agent looks for it, and keeps an earlier copy.
+  execFileSync("node", [bin, "skill"], { cwd: join(vueDir, "src"), stdio: "pipe" });
+  const skillFile = join(vueDir, ".claude/skills/vnlogos/SKILL.md");
+  assert.equal(read(skillFile, "utf8"), read(join(pkgDir, "skills/vnlogos/SKILL.md"), "utf8"), "skill goes to the project root");
+  write(skillFile, "mine");
+  execFileSync("node", [bin, "skill"], { cwd: vueDir, stdio: "pipe" });
+  assert.equal(read(skillFile, "utf8"), "mine", "skill keeps an existing copy");
+  execFileSync("node", [bin, "skill", "--overwrite"], { cwd: vueDir, stdio: "pipe" });
+  assert.notEqual(read(skillFile, "utf8"), "mine", "--overwrite updates it");
+  execFileSync("node", [bin, "skill", "--dir", ".agents/skills"], { cwd: vueDir, stdio: "pipe" });
+  assert.ok(existsSync(join(vueDir, ".agents/skills/vnlogos/SKILL.md")), "skill --dir");
+  execFileSync("node", [bin, "skill", "--global"], { cwd: dir, stdio: "pipe", env: { ...process.env, HOME: join(dir, "home") } });
+  assert.ok(existsSync(join(dir, "home/.claude/skills/vnlogos/SKILL.md")), "skill --global");
+  assert.equal(status("skill", "vcb"), 1, "skill takes no ids");
+  assert.equal(status("skill", "--global", "--dir", "x"), 1, "one place at a time");
 
   rmSync(dir, { recursive: true, force: true });
-  console.log("ok · CLI add (React, Vue, Svelte), list, info, copy");
+  console.log("ok · CLI add (React, Vue, Svelte), list, info, copy, --json, skill");
+}
+
+// The Agent Skill: valid front matter, ships in the package, and the Claude Code plugin finds it.
+{
+  const skill = readFileSync(join(pkgDir, "skills/vnlogos/SKILL.md"), "utf8");
+  const front = skill.match(/^---\n([\s\S]*?)\n---\n/);
+  assert.ok(front, "SKILL.md starts with front matter");
+  assert.match(front[1], /^name: vnlogos$/m, "skill name");
+  const description = front[1].match(/^description: (.+)$/m)?.[1] || "";
+  assert.ok(description.length > 50 && description.length <= 1024, "skill description length");
+  const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+  assert.ok(pkg.files.includes("skills"), "the npm package ships skills/");
+  const market = JSON.parse(readFileSync(join(pkgDir, ".claude-plugin/marketplace.json"), "utf8"));
+  for (const plugin of market.plugins)
+    for (const path of plugin.skills) assert.ok(existsSync(join(pkgDir, plugin.source, path, "SKILL.md")), `plugin skill ${path}`);
+  console.log("ok · Agent Skill and Claude Code plugin");
 }
 
 // Trademark guards: the rules in TRADEMARKS.md, checked so a release can't break them by accident.

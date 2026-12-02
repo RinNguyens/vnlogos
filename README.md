@@ -97,11 +97,29 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 | Command | |
 | --- | --- |
 | `vnlogos add <id...>` | One React, Vue or Svelte component per logo or line icon, picked from `package.json` or by `--react`, `--vue`, `--svelte`. `--dir <path>`, `--js` or `--ts`, `--overwrite`. |
-| `vnlogos list [query]` | Ids and names; the query also matches provinces. `--banks`, `--brands`, `--dishes` or `--lines` narrows it. |
-| `vnlogos info <id...>` | Colours, MCCs, statement spellings, provinces and files. |
+| `vnlogos list [query]` | Ids and names; the query also matches provinces. `--banks`, `--brands`, `--dishes` or `--lines` narrows it. `--json` prints one entry per line. |
+| `vnlogos info <id...>` | Colours, MCCs, statement spellings, provinces and files. `--json` adds each file's jsDelivr URL. |
 | `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes` or `--lines` picks one kind. Existing files are kept unless `--overwrite`. |
+| `vnlogos skill` | Writes the vnlogos skill for coding agents to `.claude/skills/vnlogos/`. `--global` for `~/.claude/skills`, `--dir <path>` for another agent's folder, `--overwrite` to update it. |
 
 Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. Other props go to the `<img>`.
+
+## AI agents
+
+vnlogos ships an [Agent Skill](skills/vnlogos/SKILL.md): a short file that tells a coding agent how to look up an id, which command fits the project, and what the logos may be used for. The agent then works through the CLI (`list --json`, `info --json`, `add`), so it costs a few hundred tokens and only when a Vietnamese logo or icon comes up. Install it the way your agent likes:
+
+```bash
+npx skills add RinNguyens/vnlogos     # Claude Code, Codex, Cursor, Copilot, OpenCode and others
+npx vnlogos skill                     # just this project, in .claude/skills/vnlogos
+```
+
+In Claude Code it is also a plugin that updates with each release:
+
+```
+/plugin install vnlogos --marketplace RinNguyens/vnlogos
+```
+
+On versions before 2.1.275, run `/plugin marketplace add RinNguyens/vnlogos` first, then `/plugin install vnlogos@vnlogos`.
 
 ## Package
 
@@ -237,6 +255,7 @@ data/      brands.json, banks.json, dishes.json, lines.json
 logos/     brands/, banks/, dishes/, lines/
 src/       core.js (lookups, matchBrand), react.js (components)
 bin/       the CLI and the component writer
+skills/    the Agent Skill for coding agents (.claude-plugin/ makes it a Claude Code plugin)
 scripts/   build, test, readme, native, registry, web-assets, redirect
 registry/  the shadcn registry items, one React component each (registry.json lists them)
 web/       the website: TanStack Start, React and shadcn/ui, prerendered to static HTML
@@ -295,6 +314,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 ```
 
 - iOS, macOS (SwiftUI) và Android (Jetpack Compose): thêm Swift Package `https://github.com/RinNguyens/vnlogos` hoặc `com.github.RinNguyens:vnlogos` qua JitPack, rồi dùng `BrandTile("gs25")`, `LineIcon("khue-van-cac")`. Xem [phần Swift và Android](#swift-and-android).
+- AI agent (Claude Code, Codex, Cursor…): `npx skills add RinNguyens/vnlogos` hoặc `npx vnlogos skill` để agent tự tìm đúng logo, icon và thêm vào dự án. Xem [phần AI agents](#ai-agents).
 - Python: `pip install vnlogos`, dùng được offline, có sẵn `match_brand()` để gắn thương hiệu cho cả file sao kê. Xem [phần Python](#python).
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
