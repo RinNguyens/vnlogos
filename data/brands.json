@@ -1402,6 +1402,38 @@
     "website": "https://www.mercedes-benz.com.vn/"
   },
   {
+    "id": "viettel-post",
+    "name": "Viettel Post",
+    "mark": "VTP",
+    "background": "#EC1B2E",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "viettelpost",
+      "buu chinh viettel"
+    ],
+    "category": "Delivery & logistics",
+    "mccs": [
+      "4215"
+    ],
+    "website": "https://viettelpost.com.vn/"
+  },
+  {
+    "id": "ghn",
+    "name": "GHN",
+    "mark": "GHN",
+    "background": "#FF5200",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "giao hang nhanh",
+      "ghn express"
+    ],
+    "category": "Delivery & logistics",
+    "mccs": [
+      "4215"
+    ],
+    "website": "https://ghn.vn/"
+  },
+  {
     "id": "the-gioi-di-dong",
     "name": "Thế Giới Di Động",
     "mark": "TGDĐ",

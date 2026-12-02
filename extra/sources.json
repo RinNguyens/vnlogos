@@ -4362,5 +4362,22 @@
       "tile": "logos/mang-xa-hoi/x-tile.svg"
     },
     "notes": "Official X logo (1200x1227) linked from about.x.com, served from X's Sanity CMS; fill turned white. Tile: the logo 303 px wide on black, the size and place of the X on the Google Play icon (com.twitter.android, X Corp.). The Play icon draws a heavier X, and is only published as a JPEG, so the tile follows the official vector. logos/brands/x.png is rendered from the tile."
+  },
+  {
+    "id": "viettel-post",
+    "name": "Viettel Post",
+    "group": "Giao hàng & vận chuyển",
+    "mccs": [
+      "4215"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Viettel_Post_logo.svg",
+    "tile_background": "#EC1B2E",
+    "files": {
+      "logo": "logos/giao-hang/viettel-post.svg",
+      "tile": "logos/giao-hang/viettel-post-tile.svg"
+    },
+    "notes": "Red 'viettel' and black 'post' wordmark, vectorised on Commons from the Viettel Post 2021 annual report (https://viettelpost.com.vn/bao-cao-thuong-nien/bao-cao-thuong-nien-nam-2021/). Inkscape metadata and the page-sized clip path removed; paths and colours unchanged (#EC1B2E, #000000). Tile: the whole wordmark white, 400 px wide on Viettel Post red #EC1B2E, like the Viettel tile. logos/brands/viettel-post.png is rendered from the tile."
   }
 ]
