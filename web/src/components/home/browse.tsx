@@ -1,9 +1,9 @@
-// Browse (#logos): search the whole library, filter by category, colour or mono. With nothing
-// typed it shows SAMPLE cards picked at random (a fixed seed until Shuffle, so the server and the
-// first paint in the browser agree); a search shows every hit.
+// Browse (#logos): search the whole library, filter by category, colour or mono, PAGE cards at a
+// time. With nothing typed the library comes in a random order (a fixed seed until Shuffle, so the
+// server and the first paint in the browser agree); a search lists its hits in rank order.
 import { useEffect, useMemo, useState } from "react"
 import { Link, useLocation } from "@tanstack/react-router"
-import { SearchIcon, ShuffleIcon } from "lucide-react"
+import { ChevronLeftIcon, ChevronRightIcon, SearchIcon, ShuffleIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
@@ -15,8 +15,9 @@ import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { Sec, SecHead } from "./section"
 
-export const SAMPLE = 60
-// Line icons are two thirds of the library, so "All" takes a share of each kind, then mixes them.
+/** Cards per page: eight rows of seven on a wide screen. */
+export const PAGE = 56
+// Line icons are two thirds of the library, so "All" deals the kinds out in these shares per 60 cards.
 const SHARE = { brand: 28, line: 14, dish: 9, bank: 9 } as const
 
 function entryOf(it: Item): Entry {
@@ -35,15 +36,58 @@ function makeRank(seeded: boolean): Rank {
 }
 const SEEDED = makeRank(true)
 
-function pickSample(pool: Item[], cat: string, rank: Rank) {
+/**
+ * The whole pool in random order. For "All", each kind is spread out by its share, so every page
+ * mixes brands, icons, dishes and banks; other digits of the same random number jitter the mix.
+ */
+function shuffled(pool: Item[], cat: string, rank: Rank) {
   const sorted = [...pool].sort((a, b) => rank.get(a.key)! - rank.get(b.key)!)
-  if (cat !== "all") return sorted.slice(0, SAMPLE)
-  const out: Item[] = []
-  for (const [kind, n] of Object.entries(SHARE)) out.push(...sorted.filter((it) => it.kind === kind).slice(0, n))
-  for (const it of sorted) if (out.length < SAMPLE && !out.includes(it)) out.push(it)
-  // Re-mix by other digits of the same random number, so the kinds interleave but stay put until Shuffle.
-  const mix = (it: Item) => (rank.get(it.key)! * 1e4) % 1
-  return out.sort((a, b) => mix(a) - mix(b))
+  if (cat !== "all") return sorted
+  const nth = new Map<string, number>()
+  const slot = new Map<string, number>()
+  for (const it of sorted) {
+    const i = nth.get(it.kind) ?? 0
+    nth.set(it.kind, i + 1)
+    slot.set(it.key, (i + ((rank.get(it.key)! * 1e4) % 1)) / SHARE[it.kind])
+  }
+  return sorted.sort((a, b) => slot.get(a.key)! - slot.get(b.key)!)
+}
+
+/** Page numbers to show: the first, the last, and the current one with a neighbour each side. */
+function pageList(page: number, pages: number): (number | "gap")[] {
+  const keep = [...new Set([1, page - 1, page, page + 1, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)
+  const out: (number | "gap")[] = []
+  keep.forEach((n, i) => {
+    if (i && n - keep[i - 1] === 2) out.push(n - 1)
+    else if (i && n - keep[i - 1] > 2) out.push("gap")
+    out.push(n)
+  })
+  return out
+}
+
+function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (n: number) => void }) {
+  const t = useT()
+  if (pages < 2) return null
+  const cell = "grid size-8 place-items-center rounded-lg font-mono text-[12.5px] transition-colors"
+  return (
+    <nav aria-label={t("Pages", "Phân trang")} className="mt-7 flex items-center justify-center gap-1">
+      <Button variant="outline" size="icon" disabled={page === 1} onClick={() => onPage(page - 1)} aria-label={t("Previous page", "Trang trước")}>
+        <ChevronLeftIcon />
+      </Button>
+      {pageList(page, pages).map((n, i) => n === "gap"
+        ? <span key={`gap${i}`} aria-hidden="true" className={cn(cell, "w-5 text-muted-foreground")}>…</span>
+        : (
+          <button
+            key={n} type="button" onClick={() => onPage(n)} aria-current={n === page ? "page" : undefined}
+            aria-label={t(`Page ${n}`, `Trang ${n}`)}
+            className={cn(cell, n === page ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted hover:text-foreground")}
+          >{n}</button>
+        ))}
+      <Button variant="outline" size="icon" disabled={page === pages} onClick={() => onPage(page + 1)} aria-label={t("Next page", "Trang sau")}>
+        <ChevronRightIcon />
+      </Button>
+    </nav>
+  )
 }
 
 const counts = new Map(categories.map((c) => [c, brands.filter((b) => b.category === c).length]))
@@ -55,6 +99,9 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   const [cat, setCat] = useState("all")
   const [mono, setMono] = useState(false)
   const [rank, setRank] = useState<Rank>(SEEDED)
+  const [page, setPage] = useState(1)
+  // A new search, category or shuffle starts again from the first page.
+  useEffect(() => setPage(1), [q, cat, rank])
 
   const chips: [string, string, number][] = [
     ["all", t("All", "Tất cả"), ALL],
@@ -64,17 +111,26 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
     ["Line icons", catName(lang, "Line icons"), lines.length],
   ]
 
-  const { shown, sampled, pool } = useMemo(() => {
+  const { hits, random } = useMemo(() => {
     const inCat = items.filter((it) => cat === "all" || it.group === cat)
-    let hits = search(q, inCat)
-    const isSample = !q.trim() && hits.length > SAMPLE
-    if (isSample) hits = pickSample(inCat, cat, rank)
-    return { shown: hits, sampled: isSample, pool: inCat }
+    const isRandom = !q.trim()
+    return { hits: isRandom ? shuffled(inCat, cat, rank) : search(q, inCat), random: isRandom }
   }, [q, cat, rank])
 
-  const countText = sampled
-    ? fill(t("{n} of {m}, at random", "{n} / {m}, chọn ngẫu nhiên"), { n: SAMPLE, m: pool.length })
-    : shown.length === 1 ? "1 logo" : fill(t("{n} logos", "{n} logo"), { n: shown.length })
+  const pages = Math.max(1, Math.ceil(hits.length / PAGE))
+  const at = Math.min(page, pages)
+  const shown = hits.slice((at - 1) * PAGE, at * PAGE)
+  const goTo = (n: number) => {
+    setPage(n)
+    requestAnimationFrame(() => document.getElementById("logos")?.scrollIntoView({ behavior: "smooth" }))
+  }
+
+  const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
+  const countText = hits.length === 0 ? fill(t("{n} logos", "{n} logo"), { n: 0 })
+    : random ? fill(t("{a}–{b} of {m}, in random order", "{a}–{b} / {m}, thứ tự ngẫu nhiên"), { a: from, b: to, m: hits.length })
+    : hits.length === 1 ? "1 logo"
+    : pages > 1 ? fill(t("{a}–{b} of {m} logos", "{a}–{b} / {m} logo"), { a: from, b: to, m: hits.length })
+    : fill(t("{n} logos", "{n} logo"), { n: hits.length })
 
   // A category picked on another page arrives as #logos?cat=… (and a search as &q=…).
   const hash = useLocation({ select: (l) => l.hash })
@@ -94,7 +150,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       <SecHead
         eyebrow={t("Browse", "Duyệt")} id="logos-title"
         title={t(`Search ${ALL} logos and icons`, `Tìm trong ${ALL} logo và icon`)}
-        lead={t(`${SAMPLE} picked at random from the whole library. Search by name, place or MCC to find any of the rest, or shuffle for another ${SAMPLE}.`, `${SAMPLE} logo chọn ngẫu nhiên từ cả thư viện. Tìm theo tên, địa danh hay mã MCC để ra bất kỳ logo nào còn lại, hoặc xáo để xem ${SAMPLE} logo khác.`)}
+        lead={t(`The whole library, ${PAGE} to a page in random order. Search by name, place or MCC, or shuffle for a new order.`, `Cả thư viện, ${PAGE} logo mỗi trang theo thứ tự ngẫu nhiên. Tìm theo tên, địa danh hay mã MCC, hoặc xáo để đổi thứ tự.`)}
       />
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
         <label className="contents">
@@ -117,7 +173,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
           <ToggleGroupItem value="color" className="h-9 px-3 text-[13px] data-[state=on]:bg-accent data-[state=on]:text-foreground">{t("Color", "Màu")}</ToggleGroupItem>
           <ToggleGroupItem value="mono" className="h-9 px-3 text-[13px] data-[state=on]:bg-accent data-[state=on]:text-foreground">{t("Mono", "Một màu")}</ToggleGroupItem>
         </ToggleGroup>
-        {sampled && (
+        {random && (
           <Button variant="outline" id="shuffle" className="h-9 px-3 text-[13px]" onClick={() => setRank(makeRank(false))}>
             <ShuffleIcon data-icon="inline-start" />{t("Shuffle", "Xáo")}
           </Button>
@@ -139,8 +195,8 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
         ))}
       </ToggleGroup>
 
-      <LogoGrid className={cn("grid-cols-2 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(156px,1fr))]")}>
-        {cat === "all" && !q.trim() && <SponsorCells samples />}
+      <LogoGrid className="grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
+        {cat === "all" && random && at === 1 && <SponsorCells samples />}
         {shown.map((it) => <LogoCard key={it.key} entry={entryOf(it)} mono={mono} />)}
         {shown.length === 0 && (
           <p id="empty" className="col-span-full py-14 text-center text-muted-foreground">
@@ -149,6 +205,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
           </p>
         )}
       </LogoGrid>
+      <Pager page={at} pages={pages} onPage={goTo} />
     </Sec>
   )
 }

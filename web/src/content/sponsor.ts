@@ -70,6 +70,7 @@ export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { 
   { icon: "gom-bat-trang", name: { en: "Developer tools", vi: "Công cụ cho dev" }, line: { en: "APIs, SDKs and tools people build with.", vi: "API, SDK và công cụ để làm sản phẩm." } },
   { icon: "dinh-dinh-bang-tu-son", name: { en: "Communities & events", vi: "Cộng đồng & sự kiện" }, line: { en: "Meetups, conferences, hackathons.", vi: "Meetup, hội thảo, hackathon." } },
   { icon: "cho-ben-thanh", name: { en: "Tech hiring", vi: "Tuyển dụng IT" }, line: { en: "Reach developers while they work.", vi: "Gặp dev đúng lúc họ đang làm việc." } },
+  { icon: "chua-mot-cot", name: { en: "Fintech & payments", vi: "Fintech & thanh toán" }, line: { en: "Payment APIs developers ship with.", vi: "API thanh toán để dev tích hợp." } },
 ]
 
 /** Di sản previews, served from the private R2 bucket at /art/pro/<path>.png (worker/index.js), with their names. */
