@@ -107,6 +107,7 @@
     "dist",
     "logos",
     "bin",
+    "skills",
     "TRADEMARKS.md"
   ],
   "scripts": {
