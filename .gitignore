@@ -26,4 +26,6 @@ native/android/local.properties
 # Python builds
 /build/
 /python/src/*.egg-info/
+/python/src/vnlogos/meta.json
+/python/src/vnlogos/logos/
 __pycache__/

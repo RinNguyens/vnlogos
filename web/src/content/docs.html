@@ -15,6 +15,7 @@
       <a href="#react">React helpers</a>
       <a href="#vue-svelte">Vue and Svelte</a>
       <a href="#native">Swift and Android</a>
+      <a href="#python">Python</a>
       <a href="#dishes">Dishes</a>
       <h5>More</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -38,7 +39,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 
 &lt;VcbLogo height={24} /&gt;
 &lt;HighlandsLogo size={40} /&gt;</pre>
-    <p>On Vue or Svelte? The same command writes <code>.vue</code> or <code>.svelte</code> files, and the package has <a href="#vue-svelte">components for both</a>. On iOS or Android, use the <a href="#native">Swift package or Android library</a>. For anything else, install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+    <p>On Vue or Svelte? The same command writes <code>.vue</code> or <code>.svelte</code> files, and the package has <a href="#vue-svelte">components for both</a>. On iOS or Android, use the <a href="#native">Swift package or Android library</a>; in Python, the <a href="#python">Python package</a>. For anything else, install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">The npx CLI</h2>
     <p>No install needed. Every command works with <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> and <code>bunx</code>.</p>
@@ -196,6 +197,19 @@ LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
 
 VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
     <p>Line icons follow the foreground colour (SwiftUI) or <code>LocalContentColor</code> (Compose) unless you pass a colour. <code>BankLogo</code> in mono draws the wordmark in one colour; banks without a file show their name.</p>
+
+    <h2 id="python">Python</h2>
+    <p>The same catalog, logo files and statement matcher for Python 3.10 and newer. The package carries every file, works offline and has no dependencies.</p>
+    <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+
+match_brand("POS GS25 HCM")["id"]               # "gs25"
+logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
+data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
+inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
+    <p><code>data_uri()</code> is for HTML email, PDF reports and notebooks; <code>inline_svg()</code> gives markup that takes the text colour around it. <code>read_logo()</code> returns the file's bytes. To tag a whole statement with pandas:</p>
+    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p>Entries are dictionaries with the same keys as the npm package, typed as <code>Brand</code>, <code>Bank</code>, <code>Dish</code> and <code>Line</code>. The full API is in the <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">Python README</a>.</p>
 
     <h2 id="dishes">Dishes</h2>
     <p>{{DISHES}} dishes from the three regions, drawn for vnlogos. Each has an icon (<code>dishes/&lt;id&gt;.svg</code>, the dish on a clear ground) and a seal (<code>dishes/&lt;id&gt;-seal.svg</code>, a round stamp with its name and hometown). Both are SVG, 200 × 200.</p>

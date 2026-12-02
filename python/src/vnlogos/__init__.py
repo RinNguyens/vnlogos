@@ -1,6 +1,8 @@
 """Vietnamese logos, dishes, line icons and merchant statement matching."""
 
+import base64
 import json
+import re
 import unicodedata
 from collections.abc import Mapping
 from copy import deepcopy
@@ -10,15 +12,26 @@ from importlib.resources import files
 from itertools import groupby
 from typing import Any
 
+from ._types import Bank, BankLogos, Brand, Dish, DishLogos, Line, LogoFile
+
 __all__ = [
     "__version__",
+    "Bank",
+    "BankLogos",
+    "Brand",
+    "Dish",
+    "DishLogos",
+    "Line",
+    "LogoFile",
     "banks",
     "brands",
+    "data_uri",
     "dishes",
     "get_bank",
     "get_brand",
     "get_dish",
     "get_line",
+    "inline_svg",
     "lines",
     "logo_url",
     "match_brand",
@@ -38,51 +51,55 @@ def _catalog() -> dict[str, dict[str, Entry]]:
     return {kind: {entry["id"]: entry for entry in data[kind]} for kind in KINDS}
 
 
-def brands() -> list[Entry]:
+def brands() -> list[Brand]:
     """List merchant brands in catalog order."""
     return deepcopy(list(_catalog()["brands"].values()))
 
 
-def banks() -> list[Entry]:
+def banks() -> list[Bank]:
     """List banks in catalog order."""
     return deepcopy(list(_catalog()["banks"].values()))
 
 
-def dishes() -> list[Entry]:
+def dishes() -> list[Dish]:
     """List dishes in catalog order."""
     return deepcopy(list(_catalog()["dishes"].values()))
 
 
-def lines() -> list[Entry]:
+def lines() -> list[Line]:
     """List line icons in catalog order."""
     return deepcopy(list(_catalog()["lines"].values()))
 
 
-def get_brand(id: str) -> Entry | None:
+def get_brand(id: str) -> Brand | None:
     """Look up a brand by its catalog ID."""
     return deepcopy(_catalog()["brands"].get(id))
 
 
-def get_bank(id: str) -> Entry | None:
+def get_bank(id: str) -> Bank | None:
     """Look up a bank by its short code."""
     return deepcopy(_catalog()["banks"].get(id))
 
 
-def get_dish(id: str) -> Entry | None:
+def get_dish(id: str) -> Dish | None:
     """Look up a dish by its catalog ID."""
     return deepcopy(_catalog()["dishes"].get(id))
 
 
-def get_line(id: str) -> Entry | None:
+def get_line(id: str) -> Line | None:
     """Look up a line icon by its catalog ID."""
     return deepcopy(_catalog()["lines"].get(id))
 
 
-def _logo_file(entry: Mapping[str, Any] | None, variant: str) -> str | None:
+def _logo(entry: Mapping[str, Any] | None, variant: str) -> Mapping[str, Any] | None:
     if not entry:
         return None
     logos = entry.get("logos", {})
-    logo = entry.get("logo") or logos.get(variant) or logos.get("color") or logos.get("icon")
+    return entry.get("logo") or logos.get(variant) or logos.get("color") or logos.get("icon")
+
+
+def _logo_file(entry: Mapping[str, Any] | None, variant: str) -> str | None:
+    logo = _logo(entry, variant)
     return logo["file"] if logo else None
 
 
@@ -114,6 +131,33 @@ def read_logo(entry: Mapping[str, Any] | None, variant: str = "color") -> bytes 
     return files(__name__).joinpath("logos", *file.split("/")).read_bytes()
 
 
+def data_uri(entry: Mapping[str, Any] | None, variant: str = "color") -> str | None:
+    """The selected logo as a base64 ``data:`` URI for HTML email, PDFs and notebooks."""
+    content = read_logo(entry, variant)
+    if content is None:
+        return None
+    mime = "image/svg+xml" if _logo(entry, variant)["format"] == "svg" else "image/png"
+    return f"data:{mime};base64,{base64.b64encode(content).decode('ascii')}"
+
+
+# Anything before the <svg> tag: XML declaration, editor comments, DOCTYPE.
+_PROLOG = re.compile(r"^(?:\s+|<\?.*?\?>|<!--.*?-->|<!DOCTYPE[^>]*>)*", re.DOTALL)
+
+
+def inline_svg(entry: Mapping[str, Any] | None, variant: str = "color") -> str | None:
+    """The selected logo's SVG markup, ready to put in HTML, or ``None`` for a PNG logo.
+
+    Line icons use ``currentColor``, so inline markup takes the surrounding text colour.
+    """
+    logo = _logo(entry, variant)
+    if logo is None or logo["format"] != "svg":
+        return None
+    content = read_logo(entry, variant)
+    if content is None:
+        return None
+    return _PROLOG.sub("", content.decode("utf-8"), count=1)
+
+
 def tokens(text: str | None) -> list[str]:
     """Split text into lowercase words without Vietnamese accents."""
     if text is None:
@@ -143,7 +187,7 @@ def _first_index(needle: tuple[str, ...], words: tuple[str, ...]) -> int | None:
     return None
 
 
-def match_brand(merchant: str | None) -> Entry | None:
+def match_brand(merchant: str | None) -> Brand | None:
     """Match a statement name by earliest token position, then longest alias."""
     words = tuple(tokens(merchant))
     if not words:
