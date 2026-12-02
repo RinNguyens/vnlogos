@@ -1,0 +1,6 @@
+include package.json
+include scripts/build.mjs
+recursive-include data *.json
+recursive-include logos *.png *.svg
+include native/fixtures/match.json
+recursive-include python/tests *.py
