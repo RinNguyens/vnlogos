@@ -26,6 +26,7 @@
 <p align="center">
   <a href="https://vnlogos.com/"><b>vnlogos.com</b></a> ·
   <a href="https://vnlogos.com/icons/">Line icons</a> ·
+  <a href="https://vnlogos.com/di-san/">Heritage</a> ·
   <a href="https://vnlogos.com/docs/">Docs</a> ·
   <a href="https://www.npmjs.com/package/vnlogos">npm</a> ·
   <a href="#swift-and-android">Swift &amp; Android</a> ·
@@ -34,7 +35,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/"><img src=".github/readme/readme-website.jpg" width="820" alt="The vnlogos.com home page: a searchable library of Vietnamese brand logos, banks, dishes and line icons"></a>
+  <a href="https://vnlogos.com/"><img src=".github/readme/readme-website.jpg" width="820" alt="The vnlogos.com home page: Vietnamese logos and icons, ready for your app. A search box, an install snippet for npm, pnpm, yarn and bun, and brand tiles circling a Đông Sơn drum"></a>
 </p>
 
 ---
@@ -226,11 +227,15 @@ Each entry has the province after the merger, the province before it and the pla
 
 **[vnlogos.com](https://vnlogos.com/)** is the home of the library, in English and [Vietnamese](https://vnlogos.com/vi/):
 
-- every logo, dish and line icon in one searchable grid, with accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>);
-- a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package or plain HTML;
+- a home page with search and the install command for npm, pnpm, yarn or bun, one click to copy;
+- every logo, dish and line icon in one searchable grid of equal cards, seven to a row and split into pages, with accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>);
+- a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package, Vue, Svelte, Swift, Kotlin or plain HTML;
 - the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
 - Logo Studio, to restyle a dish or a line icon and download it as SVG or PNG;
-- the [docs](https://vnlogos.com/docs/), and a [request page](https://vnlogos.com/request/) for the logo your app is missing.
+- [Heritage](https://vnlogos.com/di-san/), every province's illustrated icons and seals to browse and buy (see [vnlogos Pro](#vnlogos-pro)), and the [Tết Đinh Mùi 2027](https://vnlogos.com/tet/) page;
+- the [docs](https://vnlogos.com/docs/), a [request page](https://vnlogos.com/request/) for the logo your app is missing, and a [sponsor page](https://vnlogos.com/sponsor/).
+
+Copy buttons still copy where the browser or an embedded view denies the Clipboard API.
 
 Every logo and line icon is also a shadcn registry item. The registry is this repository ([`registry.json`](registry.json)), so the shadcn CLI reads it from GitHub:
 
@@ -246,7 +251,7 @@ The site has no accounts, cookies or ads. It counts page views, copies and downl
 
 ## vnlogos Pro
 
-The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package. `extra/pro/` keeps the catalogue; the watermarked previews are served from a private bucket at `vnlogos.com/art/pro/`, and a few of them appear on the sponsor page.
+The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package. The [Heritage page](https://vnlogos.com/di-san/) shows all 31 provinces, 16 icons and 4 seals each, filtered by area or by what is drawn; open a province to see every drawing with its place, then buy it alone or take the whole set. Payment goes through Polar. `extra/pro/` keeps the catalogue; the watermarked previews are served from a private bucket at `vnlogos.com/art/pro/`.
 
 ## Development
 
@@ -317,10 +322,10 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 - AI agent (Claude Code, Codex, Cursor…): `npx skills add RinNguyens/vnlogos` hoặc `npx vnlogos skill` để agent tự tìm đúng logo, icon và thêm vào dự án. Xem [phần AI agents](#ai-agents).
 - Python: `pip install vnlogos`, dùng được offline, có sẵn `match_brand()` để gắn thương hiệu cho cả file sao kê. Xem [phần Python](#python).
 
-- Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
+- Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn và line icon; trang chủ có sẵn lệnh cài cho npm, pnpm, yarn và bun; chỉnh màu, nền, viền trong Logo Studio; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
 - `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 513 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
-- Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro), tạm thời chưa có trên website.
+- Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro): xem đủ 31 tỉnh, mỗi tỉnh 16 icon và 4 con dấu, rồi mua lẻ hoặc cả bộ ở trang [Di sản](https://vnlogos.com/vi/di-san/). Bộ Tết Đinh Mùi 2027 ở [trang Tết](https://vnlogos.com/vi/tet/).
 - Muốn ủng hộ dự án? Xem [vnlogos.com/vi/sponsor](https://vnlogos.com/vi/sponsor/): ủng hộ bằng tiền, hoặc thả sao, chia sẻ, gửi yêu cầu logo.
 - Website không có tài khoản, cookie hay quảng cáo; chỉ đếm lượt xem, chép và tải theo từng logo, không biết ai làm ([quyền riêng tư](https://vnlogos.com/vi/privacy/)).
 
