@@ -24,24 +24,46 @@ export function pageItem(pathname: string): string {
 }
 
 /**
- * Copies text (or a promise of text: Safari keeps the user gesture while a file loads) and says
- * so in a toast. `track` counts it, e.g. ["copy-svg", "vcb"].
+ * Copies text with the old select-and-copy command, for browsers and embedded views that deny the
+ * Clipboard API ("Write permission denied"). Needs the click's user activation, like the API.
  */
-export async function copyText(text: string | Promise<string>, label: string, failLabel: string, track?: [Action, string]) {
+function copyBySelection(text: string) {
+  const back = document.activeElement as HTMLElement | null
+  const area = Object.assign(document.createElement("textarea"), { value: text, readOnly: true })
+  area.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none"
+  document.body.append(area)
+  area.select()
+  const ok = document.execCommand("copy")
+  area.remove()
+  back?.focus({ preventScroll: true })
+  if (!ok) throw new Error("copy command refused")
+}
+
+/**
+ * Copies text (or a promise of text: Safari keeps the user gesture while a file loads) and says
+ * so in a toast. A plain string goes straight to writeText, inside the click. When the Clipboard
+ * API is denied, it falls back to the select-and-copy command. `track` counts it, e.g.
+ * ["copy-svg", "vcb"]. Resolves to whether the text was copied.
+ */
+export async function copyText(text: string | Promise<string>, label: string, failLabel: string, track?: [Action, string]): Promise<boolean> {
+  const done = () => {
+    toast(label)
+    if (track) count(...track)
+    return true
+  }
   try {
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- clipboard.write is missing in older browsers
     if (typeof text !== "string" && typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
       await navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((s) => new Blob([s], { type: "text/plain" })) })])
-    } else await navigator.clipboard.writeText(await text)
-    toast(label)
-    if (track) count(...track)
+    } else await navigator.clipboard.writeText(typeof text === "string" ? text : await text)
+    return done()
   } catch {
     try {
-      await navigator.clipboard.writeText(await text)
-      toast(label)
-      if (track) count(...track)
+      copyBySelection(await text)
+      return done()
     } catch {
       toast.error(failLabel)
+      return false
     }
   }
 }

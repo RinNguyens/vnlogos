@@ -36,7 +36,7 @@ export function CopyButton({ text, label, className, track }: {
           variant="ghost" size="icon-sm" className={cn("text-muted-foreground hover:text-foreground", className)} aria-label={name}
           onClick={async () => {
             const v = typeof text === "function" ? text() : text
-            await copyText(v instanceof Promise ? v : Promise.resolve(v), t("Copied", "Đã chép"), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), track)
+            if (!(await copyText(v, t("Copied", "Đã chép"), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), track))) return
             setDone(true)
             setTimeout(() => setDone(false), 1400)
           }}
