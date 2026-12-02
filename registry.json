@@ -11464,6 +11464,30 @@
       ]
     },
     {
+      "name": "youtube",
+      "type": "registry:component",
+      "title": "YouTube logo",
+      "description": "YouTube shows up on Vietnamese card statements under entertainment, usually with MCC 7832 or 5968. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/youtube.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zalo",
+      "type": "registry:component",
+      "title": "Zalo logo",
+      "description": "Zalo shows up on Vietnamese card statements under social & ads, usually with MCC 7311. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/zalo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "zalopay",
       "type": "registry:component",
       "title": "Zalopay logo",

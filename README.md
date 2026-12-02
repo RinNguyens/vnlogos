@@ -43,7 +43,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 369 | 512 px square tile, in 34 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
+| **Merchant brands** | 371 | 512 px square tile, in 34 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 513 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces, plus a Tết set | MIT, drawn for vnlogos |
 
@@ -268,7 +268,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **369 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **371 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
@@ -340,7 +340,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (369)</b></summary>
+<summary><b>Brands · Thương hiệu (371)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -388,7 +388,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 
 **Social & ads** · MCC 7311
 
-<img src="logos/brands/facebook.png" width="36" height="36" alt="Facebook" title="Facebook (facebook)"> <img src="logos/brands/instagram.png" width="36" height="36" alt="Instagram" title="Instagram (instagram)"> <img src="logos/brands/tiktok.png" width="36" height="36" alt="TikTok" title="TikTok (tiktok)"> <img src="logos/brands/threads.png" width="36" height="36" alt="Threads" title="Threads (threads)"> <img src="logos/brands/x.png" width="36" height="36" alt="X" title="X (x)">
+<img src="logos/brands/facebook.png" width="36" height="36" alt="Facebook" title="Facebook (facebook)"> <img src="logos/brands/instagram.png" width="36" height="36" alt="Instagram" title="Instagram (instagram)"> <img src="logos/brands/tiktok.png" width="36" height="36" alt="TikTok" title="TikTok (tiktok)"> <img src="logos/brands/threads.png" width="36" height="36" alt="Threads" title="Threads (threads)"> <img src="logos/brands/x.png" width="36" height="36" alt="X" title="X (x)"> <img src="logos/brands/zalo.png" width="36" height="36" alt="Zalo" title="Zalo (zalo)">
 
 **E-wallets** · MCC 6540, 4829
 
@@ -412,7 +412,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 
 **Entertainment** · MCC 7832, 5968
 
-<img src="logos/brands/cgv.png" width="36" height="36" alt="CGV" title="CGV (cgv)"> <img src="logos/brands/lotte-cinema.png" width="36" height="36" alt="Lotte Cinema" title="Lotte Cinema (lotte-cinema)"> <img src="logos/brands/galaxy-cinema.png" width="36" height="36" alt="Galaxy Cinema" title="Galaxy Cinema (galaxy-cinema)"> <img src="logos/brands/bhd-star.png" width="36" height="36" alt="BHD Star" title="BHD Star (bhd-star)"> <img src="logos/brands/netflix.png" width="36" height="36" alt="Netflix" title="Netflix (netflix)"> <img src="logos/brands/spotify.png" width="36" height="36" alt="Spotify" title="Spotify (spotify)">
+<img src="logos/brands/cgv.png" width="36" height="36" alt="CGV" title="CGV (cgv)"> <img src="logos/brands/lotte-cinema.png" width="36" height="36" alt="Lotte Cinema" title="Lotte Cinema (lotte-cinema)"> <img src="logos/brands/galaxy-cinema.png" width="36" height="36" alt="Galaxy Cinema" title="Galaxy Cinema (galaxy-cinema)"> <img src="logos/brands/bhd-star.png" width="36" height="36" alt="BHD Star" title="BHD Star (bhd-star)"> <img src="logos/brands/netflix.png" width="36" height="36" alt="Netflix" title="Netflix (netflix)"> <img src="logos/brands/spotify.png" width="36" height="36" alt="Spotify" title="Spotify (spotify)"> <img src="logos/brands/youtube.png" width="36" height="36" alt="YouTube" title="YouTube (youtube)">
 
 **Fuel & travel** · MCC 5541, 4511, 4722
 

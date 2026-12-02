@@ -1276,6 +1276,23 @@
     "website": "https://x.com/"
   },
   {
+    "id": "zalo",
+    "name": "Zalo",
+    "mark": "Zalo",
+    "background": "#0068FF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "zalo ads",
+      "zalo oa",
+      "zalo official account"
+    ],
+    "category": "Social & ads",
+    "mccs": [
+      "7311"
+    ],
+    "website": "https://zalo.me/"
+  },
+  {
     "id": "momo",
     "name": "MoMo",
     "mark": "MoMo",
@@ -1716,6 +1733,25 @@
       "5968"
     ],
     "website": "https://www.spotify.com/vn-vi/"
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "mark": "YT",
+    "background": "#FFFFFF",
+    "foreground": "#FF0033",
+    "aliases": [
+      "youtube premium",
+      "youtubepremium",
+      "youtube music",
+      "yt premium"
+    ],
+    "category": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ],
+    "website": "https://www.youtube.com/"
   },
   {
     "id": "petrolimex",
