@@ -8,8 +8,18 @@ export type Action = "view" | "copy-svg" | "copy-url" | "copy-hex" | "copy-code"
 
 const counting = () => typeof location !== "undefined" && /^(www\.)?vnlogos\.com$/.test(location.hostname)
 
+// The same Copy and Download, as minkview custom events (its script counts page views itself).
+const EVENT_NAMES: Partial<Record<Action, string>> = {
+  "copy-svg": "Copy SVG", "copy-url": "Copy link", "copy-hex": "Copy colour", "copy-code": "Copy code", download: "Download",
+}
+declare global { interface Window { minkview?: (name: string, props?: Record<string, string>) => void } }
+
 export function count(a: Action, id = "") {
   if (!counting()) return
+  const name = EVENT_NAMES[a]
+  if (name) {
+    try { window.minkview?.(name, id ? { id: String(id).slice(0, 70) } : undefined) } catch { /* script blocked */ }
+  }
   let r = ""
   try { r = document.referrer ? new URL(document.referrer).hostname : "" } catch { /* bad referrer */ }
   try {
