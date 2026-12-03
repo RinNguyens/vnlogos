@@ -5212,6 +5212,18 @@
       ]
     },
     {
+      "name": "horsemoon",
+      "type": "registry:component",
+      "title": "Horsemoon logo",
+      "description": "Horsemoon shows up on Vietnamese card statements under finance & investing, usually with MCC 6211. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/horsemoon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "hou",
       "type": "registry:component",
       "title": "Đại học Mở Hà Nội logo",
