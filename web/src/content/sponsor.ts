@@ -79,8 +79,8 @@ export const promoDate = (day: string, vi: boolean) =>
 export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from <= day && day <= s.to)
 
 /**
- * Sample cards for the home grid while there are few sponsors: what kind of product fits, each with
- * one of our line icons on a gold coin as its logo, under the sponsor label. Real sponsors take their place.
+ * What kind of product fits a sponsor card, each with one of our line icons. The icons are the gold
+ * coins at the top of /sponsor/; the home grid shows only real sponsors.
  */
 export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { en: string; vi: string } }[] = [
   { icon: "khue-van-cac", name: { en: "Coding courses", vi: "Khoá học lập trình" }, line: { en: "Your course or bootcamp could sit here.", vi: "Khoá học, bootcamp của bạn có thể ở đây." } },
