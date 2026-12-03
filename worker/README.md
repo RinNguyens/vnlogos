@@ -89,7 +89,9 @@ From the repository folder; each command asks for the value and the Worker picks
 3. The page moves to `/sponsor/done/?code=…&t=…`: name, link, one line, email, and the logo. A logo
    already in the library puts the card up at once for the order's days (30, or 180 with the launch
    code). An upload goes to R2 under `sponsor-uploads/` and is mailed to the owner to redraw; the
-   buyer comes back to the same link to pick the redrawn logo, and the days start then.
+   buyer comes back to the same link to pick the redrawn logo, and the days start then. The buyer
+   gets no mail (Email Sending on this plan reaches only verified addresses), so the page asks
+   them to keep the link; the owner's mail has it too.
 4. `GET /api/sponsors` lists the running cards (cached a minute); every sponsor slot on the site
    reads it. The owner's email has a link to `/hooks/sponsor-off` that takes a card down.
 

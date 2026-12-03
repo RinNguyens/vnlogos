@@ -9,7 +9,8 @@
 //
 // Price and launch offer: web/src/content/sponsor-offer.json. Storage: D1 (binding DB, worker/schema.sql);
 // uploaded logos go to the private R2 bucket under sponsor-uploads/, never served. Mail goes out
-// through Email Sending (binding EMAIL) to NOTIFY_EMAIL and to the buyer; without the binding the
+// through Email Sending (binding EMAIL) to NOTIFY_EMAIL only (the plan sends only to verified
+// addresses, so the buyer gets no receipt: the page tells them to keep its link); without the binding the
 // rest still works. Polar is not used: its policy forbids selling sponsorship.
 
 import offer from "../web/src/content/sponsor-offer.json";
@@ -246,16 +247,6 @@ async function submit(req, env, ctx, url) {
     text: `${name}\n${site}\n${tagline}\n${email}\n\n${what}\n\nTắt thẻ: ${off}\nLink quản lý của người mua: ${manage}`,
     attachments: attachment ? [attachment] : undefined,
   }));
-  if (!old) {
-    const en = o.lang === "en";
-    ctx.waitUntil(mail(env, {
-      to: email,
-      subject: en ? `Your vnlogos sponsor card (${o.code})` : `Thẻ tài trợ vnlogos của bạn (${o.code})`,
-      text: en
-        ? `Thanks for sponsoring vnlogos.\n\n${live ? `Your card is live from ${from} to ${to}.` : "We got your logo and will redraw it for the library; your card goes up once you pick it."}\n\nChange your card or pick the logo later here: ${manage}\nKeep this link to yourself: it is the key to your card.`
-        : `Cảm ơn bạn đã tài trợ vnlogos.\n\n${live ? `Thẻ của bạn chạy từ ${from} đến ${to}.` : "Mình đã nhận logo và sẽ vẽ lại cho thư viện; thẻ lên ngay khi bạn chọn logo đó."}\n\nSửa thẻ hoặc chọn logo sau ở đây: ${manage}\nĐừng chia sẻ link này: nó là chìa khoá của thẻ.`,
-    }));
-  }
   return json({ ok: true, status: live ? "live" : "waiting", card: publicCard({ id, name, url: site, logo, tagline, from_day: from, to_day: to }) });
 }
 
