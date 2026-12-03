@@ -15,6 +15,10 @@
    would trace the 22% box instead, leaving a second outline around the tile on the checkered ground. */
 .lg-canvas .lg-sq { --sq-shadow: drop-shadow(0 16px 18px rgb(0 0 0 / .26)); width: min(190px, 46%); aspect-ratio: 1; height: auto; border-radius: 22%; filter: var(--sq-shadow); transition: filter .2s; }
 .lg-canvas .lg-sq.is-mono { filter: grayscale(1) contrast(1.05) var(--sq-shadow); }
+/* Tách nền: the tile with its ground taken out, no corners or shadow of its own; the tile dims while it is made. */
+.lg-canvas .lg-cut { width: min(230px, 56%); aspect-ratio: 1; height: auto; }
+.lg-canvas .lg-sq.is-busy, .lg-canvas .lg-wm.is-busy { opacity: .45; }
+.lg-canvas[data-bg="dark"] .lg-wm.is-cut { background: none; padding: 0; border-radius: 0; }
 .lg-canvas .lg-wm { width: min(420px, 82%); height: auto; max-height: 120px; object-fit: contain; }
 .lg-canvas[data-bg="dark"] .lg-wm { background: #fff; padding: 18px 22px; border-radius: 14px; }
 .lg-canvas .lg-wm-mask { display: none; width: min(420px, 82%); max-height: 120px; color: #111; }
