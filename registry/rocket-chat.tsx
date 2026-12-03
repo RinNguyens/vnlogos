@@ -1,0 +1,42 @@
+// Rocket.Chat logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDIzMCI+PHBhdGggZmlsbD0iI2Y1NDU1YyIgZD0iTTQuMjc4IDUuMTA4QzE3LjU2MS4zMjQgNDMuODYxLTUuMjQyIDczLjY5MiA5LjY4YTEwNi42IDEwNi42IDAgMCAxIDIyLjEyNiAxNi4zNzRjMTAuNDY3LTEuODkxIDIxLjI0OC0yLjg0NiAzMi4xOTItMi44NDYgMzIuNzU0IDAgNjMuODA4IDguNTg0IDg3LjQ0MyAyNC4xNjUgMTIuMjMzIDguMDc3IDIxLjk2MyAxNy42NTMgMjguOTA2IDI4LjQ3IDcuNzI1IDEyLjA1NyAxMS42NSAyNS4wMTMgMTEuNjQxIDM4LjkxNCAwIDEzLjUyLTMuOTE2IDI2LjQ5NC0xMS42NSAzOC41NDMtNi45NDMgMTAuODI2LTE2LjY3NCAyMC4zOTMtMjguOTA2IDI4LjQ3LTIzLjYyNiAxNS41OC01NC42OCAyNC4xNTUtODcuNDQ0IDI0LjE1NS0xMC45NDQgMC0yMS43MjUtLjk1Ni0zMi4xOTEtMi44NDZhMTA2LjYgMTA2LjYgMCAwIDEtMjIuMTI2IDE2LjM3NGMtMjkuODQyIDE0LjkyMi01Ni4xMzEgOS4zNTYtNjkuNDE0IDQuNTYzLTQuMzY0LTEuNTc1LTUuNzAyLTcuMTEzLTIuNDg0LTEwLjQ0NCA5LjM2OC05LjcgMjQuODY3LTI4Ljg4IDIxLjA1Ny00Ni4zMTRDOC4wMzIgMTUyLjA4OSAwIDEzMy43OTYgMCAxMTQuMzg2YzAtMTkuMDQ3IDguMDMxLTM3LjM0IDIyLjg1Mi01Mi41MiAzLjgxLTE3LjQzMy0xMS42ODktMzYuNjA0LTIxLjA1Ny00Ni4zMDQtMy4yMjgtMy4zMzItMS44OC04Ljg3OSAyLjQ4My0xMC40NTRtMTIyLjM5NSA0My42MzFjLTU3LjQ2OSAwLTEwNC4wNiAzMC4xNS0xMDQuMDYgNjcuMzM3IDAgMTYuMjAxIDguODQyIDMxLjA3NiAyMy41ODcgNDIuNjk1cTYuMjMgMTkuODY2LTcuMjk2IDQ0Ljc4NmMtLjQzLjgwMy0uODMgMS42MDQtMS4yNyAyLjM5NyA3LjczNS0uNjQgMTUuNTU2LTIuNzY5IDIzLjQ3Mi02LjY1NGE4Mi40IDgyLjQgMCAwIDAgMTYuNTk3LTEyLjM0NWw4Ljk5Ni04LjY3OWMxMi4zMDkgMy4zMTMgMjUuODEyIDUuMTQ2IDM5Ljk3NCA1LjE0NiA1Ny40NjggMCAxMDQuMDU5LTMwLjE0IDEwNC4wNjgtNjcuMzQ2IDAtMzcuMTg3LTQ2LjYtNjcuMzM3LTEwNC4wNjgtNjcuMzM3TTc2Ljg4MiAxMDAuNmM4LjQ3IDAgMTUuMzM2IDYuODM2IDE1LjMzNiAxNS4yNjZzLTYuODY2IDE1LjI2Ny0xNS4zMzYgMTUuMjY3LTE1LjMzNi02LjgzNi0xNS4zMzYtMTUuMjY3UzY4LjQxMiAxMDAuNiA3Ni44ODIgMTAwLjZtNDkuMzcgMGM4LjQ3IDAgMTUuMzM3IDYuODM2IDE1LjMzNyAxNS4yNjZzLTYuODY3IDE1LjI2Ny0xNS4zMzYgMTUuMjY3LTE1LjMzNy02LjgzNi0xNS4zMzctMTUuMjY3IDYuODY2LTE1LjI2NSAxNS4zMzctMTUuMjY1bTQ5LjM3IDBjOC40NiAwIDE1LjMzNiA2LjgzNiAxNS4zMzYgMTUuMjY2cy02Ljg2NiAxNS4yNjctMTUuMzM1IDE1LjI2Ny0xNS4zMzctNi44MzYtMTUuMzM3LTE1LjI2NyA2Ljg2Ni0xNS4yNjUgMTUuMzM3LTE1LjI2NSIvPjwvc3ZnPgo=";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMjIuOTA5IDguMzgxYy0uNjUxLTEuMDEtMS41NjQtMS45MDUtMi43MS0yLjY2LTIuMjE1LTEuNDU3LTUuMTI3LTIuMjU5LTguMTk3LTIuMjU5LTEuMDI3IDAtMi4wMzguMDktMy4wMTguMjY2YTEwIDEwIDAgMCAwLTIuMDc1LTEuNTNDNC4xMS44MDMgMS42NDYgMS4zMjMuNCAxLjc3YS41OTguNTk4IDAgMCAwLS4yMzMuOTc3Yy44NzkuOTA3IDIuMzMyIDIuNjk4IDEuOTc0IDQuMzI3Qy43NTMgOC40OTMgMCAxMC4yMDMgMCAxMS45ODJjMCAxLjgxNS43NTIgMy41MjQgMi4xNDIgNC45NDIuMzU3IDEuNjMtMS4wOTYgMy40MjEtMS45NzUgNC4zMjhhLjU5Ny41OTcgMCAwIDAgLjIzMy45NzdjMS4yNDUuNDQ4IDMuNzEuOTY4IDYuNTA4LS40MjdhMTAgMTAgMCAwIDAgMi4wNzUtMS41MyAxNyAxNyAwIDAgMCAzLjAxOC4yNjVjMy4wNzEgMCA1Ljk4My0uODAxIDguMTk3LTIuMjU3IDEuMTQ3LS43NTUgMi4wNi0xLjY1IDIuNzEtMi42NjFDMjMuNjMzIDE0LjQ5MyAyNCAxMy4yOCAyNCAxMi4wMTdjLjAwMS0xLjI5Ny0uMzY2LTIuNTA4LTEuMDkxLTMuNjM2TTExLjg3NSAxOC40MzdjLTEuMzI4IDAtMi41OTQtLjE3MS0zLjc0OC0uNDhsLS44NDQuODFhNy43IDcuNyAwIDAgMS0xLjU1NiAxLjE1NCA2LjEgNi4xIDAgMCAxLTIuMi42MjFxLjA2MS0uMTExLjExOS0uMjI0IDEuMjY3LTIuMzMuNjgzLTQuMTg2Yy0xLjM4Mi0xLjA4Ni0yLjIxMi0yLjQ3Ni0yLjIxMi0zLjk5IDAtMy40NzYgNC4zNjktNi4yOTQgOS43NTctNi4yOTRzOS43NTcgMi44MTggOS43NTcgNi4yOTRjLjAwMSAzLjQ3Ny00LjM2NyA2LjI5NS05Ljc1NiA2LjI5NW0tMy4yMjktNi4zMTVjMCAuNzg4LS42NDQgMS40MjctMS40MzggMS40MjdhMS40MzMgMS40MzMgMCAwIDEtMS40MzgtMS40MjdjMC0uNzg4LjY0NC0xLjQyNiAxLjQzOC0xLjQyNnMxLjQzOC42MzggMS40MzggMS40MjZtNC42MjcgMGMwIC43ODgtLjY0NCAxLjQyNy0xLjQzOCAxLjQyN2ExLjQzMyAxLjQzMyAwIDAgMS0xLjQzOC0xLjQyN2MwLS43ODguNjQ0LTEuNDI2IDEuNDM4LTEuNDI2czEuNDM4LjYzOCAxLjQzOCAxLjQyNm00LjYzIDBjMCAuNzg4LS42NDUgMS40MjctMS40MzkgMS40MjdhMS40MzMgMS40MzMgMCAwIDEtMS40MzgtMS40MjdjMC0uNzg4LjY0NC0xLjQyNiAxLjQzOC0xLjQyNnMxLjQzOC42MzggMS40MzggMS40MjZ6Ii8+PC9zdmc+Cg==\") center / contain no-repeat";
+
+export type RocketChatLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Rocket.Chat, brand colour #F5455C. */
+export function RocketChatLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Rocket.Chat", style, ...props }: RocketChatLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default RocketChatLogo;

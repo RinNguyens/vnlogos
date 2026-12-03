@@ -1,0 +1,43 @@
+// Devin logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI5NCI+PHRpdGxlPkRldmluPC90aXRsZT48cGF0aCBkPSJNMCA5OC41NzR2LTYwLjc0YTcuNDcgNy40NyAwIDAgMSAzLjczNi02LjQ3TDU2LjMyNCAxYTcuNDcgNy40NyAwIDAgMSA3LjQ3MyAwbDUyLjU4OCAzMC4zNjJhNy40NyA3LjQ3IDAgMCAxIDMuNzM2IDYuNDd2MzEuMDIxYy4yMyAxMC4zMDkgNS42NzggMjAuMjUgMTUuMjYgMjUuNzgzIDkuNTgyIDUuNTMxIDIwLjkxNiA1LjI3OCAyOS45NTkuMzI0bDI2Ljg2NC0xNS41MWE3LjQ3IDcuNDcgMCAwIDEgNy40NzIgMGw1Mi41ODkgMzAuMzYyYTcuNDcgNy40NyAwIDAgMSAzLjczNSA2LjQ3djYwLjcyNWE3LjQ3IDcuNDcgMCAwIDEtMy43MzUgNi40NzFsLTUyLjU5IDMwLjM2MmE3LjQ3IDcuNDcgMCAwIDEtNy40NyAwbC0yNi42NDgtMTUuMzg1Yy05LjA3Ny01LjA2OS0yMC41MTUtNS4zNzItMzAuMTczLjIwNC05LjU4MiA1LjUzMi0xNS4wMyAxNS40NzQtMTUuMjYgMjUuNzgydjMxLjAxMWE3LjQ3IDcuNDcgMCAwIDEtMy43MzcgNi40NzFMNjMuOCAyOTIuMjg2YTcuNDcgNy40NyAwIDAgMS03LjQ3MiAwTDMuNzM5IDI2MS45MjRBNy40OCA3LjQ4IDAgMCAxIDAgMjU1LjQ1NFYxOTQuNzNhNy40OCA3LjQ4IDAgMCAxIDMuNzM5LTYuNDcxbDUyLjU4OC0zMC4zNjJhNy40NyA3LjQ3IDAgMCAxIDcuNDcyIDBsMjYuOTI2IDE1LjU0NWM5LjAzMSA0LjkyIDIwLjMzMyA1LjE1OSAyOS44OTItLjM2IDkuNjU4LTUuNTc2IDE1LjExNC0xNS42MzMgMTUuMjYyLTI2LjAyOS0uMjMtMTAuMzA4LTUuNjc4LTIxLjMxNS0xNS4yNi0yNi44NDdzLTIwLjkxNi01LjI4LTI5Ljk1OC0uMzI1bC0yNi45ODggMTUuNjdhNy40NyA3LjQ3IDAgMCAxLTcuNTA5LS4wMDRsLTUyLjQ1LTMwLjUxNEE3LjQ3IDcuNDcgMCAwIDEgMCA5OC41NzQiLz48L3N2Zz4K";
+const dark = "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI5NCI+PHRpdGxlPkRldmluPC90aXRsZT48cGF0aCBkPSJNMCA5OC41NzR2LTYwLjc0YTcuNDcgNy40NyAwIDAgMSAzLjczNi02LjQ3TDU2LjMyNCAxYTcuNDcgNy40NyAwIDAgMSA3LjQ3MyAwbDUyLjU4OCAzMC4zNjJhNy40NyA3LjQ3IDAgMCAxIDMuNzM2IDYuNDd2MzEuMDIxYy4yMyAxMC4zMDkgNS42NzggMjAuMjUgMTUuMjYgMjUuNzgzIDkuNTgyIDUuNTMxIDIwLjkxNiA1LjI3OCAyOS45NTkuMzI0bDI2Ljg2NC0xNS41MWE3LjQ3IDcuNDcgMCAwIDEgNy40NzIgMGw1Mi41ODkgMzAuMzYyYTcuNDcgNy40NyAwIDAgMSAzLjczNSA2LjQ3djYwLjcyNWE3LjQ3IDcuNDcgMCAwIDEtMy43MzUgNi40NzFsLTUyLjU5IDMwLjM2MmE3LjQ3IDcuNDcgMCAwIDEtNy40NyAwbC0yNi42NDgtMTUuMzg1Yy05LjA3Ny01LjA2OS0yMC41MTUtNS4zNzItMzAuMTczLjIwNC05LjU4MiA1LjUzMi0xNS4wMyAxNS40NzQtMTUuMjYgMjUuNzgydjMxLjAxMWE3LjQ3IDcuNDcgMCAwIDEtMy43MzcgNi40NzFMNjMuOCAyOTIuMjg2YTcuNDcgNy40NyAwIDAgMS03LjQ3MiAwTDMuNzM5IDI2MS45MjRBNy40OCA3LjQ4IDAgMCAxIDAgMjU1LjQ1NFYxOTQuNzNhNy40OCA3LjQ4IDAgMCAxIDMuNzM5LTYuNDcxbDUyLjU4OC0zMC4zNjJhNy40NyA3LjQ3IDAgMCAxIDcuNDcyIDBsMjYuOTI2IDE1LjU0NWM5LjAzMSA0LjkyIDIwLjMzMyA1LjE1OSAyOS44OTItLjM2IDkuNjU4LTUuNTc2IDE1LjExNC0xNS42MzMgMTUuMjYyLTI2LjAyOS0uMjMtMTAuMzA4LTUuNjc4LTIxLjMxNS0xNS4yNi0yNi44NDdzLTIwLjkxNi01LjI4LTI5Ljk1OC0uMzI1bC0yNi45ODggMTUuNjdhNy40NyA3LjQ3IDAgMCAxLTcuNTA5LS4wMDRsLTUyLjQ1LTMwLjUxNEE3LjQ3IDcuNDcgMCAwIDEgMCA5OC41NzQiLz48L3N2Zz4K";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQiIHZpZXdCb3g9IjAgMCAyNTYgMjk0Ij48dGl0bGU+RGV2aW48L3RpdGxlPjxwYXRoIGQ9Ik0wIDk4LjU3NHYtNjAuNzRhNy40NyA3LjQ3IDAgMCAxIDMuNzM2LTYuNDdMNTYuMzI0IDFhNy40NyA3LjQ3IDAgMCAxIDcuNDczIDBsNTIuNTg4IDMwLjM2MmE3LjQ3IDcuNDcgMCAwIDEgMy43MzYgNi40N3YzMS4wMjFjLjIzIDEwLjMwOSA1LjY3OCAyMC4yNSAxNS4yNiAyNS43ODMgOS41ODIgNS41MzEgMjAuOTE2IDUuMjc4IDI5Ljk1OS4zMjRsMjYuODY0LTE1LjUxYTcuNDcgNy40NyAwIDAgMSA3LjQ3MiAwbDUyLjU4OSAzMC4zNjJhNy40NyA3LjQ3IDAgMCAxIDMuNzM1IDYuNDd2NjAuNzI1YTcuNDcgNy40NyAwIDAgMS0zLjczNSA2LjQ3MWwtNTIuNTkgMzAuMzYyYTcuNDcgNy40NyAwIDAgMS03LjQ3IDBsLTI2LjY0OC0xNS4zODVjLTkuMDc3LTUuMDY5LTIwLjUxNS01LjM3Mi0zMC4xNzMuMjA0LTkuNTgyIDUuNTMyLTE1LjAzIDE1LjQ3NC0xNS4yNiAyNS43ODJ2MzEuMDExYTcuNDcgNy40NyAwIDAgMS0zLjczNyA2LjQ3MUw2My44IDI5Mi4yODZhNy40NyA3LjQ3IDAgMCAxLTcuNDcyIDBMMy43MzkgMjYxLjkyNEE3LjQ4IDcuNDggMCAwIDEgMCAyNTUuNDU0VjE5NC43M2E3LjQ4IDcuNDggMCAwIDEgMy43MzktNi40NzFsNTIuNTg4LTMwLjM2MmE3LjQ3IDcuNDcgMCAwIDEgNy40NzIgMGwyNi45MjYgMTUuNTQ1YzkuMDMxIDQuOTIgMjAuMzMzIDUuMTU5IDI5Ljg5Mi0uMzYgOS42NTgtNS41NzYgMTUuMTE0LTE1LjYzMyAxNS4yNjItMjYuMDI5LS4yMy0xMC4zMDgtNS42NzgtMjEuMzE1LTE1LjI2LTI2Ljg0N3MtMjAuOTE2LTUuMjgtMjkuOTU4LS4zMjVsLTI2Ljk4OCAxNS42N2E3LjQ3IDcuNDcgMCAwIDEtNy41MDktLjAwNGwtNTIuNDUtMzAuNTE0QTcuNDcgNy40NyAwIDAgMSAwIDk4LjU3NCIvPjwvc3ZnPgo=\") center / contain no-repeat";
+
+export type DevinLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Devin. */
+export function DevinLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Devin", style, ...props }: DevinLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default DevinLogo;

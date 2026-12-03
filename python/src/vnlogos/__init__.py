@@ -1,4 +1,4 @@
-"""Vietnamese logos, dishes, line icons and merchant statement matching."""
+"""Vietnamese logos, dishes, line icons, tech logos and merchant statement matching."""
 
 import base64
 import json
@@ -12,7 +12,7 @@ from importlib.resources import files
 from itertools import groupby
 from typing import Any
 
-from ._types import Bank, BankLogos, Brand, Dish, DishLogos, Line, LogoFile
+from ._types import Bank, BankLogos, Brand, Dish, DishLogos, Line, LogoFile, Tech, TechCategory, TechLogos
 
 __all__ = [
     "__version__",
@@ -23,6 +23,9 @@ __all__ = [
     "DishLogos",
     "Line",
     "LogoFile",
+    "Tech",
+    "TechCategory",
+    "TechLogos",
     "banks",
     "brands",
     "data_uri",
@@ -31,23 +34,31 @@ __all__ = [
     "get_brand",
     "get_dish",
     "get_line",
+    "get_tech",
     "inline_svg",
     "lines",
     "logo_url",
     "match_brand",
     "read_logo",
+    "tech",
+    "tech_categories",
     "tokens",
 ]
 
 __version__ = version("vnlogos")
 
 Entry = dict[str, Any]
-KINDS = ("brands", "banks", "dishes", "lines")
+KINDS = ("brands", "banks", "dishes", "lines", "tech")
+
+
+@cache
+def _meta() -> dict[str, Any]:
+    return json.loads(files(__name__).joinpath("meta.json").read_text(encoding="utf-8"))
 
 
 @cache
 def _catalog() -> dict[str, dict[str, Entry]]:
-    data = json.loads(files(__name__).joinpath("meta.json").read_text(encoding="utf-8"))
+    data = _meta()
     return {kind: {entry["id"]: entry for entry in data[kind]} for kind in KINDS}
 
 
@@ -71,6 +82,16 @@ def lines() -> list[Line]:
     return deepcopy(list(_catalog()["lines"].values()))
 
 
+def tech() -> list[Tech]:
+    """List tech logos (languages, frameworks, cloud, dev tools) in catalog order."""
+    return deepcopy(list(_catalog()["tech"].values()))
+
+
+def tech_categories() -> list[TechCategory]:
+    """List the tech groups: ``{"slug": "languages", "name": "Languages"}``, …"""
+    return deepcopy(_meta()["techCategories"])
+
+
 def get_brand(id: str) -> Brand | None:
     """Look up a brand by its catalog ID."""
     return deepcopy(_catalog()["brands"].get(id))
@@ -89,6 +110,11 @@ def get_dish(id: str) -> Dish | None:
 def get_line(id: str) -> Line | None:
     """Look up a line icon by its catalog ID."""
     return deepcopy(_catalog()["lines"].get(id))
+
+
+def get_tech(id: str) -> Tech | None:
+    """Look up a tech logo by its catalog ID: ``get_tech("python")``."""
+    return deepcopy(_catalog()["tech"].get(id))
 
 
 def _logo(entry: Mapping[str, Any] | None, variant: str) -> Mapping[str, Any] | None:
@@ -147,7 +173,8 @@ _PROLOG = re.compile(r"^(?:\s+|<\?.*?\?>|<!--.*?-->|<!DOCTYPE[^>]*>)*", re.DOTAL
 def inline_svg(entry: Mapping[str, Any] | None, variant: str = "color") -> str | None:
     """The selected logo's SVG markup, ready to put in HTML, or ``None`` for a PNG logo.
 
-    Line icons use ``currentColor``, so inline markup takes the surrounding text colour.
+    Line icons and tech ``mono`` logos use ``currentColor``, so inline markup takes the
+    surrounding text colour.
     """
     logo = _logo(entry, variant)
     if logo is None or logo["format"] != "svg":

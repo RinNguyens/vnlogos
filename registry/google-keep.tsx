@@ -1,0 +1,42 @@
+// Google Keep logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDMyNiI+PHRpdGxlPkdvb2dsZSBLZWVwPC90aXRsZT48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Imdvb2dsZS1rZWVwLWEiIHgxPSI3MS44MyIgeDI9IjE1Ni44MyIgeTE9IjE0OCIgeTI9IjgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4xIiBzdG9wLWNvbG9yPSIjZmZlOTIxIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiNmZGQzMTMiLz48c3RvcCBvZmZzZXQ9Ii44NiIgc3RvcC1jb2xvcj0iI2ZmYmUwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnb29nbGUta2VlcC1jIiB4MT0iOTYiIHgyPSI5NiIgeTE9IjE0MC4wNCIgeTI9IjgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9Ii4xNiIgc3RvcC1jb2xvcj0iI2ZmZTkyMSIvPjxzdG9wIG9mZnNldD0iLjY0IiBzdG9wLWNvbG9yPSIjZmVjNzAwIi8+PHN0b3Agb2Zmc2V0PSIuOTYiIHN0b3AtY29sb3I9IiNmZmJlMDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZ29vZ2xlLWtlZXAtZiIgeDE9Ijk2IiB4Mj0iOTYiIHkxPSI1MS4xOSIgeTI9IjE0Mi44OSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjExIiBzdG9wLWNvbG9yPSIjZmZiOGRkIiBzdG9wLW9wYWNpdHk9IjAiLz48c3RvcCBvZmZzZXQ9Ii42OCIgc3RvcC1jb2xvcj0iI2ZmYjVlOCIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0iZ29vZ2xlLWtlZXAtZCIgd2lkdGg9IjIwMy4yIiBoZWlnaHQ9IjIzNS4yIiB4PSItNS42IiB5PSI2LjQiIGNvbG9yLWludGVycG9sYXRpb24tZmlsdGVycz0ic1JHQiIgZmlsdGVyVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48ZmVGbG9vZCBmbG9vZC1vcGFjaXR5PSIwIiByZXN1bHQ9IkJhY2tncm91bmRJbWFnZUZpeCIvPjxmZUJsZW5kIGluPSJTb3VyY2VHcmFwaGljIiBpbjI9IkJhY2tncm91bmRJbWFnZUZpeCIgcmVzdWx0PSJzaGFwZSIvPjxmZUdhdXNzaWFuQmx1ciByZXN1bHQ9ImVmZmVjdDFfZm9yZWdyb3VuZEJsdXJfMzc0ODdfMTY4OTYiIHN0ZERldmlhdGlvbj0iMjguOCIvPjwvZmlsdGVyPjxmaWx0ZXIgaWQ9Imdvb2dsZS1rZWVwLWUiIHdpZHRoPSI4OCIgaGVpZ2h0PSIxNDAiIHg9IjUyIiB5PSI1OCIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9InNoYXBlIi8+PGZlR2F1c3NpYW5CbHVyIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8zNzQ4N18xNjg5NiIgc3RkRGV2aWF0aW9uPSI2Ii8+PC9maWx0ZXI+PC9kZWZzPjxtYXNrIGlkPSJnb29nbGUta2VlcC1iIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjE0MCIgeD0iMjYiIHk9IjgiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHN0eWxlPSJtYXNrLXR5cGU6YWxwaGEiPjxwYXRoIGZpbGw9InVybCgjZ29vZ2xlLWtlZXAtYSkiIGQ9Ik0xNjYgNzhjMCAyNy4xMy0xNS40MzQgNTAuMzgxLTM4IDYyLTkuNTkxIDQuOTM4LTIwLjQ3IDgtMzIgOHMtMjIuNDEtMy4wNjItMzItOGMtMjIuNTY2LTExLjYxOS0zOC0zNC44Ny0zOC02MkMyNiAzOS4zNCA1Ny4zNCA4IDk2IDhzNzAgMzEuMzQgNzAgNzAiLz48L21hc2s+PGcgbWFzaz0idXJsKCNnb29nbGUta2VlcC1iKSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQ3LjU0MyAtMTQuNjI5KXNjYWxlKDEuODI4NTcpIj48Y2lyY2xlIGN4PSI5NiIgY3k9Ijc4IiByPSI3MCIgZmlsbD0idXJsKCNnb29nbGUta2VlcC1jKSIvPjxnIGZpbHRlcj0idXJsKCNnb29nbGUta2VlcC1kKSI+PHBhdGggZmlsbD0iI2ZkZmQ2ZCIgZD0iTTUyIDEyNGMwLTM4LjEzNyAxNC44MS02MCA0NC02MHM0NCAyMS44NjMgNDQgNjBjMCAzMy4xMzctMTkuNjk5IDYwLTQ0IDYwcy00NC0yNi44NjMtNDQtNjAiLz48L2c+PGcgZmlsdGVyPSJ1cmwoI2dvb2dsZS1rZWVwLWUpIj48cGF0aCBmaWxsPSJ1cmwoI2dvb2dsZS1rZWVwLWYpIiBkPSJNNjQgMTAyYzAtMTcuNjczIDE0LjMyNy0zMiAzMi0zMnMzMiAxNC4zMjcgMzIgMzJ2NTJjMCAxNy42NzMtMTQuMzI3IDMyLTMyIDMycy0zMi0xNC4zMjctMzItMzJ6Ii8+PC9nPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik03OCAxMjdjMC03LjE4IDUuODItMTMgMTMtMTNoMTBjNy4xOCAwIDEzIDUuODIgMTMgMTNzLTUuODIgMTMtMTMgMTNIOTFjLTcuMTggMC0xMy01LjgyLTEzLTEzIi8+PC9nPjxnIG1hc2s9InVybCgjZ29vZ2xlLWtlZXAtZykiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00Ny41NDMgLTE0LjYyOSlzY2FsZSgxLjgyODU3KSI+PHBhdGggZmlsbD0iI2Y2YTEwMCIgZD0iTTk2IDU2Yy0xOC40IDAtMzIgMTQuNC0zMiAzMy42djYyLjhjMCAxOS4yIDEzLjYgMzMuNiAzMiAzMy42czMyLTE0LjQgMzItMzMuNlY4OS42QzEyOCA3MC40IDExNC40IDU2IDk2IDU2Ii8+PC9nPjxtYXNrIGlkPSJnb29nbGUta2VlcC1nIiB3aWR0aD0iODAiIGhlaWdodD0iNDYiIHg9IjU2IiB5PSIxNDAiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHN0eWxlPSJtYXNrLXR5cGU6YWxwaGEiPjxwYXRoIGZpbGw9IiNmZmJlMDAiIGQ9Ik01NiAxNDBoODB2NDZINTZ6Ii8+PC9tYXNrPjwvc3ZnPgo=";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNNC45MDggMGMtLjkwNCAwLTEuNjM1LjczMy0xLjYzNSAxLjYzN3YyMC43MjZjMCAuOTA0LjczMiAxLjYzNyAxLjYzNSAxLjYzN0gxOS4wOWMuOTA0IDAgMS42MzctLjczMyAxLjYzNy0xLjYzN1Y2LjVoLTYuNVYwem05LjgxOSAwdjZoNnpNMTEuOTcgOC4yMjljLjIyNCAwIC41NzEuMDMxLjc2NS4wNzIuMi4wNC41NzYuMTg1Ljg0Mi4zMTIuODI4LjQxNCAxLjQ2NyAxLjE2NCAxLjc3NCAyLjA4OC4xNjguNTExLjE4OCAxLjM0LjA1IDEuODY1YTMuNzUgMy43NSAwIDAgMS0xLjI3NyAxLjk1MmwtLjI1LjE5M2gtMS44N2MtMi4xMzQgMC0xLjkzMS4wNDItMi40NzgtLjQ5NGEzLjM1IDMuMzUgMCAwIDEtLjk4NC0xLjg0NGMtLjE0OC0uNzY2LS4wNTMtMS40MzcuMzItMi4yMDMuMTktLjM5OS4zMDMtLjU1Ni42NS0uODk5LjY4LS42NzkgMS41MTMtMS4wMzcgMi40NTgtMS4wNDJtLTEuODY2IDcuODYzaDMuNzgxdjEuMzI4aC0zLjc3OXYtMS4zMjh6Ii8+PC9zdmc+Cg==\") center / contain no-repeat";
+
+export type GoogleKeepLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Google Keep, brand colour #FFBB00. */
+export function GoogleKeepLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Google Keep", style, ...props }: GoogleKeepLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default GoogleKeepLogo;

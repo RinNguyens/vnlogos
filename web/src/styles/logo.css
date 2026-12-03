@@ -25,6 +25,10 @@
 .lg-canvas.is-mono .lg-wm-mask { display: block; }
 .lg-canvas.is-mono .lg-wm { display: none; }
 .lg-canvas[data-bg="dark"] .lg-wm-mask, .lg-canvas[data-bg="brand"] .lg-wm-mask { color: #fff; }
+/* Tech logos (routes/tech/$id.tsx): an SVG mark, or the one-colour version as a mask in ink. */
+.lg-canvas .lg-tech { display: block; width: min(200px, 56%); height: auto; aspect-ratio: 1; object-fit: contain; }
+.lg-canvas .lg-tech-mask { color: #111; }
+.lg-canvas[data-bg="dark"] .lg-tech-mask, .lg-canvas[data-bg="brand"] .lg-tech-mask { color: #fff; }
 .lg-canvas .lg-dish { width: min(260px, 62%); height: auto; aspect-ratio: 1; }
 .lg-canvas .lg-none { font-size: 34px; font-weight: 700; color: #111; }
 .lg-canvas[data-bg="dark"] .lg-none, .lg-canvas[data-bg="brand"] .lg-none { color: #fff; }

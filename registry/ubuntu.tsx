@@ -1,0 +1,42 @@
+// Ubuntu logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHBhdGggZmlsbD0iI2RkNDgxNCIgZD0iTTI1NS42MzcgMTI3LjY4M2MwIDcwLjUxNC01Ny4xNjUgMTI3LjY4LTEyNy42ODMgMTI3LjY4QzU3LjQzNCAyNTUuMzYzLjI3IDE5OC4xOTcuMjcgMTI3LjY4My4yNyA1Ny4xNjUgNTcuNDM2IDAgMTI3Ljk1NCAwYzcwLjUxOSAwIDEyNy42ODMgNTcuMTY1IDEyNy42ODMgMTI3LjY4MyIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik00MS4xMzMgMTEwLjYzM2MtOS40MTkgMC0xNy4wNSA3LjYzMS0xNy4wNSAxNy4wNSAwIDkuNDE0IDcuNjMxIDE3LjA0NiAxNy4wNSAxNy4wNDYgOS40MTUgMCAxNy4wNDYtNy42MzIgMTcuMDQ2LTE3LjA0NiAwLTkuNDE5LTcuNjMxLTE3LjA1LTE3LjA0Ni0xNy4wNW0xMjEuNzE1IDc3LjQ3OGMtOC4xNTMgNC43MS0xMC45NSAxNS4xMy02LjI0IDIzLjI3OSA0LjcwNSA4LjE1NCAxNS4xMjUgMTAuOTQ5IDIzLjI3OSA2LjI0IDguMTUzLTQuNzA1IDEwLjk0OS0xNS4xMjUgNi4yNC0yMy4yOC00LjcwNS04LjE0OC0xNS4xMzEtMTAuOTQzLTIzLjI3OS02LjIzOW0tODQuNjg2LTYwLjQyOGMwLTE2Ljg0NiA4LjM2OC0zMS43MyAyMS4xNzEtNDAuNzQyTDg2Ljg3IDY2LjA2N2MtMTQuOTE0IDkuOTctMjYuMDEyIDI1LjIwNC0zMC42MjQgNDMuMDQ3IDUuMzgyIDQuMzkgOC44MjYgMTEuMDc1IDguODI2IDE4LjU2OCAwIDcuNDg5LTMuNDQ0IDE0LjE3NC04LjgyNiAxOC41NjVDNjAuODUyIDE2NC4wOTQgNzEuOTUgMTc5LjMzIDg2Ljg3IDE4OS4zbDEyLjQ2My0yMC44OGMtMTIuODAzLTkuMDA3LTIxLjE3MS0yMy44OS0yMS4xNzEtNDAuNzM3bTQ5Ljc5Mi00OS43OTdjMjYuMDEzIDAgNDcuMzU1IDE5Ljk0NCA0OS41OTUgNDUuMzhsMjQuMjktLjM1OGMtMS4xOTQtMTguNzc4LTkuMzk4LTM1LjYzNi0yMi4wMDItNDguMDMyLTYuNDgyIDIuNDQ5LTEzLjk3IDIuMDc0LTIwLjQ0LTEuNjU2LTYuNDgzLTMuNzQxLTEwLjU0OC0xMC4wNTItMTEuNjU5LTE2LjkwMmE3NC4zIDc0LjMgMCAwIDAtMTkuNzg1LTIuNjkgNzMuOCA3My44IDAgMCAwLTMyLjgxOSA3LjY2M2wxMS44NDUgMjEuMjI3YTQ5LjYgNDkuNiAwIDAgMSAyMC45NzUtNC42MzJtMCA5OS41OWE0OS42IDQ5LjYgMCAwIDEtMjAuOTc0LTQuNjMybC0xMS44NDUgMjEuMjI1YTczLjcgNzMuNyAwIDAgMCAzMi44MiA3LjY3MSA3NCA3NCAwIDAgMCAxOS43ODQtMi42OTdjMS4xMTEtNi44NSA1LjE3Ny0xMy4xNTUgMTEuNjU4LTE2LjkwMiA2LjQ3Ni0zLjczNyAxMy45NTktNC4xMDUgMjAuNDQtMS42NTYgMTIuNjA1LTEyLjM5NiAyMC44MDgtMjkuMjU0IDIyLjAwNC00OC4wMzJsLTI0LjI5Ny0uMzU4Yy0yLjIzNSAyNS40NDMtMjMuNTc2IDQ1LjM4LTQ5LjU5IDQ1LjM4bTM0Ljg4OC0xMTAuMjMxYzguMTU0IDQuNzA4IDE4LjU3NSAxLjkyIDIzLjI3OS02LjIzNCA0LjcxLTguMTU0IDEuOTItMTguNTc1LTYuMjM0LTIzLjI4NS04LjE1NC00LjcwNC0xOC41NzQtMS45MS0yMy4yODUgNi4yNDQtNC43MDMgOC4xNS0xLjkwOCAxOC41NyA2LjI0IDIzLjI3NSIvPjwvc3ZnPgo=";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTcuNjEuNDU1YTMuNDEgMy40MSAwIDAgMC0zLjQxIDMuNDEgMy40MSAzLjQxIDAgMCAwIDMuNDEgMy40MSAzLjQxIDMuNDEgMCAwIDAgMy40MS0zLjQxIDMuNDEgMy40MSAwIDAgMC0zLjQxLTMuNDFNMTIuOTIuOEM4LjkyMy43NzcgNS4xMzcgMi45NDEgMy4xNDggNi40NTFhNSA1IDAgMCAxIC4yNi0uMDA3IDQuOSA0LjkgMCAwIDEgMi41ODUuNzM3QTguMzIgOC4zMiAwIDAgMSAxMi42ODggMy42IDQuOTQgNC45NCAwIDAgMSAxMy43MjMuODM0IDExIDExIDAgMCAwIDEyLjkyLjhtOS4yMjYgNC45OTRhNC45IDQuOSAwIDAgMS0xLjkxOCAyLjI0NiA4LjM2IDguMzYgMCAwIDEtLjI3MyA4LjMwMyA0LjkgNC45IDAgMCAxIDEuNjMyIDIuNTQgMTEuMTYgMTEuMTYgMCAwIDAgLjU1OS0xMy4wODlNMy40MSA3LjkzMkEzLjQxIDMuNDEgMCAwIDAgMCAxMS4zNDJhMy40MSAzLjQxIDAgMCAwIDMuNDEgMy40MDkgMy40MSAzLjQxIDAgMCAwIDMuNDEtMy40MSAzLjQxIDMuNDEgMCAwIDAtMy40MS0zLjQxem0yLjAyNyA3Ljg2NmE0LjkgNC45IDAgMCAxLTIuOTE1LjM1OCAxMS4xIDExLjEgMCAwIDAgNy45OTEgNi42OTggMTEuMiAxMS4yIDAgMCAwIDIuNDIyLjI0OSA0Ljg4IDQuODggMCAwIDEtLjk5OS0yLjg1IDkgOSAwIDAgMS0uODM2LS4xMzYgOC4zIDguMyAwIDAgMS01LjY2My00LjMyem0xMS40MDUuOTI4YTMuNDEgMy40MSAwIDAgMC0zLjQxIDMuNDEgMy40MSAzLjQxIDAgMCAwIDMuNDEgMy40MSAzLjQxIDMuNDEgMCAwIDAgMy40MS0zLjQxIDMuNDEgMy40MSAwIDAgMC0zLjQxLTMuNDEiLz48L3N2Zz4K\") center / contain no-repeat";
+
+export type UbuntuLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Ubuntu, brand colour #E95420. */
+export function UbuntuLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Ubuntu", style, ...props }: UbuntuLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default UbuntuLogo;
