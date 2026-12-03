@@ -38,7 +38,9 @@ export const orderStatus = (code: string, token: string) =>
 export const submitCard = (form: FormData) =>
   call<{ ok: true; status: "live" | "waiting"; card: Sponsor }>("/api/sponsor/submit", { method: "POST", body: form })
 
-export const runningSponsors = () => call<{ sponsors: Sponsor[]; slots: number; taken: number }>("/api/sponsors")
+// Always ask the server: browsers that loaded the list while it was sent with a max-age (raised to
+// 4 hours by the zone's Browser Cache TTL) would otherwise keep showing an old one.
+export const runningSponsors = () => call<{ sponsors: Sponsor[]; slots: number; taken: number }>("/api/sponsors", { cache: "no-cache" })
 
 export function savedOrder(): { code: string; token: string } | null {
   try {
