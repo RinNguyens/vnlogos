@@ -29,6 +29,7 @@ export const Route = createFileRoute("/{-$lang}/sponsor_/done")({
 })
 
 const ACCEPT = "image/svg+xml,image/png,image/jpeg,image/webp,application/pdf"
+const MAX_UPLOAD = 5 * 1024 * 1024 // the same checks as worker/sponsor.js
 
 function Done() {
   const t = useT()
@@ -39,6 +40,8 @@ function Done() {
   const [mode, setMode] = useState<"library" | "upload">("library")
   const [f, setF] = useState({ name: "", url: "https://", tagline: "", email: "", logo: "" })
   const [file, setFile] = useState<File | null>(null)
+  const [fileUrl, setFileUrl] = useState("")
+  const [over, setOver] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [result, setResult] = useState<{ status: "live" | "waiting"; card: Sponsor } | null>(null)
@@ -56,6 +59,23 @@ function Done() {
       if (c) setF({ name: c.name, url: c.url, tagline: c.tagline.vi || c.tagline.en, email: c.email, logo: c.logo })
     }, () => setState("missing"))
   }, [])
+
+  // The chosen image, for the preview card and the drop zone (a PDF has no picture to show).
+  useEffect(() => {
+    if (!file?.type.startsWith("image/")) return setFileUrl("")
+    const u = URL.createObjectURL(file)
+    setFileUrl(u)
+    return () => URL.revokeObjectURL(u)
+  }, [file])
+
+  /** A file from the picker or a drop: checked here first, so a wrong one never gets as far as the server. */
+  function take(next: File | null | undefined) {
+    if (!next) return
+    if (!ACCEPT.split(",").includes(next.type)) return setError(t("Upload SVG, PNG, JPG, WebP or PDF.", "Tải lên SVG, PNG, JPG, WebP hoặc PDF."))
+    if (next.size > MAX_UPLOAD) return setError(t("Keep the file under 5 MB.", "File cần nhỏ hơn 5 MB."))
+    setFile(next)
+    setError("")
+  }
 
   async function send(e: React.FormEvent) {
     e.preventDefault()
@@ -102,7 +122,7 @@ function Done() {
     return (
       <Shell>
         <div className="mt-8 grid items-start gap-6 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8">
-          <div className="w-[160px]"><SponsorTile s={result.card} preview /></div>
+          <div className="w-[160px]"><SponsorTile s={{ ...result.card, logo: result.card.logo || fileUrl }} preview /></div>
           <div className="max-w-[34em]">
             <p className="flex items-center gap-2 text-lg font-semibold"><CheckCircle2Icon className="size-5 text-gold" aria-hidden="true" />
               {result.status === "live" ? t("Your card is live", "Thẻ của bạn đã lên") : t("Got it: we'll redraw your logo", "Đã nhận: mình sẽ vẽ lại logo của bạn")}</p>
@@ -120,7 +140,7 @@ function Done() {
       </Shell>
     )
 
-  const preview: Sponsor = { id: "preview", name: f.name || t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: mode === "library" ? f.logo : "", tagline: { en: f.tagline, vi: f.tagline }, from: "", to: "" }
+  const preview: Sponsor = { id: "preview", name: f.name || t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: mode === "library" ? f.logo : fileUrl, tagline: { en: f.tagline, vi: f.tagline }, from: "", to: "" }
   const field = (k: keyof typeof f, label: string, props: React.ComponentProps<"input"> = {}) => (
     <label className="grid gap-1.5">
       <span className="text-[13.5px] font-medium">{label}</span>
@@ -156,10 +176,27 @@ function Done() {
               <LogoPicker value={f.logo} onChange={(logo) => { setF({ ...f, logo }); setError("") }} />
             ) : (
               <div className="grid gap-2">
-                <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed p-4 text-[13.5px] hover:border-gold">
-                  <UploadIcon className="size-5 text-muted-foreground" aria-hidden="true" />
-                  <span>{file ? file.name : st.sponsor?.upload ? t("File received. Upload again to replace it.", "Đã nhận file. Tải lại để thay.") : t("SVG, PNG, JPG, WebP or PDF, up to 5 MB", "SVG, PNG, JPG, WebP hoặc PDF, tối đa 5 MB")}</span>
-                  <input type="file" accept={ACCEPT} className="sr-only" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setError("") }} />
+                <label
+                  onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; setOver(true) }}
+                  onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOver(false) }}
+                  onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files[0]) }}
+                  className={cn("flex cursor-pointer items-center gap-3 rounded-xl border border-dashed p-4 text-[13.5px] transition-colors hover:border-gold has-[:focus-visible]:border-gold",
+                    over && "border-gold bg-gold/5")}>
+                  {fileUrl
+                    ? <img src={fileUrl} alt="" className="size-10 shrink-0 rounded-lg bg-plate object-contain p-1" />
+                    : <UploadIcon className={cn("size-5 shrink-0 text-muted-foreground", over && "text-gold")} aria-hidden="true" />}
+                  <span className="grid min-w-0 gap-0.5">
+                    <span className="truncate">
+                      {over ? t("Drop it here", "Thả vào đây")
+                        : file ? file.name
+                        : st.sponsor?.upload ? t("File received. Drop or choose another to replace it.", "Đã nhận file. Kéo thả hoặc chọn file khác để thay.")
+                        : t("Drag your logo here, or click to choose", "Kéo thả logo vào đây, hoặc bấm để chọn")}
+                    </span>
+                    <span className="text-[12px] text-muted-foreground">
+                      {file && !over ? t("Drop or click to pick another", "Kéo thả hoặc bấm để đổi file") : t("SVG, PNG, JPG, WebP or PDF, up to 5 MB", "SVG, PNG, JPG, WebP hoặc PDF, tối đa 5 MB")}
+                    </span>
+                  </span>
+                  <input type="file" accept={ACCEPT} className="sr-only" onChange={(e) => { take(e.target.files?.[0]); e.target.value = "" }} />
                 </label>
                 <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                   {t("vnlogos redraws it by hand to match the library, so it stays sharp on every page. Your card's time starts when it goes up, not today.",
