@@ -101,9 +101,10 @@ async function minkview(req, env, ctx, url) {
   return none;
 }
 
-// The counter's history since LAUNCH (at most 90 days), by hour, handed to minkview so its charts
-// start before the day it was switched on. Only minkview's API token may start it; minkview checks
-// the token, then this Worker runs the queries with its own CF_API_TOKEN, which never leaves it.
+// The counter's history since LAUNCH (at most 90 days), by hour, and the zone's unique visitors per
+// day, handed to minkview so its charts start before the day it was switched on. Only minkview's API
+// token may start it; minkview checks the token, then this Worker runs the queries with its own
+// CF_API_TOKEN, which never leaves it.
 async function minkviewImport(req, env) {
   const fail = (error, status) => new Response(JSON.stringify({ error }), { status, headers: { ...PRIVATE, "content-type": "application/json" } });
   const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
@@ -127,7 +128,12 @@ async function minkviewImport(req, env) {
       sql(`SELECT ${H}, blob5 AS k, ${N} ${W} AND blob1 = 'view' GROUP BY h, k LIMIT 200000`),
       sql(`SELECT ${H}, blob1 AS k, ${N} ${W} AND blob1 != 'view' GROUP BY h, k LIMIT 200000`),
     ]);
-    return json(await env.MINKVIEW.importHistory(token, ZONE, { views, pages, refs, countries, actions }));
+    // Unique visitors per day from the zone's own analytics (by IP, bots included): minkview keeps them
+    // apart, marked as estimates, for the days before it counted visitors itself.
+    let zoneError = null;
+    const zone = await zoneTraffic(env, 90).catch((e) => ((zoneError = String(e?.message || e)), []));
+    const out = await env.MINKVIEW.importHistory(token, ZONE, { views, pages, refs, countries, actions, zone: zone.map((z) => ({ d: z.d, uniques: z.uniques })) });
+    return json(zoneError ? { ...out, zoneError } : out);
   } catch (e) {
     return fail(String(e?.message || e), 502);
   }
