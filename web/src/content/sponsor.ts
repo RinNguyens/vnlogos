@@ -9,6 +9,11 @@ type Settings = {
   contact: string
   /** The paid card at the start of the logo grids and on every logo and icon page. */
   card: { vnd: number; usd: number; days: number; slots: number }
+  /**
+   * The launch offer: book between `from` and `to` (inclusive, YYYY-MM-DD) and write `code` in the
+   * booking, pay one card's price once, and the card stays up `months` months. null ends it.
+   */
+  promo: { code: string; from: string; to: string; months: number } | null
   /** GitHub user with a live Sponsors profile; empty hides it. Also uncomment .github/FUNDING.yml. */
   github: string
   /** VietQR from the bank app, under web/public/, with its size in pixels. Published as is. */
@@ -32,7 +37,9 @@ export type Sponsor = {
 
 export const SPONSOR: Settings = {
   contact: "",
-  card: { vnd: 299000, usd: 12, days: 30, slots: 2 },
+  card: { vnd: 259000, usd: 10, days: 30, slots: 2 },
+  // Two weeks from launch day.
+  promo: { code: "LAUNCH6", from: "2026-12-03", to: "2026-12-16", months: 6 },
   github: "",
   // Techcombank, cropped from the app's "share QR" screen.
   // `amounts` are only suggestions shown beside the code: the QR itself carries no amount.
@@ -56,6 +63,13 @@ export const SPONSOR: Settings = {
   //   tagline: { en: "Deploy in one command", vi: "Deploy bằng một lệnh" }, from: "2026-12-01", to: "2026-12-30" },
   sponsors: [],
 }
+
+/** The launch offer if it runs on `day` (YYYY-MM-DD), else null. */
+export const promoOn = (day: string) => (SPONSOR.promo && SPONSOR.promo.from <= day && day <= SPONSOR.promo.to ? SPONSOR.promo : null)
+
+/** "2026-12-16" → "16/12/2026" in Vietnamese, "16 December 2026" in English. */
+export const promoDate = (day: string, vi: boolean) =>
+  new Date(`${day}T00:00:00`).toLocaleDateString(vi ? "vi-VN" : "en-GB", vi ? { day: "2-digit", month: "2-digit", year: "numeric" } : { day: "numeric", month: "long", year: "numeric" })
 
 /** Sponsors running on `day` (YYYY-MM-DD). */
 export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from <= day && day <= s.to)
