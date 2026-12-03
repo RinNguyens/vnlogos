@@ -1,6 +1,7 @@
 // vnlogos.com Worker. Everything is static (web/dist/client/, the prerendered site, served by the assets binding) except:
 //   POST /e              counts a page view, Copy or Download (no cookies, no IP kept)
 //   /mv/s.js, POST /mv/e  minkview's script and collector, passed to the minkview Worker (binding MINKVIEW)
+//   POST /mv/import      copies this site's own counter history into minkview (needs minkview's API token)
 //   /stats/              the private stats page, after signing in
 //   /stats/login/        the sign-in page (POST checks the name and password, sets a session cookie)
 //   POST /stats/logout   signs out
@@ -91,12 +92,45 @@ async function minkview(req, env, ctx, url) {
       headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600" },
     });
   }
+  if (url.pathname === "/mv/import" && req.method === "POST") return minkviewImport(req, env);
   const none = new Response(null, { status: 204 });
   if (url.pathname !== "/mv/e" || req.method !== "POST" || !ORIGINS.has(req.headers.get("origin") || "")) return none;
   const body = await req.text();
   if (body.length > 4000 || /"u":"https:\/\/(www\.)?vnlogos\.com\/stats/.test(body)) return none;
   ctx.waitUntil(env.MINKVIEW.hit(body, visitorMeta(req)).catch((e) => console.error("minkview", e)));
   return none;
+}
+
+// The counter's history since LAUNCH (at most 90 days), by hour, handed to minkview so its charts
+// start before the day it was switched on. Only minkview's API token may start it; minkview checks
+// the token, then this Worker runs the queries with its own CF_API_TOKEN, which never leaves it.
+async function minkviewImport(req, env) {
+  const fail = (error, status) => new Response(JSON.stringify({ error }), { status, headers: { ...PRIVATE, "content-type": "application/json" } });
+  const token = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!token || !(await env.MINKVIEW.canImport(token))) return fail("unauthorized", 401);
+  if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) return fail("Set the CF_ACCOUNT_ID and CF_API_TOKEN secrets", 503);
+  const sql = async (q) => {
+    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, {
+      method: "POST", headers: { authorization: `Bearer ${env.CF_API_TOKEN}` }, body: `${q} FORMAT JSON`,
+    });
+    if (!r.ok) throw new Error(`Analytics Engine ${r.status}: ${(await r.text()).slice(0, 160)}`);
+    return (await r.json()).data || [];
+  };
+  const hours = Math.min(90 * 24, Math.ceil((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 36e5));
+  const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${hours}' HOUR`;
+  const H = "toStartOfInterval(timestamp, INTERVAL '1' HOUR) AS h", N = "SUM(_sample_interval) AS n";
+  try {
+    const [views, pages, refs, countries, actions] = await Promise.all([
+      sql(`SELECT ${H}, ${N} ${W} AND blob1 = 'view' GROUP BY h`),
+      sql(`SELECT ${H}, blob3 AS k, ${N} ${W} AND blob1 = 'view' GROUP BY h, k LIMIT 200000`),
+      sql(`SELECT ${H}, blob4 AS k, ${N} ${W} AND blob1 = 'view' GROUP BY h, k LIMIT 200000`),
+      sql(`SELECT ${H}, blob5 AS k, ${N} ${W} AND blob1 = 'view' GROUP BY h, k LIMIT 200000`),
+      sql(`SELECT ${H}, blob1 AS k, ${N} ${W} AND blob1 != 'view' GROUP BY h, k LIMIT 200000`),
+    ]);
+    return json(await env.MINKVIEW.importHistory(token, ZONE, { views, pages, refs, countries, actions }));
+  } catch (e) {
+    return fail(String(e?.message || e), 502);
+  }
 }
 
 // ---------- Drawings from R2 ----------
