@@ -10,6 +10,7 @@
 | `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
 | `/stats/api?days=1\|7\|30\|90` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, GitHub traffic. 401 without a session. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
+| `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
 
 ## Drawings kept off GitHub and npm
 
@@ -74,6 +75,41 @@ From the repository folder; each command asks for the value and the Worker picks
    npx wrangler@4 r2 bucket create vnlogos-art
    node scripts/art-push.mjs
    ```
+
+## Sponsor cards
+
+`sponsor.js` sells the sponsor card on `/sponsor/` without Polar (its policy forbids sponsorship).
+
+1. `/sponsor/pay/` asks `POST /api/sponsor/order` for an order: a payment code `VNL` + 6 digits, a
+   secret token, and a SePay VietQR image with the amount and the code filled in. The page polls
+   `GET /api/sponsor/status` every 4 seconds.
+2. SePay sees the transfer on the bank account and posts it to `POST /hooks/sepay-payment`
+   (signed with the secret `SEPAY_API_KEY`: HMAC-SHA256 or API Key). Transfers with the code add up; once they reach the
+   price, the order is paid. Each SePay transaction id counts once.
+3. The page moves to `/sponsor/done/?code=…&t=…`: name, link, one line, email, and the logo. A logo
+   already in the library puts the card up at once for the order's days (30, or 180 with the launch
+   code). An upload goes to R2 under `sponsor-uploads/` and is mailed to the owner to redraw; the
+   buyer comes back to the same link to pick the redrawn logo, and the days start then.
+4. `GET /api/sponsors` lists the running cards (cached a minute); every sponsor slot on the site
+   reads it. The owner's email has a link to `/hooks/sponsor-off` that takes a card down.
+
+Price, slots, launch code and bank account: `web/src/content/sponsor-offer.json`.
+
+Setup, once:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
+npx wrangler@4 secret put SEPAY_API_KEY     # the Secret Key (HMAC) or API Key set on the SePay webhook
+npx wrangler@4 secret put NOTIFY_EMAIL      # where order mail goes
+npx wrangler@4 email sending enable vnlogos.com   # then uncomment send_email in wrangler.jsonc
+```
+
+In SePay: Cấu hình chung → Nhận diện mã thanh toán, prefix `VNL` with 6 digits; a webhook to
+`https://vnlogos.com/hooks/sepay-payment`, money in, JSON, HMAC-SHA256 (or API Key), resend on error.
+
+Locally, `.dev.vars` takes `SEPAY_API_KEY="…"` and `SPONSOR_DEV="1"` (lets `localhost:3000` post),
+and `npx wrangler@4 d1 execute vnlogos-sponsors --local --file worker/schema.sql` makes the tables.
+`pnpm dev` in `web/` proxies `/api` and `/hooks` to `wrangler dev` on port 8788.
 
 ## Local preview
 
