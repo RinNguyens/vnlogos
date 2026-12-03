@@ -3,15 +3,15 @@
 // uploads it, which mails it to the owner to redraw; they come back to the same link to pick the
 // redrawn logo. The link is also how they edit the card later. Server: worker/sponsor.js.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckCircle2Icon, CheckIcon, CopyIcon, LoaderIcon, UploadIcon } from "lucide-react"
+import { ArrowRightIcon, CheckCircle2Icon, LoaderIcon, UploadIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { LogoPicker } from "@/components/site/logo-picker"
 import { SiteLink } from "@/components/site/site-link"
 import { SponsorTile } from "@/components/site/sponsor-card"
+import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { Steps } from "@/components/site/sponsor-steps"
 import { Input } from "@/components/ui/input"
 import { promoDate, type Sponsor } from "@/content/sponsor"
-import { copyText } from "@/lib/actions"
 import { useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { ApiError, forgetOrder, orderStatus, savedOrder, submitCard, type Status } from "@/lib/sponsor-api"
@@ -220,38 +220,6 @@ function Done() {
         </aside>
       </form>
     </Shell>
-  )
-}
-
-/**
- * The card's manage link with a copy button. No email carries it (worker/sponsor.js), so this page
- * is the only place the buyer gets it: both after paying and after sending the card.
- */
-function KeepLink({ code, token, className }: { code: string; token: string; className?: string }) {
-  const t = useT()
-  const [done, setDone] = useState(false)
-  const link = `${location.origin}${location.pathname}?code=${code}&t=${token}`
-  async function copy() {
-    if (!(await copyText(link, t("Link copied", "Đã chép link"), t("Couldn't copy. Select the link instead.", "Không chép được. Hãy bôi đen link để chép.")))) return
-    setDone(true)
-    setTimeout(() => setDone(false), 1600)
-  }
-  return (
-    <div className={cn("grid gap-2 rounded-xl border border-dashed p-3 text-[13px]", className)}>
-      <p className="text-muted-foreground">
-        {t("This link is the key to your card: save it to edit the card or pick your logo later. No email is sent with it.",
-          "Link này là chìa khoá của thẻ: lưu lại để sửa thẻ hoặc chọn logo sau. Không có email nào gửi kèm link này.")}
-      </p>
-      <div className="flex min-w-0 items-center gap-2">
-        <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} aria-label={t("Manage link", "Link quản lý")}
-          className="h-9 min-w-0 flex-1 rounded-lg border bg-muted/40 px-2.5 font-mono text-[12px] text-muted-foreground outline-none focus-visible:border-gold" />
-        <button type="button" onClick={copy}
-          className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 font-medium transition-colors hover:border-gold">
-          {done ? <CheckIcon className="size-4 text-gold" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
-          {done ? t("Copied", "Đã chép") : t("Copy link", "Chép link")}
-        </button>
-      </div>
-    </div>
   )
 }
 
