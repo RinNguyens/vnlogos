@@ -5554,5 +5554,18 @@
       "5699"
     ],
     "website": "https://nem.vn"
+  },
+  {
+    "id": "horsemoon",
+    "name": "Horsemoon",
+    "mark": "HM",
+    "background": "#D4F45A",
+    "foreground": "#07110D",
+    "aliases": [],
+    "category": "Finance & investing",
+    "mccs": [
+      "6211"
+    ],
+    "website": "https://rinchan.xyz/"
   }
 ]
