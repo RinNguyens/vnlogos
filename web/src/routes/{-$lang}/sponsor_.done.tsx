@@ -133,7 +133,9 @@ function Done() {
       <p className="mt-3 max-w-[40em] text-[15px] text-muted-foreground">
         {st.sponsor?.status === "live"
           ? t(`Your card is live until ${promoDate(st.sponsor.to, false)}. Change anything below.`, `Thẻ đang chạy đến ${promoDate(st.sponsor.to, true)}. Sửa bất cứ gì bên dưới.`)
-          : t(`Payment received: ${st.days} days. Fill in your card and it goes up.`, `Đã nhận thanh toán: ${st.days} ngày. Điền thông tin là thẻ lên.`)}
+          : st.sponsor?.status === "waiting"
+            ? t(`Your logo is being redrawn. Once it's in the library, find it below and pick it: your ${st.days} days start then.`, `Logo của bạn đang được vẽ lại. Khi đã có trong thư viện, tìm và chọn nó bên dưới: ${st.days} ngày của bạn bắt đầu từ lúc đó.`)
+            : t(`Payment received: ${st.days} days. Fill in your card and it goes up.`, `Đã nhận thanh toán: ${st.days} ngày. Điền thông tin là thẻ lên.`)}
       </p>
       <form onSubmit={send} className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_220px]">
         <div className="grid max-w-[40em] gap-5">
@@ -151,13 +153,13 @@ function Done() {
               ))}
             </div>
             {mode === "library" ? (
-              <LogoPicker value={f.logo} onChange={(logo) => setF({ ...f, logo })} />
+              <LogoPicker value={f.logo} onChange={(logo) => { setF({ ...f, logo }); setError("") }} />
             ) : (
               <div className="grid gap-2">
                 <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed p-4 text-[13.5px] hover:border-gold">
                   <UploadIcon className="size-5 text-muted-foreground" aria-hidden="true" />
                   <span>{file ? file.name : st.sponsor?.upload ? t("File received. Upload again to replace it.", "Đã nhận file. Tải lại để thay.") : t("SVG, PNG, JPG, WebP or PDF, up to 5 MB", "SVG, PNG, JPG, WebP hoặc PDF, tối đa 5 MB")}</span>
-                  <input type="file" accept={ACCEPT} className="sr-only" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+                  <input type="file" accept={ACCEPT} className="sr-only" onChange={(e) => { setFile(e.target.files?.[0] ?? null); setError("") }} />
                 </label>
                 <p className="text-[12.5px] leading-relaxed text-muted-foreground">
                   {t("vnlogos redraws it by hand to match the library, so it stays sharp on every page. Your card's time starts when it goes up, not today.",
