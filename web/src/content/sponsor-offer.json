@@ -1,0 +1,7 @@
+{
+  "_note": "The sponsor card's price and the launch offer, read by both the website (web/src/content/sponsor.ts) and the Worker (worker/sponsor.js), so the page and the payment always agree. `bank` is where VietQR payments go; SePay watches it and calls /hooks/sepay-payment. `prefix` must match the payment-code prefix set in SePay (Cấu hình chung → Nhận diện mã thanh toán), followed by 6 digits.",
+  "card": { "vnd": 259000, "usd": 10, "days": 30, "slots": 2 },
+  "promo": { "code": "LAUNCH6", "from": "2026-12-03", "to": "2026-12-16", "months": 6, "days": 180 },
+  "bank": { "bin": "970432", "name": "VPBank", "account": "0369045498", "holder": "NGUYEN VAN RIN" },
+  "prefix": "VNL"
+}
