@@ -45,7 +45,7 @@ export async function sponsorRoutes(req, env, ctx, url) {
     if (p === "/api/sponsor/order" || p === "/api/sponsor/submit") {
       if (req.method !== "POST") return fail(405, "POST only");
       if (!sameSite(req, env, url)) return fail(403, "Wrong origin");
-      return p === "/api/sponsor/order" ? await order(req, env) : await submit(req, env, ctx, url);
+      return p === "/api/sponsor/order" ? await order(req, env, ctx) : await submit(req, env, ctx, url);
     }
   } catch (e) {
     console.error("sponsor", e?.stack || e);
@@ -58,6 +58,15 @@ function sameSite(req, env, url) {
   const o = req.headers.get("origin") || "";
   if (o === url.origin || ORIGINS.has(o)) return true;
   return env.SPONSOR_DEV === "1" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+}
+
+/** What minkview needs to tell visits apart and place them; it hashes ip and ua and drops them. */
+export function visitorMeta(req) {
+  return {
+    ip: req.headers.get("cf-connecting-ip") || "",
+    ua: req.headers.get("user-agent") || "",
+    cc: req.cf?.country || "", region: req.cf?.region || "", city: req.cf?.city || "",
+  };
 }
 
 // ---------- Orders ----------
@@ -78,7 +87,7 @@ const publicOrder = (o) => ({
   qr: qrUrl(o.code, o.amount), bank: offer.bank, content: o.code,
 });
 
-async function order(req, env) {
+async function order(req, env, ctx) {
   const ip = req.headers.get("cf-connecting-ip") || "local";
   if (env.ORDER_LIMIT && !(await env.ORDER_LIMIT.limit({ key: ip })).success) return fail(429, "Too many orders at once. Try again in a minute.");
   const body = await req.json().catch(() => ({}));
@@ -93,7 +102,11 @@ async function order(req, env) {
     const code = offer.prefix + String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, "0");
     const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
       .bind(code, token, offer.card.vnd, days, promo, lang, now()).run();
-    if (r.meta.changes) return json({ ...publicOrder({ code, amount: offer.card.vnd, days, promo, status: "pending", paid: 0 }), token });
+    if (r.meta.changes) {
+      // minkview: tie the order to the visit it came from (source, landing page), not to a person
+      if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.identify("vnlogos.com", code, visitorMeta(req)).catch((e) => console.error("minkview", e)));
+      return json({ ...publicOrder({ code, amount: offer.card.vnd, days, promo, status: "pending", paid: 0 }), token });
+    }
   }
   return fail(500, "Could not make a payment code. Try again.");
 }
@@ -155,6 +168,11 @@ async function sepay(req, env, ctx) {
 
   const o = await env.DB.prepare("UPDATE orders SET paid = paid + ? WHERE code = ? RETURNING *").bind(amount, code).first();
   if (!o) return json({ success: true });
+  // minkview: revenue by source. Each transfer once (SePay's id), in VND, for the order's code.
+  if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.payment({
+    site: "vnlogos.com", eventId: `sepay-${t.id}`, provider: "sepay", customer: code, amount, currency: "VND",
+    meta: { months: Math.round(o.days / 30) || 1, promo: o.promo || null },
+  }).catch((e) => console.error("minkview", e)));
   if (o.status === "pending" && o.paid >= o.amount) {
     await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ?").bind(now(), code).run();
     ctx.waitUntil(mail(env, {

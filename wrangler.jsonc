@@ -1,7 +1,7 @@
 // vnlogos.com: the web/ app (TanStack Start, prerendered to web/dist/client by `npm run site`)
 // served as static assets by a Cloudflare Worker.
 // Deployed by .github/workflows/pages.yml on every push to main; by hand: npm run site && npx wrangler@4 deploy
-// worker/index.js runs only for /e (counting), /stats (private, behind a name and password), /art
+// worker/index.js runs only for /e and /mv/* (counting), /stats (private, behind a name and password), /art
 // (drawings from R2), and /api/sponsor*, /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js);
 // every other path is a plain static file. Setup for the stats page: worker/README.md.
 {
@@ -13,8 +13,12 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/e", "/stats", "/stats/*", "/art/*", "/api/*", "/hooks/*"]
+    "run_worker_first": ["/e", "/mv/*", "/stats", "/stats/*", "/art/*", "/api/*", "/hooks/*"]
   },
+  // minkview (the analytics Worker "minkview" on this account): /mv/s.js is its script and /mv/e its
+  // collector, both first party. Its Collector entrypoint gets the visitor's IP and browser string to
+  // hash with a salt that changes daily; neither is stored. Sponsor orders and payments go to it too.
+  "services": [{ "binding": "MINKVIEW", "service": "minkview", "entrypoint": "Collector" }],
   "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "vnlogos_events" }],
   // Drawings kept off GitHub and npm (art/ and premium/, pushed by scripts/art-push.mjs).
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.

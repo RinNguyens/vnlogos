@@ -113,6 +113,15 @@ const TEXT_VI: Record<Slug, Text> = {
     ])}
     <p>Không có cookie, không có mã định danh, không gì được lưu trong trình duyệt, và địa chỉ IP cùng thông tin trình duyệt không được ghi lại, nên không thể ghép các dòng thành một người. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng, và chỉ người duy trì xem được. Địa chỉ cũ trên GitHub Pages và bản chạy trên máy bạn không đếm gì.</p>
 
+    <h2 id="visits">Lượt truy cập (minkview)</h2>
+    <p>Từ tháng 12/2026, website chạy thêm minkview, công cụ thống kê do chính người duy trì viết, để biết nguồn nào mang tới lượt truy cập và đơn thẻ tài trợ. Script của nó (<code>vnlogos.com/mv/s.js</code>) gửi một dòng về <code>vnlogos.com/mv/e</code> khi bạn mở trang, khi bạn bấm Copy hay Tải, và khi bạn rời trang (trang đã hiện trước mắt bạn bao lâu). Dòng đó gồm địa chỉ trang kèm các thẻ <code>utm_</code>, trang đã dẫn bạn tới, và độ rộng cửa sổ. Máy chủ thêm vào:</p>
+    ${tbl(["Mục", "Ví dụ"], [
+      ["Số khách: băm địa chỉ IP và thông tin trình duyệt cùng một chuỗi ngẫu nhiên đổi mỗi ngày. IP và thông tin trình duyệt không được lưu, chuỗi ngẫu nhiên bị xoá sau hai ngày, nên con số này không lần ngược được và sang ngày hôm sau đã khác.", "<code>131687201191398</code>"],
+      ["Loại thiết bị, trình duyệt, hệ điều hành, đọc từ thông tin trình duyệt", "Desktop, Chrome, macOS"],
+      ["Quốc gia, vùng và thành phố, do Cloudflare suy ra", "Vietnam, Hanoi"],
+    ])}
+    <p>Các trang cùng một số khách mở cách nhau dưới 30 phút được gộp thành một lượt truy cập, nên một lượt chỉ theo được trong tối đa một ngày. Không gì được lưu trong trình duyệt của bạn. Khi bạn đặt thẻ tài trợ, mã đơn được gắn với lượt truy cập đầu tiên của số khách đó trong 48 giờ trước (bạn tới từ đâu và đã xem những trang nào), để tính doanh thu tài trợ theo từng nguồn. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
+
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Hai cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
     ${tbl(["Khoá", "Ghi nhớ điều gì"], [
@@ -134,7 +143,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>Gói <code>vnlogos</code> chỉ có dữ liệu, file và component. Nó không có thư viện phụ thuộc, không thu thập dữ liệu sử dụng và không có mã mạng. <code>npx vnlogos add</code> ghi file vào dự án của bạn và không làm gì khác; npm, pnpm, yarn hay bun tải gói từ npm registry như mọi gói khác.</p>
 
     <h2 id="changes">Thay đổi</h2>
-    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026.</p>`,
+    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026, minkview vào tháng 12/2026.</p>`,
   },
   contributing: {
     slug: "contributing", title: "Đóng góp",
@@ -263,6 +272,15 @@ const TEXT_EN: Record<Slug, Text> = {
     ])}
     <p>There is no cookie, no identifier and nothing stored in your browser, and your IP address and browser details are not written down, so the lines cannot be joined up into a person. The counts live in Cloudflare Workers Analytics Engine for about three months, and only the maintainer can see them. The old GitHub Pages address and copies of the site running on your own machine count nothing.</p>
 
+    <h2 id="visits">Visits (minkview)</h2>
+    <p>Since December 2026 the site also runs minkview, analytics written by the maintainer, to learn which sources bring visits and sponsor orders. Its script (<code>vnlogos.com/mv/s.js</code>) sends a line to <code>vnlogos.com/mv/e</code> when you open a page, when you press Copy or Download, and when you leave a page (how long it was in front of you). The line holds the page address with its <code>utm_</code> tags, the page that sent you, and the width of the window. The server adds:</p>
+    ${tbl(["Field", "Example"], [
+      ["A visitor number: a hash of your IP address and browser details with a random salt that changes every day. The IP address and browser details are not stored and the salt is deleted after two days, so the number cannot be traced back, and tomorrow it is a different one.", "<code>131687201191398</code>"],
+      ["Device type, browser and operating system, read from the browser details", "Desktop, Chrome, macOS"],
+      ["Country, region and city, as Cloudflare infers them", "Vietnam, Hanoi"],
+    ])}
+    <p>Pages opened by the same visitor number less than 30 minutes apart make one visit, so a visit can be followed for one day at most. Nothing is stored in your browser. When you order a sponsor card, the order code is tied to the first visit of that visitor number in the 48 hours before (where it came from and the pages it saw), so sponsor income can be counted per source. The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
+
     <h2 id="storage">Stored in your browser</h2>
     <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
     ${tbl(["Key", "What it remembers"], [
@@ -284,7 +302,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>The <code>vnlogos</code> package is data, files and components. It has no dependencies, no telemetry and no network code. <code>npx vnlogos add</code> writes files into your project and does nothing else; npm, pnpm, yarn or bun download the package from the npm registry as for any other package.</p>
 
     <h2 id="changes">Changes</h2>
-    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026.</p>`,
+    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026, and minkview in December 2026.</p>`,
   },
 
   contributing: {

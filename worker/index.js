@@ -1,5 +1,6 @@
 // vnlogos.com Worker. Everything is static (web/dist/client/, the prerendered site, served by the assets binding) except:
 //   POST /e              counts a page view, Copy or Download (no cookies, no IP kept)
+//   /mv/s.js, POST /mv/e  minkview's script and collector, passed to the minkview Worker (binding MINKVIEW)
 //   /stats/              the private stats page, after signing in
 //   /stats/login/        the sign-in page (POST checks the name and password, sets a session cookie)
 //   POST /stats/logout   signs out
@@ -10,7 +11,7 @@
 // The stats and sign-in pages are prerendered static files (web/src/routes/stats*.tsx); the
 // stats page is only handed out from here, after the check.
 
-import { sponsorRoutes } from "./sponsor.js";
+import { sponsorRoutes, visitorMeta } from "./sponsor.js";
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -26,6 +27,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/e") return event(req, env);
+    if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
@@ -75,6 +77,25 @@ async function event(req, env) {
     doubles: [1],
     indexes: [a],
   });
+  return none;
+}
+
+// ---------- minkview ----------
+// The script and the collector of minkview (the analytics Worker on this account), under this domain
+// so they are first party. The collector gets the IP address and browser string only to hash them
+// with a salt that changes every day; it stores neither. The private stats pages are not counted.
+async function minkview(req, env, ctx, url) {
+  if (!env.MINKVIEW) return new Response(null, { status: 404 });
+  if (url.pathname === "/mv/s.js") {
+    return new Response(await env.MINKVIEW.script(), {
+      headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600" },
+    });
+  }
+  const none = new Response(null, { status: 204 });
+  if (url.pathname !== "/mv/e" || req.method !== "POST" || !ORIGINS.has(req.headers.get("origin") || "")) return none;
+  const body = await req.text();
+  if (body.length > 4000 || /"u":"https:\/\/(www\.)?vnlogos\.com\/stats/.test(body)) return none;
+  ctx.waitUntil(env.MINKVIEW.hit(body, visitorMeta(req)).catch((e) => console.error("minkview", e)));
   return none;
 }
 
