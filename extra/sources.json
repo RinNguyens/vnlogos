@@ -4396,5 +4396,22 @@
       "tile": "logos/ban-le/thien-long-tile.svg"
     },
     "notes": "No vector source. Traced from the 291x169 site icon of thienlonggroup.com (the TL mark with ®), upscaled 8x, smoothed and snapped to the two brand colours #1F4396 / #EB2027 (the same colours as the THIÊNLONG header logo on that site and the TL favicon on thienlong.vn); only 1-px antialiased edges differ from the source. Tile: the mark 400 px wide on white. logos/brands/thien-long.png is rendered from the tile."
+  },
+  {
+    "id": "horsemoon",
+    "name": "Horsemoon",
+    "group": "Tài chính & đầu tư",
+    "mccs": [
+      "6211"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://rinchan.xyz/",
+    "tile_background": "#D4F45A",
+    "files": {
+      "logo": "logos/tai-chinh/horsemoon.svg",
+      "tile": "logos/tai-chinh/horsemoon-tile.svg"
+    },
+    "notes": "The owner's own favicon SVG, sent with sponsor card VNL826491; the owner's site is the source link. Black horse head (#07110D) on a lime disc (#D4F45A), from the owner's 64 px favicon SVG: three shapes, kept as they are. Tile: the same horse on a full lime square, so the disc melts into the ground and the neck keeps its curved cut. logos/brands/horsemoon.png is rendered from the tile at 512 px."
   }
 ]
