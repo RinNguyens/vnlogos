@@ -4413,5 +4413,22 @@
       "tile": "logos/tai-chinh/horsemoon-tile.svg"
     },
     "notes": "The owner's own favicon SVG, sent with sponsor card VNL826491; the owner's site is the source link. Black horse head (#07110D) on a lime disc (#D4F45A), from the owner's 64 px favicon SVG: three shapes, kept as they are. Tile: the same horse on a full lime square, so the disc melts into the ground and the neck keeps its curved cut. logos/brands/horsemoon.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "parrot-tts",
+    "name": "Parrot-TTS",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "5817"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://github.com/RinNguyens/Parrot-TTS",
+    "tile_background": "#18181B",
+    "files": {
+      "logo": "logos/phan-mem/parrot-tts.svg",
+      "tile": "logos/phan-mem/parrot-tts-tile.svg"
+    },
+    "notes": "The owner's own favicon (Parrot-TTS web app, web/public/favicon.svg): a green parrot with a cyan beak on a dark #18181B rounded square, for sponsor card VNL076210. Tile: the same drawing on a full square, with the hidden animation layers (smile, lid, effects, all at opacity 0) and class names removed; shapes and colours unchanged. logos/brands/parrot-tts.png is rendered from the tile at 512 px."
   }
 ]

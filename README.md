@@ -45,7 +45,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 370 | 512 px square tile, in 35 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
+| **Merchant brands** | 371 | 512 px square tile, in 36 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 513 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces, plus a Tết set | MIT, drawn for vnlogos |
 
@@ -311,7 +311,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **370 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **371 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu, các cách viết tên trên sao kê và mã MCC. Thư viện còn có **36 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
@@ -385,7 +385,7 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (370)</b></summary>
+<summary><b>Brands · Thương hiệu (371)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -526,6 +526,10 @@ Logo ngân hàng và thương hiệu thuộc về chủ sở hữu; giấy phép
 **Finance & investing** · MCC 6211
 
 <img src="logos/brands/horsemoon.png" width="36" height="36" alt="Horsemoon" title="Horsemoon (horsemoon)">
+
+**Software & apps** · MCC 5817
+
+<img src="logos/brands/parrot-tts.png" width="36" height="36" alt="Parrot-TTS" title="Parrot-TTS (parrot-tts)">
 
 </details>
 
