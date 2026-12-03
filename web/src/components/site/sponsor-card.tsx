@@ -3,10 +3,12 @@
 import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
-import { SAMPLES, SPONSOR, runningOn, type Sponsor } from "@/content/sponsor"
+import { SAMPLES, SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
 import { lineById, maskVar } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+
+declare const __BUILD_DAY__: string
 
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 const BOOK = "sponsor/#the-tai-tro"
@@ -19,6 +21,16 @@ export function useSponsors(): Sponsor[] {
   const [list, setList] = useState<Sponsor[]>(SPONSOR.sponsors)
   useEffect(() => setList(runningOn(new Date().toLocaleDateString("sv-SE"))), [])
   return list
+}
+
+/**
+ * The launch offer while it runs. The prerendered page has it if it was built inside the window;
+ * once the page is open, it goes away after the last day (or before the first).
+ */
+export function usePromo() {
+  const [promo, setPromo] = useState(() => promoOn(__BUILD_DAY__))
+  useEffect(() => setPromo(promoOn(new Date().toLocaleDateString("sv-SE"))), [])
+  return promo
 }
 
 // A gold coin, the same in light and dark: it reads as an object, not as page colour.

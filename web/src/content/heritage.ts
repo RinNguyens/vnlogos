@@ -18,7 +18,7 @@ export const editionById = new Map(EDITIONS.map((e) => [e.id, e]))
 export const ICON_COUNT = EDITIONS.reduce((n, e) => n + e.icons.length, 0)
 export const SEAL_COUNT = EDITIONS.reduce((n, e) => n + e.seals.length, 0)
 
-export const USD: Partial<Record<string, number>> = { personal: 4, commercial: 14, extended: 35 }
+export const USD: Partial<Record<string, number>> = { personal: 3, commercial: 14, extended: 35 }
 export const TIER_EN: Partial<Record<string, [name: string, use: string]>> = {
   personal: ["Personal", "One province. Blogs, portfolios, school work, projects that sell nothing."],
   commercial: ["Commercial", "Every province, and those still to come. Apps, websites, ads, hotels, travel. The whole team."],
