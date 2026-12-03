@@ -30,6 +30,12 @@
           DishLogo("pho-bo", size: 96, variant: .seal)
         }
         HStack(spacing: 12) {
+          TechLogo("python")
+          TechLogo("golang", size: 40)
+          TechLogo("adobe-photoshop", variant: .dark).padding(4).background(Color.black)
+          TechLogo("github", variant: .mono, color: .purple)
+        }
+        HStack(spacing: 12) {
           LineIcon("khue-van-cac", size: 32)
           LineIcon("chua-mot-cot", size: 32, color: .orange)
           LineIcon("chieng-muong-hoa-binh", size: 48, strokeWidth: 1.25, color: .blue)

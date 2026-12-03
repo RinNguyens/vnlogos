@@ -43,6 +43,10 @@ final class VNLogosTests: XCTestCase {
     XCTAssertEqual(VNLogos.dish("pho-bo")?.name, "Phở bò")
     XCTAssertEqual(VNLogos.line("khue-van-cac")?.province, "ha-noi")
     XCTAssertNil(VNLogos.brand("nope"))
+    XCTAssertGreaterThanOrEqual(VNLogos.techLogos.count, 1000)
+    XCTAssertEqual(VNLogos.techLogo("golang")?.name, "Go")
+    XCTAssertEqual(VNLogos.techLogo("python")?.categories, ["languages"])
+    XCTAssertFalse(VNLogos.techCategories.isEmpty)
   }
 
   func testTokensMatchJavaScript() {
@@ -75,6 +79,11 @@ final class VNLogosTests: XCTestCase {
     for d in VNLogos.dishes {
       XCTAssertNotNil(d.iconImage, d.id)
       XCTAssertNotNil(d.sealImage, d.id)
+    }
+    for t in VNLogos.techLogos {
+      XCTAssertNotNil(t.image, t.id)
+      if t.hasMono { XCTAssertNotNil(t.monoImage, t.id) }
+      if t.hasDark { XCTAssertNotNil(t.darkImage, t.id) }
     }
   }
 

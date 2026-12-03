@@ -1,5 +1,5 @@
 import { createContext, createElement, useContext, useState } from "react";
-import { getBank, getBrand, getDish, getLine, logoUrl } from "./index.js";
+import { getBank, getBrand, getDish, getLine, getTech, logoUrl } from "./index.js";
 
 const BaseUrl = createContext("/logos");
 
@@ -154,6 +154,37 @@ export function LineIcon({ icon, size = 24, color, src, baseUrl, style, ...rest 
     "aria-label": entry.name,
     ...rest,
     style: { display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color || "currentColor", WebkitMask: mask, mask, ...style },
+  });
+}
+
+/**
+ * Tech logo: a programming language, framework, cloud or dev tool. "icon" (default) is the
+ * colour SVG, "dark" the version for dark backgrounds, "mono" one colour (the text colour, or
+ * `color`) through a CSS mask.
+ * <TechLogo tech="python" size={32} />  ·  <TechLogo tech="github" variant="mono" color="#fff" />
+ */
+export function TechLogo({ tech, size = 48, variant = "icon", color, src, baseUrl, style, ...rest }) {
+  const contextBase = useContext(BaseUrl);
+  const entry = resolve(tech, getTech);
+  if (!entry) return null;
+  const url = src || logoUrl(entry, baseUrl || contextBase, variant);
+  if (variant === "mono") {
+    const mask = `${cssUrl(url)} center / contain no-repeat`;
+    return createElement("span", {
+      role: "img",
+      "aria-label": entry.name,
+      ...spanProps(rest),
+      style: { display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color || "currentColor", WebkitMask: mask, mask, ...style },
+    });
+  }
+  return createElement("img", {
+    src: url,
+    alt: entry.name,
+    width: size,
+    height: size,
+    draggable: false,
+    ...rest,
+    style: { width: size, height: size, display: "inline-block", objectFit: "contain", ...style },
   });
 }
 

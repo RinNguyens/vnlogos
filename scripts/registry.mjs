@@ -1,5 +1,5 @@
 // The shadcn registry, as a GitHub registry: registry.json at the repo root and one React
-// component per logo and line icon in registry/. The shadcn CLI reads them straight from GitHub:
+// component per logo, line icon and tech logo in registry/. The shadcn CLI reads them straight from GitHub:
 //   npx shadcn@latest add RinNguyens/vnlogos/vcb
 //   node scripts/registry.mjs           (after `npm run build`) writes them
 //   node scripts/registry.mjs --check   fails if they don't match dist/meta.json and logos/
@@ -14,7 +14,8 @@ const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "s
 
 /** Every registry item, sorted by name: { name, title, description, content }. */
 export function registryItems(root, meta) {
-  const { brands, banks, dishes, lines } = meta;
+  const { brands, banks, dishes, lines, tech = [], techCategories = [] } = meta;
+  const group = new Map(techCategories.map((c) => [c.slug, c.name.toLowerCase()]));
   const logos = join(root, "logos");
   const items = [];
   const item = (name, title, description, content) => items.push({ name, title, description, content });
@@ -38,6 +39,11 @@ export function registryItems(root, meta) {
     const from = l.region === "ca-nuoc" ? `the ${prov} set${l.place ? ` (${l.place})` : ""}, for` : `${where}${prov !== l.oldProvince ? ` (now part of ${prov})` : ""}, in`;
     item(componentFile(l.id, "line"), `${l.name} line icon`, `${l.name} is a line icon from ${from} ${REGION_LONG[l.region]}. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.`,
       componentSource(l, "line", logos, { ts: true }));
+  }
+  for (const l of tech) {
+    const vers = ["in colour", l.logos.mono && "in one colour", l.logos.dark && "for dark backgrounds"].filter(Boolean);
+    item(l.id, `${l.name} logo`, `${l.name} (${l.categories.map((c) => group.get(c) || c).join(", ")}) logo as SVG${vers.length > 1 ? `, ${vers.join(", ").replace(/, ([^,]+)$/, " and $1")}` : ""}, ready to copy, download, or add to a React app as a component.`,
+      componentSource(l, "tech", logos, { ts: true }));
   }
   return items.sort((a, b) => a.name.localeCompare(b.name));
 }

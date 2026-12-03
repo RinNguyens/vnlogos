@@ -1,0 +1,43 @@
+// Codepen logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHRpdGxlPkNvZGVQZW48L3RpdGxlPjxwYXRoIGQ9Im0xMjcuNTc0LjAwNy4yMjItLjAwNWguNDFsLjI4LjAwOC4zMzMuMDE4YzIuMTQ2LjE0MiA0LjEzOC44NDQgNS44MzQgMS45NmwxMTUuNzMgNzYuODA0YTEyIDEyIDAgMCAxIDMuMTc0IDIuOTM0bC4yMjQuMzA2LjE1NS4yMjVBMTIuMDYgMTIuMDYgMCAwIDEgMjU2IDg4Ljk0MXY3Ny44N2ExMi4wNiAxMi4wNiAwIDAgMS0xLjc5NCA2LjUxbC0uMTMyLjIwOS0uMTM4LjIxYTEyLjEgMTIuMSAwIDAgMS0zLjIxNiAzLjI0NGwtMTE1Ljg4IDc2LjlhMTIuMDUgMTIuMDUgMCAwIDEtNi4wMDQgMi4wODVsLS41MTMuMDI0LS4zMjMuMDA1aC0uMjFsLS4zMTUtLjAxMi0uMzI3LS4wMThhMTIuMDQgMTIuMDQgMCAwIDEtNS45NTktMi4wNjVMNS42NDkgMTc3LjIyNmExMiAxMiAwIDAgMS0yLjc4OS0yLjQzbC0uMDI3LS4wMzRhMTIgMTIgMCAwIDEtLjcyMy0uOTU1bC0uMDQ2LS4wNjdBMTIuMDcgMTIuMDcgMCAwIDEgMCAxNjYuODU0Vjg5LjE4NmExMi4wNiAxMi4wNiAwIDAgMSAxLjQ1My01LjkxOWwuMjQ4LS40MzUuMS0uMTY4YTEyLjIgMTIuMiAwIDAgMSAzLjg0OC0zLjg5MkwxMjEuMTY4IDIuMTA5YTEyLjA1IDEyLjA1IDAgMCAxIDUuNTktMi4wNDZsLjQ1OC0uMDM4ek03MC4wNTggMTQyLjZsLTM2LjEzMyAyNC4zMDcgODEuOTU5IDU0LjM4NnYtNDcuODY1em0xMTUuODgzLS4wMDEtNDUuODI2IDMwLjgyOXY0Ny44NjVsODEuOTU3LTU0LjM4OHptLTU3Ljk0LTM4Ljk3OC0zNi4yMzMgMjQuMzc0TDEyOCAxNTIuMzY1bDM2LjIzMi0yNC4zN3ptLTEwMy43OCA4LjE0M3YzMi40NjhsMjQuMTMyLTE2LjIzNHptMjA3LjUzNy4wMTMtMjQuMTEyIDE2LjIyMSAyNC4xMTIgMTYuMjIxek0xMTUuODg0IDM0LjY4NiAzMy45MTggODkuMDgzbDM2LjE0MyAyNC4zMTEgNDUuODIzLTMwLjgyNnptMjQuMjMxLjAxM3Y0Ny44NjlsNDUuODIzIDMwLjgyNiAzNi4xNC0yNC4zMDh6Ii8+PC9zdmc+Cg==";
+const dark = "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHRpdGxlPkNvZGVQZW48L3RpdGxlPjxwYXRoIGQ9Im0xMjcuNTc0LjAwNy4yMjItLjAwNWguNDFsLjI4LjAwOC4zMzMuMDE4YzIuMTQ2LjE0MiA0LjEzOC44NDQgNS44MzQgMS45NmwxMTUuNzMgNzYuODA0YTEyIDEyIDAgMCAxIDMuMTc0IDIuOTM0bC4yMjQuMzA2LjE1NS4yMjVBMTIuMDYgMTIuMDYgMCAwIDEgMjU2IDg4Ljk0MXY3Ny44N2ExMi4wNiAxMi4wNiAwIDAgMS0xLjc5NCA2LjUxbC0uMTMyLjIwOS0uMTM4LjIxYTEyLjEgMTIuMSAwIDAgMS0zLjIxNiAzLjI0NGwtMTE1Ljg4IDc2LjlhMTIuMDUgMTIuMDUgMCAwIDEtNi4wMDQgMi4wODVsLS41MTMuMDI0LS4zMjMuMDA1aC0uMjFsLS4zMTUtLjAxMi0uMzI3LS4wMThhMTIuMDQgMTIuMDQgMCAwIDEtNS45NTktMi4wNjVMNS42NDkgMTc3LjIyNmExMiAxMiAwIDAgMS0yLjc4OS0yLjQzbC0uMDI3LS4wMzRhMTIgMTIgMCAwIDEtLjcyMy0uOTU1bC0uMDQ2LS4wNjdBMTIuMDcgMTIuMDcgMCAwIDEgMCAxNjYuODU0Vjg5LjE4NmExMi4wNiAxMi4wNiAwIDAgMSAxLjQ1My01LjkxOWwuMjQ4LS40MzUuMS0uMTY4YTEyLjIgMTIuMiAwIDAgMSAzLjg0OC0zLjg5MkwxMjEuMTY4IDIuMTA5YTEyLjA1IDEyLjA1IDAgMCAxIDUuNTktMi4wNDZsLjQ1OC0uMDM4ek03MC4wNTggMTQyLjZsLTM2LjEzMyAyNC4zMDcgODEuOTU5IDU0LjM4NnYtNDcuODY1em0xMTUuODgzLS4wMDEtNDUuODI2IDMwLjgyOXY0Ny44NjVsODEuOTU3LTU0LjM4OHptLTU3Ljk0LTM4Ljk3OC0zNi4yMzMgMjQuMzc0TDEyOCAxNTIuMzY1bDM2LjIzMi0yNC4zN3ptLTEwMy43OCA4LjE0M3YzMi40NjhsMjQuMTMyLTE2LjIzNHptMjA3LjUzNy4wMTMtMjQuMTEyIDE2LjIyMSAyNC4xMTIgMTYuMjIxek0xMTUuODg0IDM0LjY4NiAzMy45MTggODkuMDgzbDM2LjE0MyAyNC4zMTEgNDUuODIzLTMwLjgyNnptMjQuMjMxLjAxM3Y0Ny44NjlsNDUuODIzIDMwLjgyNiAzNi4xNC0yNC4zMDh6Ii8+PC9zdmc+Cg==";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQiIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48dGl0bGU+Q29kZVBlbjwvdGl0bGU+PHBhdGggZD0ibTEyNy41NzQuMDA3LjIyMi0uMDA1aC40MWwuMjguMDA4LjMzMy4wMThjMi4xNDYuMTQyIDQuMTM4Ljg0NCA1LjgzNCAxLjk2bDExNS43MyA3Ni44MDRhMTIgMTIgMCAwIDEgMy4xNzQgMi45MzRsLjIyNC4zMDYuMTU1LjIyNUExMi4wNiAxMi4wNiAwIDAgMSAyNTYgODguOTQxdjc3Ljg3YTEyLjA2IDEyLjA2IDAgMCAxLTEuNzk0IDYuNTFsLS4xMzIuMjA5LS4xMzguMjFhMTIuMSAxMi4xIDAgMCAxLTMuMjE2IDMuMjQ0bC0xMTUuODggNzYuOWExMi4wNSAxMi4wNSAwIDAgMS02LjAwNCAyLjA4NWwtLjUxMy4wMjQtLjMyMy4wMDVoLS4yMWwtLjMxNS0uMDEyLS4zMjctLjAxOGExMi4wNCAxMi4wNCAwIDAgMS01Ljk1OS0yLjA2NUw1LjY0OSAxNzcuMjI2YTEyIDEyIDAgMCAxLTIuNzg5LTIuNDNsLS4wMjctLjAzNGExMiAxMiAwIDAgMS0uNzIzLS45NTVsLS4wNDYtLjA2N0ExMi4wNyAxMi4wNyAwIDAgMSAwIDE2Ni44NTRWODkuMTg2YTEyLjA2IDEyLjA2IDAgMCAxIDEuNDUzLTUuOTE5bC4yNDgtLjQzNS4xLS4xNjhhMTIuMiAxMi4yIDAgMCAxIDMuODQ4LTMuODkyTDEyMS4xNjggMi4xMDlhMTIuMDUgMTIuMDUgMCAwIDEgNS41OS0yLjA0NmwuNDU4LS4wMzh6TTcwLjA1OCAxNDIuNmwtMzYuMTMzIDI0LjMwNyA4MS45NTkgNTQuMzg2di00Ny44NjV6bTExNS44ODMtLjAwMS00NS44MjYgMzAuODI5djQ3Ljg2NWw4MS45NTctNTQuMzg4em0tNTcuOTQtMzguOTc4LTM2LjIzMyAyNC4zNzRMMTI4IDE1Mi4zNjVsMzYuMjMyLTI0LjM3em0tMTAzLjc4IDguMTQzdjMyLjQ2OGwyNC4xMzItMTYuMjM0em0yMDcuNTM3LjAxMy0yNC4xMTIgMTYuMjIxIDI0LjExMiAxNi4yMjF6TTExNS44ODQgMzQuNjg2IDMzLjkxOCA4OS4wODNsMzYuMTQzIDI0LjMxMSA0NS44MjMtMzAuODI2em0yNC4yMzEuMDEzdjQ3Ljg2OWw0NS44MjMgMzAuODI2IDM2LjE0LTI0LjMwOHoiLz48L3N2Zz4K\") center / contain no-repeat";
+
+export type CodepenLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Codepen. */
+export function CodepenLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Codepen", style, ...props }: CodepenLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default CodepenLogo;

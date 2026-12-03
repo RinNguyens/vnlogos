@@ -87,10 +87,41 @@ public struct Line: Identifiable, Hashable, Sendable, Decodable {
   }
 }
 
+/// A group of tech logos: `slug` "languages", `name` "Languages".
+public struct TechCategory: Hashable, Sendable, Decodable {
+  public let slug: String
+  public let name: String
+}
+
+/// A tech logo: a programming language, framework, cloud or dev tool.
+public struct Tech: Identifiable, Hashable, Sendable, Decodable {
+  public let id: String
+  /// "Python", "Next.js"
+  public let name: String
+  /// Other names people search for: "go" for golang.
+  public let aliases: [String]
+  /// Group slugs (see `VNLogos.techCategories`), the main one first.
+  public let categories: [String]
+  /// Brand colour, "#RRGGBB", when the logo has one.
+  public let hex: String?
+  public let website: String?
+  /// Width over height of the logo.
+  public let aspect: Double
+  let icon: String
+  let mono: String?
+  let dark: String?
+  /// Whether there is a one-colour version (TechLogo's `.mono`).
+  public var hasMono: Bool { mono != nil }
+  /// Whether there is a version made for dark backgrounds (TechLogo's `.dark`).
+  public var hasDark: Bool { dark != nil }
+}
+
 struct Catalog: Decodable {
   let version: String
   let brands: [Brand]
   let banks: [Bank]
   let dishes: [Dish]
   let lines: [Line]
+  let techCategories: [TechCategory]
+  let tech: [Tech]
 }

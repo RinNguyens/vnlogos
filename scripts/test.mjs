@@ -26,12 +26,17 @@ assert.ok(esm.lines.length >= 496, "line icons");
 assert.deepEqual(cjs.lines, esm.lines);
 assert.deepEqual(new Set(esm.lines.map((l) => l.region)), new Set(["bac", "trung", "nam", "ca-nuoc"]));
 assert.ok(new Set(esm.lines.map((l) => l.province)).size >= 31, "line icons cover the provinces");
+assert.ok(esm.tech.length >= 1000, "tech logos");
+assert.deepEqual(cjs.tech, esm.tech);
+assert.deepEqual(cjs.techCategories, esm.techCategories);
+assert.ok(esm.tech.every((l) => l.logos.icon && l.categories.every((c) => esm.techCategories.some((k) => k.slug === c))), "every tech logo has a colour file and known groups");
 
 const files = [
   ...esm.brands.map((b) => b.logo),
   ...esm.banks.flatMap((b) => Object.values(b.logos)),
   ...esm.dishes.flatMap((d) => Object.values(d.logos)),
   ...esm.lines.map((l) => l.logo),
+  ...esm.tech.flatMap((l) => Object.values(l.logos)),
 ].filter(Boolean);
 for (const f of files) assert.ok(existsSync(join(pkgDir, "logos", f.file)), `missing ${f.file}`);
 assert.equal(files.length, Object.keys(inline).length, "one inline export per logo file");
@@ -45,6 +50,14 @@ assert.ok(inline.dishPhoBo.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.dishBunBoHueSeal.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.lineKhueVanCac.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.lineBunBoHue && inline.dishBunBoHue, "a line icon and a dish may share an id");
+assert.ok(inline.techPython.startsWith("data:image/svg+xml;base64,") && inline.techPythonMono);
+assert.ok(inline.techGolang && inline.brandGo, "Go the language is golang; go is GO! the supermarket");
+
+// Tech SVGs carry no script, no outside file and no raster: they can be linked or inlined anywhere.
+for (const l of esm.tech) for (const f of Object.values(l.logos)) {
+  const svg = readFileSync(join(pkgDir, "logos", f.file), "utf8");
+  assert.ok(svg.trimStart().startsWith("<svg") && !/<(script|image|foreignObject)\b|\son\w+=|javascript:|(?:href|src)="(?:https?:)?\/\//i.test(svg), `${f.file}: plain SVG only`);
+}
 
 // Line icons are one-colour 24 × 24 drawings with no ids, so any number can sit on a page.
 for (const l of esm.lines) {
@@ -77,6 +90,13 @@ for (const mod of [esm, cjs]) {
   assert.equal(mod.logoUrl(mod.getLine("khue-van-cac")), "/logos/lines/khue-van-cac.svg");
   assert.equal(mod.logoUrl(mod.getDish("pho-bo")), "/logos/dishes/pho-bo.svg");
   assert.equal(mod.logoUrl(mod.getDish("com-tam"), "/l", "seal"), "/l/dishes/com-tam-seal.svg");
+  assert.equal(mod.getTech("python")?.name, "Python");
+  assert.equal(mod.getTech("golang")?.name, "Go");
+  assert.equal(mod.getTech("go"), undefined);
+  assert.equal(mod.getBrand("go")?.name, "GO!");
+  assert.equal(mod.logoUrl(mod.getTech("python")), "/logos/tech/python.svg");
+  assert.equal(mod.logoUrl(mod.getTech("python"), "/l", "mono"), "/l/tech/python-mono.svg");
+  assert.equal(mod.logoUrl(mod.getTech("python"), "/l", "dark"), "/l/tech/python.svg", "no dark file: the colour one");
 }
 
 // Vue and Svelte entry points exist where package.json points, with the same components as React.
@@ -86,7 +106,7 @@ for (const mod of [esm, cjs]) {
     const target = pkg.exports[sub];
     for (const file of Object.values(target)) assert.ok(existsSync(join(pkgDir, file)), `${sub} → ${file}`);
   }
-  const names = ["LogoProvider", "BrandTile", "BankLogo", "DishLogo", "LineIcon"];
+  const names = ["LogoProvider", "BrandTile", "BankLogo", "DishLogo", "LineIcon", "TechLogo"];
   const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
   const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
   for (const n of names) {
@@ -129,6 +149,15 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   // --lines still finds logos that have no line icon.
   execFileSync("node", [bin, "add", "--lines", "mi-quang", "tcb"], { cwd: dir, stdio: "pipe" });
   assert.ok(read(join(dir, "components/logos/tcb.jsx"), "utf8").includes("TcbLogo"), "--lines keeps logo ids");
+  // Tech logos: added by id like any logo, with their colour, one-colour and dark versions.
+  execFileSync("node", [bin, "add", "python", "adobe-photoshop", "golang"], { cwd: dir, stdio: "pipe" });
+  const py = read(join(dir, "components/logos/python.jsx"), "utf8");
+  assert.ok(py.includes("export function PythonLogo") && py.includes('variant === "mono"') && !py.includes("dark"), "tech component");
+  assert.ok(read(join(dir, "components/logos/adobe-photoshop.jsx"), "utf8").includes('variant === "dark" ? dark : icon'), "tech dark version");
+  assert.ok(read(join(dir, "components/logos/golang.jsx"), "utf8").includes("export function GolangLogo"), "golang is the language");
+  const techList = execFileSync("node", [bin, "list", "--tech", "python"], { cwd: dir }).toString();
+  assert.ok(techList.includes("python") && techList.includes("tech · Languages") && !techList.includes("dish ·"), "list --tech");
+  assert.ok(execFileSync("node", [bin, "info", "golang"], { cwd: dir }).toString().includes("<TechLogo tech=\"golang\" />"), "info tech");
   // Bad input fails loudly and writes nothing.
   const status = (...a) => spawnSync("node", [bin, ...a], { cwd: dir }).status;
   assert.equal(status("add", "vcb", "--dir"), 1, "--dir without a value");

@@ -1,0 +1,43 @@
+// Red Hat logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDE5NCI+PHBhdGggZmlsbD0iI2UwMCIgZD0iTTE3MC43NTggMTExLjYxYzE2LjgyNCAwIDQxLjE2Ni0zLjQ3IDQxLjE2Ni0yMy40OC4wNS0xLjU0NS0uMDktMy4wOS0uNDE2LTQuNmwtMTAuMDItNDMuNTJjLTIuMzEzLTkuNTc2LTQuMzQ0LTEzLjkyLTIxLjE1NS0yMi4zMjVDMTY3LjI4OCAxMS4wMTUgMTM4Ljg3MSAwIDEzMC40NjYgMGMtNy44MjcgMC0xMC4xIDEwLjA4Ny0xOS40MzQgMTAuMDg3LTguOTgzIDAtMTUuNjU0LTcuNTMyLTI0LjA2LTcuNTMyLTguMDY5IDAtMTMuMzI3IDUuNS0xNy4zODggMTYuODExIDAgMC0xMS4zMSAzMS45LTEyLjc2MyAzNi41MjdhOC43IDguNyAwIDAgMC0uMjk2IDIuNjA5YzAgMTIuNCA0OC44MTkgNTMuMDU1IDExNC4yMzMgNTMuMDU1bTQzLjc0OS0xNS4zMDVjMi4zMjYgMTEuMDE1IDIuMzI2IDEyLjE3MSAyLjMyNiAxMy42MjQgMCAxOC44MjgtMjEuMTY4IDI5LjI3OC00OC45OTMgMjkuMjc4LTYyLjg4Ni4wNC0xMTcuOTcyLTM2LjgxLTExNy45NzItNjEuMTY1YTI0LjggMjQuOCAwIDAgMSAyLjAzLTkuODU4QzI5LjI3OCA2OS4yNjEgMCA3My4yOTUgMCA5OS4xNDRjMCA0Mi4zMzYgMTAwLjMxNCA5NC41MTcgMTc5Ljc0MiA5NC41MTcgNjAuODk1IDAgNzYuMjU0LTI3LjU0MyA3Ni4yNTQtNDkuMjkgMC0xNy4xMDYtMTQuNzk0LTM2LjUyNi00MS40NjItNDguMTE5Ii8+PHBhdGggZD0iTTIxNC41MDcgOTYuMjUyYzIuMzI2IDExLjAxNSAyLjMyNiAxMi4xNzEgMi4zMjYgMTMuNjI0IDAgMTguODI4LTIxLjE2OCAyOS4yNzgtNDguOTkzIDI5LjI3OC02Mi44ODYuMDQtMTE3Ljk3Mi0zNi44MS0xMTcuOTcyLTYxLjE2NWEyNC44IDI0LjggMCAwIDEgMi4wMy05Ljg1OGw0LjkyMy0xMi4xODRhOC43IDguNyAwIDAgMC0uMjk2IDIuNTU1YzAgMTIuNCA0OC44MTkgNTMuMDU1IDExNC4yMzMgNTMuMDU1IDE2LjgyNCAwIDQxLjE2Ni0zLjQ3IDQxLjE2Ni0yMy40ODIuMDUtMS41NDQtLjA5LTMuMDg5LS40MTYtNC41OTl6Ii8+PC9zdmc+Cg==";
+const dark = "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDE5NCI+PHBhdGggZmlsbD0iI2UwMCIgZD0iTTE3MC43NTggMTExLjYxYzE2LjgyNCAwIDQxLjE2Ni0zLjQ3IDQxLjE2Ni0yMy40OC4wNS0xLjU0NS0uMDktMy4wOS0uNDE2LTQuNmwtMTAuMDItNDMuNTJjLTIuMzEzLTkuNTc2LTQuMzQ0LTEzLjkyLTIxLjE1NS0yMi4zMjVDMTY3LjI4OCAxMS4wMTUgMTM4Ljg3MSAwIDEzMC40NjYgMGMtNy44MjcgMC0xMC4xIDEwLjA4Ny0xOS40MzQgMTAuMDg3LTguOTgzIDAtMTUuNjU0LTcuNTMyLTI0LjA2LTcuNTMyLTguMDY5IDAtMTMuMzI3IDUuNS0xNy4zODggMTYuODExIDAgMC0xMS4zMSAzMS45LTEyLjc2MyAzNi41MjdhOC43IDguNyAwIDAgMC0uMjk2IDIuNjA5YzAgMTIuNCA0OC44MTkgNTMuMDU1IDExNC4yMzMgNTMuMDU1bTQzLjc0OS0xNS4zMDVjMi4zMjYgMTEuMDE1IDIuMzI2IDEyLjE3MSAyLjMyNiAxMy42MjQgMCAxOC44MjgtMjEuMTY4IDI5LjI3OC00OC45OTMgMjkuMjc4LTYyLjg4Ni4wNC0xMTcuOTcyLTM2LjgxLTExNy45NzItNjEuMTY1YTI0LjggMjQuOCAwIDAgMSAyLjAzLTkuODU4QzI5LjI3OCA2OS4yNjEgMCA3My4yOTUgMCA5OS4xNDRjMCA0Mi4zMzYgMTAwLjMxNCA5NC41MTcgMTc5Ljc0MiA5NC41MTcgNjAuODk1IDAgNzYuMjU0LTI3LjU0MyA3Ni4yNTQtNDkuMjkgMC0xNy4xMDYtMTQuNzk0LTM2LjUyNi00MS40NjItNDguMTE5Ii8+PHBhdGggZD0iTTIxNC41MDcgOTYuMjUyYzIuMzI2IDExLjAxNSAyLjMyNiAxMi4xNzEgMi4zMjYgMTMuNjI0IDAgMTguODI4LTIxLjE2OCAyOS4yNzgtNDguOTkzIDI5LjI3OC02Mi44ODYuMDQtMTE3Ljk3Mi0zNi44MS0xMTcuOTcyLTYxLjE2NWEyNC44IDI0LjggMCAwIDEgMi4wMy05Ljg1OGw0LjkyMy0xMi4xODRhOC43IDguNyAwIDAgMC0uMjk2IDIuNTU1YzAgMTIuNCA0OC44MTkgNTMuMDU1IDExNC4yMzMgNTMuMDU1IDE2LjgyNCAwIDQxLjE2Ni0zLjQ3IDQxLjE2Ni0yMy40ODIuMDUtMS41NDQtLjA5LTMuMDg5LS40MTYtNC41OTl6Ii8+PC9zdmc+Cg==";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTYuMDA5IDEzLjM4NmMxLjU3NyAwIDMuODYtLjMyNiAzLjg2LTIuMjAyYTEuOCAxLjggMCAwIDAtLjA0LS40MzFsLS45NC00LjA4Yy0uMjE2LS44OTgtLjQwNi0xLjMwNS0xLjk4Mi0yLjA5My0xLjIyMy0uNjI1LTMuODg4LTEuNjU4LTQuNjc2LTEuNjU4LS43MzMgMC0uOTQ3Ljk0Ni0xLjgyMi45NDYtLjg0MiAwLTEuNDY3LS43MDYtMi4yNTUtLjcwNi0uNzU3IDAtMS4yNS41MTUtMS42MyAxLjU3NiAwIDAtMS4wNiAyLjk5LTEuMTk3IDMuNDI0YS44LjggMCAwIDAtLjAyOC4yNDVjMCAxLjE2MiA0LjU3NyA0Ljk3NCAxMC43MSA0Ljk3NG00LjEwMS0xLjQzNWMuMjE4IDEuMDMyLjIxOCAxLjE0LjIxOCAxLjI3NyAwIDEuNzY1LTEuOTg0IDIuNzQ1LTQuNTkzIDIuNzQ1LTUuODk1LjAwNC0xMS4wNi0zLjQ1MS0xMS4wNi01LjczNGEyLjMgMi4zIDAgMCAxIC4xOS0uOTI1QzIuNzQ2IDkuNDE1IDAgOS43OTQgMCAxMi4yMTdjMCAzLjk2OSA5LjQwNSA4Ljg2MSAxNi44NTEgOC44NjEgNS43MSAwIDcuMTQ5LTIuNTgyIDcuMTQ5LTQuNjIgMC0xLjYwNS0xLjM4Ny0zLjQyNS0zLjg4Ny00LjUxMiIvPjwvc3ZnPgo=\") center / contain no-repeat";
+
+export type RedhatLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Red Hat, brand colour #EE0000. */
+export function RedhatLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Red Hat", style, ...props }: RedhatLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default RedhatLogo;

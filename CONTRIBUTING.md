@@ -29,6 +29,12 @@ Never add back a logo listed in `data/removed.json`: its owner asked for it to b
 
 Only use official sources: the brand's website or press kit, its App Store / Google Play icon, or Wikimedia Commons. Don't submit AI-generated, restyled or promotional (seasonal) versions. Redraw a logo only when the owner publishes no vector: trace the official image exactly, without changing shapes or colours, mark it `"method": "redrawn"` with the source link, and say so in the pull request.
 
+## Add a tech logo · Thêm logo công nghệ
+
+1. Put the official SVG in `logos/tech/<id>.svg`, from the project's own site, press kit or repository. Add `<id>-mono.svg` (one colour, drawn in `currentColor`) and `<id>-dark.svg` (for dark backgrounds) when the owner publishes them.
+2. Add the entry to `logos` in `data/tech.json`: `id`, `name`, `aliases`, `categories` (slugs from `categories` at the top, the main one first), `hex` (`#RRGGBB` upper-case, or `null`), `website` and `guidelines` (https, or `null`) and `files` (`{ "icon": "tech/<id>.svg", "mono": …, "dark": … }`).
+3. The id must not be taken by a bank, brand or dish: the Go language is `golang` because `go` is GO! the supermarket. `npm test` checks the ids, the files and the groups.
+
 ## Add a dish · Thêm món ăn
 
 Dishes are drawn for vnlogos, not taken from anyone's brand, so the rules differ:

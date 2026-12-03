@@ -1,0 +1,43 @@
+// Confluence logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI0NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjb25mbHVlbmNlLWEiIHgxPSI5OS4xNCUiIHgyPSIzMy44NTklIiB5MT0iMTEyLjcwOCUiIHkyPSIzNy43NTUlIj48c3RvcCBvZmZzZXQ9IjE4JSIgc3RvcC1jb2xvcj0iIzAwNTJjYyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI2ODRmZiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJjb25mbHVlbmNlLWIiIHgxPSIuOTI2JSIgeDI9IjY2LjE4JSIgeTE9Ii0xMi41ODIlIiB5Mj0iNjIuMzA2JSI+PHN0b3Agb2Zmc2V0PSIxOCUiIHN0b3AtY29sb3I9IiMwMDUyY2MiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNjg0ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2NvbmZsdWVuY2UtYSkiIGQ9Ik05LjI2IDE4Ny4zM2MtMi42NCA0LjMwNy01LjYwNyA5LjMwNS04LjEyNiAxMy4yODdhOC4xMjcgOC4xMjcgMCAwIDAgMi43MjIgMTEuMDUybDUyLjgyMyAzMi41MDdhOC4xMjcgOC4xMjcgMCAwIDAgMTEuMjU2LTIuNzYzYzIuMTEzLTMuNTM2IDQuODM1LTguMTI3IDcuODAxLTEzLjA0NCAyMC45MjYtMzQuNTM4IDQxLjk3NC0zMC4zMTIgNzkuOTI1LTEyLjE5bDUyLjM3NiAyNC45MDhhOC4xMjcgOC4xMjcgMCAwIDAgMTAuOTMtNC4wNjNsMjUuMTUyLTU2Ljg4NmE4LjEyNyA4LjEyNyAwIDAgMC00LjA2My0xMC42NDZjLTExLjA1Mi01LjIwMS0zMy4wMzQtMTUuNTYyLTUyLjgyMy0yNS4xMTEtNzEuMTg5LTM0LjU3OS0xMzEuNjkxLTMyLjM0NC0xNzcuOTcyIDQyLjk0OSIvPjxwYXRoIGZpbGw9InVybCgjY29uZmx1ZW5jZS1iKSIgZD0iTTI0Ni4xMTUgNTguMjMyYzIuNjQxLTQuMzA3IDUuNjA3LTkuMzA1IDguMTI3LTEzLjI4N2E4LjEyNyA4LjEyNyAwIDAgMC0yLjcyMy0xMS4wNTJMMTk4LjY5NiAxLjM4NmE4LjEyNyA4LjEyNyAwIDAgMC0xMS41OCAyLjY4MmMtMi4xMTMgMy41MzUtNC44MzUgOC4xMjctNy44MDIgMTMuMDQzLTIwLjkyNiAzNC41MzgtNDEuOTc0IDMwLjMxMy03OS45MjUgMTIuMTlMNDcuMTc2IDQuNTE1YTguMTI3IDguMTI3IDAgMCAwLTEwLjkzIDQuMDYzTDExLjA5MyA2NS40NjVhOC4xMjcgOC4xMjcgMCAwIDAgNC4wNjMgMTAuNjQ1YzExLjA1MiA1LjIwMiAzMy4wMzUgMTUuNTYzIDUyLjgyMyAyNS4xMTIgNzEuMzUxIDM0LjUzOCAxMzEuODU0IDMyLjIyMiAxNzguMTM1LTQyLjk5Ii8+PC9zdmc+Cg==";
+const dark = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI0NiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjb25mbHVlbmNlLWEiIHgxPSI5OS4xNCUiIHgyPSIzMy44NTklIiB5MT0iMTEyLjcwOCUiIHkyPSIzNy43NTUlIj48c3RvcCBvZmZzZXQ9IjE4JSIgc3RvcC1jb2xvcj0iIzAwNThkYiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzI2ODRmZiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJjb25mbHVlbmNlLWIiIHgxPSIuOTI2JSIgeDI9IjY2LjE4JSIgeTE9Ii0xMi41ODIlIiB5Mj0iNjIuMzA2JSI+PHN0b3Agb2Zmc2V0PSIxOCUiIHN0b3AtY29sb3I9IiMwMDU4ZGIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMyNjg0ZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2NvbmZsdWVuY2UtYSkiIGQ9Ik05LjI2IDE4Ny4zM2MtMi42NCA0LjMwNy01LjYwNyA5LjMwNS04LjEyNiAxMy4yODdhOC4xMjcgOC4xMjcgMCAwIDAgMi43MjIgMTEuMDUybDUyLjgyMyAzMi41MDdhOC4xMjcgOC4xMjcgMCAwIDAgMTEuMjU2LTIuNzYzYzIuMTEzLTMuNTM2IDQuODM1LTguMTI3IDcuODAxLTEzLjA0NCAyMC45MjYtMzQuNTM4IDQxLjk3NC0zMC4zMTIgNzkuOTI1LTEyLjE5bDUyLjM3NiAyNC45MDhhOC4xMjcgOC4xMjcgMCAwIDAgMTAuOTMtNC4wNjNsMjUuMTUyLTU2Ljg4NmE4LjEyNyA4LjEyNyAwIDAgMC00LjA2My0xMC42NDZjLTExLjA1Mi01LjIwMS0zMy4wMzQtMTUuNTYyLTUyLjgyMy0yNS4xMTEtNzEuMTg5LTM0LjU3OS0xMzEuNjkxLTMyLjM0NC0xNzcuOTcyIDQyLjk0OSIvPjxwYXRoIGZpbGw9InVybCgjY29uZmx1ZW5jZS1iKSIgZD0iTTI0Ni4xMTUgNTguMjMyYzIuNjQxLTQuMzA3IDUuNjA3LTkuMzA1IDguMTI3LTEzLjI4N2E4LjEyNyA4LjEyNyAwIDAgMC0yLjcyMy0xMS4wNTJMMTk4LjY5NiAxLjM4NmE4LjEyNyA4LjEyNyAwIDAgMC0xMS41OCAyLjY4MmMtMi4xMTMgMy41MzUtNC44MzUgOC4xMjctNy44MDIgMTMuMDQzLTIwLjkyNiAzNC41MzgtNDEuOTc0IDMwLjMxMy03OS45MjUgMTIuMTlMNDcuMTc2IDQuNTE1YTguMTI3IDguMTI3IDAgMCAwLTEwLjkzIDQuMDYzTDExLjA5MyA2NS40NjVhOC4xMjcgOC4xMjcgMCAwIDAgNC4wNjMgMTAuNjQ1YzExLjA1MiA1LjIwMiAzMy4wMzUgMTUuNTYzIDUyLjgyMyAyNS4xMTIgNzEuMzUxIDM0LjUzOCAxMzEuODU0IDMyLjIyMiAxNzguMTM1LTQyLjk5Ii8+PC9zdmc+Cg==";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNLjg3IDE4LjI1N2MtLjI0OC4zODItLjUzLjg3NS0uNzYzIDEuMjQ1YS43NjQuNzY0IDAgMCAwIC4yNTUgMS4wNGw0Ljk2NSAzLjA1NGEuNzY0Ljc2NCAwIDAgMCAxLjA1OC0uMjZjLjE5OS0uMzMyLjQ1NC0uNzYzLjczMy0xLjIyMSAxLjk2Ny0zLjI0NyAzLjk0NS0yLjg1MyA3LjUwOC0xLjE0Nmw0Ljk1NyAyLjMzN2EuNzY0Ljc2NCAwIDAgMCAxLjAyOC0uMzgybDIuMzY0LTUuMzQ2YS43NjQuNzY0IDAgMCAwLS4zODItMSA2MDAgNjAwIDAgMCAxLTQuOTY1LTIuMzYxQzEwLjkxMSAxMC45NyA1LjIyNCAxMS4xODUuODcgMTguMjU3TTIzLjEzMSA1Ljc0M2MuMjQ5LS40MDUuNTMxLS44NzUuNzY0LTEuMjVhLjc2NC43NjQgMCAwIDAtLjI1Ni0xLjAzNEwxOC42NzUuNDA0YS43NjQuNzY0IDAgMCAwLTEuMDU4LjI2IDY2IDY2IDAgMCAxLS43MzQgMS4yMjVjLTEuOTY2IDMuMjQ2LTMuOTQ1IDIuODUtNy41MDggMS4xNDZMNC40MzcuNjk0YS43NjQuNzY0IDAgMCAwLTEuMDI3LjM4MkwxLjA0NiA2LjQyMmEuNzY0Ljc2NCAwIDAgMCAuMzgyIDFjMS4wMzkuNDkgMy4xMDUgMS40NjcgNC45NjUgMi4zNjEgNi42OTggMy4yNDYgMTIuMzkyIDMuMDI5IDE2LjczOC00LjA0Ii8+PC9zdmc+Cg==\") center / contain no-repeat";
+
+export type ConfluenceLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Confluence, brand colour #172B4D. */
+export function ConfluenceLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Confluence", style, ...props }: ConfluenceLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ConfluenceLogo;
