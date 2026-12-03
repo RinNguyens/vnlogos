@@ -101,8 +101,8 @@ function Done() {
   if (result)
     return (
       <Shell>
-        <div className="mt-8 grid items-start gap-8 md:grid-cols-[200px_minmax(0,1fr)]">
-          <div className="max-w-[200px]"><SponsorTile s={result.card} preview /></div>
+        <div className="mt-8 grid items-start gap-6 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8">
+          <div className="w-[160px]"><SponsorTile s={result.card} preview /></div>
           <div className="max-w-[34em]">
             <p className="flex items-center gap-2 text-lg font-semibold"><CheckCircle2Icon className="size-5 text-gold" aria-hidden="true" />
               {result.status === "live" ? t("Your card is live", "Thẻ của bạn đã lên") : t("Got it: we'll redraw your logo", "Đã nhận: mình sẽ vẽ lại logo của bạn")}</p>
@@ -177,7 +177,7 @@ function Done() {
         </div>
         <aside className="grid gap-2 lg:sticky lg:top-24">
           <span className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">{t("Preview", "Xem trước")}</span>
-          <SponsorTile s={preview} preview />
+          <div className="w-[160px]"><SponsorTile s={preview} preview /></div>
           {f.tagline && <p className="text-[12.5px] text-muted-foreground">{f.tagline}</p>}
           <p className="text-[11.5px] text-muted-foreground">{lang === "vi" ? "Mã đơn" : "Order"} <span className="font-mono">{st.code}</span></p>
         </aside>
