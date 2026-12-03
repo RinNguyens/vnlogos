@@ -5567,5 +5567,21 @@
       "6211"
     ],
     "website": "https://rinchan.xyz/"
+  },
+  {
+    "id": "parrot-tts",
+    "name": "Parrot-TTS",
+    "mark": "PT",
+    "background": "#18181B",
+    "foreground": "#9AE187",
+    "aliases": [
+      "parrot tts",
+      "parrot voice"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "5817"
+    ],
+    "website": "https://github.com/RinNguyens/Parrot-TTS"
   }
 ]
