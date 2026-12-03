@@ -5,6 +5,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CopyIcon, LoaderIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
+import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { Steps } from "@/components/site/sponsor-steps"
 import { usePromo } from "@/components/site/sponsor-card"
 import { Input } from "@/components/ui/input"
@@ -175,6 +176,9 @@ function QrBox({ order, onCancel }: { order: Order; onCancel: () => void }) {
           <li className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{t(`Keep the note exactly “${order.content}”: it is how the payment finds your order.`, `Giữ đúng nội dung “${order.content}”: đó là cách hệ thống nhận ra đơn của bạn.`)}</li>
           <li className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{t(`Your card runs ${order.days} days from the day it goes up.`, `Thẻ chạy ${order.days} ngày, tính từ ngày lên.`)}</li>
         </ul>
+        <KeepLink code={order.code} token={order.token}
+          note={t("Save this link: once the transfer is in, it opens your card, from this or any other device. It's also the way back if you close this page. No email is sent with it.",
+            "Lưu link này lại: khi tiền về, nó mở trang thẻ của bạn, trên máy này hay máy khác. Lỡ đóng trang này thì đây cũng là đường quay lại. Không có email nào gửi kèm link này.")} />
         <button type="button" onClick={onCancel} className="justify-self-start text-[13px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
           {t("Start over with a new code", "Làm lại với mã mới")}
         </button>
