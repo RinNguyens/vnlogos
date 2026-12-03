@@ -7,7 +7,7 @@ import { LogoCard } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, Seg, Show, SideCta, SvgSource,
-  UseBlock, UseSection, ViewerFoot, copySvg, saveSvg, type Bg, type Fact,
+  UseBlock, UseSection, ViewerFoot, copySvg, savePng, saveSvg, type Bg, type Fact,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
@@ -78,6 +78,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
     [t("Region", "Vùng"), <Mini>{REGION(lang)[l.region]}</Mini>],
     [t("Grid", "Lưới"), `24 × 24 · ${t("stroke", "nét")} 1.75 · currentColor`],
     ["File", `SVG · ${kb(l.logo.bytes)} · MIT`],
+    [t("Background", "Nền"), t("Clear, as SVG or PNG", "Trong suốt, SVG hoặc PNG")],
   ]
   const related = lines.filter((x) => x.province === l.province && x.id !== l.id).slice(0, 12)
 
@@ -113,7 +114,8 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
             { tab: "HTML", code: `<img src="${CDN}/logos/${l.logo.file}"\n     width="24" height="24" alt="${l.name}">`, note: <Note html={t("An <code>&lt;img&gt;</code> draws it black: images can't take <code>currentColor</code>. Paste the SVG inline to colour it.", "Thẻ <code>&lt;img&gt;</code> vẽ icon màu đen vì ảnh không nhận <code>currentColor</code>. Dán thẳng SVG để đổi màu.")} /> },
           ]}
           source={<SvgSource id={`line:${l.id}`} src={src} text={out} onCopy={copyNow} onDownload={download} />}
-          downloads={[{ label: "SVG", src }]}
+          // The PNG is the icon as it is set up here (colour, shadow), 512 px on a clear ground.
+          downloads={[{ label: "SVG", src }, { label: "PNG", src: "png", save: () => savePng({ text: out }, `${l.id}-512.png`, 512, `line:${l.id}`) }]}
           onDownload={download}
         />
       </UseSection>
