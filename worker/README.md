@@ -101,7 +101,7 @@ Setup, once:
 npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
 npx wrangler@4 secret put SEPAY_API_KEY     # the Secret Key (HMAC) or API Key set on the SePay webhook
 npx wrangler@4 secret put NOTIFY_EMAIL      # where order mail goes
-npx wrangler@4 email sending enable vnlogos.com   # then uncomment send_email in wrangler.jsonc
+npx wrangler@4 email sending enable vnlogos.com   # done 03/12/2026; binding EMAIL in wrangler.jsonc
 ```
 
 In SePay: Cấu hình chung → Nhận diện mã thanh toán, prefix `VNL` with 6 digits; a webhook to
