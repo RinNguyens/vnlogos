@@ -30,6 +30,9 @@ const localArt = (): Plugin => ({
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
+  // The day of the build (YYYY-MM-DD, local time), the same in the prerender and in the browser:
+  // dated things on the page (the sponsor launch offer) start from it, then follow the visitor's clock.
+  define: { __BUILD_DAY__: JSON.stringify(new Date().toLocaleDateString("sv-SE")) },
   // /art/* is served by the Worker from R2, not from public/: in `pnpm dev` it comes from the live site.
   server: { port: 3000, proxy: { "/art": { target: "https://vnlogos.com", changeOrigin: true } } },
   plugins: [
