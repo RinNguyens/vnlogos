@@ -66,6 +66,7 @@ export function visitorMeta(req) {
     ip: req.headers.get("cf-connecting-ip") || "",
     ua: req.headers.get("user-agent") || "",
     cc: req.cf?.country || "", region: req.cf?.region || "", city: req.cf?.city || "",
+    lat: req.cf?.latitude || "", lng: req.cf?.longitude || "", // city level, rounded by minkview, for its map
   };
 }
 
