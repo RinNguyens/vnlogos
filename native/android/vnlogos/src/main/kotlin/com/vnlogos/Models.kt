@@ -59,6 +59,31 @@ data class Dish(
   val sealFile: String,
 )
 
+/** A group of tech logos: slug "languages", name "Languages". */
+data class TechCategory(val slug: String, val name: String)
+
+/** A tech logo: a programming language, framework, cloud or dev tool. */
+data class Tech(
+  val id: String,
+  /** "Python", "Next.js" */
+  val name: String,
+  /** Other names people search for: "go" for golang. */
+  val aliases: List<String>,
+  /** Group slugs (see [Catalog.techCategories]), the main one first. */
+  val categories: List<String>,
+  /** Brand colour, "#RRGGBB", when the logo has one. */
+  val hex: String?,
+  val website: String?,
+  /** The logo in colour, 160 px on its long side. */
+  val iconFile: String,
+  /** The one-colour logo, to tint; null when there is none. */
+  val monoFile: String?,
+  /** The logo made for dark backgrounds; null when the colour one works on both. */
+  val darkFile: String?,
+  /** Width over height of the logo. */
+  val aspect: Float,
+)
+
 /** A line icon of a place or a piece of culture: 24 × 24, drawn with a 1.75 stroke. */
 data class Line(
   val id: String,

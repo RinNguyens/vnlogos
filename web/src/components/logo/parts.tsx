@@ -14,6 +14,7 @@ import { LogoGrid } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { CDN } from "@/lib/data"
 import { copyText, count, fileText, saveFile, type Action } from "@/lib/actions"
+import { cutFile, svgPng, type CutFile, type CutOptions } from "@/lib/cutout"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -265,6 +266,30 @@ export function useFileText(src: string | null, initial?: string | null) {
   return got && got.src === src ? got.text : null
 }
 
+// ---- Tách nền (lib/cutout.ts)
+/**
+ * The picture at `src` with its ground taken out, made in the browser once `on`. Null until the
+ * first one is ready; while another mode is being made, the last one stays.
+ */
+export function useCut(src: string | null, options: CutOptions, on: boolean): CutFile | null {
+  const [file, setFile] = useState<CutFile | null>(null)
+  const k = `${src}|${options.mode ?? "auto"}`
+  useEffect(() => {
+    if (!on || !src) return
+    let live = true
+    cutFile(src, options).then((f) => live && setFile(f)).catch(() => { /* the tile stays */ })
+    return () => { live = false }
+  }, [on, k])
+  return on ? file : null
+}
+
+/** Whether a colour is light enough to need a dark ground behind it. */
+export const isLight = ([r, g, b]: [number, number, number]) => 0.2126 * r + 0.7152 * g + 0.0722 * b > 178
+
+/** Saves an SVG (its text, or where it is) as a PNG on a clear ground, `size` pixels wide. */
+export const savePng = (svg: { text: string } | { src: string }, name: string, size: number, id: string) =>
+  svgPng(svg, size).then((b) => saveFile(b, name, ["download", id])).catch(() => { /* the SVG link is still there */ })
+
 /** The SVG source panel: file name, copy and download, and the file with its code coloured. */
 export function SvgSource({ id, src, text, onCopy, onDownload }: {
   id: string; src: string; text: string | null; onCopy: () => void; onDownload?: (e: React.MouseEvent) => void
@@ -289,7 +314,8 @@ export function SvgSource({ id, src, text, onCopy, onDownload }: {
   )
 }
 
-export type Download = { label: string; src: string; name?: string }
+/** A file to take away: a link to `src`, or with `save` a button that makes the file in the browser. */
+export type Download = { label: string; src: string; name?: string; save?: () => void }
 export function UseBlock({ cli, cliNote, panes, source, downloads, id, onDownload }: {
   cli: string; cliNote: ReactNode; panes: Pane[]; source?: ReactNode; downloads: Download[]; id: string
   /** Line icon pages: give the customised file instead. */
@@ -307,7 +333,11 @@ export function UseBlock({ cli, cliNote, panes, source, downloads, id, onDownloa
       </div>
       <div className="mt-3.5 flex flex-wrap items-center gap-2">
         <span className="mr-1.5 font-mono text-xs text-muted-foreground">{t("Download", "Tải về")}</span>
-        {downloads.map((d) => (
+        {downloads.map((d) => d.save ? (
+          <Button key={d.src} variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" onClick={d.save}>
+            <DownloadIcon className="size-[15px]" /> {d.label}
+          </Button>
+        ) : (
           <Button key={d.src} variant="outline" asChild className="h-[34px] gap-[7px] px-3 text-[13px]">
             <a href={`/${d.src}`} download={d.name ?? d.src.split("/").pop()} onClick={(e) => { onDownload ? onDownload(e, d) : count("download", id) }}>
               <DownloadIcon className="size-[15px]" /> {d.label}

@@ -63,7 +63,7 @@ const CAT_VI: Record<string, string> = {
   Architecture: "Kiến trúc", Furniture: "Nội thất", "Electronics & appliances": "Điện tử & gia dụng", Computers: "Máy tính",
   "Electronics chains": "Chuỗi điện máy", Telecom: "Viễn thông", "E-wallets": "Ví điện tử",
   "Cars & motorbikes": "Ô tô & xe máy", "Social & ads": "Mạng xã hội & quảng cáo", "Delivery & logistics": "Giao hàng & vận chuyển",
-  "Finance & investing": "Tài chính & đầu tư", "Software & apps": "Phần mềm & ứng dụng",
+  "Finance & investing": "Tài chính & đầu tư", "Software & apps": "Phần mềm & ứng dụng", Tech: "Công nghệ",
   Universities: "Đại học", Fashion: "Thời trang", Malls: "Trung tâm thương mại", Jewelry: "Vàng bạc & trang sức",
   Eyewear: "Mắt kính", "Mom & baby": "Mẹ & bé", Pets: "Thú cưng",
 }
@@ -102,7 +102,7 @@ export function svgSrc(kind: "brand" | "bank", e: Brand | Bank, variant: "color"
 
 // ---- Search (⌘K palette, home grid, request form)
 export type Item = {
-  kind: Kind; id: string; key: string; name: string; group: string
+  kind: Kind | "tech"; id: string; key: string; name: string; group: string
   img?: string; line?: string; bg?: string; meta: string; hay: string; url: string
 }
 export const items: Item[] = [

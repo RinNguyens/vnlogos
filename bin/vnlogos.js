@@ -13,13 +13,15 @@ const entries = [
   ...meta.banks.map((e) => ({ kind: "bank", e })),
   ...meta.brands.map((e) => ({ kind: "brand", e })),
   ...meta.dishes.map((e) => ({ kind: "dish", e })),
+  ...(meta.tech || []).map((e) => ({ kind: "tech", e })),
 ];
+const techGroups = new Map((meta.techCategories || []).map((c) => [c.slug, c.name]));
 const lineEntries = (meta.lines || []).map((e) => ({ kind: "line", e }));
 const byId = new Map(entries.map((x) => [x.e.id, x]));
 const lineById = new Map(lineEntries.map((x) => [x.e.id, x]));
 const all = [...entries, ...lineEntries];
 const regions = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" };
-const kindFlags = { banks: "bank", brands: "brand", dishes: "dish", lines: "line" };
+const kindFlags = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech" };
 
 const colour = (stream) => Boolean(stream.isTTY) && !process.env.NO_COLOR;
 const paint = (on) => (code) => (s) => (on ? `\x1b[${code}m${s}\x1b[0m` : String(s));
@@ -41,10 +43,10 @@ function fail(message) {
 
 const known = {
   add: { dir: "value", js: true, ts: true, overwrite: true, lines: true, react: true, vue: true, svelte: true },
-  list: { banks: true, brands: true, dishes: true, lines: true, json: true },
+  list: { banks: true, brands: true, dishes: true, lines: true, tech: true, json: true },
   info: { lines: true, json: true },
   skill: { dir: "value", global: true, overwrite: true },
-  copy: { banks: true, brands: true, dishes: true, lines: true, overwrite: true },
+  copy: { banks: true, brands: true, dishes: true, lines: true, tech: true, overwrite: true },
 };
 const [rawCommand = "help", ...rest] = process.argv.slice(2);
 const command = rawCommand === "-h" || rawCommand === "--help" ? "help" : rawCommand;
@@ -111,7 +113,7 @@ function record(hit, full) {
   const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
   const base = full ? { kind, ...fields } : {
     kind, id: e.id, name: e.name,
-    ...Object.fromEntries(["category", "mccs", "aliases", "english", "place", "province", "provinceName", "region"]
+    ...Object.fromEntries(["category", "categories", "mccs", "aliases", "english", "place", "province", "provinceName", "region", "hex", "website"]
       .filter((k) => e[k] !== undefined).map((k) => [k, e[k]])),
   };
   return {
@@ -195,13 +197,13 @@ function ensureDir(dir) {
 
 const commands = {
   help() {
-    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${lineEntries.length} line icons from Vietnam
+    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${lineEntries.length} line icons from Vietnam, and ${(meta.tech || []).length} tech logos
 
 ${bold("Usage")}
   npx vnlogos add <id...>       Write React, Vue or Svelte components (logos and line icons) into your project
-  npx vnlogos list [query]      List ids (--banks, --brands, --dishes or --lines to narrow)
-  npx vnlogos info <id...>      Colours, MCCs, provinces, files and aliases
-  npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines)
+  npx vnlogos list [query]      List ids (--banks, --brands, --dishes, --lines or --tech to narrow)
+  npx vnlogos info <id...>      Colours, MCCs, provinces, groups, files and aliases
+  npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines, --tech)
   npx vnlogos skill             Teach your coding agent vnlogos: writes .claude/skills/vnlogos/SKILL.md
 
 ${bold("add options")}
@@ -226,12 +228,15 @@ ${bold("Examples")}
   npx vnlogos add vcb tcb highlands
   npx vnlogos add pho-bo bun-bo-hue com-tam
   npx vnlogos add khue-van-cac cho-noi-cai-rang
+  npx vnlogos add python react golang
   npx vnlogos add vcb pho-bo --vue
   npx vnlogos list coffee
   npx vnlogos list --dishes hue
   npx vnlogos list --lines "ha noi"
+  npx vnlogos list --tech database
   npx vnlogos copy public/logos --banks
   npx vnlogos copy public/logos --lines
+  npx vnlogos copy public/logos --tech
   npx vnlogos info vcb --json
   npx vnlogos skill`);
   },
@@ -290,7 +295,7 @@ ${bold("Examples")}
     const only = Object.keys(kindFlags).filter((k) => flags.has(k)).map((k) => kindFlags[k]);
     const rows = all.filter(({ kind, e }) =>
       (!only.length || only.includes(kind)) &&
-      (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.mccs || []), e.english || "", e.place || "",
+      (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.categories || []).flatMap((c) => [c, techGroups.get(c) || ""]), ...(e.mccs || []), e.english || "", e.place || "",
         e.province || "", e.provinceName || "", e.oldProvince || ""].join(" ")).includes(q)));
     if (flags.has("json")) return json(rows.map((row) => record(row, false)), true);
     if (!rows.length) fail(`Nothing matches "${args.join(" ")}".`);
@@ -298,6 +303,7 @@ ${bold("Examples")}
     for (const row of rows) {
       const { kind, e } = row;
       const note = kind === "bank" ? "bank" : kind === "dish" ? `dish · ${e.place}`
+        : kind === "tech" ? `tech · ${e.categories.map((c) => techGroups.get(c) || c).join(", ")}`
         : kind === "line" ? `line icon · ${[e.place, e.provinceName].filter(Boolean).join(", ")}`
         : `${e.category} · MCC ${e.mccs.join(", ")}`;
       console.log(`${cyan(e.id.padEnd(width))}  ${e.name}  ${dim(note + (hasFile(row) ? "" : " · no file yet"))}`);
@@ -331,6 +337,14 @@ ${bold("Examples")}
         line("Region", regions[e.region] || e.region);
         line("File", `logos/${e.logo.file} (24×24, stroke currentColor)`);
         line("React", `<LineIcon icon="${e.id}" />  ${dim('from "vnlogos/react"')}`);
+      } else if (kind === "tech") {
+        line("Group", e.categories.map((c) => techGroups.get(c) || c).join(", "));
+        if (e.hex) line("Colour", e.hex);
+        if (e.aliases.length) line("Also", e.aliases.join(", "));
+        for (const [v, f] of Object.entries(e.logos)) line(v === "icon" ? "Colour" : v === "mono" ? "Mono" : "Dark", `logos/${f.file}`);
+        if (e.website) line("Website", e.website);
+        if (e.guidelines) line("Guidelines", e.guidelines);
+        line("React", `<TechLogo tech="${e.id}" />  ${dim('from "vnlogos/react"')}`);
       } else if (kind === "brand") {
         line("Category", e.category);
         line("MCC", e.mccs.join(", "));
@@ -361,8 +375,8 @@ ${bold("Examples")}
     const target = args[0];
     if (!target) fail("Name a folder: npx vnlogos copy public/logos");
     if (args.length > 1) fail(`copy takes one folder; got ${args.join(", ")}.`);
-    const counts = { brands: meta.brands.length, banks: meta.banks.length, dishes: meta.dishes.length, lines: lineEntries.length };
-    const nouns = { brands: "brand logos", banks: "bank logos", dishes: "dishes", lines: "line icons" };
+    const counts = { brands: meta.brands.length, banks: meta.banks.length, dishes: meta.dishes.length, lines: lineEntries.length, tech: (meta.tech || []).length };
+    const nouns = { brands: "brand logos", banks: "bank logos", dishes: "dishes", lines: "line icons", tech: "tech logos" };
     const kinds = Object.keys(kindFlags);
     const only = kinds.filter((k) => flags.has(k));
     ensureDir(resolve(target));
