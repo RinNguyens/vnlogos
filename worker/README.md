@@ -5,6 +5,7 @@
 | Path | What it does |
 |---|---|
 | `POST /e` | Counts a page view, Copy or Download sent by the site (`web/src/lib/actions.ts`) into Workers Analytics Engine (dataset `vnlogos_events`). Only from vnlogos.com; no cookie, no IP. The privacy page lists every field. |
+| `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Sponsor orders (`identify`) and SePay transfers (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
 | `/stats/login/` | The sign-in page (`web/src/routes/stats_.login.tsx`). Posting it checks the name and password and sets a session cookie. |
 | `POST /stats/logout` | Signs out. |
 | `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |

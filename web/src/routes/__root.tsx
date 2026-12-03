@@ -47,6 +47,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang={lang} className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        {/* minkview: page views and visits, first party, nothing stored in the browser (see /privacy/) */}
+        <script defer src="/mv/s.js" data-api="/mv/e" />
         <HeadContent />
       </head>
       <body className="min-h-dvh bg-background text-foreground antialiased">
