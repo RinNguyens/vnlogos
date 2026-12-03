@@ -259,11 +259,15 @@ async function submit(req, env, ctx, url) {
   return json({ ok: true, status: live ? "live" : "waiting", card: publicCard({ id, name, url: site, logo, tagline, from_day: from, to_day: to }) });
 }
 
-/** Cards running today, cached at the edge for a minute. */
+/**
+ * Cards running today, cached at the edge for a minute. A card going up or off clears that cache,
+ * and browsers are told to ask again each time, so a new card shows on the next page load.
+ */
 async function running(env, ctx, url) {
   const key = new Request(`${url.origin}/api/sponsors`);
+  const fresh = (r) => { r = new Response(r.body, r); r.headers.set("cache-control", "no-cache"); return r; };
   const hit = await caches.default.match(key);
-  if (hit) return hit;
+  if (hit) return fresh(hit);
   const day = today();
   const { results } = await env.DB.prepare("SELECT * FROM sponsors WHERE status = 'live' AND from_day <= ? AND to_day >= ? ORDER BY from_day")
     .bind(day, day).all();
@@ -271,7 +275,7 @@ async function running(env, ctx, url) {
     headers: { "content-type": "application/json", "cache-control": "public, max-age=60" },
   });
   ctx.waitUntil(caches.default.put(key, res.clone()));
-  return res;
+  return fresh(res);
 }
 
 // The link in the owner's email. GET only shows a button, so mail scanners that open links
