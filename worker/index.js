@@ -5,9 +5,12 @@
 //   POST /stats/logout   signs out
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
+//   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by SePay (worker/sponsor.js)
 // What is counted is described on /privacy/. Setup steps: worker/README.md.
 // The stats and sign-in pages are prerendered static files (web/src/routes/stats*.tsx); the
 // stats page is only handed out from here, after the check.
+
+import { sponsorRoutes } from "./sponsor.js";
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -24,6 +27,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/e") return event(req, env);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
+    if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
     return env.ASSETS.fetch(req);

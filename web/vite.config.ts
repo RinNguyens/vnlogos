@@ -34,7 +34,15 @@ export default defineConfig({
   // dated things on the page (the sponsor launch offer) start from it, then follow the visitor's clock.
   define: { __BUILD_DAY__: JSON.stringify(new Date().toLocaleDateString("sv-SE")) },
   // /art/* is served by the Worker from R2, not from public/: in `pnpm dev` it comes from the live site.
-  server: { port: 3000, proxy: { "/art": { target: "https://vnlogos.com", changeOrigin: true } } },
+  // /api and /hooks (sponsor cards, worker/sponsor.js) go to `wrangler dev` on port 8788.
+  server: {
+    port: 3000,
+    proxy: {
+      "/art": { target: "https://vnlogos.com", changeOrigin: true },
+      "/api": { target: "http://127.0.0.1:8788" },
+      "/hooks": { target: "http://127.0.0.1:8788" },
+    },
+  },
   plugins: [
     localArt(),
     tailwindcss(),

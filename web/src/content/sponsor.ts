@@ -4,6 +4,10 @@
 // Polar sells the Di sản packs only. Its acceptable use policy forbids donations, sponsorship and
 // advertising, so the sponsor card and gifts are paid by bank transfer, never through Polar.
 
+import offer from "./sponsor-offer.json"
+
+export const OFFER = offer
+
 type Settings = {
   /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */
   contact: string
@@ -37,9 +41,9 @@ export type Sponsor = {
 
 export const SPONSOR: Settings = {
   contact: "",
-  card: { vnd: 259000, usd: 10, days: 30, slots: 2 },
-  // Two weeks from launch day.
-  promo: { code: "LAUNCH6", from: "2026-12-03", to: "2026-12-16", months: 6 },
+  // Price, slots and the launch offer live in sponsor-offer.json, which the Worker reads too.
+  card: offer.card,
+  promo: offer.promo,
   github: "",
   // Techcombank, cropped from the app's "share QR" screen.
   // `amounts` are only suggestions shown beside the code: the QR itself carries no amount.
