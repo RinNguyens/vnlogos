@@ -63,7 +63,7 @@ const CAT_VI: Record<string, string> = {
   Architecture: "Kiến trúc", Furniture: "Nội thất", "Electronics & appliances": "Điện tử & gia dụng", Computers: "Máy tính",
   "Electronics chains": "Chuỗi điện máy", Telecom: "Viễn thông", "E-wallets": "Ví điện tử",
   "Cars & motorbikes": "Ô tô & xe máy", "Social & ads": "Mạng xã hội & quảng cáo", "Delivery & logistics": "Giao hàng & vận chuyển",
-  "Finance & investing": "Tài chính & đầu tư",
+  "Finance & investing": "Tài chính & đầu tư", "Software & apps": "Phần mềm & ứng dụng",
   Universities: "Đại học", Fashion: "Thời trang", Malls: "Trung tâm thương mại", Jewelry: "Vàng bạc & trang sức",
   Eyewear: "Mắt kính", "Mom & baby": "Mẹ & bé", Pets: "Thú cưng",
 }

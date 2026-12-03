@@ -8104,6 +8104,18 @@
       ]
     },
     {
+      "name": "parrot-tts",
+      "type": "registry:component",
+      "title": "Parrot-TTS logo",
+      "description": "Parrot-TTS shows up on Vietnamese card statements under software & apps, usually with MCC 5817. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/parrot-tts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pasteur-street",
       "type": "registry:component",
       "title": "Pasteur Street Brewing logo",
