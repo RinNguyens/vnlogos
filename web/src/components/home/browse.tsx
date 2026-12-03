@@ -196,7 +196,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       </ToggleGroup>
 
       <LogoGrid className="grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
-        {cat === "all" && random && at === 1 && <SponsorCells samples />}
+        {cat === "all" && random && at === 1 && <SponsorCells />}
         {shown.map((it) => <LogoCard key={it.key} entry={entryOf(it)} mono={mono} />)}
         {shown.length === 0 && (
           <p id="empty" className="col-span-full py-14 text-center text-muted-foreground">

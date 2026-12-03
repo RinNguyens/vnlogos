@@ -3,7 +3,7 @@
 import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
-import { SAMPLES, SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
+import { SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
 import { brandById, dishById, lineById, maskVar } from "@/lib/data"
 import { runningSponsors } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
@@ -151,35 +151,12 @@ export function SponsorSlot({ className }: { className?: string }) {
   )
 }
 
-/**
- * A sample card: a kind of product that fits, with a line icon on a gold coin. It wears the same
- * sponsor label and gold frame as a booked card, and links to /sponsor/ to book one.
- */
-function SampleTile({ sample, className }: { sample: (typeof SAMPLES)[number]; className?: string }) {
-  const lang = useLang()
-  return (
-    <SiteLink to={BOOK} title={`${sample.name[lang]} · ${sample.line[lang]}`} className={cn("lc", GLOW, LIFT, className)}>
-      <span className="absolute top-2 left-2 flex"><KindBadge kind="paid" small /></span>
-      <ArrowUpRightIcon aria-hidden="true" className="lc-go" />
-      <span className="lc-stage"><IconCoin id={sample.icon} className="size-12" iconClassName="size-7" /></span>
-      <span className="lc-meta"><span>{sample.name[lang]}</span></span>
-      <span className="sr-only">{sample.line[lang]}</span>
-    </SiteLink>
-  )
-}
-
-/**
- * For a logo grid: the running sponsors, then one empty slot while there is room. With `samples`
- * (the home grid), sample cards fill up to six sponsor cards, so with the slot they make one row of
- * seven; phones show three at most.
- */
-export function SponsorCells({ samples = false }: { samples?: boolean }) {
+/** For a logo grid: the running sponsors, then one empty slot while there is room. */
+export function SponsorCells() {
   const list = useSponsors()
-  const fill = samples ? SAMPLES.slice(0, Math.max(0, SAMPLES.length - list.length)) : []
   return (
     <>
       {list.map((s) => <SponsorTile key={s.id} s={s} />)}
-      {fill.map((x, i) => <SampleTile key={x.icon} sample={x} className={cn(list.length + i >= 3 && "max-sm:hidden")} />)}
       {list.length < SPONSOR.card.slots && <SponsorSlot />}
     </>
   )
