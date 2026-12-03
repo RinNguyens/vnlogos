@@ -4,7 +4,8 @@ import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { SAMPLES, SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
-import { lineById, maskVar } from "@/lib/data"
+import { brandById, dishById, lineById, maskVar } from "@/lib/data"
+import { runningSponsors } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -14,13 +15,37 @@ const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 const BOOK = "sponsor/#the-tai-tro"
 
 /**
- * The sponsors running today. The prerendered page lists every booked card; once the page is open,
- * cards before their start date or after their end date drop out.
+ * The sponsors running today: the cards booked by hand in sponsor.ts, then the cards bought on the
+ * site (worker/sponsor.js, /api/sponsors). The prerendered page lists the hand-booked cards; once
+ * the page is open, those out of their dates drop out and the bought ones come in. One request per
+ * page load, shared by every slot on the page.
  */
+let live: Promise<Sponsor[]> | null = null
+const fetchLive = () => (live ??= runningSponsors().then((r) => r.sponsors, () => []))
+
 export function useSponsors(): Sponsor[] {
   const [list, setList] = useState<Sponsor[]>(SPONSOR.sponsors)
-  useEffect(() => setList(runningOn(new Date().toLocaleDateString("sv-SE"))), [])
+  useEffect(() => {
+    let on = true
+    const own = runningOn(new Date().toLocaleDateString("sv-SE"))
+    setList(own)
+    fetchLive().then((bought) => on && setList([...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))]))
+    return () => { on = false }
+  }, [])
   return list
+}
+
+/**
+ * A sponsor's logo: a picture, or a line icon from the library drawn in the text colour. Brand and
+ * dish files from the library are drawn on their own background colour, as in the logo grid.
+ */
+export function SponsorLogo({ src, className }: { src: string; className?: string }) {
+  if (src.startsWith("/logos/lines/"))
+    return <span aria-hidden="true" className={cn("mask-art block size-12 text-foreground", className)} style={maskVar(src)} />
+  const m = src.match(/^\/logos\/(brands|dishes)\/([a-z0-9-]+)\.\w+$/)
+  const background = m ? (m[1] === "brands" ? brandById.get(m[2])?.background : dishById.get(m[2])?.background) : undefined
+  return <img src={src} alt="" width={56} height={56} loading="lazy" style={background ? { background } : undefined}
+    className={cn("size-14 object-contain", background && "rounded-[22%] p-1.5", className)} />
 }
 
 /**
@@ -93,9 +118,7 @@ export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: bool
       <span className="absolute top-2 left-2">{preview ? <KindBadge kind={s.kind} small /> : <KindBadge kind={s.kind} collapse />}</span>
       <ArrowUpRightIcon aria-hidden="true" className="lc-go" />
       <span className="lc-stage">
-        {s.logo
-          ? <img src={s.logo} alt="" width={56} height={56} loading="lazy" className="size-14 object-contain" />
-          : <LogoStandIn />}
+        {s.logo ? <SponsorLogo src={s.logo} /> : <LogoStandIn />}
       </span>
       <span className="lc-meta"><span>{s.name}</span></span>
       <span className="sr-only">{line}</span>
@@ -176,7 +199,7 @@ export function SponsorSide() {
     <div className={cn("grid gap-2 rounded-2xl border p-3", GLOW)}>
       {list.map((s) => (
         <a key={s.id} href={s.url} target="_blank" rel="sponsored noopener" className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
-          <img src={s.logo} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-[10px] object-contain" />
+          <SponsorLogo src={s.logo} className="size-10 rounded-[10px]" />
           <span className="min-w-0">
             <span className="flex items-center gap-2"><b className="truncate text-sm font-semibold">{s.name}</b><KindBadge kind={s.kind} small /></span>
             <span className="block truncate text-[12.5px] text-muted-foreground">{s.tagline[lang] || s.tagline.en}</span>
