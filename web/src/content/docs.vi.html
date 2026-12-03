@@ -17,6 +17,7 @@
       <a href="#native">Swift và Android</a>
       <a href="#python">Python</a>
       <a href="#dishes">Món ăn</a>
+      <a href="#tech">Logo công nghệ</a>
       <h5>Thêm</h5>
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN và JSON</a>
@@ -46,8 +47,8 @@ import { HighlandsLogo } from "@/components/logos/highlands";
     <table>
       <thead><tr><th>Lệnh</th><th>Làm gì</th></tr></thead>
       <tbody>
-        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Ghi một component React, Vue hoặc Svelte cho mỗi logo hoặc line icon vào dự án, theo framework trong <code>package.json</code>. <code>--lines</code> chọn line icon khi một id cũng là món ăn.</td></tr>
-        <tr><td><code>vnlogos list [query]</code></td><td>Liệt kê id và tên; từ khoá cũng khớp cả tên tỉnh. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code> hoặc <code>--lines</code> để thu hẹp.</td></tr>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Ghi một component React, Vue hoặc Svelte cho mỗi logo, line icon hoặc logo công nghệ vào dự án, theo framework trong <code>package.json</code>. <code>--lines</code> chọn line icon khi một id cũng là món ăn.</td></tr>
+        <tr><td><code>vnlogos list [query]</code></td><td>Liệt kê id và tên; từ khoá cũng khớp cả tên tỉnh. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code>, <code>--lines</code> hoặc <code>--tech</code> để thu hẹp.</td></tr>
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, mã MCC, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>.</td></tr>
       </tbody>
@@ -134,7 +135,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>Khi làm email, canvas hay PDF, hãy import một <code>data:</code> URI. Mỗi logo là một module riêng, nên bundler chỉ giữ những gì bạn import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">Đừng <code>import *</code> từ <code>vnlogos/inline</code>: làm vậy sẽ kéo vào cả {{TOTAL}} file logo, khoảng 5,5 MB.</div>
+    <div class="note">Đừng <code>import *</code> từ <code>vnlogos/inline</code>: làm vậy sẽ kéo vào mọi file logo, kể cả logo công nghệ, khoảng 24 MB.</div>
 
     <h2 id="react">Helper React</h2>
     <p>Nếu không muốn chép component, gói có sẵn hai component tải file từ một thư mục. Chép file một lần, rồi trỏ provider tới đó.</p>
@@ -152,21 +153,23 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <p>Gói có sẵn cùng bộ component cho Vue 3 và Svelte 5, cùng prop với bản React, và cũng nạp file từ một thư mục.</p>
     <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
 app.use(vnlogos, { baseUrl: "/logos" });</pre>
-    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon } from "vnlogos/vue";
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
 
 &lt;BrandTile brand="highlands" :size="44" /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
-&lt;LineIcon icon="khue-van-cac" :size="32" /&gt;</pre>
+&lt;LineIcon icon="khue-van-cac" :size="32" /&gt;
+&lt;TechLogo tech="python" :size="32" /&gt;</pre>
     <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
-  import { BrandTile, BankLogo, DishLogo, LineIcon, setLogoBaseUrl } from "vnlogos/svelte";
+  import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
   setLogoBaseUrl("/logos"); // một lần, ví dụ trong +layout.svelte
 &lt;/script&gt;
 
 &lt;BrandTile brand="highlands" size={44} /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
-&lt;LineIcon icon="khue-van-cac" size={32} /&gt;</pre>
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;
+&lt;TechLogo tech="python" size={32} /&gt;</pre>
     <p>Muốn đặt đường dẫn cho riêng một phần trang thì Vue có <code>&lt;LogoProvider base-url="/logos"&gt;</code>, Svelte có <code>&lt;LogoProvider baseUrl="/logos"&gt;</code>. Component Svelte được phát hành dạng file <code>.svelte</code> để ứng dụng của bạn tự biên dịch, như các thư viện Svelte khác. Muốn nhúng logo vào file của chính bạn thì chạy <code>npx vnlogos add</code>: trong dự án Vue hay Svelte, lệnh sẽ ghi <code>VcbLogo.vue</code> hoặc <code>VcbLogo.svelte</code>.</p>
 
     <h2 id="native">Swift và Android</h2>
@@ -178,6 +181,7 @@ BrandTile("gs25")
 BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", size: 48, tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
+TechLogo("swift", size: 32)
 
 VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
     <p>Với Android, thêm thư viện từ JitPack:</p>
@@ -187,13 +191,14 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.5.3")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.6.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 DishLogo("pho-bo", tile = true)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
+TechLogo("kotlin", size = 32.dp)
 
 VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
     <p>Line icon lấy màu chữ hiện tại (SwiftUI) hoặc <code>LocalContentColor</code> (Compose) nếu bạn không truyền màu. <code>BankLogo</code> ở chế độ mono vẽ logo bằng một màu; ngân hàng chưa có file sẽ hiện tên.</p>
@@ -209,7 +214,7 @@ data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
 inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
     <p><code>data_uri()</code> dùng cho email HTML, báo cáo PDF và notebook; <code>inline_svg()</code> trả về mã SVG nhận màu chữ xung quanh. <code>read_logo()</code> trả về nội dung file. Gắn thương hiệu cho cả file sao kê bằng pandas:</p>
     <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
-    <p>Mỗi mục là một dictionary có cùng các key như gói npm, kèm kiểu <code>Brand</code>, <code>Bank</code>, <code>Dish</code> và <code>Line</code>. Toàn bộ API có trong <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">README của gói Python</a>.</p>
+    <p>Mỗi mục là một dictionary có cùng các key như gói npm, kèm kiểu <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> và <code>Tech</code>. Toàn bộ API có trong <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">README của gói Python</a>.</p>
 
     <h2 id="dishes">Món ăn</h2>
     <p>{{DISHES}} món ăn của ba miền, vẽ riêng cho vnlogos. Mỗi món có một icon (<code>dishes/&lt;id&gt;.svg</code>, món ăn trên nền trong) và một con dấu (<code>dishes/&lt;id&gt;-seal.svg</code>, con dấu tròn ghi tên món và quê của món). Cả hai là SVG, 200 × 200.</p>
@@ -234,10 +239,36 @@ logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.sv
     </table>
     <p>Hình món ăn là tranh vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.</p>
 
+    <h2 id="tech">Logo công nghệ</h2>
+    <p>Hơn 1.000 logo ngôn ngữ lập trình, framework, cơ sở dữ liệu, dịch vụ cloud, công cụ lập trình và công ty phần mềm, thành một bộ riêng, tách khỏi thương hiệu Việt Nam. Logo nào cũng có bản màu (<code>tech/&lt;id&gt;.svg</code>), nhiều logo có thêm bản một màu (<code>-mono</code>) hoặc bản cho nền tối (<code>-dark</code>).</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add python react golang
+npx vnlogos list --tech docker</pre>
+    <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
+import { TechLogo } from "vnlogos/react";
+import python from "vnlogos/tech/python.svg";
+
+getTech("golang").aliases;                   // ["go"]
+logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
+
+&lt;TechLogo tech="python" size={48} /&gt;
+&lt;TechLogo tech="github" variant="mono" color="#fff" /&gt;
+&lt;TechLogo tech="nextjs" variant="dark" /&gt;</pre>
+    <table>
+      <thead><tr><th>Trường</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code><br><code>aliases</code></td><td>Tên dự án hay công ty, và những tên khác người ta hay tìm.</td></tr>
+        <tr><td><code>categories</code></td><td>Slug nhóm như <code>languages</code> hay <code>databases</code>; <code>techCategories</code> liệt kê các nhóm kèm tên.</td></tr>
+        <tr><td><code>hex</code></td><td>Màu thương hiệu, hoặc <code>null</code>.</td></tr>
+        <tr><td><code>website</code><br><code>guidelines</code></td><td>Trang chính thức và hướng dẫn thương hiệu, nếu có.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Các file SVG; chỉ <code>icon</code> là luôn có. Thiếu phiên bản nào thì dùng bản màu.</td></tr>
+      </tbody>
+    </table>
+    <p>Id công nghệ dùng chung không gian id với ngân hàng và thương hiệu, nên ngôn ngữ Go là <code>golang</code> (<code>go</code> là siêu thị GO!). Trong import inline, tên bắt đầu bằng <code>tech</code>: <code>techPython</code>, <code>techGithubMono</code>. Swift có <code>TechLogo("swift")</code>, Kotlin có <code>TechLogo("kotlin")</code>; Python có <code>get_tech()</code> và <code>tech()</code>. Các logo là nhãn hiệu của chủ sở hữu và không kèm giấy phép nào; hãy theo hướng dẫn thương hiệu của từng bên.</p>
+
     <h2 id="shadcn">shadcn registry</h2>
-    <p>Mỗi logo và line icon cũng là một mục registry. Registry chính là repo GitHub, nên CLI shadcn thêm đúng component đó thẳng từ repo:</p>
+    <p>Mỗi logo, line icon và logo công nghệ cũng là một mục registry. Registry chính là repo GitHub, nên CLI shadcn thêm đúng component đó thẳng từ repo:</p>
     <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/vcb</pre>
-    <p>Đổi <code>vcb</code> thành id bất kỳ; line icon có đuôi <code>-icon</code>. File nhận được giống hệt file <code>npx vnlogos add</code> ghi ra. Thêm <code>#v{{VERSION}}</code> để ghim một bản phát hành, và chạy <code>npx shadcn@latest list RinNguyens/vnlogos</code> để xem mọi mục.</p>
+    <p>Đổi <code>vcb</code> thành id bất kỳ; line icon có đuôi <code>-icon</code>, logo công nghệ dùng đúng id. File nhận được giống hệt file <code>npx vnlogos add</code> ghi ra. Thêm <code>#v{{VERSION}}</code> để ghim một bản phát hành, và chạy <code>npx shadcn@latest list RinNguyens/vnlogos</code> để xem mọi mục.</p>
 
     <h2 id="cdn">CDN và JSON</h2>
     <p>Không có bước build? Dẫn file từ jsDelivr, ghim theo phiên bản:</p>

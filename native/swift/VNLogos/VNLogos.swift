@@ -1,6 +1,6 @@
 import Foundation
 
-/// Logos of Vietnamese banks and brands, dishes and line icons, from vnlogos.
+/// Logos of Vietnamese banks and brands, dishes and line icons, and tech logos, from vnlogos.
 ///
 ///     VNLogos.brand("gs25")?.background        // "#0A8FD1"
 ///     VNLogos.matchBrand("POS GS25 HCM")?.id    // "gs25"
@@ -22,11 +22,15 @@ public enum VNLogos {
   public static var banks: [Bank] { catalog.banks }
   public static var dishes: [Dish] { catalog.dishes }
   public static var lines: [Line] { catalog.lines }
+  /// Tech logos: programming languages, frameworks, cloud and dev tools.
+  public static var techLogos: [Tech] { catalog.tech }
+  public static var techCategories: [TechCategory] { catalog.techCategories }
 
   private static let brandById = Dictionary(uniqueKeysWithValues: catalog.brands.map { ($0.id, $0) })
   private static let bankById = Dictionary(uniqueKeysWithValues: catalog.banks.map { ($0.id, $0) })
   private static let dishById = Dictionary(uniqueKeysWithValues: catalog.dishes.map { ($0.id, $0) })
   private static let lineById = Dictionary(uniqueKeysWithValues: catalog.lines.map { ($0.id, $0) })
+  private static let techById = Dictionary(uniqueKeysWithValues: catalog.tech.map { ($0.id, $0) })
 
   /// Brand by id: `VNLogos.brand("phuc-long")`.
   public static func brand(_ id: String) -> Brand? { brandById[id] }
@@ -36,6 +40,8 @@ public enum VNLogos {
   public static func dish(_ id: String) -> Dish? { dishById[id] }
   /// Line icon by id: `VNLogos.line("khue-van-cac")`.
   public static func line(_ id: String) -> Line? { lineById[id] }
+  /// Tech logo by id: `VNLogos.techLogo("python")`.
+  public static func techLogo(_ id: String) -> Tech? { techById[id] }
 
   /// Words without accents, in lower case: "Phở Thìn Lò Đúc" → ["pho", "thin", "lo", "duc"].
   public static func tokens(_ text: String) -> [String] {

@@ -84,3 +84,33 @@ class Line(TypedDict):
     oldProvince: str
     place: str
     logo: LogoFile
+
+
+class TechLogos(TypedDict, total=False):
+    icon: LogoFile
+    mono: LogoFile
+    dark: LogoFile
+
+
+class TechCategory(TypedDict):
+    """A tech group: ``{"slug": "languages", "name": "Languages"}``."""
+
+    slug: str
+    name: str
+
+
+class Tech(TypedDict):
+    """A tech logo (language, framework, cloud, dev tool) as SVG.
+
+    ``logos["icon"]`` is in colour; ``mono`` is one colour (use it as a mask) and ``dark`` is for
+    dark backgrounds, when the logo has them.
+    """
+
+    id: str
+    name: str
+    aliases: list[str]
+    categories: list[str]
+    hex: str | None
+    website: str | None
+    guidelines: str | None
+    logos: TechLogos

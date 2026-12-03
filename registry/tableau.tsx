@@ -1,0 +1,43 @@
+// Tableau logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1MSI+PHBhdGggZmlsbD0iIzcwOTlhNiIgZD0iTTEyMy45MyAxMS41OTN2MTEuNjRoLTIwLjgyMXY3LjU3MmgyMC44MlY1My45OWg4LjE0VjMwLjgwNWgyMS4zNHYtNy41NzFoLTIxLjM0VjBoLTguMTR6Ii8+PHBhdGggZmlsbD0iI2ViOTEyYyIgZD0iTTU1Ljg4NCA0MS4xMnYxNi44OTRIMjQuMzd2MTAuNmgzMS41MTV2MzQuMzA2aDExLjY4OFY2OC42MTNIOTkuNTZ2LTEwLjZINjcuNTcyVjI0LjIyOUg1NS44ODR6Ii8+PHBhdGggZmlsbD0iIzU5ODc5YiIgZD0iTTE4Ny45NTMgNDEuMTJ2MTYuODk0aC0zMS41MTV2MTEuMTJoMzEuNTE1djMzLjc4NmgxMi4xNlY2OS4xMzRoMzEuNTE1di0xMS4xMmgtMzEuNTE0VjI0LjIyOGgtMTIuMTYxeiIvPjxwYXRoIGZpbGw9IiNlODc2MmMiIGQ9Ik0xMjAuOTAxIDk4LjY2djE4LjkyOUg4NS44Mzd2MTQuMWgzNS4wNjR2MzcuODU2aDE0LjE5NlYxMzEuNjloMzUuMDYzdi0xNC4xMDFoLTM1LjA2M1Y3OS43MzNIMTIwLjl6Ii8+PHBhdGggZmlsbD0iIzViNjU5MSIgZD0iTTIyNC4wMSAxMDguMjJ2MTEuODc3aC0yMS4zNDF2OS42MDVoMjEuMzR2MjMuNzA3aDEwLjY0OHYtMjMuNzA3aDIxLjM0di05LjYwNWgtMjEuMzRWOTYuMzlIMjI0LjAxeiIvPjxwYXRoIGZpbGw9IiM3MDk5YTYiIGQ9Ik0yMC44MiAxMDkuMjZ2MTEuMzU3SDB2OC4wNDRoMjAuODJ2MjIuNzE0aDguMTRWMTI4LjY2bDIxLjM0LS43NTd2LTcuMjg3SDI4Ljk2Vjk3LjkwNGgtOC4xNHoiLz48cGF0aCBmaWxsPSIjYzcyMDM1IiBkPSJNNTUuODg0IDE2Mi43MzF2MTYuODkzSDI0LjM3djExLjEyaDMxLjUxNXYzMy43ODZoMTIuMTYxdi0zMy43ODZIOTkuNTZ2LTExLjEySDY4LjA0NXYtMzMuNzg2aC0xMi4xNnoiLz48cGF0aCBmaWxsPSIjMWY0NDdlIiBkPSJNMTg3Ljk1MyAxNjIuNzMxdjE2Ljg5M2gtMzEuNTE1djEwLjZoMzEuNTE1djM0LjMwNmgxMi4xNnYtMzQuMzA2aDMxLjUxNXYtMTAuNmgtMzEuNTE0di0zMy43ODZoLTEyLjE2MXoiLz48cGF0aCBmaWxsPSIjNWI2NTkxIiBkPSJNMTIyLjkzNiAyMDUuNjV2MTEuODNoLTIxLjM0MXY5LjYwNmgyMS4zNHYyMy43MDdoMTAuNjQ4di0yMy43MDdoMjEuMzR2LTkuNjA2aC0yMS4zNHYtMjMuNzA3aC0xMC42NDd6Ii8+PC9zdmc+Cg==";
+const dark = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1MSI+PHBhdGggZmlsbD0iIzcwOTlhNiIgZD0iTTEyMy45MyAxMS41OTN2MTEuNjRoLTIwLjgyMXY3LjU3MmgyMC44MlY1My45OWg4LjE0VjMwLjgwNWgyMS4zNHYtNy41NzFoLTIxLjM0VjBoLTguMTR6Ii8+PHBhdGggZmlsbD0iI2ViOTEyYyIgZD0iTTU1Ljg4NCA0MS4xMnYxNi44OTRIMjQuMzd2MTAuNmgzMS41MTV2MzQuMzA2aDExLjY4OFY2OC42MTNIOTkuNTZ2LTEwLjZINjcuNTcyVjI0LjIyOUg1NS44ODR6Ii8+PHBhdGggZmlsbD0iIzU5ODc5YiIgZD0iTTE4Ny45NTMgNDEuMTJ2MTYuODk0aC0zMS41MTV2MTEuMTJoMzEuNTE1djMzLjc4NmgxMi4xNlY2OS4xMzRoMzEuNTE1di0xMS4xMmgtMzEuNTE0VjI0LjIyOGgtMTIuMTYxeiIvPjxwYXRoIGZpbGw9IiNlODc2MmMiIGQ9Ik0xMjAuOTAxIDk4LjY2djE4LjkyOUg4NS44Mzd2MTQuMWgzNS4wNjR2MzcuODU2aDE0LjE5NlYxMzEuNjloMzUuMDYzdi0xNC4xMDFoLTM1LjA2M1Y3OS43MzNIMTIwLjl6Ii8+PHBhdGggZmlsbD0iIzViNjU5MSIgZD0iTTIyNC4wMSAxMDguMjJ2MTEuODc3aC0yMS4zNDF2OS42MDVoMjEuMzR2MjMuNzA3aDEwLjY0OHYtMjMuNzA3aDIxLjM0di05LjYwNWgtMjEuMzRWOTYuMzlIMjI0LjAxeiIvPjxwYXRoIGZpbGw9IiM3MDk5YTYiIGQ9Ik0yMC44MiAxMDkuMjZ2MTEuMzU3SDB2OC4wNDRoMjAuODJ2MjIuNzE0aDguMTRWMTI4LjY2bDIxLjM0LS43NTd2LTcuMjg3SDI4Ljk2Vjk3LjkwNGgtOC4xNHoiLz48cGF0aCBmaWxsPSIjYzcyMDM1IiBkPSJNNTUuODg0IDE2Mi43MzF2MTYuODkzSDI0LjM3djExLjEyaDMxLjUxNXYzMy43ODZoMTIuMTYxdi0zMy43ODZIOTkuNTZ2LTExLjEySDY4LjA0NXYtMzMuNzg2aC0xMi4xNnoiLz48cGF0aCBmaWxsPSIjMmI1ZmFmIiBkPSJNMTg3Ljk1MyAxNjIuNzMxdjE2Ljg5M2gtMzEuNTE1djEwLjZoMzEuNTE1djM0LjMwNmgxMi4xNnYtMzQuMzA2aDMxLjUxNXYtMTAuNmgtMzEuNTE0di0zMy43ODZoLTEyLjE2MXoiLz48cGF0aCBmaWxsPSIjNWI2NTkxIiBkPSJNMTIyLjkzNiAyMDUuNjV2MTEuODNoLTIxLjM0MXY5LjYwNmgyMS4zNHYyMy43MDdoMTAuNjQ4di0yMy43MDdoMjEuMzR2LTkuNjA2aC0yMS4zNHYtMjMuNzA3aC0xMC42NDd6Ii8+PC9zdmc+Cg==";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1MSI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIzLjkzIDExLjU5M3YxMS42NGgtMjAuODIxdjcuNTcyaDIwLjgyVjUzLjk5aDguMTRWMzAuODA1aDIxLjM0di03LjU3MWgtMjEuMzRWMGgtOC4xNHoiLz48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik01NS44ODQgNDEuMTJ2MTYuODk0SDI0LjM3djEwLjZoMzEuNTE1djM0LjMwNmgxMS42ODhWNjguNjEzSDk5LjU2di0xMC42SDY3LjU3MlYyNC4yMjlINTUuODg0eiIvPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTE4Ny45NTMgNDEuMTJ2MTYuODk0aC0zMS41MTV2MTEuMTJoMzEuNTE1djMzLjc4NmgxMi4xNlY2OS4xMzRoMzEuNTE1di0xMS4xMmgtMzEuNTE0VjI0LjIyOGgtMTIuMTYxeiIvPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTEyMC45MDEgOTguNjZ2MTguOTI5SDg1LjgzN3YxNC4xaDM1LjA2NHYzNy44NTZoMTQuMTk2VjEzMS42OWgzNS4wNjN2LTE0LjEwMWgtMzUuMDYzVjc5LjczM0gxMjAuOXoiLz48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik0yMjQuMDEgMTA4LjIydjExLjg3N2gtMjEuMzQxdjkuNjA1aDIxLjM0djIzLjcwN2gxMC42NDh2LTIzLjcwN2gyMS4zNHYtOS42MDVoLTIxLjM0Vjk2LjM5SDIyNC4wMXoiLz48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik0yMC44MiAxMDkuMjZ2MTEuMzU3SDB2OC4wNDRoMjAuODJ2MjIuNzE0aDguMTRWMTI4LjY2bDIxLjM0LS43NTd2LTcuMjg3SDI4Ljk2Vjk3LjkwNGgtOC4xNHoiLz48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik01NS44ODQgMTYyLjczMXYxNi44OTNIMjQuMzd2MTEuMTJoMzEuNTE1djMzLjc4NmgxMi4xNjF2LTMzLjc4Nkg5OS41NnYtMTEuMTJINjguMDQ1di0zMy43ODZoLTEyLjE2eiIvPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTE4Ny45NTMgMTYyLjczMXYxNi44OTNoLTMxLjUxNXYxMC42aDMxLjUxNXYzNC4zMDZoMTIuMTZ2LTM0LjMwNmgzMS41MTV2LTEwLjZoLTMxLjUxNHYtMzMuNzg2aC0xMi4xNjF6Ii8+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIyLjkzNiAyMDUuNjV2MTEuODNoLTIxLjM0MXY5LjYwNmgyMS4zNHYyMy43MDdoMTAuNjQ4di0yMy43MDdoMjEuMzR2LTkuNjA2aC0yMS4zNHYtMjMuNzA3aC0xMC42NDd6Ii8+PC9zdmc+Cg==\") center / contain no-repeat";
+
+export type TableauLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Tableau, brand colour #7099A6. */
+export function TableauLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Tableau", style, ...props }: TableauLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default TableauLogo;

@@ -18,6 +18,9 @@ class CatalogTests(unittest.TestCase):
                 source = json.loads((ROOT / "data" / f"{kind}.json").read_text(encoding="utf-8"))
                 entries = getattr(vnlogos, kind)()
                 self.assertEqual([entry["id"] for entry in entries], [entry["id"] for entry in source])
+        source = json.loads((ROOT / "data" / "tech.json").read_text(encoding="utf-8"))
+        self.assertEqual([entry["id"] for entry in vnlogos.tech()], [entry["id"] for entry in source["logos"]])
+        self.assertEqual(vnlogos.tech_categories(), source["categories"])
 
     def test_lookups_and_independent_results(self):
         self.assertEqual(vnlogos.get_bank("vcb")["id"], "vcb")
@@ -25,6 +28,11 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(vnlogos.get_line("khue-van-cac")["province"], "ha-noi")
         for lookup in (vnlogos.get_bank, vnlogos.get_brand, vnlogos.get_dish, vnlogos.get_line):
             self.assertIsNone(lookup("nonexistent"))
+
+        self.assertEqual(vnlogos.get_tech("python")["name"], "Python")
+        self.assertEqual(vnlogos.get_tech("golang")["name"], "Go")
+        self.assertIsNone(vnlogos.get_tech("nonexistent"))
+        self.assertEqual(vnlogos.get_brand("go")["name"], "GO!")
 
         brand = vnlogos.get_brand("gs25")
         brand["id"] = "local"
@@ -47,13 +55,18 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(vnlogos.logo_url(dish), "/logos/dishes/bun-bo-hue.svg")
         self.assertEqual(vnlogos.logo_url(dish, variant="seal"), "/logos/dishes/bun-bo-hue-seal.svg")
         self.assertEqual(vnlogos.logo_url(line), "/logos/lines/bun-bo-hue.svg")
+        python = vnlogos.get_tech("python")
+        self.assertEqual(vnlogos.logo_url(python), "/logos/tech/python.svg")
+        self.assertEqual(vnlogos.logo_url(python, variant="mono"), "/logos/tech/python-mono.svg")
+        self.assertEqual(vnlogos.logo_url(python, variant="dark"), "/logos/tech/python.svg")
+        self.assertTrue(vnlogos.inline_svg(python, "mono").startswith("<svg"))
         self.assertIsNone(vnlogos.logo_url(vnlogos.get_bank("ncb")))
         self.assertIsNone(vnlogos.read_logo(vnlogos.get_bank("ncb")))
         self.assertIsNone(vnlogos.read_logo(None))
         self.assertIsNone(vnlogos.read_logo({"logo": {"file": "../meta.json"}}))
 
     def test_installed_assets_match_repository(self):
-        for list_entries in (vnlogos.brands, vnlogos.banks, vnlogos.dishes, vnlogos.lines):
+        for list_entries in (vnlogos.brands, vnlogos.banks, vnlogos.dishes, vnlogos.lines, vnlogos.tech):
             for entry in list_entries():
                 logos = entry.get("logos", {"color": entry.get("logo")})
                 for variant, logo in logos.items():
@@ -67,6 +80,7 @@ class CatalogTests(unittest.TestCase):
             vnlogos.banks: vnlogos.Bank,
             vnlogos.dishes: vnlogos.Dish,
             vnlogos.lines: vnlogos.Line,
+            vnlogos.tech: vnlogos.Tech,
         }
         for list_entries, kind in types.items():
             for entry in list_entries():

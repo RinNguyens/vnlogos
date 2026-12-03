@@ -46,6 +46,8 @@ enum class BankLogoVariant { Color, Mono }
 
 enum class DishLogoVariant { Icon, Seal }
 
+enum class TechLogoVariant { Icon, Mono, Dark }
+
 @Composable
 private fun catalog(): Catalog {
   val context = LocalContext.current
@@ -167,6 +169,35 @@ fun DishLogo(id: String, modifier: Modifier = Modifier, size: Dp = 48.dp, varian
     modifier = modifier
       .size(size)
       .then(if (onTile) Modifier.background(hex(dish.background), RoundedCornerShape((size.value * 0.24f).roundToInt().dp)) else Modifier),
+  )
+}
+
+/**
+ * A tech logo (language, framework, cloud, dev tool) fitted in a [size] square.
+ * [TechLogoVariant.Mono] tints the one-colour version with [color] (or the content colour);
+ * [TechLogoVariant.Dark] is the version for dark backgrounds. A version the logo doesn't have
+ * falls back to the colour one.
+ *
+ *     TechLogo("python", size = 32.dp)
+ *     TechLogo("github", variant = TechLogoVariant.Mono, color = Color.White)
+ */
+@Composable
+fun TechLogo(id: String, modifier: Modifier = Modifier, size: Dp = 48.dp, variant: TechLogoVariant = TechLogoVariant.Icon, color: Color = Color.Unspecified) {
+  val tech = catalog().techLogo(id) ?: return
+  val mono = variant == TechLogoVariant.Mono && tech.monoFile != null
+  val file = when {
+    mono -> tech.monoFile
+    variant == TechLogoVariant.Dark && tech.darkFile != null -> tech.darkFile
+    else -> tech.iconFile
+  }
+  val image = bitmap(file) ?: return
+  val colour = if (color.isSpecified()) color else LocalContentColor.current
+  Image(
+    image,
+    contentDescription = tech.name,
+    modifier = modifier.size(size),
+    contentScale = ContentScale.Fit,
+    colorFilter = if (mono) ColorFilter.tint(colour) else null,
   )
 }
 

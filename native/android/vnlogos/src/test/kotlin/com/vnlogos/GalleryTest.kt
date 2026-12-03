@@ -44,6 +44,11 @@ class GalleryTest {
             DishLogo("pho-bo", size = 96.dp, variant = DishLogoVariant.Seal)
           }
           Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            TechLogo("python")
+            TechLogo("golang", size = 40.dp)
+            TechLogo("github", variant = TechLogoVariant.Mono, color = Color(0xFF6E40C9))
+          }
+          Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             LineIcon("khue-van-cac", size = 32.dp)
             LineIcon("chua-mot-cot", size = 32.dp, color = Color(0xFFF08A24))
             LineIcon("chieng-muong-hoa-binh", size = 48.dp, strokeWidth = 1.25f, color = Color.Blue)

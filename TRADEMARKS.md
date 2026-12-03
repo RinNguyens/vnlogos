@@ -7,6 +7,7 @@
 | `logos/banks/` | Bank logos | Trademark and copyright of each bank. No licence is granted. |
 | `logos/brands/` | Merchant brand tiles | Trademark and copyright of each brand. No licence is granted. |
 | `extra/logos/` | Vector sources of company logos | Trademark and copyright of each company. No licence is granted. |
+| `logos/tech/` | Tech logos: programming languages, frameworks, cloud and dev tools, software companies | Trademark of each company or project. No licence is granted. |
 | `logos/dishes/` | Dish icons and seals | Original artwork drawn for vnlogos. MIT, with the code. |
 | `logos/lines/` | 24 px line icons of places and culture | Original artwork drawn for vnlogos. MIT, with the code. |
 | `extra/pro/`, `vnlogos.com/art/pro/` | Catalogue and watermarked previews of the paid Pro collection (previews in `extra/pro/img/` in earlier commits) | © Nguyễn Văn Rin, all rights reserved. See `extra/pro/NOTICE.md`. |

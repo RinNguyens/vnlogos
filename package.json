@@ -1,7 +1,7 @@
 {
   "name": "vnlogos",
-  "version": "0.5.3",
-  "description": "Logos of Vietnamese banks, everyday merchant brands and famous dishes, plus line icons of places and culture in every province. PNG/SVG files, data URIs and React, Vue and Svelte components.",
+  "version": "0.6.0",
+  "description": "Logos of Vietnamese banks, everyday merchant brands and famous dishes, line icons of places and culture in every province, and logos of programming languages, frameworks and dev tools. PNG/SVG files, data URIs and React, Vue and Svelte components.",
   "keywords": [
     "vietnam",
     "logos",
@@ -24,7 +24,10 @@
     "swift",
     "swiftui",
     "android",
-    "jetpack-compose"
+    "jetpack-compose",
+    "tech-logos",
+    "programming-languages",
+    "dev-icons"
   ],
   "homepage": "https://vnlogos.com",
   "repository": {
@@ -101,6 +104,7 @@
     "./banks/*": "./logos/banks/*",
     "./dishes/*": "./logos/dishes/*",
     "./lines/*": "./logos/lines/*",
+    "./tech/*": "./logos/tech/*",
     "./package.json": "./package.json"
   },
   "files": [
