@@ -103,7 +103,7 @@ function Done() {
         filetype: t("Upload SVG, PNG, JPG, WebP or PDF.", "Tải lên SVG, PNG, JPG, WebP hoặc PDF."),
         filesize: t("Keep the file under 5 MB.", "File cần nhỏ hơn 5 MB."),
         logo: t("That logo isn't in the library.", "Logo này không có trong thư viện."),
-        off: t("This card was turned off. Reply to the email you got to sort it out.", "Thẻ này đã bị tắt. Trả lời email bạn nhận được để trao đổi."),
+        off: t("This card was turned off. Write to vnlogos to sort it out.", "Thẻ này đã bị tắt. Liên hệ vnlogos để trao đổi."),
       }
       setError(msg[c] ?? t("Something went wrong. Try again in a minute.", "Có lỗi. Thử lại sau một phút."))
     } finally {
@@ -114,7 +114,7 @@ function Done() {
   if (state === "loading")
     return <Shell><p className="mt-8 flex items-center gap-2 text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading your order…", "Đang tải đơn của bạn…")}</p></Shell>
   if (state === "missing" || !st)
-    return <Shell><p className="mt-8 max-w-[34em] text-muted-foreground">{t("This link has no order behind it. Open the link from your email, or start a new payment.", "Link này không có đơn nào. Mở link trong email của bạn, hoặc bắt đầu thanh toán mới.")}</p><SiteLink to="sponsor/pay/" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">{t("Pay for a card", "Thanh toán thẻ")} <ArrowRightIcon className="size-4" aria-hidden="true" /></SiteLink></Shell>
+    return <Shell><p className="mt-8 max-w-[34em] text-muted-foreground">{t("This link has no order behind it. Open the link you saved after paying, or start a new payment.", "Link này không có đơn nào. Mở link bạn đã lưu sau khi thanh toán, hoặc bắt đầu thanh toán mới.")}</p><SiteLink to="sponsor/pay/" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">{t("Pay for a card", "Thanh toán thẻ")} <ArrowRightIcon className="size-4" aria-hidden="true" /></SiteLink></Shell>
   if (st.status !== "paid")
     return <Shell><p className="mt-8 text-muted-foreground">{t("We haven't received the payment for this order yet.", "Đơn này chưa nhận được tiền.")}</p><SiteLink to="sponsor/pay/" className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">{t("Back to the QR code", "Quay lại mã QR")} <ArrowRightIcon className="size-4" aria-hidden="true" /></SiteLink></Shell>
 
@@ -132,7 +132,7 @@ function Done() {
                 : t("Your file went to vnlogos. Once the redrawn logo is in the library, you'll get an email: come back to this page and pick it, and the card goes up for its full time.", "File đã gửi tới vnlogos. Khi logo vẽ lại có trong thư viện, bạn sẽ nhận email: quay lại trang này chọn logo đó, thẻ lên và chạy đủ thời gian.")}
             </p>
             <p className="mt-4 rounded-lg border border-dashed px-3 py-2 text-[13px] text-muted-foreground">
-              {t("Bookmark this page: it is the key to your card. The same link is in your email.", "Lưu trang này lại: nó là chìa khoá của thẻ. Link này cũng có trong email của bạn.")}
+              {t("Bookmark this page or save its link: it is the key to your card, and no email is sent with it.", "Lưu trang này hoặc chép link lại: nó là chìa khoá của thẻ, và không có email nào gửi kèm link này.")}
             </p>
             <button type="button" onClick={() => setResult(null)} className="mt-4 text-[13px] underline underline-offset-2">{t("Edit the card", "Sửa thẻ")}</button>
           </div>
