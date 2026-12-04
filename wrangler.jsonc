@@ -1,9 +1,11 @@
 // vnlogos.com: the web/ app (TanStack Start, prerendered to web/dist/client by `npm run site`)
 // served as static assets by a Cloudflare Worker.
 // Deployed by .github/workflows/pages.yml on every push to main; by hand: npm run site && npx wrangler@4 deploy
-// worker/index.js runs only for /e and /mv/* (counting), /stats (private, behind a name and password), /art
-// (drawings from R2), and /api/sponsor*, /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js);
-// every other path is a plain static file. Setup for the stats page: worker/README.md.
+// worker/index.js runs for /e and /mv/* (counting), /stats (private, behind a name and password), /art
+// (drawings from R2), /api/sponsor*, /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js), and in
+// front of every page, to count fetches by AI crawlers (GPTBot, ClaudeBot...) in minkview before handing
+// the page out from the assets. Files under /assets, /logos, /svg, /thumbs and /r skip it and stay plain
+// static files. Setup for the stats page: worker/README.md.
 {
   "name": "vnlogos",
   "main": "worker/index.js",
@@ -13,7 +15,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/e", "/mv/*", "/stats", "/stats/*", "/art/*", "/api/*", "/hooks/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/logos/*", "!/svg/*", "!/thumbs/*", "!/r/*"]
   },
   // minkview (the analytics Worker "minkview" on this account): /mv/s.js is its script and /mv/e its
   // collector, both first party. Its Collector entrypoint gets the visitor's IP and browser string to

@@ -8,6 +8,8 @@
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by SePay (worker/sponsor.js)
+//   every page           served from the assets as before; a fetch by an AI crawler (GPTBot, ClaudeBot...)
+//                        is also counted in minkview: the bot's name, the path and the status, nothing else
 // What is counted is described on /privacy/. Setup steps: worker/README.md.
 // The stats and sign-in pages are prerendered static files (web/src/routes/stats*.tsx); the
 // stats page is only handed out from here, after the check.
@@ -33,9 +35,24 @@ export default {
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
-    return env.ASSETS.fetch(req);
+    const res = await env.ASSETS.fetch(req);
+    aiCrawler(req, env, ctx, url, res);
+    return res;
   },
 };
+
+// ---------- AI crawlers ----------
+// Bots of AI companies run no JavaScript, so minkview's script never sees them. A page fetch whose
+// User-Agent names one is passed to minkview, after the page is sent: the bot's name, the path and the
+// status. No address. Requests from people and other bots are not passed on. The list follows
+// AI_BOTS in minkview's worker/src/crawlers.ts; minkview ignores anything that is not on its own list.
+const AI_CRAWLER = /ChatGPT-User|OAI-SearchBot|GPTBot|Claude-User|Claude-SearchBot|ClaudeBot|anthropic-ai|Claude-Web|Perplexity-User|PerplexityBot|Gemini-Deep-Research|Google-NotebookLM|Google-CloudVertexBot|meta-externalfetcher|meta-externalagent|MistralAI-User|DuckAssistBot|cohere-ai|cohere-training-data-crawler|Amazonbot|Applebot|YouBot|Bytespider|TikTokSpider|CCBot|AI2Bot|Diffbot|PanguBot|Timpibot|omgili|ImagesiftBot/i;
+function aiCrawler(req, env, ctx, url, res) {
+  if (!env.MINKVIEW || (req.method !== "GET" && req.method !== "HEAD")) return;
+  const ua = req.headers.get("user-agent") || "";
+  if (!AI_CRAWLER.test(ua)) return;
+  ctx.waitUntil(env.MINKVIEW.crawl(ZONE, { ua, path: url.pathname, status: res.status }).catch((e) => console.error("minkview crawl", e)));
+}
 
 async function statsRoutes(req, env, url) {
   const p = url.pathname;
