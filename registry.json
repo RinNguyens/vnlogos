@@ -4795,7 +4795,7 @@
       "name": "coninco",
       "type": "registry:component",
       "title": "CONINCO logo",
-      "description": "CONINCO shows up on Vietnamese card statements under architecture, usually with MCC 8911. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "CONINCO shows up on Vietnamese card statements under construction, usually with MCC 8911. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/coninco.tsx",
