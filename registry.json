@@ -40,6 +40,18 @@
       ]
     },
     {
+      "name": "200lab",
+      "type": "registry:component",
+      "title": "200Lab logo",
+      "description": "200Lab shows up on Vietnamese card statements under software & apps, usually with MCC 8299. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/200lab.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "4men",
       "type": "registry:component",
       "title": "4MEN logo",
@@ -1384,6 +1396,18 @@
       ]
     },
     {
+      "name": "azdigi",
+      "type": "registry:component",
+      "title": "AZDIGI logo",
+      "description": "AZDIGI shows up on Vietnamese card statements under software & apps, usually with MCC 4816. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/azdigi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ba-chua-xu-nui-sam-icon",
       "type": "registry:component",
       "title": "Vía Bà Chúa Xứ núi Sam line icon",
@@ -2339,6 +2363,18 @@
       "files": [
         {
           "path": "registry/bitwarden.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bizfly-cloud",
+      "type": "registry:component",
+      "title": "Bizfly Cloud logo",
+      "description": "Bizfly Cloud shows up on Vietnamese card statements under software & apps, usually with MCC 4816. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bizfly-cloud.tsx",
           "type": "registry:component"
         }
       ]
@@ -4439,6 +4475,18 @@
       "files": [
         {
           "path": "registry/codecov.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "codegym",
+      "type": "registry:component",
+      "title": "CodeGym logo",
+      "description": "CodeGym shows up on Vietnamese card statements under software & apps, usually with MCC 8299. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/codegym.tsx",
           "type": "registry:component"
         }
       ]
@@ -10936,6 +10984,18 @@
       ]
     },
     {
+      "name": "itviec",
+      "type": "registry:component",
+      "title": "ITviec logo",
+      "description": "ITviec shows up on Vietnamese card statements under software & apps, usually with MCC 7361. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/itviec.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "iuh",
       "type": "registry:component",
       "title": "Trường Đại học Công nghiệp Thành phố Hồ Chí Minh logo",
@@ -13763,6 +13823,18 @@
       "files": [
         {
           "path": "registry/mindsdb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mindx",
+      "type": "registry:component",
+      "title": "MindX logo",
+      "description": "MindX shows up on Vietnamese card statements under software & apps, usually with MCC 8299. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/mindx.tsx",
           "type": "registry:component"
         }
       ]
@@ -18520,6 +18592,18 @@
       ]
     },
     {
+      "name": "sepay",
+      "type": "registry:component",
+      "title": "SePay logo",
+      "description": "SePay shows up on Vietnamese card statements under software & apps, usually with MCC 7372. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sepay.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "sequelize",
       "type": "registry:component",
       "title": "Sequelize logo",
@@ -21004,6 +21088,18 @@
       ]
     },
     {
+      "name": "topdev",
+      "type": "registry:component",
+      "title": "TopDev logo",
+      "description": "TopDev shows up on Vietnamese card statements under software & apps, usually with MCC 7361. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/topdev.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tor",
       "type": "registry:component",
       "title": "Tor logo",
@@ -22216,6 +22312,18 @@
       ]
     },
     {
+      "name": "viblo",
+      "type": "registry:component",
+      "title": "Viblo logo",
+      "description": "Viblo shows up on Vietnamese card statements under software & apps, usually with MCC 7372. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/viblo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "vicem",
       "type": "registry:component",
       "title": "Vicem logo",
@@ -22271,6 +22379,30 @@
       "files": [
         {
           "path": "registry/vietnam-airlines.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vietnamworks",
+      "type": "registry:component",
+      "title": "VietnamWorks logo",
+      "description": "VietnamWorks shows up on Vietnamese card statements under software & apps, usually with MCC 7361. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vietnamworks.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vietnix",
+      "type": "registry:component",
+      "title": "Vietnix logo",
+      "description": "Vietnix shows up on Vietnamese card statements under software & apps, usually with MCC 4816. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vietnix.tsx",
           "type": "registry:component"
         }
       ]
