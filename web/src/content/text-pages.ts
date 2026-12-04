@@ -122,6 +122,7 @@ const TEXT_VI: Record<Slug, Text> = {
     ])}
     <p>Các trang cùng một số khách mở cách nhau dưới 30 phút được gộp thành một lượt truy cập, nên một lượt chỉ theo được trong tối đa một ngày. Không gì được lưu trong trình duyệt của bạn. Khi bạn đặt thẻ tài trợ, mã đơn được gắn với lượt truy cập đầu tiên của số khách đó trong 48 giờ trước (bạn tới từ đâu và đã xem những trang nào), để tính doanh thu tài trợ theo từng nguồn. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
     <p>Khi bạn rời một trang mở trực tiếp (không tính chuyển trang bên trong site), script gửi thêm một dòng về tốc độ tải của trang đó: bao lâu thì nội dung đầu tiên và khối lớn nhất hiện ra, máy chủ trả lời sau bao lâu, bố cục xê dịch bao nhiêu, và trang phản hồi một cú chạm hay bấm chậm nhất bao lâu. Đó chỉ là các con số thời gian trình duyệt tự đo, không có gì bạn gõ hay bấm vào. Dòng này kèm địa chỉ trang và loại thiết bị, và được lưu cùng chỗ với lượt truy cập.</p>
+    <p>Khi bot của một công ty AI (như GPTBot, ClaudeBot hay PerplexityBot, nhận ra qua thông tin trình duyệt mà nó tự khai) tải một trang, máy chủ đếm lượt đó vào minkview: chỉ tên bot, đường dẫn trang, ngày, và trang có trả lỗi hay không. Không có địa chỉ IP. Khi người mở trang thì không có gì thêm được gửi đi.</p>
 
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Hai cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
@@ -282,6 +283,7 @@ const TEXT_EN: Record<Slug, Text> = {
     ])}
     <p>Pages opened by the same visitor number less than 30 minutes apart make one visit, so a visit can be followed for one day at most. Nothing is stored in your browser. When you order a sponsor card, the order code is tied to the first visit of that visitor number in the 48 hours before (where it came from and the pages it saw), so sponsor income can be counted per source. The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
     <p>When you leave a page you opened directly (not a page change inside the site), the script also sends one line about how fast that page loaded: when the first content and the largest block appeared, how long the server took to answer, how much the layout moved, and the slowest answer to a tap or click. These are timings the browser measures itself, with nothing you typed or clicked on. The line carries the page address and the device type and is stored with the visits.</p>
+    <p>When an AI company's bot (such as GPTBot, ClaudeBot or PerplexityBot, recognised by the browser details it sends) fetches a page, the server counts it in minkview: only the bot's name, the page path, the day, and whether the page answered with an error. No IP address. Nothing extra is sent when a person opens a page.</p>
 
     <h2 id="storage">Stored in your browser</h2>
     <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
