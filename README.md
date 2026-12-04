@@ -412,7 +412,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (371)</b></summary>
+<summary><b>Brands · Thương hiệu (377)</b></summary>
 
 **Convenience** · MCC 5499
 
@@ -456,11 +456,11 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 **E-commerce** · MCC 5969, 5399
 
-<img src="logos/brands/shopee.png" width="36" height="36" alt="Shopee" title="Shopee (shopee)"> <img src="logos/brands/lazada.png" width="36" height="36" alt="Lazada" title="Lazada (lazada)"> <img src="logos/brands/tiki.png" width="36" height="36" alt="Tiki" title="Tiki (tiki)"> <img src="logos/brands/tiktok-shop.png" width="36" height="36" alt="TikTok Shop" title="TikTok Shop (tiktok-shop)">
+<img src="logos/brands/shopee.png" width="36" height="36" alt="Shopee" title="Shopee (shopee)"> <img src="logos/brands/lazada.png" width="36" height="36" alt="Lazada" title="Lazada (lazada)"> <img src="logos/brands/tiki.png" width="36" height="36" alt="Tiki" title="Tiki (tiki)"> <img src="logos/brands/tiktok-shop.png" width="36" height="36" alt="TikTok Shop" title="TikTok Shop (tiktok-shop)"> <img src="logos/brands/got-it.png" width="36" height="36" alt="Got It" title="Got It (got-it)">
 
 **Social & ads** · MCC 7311
 
-<img src="logos/brands/facebook.png" width="36" height="36" alt="Facebook" title="Facebook (facebook)"> <img src="logos/brands/instagram.png" width="36" height="36" alt="Instagram" title="Instagram (instagram)"> <img src="logos/brands/tiktok.png" width="36" height="36" alt="TikTok" title="TikTok (tiktok)"> <img src="logos/brands/threads.png" width="36" height="36" alt="Threads" title="Threads (threads)"> <img src="logos/brands/x.png" width="36" height="36" alt="X" title="X (x)">
+<img src="logos/brands/facebook.png" width="36" height="36" alt="Facebook" title="Facebook (facebook)"> <img src="logos/brands/instagram.png" width="36" height="36" alt="Instagram" title="Instagram (instagram)"> <img src="logos/brands/tiktok.png" width="36" height="36" alt="TikTok" title="TikTok (tiktok)"> <img src="logos/brands/threads.png" width="36" height="36" alt="Threads" title="Threads (threads)"> <img src="logos/brands/x.png" width="36" height="36" alt="X" title="X (x)"> <img src="logos/brands/zalo.png" width="36" height="36" alt="Zalo" title="Zalo (zalo)">
 
 **E-wallets** · MCC 6540, 4829
 
@@ -484,7 +484,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 **Entertainment** · MCC 7832, 5968
 
-<img src="logos/brands/cgv.png" width="36" height="36" alt="CGV" title="CGV (cgv)"> <img src="logos/brands/lotte-cinema.png" width="36" height="36" alt="Lotte Cinema" title="Lotte Cinema (lotte-cinema)"> <img src="logos/brands/galaxy-cinema.png" width="36" height="36" alt="Galaxy Cinema" title="Galaxy Cinema (galaxy-cinema)"> <img src="logos/brands/bhd-star.png" width="36" height="36" alt="BHD Star" title="BHD Star (bhd-star)"> <img src="logos/brands/netflix.png" width="36" height="36" alt="Netflix" title="Netflix (netflix)"> <img src="logos/brands/spotify.png" width="36" height="36" alt="Spotify" title="Spotify (spotify)">
+<img src="logos/brands/cgv.png" width="36" height="36" alt="CGV" title="CGV (cgv)"> <img src="logos/brands/lotte-cinema.png" width="36" height="36" alt="Lotte Cinema" title="Lotte Cinema (lotte-cinema)"> <img src="logos/brands/galaxy-cinema.png" width="36" height="36" alt="Galaxy Cinema" title="Galaxy Cinema (galaxy-cinema)"> <img src="logos/brands/bhd-star.png" width="36" height="36" alt="BHD Star" title="BHD Star (bhd-star)"> <img src="logos/brands/netflix.png" width="36" height="36" alt="Netflix" title="Netflix (netflix)"> <img src="logos/brands/spotify.png" width="36" height="36" alt="Spotify" title="Spotify (spotify)"> <img src="logos/brands/vng-games.png" width="36" height="36" alt="VNGGames" title="VNGGames (vng-games)">
 
 **Fuel & travel** · MCC 5541, 4511, 4722
 
@@ -500,7 +500,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 **Architecture** · MCC 8911
 
-<img src="logos/brands/vtn-architects.png" width="36" height="36" alt="VTN Architects" title="VTN Architects (vtn-architects)"> <img src="logos/brands/mia-design-studio.png" width="36" height="36" alt="MIA Design Studio" title="MIA Design Studio (mia-design-studio)"> <img src="logos/brands/a21studio.png" width="36" height="36" alt="a21studio" title="a21studio (a21studio)"> <img src="logos/brands/kientruc-o.png" width="36" height="36" alt="Kientruc O" title="Kientruc O (kientruc-o)"> <img src="logos/brands/t3-architecture.png" width="36" height="36" alt="T3 Architecture" title="T3 Architecture (t3-architecture)"> <img src="logos/brands/1-1-2-architects.png" width="36" height="36" alt="1+1&gt;2 Architects" title="1+1&gt;2 Architects (1-1-2-architects)"> <img src="logos/brands/h-p-architects.png" width="36" height="36" alt="H&P Architects" title="H&P Architects (h-p-architects)"> <img src="logos/brands/tropical-space.png" width="36" height="36" alt="Tropical Space" title="Tropical Space (tropical-space)"> <img src="logos/brands/g8a-architecture.png" width="36" height="36" alt="G8A Architecture" title="G8A Architecture (g8a-architecture)"> <img src="logos/brands/ho-khue-architects.png" width="36" height="36" alt="Ho Khue Architects" title="Ho Khue Architects (ho-khue-architects)"> <img src="logos/brands/sanuki-daisuke.png" width="36" height="36" alt="Sanuki Daisuke" title="Sanuki Daisuke (sanuki-daisuke)"> <img src="logos/brands/archetype-vietnam.png" width="36" height="36" alt="Archetype Vietnam" title="Archetype Vietnam (archetype-vietnam)">
+<img src="logos/brands/vtn-architects.png" width="36" height="36" alt="VTN Architects" title="VTN Architects (vtn-architects)"> <img src="logos/brands/mia-design-studio.png" width="36" height="36" alt="MIA Design Studio" title="MIA Design Studio (mia-design-studio)"> <img src="logos/brands/a21studio.png" width="36" height="36" alt="a21studio" title="a21studio (a21studio)"> <img src="logos/brands/kientruc-o.png" width="36" height="36" alt="Kientruc O" title="Kientruc O (kientruc-o)"> <img src="logos/brands/t3-architecture.png" width="36" height="36" alt="T3 Architecture" title="T3 Architecture (t3-architecture)"> <img src="logos/brands/1-1-2-architects.png" width="36" height="36" alt="1+1&gt;2 Architects" title="1+1&gt;2 Architects (1-1-2-architects)"> <img src="logos/brands/h-p-architects.png" width="36" height="36" alt="H&P Architects" title="H&P Architects (h-p-architects)"> <img src="logos/brands/tropical-space.png" width="36" height="36" alt="Tropical Space" title="Tropical Space (tropical-space)"> <img src="logos/brands/g8a-architecture.png" width="36" height="36" alt="G8A Architecture" title="G8A Architecture (g8a-architecture)"> <img src="logos/brands/ho-khue-architects.png" width="36" height="36" alt="Ho Khue Architects" title="Ho Khue Architects (ho-khue-architects)"> <img src="logos/brands/sanuki-daisuke.png" width="36" height="36" alt="Sanuki Daisuke" title="Sanuki Daisuke (sanuki-daisuke)"> <img src="logos/brands/archetype-vietnam.png" width="36" height="36" alt="Archetype Vietnam" title="Archetype Vietnam (archetype-vietnam)"> <img src="logos/brands/coninco.png" width="36" height="36" alt="CONINCO" title="CONINCO (coninco)">
 
 **Furniture** · MCC 5712, 5719
 
@@ -556,7 +556,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 **Software & apps** · MCC 5817
 
-<img src="logos/brands/parrot-tts.png" width="36" height="36" alt="Parrot-TTS" title="Parrot-TTS (parrot-tts)">
+<img src="logos/brands/parrot-tts.png" width="36" height="36" alt="Parrot-TTS" title="Parrot-TTS (parrot-tts)"> <img src="logos/brands/payos.png" width="36" height="36" alt="payOS" title="payOS (payos)"> <img src="logos/brands/nhanh-vn.png" width="36" height="36" alt="Nhanh.vn" title="Nhanh.vn (nhanh-vn)">
 
 </details>
 

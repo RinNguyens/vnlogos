@@ -4430,5 +4430,73 @@
       "tile": "logos/phan-mem/parrot-tts-tile.svg"
     },
     "notes": "The owner's own favicon (Parrot-TTS web app, web/public/favicon.svg): a green parrot with a cyan beak on a dark #18181B rounded square, for sponsor card VNL076210. Tile: the same drawing on a full square, with the hidden animation layers (smile, lid, effects, all at opacity 0) and class names removed; shapes and colours unchanged. logos/brands/parrot-tts.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "zalo",
+    "name": "Zalo",
+    "group": "Mạng xã hội & quảng cáo",
+    "mccs": [
+      "7311"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Zalo.svg",
+    "tile_background": "#0068FF",
+    "files": {
+      "logo": "logos/mang-xa-hoi/zalo.svg",
+      "tile": "logos/mang-xa-hoi/zalo-tile.svg"
+    },
+    "notes": "The Zalo app icon (white speech bubble with the blue Zalo wordmark on Zalo blue #0068FF), the vector on Wikimedia Commons; it matches the App Store icon of Zalo (VNG Online). Tile: the icon scaled to the full square on #0068FF, so its rounded corners fill in. logos/brands/zalo.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "vng-games",
+    "name": "VNGGames",
+    "group": "Giải trí",
+    "mccs": [
+      "5816"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://vnggames.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/vng-games.svg",
+      "tile": "logos/giai-tri/vng-games-tile.svg"
+    },
+    "notes": "Logo: the VNGGames wordmark from the vnggames.com header (_astro/logo-vnggame-black.svg): VNG in orange #F05A22, GAMES in #454545. Tile: the site's own square favicon (vnggames.com/favicon.svg), VNG over GAMES on white, scaled to the full square; shapes and colours unchanged. logos/brands/vng-games.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "payos",
+    "name": "payOS",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7372"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://payos.vn/branding/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/payos.svg",
+      "tile": "logos/phan-mem/payos-tile.svg"
+    },
+    "notes": "Logo: payos.vn/branding/logo.svg (green #00A85E mark and payOS wordmark), with its <style> class turned into fill attributes. Tile: the green mark alone, 330 px high, centred on white. logos/brands/payos.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "nhanh-vn",
+    "name": "Nhanh.vn",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7372"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://pos.static.nvncdn.com/img/logo/nhanh_black2.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/nhanh-vn.svg",
+      "tile": "logos/phan-mem/nhanh-vn-tile.svg"
+    },
+    "notes": "Logo: Nhanh.vn's own SVG (red N mark, black wordmark, tagline Tiết kiệm thời gian), with its <style> classes turned into fill attributes. Tile: the red #C62025 N mark from nhanh.vn's favicon.svg, 368 px wide on white, as in the Nhanh app icon on the App Store. logos/brands/nhanh-vn.png is rendered from the tile at 512 px."
   }
 ]

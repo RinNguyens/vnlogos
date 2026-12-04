@@ -4768,6 +4768,18 @@
       ]
     },
     {
+      "name": "coninco",
+      "type": "registry:component",
+      "title": "CONINCO logo",
+      "description": "CONINCO shows up on Vietnamese card statements under architecture, usually with MCC 8911. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/coninco.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "consul",
       "type": "registry:component",
       "title": "Consul logo",
@@ -8651,6 +8663,18 @@
       "files": [
         {
           "path": "registry/googleslides.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "got-it",
+      "type": "registry:component",
+      "title": "Got It logo",
+      "description": "Got It shows up on Vietnamese card statements under e-commerce, usually with MCC 5947. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/got-it.tsx",
           "type": "registry:component"
         }
       ]
@@ -14956,6 +14980,18 @@
       ]
     },
     {
+      "name": "nhanh-vn",
+      "type": "registry:component",
+      "title": "Nhanh.vn logo",
+      "description": "Nhanh.vn shows up on Vietnamese card statements under software & apps, usually with MCC 7372. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/nhanh-vn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "nhay-lua-pa-then-icon",
       "type": "registry:component",
       "title": "Lửa Pà Thẻn line icon",
@@ -16019,6 +16055,18 @@
       "files": [
         {
           "path": "registry/payload-cms.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "payos",
+      "type": "registry:component",
+      "title": "payOS logo",
+      "description": "payOS shows up on Vietnamese card statements under software & apps, usually with MCC 7372. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/payos.tsx",
           "type": "registry:component"
         }
       ]
@@ -22516,6 +22564,18 @@
       ]
     },
     {
+      "name": "vng-games",
+      "type": "registry:component",
+      "title": "VNGGames logo",
+      "description": "VNGGames shows up on Vietnamese card statements under entertainment, usually with MCC 5816. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vng-games.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "vnpay",
       "type": "registry:component",
       "title": "VNPAY logo",
@@ -23459,6 +23519,18 @@
       "files": [
         {
           "path": "registry/zabbix.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zalo",
+      "type": "registry:component",
+      "title": "Zalo logo",
+      "description": "Zalo shows up on Vietnamese card statements under social & ads, usually with MCC 7311. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/zalo.tsx",
           "type": "registry:component"
         }
       ]
