@@ -19,7 +19,7 @@ class CatalogTest {
     assertEquals(fixtures.getString("version"), catalog.version)
     assertTrue(catalog.brands.size >= 180)
     assertTrue(catalog.banks.size >= 40)
-    assertEquals(36, catalog.dishes.size)
+    assertTrue(catalog.dishes.size >= 38)
     assertTrue(catalog.lines.size >= 497)
     assertEquals("#0F5132", catalog.brand("phuc-long")?.background)
     assertEquals("Vietcombank", catalog.bank("vcb")?.name)
