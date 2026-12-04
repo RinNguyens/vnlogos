@@ -1960,6 +1960,18 @@
       ]
     },
     {
+      "name": "banh-trang-tron",
+      "type": "registry:component",
+      "title": "Bánh tráng trộn icon",
+      "description": "Bánh tráng trộn (Mixed rice paper salad) is a dish from Sài Gòn, in southern Vietnam. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.",
+      "files": [
+        {
+          "path": "registry/banh-trang-tron.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "banh-trung-kien-icon",
       "type": "registry:component",
       "title": "Bánh trứng kiến line icon",
@@ -2663,6 +2675,18 @@
       "files": [
         {
           "path": "registry/bun-dau-mam-tom.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bun-rieu-cua",
+      "type": "registry:component",
+      "title": "Bún riêu cua icon",
+      "description": "Bún riêu cua (Crab and tomato noodle soup) is a dish from Hà Nội, in northern Vietnam. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.",
+      "files": [
+        {
+          "path": "registry/bun-rieu-cua.tsx",
           "type": "registry:component"
         }
       ]
