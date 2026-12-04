@@ -5,7 +5,7 @@ description: Find and add Vietnamese bank logos, merchant brand logos, dish icon
 
 # vnlogos
 
-vnlogos is an open library of 40 Vietnamese banks, about 370 merchant brands, 36 dishes and 513 line icons (16 or more per province, after the merger of 1 July 2025), plus about 1,000 tech logos (languages, frameworks, databases, cloud, AI, dev tools). Everything is reachable through the `vnlogos` CLI, which runs with `npx` and needs no install. Numbers grow with each release: trust what the CLI prints, not this file.
+vnlogos is an open library of 40 Vietnamese banks, about 370 merchant brands, 38 dishes and 513 line icons (16 or more per province, after the merger of 1 July 2025), plus about 1,000 tech logos (languages, frameworks, databases, cloud, AI, dev tools). Everything is reachable through the `vnlogos` CLI, which runs with `npx` and needs no install. Numbers grow with each release: trust what the CLI prints, not this file.
 
 ## Find the id first
 

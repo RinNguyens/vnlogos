@@ -5583,5 +5583,107 @@
       "5817"
     ],
     "website": "https://github.com/RinNguyens/Parrot-TTS"
+  },
+  {
+    "id": "zalo",
+    "name": "Zalo",
+    "mark": "Zalo",
+    "background": "#0068FF",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "zalo app",
+      "zalo ads",
+      "zalo oa",
+      "zalo official account"
+    ],
+    "category": "Social & ads",
+    "mccs": [
+      "7311"
+    ],
+    "website": "https://zalo.me/"
+  },
+  {
+    "id": "vng-games",
+    "name": "VNGGames",
+    "mark": "VNG",
+    "background": "#FFFFFF",
+    "foreground": "#F05A22",
+    "aliases": [
+      "vng games",
+      "vng game",
+      "vnggames co"
+    ],
+    "category": "Entertainment",
+    "mccs": [
+      "5816"
+    ],
+    "website": "https://vnggames.com/"
+  },
+  {
+    "id": "payos",
+    "name": "payOS",
+    "mark": "OS",
+    "background": "#FFFFFF",
+    "foreground": "#00A85E",
+    "aliases": [
+      "pay os",
+      "payos.vn"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "7372"
+    ],
+    "website": "https://payos.vn/"
+  },
+  {
+    "id": "nhanh-vn",
+    "name": "Nhanh.vn",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#C62025",
+    "aliases": [
+      "nhanh vn",
+      "nhanhvn",
+      "nhanh pos"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "7372"
+    ],
+    "website": "https://nhanh.vn/"
+  },
+  {
+    "id": "got-it",
+    "name": "Got It",
+    "mark": "it",
+    "background": "#F64540",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "gotit",
+      "got it vn",
+      "gotit.vn",
+      "qua dien tu got it"
+    ],
+    "category": "E-commerce",
+    "mccs": [
+      "5947"
+    ],
+    "website": "https://www.gotit.vn/"
+  },
+  {
+    "id": "coninco",
+    "name": "CONINCO",
+    "mark": "CNC",
+    "background": "#FFFFFF",
+    "foreground": "#F3342F",
+    "aliases": [
+      "coninco jsc",
+      "tu van xay dung coninco"
+    ],
+    "category": "Architecture",
+    "mccs": [
+      "8911"
+    ],
+    "website": "https://coninco.com.vn/"
   }
 ]
