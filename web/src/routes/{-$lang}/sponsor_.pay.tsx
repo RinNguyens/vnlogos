@@ -54,7 +54,7 @@ function Pay() {
       (st) => (st.status === "paid" ? done(s) : setOrder({ ...st, token: s.token })),
       () => forgetOrder(),
     )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Once, on arrival: later changes to the promo code must not restart it.
   }, [])
 
   // While the QR is up, ask the server every 4 seconds whether the money came in.
@@ -67,7 +67,6 @@ function Pay() {
       if (st.paid !== order.paid) setOrder({ ...order, paid: st.paid })
     }, 4000)
     return () => clearInterval(id)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [order])
 
   async function start(e: React.FormEvent) {
