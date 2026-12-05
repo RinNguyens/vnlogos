@@ -72,9 +72,14 @@ export function visitorMeta(req) {
 
 // ---------- Orders ----------
 
-/** Cards that hold a slot: live and not ended yet, or paid and waiting for their logo. */
+/**
+ * Slots that are held: cards live and not ended yet, cards waiting for their logo, and orders that
+ * are paid but whose buyer has not filled in the card yet (no row in sponsors).
+ */
 async function slotsTaken(env) {
-  const r = await env.DB.prepare("SELECT COUNT(*) AS n FROM sponsors WHERE status = 'waiting' OR (status = 'live' AND to_day >= ?)").bind(today()).first();
+  const r = await env.DB.prepare(`SELECT
+      (SELECT COUNT(*) FROM sponsors WHERE status = 'waiting' OR (status = 'live' AND to_day >= ?)) +
+      (SELECT COUNT(*) FROM orders o WHERE o.status = 'paid' AND NOT EXISTS (SELECT 1 FROM sponsors s WHERE s.code = o.code)) AS n`).bind(today()).first();
   return r?.n ?? 0;
 }
 
@@ -176,10 +181,14 @@ async function sepay(req, env, ctx) {
   }).catch((e) => console.error("minkview", e)));
   if (o.status === "pending" && o.paid >= o.amount) {
     await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ?").bind(now(), code).run();
+    // The paid order holds a slot from now on, so the count pages show must be read again.
+    ctx.waitUntil(caches.default.delete(new Request(`${new URL(req.url).origin}/api/sponsors`)));
+    // Two buyers can have a QR open for the last slot and both pay: the owner is told, to refund or queue one.
+    const over = (await slotsTaken(env)) > offer.card.slots;
     ctx.waitUntil(mail(env, {
       to: env.NOTIFY_EMAIL,
-      subject: `vnlogos: ${code} đã thanh toán ${vnd(o.paid)}`,
-      text: `Đơn thẻ tài trợ ${code} đã nhận ${vnd(o.paid)} (${o.days} ngày${o.promo ? `, mã ${o.promo}` : ""}).\nNgười mua đang được chuyển sang trang điền thông tin.`,
+      subject: `vnlogos: ${code} đã thanh toán ${vnd(o.paid)}${over ? " (QUÁ SỐ CHỖ)" : ""}`,
+      text: `Đơn thẻ tài trợ ${code} đã nhận ${vnd(o.paid)} (${o.days} ngày${o.promo ? `, mã ${o.promo}` : ""}).\nNgười mua đang được chuyển sang trang điền thông tin.${over ? `\n\nLưu ý: đơn này trả tiền khi ${offer.card.slots} chỗ đều đã có người (hai người cùng mở mã QR). Cần hoàn tiền hoặc hẹn người mua chờ chỗ kế tiếp.` : ""}`,
     }));
   } else if (o.status === "pending") {
     ctx.waitUntil(mail(env, {
