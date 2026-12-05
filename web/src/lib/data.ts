@@ -82,6 +82,24 @@ export const starText = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 1
 /** CSS for an element that draws a file in its text colour (class "mask-art"). */
 export const maskVar = (url: string) => ({ "--m": `url("${url}")` }) as React.CSSProperties
 
+// ---- Same company
+/** Brands of one company whose names don't show it, as groups of ids. Add a group to list them first under "Related logos". */
+const SAME_COMPANY: string[][] = [
+  ["facebook", "instagram", "threads"], // Meta
+  ["zalo", "zalopay"], // VNG
+]
+const nameWords = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+/**
+ * Two brands of one company: one's whole name begins the other's ("TikTok" / "TikTok Shop",
+ * "Viettel" / "Viettel Post", but not "Phở 24" / "Phở Thìn"), or both are in one SAME_COMPANY group.
+ */
+export function sameCompany(a: Brand, b: Brand) {
+  if (a.id === b.id) return false
+  if (SAME_COMPANY.some((group) => group.includes(a.id) && group.includes(b.id))) return true
+  const [short, long] = [nameWords(a.name), nameWords(b.name)].sort((p, q) => p.length - q.length)
+  return short.length < long.length && short.every((w, i) => long[i] === w)
+}
+
 /** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; line "khue-van-cac" → "KhueVanCacIcon". Same as bin/component.js. */
 export function componentName(id: string, kind?: Kind) {
   const pascal = id.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase())
