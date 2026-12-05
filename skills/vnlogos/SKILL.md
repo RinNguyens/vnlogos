@@ -1,6 +1,6 @@
 ---
 name: vnlogos
-description: Find and add Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, and tech logos (programming languages, frameworks, cloud, dev tools) from vnlogos to an app. Use when the user wants the logo of a Vietnamese bank (Vietcombank, Techcombank, MB…), a shop, café or brand (Highlands, GS25, Phúc Long…), an icon of a Vietnamese dish (phở, bún bò Huế, cơm tấm…) or of a place, landmark, festival or craft in a province (Khuê Văn Các, chợ nổi Cái Răng…); the logo of a language, framework or dev tool (Python, React, PostgreSQL, Docker…) for a tech stack section; when they need brand colours, MCC codes or to match a card-statement merchant name to a brand; or when they say "logo ngân hàng", "logo thương hiệu Việt", "icon món ăn", "icon tỉnh", "line icon di sản", "vnlogos".
+description: Find and add Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, and tech logos (programming languages, frameworks, cloud, dev tools) from vnlogos to an app. Use when the user wants the logo of a Vietnamese bank (Vietcombank, Techcombank, MB…), a shop, café or brand (Highlands, GS25, Phúc Long…), an icon of a Vietnamese dish (phở, bún bò Huế, cơm tấm…) or of a place, landmark, festival or craft in a province (Khuê Văn Các, chợ nổi Cái Răng…); the logo of a language, framework or dev tool (Python, React, PostgreSQL, Docker…) for a tech stack section; when they need brand colours or to match a card-statement merchant name to a brand; or when they say "logo ngân hàng", "logo thương hiệu Việt", "icon món ăn", "icon tỉnh", "line icon di sản", "vnlogos".
 ---
 
 # vnlogos
@@ -12,14 +12,14 @@ vnlogos is an open library of 40 Vietnamese banks, about 370 merchant brands, 38
 Ids are lower case with no accents (`phuc-long`, `bun-bo-hue`); banks use their short code (`vcb`, `tcb`, `mbb`). Never guess an id: look it up.
 
 ```bash
-npx vnlogos list <query> --json          # search names, aliases, categories, MCCs and provinces
+npx vnlogos list <query> --json          # search names, aliases, categories and provinces
 npx vnlogos list --banks --json          # narrow by kind: --banks, --brands, --dishes, --lines, --tech
 npx vnlogos list --lines "ha noi" --json # line icons of one province
 npx vnlogos list --tech database --json  # tech logos of a group: languages, databases, cloud, ai…
 npx vnlogos info <id...> --json          # everything about one or more ids
 ```
 
-The query ignores accents and case and matches substrings, so `hue` also finds `ho-khue-architects`: read the results before you pick one. `list --json` prints one entry per line (`kind`, `id`, `name`, category, MCCs, aliases, place, province, `hasFile`, `add`). `info --json` adds colours, website, description and `files`, each with its path in the package and a jsDelivr `url` pinned to the installed version. An empty array means nothing matched; for `info` an unknown id also exits 1 and prints suggestions on stderr.
+The query ignores accents and case and matches substrings, so `hue` also finds `ho-khue-architects`: read the results before you pick one. `list --json` prints one entry per line (`kind`, `id`, `name`, category, aliases, place, province, `hasFile`, `add`). `info --json` adds colours, website, description and `files`, each with its path in the package and a jsDelivr `url` pinned to the installed version. An empty array means nothing matched; for `info` an unknown id also exits 1 and prints suggestions on stderr.
 
 `hasFile: false` means the brand is in the data but has no logo file yet: say so instead of drawing one.
 

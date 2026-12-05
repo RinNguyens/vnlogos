@@ -95,7 +95,7 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefin
 const data = {
   version: meta.version,
   brands: meta.brands.map((b) => ({
-    ...pick(b, ["id", "name", "mark", "background", "foreground", "category", "mccs", "aliases", "notWith"]),
+    ...pick(b, ["id", "name", "mark", "background", "foreground", "category", "aliases", "notWith"]),
     ...(b.logo ? { file: file(b.logo, `brands/${b.id}.png`, {}) } : {}),
   })),
   banks: meta.banks.map((b) => {

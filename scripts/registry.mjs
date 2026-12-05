@@ -26,7 +26,7 @@ export function registryItems(root, meta) {
     item(e.id, `${e.name} logo`, `${e.name} is one of ${banks.length} banks in vnlogos that issue credit cards in Vietnam. ${color ? `Its wordmark comes as ${color.format.toUpperCase()}${e.oneColour ? " and draws in any one colour" : ""}, ready to copy, download, or add to a React app as a component.` : ""}`.trim(), src);
   }
   for (const e of brands) {
-    item(e.id, `${e.name} logo`, `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}, usually with MCC ${e.mccs.join(" or ")}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.`,
+    item(e.id, `${e.name} logo`, `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.`,
       componentSource(e, "brand", logos, { ts: true }));
   }
   for (const e of dishes) {

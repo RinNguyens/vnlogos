@@ -11,8 +11,6 @@ public struct Brand: Identifiable, Hashable, Sendable, Decodable {
   /// Colour of the mark on the tile, "#RRGGBB".
   public let foreground: String
   public let category: String
-  /// Merchant category codes.
-  public let mccs: [String]
   /// Spellings banks print: "CIRCLE K", "CIRCLEK".
   public let aliases: [String]
   let notWith: [String]?

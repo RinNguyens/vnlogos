@@ -55,8 +55,8 @@ function descOf(lang: Lang, f: Found) {
   }
   const e = f.e
   return VI
-    ? `${e.name} xuất hiện trên sao kê thẻ ở Việt Nam trong nhóm ${catName(lang, e.category).toLowerCase()}, thường với mã MCC ${e.mccs.join(" hoặc ")}. Logo là tile vuông ${e.logo.width} px trên màu thương hiệu, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.${cuts(f) ? " Tách nền ngay trên trang để lấy PNG nền trong." : ""}`
-    : `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}, usually with MCC ${e.mccs.join(" or ")}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.${cuts(f) ? " Take the background out on this page for a PNG with a clear ground." : ""}`
+    ? `${e.name} xuất hiện trên sao kê thẻ ở Việt Nam trong nhóm ${catName(lang, e.category).toLowerCase()}. Logo là tile vuông ${e.logo.width} px trên màu thương hiệu, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.${cuts(f) ? " Tách nền ngay trên trang để lấy PNG nền trong." : ""}`
+    : `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.${cuts(f) ? " Take the background out on this page for a PNG with a clear ground." : ""}`
 }
 
 export const Route = createFileRoute("/{-$lang}/logo/$id")({
@@ -154,7 +154,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     [t("Mark colour", "Màu biểu tượng"), <Swatch label={t("mark colour", "màu biểu tượng")} hex={brand.foreground} id={e.id} />],
     ...websiteFact,
     [t("Category", "Nhóm"), <Mini to={cats(brand.category)}>{catName(lang, brand.category)}</Mini>],
-    ["MCC", brand.mccs.map((m) => <Mini key={m}>{m}</Mini>)],
     ...(brand.aliases.length ? [[t("On statements", "Trên sao kê"), brand.aliases.slice(0, 4).map((a) => <Mini key={a}>{a}</Mini>)] as Fact] : []),
     ["File", `PNG · ${brand.logo.width}×${brand.logo.height} · ${kb(brand.logo.bytes)}`],
     clearFact,
@@ -180,7 +179,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const related = bank
     ? banks.filter((b) => b.id !== e.id && b.logos.color).slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "bank", e: b }} />)
     : brands.filter((b) => b.category === brand!.category && b.id !== e.id)
-      .concat(brands.filter((b) => b.category !== brand!.category && b.mccs.some((m) => brand!.mccs.includes(m))))
       .slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "brand", e: b }} />)
 
   const art = !color
