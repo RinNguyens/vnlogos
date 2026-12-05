@@ -5685,5 +5685,185 @@
       "8911"
     ],
     "website": "https://coninco.com.vn/"
+  },
+  {
+    "id": "sepay",
+    "name": "SePay",
+    "mark": "SP",
+    "background": "#FFFFFF",
+    "foreground": "#3E6AC8",
+    "aliases": [
+      "se pay",
+      "sepay.vn"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "7372"
+    ],
+    "website": "https://sepay.vn/"
+  },
+  {
+    "id": "bizfly-cloud",
+    "name": "Bizfly Cloud",
+    "mark": "BF",
+    "background": "#FFFFFF",
+    "foreground": "#240065",
+    "aliases": [
+      "bizfly",
+      "bizflycloud",
+      "bizflycloud.vn",
+      "vccloud"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "4816"
+    ],
+    "website": "https://bizflycloud.vn/"
+  },
+  {
+    "id": "azdigi",
+    "name": "AZDIGI",
+    "mark": "AZ",
+    "background": "#FFFFFF",
+    "foreground": "#E52428",
+    "aliases": [
+      "azdigi.com",
+      "az digi"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "4816"
+    ],
+    "website": "https://azdigi.com/"
+  },
+  {
+    "id": "viblo",
+    "name": "Viblo",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#5387C6",
+    "aliases": [
+      "viblo.asia",
+      "viblo asia"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "7372"
+    ],
+    "website": "https://viblo.asia/"
+  },
+  {
+    "id": "vietnamworks",
+    "name": "VietnamWorks",
+    "mark": "VNW",
+    "background": "#001744",
+    "foreground": "#3CAAFF",
+    "aliases": [
+      "vietnam works",
+      "vietnamworks.com",
+      "vnw"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "7361"
+    ],
+    "website": "https://www.vietnamworks.com/"
+  },
+  {
+    "id": "200lab",
+    "name": "200Lab",
+    "mark": "200",
+    "background": "#159250",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "200 lab",
+      "200lab.io"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "8299"
+    ],
+    "website": "https://200lab.io/"
+  },
+  {
+    "id": "itviec",
+    "name": "ITviec",
+    "mark": "IT",
+    "background": "#FFFFFF",
+    "foreground": "#F0101A",
+    "aliases": [
+      "it viec",
+      "itviec.com",
+      "it việc"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "7361"
+    ],
+    "website": "https://itviec.com/"
+  },
+  {
+    "id": "topdev",
+    "name": "TopDev",
+    "mark": "TD",
+    "background": "#FFFFFF",
+    "foreground": "#4876EF",
+    "aliases": [
+      "top dev",
+      "topdev.vn"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "7361"
+    ],
+    "website": "https://topdev.vn/"
+  },
+  {
+    "id": "codegym",
+    "name": "CodeGym",
+    "mark": "CG",
+    "background": "#282783",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "code gym",
+      "codegym.vn"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "8299"
+    ],
+    "website": "https://codegym.vn/"
+  },
+  {
+    "id": "vietnix",
+    "name": "Vietnix",
+    "mark": "VNX",
+    "background": "#FFFFFF",
+    "foreground": "#38A7FF",
+    "aliases": [
+      "vietnix.vn"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "4816"
+    ],
+    "website": "https://vietnix.vn/"
+  },
+  {
+    "id": "mindx",
+    "name": "MindX",
+    "mark": "X",
+    "background": "#FFFFFF",
+    "foreground": "#EA2027",
+    "aliases": [
+      "mindx technology school",
+      "mindx tech & ai school",
+      "mindx.edu.vn"
+    ],
+    "category": "Software & apps",
+    "mccs": [
+      "8299"
+    ],
+    "website": "https://mindx.edu.vn/"
   }
 ]

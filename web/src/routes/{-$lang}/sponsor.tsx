@@ -212,7 +212,7 @@ function Sponsor() {
         </p>
         <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border bg-border lg:grid-cols-4">
           {([
-            [audience.views.toLocaleString(vi ? "vi-VN" : "en-US"), t("page views in two days", "lượt xem trong hai ngày")],
+            [audience.views.toLocaleString(vi ? "vi-VN" : "en-US"), t(`page views in ${audience.days} days`, `lượt xem trong ${audience.days} ngày`)],
             [`${audience.vn}%`, t("from Vietnam", "từ Việt Nam")],
             [`${audience.acted}%`, t("of views end in a copy or download", "lượt xem có copy hoặc tải file")],
             [site.stars ? `${site.stars.toLocaleString(vi ? "vi-VN" : "en-US")}★` : `${PAGES}`, site.stars ? t("stars on GitHub", "sao trên GitHub") : t("logo and icon pages", "trang logo và icon")],
