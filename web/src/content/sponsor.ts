@@ -23,7 +23,7 @@ type Settings = {
   /** VietQR from the bank app, under web/public/, with its size in pixels. Published as is. */
   qr: { src: string; width: number; height: number; bank: string; amounts: { vnd: number; en: string; vi: string }[] } | null
   /** Numbers from the stats page and the dates they cover. Updated by hand. */
-  audience: { en: string; vi: string; views: number; vn: number; acted: number }
+  audience: { en: string; vi: string; days: number; views: number; vn: number; acted: number }
   /** The booked cards, shown from `from` to `to` (inclusive, YYYY-MM-DD). Logo under web/public/. */
   sponsors: Sponsor[]
 }
@@ -56,11 +56,12 @@ export const SPONSOR: Settings = {
     ],
   },
   audience: {
-    en: "29–30 November 2026, the first two days after launch",
-    vi: "29–30/11/2026, hai ngày đầu sau khi ra mắt",
-    views: 1468,
-    vn: 97,
-    acted: 12,
+    en: "29 November – 4 December 2026, the first six days after launch",
+    vi: "29/11–4/12/2026, sáu ngày đầu sau khi ra mắt",
+    days: 6,
+    views: 7667,
+    vn: 94,
+    acted: 8,
   },
   // Example, kept out of the list:
   // { id: "acme", name: "Acme", kind: "paid", url: "https://acme.dev", logo: "/sponsor/logos/acme.svg",
