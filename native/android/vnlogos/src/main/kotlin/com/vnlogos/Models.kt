@@ -11,8 +11,6 @@ data class Brand(
   /** Colour of the mark on the tile, "#RRGGBB". */
   val foreground: String,
   val category: String,
-  /** Merchant category codes. */
-  val mccs: List<String>,
   /** Spellings banks print: "CIRCLE K", "CIRCLEK". */
   val aliases: List<String>,
   internal val notWith: List<String>,

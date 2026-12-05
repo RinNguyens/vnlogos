@@ -16,13 +16,13 @@ function faq(vi: boolean): [string, ReactNode][] {
   return vi ? [
     ["Có được dùng các logo này trong app thương mại không?", <>Mã nguồn và dữ liệu theo MIT. Logo ngân hàng và thương hiệu vẫn là nhãn hiệu của chủ sở hữu: dùng chúng để chỉ đúng ngân hàng hay cửa hàng, như cạnh một thẻ hay một giao dịch, và theo hướng dẫn thương hiệu của chủ sở hữu. Hình món ăn vẽ riêng cho vnlogos và theo MIT cùng mã nguồn. <A href={`${REPO}/blob/main/TRADEMARKS.md`}>Đọc ghi chú về nhãn hiệu</A>.</>],
     ["Logo lấy từ đâu?", "Tile thương hiệu phần lớn là icon ứng dụng chính thức của thương hiệu trên App Store Việt Nam, hoặc bộ logo chính thức đặt trên nền vuông. Logo ngân hàng lấy từ website của từng ngân hàng hoặc Wikimedia Commons."],
-    ["Tìm kiếm có cần gõ dấu không?", <>Không. Bộ tìm kiếm bỏ dấu và đ, nên <C>pho</C> ra Phở, <C>banh mi</C> ra Bánh mì Huỳnh Hoa, và một dòng sao kê viết hoa vẫn khớp đúng thương hiệu. Bạn cũng tìm được theo mã MCC, như <C>5812</C>.</>],
+    ["Tìm kiếm có cần gõ dấu không?", <>Không. Bộ tìm kiếm bỏ dấu và đ, nên <C>pho</C> ra Phở, <C>banh mi</C> ra Bánh mì Huỳnh Hoa, và một dòng sao kê viết hoa vẫn khớp đúng thương hiệu.</>],
     ["Có chạy offline được không?", <>Được. File nằm sẵn trong gói npm, <C>vnlogos/inline</C> cho mọi logo dạng data URI, và <C>npx vnlogos add</C> ghi ảnh thẳng vào file component. Không có gì phải tải lúc chạy.</>],
     ["Tôi là chủ thương hiệu và muốn sửa hoặc gỡ logo.", <>Hãy mở một <A href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu gỡ logo</A>. Yêu cầu từ chủ sở hữu được xử lý ngay trong bản phát hành kế tiếp.</>],
   ] : [
     ["Can I use these logos in a commercial app?", <>The code and data are MIT. The bank and brand logos stay trademarks of their owners: use them to identify the bank or shop, as next to a card or a transaction, and follow the owner's brand guidelines. The dish drawings were made for vnlogos and are MIT with the code. <A href={`${REPO}/blob/main/TRADEMARKS.md`}>Read the trademark notes</A>.</>],
     ["Where do the logos come from?", "Brand tiles are mostly the brand's own app icon from the Vietnamese App Store, or its official logo set on a square tile. Bank logos come from each bank's website or Wikimedia Commons."],
-    ["Do I have to type the accents to search?", <>No. Search folds accents and đ, so <C>pho</C> finds Phở, <C>banh mi</C> finds Bánh mì Huỳnh Hoa, and a statement line in capitals still matches its brand. You can also search by MCC, like <C>5812</C>.</>],
+    ["Do I have to type the accents to search?", <>No. Search folds accents and đ, so <C>pho</C> finds Phở, <C>banh mi</C> finds Bánh mì Huỳnh Hoa, and a statement line in capitals still matches its brand.</>],
     ["Does it work offline?", <>Yes. The files ship inside the npm package, <C>vnlogos/inline</C> gives every logo as a data URI, and <C>npx vnlogos add</C> writes the image into the component file itself. Nothing is fetched at runtime.</>],
     ["I own a brand and want it changed or removed.", <>Open a <A href={`${REPO}/issues/new?template=removal.yml`}>removal request</A>. Requests from the owner are handled in the next release.</>],
   ]
@@ -34,11 +34,11 @@ export function Contribute() {
   const steps: [string, ReactNode][] = vi ? [
     ["Gửi yêu cầu", "Ghi tên ngân hàng, thương hiệu, món ăn hay icon bạn cần. Startup có thể gửi logo của chính mình."],
     ["Chỉ ra file chính thức", "Website của thương hiệu, icon ứng dụng hoặc bộ tài liệu báo chí. Không nhận logo vẽ lại hay tự chế."],
-    ["Có trong bản phát hành kế tiếp", <>Kèm đủ màu, bí danh và mã MCC, và <C>npx vnlogos add</C> dùng được ngay.</>],
+    ["Có trong bản phát hành kế tiếp", <>Kèm đủ màu và bí danh, và <C>npx vnlogos add</C> dùng được ngay.</>],
   ] : [
     ["Send a request", "Name the bank, brand, dish or icon you need. Startups can bring their own logo."],
     ["Point to an official file", "The brand's website, its app icon or its press kit. No redrawn or fan-made logos."],
-    ["It ships in the next release", <>With colours, aliases and MCCs filled in, and <C>npx vnlogos add</C> picks it up.</>],
+    ["It ships in the next release", <>With colours and aliases filled in, and <C>npx vnlogos add</C> picks it up.</>],
   ]
   return (
     <Sec id="contribute" aria-labelledby="help-title">

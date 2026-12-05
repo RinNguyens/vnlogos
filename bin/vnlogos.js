@@ -113,7 +113,7 @@ function record(hit, full) {
   const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
   const base = full ? { kind, ...fields } : {
     kind, id: e.id, name: e.name,
-    ...Object.fromEntries(["category", "categories", "mccs", "aliases", "english", "place", "province", "provinceName", "region", "hex", "website"]
+    ...Object.fromEntries(["category", "categories", "aliases", "english", "place", "province", "provinceName", "region", "hex", "website"]
       .filter((k) => e[k] !== undefined).map((k) => [k, e[k]])),
   };
   return {
@@ -202,7 +202,7 @@ const commands = {
 ${bold("Usage")}
   npx vnlogos add <id...>       Write React, Vue or Svelte components (logos and line icons) into your project
   npx vnlogos list [query]      List ids (--banks, --brands, --dishes, --lines or --tech to narrow)
-  npx vnlogos info <id...>      Colours, MCCs, provinces, groups, files and aliases
+  npx vnlogos info <id...>      Colours, provinces, groups, files and aliases
   npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines, --tech)
   npx vnlogos skill             Teach your coding agent vnlogos: writes .claude/skills/vnlogos/SKILL.md
 
@@ -295,7 +295,7 @@ ${bold("Examples")}
     const only = Object.keys(kindFlags).filter((k) => flags.has(k)).map((k) => kindFlags[k]);
     const rows = all.filter(({ kind, e }) =>
       (!only.length || only.includes(kind)) &&
-      (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.categories || []).flatMap((c) => [c, techGroups.get(c) || ""]), ...(e.mccs || []), e.english || "", e.place || "",
+      (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.categories || []).flatMap((c) => [c, techGroups.get(c) || ""]), e.english || "", e.place || "",
         e.province || "", e.provinceName || "", e.oldProvince || ""].join(" ")).includes(q)));
     if (flags.has("json")) return json(rows.map((row) => record(row, false)), true);
     if (!rows.length) fail(`Nothing matches "${args.join(" ")}".`);
@@ -305,7 +305,7 @@ ${bold("Examples")}
       const note = kind === "bank" ? "bank" : kind === "dish" ? `dish · ${e.place}`
         : kind === "tech" ? `tech · ${e.categories.map((c) => techGroups.get(c) || c).join(", ")}`
         : kind === "line" ? `line icon · ${[e.place, e.provinceName].filter(Boolean).join(", ")}`
-        : `${e.category} · MCC ${e.mccs.join(", ")}`;
+        : e.category;
       console.log(`${cyan(e.id.padEnd(width))}  ${e.name}  ${dim(note + (hasFile(row) ? "" : " · no file yet"))}`);
     }
     const icons = rows.filter((r) => r.kind === "line").length;
@@ -347,7 +347,6 @@ ${bold("Examples")}
         line("React", `<TechLogo tech="${e.id}" />  ${dim('from "vnlogos/react"')}`);
       } else if (kind === "brand") {
         line("Category", e.category);
-        line("MCC", e.mccs.join(", "));
         line("Colours", `${e.background} tile, ${e.foreground} mark "${e.mark}"`);
         if (e.aliases.length) line("Statements", e.aliases.join(", "));
         line("File", e.logo ? `logos/${e.logo.file} (${e.logo.width}×${e.logo.height})` : "none yet");

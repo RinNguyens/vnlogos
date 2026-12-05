@@ -49,7 +49,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
       <tbody>
         <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Writes one React, Vue or Svelte component per logo, line icon or tech logo into your project, matching what your <code>package.json</code> uses. <code>--lines</code> picks the icon when an id is also a dish.</td></tr>
         <tr><td><code>vnlogos list [query]</code></td><td>Lists ids and names; the query also matches provinces. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code>, <code>--lines</code> or <code>--tech</code> narrows it.</td></tr>
-        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, MCCs, statement spellings, provinces and file paths.</td></tr>
+        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, statement spellings, provinces and file paths.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>.</td></tr>
       </tbody>
     </table>
@@ -93,7 +93,7 @@ npx vnlogos copy public/logos --banks</pre>
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
 //   background: "#0A8FD1", foreground: "#FFFFFF",
-//   aliases: ["gs 25"], category: "Convenience", mccs: ["5499"],
+//   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
 getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
@@ -103,7 +103,7 @@ getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
         <tr><td><code>mark</code></td><td>One to four characters to draw when there is no image.</td></tr>
         <tr><td><code>background</code><br><code>foreground</code></td><td>Tile and mark colours, <code>#RRGGBB</code>. The background matches the edge of the logo.</td></tr>
         <tr><td><code>aliases</code></td><td>Other ways the name is printed on receipts and statements.</td></tr>
-        <tr><td><code>category</code><br><code>mccs</code></td><td>The kind of merchant and the merchant category codes it usually charges under.</td></tr>
+        <tr><td><code>category</code></td><td>The kind of merchant.</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>A bank's two logo colours.</td></tr>
         <tr><td><code>logos.color</code></td><td>The bank's logo file as published.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>To draw a bank logo in one colour, use <code>logos.mono ?? logos.color</code> as a mask. <code>mono</code> exists only where the colour file has a detail a fill would cover. <code>oneColour</code> is false when the file sits on a solid box.</td></tr>
