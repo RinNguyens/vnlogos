@@ -184,7 +184,7 @@ const KEY = "vn-requests", TTL = 6e5
 type State = { at: "loading" } | { at: "error" } | { at: "done"; issues: Issue[] }
 
 function useIssues(): State {
-  const [state, setState] = useState<State>({ at: "loading" })
+  const [found, setState] = useState<State>({ at: "loading" })
   useEffect(() => {
     let cached: { at: number; issues: Issue[] } | null = null
     try { cached = JSON.parse(sessionStorage.getItem(KEY) || "null") } catch { /* none */ }
@@ -201,7 +201,7 @@ function useIssues(): State {
       .catch(() => { if (live) setState(cached ? { at: "done", issues: cached.issues } : { at: "error" }) })
     return () => { live = false }
   }, [])
-  return state
+  return found
 }
 
 export function RequestBoard() {
