@@ -15,7 +15,7 @@ const N = art.size
 
 const counts = new Map<string, number>([["Banks", banks.length], [TECH, techs.length], ...categories.map((c) => [c, brands.filter((b) => b.category === c).length] as [string, number])])
 // Banks and tech first, then the brand categories biggest first.
-const GROUPS = ["Banks", TECH, ...[...categories].sort((a, b) => counts.get(b)! - counts.get(a)!)].filter((g) => art.icons[g])
+const GROUPS = ["Banks", TECH, ...[...categories].sort((a, b) => counts.get(b)! - counts.get(a)!)].filter((g) => g in art.icons)
 
 function DotIcon({ dots }: { dots: Dot[] }) {
   const mid = (N - 1) / 2
