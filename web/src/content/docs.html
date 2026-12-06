@@ -148,6 +148,12 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
     <p><code>BrandTile</code> falls back to the brand's <code>mark</code> on its colour when the image is missing; <code>BankLogo</code> falls back to the bank's name. Both take <code>src</code> to use an imported URL or data URI.</p>
+    <p><code>BankMarquee</code> is a strip of bank logos that slides sideways forever, for a row of the banks you support. It stops under the pointer and stands still when the reader asks for reduced motion. React only for now.</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
+
+&lt;BankMarquee /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
 
     <h2 id="vue-svelte">Vue and Svelte</h2>
     <p>The same components ship for Vue 3 and Svelte 5, with the same props. They load files from a folder like the React ones.</p>

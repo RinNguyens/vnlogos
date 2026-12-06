@@ -36,6 +36,7 @@ Pick the first that fits the project:
    ```ts
    import { getBank, getBrand, getTech, matchBrand, lines, tech } from "vnlogos";
    import { BankLogo, BrandTile, DishLogo, LineIcon, TechLogo } from "vnlogos/react"; // also vnlogos/vue, vnlogos/svelte
+   import { BankMarquee } from "vnlogos/react"; // sliding strip of bank logos, React only: <BankMarquee mono rows={2} />
    ```
    Components that load files need them served: `npx vnlogos copy public/logos` and `<LogoProvider baseUrl="/logos">` (Vue `app.use(vnlogos, { baseUrl })`, Svelte `setLogoBaseUrl()`). Or import single data URIs from `vnlogos/inline/<kind>/<id>`.
 3. **Plain HTML, email, docs, no build step**: use the `url` from `info --json` (jsDelivr, pinned to a version).

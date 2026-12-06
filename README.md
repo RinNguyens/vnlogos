@@ -130,7 +130,7 @@ On versions before 2.1.275, run `/plugin marketplace add RinNguyens/vnlogos` fir
 | Import | Gives you |
 | --- | --- |
 | `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `tech`, `techCategories`, `getBrand`, `getBank`, `getDish`, `getLine`, `getTech`, `matchBrand`, `logoUrl`, `tokens` |
-| `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<LogoProvider>` |
+| `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<LogoProvider>`, and `<BankMarquee>`, a strip of bank logos that slides sideways (React only for now) |
 | `vnlogos/vue` | The same components for Vue 3, plus `app.use(vnlogos, { baseUrl })` |
 | `vnlogos/svelte` | The same components for Svelte 5, plus `setLogoBaseUrl()` |
 | `vnlogos/{brands,banks,dishes,lines,tech}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |

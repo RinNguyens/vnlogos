@@ -475,6 +475,31 @@ export interface BankLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
 }
 export declare function BankLogo(props: BankLogoProps): ReactElement | null;
 
+export interface BankMarqueeProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "color"> {
+  /** Banks to show, in order. Default: every bank with a logo. */
+  banks?: (BankId | Bank | (string & {}))[];
+  /** Px per second. Default 40; 0 stands still. */
+  speed?: number;
+  /** Default "left". With two or more rows, every other row runs the opposite way. */
+  direction?: "left" | "right";
+  /** Default 1. */
+  rows?: number;
+  /** One colour through a CSS mask; leaves out banks without oneColour. */
+  mono?: boolean;
+  /** Colour for mono. Default: currentColor. */
+  color?: string;
+  /** Logo height in px. Default 28. */
+  height?: number;
+  /** Space between logos in px. Default 56. */
+  gap?: number;
+  /** Fade the two ends out. Default true. */
+  fade?: boolean;
+  /** Default true. */
+  pauseOnHover?: boolean;
+  baseUrl?: string;
+}
+export declare function BankMarquee(props: BankMarqueeProps): ReactElement | null;
+
 export interface DishLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> {
   dish: DishId | Dish | (string & {});
   /** Side in px. Default 48. */
