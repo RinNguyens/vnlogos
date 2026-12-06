@@ -107,6 +107,9 @@ for (const mod of [esm, cjs]) {
     for (const file of Object.values(target)) assert.ok(existsSync(join(pkgDir, file)), `${sub} → ${file}`);
   }
   const names = ["LogoProvider", "BrandTile", "BankLogo", "DishLogo", "LineIcon", "TechLogo"];
+  // React-only so far.
+  assert.ok(readFileSync(join(pkgDir, "dist/react.js"), "utf8").includes("export function BankMarquee("), "react BankMarquee");
+  assert.ok(readFileSync(join(pkgDir, "dist/react.d.ts"), "utf8").includes("export declare function BankMarquee("), "react BankMarquee types");
   const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
   const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
   for (const n of names) {
