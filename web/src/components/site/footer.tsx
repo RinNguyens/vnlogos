@@ -45,7 +45,7 @@ const ANIMAL_NAMES: Record<string, [string, string]> = {
 const DOTS = "/art/muon-loai/dan-56b7a0c6.svg"
 
 // On the Di sản pages the footer shows Muôn loài instead: twenty-two stippled animals, forest to sea and sky.
-function MuonLoai() {
+export function MuonLoai() {
   const t = useT()
   const lang = useLang()
   const ref = useRef<HTMLDivElement>(null)
