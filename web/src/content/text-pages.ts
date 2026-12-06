@@ -32,7 +32,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <h2 id="summary">Phần nào theo điều khoản nào</h2>
     ${tbl(["Phần", "Thuộc về", "Điều khoản"], [
       ["Mã nguồn, CLI, script build và website này", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
-      ["Dữ liệu: tên, màu, cách in trên sao kê, mã MCC", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
+      ["Dữ liệu: tên, màu, cách in trên sao kê", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
       [`Icon và con dấu món ăn (${dishes.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icon địa danh và văn hoá (${lines.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
       [`Logo ngân hàng (${banks.length})`, "Từng ngân hàng", "Nhãn hiệu. Chỉ dùng để nhận ra ngân hàng"],
@@ -57,7 +57,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>vnlogos là dự án mã nguồn mở độc lập. Dự án không liên kết với, không được bảo trợ hay tài trợ bởi bất kỳ ngân hàng, tổ chức thẻ hay thương hiệu nào có trong đó, và chưa ai trong số họ xem xét website này.</p>
 
     <h2 id="accuracy">Độ chính xác của dữ liệu</h2>
-    <p>Màu, cách in trên sao kê và mã ngành hàng được gom từ nguồn công khai và sao kê thật. Chúng có thể thiếu hoặc đã cũ, và một cửa hàng có thể tính tiền dưới mã MCC khác ở máy POS khác. Hãy dùng chúng để hiển thị, phân nhóm và tìm kiếm, và hỏi lại ngân hàng hay đơn vị chấp nhận thẻ trước khi dựa vào MCC cho thanh toán, ưu đãi hay tuân thủ.</p>
+    <p>Màu và cách in trên sao kê được gom từ nguồn công khai và sao kê thật. Chúng có thể thiếu hoặc đã cũ. Hãy dùng chúng để hiển thị, phân nhóm và tìm kiếm.</p>
     <p>Mọi thứ được cung cấp nguyên trạng, không có bảo đảm nào, như <a href="../license/">giấy phép MIT</a> ghi.</p>
 
     <h2 id="removal">Yêu cầu gỡ logo</h2>
@@ -159,7 +159,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <ol>
       <li><b>Chọn id.</b> Chữ thường, kebab-case, không dấu: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Ngân hàng dùng mã viết tắt: <code>vcb</code>, <code>tcb</code>.</li>
       <li><b>Thêm file.</b> Thương hiệu là <code>logos/brands/&lt;id&gt;.png</code>, vuông và ít nhất 512 px. Ngân hàng là <code>logos/banks/&lt;id&gt;.svg</code> (nên dùng) hoặc PNG cao tối đa 240 px; nếu tô một màu sẽ che mất chi tiết, thêm mask là <code>&lt;id&gt;-mono.svg</code>. SVG không được chứa script.</li>
-      <li><b>Thêm dữ liệu</b> vào <code>data/brands.json</code> hoặc <code>data/banks.json</code>: tên, màu, cách in trên sao kê, nhóm và mã MCC cho thương hiệu; màu và trang thẻ tín dụng cho ngân hàng.</li>
+      <li><b>Thêm dữ liệu</b> vào <code>data/brands.json</code> hoặc <code>data/banks.json</code>: tên, màu, cách in trên sao kê và nhóm cho thương hiệu; màu và trang thẻ tín dụng cho ngân hàng.</li>
       <li><b>Chạy kiểm tra.</b> Build sẽ lỗi nếu thiếu file, màu sai, trùng id hoặc tile không vuông.</li>
       <li><b>Mở pull request</b> kèm link tới nơi lấy logo.</li>
     </ol>
@@ -192,7 +192,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <h2 id="summary">What is covered by what</h2>
     ${tbl(["Part", "Belongs to", "Terms"], [
       ["Code, CLI, build scripts and this website", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
-      ["Data: names, colours, statement spellings, MCCs", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
+      ["Data: names, colours, statement spellings", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       [`Dish icons and seals (${dishes.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icons of places and culture (${lines.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Bank logos (${banks.length})`, "Each bank", "Trademark. Use only to identify the bank"],
@@ -217,7 +217,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>vnlogos is an independent open-source project. It is not affiliated with, endorsed by or sponsored by any bank, card network or brand it includes, and none of them has reviewed this site.</p>
 
     <h2 id="accuracy">Accuracy of the data</h2>
-    <p>Colours, statement spellings and merchant category codes are collected from public sources and real statements. They can be incomplete or out of date, and a merchant may charge under a different MCC at a different terminal. Use them for display, grouping and search, and check with your bank or acquirer before you rely on an MCC for payments, rewards or compliance.</p>
+    <p>Colours and statement spellings are collected from public sources and real statements. They can be incomplete or out of date. Use them for display, grouping and search.</p>
     <p>Everything is provided as is, without warranty of any kind, as the <a href="../license/">MIT license</a> says.</p>
 
     <h2 id="removal">Removal requests</h2>
@@ -321,7 +321,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <ol>
       <li><b>Pick an id.</b> Lower case, kebab-case, no diacritics: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Banks use their short code: <code>vcb</code>, <code>tcb</code>.</li>
       <li><b>Add the file.</b> A brand is <code>logos/brands/&lt;id&gt;.png</code>, square and at least 512 px. A bank is <code>logos/banks/&lt;id&gt;.svg</code> (preferred) or a PNG at most 240 px high; if a one-colour fill would cover a detail, add a mask as <code>&lt;id&gt;-mono.svg</code>. SVGs must not contain scripts.</li>
-      <li><b>Add the data</b> to <code>data/brands.json</code> or <code>data/banks.json</code>: name, colours, statement spellings, category and MCCs for a brand; colours and the credit-card page for a bank.</li>
+      <li><b>Add the data</b> to <code>data/brands.json</code> or <code>data/banks.json</code>: name, colours, statement spellings and category for a brand; colours and the credit-card page for a bank.</li>
       <li><b>Run the checks.</b> The build fails on a missing file, a bad colour, a duplicate id or a tile that is not square.</li>
       <li><b>Open a pull request</b> with a link to where the logo came from.</li>
     </ol>

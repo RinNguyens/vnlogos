@@ -28,7 +28,6 @@ class Brand(_BrandOptional):
     foreground: str
     aliases: list[str]
     category: str
-    mccs: list[str]
     logo: LogoFile | None
 
 
