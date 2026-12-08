@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 import { CodeBlock, PmTabs, RUN } from "@/components/site/code"
 import { SiteLink } from "@/components/site/site-link"
 import { Controls, DemoBoundary, catName } from "@/components/studio/bits"
-import { BY, METAS, bitView, registryUrl } from "@/components/studio/catalog"
+import { METAS, bitView, registryUrl } from "@/components/studio/catalog"
 import type { Bit } from "@/components/studio/kit"
 import { Stage } from "@/components/studio/parts"
 import { tFor, useT, type Lang } from "@/lib/i18n"
@@ -18,13 +18,16 @@ import { cn } from "@/lib/utils"
 const sources: Record<string, (() => Promise<string>) | undefined> = import.meta.glob<string>("/src/bits/*.tsx", { query: "?raw", import: "default" })
 
 export const Route = createFileRoute("/{-$lang}/studio/$id")({
-  loader: ({ params }) => {
-    if (!BY.has(params.id)) throw notFound()
-    return {}
+  // The catalog comes in with the page, not with every page of the site: the route's loader and
+  // head stay in the main bundle, so they must not import it.
+  loader: async ({ params }) => {
+    const { BY: by } = await import("@/components/studio/catalog")
+    const b = by.get(params.id)
+    if (!b) throw notFound()
+    return { id: b.id, name: b.name, desc: b.desc }
   },
-  head: ({ params }) => {
+  head: ({ params, loaderData: b }) => {
     const lang: Lang = params.lang === "vi" ? "vi" : "en"
-    const b = BY.get(params.id)
     if (!b) return {}
     const t = tFor(lang)
     return seo({ lang, path: `studio/${b.id}/`, noindex: true, title: t(`${b.name} · React component · vnlogos Studio`, `${b.name} · Component React · vnlogos Studio`), description: t(b.desc[0], b.desc[1]) })
