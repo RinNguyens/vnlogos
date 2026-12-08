@@ -68,6 +68,23 @@ for (const { name, title, description, content } of registryItems(root, meta)) {
   }));
   items.push({ name, type: "registry:component", title, description, files: [file] });
 }
+// ---- Studio components (web/src/bits/): each is one self-contained file, served as a registry
+// item at vnlogos.com/r/studio/<id>.json. The first comment line of the file is "Name: what it does".
+const bitsDir = join(root, "web/src/bits");
+const bits = existsSync(bitsDir) ? readdirSync(bitsDir).filter((f) => f.endsWith(".tsx")).sort() : [];
+mkdirSync(join(pub, "r", "studio"), { recursive: true });
+for (const f of bits) {
+  const content = readFileSync(join(bitsDir, f), "utf8");
+  const [, title, description] = content.match(/^\/\/ (\w+): (.+)$/m) || [];
+  if (!title) throw new Error(`web/src/bits/${f}: the first line must be "// Name: what it does"`);
+  writeFileSync(join(pub, "r", "studio", f.replace(/\.tsx$/, ".json")), JSON.stringify({
+    $schema: "https://ui.shadcn.com/schema/registry-item.json", name: f.replace(/\.tsx$/, ""), type: "registry:component", title, description,
+    files: [{ path: `vnlogos/${f}`, type: "registry:component", content }],
+  }));
+}
+// Studio pages are prerendered but stay out of the sitemap while the section is a preview.
+const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits.map((f) => `studio/${f.replace(/\.tsx$/, "")}/`)];
+
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
@@ -86,6 +103,6 @@ writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
   logos: techLogos.map(({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) })),
 }));
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, pages: paths }, null, 2));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, pages: paths, studio: studioPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);

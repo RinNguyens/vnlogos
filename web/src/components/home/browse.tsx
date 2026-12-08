@@ -170,7 +170,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       <SecHead
         eyebrow={t("Browse", "Duyệt")} id="logos-title"
         title={t(`Search ${TOTAL} logos and icons`, `Tìm trong ${TOTAL} logo và icon`)}
-        lead={t(`The whole library, ${PAGE} to a page in random order. Search by name, place or MCC, or shuffle for a new order.`, `Cả thư viện, ${PAGE} logo mỗi trang theo thứ tự ngẫu nhiên. Tìm theo tên, địa danh hay mã MCC, hoặc xáo để đổi thứ tự.`)}
+        lead={t(`The whole library, ${PAGE} to a page in random order. Search by name or place, or shuffle for a new order.`, `Cả thư viện, ${PAGE} logo mỗi trang theo thứ tự ngẫu nhiên. Tìm theo tên hay địa danh, hoặc xáo để đổi thứ tự.`)}
       />
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
         <label className="contents">

@@ -1,5 +1,5 @@
 // Công nghệ (tech): logos of programming languages, frameworks, cloud, AI and dev tools, shown in
-// the home Logos browser under the "Tech" chip, each with its own page at /tech/<id>/. SVG only, no MCC.
+// the home Logos browser under the "Tech" chip, each with its own page at /tech/<id>/. SVG only.
 // src/generated/tech.json is written by scripts/web-assets.mjs from data/tech.json; the files are in
 // public/logos/tech/.
 import techJson from "@/generated/tech.json"

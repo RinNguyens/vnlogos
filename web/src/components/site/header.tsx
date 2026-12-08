@@ -35,7 +35,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "icons" | "heritage" | "docs" | "request" | "sponsor" | ""
+export type Section = "logos" | "icons" | "heritage" | "studio" | "docs" | "request" | "sponsor" | ""
 
 export function SiteHeader() {
   const t = useT()
@@ -44,11 +44,12 @@ export function SiteHeader() {
   const stars = useStars()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
-  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
     ["logos", "#logos", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
     ["heritage", "di-san/", t("Heritage", "Di sản")],
+    ["studio", "studio/", "Studio"],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
     ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><MegaphoneIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],

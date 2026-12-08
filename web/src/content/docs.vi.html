@@ -49,7 +49,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
       <tbody>
         <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Ghi một component React, Vue hoặc Svelte cho mỗi logo, line icon hoặc logo công nghệ vào dự án, theo framework trong <code>package.json</code>. <code>--lines</code> chọn line icon khi một id cũng là món ăn.</td></tr>
         <tr><td><code>vnlogos list [query]</code></td><td>Liệt kê id và tên; từ khoá cũng khớp cả tên tỉnh. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code>, <code>--lines</code> hoặc <code>--tech</code> để thu hẹp.</td></tr>
-        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, mã MCC, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
+        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>.</td></tr>
       </tbody>
     </table>
@@ -93,7 +93,7 @@ npx vnlogos copy public/logos --banks</pre>
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
 //   background: "#0A8FD1", foreground: "#FFFFFF",
-//   aliases: ["gs 25"], category: "Convenience", mccs: ["5499"],
+//   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
 getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
@@ -103,7 +103,7 @@ getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
         <tr><td><code>mark</code></td><td>Một đến bốn ký tự để vẽ khi không có ảnh.</td></tr>
         <tr><td><code>background</code><br><code>foreground</code></td><td>Màu tile và màu biểu tượng, dạng <code>#RRGGBB</code>. Màu nền khớp với mép của logo.</td></tr>
         <tr><td><code>aliases</code></td><td>Những cách khác mà tên được in trên hoá đơn và sao kê.</td></tr>
-        <tr><td><code>category</code><br><code>mccs</code></td><td>Loại cửa hàng (bằng tiếng Anh) và các mã ngành hàng nó thường dùng khi tính tiền.</td></tr>
+        <tr><td><code>category</code></td><td>Loại cửa hàng (bằng tiếng Anh).</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>Hai màu logo của một ngân hàng.</td></tr>
         <tr><td><code>logos.color</code></td><td>File logo của ngân hàng như bản gốc.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>Để vẽ logo ngân hàng một màu, dùng <code>logos.mono ?? logos.color</code> làm mask. <code>mono</code> chỉ có khi file màu có chi tiết sẽ bị che nếu tô kín. <code>oneColour</code> là false khi file nằm trên một khối nền đặc.</td></tr>
@@ -148,6 +148,12 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
     <p><code>BrandTile</code> vẽ <code>mark</code> của thương hiệu trên màu của nó khi thiếu ảnh; <code>BankLogo</code> in tên ngân hàng. Cả hai nhận <code>src</code> để dùng một URL đã import hoặc một data URI.</p>
+    <p><code>BankMarquee</code> là dải logo ngân hàng chạy ngang, lặp vô tận, dùng cho hàng “các ngân hàng được hỗ trợ”. Dải dừng khi rê chuột vào và đứng yên khi người xem bật giảm chuyển động. Hiện mới có cho React.</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
+
+&lt;BankMarquee /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
 
     <h2 id="vue-svelte">Vue và Svelte</h2>
     <p>Gói có sẵn cùng bộ component cho Vue 3 và Svelte 5, cùng prop với bản React, và cũng nạp file từ một thư mục.</p>

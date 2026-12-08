@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/i18n"
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
-  aliases: string[]; category: string; mccs: string[]; logo: LogoFile; website?: string
+  aliases: string[]; category: string; logo: LogoFile; website?: string
 }
 export type Bank = {
   id: string; name: string; color: string; accent: string; cardsUrl: string; website?: string
@@ -107,8 +107,8 @@ export type Item = {
 }
 export const items: Item[] = [
   ...banks.map((b): Item => ({ kind: "bank", id: b.id, key: b.id, name: b.name, group: "Banks", img: b.logos.color && `/logos/${b.logos.color.file}`, meta: "", hay: fold(`${b.id} ${b.name} bank ngan hang`), url: `logo/${b.id}/` })),
-  ...brands.map((b): Item => ({ kind: "brand", id: b.id, key: b.id, name: b.name, group: b.category, img: `/thumbs/brands/${b.id}.png`, bg: b.background, meta: `MCC ${b.mccs[0]}`,
-    hay: fold([b.id, b.name, ...b.aliases, b.category, CAT_VI[b.category] || "", ...b.mccs].join(" ")), url: `logo/${b.id}/` })),
+  ...brands.map((b): Item => ({ kind: "brand", id: b.id, key: b.id, name: b.name, group: b.category, img: `/thumbs/brands/${b.id}.png`, bg: b.background, meta: "",
+    hay: fold([b.id, b.name, ...b.aliases, b.category, CAT_VI[b.category] || ""].join(" ")), url: `logo/${b.id}/` })),
   ...dishes.map((d): Item => ({ kind: "dish", id: d.id, key: d.id, name: d.name, group: "Dishes", img: `/logos/${d.logos.icon.file}`, bg: d.background, meta: d.place,
     hay: fold([d.id, d.name, d.english, d.place, "dish mon an food", d.region].join(" ")), url: `logo/${d.id}/` })),
   ...lines.map((l): Item => ({ kind: "line", id: l.id, key: `line:${l.id}`, name: l.name, group: "Line icons", line: `/logos/${l.logo.file}`, meta: shortProvince(l),
