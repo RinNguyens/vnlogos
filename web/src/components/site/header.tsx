@@ -35,7 +35,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "icons" | "heritage" | "studio" | "docs" | "request" | "sponsor" | ""
+export type Section = "logos" | "icons" | "heritage" | "payments" | "studio" | "docs" | "request" | "sponsor" | ""
 
 export function SiteHeader() {
   const t = useT()
@@ -44,11 +44,12 @@ export function SiteHeader() {
   const stars = useStars()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
-  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : rest.startsWith("/payments/") ? "payments" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
     ["logos", "#logos", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
     ["heritage", "di-san/", t("Heritage", "Di sản")],
+    ["payments", "payments/", t("Payments", "Thanh toán")],
     ["studio", "studio/", "Studio"],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
@@ -64,7 +65,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur-xl backdrop-saturate-150">
       <a href="#main" className="absolute -top-16 left-3 z-[100] rounded-lg bg-foreground px-3.5 py-2.5 text-background focus:top-3">{t("Skip to content", "Bỏ qua, tới nội dung")}</a>
-      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-5 px-4 sm:px-6">
+      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-3 px-4 sm:px-6 lg:gap-5">
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>

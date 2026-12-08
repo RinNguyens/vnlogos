@@ -18,6 +18,7 @@ import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
+import { Route as Char123LangChar125PaymentsRouteImport } from './routes/{-$lang}/payments'
 import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}/privacy'
 import { Route as Char123LangChar125RequestRouteImport } from './routes/{-$lang}/request'
 import { Route as Char123LangChar125SponsorRouteImport } from './routes/{-$lang}/sponsor'
@@ -81,6 +82,12 @@ const Char123LangChar125LicenseRoute =
   Char123LangChar125LicenseRouteImport.update({
     id: '/license',
     path: '/license',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125PaymentsRoute =
+  Char123LangChar125PaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125PrivacyRoute =
@@ -195,6 +202,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
+  '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
@@ -221,6 +229,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
+  '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
@@ -250,6 +259,7 @@ export interface FileRoutesById {
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
+  '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
@@ -280,6 +290,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
+    | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
     | '/{-$lang}/sponsor'
@@ -306,6 +317,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
+    | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
     | '/{-$lang}/sponsor'
@@ -334,6 +346,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
+    | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
     | '/{-$lang}/sponsor'
@@ -423,6 +436,13 @@ declare module '@tanstack/react-router' {
       path: '/license'
       fullPath: '/{-$lang}/license'
       preLoaderRoute: typeof Char123LangChar125LicenseRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/payments': {
+      id: '/{-$lang}/payments'
+      path: '/payments'
+      fullPath: '/{-$lang}/payments'
+      preLoaderRoute: typeof Char123LangChar125PaymentsRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/privacy': {
@@ -574,6 +594,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
+  Char123LangChar125PaymentsRoute: typeof Char123LangChar125PaymentsRoute
   Char123LangChar125PrivacyRoute: typeof Char123LangChar125PrivacyRoute
   Char123LangChar125RequestRoute: typeof Char123LangChar125RequestRoute
   Char123LangChar125SponsorRoute: typeof Char123LangChar125SponsorRoute
@@ -597,6 +618,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
+    Char123LangChar125PaymentsRoute: Char123LangChar125PaymentsRoute,
     Char123LangChar125PrivacyRoute: Char123LangChar125PrivacyRoute,
     Char123LangChar125RequestRoute: Char123LangChar125RequestRoute,
     Char123LangChar125SponsorRoute: Char123LangChar125SponsorRoute,
