@@ -19,7 +19,7 @@ export function Stack() {
         { tab: "Swift", code: `import VNLogos\n\nBankLogo("hsbc", variant: .mono, tint: .white)\nLineIcon("khue-van-cac", size: 32, color: .orange)` },
         { tab: "Android", code: `import com.vnlogos.*\n\nBankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)\nLineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))` },
         { tab: "Python", code: `from vnlogos import match_brand, logo_url\n\nbrand = match_brand("POS GS25 HCM")\nlogo_url(brand)`, plain: true },
-        { tab: "HTML", code: `<img src="https://cdn.jsdelivr.net/npm/vnlogos@${VERSION}/logos/banks/vcb.png"\n     height="24" alt="Vietcombank">` },
+        { tab: "HTML", code: `<img src="https://cdn.jsdelivr.net/npm/vnlogos@${VERSION}/logos/banks/vcb.svg"\n     height="24" alt="Vietcombank">` },
       ]} />
       <p className="mt-3 text-sm text-muted-foreground">
         {t(<>BankMarquee is React only for now. The other Studio pieces on this page are previews and are not in the package yet. Details in the <SiteLink to="docs/" className="underline underline-offset-3 hover:text-foreground">docs</SiteLink>.</>,

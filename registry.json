@@ -1435,7 +1435,7 @@
       "name": "bab",
       "type": "registry:component",
       "title": "Bac A Bank logo",
-      "description": "Bac A Bank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Bac A Bank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bab.tsx",
@@ -2251,7 +2251,7 @@
       "name": "bidv",
       "type": "registry:component",
       "title": "BIDV logo",
-      "description": "BIDV is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG, ready to copy, download, or add to a React app as a component.",
+      "description": "BIDV is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bidv.tsx",
@@ -2839,7 +2839,7 @@
       "name": "bvb",
       "type": "registry:component",
       "title": "BVBank logo",
-      "description": "BVBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "BVBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bvb.tsx",
@@ -2851,7 +2851,7 @@
       "name": "bvbh",
       "type": "registry:component",
       "title": "BaoViet Bank logo",
-      "description": "BaoViet Bank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "BaoViet Bank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bvbh.tsx",
@@ -9499,7 +9499,7 @@
       "name": "hdb",
       "type": "registry:component",
       "title": "HDBank logo",
-      "description": "HDBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "HDBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/hdb.tsx",
@@ -11827,7 +11827,7 @@
       "name": "klb",
       "type": "registry:component",
       "title": "KienlongBank logo",
-      "description": "KienlongBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "KienlongBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/klb.tsx",
@@ -15535,7 +15535,7 @@
       "name": "ocb",
       "type": "registry:component",
       "title": "OCB logo",
-      "description": "OCB is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "OCB is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/ocb.tsx",
@@ -21163,7 +21163,7 @@
       "name": "tpb",
       "type": "registry:component",
       "title": "TPBank logo",
-      "description": "TPBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "TPBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/tpb.tsx",
@@ -22231,7 +22231,7 @@
       "name": "vbb",
       "type": "registry:component",
       "title": "VietBank logo",
-      "description": "VietBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VietBank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vbb.tsx",
@@ -22243,7 +22243,7 @@
       "name": "vcb",
       "type": "registry:component",
       "title": "Vietcombank logo",
-      "description": "Vietcombank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Vietcombank is one of 40 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vcb.tsx",
