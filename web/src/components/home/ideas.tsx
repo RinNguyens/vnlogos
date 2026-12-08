@@ -2,6 +2,7 @@
 // things to build with the data.
 import type { ReactNode } from "react"
 import { Card } from "@/components/ui/card"
+import { SiteLink } from "@/components/site/site-link"
 import { bankById, catName, dishes, matchBrand, type Bank, type Brand } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { Sec, SecHead, vnd } from "./section"
@@ -71,11 +72,12 @@ function Phone() {
 export function Ideas() {
   const t = useT()
   const lang = useLang()
-  const ideas: [string, string, string, ReactNode][] = [
+  const ideas: [string, string, string, ReactNode, ReactNode?][] = [
     [t("Expense tracker", "Theo dõi chi tiêu"), t("Turn raw statement lines into brands, logos and categories with one call, then group them by month.", "Biến từng dòng sao kê thành thương hiệu, logo và nhóm chi tiêu chỉ bằng một lệnh, rồi gom theo tháng."), "matchBrand(line.text)",
       STMT.slice(0, 5).map((l) => <Tiny key={l.d} b={l.brand} />)],
     [t("Bank picker", "Chọn ngân hàng"), t("A checkout or transfer form where people pick their bank by its logo, not by a code they have to remember.", "Form thanh toán hay chuyển khoản cho người dùng chọn ngân hàng bằng logo, không phải nhớ mã."), "<BankLogo bank={id} height={20} />",
-      PICKER.map((b) => <Plate key={b.id} b={b} />)],
+      PICKER.map((b) => <Plate key={b.id} b={b} />),
+      <SiteLink to="payments/" className="text-[13px] text-foreground underline underline-offset-3">{t("Or make a “We accept” strip of banks, wallets and cards", "Hoặc tạo dải “Chấp nhận thanh toán” gồm ngân hàng, ví, thẻ")}</SiteLink>],
     [t("Spending by category", "Chi tiêu theo nhóm"), t("Sort a month of statement lines into coffee, groceries and fuel, using the category each brand belongs to.", "Xếp sao kê cả tháng vào cà phê, siêu thị, xăng xe, dựa vào nhóm của từng thương hiệu."), "matchBrand(line.text)?.category",
       ["Coffee & tea", "Supermarkets", "Restaurants"].map((c) => <span key={c} className="rounded-md border border-input bg-popover px-1.75 py-1.25 text-[11.5px] leading-none text-secondary-foreground">{catName(lang, c)}</span>)],
     [t("Menus and food apps", "Thực đơn và app ẩm thực"), t("Drawn dish icons and round seals for menus, food blogs, recipe apps and travel guides, north to south.", "Icon món ăn vẽ tay và con dấu tròn cho thực đơn, blog ẩm thực, app công thức và cẩm nang du lịch, từ Bắc vào Nam."), '<DishLogo dish="pho-bo" tile />',
@@ -91,11 +93,12 @@ export function Ideas() {
       <div className="grid items-start gap-5 md:grid-cols-[minmax(0,330px)_minmax(0,1fr)]">
         <Phone />
         <div className="grid gap-3 sm:grid-cols-2">
-          {ideas.map(([title, text, api, art]) => (
+          {ideas.map(([title, text, api, art, link]) => (
             <Card key={title} className="min-w-0 gap-1.5 rounded-[14px] bg-panel p-4.5 ring-border transition-[box-shadow] hover:ring-input">
               <div className="flex min-h-9 flex-wrap items-center gap-1.5">{art}</div>
               <h3 className="mt-2 text-base font-semibold tracking-[-0.01em]">{title}</h3>
               <p className="flex-1 text-[13.5px] text-muted-foreground">{text}</p>
+              {link}
               <code className="mt-1.5 max-w-full self-start truncate rounded-md border bg-code px-1.5 py-0.5 font-mono text-[12px] text-secondary-foreground">{api}</code>
             </Card>
           ))}
