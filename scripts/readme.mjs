@@ -27,7 +27,7 @@ const out = [];
   for (const b of brands) groups.set(b.category, [...(groups.get(b.category) || []), b]);
   const body = [];
   for (const [category, list] of groups) {
-    body.push(`**${esc(category)}** · MCC ${list[0].mccs.join(", ")}`, "");
+    body.push(`**${esc(category)}**`, "");
     body.push(list.map((b) => `<img src="logos/${b.logo.file}" width="36" height="36" alt="${esc(b.name)}" title="${esc(b.name)} (${b.id})">`).join(" "), "");
   }
   out.push(...fold(`Brands · Thương hiệu (${brands.length})`, body));

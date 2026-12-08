@@ -113,7 +113,7 @@ class Catalog internal constructor(
         version = root.getString("version"),
         brands = root.getJSONArray("brands").map {
           Brand(it.str("id"), it.str("name"), it.str("mark"), it.str("background"), it.str("foreground"), it.str("category"),
-            it.list("mccs"), it.list("aliases"), it.list("notWith"), it.strOrNull("file"))
+            it.list("aliases"), it.list("notWith"), it.strOrNull("file"))
         },
         banks = root.getJSONArray("banks").map {
           Bank(it.str("id"), it.str("name"), it.str("color"), it.str("accent"), it.optBoolean("oneColour"),

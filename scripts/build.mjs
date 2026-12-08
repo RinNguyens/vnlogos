@@ -1,5 +1,5 @@
 // Builds dist/ from data/*.json and logos/. No dependencies.
-//   data/brands.json  merchant brands: name, tile colours, aliases, category, MCCs
+//   data/brands.json  merchant brands: name, tile colours, aliases, category
 //   data/banks.json   banks: name, brand colours, credit-card page
 //   data/dishes.json  Vietnamese dishes: name, region, place, tile colours
 //   data/lines.json   line icons of places and culture, grouped by province (34 after 1/7/2025)
@@ -141,7 +141,6 @@ for (const b of brandsData) {
     errors.push(`brand ${b.id}: mark colour ${b.foreground} is unreadable on ${b.background}`);
   if (b.notWith !== undefined && (!Array.isArray(b.notWith) || b.notWith.some((w) => typeof w !== "string" || !w.trim())))
     errors.push(`brand ${b.id}: notWith must be an array of words`);
-  if (!Array.isArray(b.mccs) || b.mccs.some((m) => !/^\d{4}$/.test(m))) errors.push(`brand ${b.id}: mccs must be 4-digit strings`);
 }
 
 // ---------- Logo files ----------
@@ -318,8 +317,6 @@ export interface Brand {
   /** Words that rule the brand out: Prime (tiles) is not "AMAZON PRIME". */
   notWith?: string[];
   category: string;
-  /** Merchant category codes the brand usually charges under. */
-  mccs: string[];
   /** The brand's official homepage in Vietnam. */
   website?: string;
   /** Square PNG tile. */
@@ -477,6 +474,31 @@ export interface BankLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
   baseUrl?: string;
 }
 export declare function BankLogo(props: BankLogoProps): ReactElement | null;
+
+export interface BankMarqueeProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "color"> {
+  /** Banks to show, in order. Default: every bank with a logo. */
+  banks?: (BankId | Bank | (string & {}))[];
+  /** Px per second. Default 40; 0 stands still. */
+  speed?: number;
+  /** Default "left". With two or more rows, every other row runs the opposite way. */
+  direction?: "left" | "right";
+  /** Default 1. */
+  rows?: number;
+  /** One colour through a CSS mask; leaves out banks without oneColour. */
+  mono?: boolean;
+  /** Colour for mono. Default: currentColor. */
+  color?: string;
+  /** Logo height in px. Default 28. */
+  height?: number;
+  /** Space between logos in px. Default 56. */
+  gap?: number;
+  /** Fade the two ends out. Default true. */
+  fade?: boolean;
+  /** Default true. */
+  pauseOnHover?: boolean;
+  baseUrl?: string;
+}
+export declare function BankMarquee(props: BankMarqueeProps): ReactElement | null;
 
 export interface DishLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> {
   dish: DishId | Dish | (string & {});

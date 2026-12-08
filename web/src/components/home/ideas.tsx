@@ -70,13 +70,14 @@ function Phone() {
 
 export function Ideas() {
   const t = useT()
+  const lang = useLang()
   const ideas: [string, string, string, ReactNode][] = [
     [t("Expense tracker", "Theo dõi chi tiêu"), t("Turn raw statement lines into brands, logos and categories with one call, then group them by month.", "Biến từng dòng sao kê thành thương hiệu, logo và nhóm chi tiêu chỉ bằng một lệnh, rồi gom theo tháng."), "matchBrand(line.text)",
       STMT.slice(0, 5).map((l) => <Tiny key={l.d} b={l.brand} />)],
     [t("Bank picker", "Chọn ngân hàng"), t("A checkout or transfer form where people pick their bank by its logo, not by a code they have to remember.", "Form thanh toán hay chuyển khoản cho người dùng chọn ngân hàng bằng logo, không phải nhớ mã."), "<BankLogo bank={id} height={20} />",
       PICKER.map((b) => <Plate key={b.id} b={b} />)],
-    [t("Cashback rules", "Luật hoàn tiền"), t("Show which shops a card's “5% on dining” really covers, using the MCCs each brand charges under.", "Cho thấy “hoàn 5% ăn uống” của một thẻ thật ra áp dụng cho quán nào, dựa vào mã MCC mỗi thương hiệu dùng."), 'b.mccs.includes("5812")',
-      ["5812", "5814", "5411", "5541"].map((c) => <span key={c} className="rounded-md border border-input bg-popover px-1.75 py-1.25 font-mono text-[11.5px] leading-none text-secondary-foreground">{c}</span>)],
+    [t("Spending by category", "Chi tiêu theo nhóm"), t("Sort a month of statement lines into coffee, groceries and fuel, using the category each brand belongs to.", "Xếp sao kê cả tháng vào cà phê, siêu thị, xăng xe, dựa vào nhóm của từng thương hiệu."), "matchBrand(line.text)?.category",
+      ["Coffee & tea", "Supermarkets", "Restaurants"].map((c) => <span key={c} className="rounded-md border border-input bg-popover px-1.75 py-1.25 text-[11.5px] leading-none text-secondary-foreground">{catName(lang, c)}</span>)],
     [t("Menus and food apps", "Thực đơn và app ẩm thực"), t("Drawn dish icons and round seals for menus, food blogs, recipe apps and travel guides, north to south.", "Icon món ăn vẽ tay và con dấu tròn cho thực đơn, blog ẩm thực, app công thức và cẩm nang du lịch, từ Bắc vào Nam."), '<DishLogo dish="pho-bo" tile />',
       dishes.slice(0, 5).map((d) => <img key={d.id} className={sq} src={`/logos/${d.logos.icon.file}`} alt={d.name} width={30} height={30} loading="lazy" style={{ background: d.background }} />)],
   ]

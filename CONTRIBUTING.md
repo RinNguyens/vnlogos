@@ -10,7 +10,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
    - Bank: `logos/banks/<id>.svg` (preferred) or `.png` at most 240 px high. If a one-colour fill would paint over a detail (HSBC's white square), add a mask version without it as `logos/banks/<id>-mono.svg`. If the logo sits on a solid box and can't be drawn in one colour, set `"oneColour": false`.
    - SVGs must not contain scripts or event handlers.
 3. **Add the data.**
-   - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`, `mccs`.
+   - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`.
    - Bank, in `data/banks.json`: `id`, `name`, `color`, `accent`, `cardsUrl`.
 4. **Run the checks.**
 
