@@ -5,7 +5,11 @@ import { useEffect, useRef } from "react"
 import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router"
 import { StudioRail, StudioSidebar, StudioStrip } from "@/components/studio/bits"
 
-export const Route = createFileRoute("/{-$lang}/studio")({ component: StudioLayout })
+// Studio is hidden: no link in the site header, and search engines are told to stay out.
+export const Route = createFileRoute("/{-$lang}/studio")({
+  head: () => ({ meta: [{ name: "robots", content: "noindex, nofollow" }] }),
+  component: StudioLayout,
+})
 
 function StudioLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
