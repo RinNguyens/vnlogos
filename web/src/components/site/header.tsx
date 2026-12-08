@@ -50,7 +50,6 @@ export function SiteHeader() {
     ["icons", "icons/", t("Icons", "Icon")],
     ["heritage", "di-san/", t("Heritage", "Di sản")],
     ["payments", "payments/", t("Payments", "Thanh toán")],
-    ["studio", "studio/", "Studio"],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
     ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><MegaphoneIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
