@@ -96,7 +96,7 @@ getBrand("gs25");
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
-getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
+getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
     <table>
       <thead><tr><th>Trường</th><th>Ý nghĩa</th></tr></thead>
       <tbody>
@@ -130,7 +130,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <h2 id="files">File và data URI</h2>
     <p>Mỗi logo là một file trong gói. Vite, Next.js và webpack biến lệnh import thành một URL.</p>
     <pre class="x" data-title="files.ts" data-lang="js">import gs25 from "vnlogos/brands/gs25.png";
-import vcb from "vnlogos/banks/vcb.png";
+import vcb from "vnlogos/banks/vcb.svg";
 import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>Khi làm email, canvas hay PDF, hãy import một <code>data:</code> URI. Mỗi logo là một module riêng, nên bundler chỉ giữ những gì bạn import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
@@ -279,7 +279,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <h2 id="cdn">CDN và JSON</h2>
     <p>Không có bước build? Dẫn file từ jsDelivr, ghim theo phiên bản:</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
-&lt;img src="{{CDN}}/logos/banks/vcb.png" height="24" alt="Vietcombank"&gt;</pre>
+&lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
     <p>Toàn bộ dữ liệu trong một file JSON: <code>{{CDN}}/dist/meta.json</code>.</p>
 
     <h2 id="contributing">Đóng góp</h2>
