@@ -84,8 +84,8 @@ export function SiteHeader() {
           <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}
             className="gh relative hidden h-9 items-center gap-2 rounded-lg border border-input bg-popover pr-3.5 pl-3 text-[13.5px] font-medium whitespace-nowrap transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_0_0_3px_color-mix(in_srgb,var(--gold)_14%,transparent)] lg:inline-flex">
             <GitHubIcon className="size-[17px]" />
-            <span>{t("Star on GitHub", "Gắn sao GitHub")}</span>
-            {stars !== null && <b className="ml-0.5 border-l border-input pl-2.5 font-mono text-[12.5px] text-gold tabular-nums" title={t("Stars on GitHub", "Số sao trên GitHub")}>{starText(stars)}</b>}
+            <span className="hidden xl:inline">{t("Star on GitHub", "Gắn sao GitHub")}</span>
+            {stars !== null && <b className="border-input font-mono xl:ml-0.5 xl:border-l xl:pl-2.5 text-[12.5px] text-gold tabular-nums" title={t("Stars on GitHub", "Số sao trên GitHub")}>{starText(stars)}</b>}
             <span className="gh-peace" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="5.9" y="1.6" width="3.6" height="12.5" rx="1.8" transform="rotate(-13 7.7 13.5)" /><rect x="11.9" y="1.2" width="3.6" height="12.9" rx="1.8" transform="rotate(13 13.7 13.5)" /><path d="M5.4 13.8c0-1.5 1.1-2.4 2.5-2.4h7.6c2.2 0 3.6 1.4 3.6 3.6v3.2c0 2.6-2 4.4-4.6 4.4H9.6c-2.4 0-4.2-1.8-4.2-4.2Z" /><path className="fold" d="M12.4 12.2c2.2-.2 3.4.5 3.4 1.7s-1.2 1.8-3.4 1.6M12.6 15.6c2.6-.2 4 .6 4 1.8" /><rect x="4.6" y="14.6" width="9.2" height="3.6" rx="1.8" transform="rotate(-10 9.2 16.4)" /></svg>
               <i>hi</i><i>hi</i>
