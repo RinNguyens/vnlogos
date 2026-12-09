@@ -96,7 +96,7 @@ getBrand("gs25");
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
-getBank("vcb").logos.color.file; // "banks/vcb.png"</pre>
+getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
     <table>
       <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
       <tbody>
@@ -130,7 +130,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <h2 id="files">Files and data URIs</h2>
     <p>Every logo is a file in the package. Vite, Next.js and webpack turn an import into a URL.</p>
     <pre class="x" data-title="files.ts" data-lang="js">import gs25 from "vnlogos/brands/gs25.png";
-import vcb from "vnlogos/banks/vcb.png";
+import vcb from "vnlogos/banks/vcb.svg";
 import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>For email, canvas or PDF work, import a <code>data:</code> URI instead. Each logo is its own module, so a bundler keeps only what you import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
@@ -279,7 +279,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <h2 id="cdn">CDN and JSON</h2>
     <p>No build step? Link a file from jsDelivr, pinned to a version:</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
-&lt;img src="{{CDN}}/logos/banks/vcb.png" height="24" alt="Vietcombank"&gt;</pre>
+&lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
     <p>All the data as one JSON file: <code>{{CDN}}/dist/meta.json</code>.</p>
 
     <h2 id="contributing">Contributing</h2>

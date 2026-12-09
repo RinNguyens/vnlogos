@@ -37,8 +37,7 @@
     "color": "#075652",
     "accent": "#FFB71B",
     "cardsUrl": "https://bidv.com.vn/bidv/ca-nhan/san-pham-dich-vu/dich-vu-the/the-tin-dung-quoc-te/",
-    "website": "https://www.bidv.com.vn/",
-    "oneColour": false
+    "website": "https://www.bidv.com.vn/"
   },
   {
     "id": "ctg",
@@ -115,8 +114,8 @@
   {
     "id": "hdb",
     "name": "HDBank",
-    "color": "#E21F26",
-    "accent": "#F7B500",
+    "color": "#BE1128",
+    "accent": "#FFDC00",
     "cardsUrl": "https://hdbank.com.vn/vi/personal/product/the/the-tin-dung",
     "website": "https://hdbank.com.vn/"
   },
@@ -124,7 +123,7 @@
     "id": "ocb",
     "name": "OCB",
     "color": "#008C44",
-    "accent": "#F7941D",
+    "accent": "#E39717",
     "cardsUrl": "https://www.ocb.com.vn/vi/ca-nhan/the/the-tin-dung",
     "website": "https://www.ocb.com.vn/"
   },
@@ -227,8 +226,8 @@
   {
     "id": "klb",
     "name": "KienlongBank",
-    "color": "#1F5AA8",
-    "accent": "#F58220",
+    "color": "#2790CF",
+    "accent": "#EF4F25",
     "cardsUrl": "https://www.kienlongbank.com/the-tin-dung",
     "website": "https://www.kienlongbank.com/"
   },
@@ -243,8 +242,8 @@
   {
     "id": "bab",
     "name": "Bac A Bank",
-    "color": "#0B5394",
-    "accent": "#F7A600",
+    "color": "#1F1A17",
+    "accent": "#B88629",
     "cardsUrl": "https://baca-bank.vn",
     "website": "https://www.baca-bank.vn/"
   },
@@ -259,8 +258,8 @@
   {
     "id": "vbb",
     "name": "VietBank",
-    "color": "#0E3C8C",
-    "accent": "#F2B21B",
+    "color": "#0C58A4",
+    "accent": "#D2252D",
     "cardsUrl": "https://www.vietbank.com.vn/the",
     "website": "https://www.vietbank.com.vn/"
   },
@@ -283,16 +282,16 @@
   {
     "id": "bvb",
     "name": "BVBank",
-    "color": "#1E3A8A",
-    "accent": "#F5A623",
+    "color": "#2B3278",
+    "accent": "#03C2F3",
     "cardsUrl": "https://bvbank.net.vn/ca-nhan/the/tat-ca-cac-the/",
     "website": "https://bvbank.net.vn/"
   },
   {
     "id": "bvbh",
     "name": "BaoViet Bank",
-    "color": "#0067B1",
-    "accent": "#F7B500",
+    "color": "#005AA9",
+    "accent": "#DDA307",
     "cardsUrl": "https://baovietbank.vn/en/credit-card",
     "website": "https://baovietbank.vn/"
   },

@@ -368,22 +368,22 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 | | id | Name |
 | --- | --- | --- |
-| <img src="logos/banks/vcb.png" height="20" alt="Vietcombank"> | `vcb` | Vietcombank |
+| <img src="logos/banks/vcb.svg" height="20" alt="Vietcombank"> | `vcb` | Vietcombank |
 | <img src="logos/banks/tcb.svg" height="20" alt="Techcombank"> | `tcb` | Techcombank |
 | <img src="logos/banks/vpb.svg" height="20" alt="VPBank"> | `vpb` | VPBank |
 | <img src="logos/banks/vib.svg" height="20" alt="VIB"> | `vib` | VIB |
-| <img src="logos/banks/bidv.png" height="20" alt="BIDV"> | `bidv` | BIDV |
+| <img src="logos/banks/bidv.svg" height="20" alt="BIDV"> | `bidv` | BIDV |
 | <img src="logos/banks/ctg.svg" height="20" alt="VietinBank"> | `ctg` | VietinBank |
 | <img src="logos/banks/mbb.svg" height="20" alt="MB Bank"> | `mbb` | MB Bank |
 | <img src="logos/banks/acb.svg" height="20" alt="ACB"> | `acb` | ACB |
-| <img src="logos/banks/tpb.png" height="20" alt="TPBank"> | `tpb` | TPBank |
+| <img src="logos/banks/tpb.svg" height="20" alt="TPBank"> | `tpb` | TPBank |
 | <img src="logos/banks/stb.svg" height="20" alt="Sacombank"> | `stb` | Sacombank |
 | <img src="logos/banks/hsbc.svg" height="20" alt="HSBC Vietnam"> | `hsbc` | HSBC Vietnam |
 | <img src="logos/banks/sc.svg" height="20" alt="Standard Chartered"> | `sc` | Standard Chartered |
 | <img src="logos/banks/agribank.svg" height="20" alt="Agribank"> | `agribank` | Agribank |
 | <img src="logos/banks/shb.png" height="20" alt="SHB"> | `shb` | SHB |
-| <img src="logos/banks/hdb.png" height="20" alt="HDBank"> | `hdb` | HDBank |
-| <img src="logos/banks/ocb.png" height="20" alt="OCB"> | `ocb` | OCB |
+| <img src="logos/banks/hdb.svg" height="20" alt="HDBank"> | `hdb` | HDBank |
+| <img src="logos/banks/ocb.svg" height="20" alt="OCB"> | `ocb` | OCB |
 | <img src="logos/banks/seab.svg" height="20" alt="SeABank"> | `seab` | SeABank |
 | <img src="logos/banks/msb.svg" height="20" alt="MSB"> | `msb` | MSB |
 | <img src="logos/banks/eib.svg" height="20" alt="Eximbank"> | `eib` | Eximbank |
@@ -396,15 +396,15 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 | <img src="logos/banks/pbvn.png" height="20" alt="Public Bank"> | `pbvn` | Public Bank |
 | <img src="logos/banks/cimb.svg" height="20" alt="CIMB"> | `cimb` | CIMB |
 | <img src="logos/banks/ivb.svg" height="20" alt="Indovina Bank"> | `ivb` | Indovina Bank |
-| <img src="logos/banks/klb.png" height="20" alt="KienlongBank"> | `klb` | KienlongBank |
+| <img src="logos/banks/klb.svg" height="20" alt="KienlongBank"> | `klb` | KienlongBank |
 | <img src="logos/banks/abb.png" height="20" alt="ABBANK"> | `abb` | ABBANK |
-| <img src="logos/banks/bab.png" height="20" alt="Bac A Bank"> | `bab` | Bac A Bank |
+| <img src="logos/banks/bab.svg" height="20" alt="Bac A Bank"> | `bab` | Bac A Bank |
 | <img src="logos/banks/pvcb.png" height="20" alt="PVcomBank"> | `pvcb` | PVcomBank |
-| <img src="logos/banks/vbb.png" height="20" alt="VietBank"> | `vbb` | VietBank |
+| <img src="logos/banks/vbb.svg" height="20" alt="VietBank"> | `vbb` | VietBank |
 | <img src="logos/banks/vab.svg" height="20" alt="VietABank"> | `vab` | VietABank |
 | — | `ncb` | NCB |
-| <img src="logos/banks/bvb.png" height="20" alt="BVBank"> | `bvb` | BVBank |
-| <img src="logos/banks/bvbh.png" height="20" alt="BaoViet Bank"> | `bvbh` | BaoViet Bank |
+| <img src="logos/banks/bvb.svg" height="20" alt="BVBank"> | `bvb` | BVBank |
+| <img src="logos/banks/bvbh.svg" height="20" alt="BaoViet Bank"> | `bvbh` | BaoViet Bank |
 | <img src="logos/banks/vikki.png" height="20" alt="Vikki Bank"> | `vikki` | Vikki Bank |
 | <img src="logos/banks/cake.png" height="20" alt="Cake"> | `cake` | Cake |
 | <img src="logos/banks/coopbank.svg" height="20" alt="Co-opBank"> | `coopbank` | Co-opBank |

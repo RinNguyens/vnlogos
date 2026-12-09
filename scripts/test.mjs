@@ -42,7 +42,8 @@ for (const f of files) assert.ok(existsSync(join(pkgDir, "logos", f.file)), `mis
 assert.equal(files.length, Object.keys(inline).length, "one inline export per logo file");
 
 assert.ok(inline.brandGs25.startsWith("data:image/png;base64,"));
-assert.ok(inline.bankVcb.startsWith("data:image/png;base64,"));
+assert.ok(inline.bankVcb.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.bankScb.startsWith("data:image/png;base64,"));
 assert.ok(inline.bankAcb.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.bankHsbcMono);
 assert.ok(inline.brand7Eleven);
@@ -173,9 +174,9 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   // copy keeps files that are already there.
   execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
   const { writeFileSync: write } = await import("node:fs");
-  write(join(dir, "out/banks/vcb.png"), "mine");
+  write(join(dir, "out/banks/vcb.svg"), "mine");
   execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
-  assert.equal(read(join(dir, "out/banks/vcb.png"), "utf8"), "mine", "copy keeps existing files");
+  assert.equal(read(join(dir, "out/banks/vcb.svg"), "utf8"), "mine", "copy keeps existing files");
   // Vue and Svelte: picked from package.json, or by flag; files are named after the component.
   const vueDir = join(dir, "vue-app");
   const { mkdirSync: mkdir } = await import("node:fs");
@@ -205,8 +206,8 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.equal(runJson("list", "--banks", "--json").length, meta.banks.length, "list --banks --json");
   assert.deepEqual(runJson("list", "zzzz-nothing", "--json"), [], "list --json with no match is an empty array");
   const [vcbInfo, ncbInfo] = runJson("info", "vcb", "ncb", "--json");
-  assert.equal(vcbInfo.files[0].path, "logos/banks/vcb.png");
-  assert.equal(vcbInfo.files[0].url, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/banks/vcb.png`);
+  assert.equal(vcbInfo.files[0].path, "logos/banks/vcb.svg");
+  assert.equal(vcbInfo.files[0].url, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/banks/vcb.svg`);
   assert.ok(existsSync(join(pkgDir, vcbInfo.files[0].path)), "info --json paths point at real files");
   assert.equal(ncbInfo.hasFile, false);
   assert.equal(ncbInfo.add, null, "no add command without a file");
