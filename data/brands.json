@@ -4544,5 +4544,18 @@
     ],
     "category": "Software & apps",
     "website": "https://mindx.edu.vn/"
+  },
+  {
+    "id": "ecor",
+    "name": "eCor",
+    "mark": "eCor",
+    "background": "#FFFFFF",
+    "foreground": "#000A24",
+    "aliases": [
+      "ecor platform",
+      "ecor.vn"
+    ],
+    "category": "Software & apps",
+    "website": "https://ecor.vn/"
   }
 ]
