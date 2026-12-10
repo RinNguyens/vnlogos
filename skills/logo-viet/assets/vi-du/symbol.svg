@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Phin Sớm">
+<title>Phin Sớm</title>
+<rect data-tone="ink" x="29" y="4.5" width="6" height="4.5" rx="1.5"/>
+<path data-tone="ink" d="M16 16.5C16.4 12.6 22 10.5 32 10.5S47.6 12.6 48 16.5Z"/>
+<path data-tone="ink" d="M19 18H45L43.6 34H20.4Z"/>
+<rect data-tone="ink" x="8" y="35.5" width="48" height="4" rx="2"/>
+<path data-tone="ink" fill-rule="evenodd" d="M14.5 41.5H49.5L46.6 60.5H17.4ZM17.6 43.6H46.4L44 58.4H20Z"/>
+<path data-tone="brand" d="M18.1 46.5H45.9L44.8 53.5H19.2Z"/>
+</svg>

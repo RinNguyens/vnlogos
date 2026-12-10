@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Trầm hương Khánh Hoà" class="nd-tram-huong-khanh-hoa nd-loop">
+<title>Trầm hương Khánh Hoà</title>
+<style>@keyframes nd-tram-huong-khanh-hoa-khoi{0%{stroke-dashoffset:1;opacity:0;transform:none}4%{opacity:1}55%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0;transform:translate(.6px,-1.2px)}}.nd-tram-huong-khanh-hoa .nd3{stroke-dasharray:1;animation:nd-tram-huong-khanh-hoa-khoi 3200ms ease-in-out infinite}@media (prefers-reduced-motion:reduce){.nd-tram-huong-khanh-hoa *{animation:none!important}}</style>
+<path d="M3 18c0-1.6 1.2-2.4 3.4-2.4h11.4c2 0 3.2.8 3.2 2.4s-1.2 2.4-3.2 2.4H6.4C4.2 20.4 3 19.6 3 18Z" class="nd1"/><path d="M6 18h7M10 13l1.6-4 1.6 4Z" class="nd2"/><path d="M11.6 8C10 6.6 13 5.6 12 4c-1-1.6 1.6-2.4 2.6-1.4" class="nd3" pathLength="1"/>
+</svg>
