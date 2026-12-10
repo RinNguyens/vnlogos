@@ -21,6 +21,7 @@ import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}
 import { Route as Char123LangChar125PaymentsRouteImport } from './routes/{-$lang}/payments'
 import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}/privacy'
 import { Route as Char123LangChar125RequestRouteImport } from './routes/{-$lang}/request'
+import { Route as Char123LangChar125SkillsRouteImport } from './routes/{-$lang}/skills'
 import { Route as Char123LangChar125SponsorRouteImport } from './routes/{-$lang}/sponsor'
 import { Route as Char123LangChar125StudioRouteRouteImport } from './routes/{-$lang}/studio/route'
 import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet'
@@ -100,6 +101,12 @@ const Char123LangChar125RequestRoute =
   Char123LangChar125RequestRouteImport.update({
     id: '/request',
     path: '/request',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125SkillsRoute =
+  Char123LangChar125SkillsRouteImport.update({
+    id: '/skills',
+    path: '/skills',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125SponsorRoute =
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
+  '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
@@ -232,6 +240,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
+  '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
@@ -262,6 +271,7 @@ export interface FileRoutesById {
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
+  '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
@@ -293,6 +303,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
+    | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/'
@@ -320,6 +331,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
+    | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}'
@@ -349,6 +361,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
+    | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/'
@@ -457,6 +470,13 @@ declare module '@tanstack/react-router' {
       path: '/request'
       fullPath: '/{-$lang}/request'
       preLoaderRoute: typeof Char123LangChar125RequestRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/skills': {
+      id: '/{-$lang}/skills'
+      path: '/skills'
+      fullPath: '/{-$lang}/skills'
+      preLoaderRoute: typeof Char123LangChar125SkillsRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/sponsor': {
@@ -597,6 +617,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125PaymentsRoute: typeof Char123LangChar125PaymentsRoute
   Char123LangChar125PrivacyRoute: typeof Char123LangChar125PrivacyRoute
   Char123LangChar125RequestRoute: typeof Char123LangChar125RequestRoute
+  Char123LangChar125SkillsRoute: typeof Char123LangChar125SkillsRoute
   Char123LangChar125SponsorRoute: typeof Char123LangChar125SponsorRoute
   Char123LangChar125TetRoute: typeof Char123LangChar125TetRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
@@ -621,6 +642,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125PaymentsRoute: Char123LangChar125PaymentsRoute,
     Char123LangChar125PrivacyRoute: Char123LangChar125PrivacyRoute,
     Char123LangChar125RequestRoute: Char123LangChar125RequestRoute,
+    Char123LangChar125SkillsRoute: Char123LangChar125SkillsRoute,
     Char123LangChar125SponsorRoute: Char123LangChar125SponsorRoute,
     Char123LangChar125TetRoute: Char123LangChar125TetRoute,
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
