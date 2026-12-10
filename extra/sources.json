@@ -4685,5 +4685,19 @@
       "tile": "logos/phan-mem/mindx-tile.svg"
     },
     "notes": "Redrawn by hand as vector from the official logo image on https://mindx.edu.vn/ (2026-12); checked side by side with the source at the same size. Hình chữ 'mind' và chữ X đo trên mindx-og.png 1201 px (IoU 0,96), đặt theo bố cục mindx.png. Màu: mind #2C2A2B, X #EA2027 (lấy trung vị trên mindx-icon.png; mindx.png ra #EC2129), tagline #5D5E60. Tagline 'Tech & AI School' dùng Ubuntu Medium, mỗi chữ đặt theo tâm đo trên nguồn. Font gốc chưa rõ tên: x-height gốc cao hơn chừng 3%, dấu & khác chút. Logo màu tối nên trên nền tối gần như mất, đúng như bản chính thức. Có thêm mindx-icon.svg: chữ X đỏ hai nét (hai chữ V lồng ngược, thêm bốn nét ngắn song song, đầu ngoài bằng, đầu trong tròn), cùng hình học với logo chính. viewBox vuông, màu #EA2027 lấy từ mindx-icon.png. logos/brands/mindx.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "youtube",
+    "name": "YouTube",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2024).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/youtube.svg",
+      "tile": "logos/giai-tri/youtube-tile.svg"
+    },
+    "notes": "Current (2024) red play-button icon, #FF0033, public domain on Commons. Checked against the official App Store icon of the YouTube app (com.google.ios.youtube, Google LLC): same colour, 0.41% of pixels differ. youtube.com still serves the older 2017 vector (gstatic youtubelogo.svg, #FF0000), so it is not used. Inkscape metadata removed. Tile: the icon 400 px wide on white, like the app icon. logos/brands/youtube.png is rendered from the tile."
   }
 ]

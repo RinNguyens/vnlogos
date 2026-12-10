@@ -23635,7 +23635,7 @@
       "name": "youtube",
       "type": "registry:component",
       "title": "YouTube logo",
-      "description": "YouTube (social) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "description": "YouTube shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/youtube.tsx",
