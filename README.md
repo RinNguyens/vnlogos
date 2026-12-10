@@ -8,7 +8,7 @@
 <h1 align="center">vnlogos</h1>
 
 <p align="center">
-  <b>Vietnamese logos, dishes and line icons for developers, plus 1,009 tech logos.</b><br>
+  <b>Vietnamese logos, dishes and line icons for developers, plus 1,008 tech logos.</b><br>
   <i>Logo ngân hàng, thương hiệu, món ăn, line icon văn hoá Việt và logo công nghệ.</i>
 </p>
 
@@ -45,10 +45,10 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 388 | 512 px square tile, in 36 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
+| **Merchant brands** | 389 | 512 px square tile, in 36 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 513 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces, plus a Tết set | MIT, drawn for vnlogos |
-| **Tech logos** | 1,009 | SVG in colour, most also in one colour, some for dark backgrounds; languages, frameworks, cloud, AI and dev tools in 29 groups | Trademark of each company or project |
+| **Tech logos** | 1,008 | SVG in colour, most also in one colour, some for dark backgrounds; languages, frameworks, cloud, AI and dev tools in 29 groups | Trademark of each company or project |
 
 ## Quick start
 
@@ -231,7 +231,7 @@ Each entry has the province after the merger, the province before it and the pla
 
 ## Tech logos · Công nghệ
 
-1,009 logos of programming languages, frameworks, libraries, databases, cloud, AI and dev tools, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI… Every one is an SVG in colour; most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
+1,008 logos of programming languages, frameworks, libraries, databases, cloud, AI and dev tools, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI… Every one is an SVG in colour; most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
 
 ```bash
 npx vnlogos list --tech database          # the database logos
@@ -337,7 +337,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **388 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.009 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **389 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.008 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
@@ -412,7 +412,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (388)</b></summary>
+<summary><b>Brands · Thương hiệu (389)</b></summary>
 
 **Convenience**
 
@@ -484,7 +484,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 **Entertainment**
 
-<img src="logos/brands/cgv.png" width="36" height="36" alt="CGV" title="CGV (cgv)"> <img src="logos/brands/lotte-cinema.png" width="36" height="36" alt="Lotte Cinema" title="Lotte Cinema (lotte-cinema)"> <img src="logos/brands/galaxy-cinema.png" width="36" height="36" alt="Galaxy Cinema" title="Galaxy Cinema (galaxy-cinema)"> <img src="logos/brands/bhd-star.png" width="36" height="36" alt="BHD Star" title="BHD Star (bhd-star)"> <img src="logos/brands/netflix.png" width="36" height="36" alt="Netflix" title="Netflix (netflix)"> <img src="logos/brands/spotify.png" width="36" height="36" alt="Spotify" title="Spotify (spotify)"> <img src="logos/brands/vng-games.png" width="36" height="36" alt="VNGGames" title="VNGGames (vng-games)">
+<img src="logos/brands/cgv.png" width="36" height="36" alt="CGV" title="CGV (cgv)"> <img src="logos/brands/lotte-cinema.png" width="36" height="36" alt="Lotte Cinema" title="Lotte Cinema (lotte-cinema)"> <img src="logos/brands/galaxy-cinema.png" width="36" height="36" alt="Galaxy Cinema" title="Galaxy Cinema (galaxy-cinema)"> <img src="logos/brands/bhd-star.png" width="36" height="36" alt="BHD Star" title="BHD Star (bhd-star)"> <img src="logos/brands/netflix.png" width="36" height="36" alt="Netflix" title="Netflix (netflix)"> <img src="logos/brands/spotify.png" width="36" height="36" alt="Spotify" title="Spotify (spotify)"> <img src="logos/brands/youtube.png" width="36" height="36" alt="YouTube" title="YouTube (youtube)"> <img src="logos/brands/vng-games.png" width="36" height="36" alt="VNGGames" title="VNGGames (vng-games)">
 
 **Fuel & travel**
 
@@ -593,9 +593,9 @@ Three icons from each of the 32 provinces. All 513, with names and a copy button
 </details>
 
 <details>
-<summary><b>Tech logos · Công nghệ (1009)</b></summary>
+<summary><b>Tech logos · Công nghệ (1008)</b></summary>
 
-All 1009, with their one-colour and dark versions, are under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech).
+All 1008, with their one-colour and dark versions, are under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech).
 
 **AI** (67)
 
@@ -693,9 +693,9 @@ All 1009, with their one-colour and dark versions, are under Tech on the [home p
 
 <img src="logos/tech/arc.svg" height="28" alt="Arc" title="Arc (arc)"> <img src="logos/tech/brave.svg" height="28" alt="Brave" title="Brave (brave)"> <img src="logos/tech/chrome.svg" height="28" alt="Chrome" title="Chrome (chrome)"> <img src="logos/tech/duckduckgo.svg" height="28" alt="DuckDuckGo" title="DuckDuckGo (duckduckgo)"> <img src="logos/tech/firefox.svg" height="28" alt="Firefox" title="Firefox (firefox)"> <img src="logos/tech/librewolf.svg" height="28" alt="LibreWolf" title="LibreWolf (librewolf)"> <img src="logos/tech/microsoft-edge.svg" height="28" alt="Microsoft Edge" title="Microsoft Edge (microsoft-edge)"> <img src="logos/tech/opera.svg" height="28" alt="Opera" title="Opera (opera)"> <img src="logos/tech/safari.svg" height="28" alt="Safari" title="Safari (safari)"> <img src="logos/tech/tor.svg" height="28" alt="Tor" title="Tor (tor)"> <img src="logos/tech/vivaldi.svg" height="28" alt="Vivaldi" title="Vivaldi (vivaldi)"> <img src="logos/tech/webkit.svg" height="28" alt="WebKit" title="WebKit (webkit)"> <img src="logos/tech/zen-browser.svg" height="28" alt="Zen Browser" title="Zen Browser (zen-browser)">
 
-**Social** (25)
+**Social** (24)
 
-<img src="logos/tech/bento.svg" height="28" alt="Bento" title="Bento (bento)"> <img src="logos/tech/bluesky.svg" height="28" alt="Bluesky" title="Bluesky (bluesky)"> <img src="logos/tech/buy-me-a-coffee.svg" height="28" alt="Buy Me A Coffee" title="Buy Me A Coffee (buy-me-a-coffee)"> <img src="logos/tech/dailydev.svg" height="28" alt="daily.dev" title="daily.dev (dailydev)"> <img src="logos/tech/github-sponsors.svg" height="28" alt="GitHub Sponsors" title="GitHub Sponsors (github-sponsors)"> <img src="logos/tech/hashnode.svg" height="28" alt="Hashnode" title="Hashnode (hashnode)"> <img src="logos/tech/ko-fi.svg" height="28" alt="Ko-fi" title="Ko-fi (ko-fi)"> <img src="logos/tech/linkedin.svg" height="28" alt="LinkedIn" title="LinkedIn (linkedin)"> <img src="logos/tech/mastodon.svg" height="28" alt="Mastodon" title="Mastodon (mastodon)"> <img src="logos/tech/medium.svg" height="28" alt="Medium" title="Medium (medium)"> <img src="logos/tech/opencollective.svg" height="28" alt="Open Collective" title="Open Collective (opencollective)"> <img src="logos/tech/patreon.svg" height="28" alt="Patreon" title="Patreon (patreon)"> <img src="logos/tech/peerlist.svg" height="28" alt="Peerlist" title="Peerlist (peerlist)"> <img src="logos/tech/pinterest.svg" height="28" alt="Pinterest" title="Pinterest (pinterest)"> <img src="logos/tech/producthunt.svg" height="28" alt="Product Hunt" title="Product Hunt (producthunt)"> <img src="logos/tech/reddit.svg" height="28" alt="Reddit" title="Reddit (reddit)"> <img src="logos/tech/snapchat.svg" height="28" alt="Snapchat" title="Snapchat (snapchat)"> <img src="logos/tech/stackoverflow.svg" height="28" alt="Stack Overflow" title="Stack Overflow (stackoverflow)"> <img src="logos/tech/substack.svg" height="28" alt="Substack" title="Substack (substack)"> <img src="logos/tech/trustpilot.svg" height="28" alt="Trustpilot" title="Trustpilot (trustpilot)"> <img src="logos/tech/twitch.svg" height="28" alt="Twitch" title="Twitch (twitch)"> <img src="logos/tech/vimeo.svg" height="28" alt="Vimeo" title="Vimeo (vimeo)"> <img src="logos/tech/vk.svg" height="28" alt="VK" title="VK (vk)"> <img src="logos/tech/ycombinator.svg" height="28" alt="Y Combinator" title="Y Combinator (ycombinator)"> <img src="logos/tech/youtube.svg" height="28" alt="YouTube" title="YouTube (youtube)">
+<img src="logos/tech/bento.svg" height="28" alt="Bento" title="Bento (bento)"> <img src="logos/tech/bluesky.svg" height="28" alt="Bluesky" title="Bluesky (bluesky)"> <img src="logos/tech/buy-me-a-coffee.svg" height="28" alt="Buy Me A Coffee" title="Buy Me A Coffee (buy-me-a-coffee)"> <img src="logos/tech/dailydev.svg" height="28" alt="daily.dev" title="daily.dev (dailydev)"> <img src="logos/tech/github-sponsors.svg" height="28" alt="GitHub Sponsors" title="GitHub Sponsors (github-sponsors)"> <img src="logos/tech/hashnode.svg" height="28" alt="Hashnode" title="Hashnode (hashnode)"> <img src="logos/tech/ko-fi.svg" height="28" alt="Ko-fi" title="Ko-fi (ko-fi)"> <img src="logos/tech/linkedin.svg" height="28" alt="LinkedIn" title="LinkedIn (linkedin)"> <img src="logos/tech/mastodon.svg" height="28" alt="Mastodon" title="Mastodon (mastodon)"> <img src="logos/tech/medium.svg" height="28" alt="Medium" title="Medium (medium)"> <img src="logos/tech/opencollective.svg" height="28" alt="Open Collective" title="Open Collective (opencollective)"> <img src="logos/tech/patreon.svg" height="28" alt="Patreon" title="Patreon (patreon)"> <img src="logos/tech/peerlist.svg" height="28" alt="Peerlist" title="Peerlist (peerlist)"> <img src="logos/tech/pinterest.svg" height="28" alt="Pinterest" title="Pinterest (pinterest)"> <img src="logos/tech/producthunt.svg" height="28" alt="Product Hunt" title="Product Hunt (producthunt)"> <img src="logos/tech/reddit.svg" height="28" alt="Reddit" title="Reddit (reddit)"> <img src="logos/tech/snapchat.svg" height="28" alt="Snapchat" title="Snapchat (snapchat)"> <img src="logos/tech/stackoverflow.svg" height="28" alt="Stack Overflow" title="Stack Overflow (stackoverflow)"> <img src="logos/tech/substack.svg" height="28" alt="Substack" title="Substack (substack)"> <img src="logos/tech/trustpilot.svg" height="28" alt="Trustpilot" title="Trustpilot (trustpilot)"> <img src="logos/tech/twitch.svg" height="28" alt="Twitch" title="Twitch (twitch)"> <img src="logos/tech/vimeo.svg" height="28" alt="Vimeo" title="Vimeo (vimeo)"> <img src="logos/tech/vk.svg" height="28" alt="VK" title="VK (vk)"> <img src="logos/tech/ycombinator.svg" height="28" alt="Y Combinator" title="Y Combinator (ycombinator)">
 
 **Gaming** (5)
 

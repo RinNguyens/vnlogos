@@ -13,3 +13,10 @@
 /logos/banks/vbb.png /logos/banks/vbb.svg 301
 /logos/banks/vbb-mono.png /logos/banks/vbb-mono.svg 301
 /logos/banks/vcb.png /logos/banks/vcb.svg 301
+
+# YouTube moved from the tech logos to the brands (Dec 2026): a brand tile wins over a tech logo
+# of the same name, like Facebook and Apple. Old page and file links keep working.
+/tech/youtube/ /logo/youtube/ 301
+/vi/tech/youtube/ /vi/logo/youtube/ 301
+/logos/tech/youtube.svg /logos/brands/youtube.png 301
+/logos/tech/youtube-dark.svg /logos/brands/youtube.png 301
