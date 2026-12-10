@@ -1,5 +1,5 @@
 import { defineComponent, h, inject, provide, ref } from "vue";
-import { getBank, getBrand, getDish, getLine, logoUrl } from "./index.js";
+import { getBank, getBrand, getDish, getLine, getTech, logoUrl } from "./index.js";
 
 // The same components as vnlogos/react, written as Vue 3 render functions so they need no
 // compiler. Attributes and listeners that are not props fall through to the root element;
@@ -205,6 +205,49 @@ export const LineIcon = defineComponent({
         role: "img",
         "aria-label": entry.name,
         style: { display: "inline-block", width: px(props.size), height: px(props.size), flex: "none", backgroundColor: props.color || "currentColor", "-webkit-mask": mask, mask },
+      });
+    };
+  },
+});
+
+/**
+ * Tech logo: a programming language, framework, cloud or dev tool. `variant="icon"` (default) is
+ * the colour SVG, `"dark"` the version for dark backgrounds, `"mono"` one colour (the text colour,
+ * or `color`) through a CSS mask.
+ * <TechLogo tech="python" :size="32" />  ·  <TechLogo tech="github" variant="mono" color="#fff" />
+ */
+export const TechLogo = defineComponent({
+  name: "TechLogo",
+  props: {
+    tech: { type: [String, Object], required: true },
+    size: { type: Number, default: 48 },
+    variant: { type: String, default: "icon" },
+    color: String,
+    alt: String,
+    ...common,
+  },
+  setup(props) {
+    const base = useBase(props);
+    return () => {
+      const entry = resolve(props.tech, getTech);
+      if (!entry) return null;
+      const size = px(props.size);
+      const url = props.src || logoUrl(entry, base(), props.variant);
+      if (props.variant === "mono") {
+        const mask = `${cssUrl(url)} center / contain no-repeat`;
+        return h("span", {
+          role: "img",
+          "aria-label": props.alt ?? entry.name,
+          style: { display: "inline-block", width: size, height: size, flex: "none", backgroundColor: props.color || "currentColor", "-webkit-mask": mask, mask },
+        });
+      }
+      return h("img", {
+        src: url,
+        alt: props.alt ?? entry.name,
+        width: props.size,
+        height: props.size,
+        draggable: "false",
+        style: { width: size, height: size, display: "inline-block", objectFit: "contain" },
       });
     };
   },

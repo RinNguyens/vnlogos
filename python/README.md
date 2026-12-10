@@ -1,0 +1,90 @@
+# vnlogos for Python
+
+Look up Vietnamese bank and merchant logos, dishes, line icons and tech logos, and match the merchant names
+on card statements to brands. The package includes the same catalog and PNG/SVG files as the
+JavaScript package, works offline and has no dependencies.
+
+## Install
+
+```sh
+python -m pip install vnlogos
+```
+
+Python 3.10 or newer.
+
+## Use
+
+```python
+from pathlib import Path
+
+from vnlogos import data_uri, get_dish, get_line, get_tech, inline_svg, logo_url, match_brand, read_logo
+
+brand = match_brand("Bách hoá xanh Q7")
+if brand:
+    print(brand["name"])  # Bách Hoá Xanh
+    # For HTML email, PDF reports and notebooks: no file to host.
+    html = f'<img src="{data_uri(brand)}" width="32" alt="{brand["name"]}">'
+
+dish = get_dish("pho-bo")
+print(logo_url(dish, base_url="/static/logos", variant="seal"))
+# /static/logos/dishes/pho-bo-seal.svg
+
+seal = read_logo(dish, variant="seal")
+if seal is not None:
+    Path("pho-bo-seal.svg").write_bytes(seal)
+
+# Line icons draw in currentColor, so inline markup takes the text colour around it.
+icon = inline_svg(get_line("khue-van-cac"))
+
+# Tech logos: languages, frameworks, cloud and dev tools, as SVG.
+python = get_tech("python")
+print(python["categories"], logo_url(python, variant="mono"))  # ['languages'] /logos/tech/python-mono.svg
+```
+
+Match a whole statement, for example with pandas:
+
+```python
+df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))
+```
+
+| API | Result |
+| --- | --- |
+| `brands()`, `banks()`, `dishes()`, `lines()`, `tech()` | List of catalog dictionaries in catalog order |
+| `tech_categories()` | The tech groups: `{"slug": "languages", "name": "Languages"}`, … |
+| `get_brand(id)`, `get_bank(id)`, `get_dish(id)`, `get_line(id)`, `get_tech(id)` | A catalog dictionary, or `None` for an unknown ID |
+| `match_brand(merchant)` | The matched brand dictionary, or `None` |
+| `tokens(text)` | Lowercase words with Vietnamese accents removed |
+| `logo_url(entry, base_url="/logos", variant="color")` | A URL or path under `base_url`, or `None` if there is no logo |
+| `read_logo(entry, variant="color")` | The bundled SVG or PNG as bytes, or `None` if there is no logo |
+| `data_uri(entry, variant="color")` | The logo as a base64 `data:` URI, or `None` if there is no logo |
+| `inline_svg(entry, variant="color")` | The SVG markup as a string, or `None` for a PNG or a missing logo |
+
+Dictionary keys match the shared catalog, including `notWith` and `provinceName`. The package is
+typed: `Brand`, `Bank`, `Dish`, `Line`, `Tech`, `TechCategory` and `LogoFile` are `TypedDict`s, so editors and type checkers
+know the keys. Bank variants are `color` and `mono`, with `color` as the fallback. Dish variants are
+`icon` and `seal`, with `icon` as the fallback. Tech variants are `icon`, `mono` and `dark`, with `icon`
+as the fallback. Brands and line icons have one file each.
+
+Merchant matching ignores case and Vietnamese accents. It checks whole words, picks the earliest match,
+and breaks ties with the longest alias. It also accepts compact spellings that span the full input.
+One- and two-letter aliases require the full input to match. An entry's `notWith` terms can exclude it.
+
+## Build from source
+
+Building needs Node.js 18 or newer as well, because the catalog comes from the same generator as
+the npm package. From the repository root:
+
+```sh
+python -m pip install .        # or -e . for an editable install
+python -m pip install build
+python -m build --outdir dist/python
+```
+
+Install the wheel from `dist/python` into your test environment, then run:
+
+```sh
+python -m unittest discover -s python/tests
+```
+
+Bank, brand and tech logos belong to their owners. See
+[TRADEMARKS.md](https://github.com/RinNguyens/vnlogos/blob/main/TRADEMARKS.md) for usage terms.

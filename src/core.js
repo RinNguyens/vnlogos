@@ -1,4 +1,4 @@
-// Lookup helpers shared by the ESM and CommonJS builds. `brands`, `banks`, `dishes` and `lines` are
+// Lookup helpers shared by the ESM and CommonJS builds. `brands`, `banks`, `dishes`, `lines` and `tech` are
 // injected by scripts/build.mjs from data/*.json.
 
 /** Brand by id: `getBrand("gs25")`. */
@@ -21,11 +21,17 @@ export function getLine(id) {
   return lineById.get(id);
 }
 
+/** Tech logo by id: `getTech("python")`. */
+export function getTech(id) {
+  return techById.get(id);
+}
+
 /**
  * Path or URL of a logo file. `entry` is a brand, a bank or a dish; `variant` picks a
- * bank's "color" or "mono" file, or a dish's "icon" or "seal".
+ * bank's "color" or "mono" file, a dish's "icon" or "seal", or a tech logo's "icon", "mono" or "dark".
  * `logoUrl(getBrand("gs25"), "/logos")` → "/logos/brands/gs25.png".
  * `logoUrl(getDish("pho-bo"), "/logos", "seal")` → "/logos/dishes/pho-bo-seal.svg".
+ * `logoUrl(getTech("python"), "/logos", "mono")` → "/logos/tech/python-mono.svg".
  */
 export function logoUrl(entry, baseUrl = "/logos", variant = "color") {
   if (!entry) return undefined;
@@ -78,6 +84,7 @@ const brandById = new Map(brands.map((b) => [b.id, b]));
 const bankById = new Map(banks.map((b) => [b.id, b]));
 const dishById = new Map(dishes.map((d) => [d.id, d]));
 const lineById = new Map(lines.map((l) => [l.id, l]));
+const techById = new Map(tech.map((l) => [l.id, l]));
 let cachedIndex;
 
 function brandIndex() {

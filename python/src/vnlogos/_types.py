@@ -1,0 +1,115 @@
+"""Catalog entry types. They match the TypeScript types in the npm package."""
+
+from typing import Literal, TypedDict
+
+
+class LogoFile(TypedDict):
+    """A logo file: ``file`` is its path under ``logos/``, such as ``"brands/gs25.png"``."""
+
+    file: str
+    format: Literal["png", "svg"]
+    width: int | None
+    height: int | None
+    bytes: int
+
+
+class _BrandOptional(TypedDict, total=False):
+    notWith: list[str]
+    website: str
+
+
+class Brand(_BrandOptional):
+    """A merchant brand as it appears on card statements."""
+
+    id: str
+    name: str
+    mark: str
+    background: str
+    foreground: str
+    aliases: list[str]
+    category: str
+    logo: LogoFile | None
+
+
+class BankLogos(TypedDict, total=False):
+    color: LogoFile
+    mono: LogoFile
+
+
+class _BankOptional(TypedDict, total=False):
+    website: str
+
+
+class Bank(_BankOptional):
+    """A bank. ``logos`` holds ``color`` and, for some banks, a one-colour ``mono`` mask."""
+
+    id: str
+    name: str
+    color: str
+    accent: str
+    cardsUrl: str
+    logos: BankLogos
+    oneColour: bool
+
+
+class DishLogos(TypedDict):
+    icon: LogoFile
+    seal: LogoFile
+
+
+class Dish(TypedDict):
+    """A dish with an SVG icon and a round seal, both 200 × 200."""
+
+    id: str
+    name: str
+    english: str
+    region: Literal["bac", "trung", "nam"]
+    place: str
+    description: str
+    background: str
+    color: str
+    seal: list[str]
+    logos: DishLogos
+
+
+class Line(TypedDict):
+    """A 24 × 24 line icon drawn with ``stroke="currentColor"``."""
+
+    id: str
+    name: str
+    province: str
+    provinceName: str
+    region: Literal["bac", "trung", "nam", "ca-nuoc"]
+    oldProvince: str
+    place: str
+    logo: LogoFile
+
+
+class TechLogos(TypedDict, total=False):
+    icon: LogoFile
+    mono: LogoFile
+    dark: LogoFile
+
+
+class TechCategory(TypedDict):
+    """A tech group: ``{"slug": "languages", "name": "Languages"}``."""
+
+    slug: str
+    name: str
+
+
+class Tech(TypedDict):
+    """A tech logo (language, framework, cloud, dev tool) as SVG.
+
+    ``logos["icon"]`` is in colour; ``mono`` is one colour (use it as a mask) and ``dark`` is for
+    dark backgrounds, when the logo has them.
+    """
+
+    id: str
+    name: str
+    aliases: list[str]
+    categories: list[str]
+    hex: str | None
+    website: str | None
+    guidelines: str | None
+    logos: TechLogos

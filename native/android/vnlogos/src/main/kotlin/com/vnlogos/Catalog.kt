@@ -7,7 +7,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Everything in vnlogos: brands, banks, dishes and line icons, with brand matching.
+ * Everything in vnlogos: brands, banks, dishes, line icons and tech logos, with brand matching.
  *
  *     val logos = VNLogos.catalog(context)
  *     logos.brand("gs25")?.background        // "#0A8FD1"
@@ -20,11 +20,15 @@ class Catalog internal constructor(
   val banks: List<Bank>,
   val dishes: List<Dish>,
   val lines: List<Line>,
+  /** Tech logos: programming languages, frameworks, cloud and dev tools. */
+  val techLogos: List<Tech>,
+  val techCategories: List<TechCategory>,
 ) {
   private val brandById = brands.associateBy { it.id }
   private val bankById = banks.associateBy { it.id }
   private val dishById = dishes.associateBy { it.id }
   private val lineById = lines.associateBy { it.id }
+  private val techById = techLogos.associateBy { it.id }
 
   /** Brand by id: `brand("phuc-long")`. */
   fun brand(id: String): Brand? = brandById[id]
@@ -34,6 +38,8 @@ class Catalog internal constructor(
   fun dish(id: String): Dish? = dishById[id]
   /** Line icon by id: `line("khue-van-cac")`. */
   fun line(id: String): Line? = lineById[id]
+  /** Tech logo by id: `techLogo("python")`. */
+  fun techLogo(id: String): Tech? = techById[id]
 
   private class Entry(val brand: Brand, val aliases: List<List<String>>, val notWith: List<List<String>>)
 
@@ -99,7 +105,7 @@ class Catalog internal constructor(
     fun parse(json: String): Catalog {
       val root = JSONObject(json)
       fun JSONObject.str(k: String) = optString(k, "")
-      fun JSONObject.strOrNull(k: String) = if (has(k)) getString(k) else null
+      fun JSONObject.strOrNull(k: String) = if (has(k) && !isNull(k)) getString(k) else null
       fun JSONObject.list(k: String): List<String> = optJSONArray(k)?.let { a -> List(a.length()) { a.getString(it) } } ?: emptyList()
       fun <T> JSONArray.map(f: (JSONObject) -> T): List<T> = List(length()) { f(getJSONObject(it)) }
       fun region(s: String) = Region.entries.first { it.name.lowercase() == s.replace("-", "") }
@@ -107,7 +113,7 @@ class Catalog internal constructor(
         version = root.getString("version"),
         brands = root.getJSONArray("brands").map {
           Brand(it.str("id"), it.str("name"), it.str("mark"), it.str("background"), it.str("foreground"), it.str("category"),
-            it.list("mccs"), it.list("aliases"), it.list("notWith"), it.strOrNull("file"))
+            it.list("aliases"), it.list("notWith"), it.strOrNull("file"))
         },
         banks = root.getJSONArray("banks").map {
           Bank(it.str("id"), it.str("name"), it.str("color"), it.str("accent"), it.optBoolean("oneColour"),
@@ -121,6 +127,11 @@ class Catalog internal constructor(
           Line(l.str("id"), l.str("name"), l.str("province"), l.str("provinceName"), region(l.str("region")), l.str("oldProvince"),
             l.strOrNull("place"), l.getJSONArray("paths").map { Line.Shape(it.getString("d"), it.optBoolean("fill")) })
         },
+        techLogos = (root.optJSONArray("tech") ?: JSONArray()).map {
+          Tech(it.str("id"), it.str("name"), it.list("aliases"), it.list("categories"), it.strOrNull("hex"), it.strOrNull("website"),
+            it.str("icon"), it.strOrNull("mono"), it.strOrNull("dark"), it.optDouble("aspect", 1.0).toFloat())
+        },
+        techCategories = (root.optJSONArray("techCategories") ?: JSONArray()).map { TechCategory(it.str("slug"), it.str("name")) },
       )
     }
   }

@@ -1486,55 +1486,9 @@
       "files": {
         "tile": "logos/giao-hang/ghn-tile.svg"
       }
-    },
-    {
-      "id": "zalo",
-      "name": "Zalo",
-      "group": "Social & ads",
-      "mccs": [
-        "7311"
-      ],
-      "tile_background": "#0068FF",
-      "from": "logos/brands/zalo.png",
-      "files": {
-        "tile": "logos/mang-xa-hoi/zalo-tile.svg"
-      }
     }
   ],
   "banks": [
-    {
-      "id": "vcb",
-      "name": "Vietcombank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/vcb.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/vcb.svg"
-      }
-    },
-    {
-      "id": "bidv",
-      "name": "BIDV",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/bidv.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/bidv.svg"
-      }
-    },
-    {
-      "id": "tpb",
-      "name": "TPBank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/tpb.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/tpb.svg"
-      }
-    },
     {
       "id": "shb",
       "name": "SHB",
@@ -1544,28 +1498,6 @@
       },
       "files": {
         "logo": "logos/ngan-hang/shb.svg"
-      }
-    },
-    {
-      "id": "hdb",
-      "name": "HDBank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/hdb.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/hdb.svg"
-      }
-    },
-    {
-      "id": "ocb",
-      "name": "OCB",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/ocb.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/ocb.svg"
       }
     },
     {
@@ -1635,17 +1567,6 @@
       }
     },
     {
-      "id": "klb",
-      "name": "KienlongBank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/klb.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/klb.svg"
-      }
-    },
-    {
       "id": "abb",
       "name": "ABBANK",
       "group": "Ngân hàng",
@@ -1657,19 +1578,6 @@
       }
     },
     {
-      "id": "bab",
-      "name": "Bac A Bank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/bab.png",
-        "mono": "logos/banks/bab-mono.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/bab.svg",
-        "mono": "logos/ngan-hang/bab-mono.svg"
-      }
-    },
-    {
       "id": "pvcb",
       "name": "PVcomBank",
       "group": "Ngân hàng",
@@ -1678,41 +1586,6 @@
       },
       "files": {
         "logo": "logos/ngan-hang/pvcb.svg"
-      }
-    },
-    {
-      "id": "vbb",
-      "name": "VietBank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/vbb.png",
-        "mono": "logos/banks/vbb-mono.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/vbb.svg",
-        "mono": "logos/ngan-hang/vbb-mono.svg"
-      }
-    },
-    {
-      "id": "bvb",
-      "name": "BVBank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/bvb.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/bvb.svg"
-      }
-    },
-    {
-      "id": "bvbh",
-      "name": "BaoViet Bank",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "logos/banks/bvbh.png"
-      },
-      "files": {
-        "logo": "logos/ngan-hang/bvbh.svg"
       }
     },
     {

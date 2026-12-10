@@ -1,0 +1,42 @@
+// Ant Design logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48dGl0bGU+R3JvdXA8L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYW50LWRlc2lnbi1hIiB4MT0iNjIuMTAyJSIgeDI9IjEwOC4xOTclIiB5MT0iMCUiIHkyPSIzNy44NjQlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNDI4NWViIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmVjN2ZmIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImFudC1kZXNpZ24tYiIgeDE9IjY5LjY0NCUiIHgyPSI1NC4wNDMlIiB5MT0iMCUiIHkyPSIxMDguNDU3JSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzI5Y2RmZiIvPjxzdG9wIG9mZnNldD0iMzcuODYlIiBzdG9wLWNvbG9yPSIjMTQ4ZWZmIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGE2MGZmIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImFudC1kZXNpZ24tYyIgeDE9IjY5LjY5MSUiIHgyPSIxNi43MjMlIiB5MT0iLTEyLjk3NCUiIHkyPSIxMTcuMzkxJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZhODE2ZSIvPjxzdG9wIG9mZnNldD0iNDEuNDczJSIgc3RvcC1jb2xvcj0iI2Y3NGE1YyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y1MWQyYyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJhbnQtZGVzaWduLWQiIHgxPSI2OC4xMjglIiB4Mj0iMzAuNDQlIiB5MT0iLTM1LjY5MSUiIHkyPSIxMTQuOTQzJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI2ZhOGU3ZCIvPjxzdG9wIG9mZnNldD0iNTEuMjY0JSIgc3RvcC1jb2xvcj0iI2Y3NGE1YyIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2Y1MWQyYyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxnIGZpbGw9Im5vbmUiPjxwYXRoIGZpbGw9InVybCgjYW50LWRlc2lnbi1hKSIgZD0iTTExNi44NSA0LjU0NSA0LjUzIDExNi43NzVhMTUuMzk2IDE1LjM5NiAwIDAgMCAwIDIxLjgxMmwxMTIuMzIgMTEyLjIyOWM2LjAzOSA2LjAzMyAxNS43OTIgNi4wMzMgMjEuODMgMGw0Ny4wOTUtNDcuMDU2YzUuNDA4LTUuNDA0IDUuNDA4LTE0LjE2NSAwLTE5LjU2OHMtMTQuMTc2LTUuNDA0LTE5LjU4NCAwbC0zNS43MDIgMzUuNjcyYy0xLjUwMyAxLjUwMi0zLjc4NCAxLjUwMi01LjI4NyAwbC04OS42OTYtODkuNjIyYy0xLjUwMy0xLjUwMi0xLjUwMy0zLjc4MSAwLTUuMjgzbDg5LjY5Ni04OS42MjNjMS41MDMtMS41MDEgMy43ODQtMS41MDEgNS4yODcgMGwzNS43MDIgMzUuNjczYzUuNDA4IDUuNDA0IDE0LjE3NiA1LjQwNCAxOS41ODQgMHM1LjQwOC0xNC4xNjQgMC0xOS41NjhsLTQ3LjA5LTQ3LjA1Yy02LjA2My01LjkwNC0xNS44Mi01Ljg1Ni0yMS44MzUuMTU0Ii8+PHBhdGggZmlsbD0idXJsKCNhbnQtZGVzaWduLWIpIiBkPSJNMTE2Ljg1IDQuNTQ1IDQuNTMgMTE2Ljc3NWExNS4zOTYgMTUuMzk2IDAgMCAwIDAgMjEuODEybDExMi4zMiAxMTIuMjI5YzYuMDM5IDYuMDMzIDE1Ljc5MiA2LjAzMyAyMS44MyAwbDQ3LjA5NS00Ny4wNTZjNS40MDgtNS40MDQgNS40MDgtMTQuMTY1IDAtMTkuNTY4cy0xNC4xNzYtNS40MDQtMTkuNTg0IDBsLTM1LjcwMiAzNS42NzJjLTEuNTAzIDEuNTAyLTMuNzg0IDEuNTAyLTUuMjg3IDBsLTg5LjY5Ni04OS42MjJjLTEuNTAzLTEuNTAyLTEuNTAzLTMuNzgxIDAtNS4yODNsODkuNjk2LTg5LjYyM2MzLjc0Mi0zLjIyNiA5Ljg0OS05Ljc2IDE4LjgxNS0xMS4yOXE5Ljk5Ni0xLjcwMyAyMS44NTcgNy41TDEzOC42ODYgNC4zOWMtNi4wNjQtNS45MDMtMTUuODItNS44NTUtMjEuODM2LjE1NSIvPjxwYXRoIGZpbGw9InVybCgjYW50LWRlc2lnbi1jKSIgZD0iTTE5Ni42NDcgMTczLjc1NGM1LjQwOCA1LjQwNCAxNC4xNzYgNS40MDQgMTkuNTg0IDBsMzQuNzM5LTM0LjcxYTE1LjM5NiAxNS4zOTYgMCAwIDAgMC0yMS44MTJsLTM1LjA0MS0zNC44OWMtNS40MjEtNS4zOTctMTQuMTkyLTUuMzg5LTE5LjYwMy4wMTgtNS40MDggNS40MDQtNS40MDggMTQuMTY0IDAgMTkuNTY4bDIzLjY2NyAyMy42NDhjMS41MDMgMS41MDIgMS41MDMgMy43ODEgMCA1LjI4M2wtMjMuMzQ2IDIzLjMyN2MtNS40MDggNS40MDQtNS40MDggMTQuMTY1IDAgMTkuNTY4Ii8+PGVsbGlwc2UgY3g9IjEyOC4zMjciIGN5PSIxMjguMjQyIiBmaWxsPSJ1cmwoI2FudC1kZXNpZ24tZCkiIHJ4PSIzMC4zMjciIHJ5PSIzMC4zMDIiLz48L2c+PC9zdmc+Cg==";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTcuNDUxIDYuNjhjLjUxLS41MDYuNTEtMS4zMyAwLTEuODM3TDE1LjU3OCAyLjk3bC4wMDMuMDAyLTIuNTU0LTIuNTVhMS40NjMgMS40NjMgMCAwIDAtMi4wNS4wMTNMLjQyNyAxMC45OGExLjQ0MyAxLjQ0MyAwIDAgMCAwIDIuMDQ3bDEwLjU0OSAxMC41NGExLjQ1IDEuNDUgMCAwIDAgMi4wNSAwbDQuNDIzLTQuNDJhMS4yOTcgMS4yOTcgMCAwIDAgMC0xLjgzOCAxLjMwNSAxLjMwNSAwIDAgMC0xLjg0IDBsLTMuMzUgMy4zNTRhLjM0Ni4zNDYgMCAwIDEtLjQ5NSAwbC04LjQyNy04LjQxOWEuMzQ2LjM0NiAwIDAgMSAwLS40OTVsOC40MjQtOC40Mi4wMzUtLjAyOWEuMzQuMzQgMCAwIDEgLjQ2LjAzbDMuMzU0IDMuMzVhMS4zIDEuMyAwIDAgMCAxLjg0MSAwbS04LjI0NCA1LjM3NmEyLjg0OCAyLjg0NiAwIDEgMCA1LjY5NiAwIDIuODQ4IDIuODQ2IDAgMSAwLTUuNjk2IDBtMTQuMzY3LTEuMDM0TDIwLjI4IDcuNzQzYTEuMzAzIDEuMzAzIDAgMCAwLTEuODQxLjAwMyAxLjI5NyAxLjI5NyAwIDAgMCAwIDEuODM4bDIuMjI0IDIuMjIyYy4xNC4xMzkuMTQuMzU2IDAgLjQ5NWwtMi4xOTIgMi4xOWExLjI5NyAxLjI5NyAwIDAgMCAwIDEuODM3IDEuMzA1IDEuMzA1IDAgMCAwIDEuODQgMGwzLjI2NC0zLjI2YTEuNDQ1IDEuNDQ1IDAgMCAwLS4wMDItMi4wNDciLz48L3N2Zz4K\") center / contain no-repeat";
+
+export type AntDesignLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Ant Design, brand colour #0170FE. */
+export function AntDesignLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Ant Design", style, ...props }: AntDesignLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default AntDesignLogo;

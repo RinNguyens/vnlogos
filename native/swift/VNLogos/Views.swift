@@ -160,6 +160,47 @@
     }
   }
 
+  /// A tech logo (language, framework, cloud, dev tool) fitted in a `size` square.
+  /// `.mono` draws the one-colour version in `color` (or the foreground colour); `.dark` is the
+  /// version for dark backgrounds. A version the logo doesn't have falls back to the colour one.
+  ///
+  ///     TechLogo("python", size: 32)
+  ///     TechLogo("github", variant: .mono, color: .white)
+  public struct TechLogo: View {
+    public enum Variant: Sendable { case icon, mono, dark }
+
+    let tech: Tech?
+    let size: CGFloat
+    let variant: Variant
+    let color: Color?
+
+    public init(_ id: String, size: CGFloat = 48, variant: Variant = .icon, color: Color? = nil) {
+      self.init(tech: VNLogos.techLogo(id), size: size, variant: variant, color: color)
+    }
+
+    public init(tech: Tech?, size: CGFloat = 48, variant: Variant = .icon, color: Color? = nil) {
+      self.tech = tech
+      self.size = size
+      self.variant = variant
+      self.color = color
+    }
+
+    public var body: some View {
+      if let tech {
+        Group {
+          if variant == .mono, let mono = tech.monoImage {
+            Image(vnImage: mono).renderingMode(.template).resizable().interpolation(.high).aspectRatio(contentMode: .fit)
+              .foregroundColor(color)
+          } else if let image = (variant == .dark ? tech.darkImage : nil) ?? tech.image {
+            Image(vnImage: image).resizable().interpolation(.high).aspectRatio(contentMode: .fit)
+          }
+        }
+        .frame(width: size, height: size)
+        .accessibilityLabel(Text(tech.name))
+      }
+    }
+  }
+
   /// A line icon, drawn as vector strokes in one colour: `color`, or the foreground colour.
   ///
   ///     LineIcon("khue-van-cac")
