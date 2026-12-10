@@ -13,12 +13,14 @@ export function snippet(text: string, max = 160) {
 
 /**
  * `path` is the page's path in the English tree, without a leading slash ("logo/vcb/", "" for home).
- * `image` is site-relative ("logos/banks/vcb.png").
+ * `image` is site-relative ("logos/brands/grab.png"). Social apps (Facebook, Zalo, X) don't draw SVG,
+ * so an SVG falls back to the site's card.
  */
 export function seo({ lang, path, title, description, image = "assets/drum-og.png", noindex = false }: {
   lang: Lang; path: string; title: string; description: string; image?: string; noindex?: boolean
 }) {
   const self = lang === "vi" ? `vi/${path}` : path
+  const card = image.endsWith(".svg") ? "assets/drum-og.png" : image
   const meta = [
     { title },
     { name: "description", content: snippet(description) },
@@ -27,7 +29,7 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: `${SITE}${self}` },
-    { property: "og:image", content: `${SITE}${image}` },
+    { property: "og:image", content: `${SITE}${card}` },
     { property: "og:locale", content: lang === "vi" ? "vi_VN" : "en_US" },
     { name: "twitter:card", content: "summary" },
   ]

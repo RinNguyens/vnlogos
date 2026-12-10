@@ -1,0 +1,43 @@
+// Nx logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiMxNDMwNTUiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0ibTExLjk4NyAxNC4xMzgtMy4xMzIgNC45MjMtNS4xOTMtOC40MjctLjAxMiA4LjgyMkgwVjQuNTQ0aDMuNjkxbDUuMjQ3IDguODMzLjAwNS0zLjk5OHptLjYwMS01Ljc2MWMuMDI0LS4wNDggMC0zLjc4NC4wMDgtMy44MzNoLTMuNjVjLjAwMi4wNTktLjAwNSAzLjc3Ni0uMDAzIDMuODMzem01LjYzNCA0LjEzNGEyLjA2IDIuMDYgMCAwIDAtMS45NjkgMS4zMzYgMS45NiAxLjk2IDAgMCAxIDIuMzQzLS43MzljLjM5Ni4xNjEuOTE3LjQyMiAxLjMzLjI4M2EyLjEgMi4xIDAgMCAwLTEuNzA0LS44OG0zLjM5IDEuMDYxYy0uMzc1LS4xMy0uOC0uMjc3LTEuMTA5LS42ODFxLS4wODgtLjEyMS0uMTc2LS4yNjVhMi4xIDIuMSAwIDAgMC0uNTMzLS42NDJjLS4yOTQtLjIxNi0uNjgtLjMyMi0xLjE4LS4zMjJhMi40OCAyLjQ4IDAgMCAwLTIuMjk0IDEuNTM2IDIuMzI1IDIuMzI1IDAgMCAxIDQuMDAyLjM4OC43NS43NSAwIDAgMCAuODM2LjMzNGMuNDkzLS4xMDUuNDYuMzYgMS4yMDMuNTE4di0uMTMzYy0uMDAzLS40NDYtLjI0Ni0uNTUtLjc1LS43MzN6bTIuMDI0IDEuMjY2YS43Mi43MiAwIDAgMCAuMzQ3LS42MzhjLS4wMS0yLjk1Ny0yLjQxLTUuNDg3LTUuMzctNS40ODdhNS4zNiA1LjM2IDAgMCAwLTQuNDg3IDIuNDE4Yy0uMDEtLjAyNi0xLjUyMi0yLjM5LTEuNTM4LTIuNDE4SDguOTQzbDMuNDYzIDUuNDIzLTMuMzc5IDUuMzJoMy41NGwxLjU0LTIuMzY2IDEuNTY4IDIuMzY2aDMuNTQxbC0zLjIxLTUuMDUyYS43LjcgMCAwIDEtLjA4NC0uMzIgMi42OSAyLjY5IDAgMCAxIDIuNjktMi42OTFoLjAwMWMxLjQ4OCAwIDEuNzM2Ljg5IDIuMDU3IDEuMzA4LjYzNC44MjYgMS45LjQ2NCAxLjkgMS41NDFhLjcwNy43MDcgMCAwIDAgMS4wNjYuNTk2bS4zNS4xMzNjLS4xNzMuMzcyLS41Ni4zMzgtLjc1NS42MzktLjE3Ni4yNzEuMTE0LjQxMi4xMTQuNDEycy4zMzcuMTU2LjUzOC0uMzExYy4xMDQtLjIzMS4xNC0uNDg4LjEwMy0uNzQiLz48L3N2Zz4K";
+const dark = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiMyODYxYWMiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0ibTExLjk4NyAxNC4xMzgtMy4xMzIgNC45MjMtNS4xOTMtOC40MjctLjAxMiA4LjgyMkgwVjQuNTQ0aDMuNjkxbDUuMjQ3IDguODMzLjAwNS0zLjk5OHptLjYwMS01Ljc2MWMuMDI0LS4wNDggMC0zLjc4NC4wMDgtMy44MzNoLTMuNjVjLjAwMi4wNTktLjAwNSAzLjc3Ni0uMDAzIDMuODMzem01LjYzNCA0LjEzNGEyLjA2IDIuMDYgMCAwIDAtMS45NjkgMS4zMzYgMS45NiAxLjk2IDAgMCAxIDIuMzQzLS43MzljLjM5Ni4xNjEuOTE3LjQyMiAxLjMzLjI4M2EyLjEgMi4xIDAgMCAwLTEuNzA0LS44OG0zLjM5IDEuMDYxYy0uMzc1LS4xMy0uOC0uMjc3LTEuMTA5LS42ODFxLS4wODgtLjEyMS0uMTc2LS4yNjVhMi4xIDIuMSAwIDAgMC0uNTMzLS42NDJjLS4yOTQtLjIxNi0uNjgtLjMyMi0xLjE4LS4zMjJhMi40OCAyLjQ4IDAgMCAwLTIuMjk0IDEuNTM2IDIuMzI1IDIuMzI1IDAgMCAxIDQuMDAyLjM4OC43NS43NSAwIDAgMCAuODM2LjMzNGMuNDkzLS4xMDUuNDYuMzYgMS4yMDMuNTE4di0uMTMzYy0uMDAzLS40NDYtLjI0Ni0uNTUtLjc1LS43MzN6bTIuMDI0IDEuMjY2YS43Mi43MiAwIDAgMCAuMzQ3LS42MzhjLS4wMS0yLjk1Ny0yLjQxLTUuNDg3LTUuMzctNS40ODdhNS4zNiA1LjM2IDAgMCAwLTQuNDg3IDIuNDE4Yy0uMDEtLjAyNi0xLjUyMi0yLjM5LTEuNTM4LTIuNDE4SDguOTQzbDMuNDYzIDUuNDIzLTMuMzc5IDUuMzJoMy41NGwxLjU0LTIuMzY2IDEuNTY4IDIuMzY2aDMuNTQxbC0zLjIxLTUuMDUyYS43LjcgMCAwIDEtLjA4NC0uMzIgMi42OSAyLjY5IDAgMCAxIDIuNjktMi42OTFoLjAwMWMxLjQ4OCAwIDEuNzM2Ljg5IDIuMDU3IDEuMzA4LjYzNC44MjYgMS45LjQ2NCAxLjkgMS41NDFhLjcwNy43MDcgMCAwIDAgMS4wNjYuNTk2bS4zNS4xMzNjLS4xNzMuMzcyLS41Ni4zMzgtLjc1NS42MzktLjE3Ni4yNzEuMTE0LjQxMi4xMTQuNDEycy4zMzcuMTU2LjUzOC0uMzExYy4xMDQtLjIzMS4xNC0uNDg4LjEwMy0uNzQiLz48L3N2Zz4K";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJtMTEuOTg3IDE0LjEzOC0zLjEzMiA0LjkyMy01LjE5My04LjQyNy0uMDEyIDguODIySDBWNC41NDRoMy42OTFsNS4yNDcgOC44MzMuMDA1LTMuOTk4em0uNjAxLTUuNzYxYy4wMjQtLjA0OCAwLTMuNzg0LjAwOC0zLjgzM2gtMy42NWMuMDAyLjA1OS0uMDA1IDMuNzc2LS4wMDMgMy44MzN6bTUuNjM0IDQuMTM0YTIuMDYgMi4wNiAwIDAgMC0xLjk2OSAxLjMzNiAxLjk2IDEuOTYgMCAwIDEgMi4zNDMtLjczOWMuMzk2LjE2MS45MTcuNDIyIDEuMzMuMjgzYTIuMSAyLjEgMCAwIDAtMS43MDQtLjg4bTMuMzkgMS4wNjFjLS4zNzUtLjEzLS44LS4yNzctMS4xMDktLjY4MXEtLjA4OC0uMTIxLS4xNzYtLjI2NWEyLjEgMi4xIDAgMCAwLS41MzMtLjY0MmMtLjI5NC0uMjE2LS42OC0uMzIyLTEuMTgtLjMyMmEyLjQ4IDIuNDggMCAwIDAtMi4yOTQgMS41MzYgMi4zMjUgMi4zMjUgMCAwIDEgNC4wMDIuMzg4Ljc1Ljc1IDAgMCAwIC44MzYuMzM0Yy40OTMtLjEwNS40Ni4zNiAxLjIwMy41MTh2LS4xMzNjLS4wMDMtLjQ0Ni0uMjQ2LS41NS0uNzUtLjczM3ptMi4wMjQgMS4yNjZhLjcyLjcyIDAgMCAwIC4zNDctLjYzOGMtLjAxLTIuOTU3LTIuNDEtNS40ODctNS4zNy01LjQ4N2E1LjM2IDUuMzYgMCAwIDAtNC40ODcgMi40MThjLS4wMS0uMDI2LTEuNTIyLTIuMzktMS41MzgtMi40MThIOC45NDNsMy40NjMgNS40MjMtMy4zNzkgNS4zMmgzLjU0bDEuNTQtMi4zNjYgMS41NjggMi4zNjZoMy41NDFsLTMuMjEtNS4wNTJhLjcuNyAwIDAgMS0uMDg0LS4zMiAyLjY5IDIuNjkgMCAwIDEgMi42OS0yLjY5MWguMDAxYzEuNDg4IDAgMS43MzYuODkgMi4wNTcgMS4zMDguNjM0LjgyNiAxLjkuNDY0IDEuOSAxLjU0MWEuNzA3LjcwNyAwIDAgMCAxLjA2Ni41OTZtLjM1LjEzM2MtLjE3My4zNzItLjU2LjMzOC0uNzU1LjYzOS0uMTc2LjI3MS4xMTQuNDEyLjExNC40MTJzLjMzNy4xNTYuNTM4LS4zMTFjLjEwNC0uMjMxLjE0LS40ODguMTAzLS43NCIvPjwvc3ZnPgo=\") center / contain no-repeat";
+
+export type NxLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Nx, brand colour #143055. */
+export function NxLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Nx", style, ...props }: NxLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default NxLogo;

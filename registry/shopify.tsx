@@ -1,0 +1,42 @@
+// Shopify logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI5MiI+PHBhdGggZmlsbD0iIzk1YmY0NiIgZD0iTTIyMy43NzQgNTcuMzRjLS4yMDEtMS40Ni0xLjQ4LTIuMjY4LTIuNTM3LTIuMzU3YTE5NjE0IDE5NjE0IDAgMCAwLTIzLjM4My0xLjc0M3MtMTUuNTA3LTE1LjM5NS0xNy4yMDktMTcuMDk5Yy0xLjcwMy0xLjcwMy01LjAyOS0xLjE4NS02LjMyLS44MDUtLjE5LjA1Ni0zLjM4OCAxLjA0My04LjY3OCAyLjY4LTUuMTgtMTQuOTA2LTE0LjMyMi0yOC42MDQtMzAuNDA1LTI4LjYwNC0uNDQ0IDAtLjkwMS4wMTgtMS4zNTguMDQ0QzEyOS4zMSAzLjQwNyAxMjMuNjQ0Ljc3OSAxMTguNzUuNzc5Yy0zNy40NjUgMC01NS4zNjQgNDYuODM1LTYwLjk3NiA3MC42MzUtMTQuNTU4IDQuNTExLTI0LjkgNy43MTgtMjYuMjIxIDguMTMzLTguMTI2IDIuNTQ5LTguMzgzIDIuODA1LTkuNDUgMTAuNDYyQzIxLjMgOTUuODA2LjAzOCAyNjAuMjM1LjAzOCAyNjAuMjM1bDE2NS42NzggMzEuMDQyIDg5Ljc3LTE5LjQyUzIyMy45NzMgNTguOCAyMjMuNzc1IDU3LjM0TTE1Ni40OSA0MC44NDhsLTE0LjAxOSA0LjMzOWMuMDA1LS45ODguMDEtMS45Ni4wMS0zLjAyMyAwLTkuMjY0LTEuMjg2LTE2LjcyMy0zLjM0OS0yMi42MzYgOC4yODcgMS4wNCAxMy44MDYgMTAuNDY5IDE3LjM1OCAyMS4zMm0tMjcuNjM4LTE5LjQ4M2MyLjMwNCA1Ljc3MyAzLjgwMiAxNC4wNTggMy44MDIgMjUuMjM4IDAgLjU3Mi0uMDA1IDEuMDk1LS4wMSAxLjYyNC05LjExNyAyLjgyNC0xOS4wMjQgNS44OS0yOC45NTMgOC45NjYgNS41NzUtMjEuNTE2IDE2LjAyNS0zMS45MDggMjUuMTYxLTM1LjgyOG0tMTEuMTMxLTEwLjUzN2MxLjYxNyAwIDMuMjQ2LjU0OSA0LjgwNSAxLjYyMi0xMi4wMDcgNS42NS0yNC44NzcgMTkuODgtMzAuMzEyIDQ4LjI5N2wtMjIuODg2IDcuMDg4Qzc1LjY5NCA0Ni4xNiA5MC44MSAxMC44MjggMTE3LjcyIDEwLjgyOCIvPjxwYXRoIGZpbGw9IiM1ZThlM2UiIGQ9Ik0yMjEuMjM3IDU0Ljk4M2ExOTYxNCAxOTYxNCAwIDAgMC0yMy4zODMtMS43NDNzLTE1LjUwNy0xNS4zOTUtMTcuMjA5LTE3LjA5OWMtLjYzNy0uNjM0LTEuNDk2LS45NTktMi4zOTQtMS4wOTlsLTEyLjUyNyAyNTYuMjMzIDg5Ljc2Mi0xOS40MThTMjIzLjk3MiA1OC44IDIyMy43NzQgNTcuMzRjLS4yMDEtMS40Ni0xLjQ4LTIuMjY4LTIuNTM3LTIuMzU3Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0ibTEzNS4yNDIgMTA0LjU4NS0xMS4wNjkgMzIuOTI2cy05LjY5OC01LjE3Ni0yMS41ODYtNS4xNzZjLTE3LjQyOCAwLTE4LjMwNSAxMC45MzctMTguMzA1IDEzLjY5MyAwIDE1LjAzOCAzOS4yIDIwLjggMzkuMiA1Ni4wMjQgMCAyNy43MTMtMTcuNTc3IDQ1LjU1OC00MS4yNzcgNDUuNTU4LTI4LjQ0IDAtNDIuOTg0LTE3LjctNDIuOTg0LTE3LjdsNy42MTUtMjUuMTZzMTQuOTUgMTIuODM1IDI3LjU2NSAxMi44MzVjOC4yNDMgMCAxMS41OTYtNi40OSAxMS41OTYtMTEuMjMyIDAtMTkuNjE2LTMyLjE2LTIwLjQ5MS0zMi4xNi01Mi43MjQgMC0yNy4xMjkgMTkuNDcyLTUzLjM4MiA1OC43NzgtNTMuMzgyIDE1LjE0NSAwIDIyLjYyNyA0LjMzOCAyMi42MjcgNC4zMzgiLz48L3N2Zz4K";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJtMTUuMzM3IDIzLjk3OSA3LjIxNi0xLjU2MXMtMi42MDQtMTcuNjEzLTIuNjI1LTE3LjczYy0uMDE4LS4xMTYtLjExNC0uMTkyLS4yMTEtLjE5MnMtMS45MjktLjEzNi0xLjkyOS0uMTM2LTEuMjc1LTEuMjc0LTEuNDM5LTEuNDExYS40LjQgMCAwIDAtLjEyMS0uMDc0bC0uOTE0IDIxLjEwNHpNMTEuNzEgMTEuMzA1cy0uODEtLjQyNC0xLjc3NC0uNDI0Yy0xLjQ0NyAwLTEuNTA0LjkwNi0xLjUwNCAxLjE0MSAwIDEuMjMyIDMuMjQgMS43MTUgMy4yNCA0LjYyOSAwIDIuMjk1LTEuNDQgMy43Ni0zLjQwNiAzLjc2LTIuMzU0IDAtMy41NC0xLjQ2NS0zLjU0LTEuNDY1bC42NDYtMi4wODZzMS4yNDUgMS4wNjYgMi4yOCAxLjA2NmEuOTQ0Ljk0NCAwIDAgMCAuOTc1LS45MzJjMC0xLjYxOS0yLjY1NC0xLjY5NC0yLjY1NC00LjM1OS0uMDM0LTIuMjM3IDEuNTcxLTQuNDE2IDQuODI3LTQuNDE2IDEuMjU3IDAgMS44NzUuMzYxIDEuODc1LjM2MWwtLjk0NSAyLjcxNXpNMTEuMTcuODNjLjEzNiAwIC4yNzEuMDM4LjQwNS4xMzUtLjk4NC40NjUtMi4wNjQgMS42MzktMi41MDggMy45OTJhNjMgNjMgMCAwIDEtMS44ODkuNTc4QzcuNjk3IDMuNzUgOC45NTEuODQgMTEuMTcuODR6bTEuMjM1IDIuOTQ5di4xMzVjLS43NTQuMjMyLTEuNTgzLjQ4NC0yLjM5NC43MzYuNDY2LTEuNzc3IDEuMzMzLTIuNjQ1IDIuMDg1LTIuOTcxLjE5My41MDEuMzA5IDEuMTc2LjMwOSAyLjFtLjUzOS0yLjIzNGMuNjk0LjA3NCAxLjE0MS44NjcgMS40MjkgMS43NTUtLjM0OS4xMTQtLjczNS4yMzEtMS4xNTguMzY2di0uMjUyYzAtLjc1Mi0uMDk2LTEuMzcxLS4yNzEtMS44NzF6bTIuOTkyIDEuMjg5Yy0uMDIgMC0uMDYuMDIxLS4wNzguMDIxcy0uMjg5LjA3NS0uNzE0LjIxYy0uNDIzLTEuMjMzLTEuMTc2LTIuMzctMi41MDgtMi4zN2gtLjExNUMxMi4xMzUuMjA5IDExLjY2OSAwIDExLjI2NSAwIDguMTU5IDAgNi42NzUgMy44NzcgNi4yMSA1Ljg0NmMtMS4xOTQuMzY1LTIuMDYzLjYzNi0yLjE2LjY3NC0uNjc1LjIxMy0uNjk0LjIzMi0uNzcyLjg3LS4wNzUuNDYyLTEuODMgMTQuMDYzLTEuODMgMTQuMDYzTDE1LjAwOSAyNHoiLz48L3N2Zz4K\") center / contain no-repeat";
+
+export type ShopifyLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Shopify, brand colour #7AB55C. */
+export function ShopifyLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Shopify", style, ...props }: ShopifyLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ShopifyLogo;

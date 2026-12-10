@@ -8,7 +8,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
-const { pages } = JSON.parse(readFileSync(new URL("./src/generated/site.json", import.meta.url), "utf8")) as { pages: string[] }
+const { pages, studio = [] } = JSON.parse(readFileSync(new URL("./src/generated/site.json", import.meta.url), "utf8")) as { pages: string[]; studio?: string[] }
 
 // In `pnpm dev`, /art/* comes from ../art/ when the file is there (new previews show before
 // `node scripts/art-push.mjs`), and from the live site otherwise.
@@ -30,8 +30,19 @@ const localArt = (): Plugin => ({
 
 export default defineConfig({
   resolve: { tsconfigPaths: true },
+  // The day of the build (YYYY-MM-DD, local time), the same in the prerender and in the browser:
+  // dated things on the page (the sponsor launch offer) start from it, then follow the visitor's clock.
+  define: { __BUILD_DAY__: JSON.stringify(new Date().toLocaleDateString("sv-SE")) },
   // /art/* is served by the Worker from R2, not from public/: in `pnpm dev` it comes from the live site.
-  server: { port: 3000, proxy: { "/art": { target: "https://vnlogos.com", changeOrigin: true } } },
+  // /api and /hooks (sponsor cards, worker/sponsor.js) go to `wrangler dev` on port 8788.
+  server: {
+    port: 3000,
+    proxy: {
+      "/art": { target: "https://vnlogos.com", changeOrigin: true },
+      "/api": { target: "http://127.0.0.1:8788" },
+      "/hooks": { target: "http://127.0.0.1:8788" },
+    },
+  },
   plugins: [
     localArt(),
     tailwindcss(),
@@ -39,7 +50,7 @@ export default defineConfig({
       prerender: { enabled: true, crawlLinks: false, autoSubfolderIndex: true, failOnError: true, autoStaticPathsDiscovery: false },
       pages: [
         // Every page in English and in Vietnamese.
-        ...pages.flatMap((p) => [`/${p}`, `/vi/${p}`]).map((path) => ({ path })),
+        ...[...pages, ...studio].flatMap((p) => [`/${p}`, `/vi/${p}`]).map((path) => ({ path })),
         { path: "/stats/" },
         { path: "/stats/login/" },
         { path: "/404", prerender: { enabled: true, outputPath: "/404.html" } },

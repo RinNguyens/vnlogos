@@ -26,18 +26,24 @@ assert.ok(esm.lines.length >= 496, "line icons");
 assert.deepEqual(cjs.lines, esm.lines);
 assert.deepEqual(new Set(esm.lines.map((l) => l.region)), new Set(["bac", "trung", "nam", "ca-nuoc"]));
 assert.ok(new Set(esm.lines.map((l) => l.province)).size >= 31, "line icons cover the provinces");
+assert.ok(esm.tech.length >= 1000, "tech logos");
+assert.deepEqual(cjs.tech, esm.tech);
+assert.deepEqual(cjs.techCategories, esm.techCategories);
+assert.ok(esm.tech.every((l) => l.logos.icon && l.categories.every((c) => esm.techCategories.some((k) => k.slug === c))), "every tech logo has a colour file and known groups");
 
 const files = [
   ...esm.brands.map((b) => b.logo),
   ...esm.banks.flatMap((b) => Object.values(b.logos)),
   ...esm.dishes.flatMap((d) => Object.values(d.logos)),
   ...esm.lines.map((l) => l.logo),
+  ...esm.tech.flatMap((l) => Object.values(l.logos)),
 ].filter(Boolean);
 for (const f of files) assert.ok(existsSync(join(pkgDir, "logos", f.file)), `missing ${f.file}`);
 assert.equal(files.length, Object.keys(inline).length, "one inline export per logo file");
 
 assert.ok(inline.brandGs25.startsWith("data:image/png;base64,"));
-assert.ok(inline.bankVcb.startsWith("data:image/png;base64,"));
+assert.ok(inline.bankVcb.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.bankScb.startsWith("data:image/png;base64,"));
 assert.ok(inline.bankAcb.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.bankHsbcMono);
 assert.ok(inline.brand7Eleven);
@@ -45,6 +51,14 @@ assert.ok(inline.dishPhoBo.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.dishBunBoHueSeal.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.lineKhueVanCac.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.lineBunBoHue && inline.dishBunBoHue, "a line icon and a dish may share an id");
+assert.ok(inline.techPython.startsWith("data:image/svg+xml;base64,") && inline.techPythonMono);
+assert.ok(inline.techGolang && inline.brandGo, "Go the language is golang; go is GO! the supermarket");
+
+// Tech SVGs carry no script, no outside file and no raster: they can be linked or inlined anywhere.
+for (const l of esm.tech) for (const f of Object.values(l.logos)) {
+  const svg = readFileSync(join(pkgDir, "logos", f.file), "utf8");
+  assert.ok(svg.trimStart().startsWith("<svg") && !/<(script|image|foreignObject)\b|\son\w+=|javascript:|(?:href|src)="(?:https?:)?\/\//i.test(svg), `${f.file}: plain SVG only`);
+}
 
 // Line icons are one-colour 24 × 24 drawings with no ids, so any number can sit on a page.
 for (const l of esm.lines) {
@@ -77,6 +91,13 @@ for (const mod of [esm, cjs]) {
   assert.equal(mod.logoUrl(mod.getLine("khue-van-cac")), "/logos/lines/khue-van-cac.svg");
   assert.equal(mod.logoUrl(mod.getDish("pho-bo")), "/logos/dishes/pho-bo.svg");
   assert.equal(mod.logoUrl(mod.getDish("com-tam"), "/l", "seal"), "/l/dishes/com-tam-seal.svg");
+  assert.equal(mod.getTech("python")?.name, "Python");
+  assert.equal(mod.getTech("golang")?.name, "Go");
+  assert.equal(mod.getTech("go"), undefined);
+  assert.equal(mod.getBrand("go")?.name, "GO!");
+  assert.equal(mod.logoUrl(mod.getTech("python")), "/logos/tech/python.svg");
+  assert.equal(mod.logoUrl(mod.getTech("python"), "/l", "mono"), "/l/tech/python-mono.svg");
+  assert.equal(mod.logoUrl(mod.getTech("python"), "/l", "dark"), "/l/tech/python.svg", "no dark file: the colour one");
 }
 
 // Vue and Svelte entry points exist where package.json points, with the same components as React.
@@ -86,7 +107,10 @@ for (const mod of [esm, cjs]) {
     const target = pkg.exports[sub];
     for (const file of Object.values(target)) assert.ok(existsSync(join(pkgDir, file)), `${sub} → ${file}`);
   }
-  const names = ["LogoProvider", "BrandTile", "BankLogo", "DishLogo", "LineIcon"];
+  const names = ["LogoProvider", "BrandTile", "BankLogo", "DishLogo", "LineIcon", "TechLogo"];
+  // React-only so far.
+  assert.ok(readFileSync(join(pkgDir, "dist/react.js"), "utf8").includes("export function BankMarquee("), "react BankMarquee");
+  assert.ok(readFileSync(join(pkgDir, "dist/react.d.ts"), "utf8").includes("export declare function BankMarquee("), "react BankMarquee types");
   const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
   const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
   for (const n of names) {
@@ -129,6 +153,15 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   // --lines still finds logos that have no line icon.
   execFileSync("node", [bin, "add", "--lines", "mi-quang", "tcb"], { cwd: dir, stdio: "pipe" });
   assert.ok(read(join(dir, "components/logos/tcb.jsx"), "utf8").includes("TcbLogo"), "--lines keeps logo ids");
+  // Tech logos: added by id like any logo, with their colour, one-colour and dark versions.
+  execFileSync("node", [bin, "add", "python", "adobe-photoshop", "golang"], { cwd: dir, stdio: "pipe" });
+  const py = read(join(dir, "components/logos/python.jsx"), "utf8");
+  assert.ok(py.includes("export function PythonLogo") && py.includes('variant === "mono"') && !py.includes("dark"), "tech component");
+  assert.ok(read(join(dir, "components/logos/adobe-photoshop.jsx"), "utf8").includes('variant === "dark" ? dark : icon'), "tech dark version");
+  assert.ok(read(join(dir, "components/logos/golang.jsx"), "utf8").includes("export function GolangLogo"), "golang is the language");
+  const techList = execFileSync("node", [bin, "list", "--tech", "python"], { cwd: dir }).toString();
+  assert.ok(techList.includes("python") && techList.includes("tech · Languages") && !techList.includes("dish ·"), "list --tech");
+  assert.ok(execFileSync("node", [bin, "info", "golang"], { cwd: dir }).toString().includes("<TechLogo tech=\"golang\" />"), "info tech");
   // Bad input fails loudly and writes nothing.
   const status = (...a) => spawnSync("node", [bin, ...a], { cwd: dir }).status;
   assert.equal(status("add", "vcb", "--dir"), 1, "--dir without a value");
@@ -141,9 +174,9 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   // copy keeps files that are already there.
   execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
   const { writeFileSync: write } = await import("node:fs");
-  write(join(dir, "out/banks/vcb.png"), "mine");
+  write(join(dir, "out/banks/vcb.svg"), "mine");
   execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
-  assert.equal(read(join(dir, "out/banks/vcb.png"), "utf8"), "mine", "copy keeps existing files");
+  assert.equal(read(join(dir, "out/banks/vcb.svg"), "utf8"), "mine", "copy keeps existing files");
   // Vue and Svelte: picked from package.json, or by flag; files are named after the component.
   const vueDir = join(dir, "vue-app");
   const { mkdirSync: mkdir } = await import("node:fs");
@@ -164,9 +197,57 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   execFileSync("node", [bin, "add", "gs25", "--vue", "--dir", "forced"], { cwd: kitDir, stdio: "pipe" });
   assert.ok(existsSync(join(kitDir, "forced/Gs25Logo.vue")), "--vue wins over package.json");
   assert.equal(status("add", "gs25", "--vue", "--svelte"), 1, "one framework at a time");
+  // --json: plain data for scripts and agents, no colour codes, the same ids as the text output.
+  const runJson = (...a) => JSON.parse(execFileSync("node", [bin, ...a], { cwd: dir }).toString());
+  const hueRows = runJson("list", "hue", "--json");
+  assert.ok(hueRows.some((r) => r.kind === "line" && r.id === "bun-bo-hue" && r.add.endsWith("--lines")), "list --json line twin");
+  const dishRow = hueRows.find((r) => r.kind === "dish" && r.id === "bun-bo-hue");
+  assert.equal(dishRow.addLineIcon, "npx vnlogos add bun-bo-hue --lines", "list --json points to the line icon");
+  assert.equal(runJson("list", "--banks", "--json").length, meta.banks.length, "list --banks --json");
+  assert.deepEqual(runJson("list", "zzzz-nothing", "--json"), [], "list --json with no match is an empty array");
+  const [vcbInfo, ncbInfo] = runJson("info", "vcb", "ncb", "--json");
+  assert.equal(vcbInfo.files[0].path, "logos/banks/vcb.svg");
+  assert.equal(vcbInfo.files[0].url, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/banks/vcb.svg`);
+  assert.ok(existsSync(join(pkgDir, vcbInfo.files[0].path)), "info --json paths point at real files");
+  assert.equal(ncbInfo.hasFile, false);
+  assert.equal(ncbInfo.add, null, "no add command without a file");
+  const badInfo = spawnSync("node", [bin, "info", "vcb", "nope", "--json"], { cwd: dir });
+  assert.equal(badInfo.status, 1, "info --json with an unknown id");
+  assert.equal(JSON.parse(badInfo.stdout.toString()).length, 1, "known ids are still printed");
+  // skill: writes SKILL.md where the agent looks for it, and keeps an earlier copy.
+  execFileSync("node", [bin, "skill"], { cwd: join(vueDir, "src"), stdio: "pipe" });
+  const skillFile = join(vueDir, ".claude/skills/vnlogos/SKILL.md");
+  assert.equal(read(skillFile, "utf8"), read(join(pkgDir, "skills/vnlogos/SKILL.md"), "utf8"), "skill goes to the project root");
+  write(skillFile, "mine");
+  execFileSync("node", [bin, "skill"], { cwd: vueDir, stdio: "pipe" });
+  assert.equal(read(skillFile, "utf8"), "mine", "skill keeps an existing copy");
+  execFileSync("node", [bin, "skill", "--overwrite"], { cwd: vueDir, stdio: "pipe" });
+  assert.notEqual(read(skillFile, "utf8"), "mine", "--overwrite updates it");
+  execFileSync("node", [bin, "skill", "--dir", ".agents/skills"], { cwd: vueDir, stdio: "pipe" });
+  assert.ok(existsSync(join(vueDir, ".agents/skills/vnlogos/SKILL.md")), "skill --dir");
+  execFileSync("node", [bin, "skill", "--global"], { cwd: dir, stdio: "pipe", env: { ...process.env, HOME: join(dir, "home") } });
+  assert.ok(existsSync(join(dir, "home/.claude/skills/vnlogos/SKILL.md")), "skill --global");
+  assert.equal(status("skill", "vcb"), 1, "skill takes no ids");
+  assert.equal(status("skill", "--global", "--dir", "x"), 1, "one place at a time");
 
   rmSync(dir, { recursive: true, force: true });
-  console.log("ok · CLI add (React, Vue, Svelte), list, info, copy");
+  console.log("ok · CLI add (React, Vue, Svelte), list, info, copy, --json, skill");
+}
+
+// The Agent Skill: valid front matter, ships in the package, and the Claude Code plugin finds it.
+{
+  const skill = readFileSync(join(pkgDir, "skills/vnlogos/SKILL.md"), "utf8");
+  const front = skill.match(/^---\n([\s\S]*?)\n---\n/);
+  assert.ok(front, "SKILL.md starts with front matter");
+  assert.match(front[1], /^name: vnlogos$/m, "skill name");
+  const description = front[1].match(/^description: (.+)$/m)?.[1] || "";
+  assert.ok(description.length > 50 && description.length <= 1024, "skill description length");
+  const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+  assert.ok(pkg.files.includes("skills"), "the npm package ships skills/");
+  const market = JSON.parse(readFileSync(join(pkgDir, ".claude-plugin/marketplace.json"), "utf8"));
+  for (const plugin of market.plugins)
+    for (const path of plugin.skills) assert.ok(existsSync(join(pkgDir, plugin.source, path, "SKILL.md")), `plugin skill ${path}`);
+  console.log("ok · Agent Skill and Claude Code plugin");
 }
 
 // Trademark guards: the rules in TRADEMARKS.md, checked so a release can't break them by accident.
@@ -176,10 +257,14 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   const pkg = JSON.parse(read("package.json"));
   const license = read("LICENSE"), trademarks = read("TRADEMARKS.md");
 
-  // Every logo folder is named in LICENSE and TRADEMARKS.md, so a new folder can't ship
+  // LICENSE stays the plain MIT text so GitHub and package registries detect it as MIT;
+  // which folders it covers is spelled out in TRADEMARKS.md instead.
+  assert.ok(license.startsWith("MIT License\n\nCopyright (c) "), "LICENSE must stay the plain MIT text");
+  assert.ok(!/logos\//.test(license), "say which folders MIT covers in TRADEMARKS.md, not in LICENSE");
+
+  // Every logo folder is named in TRADEMARKS.md, so a new folder can't ship
   // without saying whose it is.
   for (const dir of [...readdirSync(join(pkgDir, "logos")).map((d) => `logos/${d}/`), "extra/logos/"]) {
-    assert.ok(license.includes(dir), `LICENSE does not say who owns ${dir}`);
     assert.ok(trademarks.includes(`\`${dir}\``), `TRADEMARKS.md does not say who owns ${dir}`);
   }
 

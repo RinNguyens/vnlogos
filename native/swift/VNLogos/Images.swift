@@ -53,3 +53,12 @@ extension Dish {
   /// The round stamp with its name and hometown, 384 px square.
   public var sealImage: VNImage? { VNLogos.image(seal) }
 }
+
+extension Tech {
+  /// The logo in colour, 160 px on its long side.
+  public var image: VNImage? { VNLogos.image(icon) }
+  /// The one-colour logo, to draw as a template image; nil when there is none.
+  public var monoImage: VNImage? { VNLogos.image(mono) }
+  /// The logo made for dark backgrounds; nil when the colour one works on both.
+  public var darkImage: VNImage? { VNLogos.image(dark) }
+}

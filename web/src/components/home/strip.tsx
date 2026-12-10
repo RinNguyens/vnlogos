@@ -50,7 +50,7 @@ export function Strip() {
 }
 
 // ---- Con số: the library in numbers.
-const MCC_CODES = new Set(brands.flatMap((b) => b.mccs)).size
+const CATEGORIES = new Set(brands.map((b) => b.category)).size
 const ALIASES = brands.reduce((n, b) => n + b.aliases.length, 0)
 
 /** The number counts up once it scrolls into view (not under reduced motion). */
@@ -85,7 +85,7 @@ export function Stats() {
     [dishes.length, t("Dishes", "Món ăn"), t("drawn for vnlogos", "vẽ riêng cho vnlogos")],
     [lines.length, "Line icon" + t("s", ""), t("places and culture, 31 provinces", "địa danh và văn hoá, 31 tỉnh")],
     [banks.length, t("Banks", "Ngân hàng"), t("logos and wordmarks", "logo và logo chữ")],
-    [MCC_CODES, t("MCC codes", "Mã MCC"), t("merchant categories", "nhóm ngành hàng")],
+    [CATEGORIES, t("Categories", "Nhóm"), t("kinds of shops and services", "loại cửa hàng và dịch vụ")],
     [ALIASES, t("Statement spellings", "Cách in trên sao kê"), t("aliases the matcher knows", "bí danh bộ so khớp nhận ra")],
     [0, t("Dependencies", "Thư viện phụ thuộc"), t("in the package", "trong gói")],
   ]

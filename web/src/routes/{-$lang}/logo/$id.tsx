@@ -1,26 +1,34 @@
 // A page per logo: /logo/<id>/ for every bank, brand and dish. Preview with variant and
 // background switches, facts, the code to use it, the SVG source, downloads and related logos.
-import { useState } from "react"
+// Every picture can be had on a clear ground: brand tiles and a bank file on a solid box have their
+// ground taken out in the browser ("Tách nền", lib/cutout.ts); dishes are drawn clear and save as PNG.
+import { useEffect, useRef, useState } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowUpRightIcon } from "lucide-react"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { LogoCard } from "@/components/site/logo-card"
 import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, Seg, Show, SideCta, Swatch, SvgSource,
-  UseBlock, UseSection, ViewerFoot, copySvg, siteLabel, useFileText, type Bg, type Download, type Fact,
+  UseBlock, UseSection, ViewerFoot, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg, type Download, type Fact,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
   CDN, REGION, REGION_LONG, REPO, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
-import { fileText } from "@/lib/actions"
+import { fileText, saveFile } from "@/lib/actions"
+import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { SponsorSide } from "@/components/site/sponsor-card"
 
 type Found = { kind: "bank"; e: Bank } | { kind: "brand"; e: Brand } | { kind: "dish"; e: Dish }
+const PLAIN: CutOptions = {}
+/** Whether the ground comes off: every brand tile that is not a picture from edge to edge, and a bank PNG on a solid box. */
+const cuts = (f: Exclude<Found, { kind: "dish" }>) =>
+  f.kind === "brand" ? !TILES[f.e.id]?.none : !f.e.oneColour && f.e.logos.color?.format === "png"
 function find(id: string): Found | null {
   const bank = bankById.get(id)
   if (bank) return { kind: "bank", e: bank }
@@ -47,8 +55,8 @@ function descOf(lang: Lang, f: Found) {
   }
   const e = f.e
   return VI
-    ? `${e.name} xuất hiện trên sao kê thẻ ở Việt Nam trong nhóm ${catName(lang, e.category).toLowerCase()}, thường với mã MCC ${e.mccs.join(" hoặc ")}. Logo là tile vuông ${e.logo.width} px trên màu thương hiệu, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.`
-    : `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}, usually with MCC ${e.mccs.join(" or ")}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.`
+    ? `${e.name} xuất hiện trên sao kê thẻ ở Việt Nam trong nhóm ${catName(lang, e.category).toLowerCase()}. Logo là tile vuông ${e.logo.width} px trên màu thương hiệu, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.${cuts(f) ? " Tách nền ngay trên trang để lấy PNG nền trong." : ""}`
+    : `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.${cuts(f) ? " Take the background out on this page for a PNG with a clear ground." : ""}`
 }
 
 export const Route = createFileRoute("/{-$lang}/logo/$id")({
@@ -97,9 +105,29 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const desc = descOf(lang, f)
   const brandBg = brand ? brand.background : bank!.color
 
-  const [variant, setVariant] = useState<"color" | "mono">("color")
-  const [bg, setBg] = useState<Bg>("light")
+  const [variant, setVariant] = useState<"color" | "cut" | "mono">("color")
+  const [bg, setGround] = useState<Bg>("light")
   const svg = color ? svgSrc(kind, e, "color") : null
+
+  // Tách nền: the ground is taken out when the variant is first picked, or a download asks for it.
+  const canCut = cuts(f)
+  const tile = canCut ? `/logos/${color!.file}` : null
+  const [inside, setInside] = useState<CutMode>("auto")
+  const cutOptions: CutOptions = { ...(TILES[e.id] ?? PLAIN), ...(inside !== "auto" && { mode: inside }) }
+  const cutNow = useCut(tile, cutOptions, variant === "cut")
+  const showCut = variant === "cut" && cutNow && !cutNow.none ? cutNow : null
+  const cutName = `${e.id}-transparent.png`
+  const noGround = () => toast(t("This tile is a picture from edge to edge: there is no background to take out.", "Tile này là hình tràn viền, không có nền để tách."))
+  const saveCut = () => {
+    cutFile(tile!, cutOptions).then((made) => (made.none ? noGround() : saveFile(made.url, cutName, ["download", e.id])))
+      .catch(() => toast.error(t("Couldn't take the background out. The tile is still here to download.", "Không tách được nền. Bạn vẫn tải được tile.")))
+  }
+  // Until a ground is picked by hand, a cut-out sits where it shows: dark ink on the checks, a white mark on the dark.
+  const picked = useRef(false)
+  const setBg = (b: Bg) => { picked.current = true; setGround(b) }
+  useEffect(() => {
+    if (!picked.current) setGround(variant !== "cut" ? "light" : cutNow && !cutNow.none && isLight(cutNow.ink) ? "dark" : "grid")
+  }, [variant, cutNow])
   const svgMono = bank && color ? svgSrc("bank", bank, "mono") : null
   const svgNow = variant === "mono" ? svgMono || svg : svg
   const text = useFileText(svgNow)
@@ -110,9 +138,14 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     svgMono && mono?.format !== "svg" && [t("Mask", "Mask"), svgMono],
   ].filter(Boolean)) as [string, string][]
 
-  const variants: ["color" | "mono", string][] = brand
-    ? [["color", "Tile"], ["mono", t("Mono", "Một màu")]]
-    : color ? [["color", t("Colour", "Màu")], ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
+  const cutTab: ["cut", string][] = canCut ? [["cut", t("No background", "Tách nền")]] : []
+  const variants: ["color" | "cut" | "mono", string][] = brand
+    ? [["color", "Tile"], ...cutTab, ["mono", t("Mono", "Một màu")]]
+    : color ? [["color", t("Colour", "Màu")], ...cutTab, ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
+  const clearFact: Fact = [t("Background", "Nền"), !color ? t("None yet", "Chưa có")
+    : canCut ? t("Comes off here, as a PNG", "Tách được tại đây, ra PNG nền trong")
+    : brand ? t("Stays: the tile is a picture edge to edge", "Giữ nguyên: tile là hình tràn viền")
+    : t("Clear already", "Đã trong suốt")]
 
   const siteLink = (url: string) => <a href={url} rel="noopener" target="_blank" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{siteLabel(url)} <ArrowUpRightIcon className="size-[13px]" /></a>
   const websiteFact: Fact[] = e.website ? [[t("Website", "Website"), siteLink(e.website)]] : []
@@ -121,9 +154,9 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     [t("Mark colour", "Màu biểu tượng"), <Swatch label={t("mark colour", "màu biểu tượng")} hex={brand.foreground} id={e.id} />],
     ...websiteFact,
     [t("Category", "Nhóm"), <Mini to={cats(brand.category)}>{catName(lang, brand.category)}</Mini>],
-    ["MCC", brand.mccs.map((m) => <Mini key={m}>{m}</Mini>)],
     ...(brand.aliases.length ? [[t("On statements", "Trên sao kê"), brand.aliases.slice(0, 4).map((a) => <Mini key={a}>{a}</Mini>)] as Fact] : []),
     ["File", `PNG · ${brand.logo.width}×${brand.logo.height} · ${kb(brand.logo.bytes)}`],
+    clearFact,
   ] : [
     [t("Brand colour", "Màu thương hiệu"), <Swatch label={t("brand colour", "màu thương hiệu")} hex={bank!.color} id={e.id} />],
     [t("Accent", "Màu phụ"), <Swatch label={t("accent colour", "màu phụ")} hex={bank!.accent} id={e.id} />],
@@ -131,6 +164,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     [t("Category", "Nhóm"), <Mini to={cats("Banks")}>{catName(lang, "Banks")}</Mini>],
     [t("Files", "File"), files.length ? files.map(([v, x]) => `${v} ${x.format.toUpperCase()}`).join(" · ") : t("None yet", "Chưa có")],
     [t("One colour", "Một màu"), bank!.oneColour ? t("Yes, as a CSS mask", "Có, qua CSS mask") : color ? t("No, the file has a solid box", "Không, file có nền đặc") : t("None yet", "Chưa có")],
+    clearFact,
     [t("Credit cards", "Thẻ tín dụng"), <a href={bank!.cardsUrl} rel="noopener" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{host} <ArrowUpRightIcon className="size-[13px]" /></a>],
   ]
 
@@ -145,15 +179,17 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const related = bank
     ? banks.filter((b) => b.id !== e.id && b.logos.color).slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "bank", e: b }} />)
     : brands.filter((b) => b.category === brand!.category && b.id !== e.id)
-      .concat(brands.filter((b) => b.category !== brand!.category && b.mccs.some((m) => brand!.mccs.includes(m))))
       .slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "brand", e: b }} />)
 
   const art = !color
     ? <span className="lg-none">{e.name}</span>
     : brand
-      ? <img className={cn("lg-sq", variant === "mono" && "is-mono")} src={`/logos/${color.file}`} alt={t(`${e.name} logo`, `Logo ${e.name}`)} width={190} height={190} />
+      ? showCut
+        ? <img className="lg-cut" src={showCut.url} alt={t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`)} width={230} height={230} />
+        : <img className={cn("lg-sq", variant === "mono" && "is-mono", variant === "cut" && !cutNow && "is-busy")} src={`/logos/${color.file}`} alt={t(`${e.name} logo`, `Logo ${e.name}`)} width={190} height={190} />
       : <>
-          <img className="lg-wm" src={`/logos/${color.file}`} alt={t(`${e.name} logo`, `Logo ${e.name}`)} width={color.width} height={color.height} />
+          <img className={cn("lg-wm", showCut && "is-cut", variant === "cut" && !cutNow && "is-busy")} src={showCut ? showCut.url : `/logos/${color.file}`}
+            alt={showCut ? t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`) : t(`${e.name} logo`, `Logo ${e.name}`)} width={color.width} height={color.height} />
           {bank!.oneColour && <span className="lg-wm-mask mask-art" aria-hidden="true" style={{ ...maskVar(`/logos/${(mono || color).file}`), aspectRatio: `${color.width} / ${color.height}` }} />}
         </>
 
@@ -166,11 +202,20 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a bank or brand and we will add it.", "Yêu cầu ngân hàng hay thương hiệu, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
       </>}>
         <Canvas bg={bg} className={cn(bank && variant === "mono" && "is-mono")}
-          tools={color && <CanvasTools name={e.name} id={e.id} svg={svg ? () => fileText(`/${svgNow}`) : null} cdnFile={color.file} download={`/logos/${color.file}`} />}>
+          tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? () => fileText(`/${svgNow}`) : null} cdnFile={color.file}
+            download={showCut ? showCut.url : `/logos/${color.file}`} downloadName={showCut ? cutName : undefined} />}>
           {art}
         </Canvas>
         <ViewerFoot>
-          <Seg label={t("Variant", "Phiên bản")} options={variants} value={variant} onChange={setVariant} />
+          <div className="flex flex-wrap items-center gap-2">
+            <Seg label={t("Variant", "Phiên bản")} options={variants} value={variant} onChange={setVariant} />
+            {/* Ground the logo closes in (the eye of an "O", the white field of a seal): the cut decides, and this overrules it. */}
+            {showCut && showCut.inner > 0.002 && (
+              <Seg label={t("Background closed in by the logo", "Nền nằm trong logo")} value={inside} onChange={setInside}
+                options={[["auto", t("Auto", "Tự động")], ["all", t("Clear inside", "Xoá bên trong")], ["outer", t("Keep inside", "Giữ bên trong")]]} />
+            )}
+            {variant === "cut" && cutNow?.none && <span className="text-[12.5px] text-muted-foreground">{t("A picture from edge to edge: nothing to take out.", "Hình tràn viền: không có nền để tách.")}</span>}
+          </div>
           <BgDots value={bg} onChange={setBg} brand={brandBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")} />
         </ViewerFoot>
       </Show>
@@ -197,6 +242,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
             downloads={[
               ...files.map(([v, x]): Download => ({ label: `${v} ${x.format.toUpperCase()}`, src: `logos/${x.file}` })),
               ...svgDownloads.map(([v, src]): Download => ({ label: `${v} SVG`, src })),
+              ...(canCut ? [{ label: t("No-background PNG", "PNG tách nền"), src: "cut", save: saveCut }] : []),
             ]}
           />
         ) : (
@@ -237,6 +283,7 @@ function DishPage({ e }: { e: Dish }) {
     [t("Tile colour", "Màu tile"), <Swatch label={t("tile colour", "màu tile")} hex={e.background} id={e.id} />],
     [t("Seal colour", "Màu con dấu"), <Swatch label={t("seal colour", "màu con dấu")} hex={e.color} id={e.id} />],
     [t("Files", "File"), `Icon SVG · ${kb(ic.bytes)} · ${t("Seal", "Con dấu")} SVG · ${kb(seal.bytes)}`],
+    [t("Background", "Nền"), t("Clear, as SVG or PNG", "Trong suốt, SVG hoặc PNG")],
   ]
   const usage = `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} size={48} tile />\n<${name} variant="seal" size={96} />`
   const pkgUse = `import { getDish } from "vnlogos";\nimport { DishLogo } from "vnlogos/react";\nimport icon from "vnlogos/${ic.file}";\n\ngetDish("${e.id}");\n<DishLogo dish="${e.id}" size={48} />`
@@ -273,7 +320,12 @@ function DishPage({ e }: { e: Dish }) {
             { tab: "HTML", code: html },
           ]}
           source={<SvgSource id={e.id} src={src} text={text} onCopy={copyNow} />}
-          downloads={[{ label: "Icon SVG", src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]}
+          downloads={[
+            { label: "Icon SVG", src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` },
+            // Drawn on a clear ground, so the PNG is clear too.
+            { label: "Icon PNG", src: "icon-png", save: () => savePng({ src: `/logos/${ic.file}` }, `${e.id}-1024.png`, 1024, e.id) },
+            { label: `${t("Seal", "Con dấu")} PNG`, src: "seal-png", save: () => savePng({ src: `/logos/${seal.file}` }, `${e.id}-seal-1024.png`, 1024, e.id) },
+          ]}
         />
       </UseSection>
 

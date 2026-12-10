@@ -1,0 +1,42 @@
+// Rancher logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDEyMSI+PHRpdGxlPlJhbmNoZXI8L3RpdGxlPjxwYXRoIGZpbGw9IiMyNDUzZmYiIGQ9Ik0yNTUuODY3IDI2LjM2NiAyNTMuMDUgOS43MjdhMzEuNCAzMS40IDAgMCAwLTEuMDQ0LTQuMzczbC0uMjE2LS42NDNDMjUwLjgwMSAxLjg4NyAyNDkuNTQgMCAyNDguNDQzIDBjLTEuMDQ0IDAtMS45ODggMS43NjYtMi41NDYgNC40MTFsLS4xMTcuNjAycS0uMDI5LjE1NS0uMDU0LjMxMWwtLjA5Ny42NDJxLS4wMjMuMTYyLS4wNDMuMzNsLS4wNzYuNjc1cS0uMDMzLjM0My0uMDYuNjk2bC0uMDQzLjcxNHEtLjAzNS43MjMtLjAzNSAxLjQ3NHY0LjM1MmMwIDUuMzc1LTQuNDggOS44NTUtOS44NTYgOS44NTVoLTUuMjQ3djEyLjAzaDE3LjI3OGM1LjUwNCAwIDkuMjE2LTQuMzUgOC4zMi05LjcyNm0tMzkuMjkzLTE0LjA4aC01NC41MjNjLS4zODQgMC0uNjQgMC0uODk2LjEyOWwtLjAwMi0yLjkzMy0uMDE4LS43MzgtLjAxNS0uMzYzLS4wNDQtLjcxNHEtLjA1Mi0uNzA2LS4xMzUtMS4zNzJsLS4wOS0uNjUzYTIzIDIzIDAgMCAwLS4xMDQtLjYyOWwtLjExNy0uNjAyQzE2MC4wNzIgMS43NjYgMTU5LjEyOCAwIDE1OC4wODMgMGMtMS40NiAwLTMuMjE3IDMuMzU1LTQuMjMgNy44MTJsLS4xNjMuNzUzcS0uMDc2LjM4MS0uMTQ3Ljc3bC0yLjg4MyAxNy4wM2MtLjg5NiA1LjM3NiAyLjgxNiA5LjcyOCA4LjE5MSA5LjcyOGgxNi4zODNjMS42NjQgMCAzLjMyOC0uMjU2IDQuNjA3LS43NjgtLjUxMSAyLjgxNi0yLjk0MyA0Ljg2My01Ljg4NyA0Ljg2M2gtMjMuMDM4Yy0zLjcxMiAwLTYuNTI3LTMuMzI3LTUuODg3LTcuMDM5bDIuMzAzLTEzLjk1Yy42NC0zLjcxMi0yLjE3NS03LjA0LTUuODg3LTcuMDRIMjcuMjc5Yy0yLjQzMiAwLTQuNDggMS40MDgtNS41MDMgMy41ODRMLjI3NCA0OC42MzZhMS4zNyAxLjM3IDAgMCAwIC4xMjggMS43OTFsNC4yMjMgNC45OTJjLjUxMi42NCAxLjQwOC43NjggMi4wNDguMjU2bDE0LjU5LTExLjUxOXY3MC4xMzhhNi4wMSA2LjAxIDAgMCAwIDYuMDE2IDYuMDE1aDMyLjUxYTYuMDEgNi4wMSAwIDAgMCA2LjAxNS02LjAxNVY4OS45NzZhNi4wMSA2LjAxIDAgMCAxIDYuMDE1LTYuMDE2aDgxLjAxN2E2LjAxIDYuMDEgMCAwIDEgNi4wMTUgNi4wMTZ2MjQuMzE4YTYuMDEgNi4wMSAwIDAgMCA2LjAxNiA2LjAxNWgzMi41MDlhNi4wMSA2LjAxIDAgMCAwIDYuMDE1LTYuMDE1Vjg3LjhoLTE3LjI3OGMtNS4zNzYgMC05Ljg1NS00LjQ4LTkuODU1LTkuODU1VjYxLjE3OGMwLTMuMiAxLjUzNi02LjAxNSAzLjk2Ny03LjgwN3YyMC4wOTRjMCA1LjM3NiA0LjQ4IDkuODU1IDkuODU2IDkuODU1aDI2LjQ5M2M1LjM3NiAwIDkuODU1LTQuNDggOS44NTUtOS44NTVWMjIuMjdjMC01LjUwNC00LjQ4LTkuOTgzLTkuODU1LTkuOTgzIi8+PC9zdmc+Cg==";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMjIuNzI3IDkuMDA3YS43MTMuNzEzIDAgMCAxLS43MjYuODU1aC0xLjU0MlY4Ljc5OGguNDY4YS44ODMuODgzIDAgMCAwIC44NzUtLjg3NXYtLjM4OGMwLS40NzcuMTItLjg3NS4yNjktLjg3NS4xMzkgMCAuMzI4LjM4OC40MDcuODY1em0tMy40OS0xLjI1M2MuNDg2IDAgLjg3NC4zODguODk0Ljg4NXY0LjU1NWEuODgzLjg4MyAwIDAgMS0uODc1Ljg3NWgtMi4zNTdhLjg4My44ODMgMCAwIDEtLjg3NS0uODc1di0xLjc5YS44Ny44NyAwIDAgMC0uMzQ4LjY5NnYxLjUwMmMwIC40NzcuMzk3Ljg3NS44NzUuODc1aDEuNTMxdjIuMzI3YS41MzUuNTM1IDAgMCAxLS41MzcuNTM4aC0yLjg4NGEuNTM1LjUzNSAwIDAgMS0uNTM3LS41Mzh2LTIuMTY4YS41MzUuNTM1IDAgMCAwLS41MzctLjUzN2gtNy4yYS41MzUuNTM1IDAgMCAwLS41MzguNTM3djIuMTY4YS41MzUuNTM1IDAgMCAxLS41MzcuNTM4SDIuNDI4YS41MzUuNTM1IDAgMCAxLS41MzctLjUzOFYxMC41OEwuNTg4IDExLjYwM2MtLjA2LjA0LS4xNC4wNC0uMTg5LS4wMmwtLjM2OC0uNDM4YS4xMzUuMTM1IDAgMCAxLS4wMS0uMTU5bDEuOTEtMi45MTRhLjU0LjU0IDAgMCAxIC40ODctLjMxOGgxMC4xNjVhLjU0LjU0IDAgMCAxIC41MjcuNjI3bC0uMjEgMS4yNDNhLjU0LjU0IDAgMCAwIC41MjguNjI2aDIuMDM5YS41MzUuNTM1IDAgMCAwIC41MjctLjQzN3EtLjE5NS4wNi0uNDE4LjA2aC0xLjQ1MmMtLjQ4NyAwLS44MTUtLjM4OC0uNzM2LS44NjZsLjI0OS0xLjQ4MmMuMDgtLjQ3Ny4yNTgtLjg2NS40MDctLjg2NS4xNSAwIC4yNjkuMzk4LjI2OS44NzV2LjIyOWMuMDItLjAxLjA1LS4wMS4wOC0uMDFoNC44NDN6bTMuNjUtLjUzN2MwLS4zODguMjg4LS41NTcuNTU2LS41NTdzLjU1Ny4xNy41NTcuNTU3YzAgLjM3OC0uMjg4LjU0Ny0uNTU3LjU0Ny0uMjY4IDAtLjU1Ny0uMTctLjU1Ny0uNTQ3em0uOTg0IDBjMC0uMzA4LS4yLS40MzgtLjQxOC0uNDM4LS4yMTkgMC0uNDI4LjEzLS40MjguNDM4IDAgLjI5OC4yMS40MzguNDI4LjQzOC4yMTktLjAxLjQxOC0uMTQuNDE4LS40MzhtLS42MDctLjI3OWguMTk5Yy4xIDAgLjE5OS4wMy4xOTkuMTcgMCAuMDgtLjA2LjEyOS0uMTMuMTQ5bC4xMy4yMjhoLS4xMmwtLjExOS0uMjE4aC0uMDV2LjIxOGgtLjEwOXptLjE5OS4yNWMuMDUgMCAuMDktLjAzLjA5LS4wOCAwLS4wNi0uMDUtLjA3LS4wOS0uMDdoLS4xdi4xNXoiLz48L3N2Zz4K\") center / contain no-repeat";
+
+export type RancherLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Rancher, brand colour #0075A8. */
+export function RancherLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Rancher", style, ...props }: RancherLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default RancherLogo;

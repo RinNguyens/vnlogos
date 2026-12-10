@@ -32,7 +32,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <h2 id="summary">Phần nào theo điều khoản nào</h2>
     ${tbl(["Phần", "Thuộc về", "Điều khoản"], [
       ["Mã nguồn, CLI, script build và website này", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
-      ["Dữ liệu: tên, màu, cách in trên sao kê, mã MCC", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
+      ["Dữ liệu: tên, màu, cách in trên sao kê", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
       [`Icon và con dấu món ăn (${dishes.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icon địa danh và văn hoá (${lines.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
       [`Logo ngân hàng (${banks.length})`, "Từng ngân hàng", "Nhãn hiệu. Chỉ dùng để nhận ra ngân hàng"],
@@ -57,7 +57,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>vnlogos là dự án mã nguồn mở độc lập. Dự án không liên kết với, không được bảo trợ hay tài trợ bởi bất kỳ ngân hàng, tổ chức thẻ hay thương hiệu nào có trong đó, và chưa ai trong số họ xem xét website này.</p>
 
     <h2 id="accuracy">Độ chính xác của dữ liệu</h2>
-    <p>Màu, cách in trên sao kê và mã ngành hàng được gom từ nguồn công khai và sao kê thật. Chúng có thể thiếu hoặc đã cũ, và một cửa hàng có thể tính tiền dưới mã MCC khác ở máy POS khác. Hãy dùng chúng để hiển thị, phân nhóm và tìm kiếm, và hỏi lại ngân hàng hay đơn vị chấp nhận thẻ trước khi dựa vào MCC cho thanh toán, ưu đãi hay tuân thủ.</p>
+    <p>Màu và cách in trên sao kê được gom từ nguồn công khai và sao kê thật. Chúng có thể thiếu hoặc đã cũ. Hãy dùng chúng để hiển thị, phân nhóm và tìm kiếm.</p>
     <p>Mọi thứ được cung cấp nguyên trạng, không có bảo đảm nào, như <a href="../license/">giấy phép MIT</a> ghi.</p>
 
     <h2 id="removal">Yêu cầu gỡ logo</h2>
@@ -113,6 +113,17 @@ const TEXT_VI: Record<Slug, Text> = {
     ])}
     <p>Không có cookie, không có mã định danh, không gì được lưu trong trình duyệt, và địa chỉ IP cùng thông tin trình duyệt không được ghi lại, nên không thể ghép các dòng thành một người. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng, và chỉ người duy trì xem được. Địa chỉ cũ trên GitHub Pages và bản chạy trên máy bạn không đếm gì.</p>
 
+    <h2 id="visits">Lượt truy cập (minkview)</h2>
+    <p>Từ tháng 12/2026, website chạy thêm minkview, công cụ thống kê do chính người duy trì viết, để biết nguồn nào mang tới lượt truy cập và đơn thẻ tài trợ. Script của nó (<code>vnlogos.com/mv/s.js</code>) gửi một dòng về <code>vnlogos.com/mv/e</code> khi bạn mở trang, khi bạn bấm Copy hay Tải, và khi bạn rời trang (trang đã hiện trước mắt bạn bao lâu). Dòng đó gồm địa chỉ trang kèm các thẻ <code>utm_</code>, trang đã dẫn bạn tới, và độ rộng cửa sổ. Máy chủ thêm vào:</p>
+    ${tbl(["Mục", "Ví dụ"], [
+      ["Số khách: băm địa chỉ IP và thông tin trình duyệt cùng một chuỗi ngẫu nhiên đổi mỗi ngày. IP và thông tin trình duyệt không được lưu, chuỗi ngẫu nhiên bị xoá sau hai ngày, nên con số này không lần ngược được và sang ngày hôm sau đã khác.", "<code>131687201191398</code>"],
+      ["Loại thiết bị, trình duyệt, hệ điều hành, đọc từ thông tin trình duyệt", "Desktop, Chrome, macOS"],
+      ["Quốc gia, vùng và thành phố, do Cloudflare suy ra", "Vietnam, Hanoi"],
+    ])}
+    <p>Các trang cùng một số khách mở cách nhau dưới 30 phút được gộp thành một lượt truy cập, nên một lượt chỉ theo được trong tối đa một ngày. Không gì được lưu trong trình duyệt của bạn. Khi bạn đặt thẻ tài trợ, mã đơn được gắn với lượt truy cập đầu tiên của số khách đó trong 48 giờ trước (bạn tới từ đâu và đã xem những trang nào), để tính doanh thu tài trợ theo từng nguồn. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
+    <p>Khi bạn rời một trang mở trực tiếp (không tính chuyển trang bên trong site), script gửi thêm một dòng về tốc độ tải của trang đó: bao lâu thì nội dung đầu tiên và khối lớn nhất hiện ra, máy chủ trả lời sau bao lâu, bố cục xê dịch bao nhiêu, và trang phản hồi một cú chạm hay bấm chậm nhất bao lâu. Đó chỉ là các con số thời gian trình duyệt tự đo, không có gì bạn gõ hay bấm vào. Dòng này kèm địa chỉ trang và loại thiết bị, và được lưu cùng chỗ với lượt truy cập.</p>
+    <p>Khi bot của một công ty AI (như GPTBot, ClaudeBot hay PerplexityBot, nhận ra qua thông tin trình duyệt mà nó tự khai) tải một trang, máy chủ đếm lượt đó vào minkview: chỉ tên bot, đường dẫn trang, ngày, và trang có trả lỗi hay không. Không có địa chỉ IP. Khi người mở trang thì không có gì thêm được gửi đi.</p>
+
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Hai cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
     ${tbl(["Khoá", "Ghi nhớ điều gì"], [
@@ -134,7 +145,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>Gói <code>vnlogos</code> chỉ có dữ liệu, file và component. Nó không có thư viện phụ thuộc, không thu thập dữ liệu sử dụng và không có mã mạng. <code>npx vnlogos add</code> ghi file vào dự án của bạn và không làm gì khác; npm, pnpm, yarn hay bun tải gói từ npm registry như mọi gói khác.</p>
 
     <h2 id="changes">Thay đổi</h2>
-    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026.</p>`,
+    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026, minkview vào tháng 12/2026.</p>`,
   },
   contributing: {
     slug: "contributing", title: "Đóng góp",
@@ -148,7 +159,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <ol>
       <li><b>Chọn id.</b> Chữ thường, kebab-case, không dấu: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Ngân hàng dùng mã viết tắt: <code>vcb</code>, <code>tcb</code>.</li>
       <li><b>Thêm file.</b> Thương hiệu là <code>logos/brands/&lt;id&gt;.png</code>, vuông và ít nhất 512 px. Ngân hàng là <code>logos/banks/&lt;id&gt;.svg</code> (nên dùng) hoặc PNG cao tối đa 240 px; nếu tô một màu sẽ che mất chi tiết, thêm mask là <code>&lt;id&gt;-mono.svg</code>. SVG không được chứa script.</li>
-      <li><b>Thêm dữ liệu</b> vào <code>data/brands.json</code> hoặc <code>data/banks.json</code>: tên, màu, cách in trên sao kê, nhóm và mã MCC cho thương hiệu; màu và trang thẻ tín dụng cho ngân hàng.</li>
+      <li><b>Thêm dữ liệu</b> vào <code>data/brands.json</code> hoặc <code>data/banks.json</code>: tên, màu, cách in trên sao kê và nhóm cho thương hiệu; màu và trang thẻ tín dụng cho ngân hàng.</li>
       <li><b>Chạy kiểm tra.</b> Build sẽ lỗi nếu thiếu file, màu sai, trùng id hoặc tile không vuông.</li>
       <li><b>Mở pull request</b> kèm link tới nơi lấy logo.</li>
     </ol>
@@ -181,7 +192,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <h2 id="summary">What is covered by what</h2>
     ${tbl(["Part", "Belongs to", "Terms"], [
       ["Code, CLI, build scripts and this website", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
-      ["Data: names, colours, statement spellings, MCCs", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
+      ["Data: names, colours, statement spellings", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       [`Dish icons and seals (${dishes.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icons of places and culture (${lines.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Bank logos (${banks.length})`, "Each bank", "Trademark. Use only to identify the bank"],
@@ -206,7 +217,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>vnlogos is an independent open-source project. It is not affiliated with, endorsed by or sponsored by any bank, card network or brand it includes, and none of them has reviewed this site.</p>
 
     <h2 id="accuracy">Accuracy of the data</h2>
-    <p>Colours, statement spellings and merchant category codes are collected from public sources and real statements. They can be incomplete or out of date, and a merchant may charge under a different MCC at a different terminal. Use them for display, grouping and search, and check with your bank or acquirer before you rely on an MCC for payments, rewards or compliance.</p>
+    <p>Colours and statement spellings are collected from public sources and real statements. They can be incomplete or out of date. Use them for display, grouping and search.</p>
     <p>Everything is provided as is, without warranty of any kind, as the <a href="../license/">MIT license</a> says.</p>
 
     <h2 id="removal">Removal requests</h2>
@@ -263,6 +274,17 @@ const TEXT_EN: Record<Slug, Text> = {
     ])}
     <p>There is no cookie, no identifier and nothing stored in your browser, and your IP address and browser details are not written down, so the lines cannot be joined up into a person. The counts live in Cloudflare Workers Analytics Engine for about three months, and only the maintainer can see them. The old GitHub Pages address and copies of the site running on your own machine count nothing.</p>
 
+    <h2 id="visits">Visits (minkview)</h2>
+    <p>Since December 2026 the site also runs minkview, analytics written by the maintainer, to learn which sources bring visits and sponsor orders. Its script (<code>vnlogos.com/mv/s.js</code>) sends a line to <code>vnlogos.com/mv/e</code> when you open a page, when you press Copy or Download, and when you leave a page (how long it was in front of you). The line holds the page address with its <code>utm_</code> tags, the page that sent you, and the width of the window. The server adds:</p>
+    ${tbl(["Field", "Example"], [
+      ["A visitor number: a hash of your IP address and browser details with a random salt that changes every day. The IP address and browser details are not stored and the salt is deleted after two days, so the number cannot be traced back, and tomorrow it is a different one.", "<code>131687201191398</code>"],
+      ["Device type, browser and operating system, read from the browser details", "Desktop, Chrome, macOS"],
+      ["Country, region and city, as Cloudflare infers them", "Vietnam, Hanoi"],
+    ])}
+    <p>Pages opened by the same visitor number less than 30 minutes apart make one visit, so a visit can be followed for one day at most. Nothing is stored in your browser. When you order a sponsor card, the order code is tied to the first visit of that visitor number in the 48 hours before (where it came from and the pages it saw), so sponsor income can be counted per source. The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
+    <p>When you leave a page you opened directly (not a page change inside the site), the script also sends one line about how fast that page loaded: when the first content and the largest block appeared, how long the server took to answer, how much the layout moved, and the slowest answer to a tap or click. These are timings the browser measures itself, with nothing you typed or clicked on. The line carries the page address and the device type and is stored with the visits.</p>
+    <p>When an AI company's bot (such as GPTBot, ClaudeBot or PerplexityBot, recognised by the browser details it sends) fetches a page, the server counts it in minkview: only the bot's name, the page path, the day, and whether the page answered with an error. No IP address. Nothing extra is sent when a person opens a page.</p>
+
     <h2 id="storage">Stored in your browser</h2>
     <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
     ${tbl(["Key", "What it remembers"], [
@@ -284,7 +306,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>The <code>vnlogos</code> package is data, files and components. It has no dependencies, no telemetry and no network code. <code>npx vnlogos add</code> writes files into your project and does nothing else; npm, pnpm, yarn or bun download the package from the npm registry as for any other package.</p>
 
     <h2 id="changes">Changes</h2>
-    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026.</p>`,
+    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026, and minkview in December 2026.</p>`,
   },
 
   contributing: {
@@ -299,7 +321,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <ol>
       <li><b>Pick an id.</b> Lower case, kebab-case, no diacritics: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Banks use their short code: <code>vcb</code>, <code>tcb</code>.</li>
       <li><b>Add the file.</b> A brand is <code>logos/brands/&lt;id&gt;.png</code>, square and at least 512 px. A bank is <code>logos/banks/&lt;id&gt;.svg</code> (preferred) or a PNG at most 240 px high; if a one-colour fill would cover a detail, add a mask as <code>&lt;id&gt;-mono.svg</code>. SVGs must not contain scripts.</li>
-      <li><b>Add the data</b> to <code>data/brands.json</code> or <code>data/banks.json</code>: name, colours, statement spellings, category and MCCs for a brand; colours and the credit-card page for a bank.</li>
+      <li><b>Add the data</b> to <code>data/brands.json</code> or <code>data/banks.json</code>: name, colours, statement spellings and category for a brand; colours and the credit-card page for a bank.</li>
       <li><b>Run the checks.</b> The build fails on a missing file, a bad colour, a duplicate id or a tile that is not square.</li>
       <li><b>Open a pull request</b> with a link to where the logo came from.</li>
     </ol>

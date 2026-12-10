@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vnlogos"
+dynamic = ["version"]
+description = "Vietnamese bank and merchant logos, dishes, line icons and statement matching"
+readme = "python/README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "TRADEMARKS.md"]
+keywords = ["vietnam", "logos", "banks", "merchants", "statements", "icons", "svg"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Vietnamese",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://vnlogos.com"
+Documentation = "https://vnlogos.com/docs/#python"
+Repository = "https://github.com/RinNguyens/vnlogos"
+Issues = "https://github.com/RinNguyens/vnlogos/issues"
+
+[tool.setuptools.packages.find]
+where = ["python/src"]
+
+[tool.setuptools.package-data]
+vnlogos = ["py.typed"]
