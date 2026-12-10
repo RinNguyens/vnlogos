@@ -1,14 +1,16 @@
 // Builds dist/ from data/*.json and logos/. No dependencies.
-//   data/brands.json  merchant brands: name, tile colours, aliases, category, MCCs
+//   data/brands.json  merchant brands: name, tile colours, aliases, category
 //   data/banks.json   banks: name, brand colours, credit-card page
 //   data/dishes.json  Vietnamese dishes: name, region, place, tile colours
 //   data/lines.json   line icons of places and culture, grouped by province (34 after 1/7/2025)
+//   data/tech.json    tech logos: programming languages, frameworks, cloud, AI and dev tools, in groups
 //   logos/brands/<id>.png           square tile, 512 px
 //   logos/banks/<id>.(svg|png)      colour wordmark
 //   logos/banks/<id>-mono.(svg|png) one-colour wordmark (optional)
 //   logos/dishes/<id>.svg           dish icon, 200 × 200, clear ground
 //   logos/dishes/<id>-seal.svg      round stamp logo with the icon inside
 //   logos/lines/<id>.svg            24 × 24 line icon drawn in currentColor
+//   logos/tech/<id>.svg             tech logo in colour; <id>-mono.svg one colour, <id>-dark.svg for dark grounds
 // Fails on bad data, so CI catches a broken contribution before it ships.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -22,7 +24,7 @@ const [mode, metadataPath] = process.argv.slice(2);
 if (mode === "--metadata" && !metadataPath) throw new Error("Usage: node scripts/build.mjs --metadata <file>");
 if (mode !== "--metadata") {
   rmSync(dist, { recursive: true, force: true });
-  for (const d of ["inline/brands", "inline/banks", "inline/dishes", "inline/lines"]) mkdirSync(join(dist, d), { recursive: true });
+  for (const d of ["inline/brands", "inline/banks", "inline/dishes", "inline/lines", "inline/tech"]) mkdirSync(join(dist, d), { recursive: true });
 }
 
 // ---------- Validate ----------
@@ -73,10 +75,44 @@ const linesData = read("data/lines.json");
     if (!LINE_REGIONS.includes(l.region)) errors.push(`${where}: region must be one of ${LINE_REGIONS.join(", ")}`);
   }
 }
+// Tech logos share the id space of banks, brands and dishes (the CLI adds any of them by id), so the Go
+// language is "golang": "go" is GO! the supermarket.
+const techData = read("data/tech.json");
+const TECH_VARIANTS = ["icon", "mono", "dark"];
+{
+  const seen = new Set();
+  const slugs = new Set();
+  for (const c of techData.categories ?? []) {
+    if (!ID.test(c.slug || "") || !c.name) errors.push(`tech category ${JSON.stringify(c)}: needs a kebab-case slug and a name`);
+    slugs.add(c.slug);
+  }
+  for (const l of techData.logos ?? []) {
+    const where = `tech ${l.id ?? JSON.stringify(l)}`;
+    if (!ID.test(l.id || "")) errors.push(`${where}: id must be lower-case kebab-case`);
+    if (seen.has(l.id)) errors.push(`${where}: duplicate id`);
+    seen.add(l.id);
+    if (!l.name) errors.push(`${where}: missing name`);
+    if (!Array.isArray(l.aliases)) errors.push(`${where}: aliases must be an array`);
+    if (!Array.isArray(l.categories) || !l.categories.length) errors.push(`${where}: needs at least one category`);
+    else for (const c of l.categories) if (!slugs.has(c)) errors.push(`${where}: unknown category ${c}`);
+    if (l.hex !== null && !HEX.test(l.hex || "")) errors.push(`${where}: hex must be "#RRGGBB" upper-case or null`);
+    for (const k of ["website", "guidelines"]) {
+      if (l[k] === null) continue;
+      let u = null;
+      try { u = new URL(l[k]); } catch {}
+      if (!u || u.protocol !== "https:") errors.push(`${where}: ${k} must be an https URL or null`);
+    }
+    if (!l.files?.icon) errors.push(`${where}: no colour file`);
+    for (const [v, f] of Object.entries(l.files ?? {})) {
+      if (!TECH_VARIANTS.includes(v)) errors.push(`${where}: unknown file ${v}`);
+      else if (f !== `tech/${l.id}${v === "icon" ? "" : `-${v}`}.svg`) errors.push(`${where}: ${v} file must be tech/${l.id}${v === "icon" ? "" : `-${v}`}.svg`);
+    }
+  }
+}
 // Ids are shared by the CLI and the website's logo pages, so they must not repeat across kinds.
 {
   const owner = new Map();
-  for (const [kind, list] of [["bank", banksData], ["brand", brandsData], ["dish", dishesData]]) for (const e of list) {
+  for (const [kind, list] of [["bank", banksData], ["brand", brandsData], ["dish", dishesData], ["tech", techData.logos ?? []]]) for (const e of list) {
     if (owner.has(e.id) && owner.get(e.id) !== kind) errors.push(`${kind} ${e.id}: id already used by a ${owner.get(e.id)}`);
     owner.set(e.id, kind);
   }
@@ -105,7 +141,6 @@ for (const b of brandsData) {
     errors.push(`brand ${b.id}: mark colour ${b.foreground} is unreadable on ${b.background}`);
   if (b.notWith !== undefined && (!Array.isArray(b.notWith) || b.notWith.some((w) => typeof w !== "string" || !w.trim())))
     errors.push(`brand ${b.id}: notWith must be an array of words`);
-  if (!Array.isArray(b.mccs) || b.mccs.some((m) => !/^\d{4}$/.test(m))) errors.push(`brand ${b.id}: mccs must be 4-digit strings`);
 }
 
 // ---------- Logo files ----------
@@ -133,6 +168,7 @@ function describe(logo) {
   } else {
     const svg = buf.toString("utf8");
     if (/<script|\son\w+=|javascript:/i.test(svg)) errors.push(`logos/${logo.file}: scripts are not allowed in SVG`);
+    if (/\sxlink:/.test(svg) && !/xmlns:xlink=/.test(svg)) errors.push(`logos/${logo.file}: uses xlink: without declaring xmlns:xlink, so it won't parse`);
     const vb = svg.match(/viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
     const w = svg.match(/<svg[^>]*\swidth="([\d.]+)/), h = svg.match(/<svg[^>]*\sheight="([\d.]+)/);
     if (vb) [width, height] = [+vb[1], +vb[2]];
@@ -147,6 +183,7 @@ const brandFiles = files("brands");
 const bankFiles = files("banks");
 const dishFiles = files("dishes");
 const lineFiles = files("lines");
+const techFiles = files("tech");
 
 const brands = brandsData.map((b) => {
   const f = brandFiles.get(b.id);
@@ -198,6 +235,23 @@ const lines = linesData.map((l) => {
 });
 for (const key of lineFiles.keys()) if (!linesData.some((l) => l.id === key)) errors.push(`logos/lines/${key}: not in data/lines.json`);
 
+const techCategories = techData.categories;
+const tech = techData.logos.map(({ files: own, ...l }) => {
+  const logos = {};
+  for (const v of TECH_VARIANTS) {
+    if (!own?.[v]) continue;
+    const f = techFiles.get(own[v].slice("tech/".length, -".svg".length));
+    if (!f) errors.push(`tech ${l.id}: no logos/${own[v]}`);
+    else if (f.format !== "svg") errors.push(`tech ${l.id}: tech logos are SVG`);
+    else logos[v] = describe(f);
+  }
+  return { ...l, logos };
+});
+{
+  const named = new Set(techData.logos.flatMap((l) => Object.values(l.files ?? {})));
+  for (const f of techFiles.values()) if (!named.has(f.file)) errors.push(`logos/${f.file}: not in data/tech.json`);
+}
+
 if (errors.length) {
   console.error(`vnlogos: ${errors.length} problem(s)\n  ` + errors.join("\n  "));
   process.exit(1);
@@ -205,29 +259,31 @@ if (errors.length) {
 
 // ---------- Emit ----------
 
-const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, lines }, null, 2) + "\n";
+const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, lines, techCategories, tech }, null, 2) + "\n";
 if (mode === "--metadata") {
   writeFileSync(metadataPath, metadata);
   process.exit(0);
 }
 
 const banner = `// vnlogos ${pkg.version} · generated by scripts/build.mjs. Do not edit.\n`;
-const data = `const brands = ${JSON.stringify(brands, null, 2)};\nconst banks = ${JSON.stringify(banks, null, 2)};\nconst dishes = ${JSON.stringify(dishes, null, 2)};\nconst lines = ${JSON.stringify(lines, null, 2)};\n`;
+const data = `const brands = ${JSON.stringify(brands, null, 2)};\nconst banks = ${JSON.stringify(banks, null, 2)};\nconst dishes = ${JSON.stringify(dishes, null, 2)};\nconst lines = ${JSON.stringify(lines, null, 2)};\nconst techCategories = ${JSON.stringify(techCategories)};\nconst tech = ${JSON.stringify(tech)};\n`;
 const core = readFileSync(join(root, "src/core.js"), "utf8");
-const exportNames = ["getBrand", "getBank", "getDish", "getLine", "logoUrl", "tokens", "matchBrand"];
+const exportNames = ["getBrand", "getBank", "getDish", "getLine", "getTech", "logoUrl", "tokens", "matchBrand"];
 
 writeFileSync(join(dist, "meta.json"), metadata);
-writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines };\n");
+writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech };\n");
 writeFileSync(
   join(dist, "index.cjs"),
   banner + '"use strict";\n' + data + core.replace(/^export function /gm, "function ") +
-    `\nmodule.exports = { brands, banks, dishes, lines, ${exportNames.join(", ")} };\n`,
+    `\nmodule.exports = { brands, banks, dishes, lines, techCategories, tech, ${exportNames.join(", ")} };\n`,
 );
 
 const brandIds = brands.map((b) => JSON.stringify(b.id)).join(" | ");
 const bankIds = banks.map((b) => JSON.stringify(b.id)).join(" | ");
 const dishIds = dishes.map((d) => JSON.stringify(d.id)).join(" | ");
 const lineIds = lines.map((l) => JSON.stringify(l.id)).join(" | ");
+const techIds = tech.map((l) => JSON.stringify(l.id)).join(" | ");
+const techSlugs = techCategories.map((c) => JSON.stringify(c.slug)).join(" | ");
 writeFileSync(
   join(dist, "index.d.ts"),
   banner +
@@ -235,6 +291,8 @@ writeFileSync(
 export type BankId = ${bankIds};
 export type DishId = ${dishIds};
 export type LineId = ${lineIds};
+export type TechId = ${techIds};
+export type TechCategorySlug = ${techSlugs};
 
 export interface LogoFile {
   /** Path under the package's logos folder (and a copied one): "brands/gs25.png". */
@@ -259,8 +317,6 @@ export interface Brand {
   /** Words that rule the brand out: Prime (tiles) is not "AMAZON PRIME". */
   notWith?: string[];
   category: string;
-  /** Merchant category codes the brand usually charges under. */
-  mccs: string[];
   /** The brand's official homepage in Vietnam. */
   website?: string;
   /** Square PNG tile. */
@@ -322,15 +378,42 @@ export interface Line {
   logo: LogoFile;
 }
 
+export interface TechCategory {
+  slug: TechCategorySlug;
+  /** English name: "Languages", "Cloud & hosting". */
+  name: string;
+}
+
+export interface Tech {
+  id: TechId;
+  /** "Python", "Next.js". */
+  name: string;
+  /** Other names people search for: "py", "nextjs". */
+  aliases: string[];
+  /** Group slugs (see \`techCategories\`), the main one first. */
+  categories: TechCategorySlug[];
+  /** Brand colour, "#RRGGBB", or null when the logo has none of its own. */
+  hex: string | null;
+  /** The project's or company's homepage. */
+  website: string | null;
+  /** The owner's brand or logo guidelines. */
+  guidelines: string | null;
+  /** SVG files: \`icon\` in colour, \`mono\` in one colour (use it as a mask), \`dark\` for dark backgrounds. */
+  logos: { icon: LogoFile; mono?: LogoFile; dark?: LogoFile };
+}
+
 export declare const brands: Brand[];
 export declare const banks: Bank[];
 export declare const dishes: Dish[];
 export declare const lines: Line[];
+export declare const techCategories: TechCategory[];
+export declare const tech: Tech[];
 export declare function getBrand(id: BrandId | (string & {})): Brand | undefined;
 export declare function getBank(id: BankId | (string & {})): Bank | undefined;
 export declare function getDish(id: DishId | (string & {})): Dish | undefined;
 export declare function getLine(id: LineId | (string & {})): Line | undefined;
-export declare function logoUrl(entry: Brand | Bank | Dish | Line | undefined, baseUrl?: string, variant?: "color" | "mono" | "icon" | "seal"): string | undefined;
+export declare function getTech(id: TechId | (string & {})): Tech | undefined;
+export declare function logoUrl(entry: Brand | Bank | Dish | Line | Tech | undefined, baseUrl?: string, variant?: "color" | "mono" | "icon" | "seal" | "dark"): string | undefined;
 export declare function tokens(text: string): string[];
 export declare function matchBrand(merchant: string): Brand | undefined;
 `,
@@ -345,12 +428,13 @@ function emitInline(kind, key, logo) {
   const bytes = readFileSync(join(root, "logos", logo.file));
   const mime = logo.format === "svg" ? "image/svg+xml" : "image/png";
   writeFileSync(join(dist, "inline", kind, `${key}.js`), `export default ${JSON.stringify(`data:${mime};base64,${bytes.toString("base64")}`)};\n`);
-  inline.push({ name: { brands: "brand", banks: "bank", dishes: "dish", lines: "line" }[kind] + camel(key), path: `./${kind}/${key}.js` });
+  inline.push({ name: { brands: "brand", banks: "bank", dishes: "dish", lines: "line", tech: "tech" }[kind] + camel(key), path: `./${kind}/${key}.js` });
 }
 for (const b of brands) if (b.logo) emitInline("brands", b.id, b.logo);
 for (const b of banks) for (const [variant, logo] of Object.entries(b.logos)) emitInline("banks", variant === "mono" ? `${b.id}-mono` : b.id, logo);
 for (const d of dishes) for (const [variant, logo] of Object.entries(d.logos)) emitInline("dishes", variant === "seal" ? `${d.id}-seal` : d.id, logo);
 for (const l of lines) emitInline("lines", l.id, l.logo);
+for (const l of tech) for (const [variant, logo] of Object.entries(l.logos)) emitInline("tech", variant === "icon" ? l.id : `${l.id}-${variant}`, logo);
 
 writeFileSync(join(dist, "inline/index.js"), banner + inline.map((e) => `export { default as ${e.name} } from ${JSON.stringify(e.path)};`).join("\n") + "\n");
 writeFileSync(join(dist, "inline/index.d.ts"), banner + inline.map((e) => `/** data: URI */\nexport declare const ${e.name}: string;`).join("\n") + "\n");
@@ -362,7 +446,7 @@ writeFileSync(
   join(dist, "react.d.ts"),
   banner +
     `import type { ReactElement, ReactNode, HTMLAttributes, ImgHTMLAttributes } from "react";
-import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId } from "./index.js";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "./index.js";
 
 export declare function LogoProvider(props: { baseUrl: string; children?: ReactNode }): ReactElement;
 
@@ -391,6 +475,31 @@ export interface BankLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
 }
 export declare function BankLogo(props: BankLogoProps): ReactElement | null;
 
+export interface BankMarqueeProps extends Omit<HTMLAttributes<HTMLDivElement>, "children" | "color"> {
+  /** Banks to show, in order. Default: every bank with a logo. */
+  banks?: (BankId | Bank | (string & {}))[];
+  /** Px per second. Default 40; 0 stands still. */
+  speed?: number;
+  /** Default "left". With two or more rows, every other row runs the opposite way. */
+  direction?: "left" | "right";
+  /** Default 1. */
+  rows?: number;
+  /** One colour through a CSS mask; leaves out banks without oneColour. */
+  mono?: boolean;
+  /** Colour for mono. Default: currentColor. */
+  color?: string;
+  /** Logo height in px. Default 28. */
+  height?: number;
+  /** Space between logos in px. Default 56. */
+  gap?: number;
+  /** Fade the two ends out. Default true. */
+  fade?: boolean;
+  /** Default true. */
+  pauseOnHover?: boolean;
+  baseUrl?: string;
+}
+export declare function BankMarquee(props: BankMarqueeProps): ReactElement | null;
+
 export interface DishLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> {
   dish: DishId | Dish | (string & {});
   /** Side in px. Default 48. */
@@ -415,6 +524,20 @@ export interface LineIconProps extends Omit<HTMLAttributes<HTMLSpanElement>, "ch
 }
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
 export declare function LineIcon(props: LineIconProps): ReactElement | null;
+
+export interface TechLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> {
+  tech: TechId | Tech | (string & {});
+  /** Side in px. Default 48. */
+  size?: number;
+  /** "icon" (default) in colour, "dark" for dark backgrounds, "mono" in one colour through a CSS mask. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: currentColor. */
+  color?: string;
+  src?: string;
+  baseUrl?: string;
+}
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+export declare function TechLogo(props: TechLogoProps): ReactElement | null;
 `,
 );
 
@@ -469,12 +592,25 @@ export interface LineIconProps {
   src?: string;
   baseUrl?: string;
 }
+
+export interface TechLogoProps {
+  tech: TechId | Tech | (string & {});
+  /** Side in px. Default 48. */
+  size?: number;
+  /** "icon" (default) in colour, "dark" for dark backgrounds, "mono" in one colour through a CSS mask. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: currentColor. */
+  color?: string;
+  alt?: string;
+  src?: string;
+  baseUrl?: string;
+}
 `;
 writeFileSync(
   join(dist, "vue.d.ts"),
   banner +
     `import type { DefineComponent, Plugin } from "vue";
-import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId } from "./index.js";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "./index.js";
 ${sharedProps}
 /** Where the logo files are served from, for everything inside it. Default "/logos". */
 export declare const LogoProvider: DefineComponent<{ baseUrl: string }>;
@@ -485,6 +621,8 @@ export declare const BankLogo: DefineComponent<BankLogoProps>;
 export declare const DishLogo: DefineComponent<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
 export declare const LineIcon: DefineComponent<LineIconProps>;
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+export declare const TechLogo: DefineComponent<TechLogoProps>;
 `,
 );
 
@@ -500,7 +638,7 @@ writeFileSync(
   banner +
     `import type { Component, Snippet } from "svelte";
 import type { HTMLAttributes, HTMLImgAttributes } from "svelte/elements";
-import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId } from "../index.js";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "../index.js";
 ${sharedProps.replace(/export interface (\w+) \{/g, (_, name) =>
   `export interface ${name} extends Omit<${name === "BrandTileProps" || name === "LineIconProps" ? "HTMLAttributes<HTMLSpanElement>" : "HTMLImgAttributes"}, "src" | "width" | "height" | "color" | "style"> {\n  style?: string;`)}
 /** Where the logo files are served from, for everything inside it. Default "/logos". */
@@ -512,10 +650,12 @@ export declare const BankLogo: Component<BankLogoProps>;
 export declare const DishLogo: Component<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
 export declare const LineIcon: Component<LineIconProps>;
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+export declare const TechLogo: Component<TechLogoProps>;
 `,
 );
 
 const bankLogos = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0);
 const missing = banks.filter((b) => !b.logos.color).map((b) => b.id);
-console.log(`vnlogos ${pkg.version}: ${brands.length} brands, ${banks.length} banks (${bankLogos} logo files), ${dishes.length} dishes, ${lines.length} line icons` +
+console.log(`vnlogos ${pkg.version}: ${brands.length} brands, ${banks.length} banks (${bankLogos} logo files), ${dishes.length} dishes, ${lines.length} line icons, ${tech.length} tech logos` +
   (missing.length ? ` · no logo yet: ${missing.join(", ")}` : ""));

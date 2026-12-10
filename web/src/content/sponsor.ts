@@ -4,17 +4,26 @@
 // Polar sells the Di sản packs only. Its acceptable use policy forbids donations, sponsorship and
 // advertising, so the sponsor card and gifts are paid by bank transfer, never through Polar.
 
+import offer from "./sponsor-offer.json"
+
+export const OFFER = offer
+
 type Settings = {
   /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */
   contact: string
   /** The paid card at the start of the logo grids and on every logo and icon page. */
   card: { vnd: number; usd: number; days: number; slots: number }
+  /**
+   * The launch offer: book between `from` and `to` (inclusive, YYYY-MM-DD) and write `code` in the
+   * booking, pay one card's price once, and the card stays up `months` months. null ends it.
+   */
+  promo: { code: string; from: string; to: string; months: number } | null
   /** GitHub user with a live Sponsors profile; empty hides it. Also uncomment .github/FUNDING.yml. */
   github: string
   /** VietQR from the bank app, under web/public/, with its size in pixels. Published as is. */
   qr: { src: string; width: number; height: number; bank: string; amounts: { vnd: number; en: string; vi: string }[] } | null
   /** Numbers from the stats page and the dates they cover. Updated by hand. */
-  audience: { en: string; vi: string; views: number; vn: number; acted: number }
+  audience: { en: string; vi: string; days: number; views: number; vn: number; acted: number }
   /** The booked cards, shown from `from` to `to` (inclusive, YYYY-MM-DD). Logo under web/public/. */
   sponsors: Sponsor[]
 }
@@ -32,7 +41,9 @@ export type Sponsor = {
 
 export const SPONSOR: Settings = {
   contact: "",
-  card: { vnd: 299000, usd: 12, days: 30, slots: 2 },
+  // Price, slots and the launch offer live in sponsor-offer.json, which the Worker reads too.
+  card: offer.card,
+  promo: offer.promo,
   github: "",
   // Techcombank, cropped from the app's "share QR" screen.
   // `amounts` are only suggestions shown beside the code: the QR itself carries no amount.
@@ -45,11 +56,12 @@ export const SPONSOR: Settings = {
     ],
   },
   audience: {
-    en: "29–30 November 2026, the first two days after launch",
-    vi: "29–30/11/2026, hai ngày đầu sau khi ra mắt",
-    views: 1468,
-    vn: 97,
-    acted: 12,
+    en: "29 November – 4 December 2026, the first six days after launch",
+    vi: "29/11–4/12/2026, sáu ngày đầu sau khi ra mắt",
+    days: 6,
+    views: 7667,
+    vn: 94,
+    acted: 8,
   },
   // Example, kept out of the list:
   // { id: "acme", name: "Acme", kind: "paid", url: "https://acme.dev", logo: "/sponsor/logos/acme.svg",
@@ -57,12 +69,19 @@ export const SPONSOR: Settings = {
   sponsors: [],
 }
 
+/** The launch offer if it runs on `day` (YYYY-MM-DD), else null. */
+export const promoOn = (day: string) => (SPONSOR.promo && SPONSOR.promo.from <= day && day <= SPONSOR.promo.to ? SPONSOR.promo : null)
+
+/** "2026-12-16" → "16/12/2026" in Vietnamese, "16 December 2026" in English. */
+export const promoDate = (day: string, vi: boolean) =>
+  new Date(`${day}T00:00:00`).toLocaleDateString(vi ? "vi-VN" : "en-GB", vi ? { day: "2-digit", month: "2-digit", year: "numeric" } : { day: "numeric", month: "long", year: "numeric" })
+
 /** Sponsors running on `day` (YYYY-MM-DD). */
 export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from <= day && day <= s.to)
 
 /**
- * Sample cards for the home grid while there are few sponsors: what kind of product fits, each with
- * one of our line icons on a gold coin as its logo, under the sponsor label. Real sponsors take their place.
+ * What kind of product fits a sponsor card, each with one of our line icons. The icons are the gold
+ * coins at the top of /sponsor/; the home grid shows only real sponsors.
  */
 export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { en: string; vi: string } }[] = [
   { icon: "khue-van-cac", name: { en: "Coding courses", vi: "Khoá học lập trình" }, line: { en: "Your course or bootcamp could sit here.", vi: "Khoá học, bootcamp của bạn có thể ở đây." } },
@@ -70,6 +89,7 @@ export const SAMPLES: { icon: string; name: { en: string; vi: string }; line: { 
   { icon: "gom-bat-trang", name: { en: "Developer tools", vi: "Công cụ cho dev" }, line: { en: "APIs, SDKs and tools people build with.", vi: "API, SDK và công cụ để làm sản phẩm." } },
   { icon: "dinh-dinh-bang-tu-son", name: { en: "Communities & events", vi: "Cộng đồng & sự kiện" }, line: { en: "Meetups, conferences, hackathons.", vi: "Meetup, hội thảo, hackathon." } },
   { icon: "cho-ben-thanh", name: { en: "Tech hiring", vi: "Tuyển dụng IT" }, line: { en: "Reach developers while they work.", vi: "Gặp dev đúng lúc họ đang làm việc." } },
+  { icon: "chua-mot-cot", name: { en: "Fintech & payments", vi: "Fintech & thanh toán" }, line: { en: "Payment APIs developers ship with.", vi: "API thanh toán để dev tích hợp." } },
 ]
 
 /** Di sản previews, served from the private R2 bucket at /art/pro/<path>.png (worker/index.js), with their names. */

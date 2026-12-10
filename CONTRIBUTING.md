@@ -10,7 +10,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
    - Bank: `logos/banks/<id>.svg` (preferred) or `.png` at most 240 px high. If a one-colour fill would paint over a detail (HSBC's white square), add a mask version without it as `logos/banks/<id>-mono.svg`. If the logo sits on a solid box and can't be drawn in one colour, set `"oneColour": false`.
    - SVGs must not contain scripts or event handlers.
 3. **Add the data.**
-   - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`, `mccs`.
+   - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`.
    - Bank, in `data/banks.json`: `id`, `name`, `color`, `accent`, `cardsUrl`.
 4. **Run the checks.**
 
@@ -28,6 +28,12 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
 Never add back a logo listed in `data/removed.json`: its owner asked for it to be removed, and `npm test` fails if it returns. Read [TRADEMARKS.md](TRADEMARKS.md) for what the logos may and may not be used for.
 
 Only use official sources: the brand's website or press kit, its App Store / Google Play icon, or Wikimedia Commons. Don't submit AI-generated, restyled or promotional (seasonal) versions. Redraw a logo only when the owner publishes no vector: trace the official image exactly, without changing shapes or colours, mark it `"method": "redrawn"` with the source link, and say so in the pull request.
+
+## Add a tech logo · Thêm logo công nghệ
+
+1. Put the official SVG in `logos/tech/<id>.svg`, from the project's own site, press kit or repository. Add `<id>-mono.svg` (one colour, drawn in `currentColor`) and `<id>-dark.svg` (for dark backgrounds) when the owner publishes them.
+2. Add the entry to `logos` in `data/tech.json`: `id`, `name`, `aliases`, `categories` (slugs from `categories` at the top, the main one first), `hex` (`#RRGGBB` upper-case, or `null`), `website` and `guidelines` (https, or `null`) and `files` (`{ "icon": "tech/<id>.svg", "mono": …, "dark": … }`).
+3. The id must not be taken by a bank, brand or dish: the Go language is `golang` because `go` is GO! the supermarket. `npm test` checks the ids, the files and the groups.
 
 ## Add a dish · Thêm món ăn
 

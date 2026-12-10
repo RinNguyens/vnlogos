@@ -6,7 +6,7 @@
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs
 //   public/meta.json, sitemap.xml, robots.txt, .nojekyll
-//   src/generated/        meta.json (every entry), site.json (version, stars, svg map)
+//   src/generated/        meta.json (every entry but tech), site.json (version, stars, svg map), tech.json
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -22,7 +22,7 @@ const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 // Di sản provinces on sale (each has a page at /di-san/<id>/); written by premium/heritage/tools/publish_pro.py.
 const heritage = JSON.parse(readFileSync(join(root, "extra/pro/pro.json"), "utf8")).editions;
-const { brands, banks, dishes, lines } = meta;
+const { brands, banks, dishes, lines, tech: techLogos, techCategories, ...rest } = meta;
 
 for (const d of ["logos", "thumbs", "svg", "r"]) rmSync(join(pub, d), { recursive: true, force: true });
 mkdirSync(gen, { recursive: true });
@@ -30,6 +30,7 @@ mkdirSync(gen, { recursive: true });
 // ---- Files
 cpSync(join(root, "logos"), join(pub, "logos"), { recursive: true });
 writeFileSync(join(pub, "meta.json"), JSON.stringify(meta));
+
 writeFileSync(join(pub, ".nojekyll"), "");
 
 let sips = true;
@@ -67,18 +68,41 @@ for (const { name, title, description, content } of registryItems(root, meta)) {
   }));
   items.push({ name, type: "registry:component", title, description, files: [file] });
 }
+// ---- Studio components (web/src/bits/): each is one self-contained file, served as a registry
+// item at vnlogos.com/r/studio/<id>.json. The first comment line of the file is "Name: what it does".
+const bitsDir = join(root, "web/src/bits");
+const bits = existsSync(bitsDir) ? readdirSync(bitsDir).filter((f) => f.endsWith(".tsx")).sort() : [];
+mkdirSync(join(pub, "r", "studio"), { recursive: true });
+for (const f of bits) {
+  const content = readFileSync(join(bitsDir, f), "utf8");
+  const [, title, description] = content.match(/^\/\/ (\w+): (.+)$/m) || [];
+  if (!title) throw new Error(`web/src/bits/${f}: the first line must be "// Name: what it does"`);
+  writeFileSync(join(pub, "r", "studio", f.replace(/\.tsx$/, ".json")), JSON.stringify({
+    $schema: "https://ui.shadcn.com/schema/registry-item.json", name: f.replace(/\.tsx$/, ""), type: "registry:component", title, description,
+    files: [{ path: `vnlogos/${f}`, type: "registry:component", content }],
+  }));
+}
+// Studio pages are prerendered but stay out of the sitemap while the section is a preview.
+const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits.map((f) => `studio/${f.replace(/\.tsx$/, "")}/`)];
+
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "icons/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
-  ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`)];
+const paths = ["", "docs/", "icons/", "payments/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
+  ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.flatMap((p) => [p, `vi/${p}`]).map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: ${SITE}sitemap.xml\n`);
 
 // ---- Data for the app
 const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(5000) })
   .then((r) => (r.ok ? r.json() : null)).then((j) => j?.stargazers_count ?? null).catch(() => null);
-writeFileSync(join(gen, "meta.json"), JSON.stringify(meta));
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, pages: paths }, null, 2));
+// Every page imports meta.json, so the 1,009 tech logos go apart, in tech.json: only the home Logos
+// browser and the /tech/<id>/ pages load it (web/src/lib/tech.ts).
+writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, lines, ...rest }));
+writeFileSync(join(gen, "tech.json"), JSON.stringify({
+  categories: techCategories,
+  logos: techLogos.map(({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) })),
+}));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, pages: paths, studio: studioPages }, null, 2));
 
-console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);
+console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);

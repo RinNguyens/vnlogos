@@ -4,6 +4,7 @@
 //   banks/<id>.png      colour wordmark, 144 px high (SVGs rasterised)
 //   banks/<id>-mono.png one-colour wordmark, for banks with oneColour
 //   dishes/<id>.png     dish icon, 384 px; dishes/<id>-seal.png the seal
+//   tech/<id>.png       tech logo in colour, 160 px on its long side; -mono (a template image) and -dark too
 // and native/fixtures/match.json: statement names with the brand matchBrand() finds in
 // JavaScript, which the Swift and Kotlin tests must find too.
 // SVGs are rasterised by scripts/rasterize.swift, so this runs on macOS. Unchanged files are
@@ -20,6 +21,7 @@ const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const core = await import(pathToFileURL(join(root, "dist/index.js")).href);
 const BANK_HEIGHT = 144;
 const DISH_SIZE = 384;
+const TECH_SIZE = 160;
 
 const stale = [];
 const jobs = [];
@@ -44,6 +46,12 @@ function file(logo, dest, { height, size }) {
   if (logo.format === "png") return want(dest, logo.file);
   const w = size ?? Math.round((logo.width / logo.height) * height);
   return want(dest, logo.file, [w, size ?? height]);
+}
+
+/** An SVG drawn with its long side `long` px, keeping its shape. */
+function fit(logo, dest, long) {
+  const a = logo.width / logo.height;
+  return want(dest, logo.file, a >= 1 ? [long, Math.max(1, Math.round(long / a))] : [Math.max(1, Math.round(long * a)), long]);
 }
 
 // ---------- Line icons: every shape as path data ----------
@@ -82,12 +90,12 @@ function shapes(svg, id) {
 
 // ---------- Data ----------
 
-const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined && o[k] !== "").map((k) => [k, o[k]]));
+const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined && o[k] !== null && o[k] !== "").map((k) => [k, o[k]]));
 
 const data = {
   version: meta.version,
   brands: meta.brands.map((b) => ({
-    ...pick(b, ["id", "name", "mark", "background", "foreground", "category", "mccs", "aliases", "notWith"]),
+    ...pick(b, ["id", "name", "mark", "background", "foreground", "category", "aliases", "notWith"]),
     ...(b.logo ? { file: file(b.logo, `brands/${b.id}.png`, {}) } : {}),
   })),
   banks: meta.banks.map((b) => {
@@ -107,6 +115,14 @@ const data = {
   lines: meta.lines.map((l) => ({
     ...pick(l, ["id", "name", "province", "provinceName", "region", "oldProvince", "place"]),
     paths: shapes(readFileSync(join(root, "logos", l.logo.file), "utf8"), l.id),
+  })),
+  techCategories: meta.techCategories,
+  tech: meta.tech.map((l) => ({
+    ...pick(l, ["id", "name", "aliases", "categories", "hex", "website"]),
+    icon: fit(l.logos.icon, `tech/${l.id}.png`, TECH_SIZE),
+    ...(l.logos.mono ? { mono: fit(l.logos.mono, `tech/${l.id}-mono.png`, TECH_SIZE) } : {}),
+    ...(l.logos.dark ? { dark: fit(l.logos.dark, `tech/${l.id}-dark.png`, TECH_SIZE) } : {}),
+    aspect: Math.round((l.logos.icon.width / l.logos.icon.height) * 1000) / 1000,
   })),
 };
 
@@ -129,7 +145,7 @@ writeIfChanged(join(out, "vnlogos.json"), json);
 writeIfChanged(join(root, "native/fixtures/match.json"), fixtures);
 
 // Files of logos that are gone.
-for (const dir of ["brands", "banks", "dishes"]) {
+for (const dir of ["brands", "banks", "dishes", "tech"]) {
   if (!existsSync(join(out, dir))) continue;
   for (const name of readdirSync(join(out, dir))) {
     if (keep.has(`${dir}/${name}`)) continue;
@@ -147,5 +163,5 @@ if (check) {
 } else {
   if (jobs.length) execFileSync("swift", [join(root, "scripts/rasterize.swift")], { input: jobs.join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"] });
   const paths = data.lines.reduce((n, l) => n + l.paths.length, 0);
-  console.log(`native/assets: ${data.brands.length} brands, ${data.banks.length} banks, ${data.dishes.length} dishes, ${data.lines.length} line icons (${paths} paths) · ${stale.length} files written · ${match.length} match cases`);
+  console.log(`native/assets: ${data.brands.length} brands, ${data.banks.length} banks, ${data.dishes.length} dishes, ${data.lines.length} line icons (${paths} paths), ${data.tech.length} tech logos · ${stale.length} files written · ${match.length} match cases`);
 }

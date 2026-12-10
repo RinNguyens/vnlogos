@@ -1,0 +1,42 @@
+// Firebase logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDMyMiI+PHRpdGxlPkZpcmViYXNlPC90aXRsZT48cGF0aCBmaWxsPSIjZmY5MTAwIiBkPSJNODAuMTggMzEyLjI5NWMxMy40NTUgNS40MTQgMjguMDUgOC42MjggNDMuMzc2IDkuMTYzYTEyNy41IDEyNy41IDAgMCAwIDU4LjA5OC0xMS43MWMtMjEuMTQ1LTguMzA3LTQwLjI5NC0yMC40NTUtNTYuNjM4LTM1LjU2LTEwLjU5NCAxNi45NjMtMjYuMjYzIDMwLjM2LTQ0LjgzNSAzOC4xMDciLz48cGF0aCBmaWxsPSIjZmZjNDAwIiBkPSJNMTI1LjAxMyAyNzQuMTkzYy0zNy4zMDctMzQuNTA0LTU5LjkzOS04NC40NDQtNTguMDI2LTEzOS4yMTguMDYyLTEuNzguMTU2LTMuNTU3LjI2Ni01LjMzNGE5Ni42MyA5Ni42MyAwIDAgMC01MC40NTYuNTI4QzYuODM4IDE0Ny42MTQuODI4IDE2Ny42My4wNzkgMTg5LjA2OS0xLjg1MyAyNDQuNDAzIDMxLjYzMiAyOTIuNzUgODAuMTc4IDMxMi4zYzE4LjU3Mi03Ljc0NyAzNC4yNC0yMS4xMyA0NC44MzUtMzguMTA3Ii8+PHBhdGggZmlsbD0iI2ZmOTEwMCIgZD0iTTEyNS4wMTUgMjc0LjE5MWM4LjY3NC0xMy44OCAxMy45MzMtMzAuMTU0IDE0LjU0NS00Ny42ODcgMS42MS00Ni4xMi0yOS4zOTQtODUuNzk0LTcyLjMwNi05Ni44NjUtLjExIDEuNzc3LS4yMDMgMy41NTUtLjI2NSA1LjMzNC0xLjkxMyA1NC43NzUgMjAuNzE5IDEwNC43MTQgNTguMDI2IDEzOS4yMTgiLz48cGF0aCBmaWxsPSIjZGQyYzAwIiBkPSJNMTM0Ljc2MSAwYy0yNC40NCAxOS41OC00My43MzggNDUuMzk2LTU1LjQxNCA3NS4xMzZhMTgwLjUgMTgwLjUgMCAwIDAtMTIuMTEzIDU0LjUxNWM0Mi45MTIgMTEuMDcgNzMuOTE3IDUwLjc0NSA3Mi4zMDYgOTYuODY1LS42MTIgMTcuNTMyLTUuODg3IDMzLjc5LTE0LjU0NSA0Ny42ODdhMTgwLjcgMTgwLjcgMCAwIDAgNTYuNjM3IDM1LjU2YzQyLjQ0MS0xOS42MTggNzIuNTUzLTYxLjgzMyA3NC4yOTctMTExLjc2NCAxLjEyOS0zMi4zNTEtMTEuMy02MS4xODQtMjguODY0LTg1LjUyMUMyMDguNTE3IDg2LjczOCAxMzQuNzYgMCAxMzQuNzYgMCIvPjwvc3ZnPgo=";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTkuNDU1IDguMzY5Yy0uNTM4LS43NDgtMS43NzgtMi4yODUtMy42ODEtNC41NjlhNDQ3IDQ0NyAwIDAgMC0xLjg4NC0yLjI0NWwtLjQ4OC0uNTc2LS4yMDctLjI0NS0uMTEzLS4xMzMtLjAyMi0uMDMyLS4wMS0uMDA1TDEyLjU3IDBsLS42MDkuNDg4YTEzLjM0IDEzLjM0IDAgMCAwLTMuNjgxIDQuNjQgMTEuNCAxMS40IDAgMCAwLTEuMDQzIDMuMTc2IDEyIDEyIDAgMCAwLS4xMjEuNzM4IDExIDExIDAgMCAwLS42MzItLjAzM2wtLjA1OS0uMDAzYTcuNSA3LjUgMCAwIDAtMi4yOC4yNzRsLS4zMTcuMDg5LS4xNjMuMjg2YTkuNiA5LjYgMCAwIDAtMS4yNTIgNC40MTYgOS41MyA5LjUzIDAgMCAwIDEuNTgzIDUuNjI1IDkuNTcgOS41NyAwIDAgMCA0LjQyIDMuNjExbC4yMzYuMDk1LjA3MS4wMjUuMDAzLS4wMDFhOS42IDkuNiAwIDAgMCAyLjk0MS41NjhxLjE3MS4wMDYuMzQyLjAwNmE5LjUgOS41IDAgMCAwIDMuNjktLjc0MmwuMDA4LjAwNC4zMTMtLjE0NWE5LjYzIDkuNjMgMCAwIDAgMy45MjctMy4zMzUgOS42IDkuNiAwIDAgMCAxLjY0MS01LjA0MmMuMDc1LTIuMTYxLS42NDMtNC4zMDQtMi4xMzMtNi4zNzFtLTcuMDgzIDYuNjk1Yy4zMjggMS4yNDQuMjY0IDIuNDQtLjE5MSAzLjU1OC0xLjEzNS0xLjEyLTEuOTY3LTIuMzUyLTIuNDc1LTMuNjY1LS41NDMtMS40MDQtLjg3LTIuNzQtLjk3NC0zLjk3NS40OC4xNTcuOTIyLjM2NiAxLjMxNS42MjIgMS4xMzIuNzM3IDEuOTE0IDEuOTAyIDIuMzI1IDMuNDYxem0uMjA3IDYuMDIyYy40ODIuMzY4Ljk5LjcxMiAxLjUxMyAxLjAyOGE3LjkgNy45IDAgMCAxLTIuMzY5LjI3MyA4IDggMCAwIDEtLjM3My0uMDIyIDkgOSAwIDAgMCAxLjIyOC0xLjI3OXptMS4zNDctNi40MzFjLS41MTYtMS45NTctMS41MjctMy40MzctMy4wMDItNC4zOThhNy40IDcuNCAwIDAgMC0yLjE5NC0uOTUgOSA5IDAgMCAxIC4wODktLjcxMyAxMS42IDExLjYgMCAwIDEgLjkxLTIuNzY1bC4wMDQtLjAwOGMuMTc3LS4zNTguMzc2LS43MTkuNjEtMS4xMDVsLjA5Mi0uMTUyLS4wMDMtLjAwMWExMS43IDExLjcgMCAwIDEgMS45NDItMi4zMTFsLjI4OC4zNDFjLjY3Mi43OTYgMS4zMDQgMS41NDggMS44NzggMi4yMzcgMS4yOTEgMS41NDkgMi45NjYgMy41ODMgMy42MTIgNC40OCAxLjI3NyAxLjc3MSAxLjg5MyAzLjU3OSAxLjgzIDUuMzc1YTcuOTcgNy45NyAwIDAgMS0zLjk5NSA2LjY0MSAxNS41IDE1LjUgMCAwIDEtMi41MzktMS41OTljLjc5LTEuNTc1Ljk1Mi0zLjI4LjQ3OS01LjA3MnptLTIuNTc1IDUuMzk3YTcuOSA3LjkgMCAwIDEtMi4wOSAxLjg1NiA2IDYgMCAwIDEtLjI0My0uMDkzbC0uMDY1LS4wMjZhNy45NyA3Ljk3IDAgMCAxLTMuNjM1LTMuMDEgNy45NCA3Ljk0IDAgMCAxLTEuMjk4LTQuNjUzIDcuOSA3LjkgMCAwIDEgLjg4Mi0zLjM3OXEuNDc2LS4xMDUuOTYtLjEzMWwuMDg0LS4wMDJxLjI0NS0uMDA1LjQ3OCAwIC4zNDEuMDE3LjY3Ny4wN2MuMDczIDEuNTEzLjQ0NSAzLjE0NSAxLjEwNSA0Ljg1Mi42MzcgMS42NDQgMS42OTQgMy4xNjIgMy4xNDQgNC41MTV6Ii8+PC9zdmc+Cg==\") center / contain no-repeat";
+
+export type FirebaseLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Firebase, brand colour #DD2C00. */
+export function FirebaseLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Firebase", style, ...props }: FirebaseLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default FirebaseLogo;

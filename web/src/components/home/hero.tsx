@@ -71,15 +71,15 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
       <div className="hm-enter relative z-[1] min-w-0">
         <Badge variant="outline" className="h-auto gap-2 border-input bg-panel py-1.5 pr-3 pl-2.5 font-mono text-xs font-medium text-muted-foreground">
           <i className="hm-star size-2 bg-vermilion" aria-hidden="true" />
-          {t(`Made in Vietnam · ${ALL} logos & icons · MIT`, `Làm tại Việt Nam · ${ALL} logo & icon · MIT`)}
+          {t(`Made in Vietnam · ${ALL} Vietnamese logos & icons · MIT`, `Làm tại Việt Nam · ${ALL} logo & icon Việt · MIT`)}
         </Badge>
         <h1 id="hero-title" className="mt-5.5 mb-2.5 text-[36px] leading-[1.02] font-bold tracking-[-0.04em] text-balance sm:text-[clamp(38px,4.9vw,62px)]">
           {t("Vietnamese logos and icons, ready for your app", "Logo và icon Việt Nam, sẵn sàng cho app của bạn")}
         </h1>
         <p className="mb-4.5 text-[clamp(18px,1.8vw,22px)] tracking-[-0.01em] text-gold italic">{t("Brands, food, cafés, banks and places", "Thương hiệu, quán ăn, cà phê, ngân hàng, địa danh")}</p>
         <p className="mb-6.5 max-w-[32em] text-[15.5px] text-pretty text-muted-foreground">
-          {t(`${brands.length} brands, from street stalls and cafés to shops, airlines and apps, plus ${banks.length} banks, ${dishes.length} hand-drawn dishes and ${lines.length} line icons of places across the country. Download a file, restyle a dish or line icon in Logo Studio, or add a React component with one command.`,
-            `${brands.length} thương hiệu, từ xe đồ ăn đường phố, quán cà phê đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về, chỉnh món ăn hay line icon trong Logo Studio, hoặc thêm component React bằng một lệnh.`)}
+          {t(`${brands.length} brands, from street stalls and cafés to shops, airlines and apps, plus ${banks.length} banks, ${dishes.length} hand-drawn dishes and ${lines.length} line icons of places across the country. Download a file or add a React component with one command.`,
+            `${brands.length} thương hiệu, từ xe đồ ăn đường phố, quán cà phê đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về hoặc thêm component React bằng một lệnh.`)}
         </p>
         <form role="search" action="#logos" id="hero-find" onSubmit={submit} className="w-full max-w-[460px]">
           <label className="sr-only" htmlFor="hero-q">{t("Search logos", "Tìm logo")}</label>

@@ -1,0 +1,15 @@
+# Bank logos that were small PNGs are now hand-redrawn SVGs (Dec 2026). Old links, from sites that
+# load the files from vnlogos.com, keep working. The npm and CDN copies of older versions still
+# hold the PNGs.
+/logos/banks/bab.png /logos/banks/bab.svg 301
+/logos/banks/bab-mono.png /logos/banks/bab-mono.svg 301
+/logos/banks/bidv.png /logos/banks/bidv.svg 301
+/logos/banks/bvb.png /logos/banks/bvb.svg 301
+/logos/banks/bvbh.png /logos/banks/bvbh.svg 301
+/logos/banks/hdb.png /logos/banks/hdb.svg 301
+/logos/banks/klb.png /logos/banks/klb.svg 301
+/logos/banks/ocb.png /logos/banks/ocb.svg 301
+/logos/banks/tpb.png /logos/banks/tpb.svg 301
+/logos/banks/vbb.png /logos/banks/vbb.svg 301
+/logos/banks/vbb-mono.png /logos/banks/vbb-mono.svg 301
+/logos/banks/vcb.png /logos/banks/vcb.svg 301

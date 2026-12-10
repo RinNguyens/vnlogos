@@ -1,0 +1,43 @@
+// Bugsnag logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHRpdGxlPkJ1Z1NuYWc8L3RpdGxlPjxwYXRoIGZpbGw9IiM4NGE3ZmYiIGQ9Ik02LjczMSA2LjczMWgyNDIuNTM4djI0Mi41NEg2LjczMXoiLz48cGF0aCBmaWxsPSIjMTczNjQ3IiBkPSJNMjQyLjUzOCAxMy40NnYyMjkuMDgySDEzLjQ2MlYxMy40NnpNMjU2IDBIMHYyNTZoMjU2eiIvPjxwYXRoIGZpbGw9IiMxNzM2NDciIGQ9Im05NS42NiAzNi4wODEgOS42NDMgNS42MjYuMDc4IDc1Ljk4NWgyMi45NzhjMjcuNTMzLS4yIDM4LjU0IDE3Ljg5IDM4Ljc4NCAzNi41MzcuMzMyIDI1LjE1My0yNi40NzYgNDMuNjg1LTUzLjI4MiAzMS4xMDctMTEuNTU4LTUuNDIxLTIwLjQ3Mi0xOC44MTgtMjAuODM5LTMxLjYxNWwtLjAxMi0xLjAzNC0uMDMyLTIyLjYySDc4LjMzdjIwLjQxYy0uNjYzIDI0LjYgMTcuNzY0IDUwLjM4NiA0OC44NzUgNTIuOTkgMzEuMjE4IDIuNjE1IDU1LjQ4Mi0xOS42NjIgNTUuNDgyLTUwLjIzMyAwLTI4Ljg3OS0yMC4xOS00OC45OC00OS4wNy00OC45OGgtNy45MjRsLjAwMi0xMi45NWg1LjI4NmMzNS42MDIuMDQ5IDYwLjczIDIzLjQ1NSA2My43NzQgNTUuMzkgMy40NTkgMzYuMjY4LTIzLjEyNSA2OS4wMDgtNjEuNDIgNjkuMzU3aC0xLjE2NWMtNDEuNzMxIDAtNjUuNDUtMjkuNDE1LTY1LjQ4OC02My4zMjF2LTM1LjAzM2gyNi42ODRsLS4wNzItNjMuMjk5LTE0LjExIDcuMDZ2NDMuMTMzaC0xMi4wOVY1Mi42MTl6bTM0LjUyOSA5My45ODdoLTI0LjY3NnYyMi42NDhjLS4wMDMgMTQuMyAxMS45MTcgMjUuMzM0IDI2LjIxOCAyNS4zNCAxNC4wNDUuMDAyIDIzLjQ4Ny0xMS40OTMgMjMuNTA2LTIyLjg3OGwtLjAwOC0uNjJjLjAwMi0xNC4zLTEwLjc0Mi0yNC40ODgtMjUuMDQtMjQuNDltLjYxNyAxNC4yMTRhOS42MzcgOS42MzcgMCAxIDEgMCAxOS4yNzQgOS42MzcgOS42MzcgMCAwIDEgMC0xOS4yNzQiLz48L3N2Zz4K";
+const dark = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHByZXNlcnZlQXNwZWN0UmF0aW89InhNaWRZTWlkIiB2aWV3Qm94PSIwIDAgMjU2IDI1NiI+PHRpdGxlPkJ1Z1NuYWc8L3RpdGxlPjxwYXRoIGZpbGw9IiM4NGE3ZmYiIGQ9Ik02LjczMSA2LjczMWgyNDIuNTM4djI0Mi41NEg2LjczMXoiLz48cGF0aCBmaWxsPSIjZmZmZmZmIiBkPSJNMjQyLjUzOCAxMy40NnYyMjkuMDgySDEzLjQ2MlYxMy40NnpNMjU2IDBIMHYyNTZoMjU2eiIvPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Im05NS42NiAzNi4wODEgOS42NDMgNS42MjYuMDc4IDc1Ljk4NWgyMi45NzhjMjcuNTMzLS4yIDM4LjU0IDE3Ljg5IDM4Ljc4NCAzNi41MzcuMzMyIDI1LjE1My0yNi40NzYgNDMuNjg1LTUzLjI4MiAzMS4xMDctMTEuNTU4LTUuNDIxLTIwLjQ3Mi0xOC44MTgtMjAuODM5LTMxLjYxNWwtLjAxMi0xLjAzNC0uMDMyLTIyLjYySDc4LjMzdjIwLjQxYy0uNjYzIDI0LjYgMTcuNzY0IDUwLjM4NiA0OC44NzUgNTIuOTkgMzEuMjE4IDIuNjE1IDU1LjQ4Mi0xOS42NjIgNTUuNDgyLTUwLjIzMyAwLTI4Ljg3OS0yMC4xOS00OC45OC00OS4wNy00OC45OGgtNy45MjRsLjAwMi0xMi45NWg1LjI4NmMzNS42MDIuMDQ5IDYwLjczIDIzLjQ1NSA2My43NzQgNTUuMzkgMy40NTkgMzYuMjY4LTIzLjEyNSA2OS4wMDgtNjEuNDIgNjkuMzU3aC0xLjE2NWMtNDEuNzMxIDAtNjUuNDUtMjkuNDE1LTY1LjQ4OC02My4zMjF2LTM1LjAzM2gyNi42ODRsLS4wNzItNjMuMjk5LTE0LjExIDcuMDZ2NDMuMTMzaC0xMi4wOVY1Mi42MTl6bTM0LjUyOSA5My45ODdoLTI0LjY3NnYyMi42NDhjLS4wMDMgMTQuMyAxMS45MTcgMjUuMzM0IDI2LjIxOCAyNS4zNCAxNC4wNDUuMDAyIDIzLjQ4Ny0xMS40OTMgMjMuNTA2LTIyLjg3OGwtLjAwOC0uNjJjLjAwMi0xNC4zLTEwLjc0Mi0yNC40ODgtMjUuMDQtMjQuNDltLjYxNyAxNC4yMTRhOS42MzcgOS42MzcgMCAxIDEgMCAxOS4yNzQgOS42MzcgOS42MzcgMCAwIDEgMC0xOS4yNzQiLz48L3N2Zz4K";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48ZGVmcz48bWFzayBpZD0iYnVnc25hZy1tb25vLWN1dCIgbWFza1VuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeD0iMCIgeT0iMCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiPjxnIGZpbGw9IiMwMDAiPjx0aXRsZT5CdWdTbmFnPC90aXRsZT48cGF0aCBmaWxsPSIjZmZmIiBkPSJNNi43MzEgNi43MzFoMjQyLjUzOHYyNDIuNTRINi43MzF6Ii8+PHBhdGggZmlsbD0iIzAwMCIgZD0iTTI0Mi41MzggMTMuNDZ2MjI5LjA4MkgxMy40NjJWMTMuNDZ6TTI1NiAwSDB2MjU2aDI1NnoiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJtOTUuNjYgMzYuMDgxIDkuNjQzIDUuNjI2LjA3OCA3NS45ODVoMjIuOTc4YzI3LjUzMy0uMiAzOC41NCAxNy44OSAzOC43ODQgMzYuNTM3LjMzMiAyNS4xNTMtMjYuNDc2IDQzLjY4NS01My4yODIgMzEuMTA3LTExLjU1OC01LjQyMS0yMC40NzItMTguODE4LTIwLjgzOS0zMS42MTVsLS4wMTItMS4wMzQtLjAzMi0yMi42Mkg3OC4zM3YyMC40MWMtLjY2MyAyNC42IDE3Ljc2NCA1MC4zODYgNDguODc1IDUyLjk5IDMxLjIxOCAyLjYxNSA1NS40ODItMTkuNjYyIDU1LjQ4Mi01MC4yMzMgMC0yOC44NzktMjAuMTktNDguOTgtNDkuMDctNDguOThoLTcuOTI0bC4wMDItMTIuOTVoNS4yODZjMzUuNjAyLjA0OSA2MC43MyAyMy40NTUgNjMuNzc0IDU1LjM5IDMuNDU5IDM2LjI2OC0yMy4xMjUgNjkuMDA4LTYxLjQyIDY5LjM1N2gtMS4xNjVjLTQxLjczMSAwLTY1LjQ1LTI5LjQxNS02NS40ODgtNjMuMzIxdi0zNS4wMzNoMjYuNjg0bC0uMDcyLTYzLjI5OS0xNC4xMSA3LjA2djQzLjEzM2gtMTIuMDlWNTIuNjE5em0zNC41MjkgOTMuOTg3aC0yNC42NzZ2MjIuNjQ4Yy0uMDAzIDE0LjMgMTEuOTE3IDI1LjMzNCAyNi4yMTggMjUuMzQgMTQuMDQ1LjAwMiAyMy40ODctMTEuNDkzIDIzLjUwNi0yMi44NzhsLS4wMDgtLjYyYy4wMDItMTQuMy0xMC43NDItMjQuNDg4LTI1LjA0LTI0LjQ5bS42MTcgMTQuMjE0YTkuNjM3IDkuNjM3IDAgMSAxIDAgMTkuMjc0IDkuNjM3IDkuNjM3IDAgMCAxIDAtMTkuMjc0Ii8+PC9nPjwvbWFzaz48L2RlZnM+PHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjI1NiIgaGVpZ2h0PSIyNTYiIGZpbGw9ImN1cnJlbnRDb2xvciIgbWFzaz0idXJsKCNidWdzbmFnLW1vbm8tY3V0KSIvPjwvc3ZnPgo=\") center / contain no-repeat";
+
+export type BugsnagLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Bugsnag, brand colour #173647. */
+export function BugsnagLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Bugsnag", style, ...props }: BugsnagLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default BugsnagLogo;

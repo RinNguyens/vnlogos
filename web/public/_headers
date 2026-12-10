@@ -1,0 +1,18 @@
+# Headers for the static files Cloudflare serves (Workers static assets). Paths the Worker answers
+# itself (/e, /mv/*, /stats/*, /art/*, /api/*, /hooks/*) set their own in worker/.
+
+/*
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=15552000
+
+# Scripts and styles carry a hash in their name; the icons beside them rarely change.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Logos keep their file name when they are redrawn, so an hour, then a refresh in the background.
+/logos/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/thumbs/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/svg/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400

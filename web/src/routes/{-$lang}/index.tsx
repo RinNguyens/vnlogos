@@ -1,18 +1,17 @@
-// Home: hero, rails, numbers, the browsable library, Logo Studio, dishes, the drawing reel, logos
-// in dots, the colour wall, how to use it, ideas, and how to contribute.
+// Home: hero, rails, numbers, the browsable library, dishes, the drawing reel, logos
+// in dots, the industries in dots, how to use it, ideas, and how to contribute.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
-import { ColourWall } from "@/components/home/colour-wall"
 import { Contribute } from "@/components/home/contribute"
 import { Dishes } from "@/components/home/dishes"
 import { DotShow } from "@/components/home/dotshow"
 import { Hero } from "@/components/home/hero"
 import { Ideas } from "@/components/home/ideas"
+import { Nganh } from "@/components/home/nganh"
 import { DrawnReel } from "@/components/home/reel"
 import { reducedMotion } from "@/components/home/section"
 import { Stats, Strip } from "@/components/home/strip"
-import { LogoStudio } from "@/components/home/studio"
 import { Ways } from "@/components/home/ways"
 import { ALL, banks, brands, dishes, lines } from "@/lib/data"
 import { tFor } from "@/lib/i18n"
@@ -25,7 +24,7 @@ export const Route = createFileRoute("/{-$lang}/")({
     return seo({
       lang, path: "",
       title: t("vnlogos · Vietnamese logos and icons: brands, food, cafés, banks", "vnlogos · Logo và icon Việt Nam: thương hiệu, ẩm thực, cà phê, ngân hàng"),
-      description: t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lines.length} line icons of places. Restyle the dishes and line icons in Logo Studio, or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lines.length} line icon địa danh. Chỉnh màu, nền, viền cho món ăn và line icon trong Logo Studio, hoặc thêm logo bằng npx vnlogos add.`),
+      description: t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lines.length} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lines.length} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`),
     })
   },
   component: Home,
@@ -44,11 +43,10 @@ function Home() {
       <Strip />
       <Stats />
       <Browse q={q} setQ={setQ} />
-      <LogoStudio />
       <Dishes />
       <DrawnReel />
       <DotShow />
-      <ColourWall />
+      <Nganh />
       <Ways />
       <Ideas />
       <Contribute />

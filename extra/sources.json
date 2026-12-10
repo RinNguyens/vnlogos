@@ -4396,5 +4396,294 @@
       "tile": "logos/ban-le/thien-long-tile.svg"
     },
     "notes": "No vector source. Traced from the 291x169 site icon of thienlonggroup.com (the TL mark with ®), upscaled 8x, smoothed and snapped to the two brand colours #1F4396 / #EB2027 (the same colours as the THIÊNLONG header logo on that site and the TL favicon on thienlong.vn); only 1-px antialiased edges differ from the source. Tile: the mark 400 px wide on white. logos/brands/thien-long.png is rendered from the tile."
+  },
+  {
+    "id": "horsemoon",
+    "name": "Horsemoon",
+    "group": "Tài chính & đầu tư",
+    "mccs": [
+      "6211"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://rinchan.xyz/",
+    "tile_background": "#D4F45A",
+    "files": {
+      "logo": "logos/tai-chinh/horsemoon.svg",
+      "tile": "logos/tai-chinh/horsemoon-tile.svg"
+    },
+    "notes": "The owner's own favicon SVG, sent with sponsor card VNL826491; the owner's site is the source link. Black horse head (#07110D) on a lime disc (#D4F45A), from the owner's 64 px favicon SVG: three shapes, kept as they are. Tile: the same horse on a full lime square, so the disc melts into the ground and the neck keeps its curved cut. logos/brands/horsemoon.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "parrot-tts",
+    "name": "Parrot-TTS",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "5817"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://github.com/RinNguyens/Parrot-TTS",
+    "tile_background": "#18181B",
+    "files": {
+      "logo": "logos/phan-mem/parrot-tts.svg",
+      "tile": "logos/phan-mem/parrot-tts-tile.svg"
+    },
+    "notes": "The owner's own favicon (Parrot-TTS web app, web/public/favicon.svg): a green parrot with a cyan beak on a dark #18181B rounded square, for sponsor card VNL076210. Tile: the same drawing on a full square, with the hidden animation layers (smile, lid, effects, all at opacity 0) and class names removed; shapes and colours unchanged. logos/brands/parrot-tts.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "zalo",
+    "name": "Zalo",
+    "group": "Mạng xã hội & quảng cáo",
+    "mccs": [
+      "7311"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Zalo.svg",
+    "tile_background": "#0068FF",
+    "files": {
+      "logo": "logos/mang-xa-hoi/zalo.svg",
+      "tile": "logos/mang-xa-hoi/zalo-tile.svg"
+    },
+    "notes": "The Zalo app icon (white speech bubble with the blue Zalo wordmark on Zalo blue #0068FF), the vector on Wikimedia Commons; it matches the App Store icon of Zalo (VNG Online). Tile: the icon scaled to the full square on #0068FF, so its rounded corners fill in. logos/brands/zalo.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "vng-games",
+    "name": "VNGGames",
+    "group": "Giải trí",
+    "mccs": [
+      "5816"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://vnggames.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/vng-games.svg",
+      "tile": "logos/giai-tri/vng-games-tile.svg"
+    },
+    "notes": "Logo: the VNGGames wordmark from the vnggames.com header (_astro/logo-vnggame-black.svg): VNG in orange #F05A22, GAMES in #454545. Tile: the site's own square favicon (vnggames.com/favicon.svg), VNG over GAMES on white, scaled to the full square; shapes and colours unchanged. logos/brands/vng-games.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "payos",
+    "name": "payOS",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7372"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://payos.vn/branding/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/payos.svg",
+      "tile": "logos/phan-mem/payos-tile.svg"
+    },
+    "notes": "Logo: payos.vn/branding/logo.svg (green #00A85E mark and payOS wordmark), with its <style> class turned into fill attributes. Tile: the green mark alone, 330 px high, centred on white. logos/brands/payos.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "nhanh-vn",
+    "name": "Nhanh.vn",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7372"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://pos.static.nvncdn.com/img/logo/nhanh_black2.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/nhanh-vn.svg",
+      "tile": "logos/phan-mem/nhanh-vn-tile.svg"
+    },
+    "notes": "Logo: Nhanh.vn's own SVG (red N mark, black wordmark, tagline Tiết kiệm thời gian), with its <style> classes turned into fill attributes. Tile: the red #C62025 N mark from nhanh.vn's favicon.svg, 368 px wide on white, as in the Nhanh app icon on the App Store. logos/brands/nhanh-vn.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "sepay",
+    "name": "SePay",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7372"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://sepay.vn/assets/img/logo/logo-sepay-blue.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/sepay.svg",
+      "tile": "logos/phan-mem/sepay-tile.svg"
+    },
+    "notes": "Logo: sepay.vn's own SVG (blue #3E6AC8 swirl mark and SePay wordmark), with its <style> classes turned into fill attributes. Tile: the swirl mark alone, cropped from the same file, on white. logos/brands/sepay.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "bizfly-cloud",
+    "name": "Bizfly Cloud",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "4816"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://bizflycloud.vn/logo/bizfly-cloud.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/bizfly-cloud.svg",
+      "tile": "logos/phan-mem/bizfly-cloud-tile.svg"
+    },
+    "notes": "Logo: bizflycloud.vn's own SVG (deep purple Bizfly, cyan paper plane and CLOUD). Tile: the logo centred on white. logos/brands/bizfly-cloud.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "azdigi",
+    "name": "AZDIGI",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "4816"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://azdigi.com/images/logo/azdigi-logo-horizontal.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/azdigi.svg",
+      "tile": "logos/phan-mem/azdigi-tile.svg"
+    },
+    "notes": "Logo: azdigi.com's own horizontal SVG (blue A, red ZDIGI, the Challenge Accepted arrow). Tile: the logo centred on white. logos/brands/azdigi.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "viblo",
+    "name": "Viblo",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7372"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://viblo.asia/logo_full.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/viblo.svg",
+      "tile": "logos/phan-mem/viblo-tile.svg"
+    },
+    "notes": "Logo: viblo.asia's own logo_full.svg (blue V, grey IBLO), with its <style> classes turned into fill attributes. Tile: the logo centred on white. logos/brands/viblo.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "vietnamworks",
+    "name": "VietnamWorks",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7361"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.vietnamworks.com/",
+    "tile_background": "#001744",
+    "files": {
+      "logo": "logos/phan-mem/vietnamworks.svg",
+      "tile": "logos/phan-mem/vietnamworks-tile.svg"
+    },
+    "notes": "Logo: the SVG in the vietnamworks.com header (white vietnamworks wordmark and Empower growth on navy #001744, blue gradient ring), taken from the page's own inline data URI. Tile: the logo centred on the same navy. logos/brands/vietnamworks.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "200lab",
+    "name": "200Lab",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "8299"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://200lab.io/icon.svg",
+    "tile_background": "#159250",
+    "files": {
+      "logo": "logos/phan-mem/200lab.svg",
+      "tile": "logos/phan-mem/200lab-tile.svg"
+    },
+    "notes": "Logo: the SVG wordmark in the 200lab.io header (green #3EC27C 200, blue #6DBDF0 Lab), with its CSS classes turned into those fills. Tile: 200lab.io/icon.svg (white 200 on green #159250) scaled to the full square. logos/brands/200lab.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "itviec",
+    "name": "ITviec",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7361"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://itviec.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/itviec.svg",
+      "tile": "logos/phan-mem/itviec-tile.svg"
+    },
+    "notes": "Redrawn by hand (the header version: white viec, made for a dark background) as vector from the official logo image on https://itviec.com/ (2026-12); checked side by side with the source at the same size. Vẽ tay theo itviec.png: elip đỏ nghiêng (fit mômen, xoay -58.56°) với chữ 'it' trắng, 'viec' trắng như nguồn (header nền tối nên trên nền sáng chữ 'viec' không thấy). Đỏ #F0101A lấy mẫu từ nguồn. Có thêm itviec-icon.svg: elip đỏ với chữ 'it', viewBox vuông, không nền (nguồn icon trong suốt), cùng hình với logo chính. logos/brands/itviec.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "topdev",
+    "name": "TopDev",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "7361"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://c.saramin.vn/uploads/2025/07/15/logo_v2.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/topdev.svg",
+      "tile": "logos/phan-mem/topdev-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image on https://topdev.vn/ (2026-12); checked side by side with the source at the same size. Chữ xám #4F4F4F, xanh #4876EF (lấy mẫu). Chữ o: vòng xám, kính lúp là khe hở quanh đầu người xanh, cán kính là khe chéo 45°, thân người xanh ở đáy chữ o. Chữ e xanh có thanh chéo. Nguồn bị xén mép: đỉnh t và chân p chạm mép ảnh, nên vẽ đúng tới mép nguồn (có thể ngắn hơn bản gốc 1–2 px). logos/brands/topdev.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "codegym",
+    "name": "CodeGym",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "8299"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://codegym.vn/wp-content/uploads/2026/03/CodeGym-Logo.webp",
+    "tile_background": "#282783",
+    "files": {
+      "logo": "logos/phan-mem/codegym.svg",
+      "tile": "logos/phan-mem/codegym-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image on https://codegym.vn/ (2026-12); checked side by side with the source at the same size. Dải navy chữ nhật + chữ CODEGYM trắng kiểu vuông bo góc, vạch cam nối đuôi chữ E tới thanh ngang chữ G và đè lên thân G như nguồn. Màu navy #282783, cam #F45A2A lấy từ codegym-icon.png (nguồn chữ là JPEG nhiễu, viền tối quanh chữ là vệt làm nét nên bỏ). Có thêm codegym-icon.svg: chữ G trắng với vạch cam trên ô navy vuông, góc ngoài bo r32 và góc trong r8 đo từ nguồn. logos/brands/codegym.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "vietnix",
+    "name": "Vietnix",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "4816"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://image.vietnix.vn/wp-content/uploads/2025/05/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/vietnix.svg",
+      "tile": "logos/phan-mem/vietnix-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image on https://vietnix.vn/ (2026-12); checked side by side with the source at the same size. Dựng lại bằng hình học từ vietnix.png 140×40, đo tới dưới 1 px rồi so chồng (IoU 0,93). Nguồn chỉ có hai màu phẳng, không có gradient: #38A7FF cho ba tấm khối, đầu đèn và chữ VIETNIX; #B8E7FF cho viền mặt trên và các vạch mặt phải. Mấy chi tiết dưới 1 px là suy ra từ nguồn nhỏ: đầu tấm hơi bẻ lên ở cạnh giữa, khe hở ở đỉnh phải mặt trên, đầu đèn là một vạch ngắn màu đậm. Chữ vẽ tay bằng đa giác. logos/brands/vietnix.png is rendered from the tile at 512 px."
+  },
+  {
+    "id": "mindx",
+    "name": "MindX",
+    "group": "Phần mềm & ứng dụng",
+    "mccs": [
+      "8299"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://mindx.edu.vn/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/mindx.svg",
+      "tile": "logos/phan-mem/mindx-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo image on https://mindx.edu.vn/ (2026-12); checked side by side with the source at the same size. Hình chữ 'mind' và chữ X đo trên mindx-og.png 1201 px (IoU 0,96), đặt theo bố cục mindx.png. Màu: mind #2C2A2B, X #EA2027 (lấy trung vị trên mindx-icon.png; mindx.png ra #EC2129), tagline #5D5E60. Tagline 'Tech & AI School' dùng Ubuntu Medium, mỗi chữ đặt theo tâm đo trên nguồn. Font gốc chưa rõ tên: x-height gốc cao hơn chừng 3%, dấu & khác chút. Logo màu tối nên trên nền tối gần như mất, đúng như bản chính thức. Có thêm mindx-icon.svg: chữ X đỏ hai nét (hai chữ V lồng ngược, thêm bốn nét ngắn song song, đầu ngoài bằng, đầu trong tròn), cùng hình học với logo chính. viewBox vuông, màu #EA2027 lấy từ mindx-icon.png. logos/brands/mindx.png is rendered from the tile at 512 px."
   }
 ]

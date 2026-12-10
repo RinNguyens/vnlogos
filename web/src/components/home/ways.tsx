@@ -94,8 +94,13 @@ export function Ways() {
         />
         <Way
           art={
-            <div className={cn(ART, "relative flex items-center px-4 pr-10")}>
-              <pre className="font-mono text-[12.5px] leading-[1.8] break-words whitespace-pre-wrap"><code dangerouslySetInnerHTML={{ __html: paint(PKG) }} /></pre>
+            <div className={cn(ART, "@container relative flex items-center px-4")}>
+              {/* The type shrinks with the card (down to 8px) so the <BrandTile … /> line, 21.6em wide,
+                  always fits on one line. Only the import line may wrap, clear of the copy button. */}
+              <pre className="w-full font-mono leading-[1.8]" style={{ fontSize: "clamp(8px, calc((100cqi - 2rem) / 21.8), 12.5px)" }}><code>{PKG.split("\n").map((line, i) => (
+                <span key={i} className={cn("block", i === 0 ? "pr-8 pl-[2ch] -indent-[2ch] whitespace-pre-wrap" : "whitespace-pre")}
+                  dangerouslySetInnerHTML={{ __html: paint(line) || "&nbsp;" }} />
+              ))}</code></pre>
               <CopyButton className="absolute top-2 right-2" text={PKG} label={t("Copy the code", "Chép code")} track={["copy-code", ""]} />
             </div>
           }
