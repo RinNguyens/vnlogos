@@ -7048,6 +7048,18 @@
       ]
     },
     {
+      "name": "ecor",
+      "type": "registry:component",
+      "title": "eCor logo",
+      "description": "eCor shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ecor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "edgedb",
       "type": "registry:component",
       "title": "EdgeDB logo",
