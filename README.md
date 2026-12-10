@@ -47,7 +47,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
 | **Merchant brands** | 391 | 512 px square tile, in 36 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
-| **Line icons** | 513 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces, plus a Tết set | MIT, drawn for vnlogos |
+| **Line icons** | 525 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces, plus a Tết set and 12 instruments | MIT, drawn for vnlogos |
 | **Tech logos** | 1,008 | SVG in colour, most also in one colour, some for dark backgrounds; languages, frameworks, cloud, AI and dev tools in 29 groups | Trademark of each company or project |
 
 ## Quick start
@@ -230,7 +230,7 @@ print(logo_url(get_tech("python")))  # /logos/tech/python.svg
 
 ## Line icons · Di sản
 
-513 line icons of landmarks, festivals, crafts and food, 16 or more for each of 31 provinces as they stand after the merger of 1 July 2025, plus 16 for Tết Đinh Mùi 2027: Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://vnlogos.com/icons/).
+525 line icons of landmarks, festivals, crafts and food, 16 or more for each of 31 provinces as they stand after the merger of 1 July 2025, plus 16 for Tết Đinh Mùi 2027 and 12 Vietnamese instruments (đàn bầu, đàn tranh, đàn nguyệt, sáo trúc, trống cơm…): Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://vnlogos.com/icons/).
 
 ```bash
 npx vnlogos list --lines "ha noi"         # the 16 icons of Hà Nội
@@ -355,7 +355,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **391 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.008 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **391 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **525 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, bộ Tết Đinh Mùi 2027 và bộ 12 nhạc cụ Việt, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.008 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
@@ -370,7 +370,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn, line icon và logo công nghệ; trang chủ có sẵn lệnh cài cho npm, pnpm, yarn và bun; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
 - `<TechLogo tech="python" />` hoặc `npx vnlogos add python react golang`: logo công nghệ, có bản màu, một màu và nền tối. Xem theo nhóm ở mục Công nghệ trên [trang chủ](https://vnlogos.com/vi/#logos?cat=Tech).
-- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 513 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
+- `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 525 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
 - Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro): xem đủ 31 tỉnh, mỗi tỉnh 16 icon và 4 con dấu, rồi mua lẻ hoặc cả bộ ở trang [Di sản](https://vnlogos.com/vi/di-san/). Bộ Tết Đinh Mùi 2027 ở [trang Tết](https://vnlogos.com/vi/tet/).
 - Muốn ủng hộ dự án? Xem [vnlogos.com/vi/sponsor](https://vnlogos.com/vi/sponsor/): ủng hộ bằng tiền, hoặc thả sao, chia sẻ, gửi yêu cầu logo.
 - Website không có tài khoản, cookie hay quảng cáo; chỉ đếm lượt xem, chép và tải theo từng logo, không biết ai làm ([quyền riêng tư](https://vnlogos.com/vi/privacy/)).
@@ -603,11 +603,11 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 </details>
 
 <details>
-<summary><b>Line icons · Di sản (513)</b></summary>
+<summary><b>Line icons · Di sản (525)</b></summary>
 
-Three icons from each of the 32 provinces. All 513, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).
+Three icons from each of the 33 provinces. All 525, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).
 
-<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/readme-lines-dark.svg"><img src=".github/readme/readme-lines-light.svg" width="800" alt="96 line icons, three from each province: Tràng An, Tam Cốc, Hang Múa, Khuê Văn Các, Hồ Gươm · Tháp Rùa, Chùa Một Cột…"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/readme-lines-dark.svg"><img src=".github/readme/readme-lines-light.svg" width="800" alt="99 line icons, three from each province: Tràng An, Tam Cốc, Hang Múa, Khuê Văn Các, Hồ Gươm · Tháp Rùa, Chùa Một Cột…"></picture>
 
 </details>
 

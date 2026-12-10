@@ -70,7 +70,7 @@ const CAT_VI: Record<string, string> = {
 /** Brand categories are English in the data and stay the filter keys; they show translated. */
 export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : c)
 export const REGION = (lang: Lang): Record<LineRegion, string> =>
-  lang === "vi" ? { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam", "ca-nuoc": "Tết, lễ hội" } : { bac: "North", trung: "Central", nam: "South", "ca-nuoc": "Tết, festivals" }
+  lang === "vi" ? { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam", "ca-nuoc": "Tết, nhạc cụ" } : { bac: "North", trung: "Central", nam: "South", "ca-nuoc": "Tết, instruments" }
 export const REGION_LONG = (lang: Lang): Record<LineRegion, string> =>
   lang === "vi" ? { bac: "miền Bắc", trung: "miền Trung", nam: "miền Nam", "ca-nuoc": "cả nước" } : { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam", "ca-nuoc": "all of Vietnam" }
 export const shortProvince = (l: Line) => l.provinceName.replace(/ mới$/, "")
