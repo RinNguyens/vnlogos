@@ -24,14 +24,14 @@
       "tags": ["vietnam", "logos", "icons", "banks", "react", "vue", "svelte"]
     },
     {
-      "name": "nghe-viet",
-      "description": "Draw culturally accurate Vietnamese icons and illustrations from real photos (ve-viet), design original logos with correct Vietnamese diacritics and build the full identity deck (logo-viet), and animate line icons with pure SVG and CSS (net-dong).",
+      "name": "vn-craft",
+      "description": "Draw culturally accurate Vietnamese icons and illustrations from real photos (vn-icon), design original logos with correct Vietnamese diacritics and build the full identity deck (vn-logo), and animate line icons with pure SVG and CSS (vn-motion).",
       "author": {
         "name": "Nguyễn Văn Rin"
       },
       "source": "./skills",
       "strict": false,
-      "skills": ["./ve-viet", "./logo-viet", "./net-dong"],
+      "skills": ["./vn-icon", "./vn-logo", "./vn-motion"],
       "category": "design",
       "homepage": "https://vnlogos.com",
       "repository": "https://github.com/RinNguyens/vnlogos",

@@ -10,7 +10,7 @@ Làm ít nhất **hai vòng**: mỗi vòng ghi ba lỗi nặng nhất, sửa mas
 2. **Một màu.** Bản `-mono` đen trên trắng và trắng trên đen. Không hình nào chỉ phân biệt nhờ màu.
 3. **Âm bản.** Bản `-dark` trên nền tối và `-mono` trắng trên nền tối: mảng sáng trên nền tối trông béo ra (irradiation), có khi phải làm mảnh hơn một chút ở bản tối.
 4. **Lật gương.** Lật ngang symbol: nếu trông "đúng" hơn bản gốc, hoặc độ bất đối xứng trông như lỗi, sửa.
-5. **Nheo mắt.** Làm mờ 4–6 px (hay nheo mắt nhìn ảnh nhỏ): bóng dáng còn đọc được không, có thành khuôn mặt, bia tập bắn, cây nấm, cái que không (bảng hình dễ đọc nhầm trong skill `ve-viet`, `references/bai-hoc.md`).
+5. **Nheo mắt.** Làm mờ 4–6 px (hay nheo mắt nhìn ảnh nhỏ): bóng dáng còn đọc được không, có thành khuôn mặt, bia tập bắn, cây nấm, cái que không (bảng hình dễ đọc nhầm trong skill `vn-icon`, `references/bai-hoc.md`).
 6. **Chữ cái ngoài ý muốn.** Symbol có vô tình đọc thành một chữ cái, chữ Hán (大, 井, 王), hay một ký hiệu (dấu cộng, chữ thập, chữ vạn) không? Wordmark có cặp dính thành chữ khác (rn → m, cl → d, vv → w)?
 7. **Mối nối.** Phóng 400–800%: không có nút thắt, bậc gãy, cong gãy, lỗ chữ bị bóp, điểm nối hai đường cong lệch nhau.
 8. **Đứng cạnh đối thủ.** Đặt symbol cùng cỡ quang học với ba bốn logo cùng ngành (logo thật của họ, chỉ để xem trong bài thử, không đưa vào bản giao). Có lẫn không, có nổi không.
@@ -27,7 +27,7 @@ Thêm cho logo Việt:
 
 ## Thử mắt lạ (tuỳ chọn, với logo quan trọng)
 
-Trộn symbol với 5–7 hình khác cùng cỡ, bỏ tên, đưa cho một agent mới chưa biết gì đoán "đây là gì, của ngành nào". Cách làm và lời dặn trong skill `ve-viet`, `references/mat-la.md`. Kết quả là thông tin, người dùng quyết.
+Trộn symbol với 5–7 hình khác cùng cỡ, bỏ tên, đưa cho một agent mới chưa biết gì đoán "đây là gì, của ngành nào". Cách làm và lời dặn trong skill `vn-icon`, `references/mat-la.md`. Kết quả là thông tin, người dùng quyết.
 
 ## Bảng điểm
 
