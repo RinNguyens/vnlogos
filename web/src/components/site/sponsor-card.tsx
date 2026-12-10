@@ -3,42 +3,85 @@
 import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
-import { SAMPLES, SPONSOR, runningOn, type Sponsor } from "@/content/sponsor"
-import { lineById, maskVar } from "@/lib/data"
+import { SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
+import { brandById, dishById, lineById, maskVar } from "@/lib/data"
+import { runningSponsors } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
+
+declare const __BUILD_DAY__: string
 
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 const BOOK = "sponsor/#the-tai-tro"
 
 /**
- * The sponsors running today. The prerendered page lists every booked card; once the page is open,
- * cards before their start date or after their end date drop out.
+ * The sponsors running today: the cards booked by hand in sponsor.ts, then the cards bought on the
+ * site (worker/sponsor.js, /api/sponsors). The prerendered page lists the hand-booked cards; once
+ * the page is open, those out of their dates drop out and the bought ones come in. One request per
+ * page load, shared by every slot on the page.
  */
+let live: Promise<Sponsor[]> | null = null
+const fetchLive = () => (live ??= runningSponsors().then((r) => r.sponsors, () => []))
+
 export function useSponsors(): Sponsor[] {
   const [list, setList] = useState<Sponsor[]>(SPONSOR.sponsors)
-  useEffect(() => setList(runningOn(new Date().toLocaleDateString("sv-SE"))), [])
+  useEffect(() => {
+    let on = true
+    const own = runningOn(new Date().toLocaleDateString("sv-SE"))
+    setList(own)
+    fetchLive().then((bought) => on && setList([...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))]))
+    return () => { on = false }
+  }, [])
   return list
+}
+
+/**
+ * A sponsor's logo: a picture, or a line icon from the library drawn in the text colour. Brand and
+ * dish files from the library are drawn on their own background colour, and bank logos (wide, made
+ * for a light page) on the light plate, as in the logo grid. `raised` is for a card in a grid: the
+ * grid's soft shadow, and a bank on its wide plate instead of a square one.
+ */
+export function SponsorLogo({ src, className, raised = false }: { src: string; className?: string; raised?: boolean }) {
+  if (src.startsWith("/logos/lines/"))
+    return <span aria-hidden="true" className={cn("mask-art block size-12 text-foreground", className)} style={maskVar(src)} />
+  // A light plate under bank logos (the wide one in a grid card) and under a file the buyer just
+  // picked, whose colours could vanish on the dark card.
+  const plate = <span className={cn("grid size-14 place-items-center rounded-[22%] bg-plate p-1 ring-1 ring-border ring-inset", className)}><img src={src} alt="" loading="lazy" className="max-h-full w-full object-contain" /></span>
+  if (src.startsWith("/logos/banks/")) return raised ? <span className="lc-plate"><img src={src} alt="" loading="lazy" /></span> : plate
+  if (src.startsWith("blob:")) return plate
+  const m = src.match(/^\/logos\/(brands|dishes)\/([a-z0-9-]+)\.\w+$/)
+  const background = m ? (m[1] === "brands" ? brandById.get(m[2])?.background : dishById.get(m[2])?.background) : undefined
+  return <img src={src} alt="" width={56} height={56} loading="lazy" style={background ? { background } : undefined}
+    className={cn("size-14 object-contain", background && "rounded-[22%] p-1.5", background && raised && "shadow-[0_8px_22px_-12px_rgb(0_0_0/.6)]", className)} />
+}
+
+/**
+ * The launch offer while it runs. The prerendered page has it if it was built inside the window;
+ * once the page is open, it goes away after the last day (or before the first).
+ */
+export function usePromo() {
+  const [promo, setPromo] = useState(() => promoOn(__BUILD_DAY__))
+  useEffect(() => setPromo(promoOn(new Date().toLocaleDateString("sv-SE"))), [])
+  return promo
 }
 
 // A gold coin, the same in light and dark: it reads as an object, not as page colour.
 const COIN = "bg-[linear-gradient(180deg,#f7dc8a,#d6a13a)] text-[#3b2706] ring-1 ring-[#b07f22]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.55),0_3px_8px_-3px_rgb(110_70_10/.55)]"
 
 /**
- * The label every sponsor card carries: a gold coin with a megaphone (paid, "Tài trợ") or a gift
- * (in kind, "Hiện vật"), and the word. With `collapse`, only the coin shows until the card is
- * hovered or focused; the word is still read out to screen readers.
+ * The label every sponsor card carries, always spelled out: a megaphone and "Tài trợ" (paid), or a
+ * gift and "Hiện vật" (in kind). A quiet gold tag, small enough to sit in a card's corner without
+ * touching the logo; `small` is the size on cards and in lists.
  */
-export function KindBadge({ kind, small = false, collapse = false }: { kind: Sponsor["kind"]; small?: boolean; collapse?: boolean }) {
+export function KindBadge({ kind, small = false }: { kind: Sponsor["kind"]; small?: boolean }) {
   const t = useT()
   const Icon = kind === "paid" ? MegaphoneIcon : GiftIcon
-  const word = kind === "paid" ? t("SPONSOR", "TÀI TRỢ") : t("IN KIND", "HIỆN VẬT")
+  const word = kind === "paid" ? t("Sponsor", "Tài trợ") : t("In kind", "Hiện vật")
   return (
-    <span className={cn("inline-flex shrink-0 items-center rounded-full font-mono font-bold tracking-wider", COIN,
-      collapse ? "h-8 gap-0 px-[7px] text-[11px] transition-[gap,padding] duration-200 group-hover:gap-1.5 group-hover:pr-3 group-focus-visible:gap-1.5 group-focus-visible:pr-3"
-        : small ? "h-5 gap-1 px-1.5 text-[9.5px]" : "h-7 gap-1.5 px-2.5 text-[11px]")}>
-      <Icon className={small ? "size-3" : collapse ? "size-[17px]" : "size-3.5"} strokeWidth={2.2} aria-hidden="true" />
-      <span className={cn(collapse && "max-w-0 overflow-hidden whitespace-nowrap transition-[max-width] duration-200 group-hover:max-w-[7rem] group-focus-visible:max-w-[7rem]")}>{word}</span>
+    <span className={cn("inline-flex shrink-0 items-center rounded-full bg-gold/10 font-mono font-semibold tracking-[.06em] text-gold uppercase ring-1 ring-gold/30 ring-inset",
+      small ? "h-[18px] gap-1 px-1.5 text-[9px]" : "h-6 gap-1.5 px-2.5 text-[10.5px]")}>
+      <Icon className={small ? "size-2.5" : "size-3"} strokeWidth={2.2} aria-hidden="true" />
+      {word}
     </span>
   )
 }
@@ -63,76 +106,57 @@ function LogoStandIn() {
   )
 }
 
-const TILE = "group relative flex min-h-[200px] flex-col items-center rounded-[var(--radius)] border px-3 pt-12 pb-5 text-center sm:px-4 transition-[transform,border-color,box-shadow] duration-200"
-const GLOW = "border-gold/45 bg-[radial-gradient(120%_65%_at_50%_0%,color-mix(in_srgb,var(--gold)_16%,transparent),transparent_72%),var(--card)]"
+// Sponsor cards use the logo card's frame (.lc in styles.css), so they are the same size as every
+// logo: the art on a stage, the name under it. A thin gold edge and a faint warm light from the top
+// mark them as paid; the logo sits a little lower so the label above it has room.
+const GLOW = "group border-gold/30 bg-[radial-gradient(90%_55%_at_50%_0%,color-mix(in_srgb,var(--gold)_9%,transparent),transparent_75%),var(--card)] [&_.lc-stage]:bg-none [&_.lc-stage]:pt-4"
+const LIFT = "hover:border-gold/60 hover:shadow-[0_14px_30px_-18px_rgb(110_70_10/.5)] [&:hover_.lc-go]:text-gold"
 
 /**
- * A booked card in a logo grid, centred: the coin top left, an arrow top right, the logo, the name
- * and one line. `preview` draws it without a link, for the example on /sponsor/.
+ * A booked card in a logo grid: the label top left, the logo, the name; the tagline is in the
+ * tooltip. `preview` draws it without a link, for the examples on /sponsor/ and the order pages.
  */
 export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: boolean }) {
   const lang = useLang()
   const line = s.tagline[lang] || s.tagline.en
   const body = (
     <>
-      <span className="absolute top-3 left-3">{preview ? <KindBadge kind={s.kind} /> : <KindBadge kind={s.kind} collapse />}</span>
-      <ArrowUpRightIcon aria-hidden="true"
-        className="absolute top-3.5 right-3.5 size-4 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
-      {s.logo
-        ? <img src={s.logo} alt="" width={56} height={56} loading="lazy" className="size-14 object-contain" />
-        : <LogoStandIn />}
-      <span className="mt-3.5 text-[15px] leading-tight font-semibold tracking-tight">{s.name}</span>
-      <span className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{line}</span>
+      <span className="absolute top-2 left-2 flex"><KindBadge kind={s.kind} small /></span>
+      <ArrowUpRightIcon aria-hidden="true" className="lc-go" />
+      <span className="lc-stage">
+        {s.logo ? <SponsorLogo src={s.logo} raised /> : <LogoStandIn />}
+      </span>
+      <span className="lc-meta"><span>{s.name}</span></span>
+      <span className="sr-only">{line}</span>
     </>
   )
   return preview
-    ? <div className={cn(TILE, GLOW)}>{body}</div>
-    : <a href={s.url} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`}
-        className={cn(TILE, GLOW, "hover:-translate-y-0.5 hover:border-gold/80 hover:shadow-[0_14px_30px_-18px_rgb(110_70_10/.6)]")}>{body}</a>
+    ? <div className={cn("lc", GLOW)}>{body}</div>
+    : <a href={s.url} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={cn("lc", GLOW, LIFT)}>{body}</a>
 }
 
 /** The empty slot: an invitation to book, with the price. */
 export function SponsorSlot({ className }: { className?: string }) {
   const t = useT()
   const { card } = SPONSOR
+  const price = `${vnd(card.vnd)} / ${card.days} ${t("days", "ngày")}`
   return (
-    <SiteLink to={BOOK} className={cn(TILE, "justify-center border-dashed border-input pt-5 hover:border-gold", className)}>
-      <MegaphoneIcon className="size-7 text-muted-foreground transition-colors group-hover:text-gold" strokeWidth={1.8} aria-hidden="true" />
-      <span className="mt-3 text-[15px] font-semibold tracking-tight">{t("Your brand here", "Thương hiệu của bạn ở đây")}</span>
-      <span className="mt-2 font-mono text-[11px] whitespace-nowrap text-muted-foreground sm:text-[12px]">{vnd(card.vnd)} / {card.days} {t("days", "ngày")}</span>
+    <SiteLink to={BOOK} title={price} className={cn("lc group border-dashed border-input bg-transparent hover:border-gold [&_.lc-stage]:bg-none", className)}>
+      <span className="lc-stage content-center gap-2.5">
+        <MegaphoneIcon className="size-6 text-muted-foreground transition-colors group-hover:text-gold" strokeWidth={1.8} aria-hidden="true" />
+        <span className="font-mono text-[10px] whitespace-nowrap text-muted-foreground">{price}</span>
+      </span>
+      <span className="lc-meta"><span>{t("Your brand here", "Thương hiệu của bạn ở đây")}</span></span>
     </SiteLink>
   )
 }
 
-/**
- * A sample card: a kind of product that fits, with a line icon on a gold coin. It wears the same
- * sponsor label and gold frame as a booked card, and links to /sponsor/ to book one.
- */
-function SampleTile({ sample, className }: { sample: (typeof SAMPLES)[number]; className?: string }) {
-  const lang = useLang()
-  return (
-    <SiteLink to={BOOK} className={cn(TILE, GLOW, "hover:-translate-y-0.5 hover:border-gold/80 hover:shadow-[0_14px_30px_-18px_rgb(110_70_10/.6)]", className)}>
-      <span className="absolute top-3 left-3"><KindBadge kind="paid" /></span>
-      <ArrowUpRightIcon aria-hidden="true"
-        className="absolute top-3.5 right-3.5 size-4 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-gold" />
-      <IconCoin id={sample.icon} className="size-16" iconClassName="size-9" />
-      <span className="mt-3.5 text-[15px] leading-tight font-semibold tracking-tight">{sample.name[lang]}</span>
-      <span className="mt-1.5 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{sample.line[lang]}</span>
-    </SiteLink>
-  )
-}
-
-/**
- * For a logo grid: the running sponsors, then one empty slot while there is room. With `samples`
- * (the home grid), sample cards fill up to five sponsor cards; phones show three at most.
- */
-export function SponsorCells({ samples = false }: { samples?: boolean }) {
+/** For a logo grid: the running sponsors, then one empty slot while there is room. */
+export function SponsorCells() {
   const list = useSponsors()
-  const fill = samples ? SAMPLES.slice(0, Math.max(0, SAMPLES.length - list.length)) : []
   return (
     <>
       {list.map((s) => <SponsorTile key={s.id} s={s} />)}
-      {fill.map((x, i) => <SampleTile key={x.icon} sample={x} className={cn(list.length + i >= 3 && "max-sm:hidden")} />)}
       {list.length < SPONSOR.card.slots && <SponsorSlot />}
     </>
   )
@@ -158,7 +182,7 @@ export function SponsorSide() {
     <div className={cn("grid gap-2 rounded-2xl border p-3", GLOW)}>
       {list.map((s) => (
         <a key={s.id} href={s.url} target="_blank" rel="sponsored noopener" className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
-          <img src={s.logo} alt="" width={40} height={40} loading="lazy" className="size-10 rounded-[10px] object-contain" />
+          <SponsorLogo src={s.logo} className="size-10 rounded-[10px]" />
           <span className="min-w-0">
             <span className="flex items-center gap-2"><b className="truncate text-sm font-semibold">{s.name}</b><KindBadge kind={s.kind} small /></span>
             <span className="block truncate text-[12.5px] text-muted-foreground">{s.tagline[lang] || s.tagline.en}</span>

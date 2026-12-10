@@ -38,16 +38,19 @@ const ANIMAL_NAMES: Record<string, [string, string]> = {
   "ca-voi": ["Bryde's whale", "Cá voi Bryde"], "ca-heo": ["Bottlenose dolphin", "Cá heo mũi chai"], "ca-map": ["Blacktip reef shark", "Cá mập vây đen"],
   "ca-duoi": ["Reef manta ray", "Cá đuối manta"], vich: ["Green sea turtle", "Vích"], "ca-ngu": ["Yellowfin tuna", "Cá ngừ vây vàng"],
   "muc-ong": ["Squid", "Mực ống"], "bach-tuoc": ["Octopus", "Bạch tuộc"], sua: ["Jellyfish", "Sứa"], "ca-ngua": ["Seahorse", "Cá ngựa"],
-  cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"],
+  cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"], khi: ["Red-shanked douc", "Voọc chà vá chân nâu"], chim: ["Red-whiskered bulbul", "Chào mào"], seu: ["Sarus crane", "Sếu đầu đỏ"], en: ["Barn swallow", "Chim én"],
 }
 
-// On the Di sản pages the footer shows Muôn loài instead: eighteen stippled animals, forest to sea.
-function MuonLoai() {
+// The dots, named by their content (scripts/art-muon-loai.mjs prints the name to put here).
+const DOTS = "/art/muon-loai/dan-56b7a0c6.svg"
+
+// On the Di sản pages the footer shows Muôn loài instead: twenty-two stippled animals, forest to sea and sky.
+export function MuonLoai() {
   const t = useT()
   const lang = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const [count, setCount] = useState(0)
-  useEffect(() => (ref.current ? startMuonLoai(ref.current, "/art/muon-loai/dan.svg", setCount) : undefined), [])
+  useEffect(() => (ref.current ? startMuonLoai(ref.current, DOTS, setCount) : undefined), [])
   const k = lang === "vi" ? 1 : 0
   const n = <b>{count ? count.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") : t("thousands of", "hàng chục nghìn")}</b>
   return (
@@ -57,7 +60,7 @@ function MuonLoai() {
       <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px]">
         <span className="eyebrow mb-1.5">{t("Animals of Vietnam", "Muôn loài")}</span>
         <p className="text-xs text-muted-foreground sm:text-[13px] [&_b]:font-semibold [&_b]:text-secondary-foreground [&_b]:tabular-nums">
-          {t(<>Eighteen animals from forest to sea, drawn in {n} dots. Drag to look around.</>, <>Mười tám loài từ rừng ra biển, vẽ bằng {n} chấm. Kéo để xoay xem.</>)}
+          {t(<>Twenty-two animals from forest to sea and sky, drawn in {n} dots. Drag to look around.</>, <>Hai mươi hai loài từ rừng ra biển, lên trời, vẽ bằng {n} chấm. Kéo để xoay xem.</>)}
         </p>
       </div>
     </div>
@@ -68,7 +71,7 @@ export function SiteFooter() {
   const t = useT()
   const heritage = useRouterState({ select: (s) => /\/di-san(\/|$)/.test(s.location.pathname) })
   const cols: [string, [string, string][]][] = [
-    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["di-san/", t("Heritage packs", "Bộ Di sản")], ["#studio", "Logo Studio"], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#colours", t("Brand colours", "Bảng màu thương hiệu")], ["#ideas", t("Build ideas", "Ý tưởng làm app")]]],
+    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["#logos?cat=Tech", t("Tech logos", "Logo công nghệ")], ["di-san/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#nganh", t("Industries", "Nhóm ngành")], ["#ideas", t("Build ideas", "Ý tưởng làm app")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")]]],
     [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ["contributing/", t("Contributing", "Đóng góp")], ["sponsor/", t("Support vnlogos", "Ủng hộ vnlogos")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
     [t("Legal", "Pháp lý"), [["legal/", t("Legal notice", "Thông tin pháp lý")], ["legal/#trademarks", t("Trademarks", "Nhãn hiệu")], ["license/", t("MIT license", "Giấy phép MIT")], ["privacy/", t("Privacy", "Quyền riêng tư")], ["legal/#removal", t("Request removal", "Yêu cầu gỡ logo")]]],

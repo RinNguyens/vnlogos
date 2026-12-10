@@ -1,0 +1,43 @@
+// Google Drive logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCIgdmlld0JveD0iMCAwIDI1NiAyMzgiPjx0aXRsZT5Hb29nbGUgRHJpdmU8L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ29vZ2xlLWRyaXZlLWMiIHgxPSI4Ni45MjQlIiB4Mj0iNy42MyUiIHkxPSI5NC4yOTQlIiB5Mj0iNDUuOTUyJSI+PHN0b3Agb2Zmc2V0PSI5JSIgc3RvcC1jb2xvcj0iI2ZmZTkyMSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZlYzcwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnb29nbGUtZHJpdmUtZCIgeDE9Ijk5LjUzOCUiIHgyPSIyMy40MzclIiB5MT0iOTMuOTAxJSIgeTI9IjU0LjAzMyUiPjxzdG9wIG9mZnNldD0iMTUlIiBzdG9wLWNvbG9yPSIjYTlhOGZmIi8+PHN0b3Agb2Zmc2V0PSIzMyUiIHN0b3AtY29sb3I9IiM2ZDk3ZmYiLz48c3RvcCBvZmZzZXQ9IjQ4JSIgc3RvcC1jb2xvcj0iIzMxODZmZiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnb29nbGUtZHJpdmUtZSIgeDE9Ijg3LjEyOCUiIHgyPSItLjYzOSUiIHkxPSI1MS41MTglIiB5Mj0iOTMuMDc4JSI+PHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiMwZWJjNWYiLz48c3RvcCBvZmZzZXQ9Ijg1JSIgc3RvcC1jb2xvcj0iIzc4YzlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9Imdvb2dsZS1kcml2ZS1hIiBkPSJNNzcuMzAzIDI5LjI3YzIyLjUzMS0zOS4wMjYgNzguODYzLTM5LjAyNyAxMDEuMzk0IDBsNjkuMzczIDEyMC4xNThjMjIuNTMxIDM5LjAyNy01LjYzMyA4Ny44MS01MC42OTggODcuODFINTguNjI4Yy00NS4wNjUgMC03My4yMy00OC43ODMtNTAuNjk4LTg3LjgxeiIvPjwvZGVmcz48bWFzayBpZD0iZ29vZ2xlLWRyaXZlLWIiIGZpbGw9IiNmZmYiPjx1c2UgeGxpbms6aHJlZj0iI2dvb2dsZS1kcml2ZS1hIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjZ29vZ2xlLWRyaXZlLWIpIj48cGF0aCBmaWxsPSJ1cmwoI2dvb2dsZS1kcml2ZS1jKSIgZD0iTTM0MS43MiAyOTUuOTM3SDIwMC4xNjVsLTI5LjI5My01MC43MzUgNzAuNzc3LTEyMi41OXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00Mi44NyAtNTguNjcpIi8+PHBhdGggZmlsbD0idXJsKCNnb29nbGUtZHJpdmUtZCkiIGQ9Ik0wIDI5NS45MTYgMTAwLjA3IDEyMi41OXYuMDAzbC0yOS4yODMgNTAuNzIzaDU4LjU3bDcwLjc4MyAxMjIuNTk2LTIwMC4xMzguMDAxeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQyLjg3IC01OC42NykiLz48cGF0aCBmaWxsPSJ1cmwoI2dvb2dsZS1kcml2ZS1lKSIgZD0ibTE3MC44ODEgMCA3MC43ODEgMTIyLjYtMjkuMjg2IDUwLjcyNkg3MC44MTJ6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDIuODcgLTU4LjY3KSIvPjwvZz48L3N2Zz4K";
+const dark = "data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCIgdmlld0JveD0iMCAwIDI1NiAyMzgiPjx0aXRsZT5Hb29nbGUgRHJpdmU8L3RpdGxlPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ29vZ2xlLWRyaXZlLWMiIHgxPSI4Ni45MjQlIiB4Mj0iNy42MyUiIHkxPSI5NC4yOTQlIiB5Mj0iNDUuOTUyJSI+PHN0b3Agb2Zmc2V0PSI5JSIgc3RvcC1jb2xvcj0iI2ZmZTkyMSIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2ZlYzcwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnb29nbGUtZHJpdmUtZCIgeDE9Ijk5LjUzOCUiIHgyPSIyMy40MzclIiB5MT0iOTMuOTAxJSIgeTI9IjU0LjAzMyUiPjxzdG9wIG9mZnNldD0iMTUlIiBzdG9wLWNvbG9yPSIjYTlhOGZmIi8+PHN0b3Agb2Zmc2V0PSIzMyUiIHN0b3AtY29sb3I9IiM2ZDk3ZmYiLz48c3RvcCBvZmZzZXQ9IjQ4JSIgc3RvcC1jb2xvcj0iIzMxODZmZiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnb29nbGUtZHJpdmUtZSIgeDE9Ijg3LjEyOCUiIHgyPSItLjYzOSUiIHkxPSI1MS41MTglIiB5Mj0iOTMuMDc4JSI+PHN0b3Agb2Zmc2V0PSI1NSUiIHN0b3AtY29sb3I9IiMwZWJjNWYiLz48c3RvcCBvZmZzZXQ9Ijg1JSIgc3RvcC1jb2xvcj0iIzc4YzlmZiIvPjwvbGluZWFyR3JhZGllbnQ+PHBhdGggaWQ9Imdvb2dsZS1kcml2ZS1hIiBkPSJNNzcuMzAzIDI5LjI3YzIyLjUzMS0zOS4wMjYgNzguODYzLTM5LjAyNyAxMDEuMzk0IDBsNjkuMzczIDEyMC4xNThjMjIuNTMxIDM5LjAyNy01LjYzMyA4Ny44MS01MC42OTggODcuODFINTguNjI4Yy00NS4wNjUgMC03My4yMy00OC43ODMtNTAuNjk4LTg3LjgxeiIvPjwvZGVmcz48bWFzayBpZD0iZ29vZ2xlLWRyaXZlLWIiIGZpbGw9IiNmZmYiPjx1c2UgeGxpbms6aHJlZj0iI2dvb2dsZS1kcml2ZS1hIi8+PC9tYXNrPjxnIG1hc2s9InVybCgjZ29vZ2xlLWRyaXZlLWIpIj48cGF0aCBmaWxsPSJ1cmwoI2dvb2dsZS1kcml2ZS1jKSIgZD0iTTM0MS43MiAyOTUuOTM3SDIwMC4xNjVsLTI5LjI5My01MC43MzUgNzAuNzc3LTEyMi41OXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC00Mi44NyAtNTguNjcpIi8+PHBhdGggZmlsbD0idXJsKCNnb29nbGUtZHJpdmUtZCkiIGQ9Ik0wIDI5NS45MTYgMTAwLjA3IDEyMi41OXYuMDAzbC0yOS4yODMgNTAuNzIzaDU4LjU3bDcwLjc4MyAxMjIuNTk2LTIwMC4xMzguMDAxeiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTQyLjg3IC01OC42NykiLz48cGF0aCBmaWxsPSJ1cmwoI2dvb2dsZS1kcml2ZS1lKSIgZD0ibTE3MC44ODEgMCA3MC43ODEgMTIyLjYtMjkuMjg2IDUwLjcyNkg3MC44MTJ6IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNDIuODcgLTU4LjY3KSIvPjwvZz48L3N2Zz4K";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTIuMDEgMS40ODVjLTIuMDgyIDAtMy43NTQuMDItMy43NDMuMDQ3LjAxLjAyIDEuNzA4IDMuMDAxIDMuNzc0IDYuNjJsMy43NiA2LjU3NGgzLjc2YzIuMDgxIDAgMy43NTMtLjAyIDMuNzQyLS4wNDctLjAwNS0uMDItMS43MDgtMy4wMDEtMy43NzUtNi42MmwtMy43Ni02LjU3NHptLTQuNzYgMS43M2E3ODkuODI4IDc4OS44NjEgMCAwIDAtMy42MyA2LjMxOUwwIDE1Ljg2OGwxLjg5IDMuMjk4IDEuODg1IDMuMjk3IDMuNjItNi4zMzUgMy42MTgtNi4zMy0xLjg4LTMuMjg3QzguMSA0LjcwNCA3LjI1NSAzLjIyIDcuMjUgMy4yMTR6bTIuMjU5IDEyLjY1My0uMjAzLjM0OGMtLjExNC4xOTgtLjk2IDEuNjcyLTEuODggMy4yODdhNDIzLjkzIDQyMy45NDggMCAwIDEtMS42OTggMi45N2MtLjAxLjAyNiAzLjI0LjA0MiA3LjIyMi4wNDJoNy4yNDRsMS43OTYtMy4xNTdjLjk5Mi0xLjczNCAxLjg1LTMuMjMgMS45MDYtMy4zMjNsLjEwNC0uMTY3aC03LjI0OXoiLz48L3N2Zz4K\") center / contain no-repeat";
+
+export type GoogleDriveLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour, "dark" for dark backgrounds. */
+  variant?: "icon" | "mono" | "dark";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Google Drive, brand colour #4285F4. */
+export function GoogleDriveLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Google Drive", style, ...props }: GoogleDriveLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={variant === "dark" ? dark : icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default GoogleDriveLogo;

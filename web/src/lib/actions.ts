@@ -8,8 +8,18 @@ export type Action = "view" | "copy-svg" | "copy-url" | "copy-hex" | "copy-code"
 
 const counting = () => typeof location !== "undefined" && /^(www\.)?vnlogos\.com$/.test(location.hostname)
 
+// The same Copy and Download, as minkview custom events (its script counts page views itself).
+const EVENT_NAMES: Partial<Record<Action, string>> = {
+  "copy-svg": "Copy SVG", "copy-url": "Copy link", "copy-hex": "Copy colour", "copy-code": "Copy code", download: "Download",
+}
+declare global { interface Window { minkview?: (name: string, props?: Record<string, string>) => void } }
+
 export function count(a: Action, id = "") {
   if (!counting()) return
+  const name = EVENT_NAMES[a]
+  if (name) {
+    try { window.minkview?.(name, id ? { id: String(id).slice(0, 70) } : undefined) } catch { /* script blocked */ }
+  }
   let r = ""
   try { r = document.referrer ? new URL(document.referrer).hostname : "" } catch { /* bad referrer */ }
   try {
@@ -24,24 +34,46 @@ export function pageItem(pathname: string): string {
 }
 
 /**
- * Copies text (or a promise of text: Safari keeps the user gesture while a file loads) and says
- * so in a toast. `track` counts it, e.g. ["copy-svg", "vcb"].
+ * Copies text with the old select-and-copy command, for browsers and embedded views that deny the
+ * Clipboard API ("Write permission denied"). Needs the click's user activation, like the API.
  */
-export async function copyText(text: string | Promise<string>, label: string, failLabel: string, track?: [Action, string]) {
+function copyBySelection(text: string) {
+  const back = document.activeElement as HTMLElement | null
+  const area = Object.assign(document.createElement("textarea"), { value: text, readOnly: true })
+  area.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none"
+  document.body.append(area)
+  area.select()
+  const ok = document.execCommand("copy")
+  area.remove()
+  back?.focus({ preventScroll: true })
+  if (!ok) throw new Error("copy command refused")
+}
+
+/**
+ * Copies text (or a promise of text: Safari keeps the user gesture while a file loads) and says
+ * so in a toast. A plain string goes straight to writeText, inside the click. When the Clipboard
+ * API is denied, it falls back to the select-and-copy command. `track` counts it, e.g.
+ * ["copy-svg", "vcb"]. Resolves to whether the text was copied.
+ */
+export async function copyText(text: string | Promise<string>, label: string, failLabel: string, track?: [Action, string]): Promise<boolean> {
+  const done = () => {
+    toast(label)
+    if (track) count(...track)
+    return true
+  }
   try {
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- clipboard.write is missing in older browsers
     if (typeof text !== "string" && typeof ClipboardItem !== "undefined" && navigator.clipboard.write) {
       await navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then((s) => new Blob([s], { type: "text/plain" })) })])
-    } else await navigator.clipboard.writeText(await text)
-    toast(label)
-    if (track) count(...track)
+    } else await navigator.clipboard.writeText(typeof text === "string" ? text : await text)
+    return done()
   } catch {
     try {
-      await navigator.clipboard.writeText(await text)
-      toast(label)
-      if (track) count(...track)
+      copyBySelection(await text)
+      return done()
     } catch {
       toast.error(failLabel)
+      return false
     }
   }
 }

@@ -11,14 +11,24 @@
 .lg-dot[data-bg="grid"] { background: repeating-conic-gradient(#d4d4d8 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
 
 /* Brand tile, bank wordmark (and its one-colour mask), dish, a bank with no file. */
-.lg-canvas .lg-sq { width: min(190px, 46%); aspect-ratio: 1; height: auto; border-radius: 22%; box-shadow: 0 22px 50px -24px rgb(0 0 0 / .55); transition: filter .2s; }
-.lg-canvas .lg-sq.is-mono { filter: grayscale(1) contrast(1.05); }
+/* drop-shadow, not box-shadow: many tile PNGs carry their own rounder corners, and a box-shadow
+   would trace the 22% box instead, leaving a second outline around the tile on the checkered ground. */
+.lg-canvas .lg-sq { --sq-shadow: drop-shadow(0 16px 18px rgb(0 0 0 / .26)); width: min(190px, 46%); aspect-ratio: 1; height: auto; border-radius: 22%; filter: var(--sq-shadow); transition: filter .2s; }
+.lg-canvas .lg-sq.is-mono { filter: grayscale(1) contrast(1.05) var(--sq-shadow); }
+/* Tách nền: the tile with its ground taken out, no corners or shadow of its own; the tile dims while it is made. */
+.lg-canvas .lg-cut { width: min(230px, 56%); aspect-ratio: 1; height: auto; }
+.lg-canvas .lg-sq.is-busy, .lg-canvas .lg-wm.is-busy { opacity: .45; }
+.lg-canvas[data-bg="dark"] .lg-wm.is-cut { background: none; padding: 0; border-radius: 0; }
 .lg-canvas .lg-wm { width: min(420px, 82%); height: auto; max-height: 120px; object-fit: contain; }
 .lg-canvas[data-bg="dark"] .lg-wm { background: #fff; padding: 18px 22px; border-radius: 14px; }
 .lg-canvas .lg-wm-mask { display: none; width: min(420px, 82%); max-height: 120px; color: #111; }
 .lg-canvas.is-mono .lg-wm-mask { display: block; }
 .lg-canvas.is-mono .lg-wm { display: none; }
 .lg-canvas[data-bg="dark"] .lg-wm-mask, .lg-canvas[data-bg="brand"] .lg-wm-mask { color: #fff; }
+/* Tech logos (routes/tech/$id.tsx): an SVG mark, or the one-colour version as a mask in ink. */
+.lg-canvas .lg-tech { display: block; width: min(200px, 56%); height: auto; aspect-ratio: 1; object-fit: contain; }
+.lg-canvas .lg-tech-mask { color: #111; }
+.lg-canvas[data-bg="dark"] .lg-tech-mask, .lg-canvas[data-bg="brand"] .lg-tech-mask { color: #fff; }
 .lg-canvas .lg-dish { width: min(260px, 62%); height: auto; aspect-ratio: 1; }
 .lg-canvas .lg-none { font-size: 34px; font-weight: 700; color: #111; }
 .lg-canvas[data-bg="dark"] .lg-none, .lg-canvas[data-bg="brand"] .lg-none { color: #fff; }

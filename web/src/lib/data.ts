@@ -7,7 +7,7 @@ import type { Lang } from "@/lib/i18n"
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
-  aliases: string[]; category: string; mccs: string[]; logo: LogoFile; website?: string
+  aliases: string[]; category: string; logo: LogoFile; website?: string
 }
 export type Bank = {
   id: string; name: string; color: string; accent: string; cardsUrl: string; website?: string
@@ -63,6 +63,7 @@ const CAT_VI: Record<string, string> = {
   Architecture: "Kiến trúc", Furniture: "Nội thất", "Electronics & appliances": "Điện tử & gia dụng", Computers: "Máy tính",
   "Electronics chains": "Chuỗi điện máy", Telecom: "Viễn thông", "E-wallets": "Ví điện tử",
   "Cars & motorbikes": "Ô tô & xe máy", "Social & ads": "Mạng xã hội & quảng cáo", "Delivery & logistics": "Giao hàng & vận chuyển",
+  "Finance & investing": "Tài chính & đầu tư", "Software & apps": "Phần mềm & ứng dụng", Tech: "Công nghệ",
   Universities: "Đại học", Fashion: "Thời trang", Malls: "Trung tâm thương mại", Jewelry: "Vàng bạc & trang sức",
   Eyewear: "Mắt kính", "Mom & baby": "Mẹ & bé", Pets: "Thú cưng",
 }
@@ -85,7 +86,7 @@ export const maskVar = (url: string) => ({ "--m": `url("${url}")` }) as React.CS
 /** Brands of one company whose names don't show it, as groups of ids. Add a group to list them first under "Related logos". */
 const SAME_COMPANY: string[][] = [
   ["facebook", "instagram", "threads"], // Meta
-  ["zalo", "zalopay"], // VNG
+  ["zalo", "zalopay", "vng-games"], // VNG
 ]
 const nameWords = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 /**
@@ -119,13 +120,13 @@ export function svgSrc(kind: "brand" | "bank", e: Brand | Bank, variant: "color"
 
 // ---- Search (⌘K palette, home grid, request form)
 export type Item = {
-  kind: Kind; id: string; key: string; name: string; group: string
+  kind: Kind | "tech"; id: string; key: string; name: string; group: string
   img?: string; line?: string; bg?: string; meta: string; hay: string; url: string
 }
 export const items: Item[] = [
   ...banks.map((b): Item => ({ kind: "bank", id: b.id, key: b.id, name: b.name, group: "Banks", img: b.logos.color && `/logos/${b.logos.color.file}`, meta: "", hay: fold(`${b.id} ${b.name} bank ngan hang`), url: `logo/${b.id}/` })),
-  ...brands.map((b): Item => ({ kind: "brand", id: b.id, key: b.id, name: b.name, group: b.category, img: `/thumbs/brands/${b.id}.png`, bg: b.background, meta: `MCC ${b.mccs[0]}`,
-    hay: fold([b.id, b.name, ...b.aliases, b.category, CAT_VI[b.category] || "", ...b.mccs].join(" ")), url: `logo/${b.id}/` })),
+  ...brands.map((b): Item => ({ kind: "brand", id: b.id, key: b.id, name: b.name, group: b.category, img: `/thumbs/brands/${b.id}.png`, bg: b.background, meta: "",
+    hay: fold([b.id, b.name, ...b.aliases, b.category, CAT_VI[b.category] || ""].join(" ")), url: `logo/${b.id}/` })),
   ...dishes.map((d): Item => ({ kind: "dish", id: d.id, key: d.id, name: d.name, group: "Dishes", img: `/logos/${d.logos.icon.file}`, bg: d.background, meta: d.place,
     hay: fold([d.id, d.name, d.english, d.place, "dish mon an food", d.region].join(" ")), url: `logo/${d.id}/` })),
   ...lines.map((l): Item => ({ kind: "line", id: l.id, key: `line:${l.id}`, name: l.name, group: "Line icons", line: `/logos/${l.logo.file}`, meta: shortProvince(l),

@@ -23,8 +23,3 @@ body:
       description: The brand's website, press kit, App Store page or Wikimedia Commons file.
     validations:
       required: true
-  - type: input
-    id: mcc
-    attributes:
-      label: MCC (merchant brands)
-      placeholder: e.g. 5812

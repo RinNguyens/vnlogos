@@ -5,7 +5,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const { brands, banks, dishes, lines: icons } = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
+const { brands, banks, dishes, lines: icons, tech, techCategories } = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const esc = (s) => s.replace(/[|<>]/g, (c) => ({ "|": "\\|", "<": "&lt;", ">": "&gt;" })[c]);
 const fold = (title, body) => [`<details>`, `<summary><b>${title}</b></summary>`, "", ...body, "</details>", ""];
 
@@ -27,7 +27,7 @@ const out = [];
   for (const b of brands) groups.set(b.category, [...(groups.get(b.category) || []), b]);
   const body = [];
   for (const [category, list] of groups) {
-    body.push(`**${esc(category)}** · MCC ${list[0].mccs.join(", ")}`, "");
+    body.push(`**${esc(category)}**`, "");
     body.push(list.map((b) => `<img src="logos/${b.logo.file}" width="36" height="36" alt="${esc(b.name)}" title="${esc(b.name)} (${b.id})">`).join(" "), "");
   }
   out.push(...fold(`Brands · Thương hiệu (${brands.length})`, body));
@@ -71,9 +71,21 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
   ]));
 }
 
+// ---- Tech logos, by their main group
+{
+  const body = [`All ${tech.length}, with their one-colour and dark versions, are under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech).`, ""];
+  for (const c of techCategories) {
+    const list = tech.filter((l) => l.categories[0] === c.slug);
+    if (!list.length) continue;
+    body.push(`**${esc(c.name)}** (${list.length})`, "");
+    body.push(list.map((l) => `<img src="logos/${l.logos.icon.file}" height="28" alt="${esc(l.name)}" title="${esc(l.name)} (${l.id})">`).join(" "), "");
+  }
+  out.push(...fold(`Tech logos · Công nghệ (${tech.length})`, body));
+}
+
 const readme = readFileSync(join(root, "README.md"), "utf8");
 const start = "<!-- GALLERY:START -->", end = "<!-- GALLERY:END -->";
 const i = readme.indexOf(start), j = readme.indexOf(end);
 if (i < 0 || j < 0) throw new Error("README.md has no GALLERY markers");
 writeFileSync(join(root, "README.md"), readme.slice(0, i + start.length) + "\n" + out.join("\n") + "\n" + readme.slice(j));
-console.log(`README gallery: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons`);
+console.log(`README gallery: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);

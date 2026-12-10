@@ -18,15 +18,24 @@ import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
+import { Route as Char123LangChar125PaymentsRouteImport } from './routes/{-$lang}/payments'
 import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}/privacy'
 import { Route as Char123LangChar125RequestRouteImport } from './routes/{-$lang}/request'
 import { Route as Char123LangChar125SponsorRouteImport } from './routes/{-$lang}/sponsor'
+import { Route as Char123LangChar125StudioRouteRouteImport } from './routes/{-$lang}/studio/route'
 import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet'
 import { Route as Char123LangChar125DiSanIndexRouteImport } from './routes/{-$lang}/di-san/index'
 import { Route as Char123LangChar125DiSanIdRouteImport } from './routes/{-$lang}/di-san/$id'
 import { Route as Char123LangChar125IconsIndexRouteImport } from './routes/{-$lang}/icons/index'
 import { Route as Char123LangChar125IconsIdRouteImport } from './routes/{-$lang}/icons/$id'
 import { Route as Char123LangChar125LogoIdRouteImport } from './routes/{-$lang}/logo/$id'
+import { Route as Char123LangChar125SponsorDoneRouteImport } from './routes/{-$lang}/sponsor_.done'
+import { Route as Char123LangChar125SponsorPayRouteImport } from './routes/{-$lang}/sponsor_.pay'
+import { Route as Char123LangChar125StudioIndexRouteImport } from './routes/{-$lang}/studio/index'
+import { Route as Char123LangChar125StudioIdRouteImport } from './routes/{-$lang}/studio/$id'
+import { Route as Char123LangChar125StudioInstallationRouteImport } from './routes/{-$lang}/studio/installation'
+import { Route as Char123LangChar125StudioToolsRouteImport } from './routes/{-$lang}/studio/tools'
+import { Route as Char123LangChar125TechIdRouteImport } from './routes/{-$lang}/tech/$id'
 
 const R404Route = R404RouteImport.update({
   id: '/404',
@@ -75,6 +84,12 @@ const Char123LangChar125LicenseRoute =
     path: '/license',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125PaymentsRoute =
+  Char123LangChar125PaymentsRouteImport.update({
+    id: '/payments',
+    path: '/payments',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125PrivacyRoute =
   Char123LangChar125PrivacyRouteImport.update({
     id: '/privacy',
@@ -91,6 +106,12 @@ const Char123LangChar125SponsorRoute =
   Char123LangChar125SponsorRouteImport.update({
     id: '/sponsor',
     path: '/sponsor',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125StudioRouteRoute =
+  Char123LangChar125StudioRouteRouteImport.update({
+    id: '/studio',
+    path: '/studio',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125TetRoute = Char123LangChar125TetRouteImport.update({
@@ -128,16 +149,60 @@ const Char123LangChar125LogoIdRoute =
     path: '/logo/$id',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125SponsorDoneRoute =
+  Char123LangChar125SponsorDoneRouteImport.update({
+    id: '/sponsor_/done',
+    path: '/sponsor/done',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125SponsorPayRoute =
+  Char123LangChar125SponsorPayRouteImport.update({
+    id: '/sponsor_/pay',
+    path: '/sponsor/pay',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125StudioIndexRoute =
+  Char123LangChar125StudioIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LangChar125StudioRouteRoute,
+  } as any)
+const Char123LangChar125StudioIdRoute =
+  Char123LangChar125StudioIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => Char123LangChar125StudioRouteRoute,
+  } as any)
+const Char123LangChar125StudioInstallationRoute =
+  Char123LangChar125StudioInstallationRouteImport.update({
+    id: '/installation',
+    path: '/installation',
+    getParentRoute: () => Char123LangChar125StudioRouteRoute,
+  } as any)
+const Char123LangChar125StudioToolsRoute =
+  Char123LangChar125StudioToolsRouteImport.update({
+    id: '/tools',
+    path: '/tools',
+    getParentRoute: () => Char123LangChar125StudioRouteRoute,
+  } as any)
+const Char123LangChar125TechIdRoute =
+  Char123LangChar125TechIdRouteImport.update({
+    id: '/tech/$id',
+    path: '/tech/$id',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
   '/404': typeof R404Route
   '/stats': typeof StatsRoute
+  '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats/login': typeof StatsLoginRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
+  '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
@@ -146,8 +211,15 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
+  '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
+  '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
+  '/{-$lang}/studio/installation': typeof Char123LangChar125StudioInstallationRoute
+  '/{-$lang}/studio/tools': typeof Char123LangChar125StudioToolsRoute
+  '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
   '/{-$lang}/di-san/': typeof Char123LangChar125DiSanIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
+  '/{-$lang}/studio/': typeof Char123LangChar125StudioIndexRoute
 }
 export interface FileRoutesByTo {
   '/404': typeof R404Route
@@ -157,6 +229,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
+  '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
@@ -165,19 +238,28 @@ export interface FileRoutesByTo {
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
+  '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
+  '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
+  '/{-$lang}/studio/installation': typeof Char123LangChar125StudioInstallationRoute
+  '/{-$lang}/studio/tools': typeof Char123LangChar125StudioToolsRoute
+  '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
   '/{-$lang}/di-san': typeof Char123LangChar125DiSanIndexRoute
   '/{-$lang}/icons': typeof Char123LangChar125IconsIndexRoute
+  '/{-$lang}/studio': typeof Char123LangChar125StudioIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
   '/404': typeof R404Route
   '/stats': typeof StatsRoute
+  '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats_/login': typeof StatsLoginRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
+  '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
@@ -186,8 +268,15 @@ export interface FileRoutesById {
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/sponsor_/done': typeof Char123LangChar125SponsorDoneRoute
+  '/{-$lang}/sponsor_/pay': typeof Char123LangChar125SponsorPayRoute
+  '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
+  '/{-$lang}/studio/installation': typeof Char123LangChar125StudioInstallationRoute
+  '/{-$lang}/studio/tools': typeof Char123LangChar125StudioToolsRoute
+  '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
   '/{-$lang}/di-san/': typeof Char123LangChar125DiSanIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
+  '/{-$lang}/studio/': typeof Char123LangChar125StudioIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -195,11 +284,13 @@ export interface FileRouteTypes {
     | '/{-$lang}'
     | '/404'
     | '/stats'
+    | '/{-$lang}/studio'
     | '/stats/login'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
+    | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
     | '/{-$lang}/sponsor'
@@ -208,8 +299,15 @@ export interface FileRouteTypes {
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/sponsor/done'
+    | '/{-$lang}/sponsor/pay'
+    | '/{-$lang}/studio/$id'
+    | '/{-$lang}/studio/installation'
+    | '/{-$lang}/studio/tools'
+    | '/{-$lang}/tech/$id'
     | '/{-$lang}/di-san/'
     | '/{-$lang}/icons/'
+    | '/{-$lang}/studio/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/404'
@@ -219,6 +317,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
+    | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
     | '/{-$lang}/sponsor'
@@ -227,18 +326,27 @@ export interface FileRouteTypes {
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/sponsor/done'
+    | '/{-$lang}/sponsor/pay'
+    | '/{-$lang}/studio/$id'
+    | '/{-$lang}/studio/installation'
+    | '/{-$lang}/studio/tools'
+    | '/{-$lang}/tech/$id'
     | '/{-$lang}/di-san'
     | '/{-$lang}/icons'
+    | '/{-$lang}/studio'
   id:
     | '__root__'
     | '/{-$lang}'
     | '/404'
     | '/stats'
+    | '/{-$lang}/studio'
     | '/stats_/login'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
+    | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/request'
     | '/{-$lang}/sponsor'
@@ -247,8 +355,15 @@ export interface FileRouteTypes {
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/sponsor_/done'
+    | '/{-$lang}/sponsor_/pay'
+    | '/{-$lang}/studio/$id'
+    | '/{-$lang}/studio/installation'
+    | '/{-$lang}/studio/tools'
+    | '/{-$lang}/tech/$id'
     | '/{-$lang}/di-san/'
     | '/{-$lang}/icons/'
+    | '/{-$lang}/studio/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -323,6 +438,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125LicenseRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/payments': {
+      id: '/{-$lang}/payments'
+      path: '/payments'
+      fullPath: '/{-$lang}/payments'
+      preLoaderRoute: typeof Char123LangChar125PaymentsRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/privacy': {
       id: '/{-$lang}/privacy'
       path: '/privacy'
@@ -342,6 +464,13 @@ declare module '@tanstack/react-router' {
       path: '/sponsor'
       fullPath: '/{-$lang}/sponsor'
       preLoaderRoute: typeof Char123LangChar125SponsorRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/studio': {
+      id: '/{-$lang}/studio'
+      path: '/studio'
+      fullPath: '/{-$lang}/studio'
+      preLoaderRoute: typeof Char123LangChar125StudioRouteRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/tet': {
@@ -386,14 +515,86 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125LogoIdRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/sponsor_/done': {
+      id: '/{-$lang}/sponsor_/done'
+      path: '/sponsor/done'
+      fullPath: '/{-$lang}/sponsor/done'
+      preLoaderRoute: typeof Char123LangChar125SponsorDoneRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/sponsor_/pay': {
+      id: '/{-$lang}/sponsor_/pay'
+      path: '/sponsor/pay'
+      fullPath: '/{-$lang}/sponsor/pay'
+      preLoaderRoute: typeof Char123LangChar125SponsorPayRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/studio/': {
+      id: '/{-$lang}/studio/'
+      path: '/'
+      fullPath: '/{-$lang}/studio/'
+      preLoaderRoute: typeof Char123LangChar125StudioIndexRouteImport
+      parentRoute: typeof Char123LangChar125StudioRouteRoute
+    }
+    '/{-$lang}/studio/$id': {
+      id: '/{-$lang}/studio/$id'
+      path: '/$id'
+      fullPath: '/{-$lang}/studio/$id'
+      preLoaderRoute: typeof Char123LangChar125StudioIdRouteImport
+      parentRoute: typeof Char123LangChar125StudioRouteRoute
+    }
+    '/{-$lang}/studio/installation': {
+      id: '/{-$lang}/studio/installation'
+      path: '/installation'
+      fullPath: '/{-$lang}/studio/installation'
+      preLoaderRoute: typeof Char123LangChar125StudioInstallationRouteImport
+      parentRoute: typeof Char123LangChar125StudioRouteRoute
+    }
+    '/{-$lang}/studio/tools': {
+      id: '/{-$lang}/studio/tools'
+      path: '/tools'
+      fullPath: '/{-$lang}/studio/tools'
+      preLoaderRoute: typeof Char123LangChar125StudioToolsRouteImport
+      parentRoute: typeof Char123LangChar125StudioRouteRoute
+    }
+    '/{-$lang}/tech/$id': {
+      id: '/{-$lang}/tech/$id'
+      path: '/tech/$id'
+      fullPath: '/{-$lang}/tech/$id'
+      preLoaderRoute: typeof Char123LangChar125TechIdRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
   }
 }
 
+interface Char123LangChar125StudioRouteRouteChildren {
+  Char123LangChar125StudioIdRoute: typeof Char123LangChar125StudioIdRoute
+  Char123LangChar125StudioInstallationRoute: typeof Char123LangChar125StudioInstallationRoute
+  Char123LangChar125StudioToolsRoute: typeof Char123LangChar125StudioToolsRoute
+  Char123LangChar125StudioIndexRoute: typeof Char123LangChar125StudioIndexRoute
+}
+
+const Char123LangChar125StudioRouteRouteChildren: Char123LangChar125StudioRouteRouteChildren =
+  {
+    Char123LangChar125StudioIdRoute: Char123LangChar125StudioIdRoute,
+    Char123LangChar125StudioInstallationRoute:
+      Char123LangChar125StudioInstallationRoute,
+    Char123LangChar125StudioToolsRoute: Char123LangChar125StudioToolsRoute,
+    Char123LangChar125StudioIndexRoute: Char123LangChar125StudioIndexRoute,
+  }
+
+const Char123LangChar125StudioRouteRouteWithChildren =
+  Char123LangChar125StudioRouteRoute._addFileChildren(
+    Char123LangChar125StudioRouteRouteChildren,
+  )
+
 interface Char123LangChar125RouteRouteChildren {
+  Char123LangChar125StudioRouteRoute: typeof Char123LangChar125StudioRouteRouteWithChildren
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
+  Char123LangChar125PaymentsRoute: typeof Char123LangChar125PaymentsRoute
   Char123LangChar125PrivacyRoute: typeof Char123LangChar125PrivacyRoute
   Char123LangChar125RequestRoute: typeof Char123LangChar125RequestRoute
   Char123LangChar125SponsorRoute: typeof Char123LangChar125SponsorRoute
@@ -402,16 +603,22 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125DiSanIdRoute: typeof Char123LangChar125DiSanIdRoute
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
   Char123LangChar125LogoIdRoute: typeof Char123LangChar125LogoIdRoute
+  Char123LangChar125SponsorDoneRoute: typeof Char123LangChar125SponsorDoneRoute
+  Char123LangChar125SponsorPayRoute: typeof Char123LangChar125SponsorPayRoute
+  Char123LangChar125TechIdRoute: typeof Char123LangChar125TechIdRoute
   Char123LangChar125DiSanIndexRoute: typeof Char123LangChar125DiSanIndexRoute
   Char123LangChar125IconsIndexRoute: typeof Char123LangChar125IconsIndexRoute
 }
 
 const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
   {
+    Char123LangChar125StudioRouteRoute:
+      Char123LangChar125StudioRouteRouteWithChildren,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
+    Char123LangChar125PaymentsRoute: Char123LangChar125PaymentsRoute,
     Char123LangChar125PrivacyRoute: Char123LangChar125PrivacyRoute,
     Char123LangChar125RequestRoute: Char123LangChar125RequestRoute,
     Char123LangChar125SponsorRoute: Char123LangChar125SponsorRoute,
@@ -420,6 +627,9 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125DiSanIdRoute: Char123LangChar125DiSanIdRoute,
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,
     Char123LangChar125LogoIdRoute: Char123LangChar125LogoIdRoute,
+    Char123LangChar125SponsorDoneRoute: Char123LangChar125SponsorDoneRoute,
+    Char123LangChar125SponsorPayRoute: Char123LangChar125SponsorPayRoute,
+    Char123LangChar125TechIdRoute: Char123LangChar125TechIdRoute,
     Char123LangChar125DiSanIndexRoute: Char123LangChar125DiSanIndexRoute,
     Char123LangChar125IconsIndexRoute: Char123LangChar125IconsIndexRoute,
   }

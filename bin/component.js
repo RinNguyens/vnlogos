@@ -73,7 +73,7 @@ function dataUri(logosDir, file) {
 }
 
 /**
- * entry: a brand, bank, dish or line icon from meta.json; kind: "brand" | "bank" | "dish" | "line".
+ * entry: a brand, bank, dish, line icon or tech logo from meta.json; kind: "brand" | "bank" | "dish" | "line" | "tech".
  * Returns the file's text, or null when there is no logo file yet.
  */
 export function componentSource(entry, kind, logosDir, { ts = true } = {}) {
@@ -81,6 +81,51 @@ export function componentSource(entry, kind, logosDir, { ts = true } = {}) {
   const name = componentName(entry.id);
   const T = (s) => (ts ? s : "");
   const quote = JSON.stringify;
+
+  if (kind === "tech") {
+    const t = techPlan(entry, logosDir);
+    return `// ${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+` + (ts ? `import type { ImgHTMLAttributes } from "react";\n` : "") + `
+${t.consts.map(([k, v]) => `const ${k} = ${v};`).join("\n")}
+${T(`
+export type ${name}Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;${t.variants.length > 1 ? `
+  /** ${t.variantDoc} */
+  variant?: ${t.variantType};` : ""}${t.mono ? `
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;` : ""}
+};
+`)}
+/** ${entry.name}${entry.hex ? `, brand colour ${entry.hex}` : ""}. */
+export function ${name}({ size = 48, ${t.variants.length > 1 ? `variant = "icon", ` : ""}${t.mono ? `color = "currentColor", ` : ""}alt = ${quote(entry.name)}, style, ...props }${T(`: ${name}Props`)}) {${t.mono ? `
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...${ts ? "(props as object)" : "props"}}
+      />
+    );
+  }` : ""}
+  return (
+    <img
+      src={${t.dark ? `variant === "dark" ? dark : icon` : "icon"}}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ${name};
+`;
+  }
 
   if (kind === "dish") {
     const head = `// ${entry.name} (${entry.english}) icon and seal, from vnlogos (https://github.com/RinNguyens/vnlogos).
@@ -218,8 +263,28 @@ function credit(entry, kind) {
     const where = [entry.place, entry.provinceName].filter(Boolean).join(" · ");
     return `${entry.name} line icon (${where}), from vnlogos (https://github.com/RinNguyens/vnlogos).\n  Drawn for vnlogos, MIT licensed like the code.`;
   }
+  if (kind === "tech") return `${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.`;
   if (kind === "dish") return `${entry.name} (${entry.english}) icon and seal, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  Original artwork made for vnlogos, MIT licensed like the code.`;
   return `${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  The logo is a trademark of its owner. Use it to identify ${kind === "bank" ? "the bank" : "the brand"}, not to suggest endorsement.`;
+}
+
+/** A tech logo's files as constants: the colour icon, the dark one, the one-colour mask. */
+function techPlan(entry, logosDir) {
+  const quote = JSON.stringify;
+  const { icon, mono, dark } = entry.logos;
+  const variants = ["icon", ...(mono ? ["mono"] : []), ...(dark ? ["dark"] : [])];
+  return {
+    variants,
+    mono: Boolean(mono),
+    dark: Boolean(dark),
+    variantType: variants.map((v) => `"${v}"`).join(" | "),
+    variantDoc: ['"icon" in colour', mono && '"mono" in one colour', dark && '"dark" for dark backgrounds'].filter(Boolean).join(", ") + ".",
+    consts: [
+      ["icon", quote(dataUri(logosDir, icon.file))],
+      ...(dark ? [["dark", quote(dataUri(logosDir, dark.file))]] : []),
+      ...(mono ? [["mono", quote(`url("${dataUri(logosDir, mono.file)}") center / contain no-repeat`)]] : []),
+    ],
+  };
 }
 
 /** What each kind of component needs: its props with defaults, and the files it embeds. */
@@ -236,6 +301,19 @@ function plan(entry, kind, logosDir) {
       ],
       consts: [],
       body: lineBody(entry, logosDir),
+    };
+  }
+  if (kind === "tech") {
+    const t = techPlan(entry, logosDir);
+    return {
+      props: [
+        ["size", "number", "48", "Side in px."],
+        ...(t.variants.length > 1 ? [["variant", t.variantType, '"icon"', t.variantDoc]] : []),
+        ...(t.mono ? [["color", "string", '"currentColor"', 'Colour for variant="mono". Default: the text colour.']] : []),
+        ["alt", "string", JSON.stringify(entry.name), null],
+      ],
+      consts: t.consts,
+      tech: t,
     };
   }
   if (kind === "dish") {
@@ -308,6 +386,15 @@ export function vueSource(entry, kind, logosDir, { ts = true } = {}) {
     <title>{{ title }}</title>
     ${p.body.split("\n").join("\n    ")}
   </svg>`;
+  } else if (kind === "tech") {
+    const t = p.tech;
+    template = `${t.mono ? `<span
+    v-if="variant === 'mono'"
+    role="img"
+    :aria-label="alt"
+    :style="{ display: 'inline-block', width: \`\${size}px\`, height: \`\${size}px\`, flex: 'none', backgroundColor: color, '-webkit-mask': mono, mask: mono }"
+  />
+  ` : ""}<img${t.mono ? " v-else" : ""} :src="${t.dark ? "variant === 'dark' ? dark : icon" : "icon"}" :width="size" :height="size" :alt="alt" draggable="false" style="object-fit: contain" />`;
   } else if (kind === "dish") {
     template = `<img
     :src="variant === 'seal' ? seal : icon"
@@ -345,7 +432,7 @@ export function svelteSource(entry, kind, logosDir, { ts = true } = {}) {
   const lang = ts ? ' lang="ts"' : "";
   // A mono bank logo is a <span>, but it takes the <img> attributes too: the colour one is an <img>.
   const element = kind === "line" ? "SVGAttributes<SVGSVGElement>" : "HTMLImgAttributes";
-  const elementImport = kind === "line" ? "SVGAttributes" : kind === "bank" && p.mask ? "HTMLAttributes, HTMLImgAttributes" : "HTMLImgAttributes";
+  const elementImport = kind === "line" ? "SVGAttributes" : (kind === "bank" && p.mask) || (kind === "tech" && p.tech.mono) ? "HTMLAttributes, HTMLImgAttributes" : "HTMLImgAttributes";
   const own = p.props.map(([k]) => `"${k}"`).concat(kind === "line" ? [] : ['"src"', '"width"']).join(" | ");
   const type = ts
     ? `: Omit<${element}, ${own}> & {\n${p.props.map(([k, t, , doc]) => `    ${doc ? `/** ${doc} */ ` : ""}${k}?: ${t};`).join("\n")}\n  }`
@@ -373,6 +460,21 @@ export function svelteSource(entry, kind, logosDir, { ts = true } = {}) {
   ${p.body.split("\n").join("\n  ")}
 </svg>
 `;
+  }
+  if (kind === "tech") {
+    const t = p.tech;
+    const img = `<img src={${t.dark ? `variant === "dark" ? dark : icon` : "icon"}} width={size} height={size} {alt} draggable="false" style="object-fit:contain;{style ?? ''}" {...rest} />`;
+    return head + (t.mono ? `{#if variant === "mono"}
+  <span
+    role="img"
+    aria-label={alt}
+    style="display:inline-block;width:{size}px;height:{size}px;flex:none;background-color:{color};-webkit-mask:{mono};mask:{mono};{style ?? ''}"
+    {...${ts ? "(rest as HTMLAttributes<HTMLSpanElement>)" : "rest"}}
+  ></span>
+{:else}
+  ${img}
+{/if}
+` : img + "\n");
   }
   if (kind === "dish") {
     return head + `<img
