@@ -4557,5 +4557,18 @@
     ],
     "category": "Software & apps",
     "website": "https://ecor.vn/"
+  },
+  {
+    "id": "senui",
+    "name": "SenUI",
+    "mark": "Sen",
+    "background": "#FFFFFF",
+    "foreground": "#E8588A",
+    "aliases": [
+      "sen ui",
+      "senui.app"
+    ],
+    "category": "Software & apps",
+    "website": "https://senui.app/"
   }
 ]

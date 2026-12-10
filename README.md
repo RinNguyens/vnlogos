@@ -45,7 +45,7 @@ The logos people see on Vietnamese card statements, with the data around them: b
 | | | Files | License |
 | --- | ---: | --- | --- |
 | **Banks** | 40 | Wordmark, SVG where published, plus a one-colour mask | Trademark of each bank |
-| **Merchant brands** | 390 | 512 px square tile, in 36 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
+| **Merchant brands** | 391 | 512 px square tile, in 36 categories, now with universities, fashion labels and more shop chains | Trademark of each brand |
 | **Dishes** | 36 | SVG icon and round seal, 12 per region | MIT, drawn for vnlogos |
 | **Line icons** | 513 | 24 px SVG in `currentColor`, 16 or more per province for 31 provinces, plus a Tết set | MIT, drawn for vnlogos |
 | **Tech logos** | 1,008 | SVG in colour, most also in one colour, some for dark backgrounds; languages, frameworks, cloud, AI and dev tools in 29 groups | Trademark of each company or project |
@@ -337,7 +337,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **390 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.008 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
+**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **391 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **513 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025 và bộ Tết Đinh Mùi 2027, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.008 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
@@ -412,7 +412,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (390)</b></summary>
+<summary><b>Brands · Thương hiệu (391)</b></summary>
 
 **Convenience**
 
@@ -556,7 +556,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 **Software & apps**
 
-<img src="logos/brands/parrot-tts.png" width="36" height="36" alt="Parrot-TTS" title="Parrot-TTS (parrot-tts)"> <img src="logos/brands/payos.png" width="36" height="36" alt="payOS" title="payOS (payos)"> <img src="logos/brands/nhanh-vn.png" width="36" height="36" alt="Nhanh.vn" title="Nhanh.vn (nhanh-vn)"> <img src="logos/brands/sepay.png" width="36" height="36" alt="SePay" title="SePay (sepay)"> <img src="logos/brands/bizfly-cloud.png" width="36" height="36" alt="Bizfly Cloud" title="Bizfly Cloud (bizfly-cloud)"> <img src="logos/brands/azdigi.png" width="36" height="36" alt="AZDIGI" title="AZDIGI (azdigi)"> <img src="logos/brands/viblo.png" width="36" height="36" alt="Viblo" title="Viblo (viblo)"> <img src="logos/brands/vietnamworks.png" width="36" height="36" alt="VietnamWorks" title="VietnamWorks (vietnamworks)"> <img src="logos/brands/200lab.png" width="36" height="36" alt="200Lab" title="200Lab (200lab)"> <img src="logos/brands/itviec.png" width="36" height="36" alt="ITviec" title="ITviec (itviec)"> <img src="logos/brands/topdev.png" width="36" height="36" alt="TopDev" title="TopDev (topdev)"> <img src="logos/brands/codegym.png" width="36" height="36" alt="CodeGym" title="CodeGym (codegym)"> <img src="logos/brands/vietnix.png" width="36" height="36" alt="Vietnix" title="Vietnix (vietnix)"> <img src="logos/brands/mindx.png" width="36" height="36" alt="MindX" title="MindX (mindx)"> <img src="logos/brands/ecor.png" width="36" height="36" alt="eCor" title="eCor (ecor)">
+<img src="logos/brands/parrot-tts.png" width="36" height="36" alt="Parrot-TTS" title="Parrot-TTS (parrot-tts)"> <img src="logos/brands/payos.png" width="36" height="36" alt="payOS" title="payOS (payos)"> <img src="logos/brands/nhanh-vn.png" width="36" height="36" alt="Nhanh.vn" title="Nhanh.vn (nhanh-vn)"> <img src="logos/brands/sepay.png" width="36" height="36" alt="SePay" title="SePay (sepay)"> <img src="logos/brands/bizfly-cloud.png" width="36" height="36" alt="Bizfly Cloud" title="Bizfly Cloud (bizfly-cloud)"> <img src="logos/brands/azdigi.png" width="36" height="36" alt="AZDIGI" title="AZDIGI (azdigi)"> <img src="logos/brands/viblo.png" width="36" height="36" alt="Viblo" title="Viblo (viblo)"> <img src="logos/brands/vietnamworks.png" width="36" height="36" alt="VietnamWorks" title="VietnamWorks (vietnamworks)"> <img src="logos/brands/200lab.png" width="36" height="36" alt="200Lab" title="200Lab (200lab)"> <img src="logos/brands/itviec.png" width="36" height="36" alt="ITviec" title="ITviec (itviec)"> <img src="logos/brands/topdev.png" width="36" height="36" alt="TopDev" title="TopDev (topdev)"> <img src="logos/brands/codegym.png" width="36" height="36" alt="CodeGym" title="CodeGym (codegym)"> <img src="logos/brands/vietnix.png" width="36" height="36" alt="Vietnix" title="Vietnix (vietnix)"> <img src="logos/brands/mindx.png" width="36" height="36" alt="MindX" title="MindX (mindx)"> <img src="logos/brands/ecor.png" width="36" height="36" alt="eCor" title="eCor (ecor)"> <img src="logos/brands/senui.png" width="36" height="36" alt="SenUI" title="SenUI (senui)">
 
 </details>
 

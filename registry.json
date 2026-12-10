@@ -18604,6 +18604,18 @@
       ]
     },
     {
+      "name": "senui",
+      "type": "registry:component",
+      "title": "SenUI logo",
+      "description": "SenUI shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/senui.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "sepay",
       "type": "registry:component",
       "title": "SePay logo",
