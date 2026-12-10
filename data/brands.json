@@ -1331,6 +1331,21 @@
     "website": "https://www.spotify.com/vn-vi/"
   },
   {
+    "id": "youtube",
+    "name": "YouTube",
+    "mark": "YT",
+    "background": "#FFFFFF",
+    "foreground": "#FF0033",
+    "aliases": [
+      "youtube premium",
+      "youtubepremium",
+      "youtube music",
+      "yt premium"
+    ],
+    "category": "Entertainment",
+    "website": "https://www.youtube.com/"
+  },
+  {
     "id": "petrolimex",
     "name": "Petrolimex",
     "mark": "PLX",
