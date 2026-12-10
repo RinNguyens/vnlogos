@@ -4699,5 +4699,19 @@
       "tile": "logos/giai-tri/youtube-tile.svg"
     },
     "notes": "Current (2024) red play-button icon, #FF0033, public domain on Commons. Checked against the official App Store icon of the YouTube app (com.google.ios.youtube, Google LLC): same colour, 0.41% of pixels differ. youtube.com still serves the older 2017 vector (gstatic youtubelogo.svg, #FF0000), so it is not used. Inkscape metadata removed. Tile: the icon 400 px wide on white, like the app icon. logos/brands/youtube.png is rendered from the tile."
+  },
+  {
+    "id": "ecor",
+    "name": "eCor",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ecor.vn/favicon.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/ecor.svg",
+      "tile": "logos/phan-mem/ecor-tile.svg"
+    },
+    "notes": "Requested by the owner in issue #76, who agreed that vnlogos may publish it. ecor.vn publishes only PNGs (favicon.png 177x184, ecor-logo.png 607x183, same mark), so the mark is redrawn by hand as vector from favicon.png without changing shapes or colours: a navy #000A24 rounded rhombus outline, a yellow #FDCB00 rounded rhombus inside, and a yellow bar from its left corner to a yellow dot. Colours are the medians of the source pixels; the shape was fitted to the source at the same size (IoU 0.97 navy, 0.97 yellow). The mark is a little taller than wide in the source and stays so. The 'ecor' wordmark is not included. Tile: the mark on white; logos/brands/ecor.png is rendered from it at 512 px."
   }
 ]
