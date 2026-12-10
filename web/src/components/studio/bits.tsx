@@ -131,7 +131,8 @@ export function StudioRail() {
   const t = useT()
   const lang = useLang()
   const list = useSponsors()
-  const [main, ...rest] = list
+  const main = list.at(0)
+  const rest = list.slice(1)
   const open = Math.max(0, SPONSOR.card.slots - list.length)
   const price = `${SPONSOR.card.vnd.toLocaleString("vi-VN")} ₫ / ${SPONSOR.card.days} ${t("days", "ngày")}`
   return (
