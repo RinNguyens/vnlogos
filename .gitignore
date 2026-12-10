@@ -29,3 +29,6 @@ native/android/local.properties
 /python/src/vnlogos/meta.json
 /python/src/vnlogos/logos/
 __pycache__/
+
+# vn-logo example deck, rebuilt by skills/vn-logo/scripts/build.mjs
+skills/vn-logo/assets/vi-du/deck/

@@ -123,6 +123,24 @@ In Claude Code it is also a plugin that updates with each release:
 /plugin install vnlogos --marketplace RinNguyens/vnlogos
 ```
 
+### Drawing skills (nghề Việt)
+
+Three more skills, written in Vietnamese, are for agents that draw rather than fetch. They carry the workflow used to draw the vnlogos line icons: look at real photos first, write a short dossier of what makes the subject recognisable, draw the SVG by hand, then render it at 16 to 96 px and look before calling it done. Each has its own scripts (Node, no npm install; Chrome for the renders).
+
+| Skill | What it does |
+| --- | --- |
+| [`vn-icon`](skills/vn-icon/SKILL.md) | Draws culturally accurate Vietnamese icons, line icons, stickers and small illustrations; `soi.mjs` renders and checks them, `mat-la.mjs` sets up a blind recognition test. |
+| [`vn-logo`](skills/vn-logo/SKILL.md) | Designs an original logo from a business's real story and builds the whole deck from two masters: lockups, dark and mono versions, favicon, app icons, `palette.css`, tokens and a React component. `chu.py` turns Vietnamese text into paths and checks that a font covers all 178 Vietnamese letters. |
+| [`vn-motion`](skills/vn-motion/SKILL.md) | Animates line icons with SVG and CSS only (draw-on, appear, a lantern's swing, a struck bell, incense smoke), with the reduced-motion still built in. |
+
+```bash
+npx skills add RinNguyens/vnlogos --skill vn-logo   # or vn-icon, vn-motion, vnlogos
+```
+
+```
+/plugin install vn-craft --marketplace RinNguyens/vnlogos
+```
+
 On versions before 2.1.275, run `/plugin marketplace add RinNguyens/vnlogos` first, then `/plugin install vnlogos@vnlogos`.
 
 ## Package
@@ -286,7 +304,7 @@ data/      brands.json, banks.json, dishes.json, lines.json, tech.json
 logos/     brands/, banks/, dishes/, lines/, tech/
 src/       core.js (lookups, matchBrand), react.js (components)
 bin/       the CLI and the component writer
-skills/    the Agent Skill for coding agents (.claude-plugin/ makes it a Claude Code plugin)
+skills/    Agent Skills: vnlogos (find and add logos), vn-icon, vn-logo, vn-motion (draw); .claude-plugin/ makes them Claude Code plugins
 scripts/   build, test, readme, native, registry, web-assets, redirect
 registry/  the shadcn registry items, one React component each (registry.json lists them)
 web/       the website: TanStack Start, React and shadcn/ui, prerendered to static HTML
@@ -346,6 +364,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 
 - iOS, macOS (SwiftUI) và Android (Jetpack Compose): thêm Swift Package `https://github.com/RinNguyens/vnlogos` hoặc `com.github.RinNguyens:vnlogos` qua JitPack, rồi dùng `BrandTile("gs25")`, `LineIcon("khue-van-cac")`. Xem [phần Swift và Android](#swift-and-android).
 - AI agent (Claude Code, Codex, Cursor…): `npx skills add RinNguyens/vnlogos` hoặc `npx vnlogos skill` để agent tự tìm đúng logo, icon và thêm vào dự án. Xem [phần AI agents](#ai-agents).
+- Bộ skill vẽ cho AI agent: `vn-icon` (vẽ icon, minh hoạ đúng văn hoá từng vùng), `vn-logo` (thiết kế logo từ câu chuyện thật, chữ có dấu đổi thành path, dựng cả bộ nhận diện), `vn-motion` (cho line icon chuyển động bằng SVG và CSS). Cài: `npx skills add RinNguyens/vnlogos --skill vn-logo`. Xem [Drawing skills](#drawing-skills-nghề-việt).
 - Python: `pip install vnlogos`, dùng được offline, có sẵn `match_brand()` để gắn thương hiệu cho cả file sao kê. Xem [phần Python](#python).
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn, line icon và logo công nghệ; trang chủ có sẵn lệnh cài cho npm, pnpm, yarn và bun; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
