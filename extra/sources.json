@@ -4713,5 +4713,19 @@
       "tile": "logos/phan-mem/ecor-tile.svg"
     },
     "notes": "Requested by the owner in issue #76, who agreed that vnlogos may publish it. ecor.vn publishes only PNGs (favicon.png 177x184, ecor-logo.png 607x183, same mark), so the mark is redrawn by hand as vector from favicon.png without changing shapes or colours: a navy #000A24 rounded rhombus outline, a yellow #FDCB00 rounded rhombus inside, and a yellow bar from its left corner to a yellow dot. Colours are the medians of the source pixels; the shape was fitted to the source at the same size (IoU 0.97 navy, 0.97 yellow). The mark is a little taller than wide in the source and stays so. The 'ecor' wordmark is not included. Tile: the mark on white; logos/brands/ecor.png is rendered from it at 512 px."
+  },
+  {
+    "id": "senui",
+    "name": "SenUI",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://senui.app/icon.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/senui.svg",
+      "tile": "logos/phan-mem/senui-tile.svg"
+    },
+    "notes": "SenUI (senui.app): animated React components, creative labs and a studio, by the maker of vnlogos. Logo: senui.app's own favicon.svg, a twelve-petal pink #E8588A lotus with a gold #F2B632 heart. Tile: senui.app's own app icon (icon.svg, the same lotus at its app-icon size) on white; logos/brands/senui.png is rendered from it at 512 px. On the sponsor list."
   }
 ]

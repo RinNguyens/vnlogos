@@ -66,7 +66,11 @@ export const SPONSOR: Settings = {
   // Example, kept out of the list:
   // { id: "acme", name: "Acme", kind: "paid", url: "https://acme.dev", logo: "/sponsor/logos/acme.svg",
   //   tagline: { en: "Deploy in one command", vi: "Deploy bằng một lệnh" }, from: "2026-12-01", to: "2026-12-30" },
-  sponsors: [],
+  sponsors: [
+    { id: "senui", name: "SenUI", kind: "paid", url: "https://senui.app/", logo: "/logos/brands/senui.png",
+      tagline: { en: "Animated React components and creative labs.", vi: "Component React có chuyển động và lab sáng tạo." },
+      from: "2026-12-10", to: "2027-01-08" },
+  ],
 }
 
 /** The launch offer if it runs on `day` (YYYY-MM-DD), else null. */
