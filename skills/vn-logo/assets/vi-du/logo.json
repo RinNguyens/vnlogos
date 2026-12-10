@@ -1,0 +1,20 @@
+{
+  "id": "phin-som",
+  "name": "Phin Sớm",
+  "story": "Quán cà phê phin mở từ 5 giờ sáng ở một góc chợ; ví dụ bịa để minh hoạ skill, không phải quán có thật.",
+  "symbol": "symbol.svg",
+  "wordmark": "wordmark.svg",
+  "palette": {
+    "light": { "paper": "#F4ECDF", "ink": "#2B211B", "brand": "#8A4521", "accent": "#C98A2E" },
+    "dark": { "paper": "#1B1511", "ink": "#EFE4D2", "brand": "#D98B55", "accent": "#E2A94B" }
+  },
+  "materials": {
+    "paper": "giấy gói bánh mì, mặt bàn gỗ bạc",
+    "ink": "nhôm phin cũ ám khói",
+    "brand": "cà phê rang bơ pha phin",
+    "accent": "sữa đặc lâu năm, đèn vàng góc chợ"
+  },
+  "lockup": { "gap": 0.28, "wordHeight": 0.4 },
+  "app": { "bg": "paper", "padding": 0.16, "radius": 0.225 },
+  "out": "deck"
+}
