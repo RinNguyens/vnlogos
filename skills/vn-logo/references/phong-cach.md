@@ -6,7 +6,7 @@ Thiết kế logo, icon cho di sản là tinh giản một kiến trúc phức t
 
 | Phong cách | Mạnh ở | Cỡ hợp | Rủi ro | Trong vnlogos |
 |---|---|---|---|---|
-| Nét đơn | Sạch, đồng bộ cả bộ lớn | 16–32 px | Nét mảnh mờ trên màn hình độ phân giải thấp | Line icon (skill `ve-viet`) |
+| Nét đơn | Sạch, đồng bộ cả bộ lớn | 16–32 px | Nét mảnh mờ trên màn hình độ phân giải thấp | Line icon (skill `vn-icon`) |
 | Hình học | Cân đối, bền | Mọi cỡ | Cứng, mất chất thơ | Logo thương hiệu mới, app |
 | Không gian âm | Ấn tượng mạnh, thông minh | Trên 48 px | Hình ẩn mất khi thu nhỏ | Logo sự kiện, điểm đến |
 | Mảng đặc phân lớp | Nổi trên mọi nền | 24–64 px | Bết khối nếu thiếu khe | Icon trạng thái, sticker |

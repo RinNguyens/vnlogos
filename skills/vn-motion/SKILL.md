@@ -1,5 +1,5 @@
 ---
-name: net-dong
+name: vn-motion
 description: Cho line icon và icon Việt chuyển động bằng SVG + CSS thuần, không script, không thư viện, chuyển động như vật thật — nét được vẽ dần, icon hiện ra, đèn lồng đung đưa quanh móc, chuông chùa rung khi bị đánh, khói nhang mọc từ đầu nén rồi tan — tự theo màu chữ, sáng tối, và đứng yên đầy đủ khi người dùng bật giảm chuyển động. Animates Vietnamese line icons with pure SVG + CSS (draw-on, appear, swing, strike tremor, smoke), physically plausible, reduced-motion safe, no runtime. Dùng khi người dùng nói "cho icon này động", "icon vẽ dần", "đèn lồng đung đưa", "khói bay lên", "chuông rung khi có thông báo", "animated icon", "loading icon kiểu Việt", hay muốn line icon vnlogos có chuyển động. Không dùng cho chuyển cảnh giao diện (modal, drawer, trang), video, hay Lottie trừ khi người dùng yêu cầu.
 ---
 
@@ -31,7 +31,7 @@ Framework, cách đang đưa icon vào (inline, `<img>`, component, mask), biế
 
 Năm công thức (`references/cong-thuc.md`): `ve` (vẽ dần), `hien` (hiện ra), `dua` (đung đưa), `rung` (rung khi bị đánh), `khoi` (khói, hơi). Chọn theo vật và theo **tần suất** người dùng thấy nó: icon trên thanh điều hướng thấy trăm lần một ngày thì gần như không động.
 
-Tư thế cuối là icon tĩnh. Icon tĩnh chưa đẹp thì sửa nó trước (skill `ve-viet`); chuyển động không cứu được hình xấu.
+Tư thế cuối là icon tĩnh. Icon tĩnh chưa đẹp thì sửa nó trước (skill `vn-icon`); chuyển động không cứu được hình xấu.
 
 ### 2. Xem vật thật động thế nào
 
@@ -82,7 +82,7 @@ Theo `references/tich-hop.md`: line icon nên inline để theo `currentColor`; 
 | Năm công thức, thời gian, dùng khi, tránh khi, ngân sách, tần suất | `references/cong-thuc.md` |
 | Điểm tựa, lực, tắt dần, lệch nhịp; bảng vật Việt và cách chúng động | `references/chuyen-dong-that.md` |
 | Inline, `<img>`, React, HTML, phát lại, giảm chuyển động | `references/tich-hop.md` |
-| Vẽ hay sửa icon tĩnh trước khi cho động | skill `ve-viet` |
+| Vẽ hay sửa icon tĩnh trước khi cho động | skill `vn-icon` |
 | Lấy line icon có sẵn | skill `vnlogos` |
 
 Ví dụ trong `assets/vi-du/`: `khue-van-cac-ve.svg`, `den-long-dua.svg` (từ bản đèn lồng đã tách path), `chuong-rung.svg`, `tram-huong-khoi.svg`, làm từ line icon vnlogos (MIT).

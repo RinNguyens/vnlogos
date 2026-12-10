@@ -2,7 +2,7 @@
 
 Một icon động có hồn khi nó chuyển động như chính vật đó ngoài đời. Đèn lồng đung đưa như quả lắc rồi dừng; chuông chùa bị đánh thì rung chứ không lắc; khói nhang mọc thẳng rồi mới uốn. Chuyển động sai vật lý đọc ra ngay, kể cả với người không gọi được tên lỗi.
 
-Trước khi chọn công thức, xem **video thật** của vật (tìm "<tên vật> + video"), như điền dã trước khi vẽ (skill `ve-viet`, `references/dien-da.md`). Ghi ba điều: điểm tựa ở đâu, cái gì động và cái gì đứng yên, nhịp nhanh hay chậm.
+Trước khi chọn công thức, xem **video thật** của vật (tìm "<tên vật> + video"), như điền dã trước khi vẽ (skill `vn-icon`, `references/dien-da.md`). Ghi ba điều: điểm tựa ở đâu, cái gì động và cái gì đứng yên, nhịp nhanh hay chậm.
 
 ## Bốn luật
 

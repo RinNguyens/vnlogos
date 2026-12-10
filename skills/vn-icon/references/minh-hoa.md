@@ -13,7 +13,7 @@ Dùng khi dự án chưa có quy chuẩn. Có quy chuẩn rồi thì theo quy ch
 - Cảnh có mặt đất hay mặt nước: chân trời cố định cho cả bộ (ví dụ y = 110 trên khung 160), để các icon đặt cạnh nhau liền mạch.
 - Chi tiết nhỏ (vạch ngói, hoa văn, gân lá) gắn `data-detail="1"`. Bản nhỏ (≤ 64 px) bỏ chúng đi và làm dày nét lên khoảng 1.3 lần. Vì vậy hình phải đọc được cả khi mất hết `data-detail`.
 - Id trong file có tiền tố là id tạo tác (`cho-noi-cai-rang-nuoc`), để nhiều SVG inline trên một trang không đè id của nhau.
-- Không `<text>`: chữ đổi thành path (xem skill `logo-viet`, `scripts/chu.py`), dấu tiếng Việt mới không lệch theo font máy người xem.
+- Không `<text>`: chữ đổi thành path (xem skill `vn-logo`, `scripts/chu.py`), dấu tiếng Việt mới không lệch theo font máy người xem.
 
 ## Bố cục
 

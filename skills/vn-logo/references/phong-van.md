@@ -55,4 +55,4 @@ Một sáo mòn được phép dùng chỉ khi nó là **vật thật của chí
 4. Gom lại thành **ba hướng khác nhau thật sự**, mỗi hướng một kiểu dấu khác: biểu tượng hình, chữ cái lồng hình (hay không gian âm), wordmark thuần (hay huy hiệu). Ba biến thể của cùng một ý không phải ba hướng.
 5. Chọn một, nói lý do bằng một câu. Ở chế độ Duyệt, dừng ở đây chờ người dùng chọn.
 
-Nếu hình dùng một vật địa phương (cây cầu, hoa văn, nghề), điền dã như vẽ icon: ít nhất ba ảnh thật, ghi dấu nhận diện và bẫy (skill `ve-viet`, `references/dien-da.md`).
+Nếu hình dùng một vật địa phương (cây cầu, hoa văn, nghề), điền dã như vẽ icon: ít nhất ba ảnh thật, ghi dấu nhận diện và bẫy (skill `vn-icon`, `references/dien-da.md`).

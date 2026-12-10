@@ -1,5 +1,5 @@
 ---
-name: logo-viet
+name: vn-logo
 description: Thiết kế logo gốc cho một quán, thương hiệu, làng nghề, homestay, sự kiện hay sản phẩm Việt Nam từ câu chuyện thật của họ, với chữ tiếng Việt có dấu đổi thành path đúng font, rồi dựng cả bộ nhận diện từ một manifest — symbol, wordmark, lockup ngang và dọc, bản tối, bản một màu, favicon, app icon, maskable, palette.css, tokens.json, component React và trang xem trước — kèm script kiểm. Designs an original logo for a Vietnamese business from its real story, with correct Vietnamese diacritics, and builds the full identity deck. Dùng khi người dùng nói "làm logo cho quán phở", "thiết kế logo", "logo cho homestay ở Hội An", "wordmark tiếng Việt", "favicon", "app icon", "bộ nhận diện", "đổi màu logo", "logo này nhìn có ổn không", "design a logo for my Vietnamese café". Không vẽ lại, chép hay "làm giống" logo của thương hiệu có thật (lấy logo thật bằng skill vnlogos).
 ---
 
@@ -39,7 +39,7 @@ Viết brief theo khuôn trong `references/phong-van.md`. Đây là ghi chú là
 
 ### 2. Ngành và sáo mòn
 
-Tìm logo cùng ngành (nếu có công cụ tìm kiếm) và liệt kê sáo mòn cần tránh; không tìm được thì nói thế và dùng bảng trong `phong-van.md`. Hình dùng vật, công trình, hoa văn địa phương thì điền dã như vẽ icon: ít nhất ba ảnh thật, dấu nhận diện, bẫy (skill `ve-viet`).
+Tìm logo cùng ngành (nếu có công cụ tìm kiếm) và liệt kê sáo mòn cần tránh; không tìm được thì nói thế và dùng bảng trong `phong-van.md`. Hình dùng vật, công trình, hoa văn địa phương thì điền dã như vẽ icon: ít nhất ba ảnh thật, dấu nhận diện, bẫy (skill `vn-icon`).
 
 ### 3. Ý tưởng → ba hướng → một
 
@@ -124,8 +124,8 @@ Theo `references/giao.md`: bộ file, cách dùng, và **giới hạn** (nhãn h
 | Bảng màu chất liệu Việt, sàn tương phản, bản tối, theme | `references/mau.md` |
 | Mười lăm bài thử, bảng điểm, cách ghi kết quả | `references/kiem-thu.md` |
 | Bộ file, trang hướng dẫn, giới hạn | `references/giao.md` |
-| Điền dã, ảnh thật, hình dễ đọc nhầm | skill `ve-viet` |
-| Cho logo chuyển động (vẽ dần, hiện ra) | skill `net-dong` |
+| Điền dã, ảnh thật, hình dễ đọc nhầm | skill `vn-icon` |
+| Cho logo chuyển động (vẽ dần, hiện ra) | skill `vn-motion` |
 
 ## Trước khi xong
 

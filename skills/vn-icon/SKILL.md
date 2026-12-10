@@ -1,6 +1,6 @@
 ---
-name: ve-viet
-description: Vẽ icon, line icon, icon minh hoạ, sticker, con dấu và minh hoạ nhỏ mang văn hoá Việt Nam bằng SVG viết tay, đúng với vật thật của từng vùng (Bắc, Trung, Nam, Tây Bắc, Tây Nguyên, Chăm, Khmer, các dân tộc), không AI slop, rồi soi ở 16–96 px trước khi giao. Draws culturally accurate Vietnamese icons and small illustrations as hand-written SVG, researched from real photos, checked by a renderer. Dùng khi người dùng muốn vẽ, sửa hoặc duyệt một icon hay minh hoạ có yếu tố Việt Nam ("vẽ icon chùa Một Cột", "thêm line icon cho tỉnh X", "icon món bún bò", "sticker chợ nổi", "icon này nhìn chưa giống", "draw a Vietnamese landmark icon", "make an icon set for Vietnamese provinces"), hoặc muốn đóng góp line icon cho vnlogos. Không dùng để lấy logo ngân hàng, thương hiệu có thật (dùng skill vnlogos) hay thiết kế logo (dùng skill logo-viet).
+name: vn-icon
+description: Vẽ icon, line icon, icon minh hoạ, sticker, con dấu và minh hoạ nhỏ mang văn hoá Việt Nam bằng SVG viết tay, đúng với vật thật của từng vùng (Bắc, Trung, Nam, Tây Bắc, Tây Nguyên, Chăm, Khmer, các dân tộc), không AI slop, rồi soi ở 16–96 px trước khi giao. Draws culturally accurate Vietnamese icons and small illustrations as hand-written SVG, researched from real photos, checked by a renderer. Dùng khi người dùng muốn vẽ, sửa hoặc duyệt một icon hay minh hoạ có yếu tố Việt Nam ("vẽ icon chùa Một Cột", "thêm line icon cho tỉnh X", "icon món bún bò", "sticker chợ nổi", "icon này nhìn chưa giống", "draw a Vietnamese landmark icon", "make an icon set for Vietnamese provinces"), hoặc muốn đóng góp line icon cho vnlogos. Không dùng để lấy logo ngân hàng, thương hiệu có thật (dùng skill vnlogos) hay thiết kế logo (dùng skill vn-logo).
 ---
 
 # Vẽ Việt
@@ -31,8 +31,8 @@ Luôn đọc `references/chong-slop.md`, `references/bai-hoc.md`, và phần vù
 | Chọn lối nét (monoline, nét thanh đậm, hatching, nét liền, ligne claire) | `references/net.md` |
 | Điền dã, tìm ảnh, viết hồ sơ | `references/dien-da.md`, `assets/ho-so.md`, `assets/brief-anh.md` |
 | Thử nhận diện ở cỡ nhỏ | `references/mat-la.md` |
-| Logo, wordmark, nhận diện | dùng skill `logo-viet` |
-| Cho icon chuyển động | dùng skill `net-dong` |
+| Logo, wordmark, nhận diện | dùng skill `vn-logo` |
+| Cho icon chuyển động | dùng skill `vn-motion` |
 
 ## Quy trình
 

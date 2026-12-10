@@ -51,7 +51,7 @@ Pick the first that fits the project:
 - **Bank logos** are wordmarks sized by `height`; `variant="mono"` with `tint` gives one colour. **Brand logos** are square tiles sized by `size`.
 - **Statement matching**: `matchBrand("POS GS25 HCM")` returns the brand found as whole words in a merchant name, ignoring accents and case.
 - **Missing logo**: point the user to https://vnlogos.com/request/ rather than inventing one.
-- **Drawing something new** (an icon of a Vietnamese place or dish that is not in the set, an original logo for a Vietnamese business, an animated line icon): that is the sibling skills `ve-viet`, `logo-viet` and `net-dong` in the same repository, not this one.
+- **Drawing something new** (an icon of a Vietnamese place or dish that is not in the set, an original logo for a Vietnamese business, an animated line icon): that is the sibling skills `vn-icon`, `vn-logo` and `vn-motion` in the same repository, not this one.
 
 ## Rights
 
