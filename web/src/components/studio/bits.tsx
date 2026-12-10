@@ -141,7 +141,7 @@ export function StudioRail() {
           <span className="flex items-center gap-2 text-[15px] font-semibold"><DrumMark size={22} className="text-[#e7b14c]" /> vnlogos Di sản</span>
           <span className="font-mono text-[11px] opacity-60">{t(`from $${USD.personal}`, `từ ${fromPrice / 1000}k`)}</span>
         </div>
-        <div className="mt-5 flex flex-wrap gap-[2.5px]" role="img" aria-label={t(`${PAID} hand-drawn Heritage pieces beside ${FREE} free line icons`, `${PAID} tranh Di sản vẽ tay bên cạnh ${FREE} line icon miễn phí`)}>
+        <div className="mt-5 flex flex-wrap gap-[5px]" role="img" aria-label={t(`${PAID} hand-drawn Heritage pieces beside ${FREE} free line icons`, `${PAID} tranh Di sản vẽ tay bên cạnh ${FREE} line icon miễn phí`)}>
           {DOTS.map((paid, i) => <span key={i} className={cn("ds-dot", paid && "is-paid")} style={paid ? { ["--i" as string]: i } : undefined} />)}
         </div>
         <p className="mt-3 flex gap-4 font-mono text-[11px] opacity-60"><span><span className="text-[#e7b14c]">●</span> {PAID} {t("Heritage", "Di sản")}</span><span>○ {FREE} {t("free", "miễn phí")}</span></p>
@@ -154,8 +154,8 @@ export function StudioRail() {
 
       <section aria-label={t("Sponsors", "Nhà tài trợ")} className="rounded-[20px] border bg-card p-2">
         {main && (
-          <a href={main.url} target="_blank" rel="sponsored noopener" className="group relative block overflow-hidden rounded-[14px] bg-muted/60 p-4 transition-colors duration-300 hover:bg-muted">
-            <img src={main.logo} alt="" aria-hidden="true" className="ds-spin pointer-events-none absolute -top-12 -right-12 size-[132px] object-contain opacity-[.07] grayscale" />
+          <a href={main.url} target="_blank" rel="sponsored noopener" className="group relative block overflow-hidden rounded-[14px] bg-foreground/[.045] p-4 transition-colors duration-300 hover:bg-foreground/[.08]">
+            <img src={main.logo} alt="" aria-hidden="true" className="ds-spin ds-mark pointer-events-none absolute -top-12 -right-12 size-[132px] object-contain" />
             <span className="relative flex items-center gap-3">
               <SponsorLogo src={main.logo} className="size-11 rounded-[12px]" />
               <span className="grid min-w-0">
@@ -184,7 +184,7 @@ export function StudioRail() {
             </div>
           )}
           <SiteLink to="sponsor/" className="mt-4 flex items-center justify-between text-[13px] font-medium text-gold">{t("Sponsor vnlogos", "Tài trợ vnlogos")}<ArrowRightIcon className="size-4" /></SiteLink>
-          <a href={REPO} target="_blank" rel="noopener" className="mt-1.5 inline-block text-[13px] text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">{t("Or star the project on GitHub", "Hoặc gắn sao cho dự án trên GitHub")}</a>
+          <a href={REPO} target="_blank" rel="noopener" className="mt-1.5 inline-block text-[13px] text-muted-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground">{t("Or star the project on GitHub", "Hoặc gắn sao cho dự án trên GitHub")}</a>
         </div>
       </section>
 
@@ -193,8 +193,9 @@ export function StudioRail() {
   )
 }
 
-// One dot per free line icon and per paid Di sản drawing or seal, province by province, the paid
-// ones spread evenly among the free ones of the same place. true = paid.
+// The library as dots, one for every three pieces so the slip stays the size of a card: free line
+// icons and paid Di sản drawings and seals, province by province, the paid ones shuffled in among
+// the free ones of the same place. true = paid. The label under the dots gives the real counts.
 const PAID = ICON_COUNT + SEAL_COUNT
 const FREE = lines.length
 const DOTS: boolean[] = (() => {
@@ -205,9 +206,9 @@ const DOTS: boolean[] = (() => {
   let seed = 7
   for (const id of new Set([...free.keys(), ...paid.keys()])) {
     // A seeded shuffle, so the server and the browser draw the same pattern.
-    const row = [...Array<boolean>(free.get(id) ?? 0).fill(false), ...Array<boolean>(paid.get(id) ?? 0).fill(true)]
+    const row = [...Array<boolean>(Math.round((free.get(id) ?? 0) / 3)).fill(false), ...Array<boolean>(Math.round((paid.get(id) ?? 0) / 3)).fill(true)]
     for (let i = row.length - 1; i > 0; i--) {
-      seed = (seed * 1103515245 + 12345) % 2147483648
+      seed = (seed * 16807) % 2147483647
       const j = seed % (i + 1);
       [row[i], row[j]] = [row[j], row[i]]
     }
