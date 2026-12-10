@@ -15627,22 +15627,6 @@
       }
     },
     {
-      "id": "youtube",
-      "name": "YouTube",
-      "aliases": [],
-      "categories": [
-        "social"
-      ],
-      "hex": "#FF0000",
-      "website": "https://www.youtube.com/",
-      "guidelines": "https://www.youtube.com/howyoutubeworks/resources/brand-resources/#logos-icons-and-colors",
-      "files": {
-        "icon": "tech/youtube.svg",
-        "mono": "tech/youtube-mono.svg",
-        "dark": "tech/youtube-dark.svg"
-      }
-    },
-    {
       "id": "youtubemusic",
       "name": "YouTube Music",
       "aliases": [],
