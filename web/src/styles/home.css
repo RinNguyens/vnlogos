@@ -63,25 +63,13 @@
 .hm-drum:hover .hm-orbit, .hm-drum:hover .hm-t img, .hm-drum:hover .hm-drum-svg { animation-play-state: paused; }
 @keyframes hm-spin { to { rotate: 360deg; } }
 
-/* Marquee rails: two copies side by side slide one width left (or right), and stop on hover. */
-.hm-rail { display: flex; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
-.hm-rail + .hm-rail { margin-top: 10px; }
-.hm-rail-in { display: flex; gap: 10px; padding: 3px 10px 3px 0; flex: none; animation: hm-slide var(--t, 60s) linear infinite; }
-.hm-rail.hm-rev .hm-rail-in { animation-direction: reverse; }
-.hm-rail:hover .hm-rail-in, .hm-rail:focus-within .hm-rail-in { animation-play-state: paused; }
-@keyframes hm-slide { to { transform: translateX(-100%); } }
-
-/* Dish seals tilt a little on hover. */
-.hm-seal { transition: transform .18s cubic-bezier(.2, .8, .2, 1); }
-.hm-seal:hover { transform: translateY(-2px) rotate(-4deg); }
-
 /* The phone in Ideas: a bezel and a speaker slot. */
 .hm-phone { box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px var(--input), 0 40px 70px -40px rgb(0 0 0 / .9); }
 .hm-phone::before { content: ""; position: absolute; top: 9px; left: 50%; translate: -50% 0; width: 64px; height: 5px; border-radius: 9px; background: var(--input); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hm-enter > *, .hm-drum-svg, .hm-orbit, .hm-t img, .hm-rail-in { animation: none; }
-  .hm-seal, .hm-t img { transition: none; }
+  .hm-enter > *, .hm-drum-svg, .hm-orbit, .hm-t img { animation: none; }
+  .hm-t img { transition: none; }
 }
 /* FAQ answers stay in the page (forceMount) for search engines; closed ones are not shown. */
 .hm-faq [data-slot="accordion-content"][data-state="closed"] { display: none; }
