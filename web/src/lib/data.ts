@@ -28,7 +28,7 @@ export type Kind = "brand" | "bank" | "dish" | "line"
 
 const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; lines: Line[] }
 export const { brands, banks, dishes, lines } = meta
-export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; pages: string[] }
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string> }
 
 export const SITE = "https://vnlogos.com/"
 export const REPO = "https://github.com/RinNguyens/vnlogos"
