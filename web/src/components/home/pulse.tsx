@@ -4,7 +4,7 @@
 // below draws its days. Until /api/pulse answers (and if it fails), it shows content/pulse.json, a
 // snapshot of the same numbers taken from /stats/, so the prerendered page already has real ones.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
-import { NumberFlow } from "@/bits/number-flow"
+import { NumberFlow } from "@/components/sen/number-flow"
 import SNAPSHOT from "@/content/pulse.json"
 import { useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
