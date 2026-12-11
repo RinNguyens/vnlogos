@@ -1,0 +1,34 @@
+name: Wrong or outdated logo · Logo sai hoặc đã cũ
+description: A logo on vnlogos that is out of date, the wrong shape or colour, or blurry.
+title: "[Outdated] "
+labels: ["bug"]
+body:
+  - type: input
+    id: logo
+    attributes:
+      label: Logo · Logo nào
+      description: The id in the page address, e.g. vcb for vnlogos.com/logo/vcb/
+      placeholder: vcb
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong · Sai ở đâu
+      options:
+        - The brand has a new logo · Thương hiệu đã đổi logo
+        - Wrong colour · Sai màu
+        - Wrong shape or letters · Sai hình hoặc chữ
+        - Blurry or low quality · Mờ, chất lượng thấp
+        - Other · Khác
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where the right logo is · Logo đúng ở đâu
+      description: The brand's website, press kit, app store page or brand guidelines.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details · Chi tiết

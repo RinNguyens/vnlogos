@@ -12,7 +12,7 @@ import { CodeTabs, PmRun, paint, type Pane } from "@/components/site/code"
 import { DrumMark } from "@/components/site/drum"
 import { LogoGrid } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { CDN } from "@/lib/data"
+import { CDN, REPO } from "@/lib/data"
 import { copyText, count, fileText, saveFile, type Action } from "@/lib/actions"
 import { cutFile, svgPng, type CutFile, type CutOptions } from "@/lib/cutout"
 import { href, useLang, useT } from "@/lib/i18n"
@@ -250,6 +250,18 @@ export function SideCta({ title, text, link, to }: { title: string; text: string
         {text} {to.includes("?") ? <a href={href(lang, to)} className={cls}>{link}</a> : <SiteLink to={to} className={cls}>{link}</SiteLink>}
       </p>
     </div>
+  )
+}
+
+/** "Wrong or outdated?": opens the GitHub issue form with the logo filled in. */
+export function ReportLogo({ id, name }: { id: string; name: string }) {
+  const t = useT()
+  const url = `${REPO}/issues/new?template=outdated.yml&logo=${encodeURIComponent(id)}&title=${encodeURIComponent(`[Outdated] ${name}`)}`
+  return (
+    <p className="px-1 text-[13px] text-muted-foreground">
+      {t("Is this logo wrong or out of date?", "Logo này sai hoặc đã cũ?")}{" "}
+      <a href={url} target="_blank" rel="noopener" className="text-foreground underline underline-offset-3 hover:text-gold">{t("Tell us", "Báo cho vnlogos")}</a>
+    </p>
   )
 }
 

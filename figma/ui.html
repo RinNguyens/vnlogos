@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- vnlogos for Figma: the panel. Loads the list from vnlogos.com/meta.json, searches it without
+     accents ("pho" finds Phở), and on a click fetches the file and hands it to code.js. -->
+<html lang="vi">
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; --bg: var(--figma-color-bg, #fff); --fg: var(--figma-color-text, #1e1e1e);
+    --muted: var(--figma-color-text-secondary, #6b6b6b); --line: var(--figma-color-border, #e6e6e6);
+    --tile: var(--figma-color-bg-secondary, #f5f5f5); --accent: var(--figma-color-bg-brand, #c9952f); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 12px/1.4 Inter, system-ui, sans-serif; background: var(--bg); color: var(--fg); }
+  header { position: sticky; top: 0; z-index: 1; padding: 10px 10px 8px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  input { width: 100%; height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+  input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .chips button { height: 24px; padding: 0 8px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+  .chips button[aria-pressed="true"] { border-color: var(--fg); color: var(--fg); font-weight: 600; }
+  .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; color: var(--muted); }
+  .row select { height: 22px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg); font: inherit; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; padding: 10px; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px; border: 1px solid transparent; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; min-width: 0; }
+  .item:hover, .item:focus-visible { border-color: var(--line); background: var(--tile); outline: none; }
+  .item[aria-busy="true"] { opacity: .5; }
+  .pic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 8px; background: #fff; overflow: hidden; }
+  .pic img { max-width: 80%; max-height: 80%; }
+  .pic.full img { max-width: 100%; max-height: 100%; }
+  .pic.line { background: var(--tile); }
+  .pic.line img { width: 60%; filter: var(--line-filter, none); }
+  @media (prefers-color-scheme: dark) { :root { --line-filter: invert(1); } }
+  .name { width: 100%; overflow: hidden; text-align: center; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; }
+  .note { grid-column: 1 / -1; padding: 24px 8px; color: var(--muted); text-align: center; }
+  footer { padding: 6px 10px 12px; color: var(--muted); font-size: 11px; }
+  footer a { color: inherit; }
+</style>
+<header>
+  <input id="q" type="search" placeholder="Tìm logo, icon: vietcombank, phở, grab…" autocomplete="off" autofocus>
+  <div class="chips" id="chips"></div>
+  <div class="row"><span id="count">Đang tải…</span>
+    <label>Cỡ <select id="size"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label></div>
+</header>
+<main id="grid"><p class="note">Đang tải danh sách từ vnlogos.com…</p></main>
+<footer>Logo thương hiệu và ngân hàng thuộc chủ sở hữu của chúng: xem <a href="https://vnlogos.com/legal/" target="_blank">điều khoản</a>. Món ăn và line icon: MIT.</footer>
+<script>
+// ?base=http://127.0.0.1:4400/ to try the panel in a browser against a local copy of web/public.
+const BASE = new URLSearchParams(location.search).get("base") || "https://vnlogos.com/";
+const KINDS = [["all", "Tất cả"], ["bank", "Ngân hàng"], ["brand", "Thương hiệu"], ["dish", "Món ăn"], ["line", "Line icon"], ["tech", "Công nghệ"]];
+const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
+const $ = (id) => document.getElementById(id);
+let items = [], kind = "all";
+
+// Each entry: where its picture is, then the files to try for the canvas, best first (SVG, then PNG).
+function list(meta) {
+  const out = [];
+  for (const b of meta.banks) {
+    const f = b.logos.color;
+    if (f) out.push({ kind: "bank", id: b.id, name: b.name, thumb: f.file, files: [f.format === "svg" ? f.file : `../svg/banks/${b.id}.svg`, f.file], hay: `${b.id} ${b.name} ngan hang bank` });
+  }
+  for (const b of meta.brands) out.push({ kind: "brand", id: b.id, name: b.name, thumb: `../thumbs/brands/${b.id}.png`, full: true,
+    files: [`../svg/brands/${b.id}.svg`, b.logo.file], hay: [b.id, b.name, ...b.aliases, b.category].join(" ") });
+  for (const d of meta.dishes) out.push({ kind: "dish", id: d.id, name: d.name, thumb: d.logos.icon.file, files: [d.logos.icon.file], hay: `${d.id} ${d.name} ${d.english} ${d.place} mon an` });
+  for (const l of meta.lines) out.push({ kind: "line", id: l.id, name: l.name, thumb: l.logo.file, files: [l.logo.file], hay: `${l.id} ${l.name} ${l.provinceName} ${l.place || ""} line icon` });
+  for (const t of meta.tech) out.push({ kind: "tech", id: `tech-${t.id}`, name: t.name, thumb: t.logos.icon.file, files: [t.logos.icon.file], hay: [t.id, t.name, ...t.aliases, ...t.categories].join(" ") });
+  for (const it of out) it.hay = fold(it.hay);
+  return out;
+}
+const url = (file) => new URL(file.startsWith("../") ? file.slice(3) : `logos/${file}`, BASE).href;
+
+function render() {
+  const words = fold($("q").value).trim().split(/\s+/).filter(Boolean);
+  const q = words.join(" ")
+  // Best first: the name itself, then names that start with it, then a word that does, then the rest.
+  const score = (it) => { const n = fold(it.name); return n === q ? 3 : n.startsWith(q) ? 2 : n.split(/[^a-z0-9]+/).some((w) => w.startsWith(words[0])) ? 1 : 0; };
+  const found = items.filter((it) => (kind === "all" || it.kind === kind) && words.every((w) => it.hay.includes(w)))
+    .map((it, i) => [q ? score(it) : 0, i, it]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map((x) => x[2]);
+  $("count").textContent = `${found.length} kết quả`;
+  const grid = $("grid");
+  grid.replaceChildren(...found.slice(0, 300).map((it) => {
+    const b = document.createElement("button");
+    b.className = "item"; b.title = it.name;
+    b.innerHTML = `<span class="pic ${it.kind === "line" ? "line" : ""} ${it.full ? "full" : ""}"><img loading="lazy" alt=""></span><span class="name"></span>`;
+    b.querySelector("img").src = url(it.thumb);
+    b.querySelector(".name").textContent = it.name;
+    b.onclick = () => insert(it, b);
+    return b;
+  }));
+  if (!found.length) grid.innerHTML = `<p class="note">Chưa có “${$("q").value.replace(/[<&]/g, "")}”. <a href="https://vnlogos.com/request/" target="_blank">Gửi yêu cầu</a></p>`;
+  else if (found.length > 300) grid.insertAdjacentHTML("beforeend", `<p class="note">Gõ thêm để thu hẹp: đang hiện 300 / ${found.length}.</p>`);
+}
+
+async function insert(it, button) {
+  button.setAttribute("aria-busy", "true");
+  try {
+    for (const file of it.files) {
+      // A file that is not there may come back without CORS headers, so a failed fetch means "next one".
+      const res = await fetch(url(file)).catch(() => null);
+      if (!res || !res.ok) continue;
+      const size = Number($("size").value);
+      if (file.endsWith(".svg")) {
+        // Line icons draw in currentColor, which Figma does not know: give them black, ready to recolour.
+        const svg = (await res.text()).replace(/currentColor/g, "#000000");
+        parent.postMessage({ pluginMessage: { type: "insert", name: it.name, svg, size } }, "*");
+      } else {
+        const png = await res.arrayBuffer();
+        parent.postMessage({ pluginMessage: { type: "insert", name: it.name, png, size } }, "*");
+      }
+      return;
+    }
+    throw new Error("không tải được file");
+  } catch (e) {
+    $("count").textContent = `${it.name}: ${e.message}`;
+  } finally {
+    button.removeAttribute("aria-busy");
+  }
+}
+
+$("chips").append(...KINDS.map(([k, label]) => {
+  const b = document.createElement("button");
+  b.textContent = label; b.setAttribute("aria-pressed", String(k === kind));
+  b.onclick = () => { kind = k; for (const x of $("chips").children) x.setAttribute("aria-pressed", String(x === b)); render(); };
+  return b;
+}));
+$("q").oninput = render;
+
+fetch(new URL("meta.json", BASE))
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+  .then((meta) => { items = list(meta); render(); })
+  .catch((e) => { $("grid").innerHTML = `<p class="note">Không tải được danh sách từ vnlogos.com (${e.message}).</p>`; $("count").textContent = ""; });
+</script>
+</html>

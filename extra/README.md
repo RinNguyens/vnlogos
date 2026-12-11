@@ -16,6 +16,7 @@ Every file is plain vector: no scripts, no `<style>`, no embedded images, no liv
 
 - `source-svg` / `site-inline-svg`: the company's own vector, from Wikimedia Commons, its website or the cover of its official PDF report.
 - `redrawn`: the company only publishes PNG, so the logo was redrawn as vector from the official image (Delta, Central, FECON, Licogi, Hưng Thịnh, CC1, An Phong, VTN, MIA, H&P, Điện Máy HC, Điện Quang).
+- `logos/ngan-hang/ncb.svg` (`source-svg`): NCB's emblem and white wordmark from the back cover of its 2025 annual report, for a dark ground. The library's `logos/banks/ncb.svg` is the same drawing with the wordmark in NCB's dark blue (#2A3A8E).
 
 18 companies have `"status": "not_found"` and no file: Hòa Bình, Sông Đà, Viglacera, Đồng Tâm, Prime, Nhà Xinh, BAYA, Sunhouse, Kangaroo, Rạng Đông, MediaMart and 7 architecture studios. They only publish small or complex PNGs, or their sites could not be reached, and no logo was invented for them.
 
@@ -30,7 +31,6 @@ The other 102 brand tiles and 19 bank wordmarks in the library only existed as P
 - `logos/<group>/<id>-tile.svg`: brand tiles (shops, food, ride-hailing, e-commerce, entertainment, fuel and travel); only the tile, since the library has no full logo for them.
 - `logos/ngan-hang/<id>.svg` and `<id>-mono.svg`: bank wordmarks with a clear ground, the same size as the PNG.
 - The 18 `not_found` companies above now have `logos/<group>/<id>-tile.svg` too, listed under `monograms` in `traced.json`: it is the library's letter tile (e.g. "HB"), a placeholder, not the company's logo. Their entries in `sources.json` stay `not_found`.
-- `logos/ngan-hang/ncb.svg`: the library has no NCB logo, so it was traced from the official PNG in the ncb-bank.vn header (white wordmark, for a dark ground); the link and SHA-256 are in `traced.json`.
 
 ## Universities, fashion labels and shop chains · Đại học, thời trang, chuỗi cửa hàng (12/2026)
 

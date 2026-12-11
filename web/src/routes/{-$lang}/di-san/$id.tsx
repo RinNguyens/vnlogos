@@ -9,7 +9,8 @@ import {
   EDITIONS, TIERS, batchName, USD, areaName, directCheckout, editionById, iconSrc, personalTier, regionCheckout,
   sealSrc, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
-import { lines, maskVar } from "@/lib/data"
+import { maskVar } from "@/lib/data"
+import { lines } from "@/lib/lines"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"

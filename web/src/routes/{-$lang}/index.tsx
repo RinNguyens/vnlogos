@@ -1,30 +1,34 @@
-// Home: hero, rails, numbers, the browsable library, dishes, the drawing reel, logos
-// in dots, the industries in dots, how to use it, ideas, and how to contribute.
+// Home, in four movements. Find: hero, rails, numbers and the browsable library. Explore: the
+// collections past brand logos (a SenUI bento) and the wall of what people said at launch. Watch:
+// the drawing reel and logos in dots. Use and join: how to use it, the open numbers, and how to contribute.
+// A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
 import { Contribute } from "@/components/home/contribute"
-import { Dishes } from "@/components/home/dishes"
+import { Collections } from "@/components/home/collections"
 import { DotShow } from "@/components/home/dotshow"
 import { Hero } from "@/components/home/hero"
-import { Ideas } from "@/components/home/ideas"
-import { Nganh } from "@/components/home/nganh"
+import { Pulse } from "@/components/home/pulse"
 import { DrawnReel } from "@/components/home/reel"
 import { reducedMotion } from "@/components/home/section"
 import { Stats, Strip } from "@/components/home/strip"
+import { Wall } from "@/components/home/wall"
 import { Ways } from "@/components/home/ways"
-import { ALL, banks, brands, dishes, lines } from "@/lib/data"
+import { LotusDivider } from "@/components/sen/lotus-divider"
+import { ReadingProgress } from "@/components/sen/reading-progress"
+import { ALL, banks, brands, dishes, lineCount } from "@/lib/data"
 import { tFor } from "@/lib/i18n"
-import { seo } from "@/lib/seo"
+import { seo, siteLd } from "@/lib/seo"
 
 export const Route = createFileRoute("/{-$lang}/")({
   head: ({ params }) => {
     const lang = params.lang === "vi" ? "vi" : "en"
     const t = tFor(lang)
+    const description = t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
     return seo({
-      lang, path: "",
+      lang, path: "", description, ld: siteLd(description),
       title: t("vnlogos · Vietnamese logos and icons: brands, food, cafés, banks", "vnlogos · Logo và icon Việt Nam: thương hiệu, ẩm thực, cà phê, ngân hàng"),
-      description: t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lines.length} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lines.length} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`),
     })
   },
   component: Home,
@@ -39,16 +43,20 @@ function Home() {
   }, [])
   return (
     <main id="main" className="mx-auto max-w-[1180px] min-[561px]:border-x">
+      <ReadingProgress color="linear-gradient(90deg, var(--vermilion), var(--gold))" thickness={2} style={{ zIndex: 60 }} />
       <Hero onSearch={heroSearch} />
       <Strip />
       <Stats />
       <Browse q={q} setQ={setQ} />
-      <Dishes />
+      <Collections />
+      <Wall />
       <DrawnReel />
       <DotShow />
-      <Nganh />
       <Ways />
-      <Ideas />
+      <Pulse />
+      <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
+        <LotusDivider className="w-full max-w-[520px]" height={34} />
+      </div>
       <Contribute />
     </main>
   )

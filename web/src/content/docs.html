@@ -126,6 +126,13 @@ matchBrand("Corner shop");             // undefined</pre>
       <li>One- and two-letter aliases only match the whole text.</li>
       <li>A brand's <code>notWith</code> words rule it out: <code>"AMAZON PRIME"</code> is not Prime.</li>
     </ul>
+    <h3 id="match-api">From any language: the HTTP API</h3>
+    <p>The same matching, for a server or app that is not in JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Give up to 50 <code>q</code>; one answers with its result, several with <code>{ results }</code> in the same order. Open to every site (CORS), no key.</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
+# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
+#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
+    <p>It tells you the brand and where its logo is; it does not keep the lines you send.</p>
 
     <h2 id="files">Files and data URIs</h2>
     <p>Every logo is a file in the package. Vite, Next.js and webpack turn an import into a URL.</p>

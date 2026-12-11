@@ -3,7 +3,8 @@
 // Not in the sitemap and not indexed while it is under review.
 import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
-import { SearchIcon } from "lucide-react"
+import { ChevronDownIcon, SearchIcon } from "lucide-react"
+import type { ComponentProps } from "react"
 import { Input } from "@/components/ui/input"
 import { BitCard, catName } from "@/components/studio/bits"
 import { METAS } from "@/components/studio/catalog"
@@ -26,7 +27,15 @@ export const Route = createFileRoute("/{-$lang}/studio/")({
   component: Studio,
 })
 
-const select = "h-9 rounded-lg border border-input bg-card px-3 text-[13px] font-medium outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+/** A native select with its own chevron, set in from the edge (the browser's sits on the border). */
+function Select(props: ComponentProps<"select">) {
+  return (
+    <span className="relative inline-flex">
+      <select {...props} className="h-9 cursor-pointer appearance-none rounded-lg border border-input bg-card pr-8.5 pl-3 text-[13px] font-medium outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50" />
+      <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+    </span>
+  )
+}
 
 function Studio() {
   const t = useT()
@@ -46,14 +55,14 @@ function Studio() {
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Search…", "Tìm…")} className="h-9 bg-card pl-8.5 text-[13px] md:text-[13px]" />
           </label>
-          <select aria-label={t("Kind of component", "Loại component")} value={cat} onChange={(e) => setCat(e.target.value as Cat | "all")} className={select}>
+          <Select aria-label={t("Kind of component", "Loại component")} value={cat} onChange={(e) => setCat(e.target.value as Cat | "all")}>
             <option value="all">{t("All components", "Tất cả component")}</option>
             {CATS.map(([c]) => <option key={c} value={c}>{catName(t, c)}</option>)}
-          </select>
-          <select aria-label={t("Order", "Thứ tự")} value={sort} onChange={(e) => setSort(e.target.value as "new" | "az")} className={select}>
+          </Select>
+          <Select aria-label={t("Order", "Thứ tự")} value={sort} onChange={(e) => setSort(e.target.value as "new" | "az")}>
             <option value="new">{t("Newest", "Mới nhất")}</option>
             <option value="az">A–Z</option>
-          </select>
+          </Select>
         </div>
         {shown.length
           ? <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">{shown.map((b) => <BitCard key={b.id} meta={b} />)}</div>

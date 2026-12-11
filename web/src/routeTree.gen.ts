@@ -25,6 +25,7 @@ import { Route as Char123LangChar125SkillsRouteImport } from './routes/{-$lang}/
 import { Route as Char123LangChar125SponsorRouteImport } from './routes/{-$lang}/sponsor'
 import { Route as Char123LangChar125StudioRouteRouteImport } from './routes/{-$lang}/studio/route'
 import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet'
+import { Route as Char123LangChar125CategorySlugRouteImport } from './routes/{-$lang}/category/$slug'
 import { Route as Char123LangChar125DiSanIndexRouteImport } from './routes/{-$lang}/di-san/index'
 import { Route as Char123LangChar125DiSanIdRouteImport } from './routes/{-$lang}/di-san/$id'
 import { Route as Char123LangChar125IconsIndexRouteImport } from './routes/{-$lang}/icons/index'
@@ -126,6 +127,12 @@ const Char123LangChar125TetRoute = Char123LangChar125TetRouteImport.update({
   path: '/tet',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
+const Char123LangChar125CategorySlugRoute =
+  Char123LangChar125CategorySlugRouteImport.update({
+    id: '/category/$slug',
+    path: '/category/$slug',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125DiSanIndexRoute =
   Char123LangChar125DiSanIndexRouteImport.update({
     id: '/di-san/',
@@ -216,6 +223,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
@@ -244,6 +252,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
@@ -275,6 +284,7 @@ export interface FileRoutesById {
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
@@ -307,6 +317,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/'
+    | '/{-$lang}/category/$slug'
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}'
+    | '/{-$lang}/category/$slug'
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
@@ -365,6 +377,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/'
+    | '/{-$lang}/category/$slug'
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
@@ -500,6 +513,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125TetRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/category/$slug': {
+      id: '/{-$lang}/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/{-$lang}/category/$slug'
+      preLoaderRoute: typeof Char123LangChar125CategorySlugRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/di-san/': {
       id: '/{-$lang}/di-san/'
       path: '/di-san'
@@ -621,6 +641,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125SponsorRoute: typeof Char123LangChar125SponsorRoute
   Char123LangChar125TetRoute: typeof Char123LangChar125TetRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  Char123LangChar125CategorySlugRoute: typeof Char123LangChar125CategorySlugRoute
   Char123LangChar125DiSanIdRoute: typeof Char123LangChar125DiSanIdRoute
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
   Char123LangChar125LogoIdRoute: typeof Char123LangChar125LogoIdRoute
@@ -646,6 +667,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125SponsorRoute: Char123LangChar125SponsorRoute,
     Char123LangChar125TetRoute: Char123LangChar125TetRoute,
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+    Char123LangChar125CategorySlugRoute: Char123LangChar125CategorySlugRoute,
     Char123LangChar125DiSanIdRoute: Char123LangChar125DiSanIdRoute,
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,
     Char123LangChar125LogoIdRoute: Char123LangChar125LogoIdRoute,
