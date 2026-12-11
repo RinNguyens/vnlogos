@@ -35,7 +35,7 @@ const MIX_RAIL: Tag[] = brands.filter((_, i) => i % 4 === 2).flatMap((e, i): Tag
 
 function Rail({ list, rev, label }: { list: Tag[]; rev?: boolean; label: string }) {
   return (
-    <LogoMarquee direction={rev ? "right" : "left"} speed={0.55} gap={10} fade={96} dim={1} label={label} className="min-w-0 py-[3px]">
+    <LogoMarquee direction={rev ? "right" : "left"} speed={1} gap={10} fade={96} dim={1} label={label} className="min-w-0 py-[3px]">
       {list.map((tag) => <TagLink key={`${tag.kind}:${tag.e.id}`} tag={tag} />)}
     </LogoMarquee>
   )
