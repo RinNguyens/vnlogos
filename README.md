@@ -385,7 +385,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 <!-- GALLERY:START -->
 <details>
-<summary><b>Banks · Ngân hàng (40)</b></summary>
+<summary><b>Banks · Ngân hàng (43)</b></summary>
 
 | | id | Name |
 | --- | --- | --- |
@@ -429,6 +429,9 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 | <img src="logos/banks/vikki.png" height="20" alt="Vikki Bank"> | `vikki` | Vikki Bank |
 | <img src="logos/banks/cake.png" height="20" alt="Cake"> | `cake` | Cake |
 | <img src="logos/banks/coopbank.svg" height="20" alt="Co-opBank"> | `coopbank` | Co-opBank |
+| <img src="logos/banks/gpb.svg" height="20" alt="GPBank"> | `gpb` | GPBank |
+| <img src="logos/banks/mbv.svg" height="20" alt="MBV"> | `mbv` | MBV |
+| <img src="logos/banks/vrb.svg" height="20" alt="VRB"> | `vrb` | VRB |
 
 </details>
 

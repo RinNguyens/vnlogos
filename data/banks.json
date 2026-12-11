@@ -318,5 +318,29 @@
     "accent": "#004AA1",
     "cardsUrl": "https://www.co-opbank.vn/ca-nhan/the",
     "website": "https://www.co-opbank.vn/"
+  },
+  {
+    "id": "gpb",
+    "name": "GPBank",
+    "color": "#F47523",
+    "accent": "#3A9948",
+    "cardsUrl": "https://www.gpbank.com.vn/",
+    "website": "https://www.gpbank.com.vn/"
+  },
+  {
+    "id": "mbv",
+    "name": "MBV",
+    "color": "#B61D22",
+    "accent": "#FFC83E",
+    "cardsUrl": "https://www.mbv.com.vn/",
+    "website": "https://www.mbv.com.vn/"
+  },
+  {
+    "id": "vrb",
+    "name": "VRB",
+    "color": "#0E3193",
+    "accent": "#FF0000",
+    "cardsUrl": "https://www.vrbank.com.vn/vi",
+    "website": "https://www.vrbank.com.vn/vi"
   }
 ]
