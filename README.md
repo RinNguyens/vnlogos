@@ -385,7 +385,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 <!-- GALLERY:START -->
 <details>
-<summary><b>Banks · Ngân hàng (43)</b></summary>
+<summary><b>Banks · Ngân hàng (46)</b></summary>
 
 | | id | Name |
 | --- | --- | --- |
@@ -432,6 +432,9 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 | <img src="logos/banks/gpb.svg" height="20" alt="GPBank"> | `gpb` | GPBank |
 | <img src="logos/banks/mbv.svg" height="20" alt="MBV"> | `mbv` | MBV |
 | <img src="logos/banks/vrb.svg" height="20" alt="VRB"> | `vrb` | VRB |
+| <img src="logos/banks/pgb.svg" height="20" alt="PGBank"> | `pgb` | PGBank |
+| <img src="logos/banks/sgb.svg" height="20" alt="Saigonbank"> | `sgb` | Saigonbank |
+| <img src="logos/banks/vcbneo.svg" height="20" alt="VCBNeo"> | `vcbneo` | VCBNeo |
 
 </details>
 
