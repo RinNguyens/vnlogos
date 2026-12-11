@@ -9,7 +9,8 @@ import { SiteLink } from "@/components/site/site-link"
 import { SponsorCells } from "@/components/site/sponsor-card"
 import { FRAME, Note, SEC, SvgSource, UseBlock, copySvg } from "@/components/logo/parts"
 import { publicText, tileSvg } from "@/components/logo/svg"
-import { CDN, REGION, camel, componentFile, fold, lines, maskVar, provinceCount, provinces, setPage, type Line, type LineRegion } from "@/lib/data"
+import { CDN, REGION, camel, componentFile, fold, lineCount, maskVar, provinceCount, setPage, type Line, type LineRegion } from "@/lib/data"
+import { lines, provinces } from "@/lib/lines"
 import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -18,14 +19,15 @@ const sample = lines.find((l) => l.id === "khue-van-cac") || lines[0]
 const hay = new Map(lines.map((l) => [l.id, fold(`${l.name} ${l.id} ${l.provinceName} ${l.oldProvince} ${l.place ?? ""}`)]))
 
 export const Route = createFileRoute("/{-$lang}/icons/")({
-  loader: async () => ({ svg: await publicText(`logos/${sample.logo.file}`) }),
+  // A fixed file, not `sample`: this part of the route is in the main bundle, which has no line data.
+  loader: async () => ({ svg: await publicText("logos/lines/khue-van-cac.svg") }),
   head: ({ params }) => {
     const lang: Lang = params.lang === "vi" ? "vi" : "en"
     const t = tFor(lang)
     return seo({
       lang, path: "icons/",
-      title: t(`${lines.length} free line icons of Vietnam's provinces · vnlogos`, `${lines.length} line icon miễn phí của các tỉnh, thành Việt Nam · vnlogos`),
-      description: t(`${lines.length} MIT line icons of landmarks, festivals, crafts and food from ${provinceCount} Vietnamese provinces and cities, in currentColor on a 24 px grid. SVG, React and data URIs.`, `${lines.length} line icon MIT về danh thắng, lễ hội, nghề thủ công và món ăn của ${provinceCount} tỉnh, thành Việt Nam, vẽ bằng currentColor trên lưới 24 px. SVG, React và data URI.`),
+      title: t(`${lineCount} free line icons of Vietnam's provinces · vnlogos`, `${lineCount} line icon miễn phí của các tỉnh, thành Việt Nam · vnlogos`),
+      description: t(`${lineCount} MIT line icons of landmarks, festivals, crafts and food from ${provinceCount} Vietnamese provinces and cities, in currentColor on a 24 px grid. SVG, React and data URIs.`, `${lineCount} line icon MIT về danh thắng, lễ hội, nghề thủ công và món ăn của ${provinceCount} tỉnh, thành Việt Nam, vẽ bằng currentColor trên lưới 24 px. SVG, React và data URI.`),
     })
   },
   component: IconsPage,

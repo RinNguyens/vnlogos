@@ -76,3 +76,12 @@ export const siteLd = (description: string) => ({
     { "@type": "Organization", "@id": `${SITE}#org`, name: "vnlogos", url: SITE, logo: `${SITE}assets/drum-og.png`, sameAs: ["https://github.com/RinNguyens/vnlogos", "https://www.npmjs.com/package/vnlogos"] },
   ],
 })
+
+/** schema.org BreadcrumbList from the home page down: [name, site path] pairs, the page itself last. */
+export function breadcrumbLd(lang: Lang, trail: [string, string][]) {
+  const pre = lang === "vi" ? "vi/" : ""
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: [["vnlogos", ""] as [string, string], ...trail].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${pre}${path}` })),
+  }
+}

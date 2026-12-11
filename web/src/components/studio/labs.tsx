@@ -5,7 +5,7 @@ import { ShuffleIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { background, backgroundTile, seal, texture, type Frame, type Pattern, type Texture } from "@/components/studio/make"
 import { Bench, Check, Chips, Export, Range, Stage, Swatches, Tool, svgDataUri } from "@/components/studio/parts"
-import { lineById } from "@/lib/data"
+import { lineById } from "@/lib/lines"
 import { useT } from "@/lib/i18n"
 
 const reseed = () => 1 + Math.floor(Math.random() * 9999)

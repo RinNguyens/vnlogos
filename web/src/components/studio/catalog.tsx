@@ -15,7 +15,8 @@ import { SealStamp } from "@/bits/seal-stamp"
 import { TelexText } from "@/bits/telex-text"
 import { WaterPuppet } from "@/bits/water-puppet"
 import { CATS, code, num, str, tag, type Bit, type Body, type Meta, type Vals } from "@/components/studio/kit"
-import { dishes, lineById, lines } from "@/lib/data"
+import { dishes } from "@/lib/data"
+import { lineById, lines } from "@/lib/lines"
 import { useLang } from "@/lib/i18n"
 
 /** A line icon in the text colour, as a silhouette. */

@@ -6,7 +6,7 @@
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs
 //   public/meta.json, sitemap.xml, robots.txt, .nojekyll
-//   src/generated/        meta.json (every entry but tech), site.json (version, stars, svg map), tech.json,
+//   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
 //                         pages.json (the pages to prerender: read by vite.config.ts only, never by the browser)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -88,8 +88,17 @@ const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
+// A page per group of logos, /category/<slug>/: banks, dishes, each brand category. Same slugs as
+// catSlug() in web/src/lib/data.ts.
+const catSlug = (c) => c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.category))].map((c) => `category/${catSlug(c)}/`);
+// A group with one or two logos is too thin to offer search: its page exists (logo pages link to it),
+// carries noindex (THIN in the category route), and stays out of the sitemap.
+const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
+
 // ---- Sitemap and robots: every page in English and in Vietnamese.
 const paths = ["", "docs/", "icons/", "payments/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
+  ...categoryPages,
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
 // Each logo and icon page names its picture (an image sitemap), so Google Images can tie the file to the page.
 const pictures = new Map([
@@ -103,7 +112,7 @@ const urlEntry = (p, u) => {
   const pic = pictures.get(p);
   return pic ? `  <url><loc>${SITE}${u}</loc><image:image><image:loc>${SITE}${pic}</image:loc></image:image></url>` : `  <url><loc>${SITE}${u}</loc></url>`;
 };
-writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.flatMap((p) => [urlEntry(p, p), urlEntry(p, `vi/${p}`)]).join("\n")}\n</urlset>\n`);
+writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), urlEntry(p, `vi/${p}`)]).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: ${SITE}sitemap.xml\n`);
 
 // ---- Data for the app
@@ -111,12 +120,16 @@ const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { h
   .then((r) => (r.ok ? r.json() : null)).then((j) => j?.stargazers_count ?? null).catch(() => null);
 // Every page imports meta.json, so the 1,009 tech logos go apart, in tech.json: only the home Logos
 // browser and the /tech/<id>/ pages load it (web/src/lib/tech.ts).
-writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, lines, ...rest }));
+// The 513 line icons go apart too, in lines.json: the icon pages, the home page and the palette load
+// it (web/src/lib/lines.ts); site.json carries their count for every other page.
+writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, ...rest }));
+writeFileSync(join(gen, "lines.json"), JSON.stringify(lines));
 writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
   logos: techLogos.map(({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) })),
 }));
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap }));
+const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, lineCount: lines.length, provinceCount: provinceIds.size }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);

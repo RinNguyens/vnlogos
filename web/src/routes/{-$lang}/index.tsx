@@ -17,7 +17,7 @@ import { Stats, Strip } from "@/components/home/strip"
 import { Ways } from "@/components/home/ways"
 import { LotusDivider } from "@/components/sen/lotus-divider"
 import { ReadingProgress } from "@/components/sen/reading-progress"
-import { ALL, banks, brands, dishes, lines } from "@/lib/data"
+import { ALL, banks, brands, dishes, lineCount } from "@/lib/data"
 import { tFor } from "@/lib/i18n"
 import { seo, siteLd } from "@/lib/seo"
 
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/{-$lang}/")({
   head: ({ params }) => {
     const lang = params.lang === "vi" ? "vi" : "en"
     const t = tFor(lang)
-    const description = t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lines.length} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lines.length} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
+    const description = t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
     return seo({
       lang, path: "", description, ld: siteLd(description),
       title: t("vnlogos · Vietnamese logos and icons: brands, food, cafés, banks", "vnlogos · Logo và icon Việt Nam: thương hiệu, ẩm thực, cà phê, ngân hàng"),
