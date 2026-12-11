@@ -8,7 +8,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
-const { pages, studio = [] } = JSON.parse(readFileSync(new URL("./src/generated/site.json", import.meta.url), "utf8")) as { pages: string[]; studio?: string[] }
+const { pages, studio = [] } = JSON.parse(readFileSync(new URL("./src/generated/pages.json", import.meta.url), "utf8")) as { pages: string[]; studio?: string[] }
 
 // In `pnpm dev`, /art/* comes from ../art/ when the file is there (new previews show before
 // `node scripts/art-push.mjs`), and from the live site otherwise.

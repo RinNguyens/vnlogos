@@ -126,6 +126,13 @@ matchBrand("Corner shop");             // undefined</pre>
       <li>Bí danh một hoặc hai chữ cái chỉ khớp khi là toàn bộ chuỗi.</li>
       <li>Các từ trong <code>notWith</code> của một thương hiệu sẽ loại nó ra: <code>"AMAZON PRIME"</code> không phải Prime.</li>
     </ul>
+    <h3 id="match-api">Từ ngôn ngữ bất kỳ: HTTP API</h3>
+    <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key.</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
+# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
+#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
+    <p>API chỉ trả về thương hiệu và chỗ để lấy logo; không lưu lại dòng sao kê bạn gửi.</p>
 
     <h2 id="files">File và data URI</h2>
     <p>Mỗi logo là một file trong gói. Vite, Next.js và webpack biến lệnh import thành một URL.</p>

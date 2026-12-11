@@ -26,9 +26,11 @@ export type Region = "bac" | "trung" | "nam"
 export type LineRegion = Region | "ca-nuoc"
 export type Kind = "brand" | "bank" | "dish" | "line"
 
-const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; lines: Line[] }
-export const { brands, banks, dishes, lines } = meta
-export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; pages: string[] }
+const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[] }
+export const { brands, banks, dishes } = meta
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; lineCount: number; provinceCount: number }
+/** Line icons are in lib/lines.ts, loaded where they are shown; their counts are here for every page. */
+export const { lineCount, provinceCount } = site
 
 export const SITE = "https://vnlogos.com/"
 export const REPO = "https://github.com/RinNguyens/vnlogos"
@@ -41,15 +43,11 @@ export const VERSION = site.version
 export const brandById = new Map(brands.map((b) => [b.id, b]))
 export const bankById = new Map(banks.map((b) => [b.id, b]))
 export const dishById = new Map(dishes.map((d) => [d.id, d]))
-export const lineById = new Map(lines.map((l) => [l.id, l]))
 export const categories = [...new Set(brands.map((b) => b.category))]
 export const bankFiles = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0)
 export const TOTAL_FILES = brands.length + bankFiles + dishes.length * 2
 export const COUNT = brands.length + banks.length
-export const ALL = COUNT + dishes.length + lines.length
-export const provinces = [...new Map(lines.map((l) => [l.province, { id: l.province, name: l.provinceName, region: l.region }])).values()]
-/** Real provinces only, without nationwide sets such as Tết. */
-export const provinceCount = provinces.filter((p) => p.region !== "ca-nuoc").length
+export const ALL = COUNT + dishes.length + lineCount
 /** Nationwide sets have their own page: Tết → /tet/. */
 export const setPage = (province: string) => (province.startsWith("tet-") ? "tet/" : `icons/#${province}`)
 
@@ -118,7 +116,7 @@ export function svgSrc(kind: "brand" | "bank", e: Brand | Bank, variant: "color"
   return site.svg[`banks/${variant === "mono" ? `${b.id}-mono` : b.id}`] ?? null
 }
 
-// ---- Search (⌘K palette, home grid, request form)
+// ---- Search (⌘K palette, home grid, request form). Line icons add theirs: lineItems in lib/lines.ts.
 export type Item = {
   kind: Kind | "tech"; id: string; key: string; name: string; group: string
   img?: string; line?: string; bg?: string; meta: string; hay: string; url: string
@@ -129,8 +127,6 @@ export const items: Item[] = [
     hay: fold([b.id, b.name, ...b.aliases, b.category, CAT_VI[b.category] || ""].join(" ")), url: `logo/${b.id}/` })),
   ...dishes.map((d): Item => ({ kind: "dish", id: d.id, key: d.id, name: d.name, group: "Dishes", img: `/logos/${d.logos.icon.file}`, bg: d.background, meta: d.place,
     hay: fold([d.id, d.name, d.english, d.place, "dish mon an food", d.region].join(" ")), url: `logo/${d.id}/` })),
-  ...lines.map((l): Item => ({ kind: "line", id: l.id, key: `line:${l.id}`, name: l.name, group: "Line icons", line: `/logos/${l.logo.file}`, meta: shortProvince(l),
-    hay: fold([l.id, l.name, l.provinceName, l.oldProvince, l.place || "", "line icon di san", l.region].join(" ")), url: `icons/${l.id}/` })),
 ]
 
 export function search(query: string, list: Item[] = items): Item[] {
@@ -171,3 +167,10 @@ export function matchBrand(text: string): Brand | null {
   }
   return best && best.brand
 }
+
+// ---- Category pages (/category/<slug>/): banks, dishes and every brand category.
+/** "Coffee & tea" → "coffee-tea". Same as catSlug() in scripts/web-assets.mjs, which lists the pages. */
+export const catSlug = (c: string) => fold(c).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+export const catPages = ["Banks", "Dishes", ...categories]
+export const catBySlug = new Map(catPages.map((c) => [catSlug(c), c]))
+export const catHref = (c: string) => `category/${catSlug(c)}/`

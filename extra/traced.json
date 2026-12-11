@@ -1609,19 +1609,6 @@
       "files": {
         "logo": "logos/ngan-hang/cake.svg"
       }
-    },
-    {
-      "id": "ncb",
-      "name": "NCB",
-      "group": "Ngân hàng",
-      "from": {
-        "logo": "https://www.ncb-bank.vn/website/static/images/logo.png"
-      },
-      "sha256": "ba3c057451e777cc1c4161801417a44ef0662a405eeba4c09aa703d7bcdbc0dc",
-      "files": {
-        "logo": "logos/ngan-hang/ncb.svg"
-      },
-      "notes": "The library has no NCB logo, so this one was traced from the official site header PNG (171x52, retrieved 2026-11-29). It is the white wordmark made for a dark header: put it on a dark ground. The pale centre diamond is semi-transparent in the PNG and was kept as opaque (alpha cut-off 48)."
     }
   ],
   "monograms": [

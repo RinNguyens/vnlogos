@@ -71,11 +71,10 @@ final class VNLogosTests: XCTestCase {
 
   func testEveryFileLoads() {
     for b in VNLogos.brands { XCTAssertNotNil(b.image, b.id) }
-    for b in VNLogos.banks where b.id != "ncb" {
+    for b in VNLogos.banks {
       XCTAssertNotNil(b.image, b.id)
       if b.isOneColour { XCTAssertNotNil(b.monoImage, b.id) }
     }
-    XCTAssertNil(VNLogos.bank("ncb")?.image)
     for d in VNLogos.dishes {
       XCTAssertNotNil(d.iconImage, d.id)
       XCTAssertNotNil(d.sealImage, d.id)

@@ -1,9 +1,11 @@
 // The top bar: brand, sections, language, theme, and the GitHub star count.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
-import { MegaphoneIcon, MenuIcon, MoonIcon, SunIcon } from "lucide-react"
+import { MegaphoneIcon, MenuIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Magnetic } from "@/components/sen/magnetic"
+import { ThemeReveal } from "@/components/sen/theme-reveal"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, site, starText } from "@/lib/data"
@@ -79,9 +81,9 @@ export function SiteHeader() {
               <a key={code} href={otherLang(lang, pathname)} hrefLang={code} lang={code} className="rounded-md px-2 py-1 text-muted-foreground hover:text-foreground">{code.toUpperCase()}</a>
             ))}
           </nav>
-          <Button variant="outline" size="icon" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? t("Switch to light theme", "Chuyển sang nền sáng") : t("Switch to dark theme", "Chuyển sang nền tối")}>
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </Button>
+          {/* SenUI Theme Reveal: the new theme spreads from the button as a growing circle. */}
+          <ThemeReveal theme={theme} onChange={setTheme} size={18} label={t("Dark theme", "Nền tối")} className="text-muted-foreground hover:text-foreground" />
+          <Magnetic strength={0.25} radius={40} className="hidden lg:inline-flex">
           <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}
             className="gh relative hidden h-9 items-center gap-2 rounded-lg border border-input bg-popover pr-3.5 pl-3 text-[13.5px] font-medium whitespace-nowrap transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_0_0_3px_color-mix(in_srgb,var(--gold)_14%,transparent)] lg:inline-flex">
             <GitHubIcon className="size-[17px]" />
@@ -92,6 +94,7 @@ export function SiteHeader() {
               <i>hi</i><i>hi</i>
             </span>
           </a>
+          </Magnetic>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="md:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>

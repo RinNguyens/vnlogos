@@ -60,8 +60,9 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(vnlogos.logo_url(python, variant="mono"), "/logos/tech/python-mono.svg")
         self.assertEqual(vnlogos.logo_url(python, variant="dark"), "/logos/tech/python.svg")
         self.assertTrue(vnlogos.inline_svg(python, "mono").startswith("<svg"))
-        self.assertIsNone(vnlogos.logo_url(vnlogos.get_bank("ncb")))
-        self.assertIsNone(vnlogos.read_logo(vnlogos.get_bank("ncb")))
+        no_file = {**vnlogos.get_bank("vcb"), "logos": {}}
+        self.assertIsNone(vnlogos.logo_url(no_file))
+        self.assertIsNone(vnlogos.read_logo(no_file))
         self.assertIsNone(vnlogos.read_logo(None))
         self.assertIsNone(vnlogos.read_logo({"logo": {"file": "../meta.json"}}))
 
@@ -97,7 +98,7 @@ class InlineTests(unittest.TestCase):
         self.assertTrue(uri.startswith("data:image/svg+xml;base64,"))
         self.assertEqual(base64.b64decode(uri.split(",", 1)[1]), vnlogos.read_logo(bank, "mono"))
         self.assertTrue(vnlogos.data_uri(vnlogos.get_brand("gs25")).startswith("data:image/png;base64,"))
-        self.assertIsNone(vnlogos.data_uri(vnlogos.get_bank("ncb")))
+        self.assertIsNone(vnlogos.data_uri({**vnlogos.get_bank("vcb"), "logos": {}}))
         self.assertIsNone(vnlogos.data_uri(None))
 
     def test_inline_svg(self):
