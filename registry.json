@@ -91,7 +91,7 @@
       "name": "abb",
       "type": "registry:component",
       "title": "ABBANK logo",
-      "description": "ABBANK is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "ABBANK is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/abb.tsx",
@@ -115,7 +115,7 @@
       "name": "acb",
       "type": "registry:component",
       "title": "ACB logo",
-      "description": "ACB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "ACB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/acb.tsx",
@@ -295,7 +295,7 @@
       "name": "agribank",
       "type": "registry:component",
       "title": "Agribank logo",
-      "description": "Agribank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Agribank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/agribank.tsx",
@@ -1435,7 +1435,7 @@
       "name": "bab",
       "type": "registry:component",
       "title": "Bac A Bank logo",
-      "description": "Bac A Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Bac A Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bab.tsx",
@@ -2251,7 +2251,7 @@
       "name": "bidv",
       "type": "registry:component",
       "title": "BIDV logo",
-      "description": "BIDV is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "BIDV is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bidv.tsx",
@@ -2839,7 +2839,7 @@
       "name": "bvb",
       "type": "registry:component",
       "title": "BVBank logo",
-      "description": "BVBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "BVBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bvb.tsx",
@@ -2851,7 +2851,7 @@
       "name": "bvbh",
       "type": "registry:component",
       "title": "BaoViet Bank logo",
-      "description": "BaoViet Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "BaoViet Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bvbh.tsx",
@@ -3067,7 +3067,7 @@
       "name": "cake",
       "type": "registry:component",
       "title": "Cake logo",
-      "description": "Cake is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Cake is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/cake.tsx",
@@ -4135,7 +4135,7 @@
       "name": "cimb",
       "type": "registry:component",
       "title": "CIMB logo",
-      "description": "CIMB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "CIMB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/cimb.tsx",
@@ -4927,7 +4927,7 @@
       "name": "coopbank",
       "type": "registry:component",
       "title": "Co-opBank logo",
-      "description": "Co-opBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Co-opBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/coopbank.tsx",
@@ -5179,7 +5179,7 @@
       "name": "ctg",
       "type": "registry:component",
       "title": "VietinBank logo",
-      "description": "VietinBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VietinBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/ctg.tsx",
@@ -7123,7 +7123,7 @@
       "name": "eib",
       "type": "registry:component",
       "title": "Eximbank logo",
-      "description": "Eximbank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Eximbank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/eib.tsx",
@@ -8767,7 +8767,7 @@
       "name": "gpb",
       "type": "registry:component",
       "title": "GPBank logo",
-      "description": "GPBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "GPBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/gpb.tsx",
@@ -9523,7 +9523,7 @@
       "name": "hdb",
       "type": "registry:component",
       "title": "HDBank logo",
-      "description": "HDBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "HDBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/hdb.tsx",
@@ -9727,7 +9727,7 @@
       "name": "hlb",
       "type": "registry:component",
       "title": "Hong Leong Bank logo",
-      "description": "Hong Leong Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Hong Leong Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/hlb.tsx",
@@ -10303,7 +10303,7 @@
       "name": "hsbc",
       "type": "registry:component",
       "title": "HSBC Vietnam logo",
-      "description": "HSBC Vietnam is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "HSBC Vietnam is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/hsbc.tsx",
@@ -11047,7 +11047,7 @@
       "name": "ivb",
       "type": "registry:component",
       "title": "Indovina Bank logo",
-      "description": "Indovina Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Indovina Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/ivb.tsx",
@@ -11464,6 +11464,18 @@
       ]
     },
     {
+      "name": "kbank",
+      "type": "registry:component",
+      "title": "KBank logo",
+      "description": "KBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/kbank.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "kde",
       "type": "registry:component",
       "title": "KDE logo",
@@ -11863,7 +11875,7 @@
       "name": "klb",
       "type": "registry:component",
       "title": "KienlongBank logo",
-      "description": "KienlongBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "KienlongBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/klb.tsx",
@@ -12895,7 +12907,7 @@
       "name": "lpb",
       "type": "registry:component",
       "title": "LPBank logo",
-      "description": "LPBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "LPBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/lpb.tsx",
@@ -13399,7 +13411,7 @@
       "name": "mbb",
       "type": "registry:component",
       "title": "MB Bank logo",
-      "description": "MB Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "MB Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/mbb.tsx",
@@ -13411,7 +13423,7 @@
       "name": "mbv",
       "type": "registry:component",
       "title": "MBV logo",
-      "description": "MBV is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "MBV is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/mbv.tsx",
@@ -14215,7 +14227,7 @@
       "name": "msb",
       "type": "registry:component",
       "title": "MSB logo",
-      "description": "MSB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "MSB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/msb.tsx",
@@ -14419,7 +14431,7 @@
       "name": "nab",
       "type": "registry:component",
       "title": "Nam A Bank logo",
-      "description": "Nam A Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Nam A Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/nab.tsx",
@@ -14527,7 +14539,7 @@
       "name": "ncb",
       "type": "registry:component",
       "title": "NCB logo",
-      "description": "NCB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG, ready to copy, download, or add to a React app as a component.",
+      "description": "NCB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/ncb.tsx",
@@ -15595,7 +15607,7 @@
       "name": "ocb",
       "type": "registry:component",
       "title": "OCB logo",
-      "description": "OCB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "OCB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/ocb.tsx",
@@ -16243,7 +16255,7 @@
       "name": "pbvn",
       "type": "registry:component",
       "title": "Public Bank logo",
-      "description": "Public Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Public Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/pbvn.tsx",
@@ -16339,7 +16351,7 @@
       "name": "pgb",
       "type": "registry:component",
       "title": "PGBank logo",
-      "description": "PGBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "PGBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/pgb.tsx",
@@ -17239,7 +17251,7 @@
       "name": "pvcb",
       "type": "registry:component",
       "title": "PVcomBank logo",
-      "description": "PVcomBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "PVcomBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/pvcb.tsx",
@@ -18463,7 +18475,7 @@
       "name": "sc",
       "type": "registry:component",
       "title": "Standard Chartered logo",
-      "description": "Standard Chartered is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Standard Chartered is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/sc.tsx",
@@ -18499,7 +18511,7 @@
       "name": "scb",
       "type": "registry:component",
       "title": "SCB logo",
-      "description": "SCB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "SCB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/scb.tsx",
@@ -18535,7 +18547,7 @@
       "name": "seab",
       "type": "registry:component",
       "title": "SeABank logo",
-      "description": "SeABank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "SeABank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/seab.tsx",
@@ -18715,7 +18727,7 @@
       "name": "sgb",
       "type": "registry:component",
       "title": "Saigonbank logo",
-      "description": "Saigonbank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Saigonbank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/sgb.tsx",
@@ -18751,7 +18763,7 @@
       "name": "shb",
       "type": "registry:component",
       "title": "SHB logo",
-      "description": "SHB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "SHB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/shb.tsx",
@@ -18763,7 +18775,7 @@
       "name": "shinhan",
       "type": "registry:component",
       "title": "Shinhan Bank logo",
-      "description": "Shinhan Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Shinhan Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/shinhan.tsx",
@@ -19363,7 +19375,7 @@
       "name": "stb",
       "type": "registry:component",
       "title": "Sacombank logo",
-      "description": "Sacombank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Sacombank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/stb.tsx",
@@ -20095,7 +20107,7 @@
       "name": "tcb",
       "type": "registry:component",
       "title": "Techcombank logo",
-      "description": "Techcombank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Techcombank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/tcb.tsx",
@@ -21259,7 +21271,7 @@
       "name": "tpb",
       "type": "registry:component",
       "title": "TPBank logo",
-      "description": "TPBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "TPBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/tpb.tsx",
@@ -22051,7 +22063,7 @@
       "name": "uob",
       "type": "registry:component",
       "title": "UOB logo",
-      "description": "UOB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "UOB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/uob.tsx",
@@ -22219,7 +22231,7 @@
       "name": "vab",
       "type": "registry:component",
       "title": "VietABank logo",
-      "description": "VietABank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VietABank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vab.tsx",
@@ -22327,7 +22339,7 @@
       "name": "vbb",
       "type": "registry:component",
       "title": "VietBank logo",
-      "description": "VietBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VietBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vbb.tsx",
@@ -22339,7 +22351,7 @@
       "name": "vcb",
       "type": "registry:component",
       "title": "Vietcombank logo",
-      "description": "Vietcombank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Vietcombank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vcb.tsx",
@@ -22351,7 +22363,7 @@
       "name": "vcbneo",
       "type": "registry:component",
       "title": "VCBNeo logo",
-      "description": "VCBNeo is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VCBNeo is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vcbneo.tsx",
@@ -22411,7 +22423,7 @@
       "name": "vib",
       "type": "registry:component",
       "title": "VIB logo",
-      "description": "VIB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VIB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vib.tsx",
@@ -22555,7 +22567,7 @@
       "name": "vikki",
       "type": "registry:component",
       "title": "Vikki Bank logo",
-      "description": "Vikki Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Vikki Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as PNG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vikki.tsx",
@@ -22975,7 +22987,7 @@
       "name": "vpb",
       "type": "registry:component",
       "title": "VPBank logo",
-      "description": "VPBank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VPBank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vpb.tsx",
@@ -22987,7 +22999,7 @@
       "name": "vrb",
       "type": "registry:component",
       "title": "VRB logo",
-      "description": "VRB is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VRB is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vrb.tsx",
@@ -23455,7 +23467,7 @@
       "name": "woori",
       "type": "registry:component",
       "title": "Woori Bank logo",
-      "description": "Woori Bank is one of 47 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Woori Bank is one of 48 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG and draws in any one colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/woori.tsx",
