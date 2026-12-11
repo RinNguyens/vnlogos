@@ -274,10 +274,11 @@
   {
     "id": "ncb",
     "name": "NCB",
-    "color": "#0072BC",
-    "accent": "#F58220",
+    "color": "#2A3A8E",
+    "accent": "#ED323F",
     "cardsUrl": "https://www.ncb-bank.vn/vi/ca-nhan/san-pham-the",
-    "website": "https://www.ncb-bank.vn/"
+    "website": "https://www.ncb-bank.vn/",
+    "oneColour": false
   },
   {
     "id": "bvb",

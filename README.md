@@ -423,7 +423,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 | <img src="logos/banks/pvcb.png" height="20" alt="PVcomBank"> | `pvcb` | PVcomBank |
 | <img src="logos/banks/vbb.svg" height="20" alt="VietBank"> | `vbb` | VietBank |
 | <img src="logos/banks/vab.svg" height="20" alt="VietABank"> | `vab` | VietABank |
-| — | `ncb` | NCB |
+| <img src="logos/banks/ncb.svg" height="20" alt="NCB"> | `ncb` | NCB |
 | <img src="logos/banks/bvb.svg" height="20" alt="BVBank"> | `bvb` | BVBank |
 | <img src="logos/banks/bvbh.svg" height="20" alt="BaoViet Bank"> | `bvbh` | BaoViet Bank |
 | <img src="logos/banks/vikki.png" height="20" alt="Vikki Bank"> | `vikki` | Vikki Bank |

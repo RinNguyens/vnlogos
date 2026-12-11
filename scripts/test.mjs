@@ -88,7 +88,7 @@ for (const mod of [esm, cjs]) {
   for (const [line, id] of statements) assert.equal(mod.matchBrand(line)?.id ?? null, id, `matchBrand(${JSON.stringify(line)})`);
   assert.equal(mod.logoUrl(mod.getBrand("gs25")), "/logos/brands/gs25.png");
   assert.equal(mod.logoUrl(mod.getBank("hsbc"), "https://cdn.example/x/", "mono"), "https://cdn.example/x/banks/hsbc-mono.svg");
-  assert.equal(mod.logoUrl(mod.getBank("ncb")), undefined);
+  assert.equal(mod.logoUrl({ ...mod.getBank("vcb"), logos: {} }), undefined, "an entry without a file has no URL");
   assert.equal(mod.getDish("pho-bo")?.name, "Phở bò");
   assert.equal(mod.getLine("khue-van-cac")?.province, "ha-noi");
   assert.equal(mod.logoUrl(mod.getLine("khue-van-cac")), "/logos/lines/khue-van-cac.svg");
@@ -140,7 +140,6 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   const hsbc = read(join(dir, "components/logos/hsbc.jsx"), "utf8");
   assert.ok(hsbc.includes("export function HsbcLogo") && hsbc.includes('variant === "mono"'));
   assert.ok(read(join(dir, "components/logos/7-eleven.jsx"), "utf8").includes("export function Logo7Eleven"));
-  assert.equal(spawnSync("node", [bin, "add", "ncb"], { cwd: dir }).status, 1, "ncb has no file");
   assert.equal(spawnSync("node", [bin, "add", "nope"], { cwd: dir }).status, 1, "unknown id");
 
   // Line icons: their own file and name; a dish id stays the dish unless --lines.
@@ -172,7 +171,6 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.equal(status("add", "vcb", "--overwite"), 1, "unknown option");
   assert.equal(status("toString"), 1, "Object.prototype names are not commands");
   assert.equal(status("info"), 1, "info without an id");
-  assert.equal(status("info", "ncb"), 0, "info on a logo without a file");
   assert.equal(status("add", "-h"), 0, "-h after a command shows help");
   // copy keeps files that are already there.
   execFileSync("node", [bin, "copy", "out", "--banks"], { cwd: dir, stdio: "pipe" });
@@ -208,12 +206,10 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.equal(dishRow.addLineIcon, "npx vnlogos add bun-bo-hue --lines", "list --json points to the line icon");
   assert.equal(runJson("list", "--banks", "--json").length, meta.banks.length, "list --banks --json");
   assert.deepEqual(runJson("list", "zzzz-nothing", "--json"), [], "list --json with no match is an empty array");
-  const [vcbInfo, ncbInfo] = runJson("info", "vcb", "ncb", "--json");
+  const [vcbInfo] = runJson("info", "vcb", "--json");
   assert.equal(vcbInfo.files[0].path, "logos/banks/vcb.svg");
   assert.equal(vcbInfo.files[0].url, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/banks/vcb.svg`);
   assert.ok(existsSync(join(pkgDir, vcbInfo.files[0].path)), "info --json paths point at real files");
-  assert.equal(ncbInfo.hasFile, false);
-  assert.equal(ncbInfo.add, null, "no add command without a file");
   const badInfo = spawnSync("node", [bin, "info", "vcb", "nope", "--json"], { cwd: dir });
   assert.equal(badInfo.status, 1, "info --json with an unknown id");
   assert.equal(JSON.parse(badInfo.stdout.toString()).length, 1, "known ids are still printed");

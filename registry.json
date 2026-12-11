@@ -14512,6 +14512,18 @@
       ]
     },
     {
+      "name": "ncb",
+      "type": "registry:component",
+      "title": "NCB logo",
+      "description": "NCB is one of 43 banks in vnlogos that issue credit cards in Vietnam. Its wordmark comes as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ncb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "nem",
       "type": "registry:component",
       "title": "NEM logo",

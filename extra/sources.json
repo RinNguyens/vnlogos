@@ -4727,5 +4727,17 @@
       "tile": "logos/phan-mem/senui-tile.svg"
     },
     "notes": "SenUI (senui.app): animated React components, creative labs and a studio, by the maker of vnlogos. Logo: senui.app's own favicon.svg, a twelve-petal pink #E8588A lotus with a gold #F2B632 heart. Tile: senui.app's own app icon (icon.svg, the same lotus at its app-icon size) on white; logos/brands/senui.png is rendered from it at 512 px. On the sponsor list."
+  },
+  {
+    "id": "ncb",
+    "name": "NCB",
+    "group": "Ngân hàng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.ncb-bank.vn/Shareholders/BaoCaoThuongNien/NCBAR25_Final_ENG_Compress.pdf",
+    "files": {
+      "logo": "logos/ngan-hang/ncb.svg"
+    },
+    "notes": "Vector paths taken from the back cover (page 95) of NCB's 2025 annual report: the emblem's seven gradient shapes, the white bar on its stand and the wordmark, without the drop shadows. White wordmark, as printed there, for a dark ground. The library's logos/banks/ncb.svg is the same drawing with the wordmark in #2A3A8E, NCB's dark blue in that report, for light grounds."
   }
 ]
