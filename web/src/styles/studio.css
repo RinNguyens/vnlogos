@@ -14,6 +14,23 @@
 .st-mq-group { display: flex; flex: none; align-items: center; }
 @keyframes st-mq { to { transform: translateX(-50%); } }
 
+/* The Di sản slip in the right rail: dark in both themes, so it reads as a thing on the page;
+   free line icons as dim dots, paid drawings as gold ones lighting up in turn. */
+.ds-slip { background: #16130f; color: #f4f1ec; }
+.ds-dot { width: 6px; height: 6px; border-radius: 999px; background: rgb(244 241 236 / .18); }
+.ds-dot.is-paid { background: #e7b14c; animation: ds-lit .5s cubic-bezier(.22, 1, .36, 1) both; animation-delay: calc(var(--i) * 6ms); }
+@keyframes ds-lit { from { background: rgb(244 241 236 / .16); transform: scale(.4); } }
+.ds-go { background: #f4f1ec; color: #16130f; transition: background .3s; }
+.ds-go:hover { background: #fff; }
+.ds-go svg { transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
+.ds-go:hover svg { transform: translateX(2px); }
+.ds-spin { animation: ds-turn 60s linear infinite; }
+@keyframes ds-turn { to { rotate: 360deg; } }
+/* The main sponsor's logo as a faint mark behind its card; the white of the picture drops out. */
+.ds-mark { opacity: .1; filter: grayscale(1); mix-blend-mode: multiply; }
+.dark .ds-mark { filter: grayscale(1) invert(1); mix-blend-mode: screen; }
+@media (prefers-reduced-motion: reduce) { .ds-dot, .ds-spin { animation: none !important; } }
+
 /* Paper for the seals: warm, with a soft vignette. Seals print in multiply, as ink does. */
 .st-paper { background: radial-gradient(120% 90% at 30% 20%, #fffaf0, #f4ead7 70%, #eadcc1); }
 .st-paper img, .st-paper svg { mix-blend-mode: multiply; }

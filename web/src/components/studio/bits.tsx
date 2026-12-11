@@ -2,16 +2,19 @@
 // the left rail, the card with a live demo, and the controls built from a component's control list.
 import { Component, useEffect, useRef, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
-import { ArrowRightIcon, SearchIcon } from "lucide-react"
+import { ArrowRightIcon, ArrowUpRightIcon, PlusIcon, SearchIcon } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { METAS, useBit } from "@/components/studio/catalog"
 import { CATS, type Bit, type Cat, type Ctl, type Meta, type Val, type Vals } from "@/components/studio/kit"
 import { Check, Chips, Range, Swatches } from "@/components/studio/parts"
 import { SideCta } from "@/components/logo/parts"
 import { SiteLink } from "@/components/site/site-link"
-import { SponsorSide } from "@/components/site/sponsor-card"
-import { fold } from "@/lib/data"
-import { useT } from "@/lib/i18n"
+import { DrumMark } from "@/components/site/drum"
+import { SponsorLogo, useSponsors } from "@/components/site/sponsor-card"
+import { SPONSOR } from "@/content/sponsor"
+import { EDITIONS, ICON_COUNT, SEAL_COUNT, USD, fromPrice } from "@/content/heritage"
+import { REPO, fold, lines } from "@/lib/data"
+import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export const catName = (t: ReturnType<typeof useT>, cat: Cat) => { const [, [en, vi]] = CATS.find(([c]) => c === cat)!; return t(en, vi) }
@@ -122,22 +125,95 @@ export function Controls({ bit, v, set }: { bit: Bit; v: Vals; set: (v: Vals) =>
   return <>{bit.controls.map((c) => <Control key={c.k} c={c} value={v[c.k]} onChange={(x) => set({ ...v, [c.k]: x })} />)}</>
 }
 
-/** The right rail of the catalogue: what else vnlogos makes, and who sponsors it. */
+/** The right rail of the catalogue: a dark slip for Di sản, every free line icon and every paid
+ *  drawing as a dot (province by province, the paid ones lit), then the sponsors, led by the main one. */
 export function StudioRail() {
   const t = useT()
+  const lang = useLang()
+  const list = useSponsors()
+  const main = list.at(0)
+  const rest = list.slice(1)
+  const open = Math.max(0, SPONSOR.card.slots - list.length)
+  const price = `${SPONSOR.card.vnd.toLocaleString("vi-VN")} ₫ / ${SPONSOR.card.days} ${t("days", "ngày")}`
   return (
     <aside aria-label={t("More from vnlogos", "Thêm từ vnlogos")} className="hidden h-full w-[304px] shrink-0 flex-col gap-4 overflow-y-auto overscroll-contain border-l p-4 2xl:flex">
-      <div className="rounded-2xl border bg-[linear-gradient(160deg,color-mix(in_srgb,var(--gold)_16%,transparent),transparent_55%),var(--card)] p-5">
-        <span className="eyebrow mb-3">{t("vnlogos Heritage", "vnlogos Di sản")}</span>
-        <h2 className="text-[17px] leading-snug font-semibold text-balance">{t("The art these components were built to carry.", "Phần tranh mà các component này sinh ra để chở.")}</h2>
-        <p className="mt-2 text-[13px] text-pretty text-muted-foreground">{t("Hand-drawn illustrations and seals of Vietnamese places, dishes and festivals, ready for a page.", "Minh hoạ và con dấu vẽ tay về địa danh, món ăn, lễ hội Việt, sẵn sàng đặt lên trang.")}</p>
-        <SiteLink to="di-san/" className="mt-4 flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary text-[13px] font-semibold text-primary-foreground hover:opacity-90">{t("See Heritage", "Xem Di sản")}<ArrowRightIcon className="size-3.5" /></SiteLink>
-      </div>
-      <div>
-        <h2 className="mb-2 px-1 text-[15px] font-semibold">{t("Sponsors", "Nhà tài trợ")}</h2>
-        <SponsorSide />
-      </div>
+      <section aria-label="vnlogos Di sản" className="ds-slip rounded-[20px] p-5">
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 text-[15px] font-semibold"><DrumMark size={22} className="text-[#e7b14c]" /> vnlogos Di sản</span>
+          <span className="font-mono text-[11px] opacity-60">{t(`from $${USD.personal}`, `từ ${fromPrice / 1000}k`)}</span>
+        </div>
+        <div className="mt-5 flex flex-wrap gap-[5px]" role="img" aria-label={t(`${PAID} hand-drawn Heritage pieces beside ${FREE} free line icons`, `${PAID} tranh Di sản vẽ tay bên cạnh ${FREE} line icon miễn phí`)}>
+          {DOTS.map((paid, i) => <span key={i} className={cn("ds-dot", paid && "is-paid")} style={paid ? { ["--i" as string]: i } : undefined} />)}
+        </div>
+        <p className="mt-3 flex gap-4 font-mono text-[11px] opacity-60"><span><span className="text-[#e7b14c]">●</span> {PAID} {t("Heritage", "Di sản")}</span><span>○ {FREE} {t("free", "miễn phí")}</span></p>
+        <h2 className="mt-5 text-xl leading-snug font-semibold tracking-tight text-balance">{t("Line icons stay free. Heritage is one payment.", "Line icon vẫn miễn phí. Di sản trả một lần.")}</h2>
+        <p className="mt-2 text-[13px] leading-relaxed text-pretty opacity-70">{t(`Full-colour illustrations and seals of ${EDITIONS.length} provinces, drawn by hand, in SVG and PNG.`, `Minh hoạ màu và con dấu vẽ tay của ${EDITIONS.length} tỉnh, thành, có SVG và PNG.`)}</p>
+        <SiteLink to="di-san/" className="ds-go mt-5 flex h-11 items-center justify-between rounded-full pr-1.5 pl-5 text-sm font-medium">
+          {t("Get vnlogos Heritage", "Mua vnlogos Di sản")}<span className="grid size-8 place-items-center rounded-full bg-[#e7b14c] text-[#16130f]"><ArrowRightIcon className="size-4" /></span>
+        </SiteLink>
+      </section>
+
+      <section aria-label={t("Sponsors", "Nhà tài trợ")} className="rounded-[20px] border bg-card p-2">
+        {main && (
+          <a href={main.url} target="_blank" rel="sponsored noopener" className="group relative block overflow-hidden rounded-[14px] bg-foreground/[.045] p-4 transition-colors duration-300 hover:bg-foreground/[.08]">
+            <img src={main.logo} alt="" aria-hidden="true" className="ds-spin ds-mark pointer-events-none absolute -top-12 -right-12 size-[132px] object-contain" />
+            <span className="relative flex items-center gap-3">
+              <SponsorLogo src={main.logo} className="size-11 rounded-[12px]" />
+              <span className="grid min-w-0">
+                <b className="truncate text-xl leading-tight font-semibold tracking-tight">{main.name}</b>
+                <span className="text-[12px] text-gold">{t("Main sponsor", "Nhà tài trợ chính")}</span>
+              </span>
+              <ArrowUpRightIcon className="ml-auto size-4 self-start text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
+            </span>
+            <span className="relative mt-3 block text-[13px] leading-relaxed text-muted-foreground">{main.tagline[lang] || main.tagline.en}</span>
+          </a>
+        )}
+        <div className="px-3 pt-4 pb-2">
+          {(rest.length > 0 || open > 0) && (
+            <div className="grid grid-cols-2 gap-2">
+              {rest.map((s) => (
+                <a key={s.id} href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="grid h-12 place-items-center rounded-xl border bg-background transition-colors hover:border-gold">
+                  <SponsorLogo src={s.logo} className="size-8 rounded-[8px]" />
+                </a>
+              ))}
+              {Array.from({ length: open }, (_, n) => (
+                <SiteLink key={n} to="sponsor/#the-tai-tro" title={price} aria-label={t(`An open sponsor place, ${price}`, `Một chỗ tài trợ còn trống, ${price}`)}
+                  className={cn("group grid h-12 place-items-center rounded-xl border border-dashed border-input text-muted-foreground transition-colors duration-300 hover:border-gold hover:text-gold", (rest.length + open) % 2 === 1 && n === open - 1 && "col-span-2")}>
+                  <PlusIcon className="size-4 transition-transform duration-500 group-hover:rotate-90" aria-hidden="true" />
+                </SiteLink>
+              ))}
+            </div>
+          )}
+          <SiteLink to="sponsor/" className="mt-4 flex items-center justify-between text-[13px] font-medium text-gold">{t("Sponsor vnlogos", "Tài trợ vnlogos")}<ArrowRightIcon className="size-4" /></SiteLink>
+          <a href={REPO} target="_blank" rel="noopener" className="mt-1.5 inline-block text-[13px] text-muted-foreground underline decoration-muted-foreground/40 underline-offset-4 hover:text-foreground">{t("Or star the project on GitHub", "Hoặc gắn sao cho dự án trên GitHub")}</a>
+        </div>
+      </section>
+
       <SideCta title={t("Missing a component?", "Thiếu component?")} text={t("Tell us the piece of Vietnam you want on a page.", "Kể cho chúng tôi mảnh Việt Nam bạn muốn đưa lên trang.")} link={t("Send a request", "Gửi yêu cầu")} to="request/" />
     </aside>
   )
 }
+
+// The library as dots, one for every three pieces so the slip stays the size of a card: free line
+// icons and paid Di sản drawings and seals, province by province, the paid ones shuffled in among
+// the free ones of the same place. true = paid. The label under the dots gives the real counts.
+const PAID = ICON_COUNT + SEAL_COUNT
+const FREE = lines.length
+const DOTS: boolean[] = (() => {
+  const paid = new Map(EDITIONS.map((e) => [e.id, e.icons.length + e.seals.length]))
+  const free = new Map<string, number>()
+  for (const l of lines) free.set(l.province, (free.get(l.province) ?? 0) + 1)
+  const out: boolean[] = []
+  let seed = 7
+  for (const id of new Set([...free.keys(), ...paid.keys()])) {
+    // A seeded shuffle, so the server and the browser draw the same pattern.
+    const row = [...Array<boolean>(Math.round((free.get(id) ?? 0) / 3)).fill(false), ...Array<boolean>(Math.round((paid.get(id) ?? 0) / 3)).fill(true)]
+    for (let i = row.length - 1; i > 0; i--) {
+      seed = (seed * 16807) % 2147483647
+      const j = seed % (i + 1);
+      [row[i], row[j]] = [row[j], row[i]]
+    }
+    out.push(...row)
+  }
+  return out
+})()
