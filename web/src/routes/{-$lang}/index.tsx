@@ -1,5 +1,5 @@
 // Home: hero, rails, numbers, the browsable library, dishes, the drawing reel, logos
-// in dots, the industries in dots, how to use it, ideas, and how to contribute.
+// in dots, the industries in dots, how to use it, the open numbers, and how to contribute.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
@@ -7,8 +7,8 @@ import { Contribute } from "@/components/home/contribute"
 import { Dishes } from "@/components/home/dishes"
 import { DotShow } from "@/components/home/dotshow"
 import { Hero } from "@/components/home/hero"
-import { Ideas } from "@/components/home/ideas"
 import { Nganh } from "@/components/home/nganh"
+import { Pulse } from "@/components/home/pulse"
 import { DrawnReel } from "@/components/home/reel"
 import { reducedMotion } from "@/components/home/section"
 import { Stats, Strip } from "@/components/home/strip"
@@ -48,7 +48,7 @@ function Home() {
       <DotShow />
       <Nganh />
       <Ways />
-      <Ideas />
+      <Pulse />
       <Contribute />
     </main>
   )

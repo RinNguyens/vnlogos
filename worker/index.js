@@ -6,6 +6,7 @@
 //   /stats/login/        the sign-in page (POST checks the name and password, sets a session cookie)
 //   POST /stats/logout   signs out
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
+//   /api/pulse           the public part of them for the home page: daily totals since launch, nothing else
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by SePay (worker/sponsor.js)
 //   every page           served from the assets as before; a fetch by an AI crawler (GPTBot, ClaudeBot...)
@@ -32,6 +33,7 @@ export default {
     if (url.pathname === "/e") return event(req, env);
     if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
+    if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
@@ -307,7 +309,37 @@ const since = (days) => {
 };
 const num = (x) => Number(x) || 0;
 
-async function siteEvents(env, days) {
+// ---------- Public numbers ----------
+// The home page's report: page views, copies and downloads counted here, Cloudflare visitors, jsDelivr
+// and npm downloads, one row per day since LAUNCH. Only daily totals: no pages, referrers, countries or
+// logos. Built at most once an hour per data centre; a source that fails is left out (its field null).
+async function pulse(env, ctx, url) {
+  const cache = caches.default, key = new Request(`${url.origin}/api/pulse`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const days = Math.min(90, Math.ceil((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 864e5) + 1);
+  const all = env.STATS_DEV === "1" && !env.CF_API_TOKEN ? sample(days) : null;
+  const [ev, zone, cdn, pkg] = all ? [all.events, all.zone, all.cdn, all.npm] : (await Promise.allSettled([siteEvents(env, days, true), zoneTraffic(env, days), jsdelivr(90), npm(days)]))
+    .map((r) => (r.status === "fulfilled" ? r.value : null));
+  const dates = Array.from({ length: days }, (_, i) => new Date(Date.now() - (days - 1 - i) * 864e5).toISOString().slice(0, 10)).filter((d) => d >= LAUNCH);
+  const by = (list, pick = (x) => x.n) => { const m = new Map(); for (const x of list || []) m.set(x.d, (m.get(x.d) || 0) + pick(x)); return m; };
+  const evOf = (...acts) => ev && by(ev.daily.filter((x) => acts.includes(x.a)));
+  const cols = {
+    view: evOf("view"), svg: evOf("copy-svg"), link: evOf("copy-url", "copy-hex", "copy-code"), download: evOf("download"),
+    visitors: zone && by(zone, (z) => z.uniques), cdn: cdn && by(cdn.daily), npm: pkg && !pkg.note && by(pkg.daily),
+  };
+  // jsDelivr and npm count a day only after it ends: later days are null, not zero.
+  const through = { cdn: cdn?.through, npm: pkg?.through };
+  const daily = dates.map((d) => Object.fromEntries([["d", d], ...Object.entries(cols).map(([k, m]) => [k, !m || (through[k] && d > through[k]) ? null : m.get(d) || 0])]));
+  const res = new Response(JSON.stringify({ launch: LAUNCH, generated: new Date().toISOString(), sample: !!all || undefined, daily }), {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=600", "access-control-allow-origin": "*" },
+  });
+  const ok = !all && Object.values(cols).every(Boolean);
+  ctx.waitUntil(cache.put(key, new Response(res.clone().body, { headers: { ...Object.fromEntries(res.headers), "cache-control": `public, max-age=${ok ? 3600 : 300}` } })));
+  return res;
+}
+
+async function siteEvents(env, days, dailyOnly = false) {
   if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) throw new Error("Set the CF_ACCOUNT_ID and CF_API_TOKEN secrets");
   const sql = async (q) => {
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, {
@@ -320,6 +352,7 @@ async function siteEvents(env, days) {
   const hours = Math.min(days * 24, Math.ceil((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 36e5));
   const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${hours}' HOUR`;
   const N = "SUM(_sample_interval)";
+  if (dailyOnly) return { daily: (await sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n ${W} GROUP BY d, a ORDER BY d`)).map((x) => ({ d: String(x.d).slice(0, 10), a: x.a, n: num(x.n) })) };
   const [daily, items, pages, refs, countries] = await Promise.all([
     sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n ${W} GROUP BY d, a ORDER BY d`),
     sql(`SELECT blob2 AS id, blob1 AS a, ${N} AS n ${W} AND blob2 != '' GROUP BY id, a ORDER BY n DESC LIMIT 3000`),
