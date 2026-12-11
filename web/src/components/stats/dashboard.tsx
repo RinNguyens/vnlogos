@@ -103,7 +103,7 @@ function Dashboard({ data, days }: { data: Stats; days: number }) {
 
   const site: Tile[] = [
     { label: "Lượt xem trang", value: total(views, !evErr), sub: evErr ? "chưa cài" : "trang logo, icon, docs…", trend: views },
-    { label: "Khách", value: failed(zone) ? null : total(visitors), sub: failed(zone) ? "chưa cài" : "Cloudflare, kể cả bot", trend: visitors },
+    { label: "IP khác nhau", value: failed(zone) ? null : total(visitors), sub: failed(zone) ? "chưa cài" : "Cloudflare, kể cả bot, cộng theo ngày", trend: visitors },
     { label: "Copy SVG", value: total(svg, !evErr), sub: "nút Copy SVG", trend: svg },
     { label: "Copy link / màu", value: total(link, !evErr), sub: "link CDN, mã màu, đoạn mã", trend: link },
     { label: "Tải về", value: total(dl, !evErr), sub: "file SVG / PNG", trend: dl },
@@ -125,8 +125,8 @@ function Dashboard({ data, days }: { data: Stats; days: number }) {
         <ChartCard title="Lượt xem trang mỗi ngày" desc="Đếm trên vnlogos.com, theo ngày UTC" error={evErr}>
           <LineChart slot="chart-1" label="Lượt xem" data={views} />
         </ChartCard>
-        <ChartCard title="Khách mỗi ngày" desc="Cloudflare đếm khách duy nhất theo ngày, kể cả bot" error={failed(zone) ? zone.error : ""}>
-          <LineChart slot="chart-1" label="Khách" data={visitors} />
+        <ChartCard title="IP khác nhau mỗi ngày" desc="Cloudflare đếm IP khác nhau theo ngày, kể cả bot và lượt gọi file" error={failed(zone) ? zone.error : ""}>
+          <LineChart slot="chart-1" label="IP" data={visitors} />
         </ChartCard>
         <ChartCard title="Copy và tải mỗi ngày" desc="Các nút trên trang logo và icon" error={evErr}
           legend={<Legend items={[{ label: "Copy SVG", slot: "chart-2" }, { label: "Copy link / màu", slot: "chart-3" }, { label: "Tải về", slot: "chart-4" }]} />}>
