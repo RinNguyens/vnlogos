@@ -1,10 +1,12 @@
-// Home: hero, rails, numbers, the browsable library, dishes, the drawing reel, logos
-// in dots, the industries in dots, how to use it, the open numbers, and how to contribute.
+// Home, in four movements. Find: hero, rails, numbers and the browsable library. Explore: the
+// collections past brand logos (a SenUI bento) and the industries in dots. Watch: the drawing reel
+// and logos in dots. Use and join: how to use it, the open numbers, and how to contribute.
+// A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
 import { Contribute } from "@/components/home/contribute"
-import { Dishes } from "@/components/home/dishes"
+import { Collections } from "@/components/home/collections"
 import { DotShow } from "@/components/home/dotshow"
 import { Hero } from "@/components/home/hero"
 import { Nganh } from "@/components/home/nganh"
@@ -13,6 +15,8 @@ import { DrawnReel } from "@/components/home/reel"
 import { reducedMotion } from "@/components/home/section"
 import { Stats, Strip } from "@/components/home/strip"
 import { Ways } from "@/components/home/ways"
+import { LotusDivider } from "@/components/sen/lotus-divider"
+import { ReadingProgress } from "@/components/sen/reading-progress"
 import { ALL, banks, brands, dishes, lines } from "@/lib/data"
 import { tFor } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -39,16 +43,20 @@ function Home() {
   }, [])
   return (
     <main id="main" className="mx-auto max-w-[1180px] min-[561px]:border-x">
+      <ReadingProgress color="linear-gradient(90deg, var(--vermilion), var(--gold))" thickness={2} style={{ zIndex: 60 }} />
       <Hero onSearch={heroSearch} />
       <Strip />
       <Stats />
       <Browse q={q} setQ={setQ} />
-      <Dishes />
+      <Collections />
+      <Nganh />
       <DrawnReel />
       <DotShow />
-      <Nganh />
       <Ways />
       <Pulse />
+      <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
+        <LotusDivider className="w-full max-w-[520px]" height={34} />
+      </div>
       <Contribute />
     </main>
   )
