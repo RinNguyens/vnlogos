@@ -343,5 +343,29 @@
     "accent": "#FF0000",
     "cardsUrl": "https://www.vrbank.com.vn/vi",
     "website": "https://www.vrbank.com.vn/vi"
+  },
+  {
+    "id": "pgb",
+    "name": "PGBank",
+    "color": "#293474",
+    "accent": "#33BBEC",
+    "cardsUrl": "https://www.pgbank.com.vn/",
+    "website": "https://www.pgbank.com.vn/"
+  },
+  {
+    "id": "sgb",
+    "name": "Saigonbank",
+    "color": "#0072BB",
+    "accent": "#015A9D",
+    "cardsUrl": "https://www.saigonbank.com.vn/",
+    "website": "https://www.saigonbank.com.vn/"
+  },
+  {
+    "id": "vcbneo",
+    "name": "VCBNeo",
+    "color": "#00452A",
+    "accent": "#80CC28",
+    "cardsUrl": "https://www.vcbneo.com.vn/",
+    "website": "https://www.vcbneo.com.vn/"
   }
 ]
