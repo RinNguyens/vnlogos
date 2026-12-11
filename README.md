@@ -357,7 +357,7 @@ vnlogos is free and has no ads. Every line icon and dish is drawn by hand; suppo
 
 ## Tiếng Việt
 
-**vnlogos** là thư viện mở gồm logo **40 ngân hàng** và **391 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **525 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, bộ Tết Đinh Mùi 2027 và bộ 12 nhạc cụ Việt, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.008 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
+**vnlogos** là thư viện mở gồm logo **48 ngân hàng** và **391 thương hiệu** quen thuộc trên sao kê thẻ ở Việt Nam (có cả trường đại học, thời trang và chuỗi cửa hàng), kèm màu thương hiệu và các cách viết tên trên sao kê. Thư viện còn có **38 món ăn** ba miền (icon và con dấu) và **525 line icon** văn hoá của 31 tỉnh, thành sau sáp nhập 1/7/2025, bộ Tết Đinh Mùi 2027 và bộ 12 nhạc cụ Việt, đều do vnlogos tự vẽ, giấy phép MIT. Ngoài ra còn **1.008 logo công nghệ**: ngôn ngữ lập trình, framework, cơ sở dữ liệu, cloud, AI và công cụ lập trình, dạng SVG màu, phần lớn có bản một màu.
 
 ```bash
 npx vnlogos add vcb highlands pho-bo    # ghi component React, Vue hoặc Svelte vào dự án
