@@ -367,5 +367,13 @@
     "accent": "#80CC28",
     "cardsUrl": "https://www.vcbneo.com.vn/",
     "website": "https://www.vcbneo.com.vn/"
+  },
+  {
+    "id": "hlb",
+    "name": "Hong Leong Bank",
+    "color": "#001648",
+    "accent": "#EE3124",
+    "cardsUrl": "https://www.hlbank.com.vn/vi/personal-banking/home.html",
+    "website": "https://www.hlbank.com.vn/vi/personal-banking/home.html"
   }
 ]
