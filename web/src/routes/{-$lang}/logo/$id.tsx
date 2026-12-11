@@ -9,7 +9,7 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { LogoCard } from "@/components/site/logo-card"
 import {
-  BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, Seg, Show, SideCta, Swatch, SvgSource,
+  BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, ReportLogo, Seg, Show, SideCta, Swatch, SvgSource,
   UseBlock, UseSection, ViewerFoot, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg, type Download, type Fact,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
@@ -20,7 +20,7 @@ import {
 import { fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { seo } from "@/lib/seo"
+import { imageLd, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { SponsorSide } from "@/components/site/sponsor-card"
 
@@ -70,12 +70,21 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     const t = tFor(lang)
     const f = find(params.id)
     if (!f) return {}
-    const path = `logo/${f.e.id}/`
+    const path = `logo/${f.e.id}/`, description = descOf(lang, f)
     if (f.kind === "dish") {
-      return seo({ lang, path, title: t(`${f.e.name} icon and logo · SVG and React · vnlogos`, `${f.e.name}: icon và logo · SVG và React · vnlogos`), description: descOf(lang, f), image: `logos/${f.e.logos.seal.file}` })
+      const image = `logos/${f.e.logos.seal.file}`
+      return seo({ lang, path, title: t(`${f.e.name} icon and logo · SVG and React · vnlogos`, `${f.e.name}: icon và logo · SVG và React · vnlogos`), description, image,
+        ld: imageLd({ lang, path, name: f.e.name, description, image: `logos/${f.e.logos.icon.file}`, own: true }) })
     }
     const color = f.kind === "bank" ? f.e.logos.color : f.e.logo
-    return seo({ lang, path, title: t(`${f.e.name} logo · PNG, SVG and React · vnlogos`, `Logo ${f.e.name} · PNG, SVG và React · vnlogos`), description: descOf(lang, f), image: color ? `logos/${color.file}` : undefined })
+    // Search for logos asks for "vector", "svg" and "png": the title names the formats there are.
+    const vector = Boolean(color && (color.format === "svg" || svgSrc(f.kind, f.e)))
+    const formats = vector ? "SVG, PNG" : "PNG"
+    const title = !color ? t(`${f.e.name} logo · vnlogos`, `Logo ${f.e.name} · vnlogos`)
+      : vector ? t(`${f.e.name} logo vector (${formats}) · vnlogos`, `Logo ${f.e.name} vector (${formats}) · vnlogos`)
+      : t(`${f.e.name} logo (${formats}) · vnlogos`, `Logo ${f.e.name} (${formats}) · vnlogos`)
+    const image = color ? `logos/${color.file}` : undefined
+    return seo({ lang, path, title, description, image, ld: !image ? undefined : imageLd({ lang, path, name: t(`${f.e.name} logo`, `Logo ${f.e.name}`), description, image: svgSrc(f.kind, f.e) ?? image }) })
   },
   component: LogoPage,
 })
@@ -197,11 +206,12 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   return (
     <main id="main" className={FRAME}>
-      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), cats(group)], [e.name, ""]]} title={`${e.name} logo`} desc={desc} website={e.website} />
+      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), cats(group)], [e.name, ""]]} title={t(`${e.name} logo`, `Logo ${e.name}`)} desc={desc} website={e.website} />
       <Show brand={brandBg} side={<>
         <Facts facts={facts} />
         <SponsorSide />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a bank or brand and we will add it.", "Yêu cầu ngân hàng hay thương hiệu, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
+        <ReportLogo id={e.id} name={e.name} />
       </>}>
         <Canvas bg={bg} className={cn(bank && variant === "mono" && "is-mono")}
           tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? () => fileText(`/${svgNow}`) : null} cdnFile={color.file}

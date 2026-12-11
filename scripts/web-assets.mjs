@@ -6,7 +6,8 @@
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs
 //   public/meta.json, sitemap.xml, robots.txt, .nojekyll
-//   src/generated/        meta.json (every entry but tech), site.json (version, stars, svg map), tech.json
+//   src/generated/        meta.json (every entry but tech), site.json (version, stars, svg map), tech.json,
+//                         pages.json (the pages to prerender: read by vite.config.ts only, never by the browser)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
@@ -90,7 +91,19 @@ writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https:
 // ---- Sitemap and robots: every page in English and in Vietnamese.
 const paths = ["", "docs/", "icons/", "payments/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
-writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.flatMap((p) => [p, `vi/${p}`]).map((u) => `  <url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+// Each logo and icon page names its picture (an image sitemap), so Google Images can tie the file to the page.
+const pictures = new Map([
+  ...banks.map((b) => [`logo/${b.id}/`, b.logos.color && (b.logos.color.format === "svg" ? `logos/${b.logos.color.file}` : svgMap[`banks/${b.id}`] ?? `logos/${b.logos.color.file}`)]),
+  ...brands.map((b) => [`logo/${b.id}/`, svgMap[`brands/${b.id}`] ?? `logos/${b.logo.file}`]),
+  ...dishes.map((d) => [`logo/${d.id}/`, `logos/${d.logos.icon.file}`]),
+  ...lines.map((l) => [`icons/${l.id}/`, `logos/${l.logo.file}`]),
+  ...techLogos.map((l) => [`tech/${l.id}/`, `logos/tech/${l.id}.svg`]),
+]);
+const urlEntry = (p, u) => {
+  const pic = pictures.get(p);
+  return pic ? `  <url><loc>${SITE}${u}</loc><image:image><image:loc>${SITE}${pic}</image:loc></image:image></url>` : `  <url><loc>${SITE}${u}</loc></url>`;
+};
+writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.flatMap((p) => [urlEntry(p, p), urlEntry(p, `vi/${p}`)]).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: ${SITE}sitemap.xml\n`);
 
 // ---- Data for the app
@@ -103,6 +116,7 @@ writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
   logos: techLogos.map(({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) })),
 }));
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, pages: paths, studio: studioPages }, null, 2));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap }));
+writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);
