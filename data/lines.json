@@ -4615,5 +4615,113 @@
     "region": "ca-nuoc",
     "oldProvince": "Cả nước",
     "place": "23 tháng Chạp"
+  },
+  {
+    "id": "dan-bau",
+    "name": "Đàn bầu",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Nhạc cụ dân tộc Việt"
+  },
+  {
+    "id": "dan-tranh",
+    "name": "Đàn tranh",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Nhạc cụ dân tộc Việt"
+  },
+  {
+    "id": "dan-nguyet",
+    "name": "Đàn nguyệt",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Nhạc cụ dân tộc Việt"
+  },
+  {
+    "id": "dan-sen",
+    "name": "Đàn sến",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Nam Bộ",
+    "place": "Đờn ca tài tử, cải lương"
+  },
+  {
+    "id": "dan-nhi",
+    "name": "Đàn nhị",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Nhạc cụ dân tộc Việt"
+  },
+  {
+    "id": "sao-truc",
+    "name": "Sáo trúc",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Nhạc cụ dân tộc Việt"
+  },
+  {
+    "id": "ken-saranai",
+    "name": "Kèn Saranai",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Ninh Thuận",
+    "place": "Người Chăm"
+  },
+  {
+    "id": "klong-put",
+    "name": "Đàn K'lông pút",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Tây Nguyên",
+    "place": "Người Xơ Đăng, Ba Na"
+  },
+  {
+    "id": "trong-com",
+    "name": "Trống cơm",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Nhạc cụ dân tộc Việt"
+  },
+  {
+    "id": "song-loan",
+    "name": "Song loan",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Nam Bộ",
+    "place": "Đờn ca tài tử, cải lương"
+  },
+  {
+    "id": "senh-tien",
+    "name": "Sênh tiền",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Bắc Bộ",
+    "place": "Nhạc cụ dân gian"
+  },
+  {
+    "id": "mo-go",
+    "name": "Mõ gỗ",
+    "province": "nhac-cu",
+    "provinceName": "Nhạc cụ Việt",
+    "region": "ca-nuoc",
+    "oldProvince": "Cả nước",
+    "place": "Nhà chùa"
   }
 ]
