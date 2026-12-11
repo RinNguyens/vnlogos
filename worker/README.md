@@ -10,6 +10,7 @@
 | `POST /stats/logout` | Signs out. |
 | `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
 | `/stats/api?days=1\|7\|30\|90` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, GitHub traffic. 401 without a session. |
+| `/api/pulse` | Public, for the home page's "Open numbers" section: daily page views, visitors, copies, downloads, jsDelivr and npm since launch. Daily totals only (no pages, referrers, countries or logos); cached an hour at the edge, five minutes when a source failed. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
 
