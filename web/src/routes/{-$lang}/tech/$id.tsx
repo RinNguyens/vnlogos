@@ -8,14 +8,14 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { LogoCard } from "@/components/site/logo-card"
 import { SponsorSide } from "@/components/site/sponsor-card"
 import {
-  BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, Seg, Show, SideCta, Swatch, SvgSource,
+  BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, ReportLogo, Seg, Show, SideCta, Swatch, SvgSource,
   UseBlock, UseSection, ViewerFoot, copySvg, savePng, siteLabel, useFileText, type Bg, type Download, type Fact,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { CDN, SHADCN, VERSION, componentName, maskVar } from "@/lib/data"
 import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { seo } from "@/lib/seo"
+import { imageLd, seo } from "@/lib/seo"
 import { TECH, techById, techCatName, techFile, techs, type Tech, type TechVariant } from "@/lib/tech"
 
 const cats = (slug?: string) => `#logos?cat=${TECH}${slug ? `&sub=${slug}` : ""}`
@@ -40,7 +40,9 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     const l = techById.get(params.id)
     if (!l) return {}
     const t = tFor(lang)
-    return seo({ lang, path: `tech/${l.id}/`, title: t(`${l.name} logo · SVG and PNG · vnlogos`, `Logo ${l.name} · SVG và PNG · vnlogos`), description: descOf(lang, l), image: techFile(l).slice(1) })
+    const path = `tech/${l.id}/`, description = descOf(lang, l), image = techFile(l).slice(1)
+    return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image,
+      ld: imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }) })
   },
   component: TechRoute,
 })
@@ -111,11 +113,12 @@ function TechPage({ l }: { l: Tech }) {
   return (
     <main id="main" className={FRAME}>
       <PageHead back={cats()} crumbs={[[`Logo${t("s", "")}`, "#logos"], [t("Tech", "Công nghệ"), cats()], [techCatName(lang, first), cats(first)], [l.name, ""]]}
-        title={`${l.name} logo`} desc={descOf(lang, l)} website={l.website ?? undefined} />
+        title={t(`${l.name} logo`, `Logo ${l.name}`)} desc={descOf(lang, l)} website={l.website ?? undefined} />
       <Show brand={brand} side={<>
         <Facts facts={facts} />
         <SponsorSide />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a language, framework or tool and we will add it.", "Yêu cầu một ngôn ngữ, framework hay công cụ, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
+        <ReportLogo id={`tech/${l.id}`} name={l.name} />
       </>}>
         <Canvas bg={bg} tools={<CanvasTools name={l.name} id={id} svg={() => fileText(file)} cdnFile={src.replace(/^logos\//, "")} download={file} />}>
           {v === "mono"

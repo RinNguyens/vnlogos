@@ -274,10 +274,11 @@
   {
     "id": "ncb",
     "name": "NCB",
-    "color": "#0072BC",
-    "accent": "#F58220",
+    "color": "#2A3A8E",
+    "accent": "#ED323F",
     "cardsUrl": "https://www.ncb-bank.vn/vi/ca-nhan/san-pham-the",
-    "website": "https://www.ncb-bank.vn/"
+    "website": "https://www.ncb-bank.vn/",
+    "oneColour": false
   },
   {
     "id": "bvb",
@@ -318,5 +319,69 @@
     "accent": "#004AA1",
     "cardsUrl": "https://www.co-opbank.vn/ca-nhan/the",
     "website": "https://www.co-opbank.vn/"
+  },
+  {
+    "id": "gpb",
+    "name": "GPBank",
+    "color": "#F47523",
+    "accent": "#3A9948",
+    "cardsUrl": "https://www.gpbank.com.vn/",
+    "website": "https://www.gpbank.com.vn/"
+  },
+  {
+    "id": "mbv",
+    "name": "MBV",
+    "color": "#B61D22",
+    "accent": "#FFC83E",
+    "cardsUrl": "https://www.mbv.com.vn/",
+    "website": "https://www.mbv.com.vn/"
+  },
+  {
+    "id": "vrb",
+    "name": "VRB",
+    "color": "#0E3193",
+    "accent": "#FF0000",
+    "cardsUrl": "https://www.vrbank.com.vn/vi",
+    "website": "https://www.vrbank.com.vn/vi"
+  },
+  {
+    "id": "pgb",
+    "name": "PGBank",
+    "color": "#293474",
+    "accent": "#33BBEC",
+    "cardsUrl": "https://www.pgbank.com.vn/",
+    "website": "https://www.pgbank.com.vn/"
+  },
+  {
+    "id": "sgb",
+    "name": "Saigonbank",
+    "color": "#0072BB",
+    "accent": "#015A9D",
+    "cardsUrl": "https://www.saigonbank.com.vn/",
+    "website": "https://www.saigonbank.com.vn/"
+  },
+  {
+    "id": "vcbneo",
+    "name": "VCBNeo",
+    "color": "#00452A",
+    "accent": "#80CC28",
+    "cardsUrl": "https://www.vcbneo.com.vn/",
+    "website": "https://www.vcbneo.com.vn/"
+  },
+  {
+    "id": "hlb",
+    "name": "Hong Leong Bank",
+    "color": "#001648",
+    "accent": "#EE3124",
+    "cardsUrl": "https://www.hlbank.com.vn/vi/personal-banking/home.html",
+    "website": "https://www.hlbank.com.vn/vi/personal-banking/home.html"
+  },
+  {
+    "id": "kbank",
+    "name": "KBank",
+    "color": "#009B3B",
+    "accent": "#E71618",
+    "cardsUrl": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx",
+    "website": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx"
   }
 ]

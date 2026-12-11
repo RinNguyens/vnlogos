@@ -5,8 +5,6 @@ import { BracesIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DrumMark } from "@/components/site/drum"
 import { GitHubIcon } from "@/components/site/header"
-import { ANIMALS, startMuonLoai } from "@/components/site/muon-loai"
-import { startNinhBinh } from "@/components/site/ninh-binh"
 import { SiteLink } from "@/components/site/site-link"
 import { NPM, REPO, VERSION } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
@@ -16,7 +14,7 @@ const NpmIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="cu
 function NinhBinh() {
   const t = useT()
   const ref = useRef<HTMLDivElement>(null)
-  useEffect(() => (ref.current ? startNinhBinh(ref.current) : undefined), [])
+  useEffect(() => lazyStart(ref.current, (el) => import("@/components/site/ninh-binh").then((m) => m.startNinhBinh(el))), [])
   return (
     <div className="nb" ref={ref}>
       <canvas role="img" aria-label={t("Ninh Bình drawn in dots: the limestone towers of Tràng An, boats on the river at Tam Cốc, the stairs and stone dragon of Hang Múa, and the pagoda tower of Bái Đính.", "Ninh Bình vẽ bằng chấm: núi đá vôi Tràng An, thuyền trên sông Tam Cốc, bậc đá và rồng đá Hang Múa, tháp chùa Bái Đính.")} />
@@ -32,14 +30,25 @@ function NinhBinh() {
   )
 }
 
-const ANIMAL_NAMES: Record<string, [string, string]> = {
-  ho: ["Indochinese tiger", "Hổ Đông Dương"], voi: ["Asian elephant", "Voi châu Á"], trau: ["Swamp buffalo", "Trâu ta"],
-  "co-trang": ["Little egret", "Cò trắng"], ran: ["King cobra", "Rắn hổ mang chúa"], "ca-chep": ["Carp", "Cá chép"],
-  "ca-voi": ["Bryde's whale", "Cá voi Bryde"], "ca-heo": ["Bottlenose dolphin", "Cá heo mũi chai"], "ca-map": ["Blacktip reef shark", "Cá mập vây đen"],
-  "ca-duoi": ["Reef manta ray", "Cá đuối manta"], vich: ["Green sea turtle", "Vích"], "ca-ngu": ["Yellowfin tuna", "Cá ngừ vây vàng"],
-  "muc-ong": ["Squid", "Mực ống"], "bach-tuoc": ["Octopus", "Bạch tuộc"], sua: ["Jellyfish", "Sứa"], "ca-ngua": ["Seahorse", "Cá ngựa"],
-  cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"], khi: ["Red-shanked douc", "Voọc chà vá chân nâu"], chim: ["Red-whiskered bulbul", "Chào mào"], seu: ["Sarus crane", "Sếu đầu đỏ"], en: ["Barn swallow", "Chim én"],
+// The dots canvases are big drawing code, loaded once the footer is on the page (not in the main bundle).
+// A footer gone before its code arrives never starts; one that started is stopped on unmount.
+function lazyStart(el: HTMLElement | null, load: (el: HTMLElement) => Promise<() => void>) {
+  if (!el) return undefined
+  let stop: (() => void) | undefined, gone = false
+  load(el).then((f) => (gone ? f() : (stop = f))).catch(() => {})
+  return () => { gone = true; stop?.() }
 }
+
+// Muôn loài in the order the drawing places them, forest to sea (SPECS in muon-loai.ts).
+const ANIMAL_NAMES: Record<string, [string, string]> = {
+  voi: ["Asian elephant", "Voi châu Á"], trau: ["Swamp buffalo", "Trâu ta"], ho: ["Indochinese tiger", "Hổ Đông Dương"], ran: ["King cobra", "Rắn hổ mang chúa"],
+  "co-trang": ["Little egret", "Cò trắng"], khi: ["Red-shanked douc", "Voọc chà vá chân nâu"], chim: ["Red-whiskered bulbul", "Chào mào"], seu: ["Sarus crane", "Sếu đầu đỏ"],
+  en: ["Barn swallow", "Chim én"], "ca-voi": ["Bryde's whale", "Cá voi Bryde"], "ca-heo": ["Bottlenose dolphin", "Cá heo mũi chai"], "ca-map": ["Blacktip reef shark", "Cá mập vây đen"],
+  "ca-duoi": ["Reef manta ray", "Cá đuối manta"], vich: ["Green sea turtle", "Vích"], "ca-ngu": ["Yellowfin tuna", "Cá ngừ vây vàng"], "muc-ong": ["Squid", "Mực ống"],
+  "ca-chep": ["Carp", "Cá chép"], "bach-tuoc": ["Octopus", "Bạch tuộc"], sua: ["Jellyfish", "Sứa"], "ca-ngua": ["Seahorse", "Cá ngựa"],
+  cua: ["Mud crab", "Cua bùn"], "tom-su": ["Tiger prawn", "Tôm sú"],
+}
+const ANIMALS = Object.keys(ANIMAL_NAMES)
 
 // The dots, named by their content (scripts/art-muon-loai.mjs prints the name to put here).
 const DOTS = "/art/muon-loai/dan-56b7a0c6.svg"
@@ -50,7 +59,7 @@ export function MuonLoai() {
   const lang = useLang()
   const ref = useRef<HTMLDivElement>(null)
   const [count, setCount] = useState(0)
-  useEffect(() => (ref.current ? startMuonLoai(ref.current, DOTS, setCount) : undefined), [])
+  useEffect(() => lazyStart(ref.current, (el) => import("@/components/site/muon-loai").then((m) => m.startMuonLoai(el, DOTS, setCount))), [])
   const k = lang === "vi" ? 1 : 0
   const n = <b>{count ? count.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") : t("thousands of", "hàng chục nghìn")}</b>
   return (
@@ -71,7 +80,7 @@ export function SiteFooter() {
   const t = useT()
   const heritage = useRouterState({ select: (s) => /\/di-san(\/|$)/.test(s.location.pathname) })
   const cols: [string, [string, string][]][] = [
-    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["#logos?cat=Tech", t("Tech logos", "Logo công nghệ")], ["di-san/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#nganh", t("Industries", "Nhóm ngành")], ["#pulse", t("Open numbers", "Số liệu mở")]]],
+    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["#logos?cat=Tech", t("Tech logos", "Logo công nghệ")], ["di-san/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#wall", t("What people say", "Người dùng nói gì")], ["#pulse", t("Open numbers", "Số liệu mở")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["skills/", t("Agent Skills", "Agent Skills")], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")]]],
     [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ["contributing/", t("Contributing", "Đóng góp")], ["sponsor/", t("Support vnlogos", "Ủng hộ vnlogos")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
     [t("Legal", "Pháp lý"), [["legal/", t("Legal notice", "Thông tin pháp lý")], ["legal/#trademarks", t("Trademarks", "Nhãn hiệu")], ["license/", t("MIT license", "Giấy phép MIT")], ["privacy/", t("Privacy", "Quyền riêng tư")], ["legal/#removal", t("Request removal", "Yêu cầu gỡ logo")]]],

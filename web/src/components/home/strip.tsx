@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import { LogoMarquee } from "@/components/sen/logo-marquee"
 import { NumberFlow } from "@/components/sen/number-flow"
 import { SiteLink } from "@/components/site/site-link"
-import { banks, brands, dishes, lines, type Bank, type Brand } from "@/lib/data"
+import { banks, brands, dishes, type Bank, type Brand } from "@/lib/data"
+import { lines } from "@/lib/lines"
 import { useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { reducedMotion } from "./section"
@@ -34,7 +35,7 @@ const MIX_RAIL: Tag[] = brands.filter((_, i) => i % 4 === 2).flatMap((e, i): Tag
 
 function Rail({ list, rev, label }: { list: Tag[]; rev?: boolean; label: string }) {
   return (
-    <LogoMarquee direction={rev ? "right" : "left"} speed={0.55} gap={10} fade={96} dim={1} label={label} className="min-w-0 py-[3px]">
+    <LogoMarquee direction={rev ? "right" : "left"} speed={1} gap={10} fade={96} dim={1} label={label} className="min-w-0 py-[3px]">
       {list.map((tag) => <TagLink key={`${tag.kind}:${tag.e.id}`} tag={tag} />)}
     </LogoMarquee>
   )

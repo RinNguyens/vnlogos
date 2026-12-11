@@ -12,7 +12,8 @@ import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SponsorCells } from "@/components/site/sponsor-card"
-import { ALL, COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items as libraryItems, lineById, lines, search, type Item } from "@/lib/data"
+import { ALL, COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items as libraryItems, search, type Item } from "@/lib/data"
+import { lineById, lineItems, lines } from "@/lib/lines"
 import { TECH, techById, techCatCount, techCatName, techCats, techItems, techs } from "@/lib/tech"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -20,7 +21,7 @@ import { Sec, SecHead } from "./section"
 
 /** Cards per page: eight rows of seven on a wide screen. */
 export const PAGE = 56
-const items = [...libraryItems, ...techItems]
+const items = [...libraryItems, ...lineItems, ...techItems]
 const TOTAL = ALL + techs.length
 // Line icons are two thirds of the library, so "All" deals the kinds out in these shares per 60 cards.
 // (Tech is never shuffled into "All"; its share only keeps the type whole.)

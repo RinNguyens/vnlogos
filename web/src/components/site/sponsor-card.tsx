@@ -4,7 +4,7 @@ import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
-import { brandById, dishById, lineById, maskVar } from "@/lib/data"
+import { brandById, dishById, maskVar } from "@/lib/data"
 import { runningSponsors } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -88,11 +88,9 @@ export function KindBadge({ kind, small = false }: { kind: Sponsor["kind"]; smal
 
 /** A line icon struck on a gold coin: the sample cards on home, and the row atop /sponsor/. */
 export function IconCoin({ id, className, iconClassName }: { id: string; className?: string; iconClassName?: string }) {
-  const icon = lineById.get(id)
-  if (!icon) return null
   return (
     <span aria-hidden="true" className={cn("grid size-12 shrink-0 place-items-center rounded-full", COIN, className)}>
-      <span className={cn("mask-art size-7", iconClassName)} style={maskVar(`/logos/${icon.logo.file}`)} />
+      <span className={cn("mask-art size-7", iconClassName)} style={maskVar(`/logos/lines/${id}.svg`)} />
     </span>
   )
 }

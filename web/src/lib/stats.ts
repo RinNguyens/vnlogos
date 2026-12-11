@@ -1,5 +1,6 @@
 // The private stats page: shapes returned by /stats/api (worker/index.js), and helpers to read them.
-import { bankById, brandById, dishById, lineById, shortProvince, type Kind } from "@/lib/data"
+import { bankById, brandById, dishById, shortProvince, type Kind } from "@/lib/data"
+import { lineById } from "@/lib/lines"
 
 export type Row = { k: string; n: number }
 /** n is null for a day the source has not counted yet. */

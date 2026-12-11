@@ -8,7 +8,8 @@ import { ArrowRightIcon } from "lucide-react"
 import { Sec, SecHead } from "@/components/home/section"
 import { SiteLink } from "@/components/site/site-link"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { brandById, brands, catName, lineById, lines, shortProvince } from "@/lib/data"
+import { brandById, brands, catName, shortProvince } from "@/lib/data"
+import { lineById, lines } from "@/lib/lines"
 import { useLang, useT } from "@/lib/i18n"
 
 type DotItem = { kind: "brand" | "line"; id: string; name: string }
