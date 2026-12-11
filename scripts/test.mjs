@@ -5,6 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+const statements = JSON.parse(readFileSync(new URL("./fixtures/statements.json", import.meta.url), "utf8")).cases;
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const esm = await import(pathToFileURL(join(pkgDir, "dist/index.js")).href);
@@ -83,6 +84,8 @@ for (const mod of [esm, cjs]) {
   assert.equal(mod.matchBrand("POS GS25 HCM")?.id, "gs25");
   assert.equal(mod.matchBrand("Bách hoá xanh Q7")?.id, "bach-hoa-xanh");
   assert.equal(mod.matchBrand("random shop"), undefined);
+  // Lines shaped like real card statements (scripts/fixtures/statements.json), each with the brand a person expects.
+  for (const [line, id] of statements) assert.equal(mod.matchBrand(line)?.id ?? null, id, `matchBrand(${JSON.stringify(line)})`);
   assert.equal(mod.logoUrl(mod.getBrand("gs25")), "/logos/brands/gs25.png");
   assert.equal(mod.logoUrl(mod.getBank("hsbc"), "https://cdn.example/x/", "mono"), "https://cdn.example/x/banks/hsbc-mono.svg");
   assert.equal(mod.logoUrl(mod.getBank("ncb")), undefined);

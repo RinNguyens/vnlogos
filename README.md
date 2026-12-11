@@ -165,6 +165,8 @@ matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
 matchBrand("Corner shop");             // undefined
 ```
 
+Not in JavaScript? The same matcher answers over HTTP, CORS open, no key, up to 50 `q` at once: `curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"` returns the brand, its colours, the logo URL and its page.
+
 **Components that load files.** `npx vnlogos copy public/logos`, then wrap the app in `<LogoProvider baseUrl="/logos">` (Vue: `app.use(vnlogos, { baseUrl: "/logos" })`; Svelte: `setLogoBaseUrl("/logos")` in your root layout). `BrandTile` falls back to the brand's letters on its colour, `BankLogo` to the bank's name, and every component also takes `src` for an imported URL or data URI.
 
 Every field is described in the [docs](https://vnlogos.com/docs/#data).

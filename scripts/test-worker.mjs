@@ -447,6 +447,23 @@ test("/e: counts a known action from the site, and nothing else", async () => {
   assert.equal(env.points.length, 1);
 });
 
+test("/api/match: the brand and logo for statement lines, open to every site", async () => {
+  const env = fresh();
+  const one = await hit(env, "/api/match?q=POS%20GS25%20HCM");
+  assert.equal(one.status, 200);
+  assert.equal(one.headers.get("access-control-allow-origin"), "*");
+  const r = await one.json();
+  assert.equal(r.q, "POS GS25 HCM");
+  assert.equal(r.brand.id, "gs25");
+  assert.equal(r.brand.logo, "https://vnlogos.com/logos/brands/gs25.png");
+  assert.equal(r.brand.page, "https://vnlogos.com/logo/gs25/");
+  const many = await (await hit(env, "/api/match?q=GRAB*%20A-8KZ2QW3%20SINGAPORE%20SG&q=random%20shop")).json();
+  assert.deepEqual(many.results.map((x) => x.brand?.id ?? null), ["grab", null]);
+  assert.equal((await hit(env, "/api/match")).status, 400);
+  assert.equal((await hit(env, `/api/match?${"q=a&".repeat(51)}`)).status, 400);
+  assert.equal((await hit(env, "/api/match?q=gs25", { method: "POST" })).status, 405);
+});
+
 test("/stats: locked until signed in with the right name and password", async () => {
   const env = fresh({ STATS_USER: "rin", STATS_PASSWORD: "correct horse" });
   const form = (username, password) => hit(env, "/stats/login", { method: "POST", body: new URLSearchParams({ username, password }) });
