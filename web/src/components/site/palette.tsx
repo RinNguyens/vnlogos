@@ -1,10 +1,9 @@
 // ⌘K: search every logo and icon from any page. Accents and đ are folded, so "pho" finds Phở.
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react"
-import { useNavigate } from "@tanstack/react-router"
-import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
-import { SiteLink } from "@/components/site/site-link"
-import { catName, items, maskVar, search, type Item } from "@/lib/data"
-import { href, useLang, useT } from "@/lib/i18n"
+// The dialog (cmdk, the list) is its own chunk, fetched on the first open: most visits never press ⌘K.
+import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from "react"
+import { maskVar, type Item } from "@/lib/data"
+
+const PaletteDialog = lazy(() => import("@/components/site/palette-dialog"))
 
 let open = false
 let initial = ""
@@ -22,14 +21,10 @@ export function ItemIcon({ it, size = 32 }: { it: Item; size?: number }) {
 }
 
 export function Palette() {
-  const t = useT()
-  const lang = useLang()
-  const navigate = useNavigate()
   const isOpen = useSyncExternalStore(store.sub, store.get, () => false)
-  const [q, setQ] = useState("")
-  useEffect(() => { if (isOpen) setQ(initial) }, [isOpen])
-  const results = useMemo(() => search(q).slice(0, 40), [q])
-  const nLogos = items.filter((it) => it.kind !== "line").length, nIcons = items.length - nLogos
+  // Mounted from the first open on, so closing keeps the dialog's own closing animation.
+  const [used, setUsed] = useState(false)
+  useEffect(() => { if (isOpen) setUsed(true) }, [isOpen])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -45,30 +40,6 @@ export function Palette() {
     return () => removeEventListener("keydown", onKey)
   }, [])
 
-  return (
-    <CommandDialog open={isOpen} onOpenChange={setOpen} title={t("Search logos", "Tìm logo")} description={t("Search every logo and icon", "Tìm mọi logo và icon")} >
-      <Command shouldFilter={false}>
-      <CommandInput value={q} onValueChange={setQ} placeholder={t(`Search ${nLogos} logos and ${nIcons} icons: bank, brand, dish, place…`, `Tìm trong ${nLogos} logo và ${nIcons} icon: ngân hàng, thương hiệu, món ăn, địa danh…`)} />
-      <CommandList className="max-h-[min(60vh,440px)]">
-        <CommandEmpty>
-          {t(`No logo matches “${q}”.`, `Chưa có logo nào khớp “${q}”.`)}{" "}
-          <SiteLink to={`request/?name=${encodeURIComponent(q.trim())}`} className="text-primary underline" onClick={() => setOpen(false)}>{t("Request it", "Gửi yêu cầu")}</SiteLink>
-        </CommandEmpty>
-        {results.length > 0 && (
-          <CommandGroup>
-            {results.map((it) => (
-              <CommandItem key={it.key} value={it.key} onSelect={() => { setOpen(false); navigate({ to: href(lang, it.url) as never }) }} className="gap-3 py-2">
-                <ItemIcon it={it} />
-                <span className="flex-1 truncate font-medium">{it.name}</span>
-                <span className="text-right text-xs leading-tight text-muted-foreground">
-                  {catName(lang, it.group)}{it.meta && <><br />{it.meta}</>}
-                </span>
-              </CommandItem>
-            ))}
-          </CommandGroup>
-        )}
-      </CommandList>
-      </Command>
-    </CommandDialog>
-  )
+  if (!used && !isOpen) return null
+  return <Suspense fallback={null}><PaletteDialog isOpen={isOpen} initial={initial} setOpen={setOpen} /></Suspense>
 }
