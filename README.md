@@ -165,6 +165,8 @@ matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
 matchBrand("Corner shop");             // undefined
 ```
 
+Not in JavaScript? The same matcher answers over HTTP, CORS open, no key, up to 50 `q` at once: `curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"` returns the brand, its colours, the logo URL and its page.
+
 **Components that load files.** `npx vnlogos copy public/logos`, then wrap the app in `<LogoProvider baseUrl="/logos">` (Vue: `app.use(vnlogos, { baseUrl: "/logos" })`; Svelte: `setLogoBaseUrl("/logos")` in your root layout). `BrandTile` falls back to the brand's letters on its colour, `BankLogo` to the bank's name, and every component also takes `src` for an imported URL or data URI.
 
 Every field is described in the [docs](https://vnlogos.com/docs/#data).
@@ -383,7 +385,7 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 
 <!-- GALLERY:START -->
 <details>
-<summary><b>Banks · Ngân hàng (40)</b></summary>
+<summary><b>Banks · Ngân hàng (48)</b></summary>
 
 | | id | Name |
 | --- | --- | --- |
@@ -421,12 +423,20 @@ Logo ngân hàng, thương hiệu và logo công nghệ thuộc về chủ sở 
 | <img src="logos/banks/pvcb.png" height="20" alt="PVcomBank"> | `pvcb` | PVcomBank |
 | <img src="logos/banks/vbb.svg" height="20" alt="VietBank"> | `vbb` | VietBank |
 | <img src="logos/banks/vab.svg" height="20" alt="VietABank"> | `vab` | VietABank |
-| — | `ncb` | NCB |
+| <img src="logos/banks/ncb.svg" height="20" alt="NCB"> | `ncb` | NCB |
 | <img src="logos/banks/bvb.svg" height="20" alt="BVBank"> | `bvb` | BVBank |
 | <img src="logos/banks/bvbh.svg" height="20" alt="BaoViet Bank"> | `bvbh` | BaoViet Bank |
 | <img src="logos/banks/vikki.png" height="20" alt="Vikki Bank"> | `vikki` | Vikki Bank |
 | <img src="logos/banks/cake.png" height="20" alt="Cake"> | `cake` | Cake |
 | <img src="logos/banks/coopbank.svg" height="20" alt="Co-opBank"> | `coopbank` | Co-opBank |
+| <img src="logos/banks/gpb.svg" height="20" alt="GPBank"> | `gpb` | GPBank |
+| <img src="logos/banks/mbv.svg" height="20" alt="MBV"> | `mbv` | MBV |
+| <img src="logos/banks/vrb.svg" height="20" alt="VRB"> | `vrb` | VRB |
+| <img src="logos/banks/pgb.svg" height="20" alt="PGBank"> | `pgb` | PGBank |
+| <img src="logos/banks/sgb.svg" height="20" alt="Saigonbank"> | `sgb` | Saigonbank |
+| <img src="logos/banks/vcbneo.svg" height="20" alt="VCBNeo"> | `vcbneo` | VCBNeo |
+| <img src="logos/banks/hlb.svg" height="20" alt="Hong Leong Bank"> | `hlb` | Hong Leong Bank |
+| <img src="logos/banks/kbank.svg" height="20" alt="KBank"> | `kbank` | KBank |
 
 </details>
 

@@ -3,7 +3,7 @@
 // for parse(), and "../x/" links point into the page's language.
 import licenseRaw from "../../../LICENSE?raw"
 import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
-import { REPO, banks, brands, dishes, lines } from "@/lib/data"
+import { REPO, banks, brands, dishes, lineCount } from "@/lib/data"
 import type { Lang } from "@/lib/i18n"
 
 export type Slug = "legal" | "license" | "privacy" | "contributing"
@@ -34,7 +34,7 @@ const TEXT_VI: Record<Slug, Text> = {
       ["Mã nguồn, CLI, script build và website này", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
       ["Dữ liệu: tên, màu, cách in trên sao kê", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
       [`Icon và con dấu món ăn (${dishes.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
-      [`Line icon địa danh và văn hoá (${lines.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
+      [`Line icon địa danh và văn hoá (${lineCount})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
       [`Logo ngân hàng (${banks.length})`, "Từng ngân hàng", "Nhãn hiệu. Chỉ dùng để nhận ra ngân hàng"],
       [`Logo thương hiệu (${brands.length})`, "Từng thương hiệu", "Nhãn hiệu. Chỉ dùng để nhận ra thương hiệu"],
     ])}
@@ -194,7 +194,7 @@ const TEXT_EN: Record<Slug, Text> = {
       ["Code, CLI, build scripts and this website", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       ["Data: names, colours, statement spellings", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       [`Dish icons and seals (${dishes.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
-      [`Line icons of places and culture (${lines.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
+      [`Line icons of places and culture (${lineCount})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Bank logos (${banks.length})`, "Each bank", "Trademark. Use only to identify the bank"],
       [`Brand logos (${brands.length})`, "Each brand", "Trademark. Use only to identify the brand"],
     ])}

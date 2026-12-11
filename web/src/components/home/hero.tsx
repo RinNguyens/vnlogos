@@ -12,7 +12,8 @@ import { SiteLink } from "@/components/site/site-link"
 import { AccentDrop } from "@/components/sen/accent-drop"
 import { DotField } from "@/components/sen/dot-field"
 import { RotatingWords } from "@/components/sen/rotating-words"
-import { ALL, banks, brandById, brands, dishes, lines, type Brand } from "@/lib/data"
+import { ALL, banks, brandById, brands, dishes, type Brand } from "@/lib/data"
+import { lines } from "@/lib/lines"
 import { useLang, useT } from "@/lib/i18n"
 
 // Mặt trống đồng: a Đông Sơn drum face (14-point star, ring bands), in currentColor.

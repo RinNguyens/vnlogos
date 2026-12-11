@@ -7,6 +7,8 @@
 //   POST /stats/logout   signs out
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
 //   /api/pulse           the public part of them for the home page: daily totals since launch, nothing else
+//   /api/match?q=        the brand behind a card-statement line ("POS GS25 HCM" → GS25), with its logo: the
+//                        package's matchBrand(), for apps that are not in JavaScript. Up to 50 q at once.
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by SePay (worker/sponsor.js)
 //   every page           served from the assets as before; a fetch by an AI crawler (GPTBot, ClaudeBot...)
@@ -34,6 +36,7 @@ export default {
     if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
+    if (url.pathname === "/api/match") return match(req, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
@@ -313,6 +316,38 @@ const num = (x) => Number(x) || 0;
 // The home page's report: page views, copies and downloads counted here, Cloudflare visitors, jsDelivr
 // and npm downloads, one row per day since LAUNCH. Only daily totals: no pages, referrers, countries or
 // logos. Built at most once an hour per data centre; a source that fails is left out (its field null).
+// ---------- Brand matching ----------
+// The npm package's own matchBrand() over its own data (dist/index.js, built by scripts/build.mjs),
+// loaded on the first call so pages never wait for it. GET only, open to every site, cached for a day:
+// the answer changes only with a new deploy.
+const MAX_LINES = 50;
+let core;
+async function match(req, url) {
+  const cors = { "access-control-allow-origin": "*" };
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "access-control-allow-methods": "GET", "access-control-max-age": "86400" } });
+  if (req.method !== "GET" && req.method !== "HEAD") return new Response("GET only", { status: 405, headers: { ...cors, allow: "GET, HEAD, OPTIONS" } });
+  const lines = url.searchParams.getAll("q").map((q) => q.slice(0, 200));
+  const body = (data, status = 200) => new Response(JSON.stringify(data), {
+    status, headers: { ...cors, "content-type": "application/json; charset=utf-8", "cache-control": status === 200 ? "public, max-age=86400" : "no-store" },
+  });
+  if (!lines.length) return body({ error: "Give one or more q: /api/match?q=POS%20GS25%20HCM" }, 400);
+  if (lines.length > MAX_LINES) return body({ error: `At most ${MAX_LINES} q at once` }, 400);
+  core ??= await import("../dist/index.js");
+  const site = `https://${ZONE}/`;
+  const results = lines.map((q) => {
+    const b = core.matchBrand(q);
+    return {
+      q,
+      brand: b ? {
+        id: b.id, name: b.name, category: b.category, background: b.background, foreground: b.foreground,
+        logo: `${site}logos/${b.logo.file}`, page: `${site}logo/${b.id}/`,
+      } : null,
+    };
+  });
+  // One q answers with its result; several, with { results } in the same order.
+  return body(lines.length === 1 ? results[0] : { results });
+}
+
 async function pulse(env, ctx, url) {
   const cache = caches.default, key = new Request(`${url.origin}/api/pulse`);
   const hit = await cache.match(key);
