@@ -375,5 +375,13 @@
     "accent": "#EE3124",
     "cardsUrl": "https://www.hlbank.com.vn/vi/personal-banking/home.html",
     "website": "https://www.hlbank.com.vn/vi/personal-banking/home.html"
+  },
+  {
+    "id": "kbank",
+    "name": "KBank",
+    "color": "#009B3B",
+    "accent": "#E71618",
+    "cardsUrl": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx",
+    "website": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx"
   }
 ]
