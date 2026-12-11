@@ -168,7 +168,8 @@
     "foreground": "#FFFFFF",
     "aliases": [
       "highlands",
-      "highland coffee"
+      "highland coffee",
+      "highlandscoffee"
     ],
     "category": "Coffee & fast food",
     "website": "https://highlandscoffee.com.vn/"
@@ -271,7 +272,9 @@
     "mark": "TCH",
     "background": "#DB622B",
     "foreground": "#FFFFFF",
-    "aliases": [],
+    "aliases": [
+      "thecoffeehouse"
+    ],
     "category": "Coffee & tea",
     "website": "https://thecoffeehouse.com/"
   },
