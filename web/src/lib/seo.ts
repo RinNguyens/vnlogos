@@ -16,8 +16,10 @@ export function snippet(text: string, max = 160) {
  * `image` is site-relative ("logos/brands/grab.png"). Social apps (Facebook, Zalo, X) don't draw SVG,
  * so an SVG falls back to the site's card.
  */
-export function seo({ lang, path, title, description, image = "assets/drum-og.png", noindex = false }: {
+export function seo({ lang, path, title, description, image = "assets/drum-og.png", noindex = false, ld }: {
   lang: Lang; path: string; title: string; description: string; image?: string; noindex?: boolean
+  /** Structured data for the page (schema.org), written as a <script type="application/ld+json">. */
+  ld?: Record<string, unknown>
 }) {
   const self = lang === "vi" ? `vi/${path}` : path
   const card = image.endsWith(".svg") ? "assets/drum-og.png" : image
@@ -32,6 +34,7 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
     { property: "og:image", content: `${SITE}${card}` },
     { property: "og:locale", content: lang === "vi" ? "vi_VN" : "en_US" },
     { name: "twitter:card", content: "summary" },
+    ...(ld && !noindex ? [{ "script:ld+json": { "@context": "https://schema.org", ...ld } }] : []),
   ]
   const links = noindex ? [] : [
     { rel: "canonical", href: `${SITE}${self}` },
@@ -41,3 +44,35 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
   ]
   return { meta, links }
 }
+
+const WEBSITE = { "@type": "WebSite", name: "vnlogos", url: SITE }
+
+/**
+ * schema.org ImageObject for a page about one picture, so search (Google Images most of all) knows
+ * the file, its page and its name. `own` is for vnlogos's own artwork (dishes, line icons): MIT, with
+ * the licence page, which Google Images shows as "Licensable". Brand, bank and tech logos are their
+ * owners' trademarks: no licence is claimed for them.
+ */
+export function imageLd({ lang, path, name, description, image, own = false }: {
+  lang: Lang; path: string; name: string; description: string; image: string; own?: boolean
+}) {
+  const page = `${SITE}${lang === "vi" ? "vi/" : ""}${path}`
+  return {
+    "@type": "ImageObject",
+    name, description: snippet(description, 300), contentUrl: `${SITE}${image.replace(/^\//, "")}`, url: page,
+    encodingFormat: image.endsWith(".svg") ? "image/svg+xml" : "image/png", inLanguage: lang === "vi" ? "vi" : "en",
+    isPartOf: WEBSITE,
+    ...(own && {
+      creator: { "@type": "Organization", name: "vnlogos", url: SITE }, creditText: "vnlogos", copyrightNotice: "vnlogos · MIT",
+      license: `${SITE}license/`, acquireLicensePage: `${SITE}license/`,
+    }),
+  }
+}
+
+/** For the home page: the site's name (Google shows it above the result) and who makes it. */
+export const siteLd = (description: string) => ({
+  "@graph": [
+    { ...WEBSITE, "@id": `${SITE}#site`, alternateName: "vnlogos.com", description, inLanguage: ["en", "vi"], publisher: { "@id": `${SITE}#org` } },
+    { "@type": "Organization", "@id": `${SITE}#org`, name: "vnlogos", url: SITE, logo: `${SITE}assets/drum-og.png`, sameAs: ["https://github.com/RinNguyens/vnlogos", "https://www.npmjs.com/package/vnlogos"] },
+  ],
+})
