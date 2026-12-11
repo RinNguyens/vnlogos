@@ -12,7 +12,8 @@ import {
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
 import { TunePanel, useTune } from "@/components/logo/tune"
-import { CDN, REGION, REGION_LONG, SHADCN, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, lineById, lines, setPage, shortProvince, type Line } from "@/lib/data"
+import { CDN, REGION, REGION_LONG, SHADCN, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, setPage, shortProvince, type Line } from "@/lib/data"
+import { lineById, lines } from "@/lib/lines"
 import { count } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { imageLd, seo } from "@/lib/seo"
@@ -31,14 +32,16 @@ function descOf(lang: Lang, l: Line) {
 }
 
 export const Route = createFileRoute("/{-$lang}/icons/$id")({
+  // The line data is imported here, not at the top: the loader and head stay in the main bundle,
+  // and the icon reaches the head through the loader's data.
   loader: async ({ params }) => {
-    const l = lineById.get(params.id)
+    const l = (await import("@/lib/lines")).lineById.get(params.id)
     if (!l) throw notFound()
-    return { svg: await publicText(`logos/${l.logo.file}`) }
+    return { line: l, svg: await publicText(`logos/${l.logo.file}`) }
   },
-  head: ({ params }) => {
+  head: ({ params, loaderData }) => {
     const lang: Lang = params.lang === "vi" ? "vi" : "en"
-    const l = lineById.get(params.id)
+    const l = loaderData?.line
     if (!l) return {}
     const path = `icons/${l.id}/`, description = descOf(lang, l)
     return seo({ lang, path, title: tFor(lang)(`${l.name} line icon · SVG and React · vnlogos`, `Line icon ${l.name} · SVG và React · vnlogos`), description,

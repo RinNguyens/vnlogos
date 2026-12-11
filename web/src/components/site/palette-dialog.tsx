@@ -4,8 +4,11 @@ import { useNavigate } from "@tanstack/react-router"
 import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { SiteLink } from "@/components/site/site-link"
 import { ItemIcon } from "@/components/site/palette"
-import { catName, items, search } from "@/lib/data"
+import { catName, items as logoItems, search } from "@/lib/data"
+import { lineItems } from "@/lib/lines"
 import { href, useLang, useT } from "@/lib/i18n"
+
+const items = [...logoItems, ...lineItems]
 
 export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: boolean; initial: string; setOpen: (v: boolean) => void }) {
   const t = useT()
@@ -13,7 +16,7 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
   const navigate = useNavigate()
   const [q, setQ] = useState("")
   useEffect(() => { if (isOpen) setQ(initial) }, [isOpen, initial])
-  const results = useMemo(() => search(q).slice(0, 40), [q])
+  const results = useMemo(() => search(q, items).slice(0, 40), [q])
   const nLogos = items.filter((it) => it.kind !== "line").length, nIcons = items.length - nLogos
 
   return (
