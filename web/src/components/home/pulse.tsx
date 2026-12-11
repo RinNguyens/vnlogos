@@ -1,5 +1,6 @@
 // Pulse (#pulse): vnlogos since launch, in the public numbers of /api/pulse (worker/index.js): page
-// views, visitors, copies and downloads on the site, jsDelivr and npm downloads, day by day. The
+// views, unique IPs a day (Cloudflare's "visitors": bots and file fetches too, so it is labelled as
+// IPs, not people), copies and downloads on the site, jsDelivr and npm downloads, day by day. The
 // totals roll in with SenUI's NumberFlow when the section comes into view; pick one and the chart
 // below draws its days. Until /api/pulse answers (and if it fails), it shows content/pulse.json, a
 // snapshot of the same numbers taken from /stats/, so the prerendered page already has real ones.
@@ -49,7 +50,7 @@ export function Pulse() {
 
   const words: Record<Key, [string, string]> = {
     view: [t("Page views", "Lượt xem trang"), t("logo, icon and docs pages", "trang logo, icon, docs")],
-    visitors: [t("Visitors", "Khách"), t("Cloudflare, bots included", "Cloudflare, kể cả bot")],
+    visitors: [t("Unique IPs", "IP khác nhau"), t("Cloudflare, bots included, summed by day", "Cloudflare, kể cả bot, cộng theo ngày")],
     svg: [t("SVG copies", "Copy SVG"), t("the Copy SVG button", "nút Copy SVG")],
     link: [t("Links and colours", "Copy link / màu"), t("CDN links, hex codes, snippets", "link CDN, mã màu, đoạn mã")],
     download: [t("Downloads", "Tải về"), t("SVG and PNG files", "file SVG / PNG")],
