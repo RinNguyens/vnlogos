@@ -1,6 +1,6 @@
 // Home, in four movements. Find: hero, rails, numbers and the browsable library. Explore: the
-// collections past brand logos (a SenUI bento) and the industries in dots. Watch: the drawing reel
-// and logos in dots. Use and join: how to use it, the open numbers, and how to contribute.
+// collections past brand logos (a SenUI bento) and the wall of what people said at launch. Watch:
+// the drawing reel and logos in dots. Use and join: how to use it, the open numbers, and how to contribute.
 // A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
@@ -9,11 +9,11 @@ import { Contribute } from "@/components/home/contribute"
 import { Collections } from "@/components/home/collections"
 import { DotShow } from "@/components/home/dotshow"
 import { Hero } from "@/components/home/hero"
-import { Nganh } from "@/components/home/nganh"
 import { Pulse } from "@/components/home/pulse"
 import { DrawnReel } from "@/components/home/reel"
 import { reducedMotion } from "@/components/home/section"
 import { Stats, Strip } from "@/components/home/strip"
+import { Wall } from "@/components/home/wall"
 import { Ways } from "@/components/home/ways"
 import { LotusDivider } from "@/components/sen/lotus-divider"
 import { ReadingProgress } from "@/components/sen/reading-progress"
@@ -49,7 +49,7 @@ function Home() {
       <Stats />
       <Browse q={q} setQ={setQ} />
       <Collections />
-      <Nganh />
+      <Wall />
       <DrawnReel />
       <DotShow />
       <Ways />
