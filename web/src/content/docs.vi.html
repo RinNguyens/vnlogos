@@ -19,6 +19,7 @@
       <a href="#native">Swift và Android</a>
       <a href="#python">Python</a>
       <a href="#vietqr">VietQR</a>
+      <a href="#address">Địa chỉ</a>
       <a href="#dishes">Món ăn</a>
       <a href="#lines">Line icon</a>
       <a href="#tech">Logo công nghệ</a>
@@ -339,6 +340,28 @@ parse_vietqr(text)["bank"]          # "vcb"
 bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"</pre>
     <p><a href="../qr/">Trang làm bảng QR cho cửa hàng</a> dùng chính code này.</p>
 
+    <h2 id="address">Địa chỉ</h2>
+    <p>Từ 1/7/2025 địa chỉ ở Việt Nam còn hai cấp: 34 tỉnh, thành phố và 3.321 phường, xã, đặc khu, không còn quận, huyện. <code>vnlogos/address</code> có cả hai danh sách, theo Cục Thống kê, và tìm được khi gõ có dấu hay không dấu.</p>
+    <pre class="x" data-title="address.ts" data-lang="js">import { provinces, province, wards, search } from "vnlogos/address";
+
+provinces().length;                    // 34
+province("hcm").name;                  // "Hồ Chí Minh"
+wards("01").length;                    // 126
+search("ben thanh", { limit: 1 })[0];  // { code: "26743", name: "Bến Thành", type: "phường", provinceCode: "79", … }</pre>
+    <p><code>AddressPicker</code> hỏi tỉnh, rồi tới phường, xã, bằng hai combobox dùng được với bàn phím và trình đọc màn hình (mũi tên, Page Up/Down, Enter, Escape), không kèm style, nhãn tiếng Việt (đổi bằng <code>labels</code>). Giá trị là các mã: <code>{ province: "79", ward: "26743" }</code>.</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { AddressPicker } from "vnlogos/react";
+
+&lt;AddressPicker onChange={(value, { province, ward }) =&gt; save(value)} /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { AddressPicker } from "vnlogos/svelte";
+  let address = $state({});
+&lt;/script&gt;
+
+&lt;AddressPicker bind:value={address} /&gt;</pre>
+    <p>Với Vue là <code>&lt;AddressPicker v-model="address" /&gt;</code> từ <code>vnlogos/vue</code>. Dùng shadcn/ui thì thêm mục <code>address-picker</code>: vẫn hai ô đó, dựng trên Popover và Command của shadcn, cùng kiểu với các ô khác trong form.</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/address-picker</pre>
+    <p>Danh sách phường, xã nặng khoảng 250 KB, và chỉ vào bundle nào import module địa chỉ hoặc một picker. Python có các hàm tra cứu tương tự trong <code>vnlogos.address</code>.</p>
+
     <h2 id="dishes">Món ăn</h2>
     <p>{{DISHES}} món ăn của ba miền, vẽ riêng cho vnlogos. Mỗi món có một icon (<code>dishes/&lt;id&gt;.svg</code>, món ăn trên nền trong) và một con dấu (<code>dishes/&lt;id&gt;-seal.svg</code>, con dấu tròn ghi tên món và quê của món). Cả hai là SVG, 200 × 200.</p>
     <pre class="x" data-title="Terminal">npx vnlogos add pho-bo bun-bo-hue com-tam</pre>
@@ -418,7 +441,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <h2 id="shadcn">shadcn registry</h2>
     <p>Mỗi logo, line icon và logo công nghệ cũng là một mục registry. Registry chính là repo GitHub, nên CLI shadcn thêm đúng component đó thẳng từ repo:</p>
     <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/vcb</pre>
-    <p>Đổi <code>vcb</code> thành id bất kỳ; line icon có đuôi <code>-icon</code>, logo công nghệ dùng đúng id. File nhận được giống hệt file <code>npx vnlogos add</code> ghi ra. Thêm <code>#v{{VERSION}}</code> để ghim một bản phát hành, và chạy <code>npx shadcn@latest list RinNguyens/vnlogos</code> để xem mọi mục.</p>
+    <p>Đổi <code>vcb</code> thành id bất kỳ; line icon có đuôi <code>-icon</code>, logo công nghệ dùng đúng id. File nhận được giống hệt file <code>npx vnlogos add</code> ghi ra. Thêm <code>#v{{VERSION}}</code> để ghim một bản phát hành, và chạy <code>npx shadcn@latest list RinNguyens/vnlogos</code> để xem mọi mục. Có một mục không phải logo: <a href="#address"><code>address-picker</code></a>, ô chọn tỉnh và phường, xã cho form.</p>
 
     <h2 id="cdn">CDN và JSON</h2>
     <p>Không có bước build? Dẫn file từ jsDelivr, ghim theo phiên bản:</p>
