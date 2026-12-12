@@ -1,5 +1,6 @@
-// Tests for the Worker (worker/index.js, worker/sponsor.js, worker/match.js): sponsor-card orders, SePay
-// payments, the card form, slots, the owner's turn-off link, the /stats sign-in and /e counter, and
+// Tests for the Worker (worker/index.js, worker/sponsor.js, worker/commission.js, worker/match.js): sponsor-card
+// orders, SePay payments, the card form, slots, the owner's turn-off link, hand-drawn sets from /dat-ve/
+// (closed, open, full, paid), the /stats sign-in and /e counter, and
 // /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
 // /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
@@ -435,6 +436,209 @@ test("turn off: a name with markup is shown as text", async () => {
 test("sponsor routes: 503 without the database, 404 for unknown paths", async () => {
   assert.equal((await call(fresh({ DB: undefined }), "/api/sponsors")).status, 503);
   assert.equal((await call(fresh(), "/api/sponsor/nothing")).status, 404);
+});
+
+// ---------- Đặt vẽ riêng: hand-drawn sets (worker/commission.js) ----------
+
+// The settings object the Worker reads (same module), opened and closed by each test.
+const commission = (await import(new URL("web/src/content/commission.json", root))).default;
+const { commissionRoutes } = await import(new URL("worker/commission.js", root));
+const PKG = commission.packages[0];
+
+async function ccall(env, path, init = {}) {
+  const later = [];
+  const req = new Request(SITE + path, init);
+  const res = await commissionRoutes(req, env, { waitUntil: (p) => later.push(p) }, new URL(req.url));
+  await Promise.all(later);
+  return res;
+}
+const brief = (fields = {}) => ({
+  package: PKG.id, lang: "vi", agree: true, email: "buyer@example.com",
+  brief: "Quán bún chả Hàng Mành: bún, chả, nước chấm, rổ rau, quạt nan, biển quán.",
+  refs: "https://example.com/quan.jpg\nhttps://maps.example.com/x", ...fields,
+});
+const commissionOrder = async (env, fields) => {
+  const res = await ccall(env, "/api/commission/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(brief(fields)) });
+  return { res, order: await res.json() };
+};
+/** Runs `fn` with the settings changed, and puts them back. */
+async function withSettings(change, fn) {
+  const before = structuredClone(commission);
+  Object.assign(commission, change);
+  try { await fn(); } finally { for (const k of Object.keys(commission)) delete commission[k]; Object.assign(commission, before); }
+}
+const opened = (fn) => withSettings({ open: true }, fn);
+
+test("commission: while `open` is false, nothing can be ordered", async () => {
+  assert.equal(commission.open, false, "the committed settings keep it closed until Rin sets prices");
+  const env = fresh();
+  assert.deepEqual(await (await ccall(env, "/api/commission/open")).json(), { open: false, left: 0, perMonth: commission.perMonth, next: null });
+  const { res, order } = await commissionOrder(env);
+  assert.equal(res.status, 403);
+  assert.equal(order.error, "closed");
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM commissions").get().n, 0);
+});
+
+test("commission: an order keeps the brief, with its own code, price and VietQR", () => opened(async () => {
+  const env = fresh();
+  const { res, order } = await commissionOrder(env);
+  assert.equal(res.status, 200);
+  assert.match(order.code, new RegExp(`^${commission.prefix}\\d{6}$`));
+  assert.notEqual(commission.prefix, offer.prefix, "told apart from sponsor cards in the bank app");
+  assert.match(order.token, /^[0-9a-f]{32}$/);
+  assert.equal(order.amount, PKG.vnd);
+  assert.equal(order.package, PKG.id);
+  assert.equal(order.status, "pending");
+  const qr = new URL(order.qr);
+  assert.equal(qr.searchParams.get("des"), order.code);
+  assert.equal(qr.searchParams.get("amount"), String(PKG.vnd));
+  const o = row(env, "orders", order.code);
+  assert.equal(o.kind, "commission");
+  assert.equal(o.days, PKG.days);
+  const c = row(env, "commissions", order.code);
+  assert.deepEqual([c.package, c.email, c.refs], [PKG.id, "buyer@example.com", "https://example.com/quan.jpg\nhttps://maps.example.com/x"]);
+  assert.match(c.brief, /^Quán bún chả/);
+  assert.equal(env.visits[0][1], order.code, "minkview ties the order to the visit");
+  assert.equal(env.mails.length, 0, "nobody is mailed before the money comes in");
+
+  const st = await ccall(env, `/api/commission/status?code=${order.code}&t=${order.token}`);
+  assert.equal(st.status, 200);
+  const body = await st.json();
+  assert.equal(body.status, "pending");
+  assert.equal(body.token, undefined, "the token is never sent back");
+  assert.equal(body.email, undefined, "nor the brief");
+  assert.equal((await ccall(env, `/api/commission/status?code=${order.code}&t=${"0".repeat(32)}`)).status, 404);
+  assert.equal((await call(env, `/api/sponsor/status?code=${order.code}&t=${order.token}`)).status, 404, "not a sponsor order");
+  for (const p of commission.packages) assert.equal((await commissionOrder(env, { package: p.id })).order.amount, p.vnd);
+}));
+
+test("commission: bad input is refused and nothing is stored", () => opened(async () => {
+  const env = fresh();
+  const refused = async (fields, error) => {
+    const { res, order } = await commissionOrder(env, fields);
+    assert.equal(res.status, 400, JSON.stringify(fields));
+    assert.equal(order.error, error, JSON.stringify(fields));
+  };
+  await refused({ package: "logo" }, "package");
+  await refused({ package: undefined }, "package");
+  await refused({ brief: "  quán  " }, "brief");
+  await refused({ refs: "javascript:alert(1)" }, "refs");
+  await refused({ refs: "ftp://example.com/a" }, "refs");
+  await refused({ refs: "not a link" }, "refs");
+  await refused({ refs: Array.from({ length: 6 }, (_, i) => `https://example.com/${i}`).join("\n") }, "refs");
+  await refused({ email: "not-an-email" }, "email");
+  await refused({ email: "" }, "email");
+  await refused({ agree: undefined }, "agree");
+  await refused({ agree: "true" }, "agree");
+  const notJson = await ccall(env, "/api/commission/order", { method: "POST", headers: { origin: SITE }, body: "package=seal" });
+  assert.equal(notJson.status, 400);
+  assert.equal((await ccall(env, "/api/commission/order")).status, 405);
+  assert.equal((await ccall(env, "/api/commission/order", { method: "POST", headers: { origin: "https://evil.example" }, body: JSON.stringify(brief()) })).status, 403);
+  assert.equal((await ccall(fresh({ ORDER_LIMIT: { limit: async () => ({ success: false }) } }), "/api/commission/order", { method: "POST", headers: { origin: SITE }, body: JSON.stringify(brief()) })).status, 429);
+  assert.equal((await ccall(fresh({ DB: undefined }), "/api/commission/open")).status, 503);
+  assert.equal((await ccall(env, "/api/commission/nothing")).status, 404);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
+  assert.equal((await commissionOrder(env, { refs: "" })).res.status, 200, "links are optional");
+}));
+
+test("commission: long and odd text is trimmed, lines kept, links deduplicated", () => opened(async () => {
+  const env = fresh();
+  const { order } = await commissionOrder(env, {
+    brief: `Dòng một\u0000\r\nDòng hai\n\n\n\n\nDòng ba ${"x".repeat(2000)}`,
+    refs: ["https://example.com/a", "https://example.com/a"],
+    email: ` ${"b".repeat(110)}@example.com `,
+  });
+  const c = row(env, "commissions", order.code);
+  assert.equal(c.brief.length, 1200);
+  assert.ok(c.brief.startsWith("Dòng một \nDòng hai\n\nDòng ba"));
+  assert.equal(c.refs, "https://example.com/a");
+  assert.ok(c.email.length <= 120);
+}));
+
+test("commission: the SePay webhook marks it paid and tells Rin, with the brief and a reply-to", () => opened(async () => {
+  const env = fresh();
+  const { order } = await commissionOrder(env, { lang: "en" });
+  const digits = order.code.slice(commission.prefix.length);
+  await sepay(env, { id: 9001, transferAmount: 100000, content: `MBVCB.1 ${commission.prefix.toLowerCase()} ${digits} ve` });
+  assert.equal(row(env, "orders", order.code).status, "pending", "a part of the amount");
+  assert.match(env.mails[0].subject, new RegExp(`${order.code} mới nhận`));
+  await sepay(env, { id: 9002, transferAmount: PKG.vnd - 100000, description: `${order.code}` });
+  const o = row(env, "orders", order.code);
+  assert.equal(o.status, "paid");
+  assert.equal(o.paid, PKG.vnd);
+  assert.ok(o.paid_at);
+  const mail = env.mails.at(-1);
+  assert.equal(mail.to, "owner@example.com");
+  assert.equal(mail.replyTo, "buyer@example.com");
+  assert.match(mail.subject, new RegExp(`đặt vẽ ${order.code} đã thanh toán`));
+  assert.match(mail.subject, new RegExp(PKG.name.vi));
+  assert.doesNotMatch(mail.subject, /QUÁ/);
+  assert.match(mail.text, /Quán bún chả/);
+  assert.match(mail.text, /https:\/\/example\.com\/quan\.jpg/);
+  assert.match(mail.text, new RegExp(`/dat-ve/pay/\\?code=${order.code}&t=${order.token}`));
+  assert.equal(env.mails.filter((m) => m.to === "buyer@example.com").length, 0, "no receipt while buyerMail is off");
+  assert.deepEqual(env.revenue.map((r) => [r.customer, r.amount, r.meta.product]), [[order.code, 100000, "commission"], [order.code, PKG.vnd - 100000, "commission"]]);
+  assert.equal((await (await ccall(env, `/api/commission/status?code=${order.code}&t=${order.token}`)).json()).status, "paid");
+  await sepay(env, { id: 9002, transferAmount: PKG.vnd, content: order.code }); // SePay sends it again
+  assert.equal(row(env, "orders", order.code).paid, PKG.vnd);
+  assert.equal((await running(env)).taken, 0, "a paid commission holds no sponsor slot");
+}));
+
+test("commission: with buyerMail on, the buyer gets a receipt in their language", () => withSettings({ open: true, buyerMail: true }, async () => {
+  const env = fresh();
+  const { order } = await commissionOrder(env, { lang: "en" });
+  await sepay(env, { transferAmount: PKG.vnd, content: order.code });
+  const receipt = env.mails.find((m) => m.to === "buyer@example.com");
+  assert.ok(receipt);
+  assert.match(receipt.subject, /payment received/);
+  assert.equal(receipt.replyTo, "owner@example.com");
+  assert.match(receipt.text, new RegExp(`vnlogos.com/dat-ve/pay/\\?code=${order.code}`));
+}));
+
+test("commission: full once the month's paid orders reach the cap, open again next month", () => withSettings({ open: true, perMonth: 2 }, async () => {
+  const env = fresh();
+  const open = [];
+  for (let i = 0; i < 3; i++) open.push((await commissionOrder(env)).order); // unpaid orders hold nothing
+  assert.equal((await (await ccall(env, "/api/commission/open")).json()).left, 2);
+  for (const o of open) await sepay(env, { transferAmount: PKG.vnd, content: o.code });
+  const paid = env.mails.filter((m) => /đã thanh toán/.test(m.subject));
+  assert.deepEqual(paid.map((m) => /QUÁ SỐ SUẤT/.test(m.subject)), [false, false, true], "the third payment is flagged to refund or move");
+  const av = await (await ccall(env, "/api/commission/open")).json();
+  assert.deepEqual(av, { open: true, left: 0, perMonth: 2, next: "2030-04-01" });
+  const { res, order } = await commissionOrder(env);
+  assert.equal(res.status, 409);
+  assert.deepEqual(order, { error: "full", next: "2030-04-01" });
+  // 1 April, 00:30 in Vietnam: a new month.
+  mock.timers.setTime(Date.parse("2030-03-31T17:30:00Z"));
+  assert.equal((await (await ccall(env, "/api/commission/open")).json()).left, 2);
+  assert.equal((await commissionOrder(env)).res.status, 200);
+}));
+
+test("commission: sponsor cards behave as before beside it", () => opened(async () => {
+  const env = fresh();
+  const { order: drawing } = await commissionOrder(env);
+  await sepay(env, { transferAmount: PKG.vnd, content: drawing.code });
+  const { order: card } = await newOrder(env);
+  assert.match(card.code, new RegExp(`^${offer.prefix}\\d{6}$`));
+  assert.equal(row(env, "orders", card.code).kind, "sponsor");
+  assert.equal((await ccall(env, `/api/commission/status?code=${card.code}&t=${card.token}`)).status, 404, "not a commission");
+  await pay(env, card);
+  assert.equal(row(env, "orders", card.code).status, "paid");
+  assert.match(env.mails.at(-1).subject, new RegExp(`^vnlogos: ${card.code} đã thanh toán`));
+  assert.equal((await submit(env, card)).status, 200);
+  assert.equal((await running(env)).taken, 1, "only the sponsor card holds a slot");
+  assert.equal((await post(env, "/api/sponsor/submit", (() => { const f = new FormData(); f.set("code", drawing.code); f.set("t", drawing.token); return f; })())).status, 404, "a paid drawing can't become a card");
+}));
+
+test("commission: the migration adds `kind` to an old orders table, every old order a sponsor card", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE orders (code TEXT PRIMARY KEY, token TEXT NOT NULL, amount INTEGER NOT NULL, days INTEGER NOT NULL, promo TEXT, lang TEXT NOT NULL DEFAULT 'vi', status TEXT NOT NULL DEFAULT 'pending', paid INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, paid_at TEXT)");
+  db.exec("INSERT INTO orders (code, token, amount, days, created) VALUES ('VNL826491', 't', 259000, 180, '2026-12-03')");
+  db.exec(readFileSync(new URL("worker/migrations/2026-12-commission.sql", root), "utf8"));
+  db.exec(schema); // and schema.sql after it still runs, adding the commissions table
+  assert.equal(db.prepare("SELECT kind FROM orders WHERE code = 'VNL826491'").get().kind, "sponsor");
+  assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name = 'commissions'").get());
 });
 
 // ---------- worker/index.js: the counter and the stats sign-in ----------

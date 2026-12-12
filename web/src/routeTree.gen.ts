@@ -16,6 +16,7 @@ import { Route as StatsLoginRouteImport } from './routes/stats_.login'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
+import { Route as Char123LangChar125DatVeRouteImport } from './routes/{-$lang}/dat-ve'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
 import { Route as Char123LangChar125LiXiRouteImport } from './routes/{-$lang}/li-xi'
@@ -32,6 +33,7 @@ import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet
 import { Route as Char123LangChar125VietnamRouteImport } from './routes/{-$lang}/vietnam'
 import { Route as Char123LangChar125WrappedRouteImport } from './routes/{-$lang}/wrapped'
 import { Route as Char123LangChar125CategorySlugRouteImport } from './routes/{-$lang}/category/$slug'
+import { Route as Char123LangChar125DatVePayRouteImport } from './routes/{-$lang}/dat-ve_.pay'
 import { Route as Char123LangChar125DiSanIndexRouteImport } from './routes/{-$lang}/di-san/index'
 import { Route as Char123LangChar125DiSanIdRouteImport } from './routes/{-$lang}/di-san/$id'
 import { Route as Char123LangChar125IconsIndexRouteImport } from './routes/{-$lang}/icons/index'
@@ -82,6 +84,11 @@ const Char123LangChar125ContributingRoute =
     path: '/contributing',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125DatVeRoute = Char123LangChar125DatVeRouteImport.update({
+  id: '/dat-ve',
+  path: '/dat-ve',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
 const Char123LangChar125DocsRoute = Char123LangChar125DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
@@ -172,6 +179,12 @@ const Char123LangChar125CategorySlugRoute =
     path: '/category/$slug',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125DatVePayRoute =
+  Char123LangChar125DatVePayRouteImport.update({
+    id: '/dat-ve_/pay',
+    path: '/dat-ve/pay',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125DiSanIndexRoute =
   Char123LangChar125DiSanIndexRouteImport.update({
     id: '/di-san/',
@@ -253,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/stats/login': typeof StatsLoginRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
+  '/{-$lang}/dat-ve': typeof Char123LangChar125DatVeRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
@@ -269,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
+  '/{-$lang}/dat-ve/pay': typeof Char123LangChar125DatVePayRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
@@ -288,6 +303,7 @@ export interface FileRoutesByTo {
   '/stats/login': typeof StatsLoginRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
+  '/{-$lang}/dat-ve': typeof Char123LangChar125DatVeRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
@@ -304,6 +320,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
+  '/{-$lang}/dat-ve/pay': typeof Char123LangChar125DatVePayRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
@@ -326,6 +343,7 @@ export interface FileRoutesById {
   '/stats_/login': typeof StatsLoginRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
+  '/{-$lang}/dat-ve': typeof Char123LangChar125DatVeRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
@@ -342,6 +360,7 @@ export interface FileRoutesById {
   '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
+  '/{-$lang}/dat-ve_/pay': typeof Char123LangChar125DatVePayRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
@@ -365,6 +384,7 @@ export interface FileRouteTypes {
     | '/stats/login'
     | '/{-$lang}/changes'
     | '/{-$lang}/contributing'
+    | '/{-$lang}/dat-ve'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/li-xi'
@@ -381,6 +401,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/wrapped'
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
+    | '/{-$lang}/dat-ve/pay'
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
@@ -400,6 +421,7 @@ export interface FileRouteTypes {
     | '/stats/login'
     | '/{-$lang}/changes'
     | '/{-$lang}/contributing'
+    | '/{-$lang}/dat-ve'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/li-xi'
@@ -416,6 +438,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/wrapped'
     | '/{-$lang}'
     | '/{-$lang}/category/$slug'
+    | '/{-$lang}/dat-ve/pay'
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
@@ -437,6 +460,7 @@ export interface FileRouteTypes {
     | '/stats_/login'
     | '/{-$lang}/changes'
     | '/{-$lang}/contributing'
+    | '/{-$lang}/dat-ve'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
     | '/{-$lang}/li-xi'
@@ -453,6 +477,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/wrapped'
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
+    | '/{-$lang}/dat-ve_/pay'
     | '/{-$lang}/di-san/$id'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
@@ -523,6 +548,13 @@ declare module '@tanstack/react-router' {
       path: '/contributing'
       fullPath: '/{-$lang}/contributing'
       preLoaderRoute: typeof Char123LangChar125ContributingRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/dat-ve': {
+      id: '/{-$lang}/dat-ve'
+      path: '/dat-ve'
+      fullPath: '/{-$lang}/dat-ve'
+      preLoaderRoute: typeof Char123LangChar125DatVeRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/docs': {
@@ -637,6 +669,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125CategorySlugRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/dat-ve_/pay': {
+      id: '/{-$lang}/dat-ve_/pay'
+      path: '/dat-ve/pay'
+      fullPath: '/{-$lang}/dat-ve/pay'
+      preLoaderRoute: typeof Char123LangChar125DatVePayRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/di-san/': {
       id: '/{-$lang}/di-san/'
       path: '/di-san'
@@ -749,6 +788,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125StudioRouteRoute: typeof Char123LangChar125StudioRouteRouteWithChildren
   Char123LangChar125ChangesRoute: typeof Char123LangChar125ChangesRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
+  Char123LangChar125DatVeRoute: typeof Char123LangChar125DatVeRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
   Char123LangChar125LiXiRoute: typeof Char123LangChar125LiXiRoute
@@ -765,6 +805,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125WrappedRoute: typeof Char123LangChar125WrappedRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125CategorySlugRoute: typeof Char123LangChar125CategorySlugRoute
+  Char123LangChar125DatVePayRoute: typeof Char123LangChar125DatVePayRoute
   Char123LangChar125DiSanIdRoute: typeof Char123LangChar125DiSanIdRoute
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
   Char123LangChar125LogoIdRoute: typeof Char123LangChar125LogoIdRoute
@@ -781,6 +822,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
       Char123LangChar125StudioRouteRouteWithChildren,
     Char123LangChar125ChangesRoute: Char123LangChar125ChangesRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
+    Char123LangChar125DatVeRoute: Char123LangChar125DatVeRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,
     Char123LangChar125LiXiRoute: Char123LangChar125LiXiRoute,
@@ -797,6 +839,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125WrappedRoute: Char123LangChar125WrappedRoute,
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
     Char123LangChar125CategorySlugRoute: Char123LangChar125CategorySlugRoute,
+    Char123LangChar125DatVePayRoute: Char123LangChar125DatVePayRoute,
     Char123LangChar125DiSanIdRoute: Char123LangChar125DiSanIdRoute,
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,
     Char123LangChar125LogoIdRoute: Char123LangChar125LogoIdRoute,
