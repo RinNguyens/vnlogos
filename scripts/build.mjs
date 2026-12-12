@@ -684,6 +684,23 @@ writeFileSync(join(dist, "inline/index.js"), banner + inline.map((e) => `export 
 writeFileSync(join(dist, "inline/index.d.ts"), banner + inline.map((e) => `/** data: URI */\nexport declare const ${e.name}: string;`).join("\n") + "\n");
 writeFileSync(join(dist, "inline/item.d.ts"), "/** data: URI of the logo. */\ndeclare const uri: string;\nexport default uri;\n");
 
+// The address pickers' value and labels, the same in React, Vue and Svelte.
+const addressValueTypes = `export interface AddressValue {
+  /** Province code, "01". */
+  province?: string | null;
+  /** Ward code, "00004". */
+  ward?: string | null;
+}
+export interface AddressPickerLabels {
+  province: string;
+  ward: string;
+  provincePlaceholder: string;
+  wardPlaceholder: string;
+  noResults: string;
+  results: (count: number) => string;
+}
+`;
+
 // "use client" first: the components use context and state, so Next.js must not run them as Server Components.
 writeFileSync(join(dist, "react.js"), '"use client";\n' + banner + readFileSync(join(root, "src/react.js"), "utf8"));
 writeFileSync(
@@ -784,21 +801,7 @@ export interface TechLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
 export declare function TechLogo(props: TechLogoProps): ReactElement | null;
 
-export interface AddressValue {
-  /** Province code, "01". */
-  province?: string | null;
-  /** Ward code, "00004". */
-  ward?: string | null;
-}
-export interface AddressPickerLabels {
-  province: string;
-  ward: string;
-  provincePlaceholder: string;
-  wardPlaceholder: string;
-  noResults: string;
-  results: (count: number) => string;
-}
-export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
   /** Codes of the chosen province and ward (controlled). */
   value?: AddressValue;
   defaultValue?: AddressValue;
@@ -908,21 +911,7 @@ export declare const LineIcon: DefineComponent<LineIconProps>;
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
 export declare const TechLogo: DefineComponent<TechLogoProps>;
 
-export interface AddressValue {
-  /** Province code, "01". */
-  province?: string | null;
-  /** Ward code, "00004". */
-  ward?: string | null;
-}
-export interface AddressPickerLabels {
-  province: string;
-  ward: string;
-  provincePlaceholder: string;
-  wardPlaceholder: string;
-  noResults: string;
-  results: (count: number) => string;
-}
-export interface AddressPickerProps {
+${addressValueTypes}export interface AddressPickerProps {
   /** v-model: codes of the chosen province and ward. */
   modelValue?: AddressValue;
   /** Which units to list: the built-in lists, or \`createAddress({ provinces, wards })\` from vnlogos/address. */
@@ -960,6 +949,7 @@ writeFileSync(
     `import type { Component, Snippet } from "svelte";
 import type { HTMLAttributes, HTMLImgAttributes } from "svelte/elements";
 import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "../index.js";
+import type { Address, Province, Ward } from "../address.js";
 ${sharedProps.replace(/export interface (\w+) \{/g, (_, name) =>
   `export interface ${name} extends Omit<${name === "BrandTileProps" || name === "LineIconProps" ? "HTMLAttributes<HTMLSpanElement>" : "HTMLImgAttributes"}, "src" | "width" | "height" | "color" | "style"> {\n  style?: string;`)}
 /** Where the logo files are served from, for everything inside it. Default "/logos". */
@@ -973,6 +963,30 @@ export declare const DishLogo: Component<DishLogoProps>;
 export declare const LineIcon: Component<LineIconProps>;
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
 export declare const TechLogo: Component<TechLogoProps>;
+
+${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "id" | "style" | "onchange" | "value" | "disabled"> {
+  /** Codes of the chosen province and ward; \`bind:value\` to follow them. */
+  value?: AddressValue;
+  onchange?: (value: { province: string | null; ward: string | null }, entries: { province: Province | null; ward: Ward | null }) => void;
+  /** Which units to list: the built-in lists, or \`createAddress({ provinces, wards })\` from vnlogos/address. */
+  address?: Address;
+  /** Ask for the ward too. Default true; throws while the address book has no ward list. */
+  wards?: boolean;
+  /** Show each province's line icon in the list (needs the logos served, see baseUrl). Default false. */
+  icons?: boolean;
+  /** Field labels and messages, Vietnamese by default. */
+  labels?: Partial<AddressPickerLabels>;
+  disabled?: boolean;
+  /** Prefix for the fields' ids. Default: generated; pass one when the page is rendered on the server. */
+  id?: string;
+  baseUrl?: string;
+  style?: string;
+}
+/**
+ * Province then ward (no districts since 1/7/2025): two comboboxes, accent-insensitive search,
+ * keyboard as in any combobox, unstyled. \`value\` is bindable. Throws when \`wards\` is on and there is no ward list.
+ */
+export declare const AddressPicker: Component<AddressPickerProps, {}, "value">;
 `,
 );
 

@@ -136,6 +136,28 @@
       ]
     },
     {
+      "name": "address-picker",
+      "type": "registry:component",
+      "title": "Address picker",
+      "description": "Province, then ward, for Vietnamese addresses since 1 July 2025: 34 provinces and 3,321 wards, no districts. Two fields on shadcn's Popover and Command, searched without accents by vnlogos/address.",
+      "dependencies": [
+        "vnlogos",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "button",
+        "command",
+        "label",
+        "popover"
+      ],
+      "files": [
+        {
+          "path": "registry/address-picker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "adobe",
       "type": "registry:component",
       "title": "Adobe logo",

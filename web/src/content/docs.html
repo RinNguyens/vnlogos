@@ -19,6 +19,7 @@
       <a href="#native">Swift and Android</a>
       <a href="#python">Python</a>
       <a href="#vietqr">VietQR</a>
+      <a href="#address">Addresses</a>
       <a href="#dishes">Dishes</a>
       <a href="#lines">Line icons</a>
       <a href="#tech">Tech logos</a>
@@ -340,6 +341,28 @@ parse_vietqr(text)["bank"]          # "vcb"
 bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"</pre>
     <p>The <a href="../qr/">shop QR stand maker</a> is built on it.</p>
 
+    <h2 id="address">Addresses</h2>
+    <p>Vietnam has had two levels of address since 1 July 2025: 34 provinces and 3,321 wards (phường, xã, đặc khu), no districts. <code>vnlogos/address</code> has both lists, from Cục Thống kê, and searches them with accents optional.</p>
+    <pre class="x" data-title="address.ts" data-lang="js">import { provinces, province, wards, search } from "vnlogos/address";
+
+provinces().length;                    // 34
+province("hcm").name;                  // "Hồ Chí Minh"
+wards("01").length;                    // 126
+search("ben thanh", { limit: 1 })[0];  // { code: "26743", name: "Bến Thành", type: "phường", provinceCode: "79", … }</pre>
+    <p><code>AddressPicker</code> asks for the province, then the ward, as two accessible comboboxes (arrows, Page Up/Down, Enter, Escape), unstyled and labelled in Vietnamese (<code>labels</code> changes them). Its value is the codes: <code>{ province: "79", ward: "26743" }</code>.</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { AddressPicker } from "vnlogos/react";
+
+&lt;AddressPicker onChange={(value, { province, ward }) =&gt; save(value)} /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { AddressPicker } from "vnlogos/svelte";
+  let address = $state({});
+&lt;/script&gt;
+
+&lt;AddressPicker bind:value={address} /&gt;</pre>
+    <p>In Vue it is <code>&lt;AddressPicker v-model="address" /&gt;</code> from <code>vnlogos/vue</code>. With shadcn/ui, add the <code>address-picker</code> item instead: the same two fields on shadcn's Popover and Command, styled like the rest of your form.</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/address-picker</pre>
+    <p>The ward list adds about 250 KB, and only to bundles that import the address module or a picker. Python has the same lookups in <code>vnlogos.address</code>.</p>
+
     <h2 id="dishes">Dishes</h2>
     <p>{{DISHES}} dishes from the three regions, drawn for vnlogos. Each has an icon (<code>dishes/&lt;id&gt;.svg</code>, the dish on a clear ground) and a seal (<code>dishes/&lt;id&gt;-seal.svg</code>, a round stamp with its name and hometown). Both are SVG, 200 × 200.</p>
     <pre class="x" data-title="Terminal">npx vnlogos add pho-bo bun-bo-hue com-tam</pre>
@@ -419,7 +442,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <h2 id="shadcn">shadcn registry</h2>
     <p>Every logo, line icon and tech logo is also a registry item. The registry is the GitHub repository, so the shadcn CLI adds the same component straight from it:</p>
     <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/vcb</pre>
-    <p>Swap <code>vcb</code> for any id; line icons end in <code>-icon</code>, tech logos use their plain id. The file is the one <code>npx vnlogos add</code> writes. Add <code>#v{{VERSION}}</code> to pin a release, and run <code>npx shadcn@latest list RinNguyens/vnlogos</code> to see every item.</p>
+    <p>Swap <code>vcb</code> for any id; line icons end in <code>-icon</code>, tech logos use their plain id. The file is the one <code>npx vnlogos add</code> writes. Add <code>#v{{VERSION}}</code> to pin a release, and run <code>npx shadcn@latest list RinNguyens/vnlogos</code> to see every item. One item is not a logo: <a href="#address"><code>address-picker</code></a>, a province and ward field for forms.</p>
 
     <h2 id="cdn">CDN and JSON</h2>
     <p>No build step? Link a file from jsDelivr, pinned to a version:</p>

@@ -236,7 +236,7 @@ bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"
 
 ## Addresses · Địa chỉ
 
-Vietnam has had two levels of address since 1 July 2025: 34 provinces and 3,321 wards (phường, xã, đặc khu), no districts. `vnlogos/address` has both lists, dated, and a province → ward picker for React and Vue.
+Vietnam has had two levels of address since 1 July 2025: 34 provinces and 3,321 wards (phường, xã, đặc khu), no districts. `vnlogos/address` has both lists, dated, and a province → ward picker for React, Vue and Svelte, and for shadcn/ui.
 
 ```ts
 import { provinces, province, wards, search } from "vnlogos/address";
@@ -253,7 +253,23 @@ import { AddressPicker } from "vnlogos/react"; // or vnlogos/vue, with v-model
 <AddressPicker onChange={({ province, ward }) => save(province, ward)} />
 ```
 
-The picker is two accessible comboboxes (arrows, Page Up/Down, Enter, Escape), unstyled, labelled in Vietnamese by default (`labels` changes them). The ward list adds about 250 KB and only to bundles that import the address module. Python has the same lookups in `vnlogos.address`.
+```svelte
+<script>
+  import { AddressPicker } from "vnlogos/svelte";
+  let address = $state({});
+</script>
+
+<AddressPicker bind:value={address} />
+```
+
+The picker is two accessible comboboxes (arrows, Page Up/Down, Enter, Escape), unstyled, labelled in Vietnamese by default (`labels` changes them). The Svelte one ships as `.svelte` files like the other Svelte components; `onchange(value, { province, ward })` gets the entries too.
+
+With shadcn/ui, add the `address-picker` item instead: the same two fields on shadcn's Popover and Command, styled like the rest of your form, with the same search (it installs `vnlogos` and shadcn's `button`, `command`, `label` and `popover`).
+
+```bash
+npx shadcn@latest add RinNguyens/vnlogos/address-picker
+```
+ The ward list adds about 250 KB and only to bundles that import the address module. Python has the same lookups in `vnlogos.address`.
 
 The list is Cục Thống kê's Danh mục đơn vị hành chính (`DanhMucPhuongXa`, as of 12/12/2026, so it has the 2026 changes such as Quảng Ninh, Bắc Ninh and Đồng Nai becoming cities). `node scripts/address-import.mjs <file> --as-of <date>` rebuilds `data/wards.json` from a new copy, and refuses a list that doesn't add up (the request is at the top of that script).
 
@@ -443,7 +459,7 @@ Every logo, line icon and tech logo is also a shadcn registry item. The registry
 npx shadcn@latest add RinNguyens/vnlogos/vcb
 ```
 
-Pin a release with `#v0.7.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item.
+Pin a release with `#v0.7.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](#addresses--địa-chỉ), a province → ward field for forms.
 
 No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.7.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
