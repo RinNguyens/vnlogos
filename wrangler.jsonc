@@ -26,18 +26,21 @@
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.
   // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served).
   "r2_buckets": [{ "binding": "ART", "bucket_name": "vnlogos-art" }],
-  // Sponsor-card orders, payments and cards. Tables: worker/schema.sql.
+  // Sponsor-card orders, payments and cards; /api/match keys, use per day and misses. Tables: worker/schema.sql.
   "d1_databases": [{ "binding": "DB", "database_name": "vnlogos-sponsors", "database_id": "5aa6ce6c-9db3-4f86-9464-a48c6c6cb110" }],
   // Mail to the owner (secret NOTIFY_EMAIL) and to sponsors, from sponsor@vnlogos.com. Email
   // Sending is on for vnlogos.com (npx wrangler email sending list).
   "send_email": [{ "name": "EMAIL" }],
   // Secrets: SEPAY_API_KEY (the SePay webhook's Secret Key or API Key), NOTIFY_EMAIL.
   // Sign-in tries on /stats/login: five a minute per address. Files from /art/*: 120 a minute.
-// New sponsor orders: 10 a minute.
+  // New sponsor orders: 10 a minute. /api/match without a key: 30 calls a minute per address; with an
+  // API key: 600 calls a minute per key (worker/match.js).
   "ratelimits": [
     { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
     { "name": "ART_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
-    { "name": "ORDER_LIMIT", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }
+    { "name": "ORDER_LIMIT", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
+    { "name": "MATCH_LIMIT", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } },
+    { "name": "MATCH_KEY_LIMIT", "namespace_id": "1005", "simple": { "limit": 600, "period": 60 } }
   ],
   "routes": [
     { "pattern": "vnlogos.com", "custom_domain": true },
