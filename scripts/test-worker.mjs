@@ -2,8 +2,11 @@
 // orders, SePay payments, the card form, slots, the owner's turn-off link, hand-drawn sets from /dat-ve/
 // (closed, open, full, paid), the /stats sign-in and /e counter, and
 // /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
-// and /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out).
-// Run: npm run test:worker (Node 22.15 or later: it uses node:sqlite and module.registerHooks).
+// /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
+// and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
+// every parameter, escaping and caching.
+// Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
+// web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
 // Nothing here talks to Cloudflare. The bindings are small stand-ins: D1 is an in-memory SQLite
 // database loaded with worker/schema.sql, so every SQL statement in the Worker really runs; R2,
@@ -950,6 +953,168 @@ test("/stats: the rate limit and a Worker with no password set", async () => {
   const res = await hit(limited, "/stats/login", { method: "POST", body: new URLSearchParams({ username: "rin", password: "pw" }) });
   assert.equal(res.headers.get("location"), `${SITE}/stats/login/?e=rate`);
   assert.equal((await hit(fresh(), "/stats/")).status, 503);
+});
+
+// ---------- /strip.svg: the payment strip as one image ----------
+
+/** The site's own logo files, as the assets binding serves them; counts what it is asked for. */
+function logoFiles(env) {
+  env.assetCalls = [];
+  env.ASSETS = {
+    fetch: async (req) => {
+      const p = new URL(req.url).pathname;
+      env.assetCalls.push(p);
+      if (!/^\/logos\/[a-z0-9/-]+\.(svg|png)$/.test(p)) return new Response("none", { status: 404 });
+      try { return new Response(readFileSync(new URL(`.${p}`, root))); } catch { return new Response("none", { status: 404 }); }
+    },
+  };
+  return env;
+}
+const strip = (env, query, init) => hit(env, `/strip.svg${query}`, init);
+
+/** A small XML check: every tag closed in order, attributes quoted, no bare & or < in text. */
+function wellFormed(xml) {
+  const stack = [];
+  const tag = /<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+="[^"<]*")*)\s*(\/?)>/y;
+  let i = 0;
+  while (i < xml.length) {
+    const lt = xml.indexOf("<", i);
+    const text = xml.slice(i, lt === -1 ? xml.length : lt);
+    if (/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i.test(text)) return `bare & in "${text.slice(0, 40)}"`;
+    if (lt === -1) break;
+    tag.lastIndex = lt;
+    const m = tag.exec(xml);
+    if (!m) return `bad tag at ${lt}: ${xml.slice(lt, lt + 60)}`;
+    if (/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i.test(m[3])) return `bare & in an attribute of <${m[2]}>`;
+    if (m[1]) { if (stack.pop() !== m[2]) return `</${m[2]}> closes the wrong tag`; }
+    else if (!m[4]) stack.push(m[2]);
+    i = tag.lastIndex;
+  }
+  return stack.length ? `<${stack.at(-1)}> never closed` : null;
+}
+
+test("/strip.svg: one self-contained SVG with every logo inside it, in order", async () => {
+  const env = logoFiles(fresh());
+  const res = await strip(env, "?l=vcb,momo,visa,mastercard&title=Ch%E1%BA%A5p+nh%E1%BA%ADn+thanh+to%C3%A1n");
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "image/svg+xml; charset=utf-8");
+  assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  assert.match(res.headers.get("content-security-policy"), /default-src 'none'/);
+  assert.equal(res.headers.get("cross-origin-resource-policy"), "cross-origin", "other sites may show it");
+  const svg = await res.text();
+  assert.equal(wellFormed(svg), null);
+  assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="\d+" viewBox="0 0 \d+ \d+" role="img" aria-label="Chấp nhận thanh toán: Vietcombank, MoMo, Visa, Mastercard">/);
+  assert.match(svg, />Chấp nhận thanh toán<\/text>/);
+  const hrefs = [...svg.matchAll(/<image href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(hrefs.length, 4);
+  assert.ok(hrefs.every((h) => /^data:image\/(svg\+xml|png);base64,[A-Za-z0-9+/=]+$/.test(h)), "only data URIs, nothing to load");
+  assert.doesNotMatch(svg.replace('xmlns="http://www.w3.org/2000/svg"', ""), /https?:|href="\//, "no outside address at all");
+  const meta = JSON.parse(readFileSync(new URL("dist/meta.json", root), "utf8"));
+  const files = [`banks/${meta.banks.find((b) => b.id === "vcb").logos.color.file.split("/")[1]}`, meta.brands.find((b) => b.id === "momo").logo.file, "tech/visa.svg", "tech/mastercard.svg"];
+  hrefs.forEach((h, i) => assert.deepEqual(Buffer.from(h.split(",")[1], "base64"), readFileSync(new URL(`logos/${files[i]}`, root)), `logo ${i + 1} is ${files[i]}`));
+  assert.match(svg, /<rect [^>]*fill="#A50064"\/>/i, "the MoMo tile keeps its ground");
+});
+
+test("/strip.svg: the maker's look options, drawn the same way", async () => {
+  const env = logoFiles(fresh());
+  const dark = await (await strip(env, "?l=vcb,visa&s=plain&bg=dark")).text();
+  assert.match(dark, /fill="#111114"/, "dark ground");
+  assert.match(dark, /filter="url\(#vnl-white\)"/, "a one-colour bank wordmark turns white on dark");
+  assert.ok(env.assetCalls.includes("/logos/tech/visa-dark.svg"), "card marks take their dark-ground file");
+  const gray = await (await strip(env, "?l=momo,zalopay&t=gray&bg=none&h=56&g=24&r=3&a=start")).text();
+  assert.equal(wellFormed(gray), null);
+  assert.match(gray, /<g filter="url\(#vnl-gray\)" opacity="0\.8">/);
+  assert.doesNotMatch(gray, /<rect width=/, "no ground");
+  assert.match(gray, /height="56"/);
+  const rows = await (await strip(env, "?l=momo,zalopay,vnpay,visa&r=3")).text();
+  const ys = new Set([...rows.matchAll(/<image [^>]*y="([\d.]+)"/g)].map((m) => Math.round(Number(m[1]))));
+  assert.equal(ys.size > 1, true, "four logos at three a row make two rows");
+});
+
+test("/strip.svg: the title is text, never markup", async () => {
+  const env = logoFiles(fresh());
+  const title = encodeURIComponent(`<script>alert("x")</script> & "co"`);
+  const res = await strip(env, `?l=momo&title=${title}`);
+  assert.equal(res.status, 200);
+  const svg = await res.text();
+  assert.equal(wellFormed(svg), null);
+  assert.doesNotMatch(svg, /<script/i);
+  assert.match(svg, />&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt; &amp; &quot;co&quot;<\/text>/);
+  assert.match(svg, /aria-label="&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt; &amp; &quot;co&quot;: MoMo"/);
+});
+
+test("/strip.svg: anything but known ids and the maker's own values is a 400", async () => {
+  const env = logoFiles(fresh());
+  const bad = [
+    ["", "no logos"],
+    ["?l=", "empty list"],
+    ["?l=vcb,", "an empty id"],
+    ["?l=vcb,not-a-bank", "an unknown id"],
+    ["?l=%3Cscript%3E", "an id that is not an id"],
+    [`?l=${"a".repeat(41)}`, "a very long id"],
+    ["?l=vcb,vcb", "the same logo twice"],
+    [`?l=${Array.from({ length: 41 }, (_, i) => `x${i}`).join(",")}`, "more than 40"],
+    ["?l=vcb&h=37", "a height not on the list"],
+    ["?l=vcb&h=036", "a height written oddly"],
+    ["?l=vcb&g=-6", "a gap not on the list"],
+    ["?l=vcb&r=2", "a per-row not on the list"],
+    ["?l=vcb&s=fancy", "a style not on the list"],
+    ["?l=vcb&t=red", "a tone not on the list"],
+    ["?l=vcb&bg=blue", "a ground not on the list"],
+    ["?l=vcb&a=right", "an align not on the list"],
+    ["?l=vcb&w=500", "a parameter the maker doesn't write"],
+    ["?l=vcb&l=momo", "a parameter twice"],
+    [`?l=vcb&title=${"x".repeat(61)}`, "a title over 60 characters"],
+    ["?l=vcb&title=a%0Ab", "a line break in the title"],
+    [`?l=vcb&title=${"%20".repeat(600)}`, "an address over 1,500 characters"],
+  ];
+  for (const [q, why] of bad) {
+    const res = await strip(env, q);
+    assert.equal(res.status, 400, why);
+    assert.match(res.headers.get("content-type"), /^text\/plain/, why);
+    assert.ok((await res.text()).length < 200, why);
+  }
+  assert.equal(edge.size, 0, "nothing bad is kept");
+  assert.equal((await strip(env, `?l=vcb&title=${"ấ".repeat(60)}`)).status, 200, "60 Vietnamese letters fit");
+  assert.equal((await strip(env, "?l=vcb", { method: "POST" })).status, 405);
+});
+
+test("/strip.svg: logos too heavy for one image, or a file missing", async () => {
+  const env = fresh();
+  env.ASSETS = { fetch: async () => new Response(new Uint8Array(1024 * 1024)) };
+  const heavy = await strip(env, "?l=momo,zalopay,vnpay");
+  assert.equal(heavy.status, 400);
+  assert.match(await heavy.text(), /too heavy/);
+  env.ASSETS = { fetch: async () => new Response("none", { status: 404 }) };
+  assert.equal((await strip(env, "?l=momo")).status, 502);
+  assert.equal(edge.size, 0);
+});
+
+test("/strip.svg: cached a day in browsers and a week at the edge, one copy per strip, with an ETag", async () => {
+  const env = logoFiles(fresh());
+  const first = await strip(env, "?l=momo,visa&h=44&title=We+accept");
+  assert.equal(first.status, 200);
+  assert.equal(first.headers.get("cache-control"), "public, max-age=86400, s-maxage=604800");
+  const etag = first.headers.get("etag");
+  assert.match(etag, /^"[0-9a-f]{24}"$/);
+  const body = await first.text();
+  const n = env.assetCalls.length;
+  // The same strip written another way: keys in another order, a default spelled out.
+  const again = await strip(env, "?title=We%20accept&s=badge&h=44&l=momo,visa");
+  assert.equal(await again.text(), body);
+  assert.equal(again.headers.get("etag"), etag);
+  assert.equal(env.assetCalls.length, n, "served from the edge cache, no file read again");
+  assert.equal(edge.size, 1);
+  assert.ok([...edge.keys()][0].includes("&v="), "the key carries the package version, so a release redraws it");
+  const same = await strip(env, "?l=momo,visa&h=44&title=We+accept", { headers: { "if-none-match": etag } });
+  assert.equal(same.status, 304);
+  assert.equal(await same.text(), "");
+  const head = await strip(env, "?l=momo,visa&h=44&title=We+accept", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get("etag"), etag);
+  assert.equal(await head.text(), "");
+  const other = await strip(env, "?l=visa,momo&h=44&title=We+accept");
+  assert.notEqual(other.headers.get("etag"), etag, "another order is another strip");
 });
 
 // ---------- /api/open.json: the public /open/ page ----------
