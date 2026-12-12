@@ -26,8 +26,8 @@
 .hx-rec { animation: hx-rec 1.6s ease-in-out infinite; }
 @keyframes hx-rec { 50% { opacity: .25; } }
 .hx-dotshow {
-  background: radial-gradient(circle, rgb(246 238 223 / .07) .9px, transparent 1.4px) 0 0 / 12px 12px,
-    radial-gradient(55% 85% at 78% 50%, rgb(231 177 76 / .12), transparent 70%), #14100c;
+  background: radial-gradient(circle, rgb(255 255 255 / .07) .9px, transparent 1.4px) 0 0 / 12px 12px,
+    radial-gradient(55% 85% at 78% 50%, rgb(231 177 76 / .12), transparent 70%), #000000;
 }
 .hx-ds-eye::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e7b14c; box-shadow: 0 0 0 3px rgb(231 177 76 / .2); }
 .hx-ds-name { animation: hx-ds-in .5s cubic-bezier(.2, .8, .2, 1); }

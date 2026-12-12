@@ -34,7 +34,7 @@
 .lg-canvas[data-bg="dark"] .lg-none, .lg-canvas[data-bg="brand"] .lg-none { color: #fff; }
 
 /* Line icons: 24, 48 or 128 px, ink on light grounds and white on dark ones. */
-.lg-line { display: grid; place-items: center; color: #17120e; }
+.lg-line { display: grid; place-items: center; color: #000000; }
 .lg-line svg { width: 128px; height: 128px; overflow: visible; transition: width .2s, height .2s; }
 .lg-canvas[data-size="48"] .lg-line svg { width: 48px; height: 48px; }
 .lg-canvas[data-size="24"] .lg-line svg { width: 24px; height: 24px; }
@@ -45,7 +45,7 @@
 .lg-sw:active { transform: scale(.92); }
 .lg-sw[aria-pressed="true"], .lg-sw.is-on { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--muted-foreground); }
 .lg-sw:focus-visible, .lg-sw:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
-.lg-sw.is-auto { background: linear-gradient(135deg, #ffffff 0 50%, #17120e 50% 100%); }
+.lg-sw.is-auto { background: linear-gradient(135deg, #ffffff 0 50%, #000000 50% 100%); }
 .lg-sw.is-pick { overflow: hidden; background: conic-gradient(#e5484d, #f5a524, #e7d84c, #46a758, #3e9bd6, #6e56cf, #d6409f, #e5484d); }
 .lg-sw.is-pick input { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); opacity: 0; cursor: pointer; }
 
