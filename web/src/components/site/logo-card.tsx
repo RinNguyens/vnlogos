@@ -1,6 +1,7 @@
 // A card in a logo grid: the art on a stage and the name under it, every card the same size.
 import { ArrowUpRightIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
+import { VerifiedTick } from "@/components/logo/verified"
 import { maskVar, type Bank, type Brand, type Dish, type Line } from "@/lib/data"
 import { techFile, type Tech } from "@/lib/tech"
 import { cn } from "@/lib/utils"
@@ -51,6 +52,7 @@ export function LogoCard({ entry, mono, hidden, className }: { entry: Entry; mon
         <LogoArt entry={entry} mono={mono} />
       </span>
       <ArrowUpRightIcon className="lc-go" aria-hidden="true" />
+      {(kind === "brand" || kind === "bank") && e.verified && <VerifiedTick />}
       <span className="lc-meta">
         <span>{e.name}</span>
       </span>

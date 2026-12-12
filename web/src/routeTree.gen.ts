@@ -15,6 +15,7 @@ import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/r
 import { Route as StatsLoginRouteImport } from './routes/stats_.login'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
+import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/claim'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DatVeRouteImport } from './routes/{-$lang}/dat-ve'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
@@ -78,6 +79,11 @@ const Char123LangChar125ChangesRoute =
     path: '/changes',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125ClaimRoute = Char123LangChar125ClaimRouteImport.update({
+  id: '/claim',
+  path: '/claim',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
 const Char123LangChar125ContributingRoute =
   Char123LangChar125ContributingRouteImport.update({
     id: '/contributing',
@@ -265,6 +271,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats/login': typeof StatsLoginRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/dat-ve': typeof Char123LangChar125DatVeRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
@@ -302,6 +309,7 @@ export interface FileRoutesByTo {
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/dat-ve': typeof Char123LangChar125DatVeRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
@@ -342,6 +350,7 @@ export interface FileRoutesById {
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats_/login': typeof StatsLoginRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/dat-ve': typeof Char123LangChar125DatVeRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
@@ -383,6 +392,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/studio'
     | '/stats/login'
     | '/{-$lang}/changes'
+    | '/{-$lang}/claim'
     | '/{-$lang}/contributing'
     | '/{-$lang}/dat-ve'
     | '/{-$lang}/docs'
@@ -420,6 +430,7 @@ export interface FileRouteTypes {
     | '/stats'
     | '/stats/login'
     | '/{-$lang}/changes'
+    | '/{-$lang}/claim'
     | '/{-$lang}/contributing'
     | '/{-$lang}/dat-ve'
     | '/{-$lang}/docs'
@@ -459,6 +470,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/studio'
     | '/stats_/login'
     | '/{-$lang}/changes'
+    | '/{-$lang}/claim'
     | '/{-$lang}/contributing'
     | '/{-$lang}/dat-ve'
     | '/{-$lang}/docs'
@@ -541,6 +553,13 @@ declare module '@tanstack/react-router' {
       path: '/changes'
       fullPath: '/{-$lang}/changes'
       preLoaderRoute: typeof Char123LangChar125ChangesRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/claim': {
+      id: '/{-$lang}/claim'
+      path: '/claim'
+      fullPath: '/{-$lang}/claim'
+      preLoaderRoute: typeof Char123LangChar125ClaimRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/contributing': {
@@ -787,6 +806,7 @@ const Char123LangChar125StudioRouteRouteWithChildren =
 interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125StudioRouteRoute: typeof Char123LangChar125StudioRouteRouteWithChildren
   Char123LangChar125ChangesRoute: typeof Char123LangChar125ChangesRoute
+  Char123LangChar125ClaimRoute: typeof Char123LangChar125ClaimRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DatVeRoute: typeof Char123LangChar125DatVeRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
@@ -821,6 +841,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125StudioRouteRoute:
       Char123LangChar125StudioRouteRouteWithChildren,
     Char123LangChar125ChangesRoute: Char123LangChar125ChangesRoute,
+    Char123LangChar125ClaimRoute: Char123LangChar125ClaimRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DatVeRoute: Char123LangChar125DatVeRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,

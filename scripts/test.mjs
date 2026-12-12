@@ -127,6 +127,67 @@ assert.equal(meta.brands.length, esm.brands.length);
 assert.equal(meta.dishes.length, esm.dishes.length);
 console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inline exports`);
 
+// Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by
+// the build and the Worker (worker/claim-domains.js), then the real build run on a copy of the data.
+{
+  const { checkVerified, claimDomains, siteOf } = await import(pathToFileURL(join(pkgDir, "worker/claim-domains.js")).href);
+  const gs25 = esm.brands.find((b) => b.id === "gs25");
+  assert.deepEqual(claimDomains(gs25), ["gs25.com.vn"]);
+  assert.deepEqual(claimDomains({ website: "https://www.vietcombank.com.vn/", cardsUrl: "https://www.vietcombank.com.vn/the" }), ["vietcombank.com.vn"]);
+  assert.deepEqual(claimDomains({ name: "no website" }), []);
+  assert.deepEqual(["shop.tiktok.com", "dut.udn.vn", "gs25.com.vn", "marketing.gs25.com.vn", "com.vn"].map(siteOf), ["tiktok.com", "udn.vn", "gs25.com.vn", "gs25.com.vn", "com.vn"]);
+  const mark = (verified) => checkVerified("brand gs25", { ...gs25, verified });
+  assert.deepEqual(mark(undefined), [], "no mark, nothing to check");
+  assert.deepEqual(mark({ domain: "gs25.com.vn", date: "2026-12-12" }), []);
+  assert.deepEqual(mark({ domain: "gs25.com.vn", date: "2026-12-12", guidelines: "https://gs25.com.vn/brand/" }), []);
+  for (const [bad, why] of [
+    [{ domain: "gs25-fake.com", date: "2026-12-12" }, /verified\.domain must be the brand's own domain \(gs25\.com\.vn\)/],
+    [{ domain: "www.gs25.com.vn", date: "2026-12-12" }, /verified\.domain/],
+    [{ date: "2026-12-12" }, /verified\.domain/],
+    [{ domain: "gs25.com.vn", date: "2026-02-30" }, /verified\.date/],
+    [{ domain: "gs25.com.vn", date: "12/12/2026" }, /verified\.date/],
+    [{ domain: "gs25.com.vn", date: "2026-12-12", guidelines: "http://gs25.com.vn/" }, /verified\.guidelines/],
+    [{ domain: "gs25.com.vn", date: "2026-12-12", files: [] }, /verified\.files is not a known field/],
+    [true, /verified must be/],
+    [["gs25.com.vn"], /verified must be/],
+  ]) assert.match(mark(bad).join("\n"), why, JSON.stringify(bad));
+  assert.match(checkVerified("brand mixue", { id: "mixue", verified: { domain: "mixue.vn", date: "2026-12-12" } }).join(), /it has no website/);
+  // The data as it is: every mark passes, and meta.json carries it (for the CLI and MCP) exactly as written.
+  for (const [kind, list] of [["brand", esm.brands], ["bank", esm.banks]]) for (const e of list) assert.deepEqual(checkVerified(`${kind} ${e.id}`, e), []);
+  const raw = [...JSON.parse(readFileSync(join(pkgDir, "data/brands.json"), "utf8")), ...JSON.parse(readFileSync(join(pkgDir, "data/banks.json"), "utf8"))];
+  for (const e of [...meta.brands, ...meta.banks]) assert.deepEqual(e.verified, raw.find((r) => r.id === e.id).verified, `meta.json ${e.id}`);
+
+  // The real build, on a copy of the repository whose brands.json has a mark: kept in meta.json when it's
+  // right, refused with the reason when it names another domain.
+  const { mkdtempSync, mkdirSync, copyFileSync, symlinkSync, writeFileSync, readdirSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { spawnSync } = await import("node:child_process");
+  const dir = mkdtempSync(join(tmpdir(), "vnlogos-verified-"));
+  try {
+    mkdirSync(join(dir, "scripts"));
+    for (const f of ["build.mjs", "address-check.mjs", "iconify.mjs"]) copyFileSync(join(pkgDir, "scripts", f), join(dir, "scripts", f));
+    for (const f of ["logos", "src", "worker", "package.json"]) symlinkSync(join(pkgDir, f), join(dir, f));
+    mkdirSync(join(dir, "data"));
+    for (const f of readdirSync(join(pkgDir, "data"))) if (f !== "brands.json") symlinkSync(join(pkgDir, "data", f), join(dir, "data", f));
+    const brandsData = JSON.parse(readFileSync(join(pkgDir, "data/brands.json"), "utf8"));
+    const build = (verified) => {
+      writeFileSync(join(dir, "data/brands.json"), JSON.stringify(brandsData.map((b) => (b.id === "gs25" ? { ...b, verified } : b))));
+      return spawnSync("node", [join(dir, "scripts/build.mjs"), "--metadata", join(dir, "meta.json")], { encoding: "utf8" });
+    };
+    const good = build({ domain: "gs25.com.vn", date: "2026-12-12" });
+    assert.equal(good.status, 0, good.stderr);
+    const built = JSON.parse(readFileSync(join(dir, "meta.json"), "utf8"));
+    assert.deepEqual(built.brands.find((b) => b.id === "gs25").verified, { domain: "gs25.com.vn", date: "2026-12-12" });
+    assert.equal(built.brands.filter((b) => b.verified).length, 1);
+    const bad = build({ domain: "gs25-fake.com", date: "2026-12-12" });
+    assert.equal(bad.status, 1);
+    assert.match(bad.stderr, /brand gs25: verified\.domain must be the brand's own domain/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+  console.log("ok · verified marks: domain rule, data, meta.json and the build");
+}
+
 // The line icons as an Iconify set, "vnlogos/iconify" (scripts/iconify.mjs): every icon, in currentColor,
 // grouped by province. @iconify/utils checks it further in scripts/svg/iconify.mjs, run here when installed.
 {

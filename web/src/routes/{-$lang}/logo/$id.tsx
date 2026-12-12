@@ -19,10 +19,12 @@ import {
 } from "@/lib/data"
 import { fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { href, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { SponsorSide } from "@/components/site/sponsor-card"
+import { VerifiedMark } from "@/components/logo/verified"
+import { CLAIM, claimDomains } from "@/content/claim"
 
 type Found = { kind: "bank"; e: Bank } | { kind: "brand"; e: Brand } | { kind: "dish"; e: Dish }
 const PLAIN: CutOptions = {}
@@ -159,7 +161,10 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     : t("Clear already", "Đã trong suốt")]
 
   const siteLink = (url: string) => <a href={url} rel="noopener" target="_blank" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{siteLabel(url)} <ArrowUpRightIcon className="size-[13px]" /></a>
-  const websiteFact: Fact[] = e.website ? [[t("Website", "Website"), siteLink(e.website)]] : []
+  const websiteFact: Fact[] = [
+    ...(e.website ? [[t("Website", "Website"), siteLink(e.website)] as Fact] : []),
+    ...(e.verified?.guidelines ? [[t("Brand guidelines", "Hướng dẫn thương hiệu"), siteLink(e.verified.guidelines)] as Fact] : []),
+  ]
   const facts: Fact[] = brand ? [
     [t("Brand colour", "Màu thương hiệu"), <Swatch label={t("brand colour", "màu thương hiệu")} hex={brand.background} id={e.id} />],
     [t("Mark colour", "Màu biểu tượng"), <Swatch label={t("mark colour", "màu biểu tượng")} hex={brand.foreground} id={e.id} />],
@@ -208,12 +213,19 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   return (
     <main id="main" className={FRAME}>
-      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), catHref(group)], [e.name, ""]]} title={t(`${e.name} logo`, `Logo ${e.name}`)} desc={desc} website={e.website} />
+      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), catHref(group)], [e.name, ""]]} title={t(`${e.name} logo`, `Logo ${e.name}`)} desc={desc} website={e.website}
+        mark={e.verified && <VerifiedMark name={e.name} verified={e.verified} />} />
       <Show brand={brandBg} side={<>
         <Facts facts={facts} />
         <SponsorSide />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a bank or brand and we will add it.", "Yêu cầu ngân hàng hay thương hiệu, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
         <ReportLogo id={e.id} name={e.name} />
+        {CLAIM.open && !e.verified && claimDomains(e).length > 0 && (
+          <p className="px-1 text-[13px] text-muted-foreground">
+            {t(`Is this your ${bank ? "bank" : "brand"}?`, `Đây là ${bank ? "ngân hàng" : "thương hiệu"} của bạn?`)}{" "}
+            <a href={href(lang, `claim/?brand=${e.id}`)} className="text-foreground underline underline-offset-3 hover:text-gold">{t("Claim this page", "Nhận trang này")}</a>
+          </p>
+        )}
       </>}>
         <Canvas bg={bg} className={cn(bank && variant === "mono" && "is-mono")}
           tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? () => fileText(`/${svgNow}`) : null} cdnFile={color.file}
