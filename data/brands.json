@@ -4573,5 +4573,19 @@
     ],
     "category": "Software & apps",
     "website": "https://senui.app/"
+  },
+  {
+    "id": "vietfuel-api",
+    "name": "Vietfuel API",
+    "mark": "VF",
+    "background": "#FFFFFF",
+    "foreground": "#033599",
+    "aliases": [
+      "vietfuel",
+      "viet fuel api",
+      "vietnam fuel api"
+    ],
+    "category": "Software & apps",
+    "website": "https://vietfuel-api.tranqui.workers.dev/"
   }
 ]

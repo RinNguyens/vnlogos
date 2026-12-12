@@ -22646,6 +22646,18 @@
       ]
     },
     {
+      "name": "vietfuel-api",
+      "type": "registry:component",
+      "title": "Vietfuel API logo",
+      "description": "Vietfuel API shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vietfuel-api.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "vietjet",
       "type": "registry:component",
       "title": "Vietjet Air logo",
