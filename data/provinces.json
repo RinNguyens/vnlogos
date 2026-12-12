@@ -1,0 +1,514 @@
+{
+  "asOf": "2026-12-12",
+  "sources": [
+    {
+      "name": "Quyết định 19/2025/QĐ-TTg, Phụ lục I",
+      "what": "codes and names of the 34 provinces from 1/7/2025",
+      "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=214409"
+    },
+    {
+      "name": "Nghị quyết 202/2025/QH15 (12/6/2025)",
+      "what": "which provinces merged into which, effective 1/7/2025",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/NghiDinh.aspx"
+    },
+    {
+      "name": "Nghị quyết 1654–1687/NQ-UBTVQH15 (16/6/2025)",
+      "what": "one per province, its wards from 1/7/2025 (wardsResolution)",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/NghiDinh.aspx"
+    },
+    {
+      "name": "Nghị quyết 30/2026/QH16, 36/2026/QH16, 39/2026/QH16",
+      "what": "Đồng Nai (30/4/2026), Quảng Ninh (1/9/2026) and Bắc Ninh (20/9/2026) become centrally-run cities (cityResolution)",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/NghiDinh.aspx"
+    },
+    {
+      "name": "Cục Thống kê, Danh mục đơn vị hành chính (DanhMucTinh, 12/12/2026)",
+      "what": "the 34 codes, names and types as of this date",
+      "url": "https://danhmuchanhchinh.nso.gov.vn/"
+    }
+  ],
+  "provinces": [
+    {
+      "code": "01",
+      "slug": "ha-noi",
+      "name": "Hà Nội",
+      "fullName": "Thành phố Hà Nội",
+      "type": "thành phố",
+      "region": "bac",
+      "mergedFrom": [
+        "Hà Nội"
+      ],
+      "icon": "khue-van-cac",
+      "wardsResolution": "1656/NQ-UBTVQH15"
+    },
+    {
+      "code": "04",
+      "slug": "cao-bang",
+      "name": "Cao Bằng",
+      "fullName": "Tỉnh Cao Bằng",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Cao Bằng"
+      ],
+      "icon": "thac-ban-gioc",
+      "wardsResolution": "1657/NQ-UBTVQH15"
+    },
+    {
+      "code": "08",
+      "slug": "tuyen-quang",
+      "name": "Tuyên Quang",
+      "fullName": "Tỉnh Tuyên Quang",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Tuyên Quang",
+        "Hà Giang"
+      ],
+      "icon": "cot-co-lung-cu",
+      "wardsResolution": "1684/NQ-UBTVQH15"
+    },
+    {
+      "code": "11",
+      "slug": "dien-bien",
+      "name": "Điện Biên",
+      "fullName": "Tỉnh Điện Biên",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Điện Biên"
+      ],
+      "icon": "doi-a1-dien-bien-phu",
+      "wardsResolution": "1661/NQ-UBTVQH15"
+    },
+    {
+      "code": "12",
+      "slug": "lai-chau",
+      "name": "Lai Châu",
+      "fullName": "Tỉnh Lai Châu",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Lai Châu"
+      ],
+      "icon": "deo-o-quy-ho-tam-duong",
+      "wardsResolution": "1670/NQ-UBTVQH15"
+    },
+    {
+      "code": "14",
+      "slug": "son-la",
+      "name": "Sơn La",
+      "fullName": "Tỉnh Sơn La",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Sơn La"
+      ],
+      "icon": "nha-tu-son-la",
+      "wardsResolution": "1681/NQ-UBTVQH15"
+    },
+    {
+      "code": "15",
+      "slug": "lao-cai",
+      "name": "Lào Cai",
+      "fullName": "Tỉnh Lào Cai",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Lào Cai",
+        "Yên Bái"
+      ],
+      "icon": "dinh-fansipan",
+      "wardsResolution": "1673/NQ-UBTVQH15"
+    },
+    {
+      "code": "19",
+      "slug": "thai-nguyen",
+      "name": "Thái Nguyên",
+      "fullName": "Tỉnh Thái Nguyên",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Thái Nguyên",
+        "Bắc Kạn"
+      ],
+      "icon": "bup-che-tan-cuong",
+      "wardsResolution": "1683/NQ-UBTVQH15"
+    },
+    {
+      "code": "20",
+      "slug": "lang-son",
+      "name": "Lạng Sơn",
+      "fullName": "Tỉnh Lạng Sơn",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Lạng Sơn"
+      ],
+      "icon": "ai-chi-lang",
+      "wardsResolution": "1672/NQ-UBTVQH15"
+    },
+    {
+      "code": "22",
+      "slug": "quang-ninh",
+      "name": "Quảng Ninh",
+      "fullName": "Thành phố Quảng Ninh",
+      "type": "thành phố",
+      "region": "bac",
+      "mergedFrom": [
+        "Quảng Ninh"
+      ],
+      "icon": "hon-trong-mai-ha-long",
+      "wardsResolution": "1679/NQ-UBTVQH15",
+      "cityResolution": "36/2026/QH16"
+    },
+    {
+      "code": "24",
+      "slug": "bac-ninh",
+      "name": "Bắc Ninh",
+      "fullName": "Thành phố Bắc Ninh",
+      "type": "thành phố",
+      "region": "bac",
+      "mergedFrom": [
+        "Bắc Ninh",
+        "Bắc Giang"
+      ],
+      "icon": "quan-ho-bac-ninh",
+      "wardsResolution": "1658/NQ-UBTVQH15",
+      "cityResolution": "39/2026/QH16"
+    },
+    {
+      "code": "25",
+      "slug": "phu-tho",
+      "name": "Phú Thọ",
+      "fullName": "Tỉnh Phú Thọ",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Phú Thọ",
+        "Vĩnh Phúc",
+        "Hòa Bình"
+      ],
+      "icon": "cong-den-hung-nghia-linh",
+      "wardsResolution": "1676/NQ-UBTVQH15"
+    },
+    {
+      "code": "31",
+      "slug": "hai-phong",
+      "name": "Hải Phòng",
+      "fullName": "Thành phố Hải Phòng",
+      "type": "thành phố",
+      "region": "bac",
+      "mergedFrom": [
+        "Hải Phòng",
+        "Hải Dương"
+      ],
+      "icon": null,
+      "wardsResolution": "1669/NQ-UBTVQH15"
+    },
+    {
+      "code": "33",
+      "slug": "hung-yen",
+      "name": "Hưng Yên",
+      "fullName": "Tỉnh Hưng Yên",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Hưng Yên",
+        "Thái Bình"
+      ],
+      "icon": "pho-hien-hung-yen",
+      "wardsResolution": "1666/NQ-UBTVQH15"
+    },
+    {
+      "code": "37",
+      "slug": "ninh-binh",
+      "name": "Ninh Bình",
+      "fullName": "Tỉnh Ninh Bình",
+      "type": "tỉnh",
+      "region": "bac",
+      "mergedFrom": [
+        "Ninh Bình",
+        "Hà Nam",
+        "Nam Định"
+      ],
+      "icon": "trang-an",
+      "wardsResolution": "1674/NQ-UBTVQH15"
+    },
+    {
+      "code": "38",
+      "slug": "thanh-hoa",
+      "name": "Thanh Hóa",
+      "fullName": "Tỉnh Thanh Hóa",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Thanh Hóa"
+      ],
+      "icon": "thanh-nha-ho",
+      "wardsResolution": "1686/NQ-UBTVQH15"
+    },
+    {
+      "code": "40",
+      "slug": "nghe-an",
+      "name": "Nghệ An",
+      "fullName": "Tỉnh Nghệ An",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Nghệ An"
+      ],
+      "icon": "lang-sen-kim-lien",
+      "wardsResolution": "1678/NQ-UBTVQH15"
+    },
+    {
+      "code": "42",
+      "slug": "ha-tinh",
+      "name": "Hà Tĩnh",
+      "fullName": "Tỉnh Hà Tĩnh",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Hà Tĩnh"
+      ],
+      "icon": null,
+      "wardsResolution": "1665/NQ-UBTVQH15"
+    },
+    {
+      "code": "44",
+      "slug": "quang-tri",
+      "name": "Quảng Trị",
+      "fullName": "Tỉnh Quảng Trị",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Quảng Trị",
+        "Quảng Bình"
+      ],
+      "icon": "dong-phong-nha",
+      "wardsResolution": "1680/NQ-UBTVQH15"
+    },
+    {
+      "code": "46",
+      "slug": "hue",
+      "name": "Huế",
+      "fullName": "Thành phố Huế",
+      "type": "thành phố",
+      "region": "trung",
+      "mergedFrom": [
+        "Huế"
+      ],
+      "aliases": [
+        "Thừa Thiên Huế"
+      ],
+      "icon": "ngo-mon-hue",
+      "wardsResolution": "1675/NQ-UBTVQH15"
+    },
+    {
+      "code": "48",
+      "slug": "da-nang",
+      "name": "Đà Nẵng",
+      "fullName": "Thành phố Đà Nẵng",
+      "type": "thành phố",
+      "region": "trung",
+      "mergedFrom": [
+        "Đà Nẵng",
+        "Quảng Nam"
+      ],
+      "icon": "cau-rong-da-nang",
+      "wardsResolution": "1659/NQ-UBTVQH15"
+    },
+    {
+      "code": "51",
+      "slug": "quang-ngai",
+      "name": "Quảng Ngãi",
+      "fullName": "Tỉnh Quảng Ngãi",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Quảng Ngãi",
+        "Kon Tum"
+      ],
+      "icon": "cong-to-vo-ly-son",
+      "wardsResolution": "1677/NQ-UBTVQH15"
+    },
+    {
+      "code": "52",
+      "slug": "gia-lai",
+      "name": "Gia Lai",
+      "fullName": "Tỉnh Gia Lai",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Gia Lai",
+        "Bình Định"
+      ],
+      "icon": "bien-ho-pleiku",
+      "wardsResolution": "1664/NQ-UBTVQH15"
+    },
+    {
+      "code": "56",
+      "slug": "khanh-hoa",
+      "name": "Khánh Hòa",
+      "fullName": "Tỉnh Khánh Hòa",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Khánh Hòa",
+        "Ninh Thuận"
+      ],
+      "icon": "thap-ba-po-nagar",
+      "wardsResolution": "1667/NQ-UBTVQH15"
+    },
+    {
+      "code": "66",
+      "slug": "dak-lak",
+      "name": "Đắk Lắk",
+      "fullName": "Tỉnh Đắk Lắk",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Đắk Lắk",
+        "Phú Yên"
+      ],
+      "icon": "cong-chieng-dak-lak",
+      "wardsResolution": "1660/NQ-UBTVQH15"
+    },
+    {
+      "code": "68",
+      "slug": "lam-dong",
+      "name": "Lâm Đồng",
+      "fullName": "Tỉnh Lâm Đồng",
+      "type": "tỉnh",
+      "region": "trung",
+      "mergedFrom": [
+        "Lâm Đồng",
+        "Đắk Nông",
+        "Bình Thuận"
+      ],
+      "icon": "ga-da-lat",
+      "wardsResolution": "1671/NQ-UBTVQH15"
+    },
+    {
+      "code": "75",
+      "slug": "dong-nai",
+      "name": "Đồng Nai",
+      "fullName": "Thành phố Đồng Nai",
+      "type": "thành phố",
+      "region": "nam",
+      "mergedFrom": [
+        "Đồng Nai",
+        "Bình Phước"
+      ],
+      "icon": "van-mieu-tran-bien",
+      "wardsResolution": "1662/NQ-UBTVQH15",
+      "cityResolution": "30/2026/QH16"
+    },
+    {
+      "code": "79",
+      "slug": "ho-chi-minh",
+      "name": "Hồ Chí Minh",
+      "fullName": "Thành phố Hồ Chí Minh",
+      "type": "thành phố",
+      "region": "nam",
+      "mergedFrom": [
+        "Hồ Chí Minh",
+        "Bình Dương",
+        "Bà Rịa - Vũng Tàu"
+      ],
+      "aliases": [
+        "TP.HCM",
+        "HCM",
+        "Sài Gòn"
+      ],
+      "icon": "cho-ben-thanh",
+      "wardsResolution": "1685/NQ-UBTVQH15"
+    },
+    {
+      "code": "80",
+      "slug": "tay-ninh",
+      "name": "Tây Ninh",
+      "fullName": "Tỉnh Tây Ninh",
+      "type": "tỉnh",
+      "region": "nam",
+      "mergedFrom": [
+        "Tây Ninh",
+        "Long An"
+      ],
+      "icon": "toa-thanh-tay-ninh",
+      "wardsResolution": "1682/NQ-UBTVQH15"
+    },
+    {
+      "code": "82",
+      "slug": "dong-thap",
+      "name": "Đồng Tháp",
+      "fullName": "Tỉnh Đồng Tháp",
+      "type": "tỉnh",
+      "region": "nam",
+      "mergedFrom": [
+        "Đồng Tháp",
+        "Tiền Giang"
+      ],
+      "icon": null,
+      "wardsResolution": "1663/NQ-UBTVQH15"
+    },
+    {
+      "code": "86",
+      "slug": "vinh-long",
+      "name": "Vĩnh Long",
+      "fullName": "Tỉnh Vĩnh Long",
+      "type": "tỉnh",
+      "region": "nam",
+      "mergedFrom": [
+        "Vĩnh Long",
+        "Bến Tre",
+        "Trà Vinh"
+      ],
+      "icon": "van-thanh-mieu-vinh-long",
+      "wardsResolution": "1687/NQ-UBTVQH15"
+    },
+    {
+      "code": "91",
+      "slug": "an-giang",
+      "name": "An Giang",
+      "fullName": "Tỉnh An Giang",
+      "type": "tỉnh",
+      "region": "nam",
+      "mergedFrom": [
+        "An Giang",
+        "Kiên Giang"
+      ],
+      "icon": "ba-chua-xu-nui-sam",
+      "wardsResolution": "1654/NQ-UBTVQH15"
+    },
+    {
+      "code": "92",
+      "slug": "can-tho",
+      "name": "Cần Thơ",
+      "fullName": "Thành phố Cần Thơ",
+      "type": "thành phố",
+      "region": "nam",
+      "mergedFrom": [
+        "Cần Thơ",
+        "Sóc Trăng",
+        "Hậu Giang"
+      ],
+      "icon": "cho-noi-cai-rang",
+      "wardsResolution": "1668/NQ-UBTVQH15"
+    },
+    {
+      "code": "96",
+      "slug": "ca-mau",
+      "name": "Cà Mau",
+      "fullName": "Tỉnh Cà Mau",
+      "type": "tỉnh",
+      "region": "nam",
+      "mergedFrom": [
+        "Cà Mau",
+        "Bạc Liêu"
+      ],
+      "icon": "mui-ca-mau",
+      "wardsResolution": "1655/NQ-UBTVQH15"
+    }
+  ]
+}

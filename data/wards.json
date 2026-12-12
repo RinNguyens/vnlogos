@@ -1,0 +1,96 @@
+{
+  "asOf": null,
+  "source": null,
+  "wards": [],
+  "fixture": {
+    "note": "TEST ONLY. Twelve wards copied by hand from the signed decree to test the address code. Never shipped: scripts/build.mjs reads only `wards`, which stays empty until scripts/address-import.mjs fills it from the official list.",
+    "source": "Quyết định 19/2025/QĐ-TTg, Phụ lục II (as signed, 30/6/2025): https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/7/19ttg.signed.pdf",
+    "asOf": "2025-07-01",
+    "wards": [
+      {
+        "code": "00004",
+        "name": "Ba Đình",
+        "type": "phường",
+        "provinceCode": "01",
+        "pdfPage": 6
+      },
+      {
+        "code": "00008",
+        "name": "Ngọc Hà",
+        "type": "phường",
+        "provinceCode": "01",
+        "pdfPage": 6
+      },
+      {
+        "code": "00070",
+        "name": "Hoàn Kiếm",
+        "type": "phường",
+        "provinceCode": "01",
+        "pdfPage": 6
+      },
+      {
+        "code": "00190",
+        "name": "Ô Chợ Dừa",
+        "type": "phường",
+        "provinceCode": "01",
+        "pdfPage": 6
+      },
+      {
+        "code": "00226",
+        "name": "Văn Miếu - Quốc Tử Giám",
+        "type": "phường",
+        "provinceCode": "01",
+        "pdfPage": 6
+      },
+      {
+        "code": "10183",
+        "name": "Thường Tín",
+        "type": "xã",
+        "provinceCode": "01",
+        "pdfPage": 10
+      },
+      {
+        "code": "10369",
+        "name": "Ứng Thiên",
+        "type": "xã",
+        "provinceCode": "01",
+        "pdfPage": 10
+      },
+      {
+        "code": "10489",
+        "name": "Hương Sơn",
+        "type": "xã",
+        "provinceCode": "01",
+        "pdfPage": 10
+      },
+      {
+        "code": "07054",
+        "name": "Quảng La",
+        "type": "xã",
+        "provinceCode": "22",
+        "pdfPage": 39
+      },
+      {
+        "code": "07060",
+        "name": "Thống Nhất",
+        "type": "xã",
+        "provinceCode": "22",
+        "pdfPage": 39
+      },
+      {
+        "code": "06994",
+        "name": "Vân Đồn",
+        "type": "đặc khu",
+        "provinceCode": "22",
+        "pdfPage": 39
+      },
+      {
+        "code": "07192",
+        "name": "Cô Tô",
+        "type": "đặc khu",
+        "provinceCode": "22",
+        "pdfPage": 39
+      }
+    ]
+  }
+}
