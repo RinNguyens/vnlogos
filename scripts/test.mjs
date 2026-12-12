@@ -338,6 +338,27 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   console.log("ok · MCP server (search, info, add, match over stdio)");
 }
 
+// server.json, the official MCP registry listing: the registry fetches registry.npmjs.org/vnlogos/<version>
+// and refuses the listing unless that package's mcpName is the server name, so both must agree with package.json.
+{
+  const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+  const server = JSON.parse(readFileSync(join(pkgDir, "server.json"), "utf8"));
+  assert.equal(server.version, pkg.version, "server.json version = package.json version (npm run build syncs it)");
+  assert.equal(server.name, pkg.mcpName, "server.json name = package.json mcpName");
+  assert.match(server.name, /^io\.github\.RinNguyens\/[a-zA-Z0-9._-]+$/, "GitHub sign-in only grants io.github.RinNguyens/*");
+  assert.match(server.$schema, /^https:\/\/static\.modelcontextprotocol\.io\/schemas\/\d{4}-\d{2}-\d{2}\/server\.schema\.json$/);
+  assert.ok(server.description.length <= 100, "registry caps description at 100 characters");
+  assert.equal(server.packages.length, 1);
+  const [npm] = server.packages;
+  assert.deepEqual(
+    [npm.registryType, npm.identifier, npm.version, npm.transport.type],
+    ["npm", pkg.name, pkg.version, "stdio"],
+    "server.json points at this npm package and version, over stdio",
+  );
+  assert.deepEqual(npm.packageArguments, [{ type: "positional", value: "mcp" }], "runs as `npx vnlogos mcp`");
+  console.log(`ok · server.json (${server.name} ${server.version})`);
+}
+
 // The Agent Skill: valid front matter, ships in the package, and the Claude Code plugin finds it.
 {
   const skill = readFileSync(join(pkgDir, "skills/vnlogos/SKILL.md"), "utf8");
