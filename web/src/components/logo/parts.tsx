@@ -23,8 +23,10 @@ export const FRAME = "mx-auto max-w-[1180px] border-x"
 export const SEC = "border-t px-4 py-12 sm:px-8 md:py-16"
 
 // ---- Page head
-export function PageHead({ back, crumbs, title, titleLang, desc, website }: {
+export function PageHead({ back, crumbs, title, titleLang, desc, website, mark }: {
   back: string; crumbs: [string, string][]; title: string; titleLang?: string; desc: string; website?: string
+  /** Beside the website pill: the verified mark of an official brand page (components/logo/verified.tsx). */
+  mark?: ReactNode
 }) {
   const t = useT()
   const last = crumbs.length - 1
@@ -49,7 +51,12 @@ export function PageHead({ back, crumbs, title, titleLang, desc, website }: {
         </BreadcrumbList>
       </Breadcrumb>
       <h1 lang={titleLang} className="mt-6 mb-3 text-[clamp(34px,4.4vw,50px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">{title}</h1>
-      {website && <SiteBadge url={website} />}
+      {(website || mark) && (
+        <div className="mb-4 flex flex-wrap items-center gap-2 text-[13.5px]">
+          {website && <SiteBadge url={website} />}
+          {mark}
+        </div>
+      )}
       <p className="max-w-[42em] text-[15.5px] text-muted-foreground">{desc}</p>
     </div>
   )
@@ -76,19 +83,17 @@ function Seal() {
 function SiteBadge({ url }: { url: string }) {
   const t = useT()
   return (
-    <div className="mb-4 flex flex-wrap items-center gap-2 text-[13.5px]">
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <a href={url} rel="noopener" target="_blank"
-            className="lg-official group inline-flex items-center gap-2 rounded-full border bg-card py-[3px] pr-3 pl-[3px] font-medium text-foreground transition-colors outline-none hover:border-vermilion/50 focus-visible:ring-3 focus-visible:ring-ring/50">
-            <Seal />
-            <span className="sr-only">{t("Official website:", "Website chính thức:")} </span>{siteLabel(url)}
-            <ArrowUpRightIcon className="size-[13px] text-muted-foreground transition-transform group-hover:translate-x-px group-hover:-translate-y-px" aria-hidden="true" />
-          </a>
-        </TooltipTrigger>
-        <TooltipContent>{t("Official website, checked by vnlogos", "Website chính thức, vnlogos đã kiểm tra")}</TooltipContent>
-      </Tooltip>
-    </div>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <a href={url} rel="noopener" target="_blank"
+          className="lg-official group inline-flex items-center gap-2 rounded-full border bg-card py-[3px] pr-3 pl-[3px] font-medium text-foreground transition-colors outline-none hover:border-vermilion/50 focus-visible:ring-3 focus-visible:ring-ring/50">
+          <Seal />
+          <span className="sr-only">{t("Official website:", "Website chính thức:")} </span>{siteLabel(url)}
+          <ArrowUpRightIcon className="size-[13px] text-muted-foreground transition-transform group-hover:translate-x-px group-hover:-translate-y-px" aria-hidden="true" />
+        </a>
+      </TooltipTrigger>
+      <TooltipContent>{t("Official website, checked by vnlogos", "Website chính thức, vnlogos đã kiểm tra")}</TooltipContent>
+    </Tooltip>
   )
 }
 

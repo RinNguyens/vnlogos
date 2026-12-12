@@ -245,6 +245,33 @@ npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql    
 Run both before deploying a Worker that has `commission.js`: the sponsor slot count reads
 `orders.kind`. In SePay, add the prefix `VNV` (6 digits) beside `VNL`.
 
+## Official brand pages (claims)
+
+`claim.js` lets a brand claim its page on `/claim/` by proving it owns its domain. Settings and the
+switch `open` are in `web/src/content/claim.json` (read by the page too). While `open` is `false`,
+every `/api/claim/*` call answers 403 `closed`; without the secret `CLAIM_SECRET`, 503. No D1 table:
+nothing about a claim is stored, and the owner's mail is the only record.
+
+1. `POST /api/claim/token` with `{ brand }` (and `domain` for a brand with more than one) answers the
+   record to add: `TXT _vnlogos-claim.<domain> "vnlogos-claim=<token>"`. The token is the first 32 hex
+   digits of HMAC-SHA256(`CLAIM_SECRET`, `brand|domain|YYYY-MM`), the month in Vietnam time; this month's
+   and last month's are accepted. The domain must be the host of the brand's `website` (a bank's
+   `cardsUrl` too), without `www.` (`worker/claim-domains.js`); anything else is 400 `domain`.
+2. `POST /api/claim/check` reads the record through Cloudflare's DNS over HTTPS
+   (`https://cloudflare-dns.com/dns-query`, JSON): 200 `ok`, 409 `dns-missing` or `dns-wrong`, 502
+   `dns-lookup` if DNS can't be asked.
+3. `POST /api/claim/submit` checks the record again, then the contact name, a work email on the brand's
+   site, up to six SVG/PNG links on the brand's site and/or a press-kit link, up to six colours, a note,
+   and the tick. It mails the owner (reply-to the claimant) with everything and the `verified` lines to
+   paste, and answers a reference `CLM` + 6 digits. A failed mail is a 502, never a silent success.
+
+Review is by hand: add `"verified": { "domain": "…", "date": "YYYY-MM-DD" }` (and `guidelines`, a press-kit
+link, if they sent one) to the brand in `data/brands.json` or `data/banks.json`, with any new files and
+colours, in a PR. `scripts/build.mjs` refuses a `verified.domain` that is not the brand's own.
+
+Before opening, once: `npx wrangler@4 secret put CLAIM_SECRET` (a long random string, e.g.
+`openssl rand -hex 32`). Changing it later voids every token already handed out.
+
 ## Local preview
 
 ```bash

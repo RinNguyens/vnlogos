@@ -13,9 +13,22 @@ class LogoFile(TypedDict):
     bytes: int
 
 
+class _VerifiedOptional(TypedDict, total=False):
+    guidelines: str
+
+
+class Verified(_VerifiedOptional):
+    """An official brand page: the brand proved it owns ``domain`` by a DNS TXT record (vnlogos.com/claim/)."""
+
+    domain: str
+    date: str
+    """The day the claim was reviewed, ``YYYY-MM-DD``."""
+
+
 class _BrandOptional(TypedDict, total=False):
     notWith: list[str]
     website: str
+    verified: Verified
 
 
 class Brand(_BrandOptional):
@@ -38,6 +51,7 @@ class BankLogos(TypedDict, total=False):
 
 class _BankOptional(TypedDict, total=False):
     website: str
+    verified: Verified
 
 
 class Bank(_BankOptional):

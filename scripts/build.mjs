@@ -20,6 +20,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "nod
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkProvinces, checkWards } from "./address-check.mjs";
+import { checkVerified } from "../worker/claim-domains.js";
 import { iconSet } from "./iconify.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -139,6 +140,9 @@ for (const [kind, list] of [["bank", banksData], ["brand", brandsData]]) for (co
   try { u = new URL(e.website); } catch {}
   if (!u || u.protocol !== "https:" || u.search || u.hash || u.username) errors.push(`${kind} ${e.id}: website must be an https URL without a query`);
 }
+// Official brand pages: `verified` is added by hand after a claim is reviewed (vnlogos.com/claim/,
+// worker/claim.js). It names the domain that proved itself by DNS, which must be the brand's own.
+for (const [kind, list] of [["bank", banksData], ["brand", brandsData]]) for (const e of list) errors.push(...checkVerified(`${kind} ${e.id}`, e));
 /** WCAG contrast ratio of two "#RRGGBB" colours. */
 function contrast(x, y) {
   const lum = (hex) => {
@@ -359,6 +363,16 @@ export interface LogoFile {
   bytes: number;
 }
 
+/** An official brand page: the brand proved it owns \`domain\` (a DNS TXT record) and its files were checked. */
+export interface Verified {
+  /** The brand's own domain, the one that proved itself: "gs25.com.vn". */
+  domain: string;
+  /** The day the claim was reviewed, YYYY-MM-DD. */
+  date: string;
+  /** The brand's own guidelines or press kit, when it sent one. */
+  guidelines?: string;
+}
+
 export interface Brand {
   id: BrandId;
   name: string;
@@ -375,6 +389,8 @@ export interface Brand {
   category: string;
   /** The brand's official homepage in Vietnam. */
   website?: string;
+  /** Set once the brand has claimed its page and proved its domain (vnlogos.com/claim/). */
+  verified?: Verified;
   /** Square PNG tile. */
   logo: LogoFile | null;
 }
@@ -390,6 +406,8 @@ export interface Bank {
   cardsUrl: string;
   /** The bank's official homepage. */
   website?: string;
+  /** Set once the bank has claimed its page and proved its domain (vnlogos.com/claim/). */
+  verified?: Verified;
   /** \`color\` as published; \`mono\` is a mask source for one-colour drawing (see oneColour). */
   logos: { color?: LogoFile; mono?: LogoFile };
   /** True when the logo can be drawn in one colour by using \`logos.mono ?? logos.color\` as a mask. */
