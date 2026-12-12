@@ -108,6 +108,8 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 | `vnlogos check [dir]` | Finds the components `add` wrote and the files `copy` wrote that a newer release changed, and prints the `add` or `copy` command to update them. Exits with 1 when something is out of date, so `npx vnlogos@latest check` works in CI. `--json` for scripts. What changed is on [vnlogos.com/changes](https://vnlogos.com/changes/) ([Atom feed](https://vnlogos.com/changes.xml)). |
 | `vnlogos mcp` | Runs the [MCP server](#mcp-server) over stdio for Claude Code, Cursor, Copilot and other AI tools. |
 
+On GitHub, the [vnlogos check action](action/README.md) runs `check` on every pull request and comments when it ships an outdated bank or brand logo: `uses: RinNguyens/vnlogos/action@main`.
+
 Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. Other props go to the `<img>`.
 
 ## AI agents
