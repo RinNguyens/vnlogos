@@ -13,6 +13,8 @@
 //                        package's matchBrand(), for apps that are not in JavaScript. GET ?q= (up to 50) or
 //                        POST a JSON array (up to 1,000 with an API key); worker/match.js
 //   /stats/match/        the owner's view of statement lines that matched nothing and of use per API key
+//   /strip.svg           a payment strip ("Chấp nhận thanh toán") as one self-contained image, for shops
+//                        that paste HTML: the /payments/ maker's query, drawn by its own code; worker/strip.js
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by SePay (worker/sponsor.js)
 //   every page           served from the assets as before; a fetch by an AI crawler (GPTBot, ClaudeBot...)
@@ -23,6 +25,7 @@
 
 import { sponsorRoutes, visitorMeta } from "./sponsor.js";
 import { matchRoutes, matchAdmin } from "./match.js";
+import { stripRoute } from "./strip.js";
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -43,6 +46,7 @@ export default {
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
     if (url.pathname === "/api/open.json") return openNumbers(req, env, ctx, url);
     if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
+    if (url.pathname === "/strip.svg") return stripRoute(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
