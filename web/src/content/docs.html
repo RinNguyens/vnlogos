@@ -18,6 +18,7 @@
       <a href="#vue-svelte">Vue and Svelte</a>
       <a href="#native">Swift and Android</a>
       <a href="#python">Python</a>
+      <a href="#vietqr">VietQR</a>
       <a href="#dishes">Dishes</a>
       <a href="#lines">Line icons</a>
       <a href="#tech">Tech logos</a>
@@ -173,6 +174,7 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>Other ways the name is printed on receipts and statements.</td></tr>
         <tr><td><code>category</code></td><td>The kind of merchant.</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>A bank's two logo colours.</td></tr>
+        <tr><td><code>bin</code></td><td>The bank's six-digit NAPAS id, which a VietQR transfer code names it by. See <a href="#vietqr">VietQR</a>.</td></tr>
         <tr><td><code>logos.color</code></td><td>The bank's logo file as published.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>To draw a bank logo in one colour, use <code>logos.mono ?? logos.color</code> as a mask. <code>mono</code> exists only where the colour file has a detail a fill would cover. <code>oneColour</code> is false when the file sits on a solid box.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>The bank's credit card page.</td></tr>
@@ -314,6 +316,27 @@ inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentCol
     <p><code>data_uri()</code> is for HTML email, PDF reports and notebooks; <code>inline_svg()</code> gives markup that takes the text colour around it. <code>read_logo()</code> returns the file's bytes. To tag a whole statement with pandas:</p>
     <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
     <p>Entries are dictionaries with the same keys as the npm package, typed as <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> and <code>Tech</code>. The full API is in the <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">Python README</a>.</p>
+
+    <h2 id="vietqr">VietQR</h2>
+    <p><code>vnlogos/vietqr</code> writes and reads the text inside a VietQR bank-transfer code, the one any Vietnamese bank app scans. Each bank's NAPAS BIN is its <code>bin</code> field, next to its logo. Draw the text with any QR library.</p>
+    <pre class="x" data-title="vietqr.ts" data-lang="js">import { vietqr, parseVietqr, bankForVietqr } from "vnlogos/vietqr";
+
+const text = vietqr({ bank: "vcb", account: "0123456789", amount: 45000, note: "Cà phê" });
+parseVietqr(text);         // { bin: "970436", bank: "vcb", account: "0123456789", amount: 45000, note: "Ca phe" }
+bankForVietqr("970436");   // { id: "vcb", name: "Vietcombank", bin: "970436", logo: "banks/vcb.svg" }</pre>
+    <ul>
+      <li><code>bank</code> is a vnlogos bank id or any six-digit BIN. Leave out <code>amount</code> for a code the payer fills in.</li>
+      <li>The note is folded to plain ASCII and cut to 25 characters, as bank apps expect.</li>
+      <li><code>vietqr()</code> returns <code>null</code> for an unknown bank or an account that is not 4 to 19 letters and digits.</li>
+      <li><code>bankForVietqr()</code> takes an id, a BIN or a name (<code>"MBBank"</code>, <code>"Nam A Bank"</code>); <code>crcOk()</code> checks a scanned code.</li>
+    </ul>
+    <p>Python has the same functions in <code>vnlogos.vietqr</code>, with the same output byte for byte:</p>
+    <pre class="x" data-title="vietqr.py" data-lang="py">from vnlogos.vietqr import bank_for_vietqr, parse_vietqr, vietqr
+
+text = vietqr("vcb", "0123456789", amount=45000, note="Cà phê")
+parse_vietqr(text)["bank"]          # "vcb"
+bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"</pre>
+    <p>The <a href="../qr/">shop QR stand maker</a> is built on it.</p>
 
     <h2 id="dishes">Dishes</h2>
     <p>{{DISHES}} dishes from the three regions, drawn for vnlogos. Each has an icon (<code>dishes/&lt;id&gt;.svg</code>, the dish on a clear ground) and a seal (<code>dishes/&lt;id&gt;-seal.svg</code>, a round stamp with its name and hometown). Both are SVG, 200 × 200.</p>
