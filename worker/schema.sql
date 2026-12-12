@@ -6,6 +6,9 @@
 
 -- One order per "Pay" click: a payment code (VNL + 6 digits) the buyer writes in the transfer, and
 -- a secret token that opens the after-payment form. `paid` adds up every transfer with the code.
+-- `kind` is what was bought: 'sponsor' (a card; `days` it runs) or 'commission' (a hand-drawn set
+-- from /dat-ve/, code VNV + 6 digits; `days` is the turnaround in working days). A database made
+-- before December 2026 gets the column from worker/migrations/2026-12-commission.sql, run once.
 CREATE TABLE IF NOT EXISTS orders (
   code     TEXT PRIMARY KEY,
   token    TEXT NOT NULL,
@@ -16,7 +19,8 @@ CREATE TABLE IF NOT EXISTS orders (
   status   TEXT NOT NULL DEFAULT 'pending', -- pending, paid
   paid     INTEGER NOT NULL DEFAULT 0,
   created  TEXT NOT NULL,
-  paid_at  TEXT
+  paid_at  TEXT,
+  kind     TEXT NOT NULL DEFAULT 'sponsor'
 );
 
 -- Every incoming transfer SePay sent, once (its `id` is unique), matched to an order or not.
@@ -46,6 +50,18 @@ CREATE TABLE IF NOT EXISTS sponsors (
   updated  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sponsors_running ON sponsors (status, from_day, to_day);
+
+-- The brief of a hand-drawn set (/dat-ve/, worker/commission.js), one per commission order: the
+-- package, what to draw, up to five reference links, and the email the files go to. Nothing else
+-- about the buyer. Cleared by hand once the files are delivered (see the migration file).
+CREATE TABLE IF NOT EXISTS commissions (
+  code     TEXT PRIMARY KEY REFERENCES orders(code),
+  package  TEXT NOT NULL,
+  brief    TEXT NOT NULL,
+  refs     TEXT NOT NULL DEFAULT '',
+  email    TEXT NOT NULL,
+  created  TEXT NOT NULL
+);
 
 -- ---------- Statement matching (/api/match, worker/match.js) ----------
 

@@ -127,6 +127,27 @@ assert.equal(meta.brands.length, esm.brands.length);
 assert.equal(meta.dishes.length, esm.dishes.length);
 console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inline exports`);
 
+// The line icons as an Iconify set, "vnlogos/iconify" (scripts/iconify.mjs): every icon, in currentColor,
+// grouped by province. @iconify/utils checks it further in scripts/svg/iconify.mjs, run here when installed.
+{
+  const req = createRequire(join(pkgDir, "package.json"));
+  const set = req("vnlogos/iconify");
+  assert.deepEqual(req("vnlogos/iconify/vnlogos-lines.json"), set);
+  assert.equal(set.prefix, "vnlogos-lines");
+  assert.equal(set.width, 24);
+  assert.equal(set.info.total, esm.lines.length);
+  assert.equal(set.info.license.spdx, "MIT");
+  assert.deepEqual(Object.keys(set.icons), esm.lines.map((l) => l.id), "one icon per line icon");
+  assert.deepEqual(Object.values(set.categories).flat().sort(), esm.lines.map((l) => l.id).sort(), "every icon in one category");
+  for (const [id, icon] of Object.entries(set.icons)) {
+    assert.ok(icon.body.startsWith('<g fill="none" stroke="currentColor"') && !/<(svg|title|text|image|style|script)\b|#[0-9a-f]{3,6}\b/i.test(icon.body), `iconify ${id}: drawing in currentColor only`);
+  }
+  if (existsSync(join(pkgDir, "scripts/svg/node_modules/@iconify/utils"))) {
+    const { execFileSync } = await import("node:child_process");
+    process.stdout.write(execFileSync("node", [join(pkgDir, "scripts/svg/iconify.mjs")]).toString());
+  } else console.log("ok · Iconify set (pnpm --dir scripts/svg install to check it with @iconify/utils too)");
+}
+
 // CLI: `add` writes components, refuses unknown ids and logos without a file.
 {
   const { execFileSync, spawnSync } = await import("node:child_process");

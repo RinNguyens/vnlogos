@@ -1,0 +1,77 @@
+{
+  "name": "vnlogos",
+  "displayName": "vnlogos — Vietnamese Logos",
+  "description": "Completion and previews for vnlogos ids: Vietnamese bank, brand and dish logos, line icons of every province and tech logos, in React, Vue, Svelte and HTML.",
+  "version": "0.1.0",
+  "publisher": "rinnguyens",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "homepage": "https://vnlogos.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RinNguyens/vnlogos.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/RinNguyens/vnlogos/issues"
+  },
+  "categories": [
+    "Snippets",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "vnlogos",
+    "vietnam",
+    "logos",
+    "icons",
+    "bank logos",
+    "line icons",
+    "tech logos",
+    "react",
+    "vue",
+    "svelte"
+  ],
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:typescriptreact",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onLanguage:vue",
+    "onLanguage:svelte",
+    "onLanguage:html"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vnlogos.insertLogo",
+        "title": "Insert Logo…",
+        "category": "vnlogos"
+      },
+      {
+        "command": "vnlogos.refresh",
+        "title": "Refresh Logo Catalogue",
+        "category": "vnlogos"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p . && node esbuild.mjs",
+    "build": "node esbuild.mjs --production",
+    "watch": "node esbuild.mjs --watch",
+    "test": "node esbuild.mjs --tests && node --test \"out/test/*.test.mjs\"",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.95.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

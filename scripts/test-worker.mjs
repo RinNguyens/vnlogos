@@ -1,8 +1,12 @@
-// Tests for the Worker (worker/index.js, worker/sponsor.js, worker/match.js): sponsor-card orders, SePay
-// payments, the card form, slots, the owner's turn-off link, the /stats sign-in and /e counter, and
+// Tests for the Worker (worker/index.js, worker/sponsor.js, worker/commission.js, worker/match.js): sponsor-card
+// orders, SePay payments, the card form, slots, the owner's turn-off link, hand-drawn sets from /dat-ve/
+// (closed, open, full, paid), the /stats sign-in and /e counter, and
 // /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
-// and /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out).
-// Run: npm run test:worker (Node 22.15 or later: it uses node:sqlite and module.registerHooks).
+// /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
+// and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
+// every parameter, escaping and caching.
+// Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
+// web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
 // Nothing here talks to Cloudflare. The bindings are small stand-ins: D1 is an in-memory SQLite
 // database loaded with worker/schema.sql, so every SQL statement in the Worker really runs; R2,
@@ -434,6 +438,209 @@ test("sponsor routes: 503 without the database, 404 for unknown paths", async ()
   assert.equal((await call(fresh(), "/api/sponsor/nothing")).status, 404);
 });
 
+// ---------- Đặt vẽ riêng: hand-drawn sets (worker/commission.js) ----------
+
+// The settings object the Worker reads (same module), opened and closed by each test.
+const commission = (await import(new URL("web/src/content/commission.json", root))).default;
+const { commissionRoutes } = await import(new URL("worker/commission.js", root));
+const PKG = commission.packages[0];
+
+async function ccall(env, path, init = {}) {
+  const later = [];
+  const req = new Request(SITE + path, init);
+  const res = await commissionRoutes(req, env, { waitUntil: (p) => later.push(p) }, new URL(req.url));
+  await Promise.all(later);
+  return res;
+}
+const brief = (fields = {}) => ({
+  package: PKG.id, lang: "vi", agree: true, email: "buyer@example.com",
+  brief: "Quán bún chả Hàng Mành: bún, chả, nước chấm, rổ rau, quạt nan, biển quán.",
+  refs: "https://example.com/quan.jpg\nhttps://maps.example.com/x", ...fields,
+});
+const commissionOrder = async (env, fields) => {
+  const res = await ccall(env, "/api/commission/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(brief(fields)) });
+  return { res, order: await res.json() };
+};
+/** Runs `fn` with the settings changed, and puts them back. */
+async function withSettings(change, fn) {
+  const before = structuredClone(commission);
+  Object.assign(commission, change);
+  try { await fn(); } finally { for (const k of Object.keys(commission)) delete commission[k]; Object.assign(commission, before); }
+}
+const opened = (fn) => withSettings({ open: true }, fn);
+
+test("commission: while `open` is false, nothing can be ordered", async () => {
+  assert.equal(commission.open, false, "the committed settings keep it closed until Rin sets prices");
+  const env = fresh();
+  assert.deepEqual(await (await ccall(env, "/api/commission/open")).json(), { open: false, left: 0, perMonth: commission.perMonth, next: null });
+  const { res, order } = await commissionOrder(env);
+  assert.equal(res.status, 403);
+  assert.equal(order.error, "closed");
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM commissions").get().n, 0);
+});
+
+test("commission: an order keeps the brief, with its own code, price and VietQR", () => opened(async () => {
+  const env = fresh();
+  const { res, order } = await commissionOrder(env);
+  assert.equal(res.status, 200);
+  assert.match(order.code, new RegExp(`^${commission.prefix}\\d{6}$`));
+  assert.notEqual(commission.prefix, offer.prefix, "told apart from sponsor cards in the bank app");
+  assert.match(order.token, /^[0-9a-f]{32}$/);
+  assert.equal(order.amount, PKG.vnd);
+  assert.equal(order.package, PKG.id);
+  assert.equal(order.status, "pending");
+  const qr = new URL(order.qr);
+  assert.equal(qr.searchParams.get("des"), order.code);
+  assert.equal(qr.searchParams.get("amount"), String(PKG.vnd));
+  const o = row(env, "orders", order.code);
+  assert.equal(o.kind, "commission");
+  assert.equal(o.days, PKG.days);
+  const c = row(env, "commissions", order.code);
+  assert.deepEqual([c.package, c.email, c.refs], [PKG.id, "buyer@example.com", "https://example.com/quan.jpg\nhttps://maps.example.com/x"]);
+  assert.match(c.brief, /^Quán bún chả/);
+  assert.equal(env.visits[0][1], order.code, "minkview ties the order to the visit");
+  assert.equal(env.mails.length, 0, "nobody is mailed before the money comes in");
+
+  const st = await ccall(env, `/api/commission/status?code=${order.code}&t=${order.token}`);
+  assert.equal(st.status, 200);
+  const body = await st.json();
+  assert.equal(body.status, "pending");
+  assert.equal(body.token, undefined, "the token is never sent back");
+  assert.equal(body.email, undefined, "nor the brief");
+  assert.equal((await ccall(env, `/api/commission/status?code=${order.code}&t=${"0".repeat(32)}`)).status, 404);
+  assert.equal((await call(env, `/api/sponsor/status?code=${order.code}&t=${order.token}`)).status, 404, "not a sponsor order");
+  for (const p of commission.packages) assert.equal((await commissionOrder(env, { package: p.id })).order.amount, p.vnd);
+}));
+
+test("commission: bad input is refused and nothing is stored", () => opened(async () => {
+  const env = fresh();
+  const refused = async (fields, error) => {
+    const { res, order } = await commissionOrder(env, fields);
+    assert.equal(res.status, 400, JSON.stringify(fields));
+    assert.equal(order.error, error, JSON.stringify(fields));
+  };
+  await refused({ package: "logo" }, "package");
+  await refused({ package: undefined }, "package");
+  await refused({ brief: "  quán  " }, "brief");
+  await refused({ refs: "javascript:alert(1)" }, "refs");
+  await refused({ refs: "ftp://example.com/a" }, "refs");
+  await refused({ refs: "not a link" }, "refs");
+  await refused({ refs: Array.from({ length: 6 }, (_, i) => `https://example.com/${i}`).join("\n") }, "refs");
+  await refused({ email: "not-an-email" }, "email");
+  await refused({ email: "" }, "email");
+  await refused({ agree: undefined }, "agree");
+  await refused({ agree: "true" }, "agree");
+  const notJson = await ccall(env, "/api/commission/order", { method: "POST", headers: { origin: SITE }, body: "package=seal" });
+  assert.equal(notJson.status, 400);
+  assert.equal((await ccall(env, "/api/commission/order")).status, 405);
+  assert.equal((await ccall(env, "/api/commission/order", { method: "POST", headers: { origin: "https://evil.example" }, body: JSON.stringify(brief()) })).status, 403);
+  assert.equal((await ccall(fresh({ ORDER_LIMIT: { limit: async () => ({ success: false }) } }), "/api/commission/order", { method: "POST", headers: { origin: SITE }, body: JSON.stringify(brief()) })).status, 429);
+  assert.equal((await ccall(fresh({ DB: undefined }), "/api/commission/open")).status, 503);
+  assert.equal((await ccall(env, "/api/commission/nothing")).status, 404);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
+  assert.equal((await commissionOrder(env, { refs: "" })).res.status, 200, "links are optional");
+}));
+
+test("commission: long and odd text is trimmed, lines kept, links deduplicated", () => opened(async () => {
+  const env = fresh();
+  const { order } = await commissionOrder(env, {
+    brief: `Dòng một\u0000\r\nDòng hai\n\n\n\n\nDòng ba ${"x".repeat(2000)}`,
+    refs: ["https://example.com/a", "https://example.com/a"],
+    email: ` ${"b".repeat(110)}@example.com `,
+  });
+  const c = row(env, "commissions", order.code);
+  assert.equal(c.brief.length, 1200);
+  assert.ok(c.brief.startsWith("Dòng một \nDòng hai\n\nDòng ba"));
+  assert.equal(c.refs, "https://example.com/a");
+  assert.ok(c.email.length <= 120);
+}));
+
+test("commission: the SePay webhook marks it paid and tells Rin, with the brief and a reply-to", () => opened(async () => {
+  const env = fresh();
+  const { order } = await commissionOrder(env, { lang: "en" });
+  const digits = order.code.slice(commission.prefix.length);
+  await sepay(env, { id: 9001, transferAmount: 100000, content: `MBVCB.1 ${commission.prefix.toLowerCase()} ${digits} ve` });
+  assert.equal(row(env, "orders", order.code).status, "pending", "a part of the amount");
+  assert.match(env.mails[0].subject, new RegExp(`${order.code} mới nhận`));
+  await sepay(env, { id: 9002, transferAmount: PKG.vnd - 100000, description: `${order.code}` });
+  const o = row(env, "orders", order.code);
+  assert.equal(o.status, "paid");
+  assert.equal(o.paid, PKG.vnd);
+  assert.ok(o.paid_at);
+  const mail = env.mails.at(-1);
+  assert.equal(mail.to, "owner@example.com");
+  assert.equal(mail.replyTo, "buyer@example.com");
+  assert.match(mail.subject, new RegExp(`đặt vẽ ${order.code} đã thanh toán`));
+  assert.match(mail.subject, new RegExp(PKG.name.vi));
+  assert.doesNotMatch(mail.subject, /QUÁ/);
+  assert.match(mail.text, /Quán bún chả/);
+  assert.match(mail.text, /https:\/\/example\.com\/quan\.jpg/);
+  assert.match(mail.text, new RegExp(`/dat-ve/pay/\\?code=${order.code}&t=${order.token}`));
+  assert.equal(env.mails.filter((m) => m.to === "buyer@example.com").length, 0, "no receipt while buyerMail is off");
+  assert.deepEqual(env.revenue.map((r) => [r.customer, r.amount, r.meta.product]), [[order.code, 100000, "commission"], [order.code, PKG.vnd - 100000, "commission"]]);
+  assert.equal((await (await ccall(env, `/api/commission/status?code=${order.code}&t=${order.token}`)).json()).status, "paid");
+  await sepay(env, { id: 9002, transferAmount: PKG.vnd, content: order.code }); // SePay sends it again
+  assert.equal(row(env, "orders", order.code).paid, PKG.vnd);
+  assert.equal((await running(env)).taken, 0, "a paid commission holds no sponsor slot");
+}));
+
+test("commission: with buyerMail on, the buyer gets a receipt in their language", () => withSettings({ open: true, buyerMail: true }, async () => {
+  const env = fresh();
+  const { order } = await commissionOrder(env, { lang: "en" });
+  await sepay(env, { transferAmount: PKG.vnd, content: order.code });
+  const receipt = env.mails.find((m) => m.to === "buyer@example.com");
+  assert.ok(receipt);
+  assert.match(receipt.subject, /payment received/);
+  assert.equal(receipt.replyTo, "owner@example.com");
+  assert.match(receipt.text, new RegExp(`vnlogos.com/dat-ve/pay/\\?code=${order.code}`));
+}));
+
+test("commission: full once the month's paid orders reach the cap, open again next month", () => withSettings({ open: true, perMonth: 2 }, async () => {
+  const env = fresh();
+  const open = [];
+  for (let i = 0; i < 3; i++) open.push((await commissionOrder(env)).order); // unpaid orders hold nothing
+  assert.equal((await (await ccall(env, "/api/commission/open")).json()).left, 2);
+  for (const o of open) await sepay(env, { transferAmount: PKG.vnd, content: o.code });
+  const paid = env.mails.filter((m) => /đã thanh toán/.test(m.subject));
+  assert.deepEqual(paid.map((m) => /QUÁ SỐ SUẤT/.test(m.subject)), [false, false, true], "the third payment is flagged to refund or move");
+  const av = await (await ccall(env, "/api/commission/open")).json();
+  assert.deepEqual(av, { open: true, left: 0, perMonth: 2, next: "2030-04-01" });
+  const { res, order } = await commissionOrder(env);
+  assert.equal(res.status, 409);
+  assert.deepEqual(order, { error: "full", next: "2030-04-01" });
+  // 1 April, 00:30 in Vietnam: a new month.
+  mock.timers.setTime(Date.parse("2030-03-31T17:30:00Z"));
+  assert.equal((await (await ccall(env, "/api/commission/open")).json()).left, 2);
+  assert.equal((await commissionOrder(env)).res.status, 200);
+}));
+
+test("commission: sponsor cards behave as before beside it", () => opened(async () => {
+  const env = fresh();
+  const { order: drawing } = await commissionOrder(env);
+  await sepay(env, { transferAmount: PKG.vnd, content: drawing.code });
+  const { order: card } = await newOrder(env);
+  assert.match(card.code, new RegExp(`^${offer.prefix}\\d{6}$`));
+  assert.equal(row(env, "orders", card.code).kind, "sponsor");
+  assert.equal((await ccall(env, `/api/commission/status?code=${card.code}&t=${card.token}`)).status, 404, "not a commission");
+  await pay(env, card);
+  assert.equal(row(env, "orders", card.code).status, "paid");
+  assert.match(env.mails.at(-1).subject, new RegExp(`^vnlogos: ${card.code} đã thanh toán`));
+  assert.equal((await submit(env, card)).status, 200);
+  assert.equal((await running(env)).taken, 1, "only the sponsor card holds a slot");
+  assert.equal((await post(env, "/api/sponsor/submit", (() => { const f = new FormData(); f.set("code", drawing.code); f.set("t", drawing.token); return f; })())).status, 404, "a paid drawing can't become a card");
+}));
+
+test("commission: the migration adds `kind` to an old orders table, every old order a sponsor card", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE orders (code TEXT PRIMARY KEY, token TEXT NOT NULL, amount INTEGER NOT NULL, days INTEGER NOT NULL, promo TEXT, lang TEXT NOT NULL DEFAULT 'vi', status TEXT NOT NULL DEFAULT 'pending', paid INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, paid_at TEXT)");
+  db.exec("INSERT INTO orders (code, token, amount, days, created) VALUES ('VNL826491', 't', 259000, 180, '2026-12-03')");
+  db.exec(readFileSync(new URL("worker/migrations/2026-12-commission.sql", root), "utf8"));
+  db.exec(schema); // and schema.sql after it still runs, adding the commissions table
+  assert.equal(db.prepare("SELECT kind FROM orders WHERE code = 'VNL826491'").get().kind, "sponsor");
+  assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name = 'commissions'").get());
+});
+
 // ---------- worker/index.js: the counter and the stats sign-in ----------
 
 const hit = (env, path, init) => worker.fetch(new Request(SITE + path, init), env, { waitUntil() {} });
@@ -746,6 +953,168 @@ test("/stats: the rate limit and a Worker with no password set", async () => {
   const res = await hit(limited, "/stats/login", { method: "POST", body: new URLSearchParams({ username: "rin", password: "pw" }) });
   assert.equal(res.headers.get("location"), `${SITE}/stats/login/?e=rate`);
   assert.equal((await hit(fresh(), "/stats/")).status, 503);
+});
+
+// ---------- /strip.svg: the payment strip as one image ----------
+
+/** The site's own logo files, as the assets binding serves them; counts what it is asked for. */
+function logoFiles(env) {
+  env.assetCalls = [];
+  env.ASSETS = {
+    fetch: async (req) => {
+      const p = new URL(req.url).pathname;
+      env.assetCalls.push(p);
+      if (!/^\/logos\/[a-z0-9/-]+\.(svg|png)$/.test(p)) return new Response("none", { status: 404 });
+      try { return new Response(readFileSync(new URL(`.${p}`, root))); } catch { return new Response("none", { status: 404 }); }
+    },
+  };
+  return env;
+}
+const strip = (env, query, init) => hit(env, `/strip.svg${query}`, init);
+
+/** A small XML check: every tag closed in order, attributes quoted, no bare & or < in text. */
+function wellFormed(xml) {
+  const stack = [];
+  const tag = /<(\/?)([A-Za-z][\w:-]*)((?:\s+[\w:-]+="[^"<]*")*)\s*(\/?)>/y;
+  let i = 0;
+  while (i < xml.length) {
+    const lt = xml.indexOf("<", i);
+    const text = xml.slice(i, lt === -1 ? xml.length : lt);
+    if (/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i.test(text)) return `bare & in "${text.slice(0, 40)}"`;
+    if (lt === -1) break;
+    tag.lastIndex = lt;
+    const m = tag.exec(xml);
+    if (!m) return `bad tag at ${lt}: ${xml.slice(lt, lt + 60)}`;
+    if (/&(?!(amp|lt|gt|quot|apos|#\d+|#x[0-9a-f]+);)/i.test(m[3])) return `bare & in an attribute of <${m[2]}>`;
+    if (m[1]) { if (stack.pop() !== m[2]) return `</${m[2]}> closes the wrong tag`; }
+    else if (!m[4]) stack.push(m[2]);
+    i = tag.lastIndex;
+  }
+  return stack.length ? `<${stack.at(-1)}> never closed` : null;
+}
+
+test("/strip.svg: one self-contained SVG with every logo inside it, in order", async () => {
+  const env = logoFiles(fresh());
+  const res = await strip(env, "?l=vcb,momo,visa,mastercard&title=Ch%E1%BA%A5p+nh%E1%BA%ADn+thanh+to%C3%A1n");
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("content-type"), "image/svg+xml; charset=utf-8");
+  assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+  assert.match(res.headers.get("content-security-policy"), /default-src 'none'/);
+  assert.equal(res.headers.get("cross-origin-resource-policy"), "cross-origin", "other sites may show it");
+  const svg = await res.text();
+  assert.equal(wellFormed(svg), null);
+  assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" width="\d+" height="\d+" viewBox="0 0 \d+ \d+" role="img" aria-label="Chấp nhận thanh toán: Vietcombank, MoMo, Visa, Mastercard">/);
+  assert.match(svg, />Chấp nhận thanh toán<\/text>/);
+  const hrefs = [...svg.matchAll(/<image href="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(hrefs.length, 4);
+  assert.ok(hrefs.every((h) => /^data:image\/(svg\+xml|png);base64,[A-Za-z0-9+/=]+$/.test(h)), "only data URIs, nothing to load");
+  assert.doesNotMatch(svg.replace('xmlns="http://www.w3.org/2000/svg"', ""), /https?:|href="\//, "no outside address at all");
+  const meta = JSON.parse(readFileSync(new URL("dist/meta.json", root), "utf8"));
+  const files = [`banks/${meta.banks.find((b) => b.id === "vcb").logos.color.file.split("/")[1]}`, meta.brands.find((b) => b.id === "momo").logo.file, "tech/visa.svg", "tech/mastercard.svg"];
+  hrefs.forEach((h, i) => assert.deepEqual(Buffer.from(h.split(",")[1], "base64"), readFileSync(new URL(`logos/${files[i]}`, root)), `logo ${i + 1} is ${files[i]}`));
+  assert.match(svg, /<rect [^>]*fill="#A50064"\/>/i, "the MoMo tile keeps its ground");
+});
+
+test("/strip.svg: the maker's look options, drawn the same way", async () => {
+  const env = logoFiles(fresh());
+  const dark = await (await strip(env, "?l=vcb,visa&s=plain&bg=dark")).text();
+  assert.match(dark, /fill="#111114"/, "dark ground");
+  assert.match(dark, /filter="url\(#vnl-white\)"/, "a one-colour bank wordmark turns white on dark");
+  assert.ok(env.assetCalls.includes("/logos/tech/visa-dark.svg"), "card marks take their dark-ground file");
+  const gray = await (await strip(env, "?l=momo,zalopay&t=gray&bg=none&h=56&g=24&r=3&a=start")).text();
+  assert.equal(wellFormed(gray), null);
+  assert.match(gray, /<g filter="url\(#vnl-gray\)" opacity="0\.8">/);
+  assert.doesNotMatch(gray, /<rect width=/, "no ground");
+  assert.match(gray, /height="56"/);
+  const rows = await (await strip(env, "?l=momo,zalopay,vnpay,visa&r=3")).text();
+  const ys = new Set([...rows.matchAll(/<image [^>]*y="([\d.]+)"/g)].map((m) => Math.round(Number(m[1]))));
+  assert.equal(ys.size > 1, true, "four logos at three a row make two rows");
+});
+
+test("/strip.svg: the title is text, never markup", async () => {
+  const env = logoFiles(fresh());
+  const title = encodeURIComponent(`<script>alert("x")</script> & "co"`);
+  const res = await strip(env, `?l=momo&title=${title}`);
+  assert.equal(res.status, 200);
+  const svg = await res.text();
+  assert.equal(wellFormed(svg), null);
+  assert.doesNotMatch(svg, /<script/i);
+  assert.match(svg, />&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt; &amp; &quot;co&quot;<\/text>/);
+  assert.match(svg, /aria-label="&lt;script&gt;alert\(&quot;x&quot;\)&lt;\/script&gt; &amp; &quot;co&quot;: MoMo"/);
+});
+
+test("/strip.svg: anything but known ids and the maker's own values is a 400", async () => {
+  const env = logoFiles(fresh());
+  const bad = [
+    ["", "no logos"],
+    ["?l=", "empty list"],
+    ["?l=vcb,", "an empty id"],
+    ["?l=vcb,not-a-bank", "an unknown id"],
+    ["?l=%3Cscript%3E", "an id that is not an id"],
+    [`?l=${"a".repeat(41)}`, "a very long id"],
+    ["?l=vcb,vcb", "the same logo twice"],
+    [`?l=${Array.from({ length: 41 }, (_, i) => `x${i}`).join(",")}`, "more than 40"],
+    ["?l=vcb&h=37", "a height not on the list"],
+    ["?l=vcb&h=036", "a height written oddly"],
+    ["?l=vcb&g=-6", "a gap not on the list"],
+    ["?l=vcb&r=2", "a per-row not on the list"],
+    ["?l=vcb&s=fancy", "a style not on the list"],
+    ["?l=vcb&t=red", "a tone not on the list"],
+    ["?l=vcb&bg=blue", "a ground not on the list"],
+    ["?l=vcb&a=right", "an align not on the list"],
+    ["?l=vcb&w=500", "a parameter the maker doesn't write"],
+    ["?l=vcb&l=momo", "a parameter twice"],
+    [`?l=vcb&title=${"x".repeat(61)}`, "a title over 60 characters"],
+    ["?l=vcb&title=a%0Ab", "a line break in the title"],
+    [`?l=vcb&title=${"%20".repeat(600)}`, "an address over 1,500 characters"],
+  ];
+  for (const [q, why] of bad) {
+    const res = await strip(env, q);
+    assert.equal(res.status, 400, why);
+    assert.match(res.headers.get("content-type"), /^text\/plain/, why);
+    assert.ok((await res.text()).length < 200, why);
+  }
+  assert.equal(edge.size, 0, "nothing bad is kept");
+  assert.equal((await strip(env, `?l=vcb&title=${"ấ".repeat(60)}`)).status, 200, "60 Vietnamese letters fit");
+  assert.equal((await strip(env, "?l=vcb", { method: "POST" })).status, 405);
+});
+
+test("/strip.svg: logos too heavy for one image, or a file missing", async () => {
+  const env = fresh();
+  env.ASSETS = { fetch: async () => new Response(new Uint8Array(1024 * 1024)) };
+  const heavy = await strip(env, "?l=momo,zalopay,vnpay");
+  assert.equal(heavy.status, 400);
+  assert.match(await heavy.text(), /too heavy/);
+  env.ASSETS = { fetch: async () => new Response("none", { status: 404 }) };
+  assert.equal((await strip(env, "?l=momo")).status, 502);
+  assert.equal(edge.size, 0);
+});
+
+test("/strip.svg: cached a day in browsers and a week at the edge, one copy per strip, with an ETag", async () => {
+  const env = logoFiles(fresh());
+  const first = await strip(env, "?l=momo,visa&h=44&title=We+accept");
+  assert.equal(first.status, 200);
+  assert.equal(first.headers.get("cache-control"), "public, max-age=86400, s-maxage=604800");
+  const etag = first.headers.get("etag");
+  assert.match(etag, /^"[0-9a-f]{24}"$/);
+  const body = await first.text();
+  const n = env.assetCalls.length;
+  // The same strip written another way: keys in another order, a default spelled out.
+  const again = await strip(env, "?title=We%20accept&s=badge&h=44&l=momo,visa");
+  assert.equal(await again.text(), body);
+  assert.equal(again.headers.get("etag"), etag);
+  assert.equal(env.assetCalls.length, n, "served from the edge cache, no file read again");
+  assert.equal(edge.size, 1);
+  assert.ok([...edge.keys()][0].includes("&v="), "the key carries the package version, so a release redraws it");
+  const same = await strip(env, "?l=momo,visa&h=44&title=We+accept", { headers: { "if-none-match": etag } });
+  assert.equal(same.status, 304);
+  assert.equal(await same.text(), "");
+  const head = await strip(env, "?l=momo,visa&h=44&title=We+accept", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get("etag"), etag);
+  assert.equal(await head.text(), "");
+  const other = await strip(env, "?l=visa,momo&h=44&title=We+accept");
+  assert.notEqual(other.headers.get("etag"), etag, "another order is another strip");
 });
 
 // ---------- /api/open.json: the public /open/ page ----------

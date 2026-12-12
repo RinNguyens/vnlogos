@@ -25,6 +25,7 @@
       <h5>More</h5>
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN and JSON</a>
+      <a href="#strip">Payment strip image</a>
       <a href="#contributing">Contributing</a>
       <a href="#trademarks">Trademarks</a>
     </div>
@@ -424,6 +425,23 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
     <p>All the data as one JSON file: <code>{{CDN}}/dist/meta.json</code>.</p>
+
+    <h2 id="strip">Payment strip image</h2>
+    <p>For a shop on Haravan, Sapo, WordPress or Shopify that can paste HTML but can't install a package: one image address draws a "We accept" strip of bank, e-wallet and card logos, with every logo inside the SVG. Make one on the <a href="../payments/">payment strip maker</a>, which writes the code for you.</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;a href="https://vnlogos.com/payments/"&gt;&lt;img src="https://vnlogos.com/strip.svg?l=vcb,momo,visa,mastercard&amp;amp;title=We+accept" alt="We accept: Vietcombank, MoMo, Visa, Mastercard" height="97"&gt;&lt;/a&gt;</pre>
+    <table>
+      <tr><th>Parameter</th><th>Takes</th><th>Default</th></tr>
+      <tr><td><code>l</code></td><td>Bank, brand or tech logo ids, split by commas, in order; up to 40, each once</td><td>needed</td></tr>
+      <tr><td><code>h</code></td><td>Height of a logo in px: 24, 30, 36, 44, 56</td><td>36</td></tr>
+      <tr><td><code>s</code></td><td><code>badge</code> or <code>plain</code></td><td>badge</td></tr>
+      <tr><td><code>t</code></td><td><code>color</code> or <code>gray</code></td><td>color</td></tr>
+      <tr><td><code>bg</code></td><td><code>light</code>, <code>dark</code> or <code>none</code></td><td>light</td></tr>
+      <tr><td><code>g</code></td><td>Gap in px: 6, 10, 16, 24</td><td>10</td></tr>
+      <tr><td><code>r</code></td><td>Logos per row: 0 (all in one), 3, 4, 5, 6, 8</td><td>0</td></tr>
+      <tr><td><code>a</code></td><td><code>center</code> or <code>start</code></td><td>center</td></tr>
+      <tr><td><code>title</code></td><td>A line above the logos, up to 60 characters</td><td>none</td></tr>
+    </table>
+    <p>Anything else, an unknown id, or a value not on the list gets <code>400</code> with a line saying why. The image is cached a day by browsers and a week at the edge, with an <code>ETag</code>. Links inside an SVG don't work in an <code>&lt;img&gt;</code>, so keep the link around it.</p>
 
     <h2 id="contributing">Contributing</h2>
     <p>Missing a bank or brand? <a href="{{REPO}}/issues/new?template=add-logo.yml">Suggest it</a>, or send a pull request:</p>

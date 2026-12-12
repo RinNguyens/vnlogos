@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { DrumMark } from "@/components/site/drum"
 import { GitHubIcon } from "@/components/site/header"
 import { SiteLink } from "@/components/site/site-link"
+import { COMMISSION } from "@/content/commission"
 import { NPM, REPO, VERSION } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 
@@ -82,7 +83,7 @@ export function SiteFooter() {
   const cols: [string, [string, string][]][] = [
     [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["#logos?cat=Tech", t("Tech logos", "Logo công nghệ")], ["di-san/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["qr/", t("Shop QR stand maker", "Tạo bảng QR cho quán")], ["li-xi/", t("Lì xì QR card", "Thiệp lì xì QR")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#wall", t("What people say", "Người dùng nói gì")], ["open/", t("Open numbers", "Số liệu mở")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["skills/", t("Agent Skills", "Agent Skills")], ["vietnam/", t("Building for Vietnam", "Làm sản phẩm cho người Việt")], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")], ["changes/", t("Logo changes", "Logo đã đổi")]]],
-    [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ["contributing/", t("Contributing", "Đóng góp")], ["sponsor/", t("Support vnlogos", "Ủng hộ vnlogos")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
+    [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ...(COMMISSION.open ? [["dat-ve/", t("Commission a drawing", "Đặt vẽ riêng")] as [string, string]] : []), ["contributing/", t("Contributing", "Đóng góp")], ["sponsor/", t("Support vnlogos", "Ủng hộ vnlogos")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
     [t("Legal", "Pháp lý"), [["legal/", t("Legal notice", "Thông tin pháp lý")], ["legal/#trademarks", t("Trademarks", "Nhãn hiệu")], ["license/", t("MIT license", "Giấy phép MIT")], ["privacy/", t("Privacy", "Quyền riêng tư")], ["legal/#removal", t("Request removal", "Yêu cầu gỡ logo")]]],
   ]
   const a = (to: string, label: string) => /^https?:/.test(to)
