@@ -1,6 +1,7 @@
 // Tests for the Worker (worker/index.js, worker/sponsor.js, worker/match.js): sponsor-card orders, SePay
 // payments, the card form, slots, the owner's turn-off link, the /stats sign-in and /e counter, and
-// /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view.
+// /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
+// and /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out).
 // Run: npm run test:worker (Node 22.15 or later: it uses node:sqlite and module.registerHooks).
 //
 // Nothing here talks to Cloudflare. The bindings are small stand-ins: D1 is an in-memory SQLite
@@ -745,4 +746,111 @@ test("/stats: the rate limit and a Worker with no password set", async () => {
   const res = await hit(limited, "/stats/login", { method: "POST", body: new URLSearchParams({ username: "rin", password: "pw" }) });
   assert.equal(res.headers.get("location"), `${SITE}/stats/login/?e=rate`);
   assert.equal((await hit(fresh(), "/stats/")).status, 503);
+});
+
+// ---------- /api/open.json: the public /open/ page ----------
+
+const DAY_KEYS = ["d", "views", "copies", "downloads", "ips", "cdn", "npm"];
+/** The answers of every source /api/open.json asks, each one carrying things that must never come out
+ *  (a page with a query string, a referrer, a country, an address, the private traffic fields). */
+function sources({ fail = [] } = {}) {
+  const day = (i) => new Date(Date.parse("2030-03-09T00:00:00Z") - i * DAY).toISOString().slice(0, 10);
+  const days = Array.from({ length: 40 }, (_, i) => day(39 - i));
+  const secret = { p: "/logo/vcb/?email=someone@example.com", r: "facebook.com", c: "VN", ip: "203.0.113.7" };
+  const answers = [
+    [/analytics_engine\/sql/, () => ({ data: days.flatMap((d) => [{ d: `${d} 00:00:00`, a: "view", n: 100, ...secret }, { d: `${d} 00:00:00`, a: "copy-svg", n: 5 }, { d: `${d} 00:00:00`, a: "copy-hex", n: 2 }, { d: `${d} 00:00:00`, a: "download", n: 3 }]) })],
+    [/graphql/, () => ({ data: { viewer: { zones: [{ httpRequests1dGroups: days.map((d) => ({ dimensions: { date: d }, sum: { requests: 99999, pageViews: 777, bytes: 123456789 }, uniq: { uniques: 40 } })) }] } } })],
+    [/downloads\/range/, () => ({ downloads: days.map((d) => ({ day: d, downloads: 9 })) })],
+    [/point\/last-day/, () => ({ downloads: 9, end: day(1) })],
+    [/point\/last-week/, () => ({ downloads: 63, end: day(1) })],
+    [/point\/last-month/, () => ({ downloads: 270, end: day(1) })],
+    [/data\.jsdelivr\.com/, () => ({ hits: { total: 600, dates: Object.fromEntries(days.slice(-32, -2).map((d) => [d, 20])) }, bandwidth: { total: 1 } })],
+    [/pypistats\.org/, () => ({ data: { last_day: 2, last_week: 14, last_month: 60 }, package: "vnlogos" })],
+    [/api\.github\.com/, () => ({ stargazers_count: 321, owner: { login: "RinNguyens", email: "private@example.com" } })],
+  ];
+  const calls = [];
+  const fetch = async (input) => {
+    const u = String(input instanceof Request ? input.url : input);
+    calls.push(u);
+    const a = answers.find(([re]) => re.test(u));
+    if (!a) return new Response("not stubbed", { status: 599 });
+    if (fail.some((re) => re.test(u))) return new Response("down", { status: 500 });
+    return Response.json(a[1]());
+  };
+  return { fetch, calls };
+}
+async function withFetch(stub, run) {
+  const real = globalThis.fetch;
+  globalThis.fetch = stub.fetch;
+  try { return await run(); } finally { globalThis.fetch = real; }
+}
+const live = (extra) => fresh({ CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "token", CF_ZONE_ID: "zone", STATS_USER: "rin", STATS_PASSWORD: "pw", ...extra });
+
+test("/api/open.json: 30 days of totals, downloads and stars, open to anyone, nothing per page or person", async () => {
+  const env = live();
+  const stub = sources();
+  const res = await withFetch(stub, () => api(env, "/api/open.json"));
+  assert.equal(res.status, 200, "no sign-in needed");
+  assert.match(res.headers.get("content-type"), /^application\/json/);
+  assert.equal(res.headers.get("cache-control"), "public, max-age=3600");
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
+  assert.equal(res.headers.get("set-cookie"), null);
+  const text = await res.text();
+  const j = JSON.parse(text);
+  assert.deepEqual(Object.keys(j).sort(), ["about", "daily", "from", "generated", "github", "jsdelivr", "launch", "npm", "pypi", "to"]);
+  assert.equal(j.sample, undefined);
+  // The last 30 full days: yesterday last, today (still counting) left out.
+  assert.equal(j.daily.length, 30);
+  assert.equal(j.from, "2030-02-08");
+  assert.equal(j.to, "2030-03-09");
+  for (const row of j.daily) assert.deepEqual(Object.keys(row), DAY_KEYS);
+  assert.deepEqual(j.daily.at(-3), { d: "2030-03-07", views: 100, copies: 7, downloads: 3, ips: 40, cdn: 20, npm: 9 });
+  // jsDelivr has counted through 7 March and npm through the 8th: the days after are null, not 0.
+  assert.deepEqual(j.daily.slice(-2).map((r) => [r.cdn, r.npm]), [[null, 9], [null, null]]);
+  assert.deepEqual([j.daily.at(-1).views, j.daily.at(-1).ips], [100, 40]);
+  assert.deepEqual(j.npm, { week: 63, month: 270, through: "2030-03-08" });
+  assert.deepEqual(j.jsdelivr, { week: 140, month: 600, through: "2030-03-07" });
+  assert.deepEqual(j.pypi, { day: 2, week: 14, month: 60 });
+  assert.deepEqual(j.github, { stars: 321 });
+  for (const leak of ["facebook", "/logo/", "email", "203.0.113", "\"VN\"", "99999", "123456789", "777", "RinNguyens", "token"])
+    assert.ok(!text.includes(leak), `must not carry ${leak}`);
+  // Only the daily totals are asked of Analytics Engine: no pages, logos, referrers or countries.
+  assert.ok(stub.calls.some((u) => /analytics_engine/.test(u)));
+});
+
+test("/api/open.json: built once, then served from the edge cache", async () => {
+  const env = live();
+  const stub = sources();
+  const first = await withFetch(stub, () => api(env, "/api/open.json"));
+  const n = stub.calls.length;
+  const again = await withFetch(stub, () => api(env, "/api/open.json"));
+  assert.equal(stub.calls.length, n, "no source asked again");
+  assert.equal(await again.text(), await first.text());
+  const head = await withFetch(stub, () => api(env, "/api/open.json", { method: "HEAD" }));
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+  assert.equal((await api(env, "/api/open.json", { method: "POST", body: "{}" })).status, 405);
+});
+
+test("/api/open.json: a source that fails is null and the answer is kept 5 minutes, not an hour", async () => {
+  const env = live();
+  const res = await withFetch(sources({ fail: [/graphql/, /pypistats/, /api\.github\.com/] }), () => api(env, "/api/open.json"));
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("cache-control"), "public, max-age=300");
+  const j = await res.json();
+  assert.ok(j.daily.every((r) => r.ips === null), "no unique IPs at all, not zeros");
+  assert.equal(j.daily.at(-2).views, 100, "the other sources still there");
+  assert.equal(j.pypi, null);
+  assert.equal(j.github, null);
+});
+
+test("/api/open.json: made-up numbers under wrangler dev, marked as a sample", async () => {
+  const env = fresh({ STATS_DEV: "1" });
+  const stub = sources();
+  const res = await withFetch(stub, () => api(env, "/api/open.json"));
+  const j = await res.json();
+  assert.equal(j.sample, true);
+  assert.equal(j.daily.length, 30);
+  assert.equal(res.headers.get("cache-control"), "public, max-age=300");
+  assert.equal(stub.calls.length, 0, "nothing asked of the real sources");
 });
