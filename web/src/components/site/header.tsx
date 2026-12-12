@@ -46,7 +46,7 @@ export function SiteHeader() {
   const stars = useStars()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
-  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : rest.startsWith("/payments/") ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
     ["logos", "#logos", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
