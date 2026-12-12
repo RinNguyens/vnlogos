@@ -77,7 +77,10 @@ function fresh(extra = {}) {
     NOTIFY_EMAIL: "owner@example.com",
     mails: [], uploads: [], visits: [], revenue: [], points: [],
     EMAIL: { send: async (m) => void env.mails.push(m) },
-    ART: { put: async (key, bytes, opts) => void env.uploads.push({ key, size: bytes.byteLength, opts }) },
+    ART: {
+      put: async (key, bytes, opts) => void env.uploads.push({ key, size: bytes.byteLength, opts }),
+      get: async (key) => (key.startsWith("premium/heritage/release/") ? { body: `zip:${key}`, size: 7 } : null),
+    },
     ASSETS: { fetch: async (req) => new Response(new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? "file" : "none", { status: new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? 200 : 404 }) },
     ORDER_LIMIT: { limit: async () => ({ success: true }) },
     MINKVIEW: { identify: async (...a) => void env.visits.push(a), payment: async (p) => void env.revenue.push(p) },
@@ -432,6 +435,167 @@ test("turn off: a name with markup is shown as text", async () => {
   const link = new URL(env.mails.at(-1).text.match(/Tắt thẻ: (\S+)/)[1]);
   const text = await (await call(env, link.pathname + link.search)).text();
   assert.doesNotMatch(text, /<img/);
+});
+
+// ---------- The manage page: renewals, taking down, packs, counts ----------
+
+const pro = JSON.parse(readFileSync(new URL("extra/pro/pro.json", root), "utf8"));
+const postJson = (env, path, body) => post(env, path, JSON.stringify(body));
+const status = async (env, order) => (await call(env, `/api/sponsor/status?code=${order.code}&t=${order.token}`)).json();
+async function liveCard(env) {
+  const order = await paidOrder(env);
+  await submit(env, order);
+  return order;
+}
+
+test("renew: a new code and QR that adds 30 days to the same card, without a slot of its own", async () => {
+  const env = fresh();
+  const order = await liveCard(env);
+  const before = row(env, "sponsors", order.code);
+  const res = await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token });
+  assert.equal(res.status, 200);
+  const r = await res.json();
+  assert.notEqual(r.code, order.code);
+  assert.equal(r.renews, order.code);
+  assert.equal(r.amount, offer.card.vnd);
+  assert.equal(new URL(r.qr).searchParams.get("des"), r.code);
+  assert.equal((await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json()).code, r.code, "asking again gives the same unpaid order");
+  assert.equal((await status(env, order)).renewal.code, r.code);
+  assert.equal((await status(env, { code: r.code, token: order.token })).status, "pending", "the renewal is polled with the same token");
+
+  await pay(env, r);
+  const after = row(env, "sponsors", order.code);
+  assert.equal(after.from_day, before.from_day);
+  assert.equal(after.to_day, new Date(Date.parse(`${before.to_day}T00:00:00Z`) + offer.card.days * DAY).toISOString().slice(0, 10));
+  assert.match(env.mails.at(-1).subject, /gia hạn/);
+  const st = await status(env, order);
+  assert.equal(st.renewal, null);
+  assert.equal(st.renewed, 1);
+  assert.equal((await running(env)).taken, 1, "the renewal holds no slot");
+  assert.equal((await submit(env, { code: r.code, token: order.token })).status, 404, "a renewal cannot become a second card");
+});
+
+test("renew: a card that ended comes back from today, if a slot is free", async () => {
+  const env = fresh();
+  const order = await liveCard(env);
+  mock.timers.setTime(Date.now() + (offer.card.days + 3) * DAY);
+  const r = await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json();
+  await pay(env, r);
+  const s = row(env, "sponsors", order.code);
+  assert.equal(s.from_day, vnDay());
+  assert.equal(s.to_day, vnDay(Date.now() + (offer.card.days - 1) * DAY));
+  edge.clear();
+  assert.equal((await running(env)).sponsors.length, 1);
+});
+
+test("renew: refused for a card turned off, one being redrawn, or paid far ahead", async () => {
+  const env = fresh();
+  const waiting = await paidOrder(env);
+  await submit(env, waiting, { logo: null, file: new File(["<svg/>"], "l.svg", { type: "image/svg+xml" }) });
+  assert.equal((await (await postJson(env, "/api/sponsor/renew", { code: waiting.code, t: waiting.token })).json()).error, "waiting");
+  assert.equal((await postJson(env, "/api/sponsor/renew", { code: waiting.code, t: "0".repeat(32) })).status, 404);
+
+  const order = await liveCard(env);
+  for (let i = 0; i < 12; i++) await pay(env, await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json());
+  assert.equal((await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json()).error, "ahead");
+
+  await postJson(env, "/api/sponsor/off", { code: order.code, t: order.token });
+  assert.equal((await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).status, 403);
+});
+
+test("off: the buyer takes their own card down, and the owner hears of it", async () => {
+  const env = fresh();
+  const order = await liveCard(env);
+  assert.equal((await postJson(env, "/api/sponsor/off", { code: order.code, t: "0".repeat(32) })).status, 404);
+  assert.equal((await post(env, "/api/sponsor/off", JSON.stringify({ code: order.code, t: order.token }), { origin: "https://evil.example" })).status, 403);
+  const res = await postJson(env, "/api/sponsor/off", { code: order.code, t: order.token });
+  assert.equal((await res.json()).status, "off");
+  assert.match(env.mails.at(-1).subject, /tự gỡ/);
+  const after = await running(env);
+  assert.equal(after.sponsors.length, 0);
+  assert.equal(after.taken, 0);
+});
+
+test("packs: three picks per card, final, each zip downloadable with the manage link only", async () => {
+  const env = fresh();
+  const { order: unpaid } = await newOrder(env);
+  const ids = pro.editions.map((e) => e.id);
+  assert.equal((await postJson(env, "/api/sponsor/pick", { code: unpaid.code, t: unpaid.token, edition: ids[0] })).status, 404, "only after payment");
+
+  const order = await paidOrder(env);
+  assert.equal((await (await postJson(env, "/api/sponsor/pick", { code: order.code, t: order.token, edition: "no-such" })).json()).error, "edition");
+  for (const id of ids.slice(0, 3)) assert.equal((await postJson(env, "/api/sponsor/pick", { code: order.code, t: order.token, edition: id })).status, 200);
+  assert.equal((await postJson(env, "/api/sponsor/pick", { code: order.code, t: order.token, edition: ids[0] })).status, 200, "picking one again is fine");
+  const full = await postJson(env, "/api/sponsor/pick", { code: order.code, t: order.token, edition: ids[3] });
+  assert.equal(full.status, 409);
+  assert.deepEqual((await full.json()).picked, ids.slice(0, 3));
+
+  const st = await status(env, order);
+  assert.equal(st.packs.limit, 3);
+  assert.deepEqual(st.packs.picked.map((p) => p.id), ids.slice(0, 3));
+
+  const e = pro.editions[0];
+  const zip = await call(env, `/api/sponsor/pack?code=${order.code}&t=${order.token}&e=${e.id}`);
+  assert.equal(zip.status, 200);
+  assert.equal(zip.headers.get("content-type"), "application/zip");
+  assert.match(zip.headers.get("content-disposition"), new RegExp(`vnlogos-pro-${e.id}-${e.version.replace(/\./g, "\\.")}\\.zip`));
+  assert.equal(await zip.text(), `zip:premium/heritage/release/vnlogos-pro-${e.id}-${e.version}.zip`);
+  assert.equal((await status(env, order)).packs.picked[0].downloads, 1);
+  assert.equal((await call(env, `/api/sponsor/pack?code=${order.code}&t=${order.token}&e=${ids[3]}`)).status, 403, "not picked");
+  assert.equal((await call(env, `/api/sponsor/pack?code=${order.code}&t=${"0".repeat(32)}&e=${e.id}`)).status, 404);
+  assert.equal((await call(env, `/api/sponsor/pack?code=${order.code}&t=${order.token}&e=../../x`)).status, 404);
+});
+
+test("seen: views and clicks of live cards, by day, shown on the manage page", async () => {
+  const env = fresh();
+  const order = await liveCard(env);
+  const id = row(env, "sponsors", order.code).id;
+  const beacon = (body, headers = {}) => post(env, "/api/sponsor/seen", JSON.stringify(body), { "user-agent": "Mozilla/5.0", ...headers });
+  assert.equal((await beacon({ v: [id, id, "nobody1"] })).status, 204);
+  await beacon({ v: [id], c: id });
+  await beacon({ v: [id] }, { "user-agent": "Googlebot/2.1" });
+  await beacon("not json");
+  let st = (await status(env, order)).stats;
+  assert.equal(st.days.length, 30);
+  assert.equal(st.days.at(-1).d, vnDay());
+  assert.deepEqual([st.views, st.clicks], [2, 1]);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM sponsor_stats WHERE id = 'nobody1'").get().n, 0, "only real cards");
+
+  mock.timers.setTime(Date.now() + DAY);
+  await beacon({ v: [id] });
+  st = (await status(env, order)).stats;
+  assert.deepEqual([st.days.at(-1).views, st.days.at(-2).views, st.views], [1, 2, 3]);
+
+  await postJson(env, "/api/sponsor/off", { code: order.code, t: order.token });
+  await beacon({ v: [id] });
+  assert.equal((await status(env, order)).stats.views, 3, "a card taken down counts no more");
+});
+
+test("submit: a new logo for a live card keeps it up with the old one until the redraw", async () => {
+  const env = fresh();
+  const order = await liveCard(env);
+  const before = row(env, "sponsors", order.code);
+  const res = await submit(env, order, { logo: null, file: new File(["<svg/>"], "new.svg", { type: "image/svg+xml" }) });
+  assert.equal((await res.json()).status, "live");
+  const after = row(env, "sponsors", order.code);
+  assert.deepEqual([after.status, after.logo, after.from_day, after.to_day], ["live", LOGO, before.from_day, before.to_day]);
+  assert.ok(after.upload);
+  assert.match(env.mails.at(-1).text, /logo cũ/);
+});
+
+test("sponsors.svg: the running cards as one image, logos inlined, names escaped", async () => {
+  const env = fresh();
+  let svg = await (await call(env, "/api/sponsors.svg")).text();
+  assert.match(svg, /Your logo here/);
+  edge.clear();
+  const order = await paidOrder(env);
+  await submit(env, order, { name: "<b>Acme</b>" });
+  const res = await call(env, "/api/sponsors.svg");
+  assert.equal(res.headers.get("content-type"), "image/svg+xml");
+  svg = await res.text();
+  assert.match(svg, /href="data:image\/png;base64,/);
+  assert.doesNotMatch(svg, /<b>/);
+  assert.match(svg, /&#60;b&#62;Acme/);
 });
 
 test("sponsor routes: 503 without the database, 404 for unknown paths", async () => {

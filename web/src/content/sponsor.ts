@@ -12,7 +12,7 @@ type Settings = {
   /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */
   contact: string
   /** The paid card at the start of the logo grids and on every logo and icon page. */
-  card: { vnd: number; usd: number; days: number; slots: number }
+  card: { vnd: number; usd: number; days: number; slots: number; packs: number }
   /**
    * The launch offer: book between `from` and `to` (inclusive, YYYY-MM-DD) and write `code` in the
    * booking, pay one card's price once, and the card stays up `months` months. null ends it.

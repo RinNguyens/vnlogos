@@ -517,6 +517,10 @@ Every bank, brand and tech logo is a trademark of its owner, shown only to ident
 
 vnlogos is free and has no ads. Every line icon and dish is drawn by hand; support pays for more of them, more logos and the time to keep the data right. The ways to give, and the free ways to help (a star, a share, a logo request), are on [vnlogos.com/sponsor](https://vnlogos.com/sponsor/).
 
+Sponsors on vnlogos.com right now (the picture follows the site):
+
+<a href="https://vnlogos.com/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="vnlogos sponsors"></a>
+
 ## Star history
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
