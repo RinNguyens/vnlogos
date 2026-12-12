@@ -13,7 +13,8 @@
 | `/api/pulse` | Public, for the home page's "Open numbers" section: daily page views, visitors, copies, downloads, jsDelivr and npm since launch. Daily totals only (no pages, referrers, countries or logos); cached an hour at the edge, five minutes when a source failed. |
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
 | `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
-| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. |
+| `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. Same keys as `/api/match`. See below. |
+| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. |
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
@@ -112,6 +113,45 @@ node scripts/match-keys.mjs revoke <id> --remote
 
 `new` prints the key once. A revoked key stops working within a minute. Use `--local` instead of
 `--remote` for the database `wrangler dev` uses.
+
+## Addresses
+
+`address.js` serves `/api/address` with the package's own `vnlogos/address` (`dist/address.js`, which
+`scripts/build.mjs` makes from `src/address.js` and `data/provinces.json`, `data/wards.json`), so the
+HTTP answers and the npm package never disagree. wrangler bundles the lists into the Worker: about
+330 KiB more, 1,341 KiB in all (169 KiB gzip), far under Cloudflare's limit.
+
+| Path | Answers |
+|---|---|
+| `GET /api/address?q=ben thanh&province=79&limit=10` | Wards matching `q` (a name, accents optional, or a code), best first; `province` keeps to one; `limit` 1–50, default 10 |
+| `GET /api/address/provinces` | The 34 provinces; `?q=` searches them, old pre-2025 names included (`binh duong` → 79) |
+| `GET /api/address/provinces/79` | One province and its number of wards |
+| `GET /api/address/provinces/79/wards` | Its wards |
+| `GET /api/address/wards/26743` | One ward and its province |
+| `GET /api/address/check?province=79&ward=26743` | `ok: true` with both, or `ok: false` with `reason` (`unknown-province`, `unknown-ward`, `ward-not-in-province`), a message in English and Vietnamese, and the ward's real province |
+
+The scheme: the collection is `/api/address`, searched with `?q=` like `/api/match`; things with a
+code are paths (`/provinces/<2 digits>`, `/provinces/<2 digits>/wards`, `/wards/<5 digits>`); the one
+question that takes two codes, `check`, takes them as parameters. Every answer is JSON with `asOf`
+(`{ provinces, wards }`, the day each list was checked), errors included.
+
+Input is strict: codes must be two or five digits, `q` at most 64 characters, `limit` 1 to 50, no
+unknown or repeated parameters (jQuery's `_` cache buster is ignored). Those get `400` with a reason,
+a code that is no province or ward `404`, other methods `405`. CORS is open; `OPTIONS` answers the
+preflight for `Authorization`.
+
+Without a key: 60 calls a minute per address (`ADDRESS_LIMIT`). With an `/api/match` key
+(`Authorization: Bearer vnl_…`): 1,200 a minute per key (`ADDRESS_KEY_LIMIT`). A wrong or revoked
+key gets `401`. Each answered `GET` adds to `api_usage` under `key_id` `address:<key id>` (`address:`
+without a key): `calls`, `lines` (wards or provinces in the answer) and `matched` (calls that found
+something). That is the existing table, so **no migration**; `/stats/match/` and
+`node scripts/match-keys.mjs list` show these calls apart from the statement lines. Nothing about the
+query or the caller is kept.
+
+Answers are `public, max-age=3600, s-maxage=86400` and kept in the edge cache under the route, the
+normalised input (folded `q`, codes, limit), the lists' `asOf` and an API version, so `Bến Thành` and
+`ben thanh` share one copy and a new list never meets an old answer. A keyed call answered from the
+edge still counts. After changing the shape of an answer, bump `API` in `address.js`.
 
 ## Payment strip image
 
