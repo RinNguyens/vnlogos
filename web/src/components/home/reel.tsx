@@ -578,7 +578,7 @@ export function DrawnReel() {
 
       <figure
         ref={fig} id="reel" aria-label={t("Animation: icons and dishes being drawn by hand", "Hoạt ảnh: icon và món ăn đang được vẽ tay")}
-        className="m-0 overflow-hidden rounded-2xl border bg-[#0f0c0a] shadow-[0_0_0_1px_rgb(231_177_76/.08),0_20px_44px_-20px_rgb(0_0_0/.85)]"
+        className="m-0 overflow-hidden rounded-2xl border bg-black shadow-[0_0_0_1px_rgb(231_177_76/.08),0_20px_44px_-20px_rgb(0_0_0/.85)]"
       >
         <div ref={screen} className="hx-reel-screen relative aspect-[4/3] overflow-hidden text-[#231a13]">
           <span className="absolute top-3.5 left-4 z-[3] inline-flex items-center gap-[7px] font-mono text-[11px] leading-none font-medium tracking-[.08em] text-[#6b5a45] uppercase">
@@ -617,7 +617,7 @@ export function DrawnReel() {
             <small className="font-mono text-[11.5px] leading-none font-normal text-[#6b5a45]">{sc.place}</small>
           </figcaption>
         </div>
-        <div className="flex h-12 items-center gap-3 pr-3.5 pl-2 text-[#f6eedf]">
+        <div className="flex h-12 items-center gap-3 pr-3.5 pl-2 text-[#ffffff]">
           <Button
             variant="ghost" size="icon" disabled={!ready}
             aria-label={playing ? t("Pause", "Tạm dừng") : t("Play", "Phát")}
@@ -632,11 +632,11 @@ export function DrawnReel() {
             onKeyDown={onKey}
             onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); seekAt(e.clientX) }}
             onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) seekAt(e.clientX) }}
-            className="group/track relative h-[18px] flex-1 cursor-pointer touch-none rounded outline-none before:absolute before:inset-x-0 before:top-[7px] before:h-1 before:rounded-sm before:bg-[#f6eedf]/20 before:content-[''] focus-visible:ring-2 focus-visible:ring-[#e7b14c] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0f0c0a]"
+            className="group/track relative h-[18px] flex-1 cursor-pointer touch-none rounded outline-none before:absolute before:inset-x-0 before:top-[7px] before:h-1 before:rounded-sm before:bg-[#ffffff]/20 before:content-[''] focus-visible:ring-2 focus-visible:ring-[#e7b14c] focus-visible:ring-offset-2 focus-visible:ring-offset-black"
           >
-            <i ref={fill} className="absolute top-[7px] left-0 h-1 w-0 rounded-sm bg-[#e7b14c] after:absolute after:-top-1 after:-right-1.5 after:size-3 after:rounded-full after:bg-[#f6eedf] after:shadow-[0_1px_4px_rgb(0_0_0/.5)] after:transition-transform after:content-[''] group-hover/track:after:scale-125" />
+            <i ref={fill} className="absolute top-[7px] left-0 h-1 w-0 rounded-sm bg-[#e7b14c] after:absolute after:-top-1 after:-right-1.5 after:size-3 after:rounded-full after:bg-[#ffffff] after:shadow-[0_1px_4px_rgb(0_0_0/.5)] after:transition-transform after:content-[''] group-hover/track:after:scale-125" />
           </div>
-          <span ref={clock} className="font-mono text-xs leading-none whitespace-nowrap text-[#f6eedf]/70 tabular-nums">0:00</span>
+          <span ref={clock} className="font-mono text-xs leading-none whitespace-nowrap text-[#ffffff]/70 tabular-nums">0:00</span>
         </div>
       </figure>
     </Sec>

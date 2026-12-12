@@ -7,6 +7,7 @@
       <a href="#getting-started">Getting started</a>
       <a href="#cli">The npx CLI</a>
       <a href="#components">Components</a>
+      <a href="#agents">Coding agents</a>
       <h5>Package</h5>
       <a href="#install">Install</a>
       <a href="#data">Data</a>
@@ -17,6 +18,7 @@
       <a href="#native">Swift and Android</a>
       <a href="#python">Python</a>
       <a href="#dishes">Dishes</a>
+      <a href="#lines">Line icons</a>
       <a href="#tech">Tech logos</a>
       <h5>More</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -29,7 +31,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">vnlogos</a>/<b>Docs</b></nav>
     <h1>Docs</h1>
-    <p class="intro">{{COUNT}} logos of {{BANKS}} Vietnamese banks and {{BRANDS}} merchant brands, plus {{DISHES}} Vietnamese dishes, four ways to use them. Pick whichever fits.</p>
+    <p class="intro">{{COUNT}} logos of {{BANKS}} Vietnamese banks and {{BRANDS}} merchant brands, plus {{DISHES}} Vietnamese dishes, {{LINES}} line icons and over 1,000 tech logos, for the web, iOS, Android and Python. Pick whichever way fits.</p>
 
     <h2 id="getting-started">Getting started</h2>
     <p>The quickest way: add a logo to your React project as a component.</p>
@@ -50,7 +52,8 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Writes one React, Vue or Svelte component per logo, line icon or tech logo into your project, matching what your <code>package.json</code> uses. <code>--lines</code> picks the icon when an id is also a dish.</td></tr>
         <tr><td><code>vnlogos list [query]</code></td><td>Lists ids and names; the query also matches provinces. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code>, <code>--lines</code> or <code>--tech</code> narrows it.</td></tr>
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, statement spellings, provinces and file paths.</td></tr>
-        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>.</td></tr>
+        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>. The same flags as <code>list</code> copy one kind only.</td></tr>
+        <tr><td><code>vnlogos skill</code></td><td>Teaches your coding agent vnlogos; see <a href="#agents">Coding agents</a>.</td></tr>
       </tbody>
     </table>
     <h3>Options for <code>add</code></h3>
@@ -60,6 +63,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>--react</code>, <code>--vue</code>, <code>--svelte</code></td><td>The framework your <code>package.json</code> depends on, else React</td></tr>
         <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> when there is a <code>src</code> folder, else <code>components/logos</code>; <code>src/lib/components/logos</code> in SvelteKit</td></tr>
         <tr><td><code>--js</code></td><td>Writes JavaScript (<code>.jsx</code>, or a <code>.vue</code> or <code>.svelte</code> file without <code>lang="ts"</code>). Without a <code>tsconfig.json</code> this is already the default.</td></tr>
+        <tr><td><code>--ts</code></td><td>Writes TypeScript even when there is no <code>tsconfig.json</code>.</td></tr>
         <tr><td><code>--overwrite</code></td><td>Replaces a file that already exists; otherwise it is kept.</td></tr>
       </tbody>
     </table>
@@ -67,6 +71,11 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 npx vnlogos info phuc-long
 npx vnlogos list --lines "ha noi"
 npx vnlogos copy public/logos --banks</pre>
+    <h3 id="cli-json">JSON for scripts</h3>
+    <p><code>list</code> and <code>info</code> take <code>--json</code>. <code>list --json</code> prints one entry per line: kind, id, name, category, aliases, province, whether there is a file, and the <code>add</code> command for it. <code>info --json</code> adds colours, website, description and every file with its path in the package and a jsDelivr URL pinned to the installed version.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos list --tech database --json
+npx vnlogos info vcb tcb --json</pre>
+    <p>No match gives an empty array. For <code>info</code>, an unknown id also exits with code 1 and prints suggestions on stderr.</p>
     <div class="note">Ids are lower case without accents: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Banks use their short code: <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
 
     <h2 id="components">Components</h2>
@@ -82,6 +91,20 @@ npx vnlogos copy public/logos --banks</pre>
       </tbody>
     </table>
     <p>Every other prop goes to the <code>&lt;img&gt;</code>: <code>className</code>, <code>alt</code>, <code>loading</code> and so on. Bank logos in colour are made for light backgrounds. On a dark one, use <code>variant="mono"</code> with a light <code>tint</code>, or put the logo on a white plate.</p>
+
+    <h2 id="agents">Coding agents</h2>
+    <p>vnlogos ships an Agent Skill: a short <code>SKILL.md</code> that tells Claude Code, Cursor and other coding agents to look up the id with the CLI and add the real logo, instead of guessing an id or drawing one.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos skill</pre>
+    <p>That writes <code>.claude/skills/vnlogos/SKILL.md</code> into your project. Ask for “the Vietcombank logo” or “a phở icon” and the agent finds it with <code>npx vnlogos list --json</code>.</p>
+    <table>
+      <thead><tr><th>Option</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>--global</code></td><td>Installs it for every project, in <code>~/.claude/skills</code>.</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td>Another skills folder, such as <code>.agents/skills</code> or <code>.cursor/skills</code>.</td></tr>
+        <tr><td><code>--overwrite</code></td><td>Replaces a copy from an earlier release.</td></tr>
+      </tbody>
+    </table>
+    <p>Agents that use the skills CLI can take it straight from the repository: <code>npx skills add RinNguyens/vnlogos</code>. The other skills in the repository, for drawing Vietnamese icons and logos and animating them, are on the <a href="../skills/">skills page</a>.</p>
 
     <h2 id="install">Install the package</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
@@ -204,7 +227,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.6.1")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.7.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")
@@ -252,6 +275,33 @@ logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.sv
     </table>
     <p>The drawings are original artwork made for vnlogos and are MIT licensed with the code.</p>
 
+    <h2 id="lines">Line icons</h2>
+    <p>{{LINES}} icons of places, landmarks, festivals and crafts: 16 or more for each of the {{PROVINCES}} provinces after the merger of 1 July 2025, plus a Tết set and 12 Vietnamese instruments. Each is a 24 × 24 SVG drawn with a 1.75 stroke in <code>currentColor</code>, so it takes the colour of the text around it. Browse them on the <a href="../icons/">icons page</a>.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add khue-van-cac cho-noi-cai-rang
+npx vnlogos list --lines "ha noi"
+npx vnlogos copy public/logos --lines</pre>
+    <pre class="x" data-title="icons.tsx" data-lang="js">import { getLine, lines } from "vnlogos";
+import { LineIcon } from "vnlogos/react";
+import trangAn from "vnlogos/lines/trang-an.svg";
+import { lineKhueVanCac } from "vnlogos/inline";
+
+getLine("trang-an").provinceName;                    // "Ninh Bình mới"
+lines.filter((l) =&gt; l.province === "ha-noi").length;
+
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;
+&lt;LineIcon icon="cho-noi-cai-rang" color="#A8541F" /&gt;</pre>
+    <table>
+      <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>The place or thing, in Vietnamese with accents.</td></tr>
+        <tr><td><code>province</code><br><code>provinceName</code></td><td>The province after the merger, as an id and a name. For a nationwide set it is the set, such as <code>nhac-cu</code>.</td></tr>
+        <tr><td><code>oldProvince</code></td><td>The province before the merger.</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>, <code>trung</code>, <code>nam</code>, or <code>ca-nuoc</code> for the nationwide sets, and the town or district where there is one.</td></tr>
+        <tr><td><code>logo</code></td><td>The SVG file, <code>lines/&lt;id&gt;.svg</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>On the web, <code>LineIcon</code> paints the file through a CSS mask: <code>size</code> defaults to 24 and <code>color</code> to the text colour. To change the stroke width, inline the SVG (<code>inline_svg()</code> in Python) and set <code>stroke-width</code>. In Swift and Compose the icons are paths, so <code>LineIcon</code> takes <code>strokeWidth</code>. A few ids are also dishes (<code>bun-bo-hue</code>, <code>mi-quang</code>): the CLI gives the dish unless you add <code>--lines</code>, and the shadcn item ends in <code>-icon</code>. The icons are drawn for vnlogos and MIT licensed.</p>
+
     <h2 id="tech">Tech logos</h2>
     <p>Over 1,000 logos of programming languages, frameworks, databases, cloud services, dev tools and software companies, in their own set apart from the Vietnamese brands. Each has a colour version (<code>tech/&lt;id&gt;.svg</code>), and many a one-colour version (<code>-mono</code>) or one for dark backgrounds (<code>-dark</code>).</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
@@ -294,13 +344,14 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <ul>
       <li>Brands: <code>logos/brands/&lt;id&gt;.png</code>, square, at least 512 px.</li>
       <li>Banks: <code>logos/banks/&lt;id&gt;.svg</code> (preferred) or a PNG at most 240 px high; a mask for one-colour drawing is <code>&lt;id&gt;-mono</code>.</li>
+      <li>Optimise SVGs before you commit: <code>pnpm --dir scripts/svg install</code>, then <code>pnpm --dir scripts/svg optimize</code>. SVGO runs with the repository's settings and resvg draws each file before and after, so a file is only rewritten if the picture stays identical. CI runs <code>check</code>, which also fails when a line icon's strokes touch the edge of its frame.</li>
       <li>Add the entry to <code>data/brands.json</code> or <code>data/banks.json</code> and run <code>npm test</code>.</li>
       <li>Official sources only: the brand's site or press kit, its App Store or Google Play icon, or Wikimedia Commons.</li>
     </ul>
     <p>Details in the <a href="../contributing/">contributing guide</a>.</p>
 
     <h2 id="trademarks">Trademarks</h2>
-    <p>Every bank and brand logo is a trademark of its owner. vnlogos is not affiliated with or endorsed by any bank or brand in it, and the MIT license covers only the code, the data and the dish drawings. Use a logo to identify the bank or merchant, for example next to a card or a transaction, not to suggest a partnership.</p>
+    <p>Every bank and brand logo is a trademark of its owner. vnlogos is not affiliated with or endorsed by any bank or brand in it, and the MIT license covers only the code, the data, the dish drawings and the line icons. Use a logo to identify the bank or merchant, for example next to a card or a transaction, not to suggest a partnership.</p>
     <p>Own a brand and want its logo changed or removed? <a href="{{REPO}}/issues/new?template=removal.yml">Open a removal request</a>. More in the <a href="../legal/">legal notice</a> and the <a href="../license/">MIT license</a>.</p>
   </main>
 

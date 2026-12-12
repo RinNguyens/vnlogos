@@ -2,7 +2,7 @@
 // HTML chunks for .prose-vn, and code blocks that become CodeBlock and PmTabs. Same rules as the
 // old site.mjs: <pre class="x" data-title data-lang> is a copyable block, <div class="x-tabs"> a
 // tabbed one, every <table> scrolls inside .table-wrap, and "../" links point into the page's language.
-import { CDN, COUNT, REPO, SITE, TOTAL_FILES, VERSION, banks, brands, dishes } from "@/lib/data"
+import { CDN, COUNT, REPO, SITE, TOTAL_FILES, VERSION, banks, brands, dishes, lineCount, provinceCount } from "@/lib/data"
 import { href, type Lang } from "@/lib/i18n"
 
 export type Part =
@@ -13,7 +13,7 @@ export type Part =
 export type Head = { id: string; text: string }
 
 const VARS: Record<string, string | number> = {
-  TOTAL: TOTAL_FILES, COUNT, BANKS: banks.length, BRANDS: brands.length, DISHES: dishes.length, VERSION, SITE, REPO, CDN,
+  TOTAL: TOTAL_FILES, COUNT, BANKS: banks.length, BRANDS: brands.length, DISHES: dishes.length, LINES: lineCount, PROVINCES: provinceCount, VERSION, SITE, REPO, CDN,
 }
 
 const unesc = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&")
