@@ -1,5 +1,6 @@
 // The shadcn registry, as a GitHub registry: registry.json at the repo root and one React
-// component per logo, line icon and tech logo in registry/. The shadcn CLI reads them straight from GitHub:
+// component per logo, line icon and tech logo in registry/, plus the components written by hand in
+// src/shadcn/ (address-picker, on shadcn's Command and Popover). The shadcn CLI reads them straight from GitHub:
 //   npx shadcn@latest add RinNguyens/vnlogos/vcb
 //   node scripts/registry.mjs           (after `npm run build`) writes them
 //   node scripts/registry.mjs --check   fails if they don't match dist/meta.json and logos/
@@ -12,7 +13,21 @@ import { componentFile, componentSource } from "../bin/component.js";
 
 const REGION_LONG = { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam", "ca-nuoc": "all of Vietnam" };
 
-/** Every registry item, sorted by name: { name, title, description, content }. */
+// Components written by hand: src/shadcn/<name>.tsx, with the packages and shadcn items they use.
+const COMPONENTS = [
+  {
+    name: "address-picker",
+    title: "Address picker",
+    description: "Province, then ward, for Vietnamese addresses since 1 July 2025: 34 provinces and 3,321 wards, no districts. Two fields on shadcn's Popover and Command, searched without accents by vnlogos/address.",
+    dependencies: ["vnlogos", "lucide-react"],
+    registryDependencies: ["button", "command", "label", "popover"],
+  },
+];
+
+/**
+ * Every registry item, sorted by name: { name, title, description, content }, and for the
+ * components also dependencies and registryDependencies.
+ */
 export function registryItems(root, meta) {
   const { brands, banks, dishes, lines, tech = [], techCategories = [] } = meta;
   const group = new Map(techCategories.map((c) => [c.slug, c.name.toLowerCase()]));
@@ -45,6 +60,10 @@ export function registryItems(root, meta) {
     item(l.id, `${l.name} logo`, `${l.name} (${l.categories.map((c) => group.get(c) || c).join(", ")}) logo as SVG${vers.length > 1 ? `, ${vers.join(", ").replace(/, ([^,]+)$/, " and $1")}` : ""}, ready to copy, download, or add to a React app as a component.`,
       componentSource(l, "tech", logos, { ts: true }));
   }
+  for (const c of COMPONENTS) {
+    if (items.some((i) => i.name === c.name)) throw new Error(`registry: ${c.name} is a logo id and a component`);
+    items.push({ ...c, content: readFileSync(join(root, "src/shadcn", `${c.name}.tsx`), "utf8") });
+  }
   return items.sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -59,8 +78,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     $schema: "https://ui.shadcn.com/schema/registry.json",
     name: "vnlogos",
     homepage: "https://vnlogos.com/",
-    items: items.map(({ name, title, description }) => ({
+    items: items.map(({ name, title, description, dependencies, registryDependencies }) => ({
       name, type: "registry:component", title, description,
+      ...(dependencies && { dependencies, registryDependencies }),
       files: [{ path: `registry/${name}.tsx`, type: "registry:component" }],
     })),
   }, null, 2) + "\n";

@@ -64,12 +64,13 @@ for (const g of readdirSync(join(root, "extra/logos"))) {
 // (installed as RinNguyens/vnlogos/<name>); these keep older vnlogos.com/r/<name>.json commands working.
 mkdirSync(join(pub, "r"), { recursive: true });
 const items = [];
-for (const { name, title, description, content } of registryItems(root, meta)) {
-  const file = { path: `logos/${name}.tsx`, type: "registry:component" };
+for (const { name, title, description, content, dependencies, registryDependencies } of registryItems(root, meta)) {
+  const file = { path: dependencies ? `components/${name}.tsx` : `logos/${name}.tsx`, type: "registry:component" };
+  const deps = dependencies && { dependencies, registryDependencies };
   writeFileSync(join(pub, "r", `${name}.json`), JSON.stringify({
-    $schema: "https://ui.shadcn.com/schema/registry-item.json", name, type: "registry:component", title, description, files: [{ ...file, content }],
+    $schema: "https://ui.shadcn.com/schema/registry-item.json", name, type: "registry:component", title, description, ...deps, files: [{ ...file, content }],
   }));
-  items.push({ name, type: "registry:component", title, description, files: [file] });
+  items.push({ name, type: "registry:component", title, description, ...deps, files: [file] });
 }
 // ---- Studio components (web/src/bits/): each is one self-contained file, served as a registry
 // item at vnlogos.com/r/studio/<id>.json. The first comment line of the file is "Name: what it does".

@@ -484,3 +484,22 @@ test("bundles that import only a logo leave the ward list out", { skip: !rolldow
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+// shadcn: the address-picker registry item (src/shadcn/address-picker.tsx, copied into registry/ by
+// scripts/registry.mjs) declares what it imports. Its type check and a render need the shadcn
+// components of a real app, so they are not run here.
+test("shadcn address-picker: dependencies match its imports", () => {
+  const item = read("registry.json").items.find((i) => i.name === "address-picker");
+  assert.ok(item, "in registry.json");
+  const source = readFileSync(join(root, "src/shadcn/address-picker.tsx"), "utf8");
+  assert.equal(readFileSync(join(root, item.files[0].path), "utf8"), source, "registry/ has the current source");
+  const uses = [...source.matchAll(/from "@\/components\/ui\/([\w-]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(uses, [...item.registryDependencies].sort(), "registryDependencies");
+  const packages = [...source.matchAll(/from "((?:@[\w-]+\/)?[\w-]+)[^"]*"/g)].map((m) => m[1]).filter((p) => p !== "react");
+  assert.deepEqual([...new Set(packages)].sort(), [...item.dependencies].sort(), "dependencies");
+  for (const [, names] of source.matchAll(/import \{([^}]+)\} from "vnlogos\/address"/g)) {
+    for (const name of names.split(",").map((s) => s.trim()).filter((s) => s && !s.startsWith("type "))) {
+      assert.ok(name in esm, `vnlogos/address exports ${name}`);
+    }
+  }
+});
