@@ -18,6 +18,7 @@ import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
+import { Route as Char123LangChar125LiXiRouteImport } from './routes/{-$lang}/li-xi'
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
 import { Route as Char123LangChar125OpenRouteImport } from './routes/{-$lang}/open'
 import { Route as Char123LangChar125PaymentsRouteImport } from './routes/{-$lang}/payments'
@@ -89,6 +90,11 @@ const Char123LangChar125DocsRoute = Char123LangChar125DocsRouteImport.update({
 const Char123LangChar125LegalRoute = Char123LangChar125LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
+const Char123LangChar125LiXiRoute = Char123LangChar125LiXiRouteImport.update({
+  id: '/li-xi',
+  path: '/li-xi',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
 const Char123LangChar125LicenseRoute =
@@ -249,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
+  '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/open': typeof Char123LangChar125OpenRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
@@ -283,6 +290,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
+  '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/open': typeof Char123LangChar125OpenRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
@@ -320,6 +328,7 @@ export interface FileRoutesById {
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
+  '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/open': typeof Char123LangChar125OpenRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
@@ -358,6 +367,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
+    | '/{-$lang}/li-xi'
     | '/{-$lang}/license'
     | '/{-$lang}/open'
     | '/{-$lang}/payments'
@@ -392,6 +402,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
+    | '/{-$lang}/li-xi'
     | '/{-$lang}/license'
     | '/{-$lang}/open'
     | '/{-$lang}/payments'
@@ -428,6 +439,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
+    | '/{-$lang}/li-xi'
     | '/{-$lang}/license'
     | '/{-$lang}/open'
     | '/{-$lang}/payments'
@@ -525,6 +537,13 @@ declare module '@tanstack/react-router' {
       path: '/legal'
       fullPath: '/{-$lang}/legal'
       preLoaderRoute: typeof Char123LangChar125LegalRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/li-xi': {
+      id: '/{-$lang}/li-xi'
+      path: '/li-xi'
+      fullPath: '/{-$lang}/li-xi'
+      preLoaderRoute: typeof Char123LangChar125LiXiRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/license': {
@@ -732,6 +751,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
+  Char123LangChar125LiXiRoute: typeof Char123LangChar125LiXiRoute
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
   Char123LangChar125OpenRoute: typeof Char123LangChar125OpenRoute
   Char123LangChar125PaymentsRoute: typeof Char123LangChar125PaymentsRoute
@@ -763,6 +783,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,
+    Char123LangChar125LiXiRoute: Char123LangChar125LiXiRoute,
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
     Char123LangChar125OpenRoute: Char123LangChar125OpenRoute,
     Char123LangChar125PaymentsRoute: Char123LangChar125PaymentsRoute,

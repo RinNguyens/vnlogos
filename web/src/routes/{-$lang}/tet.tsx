@@ -146,6 +146,10 @@ function Tet() {
             </div>
           ))}
         </div>
+        <p className="mt-6 max-w-[46em] text-[14.5px] text-muted-foreground">
+          {t(<>Sending lì xì by bank transfer? <SiteLink to="li-xi/" className="underline underline-offset-3">Make a lì xì card</SiteLink> with your account's QR, framed with these icons.</>,
+            <>Lì xì bằng chuyển khoản? <SiteLink to="li-xi/" className="underline underline-offset-3">Tạo thiệp lì xì</SiteLink> có mã QR tài khoản của bạn, viền bằng chính các icon này.</>)}
+        </p>
       </Section>
 
       <Section id="mua" eyebrow={t("Buy", "Mua")} title={t("Two packs, or every province with Tết", "Hai gói, hoặc mọi tỉnh kèm bộ Tết")}>

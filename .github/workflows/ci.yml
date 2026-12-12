@@ -88,6 +88,7 @@ jobs:
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm --dir web install --frozen-lockfile
       - run: npm run web:assets
+      - run: npm run test:lixi
       - run: pnpm --dir web typecheck
       - run: pnpm --dir web lint
       - run: pnpm --dir web build
