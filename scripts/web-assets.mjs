@@ -99,6 +99,7 @@ const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => b
 // ---- Sitemap and robots: every page in English and in Vietnamese.
 const paths = ["", "docs/", "icons/", "payments/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
   ...categoryPages,
+  "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
 // Each logo and icon page names its picture (an image sitemap), so Google Images can tie the file to the page.
 const pictures = new Map([
