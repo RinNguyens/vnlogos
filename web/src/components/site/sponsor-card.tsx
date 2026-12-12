@@ -1,8 +1,9 @@
 // Sponsor cards: the label, a booked card in a logo grid, the empty "your brand here" slot, and the
 // short list beside logo and icon pages. Who is on and when: web/src/content/sponsor.ts.
-import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
+import { ArrowUpRightIcon, GiftIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
+import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
 import { brandById, dishById, maskVar } from "@/lib/data"
 import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
@@ -47,7 +48,7 @@ export function useCardLink(s: Sponsor) {
     seen.current = null
     if (!el || typeof IntersectionObserver === "undefined") return
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { cardSeen(s.id); io.disconnect() }
+      if (entries.some((e) => e.isIntersecting)) { cardSeen(s.id); el.dataset.seen = ""; io.disconnect() }
     }, { threshold: 0.5 })
     io.observe(el)
     seen.current = io
@@ -87,16 +88,26 @@ export function usePromo() {
 
 // A gold coin, the same in light and dark: it reads as an object, not as page colour.
 const COIN = "bg-[linear-gradient(180deg,#f7dc8a,#d6a13a)] text-[#3b2706] ring-1 ring-[#b07f22]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.55),0_3px_8px_-3px_rgb(110_70_10/.55)]"
+// The same coin in jade, for a gift in kind.
+const JADE = "bg-[linear-gradient(180deg,#bdf0da,#57b892)] text-[#053526] ring-1 ring-[#2f8f6c]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.55),0_3px_8px_-3px_rgb(10_70_50/.55)]"
 
 /**
- * The label every sponsor card carries, always spelled out: a megaphone and "Tài trợ" (paid), or a
- * gift and "Hiện vật" (in kind). A quiet gold tag, small enough to sit in a card's corner without
- * touching the logo; `small` is the size on cards and in lists.
+ * The label every sponsor card carries, always spelled out: a square-holed coin and "Tài trợ"
+ * (paid), or a gift and "Hiện vật" (in kind). A quiet gold tag, small enough to sit in a card's
+ * corner without touching the logo; `small` is the size on cards and in lists. `coin` is the
+ * struck version on a booked card in a logo grid: gold for paid, jade for in kind.
  */
-export function KindBadge({ kind, small = false }: { kind: Sponsor["kind"]; small?: boolean }) {
+export function KindBadge({ kind, small = false, coin = false }: { kind: Sponsor["kind"]; small?: boolean; coin?: boolean }) {
   const t = useT()
-  const Icon = kind === "paid" ? MegaphoneIcon : GiftIcon
+  const Icon = kind === "paid" ? TienDongIcon : GiftIcon
   const word = kind === "paid" ? t("Sponsor", "Tài trợ") : t("In kind", "Hiện vật")
+  if (coin)
+    return (
+      <span className={cn("inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-2 font-mono text-[9.5px] font-bold tracking-[.08em] uppercase", kind === "paid" ? COIN : JADE)}>
+        <Icon className="size-2.5" strokeWidth={2.4} aria-hidden="true" />
+        {word}
+      </span>
+    )
   return (
     <span className={cn("inline-flex shrink-0 items-center rounded-full bg-gold/10 font-mono font-semibold tracking-[.06em] text-gold uppercase ring-1 ring-gold/30 ring-inset",
       small ? "h-[18px] gap-1 px-1.5 text-[9px]" : "h-6 gap-1.5 px-2.5 text-[10.5px]")}>
@@ -124,23 +135,25 @@ function LogoStandIn() {
   )
 }
 
-// Sponsor cards use the logo card's frame (.lc in styles.css), so they are the same size as every
-// logo: the art on a stage, the name under it. A thin gold edge and a faint warm light from the top
-// mark them as paid; the logo sits a little lower so the label above it has room.
+// The short list beside logo pages: a thin gold edge and a faint warm light from the top.
 const GLOW = "group border-gold/30 bg-[radial-gradient(90%_55%_at_50%_0%,color-mix(in_srgb,var(--gold)_9%,transparent),transparent_75%),var(--card)] [&_.lc-stage]:bg-none [&_.lc-stage]:pt-4"
-const LIFT = "hover:border-gold/60 hover:shadow-[0_14px_30px_-18px_rgb(110_70_10/.5)] [&:hover_.lc-go]:text-gold"
 
 /**
- * A booked card in a logo grid: the label top left, the logo, the name; the tagline is in the
- * tooltip. `preview` draws it without a link, for the examples on /sponsor/ and the order pages.
+ * A booked card in a logo grid. It keeps the logo card's frame (.lc in styles.css), so it is the
+ * same size as every logo, with a gold-leaf edge (jade for in kind, .lc-foil) and a light that
+ * sweeps across once when it comes into view; the struck label sits on its top edge, the logo a
+ * little lower to leave it room. The tagline is in the tooltip. `preview` draws it without a link,
+ * for the examples on /sponsor/ and the order pages.
  */
 export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: boolean }) {
   const lang = useLang()
   const link = useCardLink(s)
   const line = s.tagline[lang] || s.tagline.en
+  const foil = cn("lc lc-foil", s.kind === "kind" && "is-kind")
   const body = (
     <>
-      <span className="absolute top-2 left-2 flex"><KindBadge kind={s.kind} small /></span>
+      <span aria-hidden="true" className="lc-shine" />
+      <span className="absolute top-2 left-1/2 flex -translate-x-1/2"><KindBadge kind={s.kind} coin /></span>
       <ArrowUpRightIcon aria-hidden="true" className="lc-go" />
       <span className="lc-stage">
         {s.logo ? <SponsorLogo src={s.logo} raised /> : <LogoStandIn />}
@@ -150,8 +163,8 @@ export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: bool
     </>
   )
   return preview
-    ? <div className={cn("lc", GLOW)}>{body}</div>
-    : <a {...link} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={cn("lc", GLOW, LIFT)}>{body}</a>
+    ? <div className={foil}>{body}</div>
+    : <a {...link} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={foil}>{body}</a>
 }
 
 /** The empty slot: an invitation to book, with the price. */
@@ -162,7 +175,7 @@ export function SponsorSlot({ className }: { className?: string }) {
   return (
     <SiteLink to={BOOK} title={price} className={cn("lc group border-dashed border-input bg-transparent hover:border-gold [&_.lc-stage]:bg-none", className)}>
       <span className="lc-stage content-center gap-2.5">
-        <MegaphoneIcon className="size-6 text-muted-foreground transition-colors group-hover:text-gold" strokeWidth={1.8} aria-hidden="true" />
+        <TienDongIcon className="size-6 text-muted-foreground transition-colors group-hover:text-gold" strokeWidth={1.8} aria-hidden="true" />
         <span className="font-mono text-[10px] whitespace-nowrap text-muted-foreground">{price}</span>
       </span>
       <span className="lc-meta"><span>{t("Your brand here", "Thương hiệu của bạn ở đây")}</span></span>
@@ -190,7 +203,7 @@ export function SponsorSide() {
   if (!list.length)
     return (
       <SiteLink to={BOOK} className="flex items-center gap-3 rounded-2xl border border-dashed p-4 text-[13px] text-muted-foreground transition-colors hover:border-gold">
-        <MegaphoneIcon className="size-5 shrink-0" aria-hidden="true" />
+        <TienDongIcon className="size-5 shrink-0" aria-hidden="true" />
         <span>
           <b className="block text-sm font-semibold text-foreground">{t("Your brand here", "Thương hiệu của bạn ở đây")}</b>
           {t(`A sponsor card on every logo page, ${vnd(card.vnd)} for ${card.days} days.`, `Thẻ tài trợ trên mọi trang logo, ${vnd(card.vnd)} cho ${card.days} ngày.`)}
