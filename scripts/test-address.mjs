@@ -1,7 +1,7 @@
 // Tests for vnlogos/address (src/address.js, built into dist/), the address pickers in vnlogos/react
-// and vnlogos/vue, and scripts/address-import.mjs. Wards come from the hand-copied fixture in
-// data/wards.json: the package itself has no ward list until the official one is imported, and these
-// tests check that it then throws rather than answering from an empty or test list.
+// and vnlogos/vue, and scripts/address-import.mjs. Wards come from Cục Thống kê's list in
+// data/wards.json, checked against the wards hand-copied from the signed decree (its fixture), and an
+// address book made without wards must throw rather than answer from an empty or test list.
 // python/tests/test_address.py checks the Python side against the same data.
 // Run: npm test (builds dist/ first), or node --test scripts/test-address.mjs after a build.
 import { test } from "node:test";
@@ -47,20 +47,30 @@ test("ESM and CommonJS agree", () => {
   assert.equal(cjs.hasWards, esm.hasWards);
 });
 
-test("no ward list in the build: ward lookups throw, provinces work", () => {
-  assert.equal(esm.hasWards, false);
-  assert.equal(esm.asOf.wards, null);
+test("the built-in ward list: Cục Thống kê's, 3,321 wards", () => {
+  assert.equal(esm.hasWards, true);
+  assert.equal(esm.asOf.wards, wardsData.asOf);
   assert.equal(esm.asOf.provinces, provincesData.asOf);
-  assert.throws(() => esm.wards("01"), { message: esm.NO_WARDS });
-  assert.throws(() => esm.ward("00004"), { message: esm.NO_WARDS });
-  assert.throws(() => esm.search("ba dinh"), { message: esm.NO_WARDS });
-  assert.throws(() => cjs.search("ba dinh"), { message: cjs.NO_WARDS });
-  assert.equal(esm.provinces().length, 34);
+  assert.equal(wardsData.wards.length, 3321);
+  assert.deepEqual(checkWards(wardsData.wards, provincesData.provinces, { full: true }), []);
+  assert.equal(esm.wards("01").length, 126);
+  assert.equal(esm.wards("79").length, 168);
+  assert.equal(wardsData.wards.filter((w) => w.type === "đặc khu").length, 13);
+  assert.equal(esm.ward("00004").fullName, "Phường Ba Đình");
+  assert.equal(esm.search("ben thanh", { limit: 1 })[0].code, "26743");
+  assert.deepEqual(cjs.search("ba dinh", { limit: 3 }), esm.search("ba dinh", { limit: 3 }));
+  for (const w of fixture) {
+    const real = esm.ward(w.code);
+    assert.deepEqual([real?.name, real?.type, real?.provinceCode], [w.name, w.type, w.provinceCode], `decree ward ${w.code} matches the list`);
+  }
   const meta = read("dist/meta.json");
-  assert.equal(meta.address.wards, null, "meta.json carries no wards");
   assert.equal(meta.address.provinces.length, 34);
-  const built = readFileSync(join(root, "dist/address.js"), "utf8") + readFileSync(join(root, "dist/meta.json"), "utf8");
-  for (const w of fixture) assert.ok(!new RegExp(`"code":\\s*"${w.code}"`).test(built), `fixture ward ${w.code} leaked into dist/`);
+  // Without a ward list (createAddress with provinces only), ward lookups throw and provinces work.
+  const bare = esm.createAddress({ provinces: esm.provinces() });
+  assert.equal(bare.hasWards, false);
+  assert.throws(() => bare.wards("01"), { message: esm.NO_WARDS });
+  assert.throws(() => bare.search("ba dinh"), { message: esm.NO_WARDS });
+  assert.equal(bare.provinces().length, 34);
 });
 
 test("the fixture is not a ward list: the build's full check refuses it", () => {
@@ -164,6 +174,26 @@ test("import: the sample becomes the fixture, in NFC and tidy", () => {
       .sort((a, b) => a.provinceCode.localeCompare(b.provinceCode) || a.code.localeCompare(b.code));
     assert.deepEqual(written.wards, expected);
     assert.ok(written.wards.every((w) => w.name === w.name.normalize("NFC")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("import: takes the province repeated in the district columns, as the service sends it", () => {
+  const dir = mkdtempSync(join(tmpdir(), "vnlogos-address-"));
+  const out = join(dir, "wards.json");
+  const file = join(dir, "repeat.xml");
+  const xml = readFileSync(sample, "utf8");
+  writeFileSync(file, xml.replace("<MaQuanHuyen /><TenQuanHuyen />", "<MaQuanHuyen>01</MaQuanHuyen><TenQuanHuyen>Thành phố Hà Nội</TenQuanHuyen>"));
+  try {
+    const r = run(file, "--sample", "--expect-total", "12", "--out", out);
+    assert.equal(r.status, 0, r.stderr);
+    assert.ok(existsSync(out));
+    writeFileSync(file, xml.replace("<MaQuanHuyen /><TenQuanHuyen />", "<MaQuanHuyen>001</MaQuanHuyen><TenQuanHuyen>Quận Ba Đình</TenQuanHuyen>"));
+    rmSync(out);
+    const bad = run(file, "--sample", "--expect-total", "12", "--out", out);
+    assert.match(bad.stderr, /has a district \(001 Quận Ba Đình\)/);
+    assert.ok(!existsSync(out));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -314,9 +344,11 @@ test("Vue AddressPicker: type, arrow, Enter, through province and ward", { skip:
     province.props.onKeydown({ key: "Enter", preventDefault() {} });
     assert.deepEqual(emitted.at(-2), ["update:modelValue", { province: "01", ward: null }]);
 
-    // The built-in lists have no wards: a picker that asks for them throws, one that doesn't works.
-    assert.throws(() => mount(AddressPicker, { address: esm, wards: true }).tree(), /no ward list yet/);
-    const only = mount(AddressPicker, { address: esm, wards: false, icons: true, id: "p" });
+    // An address book without wards: a picker that asks for them throws, one that doesn't works.
+    const bare = esm.createAddress({ provinces: esm.provinces() });
+    assert.throws(() => mount(AddressPicker, { address: bare, wards: true }).tree(), /no ward list yet/);
+    assert.ok(mount(AddressPicker, { address: esm }).tree(), "the built-in lists have wards");
+    const only = mount(AddressPicker, { address: bare, wards: false, icons: true, id: "p" });
     assert.equal(fieldsOf(only.tree(), "input").length, 1);
     fieldsOf(only.tree(), "input")[0].props.onInput({ target: { value: "hue" } });
     const [first] = fieldsOf(only.tree(), "li");
@@ -348,7 +380,9 @@ test("React AddressPicker renders an accessible pair of comboboxes", { skip: (!r
     assert.match(html, /value="Phường Văn Miếu - Quốc Tử Giám"/);
     assert.match(html, /id="a-province-list" role="listbox"/);
     assert.match(html, /aria-expanded="false"/);
-    assert.throws(() => renderToString(React.createElement(AddressPicker, {})), /no ward list yet/);
+    const bare = esm.createAddress({ provinces: esm.provinces() });
+    assert.throws(() => renderToString(React.createElement(AddressPicker, { address: bare })), /no ward list yet/);
+    assert.equal(renderToString(React.createElement(AddressPicker, {})).match(/role="combobox"/g).length, 2, "built-in lists have wards");
     const only = renderToString(React.createElement(AddressPicker, { wards: false, defaultValue: { province: "79" } }));
     assert.equal(only.match(/role="combobox"/g).length, 1);
     assert.match(only, /value="Hồ Chí Minh"/);

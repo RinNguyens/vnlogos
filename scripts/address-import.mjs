@@ -10,10 +10,19 @@
 // columns, then one <TABLE> per ward:
 //   <TABLE diffgr:id="TABLE1" msdata:rowOrder="0">
 //     <MaTinh>01</MaTinh> <TenTinh>Thành phố Hà Nội</TenTinh>
-//     <MaQuanHuyen /> <TenQuanHuyen />                 (empty since districts went, 1/7/2025)
+//     <MaQuanHuyen>01</MaQuanHuyen> <TenQuanHuyen>Thành phố Hà Nội</TenQuanHuyen>
+//                                    (no districts since 1/7/2025: the service repeats the province here,
+//                                     as it did on 12/12/2026, its name sometimes stale; empty is fine too,
+//                                     a district code other than the province's is not)
 //     <MaPhuongXa>00004</MaPhuongXa> <TenPhuongXa>Phường Ba Đình</TenPhuongXa> <LoaiHinh>Phường</LoaiHinh>
 //   </TABLE>
-// reports/address-data-sources.md has the exact request. scripts/fixtures/address/ has a hand-made
+// To fetch it (DenNgay = the date wanted; on 12/12/2026 the site's certificate chain did not verify,
+// which is why the checks below matter):
+//   curl -sS --fail -H 'Content-Type: text/xml; charset=utf-8' \
+//     -H 'SOAPAction: "http://tempuri.org/DanhMucPhuongXa"' -o danhmucphuongxa.xml \
+//     --data-binary '<?xml version="1.0" encoding="utf-8"?><soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"><soap:Body><DanhMucPhuongXa xmlns="http://tempuri.org/"><DenNgay>12/12/2026</DenNgay><Tinh></Tinh><TenTinh></TenTinh><QuanHuyen></QuanHuyen><TenQuanHuyen></TenQuanHuyen></DanhMucPhuongXa></soap:Body></soap:Envelope>' \
+//     https://danhmuchanhchinh.nso.gov.vn/DMDVHC.asmx
+// scripts/fixtures/address/ has a hand-made
 // sample in the same shape, which scripts/test-address.mjs runs this script on.
 //
 // Every ward must sit in a province of data/provinces.json under the same code and official name
@@ -110,7 +119,11 @@ for (const [i, row] of rows.entries()) {
   const provinceName = clean(row.TenTinh);
   if (!p) errors.push(`${where}: province code ${provinceCode} (${provinceName}) is not one of the 34 in data/provinces.json`);
   else if (provinceName !== p.fullName) errors.push(`${where}: province ${provinceCode} is "${provinceName}" here and "${p.fullName}" in data/provinces.json (an older list? update one of them)`);
-  if (row.MaQuanHuyen && row.MaQuanHuyen.trim()) errors.push(`${where}: has a district (${row.MaQuanHuyen.trim()}): a list from before 1/7/2025?`);
+  const district = (row.MaQuanHuyen || "").trim();
+  // Only the code counts: on 12/12/2026 the name there still said "Tỉnh Quảng Ninh" for a province
+  // that had become a city, so it lags behind TenTinh.
+  if (district && district !== provinceCode)
+    errors.push(`${where}: has a district (${[district, clean(row.TenQuanHuyen || "")].filter(Boolean).join(" ")}), not its province repeated: a list from before 1/7/2025?`);
   const kind = clean(row.LoaiHinh);
   const type = TYPES[kind.toLowerCase()];
   if (!type) { errors.push(`${where}: unknown type "${kind}" (phường, xã or đặc khu since 1/7/2025)`); continue; }
