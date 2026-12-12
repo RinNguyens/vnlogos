@@ -2,6 +2,7 @@ include package.json
 include scripts/build.mjs
 include scripts/address-check.mjs
 include scripts/iconify.mjs
+include worker/claim-domains.js
 recursive-include data *.json
 recursive-include logos *.png *.svg
 include native/fixtures/match.json
