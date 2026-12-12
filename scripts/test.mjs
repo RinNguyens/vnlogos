@@ -263,6 +263,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   cpSync(join(pkgDir, "bin"), join(pkg, "bin"), { recursive: true });
   symlinkSync(join(pkgDir, "logos"), join(pkg, "logos"), "dir");
   cpSync(join(pkgDir, "dist/meta.json"), join(pkg, "dist/meta.json"));
+  cpSync(join(pkgDir, "package.json"), join(pkg, "package.json")); // "type": "module" for bin/
   const oldVcb = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old vcb</title></svg>');
   const oldPho = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old pho</title></svg>');
   const oldGone = Buffer.from("old logo of a shop that asked to be removed");
