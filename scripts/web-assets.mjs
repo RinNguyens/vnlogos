@@ -89,7 +89,10 @@ for (const f of bits) {
 const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits.map((f) => `studio/${f.replace(/\.tsx$/, "")}/`)];
 // Pages that are built but not ready to be found: prerendered, noindex, out of the sitemap.
 // Sao kê Wrapped waits for real exports from each bank (web/src/routes/{-$lang}/wrapped.tsx).
-const hiddenPages = ["wrapped/"];
+// Đặt vẽ riêng (/dat-ve/) waits for Rin's prices: hidden until `open` in web/src/content/commission.json.
+// Its payment page is noindex and stays out of the sitemap either way.
+const commissionOpen = JSON.parse(readFileSync(join(root, "web/src/content/commission.json"), "utf8")).open === true;
+const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["dat-ve/"]), "dat-ve/pay/"];
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
@@ -102,7 +105,7 @@ const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.categor
 const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "li-xi/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
+const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "li-xi/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...(commissionOpen ? ["dat-ve/"] : []), ...heritage.map((e) => `di-san/${e.id}/`),
   ...categoryPages,
   "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];

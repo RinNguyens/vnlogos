@@ -1,16 +1,17 @@
-// The order's manage link (/sponsor/done/?code=…&t=…) with a copy button. No email carries it
-// (worker/sponsor.js), so the pay and done pages show it for the buyer to keep.
+// The order's manage link (/sponsor/done/?code=…&t=…, or /dat-ve/pay/ for a hand-drawn set) with a copy
+// button. No email carries it (worker/sponsor.js), so the pay and done pages show it for the buyer to keep.
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { useState } from "react"
 import { copyText } from "@/lib/actions"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-export function KeepLink({ code, token, note, className }: { code: string; token: string; note?: React.ReactNode; className?: string }) {
+/** `path` is the page the link opens (the sponsor card's by default; /dat-ve/pay/ for a hand-drawn set). */
+export function KeepLink({ code, token, note, className, path = "sponsor/done/" }: { code: string; token: string; note?: React.ReactNode; className?: string; path?: string }) {
   const t = useT()
   const lang = useLang()
   const [done, setDone] = useState(false)
-  const link = `${location.origin}${href(lang, "sponsor/done/")}?code=${code}&t=${token}`
+  const link = `${location.origin}${href(lang, path)}?code=${code}&t=${token}`
   async function copy() {
     if (!(await copyText(link, t("Link copied", "Đã chép link"), t("Couldn't copy. Select the link instead.", "Không chép được. Hãy bôi đen link để chép.")))) return
     setDone(true)

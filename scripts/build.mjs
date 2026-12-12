@@ -14,11 +14,13 @@
 //   logos/lines/<id>.svg            24 × 24 line icon drawn in currentColor
 //   logos/tech/<id>.svg             tech logo in colour; <id>-mono.svg one colour, <id>-dark.svg for dark grounds
 //   data/changes.json  what each release changed (scripts/changes.mjs), copied for `vnlogos check`
+// Also writes the line icons as an Iconify icon set, dist/iconify/vnlogos-lines.json (scripts/iconify.mjs).
 // Fails on bad data, so CI catches a broken contribution before it ships.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkProvinces, checkWards } from "./address-check.mjs";
+import { iconSet } from "./iconify.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -322,6 +324,9 @@ writeFileSync(join(dist, "meta.json"), metadata);
 // For `npx vnlogos check`: the files earlier releases shipped, by content (data/changes.json, from scripts/changes.mjs).
 const changes = read("data/changes.json");
 writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.releases.map(({ version, date }) => ({ version, date })), past: changes.past }));
+// The line icons as an Iconify icon set: "vnlogos/iconify" (scripts/iconify.mjs).
+mkdirSync(join(dist, "iconify"), { recursive: true });
+writeFileSync(join(dist, "iconify/vnlogos-lines.json"), JSON.stringify(iconSet(root, lines, pkg.version)));
 writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech };\n");
 writeFileSync(
   join(dist, "index.cjs"),

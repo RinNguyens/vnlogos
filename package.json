@@ -28,6 +28,7 @@
     "tech-logos",
     "programming-languages",
     "dev-icons",
+    "iconify",
     "vietqr",
     "napas"
   ],
@@ -128,6 +129,8 @@
       }
     },
     "./meta.json": "./dist/meta.json",
+    "./iconify": "./dist/iconify/vnlogos-lines.json",
+    "./iconify/*": "./dist/iconify/*",
     "./brands/*": "./logos/brands/*",
     "./banks/*": "./logos/banks/*",
     "./dishes/*": "./logos/dishes/*",
@@ -154,6 +157,7 @@
     "changes": "node scripts/changes.mjs",
     "native": "node scripts/build.mjs && node scripts/native.mjs",
     "registry": "node scripts/build.mjs && node scripts/registry.mjs",
+    "stickers": "node scripts/stickers.mjs",
     "prepack": "node scripts/build.mjs && node scripts/test.mjs",
     "site": "node scripts/build.mjs && node scripts/web-assets.mjs && pnpm --dir web build",
     "web:assets": "node scripts/build.mjs && node scripts/web-assets.mjs",

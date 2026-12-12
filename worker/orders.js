@@ -1,0 +1,69 @@
+// What the two things sold by VietQR share: sponsor cards (worker/sponsor.js) and hand-drawn sets
+// (worker/commission.js). Replies, the origin check, the Vietnamese day, mail, and the small crypto and
+// text helpers. Both kinds of order live in the same `orders` table, told apart by `kind`, and are
+// paid through the same SePay webhook (in sponsor.js).
+
+import offer from "../web/src/content/sponsor-offer.json";
+
+const ORIGINS = new Set(["https://vnlogos.com", "https://www.vnlogos.com"]);
+export const SITE = "https://vnlogos.com";
+export const enc = new TextEncoder();
+
+export const NO_STORE = { "cache-control": "no-store", "x-robots-tag": "noindex" };
+export const json = (data, status = 200, headers = {}) =>
+  new Response(JSON.stringify(data), { status, headers: { ...NO_STORE, "content-type": "application/json", ...headers } });
+export const fail = (status, error, extra = {}) => json({ error, ...extra }, status);
+
+/** The day in Vietnam (UTC+7) as YYYY-MM-DD: cards start and end on Vietnamese dates. */
+export const today = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+export const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+export const now = () => new Date().toISOString();
+
+export function sameSite(req, env, url) {
+  const o = req.headers.get("origin") || "";
+  if (o === url.origin || ORIGINS.has(o)) return true;
+  return env.SPONSOR_DEV === "1" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
+}
+
+/** The VietQR image for a transfer of `amount` with the order's code as its note, to the account in sponsor-offer.json. */
+export const qrUrl = (code, amount) => {
+  const q = new URLSearchParams({ acc: offer.bank.account, bank: offer.bank.bin, amount: String(amount), des: code, template: "compact" });
+  return `https://qr.sepay.vn/img?${q}`;
+};
+export const BANK = offer.bank;
+
+/** What minkview needs to tell visits apart and place them; it hashes ip and ua and drops them. */
+export function visitorMeta(req) {
+  return {
+    ip: req.headers.get("cf-connecting-ip") || "",
+    ua: req.headers.get("user-agent") || "",
+    cc: req.cf?.country || "", region: req.cf?.region || "", city: req.cf?.city || "",
+    lat: req.cf?.latitude || "", lng: req.cf?.longitude || "", // city level, rounded by minkview, for its map
+  };
+}
+
+export const newToken = () => hex(crypto.getRandomValues(new Uint8Array(16)));
+export const newCode = (prefix) => prefix + String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, "0");
+
+export async function mail(env, { to, ...msg }) {
+  if (!env.EMAIL || !to) return;
+  try {
+    await env.EMAIL.send({ from: { email: "sponsor@vnlogos.com", name: "vnlogos" }, to, ...msg });
+  } catch (e) {
+    console.error("mail", e?.message || e);
+  }
+}
+
+export async function same(a, b) {
+  const [x, y] = await Promise.all([a, b].map((v) => crypto.subtle.digest("SHA-256", enc.encode(String(v)))));
+  const p = new Uint8Array(x), q = new Uint8Array(y);
+  let d = 0;
+  for (let i = 0; i < p.length; i++) d |= p[i] ^ q[i];
+  return d === 0;
+}
+
+export const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+export const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+export const vnd = (n) => `${Number(n).toLocaleString("vi-VN")} ₫`;
+export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
