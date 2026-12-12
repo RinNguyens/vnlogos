@@ -12,7 +12,7 @@ from importlib.resources import files
 from itertools import groupby
 from typing import Any
 
-from ._types import Bank, BankLogos, Brand, Dish, DishLogos, Line, LogoFile, Tech, TechCategory, TechLogos
+from ._types import Bank, BankLogos, Brand, Dish, DishLogos, Line, LogoFile, Tech, TechCategory, TechLogos, Verified
 
 __all__ = [
     "__version__",
@@ -26,6 +26,7 @@ __all__ = [
     "Tech",
     "TechCategory",
     "TechLogos",
+    "Verified",
     "banks",
     "brands",
     "data_uri",

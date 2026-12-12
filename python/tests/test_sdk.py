@@ -90,6 +90,16 @@ class CatalogTests(unittest.TestCase):
                     self.assertLessEqual(entry.keys(), kind.__required_keys__ | kind.__optional_keys__)
         self.assertTrue(files("vnlogos").joinpath("py.typed").is_file())
 
+    def test_verified_marks_match_their_type(self):
+        kind = vnlogos.Verified
+        for entry in [*vnlogos.brands(), *vnlogos.banks()]:
+            if "verified" not in entry:
+                continue
+            with self.subTest(id=entry["id"]):
+                mark = entry["verified"]
+                self.assertLessEqual(kind.__required_keys__, mark.keys())
+                self.assertLessEqual(mark.keys(), kind.__required_keys__ | kind.__optional_keys__)
+
 
 class InlineTests(unittest.TestCase):
     def test_data_uri(self):

@@ -6,12 +6,14 @@ import type { Lang } from "@/lib/i18n"
 import { brandMatcher } from "@/lib/match"
 
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
+/** An official brand page: the brand proved `domain` by DNS and Rin reviewed its claim on `date` (/claim/). */
+export type Verified = { domain: string; date: string; guidelines?: string }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
-  aliases: string[]; notWith?: string[]; category: string; logo: LogoFile; website?: string
+  aliases: string[]; notWith?: string[]; category: string; logo: LogoFile; website?: string; verified?: Verified
 }
 export type Bank = {
-  id: string; name: string; color: string; accent: string; cardsUrl: string; website?: string
+  id: string; name: string; color: string; accent: string; cardsUrl: string; website?: string; verified?: Verified
   logos: { color?: LogoFile; mono?: LogoFile }; oneColour?: boolean
 }
 export type Dish = {
