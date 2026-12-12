@@ -3,6 +3,7 @@
 // for parse(), and "../x/" links point into the page's language.
 import licenseRaw from "../../../LICENSE?raw"
 import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
+import { COMMISSION } from "@/content/commission"
 import { REPO, banks, brands, dishes, lineCount } from "@/lib/data"
 import type { Lang } from "@/lib/i18n"
 
@@ -20,6 +21,19 @@ export const PAGES: [Slug, Record<Lang, string>][] = [
 const removalUrl = `${REPO}/issues/new?template=removal.yml`
 const addUrl = `${REPO}/issues/new?template=add-logo.yml`
 const licenseText = licenseRaw.trim()
+
+// Đặt vẽ riêng (/dat-ve/) collects a brief and an email. Described here only while orders are open
+// (`open` in web/src/content/commission.json): while it is closed nothing is collected.
+const COMMISSION_VI = `
+    <h2 id="commission">Đặt vẽ riêng</h2>
+    <p>Khi bạn đặt vẽ ở trang <a href="../dat-ve/">Đặt vẽ riêng</a>, máy chủ lưu gói bạn chọn, phần mô tả cần vẽ, tối đa năm link tham khảo, và email để gửi file. Không có tên, số điện thoại hay file tải lên. Khi tiền về, brief và email được gửi cho người duy trì qua email để trả lời bạn. Brief và email được xoá khỏi cơ sở dữ liệu 90 ngày sau khi giao file; đơn hàng (mã đơn, số tiền, ngôn ngữ của trang, ngày trả) và các khoản chuyển khoản SePay báo về (số tiền và nội dung chuyển khoản, thường có tên người chuyển do ngân hàng ghi) được giữ lại để đối chiếu sổ sách.</p>
+    <p>Mã đơn và một mã bí mật được giữ trong local storage của trình duyệt, khoá <code>vnlogos:commission-order</code>, để trang thanh toán nhớ đơn của bạn. Như đơn thẻ tài trợ, mã đơn được gắn với lượt truy cập mà nó đến từ đó (xem phần minkview ở trên). Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
+`
+const COMMISSION_EN = `
+    <h2 id="commission">Commissioned drawings</h2>
+    <p>When you order on the <a href="../dat-ve/">commission page</a>, the server keeps the package you chose, what you asked to be drawn, up to five reference links, and the email the files go to. No name, phone number or uploaded file. Once the money arrives, the brief and email are mailed to the maintainer so he can reply to you. The brief and email are deleted from the database 90 days after the files are delivered; the order (its code, amount, page language and the day it was paid) and the transfers SePay reported (amount and transfer note, which usually carries the sender's name as the bank writes it) are kept for the accounts.</p>
+    <p>The order code and a secret token are kept in your browser's local storage under <code>vnlogos:commission-order</code>, so the payment page remembers your order. As with sponsor-card orders, the order code is tied to the visit it came from (see minkview above). The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
+`
 
 // The text pages in Vietnamese. The English pages below are the reference text.
 const TEXT_VI: Record<Slug, Text> = {
@@ -124,6 +138,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>Khi bạn rời một trang mở trực tiếp (không tính chuyển trang bên trong site), script gửi thêm một dòng về tốc độ tải của trang đó: bao lâu thì nội dung đầu tiên và khối lớn nhất hiện ra, máy chủ trả lời sau bao lâu, bố cục xê dịch bao nhiêu, và trang phản hồi một cú chạm hay bấm chậm nhất bao lâu. Đó chỉ là các con số thời gian trình duyệt tự đo, không có gì bạn gõ hay bấm vào. Dòng này kèm địa chỉ trang và loại thiết bị, và được lưu cùng chỗ với lượt truy cập.</p>
     <p>Khi bot của một công ty AI (như GPTBot, ClaudeBot hay PerplexityBot, nhận ra qua thông tin trình duyệt mà nó tự khai) tải một trang, máy chủ đếm lượt đó vào minkview: chỉ tên bot, đường dẫn trang, ngày, và trang có trả lỗi hay không. Không có địa chỉ IP. Khi người mở trang thì không có gì thêm được gửi đi.</p>
 
+${COMMISSION.open ? COMMISSION_VI : ""}
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Hai cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
     ${tbl(["Khoá", "Ghi nhớ điều gì"], [
@@ -288,6 +303,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>When you leave a page you opened directly (not a page change inside the site), the script also sends one line about how fast that page loaded: when the first content and the largest block appeared, how long the server took to answer, how much the layout moved, and the slowest answer to a tap or click. These are timings the browser measures itself, with nothing you typed or clicked on. The line carries the page address and the device type and is stored with the visits.</p>
     <p>When an AI company's bot (such as GPTBot, ClaudeBot or PerplexityBot, recognised by the browser details it sends) fetches a page, the server counts it in minkview: only the bot's name, the page path, the day, and whether the page answered with an error. No IP address. Nothing extra is sent when a person opens a page.</p>
 
+${COMMISSION.open ? COMMISSION_EN : ""}
     <h2 id="storage">Stored in your browser</h2>
     <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
     ${tbl(["Key", "What it remembers"], [
