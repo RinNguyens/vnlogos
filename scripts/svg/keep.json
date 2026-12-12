@@ -1,0 +1,18 @@
+{
+  "logos/dishes/banh-can-seal.svg": {
+    "hash": "b9c0328753ca98e5",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/dishes/banh-can.svg": {
+    "hash": "2dac2e717fcfe788",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/dishes/com-tam-seal.svg": {
+    "hash": "28b08896ba6e5c6d",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/dishes/com-tam.svg": {
+    "hash": "dca36887c65c74c5",
+    "why": "AppKit draws it differently after SVGO"
+  }
+}
