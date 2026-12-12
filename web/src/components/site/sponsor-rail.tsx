@@ -1,10 +1,11 @@
 // The sponsor rail in the empty right margin of the home page, pinned while the page scrolls. It
-// shows only where that margin can hold it (1860px and up); narrower screens see the sponsors in the
-// logo grid as before. On top, while the launch offer runs, a dark card that sells it: one dot per
-// day a card stays up, a row a month, the paid month in full gold and the free ones faint, with the
-// code, the days left and a button to book. Under it, who sponsors vnlogos now (newest first), open
-// slots, and the ways to help. Styles: "Sponsor rail" (.sr-*) in styles.css.
-import { ArrowRightIcon, PlusIcon } from "lucide-react"
+// shows only where that margin can hold it (1860px and up). On top, while the launch offer runs, a
+// dark card that sells it: one dot per day a card stays up, a row a month, the paid month in full
+// gold and the free ones faint, with the code, the days left and a button to book. Under it, who
+// sponsors vnlogos now (newest first), open slots, and the ways to help. Narrower screens get
+// OfferFloat instead: the offer alone, in a small card that rises into the bottom-right corner and
+// can be closed. Styles: "Sponsor rail" (.sr-*) in styles.css.
+import { ArrowRightIcon, PlusIcon, XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
@@ -115,6 +116,63 @@ export function SponsorRail() {
         <a href={REPO} className="relative mt-1.5 inline-block text-[13.5px] text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-gold">
           {t("Or star the project on GitHub", "Hoặc thả sao cho dự án trên GitHub")}
         </a>
+      </div>
+    </aside>
+  )
+}
+
+/**
+ * The launch offer for screens without room for the rail (under 1860px): a small dark card that rises
+ * into the bottom-right corner (across the bottom on a phone) a moment after the page opens. Closing
+ * it keeps it closed for the rest of that offer, remembered in localStorage under the offer's code.
+ */
+export function OfferFloat() {
+  const t = useT()
+  const promo = usePromo()
+  const { card } = SPONSOR
+  const [open, setOpen] = useState(false)
+  const [left, setLeft] = useState<number | null>(null)
+  const key = promo ? `vnl-offer-closed:${promo.code}` : ""
+
+  useEffect(() => {
+    if (!promo) return
+    try { if (localStorage.getItem(key)) return } catch { /* storage off: show it */ }
+    const today = new Date(`${new Date().toLocaleDateString("sv-SE")}T00:00:00`)
+    setLeft(Math.max(0, Math.round((new Date(`${promo.to}T00:00:00`).getTime() - today.getTime()) / 864e5) + 1))
+    const id = setTimeout(() => setOpen(true), 1500)
+    return () => clearTimeout(id)
+  }, [promo, key])
+
+  if (!promo || !open) return null
+  const close = () => {
+    setOpen(false)
+    try { localStorage.setItem(key, "1") } catch { /* nothing to remember it in */ }
+  }
+
+  return (
+    <aside aria-label={t("Launch offer", "Ưu đãi ra mắt")} className="sr-float">
+      <div className="sr-offer relative overflow-hidden rounded-[20px] bg-[#25221d] p-4 pr-3 text-[#f3efe6] shadow-[0_24px_48px_-20px_rgb(0_0_0/.55)] ring-1 ring-white/10 dark:bg-[#1b1915]">
+        <button type="button" onClick={close} aria-label={t("Close", "Đóng")}
+          className="absolute top-2.5 right-2.5 z-10 grid size-7 place-items-center rounded-full text-[#f3efe6]/55 transition-colors hover:bg-white/10 hover:text-[#f3efe6]">
+          <XIcon className="size-4" aria-hidden="true" />
+        </button>
+        <div className="relative flex items-start gap-3 pr-7">
+          <span className={cn("mt-0.5 grid size-9 shrink-0 place-items-center rounded-full", COIN)}><TienDongIcon className="size-5" strokeWidth={2} aria-hidden="true" /></span>
+          <div className="min-w-0">
+            <p className="text-[16px] leading-snug font-semibold tracking-tight">{t(`Pay for one month. Stay up ${promo.months}.`, `Trả 1 tháng. Thẻ ở ${promo.months} tháng.`)}</p>
+            <p className="mt-1 text-[12.5px] leading-snug text-[#f3efe6]/60">
+              {t(<>Sponsor card · code <b className="font-mono font-semibold text-[#f7dc8a]">{promo.code}</b>{left !== null && ` · ${left} days left`}</>,
+                <>Thẻ tài trợ · mã <b className="font-mono font-semibold text-[#f7dc8a]">{promo.code}</b>{left !== null && ` · còn ${left} ngày`}</>)}
+            </p>
+          </div>
+        </div>
+        <SiteLink to={`sponsor/pay/?promo=${promo.code}`}
+          className="group relative mt-3.5 flex h-11 items-center justify-between gap-2 rounded-full bg-[#f3efe6] pr-1 pl-4.5 text-[14px] font-semibold text-[#1d1a15] transition-colors hover:bg-white">
+          <span className="truncate">{t(`Book a sponsor card · ${vnd(card.vnd)}`, `Đặt thẻ tài trợ · ${vnd(card.vnd)}`)}</span>
+          <span className={cn("grid size-9 shrink-0 place-items-center rounded-full transition-transform duration-300 group-hover:translate-x-0.5", COIN)}>
+            <ArrowRightIcon className="size-4.5" aria-hidden="true" />
+          </span>
+        </SiteLink>
       </div>
     </aside>
   )
