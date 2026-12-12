@@ -245,6 +245,37 @@ npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql    
 Run both before deploying a Worker that has `commission.js`: the sponsor slot count reads
 `orders.kind`. In SePay, add the prefix `VNV` (6 digits) beside `VNL`.
 
+## The sponsor's manage page
+
+Once a card is filled in, its link `/sponsor/done/?code=…&t=…` opens the manage page
+(`web/src/components/site/sponsor-dashboard.tsx`). Everything goes through the first order's code and
+token:
+
+- **Views and clicks.** Pages report a card half on screen (once per page) and a click with
+  `navigator.sendBeacon` to `POST /api/sponsor/seen`; only live cards bought here count, crawlers and
+  scripts are skipped (user agent), 120 beacons a minute per address (`SEEN_LIMIT`). Daily totals in
+  `sponsor_stats`; nothing about the visitor. Card links carry `utm_source=vnlogos&utm_medium=sponsor`.
+- **Renewing.** `POST /api/sponsor/renew` makes an order with `renews` = the first code, the same
+  token, the card's price and days. Paid, its days go on the end of the card (or start today if it
+  had ended). Renewals never hold a slot. Refused while the logo is being redrawn, once the card is
+  off, or past a year ahead.
+- **Di sản packs.** `card.packs` (3) per card, picked with `POST /api/sponsor/pick`, final, kept in
+  `sponsor_packs`. `GET /api/sponsor/pack?code&t&e=<edition>` streams
+  `premium/heritage/release/vnlogos-pro-<id>-<version>.zip` from R2 (versions from `extra/pro/pro.json`),
+  so run `node scripts/art-push.mjs --only premium` after `release.py` builds a new zip.
+- **Taking it down.** `POST /api/sponsor/off`, final, mails the owner.
+- **Badge and README.** `/sponsor/badge.svg` and `/sponsor/badge-vi.svg` are static. `GET /api/sponsors.svg`
+  draws the running cards with their logos inlined, for the README; cached an hour at the edge.
+
+Before deploying, once:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-sponsor-dashboard.sql   # adds orders.renews
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql                                 # adds sponsor_stats, sponsor_packs
+```
+
+The slot count reads `orders.renews`, so the column must be there before the Worker is.
+
 ## Official brand pages (claims)
 
 `claim.js` lets a brand claim its page on `/claim/` by proving it owns its domain. Settings and the

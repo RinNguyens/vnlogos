@@ -10,7 +10,7 @@ import { Check, Chips, Range, Swatches } from "@/components/studio/parts"
 import { SideCta } from "@/components/logo/parts"
 import { SiteLink } from "@/components/site/site-link"
 import { DrumMark } from "@/components/site/drum"
-import { SponsorLogo, useSponsors } from "@/components/site/sponsor-card"
+import { SponsorLink, SponsorLogo, useSponsors } from "@/components/site/sponsor-card"
 import { SPONSOR } from "@/content/sponsor"
 import { EDITIONS, ICON_COUNT, SEAL_COUNT, USD, fromPrice } from "@/content/heritage"
 import { REPO, fold } from "@/lib/data"
@@ -156,7 +156,7 @@ export function StudioRail() {
 
       <section aria-label={t("Sponsors", "Nhà tài trợ")} className="rounded-[20px] border bg-card p-2">
         {main && (
-          <a href={main.url} target="_blank" rel="sponsored noopener" className="group relative block overflow-hidden rounded-[14px] bg-foreground/[.045] p-4 transition-colors duration-300 hover:bg-foreground/[.08]">
+          <SponsorLink s={main} className="group relative block overflow-hidden rounded-[14px] bg-foreground/[.045] p-4 transition-colors duration-300 hover:bg-foreground/[.08]">
             <img src={main.logo} alt="" aria-hidden="true" className="ds-spin ds-mark pointer-events-none absolute -top-12 -right-12 size-[132px] object-contain" />
             <span className="relative flex items-center gap-3">
               <SponsorLogo src={main.logo} className="size-11 rounded-[12px]" />
@@ -167,15 +167,15 @@ export function StudioRail() {
               <ArrowUpRightIcon className="ml-auto size-4 self-start text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
             </span>
             <span className="relative mt-3 block text-[13px] leading-relaxed text-muted-foreground">{main.tagline[lang] || main.tagline.en}</span>
-          </a>
+          </SponsorLink>
         )}
         <div className="px-3 pt-4 pb-2">
           {(rest.length > 0 || open > 0) && (
             <div className="grid grid-cols-2 gap-2">
               {rest.map((s) => (
-                <a key={s.id} href={s.url} target="_blank" rel="sponsored noopener" title={s.name} className="grid h-12 place-items-center rounded-xl border bg-background transition-colors hover:border-gold">
+                <SponsorLink key={s.id} s={s} title={s.name} className="grid h-12 place-items-center rounded-xl border bg-background transition-colors hover:border-gold">
                   <SponsorLogo src={s.logo} className="size-8 rounded-[8px]" />
-                </a>
+                </SponsorLink>
               ))}
               {Array.from({ length: open }, (_, n) => (
                 <SiteLink key={n} to="sponsor/#the-tai-tro" title={price} aria-label={t(`An open sponsor place, ${price}`, `Một chỗ tài trợ còn trống, ${price}`)}
