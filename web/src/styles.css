@@ -245,6 +245,21 @@
   .lc:hover .lc-sq, .lc:hover .lc-dish { transform: scale(1.06); }
   .lc-tech { display: grid; place-items: center; background: var(--plate); }
   .lc-tech img { width: 34px; height: 34px; object-fit: contain; }
+  /* A booked sponsor card (components/site/sponsor-card.tsx): a gold-leaf edge, jade for a gift in
+     kind, and a light that sweeps across once when the card comes into view (data-seen) and again
+     on hover. The struck label sits on the top edge, so the logo stands a little lower. */
+  .lc-foil { --foil: conic-gradient(from 210deg, #f7dc8a, #b07f22, #fff1c4, #d6a13a, #f7dc8a); --foil-glow: color-mix(in srgb, #d6a13a 70%, transparent); border: 2px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--foil) border-box; box-shadow: 0 14px 30px -22px var(--foil-glow); }
+  .lc-foil.is-kind { --foil: conic-gradient(from 210deg, #bdf0da, #2f8f6c, #eafff6, #57b892, #bdf0da); --foil-glow: rgb(47 143 108 / .7); }
+  .lc-foil:hover { border-color: transparent; box-shadow: 0 16px 32px -16px var(--foil-glow); }
+  .lc-foil .lc-stage { background: none; padding-top: 18px; height: 110px; }
+  .lc-foil:hover .lc-go { color: var(--gold); }
+  .lc-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgb(255 236 170 / .35) 50%, transparent 65%); transform: translateX(-110%); }
+  .lc-foil.is-kind .lc-shine { background: linear-gradient(105deg, transparent 35%, rgb(200 250 228 / .35) 50%, transparent 65%); }
+  .lc-foil[data-seen] .lc-shine { animation: lc-shine 1.4s .2s ease-out both; }
+  .lc-foil:hover .lc-shine { animation: lc-shine-again 1.1s ease-out both; }
+  @keyframes lc-shine { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+  @keyframes lc-shine-again { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+  @media (prefers-reduced-motion: reduce) { .lc-shine { display: none; } }
 
   /* The wall (components/home/wall.tsx): three columns of launch comments drifting up forever.
      Each column holds its cards twice, so moving it by half has no seam; hover or focus holds it. */
