@@ -4,8 +4,9 @@
 // totals roll in with SenUI's NumberFlow when the section comes into view; pick one and the chart
 // below draws its days. Until /api/pulse answers (and if it fails), it shows content/pulse.json, a
 // snapshot of the same numbers taken from /stats/, so the prerendered page already has real ones.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
 import { NumberFlow } from "@/components/sen/number-flow"
+import { SiteLink } from "@/components/site/site-link"
 import SNAPSHOT from "@/content/pulse.json"
 import { useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -14,12 +15,12 @@ import { Sec, SecHead } from "./section"
 type Key = "view" | "visitors" | "svg" | "link" | "download" | "cdn" | "npm"
 type Row = { d: string } & Record<Key, number | null>
 type Data = { launch: string; generated: string; sample?: boolean; daily: Row[] }
-type Point = { d: string; n: number | null }
+export type Point = { d: string; n: number | null }
 
 const KEYS: Key[] = ["view", "visitors", "svg", "link", "download", "cdn", "npm"]
 
 /** "2026-11-29" → "29/11" */
-const ddmm = (d: string) => d.slice(5).split("-").reverse().join("/")
+export const ddmm = (d: string) => d.slice(5).split("-").reverse().join("/")
 
 export function Pulse() {
   const t = useT()
@@ -125,6 +126,9 @@ export function Pulse() {
           </div>
           <Summary points={series[cur].points} locale={locale} seen={seen && !!data} days={days} generated={data?.generated} lang={lang} />
         </div>
+        <p className="mt-3 text-sm text-muted-foreground">
+          <SiteLink to="open/" className="underline underline-offset-2 hover:text-foreground">{t("The last 30 days, PyPI and GitHub too, each with its source", "30 ngày gần nhất, cả PyPI và GitHub, kèm nguồn từng số")}</SiteLink> →
+        </p>
       </div>
     </Sec>
   )
@@ -201,12 +205,13 @@ function nice(v: number) {
 }
 
 /** The picked number, day by day: the line draws in, the area fades up, the last day pulses.
- *  Read it day by day with the pointer, or focus it and use the arrow keys. */
-function DayChart({ points, label, locale, lang, seen }: { points: Point[]; label: string; locale: string; lang: Lang; seen: boolean }) {
+ *  Read it day by day with the pointer, or focus it and use the arrow keys. Also on /open/. */
+export function DayChart({ points, label, locale, lang, seen, height = 240 }: { points: Point[]; label: string; locale: string; lang: Lang; seen: boolean; height?: number }) {
   const plot = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(640)
   const [hover, setHover] = useState<number | null>(null)
-  const H = 240, pad = { t: 14, b: 26 }, ih = H - pad.t - pad.b
+  const H = height, pad = { t: 14, b: 26 }, ih = H - pad.t - pad.b
+  const fill = `pulse-fill-${useId().replace(/[^\w-]/g, "")}`
 
   useLayoutEffect(() => {
     const el = plot.current
@@ -254,7 +259,7 @@ function DayChart({ points, label, locale, lang, seen }: { points: Point[]; labe
       onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHover(null)} onKeyDown={key} onBlur={() => setHover(null)}>
       <svg width={w} height={H} className="block overflow-visible" aria-hidden>
         <defs>
-          <linearGradient id="pulse-fill" x1="0" y1="0" x2="0" y2="1">
+          <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="currentColor" stopOpacity=".28" />
             <stop offset="1" stopColor="currentColor" stopOpacity="0" />
           </linearGradient>
@@ -270,7 +275,7 @@ function DayChart({ points, label, locale, lang, seen }: { points: Point[]; labe
         ))}
         {/* Days the source has not counted yet: a faint dashed run to the end of the axis. */}
         {last && counted.at(-1)![0] < n - 1 && <line x1={last[0]} x2={X(n - 1)} y1={pad.t + ih} y2={pad.t + ih} stroke="currentColor" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="1 5" strokeLinecap="round" />}
-        <path className="pulse-area" d={area} fill="url(#pulse-fill)" />
+        <path className="pulse-area" d={area} fill={`url(#${fill})`} />
         <path className="pulse-line" d={line} pathLength={1} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
         {last && hp == null && (
           <g className="pulse-dot">
