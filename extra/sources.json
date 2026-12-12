@@ -4745,13 +4745,13 @@
     "name": "Gamikey",
     "group": "Phần mềm & ứng dụng",
     "status": "ok",
-    "method": "source-svg",
-    "source": "https://gamikey.com/icon.svg",
+    "method": "redrawn",
+    "source": "https://gamikey.com/brand/gamikey-logo.png",
     "tile_background": "#FFFFFF",
     "files": {
       "logo": "logos/phan-mem/gamikey.svg",
       "tile": "logos/phan-mem/gamikey-tile.svg"
     },
-    "notes": "Gamikey (gamikey.com) sells licensed software and game accounts and upgrades. Logo: gamikey.com's own icon.svg, a purple G that folds into a play triangle, three shapes with their gradients (#BB7CFF to #4F14C5); kept as they are, with the gradient ids prefixed, the unused gradient and the aria-labelledby id removed. The PNG sent with sponsor card VNL289061 is the owner's /brand/gamikey-icon.png, the same mark. Tile: the mark on white at the size of that app icon; logos/brands/gamikey.png is rendered from it at 512 px."
+    "notes": "Gamikey (gamikey.com) sells licensed software and game accounts and upgrades. Logo: the full lockup from gamikey.com/brand/gamikey-logo.png (1870 × 512 PNG, the only file with the wordmark). The mark is gamikey.com's own icon.svg, a purple G that folds into a play triangle, three shapes with their gradients (#BB7CFF to #4F14C5), kept as they are and scaled onto the PNG's mark. The lowercase wordmark gamikey in #16101F was traced from that PNG at 4× and the two purple dots (gradient #AA55FE to #7224E6, 6 px corners) measured from it; rendered at the PNG's size it matches it to the anti-aliasing, no pixel off by more than half the colour range. The PNG sent with sponsor card VNL289061 is the owner's /brand/gamikey-icon.png, the same mark. Tile: the mark on white at the size of that app icon; logos/brands/gamikey.png is rendered from it at 512 px."
   }
 ]
