@@ -8030,6 +8030,18 @@
       ]
     },
     {
+      "name": "gamikey",
+      "type": "registry:component",
+      "title": "Gamikey logo",
+      "description": "Gamikey shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/gamikey.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ganh-da-dia-icon",
       "type": "registry:component",
       "title": "Gành Đá Đĩa line icon",

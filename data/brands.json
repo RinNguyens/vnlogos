@@ -4587,5 +4587,18 @@
     ],
     "category": "Software & apps",
     "website": "https://vietfuel-api.tranqui.workers.dev/"
+  },
+  {
+    "id": "gamikey",
+    "name": "Gamikey",
+    "mark": "GK",
+    "background": "#FFFFFF",
+    "foreground": "#8735FF",
+    "aliases": [
+      "gamikey.com",
+      "gami key"
+    ],
+    "category": "Software & apps",
+    "website": "https://gamikey.com/"
   }
 ]

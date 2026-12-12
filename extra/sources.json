@@ -4739,5 +4739,19 @@
       "logo": "logos/ngan-hang/ncb.svg"
     },
     "notes": "Vector paths taken from the back cover (page 95) of NCB's 2025 annual report: the emblem's seven gradient shapes, the white bar on its stand and the wordmark, without the drop shadows. White wordmark, as printed there, for a dark ground. The library's logos/banks/ncb.svg is the same drawing with the wordmark in #2A3A8E, NCB's dark blue in that report, for light grounds."
+  },
+  {
+    "id": "gamikey",
+    "name": "Gamikey",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://gamikey.com/icon.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/gamikey.svg",
+      "tile": "logos/phan-mem/gamikey-tile.svg"
+    },
+    "notes": "Gamikey (gamikey.com) sells licensed software and game accounts and upgrades. Logo: gamikey.com's own icon.svg, a purple G that folds into a play triangle, three shapes with their gradients (#BB7CFF to #4F14C5); kept as they are, with the gradient ids prefixed, the unused gradient and the aria-labelledby id removed. The PNG sent with sponsor card VNL289061 is the owner's /brand/gamikey-icon.png, the same mark. Tile: the mark on white at the size of that app icon; logos/brands/gamikey.png is rendered from it at 512 px."
   }
 ]
