@@ -1,26 +1,14 @@
 #!/usr/bin/env node
 // vnlogos command line. Run `npx vnlogos help`.
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { homedir } from "node:os";
-import { fileURLToPath } from "node:url";
-import { componentFile, componentName, componentSource, drawingKey, fileKey, sfcFile, svelteSource, vueSource } from "./component.js";
+import {
+  UsageError, addComponents, all, byId, detectFramework, files, find as lookup, fold, hasFile, lineById, lineEntries, logosDir, meta, near,
+  pkgDir, posix, projectRoot, record, regions, search, techGroups,
+} from "./catalog.js";
+import { componentFile, drawingKey, fileKey, sfcFile } from "./component.js";
 
-const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const logosDir = join(pkgDir, "logos");
-const meta = JSON.parse(readFileSync(join(pkgDir, "dist/meta.json"), "utf8"));
-const entries = [
-  ...meta.banks.map((e) => ({ kind: "bank", e })),
-  ...meta.brands.map((e) => ({ kind: "brand", e })),
-  ...meta.dishes.map((e) => ({ kind: "dish", e })),
-  ...(meta.tech || []).map((e) => ({ kind: "tech", e })),
-];
-const techGroups = new Map((meta.techCategories || []).map((c) => [c.slug, c.name]));
-const lineEntries = (meta.lines || []).map((e) => ({ kind: "line", e }));
-const byId = new Map(entries.map((x) => [x.e.id, x]));
-const lineById = new Map(lineEntries.map((x) => [x.e.id, x]));
-const all = [...entries, ...lineEntries];
-const regions = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" };
 const kindFlags = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech" };
 
 const colour = (stream) => Boolean(stream.isTTY) && !process.env.NO_COLOR;
@@ -29,10 +17,6 @@ const out = paint(colour(process.stdout));
 const err = paint(colour(process.stderr));
 const dim = out(2), bold = out(1), green = out(32), cyan = out(36);
 const red = err(31), errCyan = err(36);
-const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
-/** " Phở-Bò " → "pho-bo": ids are written without accents, in lower case. */
-const normalize = (id) => fold(String(id ?? "").trim()).replace(/\s+/g, "-");
-const posix = (p) => p.split(sep).join("/");
 
 function fail(message) {
   console.error(red("✗ ") + message);
@@ -48,6 +32,7 @@ const known = {
   skill: { dir: "value", global: true, overwrite: true },
   copy: { banks: true, brands: true, dishes: true, lines: true, tech: true, overwrite: true },
   check: { json: true },
+  mcp: {},
 };
 const [rawCommand = "help", ...rest] = process.argv.slice(2);
 const command = rawCommand === "-h" || rawCommand === "--help" ? "help" : rawCommand;
@@ -73,121 +58,16 @@ for (let i = 0; i < rest.length; i++) {
 }
 
 // A logo id wins over a line icon with the same id (bun-bo-hue, mi-quang); --lines prefers the icon.
-function find(id) {
-  const key = normalize(id);
-  return flags.has("lines") ? lineById.get(key) || byId.get(key) : byId.get(key) || lineById.get(key);
-}
+const find = (id) => lookup(id, flags.has("lines"));
 
 function suggest(id) {
-  const q = normalize(id);
-  if (!q) return " Run `npx vnlogos list` to see every id.";
-  const words = q.split("-");
-  const near = all
-    .filter(({ e }) => e.id.includes(q) || words.every((w) => e.id.includes(w) || fold(e.name).includes(w)))
-    .slice(0, 5)
-    .map(({ e }) => e.id);
-  return near.length ? ` Did you mean ${near.map(errCyan).join(", ")}?` : " Run `npx vnlogos list` to see every id.";
-}
-
-function hasFile({ kind, e }) {
-  if (kind === "brand" || kind === "line") return Boolean(e.logo);
-  return Boolean(e.logos && (e.logos.color || e.logos.icon));
-}
-
-/** Every file of an entry: its path in the package and a jsDelivr URL pinned to this version. */
-function files({ kind, e }) {
-  const list = kind === "brand" || kind === "line" ? (e.logo ? [["logo", e.logo]] : []) : Object.entries(e.logos || {});
-  return list.map(([variant, f]) => ({
-    variant,
-    path: `logos/${f.file}`,
-    url: `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/${f.file}`,
-    format: f.format,
-    width: f.width,
-    height: f.height,
-  }));
-}
-
-/** One entry as plain data for --json: what `info` shows, without colour codes. */
-function record(hit, full) {
-  const { kind, e } = hit;
-  const { logo, logos, ...fields } = e;
-  const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
-  const base = full ? { kind, ...fields } : {
-    kind, id: e.id, name: e.name,
-    ...Object.fromEntries(["category", "categories", "aliases", "english", "place", "province", "provinceName", "region", "hex", "website"]
-      .filter((k) => e[k] !== undefined).map((k) => [k, e[k]])),
-  };
-  return {
-    ...base,
-    hasFile: hasFile(hit),
-    ...(full ? { files: files(hit) } : {}),
-    add: hasFile(hit) ? `npx vnlogos add ${e.id}${kind === "line" && clash ? " --lines" : ""}` : null,
-    // The same id is also a line icon (bun-bo-hue, mi-quang): how to get that one instead.
-    ...(clash && kind !== "line" ? { addLineIcon: `npx vnlogos add ${e.id} --lines` } : {}),
-  };
+  const ids = near(id);
+  return ids.length ? ` Did you mean ${ids.map(errCyan).join(", ")}?` : " Run `npx vnlogos list` to see every id.";
 }
 
 /** info prints indented JSON; list prints one entry per line, which keeps the whole catalogue short. */
 const json = (value, oneLine) =>
   console.log(oneLine ? (value.length ? `[\n${value.map((v) => JSON.stringify(v)).join(",\n")}\n]` : "[]") : JSON.stringify(value, null, 2));
-
-/** Folder holding the nearest package.json (or the current one), where tsconfig.json and src/ live. */
-function projectRoot() {
-  for (let dir = process.cwd(); ; dir = dirname(dir)) {
-    if (existsSync(join(dir, "package.json"))) return dir;
-    if (dirname(dir) === dir) return process.cwd();
-  }
-}
-
-/** compilerOptions from tsconfig.json or jsconfig.json, comments and trailing commas allowed. */
-function compilerOptions(root) {
-  for (const name of ["tsconfig.json", "jsconfig.json"]) {
-    const file = join(root, name);
-    if (!existsSync(file)) continue;
-    try {
-      const text = readFileSync(file, "utf8")
-        .replace(/("(?:[^"\\]|\\.)*")|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g, (m, str) => str || "")
-        .replace(/,(\s*[}\]])/g, "$1");
-      return JSON.parse(text).compilerOptions || {};
-    } catch {
-      return {};
-    }
-  }
-  return null;
-}
-
-/** How to import a component written into `dir`: through the project's "@/*" alias when it has one. */
-function importPath(root, dir, base) {
-  const options = compilerOptions(root);
-  const target = options?.paths?.["@/*"]?.[0];
-  if (target && target.endsWith("/*")) {
-    const aliasRoot = resolve(root, options.baseUrl || ".", target.slice(0, -2));
-    const inside = relative(aliasRoot, dir);
-    if (!inside.startsWith("..") && !isAbsolute(inside)) return posix(join("@", inside, base));
-  }
-  const rel = posix(relative(root, join(dir, base)));
-  return rel.startsWith(".") ? rel : `./${rel}`;
-}
-
-/** react, vue or svelte: the flag if one is given, else what the project's package.json depends on. */
-function framework(root) {
-  const picked = ["react", "vue", "svelte"].filter((f) => flags.has(f));
-  if (picked.length > 1) fail(`Pick one of ${picked.map((f) => `--${f}`).join(", ")}.`);
-  if (picked.length) return picked[0];
-  return projectFramework(root);
-}
-
-function projectFramework(root) {
-  let pkg = {};
-  try {
-    pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-  } catch {}
-  const deps = { ...pkg.peerDependencies, ...pkg.devDependencies, ...pkg.dependencies };
-  if (deps.react || deps.next || deps["react-dom"]) return "react";
-  if (deps.svelte || deps["@sveltejs/kit"]) return "svelte";
-  if (deps.vue || deps.nuxt) return "vue";
-  return "react";
-}
 
 function ensureDir(dir) {
   if (existsSync(dir) && !statSync(dir).isDirectory()) fail(`${relative(process.cwd(), dir) || dir} is a file, not a folder.`);
@@ -211,6 +91,7 @@ ${bold("Usage")}
   npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines, --tech)
   npx vnlogos skill             Teach your coding agent vnlogos: writes .claude/skills/vnlogos/SKILL.md
   npx vnlogos check [dir]       Find logos added or copied with vnlogos that a newer release changed (exit 1 in CI)
+  npx vnlogos mcp               Run the MCP server (stdio) so Claude Code, Cursor or Copilot can search and add logos
 
 ${bold("add options")}
   --react, --vue, --svelte
@@ -245,65 +126,44 @@ ${bold("Examples")}
   npx vnlogos copy public/logos --tech
   npx vnlogos info vcb --json
   npx vnlogos skill
-  npx vnlogos@latest check`);
+  npx vnlogos@latest check
+  claude mcp add vnlogos -- npx -y vnlogos mcp`);
   },
 
   add() {
     if (!args.length) fail("Name at least one logo or icon: npx vnlogos add vcb highlands khue-van-cac");
     if (flags.has("js") && flags.has("ts")) fail("Pick one of --js and --ts.");
-    const root = projectRoot();
-    const fw = framework(root);
-    // SvelteKit and Nuxt keep a generated tsconfig in .svelte-kit/ or .nuxt/ that the root one extends.
-    const ts = flags.has("js") ? false : flags.has("ts") || existsSync(join(root, "tsconfig.json"));
-    const kit = fw === "svelte" && existsSync(join(root, "src/lib"));
-    const dir = flags.has("dir")
-      ? resolve(flags.get("dir"))
-      : resolve(root, kit ? "src/lib/components/logos" : existsSync(join(root, "src")) ? "src/components/logos" : "components/logos");
-    const write = { react: componentSource, vue: vueSource, svelte: svelteSource }[fw];
-    const ext = fw === "react" ? (ts ? "tsx" : "jsx") : fw;
-
-    const jobs = [];
-    const seen = new Set();
-    for (const id of args) {
-      const hit = find(id);
-      if (!hit) { console.error(red("✗ ") + `No logo or line icon "${id}".` + suggest(id)); process.exitCode = 1; continue; }
-      const key = `${hit.kind}:${hit.e.id}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      const source = write(hit.e, hit.kind, logosDir, { ts });
-      if (!source) { console.error(red("✗ ") + `${hit.e.name} has no logo file yet.`); process.exitCode = 1; continue; }
-      jobs.push({ hit, source });
+    const picked = ["react", "vue", "svelte"].filter((f) => flags.has(f));
+    if (picked.length > 1) fail(`Pick one of ${picked.map((f) => `--${f}`).join(", ")}.`);
+    let done;
+    try {
+      done = addComponents(args, {
+        framework: picked[0],
+        dir: flags.get("dir"),
+        ts: flags.has("js") ? false : flags.has("ts") || undefined,
+        overwrite: flags.has("overwrite"),
+        lines: flags.has("lines"),
+      });
+    } catch (e) {
+      if (e instanceof UsageError) fail(e.message);
+      throw e;
     }
-    if (!jobs.length) return;
-
-    ensureDir(dir);
-    let first = null;
-    for (const { hit, source } of jobs) {
-      const base = fw === "react" ? componentFile(hit.e.id, hit.kind) : sfcFile(hit.e.id, hit.kind);
-      const file = join(dir, `${base}.${ext}`);
-      const rel = relative(process.cwd(), file);
-      if (existsSync(file) && !flags.has("overwrite")) { console.log(dim(`• ${rel} exists, kept (use --overwrite)`)); continue; }
-      writeFileSync(file, source);
-      first ||= { name: componentName(hit.e.id, hit.kind), base };
-      const also = hit.kind !== "line" && lineById.has(hit.e.id) ? dim(`  (also a line icon: add --lines)`) : "";
-      console.log(`${green("✓")} ${rel}  ${dim(`<${componentName(hit.e.id, hit.kind)} />`)}${also}`);
+    for (const p of done.problems) {
+      console.error(red("✗ ") + p.message + (p.reason === "unknown" ? suggest(p.id) : ""));
+      process.exitCode = 1;
     }
-    if (!first) return;
-    if (fw === "react") console.log(dim(`\nimport { ${first.name} } from "${importPath(root, dir, first.base)}";`));
-    else {
-      const inside = relative(join(root, "src/lib"), dir);
-      const from = kit && !inside.startsWith("..") && !isAbsolute(inside) ? posix(join("$lib", inside, first.base)) : importPath(root, dir, first.base);
-      console.log(dim(`\nimport ${first.name} from "${from}.${ext}";`));
+    for (const r of done.results) {
+      const rel = relative(process.cwd(), r.file);
+      if (r.status === "kept") { console.log(dim(`• ${rel} exists, kept (use --overwrite)`)); continue; }
+      const also = r.alsoLineIcon ? dim(`  (also a line icon: add --lines)`) : "";
+      console.log(`${green("✓")} ${rel}  ${dim(`<${r.component} />`)}${also}`);
     }
+    if (done.importLine) console.log(dim(`\n${done.importLine}`));
   },
 
   list() {
-    const q = fold(args.join(" "));
     const only = Object.keys(kindFlags).filter((k) => flags.has(k)).map((k) => kindFlags[k]);
-    const rows = all.filter(({ kind, e }) =>
-      (!only.length || only.includes(kind)) &&
-      (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.categories || []).flatMap((c) => [c, techGroups.get(c) || ""]), e.english || "", e.place || "",
-        e.province || "", e.provinceName || "", e.oldProvince || ""].join(" ")).includes(q)));
+    const rows = search(args.join(" "), only);
     if (flags.has("json")) return json(rows.map((row) => record(row, false)), true);
     if (!rows.length) fail(`Nothing matches "${args.join(" ")}".`);
     const width = Math.max(...rows.map(({ e }) => e.id.length));
@@ -400,6 +260,12 @@ ${bold("Examples")}
       const note = kept ? dim(`, ${kept} existing files kept (use --overwrite)`) : "";
       console.log(`${green("✓")} ${counts[kind]} ${nouns[kind]}${files} → ${relative(process.cwd(), dest) || "."}${note}`);
     }
+  },
+
+  async mcp() {
+    if (args.length) fail(`mcp takes no arguments; got ${args.join(", ")}.`);
+    const { serve } = await import("./mcp.js");
+    serve();
   },
 
   skill() {
@@ -559,7 +425,7 @@ const shellArg = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replace(/'/g, `'
 /** The add and copy commands that bring every out-of-date file up to this version. */
 function updates(report) {
   const root = projectRoot();
-  const defaultFw = projectFramework(root);
+  const defaultFw = detectFramework(root);
   const defaultTs = existsSync(join(root, "tsconfig.json"));
   const groups = new Map();
   for (const r of report) {

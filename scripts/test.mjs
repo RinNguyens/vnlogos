@@ -324,6 +324,132 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   console.log(`ok · changes in ${versions.length} releases, ${Object.keys(changes.past).length} replaced files; CLI check`);
 }
 
+// MCP server: `npx vnlogos mcp` speaks JSON-RPC over stdio and its tools give what the CLI gives.
+{
+  const { execFileSync, spawn } = await import("node:child_process");
+  const { mkdtempSync, mkdirSync: mkdir, readFileSync: read, rmSync, writeFileSync: write } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const project = mkdtempSync(join(tmpdir(), "vnlogos-mcp-"));
+  mkdir(join(project, "src"));
+  write(join(project, "package.json"), JSON.stringify({ dependencies: { vue: "^3.5.0" } }));
+
+  const child = spawn("node", [join(pkgDir, "bin/vnlogos.js"), "mcp"], { stdio: ["pipe", "pipe", "pipe"] });
+  const waiting = new Map();
+  let buffer = "";
+  child.stdout.setEncoding("utf8");
+  child.stdout.on("data", (chunk) => {
+    buffer += chunk;
+    for (let nl; (nl = buffer.indexOf("\n")) !== -1; buffer = buffer.slice(nl + 1)) {
+      const msg = JSON.parse(buffer.slice(0, nl));
+      waiting.get(msg.id)?.(msg);
+      waiting.delete(msg.id);
+    }
+  });
+  let next = 1;
+  const rpc = (method, params) => new Promise((done, failed) => {
+    const id = next++;
+    const timer = setTimeout(() => failed(new Error(`MCP ${method}: no answer`)), 10000);
+    waiting.set(id, (msg) => { clearTimeout(timer); done(msg); });
+    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id, method, params }) + "\n");
+  });
+  const call = async (name, args) => (await rpc("tools/call", { name, arguments: args })).result;
+  const data = async (name, args) => {
+    const result = await call(name, args);
+    assert.ok(!result.isError, `${name}: ${result.content?.[0]?.text}`);
+    assert.deepEqual(JSON.parse(result.content[0].text), result.structuredContent, `${name}: text and structuredContent agree`);
+    return result.structuredContent;
+  };
+
+  const init = await rpc("initialize", { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "test", version: "1" } });
+  assert.equal(init.result.protocolVersion, "2025-06-18", "echoes a protocol version it knows");
+  assert.equal(init.result.serverInfo.version, meta.version);
+  assert.ok(init.result.capabilities.tools && init.result.instructions.includes("Never guess an id"));
+  child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
+  assert.deepEqual((await rpc("ping")).result, {});
+  const { tools } = (await rpc("tools/list")).result;
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["add", "info", "match", "search"]);
+  for (const t of tools) assert.ok(t.description.length > 50 && t.inputSchema.type === "object" && t.annotations, `${t.name} schema`);
+  assert.equal(tools.filter((t) => t.annotations.readOnlyHint).length, 3, "only add writes");
+
+  // search: the same rows as `list --json`, cut to limit.
+  const listed = JSON.parse(execFileSync("node", [join(pkgDir, "bin/vnlogos.js"), "list", "hue", "--json"]).toString());
+  const hue = await data("search", { query: "hue", limit: 200 });
+  assert.equal(hue.total, listed.length);
+  assert.deepEqual(hue.results, listed.slice(0, 200), "search = list --json");
+  const lines = await data("search", { query: "ha noi", kinds: ["line"], limit: 3 });
+  assert.ok(lines.total > 3 && lines.results.length === 3 && lines.more && lines.results.every((r) => r.kind === "line" && r.province === "ha-noi"), "search by province, kinds, limit");
+  assert.deepEqual((await data("search", { query: "zzzz-nothing" })).results, []);
+  assert.ok((await call("search", { kinds: ["banana"] })).isError, "unknown kind is a tool error");
+
+  // info: the same records as `info --json`; unknown ids come back with close ids.
+  const info = await data("info", { ids: ["vcb", "Phở Bò", "nope-xyz"] });
+  assert.deepEqual(info.items, JSON.parse(execFileSync("node", [join(pkgDir, "bin/vnlogos.js"), "info", "vcb", "pho-bo", "--json"]).toString()));
+  assert.equal(info.items[0].files[0].url, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/banks/vcb.svg`);
+  assert.deepEqual(info.notFound.map((n) => n.id), ["nope-xyz"]);
+  assert.equal((await data("info", { ids: ["bun-bo-hue"], lines: true })).items[0].kind, "line", "info lines");
+  assert.ok((await call("info", {})).isError, "info needs ids");
+
+  // add: writes into the given project, picking Vue from its package.json, and keeps existing files.
+  const added = await data("add", { ids: ["hsbc", "khue-van-cac", "nope"], project });
+  assert.equal(added.framework, "vue");
+  assert.deepEqual(added.written.map((w) => w.file), ["src/components/logos/HsbcLogo.vue", "src/components/logos/KhueVanCacIcon.vue"]);
+  assert.ok(read(join(project, "src/components/logos/HsbcLogo.vue"), "utf8").includes("<script setup>"));
+  assert.equal(added.import, 'import HsbcLogo from "./src/components/logos/HsbcLogo.vue";');
+  assert.deepEqual(added.problems.map((p) => [p.id, p.reason]), [["nope", "unknown"]]);
+  write(join(project, "src/components/logos/HsbcLogo.vue"), "mine");
+  const again = await data("add", { ids: ["hsbc"], project, framework: "vue" });
+  assert.equal(again.kept[0].file, "src/components/logos/HsbcLogo.vue");
+  assert.equal(read(join(project, "src/components/logos/HsbcLogo.vue"), "utf8"), "mine", "add keeps existing files");
+  const react = await data("add", { ids: ["python"], project, framework: "react", language: "ts", dir: "ui/logos" });
+  assert.ok(existsSync(join(project, "ui/logos/python.tsx")) && react.written[0].component === "PythonLogo", "framework, language, dir");
+  assert.ok((await call("add", { ids: ["vcb"], project: "relative/path" })).isError, "project must be absolute");
+  assert.ok((await call("add", { ids: ["vcb"], project: join(project, "package.json") })).isError, "project must be a folder");
+
+  // match: the package's matchBrand, with the logo.
+  const matched = await data("match", { statements: ["POS GS25 HCM", "MINISTOP Q.3", "random shop"] });
+  assert.deepEqual(matched.results.map((r) => r.brand?.id ?? null), ["gs25", "ministop", null]);
+  assert.equal(matched.results[0].brand.logo, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/brands/gs25.png`);
+  for (let i = 0; i < statements.length; i += 50) {
+    const chunk = statements.slice(i, i + 50);
+    const { results } = await data("match", { statements: chunk.map(([line]) => line) });
+    chunk.forEach(([line, id], j) => assert.equal(results[j].brand?.id ?? null, id, `match ${JSON.stringify(line)}`));
+  }
+  assert.ok((await call("match", { statements: Array(51).fill("x") })).isError, "at most 50 lines at once");
+
+  // Protocol edges: unknown tools and methods are JSON-RPC errors; bad JSON gets a parse error.
+  assert.equal((await rpc("tools/call", { name: "nope", arguments: {} })).error.code, -32602);
+  assert.equal((await rpc("no/such/method")).error.code, -32601);
+  const parse = new Promise((done) => waiting.set(null, done));
+  child.stdin.write("not json\n");
+  assert.equal((await parse).error.code, -32700);
+
+  child.stdin.end();
+  await new Promise((done) => child.on("close", done));
+  rmSync(project, { recursive: true, force: true });
+  console.log("ok · MCP server (search, info, add, match over stdio)");
+}
+
+// server.json, the official MCP registry listing: the registry fetches registry.npmjs.org/vnlogos/<version>
+// and refuses the listing unless that package's mcpName is the server name, so both must agree with package.json.
+{
+  const pkg = JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8"));
+  const server = JSON.parse(readFileSync(join(pkgDir, "server.json"), "utf8"));
+  assert.equal(server.version, pkg.version, "server.json version = package.json version (npm run build syncs it)");
+  assert.equal(server.name, pkg.mcpName, "server.json name = package.json mcpName");
+  assert.match(server.name, /^io\.github\.RinNguyens\/[a-zA-Z0-9._-]+$/, "GitHub sign-in only grants io.github.RinNguyens/*");
+  assert.match(server.$schema, /^https:\/\/static\.modelcontextprotocol\.io\/schemas\/\d{4}-\d{2}-\d{2}\/server\.schema\.json$/);
+  assert.ok(server.description.length <= 100, "registry caps description at 100 characters");
+  assert.equal(server.packages.length, 1);
+  const [npm] = server.packages;
+  assert.deepEqual(
+    [npm.registryType, npm.identifier, npm.version, npm.transport.type],
+    ["npm", pkg.name, pkg.version, "stdio"],
+    "server.json points at this npm package and version, over stdio",
+  );
+  assert.deepEqual(npm.packageArguments, [{ type: "positional", value: "mcp" }], "runs as `npx vnlogos mcp`");
+  console.log(`ok · server.json (${server.name} ${server.version})`);
+}
+
 // The Agent Skill: valid front matter, ships in the package, and the Claude Code plugin finds it.
 {
   const skill = readFileSync(join(pkgDir, "skills/vnlogos/SKILL.md"), "utf8");

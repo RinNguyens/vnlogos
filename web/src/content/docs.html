@@ -8,6 +8,7 @@
       <a href="#cli">The npx CLI</a>
       <a href="#components">Components</a>
       <a href="#agents">Coding agents</a>
+      <a href="#mcp">MCP server</a>
       <h5>Package</h5>
       <a href="#install">Install</a>
       <a href="#data">Data</a>
@@ -55,6 +56,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>. The same flags as <code>list</code> copy one kind only.</td></tr>
         <tr><td><code>vnlogos skill</code></td><td>Teaches your coding agent vnlogos; see <a href="#agents">Coding agents</a>.</td></tr>
         <tr><td><code>vnlogos check [dir]</code></td><td>Finds the logos you added or copied that a newer release changed, and prints the commands to update them; see <a href="#check">Keep logos up to date</a>.</td></tr>
+        <tr><td><code>vnlogos mcp</code></td><td>Runs the MCP server for Claude Code, Cursor and Copilot; see <a href="#mcp">MCP server</a>.</td></tr>
       </tbody>
     </table>
     <h3>Options for <code>add</code></h3>
@@ -122,6 +124,33 @@ Then delete the file marked “delete” above.</pre>
     </table>
     <p>Agents that use the skills CLI can take it straight from the repository: <code>npx skills add RinNguyens/vnlogos</code>. The other skills in the repository, for drawing Vietnamese icons and logos and animating them, are on the <a href="../skills/">skills page</a>.</p>
 
+    <h2 id="mcp">MCP server</h2>
+    <p>For AI tools that speak the Model Context Protocol, the package also runs as an MCP server. The tool then searches vnlogos and adds logos on its own, with no skill to install. It runs on your machine over stdio, reads only the data in the package and never goes online.</p>
+    <pre class="x" data-title="Terminal">claude mcp add vnlogos -- npx -y vnlogos mcp</pre>
+    <p>That adds it to Claude Code. In Cursor, put it in <code>.cursor/mcp.json</code> (or <code>~/.cursor/mcp.json</code> for every project):</p>
+    <pre class="x" data-title=".cursor/mcp.json">{
+  "mcpServers": {
+    "vnlogos": { "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>In VS Code with Copilot, put it in <code>.vscode/mcp.json</code>:</p>
+    <pre class="x" data-title=".vscode/mcp.json">{
+  "servers": {
+    "vnlogos": { "type": "stdio", "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Other clients take the same command: <code>npx -y vnlogos mcp</code>.</p>
+    <table>
+      <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>search</code></td><td>Finds logos, dishes, line icons and tech logos by name, alias, category or province, like <code>vnlogos list</code>. <code>kinds</code> narrows it to <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> or <code>tech</code>; <code>limit</code> caps the results (25 by default).</td></tr>
+        <tr><td><code>info</code></td><td>Colours, aliases, provinces, website and files with their jsDelivr URLs for one or more ids, like <code>vnlogos info --json</code>.</td></tr>
+        <tr><td><code>add</code></td><td>Writes React, Vue or Svelte components into the project at <code>project</code>, like <code>vnlogos add</code>, and returns the import line. Takes <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> and <code>lines</code>. It is the only tool that writes, and it keeps files that are already there.</td></tr>
+        <tr><td><code>match</code></td><td>Turns up to 50 card-statement lines, such as “POS GS25 HCM”, into the brand behind each and its logo, with <code>matchBrand()</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Ask for “the Techcombank logo next to the card” or “line icons for Huế” and the tool calls <code>search</code>, then <code>add</code>.</p>
+
     <h2 id="install">Install the package</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
     <p>Node 18 or later. No dependencies; React, Vue or Svelte is only needed for <code>vnlogos/react</code>, <code>vnlogos/vue</code> or <code>vnlogos/svelte</code>. ESM, CommonJS and TypeScript types are included.</p>
@@ -166,12 +195,30 @@ matchBrand("Corner shop");             // undefined</pre>
       <li>A brand's <code>notWith</code> words rule it out: <code>"AMAZON PRIME"</code> is not Prime.</li>
     </ul>
     <h3 id="match-api">From any language: the HTTP API</h3>
-    <p>The same matching, for a server or app that is not in JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Give up to 50 <code>q</code>; one answers with its result, several with <code>{ results }</code> in the same order. Open to every site (CORS), no key.</p>
+    <p>The same matching, for a server or app that is not in JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Give up to 50 <code>q</code>; one answers with its result, several with <code>{ results }</code> in the same order. Open to every site (CORS), no key: each address gets 30 calls a minute, then <code>429</code> with <code>Retry-After: 60</code>.</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
 #   "background":"#0A8FD1","foreground":"#FFFFFF",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <p>It tells you the brand and where its logo is; it does not keep the lines you send.</p>
+    <h3 id="match-batch">A whole statement at once</h3>
+    <p><code>POST</code> a JSON array of lines to the same address. The answer is always <code>{ results }</code>, one per line in the same order, with <code>brand</code> set to <code>null</code> where nothing matched. Lines longer than 200 characters are cut.</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
+  -H "Authorization: Bearer $VNLOGOS_KEY" \
+  -H "content-type: application/json" \
+  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
+# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
+#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
+#   {"q":"Corner shop","brand":null}]}</pre>
+    <h3 id="match-keys">API keys</h3>
+    <p>For a product that sends statements every day, ask for a key in an <a href="https://github.com/RinNguyens/vnlogos/issues">issue on GitHub</a>; there is no sign-up page yet. Send it in the <code>Authorization: Bearer</code> header, from your server, not from a page anyone can open.</p>
+    <table>
+      <tr><th></th><th>Without a key</th><th>With a key</th></tr>
+      <tr><td>Lines per call</td><td>50 (<code>GET</code> or <code>POST</code>)</td><td>1,000 with <code>POST</code>, 50 with <code>GET</code></td></tr>
+      <tr><td>Calls a minute</td><td>30 per address</td><td>600 per key</td></tr>
+      <tr><td>Answers cached</td><td><code>GET</code>, for a day</td><td>Never</td></tr>
+    </table>
+    <p>A wrong or revoked key gets <code>401</code>, never the keyless answer, so a mistake shows at once. Lines sent and lines matched are counted per key and per day.</p>
+    <p>A line that matches no brand is kept so the missing brand can be added: lower case, without accents, with every run of four digits or more (card, account and phone numbers) replaced by <code>#</code>, counted, with the first and last day it came. Lines that look like a transfer between people, which carry names, or that hold an email address are not kept at all. Nothing else is written: not who sent it, the key, the address or the time.</p>
 
     <h2 id="files">Files and data URIs</h2>
     <p>Every logo is a file in the package. Vite, Next.js and webpack turn an import into a URL.</p>
