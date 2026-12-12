@@ -1,0 +1,358 @@
+// Tests for vnlogos/address (src/address.js, built into dist/), the address pickers in vnlogos/react
+// and vnlogos/vue, and scripts/address-import.mjs. Wards come from the hand-copied fixture in
+// data/wards.json: the package itself has no ward list until the official one is imported, and these
+// tests check that it then throws rather than answering from an empty or test list.
+// python/tests/test_address.py checks the Python side against the same data.
+// Run: npm test (builds dist/ first), or node --test scripts/test-address.mjs after a build.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { checkWards } from "./address-check.mjs";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
+const esm = await import(pathToFileURL(join(root, "dist/address.js")).href);
+const cjs = createRequire(import.meta.url)(join(root, "dist/address.cjs"));
+const provincesData = read("data/provinces.json");
+const wardsData = read("data/wards.json");
+const fixture = wardsData.fixture.wards;
+const book = esm.createAddress({ provinces: esm.provinces(), wards: fixture });
+
+test("provinces.json matches the Cục Thống kê list of 12/12/2026", () => {
+  const xml = readFileSync(join(root, "scripts/fixtures/address/nso-danhmuctinh-2026-12-12.xml"), "utf8");
+  const rows = [...xml.matchAll(/<TABLE\b[^>]*>([\s\S]*?)<\/TABLE>/g)].map((m) => Object.fromEntries([...m[1].matchAll(/<(\w+)>([^<]*)<\/\1>/g)].map((f) => [f[1], f[2]])));
+  assert.equal(rows.length, 34);
+  assert.deepEqual(
+    provincesData.provinces.map((p) => [p.code, p.fullName, p.type]),
+    rows.map((r) => [r.MaTinh, r.TenTinh, r.LoaiHinh === "Tỉnh" ? "tỉnh" : "thành phố"]),
+  );
+});
+
+test("provinces share their ids with the line icons", () => {
+  const lines = read("data/lines.json");
+  const slugs = new Set(provincesData.provinces.map((p) => p.slug));
+  for (const l of lines) if (l.region !== "ca-nuoc") assert.ok(slugs.has(l.province), l.province);
+  for (const p of provincesData.provinces) if (p.icon) assert.equal(lines.find((l) => l.id === p.icon)?.province, p.slug);
+  assert.deepEqual(provincesData.provinces.filter((p) => !p.icon).map((p) => p.slug), ["hai-phong", "ha-tinh", "dong-thap"], "no line icons yet");
+});
+
+test("ESM and CommonJS agree", () => {
+  assert.deepEqual(cjs.provinces(), esm.provinces());
+  assert.deepEqual(Object.keys(cjs).sort(), Object.keys(esm).sort());
+  assert.equal(cjs.hasWards, esm.hasWards);
+});
+
+test("no ward list in the build: ward lookups throw, provinces work", () => {
+  assert.equal(esm.hasWards, false);
+  assert.equal(esm.asOf.wards, null);
+  assert.equal(esm.asOf.provinces, provincesData.asOf);
+  assert.throws(() => esm.wards("01"), { message: esm.NO_WARDS });
+  assert.throws(() => esm.ward("00004"), { message: esm.NO_WARDS });
+  assert.throws(() => esm.search("ba dinh"), { message: esm.NO_WARDS });
+  assert.throws(() => cjs.search("ba dinh"), { message: cjs.NO_WARDS });
+  assert.equal(esm.provinces().length, 34);
+  const meta = read("dist/meta.json");
+  assert.equal(meta.address.wards, null, "meta.json carries no wards");
+  assert.equal(meta.address.provinces.length, 34);
+  const built = readFileSync(join(root, "dist/address.js"), "utf8") + readFileSync(join(root, "dist/meta.json"), "utf8");
+  for (const w of fixture) assert.ok(!new RegExp(`"code":\\s*"${w.code}"`).test(built), `fixture ward ${w.code} leaked into dist/`);
+});
+
+test("the fixture is not a ward list: the build's full check refuses it", () => {
+  assert.deepEqual(checkWards(fixture, provincesData.provinces, { full: false }), []);
+  const errors = checkWards(fixture, provincesData.provinces, { full: true });
+  assert.equal(errors.length, 32, "32 provinces without wards");
+});
+
+test("province lookups", () => {
+  assert.equal(esm.province("01").name, "Hà Nội");
+  assert.equal(esm.province(1).name, "Hà Nội");
+  assert.equal(esm.province("ha-noi").code, "01");
+  assert.equal(esm.province("thanh pho ha noi").code, "01");
+  assert.equal(esm.province("HCM").code, "79");
+  assert.equal(esm.province("Sài Gòn").code, "79");
+  assert.equal(esm.province("Thanh Hoá").code, "38", "either tone placement");
+  assert.equal(esm.province("dak lak").code, "66");
+  assert.equal(esm.province({ code: "46" }).name, "Huế");
+  assert.equal(esm.province("Bình Dương"), null, "merged provinces are found by search, not by name");
+  assert.equal(esm.province("nowhere"), null);
+  assert.equal(esm.province(""), null);
+  assert.equal(esm.province("22").type, "thành phố", "Quảng Ninh is a city since 1/9/2026");
+  assert.equal(esm.province("75").cityResolution, "30/2026/QH16");
+  assert.equal(esm.lineIcon("hue"), "ngo-mon-hue");
+  assert.equal(esm.lineIcon("31"), null);
+  assert.ok(Object.isFrozen(esm.province("01")), "entries are frozen");
+});
+
+test("province search: names, aliases, merged provinces, codes", () => {
+  assert.equal(esm.searchProvinces("binh duong")[0].code, "79");
+  assert.equal(esm.searchProvinces("Hà Giang")[0].code, "08");
+  assert.equal(esm.searchProvinces("quang")[0].name, "Quảng Ninh", "start of the name first");
+  assert.deepEqual(esm.searchProvinces("quang").map((p) => p.code).slice(0, 3).sort(), ["22", "44", "51"]);
+  assert.equal(esm.searchProvinces("tp hcm")[0].code, "79");
+  assert.equal(esm.searchProvinces("96")[0].code, "96");
+  assert.equal(esm.searchProvinces("").length, 34);
+  assert.equal(esm.searchProvinces("zzz").length, 0);
+});
+
+test("wards from a list of your own (the fixture)", () => {
+  assert.equal(book.hasWards, true);
+  assert.equal(book.wards("01").length, 8);
+  assert.equal(book.wards("quang ninh").length, 4);
+  assert.deepEqual(book.wards("99"), []);
+  assert.equal(book.ward(4).fullName, "Phường Ba Đình");
+  assert.equal(book.ward("06994").fullName, "Đặc khu Vân Đồn");
+  assert.equal(book.ward("12345"), null);
+  assert.equal(book.search("ba dinh")[0].code, "00004");
+  assert.equal(book.search("Phường Ba Đình")[0].code, "00004");
+  assert.equal(book.search("van mieu quoc tu giam")[0].code, "00226");
+  assert.equal(book.search("ung thien")[0].name, "Ứng Thiên");
+  assert.equal(book.search("o cho dua")[0].code, "00190");
+  assert.equal(book.search("00004")[0].code, "00004");
+  assert.deepEqual(book.search("dac khu").map((w) => w.code).sort(), ["06994", "07192"]);
+  assert.deepEqual(book.search("son", { province: "01" }).map((w) => w.code), ["10489"]);
+  assert.deepEqual(book.search("thong nhat", { province: "01" }), []);
+  assert.equal(book.search("thong nhat", { province: "quang-ninh" })[0].code, "07060");
+  assert.deepEqual(book.search("ba dinh", { province: "nowhere" }), []);
+  assert.equal(book.search("", { province: "22", limit: 2 }).length, 2);
+});
+
+test("combobox keys", () => {
+  const k = esm.comboboxKey;
+  assert.deepEqual(k("ArrowDown", { open: false, active: -1, count: 5 }), { open: true, active: 0, prevent: true });
+  assert.deepEqual(k("ArrowDown", { open: false, active: -1, count: 5, altKey: true }), { open: true, active: -1, prevent: true });
+  assert.deepEqual(k("ArrowDown", { open: true, active: 4, count: 5 }), { open: true, active: 4, prevent: true }, "stops at the end");
+  assert.deepEqual(k("ArrowDown", { open: false, active: -1, count: 0 }), { open: true, active: -1, prevent: true });
+  assert.deepEqual(k("ArrowUp", { open: false, active: -1, count: 5 }), { open: true, active: 4, prevent: true });
+  assert.deepEqual(k("ArrowUp", { open: true, active: 0, count: 5 }), { open: true, active: 0, prevent: true });
+  assert.deepEqual(k("ArrowUp", { open: true, active: 2, count: 5, altKey: true }), { open: false, active: -1, prevent: true });
+  assert.deepEqual(k("PageDown", { open: true, active: 0, count: 30 }), { open: true, active: 10, prevent: true });
+  assert.deepEqual(k("Enter", { open: true, active: 2, count: 5 }), { open: false, active: -1, choose: 2, prevent: true });
+  assert.equal(k("Enter", { open: false, active: 2, count: 5 }), null, "a closed list lets Enter submit the form");
+  assert.deepEqual(k("Escape", { open: true, active: 2, count: 5 }), { open: false, active: -1, prevent: true });
+  assert.deepEqual(k("Escape", { open: false, active: -1, count: 5 }), { clear: true, prevent: true });
+  assert.deepEqual(k("Tab", { open: true, active: 1, count: 5 }), { open: false, active: -1 });
+  assert.equal(k("a", { open: true, active: 1, count: 5 }), null);
+  assert.equal(k("Home", { open: true, active: 1, count: 5 }), null, "Home and End move the caret");
+});
+
+// ---------- scripts/address-import.mjs ----------
+
+const sample = join(root, "scripts/fixtures/address/danhmucphuongxa-sample.xml");
+const importer = join(root, "scripts/address-import.mjs");
+const run = (...args) => spawnSync(process.execPath, [importer, ...args], { encoding: "utf8" });
+
+test("import: the sample becomes the fixture, in NFC and tidy", () => {
+  const dir = mkdtempSync(join(tmpdir(), "vnlogos-address-"));
+  try {
+    const out = join(dir, "wards.json");
+    writeFileSync(out, JSON.stringify({ wards: [], fixture: { keep: true } }));
+    const r = run(sample, "--sample", "--expect-total", "12", "--as-of", "2026-12-12", "--out", out);
+    assert.equal(r.status, 0, r.stderr);
+    assert.match(r.stdout, /5 phường, 5 xã, 2 đặc khu/);
+    assert.match(r.stdout, /1 put in Unicode NFC, 1 with spaces tidied/);
+    const written = JSON.parse(readFileSync(out, "utf8"));
+    assert.equal(written.asOf, "2026-12-12");
+    assert.match(written.source.sha256, /^[0-9a-f]{64}$/);
+    assert.deepEqual(written.fixture, { keep: true }, "the fixture stays");
+    const expected = fixture.map(({ code, name, type, provinceCode }) => ({ code, name, type, provinceCode }))
+      .sort((a, b) => a.provinceCode.localeCompare(b.provinceCode) || a.code.localeCompare(b.code));
+    assert.deepEqual(written.wards, expected);
+    assert.ok(written.wards.every((w) => w.name === w.name.normalize("NFC")));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("import: refuses bad lists and writes nothing", () => {
+  const dir = mkdtempSync(join(tmpdir(), "vnlogos-address-"));
+  const xml = readFileSync(sample, "utf8");
+  const out = join(dir, "wards.json");
+  const attempt = (name, text, ...args) => {
+    const file = join(dir, name);
+    writeFileSync(file, text);
+    const r = run(file, "--sample", "--expect-total", "12", "--out", out, ...args);
+    assert.ok(!existsSync(out), `${name}: nothing written`);
+    return r;
+  };
+  try {
+    let r = attempt("dup.xml", xml.replace("<MaPhuongXa>00008<", "<MaPhuongXa>00004<"));
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /ward 00004: duplicate code/);
+    r = attempt("old.xml", xml.replaceAll("Thành phố Quảng Ninh", "Tỉnh Quảng Ninh"));
+    assert.match(r.stderr, /province 22 is "Tỉnh Quảng Ninh" here and "Thành phố Quảng Ninh"/);
+    r = attempt("type.xml", xml.replace("<TenPhuongXa>Xã Thường Tín</TenPhuongXa><LoaiHinh>Xã</LoaiHinh>", "<TenPhuongXa>Thị trấn Thường Tín</TenPhuongXa><LoaiHinh>Thị trấn</LoaiHinh>"));
+    assert.match(r.stderr, /unknown type "Thị trấn"/);
+    r = attempt("district.xml", xml.replace("<MaQuanHuyen />", "<MaQuanHuyen>001</MaQuanHuyen>"));
+    assert.match(r.stderr, /has a district \(001\)/);
+    r = attempt("code.xml", xml.replace("<MaPhuongXa>00004<", "<MaPhuongXa>4<"));
+    assert.match(r.stderr, /ward 4: code must be five digits/);
+    r = attempt("prefix.xml", xml.replace("<TenPhuongXa>Phường Ba Đình", "<TenPhuongXa>Ba Đình"));
+    assert.match(r.stderr, /"Ba Đình" does not start with its type "Phường"/);
+    r = attempt("fault.xml", '<soap:Envelope><soap:Body><soap:Fault><faultstring>Server was unable to process request.</faultstring></soap:Fault></soap:Body></soap:Envelope>');
+    assert.equal(r.status, 2);
+    assert.match(r.stderr, /SOAP fault/);
+    r = attempt("columns.xml", xml.replaceAll('name="TenPhuongXa"', 'name="Ten"'));
+    assert.match(r.stderr, /no TenPhuongXa column/);
+    r = attempt("count.xml", xml, "--expect-total", "13");
+    assert.match(r.stderr, /12 wards, expected 13/);
+    // The real list must cover every province: without --sample the twelve wards are not enough.
+    const full = run(sample, "--expect-total", "12", "--out", out);
+    assert.equal(full.status, 1);
+    assert.match(full.stderr, /province 04 Cao Bằng: no wards/);
+    assert.ok(!existsSync(out));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// ---------- Pickers ----------
+
+const fieldsOf = (node, type, out = []) => {
+  if (!node || typeof node !== "object") return out;
+  if (Array.isArray(node)) { for (const n of node) fieldsOf(n, type, out); return out; }
+  if (node.type === type) out.push(node);
+  fieldsOf(node.children, type, out);
+  return out;
+};
+
+// Vue: render functions run against a tiny stand-in for "vue" (no Vue in the test job), so the
+// picker's wiring can be driven key by key. Needs module.registerHooks (Node 22.15+).
+const { registerHooks } = await import("node:module");
+test("Vue AddressPicker: type, arrow, Enter, through province and ward", { skip: typeof registerHooks !== "function" && "needs Node 22.15+" }, async () => {
+  const stub = join(mkdtempSync(join(tmpdir(), "vnlogos-vue-")), "vue.mjs");
+  writeFileSync(stub, [
+    "export const defineComponent = (o) => o;",
+    "export const h = (type, props, children) => ({ type, props: props || {}, children });",
+    "export const ref = (value) => ({ value });",
+    "export const inject = (key, fallback) => fallback;",
+    "export const provide = () => {};",
+    "export const nextTick = (f) => Promise.resolve().then(f);",
+  ].join("\n"));
+  const hooks = registerHooks({
+    resolve: (specifier, context, next) => (specifier === "vue" ? { url: pathToFileURL(stub).href, shortCircuit: true } : next(specifier, context)),
+  });
+  try {
+    const { AddressPicker } = await import(pathToFileURL(join(root, "dist/vue.js")).href);
+    const emitted = [];
+    // Mounts a component: render functions with child components expanded, each child kept by place.
+    const mount = (component, props) => {
+      const kept = new Map();
+      const emit = (name, ...args) => emitted.push([name, ...args]);
+      const instance = { props: { ...props }, render: component.setup(props, { emit }) };
+      const expand = (node, path) => {
+        if (Array.isArray(node)) return node.map((n, i) => expand(n, `${path}.${i}`));
+        if (!node || typeof node !== "object") return node;
+        if (node.type && typeof node.type === "object" && node.type.setup) {
+          let child = kept.get(path);
+          if (!child || child.type !== node.type) {
+            child = { type: node.type, props: { ...node.props } };
+            child.render = node.type.setup(child.props, { emit: (e, ...a) => child.props[`on${e[0].toUpperCase()}${e.slice(1)}`]?.(...a) });
+            kept.set(path, child);
+          } else Object.assign(child.props, node.props);
+          return expand(child.render(), path);
+        }
+        return { ...node, children: expand(node.children, `${path}/`) };
+      };
+      return { tree: () => expand(instance.render(), "") };
+    };
+    const picker = mount(AddressPicker, { address: book, wards: true, icons: false, disabled: false, id: "addr" });
+    let [province, ward] = fieldsOf(picker.tree(), "input");
+    assert.equal(province.props.role, "combobox");
+    assert.equal(province.props.id, "addr-province");
+    assert.equal(province.props["aria-controls"], "addr-province-list");
+    assert.equal(ward.props.disabled, true, "no ward before a province");
+    assert.deepEqual(fieldsOf(picker.tree(), "label").map((l) => l.children), ["Tỉnh, thành phố", "Phường, xã"]);
+
+    province.props.onInput({ target: { value: "quang" } });
+    [province] = fieldsOf(picker.tree(), "input");
+    let options = fieldsOf(picker.tree(), "li");
+    assert.equal(options[0].children[1], "Quảng Ninh");
+    assert.equal(province.props["aria-expanded"], "true");
+    assert.equal(province.props["aria-activedescendant"], options[0].props.id);
+    const [list] = fieldsOf(picker.tree(), "ul");
+    assert.equal(list.props.role, "listbox");
+    assert.equal(list.props.id, province.props["aria-controls"]);
+    province.props.onKeydown({ key: "ArrowDown", preventDefault() {} });
+    [province] = fieldsOf(picker.tree(), "input");
+    options = fieldsOf(picker.tree(), "li");
+    assert.equal(province.props["aria-activedescendant"], options[1].props.id);
+    province.props.onKeydown({ key: "ArrowUp", preventDefault() {} });
+    province.props.onKeydown({ key: "Enter", preventDefault() {} });
+    assert.deepEqual(emitted.at(-2), ["update:modelValue", { province: "22", ward: null }]);
+    assert.equal(emitted.at(-1)[2].province.name, "Quảng Ninh");
+
+    [province, ward] = fieldsOf(picker.tree(), "input");
+    assert.equal(province.props.value, "Quảng Ninh");
+    assert.equal(province.props["aria-expanded"], "false");
+    assert.equal(ward.props.disabled, false);
+    ward.props.onInput({ target: { value: "co to" } });
+    [, ward] = fieldsOf(picker.tree(), "input");
+    ward.props.onKeydown({ key: "Enter", preventDefault() {} });
+    assert.deepEqual(emitted.at(-2), ["update:modelValue", { province: "22", ward: "07192" }]);
+    [, ward] = fieldsOf(picker.tree(), "input");
+    assert.equal(ward.props.value, "Đặc khu Cô Tô");
+
+    // Escape closes the list; a second one puts the chosen name back.
+    ward.props.onInput({ target: { value: "van" } });
+    ward.props.onKeydown({ key: "Escape", preventDefault() {} });
+    assert.equal(fieldsOf(picker.tree(), "li").length, 0);
+    [, ward] = fieldsOf(picker.tree(), "input");
+    ward.props.onKeydown({ key: "Escape", preventDefault() {} });
+    [, ward] = fieldsOf(picker.tree(), "input");
+    assert.equal(ward.props.value, "Đặc khu Cô Tô");
+
+    // Another province drops the ward.
+    [province] = fieldsOf(picker.tree(), "input");
+    province.props.onInput({ target: { value: "ha noi" } });
+    [province] = fieldsOf(picker.tree(), "input");
+    province.props.onKeydown({ key: "Enter", preventDefault() {} });
+    assert.deepEqual(emitted.at(-2), ["update:modelValue", { province: "01", ward: null }]);
+
+    // The built-in lists have no wards: a picker that asks for them throws, one that doesn't works.
+    assert.throws(() => mount(AddressPicker, { address: esm, wards: true }).tree(), /no ward list yet/);
+    const only = mount(AddressPicker, { address: esm, wards: false, icons: true, id: "p" });
+    assert.equal(fieldsOf(only.tree(), "input").length, 1);
+    fieldsOf(only.tree(), "input")[0].props.onInput({ target: { value: "hue" } });
+    const [first] = fieldsOf(only.tree(), "li");
+    assert.equal(first.children[1], "Huế");
+    assert.match(first.children[0].props.style.mask, /lines\/ngo-mon-hue\.svg/, "the province's line icon");
+  } finally {
+    hooks.deregister();
+  }
+});
+
+// React: rendered to HTML with react-dom/server when the website's packages are installed
+// (pnpm --dir web install); skipped otherwise.
+const webRequire = createRequire(join(root, "web/package.json"));
+let reactPaths = null;
+try { reactPaths = { react: webRequire.resolve("react"), server: webRequire.resolve("react-dom/server") }; } catch {}
+test("React AddressPicker renders an accessible pair of comboboxes", { skip: (!reactPaths && "no react in web/node_modules") || (typeof registerHooks !== "function" && "needs Node 22.15+") }, async () => {
+  const hooks = registerHooks({
+    resolve: (specifier, context, next) => (specifier === "react" ? { url: pathToFileURL(reactPaths.react).href, format: "commonjs", shortCircuit: true } : next(specifier, context)),
+  });
+  try {
+    const React = webRequire("react");
+    const { renderToString } = webRequire("react-dom/server");
+    const { AddressPicker } = await import(pathToFileURL(join(root, "dist/react.js")).href);
+    const html = renderToString(React.createElement(AddressPicker, { address: book, defaultValue: { province: "01", ward: "00226" }, id: "a" }));
+    assert.equal(html.match(/role="combobox"/g).length, 2);
+    assert.match(html, /<label for="a-province">Tỉnh, thành phố<\/label>/);
+    assert.match(html, /id="a-province"[^>]*aria-controls="a-province-list"|aria-controls="a-province-list"[^>]*id="a-province"/);
+    assert.match(html, /value="Hà Nội"/);
+    assert.match(html, /value="Phường Văn Miếu - Quốc Tử Giám"/);
+    assert.match(html, /id="a-province-list" role="listbox"/);
+    assert.match(html, /aria-expanded="false"/);
+    assert.throws(() => renderToString(React.createElement(AddressPicker, {})), /no ward list yet/);
+    const only = renderToString(React.createElement(AddressPicker, { wards: false, defaultValue: { province: "79" } }));
+    assert.equal(only.match(/role="combobox"/g).length, 1);
+    assert.match(only, /value="Hồ Chí Minh"/);
+  } finally {
+    hooks.deregister();
+  }
+});
