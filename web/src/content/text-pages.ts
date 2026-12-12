@@ -141,11 +141,14 @@ const TEXT_VI: Record<Slug, Text> = {
       <li><b>GitHub, npm và jsDelivr</b> chỉ được kết nối khi bạn bấm link tới đó, hoặc khi app của bạn tải logo từ CDN jsDelivr.</li>
     </ul>
 
+    <h2 id="match-api">API khớp dòng sao kê</h2>
+    <p><code>vnlogos.com/api/match</code> trả về thương hiệu đứng sau một dòng sao kê thẻ. Mỗi lượt gọi, nó đếm theo từng API key (hoặc "không có key") và từng ngày: bao nhiêu dòng gửi tới và bao nhiêu dòng khớp. Dòng không khớp thương hiệu nào được giữ lại để bổ sung thương hiệu: viết thường, bỏ dấu, mọi dãy từ bốn chữ số trở lên (số thẻ, số tài khoản, số điện thoại) thay bằng <code>#</code>, kèm số lần gặp, ngày đầu và ngày cuối. Dòng trông như chuyển khoản giữa người với người, hoặc có địa chỉ email, thì không giữ. Không ghi gì về người gửi: không ghi key, địa chỉ IP hay giờ gửi. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
+
     <h2 id="package">Gói npm và CLI</h2>
     <p>Gói <code>vnlogos</code> chỉ có dữ liệu, file và component. Nó không có thư viện phụ thuộc, không thu thập dữ liệu sử dụng và không có mã mạng. <code>npx vnlogos add</code> ghi file vào dự án của bạn và không làm gì khác; npm, pnpm, yarn hay bun tải gói từ npm registry như mọi gói khác.</p>
 
     <h2 id="changes">Thay đổi</h2>
-    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026, minkview vào tháng 12/2026.</p>`,
+    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026, minkview cùng phần đếm và dòng không khớp của API khớp sao kê vào tháng 12/2026.</p>`,
   },
   contributing: {
     slug: "contributing", title: "Đóng góp",
@@ -302,11 +305,14 @@ const TEXT_EN: Record<Slug, Text> = {
       <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
     </ul>
 
+    <h2 id="match-api">The statement-matching API</h2>
+    <p><code>vnlogos.com/api/match</code> answers with the brand behind a card-statement line. For each call it counts, per API key (or "no key") and per day, how many lines came and how many matched. A line that matches no brand is kept so the brand can be added: in lower case, without accents, with every run of four digits or more (card, account and phone numbers) replaced by <code>#</code>, with how many times it came and the first and last day. Lines that look like a transfer between people, or that hold an email address, are not kept. Nothing about who sent a line is written: not the key, the IP address or the time. The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
+
     <h2 id="package">The package and the CLI</h2>
     <p>The <code>vnlogos</code> package is data, files and components. It has no dependencies, no telemetry and no network code. <code>npx vnlogos add</code> writes files into your project and does nothing else; npm, pnpm, yarn or bun download the package from the npm registry as for any other package.</p>
 
     <h2 id="changes">Changes</h2>
-    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026, and minkview in December 2026.</p>`,
+    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026, minkview and the statement-matching counts and misses in December 2026.</p>`,
   },
 
   contributing: {

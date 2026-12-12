@@ -8,6 +8,7 @@
       <a href="#cli">CLI npx</a>
       <a href="#components">Component</a>
       <a href="#agents">Agent lập trình</a>
+      <a href="#mcp">MCP server</a>
       <h5>Gói npm</h5>
       <a href="#install">Cài đặt</a>
       <a href="#data">Dữ liệu</a>
@@ -54,6 +55,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>. Dùng các cờ như của <code>list</code> để chỉ chép một loại.</td></tr>
         <tr><td><code>vnlogos skill</code></td><td>Dạy agent lập trình của bạn dùng vnlogos; xem <a href="#agents">Agent lập trình</a>.</td></tr>
+        <tr><td><code>vnlogos mcp</code></td><td>Chạy MCP server cho Claude Code, Cursor và Copilot; xem <a href="#mcp">MCP server</a>.</td></tr>
       </tbody>
     </table>
     <h3>Tuỳ chọn của <code>add</code></h3>
@@ -106,6 +108,33 @@ npx vnlogos info vcb tcb --json</pre>
     </table>
     <p>Agent nào dùng CLI skills thì lấy thẳng từ repo: <code>npx skills add RinNguyens/vnlogos</code>. Các skill khác trong repo, để vẽ icon, logo mang nét Việt và làm chúng chuyển động, có ở <a href="../skills/">trang skills</a>.</p>
 
+    <h2 id="mcp">MCP server</h2>
+    <p>Với các công cụ AI dùng Model Context Protocol, gói npm chạy được như một MCP server. Công cụ đó tự tìm trong vnlogos và tự thêm logo, không cần cài skill. Server chạy trên máy bạn qua stdio, chỉ đọc dữ liệu có sẵn trong gói và không kết nối mạng.</p>
+    <pre class="x" data-title="Terminal">claude mcp add vnlogos -- npx -y vnlogos mcp</pre>
+    <p>Lệnh trên thêm server vào Claude Code. Với Cursor, ghi vào <code>.cursor/mcp.json</code> (hoặc <code>~/.cursor/mcp.json</code> để dùng cho mọi dự án):</p>
+    <pre class="x" data-title=".cursor/mcp.json">{
+  "mcpServers": {
+    "vnlogos": { "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Với VS Code và Copilot, ghi vào <code>.vscode/mcp.json</code>:</p>
+    <pre class="x" data-title=".vscode/mcp.json">{
+  "servers": {
+    "vnlogos": { "type": "stdio", "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Các công cụ khác dùng cùng một lệnh: <code>npx -y vnlogos mcp</code>.</p>
+    <table>
+      <thead><tr><th>Tool</th><th>Làm gì</th></tr></thead>
+      <tbody>
+        <tr><td><code>search</code></td><td>Tìm logo, món ăn, line icon và logo công nghệ theo tên, tên khác, nhóm hoặc tỉnh, như <code>vnlogos list</code>. <code>kinds</code> để thu hẹp về <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> hoặc <code>tech</code>; <code>limit</code> giới hạn số kết quả (mặc định 25).</td></tr>
+        <tr><td><code>info</code></td><td>Màu, tên khác, tỉnh, website và các file kèm URL jsDelivr của một hay nhiều id, như <code>vnlogos info --json</code>.</td></tr>
+        <tr><td><code>add</code></td><td>Ghi component React, Vue hoặc Svelte vào dự án ở <code>project</code>, như <code>vnlogos add</code>, và trả về dòng import. Nhận <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> và <code>lines</code>. Đây là tool duy nhất ghi file, và nó giữ nguyên file đã có.</td></tr>
+        <tr><td><code>match</code></td><td>Từ tối đa 50 dòng sao kê thẻ, như “POS GS25 HCM”, tìm ra thương hiệu đứng sau mỗi dòng kèm logo, bằng <code>matchBrand()</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Bảo công cụ “thêm logo Techcombank cạnh thẻ” hay “line icon cho Huế” là nó tự gọi <code>search</code>, rồi <code>add</code>.</p>
+
     <h2 id="install">Cài gói npm</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
     <p>Cần Node 18 trở lên. Không có thư viện phụ thuộc; chỉ <code>vnlogos/react</code>, <code>vnlogos/vue</code>, <code>vnlogos/svelte</code> mới cần React, Vue hoặc Svelte tương ứng. Có sẵn ESM, CommonJS và kiểu TypeScript.</p>
@@ -150,12 +179,30 @@ matchBrand("Corner shop");             // undefined</pre>
       <li>Các từ trong <code>notWith</code> của một thương hiệu sẽ loại nó ra: <code>"AMAZON PRIME"</code> không phải Prime.</li>
     </ul>
     <h3 id="match-api">Từ ngôn ngữ bất kỳ: HTTP API</h3>
-    <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key.</p>
+    <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key: mỗi địa chỉ được 30 lượt gọi một phút, quá thì nhận <code>429</code> kèm <code>Retry-After: 60</code>.</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
 #   "background":"#0A8FD1","foreground":"#FFFFFF",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <p>API chỉ trả về thương hiệu và chỗ để lấy logo; không lưu lại dòng sao kê bạn gửi.</p>
+    <h3 id="match-batch">Cả bản sao kê một lần</h3>
+    <p><code>POST</code> một mảng JSON các dòng tới cùng địa chỉ. Kết quả luôn là <code>{ results }</code>, mỗi dòng một kết quả theo đúng thứ tự, <code>brand</code> là <code>null</code> ở dòng không khớp. Dòng dài hơn 200 ký tự bị cắt bớt.</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
+  -H "Authorization: Bearer $VNLOGOS_KEY" \
+  -H "content-type: application/json" \
+  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
+# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
+#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
+#   {"q":"Corner shop","brand":null}]}</pre>
+    <h3 id="match-keys">API key</h3>
+    <p>Sản phẩm gửi sao kê hằng ngày thì xin key bằng một <a href="https://github.com/RinNguyens/vnlogos/issues">issue trên GitHub</a>; hiện chưa có trang đăng ký. Gửi key trong header <code>Authorization: Bearer</code>, từ server của bạn, không đặt trong trang ai cũng mở được.</p>
+    <table>
+      <tr><th></th><th>Không có key</th><th>Có key</th></tr>
+      <tr><td>Số dòng mỗi lượt</td><td>50 (<code>GET</code> hoặc <code>POST</code>)</td><td>1.000 với <code>POST</code>, 50 với <code>GET</code></td></tr>
+      <tr><td>Lượt gọi mỗi phút</td><td>30 cho mỗi địa chỉ</td><td>600 cho mỗi key</td></tr>
+      <tr><td>Lưu cache kết quả</td><td><code>GET</code>, một ngày</td><td>Không bao giờ</td></tr>
+    </table>
+    <p>Key sai hoặc đã bị thu hồi nhận <code>401</code>, không bao giờ nhận kết quả như khi không có key, nên lỗi lộ ra ngay. Số dòng gửi và số dòng khớp được đếm theo từng key, từng ngày.</p>
+    <p>Dòng không khớp thương hiệu nào được giữ lại để bổ sung thương hiệu còn thiếu: viết thường, bỏ dấu, mọi dãy từ bốn chữ số trở lên (số thẻ, số tài khoản, số điện thoại) thay bằng <code>#</code>, kèm số lần gặp, ngày đầu và ngày cuối. Dòng trông như chuyển khoản giữa người với người (có tên người) hoặc có địa chỉ email thì không giữ gì cả. Ngoài ra không ghi gì khác: không ghi ai gửi, key nào, địa chỉ nào hay giờ nào.</p>
 
     <h2 id="files">File và data URI</h2>
     <p>Mỗi logo là một file trong gói. Vite, Next.js và webpack biến lệnh import thành một URL.</p>
