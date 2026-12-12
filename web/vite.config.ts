@@ -28,19 +28,22 @@ const localArt = (): Plugin => ({
   },
 })
 
+// `wrangler dev` for /api and /hooks; WORKER_DEV=http://127.0.0.1:<port> points at another one.
+const WORKER = process.env.WORKER_DEV || "http://127.0.0.1:8788"
+
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   // The day of the build (YYYY-MM-DD, local time), the same in the prerender and in the browser:
   // dated things on the page (the sponsor launch offer) start from it, then follow the visitor's clock.
   define: { __BUILD_DAY__: JSON.stringify(new Date().toLocaleDateString("sv-SE")) },
   // /art/* is served by the Worker from R2, not from public/: in `pnpm dev` it comes from the live site.
-  // /api and /hooks (sponsor cards, worker/sponsor.js) go to `wrangler dev` on port 8788.
+  // /api and /hooks (sponsor cards, worker/sponsor.js, the numbers of /open/) go to `wrangler dev` (WORKER).
   server: {
     port: 3000,
     proxy: {
       "/art": { target: "https://vnlogos.com", changeOrigin: true },
-      "/api": { target: "http://127.0.0.1:8788" },
-      "/hooks": { target: "http://127.0.0.1:8788" },
+      "/api": { target: WORKER },
+      "/hooks": { target: WORKER },
     },
   },
   plugins: [

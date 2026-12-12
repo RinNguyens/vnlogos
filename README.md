@@ -190,6 +190,7 @@ On versions before 2.1.275, run `/plugin marketplace add RinNguyens/vnlogos` fir
 | `vnlogos/svelte` | The same components for Svelte 5, plus `setLogoBaseUrl()` |
 | `vnlogos/{brands,banks,dishes,lines,tech}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |
 | `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI, one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac`, `techPython`, `techPythonMono` |
+| `vnlogos/vietqr` | VietQR transfer codes: `vietqr`, `parseVietqr`, `bankForVietqr`, `BIN`, `crc16`; see [VietQR](#vietqr) |
 | `vnlogos/meta.json` | All the data as JSON |
 
 ESM, CommonJS and TypeScript types, Node 18+. React, Vue and Svelte are optional peers; the Svelte components ship as `.svelte` files your app compiles. Import single modules from `vnlogos/inline`: all of it together is about 23 MB.
@@ -207,6 +208,28 @@ Not in JavaScript? The same matcher answers over HTTP, CORS open, no key, up to 
 **Components that load files.** `npx vnlogos copy public/logos`, then wrap the app in `<LogoProvider baseUrl="/logos">` (Vue: `app.use(vnlogos, { baseUrl: "/logos" })`; Svelte: `setLogoBaseUrl("/logos")` in your root layout). `BrandTile` falls back to the brand's letters on its colour, `BankLogo` to the bank's name, and every component also takes `src` for an imported URL or data URI.
 
 Every field is described in the [docs](https://vnlogos.com/docs/#data).
+
+## VietQR
+
+`vnlogos/vietqr` writes and reads the text inside a VietQR bank-transfer code (NAPAS, EMVCo), the one any Vietnamese bank app scans. Each bank's NAPAS BIN is the `bin` field in `data/banks.json`, next to its logo, so the code and the logo come from the same record. Draw the text with any QR library.
+
+```ts
+import { vietqr, parseVietqr, bankForVietqr } from "vnlogos/vietqr";
+
+const text = vietqr({ bank: "vcb", account: "0123456789", amount: 45000, note: "Cà phê" }); // "000201010212…63049705"
+parseVietqr(text);         // { bin: "970436", bank: "vcb", account: "0123456789", amount: 45000, note: "Ca phe" }
+bankForVietqr("970436");   // { id: "vcb", name: "Vietcombank", bin: "970436", logo: "banks/vcb.svg" }
+```
+
+`bank` is a vnlogos bank id or any six-digit BIN. The note is folded to plain ASCII and cut to 25 characters; leave out `amount` for a code the payer fills in. `vietqr()` returns `null` for an unknown bank or an account that is not 4 to 19 letters and digits. `bankForVietqr()` also takes a name (`"MBBank"`, `"Nam A Bank"`), and `crcOk()` checks a scanned code. The [shop QR stand maker](https://vnlogos.com/qr/) is built on it. Python has the same in `vnlogos.vietqr`:
+
+```python
+from vnlogos.vietqr import bank_for_vietqr, parse_vietqr, vietqr
+
+text = vietqr("vcb", "0123456789", amount=45000, note="Cà phê")
+parse_vietqr(text)["bank"]          # "vcb"
+bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"
+```
 
 ## Swift and Android
 
@@ -330,6 +353,8 @@ Pin a release with `#v0.7.0` after the name. `npx shadcn@latest list RinNguyens/
 
 No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.7.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
+Raycast (coming to the Raycast Store): the extension in [`raycast/`](raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
+
 The site has no accounts, cookies or ads. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
 
 ## vnlogos Pro
@@ -407,6 +432,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 - MCP server cho Claude Code, Cursor, Copilot: `claude mcp add vnlogos -- npx -y vnlogos mcp` (hoặc lệnh `npx -y vnlogos mcp` trong file cấu hình MCP) để công cụ AI tự tìm logo, thêm component và khớp dòng sao kê. Chạy trên máy, không kết nối mạng. Xem [phần MCP server](#mcp-server).
 - Bộ skill vẽ cho AI agent: `vn-icon` (vẽ icon, minh hoạ đúng văn hoá từng vùng), `vn-logo` (thiết kế logo từ câu chuyện thật, chữ có dấu đổi thành path, dựng cả bộ nhận diện), `vn-motion` (cho line icon chuyển động bằng SVG và CSS). Cài: `npx skills add RinNguyens/vnlogos --skill vn-logo`. Xem [Drawing skills](#drawing-skills-nghề-việt).
 - Python: `pip install vnlogos`, dùng được offline, có sẵn `match_brand()` để gắn thương hiệu cho cả file sao kê. Xem [phần Python](#python).
+- VietQR: `vietqr({ bank: "vcb", account: "0123456789", amount: 45000 })` từ `vnlogos/vietqr` (Python: `vnlogos.vietqr`) tạo nội dung mã QR chuyển khoản mà app ngân hàng nào cũng quét được; `parseVietqr()` đọc ngược lại, `bankForVietqr("970436")` trả về ngân hàng kèm file logo. Mã BIN nằm cạnh logo trong `data/banks.json`. Xem [phần VietQR](#vietqr).
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn, line icon và logo công nghệ; trang chủ có sẵn lệnh cài cho npm, pnpm, yarn và bun; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.

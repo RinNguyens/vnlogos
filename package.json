@@ -27,7 +27,9 @@
     "jetpack-compose",
     "tech-logos",
     "programming-languages",
-    "dev-icons"
+    "dev-icons",
+    "vietqr",
+    "napas"
   ],
   "homepage": "https://vnlogos.com",
   "repository": {
@@ -52,6 +54,9 @@
       ],
       "svelte": [
         "dist/svelte/index.d.ts"
+      ],
+      "vietqr": [
+        "dist/vietqr.d.ts"
       ],
       "inline": [
         "dist/inline/index.d.ts"
@@ -99,6 +104,16 @@
       "svelte": "./dist/svelte/index.js",
       "default": "./dist/svelte/index.js"
     },
+    "./vietqr": {
+      "import": {
+        "types": "./dist/vietqr.d.ts",
+        "default": "./dist/vietqr.js"
+      },
+      "require": {
+        "types": "./dist/vietqr.d.cts",
+        "default": "./dist/vietqr.cjs"
+      }
+    },
     "./meta.json": "./dist/meta.json",
     "./brands/*": "./logos/brands/*",
     "./banks/*": "./logos/banks/*",
@@ -118,8 +133,8 @@
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node scripts/test.mjs",
     "test:worker": "node scripts/build.mjs && node --test scripts/test-worker.mjs",
-    "test:qr": "node --test scripts/test-vietqr.mjs",
-    "test:lixi": "node --test scripts/test-lixi.mjs",
+    "test:qr": "node scripts/build.mjs && node --test scripts/test-vietqr.mjs",
+    "test:lixi": "node scripts/build.mjs && node --test scripts/test-lixi.mjs",
     "test:wrapped": "node --test scripts/test-wrapped.mjs",
     "readme": "node scripts/build.mjs && node scripts/readme.mjs",
     "changes": "node scripts/changes.mjs",

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "vnlogos",
+  "title": "Vietnamese Logos",
+  "description": "Search Vietnamese bank, brand and dish logos, line icons of every province and tech logos, then copy or paste the SVG, the CDN link or a React snippet.",
+  "icon": "icon.png",
+  "author": "rinnguyens",
+  "categories": [
+    "Design Tools",
+    "Developer Tools"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS"
+  ],
+  "commands": [
+    {
+      "name": "search-logos",
+      "title": "Search Logos",
+      "subtitle": "vnlogos",
+      "description": "Search every vnlogos logo and line icon by name or id, with or without Vietnamese accents, and copy the SVG, CDN link, React snippet or brand color.",
+      "mode": "view"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.16.2",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.9.0",
+    "typescript": "^5.9.3"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}

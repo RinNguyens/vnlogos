@@ -111,7 +111,7 @@ const TEXT_VI: Record<Slug, Text> = {
       ["Trang dẫn bạn tới, chỉ tên miền", "<code>github.com</code>"],
       ["Quốc gia, do Cloudflare suy ra", "<code>VN</code>"],
     ])}
-    <p>Không có cookie, không có mã định danh, không gì được lưu trong trình duyệt, và địa chỉ IP cùng thông tin trình duyệt không được ghi lại, nên không thể ghép các dòng thành một người. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng, và chỉ người duy trì xem được. Địa chỉ cũ trên GitHub Pages và bản chạy trên máy bạn không đếm gì.</p>
+    <p>Không có cookie, không có mã định danh, không gì được lưu trong trình duyệt, và địa chỉ IP cùng thông tin trình duyệt không được ghi lại, nên không thể ghép các dòng thành một người. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng, và chỉ người duy trì xem được từng dòng. Chỉ tổng theo ngày (lượt xem, lượt copy, lượt tải) được công bố ở <a href="../open/">Số liệu mở</a>. Địa chỉ cũ trên GitHub Pages và bản chạy trên máy bạn không đếm gì.</p>
 
     <h2 id="visits">Lượt truy cập (minkview)</h2>
     <p>Từ tháng 12/2026, website chạy thêm minkview, công cụ thống kê do chính người duy trì viết, để biết nguồn nào mang tới lượt truy cập và đơn thẻ tài trợ. Script của nó (<code>vnlogos.com/mv/s.js</code>) gửi một dòng về <code>vnlogos.com/mv/e</code> khi bạn mở trang, khi bạn bấm Copy hay Tải, và khi bạn rời trang (trang đã hiện trước mắt bạn bao lâu). Dòng đó gồm địa chỉ trang kèm các thẻ <code>utm_</code>, trang đã dẫn bạn tới, và độ rộng cửa sổ. Máy chủ thêm vào:</p>
@@ -275,7 +275,7 @@ const TEXT_EN: Record<Slug, Text> = {
       ["The site that sent you, domain only", "<code>github.com</code>"],
       ["Country, as Cloudflare infers it", "<code>VN</code>"],
     ])}
-    <p>There is no cookie, no identifier and nothing stored in your browser, and your IP address and browser details are not written down, so the lines cannot be joined up into a person. The counts live in Cloudflare Workers Analytics Engine for about three months, and only the maintainer can see them. The old GitHub Pages address and copies of the site running on your own machine count nothing.</p>
+    <p>There is no cookie, no identifier and nothing stored in your browser, and your IP address and browser details are not written down, so the lines cannot be joined up into a person. The counts live in Cloudflare Workers Analytics Engine for about three months, and only the maintainer can see the lines. Only the totals per day (views, copies, downloads) are published, on <a href="../open/">Open numbers</a>. The old GitHub Pages address and copies of the site running on your own machine count nothing.</p>
 
     <h2 id="visits">Visits (minkview)</h2>
     <p>Since December 2026 the site also runs minkview, analytics written by the maintainer, to learn which sources bring visits and sponsor orders. Its script (<code>vnlogos.com/mv/s.js</code>) sends a line to <code>vnlogos.com/mv/e</code> when you open a page, when you press Copy or Download, and when you leave a page (how long it was in front of you). The line holds the page address with its <code>utm_</code> tags, the page that sent you, and the width of the window. The server adds:</p>
