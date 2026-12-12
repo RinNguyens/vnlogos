@@ -32,7 +32,7 @@ export function BuoiDoanHungIcon({ size = 24, color, strokeWidth = 1.75, title =
       {...props}
     >
       <title>{title}</title>
-      <circle cx="10.4" cy="14" r="7"/><path d="M10.4 7V4.8"/><path d="M10.6 5c1.4-2 4-2.8 6.4-1.8-1 2.2-3.6 3.2-6.4 1.8Z"/><path d="M20.4 13.4a3.6 3.6 0 0 1-2.8 7"/>
+      <circle cx="9.6" cy="14" r="7"/><path d="M9.6 7V4.8"/><path d="M9.8 5c1.4-2 4-2.8 6.4-1.8-1 2.2-3.6 3.2-6.4 1.8Z"/><path d="M19.6 13.4a3.6 3.6 0 0 1-2.8 7"/>
     </svg>
   );
 }
