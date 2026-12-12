@@ -232,6 +232,29 @@ parse_vietqr(text)["bank"]          # "vcb"
 bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"
 ```
 
+## Addresses · Địa chỉ
+
+Vietnam has had two levels of address since 1 July 2025: 34 provinces and 3,321 wards (phường, xã, đặc khu), no districts. `vnlogos/address` has both lists, dated, and a province → ward picker for React and Vue.
+
+```ts
+import { provinces, province, wards, search } from "vnlogos/address";
+
+provinces().length;                    // 34
+province("hcm").name;                  // "Hồ Chí Minh" (code, slug, name with or without accents, or alias)
+wards("01").length;                    // 126
+search("ben thanh", { limit: 1 })[0];  // { code: "26743", name: "Bến Thành", type: "phường", provinceCode: "79", … }
+```
+
+```tsx
+import { AddressPicker } from "vnlogos/react"; // or vnlogos/vue, with v-model
+
+<AddressPicker onChange={({ province, ward }) => save(province, ward)} />
+```
+
+The picker is two accessible comboboxes (arrows, Page Up/Down, Enter, Escape), unstyled, labelled in Vietnamese by default (`labels` changes them). The ward list adds about 250 KB and only to bundles that import the address module. Python has the same lookups in `vnlogos.address`.
+
+The list is Cục Thống kê's Danh mục đơn vị hành chính (`DanhMucPhuongXa`, as of 12/12/2026, so it has the 2026 changes such as Quảng Ninh, Bắc Ninh and Đồng Nai becoming cities). `node scripts/address-import.mjs <file> --as-of <date>` rebuilds `data/wards.json` from a new copy, and refuses a list that doesn't add up (the request is at the top of that script).
+
 ## Swift and Android
 
 The same logos for SwiftUI and Jetpack Compose. Bank and brand logos, dishes and tech logos come as PNG; line icons are vector paths that take any colour and stroke width.

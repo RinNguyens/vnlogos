@@ -1,5 +1,8 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
+import * as React from "react";
 import { banks, getBank, getBrand, getDish, getLine, getTech, logoUrl } from "./index.js";
+import * as builtInAddress from "./address.js";
+import { NO_WARDS, comboboxKey } from "./address.js";
 
 const BaseUrl = createContext("/logos");
 
@@ -278,6 +281,149 @@ export function TechLogo({ tech, size = 48, variant = "icon", color, src, baseUr
     ...rest,
     style: { width: size, height: size, display: "inline-block", objectFit: "contain", ...style },
   });
+}
+
+// ---------- Address picker ----------
+
+// Unstyled but usable: the list floats under the field in the system's own colours. Style it
+// through className/style on the picker and [role=combobox], [role=listbox], [role=option],
+// [aria-selected=true] and [data-active] in CSS.
+const FIELD = { position: "relative", display: "grid", gap: 4 };
+const LIST = {
+  position: "absolute", top: "100%", left: 0, right: 0, zIndex: 10, margin: "2px 0 0", padding: 0, listStyle: "none",
+  maxHeight: "16em", overflowY: "auto", background: "Canvas", color: "CanvasText", border: "1px solid GrayText", borderRadius: 4,
+};
+const OPTION = { display: "flex", alignItems: "center", gap: 8, padding: "4px 8px", cursor: "default" };
+const ACTIVE = { background: "Highlight", color: "HighlightText" };
+const UNSEEN = { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap" };
+const LABELS = {
+  province: "Tỉnh, thành phố",
+  ward: "Phường, xã",
+  provincePlaceholder: "Chọn tỉnh, thành phố",
+  wardPlaceholder: "Chọn phường, xã",
+  noResults: "Không tìm thấy",
+  results: (n) => `${n} kết quả`,
+};
+
+let lastId = 0;
+/** React 18's useId, or a stable id of our own on React 17. */
+const useFieldId = typeof React.useId === "function" ? React.useId : () => {
+  const ref = useRef(null);
+  if (ref.current === null) ref.current = `vnl-${++lastId}`;
+  return ref.current;
+};
+
+/** A text field with a list of options under it (WAI-ARIA combobox, list autocomplete). */
+function Combobox({ id, label, placeholder, disabled, selected, find, onSelect, icon, labels }) {
+  const [query, setQuery] = useState(null);
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const results = disabled ? [] : find(query ?? "");
+  const shown = open ? results : [];
+  const listId = `${id}-list`;
+  const optionId = (i) => `${id}-option-${i}`;
+  useEffect(() => {
+    if (open && active >= 0 && typeof document !== "undefined") document.getElementById(optionId(active))?.scrollIntoView?.({ block: "nearest" });
+  }, [open, active]);
+  const close = () => { setOpen(false); setActive(-1); };
+  const choose = (option) => { setQuery(null); close(); onSelect(option.item); };
+  const onKeyDown = (event) => {
+    const r = comboboxKey(event.key, { open, active, count: results.length, altKey: event.altKey });
+    if (!r) return;
+    if (r.prevent) event.preventDefault();
+    if (r.choose !== undefined) return choose(results[r.choose]);
+    if (r.clear) return setQuery(null);
+    if (r.open !== undefined) setOpen(r.open);
+    if (r.active !== undefined) setActive(r.active);
+  };
+  return createElement(
+    "div",
+    { style: FIELD },
+    createElement("label", { htmlFor: id }, label),
+    createElement("input", {
+      id, type: "text", role: "combobox", autoComplete: "off", spellCheck: false, disabled, placeholder,
+      "aria-autocomplete": "list", "aria-expanded": open && shown.length > 0, "aria-controls": listId,
+      "aria-activedescendant": open && active >= 0 ? optionId(active) : undefined,
+      value: query ?? (selected ? selected.label : ""),
+      onChange: (event) => { setQuery(event.target.value); setOpen(true); setActive(event.target.value.trim() ? 0 : -1); },
+      onClick: () => setOpen(true),
+      onKeyDown,
+      onBlur: () => {
+        if (query !== null && !query.trim() && selected) onSelect(null);
+        setQuery(null);
+        close();
+      },
+      style: { font: "inherit" },
+    }),
+    createElement(
+      "ul",
+      { id: listId, role: "listbox", "aria-label": label, hidden: !shown.length, style: LIST },
+      shown.map((option, i) =>
+        createElement(
+          "li",
+          {
+            key: option.key, id: optionId(i), role: "option", "aria-selected": selected?.key === option.key, "data-active": i === active ? "" : undefined,
+            onMouseDown: (event) => event.preventDefault(),
+            onMouseMove: () => i !== active && setActive(i),
+            onClick: () => choose(option),
+            style: i === active ? { ...OPTION, ...ACTIVE } : OPTION,
+          },
+          icon ? icon(option.item) : null,
+          option.label,
+        ),
+      ),
+    ),
+    createElement("span", { role: "status", "aria-live": "polite", style: UNSEEN }, open ? (shown.length ? labels.results(shown.length) : labels.noResults) : ""),
+  );
+}
+
+/**
+ * Province then ward, for Vietnamese addresses since 1/7/2025 (no districts). Type to search, any
+ * accents; arrow keys, Enter and Escape as in any combobox. `value` is codes: { province: "01",
+ * ward: "00004" }; `onChange(value, { province, ward })` also gets the entries. `wards={false}` asks
+ * for the province only. Until the package ships the official ward list, a picker with wards throws:
+ * pass `address={createAddress({ provinces, wards })}` from vnlogos/address with a list of your own.
+ * <AddressPicker onChange={(v) => setAddress(v)} />  ·  <AddressPicker wards={false} icons />
+ */
+export function AddressPicker({
+  value, defaultValue, onChange, address = builtInAddress, wards = true, icons = false, labels: own,
+  disabled = false, id, baseUrl, className, style, ...rest
+}) {
+  if (wards && !address.hasWards) throw new Error(NO_WARDS);
+  const autoId = useFieldId();
+  const base = id || `vnl-address-${autoId.replace(/[^\w-]/g, "")}`;
+  const labels = { ...LABELS, ...own };
+  const [inner, setInner] = useState(() => defaultValue || {});
+  const current = (value !== undefined ? value : inner) || {};
+  const province = address.province(current.province ?? null);
+  const found = wards && province && current.ward ? address.ward(current.ward) : null;
+  const ward = found && found.provinceCode === province.code ? found : null;
+  const set = (next) => {
+    if (value === undefined) setInner(next);
+    onChange?.(next, { province: address.province(next.province ?? null), ward: next.ward ? address.ward(next.ward) : null });
+  };
+  return createElement(
+    "div",
+    { role: "group", "aria-label": wards ? `${labels.province}, ${labels.ward}` : labels.province, ...rest, className, style: { display: "grid", gap: 12, ...style } },
+    createElement(Combobox, {
+      id: `${base}-province`, label: labels.province, placeholder: labels.provincePlaceholder, disabled, labels,
+      selected: province && { key: province.code, label: province.name },
+      find: (q) => address.searchProvinces(q).map((p) => ({ key: p.code, label: p.name, item: p })),
+      onSelect: (p) => set({ province: p ? p.code : null, ward: p && province && p.code === province.code ? ward?.code ?? null : null }),
+      icon: icons
+        ? (p) => (p.icon ? createElement(LineIcon, { icon: p.icon, size: 16, baseUrl, "aria-hidden": true, "aria-label": undefined, role: undefined }) : createElement("span", { style: { width: 16, flex: "none" } }))
+        : null,
+    }),
+    wards
+      ? createElement(Combobox, {
+          id: `${base}-ward`, label: labels.ward, placeholder: labels.wardPlaceholder, disabled: disabled || !province, labels,
+          selected: ward && { key: ward.code, label: ward.fullName },
+          find: (q) => (province ? (q.trim() ? address.search(q, { province: province.code, limit: 50 }) : address.wards(province.code)) : [])
+            .map((w) => ({ key: w.code, label: w.fullName, item: w })),
+          onSelect: (w) => set({ province: province?.code ?? null, ward: w ? w.code : null }),
+        })
+      : null,
+  );
 }
 
 function darkColour(hex) {
