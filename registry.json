@@ -5416,6 +5416,18 @@
       ]
     },
     {
+      "name": "dan-bau-icon",
+      "type": "registry:component",
+      "title": "Đàn bầu line icon",
+      "description": "Đàn bầu is a line icon from the Nhạc cụ Việt set (Nhạc cụ dân tộc Việt), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/dan-bau-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "dan-chapi-raglai-icon",
       "type": "registry:component",
       "title": "Đàn chapi line icon",
@@ -5464,6 +5476,42 @@
       ]
     },
     {
+      "name": "dan-nguyet-icon",
+      "type": "registry:component",
+      "title": "Đàn nguyệt line icon",
+      "description": "Đàn nguyệt is a line icon from the Nhạc cụ Việt set (Nhạc cụ dân tộc Việt), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/dan-nguyet-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dan-nhi-icon",
+      "type": "registry:component",
+      "title": "Đàn nhị line icon",
+      "description": "Đàn nhị is a line icon from the Nhạc cụ Việt set (Nhạc cụ dân tộc Việt), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/dan-nhi-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dan-sen-icon",
+      "type": "registry:component",
+      "title": "Đàn sến line icon",
+      "description": "Đàn sến is a line icon from the Nhạc cụ Việt set (Đờn ca tài tử, cải lương), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/dan-sen-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "dan-ta-lu-icon",
       "type": "registry:component",
       "title": "Đàn ta lư line icon",
@@ -5495,6 +5543,18 @@
       "files": [
         {
           "path": "registry/dan-tinh-tay-binh-lieu-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dan-tranh-icon",
+      "type": "registry:component",
+      "title": "Đàn tranh line icon",
+      "description": "Đàn tranh is a line icon from the Nhạc cụ Việt set (Nhạc cụ dân tộc Việt), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/dan-tranh-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -11488,6 +11548,18 @@
       ]
     },
     {
+      "name": "ken-saranai-icon",
+      "type": "registry:component",
+      "title": "Kèn Saranai line icon",
+      "description": "Kèn Saranai is a line icon from the Nhạc cụ Việt set (Người Chăm), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/ken-saranai-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "keo-co-ta-van-icon",
       "type": "registry:component",
       "title": "Kéo co Tày, Giáy line icon",
@@ -11879,6 +11951,18 @@
       "files": [
         {
           "path": "registry/klb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "klong-put-icon",
+      "type": "registry:component",
+      "title": "Đàn K'lông pút line icon",
+      "description": "Đàn K'lông pút is a line icon from the Nhạc cụ Việt set (Người Xơ Đăng, Ba Na), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/klong-put-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -14039,6 +14123,18 @@
       "files": [
         {
           "path": "registry/mo-cu-thach-hang-gon-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mo-go-icon",
+      "type": "registry:component",
+      "title": "Mõ gỗ line icon",
+      "description": "Mõ gỗ is a line icon from the Nhạc cụ Việt set (Nhà chùa), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/mo-go-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -18424,6 +18520,18 @@
       ]
     },
     {
+      "name": "sao-truc-icon",
+      "type": "registry:component",
+      "title": "Sáo trúc line icon",
+      "description": "Sáo trúc is a line icon from the Nhạc cụ Việt set (Nhạc cụ dân tộc Việt), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/sao-truc-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "sap-ong-dao-tien-icon",
       "type": "registry:component",
       "title": "Váy sáp ong Dao Tiền line icon",
@@ -18659,6 +18767,18 @@
       "files": [
         {
           "path": "registry/sendgrid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "senh-tien-icon",
+      "type": "registry:component",
+      "title": "Sênh tiền line icon",
+      "description": "Sênh tiền is a line icon from the Nhạc cụ Việt set (Nhạc cụ dân gian), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/senh-tien-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -19127,6 +19247,18 @@
       "files": [
         {
           "path": "registry/song-da.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "song-loan-icon",
+      "type": "registry:component",
+      "title": "Song loan line icon",
+      "description": "Song loan is a line icon from the Nhạc cụ Việt set (Đờn ca tài tử, cải lương), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/song-loan-icon.tsx",
           "type": "registry:component"
         }
       ]
@@ -21443,6 +21575,18 @@
       "files": [
         {
           "path": "registry/trong-binh-an-tan-tru-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trong-com-icon",
+      "type": "registry:component",
+      "title": "Trống cơm line icon",
+      "description": "Trống cơm is a line icon from the Nhạc cụ Việt set (Nhạc cụ dân tộc Việt), for all of Vietnam. It is a 24 × 24 stroke drawing in currentColor on the same grid as Lucide, MIT licensed: copy the SVG, download it, or add it to a React app.",
+      "files": [
+        {
+          "path": "registry/trong-com-icon.tsx",
           "type": "registry:component"
         }
       ]

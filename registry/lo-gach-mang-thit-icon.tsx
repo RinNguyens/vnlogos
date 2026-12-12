@@ -32,7 +32,7 @@ export function LoGachMangThitIcon({ size = 24, color, strokeWidth = 1.75, title
       {...props}
     >
       <title>{title}</title>
-      <path d="M2 18c0-5.6 3.4-9 7.6-9s7.6 3.4 7.6 9"/><path d="M16.6 18V5h3v13"/><path d="M7.6 18v-2.4a2 2 0 0 1 4 0V18"/><path d="M18 3c-.6-.8 0-1.6-.4-2"/><path d="M1 18h22"/><path d="M3 21h6M13 21h8"/>
+      <path d="M2 18c0-5.6 3.4-9 7.6-9s7.6 3.4 7.6 9"/><path d="M16.6 18V5h3v13"/><path d="M7.6 18v-2.4a2 2 0 0 1 4 0V18"/><path d="M18 3.6c-.5-.6 0-1.2-.3-1.6"/><path d="M2 18h20"/><path d="M3 21h6M13 21h8"/>
     </svg>
   );
 }

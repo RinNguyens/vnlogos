@@ -32,7 +32,7 @@ export function CauPaUonQuynhNhaiIcon({ size = 24, color, strokeWidth = 1.75, ti
       {...props}
     >
       <title>{title}</title>
-      <path d="M2 6.4h20"/><path d="M6 6.4l-.4 13M12 6.4v13M18 6.4l.4 13"/><path d="M2 19.4h20"/><path d="M4 22c2.6-1 5.4-1 8 0s5.4 1 8 0"/>
+      <path d="M2 5.6h20"/><path d="M6 5.6l-.4 13M12 5.6v13M18 5.6l.4 13"/><path d="M2 18.6h20"/><path d="M4 21.2c2.6-1 5.4-1 8 0s5.4 1 8 0"/>
     </svg>
   );
 }

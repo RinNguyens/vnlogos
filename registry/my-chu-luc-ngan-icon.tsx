@@ -32,7 +32,7 @@ export function MyChuLucNganIcon({ size = 24, color, strokeWidth = 1.75, title =
       {...props}
     >
       <title>{title}</title>
-      <path d="M3 3.4h18"/><path d="M6.6 3.6v4M9.6 3.6v4.4M12.6 3.6v4M15.6 3.6v4.4M18.4 3.6v4"/><path d="M2 12h20l1 8H1Z"/><rect x="4.6" y="13.6" width="6" height="3" rx="1.2"/><rect x="13.4" y="13.6" width="6" height="3" rx="1.2"/>
+      <path d="M3 3.4h18"/><path d="M6.6 3.6v4M9.6 3.6v4.4M12.6 3.6v4M15.6 3.6v4.4M18.4 3.6v4"/><path d="M3 12h18l.9 8H2.1Z"/><rect x="4.6" y="13.6" width="6" height="3" rx="1.2"/><rect x="13.4" y="13.6" width="6" height="3" rx="1.2"/>
     </svg>
   );
 }
