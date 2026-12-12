@@ -53,8 +53,8 @@ export async function newKey() {
 }
 
 const known = new Map(); // hash → { id, until }
-/** The key's id, null for no key, or false for a key that is wrong, unknown or revoked. */
-async function keyOf(req, env) {
+/** The key's id, null for no key, or false for a key that is wrong, unknown or revoked. Also used by address.js. */
+export async function keyOf(req, env) {
   const auth = req.headers.get("authorization");
   if (!auth) return null;
   const key = auth.replace(/^Bearer\s+/i, "").trim();
@@ -215,7 +215,7 @@ export async function matchAdmin(req, env, url) {
 async function adminData(env) {
   const { matchBrand } = await load();
   const today = vnDay(), d7 = vnDay(Date.now() - 6 * 864e5), d30 = vnDay(Date.now() - 29 * 864e5), d14 = vnDay(Date.now() - 13 * 864e5);
-  const [misses, totals, keys, daily] = await Promise.all([
+  const [misses, totals, keys, daily, address] = await Promise.all([
     env.DB.prepare("SELECT text, n, first_day, last_day FROM match_misses ORDER BY n DESC, last_day DESC LIMIT 200").all(),
     env.DB.prepare("SELECT COUNT(*) AS kinds, COALESCE(SUM(n), 0) AS lines FROM match_misses").first(),
     env.DB.prepare(`SELECT k.id, k.name, k.note, k.created, k.revoked,
@@ -226,17 +226,26 @@ async function adminData(env) {
       FROM (SELECT id, name, note, created, revoked FROM api_keys UNION ALL SELECT '', '(không key)', 'GET và POST không có key', '', NULL) k
       LEFT JOIN api_usage u ON u.key_id = k.id
       GROUP BY k.id ORDER BY k.revoked IS NOT NULL, month DESC, k.created`).bind(today, d7, d30).all(),
-    env.DB.prepare("SELECT key_id, day, calls, lines, matched FROM api_usage WHERE day >= ? ORDER BY day DESC, lines DESC").bind(d14).all(),
+    env.DB.prepare("SELECT key_id, day, calls, lines, matched FROM api_usage WHERE day >= ? AND key_id NOT LIKE 'address:%' ORDER BY day DESC, lines DESC").bind(d14).all(),
+    // /api/address (address.js) counts under "address:<key id>", "address:" without a key.
+    env.DB.prepare(`SELECT substr(key_id, 9) AS key_id,
+        COALESCE(SUM(CASE WHEN day = ?1 THEN calls END), 0) AS today,
+        COALESCE(SUM(CASE WHEN day >= ?2 THEN calls END), 0) AS week,
+        COALESCE(SUM(calls), 0) AS month,
+        COALESCE(SUM(matched), 0) AS month_found
+      FROM api_usage WHERE key_id LIKE 'address:%' AND day >= ?3
+      GROUP BY key_id ORDER BY month DESC`).bind(today, d7, d30).all(),
   ]);
   return {
     today,
     misses: { kinds: totals?.kinds || 0, lines: totals?.lines || 0, top: misses.results.map((m) => ({ ...m, now: matchBrand(m.text)?.id || null })) },
     keys: keys.results,
     daily: daily.results,
+    address: address.results,
   };
 }
 
-function adminPage({ today, misses, keys, daily }) {
+function adminPage({ today, misses, keys, daily, address }) {
   const name = new Map(keys.map((k) => [k.id, k.id ? `${k.name} (${k.id})` : k.name]));
   const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : "–");
   const forget = (text) => `<form method="post"><input type="hidden" name="action" value="forget"><input type="hidden" name="text" value="${esc(text)}"><button title="Bỏ dòng này khỏi danh sách">Bỏ</button></form>`;
@@ -261,6 +270,11 @@ ${keys.map((k) => `<tr${k.revoked ? ' class="off"' : ""}><td>${esc(k.name)}${k.i
 <h2>14 ngày gần nhất</h2>
 ${daily.length ? `<table><tr><th>Ngày</th><th>Key</th><th class="n">Lượt gọi</th><th class="n">Dòng</th><th class="n">Khớp</th></tr>
 ${daily.map((d) => `<tr><td>${esc(d.day)}</td><td>${esc(name.get(d.key_id) || d.key_id)}</td><td class="n">${fmt(d.calls)}</td><td class="n">${fmt(d.lines)}</td><td class="n">${pct(d.matched, d.lines)}</td></tr>`).join("\n")}
+</table>` : `<p class="dim">Chưa có lượt gọi nào.</p>`}
+
+<h2>Địa chỉ (/api/address), lượt gọi</h2>
+${address.length ? `<table><tr><th>Key</th><th class="n">Hôm nay</th><th class="n">7 ngày</th><th class="n">30 ngày</th><th class="n">Có kết quả (30 ngày)</th></tr>
+${address.map((r) => `<tr><td>${esc(name.get(r.key_id) || r.key_id)}</td><td class="n">${fmt(r.today)}</td><td class="n">${fmt(r.week)}</td><td class="n">${fmt(r.month)}</td><td class="n">${pct(r.month_found, r.month)}</td></tr>`).join("\n")}
 </table>` : `<p class="dim">Chưa có lượt gọi nào.</p>`}
 
 <h2>Dòng không khớp</h2>

@@ -108,6 +108,8 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 | `vnlogos check [dir]` | Finds the components `add` wrote and the files `copy` wrote that a newer release changed, and prints the `add` or `copy` command to update them. Exits with 1 when something is out of date, so `npx vnlogos@latest check` works in CI. `--json` for scripts. What changed is on [vnlogos.com/changes](https://vnlogos.com/changes/) ([Atom feed](https://vnlogos.com/changes.xml)). |
 | `vnlogos mcp` | Runs the [MCP server](#mcp-server) over stdio for Claude Code, Cursor, Copilot and other AI tools. |
 
+On GitHub, the [vnlogos check action](action/README.md) runs `check` on every pull request and comments when it ships an outdated bank or brand logo: `uses: RinNguyens/vnlogos/action@main`.
+
 Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. Other props go to the `<img>`.
 
 ## AI agents
@@ -270,6 +272,17 @@ npx shadcn@latest add RinNguyens/vnlogos/address-picker
  The ward list adds about 250 KB and only to bundles that import the address module. Python has the same lookups in `vnlogos.address`.
 
 The list is Cục Thống kê's Danh mục đơn vị hành chính (`DanhMucPhuongXa`, as of 12/12/2026, so it has the 2026 changes such as Quảng Ninh, Bắc Ninh and Đồng Nai becoming cities). `node scripts/address-import.mjs <file> --as-of <date>` rebuilds `data/wards.json` from a new copy, and refuses a list that doesn't add up (the request is at the top of that script).
+
+No npm on a Haravan, Sapo or WordPress shop? The same lists answer over HTTP, CORS open, no key (60 calls a minute per address; the `/api/match` keys get 1,200), every answer dated with `asOf`:
+
+```bash
+curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79&limit=10"   # wards by name, accents optional
+curl "https://vnlogos.com/api/address/provinces"                            # the 34; /provinces/79/wards, its wards
+curl "https://vnlogos.com/api/address/wards/26743"                          # one ward and its province
+curl "https://vnlogos.com/api/address/check?province=79&ward=26743"         # {"ok":true,…}, or "ok":false and the reason
+```
+
+Codes are strict (two digits for a province, five for a ward) and a bad one gets `400` with the reason. Details in the [docs](https://vnlogos.com/docs/#address-api).
 
 ## Swift and Android
 
@@ -534,6 +547,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 - Bộ skill vẽ cho AI agent: `vn-icon` (vẽ icon, minh hoạ đúng văn hoá từng vùng), `vn-logo` (thiết kế logo từ câu chuyện thật, chữ có dấu đổi thành path, dựng cả bộ nhận diện), `vn-motion` (cho line icon chuyển động bằng SVG và CSS). Cài: `npx skills add RinNguyens/vnlogos --skill vn-logo`. Xem [Drawing skills](#drawing-skills-nghề-việt).
 - Python: `pip install vnlogos`, dùng được offline, có sẵn `match_brand()` để gắn thương hiệu cho cả file sao kê. Xem [phần Python](#python).
 - VietQR: `vietqr({ bank: "vcb", account: "0123456789", amount: 45000 })` từ `vnlogos/vietqr` (Python: `vnlogos.vietqr`) tạo nội dung mã QR chuyển khoản mà app ngân hàng nào cũng quét được; `parseVietqr()` đọc ngược lại, `bankForVietqr("970436")` trả về ngân hàng kèm file logo. Mã BIN nằm cạnh logo trong `data/banks.json`. Xem [phần VietQR](#vietqr).
+- Địa chỉ: `vnlogos/address` (Python: `vnlogos.address`) có 34 tỉnh thành và 3.321 phường, xã từ 1/7/2025 theo danh mục của Cục Thống kê, kèm ô chọn tỉnh → phường cho React và Vue. Shop trên Haravan, Sapo, WordPress không cài được gói thì gọi `https://vnlogos.com/api/address?q=ben%20thanh&province=79` (tìm không cần dấu), `/api/address/provinces/79/wards` hay `/api/address/check?province=79&ward=26743`, không cần key. Xem [phần Địa chỉ](#addresses--địa-chỉ).
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn, line icon và logo công nghệ; trang chủ có sẵn lệnh cài cho npm, pnpm, yarn và bun; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.

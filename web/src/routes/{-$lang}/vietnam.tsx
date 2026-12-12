@@ -227,6 +227,14 @@ lines.filter((l) => l.province === "hue")
 // Or by the name people still write on old addresses
 lines.filter((l) => l.oldProvince === "Thừa Thiên Huế")`
 
+const ADDRESS_HTTP = `curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"
+# {"asOf":{"provinces":"2026-12-12","wards":"2026-12-12"},
+#  "wards":[{"code":"26743","name":"Bến Thành",
+#   "fullName":"Phường Bến Thành","provinceCode":"79", …}]}
+
+curl "https://vnlogos.com/api/address/check?province=01&ward=26743"
+# {"ok":false,"reason":"ward-not-in-province", …}`
+
 const MATCH_CODE = `import { matchBrand } from "vnlogos"
 
 matchBrand("POS GS25 HCM")?.id          // "gs25"
@@ -426,8 +434,13 @@ function Vietnam() {
               <>Địa chỉ mới gồm <b>số nhà và đường, phường hoặc xã, tỉnh</b>. Địa chỉ cũ, có quận huyện và tên tỉnh trước 2025, vẫn còn trên căn cước, hoá đơn và trong thói quen, nên nhận cả hai: giữ địa chỉ như người dùng gõ, và đừng từ chối một tỉnh chỉ vì nó không nằm trong danh sách 34.</>)}</p>
             <p>{t(<>The vnlogos line icons are grouped by the new provinces, {provinceCount} of the 34 so far. Each icon also keeps the province it was in before the merger, so you can file things by either name. <Code>Ninh Bình mới</Code> (“new Ninh Bình”) marks a province that kept its name but took in its neighbours.</>,
               <>Line icon của vnlogos xếp theo tỉnh mới, đến nay có {provinceCount} trên 34 tỉnh thành. Mỗi icon còn ghi tỉnh trước sáp nhập, nên tra theo tên nào cũng được. <Code>Ninh Bình mới</Code> chỉ tỉnh giữ tên cũ nhưng đã nhập thêm tỉnh bên cạnh.</>)}</p>
+            <p>{t(<>For the address form, <Code>vnlogos/address</Code> has the 34 provinces and 3,321 wards with their official codes, and a province → ward picker. A shop on Haravan, Sapo or WordPress can ask the same lists over HTTP, no key: search wards without accents, list a province's wards, and check that a ward is in the province the buyer picked. Details in the <SiteLink className={link} to="docs/#address-api">docs</SiteLink>.</>,
+              <>Cho form địa chỉ, <Code>vnlogos/address</Code> có 34 tỉnh thành và 3.321 phường, xã kèm mã chính thức, và ô chọn tỉnh → phường. Shop trên Haravan, Sapo hay WordPress hỏi cùng danh sách đó qua HTTP, không cần key: tìm phường không cần dấu, liệt kê phường của một tỉnh, và kiểm tra phường có thuộc tỉnh người mua chọn không. Chi tiết ở <SiteLink className={link} to="docs/#address-api">tài liệu</SiteLink>.</>)}</p>
           </>}
-          code={<CodeBlock title="places.ts" code={PLACE_CODE} />}
+          code={<>
+            <CodeBlock title="places.ts" code={PLACE_CODE} />
+            <CodeBlock title="HTTP" plain code={ADDRESS_HTTP} />
+          </>}
         />
       </Section>
 
