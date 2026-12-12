@@ -118,6 +118,7 @@
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node scripts/test.mjs",
     "test:worker": "node scripts/build.mjs && node --test scripts/test-worker.mjs",
+    "test:qr": "node --test scripts/test-vietqr.mjs",
     "readme": "node scripts/build.mjs && node scripts/readme.mjs",
     "native": "node scripts/build.mjs && node scripts/native.mjs",
     "registry": "node scripts/build.mjs && node scripts/registry.mjs",

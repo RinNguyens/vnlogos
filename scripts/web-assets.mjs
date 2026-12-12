@@ -97,7 +97,7 @@ const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.categor
 const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "icons/", "payments/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
+const paths = ["", "docs/", "icons/", "payments/", "qr/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
   ...categoryPages,
   "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];

@@ -58,6 +58,7 @@ jobs:
         with:
           node-version: 24
       - run: npm run test:worker
+      - run: npm run test:qr
 
   # The website: types, lint and a full build (the deploy itself is pages.yml, on main only).
   web:
