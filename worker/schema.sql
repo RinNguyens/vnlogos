@@ -20,7 +20,8 @@ CREATE TABLE IF NOT EXISTS orders (
   paid     INTEGER NOT NULL DEFAULT 0,
   created  TEXT NOT NULL,
   paid_at  TEXT,
-  kind     TEXT NOT NULL DEFAULT 'sponsor'
+  kind     TEXT NOT NULL DEFAULT 'sponsor',
+  renews   TEXT  -- a renewal: the code of the card's first order, whose card it adds `days` to
 );
 
 -- Every incoming transfer SePay sent, once (its `id` is unique), matched to an order or not.
@@ -50,6 +51,26 @@ CREATE TABLE IF NOT EXISTS sponsors (
   updated  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sponsors_running ON sponsors (status, from_day, to_day);
+
+-- How often each bought card was on screen and clicked, per Vietnamese day. Counted by the pages
+-- (POST /api/sponsor/seen), only for cards that are live; nothing about who saw it.
+CREATE TABLE IF NOT EXISTS sponsor_stats (
+  id       TEXT NOT NULL,
+  day      TEXT NOT NULL,
+  views    INTEGER NOT NULL DEFAULT 0,
+  clicks   INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (id, day)
+);
+
+-- The Di sản packs a sponsor picked (up to PACKS per card, worker/sponsor.js), keyed by the card's
+-- first order. A pick is final; the zip stays downloadable from the manage link.
+CREATE TABLE IF NOT EXISTS sponsor_packs (
+  code      TEXT NOT NULL REFERENCES orders(code),
+  edition   TEXT NOT NULL,
+  picked    TEXT NOT NULL,
+  downloads INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (code, edition)
+);
 
 -- The brief of a hand-drawn set (/dat-ve/, worker/commission.js), one per commission order: the
 -- package, what to draw, up to five reference links, and the email the files go to. Nothing else

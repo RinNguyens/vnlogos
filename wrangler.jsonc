@@ -40,7 +40,8 @@
   // API key: 600 calls a minute per key (worker/match.js). /api/address without a key: 60 calls a minute
   // per address (a picker in a shop's checkout asks as the buyer types); with the same API keys: 1,200
   // a minute per key (worker/address.js). Brand claims (/api/claim/*: token, DNS check, submit): 20 calls a
-  // minute per address, enough to re-check while DNS spreads.
+  // minute per address, enough to re-check while DNS spreads. Sponsor-card counts (/api/sponsor/seen): 120
+  // beacons a minute per address; past that they are dropped, not refused.
   "ratelimits": [
     { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
     { "name": "ART_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
@@ -49,7 +50,8 @@
     { "name": "MATCH_KEY_LIMIT", "namespace_id": "1005", "simple": { "limit": 600, "period": 60 } },
     { "name": "ADDRESS_LIMIT", "namespace_id": "1006", "simple": { "limit": 60, "period": 60 } },
     { "name": "ADDRESS_KEY_LIMIT", "namespace_id": "1007", "simple": { "limit": 1200, "period": 60 } },
-    { "name": "CLAIM_LIMIT", "namespace_id": "1008", "simple": { "limit": 20, "period": 60 } }
+    { "name": "CLAIM_LIMIT", "namespace_id": "1008", "simple": { "limit": 20, "period": 60 } },
+    { "name": "SEEN_LIMIT", "namespace_id": "1009", "simple": { "limit": 120, "period": 60 } }
   ],
   "routes": [
     { "pattern": "vnlogos.com", "custom_domain": true },

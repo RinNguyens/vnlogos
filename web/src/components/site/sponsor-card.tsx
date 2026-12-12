@@ -1,11 +1,11 @@
 // Sponsor cards: the label, a booked card in a logo grid, the empty "your brand here" slot, and the
 // short list beside logo and icon pages. Who is on and when: web/src/content/sponsor.ts.
 import { ArrowUpRightIcon, GiftIcon, MegaphoneIcon } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
 import { brandById, dishById, maskVar } from "@/lib/data"
-import { runningSponsors } from "@/lib/sponsor-api"
+import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -33,6 +33,26 @@ export function useSponsors(): Sponsor[] {
     return () => { on = false }
   }, [])
   return list
+}
+
+/**
+ * What a sponsor's link needs to be counted: its href with utm_source=vnlogos, a ref that reports the
+ * card once it is half on screen (once per page), and a click handler. The Worker counts only cards
+ * bought on the site; the rest are ignored there. Nothing about the visitor goes with it.
+ */
+export function useCardLink(s: Sponsor) {
+  const seen = useRef<IntersectionObserver | null>(null)
+  const ref = useCallback((el: HTMLAnchorElement | null) => {
+    seen.current?.disconnect()
+    seen.current = null
+    if (!el || typeof IntersectionObserver === "undefined") return
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { cardSeen(s.id); io.disconnect() }
+    }, { threshold: 0.5 })
+    io.observe(el)
+    seen.current = io
+  }, [s.id])
+  return { ref, href: withUtm(s.url), onClick: () => cardClicked(s.id) }
 }
 
 /**
@@ -116,6 +136,7 @@ const LIFT = "hover:border-gold/60 hover:shadow-[0_14px_30px_-18px_rgb(110_70_10
  */
 export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: boolean }) {
   const lang = useLang()
+  const link = useCardLink(s)
   const line = s.tagline[lang] || s.tagline.en
   const body = (
     <>
@@ -130,7 +151,7 @@ export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: bool
   )
   return preview
     ? <div className={cn("lc", GLOW)}>{body}</div>
-    : <a href={s.url} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={cn("lc", GLOW, LIFT)}>{body}</a>
+    : <a {...link} target="_blank" rel="sponsored noopener" title={`${s.name} · ${line}`} className={cn("lc", GLOW, LIFT)}>{body}</a>
 }
 
 /** The empty slot: an invitation to book, with the price. */
@@ -178,15 +199,7 @@ export function SponsorSide() {
     )
   return (
     <div className={cn("grid gap-2 rounded-2xl border p-3", GLOW)}>
-      {list.map((s) => (
-        <a key={s.id} href={s.url} target="_blank" rel="sponsored noopener" className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
-          <SponsorLogo src={s.logo} className="size-10 rounded-[10px]" />
-          <span className="min-w-0">
-            <span className="flex items-center gap-2"><b className="truncate text-sm font-semibold">{s.name}</b><KindBadge kind={s.kind} small /></span>
-            <span className="block truncate text-[12.5px] text-muted-foreground">{s.tagline[lang] || s.tagline.en}</span>
-          </span>
-        </a>
-      ))}
+      {list.map((s) => <SideRow key={s.id} s={s} line={s.tagline[lang] || s.tagline.en} />)}
       {list.length < card.slots && (
         <SiteLink to={BOOK} className="px-1.5 pb-0.5 font-mono text-[11px] text-muted-foreground hover:text-foreground">
           {t(`Your brand here · ${vnd(card.vnd)} / ${card.days} days`, `Thương hiệu của bạn ở đây · ${vnd(card.vnd)} / ${card.days} ngày`)}
@@ -194,4 +207,23 @@ export function SponsorSide() {
       )}
     </div>
   )
+}
+
+function SideRow({ s, line }: { s: Sponsor; line: string }) {
+  const link = useCardLink(s)
+  return (
+    <a {...link} target="_blank" rel="sponsored noopener" className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
+      <SponsorLogo src={s.logo} className="size-10 rounded-[10px]" />
+      <span className="min-w-0">
+        <span className="flex items-center gap-2"><b className="truncate text-sm font-semibold">{s.name}</b><KindBadge kind={s.kind} small /></span>
+        <span className="block truncate text-[12.5px] text-muted-foreground">{line}</span>
+      </span>
+    </a>
+  )
+}
+
+/** A sponsor's outbound link, counted as useCardLink says; for rails and lists that draw their own card. */
+export function SponsorLink({ s, ...props }: { s: Sponsor } & Omit<React.ComponentProps<"a">, "href" | "ref" | "onClick">) {
+  const link = useCardLink(s)
+  return <a {...props} {...link} target="_blank" rel="sponsored noopener" />
 }
