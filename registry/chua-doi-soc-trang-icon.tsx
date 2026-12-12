@@ -32,7 +32,7 @@ export function ChuaDoiSocTrangIcon({ size = 24, color, strokeWidth = 1.75, titl
       {...props}
     >
       <title>{title}</title>
-      <path d="M8 2.6v2"/><path d="M5.4 7.6 8 4.6l2.6 3"/><path d="M3.4 11 8 7l4.6 4"/><path d="M1.5 14.6 8 10.4l6.5 4.2"/><path d="M3 14.6v5.4h10v-5.4"/><path d="M14 4c3-1 5-1 8-2"/><path d="M17 4v1.4c-.8.4-.8 2.4 0 3.4.8-1 .8-3 0-3.4M20.4 3v1.4c-.8.4-.8 2.4 0 3.4.8-1 .8-3 0-3.4"/><path d="M1.5 20.5h21"/>
+      <path d="M8 2.6v2"/><path d="M5.4 7.6 8 4.6l2.6 3"/><path d="M3.4 11 8 7l4.6 4"/><path d="M2 14.3 8 10.4l6 3.9"/><path d="M3 14.6v5.4h10v-5.4"/><path d="M14 4c3-1 5-1 8-2"/><path d="M17 4v1.4c-.8.4-.8 2.4 0 3.4.8-1 .8-3 0-3.4M20.4 3v1.4c-.8.4-.8 2.4 0 3.4.8-1 .8-3 0-3.4"/><path d="M2 20.5h20"/>
     </svg>
   );
 }

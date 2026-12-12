@@ -32,7 +32,7 @@ export function DoiCheLongCocIcon({ size = 24, color, strokeWidth = 1.75, title 
       {...props}
     >
       <title>{title}</title>
-      <path d="M9 20c1.4-5 4-8 7.4-8S22 15 22.6 20"/><path d="M12.4 20c.8-2.2 2.2-3.6 4-3.6s3.2 1.4 4 3.6"/><path d="M6 8.6V20"/><path d="M6 8.6 2.2 6.8M6 8.6 2.6 11.4M6 8.6l3.8-1.8M6 8.6l3.4 2.8M6 8.6V4"/><path d="M2 20h20.6"/>
+      <path d="M9 20c1.4-5 4-8 7.4-8S21.4 15 22 20"/><path d="M12.4 20c.8-2.2 2.2-3.6 4-3.6s3.2 1.4 4 3.6"/><path d="M6 8.6V20"/><path d="M6 8.6 2.2 6.8M6 8.6 2.6 11.4M6 8.6l3.8-1.8M6 8.6l3.4 2.8M6 8.6V4"/><path d="M2 20h20"/>
     </svg>
   );
 }

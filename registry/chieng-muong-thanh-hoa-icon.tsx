@@ -32,7 +32,7 @@ export function ChiengMuongThanhHoaIcon({ size = 24, color, strokeWidth = 1.75, 
       {...props}
     >
       <title>{title}</title>
-      <path d="M2 3.4h20"/><path d="M7 3.4v5.4M15.4 3.4v5.8M20 3.4v4.4"/><circle cx="7" cy="13.4" r="4.6"/><circle cx="15.4" cy="12.6" r="3.4"/><circle cx="20.2" cy="10.6" r="2"/><path d="M6 12.4h.01M14.6 11.8h.01"/><path d="M7 21.4l8-3"/>
+      <path d="M2 3.4h20"/><path d="M7 3.4v5.4M15.4 3.4v5.8M20 3.4v4.4"/><circle cx="7" cy="13.4" r="4.6"/><circle cx="15.4" cy="12.6" r="3.4"/><circle cx="20" cy="10.6" r="2"/><path d="M6 12.4h.01M14.6 11.8h.01"/><path d="M7 21.4l8-3"/>
     </svg>
   );
 }

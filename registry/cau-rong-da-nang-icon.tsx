@@ -32,7 +32,7 @@ export function CauRongDaNangIcon({ size = 24, color, strokeWidth = 1.75, title 
       {...props}
     >
       <title>{title}</title>
-      <path d="M2 16h20"/><path d="M2 16c1.4 0 2-4.6 4-4.6S8.6 16 10 16s2-4.6 4-4.6S16.6 16 18 16"/><path d="M18 16c.4-2.4 1.4-4.2 3-4.6"/><path d="M21 11.4l1.4-.8"/><path d="M5 16v3M12 16v3M19 16v3"/>
+      <path d="M2 16h20"/><path d="M2 16c1.4 0 2-4.6 4-4.6S8.6 16 10 16s2-4.6 4-4.6S16.6 16 18 16"/><path d="M18 16c.4-2.4 1.4-4.2 3-4.6"/><path d="M21 11.4l1-.8"/><path d="M5 16v3M12 16v3M19 16v3"/>
     </svg>
   );
 }

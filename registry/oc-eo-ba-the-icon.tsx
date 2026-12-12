@@ -32,7 +32,7 @@ export function OcEoBaTheIcon({ size = 24, color, strokeWidth = 1.75, title = "Ã
       {...props}
     >
       <title>{title}</title>
-      <path d="M1.5 11.5c3-3 5.4-5 8.6-5 3.2 0 6 2.2 8.6 4.4 1.2 1 2.4 1.4 3.8 1.4"/><path d="M3 20h18v-2.6H3Z"/><path d="M5.4 17.4v-2.6h13.2v2.6"/><path d="M8 14.8v-2.4h8v2.4"/><path d="M10.4 12.4v-1.8h3.2v1.8"/>
+      <path d="M2 11.5c2.9-3 5.1-5 8.2-5 3 0 5.7 2.2 8.2 4.4 1.1 1 2.3 1.4 3.6 1.4"/><path d="M3 20h18v-2.6H3Z"/><path d="M5.4 17.4v-2.6h13.2v2.6"/><path d="M8 14.8v-2.4h8v2.4"/><path d="M10.4 12.4v-1.8h3.2v1.8"/>
     </svg>
   );
 }

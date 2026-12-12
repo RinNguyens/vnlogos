@@ -32,7 +32,7 @@ export function ThanhNhaHoIcon({ size = 24, color, strokeWidth = 1.75, title = "
       {...props}
     >
       <title>{title}</title>
-      <path d="M2.6 7.8c4-1 8-.4 12-1 2.4-.4 4.6 0 6.8.4V20H2.6Z"/><path d="M5 20v-3.6a2 2 0 0 1 4 0V20M10 20v-4.6a2 2 0 0 1 4 0V20M15 20v-3.6a2 2 0 0 1 4 0V20"/><path d="M2.6 11.4h18.8"/><path d="M1.6 20h20.8"/>
+      <path d="M2.6 7.8c4-1 8-.4 12-1 2.4-.4 4.6 0 6.8.4V20H2.6Z"/><path d="M5 20v-3.6a2 2 0 0 1 4 0V20M10 20v-4.6a2 2 0 0 1 4 0V20M15 20v-3.6a2 2 0 0 1 4 0V20"/><path d="M2.6 11.4h18.8"/><path d="M2 20h20"/>
     </svg>
   );
 }

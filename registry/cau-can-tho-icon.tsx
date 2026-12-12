@@ -32,7 +32,7 @@ export function CauCanThoIcon({ size = 24, color, strokeWidth = 1.75, title = "C
       {...props}
     >
       <title>{title}</title>
-      <path d="M5 18 7 4l2 14M15 18l2-14 2 14"/><path d="M1.5 14h21"/><path d="M7 6 2 14M7 6l5 8M17 6l-5 8M17 6l5 8"/><path d="M3 21h18"/>
+      <path d="M5 18 7 4l2 14M15 18l2-14 2 14"/><path d="M2 14h20"/><path d="M7 6 2 14M7 6l5 8M17 6l-5 8M17 6l5 8"/><path d="M3 21h18"/>
     </svg>
   );
 }

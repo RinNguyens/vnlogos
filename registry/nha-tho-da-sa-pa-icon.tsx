@@ -32,7 +32,7 @@ export function NhaThoDaSaPaIcon({ size = 24, color, strokeWidth = 1.75, title =
       {...props}
     >
       <title>{title}</title>
-      <path d="M8.8 21V10.4L12 3.6l3.2 6.8V21"/><path d="M12 3.6V1.4"/><path d="M8.8 12.4 3.4 15.6V21M15.2 12.4l5.4 3.2V21"/><path d="M10.6 21v-3a1.4 1.4 0 0 1 2.8 0v3"/><path d="M2 21h20"/>
+      <path d="M8.8 21V10.4L12 3.6l3.2 6.8V21"/><path d="M12 3.6V2"/><path d="M8.8 12.4 3.4 15.6V21M15.2 12.4l5.4 3.2V21"/><path d="M10.6 21v-3a1.4 1.4 0 0 1 2.8 0v3"/><path d="M2 21h20"/>
     </svg>
   );
 }

@@ -32,7 +32,7 @@ export function LangCoThoHaIcon({ size = 24, color, strokeWidth = 1.75, title = 
       {...props}
     >
       <title>{title}</title>
-      <path d="M6.8 20V9.6h10.4V20"/><path d="M10 20v-4.6a2 2 0 0 1 4 0V20"/><path d="M4.6 9.6c1.6 0 2.8-1 3.4-3h8c.6 2 1.8 3 3.4 3Z"/><path d="M2 20V13.6h4.8M17.2 13.6H22V20"/><path d="M2.8 17.4a1.2 1.2 0 0 1 2.4 0M18.8 17.4a1.2 1.2 0 0 1 2.4 0"/><path d="M1.6 20h20.8"/>
+      <path d="M6.8 20V9.6h10.4V20"/><path d="M10 20v-4.6a2 2 0 0 1 4 0V20"/><path d="M4.6 9.6c1.6 0 2.8-1 3.4-3h8c.6 2 1.8 3 3.4 3Z"/><path d="M2 20V13.6h4.8M17.2 13.6H22V20"/><path d="M2.8 17.4a1.2 1.2 0 0 1 2.4 0M18.8 17.4a1.2 1.2 0 0 1 2.4 0"/><path d="M2 20h20"/>
     </svg>
   );
 }
