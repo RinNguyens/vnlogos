@@ -11,6 +11,8 @@
 | `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
 | `/stats/api?days=1\|7\|30\|90` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, GitHub traffic. 401 without a session. |
 | `/api/pulse` | Public, for the home page's "Open numbers" section: daily page views, visitors, copies, downloads, jsDelivr and npm since launch. Daily totals only (no pages, referrers, countries or logos); cached an hour at the edge, five minutes when a source failed. |
+| `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
+| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
 
@@ -77,6 +79,36 @@ From the repository folder; each command asks for the value and the Worker picks
    npx wrangler@4 r2 bucket create vnlogos-art
    node scripts/art-push.mjs
    ```
+
+## Statement matching
+
+`match.js` serves `/api/match` with the package's own `matchBrand()`. Without a key it is open to
+every site, 30 calls a minute per address (`MATCH_LIMIT`), 50 lines a call. With an API key
+(`Authorization: Bearer vnl_…`) it takes 1,000 lines a `POST` and 600 calls a minute per key
+(`MATCH_KEY_LIMIT`). A wrong or revoked key gets 401.
+
+D1 (binding `DB`, tables in `schema.sql`) keeps:
+
+- `api_keys`: the SHA-256 of each key, a name and a note. Never the key.
+- `api_usage`: calls, lines and matched lines per key and Vietnam day (`''` for no key).
+- `match_misses`: lines that matched nothing, scrubbed by `scrub()` (lower case, no accents, runs of
+  four digits or more turned into `#`; transfers between people and lines with an email skipped),
+  with a count and the first and last day. Nothing about the caller.
+
+`/stats/match/` lists the 200 most common misses with the brand each one matches now, so after
+adding aliases to `data/brands.json` and deploying, the button "Xoá những dòng giờ đã khớp" clears them.
+
+Keys are made by the owner; there is no sign-up:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql   # once, adds the tables
+node scripts/match-keys.mjs new "Công ty A" --note "who, how to reach them" --remote
+node scripts/match-keys.mjs list --remote
+node scripts/match-keys.mjs revoke <id> --remote
+```
+
+`new` prints the key once. A revoked key stops working within a minute. Use `--local` instead of
+`--remote` for the database `wrangler dev` uses.
 
 ## Sponsor cards
 
