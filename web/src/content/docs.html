@@ -8,6 +8,7 @@
       <a href="#cli">The npx CLI</a>
       <a href="#components">Components</a>
       <a href="#agents">Coding agents</a>
+      <a href="#mcp">MCP server</a>
       <h5>Package</h5>
       <a href="#install">Install</a>
       <a href="#data">Data</a>
@@ -54,6 +55,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, statement spellings, provinces and file paths.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>. The same flags as <code>list</code> copy one kind only.</td></tr>
         <tr><td><code>vnlogos skill</code></td><td>Teaches your coding agent vnlogos; see <a href="#agents">Coding agents</a>.</td></tr>
+        <tr><td><code>vnlogos mcp</code></td><td>Runs the MCP server for Claude Code, Cursor and Copilot; see <a href="#mcp">MCP server</a>.</td></tr>
       </tbody>
     </table>
     <h3>Options for <code>add</code></h3>
@@ -105,6 +107,33 @@ npx vnlogos info vcb tcb --json</pre>
       </tbody>
     </table>
     <p>Agents that use the skills CLI can take it straight from the repository: <code>npx skills add RinNguyens/vnlogos</code>. The other skills in the repository, for drawing Vietnamese icons and logos and animating them, are on the <a href="../skills/">skills page</a>.</p>
+
+    <h2 id="mcp">MCP server</h2>
+    <p>For AI tools that speak the Model Context Protocol, the package also runs as an MCP server. The tool then searches vnlogos and adds logos on its own, with no skill to install. It runs on your machine over stdio, reads only the data in the package and never goes online.</p>
+    <pre class="x" data-title="Terminal">claude mcp add vnlogos -- npx -y vnlogos mcp</pre>
+    <p>That adds it to Claude Code. In Cursor, put it in <code>.cursor/mcp.json</code> (or <code>~/.cursor/mcp.json</code> for every project):</p>
+    <pre class="x" data-title=".cursor/mcp.json">{
+  "mcpServers": {
+    "vnlogos": { "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>In VS Code with Copilot, put it in <code>.vscode/mcp.json</code>:</p>
+    <pre class="x" data-title=".vscode/mcp.json">{
+  "servers": {
+    "vnlogos": { "type": "stdio", "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Other clients take the same command: <code>npx -y vnlogos mcp</code>.</p>
+    <table>
+      <thead><tr><th>Tool</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>search</code></td><td>Finds logos, dishes, line icons and tech logos by name, alias, category or province, like <code>vnlogos list</code>. <code>kinds</code> narrows it to <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> or <code>tech</code>; <code>limit</code> caps the results (25 by default).</td></tr>
+        <tr><td><code>info</code></td><td>Colours, aliases, provinces, website and files with their jsDelivr URLs for one or more ids, like <code>vnlogos info --json</code>.</td></tr>
+        <tr><td><code>add</code></td><td>Writes React, Vue or Svelte components into the project at <code>project</code>, like <code>vnlogos add</code>, and returns the import line. Takes <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> and <code>lines</code>. It is the only tool that writes, and it keeps files that are already there.</td></tr>
+        <tr><td><code>match</code></td><td>Turns up to 50 card-statement lines, such as “POS GS25 HCM”, into the brand behind each and its logo, with <code>matchBrand()</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Ask for “the Techcombank logo next to the card” or “line icons for Huế” and the tool calls <code>search</code>, then <code>add</code>.</p>
 
     <h2 id="install">Install the package</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
