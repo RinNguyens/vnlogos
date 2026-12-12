@@ -11,6 +11,7 @@
 //   logos/dishes/<id>-seal.svg      round stamp logo with the icon inside
 //   logos/lines/<id>.svg            24 × 24 line icon drawn in currentColor
 //   logos/tech/<id>.svg             tech logo in colour; <id>-mono.svg one colour, <id>-dark.svg for dark grounds
+//   data/changes.json  what each release changed (scripts/changes.mjs), copied for `vnlogos check`
 // Fails on bad data, so CI catches a broken contribution before it ships.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -276,6 +277,9 @@ const core = readFileSync(join(root, "src/core.js"), "utf8");
 const exportNames = ["getBrand", "getBank", "getDish", "getLine", "getTech", "logoUrl", "tokens", "matchBrand"];
 
 writeFileSync(join(dist, "meta.json"), metadata);
+// For `npx vnlogos check`: the files earlier releases shipped, by content (data/changes.json, from scripts/changes.mjs).
+const changes = read("data/changes.json");
+writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.releases.map(({ version, date }) => ({ version, date })), past: changes.past }));
 writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech };\n");
 writeFileSync(
   join(dist, "index.cjs"),

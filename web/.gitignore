@@ -23,5 +23,6 @@ todos.json
 /public/meta.json
 /public/sitemap.xml
 /public/robots.txt
+/public/changes.xml
 /public/.nojekyll
 /src/generated
