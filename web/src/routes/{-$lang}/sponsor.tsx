@@ -4,7 +4,7 @@
 // in once and the example card lands in its grid; numbers count up; the rest rises with the scroll
 // where the browser can tie an animation to it, and is simply there where it can't.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, SparklesIcon } from "lucide-react"
+import { ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, TicketPercentIcon } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -142,7 +142,7 @@ function Sponsor() {
           {promo && (
             <a href="#uu-dai" style={{ "--i": 0 } as React.CSSProperties}
               className="sp-up group mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gold/60 bg-card py-1.5 pr-3.5 pl-1.5 text-[13px] leading-snug transition-colors hover:border-gold">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><SparklesIcon className="size-3.5 transition-transform duration-500 group-hover:rotate-90" aria-hidden="true" /></span>
+              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><TicketPercentIcon className="size-3.5 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
               <span>
                 {t(<><b className="font-semibold">Launch offer</b>: pay for one month, stay up {promo.months}. Until {until}.</>,
                   <><b className="font-semibold">Ưu đãi ra mắt</b>: trả 1 tháng, thẻ ở {promo.months} tháng. Đến hết {until}.</>)}
@@ -264,7 +264,7 @@ function Sponsor() {
             {promo && (
               <div id="uu-dai" className="mt-5 scroll-mt-24 rounded-xl border border-dashed border-gold/70 bg-gold/[.06] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><SparklesIcon className="size-4 text-gold" aria-hidden="true" />{t("Launch offer", "Ưu đãi ra mắt")}</span>
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><TicketPercentIcon className="size-4 text-gold" aria-hidden="true" />{t("Launch offer", "Ưu đãi ra mắt")}</span>
                   <code className="rounded-md border border-gold/60 bg-card px-2 py-0.5 font-mono text-[13px] font-bold tracking-wider select-all">{promo.code}</code>
                 </div>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
