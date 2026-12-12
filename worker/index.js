@@ -7,6 +7,8 @@
 //   POST /stats/logout   signs out
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
 //   /api/pulse           the public part of them for the home page: daily totals since launch, nothing else
+//   /api/open.json       the numbers of the public /open/ page: daily totals for the last 30 days, npm,
+//                        jsDelivr and PyPI downloads, GitHub stars. Totals only, nothing per page or person
 //   /api/match           the brand behind a card-statement line ("POS GS25 HCM" → GS25), with its logo: the
 //                        package's matchBrand(), for apps that are not in JavaScript. GET ?q= (up to 50) or
 //                        POST a JSON array (up to 1,000 with an API key); worker/match.js
@@ -39,6 +41,7 @@ export default {
     if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
+    if (url.pathname === "/api/open.json") return openNumbers(req, env, ctx, url);
     if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
@@ -345,6 +348,83 @@ async function pulse(env, ctx, url) {
   const ok = !all && Object.values(cols).every(Boolean);
   ctx.waitUntil(cache.put(key, new Response(res.clone().body, { headers: { ...Object.fromEntries(res.headers), "cache-control": `public, max-age=${ok ? 3600 : 300}` } })));
   return res;
+}
+
+// ---------- Open numbers (/open/) ----------
+// The public /open/ page's numbers: the last OPEN_DAYS full days (UTC, yesterday last, never before
+// LAUNCH) of page views, copies and downloads counted here, Cloudflare's unique IPs per day, jsDelivr
+// hits and npm downloads, plus npm's and jsDelivr's week and month, PyPI's day, week and month, and
+// the GitHub star count. Only totals: one number per source per day, nothing per page, logo, referrer,
+// country or person, and no IP address. Built at most once an hour per data centre (five minutes when
+// a source failed); a source that fails is null, its days null too.
+// TODO(Rin): money (sponsor cards, Pro packs) is left out on purpose until Rin decides what to show.
+// When that is decided, add it here as its own aggregate, never per sponsor or per order.
+const OPEN_DAYS = 30;
+async function openNumbers(req, env, ctx, url) {
+  if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
+  const cache = caches.default, key = new Request(`${url.origin}/api/open.json`);
+  const hit = await cache.match(key);
+  if (hit) return req.method === "HEAD" ? new Response(null, { headers: hit.headers }) : hit;
+
+  const today = Date.parse(`${new Date().toISOString().slice(0, 10)}T00:00:00Z`);
+  const dates = Array.from({ length: OPEN_DAYS }, (_, i) => new Date(today - (OPEN_DAYS - i) * 864e5).toISOString().slice(0, 10)).filter((d) => d >= LAUNCH);
+  const all = env.STATS_DEV === "1" && !env.CF_API_TOKEN ? sample(OPEN_DAYS + 1) : null;
+  const settle = async (list) => (await Promise.allSettled(list)).map((r) => (r.status === "fulfilled" ? r.value : null));
+  const [ev, zone, cdn, pkg, week, month, pypi, stars] = all
+    ? [all.events, all.zone, all.cdn, all.npm, { downloads: 31, end: all.npm.through }, { downloads: all.npm.total, end: all.npm.through }, { last_day: 4, last_week: 27, last_month: 96 }, 128]
+    : await settle([
+      siteEvents(env, OPEN_DAYS + 1, true), zoneTraffic(env, OPEN_DAYS + 1), jsdelivrMonth(), npm(OPEN_DAYS + 1),
+      pub(`https://api.npmjs.org/downloads/point/last-week/${PKG}`), pub(`https://api.npmjs.org/downloads/point/last-month/${PKG}`),
+      pub(`https://pypistats.org/api/packages/${PKG}/recent`).then((j) => j.data), githubStars(env),
+    ]);
+
+  const by = (list, pick = (x) => x.n) => { const m = new Map(); for (const x of list || []) m.set(x.d, (m.get(x.d) || 0) + pick(x)); return m; };
+  const evOf = (...acts) => ev && by(ev.daily.filter((x) => acts.includes(x.a)));
+  const cols = {
+    views: evOf("view"), copies: evOf("copy-svg", "copy-url", "copy-hex", "copy-code"), downloads: evOf("download"),
+    ips: zone && by(zone, (z) => z.uniques), cdn: cdn && by(cdn.daily), npm: pkg && !pkg.note && by(pkg.daily),
+  };
+  // jsDelivr and npm count a day only after it ends (jsDelivr two days late): later days are null, not zero.
+  const through = { cdn: cdn?.through, npm: pkg?.through };
+  const daily = dates.map((d) => Object.fromEntries([["d", d], ...Object.entries(cols).map(([k, m]) => [k, !m || (through[k] && d > through[k]) ? null : m.get(d) || 0])]));
+  const count = (x) => (Number.isFinite(Number(x)) ? Number(x) : null);
+  const body = {
+    about: "https://vnlogos.com/open/",
+    launch: LAUNCH,
+    generated: new Date().toISOString(),
+    ...(all ? { sample: true } : {}),
+    from: dates[0] ?? null, to: dates.at(-1) ?? null,
+    daily,
+    npm: week || month ? { week: count(week?.downloads), month: count(month?.downloads), through: month?.end || week?.end || null } : null,
+    jsdelivr: cdn ? { week: cdn.daily.slice(-7).reduce((s, x) => s + x.n, 0), month: cdn.total, through: cdn.through ?? null } : null,
+    pypi: pypi ? { day: count(pypi.last_day), week: count(pypi.last_week), month: count(pypi.last_month) } : null,
+    github: stars != null ? { stars } : null,
+  };
+  const ok = !all && Object.values(cols).every(Boolean) && Boolean(body.npm && body.pypi && body.github);
+  const res = new Response(JSON.stringify(body), {
+    headers: {
+      "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${ok ? 3600 : 300}`,
+      "access-control-allow-origin": "*", "x-content-type-options": "nosniff",
+    },
+  });
+  ctx.waitUntil(cache.put(key, res.clone()));
+  return req.method === "HEAD" ? new Response(null, { headers: res.headers }) : res;
+}
+
+// jsDelivr's last 30 days for the package: the total and one number per day, without the per-file
+// breakdown the private page asks for.
+async function jsdelivrMonth() {
+  const sum = await pub(`https://data.jsdelivr.com/v1/stats/packages/npm/${PKG}?period=month`);
+  const daily = Object.entries(sum.hits?.dates || {}).filter(([d]) => d >= LAUNCH).map(([d, n]) => ({ d, n: num(n) }));
+  return { total: num(sum.hits?.total), daily, through: daily.at(-1)?.d };
+}
+async function githubStars(env) {
+  const headers = { accept: "application/vnd.github+json", "user-agent": "vnlogos-stats", ...(env.GITHUB_TOKEN ? { authorization: `Bearer ${env.GITHUB_TOKEN}` } : {}) };
+  const r = await fetch(`https://api.github.com/repos/${REPO}`, { headers, cf: { cacheTtl: 3600 } });
+  if (!r.ok) throw new Error(`GitHub ${r.status}`);
+  const n = (await r.json()).stargazers_count;
+  if (!Number.isFinite(n)) throw new Error("GitHub: no star count");
+  return n;
 }
 
 async function siteEvents(env, days, dailyOnly = false) {

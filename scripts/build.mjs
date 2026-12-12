@@ -1,6 +1,6 @@
 // Builds dist/ from data/*.json and logos/. No dependencies.
 //   data/brands.json  merchant brands: name, tile colours, aliases, category
-//   data/banks.json   banks: name, brand colours, credit-card page
+//   data/banks.json   banks: name, NAPAS BIN (for VietQR), brand colours, credit-card page
 //   data/dishes.json  Vietnamese dishes: name, region, place, tile colours
 //   data/lines.json   line icons of places and culture, grouped by province (34 after 1/7/2025)
 //   data/tech.json    tech logos: programming languages, frameworks, cloud, AI and dev tools, in groups
@@ -116,6 +116,15 @@ const TECH_VARIANTS = ["icon", "mono", "dark"];
   for (const [kind, list] of [["bank", banksData], ["brand", brandsData], ["dish", dishesData], ["tech", techData.logos ?? []]]) for (const e of list) {
     if (owner.has(e.id) && owner.get(e.id) !== kind) errors.push(`${kind} ${e.id}: id already used by a ${owner.get(e.id)}`);
     owner.set(e.id, kind);
+  }
+}
+// The NAPAS BIN a VietQR transfer code names the bank by (src/vietqr.js). Six digits, one bank each.
+{
+  const seen = new Map();
+  for (const b of banksData) {
+    if (!/^\d{6}$/.test(b.bin || "")) errors.push(`bank ${b.id}: bin must be the six-digit NAPAS bank id`);
+    else if (seen.has(b.bin)) errors.push(`bank ${b.id}: bin ${b.bin} already used by ${seen.get(b.bin)}`);
+    else seen.set(b.bin, b.id);
   }
 }
 // The brand's own homepage, shown on its logo page as the official site. A bare https URL.
@@ -348,6 +357,8 @@ export interface Brand {
 export interface Bank {
   id: BankId;
   name: string;
+  /** NAPAS bank id, six digits: what a VietQR transfer code names the bank by (vnlogos/vietqr). */
+  bin: string;
   color: string;
   accent: string;
   /** The bank's credit-card page. */
@@ -442,6 +453,80 @@ export declare function matchBrand(merchant: string): Brand | undefined;
 );
 // The same declarations as CommonJS types, so `require("vnlogos")` type-checks under node16/nodenext.
 writeFileSync(join(dist, "index.d.cts"), readFileSync(join(dist, "index.d.ts"), "utf8"));
+
+// VietQR (vnlogos/vietqr): src/vietqr.js with each bank's id, name, BIN and logo file. The website's
+// /qr/ page imports dist/vietqr.js too (web/src/lib/vietqr.ts), so there is one copy of both.
+{
+  const vietqrBanks = banks.map((b) => ({ id: b.id, name: b.name, bin: b.bin, logo: b.logos.color?.file ?? null }));
+  const src = banner + `const vietqrBanks = ${JSON.stringify(vietqrBanks, null, 2)};\n` + readFileSync(join(root, "src/vietqr.js"), "utf8");
+  const names = [...src.matchAll(/^export (?:function|const) (\w+)/gm)].map((m) => m[1]);
+  writeFileSync(join(dist, "vietqr.js"), src + "export { vietqrBanks };\n");
+  writeFileSync(
+    join(dist, "vietqr.cjs"),
+    src.replace(banner, banner + '"use strict";\n').replace(/^export (function|const) /gm, "$1 ") + `\nmodule.exports = { vietqrBanks, ${names.join(", ")} };\n`,
+  );
+  const types = banner + `import type { BankId } from "./index.js";
+
+/** A bank a VietQR code can name, with its logo file under logos/ ("banks/vcb.svg"; null while it has none). */
+export interface VietqrBank {
+  id: BankId;
+  name: string;
+  /** NAPAS bank id, six digits. */
+  bin: string;
+  logo: string | null;
+}
+
+export interface Transfer {
+  /** vnlogos bank id ("vcb"), or a six-digit NAPAS BIN for a bank or wallet vnlogos does not have. */
+  bank: BankId | (string & {});
+  /** Account number: letters and digits, 4 to 19 once spaces, dots and dashes are taken out. */
+  account: string;
+  /** Whole đồng; leave out for a stand where the payer types the amount. */
+  amount?: number;
+  /** Transfer note, shown to the payer and the receiver. Folded to plain ASCII, up to 25 characters. */
+  note?: string;
+}
+
+export interface Parsed {
+  bin: string;
+  /** vnlogos bank id, or null for a BIN vnlogos has no logo for (e-wallets, branches). */
+  bank: BankId | null;
+  account: string;
+  /** 0 when the code leaves the amount to the payer. */
+  amount: number;
+  note: string;
+}
+
+/** Every bank in vnlogos, in data/banks.json order. */
+export declare const vietqrBanks: VietqrBank[];
+/** NAPAS bank ids (BIN), by vnlogos bank id: \`BIN.vcb\` → "970436". */
+export declare const BIN: Record<string, string>;
+/** vnlogos bank id by NAPAS BIN: \`bankByBin["970436"]\` → "vcb". */
+export declare const bankByBin: Record<string, BankId>;
+/** Longest transfer note, in characters, that the code carries: 25. */
+export declare const NOTE_MAX: number;
+/** The QR text for a transfer, or null when the bank or account can't make one. */
+export declare function vietqr(transfer: Transfer): string | null;
+/** A transfer read back out of VietQR text, or null when the text is not a VietQR transfer. */
+export declare function parseVietqr(text: string): Parsed | null;
+/** By vnlogos id, NAPAS BIN or name, any case, spaces and accents; null for a bank vnlogos does not have. */
+export declare function bankForVietqr(key: string): VietqrBank | null;
+/** CRC-16/CCITT-FALSE of the UTF-8 bytes, as four upper-case hex digits. */
+export declare function crc16(text: string): string;
+/** The text ends in a CRC tag (6304…) that matches the rest. */
+export declare function crcOk(text: string): boolean;
+/** QR text split into its tags: { "00": "01", "38": "...", ... }. */
+export declare function readTlv(text: string): Record<string, string>;
+/** "Cà phê Mộc" → "Ca phe Moc": what bank apps accept in a transfer note. */
+export declare function plain(text: string): string;
+/** "0123 456-789" → "0123456789". */
+export declare function cleanAccount(account: string): string;
+/** 4 to 19 letters and digits once cleaned. */
+export declare function accountOk(account: string): boolean;
+`;
+  writeFileSync(join(dist, "vietqr.d.ts"), types);
+  writeFileSync(join(dist, "vietqr.d.cts"), types.replace('from "./index.js"', 'from "./index.cjs"'));
+}
 
 // Inline data URIs: one module per logo so bundlers keep only what is imported.
 const camel = (s) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
