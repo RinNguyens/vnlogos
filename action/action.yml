@@ -1,0 +1,57 @@
+name: vnlogos check
+description: Comment on pull requests that ship a bank, brand or dish logo that a newer vnlogos release changed.
+author: Nguyễn Văn Rin
+branding:
+  icon: image
+  color: red
+
+inputs:
+  path:
+    description: The folder to check, relative to the repository root.
+    default: "."
+  version:
+    description: The vnlogos version to check against (an npm version, range or tag, e.g. 0.7.0, 0 or latest).
+    default: latest
+  comment:
+    description: Keep one comment on the pull request listing the out-of-date logos ("true" or "false").
+    default: "true"
+  fail-on-outdated:
+    description: Fail the job when a logo is out of date ("true" or "false").
+    default: "true"
+  github-token:
+    description: The token that writes the comment. It needs pull-requests write permission.
+    default: ${{ github.token }}
+
+outputs:
+  outdated:
+    description: How many files have an out-of-date or removed logo.
+    value: ${{ steps.check.outputs.outdated }}
+  outdated-files:
+    description: 'Those files as a JSON list of { file, state, kind, id, name, changed }.'
+    value: ${{ steps.check.outputs.outdated-files }}
+
+runs:
+  using: composite
+  steps:
+    # Every GitHub-hosted runner has Node 18 or newer; setup-node only runs when this one does not.
+    - id: node
+      shell: bash
+      run: |
+        if command -v node >/dev/null 2>&1 && node -e 'process.exit(+process.versions.node.split(".")[0] >= 18 ? 0 : 1)'; then
+          echo "found=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "found=false" >> "$GITHUB_OUTPUT"
+        fi
+    - if: steps.node.outputs.found != 'true'
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - id: check
+      shell: bash
+      run: node "$GITHUB_ACTION_PATH/run.mjs"
+      env:
+        VNLOGOS_PATH: ${{ inputs.path }}
+        VNLOGOS_VERSION: ${{ inputs.version }}
+        VNLOGOS_COMMENT: ${{ inputs.comment }}
+        VNLOGOS_FAIL: ${{ inputs.fail-on-outdated }}
+        VNLOGOS_TOKEN: ${{ inputs.github-token }}
