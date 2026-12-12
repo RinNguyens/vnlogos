@@ -1,4 +1,4 @@
-// API keys for vnlogos.com/api/match, made and revoked by the owner. There is no sign-up page.
+// API keys for vnlogos.com/api/match and /api/address, made and revoked by the owner. There is no sign-up page.
 //   node scripts/match-keys.mjs new "Công ty A" --note "app chi tiêu, liên hệ qua Zalo" --remote
 //   node scripts/match-keys.mjs list --remote
 //   node scripts/match-keys.mjs revoke <id> --remote
@@ -48,7 +48,8 @@ if (cmd === "new") {
 } else if (cmd === "list") {
   const since = new Date(Date.now() + 7 * 3600e3 - 29 * 864e5).toISOString().slice(0, 10);
   const rows = sql(`SELECT k.id, k.name, k.note, substr(k.created, 1, 10) AS created, substr(k.revoked, 1, 10) AS revoked,
-    COALESCE(SUM(u.lines), 0) AS lines_30d, COALESCE(SUM(u.matched), 0) AS matched_30d
+    COALESCE(SUM(u.lines), 0) AS lines_30d, COALESCE(SUM(u.matched), 0) AS matched_30d,
+    (SELECT COALESCE(SUM(a.calls), 0) FROM api_usage a WHERE a.key_id = 'address:' || k.id AND a.day >= ${lit(since)}) AS address_calls_30d
     FROM api_keys k LEFT JOIN api_usage u ON u.key_id = k.id AND u.day >= ${lit(since)}
     GROUP BY k.id ORDER BY k.created`);
   if (rows.length) console.table(rows);

@@ -78,6 +78,8 @@ CREATE TABLE IF NOT EXISTS api_keys (
 );
 
 -- Lines sent and lines matched, per key and per day (Vietnam time). key_id '' is calls without a key.
+-- /api/address (worker/address.js) counts in the same table under key_id 'address:<id>' ('address:'
+-- without a key): calls, lines = wards or provinces answered, matched = calls that found something.
 CREATE TABLE IF NOT EXISTS api_usage (
   key_id   TEXT NOT NULL,
   day      TEXT NOT NULL,
