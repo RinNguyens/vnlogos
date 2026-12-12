@@ -15,14 +15,21 @@ export const PREFIX = "vnlogos-lines";
 // stroke and fill settings of the root that the drawing inherits
 const INHERITED = /^(fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|stroke-miterlimit|stroke-dasharray|opacity)$/;
 
-/** The Iconify body of one line icon: its drawing, wrapped in a <g> carrying the root's stroke settings. */
-export function iconBody(svg) {
+/** A line icon split into its root's stroke and fill settings and the drawing inside, without <title>. */
+export function iconParts(svg) {
   const root = /<svg\b([^>]*)>/.exec(svg);
   const end = svg.lastIndexOf("</svg>");
   if (!root || end < 0) throw new Error("not an SVG");
-  const attrs = [...root[1].matchAll(/\s([\w:-]+)="([^"]*)"/g)].filter(([, k]) => INHERITED.test(k)).map(([, k, v]) => `${k}="${v}"`);
-  const inner = svg.slice(root.index + root[0].length, end).replace(/<title>[\s\S]*?<\/title>/g, "").replace(/\s*\n\s*/g, "").trim();
-  return attrs.length ? `<g ${attrs.join(" ")}>${inner}</g>` : inner;
+  const attrs = [...root[1].matchAll(/\s([\w:-]+)="([^"]*)"/g)].filter(([, k]) => INHERITED.test(k)).map(([, k, v]) => [k, v]);
+  const drawing = svg.slice(root.index + root[0].length, end).replace(/<title>[\s\S]*?<\/title>/g, "").replace(/\s*\n\s*/g, "").trim();
+  return { attrs: Object.fromEntries(attrs), drawing };
+}
+
+/** The Iconify body of one line icon: its drawing, wrapped in a <g> carrying the root's stroke settings. */
+export function iconBody(svg) {
+  const { attrs, drawing } = iconParts(svg);
+  const list = Object.entries(attrs).map(([k, v]) => `${k}="${v}"`);
+  return list.length ? `<g ${list.join(" ")}>${drawing}</g>` : drawing;
 }
 
 /** Province names as categories: "Ninh Bình mới" (a merged province) reads as "Ninh Bình". */
