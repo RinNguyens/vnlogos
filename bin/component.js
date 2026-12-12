@@ -1,8 +1,20 @@
 // Writes the source of a standalone React logo component, used by `npx vnlogos add` and by
 // the shadcn registry the website publishes. The logo is embedded as a data URI, so the
 // file works in any React setup with nothing else to copy.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+
+/** A file by its content: the first 12 hex digits of its git blob hash, as data/changes.json keys it. */
+export function fileKey(bytes) {
+  return createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex").slice(0, 12);
+}
+
+/** A line icon by its drawing (what `add` inlines), spaces collapsed: the same in .jsx, .vue and .svelte. */
+export function drawingKey(svg) {
+  const body = svg.replace(/^[\s\S]*?<\/title>\s*/, "").replace(/\s*<\/svg>\s*$/, "").trim().replace(/\s+/g, " ");
+  return createHash("sha1").update(`line\0${body}`).digest("hex").slice(0, 12);
+}
 
 /** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; a line icon "khue-van-cac" → "KhueVanCacIcon". */
 export function componentName(id, kind) {

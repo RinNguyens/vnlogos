@@ -14,6 +14,7 @@ import { Route as StatsRouteImport } from './routes/stats'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
 import { Route as StatsLoginRouteImport } from './routes/stats_.login'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
+import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
@@ -64,6 +65,12 @@ const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   path: '/',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
+const Char123LangChar125ChangesRoute =
+  Char123LangChar125ChangesRouteImport.update({
+    id: '/changes',
+    path: '/changes',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125ContributingRoute =
   Char123LangChar125ContributingRouteImport.update({
     id: '/contributing',
@@ -212,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/stats': typeof StatsRoute
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats/login': typeof StatsLoginRoute
+  '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
@@ -241,6 +249,7 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
+  '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
@@ -273,6 +282,7 @@ export interface FileRoutesById {
   '/stats': typeof StatsRoute
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats_/login': typeof StatsLoginRoute
+  '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
@@ -306,6 +316,7 @@ export interface FileRouteTypes {
     | '/stats'
     | '/{-$lang}/studio'
     | '/stats/login'
+    | '/{-$lang}/changes'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/stats'
     | '/stats/login'
+    | '/{-$lang}/changes'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
@@ -366,6 +378,7 @@ export interface FileRouteTypes {
     | '/stats'
     | '/{-$lang}/studio'
     | '/stats_/login'
+    | '/{-$lang}/changes'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/legal'
@@ -434,6 +447,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/{-$lang}/'
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/changes': {
+      id: '/{-$lang}/changes'
+      path: '/changes'
+      fullPath: '/{-$lang}/changes'
+      preLoaderRoute: typeof Char123LangChar125ChangesRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/contributing': {
@@ -630,6 +650,7 @@ const Char123LangChar125StudioRouteRouteWithChildren =
 
 interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125StudioRouteRoute: typeof Char123LangChar125StudioRouteRouteWithChildren
+  Char123LangChar125ChangesRoute: typeof Char123LangChar125ChangesRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
@@ -656,6 +677,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
   {
     Char123LangChar125StudioRouteRoute:
       Char123LangChar125StudioRouteRouteWithChildren,
+    Char123LangChar125ChangesRoute: Char123LangChar125ChangesRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,

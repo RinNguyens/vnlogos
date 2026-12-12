@@ -4,7 +4,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, wri
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { homedir } from "node:os";
 import { fileURLToPath } from "node:url";
-import { componentFile, componentName, componentSource, sfcFile, svelteSource, vueSource } from "./component.js";
+import { componentFile, componentName, componentSource, drawingKey, fileKey, sfcFile, svelteSource, vueSource } from "./component.js";
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const logosDir = join(pkgDir, "logos");
@@ -47,6 +47,7 @@ const known = {
   info: { lines: true, json: true },
   skill: { dir: "value", global: true, overwrite: true },
   copy: { banks: true, brands: true, dishes: true, lines: true, tech: true, overwrite: true },
+  check: { json: true },
 };
 const [rawCommand = "help", ...rest] = process.argv.slice(2);
 const command = rawCommand === "-h" || rawCommand === "--help" ? "help" : rawCommand;
@@ -173,6 +174,10 @@ function framework(root) {
   const picked = ["react", "vue", "svelte"].filter((f) => flags.has(f));
   if (picked.length > 1) fail(`Pick one of ${picked.map((f) => `--${f}`).join(", ")}.`);
   if (picked.length) return picked[0];
+  return projectFramework(root);
+}
+
+function projectFramework(root) {
   let pkg = {};
   try {
     pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -205,6 +210,7 @@ ${bold("Usage")}
   npx vnlogos info <id...>      Colours, provinces, groups, files and aliases
   npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines, --tech)
   npx vnlogos skill             Teach your coding agent vnlogos: writes .claude/skills/vnlogos/SKILL.md
+  npx vnlogos check [dir]       Find logos added or copied with vnlogos that a newer release changed (exit 1 in CI)
 
 ${bold("add options")}
   --react, --vue, --svelte
@@ -216,7 +222,7 @@ ${bold("add options")}
   --overwrite       Replace files that already exist (also for copy)
   --lines           Take the line icon when an id is also a dish (bun-bo-hue, mi-quang)
 
-${bold("list and info")}
+${bold("list, info and check")}
   --json            Print JSON for scripts and agents (info adds files with jsDelivr URLs)
 
 ${bold("skill options")}
@@ -238,7 +244,8 @@ ${bold("Examples")}
   npx vnlogos copy public/logos --lines
   npx vnlogos copy public/logos --tech
   npx vnlogos info vcb --json
-  npx vnlogos skill`);
+  npx vnlogos skill
+  npx vnlogos@latest check`);
   },
 
   add() {
@@ -413,7 +420,166 @@ ${bold("Examples")}
     console.log(`${green("✓")} ${shown}/SKILL.md  ${dim(`vnlogos ${meta.version}`)}`);
     console.log(dim(`\nYour agent now finds logos with npx vnlogos list --json. Other agents: npx skills add RinNguyens/vnlogos`));
   },
+
+  check() {
+    if (args.length > 1) fail(`check takes one folder; got ${args.join(", ")}.`);
+    const start = args[0] ? resolve(args[0]) : projectRoot();
+    if (!existsSync(start) || !statSync(start).isDirectory()) fail(`${args[0]} is not a folder.`);
+    const report = scan(start);
+    const commands = updates(report);
+    const stale = report.filter((r) => r.state === "outdated" || r.state === "removed");
+    if (flags.has("json")) {
+      json({ version: meta.version, files: report, upToDate: report.filter((r) => r.state === "ok").length, outOfDate: stale.length, update: commands });
+    } else if (!report.length) {
+      console.log(dim(`No logos from vnlogos in ${relative(process.cwd(), start) || "."}: nothing to check.`));
+    } else {
+      for (const r of report) {
+        if (r.state === "outdated") console.log(`${red("✗")} ${r.file}  ${r.name}, ${dim(`from before ${r.changed}`)}${r.note ? dim(` · ${r.note}`) : ""}`);
+        else if (r.state === "removed") console.log(`${red("✗")} ${r.file}  ${r.name}, ${dim(`removed from vnlogos in ${r.changed}: delete this file`)}`);
+        else if (r.state === "edited") console.log(dim(`• ${r.file}  changed by hand, not checked`));
+      }
+      const ok = report.filter((r) => r.state === "ok").length;
+      if (ok) console.log(`${green("✓")} ${ok} ${ok === 1 ? "file" : "files"} up to date with vnlogos ${meta.version}`);
+      if (stale.length) {
+        console.log(`\n${bold(`${stale.length} out of date.`)}${commands.length ? " Update with:" : ""}`);
+        for (const c of commands) console.log(`  ${cyan(c)}`);
+        const gone = stale.filter((r) => r.delete).length;
+        if (gone) console.log(`${commands.length ? "Then delete" : "Delete"} the ${gone === 1 ? "file" : `${gone} files`} marked “delete” above.`);
+      }
+    }
+    if (stale.length) process.exitCode = 1;
+  },
 };
+
+// ---------- check ----------
+// Files are known by content. A component embeds its logo files as data URIs (a line icon inlines
+// its drawing), and copy writes the files themselves, so each is hashed and looked up among the
+// files this version ships and the ones earlier releases shipped (dist/changes.json).
+
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", "out", "coverage", "vendor", "target", "Pods", "DerivedData"]);
+const CREDIT = "from vnlogos (https://github.com/RinNguyens/vnlogos)";
+const MAX_BYTES = 8 << 20;
+
+function shipped() {
+  const now = new Map();
+  for (const hit of all) {
+    for (const f of files(hit)) {
+      const bytes = readFileSync(join(pkgDir, f.path));
+      now.set(fileKey(bytes), { hit, file: f.path.slice("logos/".length) });
+      if (hit.kind === "line") now.set(drawingKey(bytes.toString("utf8")), { hit, file: f.path.slice("logos/".length) });
+    }
+  }
+  let past = {};
+  try { past = JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8")).past; } catch {}
+  return { now, past };
+}
+
+/** Every vnlogos component or file under `start`: its state, and what `add` or `copy` would need. */
+function scan(start) {
+  const { now, past } = shipped();
+  const kinds = { bank: "banks", brand: "brands", dish: "dishes", line: "lines", tech: "tech" };
+  const report = [];
+  const look = (key) => {
+    if (now.has(key)) return { state: "ok", ...now.get(key) };
+    const was = past[key];
+    if (!was) return null;
+    const [, kind, id, changed] = was.match(/^(\w+):(.+)@(.+)$/);
+    const hit = kind === "line" ? lineById.get(id) : byId.get(id);
+    return hit && hit.kind === kind ? { state: "outdated", hit, changed } : { state: "removed", kind, id, changed };
+  };
+  const walk = (dir) => {
+    let names;
+    try { names = readdirSync(dir, { withFileTypes: true }); } catch { return; }
+    for (const d of names.sort((a, b) => a.name.localeCompare(b.name))) {
+      const path = join(dir, d.name);
+      if (d.isDirectory()) { if (!d.name.startsWith(".") && !SKIP_DIRS.has(d.name)) walk(path); continue; }
+      if (!d.isFile()) continue;
+      const ext = d.name.slice(d.name.lastIndexOf(".") + 1);
+      if (!["png", "svg", "jsx", "tsx", "vue", "svelte"].includes(ext)) continue;
+      let bytes;
+      try { if (statSync(path).size > MAX_BYTES) continue; bytes = readFileSync(path); } catch { continue; }
+      const file = posix(relative(process.cwd(), path));
+      if (ext === "png" || ext === "svg") {
+        const found = look(fileKey(bytes));
+        if (found) report.push(row(file, found, { copied: path }));
+        continue;
+      }
+      const text = bytes.toString("utf8");
+      if (!text.includes(CREDIT)) continue;
+      const keys = [...text.matchAll(/data:image\/(?:svg\+xml|png);base64,([A-Za-z0-9+/=]+)/g)].map((m) => fileKey(Buffer.from(m[1], "base64")));
+      const title = text.indexOf("</title>"), end = text.lastIndexOf("</svg>");
+      if (!keys.length && title !== -1 && end > title) keys.push(drawingKey(text.slice(title, end + 6)));
+      const found = keys.map(look);
+      const pick = found.find((f) => f && f.state !== "ok") || (found.length && found.every(Boolean) ? found[0] : null);
+      const fw = ext === "vue" ? "vue" : ext === "svelte" ? "svelte" : "react";
+      const ts = ext === "tsx" || /<script[^>]*lang="ts"/.test(text);
+      report.push(pick ? row(file, pick, { component: path, fw, ts, ext }) : { file, state: "edited" });
+    }
+  };
+  walk(start);
+  return report;
+
+  function row(file, found, where) {
+    if (found.state === "removed") {
+      const name = found.id;
+      return { file, state: "removed", kind: found.kind, id: found.id, name, changed: found.changed, delete: true };
+    }
+    const { hit } = found;
+    const r = { file, state: found.state, kind: hit.kind, id: hit.e.id, name: hit.e.name, ...(found.changed ? { changed: found.changed } : {}) };
+    if (found.state !== "outdated") return r;
+    if (where.component) {
+      const base = where.fw === "react" ? componentFile(hit.e.id, hit.kind) : sfcFile(hit.e.id, hit.kind);
+      const expected = `${base}.${where.ext}`;
+      Object.assign(r, { via: "add", dir: posix(relative(process.cwd(), dirname(where.component))) || ".", framework: where.fw, ts: where.ts });
+      if (basenameOf(where.component) !== expected) r.note = `add writes ${expected}: move your changes over and delete this file`;
+    } else {
+      const parent = dirname(where.copied);
+      const current = files(hit).map((f) => f.path.slice("logos/".length));
+      const stem = (f) => basenameOf(f).replace(/\.(svg|png)$/, "");
+      const same = current.find((f) => basenameOf(f) === basenameOf(where.copied));
+      // A PNG that became an SVG keeps its name but not its extension: bidv.png → bidv.svg.
+      const next = same || current.find((f) => stem(f) === stem(where.copied)) || current[0];
+      if (!same && existsSync(join(parent, basenameOf(next)))) {
+        // The new file is already beside it (copy --overwrite ran): only the old one is left to go.
+        Object.assign(r, { delete: true, note: `replaced by ${basenameOf(next)}: delete this file` });
+        return r;
+      }
+      if (basenameOf(parent) === kinds[hit.kind]) Object.assign(r, { via: "copy", dir: posix(relative(process.cwd(), dirname(parent))) || ".", group: kinds[hit.kind] });
+      else r.url = `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/${next}`;
+      if (!same) Object.assign(r, { delete: true, note: `now ${next}${r.via ? "" : ` (${r.url})`}: delete this file once you have the new one` });
+      else if (r.url) r.note = `download ${r.url}`;
+    }
+    return r;
+  }
+}
+
+const basenameOf = (p) => p.slice(Math.max(p.lastIndexOf("/"), p.lastIndexOf(sep)) + 1);
+const shellArg = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replace(/'/g, `'\\''`)}'`);
+
+/** The add and copy commands that bring every out-of-date file up to this version. */
+function updates(report) {
+  const root = projectRoot();
+  const defaultFw = projectFramework(root);
+  const defaultTs = existsSync(join(root, "tsconfig.json"));
+  const groups = new Map();
+  for (const r of report) {
+    if (r.state !== "outdated" || !r.via) continue;
+    let cmd;
+    if (r.via === "add") {
+      const lines = r.kind === "line" && byId.has(r.id) ? " --lines" : "";
+      const fw = r.framework !== defaultFw ? ` --${r.framework}` : "";
+      const lang = r.ts !== defaultTs ? (r.ts ? " --ts" : " --js") : "";
+      cmd = [`add`, `--dir ${shellArg(r.dir)} --overwrite${fw}${lang}${lines}`];
+    } else {
+      cmd = [`copy ${shellArg(r.dir)}`, `--${r.group} --overwrite`];
+    }
+    const key = cmd.join("|");
+    if (!groups.has(key)) groups.set(key, { cmd, ids: new Set() });
+    groups.get(key).ids.add(r.id);
+  }
+  return [...groups.values()].map(({ cmd: [head, tail], ids }) =>
+    `npx vnlogos@${meta.version} ${head}${head === "add" ? ` ${[...ids].join(" ")}` : ""} ${tail}`);
+}
 
 if (flags.has("help") || command === "help") commands.help();
 else if (Object.hasOwn(commands, command)) commands[command]();
