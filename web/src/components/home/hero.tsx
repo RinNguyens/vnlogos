@@ -104,7 +104,7 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
                 id="hero-q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
                 placeholder={t("highlands, phở, áo dài…", "highlands, phở, áo dài…")} autoComplete="off" spellCheck={false} className="text-[14.5px]"
               />
-              <Button type="submit" className="h-9 rounded-lg bg-vermilion px-3.5 text-[13.5px] font-semibold text-[#fff8ec] hover:bg-vermilion hover:brightness-110">{t("Search", "Tìm")}</Button>
+              <Button type="submit" className="h-9 rounded-lg bg-vermilion px-3.5 text-[13.5px] font-semibold text-white hover:bg-vermilion hover:brightness-110">{t("Search", "Tìm")}</Button>
             </InputGroup>
           </form>
           <div className="mt-4.5 flex w-full max-w-[460px] flex-col gap-2">

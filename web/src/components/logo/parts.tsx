@@ -66,8 +66,8 @@ function Seal() {
   return (
     <svg viewBox="0 0 24 24" className="lg-seal size-[22px] shrink-0" aria-hidden="true" focusable="false">
       <circle cx="12" cy="12" r="11.2" fill="var(--vermilion)" />
-      <circle cx="12" cy="12" r="8.7" fill="none" stroke="#fff8ec" strokeWidth="0.9" opacity=".75" />
-      <path d="M7.7 12.4l2.9 2.8 5.7-6" fill="none" stroke="#fff8ec" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="8.7" fill="none" stroke="#ffffff" strokeWidth="0.9" opacity=".75" />
+      <path d="M7.7 12.4l2.9 2.8 5.7-6" fill="none" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

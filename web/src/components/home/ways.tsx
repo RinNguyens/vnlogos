@@ -44,9 +44,9 @@ function ColourOrMono() {
   return (
     <div className={cn(ART, "grid grid-cols-2 gap-2 p-2")}>
       <span className="grid place-items-center rounded-md bg-plate" role="img" aria-label={t("The vnlogos logo in colour", "Logo vnlogos bản màu")}>
-        <Mark className="text-[#17120e] [&>svg]:text-[#b04a17]" dim="#8c8070" />
+        <Mark className="text-black [&>svg]:text-[#b04a17]" dim="#737373" />
       </span>
-      <span className="relative grid place-items-center rounded-md bg-[#0c0a09]">
+      <span className="relative grid place-items-center rounded-md bg-black">
         <span role="img" aria-label={t("The vnlogos logo in one colour", "Logo vnlogos bản một màu")} className="transition-colors duration-200" style={{ color: tint }}>
           <Mark />
         </span>
@@ -54,7 +54,7 @@ function ColourOrMono() {
           {TINTS.map(([hex, en, vi]) => (
             <button
               key={hex} type="button" aria-pressed={tint === hex} aria-label={t(en, vi)} title={t(en, vi)} onClick={() => setTint(hex)}
-              className="size-3 rounded-full ring-1 ring-white/20 ring-offset-2 ring-offset-[#0c0a09] transition-transform hover:scale-125 aria-pressed:ring-white/80"
+              className="size-3 rounded-full ring-1 ring-white/20 ring-offset-2 ring-offset-black transition-transform hover:scale-125 aria-pressed:ring-white/80"
               style={{ background: hex }}
             />
           ))}
