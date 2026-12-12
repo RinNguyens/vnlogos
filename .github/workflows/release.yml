@@ -22,6 +22,9 @@ jobs:
           registry-url: https://registry.npmjs.org
       - name: Tag matches package.json
         run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+      # server.json is the MCP registry listing; `npm run build` keeps its version in step.
+      - name: Tag matches server.json
+        run: test "$(node -p 'const s = require("./server.json"); [s.version, ...s.packages.map((p) => p.version)].map((v) => "v" + v).join(" ")')" = "$GITHUB_REF_NAME $GITHUB_REF_NAME"
       - run: npm --version
       - run: npm publish --provenance --access public
       - run: gh release create "$GITHUB_REF_NAME" --generate-notes
