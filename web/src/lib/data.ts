@@ -3,11 +3,12 @@
 import metaJson from "@/generated/meta.json"
 import siteJson from "@/generated/site.json"
 import type { Lang } from "@/lib/i18n"
+import { brandMatcher } from "@/lib/match"
 
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
-  aliases: string[]; category: string; logo: LogoFile; website?: string
+  aliases: string[]; notWith?: string[]; category: string; logo: LogoFile; website?: string
 }
 export type Bank = {
   id: string; name: string; color: string; accent: string; cardsUrl: string; website?: string
@@ -144,29 +145,8 @@ export function search(query: string, list: Item[] = items): Item[] {
     .map((x) => x[1])
 }
 
-// Same rules as matchBrand() in the package.
-const tokens = (t: string) => fold(t).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
-const brandIndex = brands.map((brand) => {
-  const seen = new Set<string>()
-  return { brand, aliases: [brand.name, ...brand.aliases].map(tokens).filter((t) => t.length && !seen.has(t.join(" ")) && seen.add(t.join(" "))) }
-})
-export function matchBrand(text: string): Brand | null {
-  const words = tokens(text)
-  if (!words.length) return null
-  const compact = words.join("")
-  let best: { brand: Brand; start: number; len: number } | null = null
-  for (const { brand, aliases } of brandIndex) for (const a of aliases) {
-    const j = a.join("")
-    let start = -1
-    if (j.length <= 2) start = words.length === a.length && a.every((w, i) => w === words[i]) ? 0 : -1
-    else if (compact === j) start = 0
-    else for (let s = 0; s + a.length <= words.length; s++) if (a.every((w, i) => words[s + i] === w)) { start = s; break }
-    if (start < 0) continue
-    if (best && (start > best.start || (start === best.start && j.length <= best.len))) continue
-    best = { brand, start, len: j.length }
-  }
-  return best && best.brand
-}
+// Same rules as matchBrand() in the package (lib/match.ts).
+export const matchBrand = brandMatcher(brands)
 
 // ---- Category pages (/category/<slug>/): banks, dishes and every brand category.
 /** "Coffee & tea" → "coffee-tea". Same as catSlug() in scripts/web-assets.mjs, which lists the pages. */
