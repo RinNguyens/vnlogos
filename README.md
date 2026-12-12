@@ -355,6 +355,8 @@ No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsde
 
 Raycast (coming to the Raycast Store): the extension in [`raycast/`](raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
 
+VS Code and Cursor (not yet on the Marketplace or Open VSX): the extension in [`vscode/`](vscode/) completes ids in `<BankLogo bank="…">`, `getBank("…")` and the other components and lookups with a logo preview, shows the logo on hover, and inserts any logo as a React, Vue or Svelte component, an HTML `<img>` or the id.
+
 The site has no accounts, cookies or ads. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
 
 ## vnlogos Pro
