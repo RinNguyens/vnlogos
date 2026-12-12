@@ -22,6 +22,7 @@
 // stats page is only handed out from here, after the check.
 
 import { sponsorRoutes, visitorMeta } from "./sponsor.js";
+import { commissionRoutes } from "./commission.js";
 import { matchRoutes, matchAdmin } from "./match.js";
 
 const DATASET = "vnlogos_events";
@@ -44,6 +45,7 @@ export default {
     if (url.pathname === "/api/open.json") return openNumbers(req, env, ctx, url);
     if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
+    if (url.pathname.startsWith("/api/commission/")) return commissionRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
     const res = await env.ASSETS.fetch(req);

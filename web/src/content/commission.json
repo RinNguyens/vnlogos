@@ -1,0 +1,15 @@
+{
+  "_note": "Đặt vẽ riêng (/dat-ve/): every price, turnaround and limit, read by both the website (web/src/content/commission.ts) and the Worker (worker/commission.js), so the page and the payment always agree. ALL VALUES BELOW ARE PROPOSED: Rin has not set them yet. While `open` is false the page is noindex, out of the sitemap, not linked from the site, shows no order form, and the Worker refuses orders. `vnd` is what the VietQR asks for; `usd` is only shown as a guide. `days` is the turnaround in working days after the brief is confirmed. `perMonth` caps paid orders per calendar month (Vietnam time). `prefix` + 6 digits is the transfer note: add it in SePay (Cấu hình chung → Nhận diện mã thanh toán) beside VNL before opening. `buyerMail` sends the buyer a receipt by email: only turn it on once Email Sending can reach any address (today it reaches verified addresses only).",
+  "open": false,
+  "prefix": "VNV",
+  "perMonth": 4,
+  "reviewDays": 2,
+  "revisions": 1,
+  "buyerMail": false,
+  "rights": { "exclusive": false, "portfolio": true },
+  "packages": [
+    { "id": "icons-6", "name": { "vi": "Bộ 6 line icon", "en": "A set of 6 line icons" }, "icons": 6, "seal": false, "vnd": 1490000, "usd": 59, "days": 10 },
+    { "id": "icons-12", "name": { "vi": "Bộ 12 line icon", "en": "A set of 12 line icons" }, "icons": 12, "seal": false, "vnd": 2490000, "usd": 99, "days": 15 },
+    { "id": "seal", "name": { "vi": "Con dấu", "en": "A seal" }, "icons": 0, "seal": true, "vnd": 990000, "usd": 39, "days": 7 }
+  ]
+}
