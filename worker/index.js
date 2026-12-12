@@ -12,6 +12,8 @@
 //   /api/match           the brand behind a card-statement line ("POS GS25 HCM" → GS25), with its logo: the
 //                        package's matchBrand(), for apps that are not in JavaScript. GET ?q= (up to 50) or
 //                        POST a JSON array (up to 1,000 with an API key); worker/match.js
+//   /api/address/*       provinces and wards (vnlogos/address) for shops that can't npm install: search,
+//                        lists, a ward by code, and a province–ward check; the same API keys; worker/address.js
 //   /stats/match/        the owner's view of statement lines that matched nothing and of use per API key
 //   /strip.svg           a payment strip ("Chấp nhận thanh toán") as one self-contained image, for shops
 //                        that paste HTML: the /payments/ maker's query, drawn by its own code; worker/strip.js
@@ -26,6 +28,7 @@
 import { sponsorRoutes, visitorMeta } from "./sponsor.js";
 import { commissionRoutes } from "./commission.js";
 import { matchRoutes, matchAdmin } from "./match.js";
+import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
 
 const DATASET = "vnlogos_events";
@@ -47,6 +50,7 @@ export default {
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
     if (url.pathname === "/api/open.json") return openNumbers(req, env, ctx, url);
     if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
+    if (url.pathname === "/api/address" || url.pathname.startsWith("/api/address/")) return addressRoutes(req, env, ctx, url);
     if (url.pathname === "/strip.svg") return stripRoute(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/commission/")) return commissionRoutes(req, env, ctx, url);
