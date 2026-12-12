@@ -191,6 +191,7 @@ On versions before 2.1.275, run `/plugin marketplace add RinNguyens/vnlogos` fir
 | `vnlogos/{brands,banks,dishes,lines,tech}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |
 | `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI, one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac`, `techPython`, `techPythonMono` |
 | `vnlogos/meta.json` | All the data as JSON |
+| `vnlogos/iconify` | The line icons as an Iconify icon set, prefix `vnlogos-lines` (also at `vnlogos/iconify/vnlogos-lines.json`) |
 
 ESM, CommonJS and TypeScript types, Node 18+. React, Vue and Svelte are optional peers; the Svelte components ship as `.svelte` files your app compiles. Import single modules from `vnlogos/inline`: all of it together is about 23 MB.
 
@@ -286,6 +287,63 @@ lines.filter((l) => l.province === "hue");   // the 16 icons of Huế
 
 Each entry has the province after the merger, the province before it and the place. `LineIcon` draws through a CSS mask; a plain `<img>` would draw the icon black, so inline the SVG or use a mask. Line icons have their own ids, so `bun-bo-hue` is both a dish and a line icon; the CLI takes the dish unless you add `--lines`.
 
+### Iconify
+
+`vnlogos/iconify` is all 525 line icons as one [Iconify](https://iconify.design/) icon set (IconifyJSON), prefix `vnlogos-lines`, grouped by province. The icons stay in `currentColor`, so they take the text colour. Icon names are the line icon ids.
+
+UnoCSS, with `presetIcons`:
+
+```ts
+// uno.config.ts
+import { defineConfig, presetIcons } from "unocss";
+
+export default defineConfig({
+  presets: [
+    presetIcons({
+      collections: {
+        "vnlogos-lines": () => import("vnlogos/iconify", { with: { type: "json" } }).then((m) => m.default),
+      },
+    }),
+  ],
+});
+```
+
+```html
+<span class="i-vnlogos-lines-khue-van-cac text-red-700"></span>
+```
+
+Tailwind CSS 4, with `@iconify/tailwind4`:
+
+```css
+@import "tailwindcss";
+@plugin "@iconify/tailwind4" {
+  icon-sets: from-json(vnlogos-lines, "./node_modules/vnlogos/dist/iconify/vnlogos-lines.json");
+}
+```
+
+Tailwind CSS 3, with `@iconify/tailwind`:
+
+```js
+// tailwind.config.js
+const { addDynamicIconSelectors } = require("@iconify/tailwind");
+
+module.exports = {
+  plugins: [addDynamicIconSelectors({ iconSets: { "vnlogos-lines": require.resolve("vnlogos/iconify") } })],
+};
+```
+
+Both Tailwind plugins write the class as `icon-[prefix--name]`: `<span class="icon-[vnlogos-lines--khue-van-cac]"></span>`.
+
+Iconify's components (`@iconify/react`, `@iconify/vue`, the `iconify-icon` web component) take the set with `addCollection`, then the icon by name:
+
+```tsx
+import { addCollection, Icon } from "@iconify/react";
+import lines from "vnlogos/iconify";
+
+addCollection(lines);
+<Icon icon="vnlogos-lines:khue-van-cac" width={32} />
+```
+
 ## Tech logos · Công nghệ
 
 1,008 logos of programming languages, frameworks, libraries, databases, cloud, AI and dev tools, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI… Every one is an SVG in colour; most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
@@ -357,6 +415,7 @@ python/    the Python SDK and its tests
 | --- | --- |
 | `npm run build` | Checks `data/` and `logos/` and writes `dist/`. Fails on a missing file, a bad colour, a duplicate id or a script in an SVG. |
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
+| `pnpm --dir scripts/svg iconify` | After `npm run build`: checks the Iconify set with `@iconify/utils` and draws every icon from it to compare with its SVG (`npm test` runs it too once `pnpm --dir scripts/svg install` is done). |
 | `npm run readme` | Rebuilds the gallery below. |
 | `npm run changes` | Writes `data/changes.json`, what each release added, redrew, renamed or removed, from the git history between `v*` tags. Run it after bumping the version for a release and commit it: it feeds the [changes page](https://vnlogos.com/changes/), its feed and `vnlogos check`. Needs the tags (`git fetch --tags`). |
 | `npm run native` | Writes `native/assets/` for Swift and Android (on a Mac: SVGs are drawn to PNG with AppKit). Commit it after changing a logo. |
@@ -413,6 +472,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 - `npx vnlogos@latest check`: tìm trong dự án các logo đã cũ vì ngân hàng, thương hiệu đổi nhận diện, rồi in lệnh cập nhật; chạy được trong CI. Logo nào đổi ở bản nào: [vnlogos.com/vi/changes](https://vnlogos.com/vi/changes/).
 - `<TechLogo tech="python" />` hoặc `npx vnlogos add python react golang`: logo công nghệ, có bản màu, một màu và nền tối. Xem theo nhóm ở mục Công nghệ trên [trang chủ](https://vnlogos.com/vi/#logos?cat=Tech).
 - `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 525 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
+- Iconify: `vnlogos/iconify` là cả 525 line icon thành một bộ icon Iconify, prefix `vnlogos-lines`, dùng với UnoCSS (`i-vnlogos-lines-khue-van-cac`), Tailwind (`icon-[vnlogos-lines--khue-van-cac]`) hay `@iconify/react`. Xem [phần Iconify](#iconify).
 - Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro): xem đủ 31 tỉnh, mỗi tỉnh 16 icon và 4 con dấu, rồi mua lẻ hoặc cả bộ ở trang [Di sản](https://vnlogos.com/vi/di-san/). Bộ Tết Đinh Mùi 2027 ở [trang Tết](https://vnlogos.com/vi/tet/).
 - Muốn ủng hộ dự án? Xem [vnlogos.com/vi/sponsor](https://vnlogos.com/vi/sponsor/): ủng hộ bằng tiền, hoặc thả sao, chia sẻ, gửi yêu cầu logo.
 - Website không có tài khoản, cookie hay quảng cáo; chỉ đếm lượt xem, chép và tải theo từng logo, không biết ai làm ([quyền riêng tư](https://vnlogos.com/vi/privacy/)).

@@ -27,7 +27,8 @@
     "jetpack-compose",
     "tech-logos",
     "programming-languages",
-    "dev-icons"
+    "dev-icons",
+    "iconify"
   ],
   "homepage": "https://vnlogos.com",
   "repository": {
@@ -100,6 +101,8 @@
       "default": "./dist/svelte/index.js"
     },
     "./meta.json": "./dist/meta.json",
+    "./iconify": "./dist/iconify/vnlogos-lines.json",
+    "./iconify/*": "./dist/iconify/*",
     "./brands/*": "./logos/brands/*",
     "./banks/*": "./logos/banks/*",
     "./dishes/*": "./logos/dishes/*",
