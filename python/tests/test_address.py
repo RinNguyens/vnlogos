@@ -1,7 +1,7 @@
 """vnlogos.address, checked against the same data as scripts/test-address.mjs.
 
-The package has no ward list until the official one is imported, so the ward tests use the
-hand-copied fixture in data/wards.json (from Quyết định 19/2025/QĐ-TTg) through ``Address``.
+The built-in wards are Cục Thống kê's list; the hand-copied fixture in data/wards.json (from
+Quyết định 19/2025/QĐ-TTg) checks it, and an ``Address`` made without wards must raise.
 """
 
 import json
@@ -35,7 +35,7 @@ class BuiltIn(unittest.TestCase):
         self.assertEqual(len(listed), 34)
         self.assertEqual(len({p["code"] for p in listed}), 34)
         self.assertEqual(sum(p["type"] == "thành phố" for p in listed), 9)
-        self.assertEqual(as_of()["wards"], None)
+        self.assertEqual(as_of()["wards"], "2026-12-12")
 
     def test_lookups(self):
         self.assertEqual(province("01")["name"], "Hà Nội")
@@ -53,9 +53,20 @@ class BuiltIn(unittest.TestCase):
         self.assertEqual(get_line(line_icon("01"))["province"], "ha-noi")
         self.assertIsNone(line_icon("31"))
 
-    def test_no_wards_yet(self):
-        self.assertFalse(has_wards())
-        for call in (lambda: wards("01"), lambda: ward("00004"), lambda: search("ba dinh")):
+    def test_built_in_wards(self):
+        self.assertTrue(has_wards())
+        self.assertEqual(len(wards("01")), 126)
+        self.assertEqual(len(wards("79")), 168)
+        self.assertEqual(ward("00004")["name"], "Ba Đình")
+        self.assertEqual(search("ben thanh", limit=1)[0]["code"], "26743")
+        for w in json.loads(WARDS.read_text(encoding="utf-8"))["fixture"]["wards"]:
+            real = ward(w["code"])
+            self.assertEqual((real["name"], real["type"], real["provinceCode"]), (w["name"], w["type"], w["provinceCode"]))
+
+    def test_no_wards_raises(self):
+        bare = Address(provinces())
+        self.assertFalse(bare.has_wards)
+        for call in (lambda: bare.wards("01"), lambda: bare.search("ba dinh")):
             with self.assertRaises(NoWardsError) as caught:
                 call()
             self.assertEqual(str(caught.exception), NO_WARDS)
