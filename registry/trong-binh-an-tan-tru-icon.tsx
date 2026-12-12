@@ -32,7 +32,7 @@ export function TrongBinhAnTanTruIcon({ size = 24, color, strokeWidth = 1.75, ti
       {...props}
     >
       <title>{title}</title>
-      <ellipse cx="12" cy="7" rx="7" ry="2"/><path d="M5 7c-.4 3-.4 6 0 9h14c.4-3 .4-6 0-9"/><path d="M5 11.5h14"/><path d="M6.5 16 5 21M17.5 16 19 21"/><path d="M17 3.5l4-2"/>
+      <ellipse cx="12" cy="7.5" rx="7" ry="2"/><path d="M5 7.5c-0.4 3-0.4 6 0 9h14c0.4-3 0.4-6 0-9"/><path d="M5 12h14"/><path d="M6.5 16.5L5 21.5M17.5 16.5L19 21.5"/><path d="M17 4l4-2"/>
     </svg>
   );
 }

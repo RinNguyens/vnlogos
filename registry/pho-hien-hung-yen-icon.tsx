@@ -32,7 +32,7 @@ export function PhoHienHungYenIcon({ size = 24, color, strokeWidth = 1.75, title
       {...props}
     >
       <title>{title}</title>
-      <path d="M4 15.4h16.4l-2 3.4H6Z"/><path d="M9 15.4V5.4M15 15.4V2.6"/><path d="M5.6 6h6.8l.4 4H5.2Z"/><path d="M12 3.6h6l.4 4.6h-6.8Z"/><path d="M15 2.6l3 .9-3 .9"/><path d="M3 21.6c1.5-.8 3-.8 4.5 0s3 .8 4.5 0 3-.8 4.5 0 3 .8 4.5 0"/>
+      <path d="M4 14.8h16.4l-2 3.4H6Z"/><path d="M9 14.8V4.8M15 14.8V2"/><path d="M5.6 5.4h6.8l0.4 4H5.2Z"/><path d="M12 3h6l0.4 4.6h-6.8Z"/><path d="M15 2l3 0.9-3 0.9"/><path d="M3 21c1.5-0.8 3-0.8 4.5 0s3 0.8 4.5 0 3-0.8 4.5 0 3 0.8 4.5 0"/>
     </svg>
   );
 }

@@ -32,7 +32,7 @@ export function TacXinhSanChaySonDongIcon({ size = 24, color, strokeWidth = 1.75
       {...props}
     >
       <title>{title}</title>
-      <path d="M3.6 20.4 5 7M7.4 20.6 9.8 8.6M11.2 20.8l2.6-10"/><path d="M3 9.8l10 5"/><path d="M1.6 21h11.6"/><circle cx="18.6" cy="5" r="1.8"/><path d="M17 8h3.2l1.4 12.4h-6Z"/><path d="M16.4 12.6h4.4"/>
+      <path d="M4 20.4L5.4 7M7.8 20.6L10.2 8.6M11.6 20.8l2.6-10"/><path d="M3.4 9.8l10 5"/><path d="M2 21h11.6"/><circle cx="19" cy="5" r="1.8"/><path d="M17.4 8h3.2l1.4 12.4h-6Z"/><path d="M16.8 12.6h4.4"/>
     </svg>
   );
 }

@@ -32,7 +32,7 @@ export function MuoiBacLieuIcon({ size = 24, color, strokeWidth = 1.75, title = 
       {...props}
     >
       <title>{title}</title>
-      <path d="M8 17l5-9 5 9Z"/><path d="M2 17h20"/><path d="M2 20.5h20"/><path d="M3 16 7.4 4"/><path d="M1.6 15.4l3 1.2"/>
+      <path d="M8 17l5-9 5 9Z"/><path d="M2 17h20"/><path d="M2 20.5h20"/><path d="M3 16 7.4 4"/><path d="M2 15.6l2.6 1"/>
     </svg>
   );
 }

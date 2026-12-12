@@ -32,7 +32,7 @@ export function HuongPhjaThapIcon({ size = 24, color, strokeWidth = 1.75, title 
       {...props}
     >
       <title>{title}</title>
-      <path d="M1.6 18h20.8"/><path d="M2.4 18a5.6 5.6 0 0 1 11.2 0"/><path d="M8 18 4.2 14.2M8 18v-5.4M8 18l3.8-3.8"/><path d="M14 18a4 4 0 0 1 8 0"/><path d="M18 18v-3.8M18 18l-2.6-2.6M18 18l2.6-2.6"/><circle cx="18.6" cy="5.4" r="1.8"/>
+      <path d="M2 18h20"/><path d="M2.4 18a5.6 5.6 0 0 1 11.2 0"/><path d="M8 18 4.2 14.2M8 18v-5.4M8 18l3.8-3.8"/><path d="M14 18a4 4 0 0 1 8 0"/><path d="M18 18v-3.8M18 18l-2.6-2.6M18 18l2.6-2.6"/><circle cx="18.6" cy="5.4" r="1.8"/>
     </svg>
   );
 }

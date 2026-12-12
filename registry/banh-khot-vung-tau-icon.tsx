@@ -32,7 +32,7 @@ export function BanhKhotVungTauIcon({ size = 24, color, strokeWidth = 1.75, titl
       {...props}
     >
       <title>{title}</title>
-      <circle cx="11" cy="13" r="8"/><circle cx="11" cy="9.2" r="1.3"/><circle cx="7.6" cy="12" r="1.3"/><circle cx="14.4" cy="12" r="1.3"/><circle cx="8.8" cy="16.3" r="1.3"/><circle cx="13.2" cy="16.3" r="1.3"/><path d="M1.8 13h1.2M19 13h1.2"/><path d="M17 4.5c2-1.5 4.5-.5 4.5 1.8-2 1.2-4 .5-4.5-1.8Z"/>
+      <circle cx="11.2" cy="13" r="8"/><circle cx="11.2" cy="9.2" r="1.3"/><circle cx="7.8" cy="12" r="1.3"/><circle cx="14.6" cy="12" r="1.3"/><circle cx="9" cy="16.3" r="1.3"/><circle cx="13.4" cy="16.3" r="1.3"/><path d="M2 13h1.2M19.2 13h1.2"/><path d="M17.2 4.5c2-1.5 4.5-0.5 4.5 1.8-2 1.2-4 0.5-4.5-1.8Z"/>
     </svg>
   );
 }
