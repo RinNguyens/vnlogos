@@ -1,5 +1,6 @@
 -- D1 database vnlogos-sponsors (binding DB): sponsor-card orders, the bank transfers SePay reported,
--- and the cards themselves. Apply with:
+-- and the cards themselves; and for /api/match, the API keys, use per day and lines that matched
+-- nothing. Apply with:
 --   npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
 -- (--local for `wrangler dev`). Every statement is safe to run again.
 
@@ -45,3 +46,38 @@ CREATE TABLE IF NOT EXISTS sponsors (
   updated  TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sponsors_running ON sponsors (status, from_day, to_day);
+
+-- ---------- Statement matching (/api/match, worker/match.js) ----------
+
+-- API keys, made and revoked by the owner with scripts/match-keys.mjs. Only the SHA-256 of a key is
+-- kept; the key itself is shown once, when it is made. `id` is the part of the key after "vnl_" and
+-- before the second "_", so a key can be named without showing it.
+CREATE TABLE IF NOT EXISTS api_keys (
+  id       TEXT PRIMARY KEY,
+  hash     TEXT NOT NULL UNIQUE,
+  name     TEXT NOT NULL,
+  note     TEXT NOT NULL DEFAULT '',
+  created  TEXT NOT NULL,
+  revoked  TEXT
+);
+
+-- Lines sent and lines matched, per key and per day (Vietnam time). key_id '' is calls without a key.
+CREATE TABLE IF NOT EXISTS api_usage (
+  key_id   TEXT NOT NULL,
+  day      TEXT NOT NULL,
+  calls    INTEGER NOT NULL DEFAULT 0,
+  lines    INTEGER NOT NULL DEFAULT 0,
+  matched  INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (key_id, day)
+);
+
+-- Lines that matched no brand, for the owner to add aliases. Only the normalised text (lower case, no
+-- accents, digit runs that could be card or account numbers replaced by #), how often, and the first
+-- and last day it came. Nothing about who sent it.
+CREATE TABLE IF NOT EXISTS match_misses (
+  text     TEXT PRIMARY KEY,
+  n        INTEGER NOT NULL DEFAULT 0,
+  first_day TEXT NOT NULL,
+  last_day  TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS match_misses_top ON match_misses (n DESC);
