@@ -99,6 +99,7 @@
     --gold: #93650f;
     --vermilion: #c0321f;
     --plate: #ffffff;
+    --pen: #000000;
     --panel: #f5f5f5;
     --code: #f5f5f5;
     --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #737373;
@@ -141,6 +142,7 @@
     --gold: #e7b14c;
     --vermilion: #d8402c;
     --plate: #ffffff;
+    --pen: #ffffff;
     --panel: #0a0a0a;
     --code: #0a0a0a;
     --tok-k: #ff8a70; --tok-s: #e7c178; --tok-t: #9cc3ff; --tok-c: #737373;
@@ -186,6 +188,15 @@
 .prose-vn .table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); }
 .prose-vn .table-wrap table { margin: 0; } .prose-vn .table-wrap tr:last-child td { border-bottom: 0; }
 .prose-vn b, .prose-vn strong { color: var(--foreground); font-weight: 600; }
+
+/* Margin notes (components/site/margin-note.tsx): words and an arrow in pen, written in once. */
+.mn { color: var(--pen); }
+.mn-words { font-family: 'Playwrite VN', 'Be Vietnam Pro', cursive; font-weight: 400; clip-path: inset(-12px 100% -12px -12px); transition: clip-path 1s cubic-bezier(.45,.05,.55,.95); }
+.mn-arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .55s cubic-bezier(.6,0,.4,1) .85s; }
+.mn-arrow .mn-head { transition-duration: .25s; transition-delay: 1.35s; }
+.mn[data-shown] .mn-words { clip-path: inset(-12px -12px -12px -12px); }
+.mn[data-shown] .mn-arrow path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .mn-words, .mn[data-shown] .mn-words { clip-path: none; } .mn-arrow path { stroke-dashoffset: 0; } }
 
 /* Mask art: a file drawn in the current text colour (line icons, one-colour bank logos). */
 .mask-art { background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }

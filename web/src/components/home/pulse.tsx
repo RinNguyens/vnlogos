@@ -85,7 +85,7 @@ export function Pulse() {
         )}
       />
       <div ref={box}>
-        <div role="group" aria-label={t("Totals since launch", "Tổng từ ngày ra mắt")}
+        <div role="group" id="pulse-totals" aria-label={t("Totals since launch", "Tổng từ ngày ra mắt")}
           className="grid grid-cols-2 gap-px overflow-hidden rounded-[14px] border bg-border sm:grid-cols-4 lg:grid-cols-7">
           {(data ? shown : KEYS).map((k, i, all) => {
             const on = data && k === cur

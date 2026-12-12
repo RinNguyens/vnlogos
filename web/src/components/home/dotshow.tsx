@@ -336,7 +336,7 @@ export function DotShow() {
           >
             {t("Open it", "Mở hình này")} <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </SiteLink>
-          <div role="group" aria-label={t("Logos and icons in the show", "Logo và icon đang trình chiếu")} className="mt-[26px] flex max-w-[290px] flex-wrap gap-x-[7px] gap-y-2 min-[900px]:mt-10">
+          <div role="group" id="ds-picks" aria-label={t("Logos and icons in the show", "Logo và icon đang trình chiếu")} className="mt-[26px] flex max-w-[290px] flex-wrap gap-x-[7px] gap-y-2 min-[900px]:mt-10">
             {list.map((d, i) => (
               <Tooltip key={`${i}-${d.kind}:${d.id}`}>
                 <TooltipTrigger asChild>
