@@ -4,6 +4,7 @@
 import licenseRaw from "../../../LICENSE?raw"
 import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
 import { COMMISSION } from "@/content/commission"
+import { CLAIM } from "@/content/claim"
 import { REPO, banks, brands, dishes, lineCount } from "@/lib/data"
 import type { Lang } from "@/lib/i18n"
 
@@ -33,6 +34,17 @@ const COMMISSION_EN = `
     <h2 id="commission">Commissioned drawings</h2>
     <p>When you order on the <a href="../dat-ve/">commission page</a>, the server keeps the package you chose, what you asked to be drawn, up to five reference links, and the email the files go to. No name, phone number or uploaded file. Once the money arrives, the brief and email are mailed to the maintainer so he can reply to you. The brief and email are deleted from the database 90 days after the files are delivered; the order (its code, amount, page language and the day it was paid) and the transfers SePay reported (amount and transfer note, which usually carries the sender's name as the bank writes it) are kept for the accounts.</p>
     <p>The order code and a secret token are kept in your browser's local storage under <code>vnlogos:commission-order</code>, so the payment page remembers your order. As with sponsor-card orders, the order code is tied to the visit it came from (see minkview above). The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
+`
+
+// Official brand pages (/claim/) send a name, a work email, file links, colours and a note, mailed to the
+// maintainer and kept nowhere else. Described here only while claims are open (`open` in claim.json).
+const CLAIM_VI = `
+    <h2 id="claim">Nhận trang chính chủ</h2>
+    <p>Khi một thương hiệu nhận trang của mình ở trang <a href="../claim/">Nhận trang chính chủ</a>, máy chủ đọc bản ghi DNS TXT <code>_vnlogos-claim</code> trên tên miền của thương hiệu qua DNS công khai của Cloudflare (1.1.1.1), rồi gửi tên người liên hệ, email công việc, các link file, màu và ghi chú cho người duy trì qua email, để duyệt và trả lời. Những thông tin đó không được lưu trong cơ sở dữ liệu hay ở đâu khác trên vnlogos: email gửi người duy trì là bản ghi duy nhất. Mã xác minh không được lưu ở đâu cả: nó được tính lại từ thương hiệu, tên miền và tháng mỗi khi cần.</p>
+`
+const CLAIM_EN = `
+    <h2 id="claim">Official brand pages</h2>
+    <p>When a brand claims its page on the <a href="../claim/">official pages</a> page, the server reads the DNS TXT record <code>_vnlogos-claim</code> on the brand's domain through Cloudflare's public DNS (1.1.1.1), then mails the contact name, work email, file links, colours and note to the maintainer, to review and reply. None of it is stored in a database or anywhere else on vnlogos: the mail to the maintainer is the only record. The verification token is not stored either: it is worked out again from the brand, the domain and the month whenever it is needed.</p>
 `
 
 // The text pages in Vietnamese. The English pages below are the reference text.
@@ -138,7 +150,7 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>Khi bạn rời một trang mở trực tiếp (không tính chuyển trang bên trong site), script gửi thêm một dòng về tốc độ tải của trang đó: bao lâu thì nội dung đầu tiên và khối lớn nhất hiện ra, máy chủ trả lời sau bao lâu, bố cục xê dịch bao nhiêu, và trang phản hồi một cú chạm hay bấm chậm nhất bao lâu. Đó chỉ là các con số thời gian trình duyệt tự đo, không có gì bạn gõ hay bấm vào. Dòng này kèm địa chỉ trang và loại thiết bị, và được lưu cùng chỗ với lượt truy cập.</p>
     <p>Khi bot của một công ty AI (như GPTBot, ClaudeBot hay PerplexityBot, nhận ra qua thông tin trình duyệt mà nó tự khai) tải một trang, máy chủ đếm lượt đó vào minkview: chỉ tên bot, đường dẫn trang, ngày, và trang có trả lỗi hay không. Không có địa chỉ IP. Khi người mở trang thì không có gì thêm được gửi đi.</p>
 
-${COMMISSION.open ? COMMISSION_VI : ""}
+${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Hai cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
     ${tbl(["Khoá", "Ghi nhớ điều gì"], [
@@ -304,7 +316,7 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>When you leave a page you opened directly (not a page change inside the site), the script also sends one line about how fast that page loaded: when the first content and the largest block appeared, how long the server took to answer, how much the layout moved, and the slowest answer to a tap or click. These are timings the browser measures itself, with nothing you typed or clicked on. The line carries the page address and the device type and is stored with the visits.</p>
     <p>When an AI company's bot (such as GPTBot, ClaudeBot or PerplexityBot, recognised by the browser details it sends) fetches a page, the server counts it in minkview: only the bot's name, the page path, the day, and whether the page answered with an error. No IP address. Nothing extra is sent when a person opens a page.</p>
 
-${COMMISSION.open ? COMMISSION_EN : ""}
+${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <h2 id="storage">Stored in your browser</h2>
     <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
     ${tbl(["Key", "What it remembers"], [
