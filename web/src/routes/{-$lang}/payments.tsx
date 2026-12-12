@@ -1,9 +1,10 @@
 // Payment strip maker: pick banks, e-wallets and cards, lay them out as a "We accept" row, and take
-// it away as SVG, PNG, HTML or React. The picks and options live in the address (?l=momo,visa&…),
-// so a strip can be shared as a link. Layout and writers are in lib/strip.ts.
+// it away as SVG, PNG, HTML or React, or embed it as one image from vnlogos.com/strip.svg (drawn by
+// the Worker with the same code, worker/strip.js). The picks and options live in the address
+// (?l=momo,visa&…), so a strip can be shared as a link. Layout and writers are in lib/strip.ts.
 import { useEffect, useMemo, useRef, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowLeftIcon, ArrowRightIcon, CopyIcon, DownloadIcon, LinkIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, CodeXmlIcon, CopyIcon, DownloadIcon, LinkIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Input } from "@/components/ui/input"
@@ -13,12 +14,12 @@ import { SiteLink } from "@/components/site/site-link"
 import { FRAME, SEC, Seg } from "@/components/logo/parts"
 import { copyText, fileText, saveFile } from "@/lib/actions"
 import { svgPng } from "@/lib/cutout"
-import { bankById, banks, brandById, items, search, type Item } from "@/lib/data"
+import { SITE, bankById, banks, brandById, items, search, type Item } from "@/lib/data"
 import { techById, techItems } from "@/lib/tech"
-import { useT } from "@/lib/i18n"
+import { href, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import {
-  DEFAULT_OPTS, GAPS, PER_ROW, PRESETS, SIZES, layout, partOf, readQuery, standaloneSvg, stripHtml, stripReact, stripSvg, svgRatio, writeQuery,
+  DEFAULT_OPTS, GAPS, MAX_LOGOS, MAX_TITLE, PER_ROW, PRESETS, SIZES, layout, partOf, readQuery, standaloneSvg, stripEmbed, stripHtml, stripReact, stripSvg, svgRatio, writeQuery,
   type Part, type StripAlign, type StripBg, type StripOpts, type StripStyle, type StripTone,
 } from "@/lib/strip"
 import { cn } from "@/lib/utils"
@@ -43,6 +44,10 @@ const known = (id: string) => (bankById.get(id)?.logos.color ? true : brandById.
 const POOL: Item[] = [...items.filter((it) => (it.kind === "bank" && it.img) || it.kind === "brand"), ...techItems]
 const PAY_TECH = new Set(techItems.filter((it) => techById.get(it.id)!.categories.includes("payments")).map((it) => it.id))
 
+/** The Worker turns these away in a title (worker/strip.js), so the field never takes them. */
+// eslint-disable-next-line no-control-regex -- control characters are what it removes
+const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g
+
 let ctx: CanvasRenderingContext2D | null = null
 /** The title's width in the SVG's font; a fair guess before the browser can measure. */
 function measure(text: string, size: number) {
@@ -55,6 +60,7 @@ function measure(text: string, size: number) {
 
 function Payments() {
   const t = useT()
+  const lang = useLang()
   const [ids, setIds] = useState<string[]>(DEFAULT_IDS)
   const [o, setO] = useState<StripOpts>(DEFAULT_OPTS)
   const [ratios, setRatios] = useState<Map<string, number>>(() => new Map())
@@ -65,7 +71,7 @@ function Payments() {
   // The address holds the strip: read it once, then keep it up to date.
   useEffect(() => {
     const q = readQuery(location.search)
-    if (q.ids) setIds(q.ids.filter(known))
+    if (q.ids) setIds([...new Set(q.ids.filter(known))])
     setO(q.o)
     setReady(true)
   }, [])
@@ -91,6 +97,7 @@ function Payments() {
   const preview = useMemo(() => stripSvg(L, o, (p) => p.src), [L, o])
   const html = useMemo(() => stripHtml(L, o), [L, o])
   const react = useMemo(() => stripReact(L, o), [L, o])
+  const embed = useMemo(() => stripEmbed(parts, o, t("We accept", "Chấp nhận thanh toán"), `${SITE.slice(0, -1)}${href(lang, "payments/")}`), [parts, o, t, lang])
 
   const move = (i: number, by: number) => setIds((list) => {
     const j = i + by
@@ -100,13 +107,14 @@ function Payments() {
     return next
   })
   const remove = (id: string) => setIds((list) => list.filter((x) => x !== id))
-  const add = (id: string) => setIds((list) => (list.includes(id) ? list : [...list, id].slice(0, 40)))
+  const add = (id: string) => setIds((list) => (list.includes(id) ? list : [...list, id].slice(0, MAX_LOGOS)))
 
   const fail = t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép.")
   const empty = parts.length === 0
   const saveSvgFile = () => standaloneSvg(L, o).then((s) => saveFile(new Blob([s], { type: "image/svg+xml" }), "vnlogos-payments.svg", ["download", "payments"]))
   const savePngFile = () => standaloneSvg(L, o).then((s) => svgPng({ text: s }, L.w * 3)).then((b) => saveFile(b, "vnlogos-payments@3x.png", ["download", "payments"])).catch(() => { /* the SVG still works */ })
   const copySvgText = () => copyText(standaloneSvg(L, o), t("Copied the SVG", "Đã chép SVG"), fail, ["copy-svg", "payments"])
+  const copyEmbed = () => copyText(embed.html, t("Copied the embed code. Paste it in an HTML block.", "Đã chép mã nhúng. Dán vào một khối HTML."), fail, ["copy-code", "payments"])
   const copyLink = () => copyText(location.href, t("Copied the link to this strip", "Đã chép link dải này"), fail, ["copy-url", "payments"])
 
   return (
@@ -144,6 +152,7 @@ function Payments() {
             <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={saveSvgFile}><DownloadIcon className="size-[15px]" /> SVG</Button>
             <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={savePngFile}><DownloadIcon className="size-[15px]" /> PNG @3x</Button>
             <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={copySvgText}><CopyIcon className="size-[15px]" /> {t("Copy SVG", "Chép SVG")}</Button>
+            <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={copyEmbed}><CodeXmlIcon className="size-[15px]" /> {t("Copy embed", "Chép mã nhúng")}</Button>
             <Button variant="ghost" className="h-[34px] sm:ml-auto gap-[7px] px-3 text-[13px]" onClick={copyLink}><LinkIcon className="size-[15px]" /> {t("Copy link", "Chép link")}</Button>
           </div>
         </div>
@@ -173,7 +182,7 @@ function Payments() {
               <Row label={t("Per row", "Mỗi hàng")}><Seg<number> mono label={t("Logos per row", "Số logo mỗi hàng")} value={o.perRow} onChange={(v) => set("perRow", v)} options={PER_ROW.map((n) => [n, n === 0 ? t("All", "Hết") : String(n)])} /></Row>
               <Row label={t("Align", "Căn")}><Seg<StripAlign> label={t("Align", "Căn")} value={o.align} onChange={(v) => set("align", v)} options={[["center", t("Centre", "Giữa")], ["start", t("Left", "Trái")]]} /></Row>
               <Row label={t("Title", "Tiêu đề")}>
-                <Input value={o.title} maxLength={60} onChange={(e) => set("title", e.target.value)} placeholder={t("We accept", "Chấp nhận thanh toán")}
+                <Input value={o.title} maxLength={MAX_TITLE} onChange={(e) => set("title", e.target.value.replace(CONTROL, ""))} placeholder={t("We accept", "Chấp nhận thanh toán")}
                   aria-label={t("Title above the logos", "Tiêu đề trên dải logo")} className="h-8 max-w-[260px] text-[13px]" />
               </Row>
             </div>
@@ -183,7 +192,21 @@ function Payments() {
 
       <section aria-labelledby="h-code" className={SEC}>
         <h2 id="h-code" className="text-[clamp(24px,3vw,32px)] font-semibold tracking-tight">{t("Put it in your site", "Gắn vào trang của bạn")}</h2>
-        <p className="mt-2 mb-6 max-w-[44em] text-[15px] text-muted-foreground">
+        <div id="embed" className="mt-6 scroll-mt-24">
+          <h3 className="text-[18px] font-semibold tracking-tight">{t("Embed it as one image", "Nhúng thành một ảnh")}</h3>
+          <p className="mt-2 mb-4 max-w-[44em] text-[15px] text-muted-foreground">
+            {t("No package to install and no files to upload: one image address draws this strip, with every logo inside the image. It suits shop builders that take a bit of HTML, like Haravan, Sapo, WordPress and Shopify. Change the strip above and the code follows.",
+              "Không cần cài gói hay tải file lên: một địa chỉ ảnh vẽ đúng dải này, logo nằm sẵn trong ảnh. Hợp với các nền tảng làm shop nhận một đoạn HTML như Haravan, Sapo, WordPress, Shopify. Sửa dải ở trên thì code đổi theo.")}
+          </p>
+          {empty ? null : <CodeTabs className="[&>pre]:max-h-[260px]" panes={[
+            { tab: "HTML", code: embed.html, note: t(
+              <>Haravan, Sapo: in the page or theme editor, switch the text box to HTML (the <code>&lt;&gt;</code> button) and paste. WordPress: a <code>Custom HTML</code> block. Shopify: a <code>Custom Liquid</code> section. The image links back to this maker; please keep the link.</>,
+              <>Haravan, Sapo: trong trình sửa trang hoặc giao diện, chuyển ô soạn thảo sang HTML (nút <code>&lt;&gt;</code>) rồi dán. WordPress: khối <code>HTML tùy chỉnh</code> (Custom HTML). Shopify: mục <code>Custom Liquid</code>. Ảnh có link về trang tạo dải này, mong bạn giữ link.</>) },
+            { tab: "Markdown", code: embed.md, plain: true, note: t("For a README, a forum post, Notion or anything else that takes Markdown.", "Cho README, bài đăng diễn đàn, Notion hay bất cứ chỗ nào nhận Markdown.") },
+          ]} />}
+        </div>
+        <h3 className="mt-10 text-[18px] font-semibold tracking-tight">{t("Or build it from the files", "Hoặc dựng từ file logo")}</h3>
+        <p className="mt-2 mb-4 max-w-[44em] text-[15px] text-muted-foreground">
           {t(<>The HTML loads the files from the jsDelivr CDN. The React code uses the <code className="font-mono text-[0.9em]">vnlogos</code> package, so the logos ship with your app (<SiteLink to="docs/#components" className="underline underline-offset-3">components</SiteLink>).</>,
             <>Code HTML lấy file từ CDN jsDelivr. Code React dùng gói <code className="font-mono text-[0.9em]">vnlogos</code>, logo đi kèm app của bạn (<SiteLink to="docs/#components" className="underline underline-offset-3">component</SiteLink>).</>)}
         </p>
