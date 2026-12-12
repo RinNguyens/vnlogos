@@ -4,9 +4,9 @@
 // the site's data and what only the browser does. The SVG points at the site's files for the
 // preview; the download swaps them for data URIs so the file stands alone and draws on a canvas for
 // the PNG.
-import { CDN, bankById, brandById } from "@/lib/data"
+import { CDN, SITE, bankById, brandById } from "@/lib/data"
 import { techById, techFile } from "@/lib/tech"
-import { esc, needsRing, partFrom, stripSvg, titleSize, type Catalog, type Layout, type Part, type StripOpts } from "@/lib/strip-core"
+import { esc, guessWidth, layout, needsRing, partFrom, stripSvg, titleSize, writeQuery, type Catalog, type Layout, type Part, type StripOpts } from "@/lib/strip-core"
 
 export * from "@/lib/strip-core"
 
@@ -106,3 +106,20 @@ export function stripReact(L: Layout, o: StripOpts): string {
   return out.join("\n")
 }
 
+/** Where the Worker draws a strip as one self-contained image (worker/strip.js). */
+export const STRIP_IMAGE = `${SITE}strip.svg`
+
+/**
+ * The strip as one image from /strip.svg, in a link back to the maker: HTML and Markdown for shops
+ * that can't install a package (Haravan, Sapo, WordPress, Shopify). Sized with the Worker's own
+ * title guess, so the width and height match the image it sends. `lead` heads the alt text when the
+ * strip has no title; `page` is the maker's address.
+ */
+export function stripEmbed(parts: Part[], o: StripOpts, lead: string, page: string) {
+  const L = layout(parts, o, guessWidth)
+  const src = `${STRIP_IMAGE}${writeQuery(parts.map((p) => p.id), o)}`
+  const alt = `${o.title.trim() || lead}: ${parts.map((p) => p.name).join(", ")}`
+  const html = `<a href="${page}"><img src="${esc(src)}" alt="${esc(alt)}" width="${L.w}" height="${L.h}"></a>`
+  const md = `[![${alt.replace(/[[\]\\]/g, "\\$&")}](${src})](${page})`
+  return { src, html, md, w: L.w, h: L.h }
+}
