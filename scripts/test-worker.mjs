@@ -1484,3 +1484,268 @@ test("/api/address: public and cached at the edge, one copy per normalised query
   const missing = await get(env, "/api/address/wards/99999");
   assert.match(missing.headers.get("cache-control"), /^public/, "a code that is no ward stays no ward until the list changes");
 });
+
+// ---------- Official brand pages: claims by DNS (worker/claim.js) ----------
+
+// The settings object the Worker reads (same module), opened and closed by each test.
+const claim = (await import(new URL("web/src/content/claim.json", root))).default;
+const CLAIM_SECRET = "test-claim-secret";
+const GS25 = "gs25.com.vn"; // from https://gs25.com.vn/vi in data/brands.json
+const RECORD = `${claim.record}.${GS25}`;
+
+/** What the Worker should hand out: the first 32 hex digits of HMAC-SHA256(secret, brand|domain|YYYY-MM). */
+const claimTok = (brand, domain, ym, secret = CLAIM_SECRET) => createHmac("sha256", secret).update(`${brand}|${domain}|${ym}`).digest("hex").slice(0, 32);
+/** The month in Vietnam (UTC+7) of the mocked clock, `back` months ago. */
+const vnMonth = (back = 0) => { const vn = new Date(Date.now() + 7 * 3600e3); return new Date(Date.UTC(vn.getUTCFullYear(), vn.getUTCMonth() - back, 1)).toISOString().slice(0, 7); };
+
+async function withClaim(change, fn) {
+  const before = structuredClone(claim);
+  Object.assign(claim, change);
+  try { await fn(); } finally { for (const k of Object.keys(claim)) delete claim[k]; Object.assign(claim, before); }
+}
+const claimOpen = (fn) => withClaim({ open: true }, fn);
+const claimEnv = (extra = {}) => fresh({ CLAIM_SECRET, CLAIM_LIMIT: { limit: async () => ({ success: true }) }, ...extra });
+
+/** DNS over HTTPS as Cloudflare's JSON API answers it: `zone` maps a name to its TXT strings, a Status, or an HTTP error. */
+function doh(zone = {}) {
+  const calls = [];
+  const fetch = async (input, init = {}) => {
+    const u = new URL(String(input instanceof Request ? input.url : input));
+    calls.push({ url: u, accept: new Headers(init.headers).get("accept") });
+    if (u.origin + u.pathname !== "https://cloudflare-dns.com/dns-query") return new Response("not stubbed", { status: 599 });
+    const name = u.searchParams.get("name"), z = zone[name];
+    if (z === 500) return new Response("down", { status: 500 });
+    if (z === undefined) return Response.json({ Status: 3, Question: [{ name, type: 16 }] });
+    if (typeof z === "number") return Response.json({ Status: z });
+    return Response.json({ Status: 0, Answer: z.map((data) => ({ name, type: 16, TTL: 300, data: data.startsWith('"') ? data : `"${data}"` })) });
+  };
+  return { fetch, calls };
+}
+
+async function claimCall(env, path, body, { origin = SITE, method = "POST", ip = "203.0.113.7" } = {}) {
+  const later = [];
+  const init = { method, headers: { origin, "content-type": "application/json", "cf-connecting-ip": ip } };
+  if (method === "POST") init.body = typeof body === "string" ? body : JSON.stringify(body ?? {});
+  const res = await worker.fetch(new Request(SITE + path, init), env, { waitUntil: (p) => later.push(p) });
+  await Promise.all(later);
+  return { res, data: await res.json() };
+}
+const claimForm = (fields = {}) => ({
+  brand: "gs25", domain: GS25, name: "Nguyễn Thị Lan", email: "lan.nguyen@gs25.com.vn", lang: "vi", agree: true,
+  files: `https://gs25.com.vn/press/gs25-logo.svg\nhttps://cdn.gs25.com.vn/brand/tile.PNG`, presskit: "https://gs25.com.vn/press/",
+  colours: "#0a8fd1, 00A0E9", note: "Logo mới từ tháng 6/2026.\n\n\n\nMàu xanh đậm hơn.", ...fields,
+});
+const tableRows = (env) => env.DB.raw.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()
+  .reduce((n, t) => n + env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM "${t.name}"`).get().n, 0);
+
+test("claim: while `open` is false, every claim route is refused and DNS is never asked", async () => {
+  assert.equal(claim.open, false, "the committed settings keep claims closed until Rin opens them");
+  const env = claimEnv(), dns = doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth())] });
+  await withFetch(dns, async () => {
+    for (const p of ["token", "check", "submit"]) {
+      const { res, data } = await claimCall(env, `/api/claim/${p}`, claimForm());
+      assert.equal(res.status, 403, p);
+      assert.equal(data.error, "closed");
+    }
+  });
+  assert.equal(dns.calls.length, 0);
+  assert.equal(env.mails.length, 0);
+});
+
+test("claim: without CLAIM_SECRET it is not set up (503); POST only, from the site only; unknown paths 404", () => claimOpen(async () => {
+  const noSecret = claimEnv({ CLAIM_SECRET: undefined });
+  const { res, data } = await claimCall(noSecret, "/api/claim/token", { brand: "gs25" });
+  assert.equal(res.status, 503);
+  assert.match(data.error, /not set up/);
+  const env = claimEnv();
+  assert.equal((await claimCall(env, "/api/claim/token", null, { method: "GET" })).res.status, 405);
+  assert.equal((await claimCall(env, "/api/claim/token", { brand: "gs25" }, { origin: "https://evil.example" })).res.status, 403);
+  assert.equal((await claimCall(env, "/api/claim/nothing", { brand: "gs25" })).res.status, 404);
+  assert.equal((await claimCall(env, "/api/claim/token", "brand=gs25")).res.status, 400, "JSON only");
+  assert.equal((await claimCall(env, "/api/claim/token", "[]")).res.status, 400);
+}));
+
+test("claim token: an HMAC of brand, domain and month, as a TXT record on the brand's own domain", () => claimOpen(async () => {
+  const env = claimEnv();
+  const { res, data } = await claimCall(env, "/api/claim/token", { brand: "gs25" });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("cache-control"), "no-store");
+  const tok = claimTok("gs25", GS25, vnMonth());
+  assert.deepEqual(data, { brand: "gs25", name: "GS25", domain: GS25, domains: [GS25], record: { type: "TXT", name: `_vnlogos-claim.${GS25}`, value: `vnlogos-claim=${tok}` } });
+  assert.match(tok, /^[0-9a-f]{32}$/);
+  // The same brand and domain give the same token all month; anything else, another one.
+  assert.equal((await claimCall(env, "/api/claim/token", { brand: "gs25", domain: `https://www.${GS25.toUpperCase()}/` })).data.record.value, data.record.value, "www., case and a URL are read as the domain");
+  assert.notEqual(claimTok("gs25", GS25, vnMonth(1)), tok);
+  assert.notEqual(claimTok("gs25", GS25, vnMonth(), "another-secret"), tok);
+  const other = await claimCall(claimEnv({ CLAIM_SECRET: "another-secret" }), "/api/claim/token", { brand: "gs25" });
+  assert.notEqual(other.data.record.value, data.record.value, "a new secret voids old tokens");
+  // Banks claim with their homepage.
+  const vcb = await claimCall(env, "/api/claim/token", { brand: "vcb" });
+  assert.equal(vcb.res.status, 200);
+  assert.equal(vcb.data.domain, "vietcombank.com.vn");
+  assert.equal(vcb.data.record.value, `vnlogos-claim=${claimTok("vcb", "vietcombank.com.vn", vnMonth())}`);
+  // Refused: another domain, a brand with no website, an id that isn't a brand or bank (dishes can't be claimed).
+  const wrong = await claimCall(env, "/api/claim/token", { brand: "gs25", domain: "gs25-fake.com" });
+  assert.equal(wrong.res.status, 400);
+  assert.deepEqual(wrong.data, { error: "domain", domains: [GS25] });
+  assert.equal((await claimCall(env, "/api/claim/token", { brand: "gs25", domain: "evil.gs25.com.vn" })).data.error, "domain", "not even a subdomain");
+  assert.equal((await claimCall(env, "/api/claim/token", { brand: "mixue" })).data.error, "no-domain");
+  assert.equal((await claimCall(env, "/api/claim/token", { brand: "pho-bo" })).res.status, 404);
+  assert.equal((await claimCall(env, "/api/claim/token", { brand: "nope" })).data.error, "brand");
+}));
+
+test("claim check: reads _vnlogos-claim.<domain> over DoH: match, wrong token, last month's, none, wrong domain", () => claimOpen(async () => {
+  const env = claimEnv();
+  const ask = (zone, body = { brand: "gs25", domain: GS25 }) => { const dns = doh(zone); return withFetch(dns, async () => ({ ...(await claimCall(env, "/api/claim/check", body)), dns })); };
+
+  const ok = await ask({ [RECORD]: ["v=spf1 -all", claim.prefix + claimTok("gs25", GS25, vnMonth())] });
+  assert.equal(ok.res.status, 200);
+  assert.deepEqual(ok.data, { ok: true, brand: "gs25", domain: GS25 });
+  assert.equal(ok.dns.calls.length, 1);
+  assert.equal(ok.dns.calls[0].url.searchParams.get("name"), RECORD);
+  assert.equal(ok.dns.calls[0].url.searchParams.get("type"), "TXT");
+  assert.equal(ok.dns.calls[0].accept, "application/dns-json");
+
+  const wrong = await ask({ [RECORD]: [claim.prefix + claimTok("circle-k", GS25, vnMonth())] });
+  assert.equal(wrong.res.status, 409);
+  assert.deepEqual(wrong.data, { error: "dns-wrong", record: RECORD });
+  assert.equal((await ask({ [RECORD]: [claim.prefix + "0".repeat(32)] })).data.error, "dns-wrong");
+
+  const last = await ask({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth(1))] });
+  assert.equal(last.res.status, 200, "last month's token still counts");
+  assert.equal((await ask({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth(2))] })).data.error, "dns-wrong", "not the month before");
+
+  // A long record split in two quoted strings, in upper case: still the token.
+  const t = claimTok("gs25", GS25, vnMonth()).toUpperCase();
+  assert.equal((await ask({ [RECORD]: [`"${claim.prefix}${t.slice(0, 10)}" "${t.slice(10)}"`] })).res.status, 200);
+
+  const none = await ask({});
+  assert.equal(none.res.status, 409);
+  assert.equal(none.data.error, "dns-missing");
+  assert.equal((await ask({ [RECORD]: ["google-site-verification=abc"] })).data.error, "dns-missing");
+
+  // The right record on a domain that isn't the brand's proves nothing: refused before DNS is asked.
+  const elsewhere = await ask({ ["_vnlogos-claim.gs25-fake.com"]: [claim.prefix + claimTok("gs25", "gs25-fake.com", vnMonth())] }, { brand: "gs25", domain: "gs25-fake.com" });
+  assert.equal(elsewhere.res.status, 400);
+  assert.equal(elsewhere.data.error, "domain");
+  assert.equal(elsewhere.dns.calls.length, 0);
+
+  assert.equal((await ask({ [RECORD]: 500 })).res.status, 502, "DNS down");
+  assert.equal((await ask({ [RECORD]: 2 })).data.error, "dns-lookup", "SERVFAIL");
+}));
+
+test("claim check: a record added on the last day of the month still works on the first of the next (Vietnam time)", () => claimOpen(async () => {
+  const env = claimEnv();
+  const added = claimTok("gs25", GS25, "2030-03");
+  mock.timers.setTime(Date.parse("2030-03-31T18:30:00Z")); // 01:30 on 1 April in Vietnam
+  assert.equal(vnMonth(), "2030-04");
+  const { res } = await withFetch(doh({ [RECORD]: [claim.prefix + added] }), () => claimCall(env, "/api/claim/check", { brand: "gs25", domain: GS25 }));
+  assert.equal(res.status, 200);
+}));
+
+test("claim submit: checks DNS again, mails Rin everything with a reply-to, answers a reference, stores nothing", () => claimOpen(async () => {
+  const env = claimEnv();
+  const dns = doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth())] });
+  const { res, data } = await withFetch(dns, () => claimCall(env, "/api/claim/submit", claimForm()));
+  assert.equal(res.status, 200);
+  assert.match(data.ref, /^CLM\d{6}$/);
+  assert.equal(data.brand, "gs25");
+  assert.equal(data.domain, GS25);
+  assert.equal(data.message, claim.copy.received.vi.replace("{ref}", data.ref).replace("{days}", String(claim.reviewDays)));
+  assert.equal(dns.calls.length, 1, "the record is read again at submit");
+  assert.equal(tableRows(env), 0, "nothing in D1");
+
+  assert.equal(env.mails.length, 1);
+  const [m] = env.mails;
+  assert.equal(m.to, "owner@example.com");
+  assert.equal(m.replyTo, "lan.nguyen@gs25.com.vn");
+  assert.match(m.subject, /GS25/);
+  assert.ok(m.subject.includes(GS25) && m.subject.includes(data.ref));
+  for (const s of ["https://vnlogos.com/vi/logo/gs25/", RECORD, "Nguyễn Thị Lan", "https://gs25.com.vn/press/gs25-logo.svg", "https://cdn.gs25.com.vn/brand/tile.PNG",
+    "https://gs25.com.vn/press/", "#0A8FD1, #00A0E9", "nền #0A8FD1, chữ #FFFFFF", "Logo mới từ tháng 6/2026.\n\nMàu xanh đậm hơn.", "data/brands.json"])
+    assert.ok(m.text.includes(s), `the mail has ${s}`);
+  assert.ok(m.text.includes(`"verified": {\n  "domain": "${GS25}",\n  "date": "2030-03-10",\n  "guidelines": "https://gs25.com.vn/press/"\n}`), "ready to paste");
+
+  // English, a bank, a press kit off the brand's site, and no file links: fine, flagged in the mail.
+  const vcb = doh({ "_vnlogos-claim.vietcombank.com.vn": [claim.prefix + claimTok("vcb", "vietcombank.com.vn", vnMonth())] });
+  const en = await withFetch(vcb, () => claimCall(env, "/api/claim/submit", claimForm({ brand: "vcb", domain: "vietcombank.com.vn", email: "brand@vietcombank.com.vn", files: [], presskit: "https://drive.example.com/kit", colours: "", lang: "en" })));
+  assert.equal(en.res.status, 200);
+  assert.ok(en.data.message.startsWith("Received, reference"));
+  assert.ok(env.mails[1].text.includes("ngoài tên miền"));
+  assert.ok(env.mails[1].text.includes("data/banks.json"));
+  assert.ok(!env.mails[1].text.includes("guidelines"), "a press kit off the brand's site is not offered as its guidelines");
+}));
+
+test("claim submit: bad details are refused with the field, and nothing is mailed", () => claimOpen(async () => {
+  const env = claimEnv();
+  const dns = doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth())] });
+  await withFetch(dns, async () => {
+    for (const [fields, error] of [
+      [{ name: "L" }, "name"],
+      [{ email: "lan" }, "email"],
+      [{ email: "lan@gmail.com" }, "email-domain"],
+      [{ email: "lan@gs25-fake.com.vn" }, "email-domain"],
+      [{ email: "lan@com.vn" }, "email-domain"],
+      [{ files: "https://evil.example/gs25.svg" }, "files"],
+      [{ files: "http://gs25.com.vn/logo.svg" }, "files"],
+      [{ files: "https://gs25.com.vn/logo.jpg" }, "files"],
+      [{ files: "https://gs25.com.vn/logo.svg?x=1 not-a-link" }, "files"],
+      [{ files: Array.from({ length: claim.maxFiles + 1 }, (_, i) => `https://gs25.com.vn/${i}.png`) }, "files"],
+      [{ files: "", presskit: "" }, "files"],
+      [{ presskit: "javascript:alert(1)" }, "presskit"],
+      [{ colours: "#0A8FD1, blue" }, "colours"],
+      [{ colours: "#0A8FD" }, "colours"],
+      [{ colours: Array.from({ length: claim.maxColours + 1 }, (_, i) => `#00000${i}`) }, "colours"],
+      [{ agree: "yes" }, "agree"],
+      [{ domain: "gs25-fake.com" }, "domain"],
+    ]) {
+      const { res, data } = await claimCall(env, "/api/claim/submit", claimForm(fields));
+      assert.equal(res.status, 400, JSON.stringify(fields));
+      assert.equal(data.error, error, JSON.stringify(fields));
+    }
+  });
+  assert.equal(env.mails.length, 0);
+  // Accepted: a mailbox on a subdomain, colours without # in any case, a note cut to noteMax.
+  const ok = await withFetch(dns, () => claimCall(env, "/api/claim/submit", claimForm({ email: "Brand@Marketing.GS25.com.vn", colours: ["0a8fd1"], note: "x".repeat(claim.noteMax + 50) })));
+  assert.equal(ok.res.status, 200);
+  assert.equal(env.mails[0].replyTo, "brand@marketing.gs25.com.vn");
+  assert.ok(env.mails[0].text.includes("#0A8FD1"));
+  assert.ok(env.mails[0].text.includes("x".repeat(claim.noteMax)) && !env.mails[0].text.includes("x".repeat(claim.noteMax + 1)));
+  // shop.tiktok.com is claimed with a @tiktok.com address.
+  const tiktok = doh({ "_vnlogos-claim.shop.tiktok.com": [claim.prefix + claimTok("tiktok-shop", "shop.tiktok.com", vnMonth())] });
+  const tk = await withFetch(tiktok, () => claimCall(env, "/api/claim/submit", claimForm({ brand: "tiktok-shop", domain: "shop.tiktok.com", email: "brand@tiktok.com", files: "https://sf.tiktok.com/logo.svg" })));
+  assert.equal(tk.res.status, 200);
+}));
+
+test("claim submit: without the record, or when the mail can't go, nothing is claimed", () => claimOpen(async () => {
+  const env = claimEnv();
+  const gone = await withFetch(doh({}), () => claimCall(env, "/api/claim/submit", claimForm()));
+  assert.equal(gone.res.status, 409);
+  assert.equal(gone.data.error, "dns-missing");
+  const wrong = await withFetch(doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth(3))] }), () => claimCall(env, "/api/claim/submit", claimForm()));
+  assert.equal(wrong.data.error, "dns-wrong");
+  assert.equal(env.mails.length, 0);
+  // The mail is the only record: if it fails, the claimant is told, not handed a reference.
+  const broken = claimEnv({ EMAIL: { send: async () => { throw new Error("not verified"); } } });
+  const res = await withFetch(doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth())] }), () => claimCall(broken, "/api/claim/submit", claimForm()));
+  assert.equal(res.res.status, 502);
+  assert.equal(res.data.error, "mail");
+  assert.equal(res.data.ref, undefined);
+  const noMail = await withFetch(doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth())] }), () => claimCall(claimEnv({ NOTIFY_EMAIL: undefined }), "/api/claim/submit", claimForm()));
+  assert.equal(noMail.res.status, 503);
+}));
+
+test("claim: the rate limit answers 429 per address before any work, on every route", () => claimOpen(async () => {
+  const keys = [];
+  const env = claimEnv({ CLAIM_LIMIT: { limit: async ({ key }) => (keys.push(key), { success: false }) } });
+  const dns = doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth())] });
+  await withFetch(dns, async () => {
+    for (const p of ["token", "check", "submit"]) {
+      const { res } = await claimCall(env, `/api/claim/${p}`, claimForm(), { ip: "198.51.100.9" });
+      assert.equal(res.status, 429, p);
+    }
+  });
+  assert.deepEqual(keys, ["198.51.100.9", "198.51.100.9", "198.51.100.9"]);
+  assert.equal(dns.calls.length, 0);
+  assert.equal(env.mails.length, 0);
+}));
