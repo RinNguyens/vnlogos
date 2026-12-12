@@ -1,13 +1,15 @@
 // /sponsor/done/?code=VNL…&t=…: after payment. The buyer fills in the card (name, link, one line,
 // email) and either picks their logo from the library, which puts the card up right away, or
 // uploads it, which mails it to the owner to redraw; they come back to the same link to pick the
-// redrawn logo. The link is also how they edit the card later. Server: worker/sponsor.js.
+// redrawn logo. Once the card exists the same link opens its manage page (sponsor-dashboard.tsx):
+// views and clicks, renewing, the Di sản packs, a badge, editing and taking it down. Server: worker/sponsor.js.
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, CheckCircle2Icon, LoaderIcon, UploadIcon } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useState } from "react"
 import { LogoPicker } from "@/components/site/logo-picker"
 import { SiteLink } from "@/components/site/site-link"
 import { SponsorTile } from "@/components/site/sponsor-card"
+import { SponsorDashboard } from "@/components/site/sponsor-dashboard"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { Steps } from "@/components/site/sponsor-steps"
 import { Input } from "@/components/ui/input"
@@ -46,20 +48,25 @@ function Done() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [result, setResult] = useState<{ status: "live" | "waiting"; card: Sponsor } | null>(null)
+  const [editing, setEditing] = useState(false)
 
-  useEffect(() => {
-    const q = new URLSearchParams(location.search)
-    const k = q.get("code") && q.get("t") ? { code: q.get("code")!, token: q.get("t")! } : savedOrder()
-    if (!k) return setState("missing")
-    setKey(k)
+  const load = useCallback((k: { code: string; token: string }) =>
     orderStatus(k.code, k.token).then((s) => {
       setSt(s)
       setState("ready")
       if (s.status === "paid") forgetOrder()
       const c = s.sponsor
       if (c) setF({ name: c.name, url: c.url, tagline: c.tagline.vi || c.tagline.en, email: c.email, logo: c.logo })
-    }, () => setState("missing"))
-  }, [])
+    }, () => setState("missing")), [])
+
+  useEffect(() => {
+    const q = new URLSearchParams(location.search)
+    const k = q.get("code") && q.get("t") ? { code: q.get("code")!, token: q.get("t")! } : savedOrder()
+    if (!k) return setState("missing")
+    setKey(k)
+    load(k)
+  }, [load])
+  const reload = useCallback(() => { if (key) load(key) }, [key, load])
 
   // The chosen image, for the preview card and the drop zone (a PDF has no picture to show).
   useEffect(() => {
@@ -94,6 +101,8 @@ function Done() {
     try {
       const r = await submitCard(form)
       setResult(r)
+      setEditing(false)
+      load(key)
       window.scrollTo({ top: 0, behavior: "smooth" })
     } catch (err) {
       const c = err instanceof ApiError ? err.code : "server"
@@ -133,11 +142,14 @@ function Done() {
                 : t("Your file went to vnlogos. Once the redrawn logo is in the library, you'll get an email: come back to this page and pick it, and the card goes up for its full time.", "File đã gửi tới vnlogos. Khi logo vẽ lại có trong thư viện, bạn sẽ nhận email: quay lại trang này chọn logo đó, thẻ lên và chạy đủ thời gian.")}
             </p>
             {key && <KeepLink code={key.code} token={key.token} className="mt-4" />}
-            <button type="button" onClick={() => setResult(null)} className="mt-4 text-[13px] underline underline-offset-2">{t("Edit the card", "Sửa thẻ")}</button>
+            <button type="button" onClick={() => setResult(null)} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-primary">{t("Open the manage page", "Mở trang quản lý thẻ")} <ArrowRightIcon className="size-4" aria-hidden="true" /></button>
           </div>
         </div>
       </Shell>
     )
+
+  if (st.sponsor && key && !editing)
+    return <Shell manage><SponsorDashboard st={st} k={key} onEdit={() => { setEditing(true); window.scrollTo({ top: 0 }) }} reload={reload} /></Shell>
 
   const preview: Sponsor = { id: "preview", name: f.name || t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: mode === "library" ? f.logo : fileUrl, tagline: { en: f.tagline, vi: f.tagline }, from: "", to: "" }
   const field = (k: keyof typeof f, label: string, props: React.ComponentProps<"input"> = {}) => (
@@ -149,6 +161,7 @@ function Done() {
 
   return (
     <Shell>
+      {st.sponsor && <button type="button" onClick={() => setEditing(false)} className="mt-3 text-[13px] underline underline-offset-2">{t("← Back to the manage page", "← Về trang quản lý thẻ")}</button>}
       <p className="mt-3 max-w-[40em] text-[15px] text-muted-foreground">
         {st.sponsor?.status === "live"
           ? t(`Your card is live until ${promoDate(st.sponsor.to, false)}. Change anything below.`, `Thẻ đang chạy đến ${promoDate(st.sponsor.to, true)}. Sửa bất cứ gì bên dưới.`)
@@ -223,12 +236,12 @@ function Done() {
   )
 }
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ children, manage = false }: { children: React.ReactNode; manage?: boolean }) {
   const t = useT()
   return (
     <main id="main" className="mx-auto min-h-[60vh] max-w-[1180px] border-x px-5 py-12 sm:px-8 lg:px-12">
-      <h1 className="text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{t("Your sponsor card", "Thẻ tài trợ của bạn")}</h1>
-      <Steps at={3} />
+      <h1 className="text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{manage ? t("Manage your sponsor card", "Quản lý thẻ tài trợ") : t("Your sponsor card", "Thẻ tài trợ của bạn")}</h1>
+      {!manage && <Steps at={3} />}
       {children}
     </main>
   )
