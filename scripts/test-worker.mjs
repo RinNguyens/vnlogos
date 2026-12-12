@@ -1,8 +1,9 @@
-// Tests for the Worker (worker/index.js, worker/sponsor.js, worker/commission.js, worker/match.js): sponsor-card
-// orders, SePay payments, the card form, slots, the owner's turn-off link, hand-drawn sets from /dat-ve/
-// (closed, open, full, paid), the /stats sign-in and /e counter, and
+// Tests for the Worker (worker/index.js, worker/sponsor.js, worker/commission.js, worker/match.js,
+// worker/address.js): sponsor-card orders, SePay payments, the card form, slots, the owner's turn-off
+// link, hand-drawn sets from /dat-ve/ (closed, open, full, paid), the /stats sign-in and /e counter, and
 // /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
-// /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
+// /api/address with its search, lists, ward, check, strict input, CORS, limits, use per key and edge
+// cache, /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
 // every parameter, escaping and caching.
 // Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
@@ -1222,4 +1223,264 @@ test("/api/open.json: made-up numbers under wrangler dev, marked as a sample", a
   assert.equal(j.daily.length, 30);
   assert.equal(res.headers.get("cache-control"), "public, max-age=300");
   assert.equal(stub.calls.length, 0, "nothing asked of the real sources");
+});
+
+// ---------- /api/address: provinces and wards for shops that can't npm install ----------
+
+const book = await import(new URL("dist/address.js", root));
+const { MAX_Q, MAX_LIMIT } = await import(new URL("worker/address.js", root));
+const get = (env, path, init) => api(env, path, init);
+const json = async (env, path, init) => { const res = await get(env, path, init); return { res, body: await res.json() }; };
+const bearer = (k) => ({ headers: { authorization: `Bearer ${k.key}` } });
+
+test("/api/address: wards by name without accents, in one province or all, best first", async () => {
+  const env = fresh();
+  const { res, body } = await json(env, "/api/address?q=ben%20thanh&province=79&limit=10");
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
+  assert.match(res.headers.get("content-type"), /^application\/json/);
+  assert.deepEqual(body.asOf, book.asOf);
+  assert.equal(body.q, "ben thanh");
+  assert.equal(body.province, "79");
+  assert.equal(body.wards[0].code, "26743");
+  assert.deepEqual(body.wards[0], { code: "26743", name: "Bến Thành", fullName: "Phường Bến Thành", type: "phường", provinceCode: "79", provinceName: "Hồ Chí Minh" });
+  assert.equal(body.count, body.wards.length);
+  // The same as the package's search(), accents typed or not.
+  const same = await json(env, "/api/address?q=B%E1%BA%BFn%20Th%C3%A0nh&province=79");
+  assert.deepEqual(same.body.wards.map((w) => w.code), book.search("Bến Thành", { province: "79", limit: 10 }).map((w) => w.code));
+  const all = await json(env, "/api/address?q=ba%20dinh&limit=3");
+  assert.equal(all.body.province, null);
+  assert.equal(all.body.wards[0].code, "00004");
+  assert.ok(all.body.wards.length <= 3);
+  const byCode = await json(env, "/api/address?q=26743");
+  assert.equal(byCode.body.wards[0].name, "Bến Thành", "a ward's code finds it too");
+  assert.equal((await json(env, "/api/address?q=ba%20dinh")).body.wards.length <= 10, true, "ten by default");
+  const none = await json(env, "/api/address?q=zzzz%20qqqq");
+  assert.equal(none.res.status, 200);
+  assert.deepEqual(none.body.wards, []);
+  const nowhere = await json(env, "/api/address?q=ben%20thanh&province=99");
+  assert.equal(nowhere.res.status, 404);
+  assert.match(nowhere.body.error, /No province with code 99/);
+  assert.deepEqual(nowhere.body.asOf, book.asOf);
+});
+
+test("/api/address/provinces: the 34, a search that knows the old names, one province and its wards", async () => {
+  const env = fresh();
+  const list = await json(env, "/api/address/provinces");
+  assert.equal(list.res.status, 200);
+  assert.equal(list.body.count, 34);
+  assert.deepEqual(list.body.provinces.map((p) => p.code), book.provinces().map((p) => p.code));
+  assert.deepEqual(list.body.asOf, book.asOf);
+  const old = await json(env, "/api/address/provinces?q=binh%20duong");
+  assert.equal(old.body.provinces[0].code, "79", "Bình Dương is in Hồ Chí Minh now");
+  const one = await json(env, "/api/address/provinces/79");
+  assert.equal(one.body.province.name, "Hồ Chí Minh");
+  assert.equal(one.body.wardCount, book.wards("79").length);
+  const wards = await json(env, "/api/address/provinces/79/wards");
+  assert.equal(wards.res.status, 200);
+  assert.equal(wards.body.province.code, "79");
+  assert.equal(wards.body.count, book.wards("79").length);
+  assert.deepEqual(wards.body.wards.map((w) => w.code), book.wards("79").map((w) => w.code));
+  assert.ok(wards.body.wards.every((w) => w.provinceCode === "79" && w.provinceName === "Hồ Chí Minh"));
+  assert.equal((await get(env, "/api/address/provinces/99")).status, 404);
+  assert.equal((await get(env, "/api/address/provinces/99/wards")).status, 404);
+  assert.equal((await get(env, "/api/address/provinces/79/")).status, 200, "a trailing slash is the same address");
+});
+
+test("/api/address/wards/<code>: one ward with its province, 404 for a code that isn't one", async () => {
+  const env = fresh();
+  const { res, body } = await json(env, "/api/address/wards/26743");
+  assert.equal(res.status, 200);
+  assert.equal(body.ward.fullName, "Phường Bến Thành");
+  assert.equal(body.province.code, "79");
+  assert.deepEqual(body.asOf, book.asOf);
+  assert.equal((await json(env, "/api/address/wards/00004")).body.province.name, "Hà Nội");
+  const gone = await json(env, "/api/address/wards/99999");
+  assert.equal(gone.res.status, 404);
+  assert.match(gone.body.error, /No ward with code 99999/);
+  assert.deepEqual(gone.body.asOf, book.asOf);
+});
+
+test("/api/address/check: ok for a ward in its province, else the reason", async () => {
+  const env = fresh();
+  const ok = await json(env, "/api/address/check?province=79&ward=26743");
+  assert.equal(ok.res.status, 200);
+  assert.equal(ok.body.ok, true);
+  assert.equal(ok.body.province.code, "79");
+  assert.equal(ok.body.ward.code, "26743");
+  assert.deepEqual(ok.body.asOf, book.asOf);
+
+  const elsewhere = await json(env, "/api/address/check?province=01&ward=26743");
+  assert.equal(elsewhere.res.status, 200, "a wrong pair is an answer, not a bad request");
+  assert.equal(elsewhere.body.ok, false);
+  assert.equal(elsewhere.body.reason, "ward-not-in-province");
+  assert.equal(elsewhere.body.province, "01");
+  assert.equal(elsewhere.body.ward, "26743");
+  assert.equal(elsewhere.body.wardProvince.code, "79");
+  assert.match(elsewhere.body.message, /Phường Bến Thành \(26743\) is in Thành phố Hồ Chí Minh \(79\), not Thành phố Hà Nội \(01\)/);
+  assert.match(elsewhere.body.messageVi, /thuộc Thành phố Hồ Chí Minh/);
+  assert.deepEqual(elsewhere.body.asOf, book.asOf);
+
+  const noWard = await json(env, "/api/address/check?province=79&ward=99999");
+  assert.deepEqual([noWard.body.ok, noWard.body.reason], [false, "unknown-ward"]);
+  const noProvince = await json(env, "/api/address/check?province=99&ward=26743");
+  assert.deepEqual([noProvince.body.ok, noProvince.body.reason], [false, "unknown-province"]);
+});
+
+test("/api/address: strict input, 400 with a reason; 404 off the map; GET only", async () => {
+  const env = fresh();
+  const bad = {
+    "/api/address": /Give q/,
+    "/api/address?q=": /Give q|letter or a digit/,
+    "/api/address?q=%20%2C%2C%20": /letter or a digit/,
+    [`/api/address?q=${"a".repeat(MAX_Q + 1)}`]: new RegExp(`at most ${MAX_Q}`),
+    "/api/address?q=ba&limit=0": /limit/,
+    [`/api/address?q=ba&limit=${MAX_LIMIT + 1}`]: /limit/,
+    "/api/address?q=ba&limit=ten": /limit/,
+    "/api/address?q=ba&limit=2.5": /limit/,
+    "/api/address?q=ba&province=7": /two digits/,
+    "/api/address?q=ba&province=079": /two digits/,
+    "/api/address?q=ba&province=hcm": /two digits/,
+    "/api/address?q=ba&city=79": /Unknown parameter "city"/,
+    "/api/address?q=ba&q=bo": /Give q once/,
+    "/api/address/provinces/7": /two digits/,
+    "/api/address/provinces/ho-chi-minh/wards": /two digits/,
+    "/api/address/provinces/79?q=x": /takes none/,
+    "/api/address/wards/2674": /five digits/,
+    "/api/address/wards/267430": /five digits/,
+    "/api/address/wards/%3Cb%3E": /five digits/,
+    "/api/address/check?province=79": /Give both/,
+    "/api/address/check?ward=26743": /Give both/,
+    "/api/address/check?province=79&ward=abc": /five digits/,
+  };
+  for (const [path, why] of Object.entries(bad)) {
+    const { res, body } = await json(env, path);
+    assert.equal(res.status, 400, path);
+    assert.match(body.error, why, path);
+    assert.deepEqual(body.asOf, book.asOf, `${path}: every answer carries asOf`);
+    assert.match(res.headers.get("cache-control"), /no-store/, `${path}: a refusal is not cached`);
+    assert.equal(res.headers.get("access-control-allow-origin"), "*", `${path}: the browser can read why`);
+  }
+  assert.equal((await get(env, `/api/address?q=${"a".repeat(MAX_Q)}`)).status, 200, `${MAX_Q} characters are fine`);
+  assert.equal((await get(env, "/api/address?q=ba&_=1734000000000")).status, 200, "jQuery's cache buster is ignored");
+  assert.equal((await get(env, "/api/address/districts")).status, 404);
+  assert.equal((await get(env, "/api/address/provinces/79/wards/26743")).status, 404);
+  for (const method of ["POST", "PUT", "DELETE", "PATCH"]) {
+    const res = await get(env, "/api/address?q=ba", { method });
+    assert.equal(res.status, 405, method);
+    assert.match(res.headers.get("allow"), /GET/);
+    assert.deepEqual((await res.json()).asOf, book.asOf);
+  }
+  const head = await get(env, "/api/address/provinces", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+});
+
+test("/api/address: CORS for any site, the Authorization header allowed", async () => {
+  const env = fresh();
+  const pre = await get(env, "/api/address/check", { method: "OPTIONS", headers: { origin: "https://shop.example", "access-control-request-headers": "authorization" } });
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get("access-control-allow-origin"), "*");
+  assert.match(pre.headers.get("access-control-allow-headers"), /authorization/);
+  assert.match(pre.headers.get("access-control-allow-methods"), /GET/);
+  const res = await get(env, "/api/address/provinces", { headers: { origin: "https://shop.example" } });
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
+});
+
+/** Like limiter(), but `max` for each key on its own, as Cloudflare's rate limiter counts. */
+function perKey(max) {
+  const seen = [];
+  return { seen, limit: async ({ key }) => (seen.push(key), { success: seen.filter((k) => k === key).length <= max }) };
+}
+
+test("/api/address: a limit per address without a key, a higher one per key, the /api/match keys", async () => {
+  const env = fresh({ ADDRESS_LIMIT: perKey(2), ADDRESS_KEY_LIMIT: perKey(3), MATCH_LIMIT: limiter(), MATCH_KEY_LIMIT: limiter() });
+  const from = (ip, extra = {}) => ({ headers: { "cf-connecting-ip": ip, ...extra } });
+  assert.equal((await get(env, "/api/address/provinces", from("203.0.113.9"))).status, 200);
+  assert.equal((await get(env, "/api/address?q=ba", from("203.0.113.9"))).status, 200);
+  const over = await get(env, "/api/address/wards/26743", from("203.0.113.9"));
+  assert.equal(over.status, 429);
+  assert.equal(over.headers.get("retry-after"), "60");
+  assert.equal(over.headers.get("access-control-allow-origin"), "*");
+  assert.match((await over.json()).error, /ask for an API key/);
+  assert.equal((await get(env, "/api/address/provinces", from("198.51.100.7"))).status, 200, "another address has its own");
+  assert.deepEqual(env.ADDRESS_LIMIT.seen, ["203.0.113.9", "203.0.113.9", "203.0.113.9", "198.51.100.7"]);
+
+  const k = await keyFor(env);
+  for (let i = 0; i < 3; i++) assert.equal((await get(env, "/api/address/provinces", from("203.0.113.9", { authorization: `Bearer ${k.key}` }))).status, 200);
+  assert.equal((await get(env, "/api/address/provinces", bearer(k))).status, 429);
+  assert.deepEqual(env.ADDRESS_KEY_LIMIT.seen, [k.id, k.id, k.id, k.id]);
+  assert.deepEqual(env.MATCH_LIMIT.seen, [], "apart from /api/match's limits");
+  assert.deepEqual(env.MATCH_KEY_LIMIT.seen, []);
+
+  for (const auth of ["Bearer nope", `Bearer ${(await newKey()).key}`]) {
+    const res = await get(env, "/api/address/provinces", { headers: { authorization: auth } });
+    assert.equal(res.status, 401, auth);
+    assert.match(res.headers.get("cache-control"), /no-store/);
+  }
+  const wranglerLimits = readFileSync(new URL("wrangler.jsonc", root), "utf8");
+  const per = (name) => +wranglerLimits.match(new RegExp(`"${name}".*?"limit": (\\d+)`))[1];
+  assert.ok(per("ADDRESS_LIMIT") > 0);
+  assert.ok(per("ADDRESS_KEY_LIMIT") > per("ADDRESS_LIMIT"), "keyed calls get the higher limit in wrangler.jsonc");
+});
+
+test("/api/address: use counted per key and day in api_usage, apart from /api/match, edge hits too", async () => {
+  const env = fresh();
+  const a = await keyFor(env, "Shop A"), b = await keyFor(env, "Shop B");
+  await get(env, "/api/address?q=ben%20thanh&province=79", bearer(a));     // 1 ward
+  await get(env, "/api/address?q=ben%20thanh&province=79", bearer(a));     // the same, from the edge
+  await get(env, "/api/address/check?province=01&ward=26743", bearer(a));  // not ok
+  await get(env, "/api/address/provinces/79/wards", bearer(b));
+  await get(env, "/api/address/provinces");                                // no key: not counted
+  await get(env, "/api/address?q=ba&limit=0", bearer(a));                  // refused: not counted
+  await get(env, "/api/address/provinces", { ...bearer(a), method: "HEAD" }); // HEAD: not counted
+  await batch(env, ["POS GS25 HCM"], a.key);                                // /api/match, its own row
+  const day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const rows = Object.fromEntries(usage(env).map((r) => [r.key_id, { ...r }]));
+  assert.deepEqual(rows[`address:${a.id}`], { key_id: `address:${a.id}`, day, calls: 3, lines: 2, matched: 2 });
+  assert.deepEqual(rows[`address:${b.id}`], { key_id: `address:${b.id}`, day, calls: 1, lines: book.wards("79").length, matched: 1 });
+  assert.equal(rows["address:"], undefined, "calls without a key are not written");
+  assert.deepEqual(rows[a.id], { key_id: a.id, day, calls: 1, lines: 1, matched: 1 }, "/api/match's numbers stay its own");
+  mock.timers.setTime(Date.now() + DAY);
+  await get(env, "/api/address/provinces", bearer(a));
+  assert.equal(usage(env).filter((r) => r.key_id === `address:${a.id}`).length, 2, "a new row for a new day");
+
+  // The owner's view keeps them apart: /api/match's tables untouched, address calls in their own list.
+  const admin = { ...env, STATS_DEV: "1" };
+  const data = await (await api(admin, "/stats/match/?format=json")).json();
+  assert.ok(data.daily.every((d) => !d.key_id.startsWith("address:")));
+  assert.equal(data.keys.find((x) => x.id === a.id).month, 1, "match lines only");
+  const mine = data.address.find((r) => r.key_id === a.id);
+  assert.equal(mine.month, 4);
+  assert.match(await (await api(admin, "/stats/match/")).text(), /api\/address/);
+});
+
+test("/api/address: public and cached at the edge, one copy per normalised query and list date", async () => {
+  const env = fresh();
+  const first = await get(env, "/api/address?q=B%E1%BA%BFn%20Th%C3%A0nh&province=79");
+  assert.equal(first.status, 200);
+  const cc = first.headers.get("cache-control");
+  assert.match(cc, /^public/);
+  assert.match(cc, /s-maxage=\d+/);
+  assert.match(cc, /max-age=\d+/);
+  assert.equal(first.headers.get("x-usage"), null, "the edge's bookkeeping never reaches the caller");
+  const keys = [...edge.keys()];
+  assert.equal(keys.length, 1);
+  assert.ok(keys[0].includes(book.asOf.wards) && keys[0].includes(book.asOf.provinces), "the lists' date is in the cache key");
+  // Typed another way, the same query: no new copy.
+  await get(env, "/api/address?province=79&q=ben%20%20THANH&limit=10");
+  await get(env, "/api/address?q=ben%20thanh&province=79", bearer(await keyFor(env)));
+  assert.equal(edge.size, 1, "accents, case, spaces, order and the default limit don't make new copies");
+  // The second answer really is the edge's: change the cached copy and see it come back.
+  const [k] = edge.keys();
+  const cached = edge.get(k);
+  edge.set(k, new Response('{"from":"edge"}', { status: 200, headers: cached.headers }));
+  const again = await get(env, "/api/address?q=ben%20thanh&province=79");
+  assert.deepEqual(await again.json(), { from: "edge" });
+  assert.equal(again.headers.get("x-usage"), null);
+  assert.match(again.headers.get("cache-control"), /^public/);
+  await get(env, "/api/address?q=ben%20thanh&province=01");
+  assert.equal(edge.size, 2, "another province, another copy");
+  const missing = await get(env, "/api/address/wards/99999");
+  assert.match(missing.headers.get("cache-control"), /^public/, "a code that is no ward stays no ward until the list changes");
 });

@@ -147,7 +147,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node scripts/test.mjs && node --test scripts/test-address.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs && node --test scripts/test-address.mjs action/test/report.test.mjs",
     "test:worker": "node scripts/build.mjs && node --test scripts/test-worker.mjs",
     "test:qr": "node scripts/build.mjs && node --test scripts/test-vietqr.mjs",
     "test:address": "node scripts/build.mjs && node --test scripts/test-address.mjs",

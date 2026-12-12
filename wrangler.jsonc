@@ -2,10 +2,11 @@
 // served as static assets by a Cloudflare Worker.
 // Deployed by .github/workflows/pages.yml on every push to main; by hand: npm run site && npx wrangler@4 deploy
 // worker/index.js runs for /e and /mv/* (counting), /stats (private, behind a name and password), /art
-// (drawings from R2), /api/sponsor*, /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js), and in
-// front of every page, to count fetches by AI crawlers (GPTBot, ClaudeBot...) in minkview before handing
-// the page out from the assets. Files under /assets, /logos, /svg, /thumbs and /r skip it and stay plain
-// static files. Setup for the stats page: worker/README.md.
+// (drawings from R2), /api/match and /api/address (worker/match.js, worker/address.js), /api/sponsor*,
+// /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js), and in front of every page, to count
+// fetches by AI crawlers (GPTBot, ClaudeBot...) in minkview before handing the page out from the assets.
+// Files under /assets, /logos, /svg, /thumbs and /r skip it and stay plain static files. Setup for the
+// stats page: worker/README.md.
 {
   "name": "vnlogos",
   "main": "worker/index.js",
@@ -26,7 +27,8 @@
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.
   // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served).
   "r2_buckets": [{ "binding": "ART", "bucket_name": "vnlogos-art" }],
-  // Sponsor-card orders, payments and cards; /api/match keys, use per day and misses. Tables: worker/schema.sql.
+  // Sponsor-card orders, payments and cards; /api/match keys, use per day and misses (and /api/address use
+  // per day, in the same api_usage table). Tables: worker/schema.sql.
   "d1_databases": [{ "binding": "DB", "database_name": "vnlogos-sponsors", "database_id": "5aa6ce6c-9db3-4f86-9464-a48c6c6cb110" }],
   // Mail to the owner (secret NOTIFY_EMAIL) and to sponsors, from sponsor@vnlogos.com. Email
   // Sending is on for vnlogos.com (npx wrangler email sending list).
@@ -34,13 +36,17 @@
   // Secrets: SEPAY_API_KEY (the SePay webhook's Secret Key or API Key), NOTIFY_EMAIL.
   // Sign-in tries on /stats/login: five a minute per address. Files from /art/*: 120 a minute.
   // New sponsor orders: 10 a minute. /api/match without a key: 30 calls a minute per address; with an
-  // API key: 600 calls a minute per key (worker/match.js).
+  // API key: 600 calls a minute per key (worker/match.js). /api/address without a key: 60 calls a minute
+  // per address (a picker in a shop's checkout asks as the buyer types); with the same API keys: 1,200
+  // a minute per key (worker/address.js).
   "ratelimits": [
     { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
     { "name": "ART_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
     { "name": "ORDER_LIMIT", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
     { "name": "MATCH_LIMIT", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } },
-    { "name": "MATCH_KEY_LIMIT", "namespace_id": "1005", "simple": { "limit": 600, "period": 60 } }
+    { "name": "MATCH_KEY_LIMIT", "namespace_id": "1005", "simple": { "limit": 600, "period": 60 } },
+    { "name": "ADDRESS_LIMIT", "namespace_id": "1006", "simple": { "limit": 60, "period": 60 } },
+    { "name": "ADDRESS_KEY_LIMIT", "namespace_id": "1007", "simple": { "limit": 1200, "period": 60 } }
   ],
   "routes": [
     { "pattern": "vnlogos.com", "custom_domain": true },

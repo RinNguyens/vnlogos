@@ -19,6 +19,31 @@ jobs:
       - run: git diff --exit-code -- server.json
       - run: npm pack --dry-run
 
+  # The GitHub Action in action/, run on its fixture (one copied line icon from before 0.7.0) with
+  # this commit's CLI: no comment, no failure, then its outputs are checked. Its unit tests run in npm test.
+  action:
+    runs-on: ubuntu-latest
+    env:
+      VNLOGOS_CLI: ${{ github.workspace }}/bin/vnlogos.js # run.mjs runs this instead of npx vnlogos@latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - id: logos
+        uses: ./action
+        with:
+          path: action/test/fixture
+          comment: "false"
+          fail-on-outdated: "false"
+      - run: |
+          test "$OUTDATED" = 1
+          echo "$FILES" | node -e 'const f = JSON.parse(require("fs").readFileSync(0, "utf8")); if (f[0]?.id !== "ga-dong-tao") throw new Error(JSON.stringify(f))'
+        env:
+          OUTDATED: ${{ steps.logos.outputs.outdated }}
+          FILES: ${{ steps.logos.outputs.outdated-files }}
+
   # native/assets must match data/ and logos/: run `npm run native` on a Mac and commit.
   native-assets:
     runs-on: ubuntu-latest
