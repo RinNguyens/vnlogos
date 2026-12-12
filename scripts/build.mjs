@@ -169,8 +169,13 @@ function describe(logo) {
     const svg = buf.toString("utf8");
     if (/<script|\son\w+=|javascript:/i.test(svg)) errors.push(`logos/${logo.file}: scripts are not allowed in SVG`);
     if (/\sxlink:/.test(svg) && !/xmlns:xlink=/.test(svg)) errors.push(`logos/${logo.file}: uses xlink: without declaring xmlns:xlink, so it won't parse`);
+    // what editors leave behind; `pnpm --dir scripts/svg optimize` strips it (lines: fix the source)
+    const junk = svg.match(/<\?xml|<!DOCTYPE|<!--|<metadata\b|\s(?:sodipodi|inkscape):|\sdata-name=/);
+    if (junk) errors.push(`logos/${logo.file}: editor leftovers (${junk[0].trim()}), run pnpm --dir scripts/svg optimize`);
     const vb = svg.match(/viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)/);
     const w = svg.match(/<svg[^>]*\swidth="([\d.]+)/), h = svg.match(/<svg[^>]*\sheight="([\d.]+)/);
+    // width and height that don't keep the viewBox's shape stretch the logo in an <img>
+    if (vb && w && h && Math.abs((w[1] / h[1]) / (vb[1] / vb[2]) - 1) > 0.005) errors.push(`logos/${logo.file}: width × height ${w[1]} × ${h[1]} doesn't keep the viewBox's shape ${vb[1]} × ${vb[2]}`);
     if (vb) [width, height] = [+vb[1], +vb[2]];
     else if (w && h) [width, height] = [+w[1], +h[1]];
     width = width && Math.round(width * 100) / 100;

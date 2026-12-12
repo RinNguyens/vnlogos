@@ -1,0 +1,16 @@
+{
+  "name": "vnlogos-svg-tools",
+  "private": true,
+  "type": "module",
+  "description": "Optimise and check the SVGs in logos/: SVGO with a pixel guard (resvg + pixelmatch).",
+  "scripts": {
+    "optimize": "node svg.mjs",
+    "check": "node svg.mjs --check"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "svgo": "^4.0.0"
+  }
+}

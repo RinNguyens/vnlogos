@@ -30,6 +30,22 @@ jobs:
       # registry.json and registry/ (the shadcn GitHub registry) must match too: run `npm run registry` and commit.
       - run: node scripts/registry.mjs --check
 
+  # SVGO with a pixel guard: nothing left to optimise in logos/, no line icon cut off at its frame.
+  svg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: scripts/svg/pnpm-lock.yaml
+      - run: pnpm --dir scripts/svg install --frozen-lockfile
+      - run: pnpm --dir scripts/svg check
+
   # The Worker behind vnlogos.com: sponsor orders, SePay payments, slots, the stats sign-in.
   # Runs against an in-memory SQLite database, no Cloudflare account needed.
   worker:

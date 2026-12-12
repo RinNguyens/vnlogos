@@ -9,6 +9,17 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
    - Merchant brand: `logos/brands/<id>.png`, square, at least 512 px. Use the brand's official app icon or its logo on a square in its own colour.
    - Bank: `logos/banks/<id>.svg` (preferred) or `.png` at most 240 px high. If a one-colour fill would paint over a detail (HSBC's white square), add a mask version without it as `logos/banks/<id>-mono.svg`. If the logo sits on a solid box and can't be drawn in one colour, set `"oneColour": false`.
    - SVGs must not contain scripts or event handlers.
+   - Optimise SVGs before you commit. SVGO runs with the repository's settings (it keeps `viewBox`, `width`, `height`, `<title>`, `role` and `aria-*`), and resvg draws every file before and after: a file is only rewritten if the picture is identical.
+
+     ```bash
+     pnpm --dir scripts/svg install
+     ```
+
+     ```bash
+     pnpm --dir scripts/svg optimize
+     ```
+
+     `pnpm --dir scripts/svg check` (run in CI) fails if a file still has something to optimise, or if a line icon's strokes run into the edge of its 24 × 24 frame.
 3. **Add the data.**
    - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`.
    - Bank, in `data/banks.json`: `id`, `name`, `color`, `accent`, `cardsUrl`.
@@ -22,7 +33,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
    npm run readme
    ```
 
-   The build fails on a missing file, a bad colour, a duplicate id or a non-square tile. `npm run readme` refreshes the logo gallery in the README.
+   The build fails on a missing file, a bad colour, a duplicate id, a non-square tile, editor leftovers in an SVG (`<?xml>`, comments, `<metadata>`, `data-name`) or a `width` × `height` that stretches the `viewBox`. `npm run readme` refreshes the logo gallery in the README.
 5. **Open a pull request** with a link to where the logo came from.
 
 Never add back a logo listed in `data/removed.json`: its owner asked for it to be removed, and `npm test` fails if it returns. Read [TRADEMARKS.md](TRADEMARKS.md) for what the logos may and may not be used for.

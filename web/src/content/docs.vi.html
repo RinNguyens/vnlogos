@@ -7,6 +7,7 @@
       <a href="#getting-started">Bắt đầu nhanh</a>
       <a href="#cli">CLI npx</a>
       <a href="#components">Component</a>
+      <a href="#agents">Agent lập trình</a>
       <h5>Gói npm</h5>
       <a href="#install">Cài đặt</a>
       <a href="#data">Dữ liệu</a>
@@ -17,6 +18,7 @@
       <a href="#native">Swift và Android</a>
       <a href="#python">Python</a>
       <a href="#dishes">Món ăn</a>
+      <a href="#lines">Line icon</a>
       <a href="#tech">Logo công nghệ</a>
       <h5>Thêm</h5>
       <a href="#shadcn">shadcn registry</a>
@@ -29,7 +31,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="Đường dẫn"><a href="../">vnlogos</a>/<b>Tài liệu</b></nav>
     <h1>Tài liệu</h1>
-    <p class="intro">{{COUNT}} logo của {{BANKS}} ngân hàng và {{BRANDS}} thương hiệu Việt Nam, cùng {{DISHES}} món ăn Việt, với bốn cách dùng. Chọn cách nào hợp với bạn.</p>
+    <p class="intro">{{COUNT}} logo của {{BANKS}} ngân hàng và {{BRANDS}} thương hiệu Việt Nam, cùng {{DISHES}} món ăn Việt, {{LINES}} line icon và hơn 1.000 logo công nghệ, dùng được trên web, iOS, Android và Python. Chọn cách nào hợp với bạn.</p>
 
     <h2 id="getting-started">Bắt đầu nhanh</h2>
     <p>Cách nhanh nhất: thêm logo vào dự án React dưới dạng component.</p>
@@ -50,7 +52,8 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Ghi một component React, Vue hoặc Svelte cho mỗi logo, line icon hoặc logo công nghệ vào dự án, theo framework trong <code>package.json</code>. <code>--lines</code> chọn line icon khi một id cũng là món ăn.</td></tr>
         <tr><td><code>vnlogos list [query]</code></td><td>Liệt kê id và tên; từ khoá cũng khớp cả tên tỉnh. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code>, <code>--lines</code> hoặc <code>--tech</code> để thu hẹp.</td></tr>
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
-        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>.</td></tr>
+        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>. Dùng các cờ như của <code>list</code> để chỉ chép một loại.</td></tr>
+        <tr><td><code>vnlogos skill</code></td><td>Dạy agent lập trình của bạn dùng vnlogos; xem <a href="#agents">Agent lập trình</a>.</td></tr>
       </tbody>
     </table>
     <h3>Tuỳ chọn của <code>add</code></h3>
@@ -60,6 +63,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>--react</code>, <code>--vue</code>, <code>--svelte</code></td><td>Framework mà <code>package.json</code> đang dùng, nếu không có thì React</td></tr>
         <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> nếu có thư mục <code>src</code>, nếu không thì <code>components/logos</code>; với SvelteKit là <code>src/lib/components/logos</code></td></tr>
         <tr><td><code>--js</code></td><td>Ghi JavaScript (<code>.jsx</code>, hoặc file <code>.vue</code>, <code>.svelte</code> không có <code>lang="ts"</code>). Không có <code>tsconfig.json</code> thì đây đã là mặc định.</td></tr>
+        <tr><td><code>--ts</code></td><td>Ghi TypeScript kể cả khi không có <code>tsconfig.json</code>.</td></tr>
         <tr><td><code>--overwrite</code></td><td>Ghi đè file đã có; nếu không, file cũ được giữ.</td></tr>
       </tbody>
     </table>
@@ -67,6 +71,11 @@ import { HighlandsLogo } from "@/components/logos/highlands";
 npx vnlogos info phuc-long
 npx vnlogos list --lines "ha noi"
 npx vnlogos copy public/logos --banks</pre>
+    <h3 id="cli-json">JSON cho script</h3>
+    <p><code>list</code> và <code>info</code> nhận <code>--json</code>. <code>list --json</code> in mỗi mục một dòng: loại, id, tên, nhóm, tên khác, tỉnh, đã có file chưa và lệnh <code>add</code> tương ứng. <code>info --json</code> thêm màu, website, mô tả và mọi file kèm đường dẫn trong gói cùng URL jsDelivr ghim theo phiên bản đang cài.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos list --tech database --json
+npx vnlogos info vcb tcb --json</pre>
+    <p>Không khớp gì thì trả về mảng rỗng. Với <code>info</code>, id không tồn tại còn thoát với mã 1 và in gợi ý ra stderr.</p>
     <div class="note">Id viết thường, không dấu: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Ngân hàng dùng mã viết tắt: <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
 
     <h2 id="components">Component</h2>
@@ -82,6 +91,20 @@ npx vnlogos copy public/logos --banks</pre>
       </tbody>
     </table>
     <p>Mọi prop khác được chuyển xuống <code>&lt;img&gt;</code>: <code>className</code>, <code>alt</code>, <code>loading</code> và các prop khác. Logo ngân hàng bản màu làm cho nền sáng. Trên nền tối, dùng <code>variant="mono"</code> với <code>tint</code> sáng, hoặc đặt logo trên một tấm nền trắng.</p>
+
+    <h2 id="agents">Agent lập trình</h2>
+    <p>vnlogos có sẵn một Agent Skill: một file <code>SKILL.md</code> ngắn dặn Claude Code, Cursor và các agent lập trình khác tra id bằng CLI rồi thêm đúng logo thật, thay vì đoán id hay tự vẽ.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos skill</pre>
+    <p>Lệnh này ghi <code>.claude/skills/vnlogos/SKILL.md</code> vào dự án. Bảo agent “thêm logo Vietcombank” hay “icon phở” là nó tự tìm bằng <code>npx vnlogos list --json</code>.</p>
+    <table>
+      <thead><tr><th>Tuỳ chọn</th><th>Làm gì</th></tr></thead>
+      <tbody>
+        <tr><td><code>--global</code></td><td>Cài cho mọi dự án, vào <code>~/.claude/skills</code>.</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td>Thư mục skill khác, như <code>.agents/skills</code> hoặc <code>.cursor/skills</code>.</td></tr>
+        <tr><td><code>--overwrite</code></td><td>Thay bản đã cài từ phiên bản trước.</td></tr>
+      </tbody>
+    </table>
+    <p>Agent nào dùng CLI skills thì lấy thẳng từ repo: <code>npx skills add RinNguyens/vnlogos</code>. Các skill khác trong repo, để vẽ icon, logo mang nét Việt và làm chúng chuyển động, có ở <a href="../skills/">trang skills</a>.</p>
 
     <h2 id="install">Cài gói npm</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
@@ -252,6 +275,33 @@ logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.sv
     </table>
     <p>Hình món ăn là tranh vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.</p>
 
+    <h2 id="lines">Line icon</h2>
+    <p>{{LINES}} icon về địa danh, công trình, lễ hội và nghề truyền thống: mỗi tỉnh, thành trong {{PROVINCES}} tỉnh, thành sau sáp nhập 1/7/2025 có từ 16 icon trở lên, thêm bộ Tết và bộ 12 nhạc cụ Việt. Mỗi icon là một SVG 24 × 24, nét 1.75, vẽ bằng <code>currentColor</code> nên lấy màu theo chữ xung quanh. Xem cả bộ ở <a href="../icons/">trang icon</a>.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add khue-van-cac cho-noi-cai-rang
+npx vnlogos list --lines "ha noi"
+npx vnlogos copy public/logos --lines</pre>
+    <pre class="x" data-title="icons.tsx" data-lang="js">import { getLine, lines } from "vnlogos";
+import { LineIcon } from "vnlogos/react";
+import trangAn from "vnlogos/lines/trang-an.svg";
+import { lineKhueVanCac } from "vnlogos/inline";
+
+getLine("trang-an").provinceName;                    // "Ninh Bình mới"
+lines.filter((l) =&gt; l.province === "ha-noi").length;
+
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;
+&lt;LineIcon icon="cho-noi-cai-rang" color="#A8541F" /&gt;</pre>
+    <table>
+      <thead><tr><th>Trường</th><th>Ý nghĩa</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>Tên địa danh hay sự vật, tiếng Việt có dấu.</td></tr>
+        <tr><td><code>province</code><br><code>provinceName</code></td><td>Tỉnh, thành sau sáp nhập, dạng id và tên. Với bộ toàn quốc thì là tên bộ, như <code>nhac-cu</code>.</td></tr>
+        <tr><td><code>oldProvince</code></td><td>Tỉnh trước sáp nhập.</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>, <code>trung</code>, <code>nam</code>, hoặc <code>ca-nuoc</code> cho các bộ toàn quốc; và huyện, thị xã nơi có icon, nếu có.</td></tr>
+        <tr><td><code>logo</code></td><td>File SVG, <code>lines/&lt;id&gt;.svg</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Trên web, <code>LineIcon</code> tô file qua CSS mask: <code>size</code> mặc định 24, <code>color</code> mặc định là màu chữ. Muốn đổi độ dày nét thì nhúng thẳng SVG (trong Python là <code>inline_svg()</code>) rồi đặt <code>stroke-width</code>. Trên Swift và Compose, icon là đường vector nên <code>LineIcon</code> nhận <code>strokeWidth</code>. Vài id trùng với món ăn (<code>bun-bo-hue</code>, <code>mi-quang</code>): CLI trả về món ăn trừ khi thêm <code>--lines</code>, còn mục shadcn có đuôi <code>-icon</code>. Bộ icon do vnlogos tự vẽ, theo giấy phép MIT.</p>
+
     <h2 id="tech">Logo công nghệ</h2>
     <p>Hơn 1.000 logo ngôn ngữ lập trình, framework, cơ sở dữ liệu, dịch vụ cloud, công cụ lập trình và công ty phần mềm, thành một bộ riêng, tách khỏi thương hiệu Việt Nam. Logo nào cũng có bản màu (<code>tech/&lt;id&gt;.svg</code>), nhiều logo có thêm bản một màu (<code>-mono</code>) hoặc bản cho nền tối (<code>-dark</code>).</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
@@ -294,13 +344,14 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <ul>
       <li>Thương hiệu: <code>logos/brands/&lt;id&gt;.png</code>, vuông, ít nhất 512 px.</li>
       <li>Ngân hàng: <code>logos/banks/&lt;id&gt;.svg</code> (nên dùng) hoặc PNG cao tối đa 240 px; mask để vẽ một màu là <code>&lt;id&gt;-mono</code>.</li>
+      <li>Tối ưu SVG trước khi commit: <code>pnpm --dir scripts/svg install</code>, rồi <code>pnpm --dir scripts/svg optimize</code>. SVGO chạy theo cấu hình của repo, resvg vẽ lại từng file trước và sau, nên file chỉ được ghi lại khi hình giữ nguyên từng điểm ảnh. CI chạy <code>check</code>, lệnh này cũng báo lỗi khi nét của line icon chạm mép khung.</li>
       <li>Thêm mục vào <code>data/brands.json</code> hoặc <code>data/banks.json</code> rồi chạy <code>npm test</code>.</li>
       <li>Chỉ nhận nguồn chính thức: website hoặc bộ tài liệu báo chí của thương hiệu, icon trên App Store hay Google Play, hoặc Wikimedia Commons.</li>
     </ul>
     <p>Chi tiết trong <a href="../contributing/">hướng dẫn đóng góp</a>.</p>
 
     <h2 id="trademarks">Nhãn hiệu</h2>
-    <p>Mọi logo ngân hàng và thương hiệu là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được bảo trợ bởi ngân hàng hay thương hiệu nào trong đó, và giấy phép MIT chỉ áp dụng cho mã nguồn, dữ liệu và hình món ăn. Hãy dùng logo để nhận ra ngân hàng hay cửa hàng, ví dụ cạnh một thẻ hay một giao dịch, không phải để ngụ ý quan hệ đối tác.</p>
+    <p>Mọi logo ngân hàng và thương hiệu là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được bảo trợ bởi ngân hàng hay thương hiệu nào trong đó, và giấy phép MIT chỉ áp dụng cho mã nguồn, dữ liệu, hình món ăn và line icon. Hãy dùng logo để nhận ra ngân hàng hay cửa hàng, ví dụ cạnh một thẻ hay một giao dịch, không phải để ngụ ý quan hệ đối tác.</p>
     <p>Bạn là chủ thương hiệu và muốn sửa hoặc gỡ logo? <a href="{{REPO}}/issues/new?template=removal.yml">Mở yêu cầu gỡ logo</a>. Xem thêm <a href="../legal/">thông tin pháp lý</a> và <a href="../license/">giấy phép MIT</a>.</p>
   </main>
 
