@@ -1,5 +1,5 @@
-// Tests for vnlogos/address (src/address.js, built into dist/), the address pickers in vnlogos/react
-// and vnlogos/vue, and scripts/address-import.mjs. Wards come from Cục Thống kê's list in
+// Tests for vnlogos/address (src/address.js, built into dist/), the address pickers in vnlogos/react,
+// vnlogos/vue and vnlogos/svelte, and scripts/address-import.mjs. Wards come from Cục Thống kê's list in
 // data/wards.json, checked against the wards hand-copied from the signed decree (its fixture), and an
 // address book made without wards must throw rather than answer from an empty or test list.
 // python/tests/test_address.py checks the Python side against the same data.
@@ -7,7 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -388,5 +388,99 @@ test("React AddressPicker renders an accessible pair of comboboxes", { skip: (!r
     assert.match(only, /value="Hồ Chí Minh"/);
   } finally {
     hooks.deregister();
+  }
+});
+
+// Svelte: the .svelte files ship as source and the app compiles them. There is no Svelte compiler
+// in the repo, so this runs the rules the two files share (dist/svelte/picker.js, plain JS) and
+// checks the files are wired the way the React and Vue pickers are.
+test("Svelte AddressPicker: shared rules, files and wiring", async () => {
+  const p = await import(pathToFileURL(join(root, "dist/svelte/picker.js")).href);
+  assert.deepEqual(
+    { ...p.LABELS, results: p.LABELS.results(3) },
+    { province: "Tỉnh, thành phố", ward: "Phường, xã", provincePlaceholder: "Chọn tỉnh, thành phố", wardPlaceholder: "Chọn phường, xã", noResults: "Không tìm thấy", results: "3 kết quả" },
+  );
+  assert.equal(p.provinceOptions(book, "quang")[0].label, "Quảng Ninh");
+  assert.deepEqual(Object.keys(p.provinceOptions(book, "")[0]), ["key", "label", "item"]);
+  const qn = book.province("22");
+  assert.deepEqual(p.wardOptions(book, qn, "co to").map((o) => [o.key, o.label]).slice(0, 1), [["07192", "Đặc khu Cô Tô"]]);
+  assert.equal(p.wardOptions(book, qn, " ").length, book.wards("22").length, "an empty query lists the province's wards");
+  assert.deepEqual(p.wardOptions(book, null, "co to"), [], "no province, no wards");
+
+  const sel = p.chosen(book, { province: "22", ward: "07192" }, true);
+  assert.equal(sel.province.name, "Quảng Ninh");
+  assert.equal(sel.ward.name, "Cô Tô");
+  assert.equal(p.chosen(book, { province: "01", ward: "07192" }, true).ward, null, "a ward of another province is dropped");
+  assert.equal(p.chosen(book, { province: "22", ward: "07192" }, false).ward, null, "wards off");
+  assert.deepEqual(p.chosen(book, undefined, true), { province: null, ward: null });
+  assert.deepEqual(p.withProvince(book.province("01"), sel), { province: "01", ward: null }, "another province drops the ward");
+  assert.deepEqual(p.withProvince(qn, sel), { province: "22", ward: "07192" }, "the same province keeps it");
+  assert.deepEqual(p.withProvince(null, sel), { province: null, ward: null });
+  assert.deepEqual(p.withWard(book.ward("07054"), sel), { province: "22", ward: "07054" });
+  assert.deepEqual(p.withWard(null, sel), { province: "22", ward: null });
+  assert.equal(p.entriesOf(book, { province: "22", ward: "07192" }).ward.fullName, "Đặc khu Cô Tô");
+  assert.notEqual(p.nextId(), p.nextId());
+
+  const index = readFileSync(join(root, "dist/svelte/index.js"), "utf8");
+  assert.ok(index.includes('export { default as AddressPicker } from "./AddressPicker.svelte";'));
+  const picker = readFileSync(join(root, "dist/svelte/AddressPicker.svelte"), "utf8");
+  const field = readFileSync(join(root, "dist/svelte/AddressCombobox.svelte"), "utf8");
+  assert.match(picker, /value = \$bindable\(\)/, "Svelte 5 props, value bindable");
+  assert.match(picker, /import \* as builtInAddress from "\.\.\/address\.js"/);
+  assert.match(picker, /throw new Error\(NO_WARDS\)/);
+  assert.match(picker, /role="group"/);
+  assert.match(field, /comboboxKey\(event\.key, \{ open, active, count: results\.length, altKey: event\.altKey \}\)/, "the shared keys");
+  for (const attr of ['role="combobox"', 'aria-autocomplete="list"', "aria-expanded=", "aria-controls={listId}", "aria-activedescendant=", 'role="listbox"', 'role="option"', "aria-selected=", 'role="status"', 'aria-live="polite"', "<label for={id}>"]) {
+    assert.ok(field.includes(attr), `AddressCombobox: ${attr}`);
+  }
+  const types = readFileSync(join(root, "dist/svelte/index.d.ts"), "utf8");
+  assert.match(types, /export declare const AddressPicker: Component<AddressPickerProps, \{\}, "value">;/);
+});
+
+// Bundles: an app that imports a logo component gets no ward list. Built with rolldown (Vite's
+// bundler) from web/node_modules when the website's packages are installed; skipped otherwise.
+// The .svelte files go through a stand-in for the compiler that keeps their script's imports and
+// a side effect, which is what decides what the bundle holds.
+let rolldown = null;
+try { rolldown = createRequire(webRequire.resolve("vite/package.json")).resolve("rolldown"); } catch {}
+test("bundles that import only a logo leave the ward list out", { skip: !rolldown && "no rolldown in web/node_modules" }, async () => {
+  const { rolldown: bundle } = await import(pathToFileURL(rolldown).href);
+  const dir = mkdtempSync(join(tmpdir(), "vnlogos-bundle-"));
+  try {
+    mkdirSync(join(dir, "node_modules"));
+    symlinkSync(root, join(dir, "node_modules/vnlogos"), "dir");
+    const svelteStub = {
+      name: "svelte-stub",
+      transform(code, id) {
+        if (!id.endsWith(".svelte")) return null;
+        const script = code.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
+        const imports = script.match(/^\s*import [^;]+;/gm) ?? [];
+        const names = imports.flatMap((line) => {
+          const spec = line.replace(/^\s*import\s+/, "").replace(/\s+from\s+.*$/s, "");
+          return spec.replace(/[{}]/g, "").split(",").map((s) => s.trim().split(/\s+as\s+/).pop().replace(/^\*\s+as\s+/, "")).filter(Boolean);
+        });
+        const body = imports.reduce((rest, line) => rest.replace(line, ""), script);
+        // A compiled component has top-level side effects too (event delegation): only package.json's
+        // "sideEffects": false lets a bundler drop one nobody imports.
+        return `import * as $ from "svelte/internal/client";\n$.delegate(["click"]);\n${imports.join("\n")}\nexport default function Component() {\n${body}\nreturn [${names.join(", ")}];\n}\n`;
+      },
+    };
+    const wardCode = /["']?code["']?\s*:\s*["']00004["']/; // Phường Ba Đình in data/wards.json
+    const build = async (source) => {
+      writeFileSync(join(dir, "entry.js"), source);
+      const b = await bundle({ input: join(dir, "entry.js"), cwd: dir, external: [/^svelte($|\/)/, /^react($|\/)/, /^vue$/], plugins: [svelteStub], logLevel: "silent" });
+      const { output } = await b.generate({ format: "esm" });
+      await b.close();
+      return output.map((o) => o.code ?? "").join("\n");
+    };
+    for (const [entry, logo] of [["vnlogos/svelte", "BankLogo"], ["vnlogos/react", "BankLogo"], ["vnlogos/vue", "BankLogo"]]) {
+      const code = await build(`export { ${logo} } from "${entry}";\n`);
+      assert.ok(code.length > 0);
+      assert.ok(!wardCode.test(code), `${entry} { ${logo} } has no wards`);
+      const withPicker = await build(`export { AddressPicker } from "${entry}";\n`);
+      assert.ok(wardCode.test(withPicker), `${entry} { AddressPicker } has them`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });
