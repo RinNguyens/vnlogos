@@ -18,6 +18,7 @@
       <a href="#vue-svelte">Vue và Svelte</a>
       <a href="#native">Swift và Android</a>
       <a href="#python">Python</a>
+      <a href="#vietqr">VietQR</a>
       <a href="#dishes">Món ăn</a>
       <a href="#lines">Line icon</a>
       <a href="#tech">Logo công nghệ</a>
@@ -173,6 +174,7 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>Những cách khác mà tên được in trên hoá đơn và sao kê.</td></tr>
         <tr><td><code>category</code></td><td>Loại cửa hàng (bằng tiếng Anh).</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>Hai màu logo của một ngân hàng.</td></tr>
+        <tr><td><code>bin</code></td><td>Mã NAPAS sáu chữ số của ngân hàng, mã QR chuyển khoản VietQR dùng mã này để chỉ ngân hàng. Xem <a href="#vietqr">VietQR</a>.</td></tr>
         <tr><td><code>logos.color</code></td><td>File logo của ngân hàng như bản gốc.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>Để vẽ logo ngân hàng một màu, dùng <code>logos.mono ?? logos.color</code> làm mask. <code>mono</code> chỉ có khi file màu có chi tiết sẽ bị che nếu tô kín. <code>oneColour</code> là false khi file nằm trên một khối nền đặc.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>Trang thẻ tín dụng của ngân hàng.</td></tr>
@@ -314,6 +316,27 @@ inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentCol
     <p><code>data_uri()</code> dùng cho email HTML, báo cáo PDF và notebook; <code>inline_svg()</code> trả về mã SVG nhận màu chữ xung quanh. <code>read_logo()</code> trả về nội dung file. Gắn thương hiệu cho cả file sao kê bằng pandas:</p>
     <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
     <p>Mỗi mục là một dictionary có cùng các key như gói npm, kèm kiểu <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> và <code>Tech</code>. Toàn bộ API có trong <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">README của gói Python</a>.</p>
+
+    <h2 id="vietqr">VietQR</h2>
+    <p><code>vnlogos/vietqr</code> tạo và đọc nội dung mã QR chuyển khoản VietQR, loại mã app ngân hàng nào ở Việt Nam cũng quét được. Mã BIN NAPAS của mỗi ngân hàng là trường <code>bin</code>, nằm cạnh logo. Vẽ mã bằng thư viện QR bất kỳ.</p>
+    <pre class="x" data-title="vietqr.ts" data-lang="js">import { vietqr, parseVietqr, bankForVietqr } from "vnlogos/vietqr";
+
+const text = vietqr({ bank: "vcb", account: "0123456789", amount: 45000, note: "Cà phê" });
+parseVietqr(text);         // { bin: "970436", bank: "vcb", account: "0123456789", amount: 45000, note: "Ca phe" }
+bankForVietqr("970436");   // { id: "vcb", name: "Vietcombank", bin: "970436", logo: "banks/vcb.svg" }</pre>
+    <ul>
+      <li><code>bank</code> là id ngân hàng của vnlogos hoặc một mã BIN sáu chữ số. Bỏ <code>amount</code> để người trả tự nhập số tiền.</li>
+      <li>Nội dung chuyển khoản được bỏ dấu và cắt còn 25 ký tự, đúng như app ngân hàng nhận.</li>
+      <li><code>vietqr()</code> trả về <code>null</code> khi không biết ngân hàng hoặc số tài khoản không phải 4 đến 19 chữ và số.</li>
+      <li><code>bankForVietqr()</code> nhận id, mã BIN hoặc tên (<code>"MBBank"</code>, <code>"Nam A Bank"</code>); <code>crcOk()</code> kiểm tra mã vừa quét.</li>
+    </ul>
+    <p>Python có cùng các hàm trong <code>vnlogos.vietqr</code>, kết quả giống từng byte:</p>
+    <pre class="x" data-title="vietqr.py" data-lang="py">from vnlogos.vietqr import bank_for_vietqr, parse_vietqr, vietqr
+
+text = vietqr("vcb", "0123456789", amount=45000, note="Cà phê")
+parse_vietqr(text)["bank"]          # "vcb"
+bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"</pre>
+    <p><a href="../qr/">Trang làm bảng QR cho cửa hàng</a> dùng chính code này.</p>
 
     <h2 id="dishes">Món ăn</h2>
     <p>{{DISHES}} món ăn của ba miền, vẽ riêng cho vnlogos. Mỗi món có một icon (<code>dishes/&lt;id&gt;.svg</code>, món ăn trên nền trong) và một con dấu (<code>dishes/&lt;id&gt;-seal.svg</code>, con dấu tròn ghi tên món và quê của món). Cả hai là SVG, 200 × 200.</p>

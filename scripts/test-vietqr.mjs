@@ -1,10 +1,13 @@
-// Tests for the VietQR text behind the shop QR stand maker (web/src/lib/vietqr.ts, page /qr/).
-// The two expected strings were decoded from codes made by img.vietqr.io for the same inputs.
-// Run: node --test scripts/test-vietqr.mjs
+// Tests for vnlogos/vietqr (src/vietqr.js, built into dist/), the VietQR text behind the shop QR
+// stand maker (/qr/, through web/src/lib/vietqr.ts). The two expected strings were decoded from codes
+// made by img.vietqr.io for the same inputs; python/tests/test_vietqr.py checks the same strings.
+// Run: npm run test:qr (builds dist/ first)
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { BIN, crc16, crcOk, parseVietqr, plain, readTlv, vietqr } from "../web/src/lib/vietqr.ts"
+import { createRequire } from "node:module"
+import { BIN, bankByBin, bankForVietqr, crc16, crcOk, parseVietqr, plain, readTlv, vietqr, vietqrBanks } from "../dist/vietqr.js"
+import * as site from "../web/src/lib/vietqr.ts"
 
 test("CRC-16/CCITT-FALSE check value", () => {
   assert.equal(crc16("123456789"), "29B1")
@@ -33,10 +36,13 @@ test("note is folded to ASCII and cut to 25 characters", () => {
   assert.equal(readTlv(tags["62"])["08"], "Thanh toan don hang so 12")
 })
 
-test("every bank in data/banks.json has a BIN", () => {
-  const banks = JSON.parse(readFileSync(new URL("../data/banks.json", import.meta.url), "utf8"))
+const banks = JSON.parse(readFileSync(new URL("../data/banks.json", import.meta.url), "utf8"))
+
+test("every bank in data/banks.json has a BIN, and BIN is read from there", () => {
   const missing = banks.filter((b) => !/^\d{6}$/.test(BIN[b.id] ?? "")).map((b) => b.id)
   assert.deepEqual(missing, [])
+  assert.deepEqual(BIN, Object.fromEntries(banks.map((b) => [b.id, b.bin])))
+  assert.equal(Object.keys(bankByBin).length, banks.length, "one bank per BIN")
 })
 
 test("reads a bank app's code back: bank, account, amount, note", () => {
@@ -52,4 +58,54 @@ test("reading: wallets have no bank, other codes and damage are caught", () => {
   assert.equal(parseVietqr("https://vnlogos.com/"), null)
   assert.equal(parseVietqr("000201010211"), null)
   assert.equal(parseVietqr("0002010102xx38"), null)
+})
+
+test("a six-digit BIN works in place of a vnlogos id", () => {
+  assert.equal(vietqr({ bank: "970436", account: "0123456789" }), vietqr({ bank: "vcb", account: "0123456789" }))
+  assert.equal(parseVietqr(vietqr({ bank: "971025", account: "0912345678" })).bank, null)
+  assert.equal(vietqr({ bank: "97043", account: "0123456789" }), null)
+})
+
+test("a broken length stops the reading", () => {
+  assert.deepEqual(readTlv("00020110-4xxxx"), { "00": "01" })
+  assert.deepEqual(readTlv("00 2010"), {})
+})
+
+test("bankForVietqr: by id, BIN or name, with the logo file", () => {
+  const vcb = { id: "vcb", name: "Vietcombank", bin: "970436", logo: "banks/vcb.svg" }
+  for (const key of ["vcb", "VCB", "970436", "Vietcombank", " vietcombank "]) assert.deepEqual(bankForVietqr(key), vcb, key)
+  assert.equal(bankForVietqr("MBBank").id, "mbb")
+  assert.equal(bankForVietqr("Nam A Bank").id, "nab")
+  assert.equal(bankForVietqr("namabank").id, "nab")
+  assert.equal(bankForVietqr("Co-opBank").id, "coopbank")
+  assert.equal(bankForVietqr("971025"), null)
+  assert.equal(bankForVietqr(""), null)
+  assert.equal(bankForVietqr("nope"), null)
+  bankForVietqr("vcb").name = "changed"
+  assert.equal(bankForVietqr("vcb").name, "Vietcombank", "returns a copy")
+})
+
+test("bankForVietqr finds every bank by its id, BIN and name, and each logo is a file", () => {
+  assert.deepEqual(vietqrBanks.map((b) => b.id), banks.map((b) => b.id))
+  for (const b of banks) {
+    for (const key of [b.id, b.bin, b.name]) assert.equal(bankForVietqr(key)?.id, b.id, `${b.id} by ${key}`)
+    const { logo } = bankForVietqr(b.id)
+    assert.match(logo, new RegExp(`^banks/${b.id}\\.(svg|png)$`))
+    readFileSync(new URL(`../logos/${logo}`, import.meta.url))
+  }
+})
+
+test("the package exports it as vnlogos/vietqr, ESM and CommonJS, and the site uses the same build", async () => {
+  const esm = await import("vnlogos/vietqr")
+  const cjs = createRequire(import.meta.url)("vnlogos/vietqr")
+  const names = ["BIN", "NOTE_MAX", "accountOk", "bankByBin", "bankForVietqr", "cleanAccount", "crc16", "crcOk", "parseVietqr", "plain", "readTlv", "vietqr", "vietqrBanks"]
+  assert.deepEqual(Object.keys(esm).sort(), names)
+  assert.deepEqual(Object.keys(cjs).sort(), names)
+  assert.deepEqual(Object.keys(site).sort(), names)
+  assert.equal(site.vietqr, esm.vietqr, "web/src/lib/vietqr.ts re-exports dist/vietqr.js")
+  const t = { bank: "mbb", account: "9704229912345", amount: 45000, note: "Cà phê sữa" }
+  assert.equal(cjs.vietqr(t), esm.vietqr(t))
+  assert.equal(cjs.NOTE_MAX, 25)
+  const types = readFileSync(new URL("../dist/vietqr.d.ts", import.meta.url), "utf8")
+  for (const n of names) assert.match(types, new RegExp(`export declare (const|function) ${n}\\b`), n)
 })

@@ -69,6 +69,33 @@ Merchant matching ignores case and Vietnamese accents. It checks whole words, pi
 and breaks ties with the longest alias. It also accepts compact spellings that span the full input.
 One- and two-letter aliases require the full input to match. An entry's `notWith` terms can exclude it.
 
+## VietQR
+
+`vnlogos.vietqr` writes and reads the text inside a VietQR bank-transfer code (NAPAS, EMVCo), the
+one any Vietnamese bank app scans. The NAPAS BIN of each bank is the `bin` key of its catalog entry,
+so the code and the logo come from the same record. Draw the text with any QR library, such as `qrcode`.
+
+```python
+from vnlogos.vietqr import bank_for_vietqr, parse_vietqr, vietqr
+
+text = vietqr("vcb", "0123456789", amount=45000, note="Cà phê")  # "000201010212…63049705"
+parse_vietqr(text)  # {"bin": "970436", "bank": "vcb", "account": "0123456789", "amount": 45000, "note": "Ca phe"}
+bank_for_vietqr("MBBank")  # {"id": "mbb", "name": "MB Bank", "bin": "970422", "logo": "banks/mbb.svg"}
+```
+
+| API | Result |
+| --- | --- |
+| `vietqr(bank, account, amount=None, note=None)` | The QR text, or `None` for an unknown bank or an account that is not 4 to 19 letters and digits |
+| `parse_vietqr(text)` | `{"bin", "bank", "account", "amount", "note"}`, or `None` if the text is not a VietQR transfer; `bank` is `None` for a BIN vnlogos has no logo for |
+| `bank_for_vietqr(key)` | `{"id", "name", "bin", "logo"}` by vnlogos id, BIN or name (any case, spaces and accents), or `None` |
+| `bins()`, `bank_by_bin()`, `vietqr_banks()` | BIN by bank id, bank id by BIN, and every bank with its BIN and logo file |
+| `crc16(text)`, `crc_ok(text)`, `read_tlv(text)` | The checksum, whether a scanned code's checksum matches, and the code split into its tags |
+| `plain(text)`, `clean_account(account)`, `account_ok(account)` | The note as bank apps take it (plain ASCII), and the account cleaned and checked |
+
+`bank` is a vnlogos bank id (`"vcb"`) or any six-digit BIN. `amount` is whole đồng; leave it out for a
+code the payer fills in. The note is folded to plain ASCII and cut to `NOTE_MAX` (25) characters. The
+output matches the npm package's `vnlogos/vietqr` byte for byte.
+
 ## Build from source
 
 Building needs Node.js 18 or newer as well, because the catalog comes from the same generator as
