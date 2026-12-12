@@ -2,6 +2,7 @@
   {
     "id": "vcb",
     "name": "Vietcombank",
+    "bin": "970436",
     "color": "#00502C",
     "accent": "#68A838",
     "cardsUrl": "https://www.vietcombank.com.vn/vi-VN/KHCN/SPDV/The/",
@@ -10,6 +11,7 @@
   {
     "id": "tcb",
     "name": "Techcombank",
+    "bin": "970407",
     "color": "#EC1C24",
     "accent": "#061922",
     "cardsUrl": "https://techcombank.com/khach-hang-ca-nhan/chi-tieu/the/the-tin-dung/",
@@ -18,6 +20,7 @@
   {
     "id": "vpb",
     "name": "VPBank",
+    "bin": "970432",
     "color": "#00B74F",
     "accent": "#E10600",
     "cardsUrl": "https://www.vpbank.com.vn/ca-nhan/the-tin-dung/",
@@ -26,6 +29,7 @@
   {
     "id": "vib",
     "name": "VIB",
+    "bin": "970441",
     "color": "#0066B3",
     "accent": "#F37920",
     "cardsUrl": "https://www.vib.com.vn/vn/the-tin-dung/",
@@ -34,6 +38,7 @@
   {
     "id": "bidv",
     "name": "BIDV",
+    "bin": "970418",
     "color": "#075652",
     "accent": "#FFB71B",
     "cardsUrl": "https://bidv.com.vn/bidv/ca-nhan/san-pham-dich-vu/dich-vu-the/the-tin-dung-quoc-te/",
@@ -42,6 +47,7 @@
   {
     "id": "ctg",
     "name": "VietinBank",
+    "bin": "970415",
     "color": "#006095",
     "accent": "#D7153A",
     "cardsUrl": "https://www.vietinbank.vn/vi/ca-nhan/san-pham-dich-vu/danh-sach-the/",
@@ -50,6 +56,7 @@
   {
     "id": "mbb",
     "name": "MB Bank",
+    "bin": "970422",
     "color": "#141ED2",
     "accent": "#ED2645",
     "cardsUrl": "https://www.mbbank.com.vn/ca-nhan/khach-hang-ca-nhan/the/the-tin-dung/",
@@ -58,6 +65,7 @@
   {
     "id": "acb",
     "name": "ACB",
+    "bin": "970416",
     "color": "#0038A8",
     "accent": "#00AFFF",
     "cardsUrl": "https://acb.com.vn/the/",
@@ -66,6 +74,7 @@
   {
     "id": "tpb",
     "name": "TPBank",
+    "bin": "970423",
     "color": "#573380",
     "accent": "#DB843C",
     "cardsUrl": "https://tpb.vn/khach-hang-ca-nhan/the-tin-dung/",
@@ -74,6 +83,7 @@
   {
     "id": "stb",
     "name": "Sacombank",
+    "bin": "970403",
     "color": "#0058A0",
     "accent": "#F3B643",
     "cardsUrl": "https://www.sacombank.com.vn/ca-nhan/the/",
@@ -82,6 +92,7 @@
   {
     "id": "hsbc",
     "name": "HSBC Vietnam",
+    "bin": "458761",
     "color": "#DB0011",
     "accent": "#1A1A1A",
     "cardsUrl": "https://www.hsbc.com.vn/credit-cards/products/",
@@ -90,6 +101,7 @@
   {
     "id": "sc",
     "name": "Standard Chartered",
+    "bin": "970410",
     "color": "#0473EA",
     "accent": "#38D200",
     "cardsUrl": "https://www.sc.com/vn/credit-cards/",
@@ -98,6 +110,7 @@
   {
     "id": "agribank",
     "name": "Agribank",
+    "bin": "970405",
     "color": "#AE1C3F",
     "accent": "#00733D",
     "cardsUrl": "https://www.agribank.com.vn/vn/ca-nhan/san-pham/the/the-tin-dung-quoc-te",
@@ -106,6 +119,7 @@
   {
     "id": "shb",
     "name": "SHB",
+    "bin": "970443",
     "color": "#F7941D",
     "accent": "#1A3C8F",
     "cardsUrl": "https://www.shb.com.vn/category/khach-hang-ca-nhan/the/san-pham-the-tin-dung-quoc-te/",
@@ -114,6 +128,7 @@
   {
     "id": "hdb",
     "name": "HDBank",
+    "bin": "970437",
     "color": "#BE1128",
     "accent": "#FFDC00",
     "cardsUrl": "https://hdbank.com.vn/vi/personal/product/the/the-tin-dung",
@@ -122,6 +137,7 @@
   {
     "id": "ocb",
     "name": "OCB",
+    "bin": "970448",
     "color": "#008C44",
     "accent": "#E39717",
     "cardsUrl": "https://www.ocb.com.vn/vi/ca-nhan/the/the-tin-dung",
@@ -130,6 +146,7 @@
   {
     "id": "seab",
     "name": "SeABank",
+    "bin": "970440",
     "color": "#E31837",
     "accent": "#F7A600",
     "cardsUrl": "https://www.seabank.com.vn/ca-nhan/the/the-tin-dung-quoc-te",
@@ -138,6 +155,7 @@
   {
     "id": "msb",
     "name": "MSB",
+    "bin": "970426",
     "color": "#E8312F",
     "accent": "#F7931E",
     "cardsUrl": "https://www.msb.com.vn/en/retail-banking/cards/",
@@ -146,6 +164,7 @@
   {
     "id": "eib",
     "name": "Eximbank",
+    "bin": "970431",
     "color": "#1E5AA8",
     "accent": "#C9A45C",
     "cardsUrl": "https://eximbank.com.vn/en/personal-card",
@@ -154,6 +173,7 @@
   {
     "id": "lpb",
     "name": "LPBank",
+    "bin": "970449",
     "color": "#F26F21",
     "accent": "#0B3B8C",
     "cardsUrl": "https://lpbank.com.vn/ca-nhan/the",
@@ -162,6 +182,7 @@
   {
     "id": "nab",
     "name": "Nam A Bank",
+    "bin": "970428",
     "color": "#004B93",
     "accent": "#FDB913",
     "cardsUrl": "https://www.namabank.com.vn/the-tin-dung",
@@ -170,6 +191,7 @@
   {
     "id": "scb",
     "name": "SCB",
+    "bin": "970429",
     "color": "#0D3B8E",
     "accent": "#ED1C24",
     "cardsUrl": "https://www.scb.com.vn/vie/the-ca-nhan",
@@ -178,6 +200,7 @@
   {
     "id": "shinhan",
     "name": "Shinhan Bank",
+    "bin": "970424",
     "color": "#0046FF",
     "accent": "#00A0E9",
     "cardsUrl": "https://shinhan.com.vn/en/shinhan_card_category/consumer-credit-card.html",
@@ -186,6 +209,7 @@
   {
     "id": "uob",
     "name": "UOB",
+    "bin": "970458",
     "color": "#0B3B8C",
     "accent": "#E21F26",
     "cardsUrl": "https://www.uob.com.vn/personal/cards/index.page",
@@ -194,6 +218,7 @@
   {
     "id": "woori",
     "name": "Woori Bank",
+    "bin": "970457",
     "color": "#0067AC",
     "accent": "#00B0F0",
     "cardsUrl": "https://woori.com.vn/en/cards/credit-card/",
@@ -202,6 +227,7 @@
   {
     "id": "pbvn",
     "name": "Public Bank",
+    "bin": "970439",
     "color": "#E21F26",
     "accent": "#1E3A8A",
     "cardsUrl": "https://www.publicbank.com.vn/News/NewsList?cateId=62",
@@ -210,6 +236,7 @@
   {
     "id": "cimb",
     "name": "CIMB",
+    "bin": "422589",
     "color": "#EC1C24",
     "accent": "#7A0019",
     "cardsUrl": "https://www.cimbbank.com.vn/vi/ca-nhan/the-tin-dung.html",
@@ -218,6 +245,7 @@
   {
     "id": "ivb",
     "name": "Indovina Bank",
+    "bin": "970434",
     "color": "#0B3D91",
     "accent": "#E30613",
     "cardsUrl": "https://www.indovinabank.com.vn/vi/personal/21",
@@ -226,6 +254,7 @@
   {
     "id": "klb",
     "name": "KienlongBank",
+    "bin": "970452",
     "color": "#2790CF",
     "accent": "#EF4F25",
     "cardsUrl": "https://www.kienlongbank.com/the-tin-dung",
@@ -234,6 +263,7 @@
   {
     "id": "abb",
     "name": "ABBANK",
+    "bin": "970425",
     "color": "#00A651",
     "accent": "#0054A6",
     "cardsUrl": "https://abbank.vn/the/themaster",
@@ -242,6 +272,7 @@
   {
     "id": "bab",
     "name": "Bac A Bank",
+    "bin": "970409",
     "color": "#1F1A17",
     "accent": "#B88629",
     "cardsUrl": "https://baca-bank.vn",
@@ -250,6 +281,7 @@
   {
     "id": "pvcb",
     "name": "PVcomBank",
+    "bin": "970412",
     "color": "#1C4E9D",
     "accent": "#E3262C",
     "cardsUrl": "https://www.pvcombank.com.vn/danh-muc-san-pham/ca-nhan/dich-vu-the",
@@ -258,6 +290,7 @@
   {
     "id": "vbb",
     "name": "VietBank",
+    "bin": "970433",
     "color": "#0C58A4",
     "accent": "#D2252D",
     "cardsUrl": "https://www.vietbank.com.vn/the",
@@ -266,6 +299,7 @@
   {
     "id": "vab",
     "name": "VietABank",
+    "bin": "970427",
     "color": "#003C82",
     "accent": "#E5202E",
     "cardsUrl": "https://www.vietabank.com.vn/the-ngan-hang-so/the.html",
@@ -274,6 +308,7 @@
   {
     "id": "ncb",
     "name": "NCB",
+    "bin": "970419",
     "color": "#2A3A8E",
     "accent": "#ED323F",
     "cardsUrl": "https://www.ncb-bank.vn/vi/ca-nhan/san-pham-the",
@@ -283,6 +318,7 @@
   {
     "id": "bvb",
     "name": "BVBank",
+    "bin": "970454",
     "color": "#2B3278",
     "accent": "#03C2F3",
     "cardsUrl": "https://bvbank.net.vn/ca-nhan/the/tat-ca-cac-the/",
@@ -291,6 +327,7 @@
   {
     "id": "bvbh",
     "name": "BaoViet Bank",
+    "bin": "970438",
     "color": "#005AA9",
     "accent": "#DDA307",
     "cardsUrl": "https://baovietbank.vn/en/credit-card",
@@ -299,6 +336,7 @@
   {
     "id": "vikki",
     "name": "Vikki Bank",
+    "bin": "970406",
     "color": "#6A2BD9",
     "accent": "#F5A623",
     "cardsUrl": "https://vikkibank.vn/",
@@ -307,6 +345,7 @@
   {
     "id": "cake",
     "name": "Cake",
+    "bin": "546034",
     "color": "#FF4C97",
     "accent": "#1A1A3A",
     "cardsUrl": "https://cake.vn/the-tin-dung-2in1",
@@ -315,6 +354,7 @@
   {
     "id": "coopbank",
     "name": "Co-opBank",
+    "bin": "970446",
     "color": "#EA1D24",
     "accent": "#004AA1",
     "cardsUrl": "https://www.co-opbank.vn/ca-nhan/the",
@@ -323,6 +363,7 @@
   {
     "id": "gpb",
     "name": "GPBank",
+    "bin": "970408",
     "color": "#F47523",
     "accent": "#3A9948",
     "cardsUrl": "https://www.gpbank.com.vn/",
@@ -331,6 +372,7 @@
   {
     "id": "mbv",
     "name": "MBV",
+    "bin": "970414",
     "color": "#B61D22",
     "accent": "#FFC83E",
     "cardsUrl": "https://www.mbv.com.vn/",
@@ -339,6 +381,7 @@
   {
     "id": "vrb",
     "name": "VRB",
+    "bin": "970421",
     "color": "#0E3193",
     "accent": "#FF0000",
     "cardsUrl": "https://www.vrbank.com.vn/vi",
@@ -347,6 +390,7 @@
   {
     "id": "pgb",
     "name": "PGBank",
+    "bin": "970430",
     "color": "#293474",
     "accent": "#33BBEC",
     "cardsUrl": "https://www.pgbank.com.vn/",
@@ -355,6 +399,7 @@
   {
     "id": "sgb",
     "name": "Saigonbank",
+    "bin": "970400",
     "color": "#0072BB",
     "accent": "#015A9D",
     "cardsUrl": "https://www.saigonbank.com.vn/",
@@ -363,6 +408,7 @@
   {
     "id": "vcbneo",
     "name": "VCBNeo",
+    "bin": "970444",
     "color": "#00452A",
     "accent": "#80CC28",
     "cardsUrl": "https://www.vcbneo.com.vn/",
@@ -371,6 +417,7 @@
   {
     "id": "hlb",
     "name": "Hong Leong Bank",
+    "bin": "970442",
     "color": "#001648",
     "accent": "#EE3124",
     "cardsUrl": "https://www.hlbank.com.vn/vi/personal-banking/home.html",
@@ -379,6 +426,7 @@
   {
     "id": "kbank",
     "name": "KBank",
+    "bin": "668888",
     "color": "#009B3B",
     "accent": "#E71618",
     "cardsUrl": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx",
