@@ -45,6 +45,8 @@ class Bank(_BankOptional):
 
     id: str
     name: str
+    bin: str
+    """NAPAS bank id, six digits: what a VietQR transfer code names the bank by (``vnlogos.vietqr``)."""
     color: str
     accent: str
     cardsUrl: str
