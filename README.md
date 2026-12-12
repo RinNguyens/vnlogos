@@ -402,7 +402,7 @@ logos/     brands/, banks/, dishes/, lines/, tech/
 src/       core.js (lookups, matchBrand), react.js (components)
 bin/       the CLI, the MCP server (mcp.js) and the component writer
 skills/    Agent Skills: vnlogos (find and add logos), vn-icon, vn-logo, vn-motion (draw); .claude-plugin/ makes them Claude Code plugins
-scripts/   build, test, readme, native, registry, web-assets, redirect
+scripts/   build, test, readme, native, registry, iconify, stickers, web-assets, redirect
 registry/  the shadcn registry items, one React component each (registry.json lists them)
 web/       the website: TanStack Start, React and shadcn/ui, prerendered to static HTML
 worker/    the Cloudflare Worker: static files, counting, the private stats page
@@ -416,6 +416,7 @@ python/    the Python SDK and its tests
 | `npm run build` | Checks `data/` and `logos/` and writes `dist/`. Fails on a missing file, a bad colour, a duplicate id or a script in an SVG. |
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `pnpm --dir scripts/svg iconify` | After `npm run build`: checks the Iconify set with `@iconify/utils` and draws every icon from it to compare with its SVG (`npm test` runs it too once `pnpm --dir scripts/svg install` is done). |
+| `npm run stickers` | Draws the Telegram stickers (the Tết line icons and a few more, in red on a white halo with a gold edge) into `dist/stickers/telegram/`, with a contact sheet. Needs `pnpm --dir scripts/svg install` once. |
 | `npm run readme` | Rebuilds the gallery below. |
 | `npm run changes` | Writes `data/changes.json`, what each release added, redrew, renamed or removed, from the git history between `v*` tags. Run it after bumping the version for a release and commit it: it feeds the [changes page](https://vnlogos.com/changes/), its feed and `vnlogos check`. Needs the tags (`git fetch --tags`). |
 | `npm run native` | Writes `native/assets/` for Swift and Android (on a Mac: SVGs are drawn to PNG with AppKit). Commit it after changing a logo. |
