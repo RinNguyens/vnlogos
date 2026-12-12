@@ -106,6 +106,7 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 | `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes`, `--lines` or `--tech` picks one kind. Existing files are kept unless `--overwrite`. |
 | `vnlogos skill` | Writes the vnlogos skill for coding agents to `.claude/skills/vnlogos/`. `--global` for `~/.claude/skills`, `--dir <path>` for another agent's folder, `--overwrite` to update it. |
 | `vnlogos check [dir]` | Finds the components `add` wrote and the files `copy` wrote that a newer release changed, and prints the `add` or `copy` command to update them. Exits with 1 when something is out of date, so `npx vnlogos@latest check` works in CI. `--json` for scripts. What changed is on [vnlogos.com/changes](https://vnlogos.com/changes/) ([Atom feed](https://vnlogos.com/changes.xml)). |
+| `vnlogos mcp` | Runs the [MCP server](#mcp-server) over stdio for Claude Code, Cursor, Copilot and other AI tools. |
 
 Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. Other props go to the `<img>`.
 
@@ -123,6 +124,41 @@ In Claude Code it is also a plugin that updates with each release:
 ```
 /plugin install vnlogos --marketplace RinNguyens/vnlogos
 ```
+
+### MCP server
+
+The package is also an MCP server, so AI tools that speak the Model Context Protocol search vnlogos and add logos on their own. It runs locally over stdio, reads only the data in the package and never goes online.
+
+```bash
+claude mcp add vnlogos -- npx -y vnlogos mcp     # Claude Code
+```
+
+Cursor (`.cursor/mcp.json`, or `~/.cursor/mcp.json` for every project):
+
+```json
+{
+  "mcpServers": {
+    "vnlogos": { "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}
+```
+
+VS Code with Copilot (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "vnlogos": { "type": "stdio", "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}
+```
+
+| Tool | |
+| --- | --- |
+| `search` | Logos, dishes, line icons and tech logos by name, alias, category or province, like `vnlogos list`. `kinds` and `limit` narrow it. |
+| `info` | Colours, aliases, provinces and files with jsDelivr URLs, like `vnlogos info --json`. |
+| `add` | Writes React, Vue or Svelte components into the project at `project`, like `vnlogos add`, and returns the import line. The only tool that writes; existing files are kept unless `overwrite`. |
+| `match` | Up to 50 card-statement lines (`POS GS25 HCM`) to the brand behind each and its logo, with `matchBrand()`. |
 
 ### Drawing skills (nghề Việt)
 
@@ -306,7 +342,7 @@ The full-colour illustrated icons and seals behind the line icons, one pack per 
 data/      brands.json, banks.json, dishes.json, lines.json, tech.json
 logos/     brands/, banks/, dishes/, lines/, tech/
 src/       core.js (lookups, matchBrand), react.js (components)
-bin/       the CLI and the component writer
+bin/       the CLI, the MCP server (mcp.js) and the component writer
 skills/    Agent Skills: vnlogos (find and add logos), vn-icon, vn-logo, vn-motion (draw); .claude-plugin/ makes them Claude Code plugins
 scripts/   build, test, readme, native, registry, web-assets, redirect
 registry/  the shadcn registry items, one React component each (registry.json lists them)
@@ -368,6 +404,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 
 - iOS, macOS (SwiftUI) và Android (Jetpack Compose): thêm Swift Package `https://github.com/RinNguyens/vnlogos` hoặc `com.github.RinNguyens:vnlogos` qua JitPack, rồi dùng `BrandTile("gs25")`, `LineIcon("khue-van-cac")`. Xem [phần Swift và Android](#swift-and-android).
 - AI agent (Claude Code, Codex, Cursor…): `npx skills add RinNguyens/vnlogos` hoặc `npx vnlogos skill` để agent tự tìm đúng logo, icon và thêm vào dự án. Xem [phần AI agents](#ai-agents).
+- MCP server cho Claude Code, Cursor, Copilot: `claude mcp add vnlogos -- npx -y vnlogos mcp` (hoặc lệnh `npx -y vnlogos mcp` trong file cấu hình MCP) để công cụ AI tự tìm logo, thêm component và khớp dòng sao kê. Chạy trên máy, không kết nối mạng. Xem [phần MCP server](#mcp-server).
 - Bộ skill vẽ cho AI agent: `vn-icon` (vẽ icon, minh hoạ đúng văn hoá từng vùng), `vn-logo` (thiết kế logo từ câu chuyện thật, chữ có dấu đổi thành path, dựng cả bộ nhận diện), `vn-motion` (cho line icon chuyển động bằng SVG và CSS). Cài: `npx skills add RinNguyens/vnlogos --skill vn-logo`. Xem [Drawing skills](#drawing-skills-nghề-việt).
 - Python: `pip install vnlogos`, dùng được offline, có sẵn `match_brand()` để gắn thương hiệu cho cả file sao kê. Xem [phần Python](#python).
 

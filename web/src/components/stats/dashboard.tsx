@@ -47,6 +47,7 @@ export function StatsDashboard() {
           <ToggleGroup type="single" variant="outline" size="sm" value={String(days)} onValueChange={(v) => v && setDays(+v)} aria-label="Khoảng thời gian">
             {PERIODS.map(([v, l]) => <ToggleGroupItem key={v} value={v} className="px-3">{l}</ToggleGroupItem>)}
           </ToggleGroup>
+          <Button variant="outline" size="sm" asChild><a href="/stats/match/">Khớp sao kê</a></Button>
           <Button variant="outline" size="sm" onClick={load} disabled={loading}><RefreshCwIcon className={loading ? "animate-spin" : ""} /> Tải lại</Button>
           <Button variant="outline" size="icon-sm" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}>
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
