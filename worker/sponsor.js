@@ -12,25 +12,21 @@
 // through Email Sending (binding EMAIL) to NOTIFY_EMAIL only (the plan sends only to verified
 // addresses, so the buyer gets no receipt: the page tells them to keep its link); without the binding the
 // rest still works. Polar is not used: its policy forbids selling sponsorship.
+//
+// The webhook also pays hand-drawn sets ordered on /dat-ve/ (orders of kind 'commission', codes with
+// their own prefix): it adds the transfer up here and hands the order to worker/commission.js.
+// Helpers both share: worker/orders.js.
 
 import offer from "../web/src/content/sponsor-offer.json";
+import { COMMISSION_CODE, commissionPaid } from "./commission.js";
+import { NO_STORE, SITE, addDays, clean, enc, esc, fail, hex, json, mail, newCode, newToken, now, qrUrl, same, sameSite, today, visitorMeta, vnd } from "./orders.js";
 
-const ORIGINS = new Set(["https://vnlogos.com", "https://www.vnlogos.com"]);
-const SITE = "https://vnlogos.com";
+export { visitorMeta }; // index.js counts pages with it
+
 const CODE = new RegExp(`${offer.prefix}\\s?(\\d{6})`, "i");
 const MAX_UPLOAD = 5 * 1024 * 1024;
 const UPLOAD_TYPES = { "image/svg+xml": "svg", "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "application/pdf": "pdf" };
-const enc = new TextEncoder();
 
-const NO_STORE = { "cache-control": "no-store", "x-robots-tag": "noindex" };
-const json = (data, status = 200, headers = {}) =>
-  new Response(JSON.stringify(data), { status, headers: { ...NO_STORE, "content-type": "application/json", ...headers } });
-const fail = (status, error, extra = {}) => json({ error, ...extra }, status);
-
-/** The day in Vietnam (UTC+7) as YYYY-MM-DD: cards start and end on Vietnamese dates. */
-const today = () => new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
-const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
-const now = () => new Date().toISOString();
 const promoOn = (code, day) =>
   offer.promo && code && code.trim().toUpperCase() === offer.promo.code && offer.promo.from <= day && day <= offer.promo.to;
 
@@ -54,22 +50,6 @@ export async function sponsorRoutes(req, env, ctx, url) {
   return fail(404, "Not found");
 }
 
-function sameSite(req, env, url) {
-  const o = req.headers.get("origin") || "";
-  if (o === url.origin || ORIGINS.has(o)) return true;
-  return env.SPONSOR_DEV === "1" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
-}
-
-/** What minkview needs to tell visits apart and place them; it hashes ip and ua and drops them. */
-export function visitorMeta(req) {
-  return {
-    ip: req.headers.get("cf-connecting-ip") || "",
-    ua: req.headers.get("user-agent") || "",
-    cc: req.cf?.country || "", region: req.cf?.region || "", city: req.cf?.city || "",
-    lat: req.cf?.latitude || "", lng: req.cf?.longitude || "", // city level, rounded by minkview, for its map
-  };
-}
-
 // ---------- Orders ----------
 
 /**
@@ -79,14 +59,9 @@ export function visitorMeta(req) {
 async function slotsTaken(env) {
   const r = await env.DB.prepare(`SELECT
       (SELECT COUNT(*) FROM sponsors WHERE status = 'waiting' OR (status = 'live' AND to_day >= ?)) +
-      (SELECT COUNT(*) FROM orders o WHERE o.status = 'paid' AND NOT EXISTS (SELECT 1 FROM sponsors s WHERE s.code = o.code)) AS n`).bind(today()).first();
+      (SELECT COUNT(*) FROM orders o WHERE o.kind = 'sponsor' AND o.status = 'paid' AND NOT EXISTS (SELECT 1 FROM sponsors s WHERE s.code = o.code)) AS n`).bind(today()).first();
   return r?.n ?? 0;
 }
-
-const qrUrl = (code, amount) => {
-  const q = new URLSearchParams({ acc: offer.bank.account, bank: offer.bank.bin, amount: String(amount), des: code, template: "compact" });
-  return `https://qr.sepay.vn/img?${q}`;
-};
 
 const publicOrder = (o) => ({
   code: o.code, amount: o.amount, days: o.days, promo: o.promo, status: o.status, paid: o.paid,
@@ -103,9 +78,9 @@ async function order(req, env, ctx) {
   if (body.promo && !promo) return fail(400, "promo");
   const days = promo ? offer.promo.days : offer.card.days;
   const lang = body.lang === "en" ? "en" : "vi";
-  const token = hex(crypto.getRandomValues(new Uint8Array(16)));
+  const token = newToken();
   for (let i = 0; i < 6; i++) {
-    const code = offer.prefix + String(crypto.getRandomValues(new Uint32Array(1))[0] % 1e6).padStart(6, "0");
+    const code = newCode(offer.prefix);
     const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
       .bind(code, token, offer.card.vnd, days, promo, lang, now()).run();
     if (r.meta.changes) {
@@ -121,7 +96,7 @@ async function order(req, env, ctx) {
 async function byToken(env, code, token) {
   if (!CODE.test(code || "") || !/^[0-9a-f]{32}$/.test(token || "")) return null;
   const o = await env.DB.prepare("SELECT * FROM orders WHERE code = ?").bind(code.toUpperCase()).first();
-  return o && (await same(o.token, token)) ? o : null;
+  return o && (o.kind ?? "sponsor") === "sponsor" && (await same(o.token, token)) ? o : null;
 }
 
 async function status(env, url) {
@@ -165,8 +140,7 @@ async function sepay(req, env, ctx) {
   if (!t || typeof t.id !== "number") return fail(400, "Expected SePay's JSON");
   if (t.transferType !== "in") return json({ success: true });
   const amount = Math.round(Number(t.transferAmount) || 0);
-  const m = String(t.code || "").match(CODE) || String(t.content || "").match(CODE) || String(t.description || "").match(CODE);
-  const code = m ? `${offer.prefix}${m[1]}` : null;
+  const code = findCode(t, CODE, offer.prefix) || findCode(t, COMMISSION_CODE.re, COMMISSION_CODE.prefix);
 
   const fresh = await env.DB.prepare("INSERT OR IGNORE INTO payments (id, code, amount, content, at) VALUES (?, ?, ?, ?, ?)")
     .bind(t.id, code, amount, String(t.content || "").slice(0, 300), now()).run();
@@ -174,6 +148,10 @@ async function sepay(req, env, ctx) {
 
   const o = await env.DB.prepare("UPDATE orders SET paid = paid + ? WHERE code = ? RETURNING *").bind(amount, code).first();
   if (!o) return json({ success: true });
+  if (o.kind === "commission") {
+    await commissionPaid(req, env, ctx, o, t.id, amount);
+    return json({ success: true });
+  }
   // minkview: revenue by source. Each transfer once (SePay's id), in VND, for the order's code.
   if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.payment({
     site: "vnlogos.com", eventId: `sepay-${t.id}`, provider: "sepay", customer: code, amount, currency: "VND",
@@ -198,6 +176,12 @@ async function sepay(req, env, ctx) {
     }));
   }
   return json({ success: true });
+}
+
+/** The order code in a transfer: SePay's own `code` first, then the note, then the bank's description. */
+function findCode(t, re, prefix) {
+  const m = String(t.code || "").match(re) || String(t.content || "").match(re) || String(t.description || "").match(re);
+  return m ? `${prefix}${m[1]}` : null;
 }
 
 // ---------- The card ----------
@@ -319,30 +303,9 @@ const page = (body, status = 200) =>
 
 // ---------- Helpers ----------
 
-async function mail(env, { to, ...msg }) {
-  if (!env.EMAIL || !to) return;
-  try {
-    await env.EMAIL.send({ from: { email: "sponsor@vnlogos.com", name: "vnlogos" }, to, ...msg });
-  } catch (e) {
-    console.error("mail", e?.message || e);
-  }
-}
-
 async function sign(env, text) {
   const k = await crypto.subtle.importKey("raw", enc.encode(`sponsor\n${env.SEPAY_API_KEY || ""}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(text)))).slice(0, 32);
 }
 
-async function same(a, b) {
-  const [x, y] = await Promise.all([a, b].map((v) => crypto.subtle.digest("SHA-256", enc.encode(String(v)))));
-  const p = new Uint8Array(x), q = new Uint8Array(y);
-  let d = 0;
-  for (let i = 0; i < p.length; i++) d |= p[i] ^ q[i];
-  return d === 0;
-}
-
-const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
-const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "logo";
-const vnd = (n) => `${Number(n).toLocaleString("vi-VN")} ₫`;
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
