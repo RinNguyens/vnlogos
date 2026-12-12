@@ -330,6 +330,8 @@ Pin a release with `#v0.7.0` after the name. `npx shadcn@latest list RinNguyens/
 
 No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.7.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
+Raycast (coming to the Raycast Store): the extension in [`raycast/`](raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
+
 The site has no accounts, cookies or ads. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
 
 ## vnlogos Pro
