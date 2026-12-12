@@ -32,7 +32,7 @@ export function CotCoIcon({ size = 24, color, strokeWidth = 1.75, title = "Cột
       {...props}
     >
       <title>{title}</title>
-      <path d="M3.6 21l1.4-2.8h14L20.4 21"/><path d="M6.6 18.2l1-2.4h8.8l1 2.4"/><path d="M10 15.8l.5-8.2h3l.5 8.2"/><path d="M9.6 7.6h4.8V5.8H9.6Z"/><path d="M12 5.8V1.8"/><path d="M12 2.2c1.6-.6 2.8.6 4.6 0v3c-1.8.6-3-.6-4.6 0"/><path d="M2 21h20"/>
+      <path d="M3.6 21l1.4-2.8h14L20.4 21"/><path d="M6.6 18.2l1-2.4h8.8l1 2.4"/><path d="M10 15.8l.5-8.2h3l.5 8.2"/><path d="M9.6 7.6h4.8V5.8H9.6Z"/><path d="M12 5.8V2"/><path d="M12 2.2c1.6-.6 2.8.6 4.6 0v3c-1.8.6-3-.6-4.6 0"/><path d="M2 21h20"/>
     </svg>
   );
 }

@@ -32,7 +32,7 @@ export function LeHoiTienCongQuangYenIcon({ size = 24, color, strokeWidth = 1.75
       {...props}
     >
       <title>{title}</title>
-      <path d="M2 8.4 22 7"/><path d="M7 8.2c1.6 4.2 8.6 4 10-.6"/><path d="M12 7.6V3.4"/><path d="M8.6 4.4c.8-2 6-2 6.8 0Z"/><circle cx="3" cy="11" r=".8"/><path d="M2.4 12.6 2 16.4M21.2 10 21.6 14"/><path d="M1.6 20.4 5 17.6h14l3.4 2.8"/>
+      <path d="M2 8.4 22 7"/><path d="M7 8.2c1.6 4.2 8.6 4 10-.6"/><path d="M12 7.6V3.4"/><path d="M8.6 4.4c.8-2 6-2 6.8 0Z"/><circle cx="3" cy="11" r=".8"/><path d="M2.4 12.6 2 16.4M21.2 10 21.6 14"/><path d="M2 20.4 5 17.6h14l3 2.8"/>
     </svg>
   );
 }

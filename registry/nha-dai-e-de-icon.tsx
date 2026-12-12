@@ -32,7 +32,7 @@ export function NhaDaiEDeIcon({ size = 24, color, strokeWidth = 1.75, title = "N
       {...props}
     >
       <title>{title}</title>
-      <path d="M6 11.4c.8-3.4 2-5.4 4-6.4 4-.4 8-.4 12 0v6.4Z"/><path d="M7 11.4h15v3.4H7Z"/><path d="M9 14.8V20M13.4 14.8V20M17.8 14.8V20"/><path d="M2 20l3.4-8.6"/><path d="M3.4 16h2.4"/><path d="M4.2 10.4c.6-.8 1.6-.8 2.2 0"/><path d="M1.6 20h20.8"/>
+      <path d="M6 11.4c.8-3.4 2-5.4 4-6.4 4-.4 8-.4 12 0v6.4Z"/><path d="M7 11.4h15v3.4H7Z"/><path d="M9 14.8V20M13.4 14.8V20M17.8 14.8V20"/><path d="M2 20l3.4-8.6"/><path d="M3.4 16h2.4"/><path d="M4.2 10.4c.6-.8 1.6-.8 2.2 0"/><path d="M2 20h20"/>
     </svg>
   );
 }

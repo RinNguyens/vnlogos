@@ -32,7 +32,7 @@ export function CayConLongTongIcon({ size = 24, color, strokeWidth = 1.75, title
       {...props}
     >
       <title>{title}</title>
-      <path d="M8 22V8.4"/><circle cx="8" cy="5" r="3.2"/><circle cx="16.6" cy="9" r="2.4"/><path d="M18.4 10.6c1 1.6 2 2.6 3.4 3M17.6 11.2c.4 1.8 1.2 3 2.4 3.8"/><path d="M2 22h20"/>
+      <path d="M8 22V8.4"/><circle cx="8" cy="5.2" r="3.2"/><circle cx="16.6" cy="9" r="2.4"/><path d="M18.4 10.6c1 1.6 2 2.6 3.4 3M17.6 11.2c.4 1.8 1.2 3 2.4 3.8"/><path d="M2 22h20"/>
     </svg>
   );
 }
