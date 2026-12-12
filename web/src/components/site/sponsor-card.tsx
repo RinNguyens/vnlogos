@@ -29,8 +29,9 @@ export function useSponsors(): Sponsor[] {
   useEffect(() => {
     let on = true
     const own = runningOn(new Date().toLocaleDateString("sv-SE"))
-    setList(own)
-    fetchLive().then((bought) => on && setList([...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))]))
+    setList([...own].sort((a, b) => b.from.localeCompare(a.from)))
+    // Newest card first: whoever went up last leads the row, on every page.
+    fetchLive().then((bought) => on && setList([...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))].sort((a, b) => b.from.localeCompare(a.from))))
     return () => { on = false }
   }, [])
   return list
@@ -87,7 +88,7 @@ export function usePromo() {
 }
 
 // A gold coin, the same in light and dark: it reads as an object, not as page colour.
-const COIN = "bg-[linear-gradient(180deg,#f7dc8a,#d6a13a)] text-[#3b2706] ring-1 ring-[#b07f22]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.55),0_3px_8px_-3px_rgb(110_70_10/.55)]"
+export const COIN = "bg-[linear-gradient(180deg,#f7dc8a,#d6a13a)] text-[#3b2706] ring-1 ring-[#b07f22]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.55),0_3px_8px_-3px_rgb(110_70_10/.55)]"
 // The same coin in jade, for a gift in kind.
 const JADE = "bg-[linear-gradient(180deg,#bdf0da,#57b892)] text-[#053526] ring-1 ring-[#2f8f6c]/70 shadow-[inset_0_1px_0_rgb(255_255_255/.55),0_3px_8px_-3px_rgb(10_70_50/.55)]"
 

@@ -292,3 +292,75 @@
 @keyframes pulse-fade { from { opacity: 0; } }
 @keyframes pulse-pop { from { transform: scale(0); } }
 @keyframes pulse-ring { from { transform: scale(1); opacity: .45; } 70%, to { transform: scale(3.2); opacity: 0; } }
+
+/* Sponsor page (/sponsor/). One entrance for the hero, the example card landing first in its grid,
+   then everything else rising with the scroll where the browser can tie animation to it (elsewhere it
+   is simply there). The price card wears the same gold leaf as a sponsor card. */
+.sp { --sp-ease: cubic-bezier(.16, 1, .3, 1); }
+.sp-up { animation: sp-up .9s var(--sp-ease) backwards; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+@keyframes sp-up { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } }
+
+.sp-demo .lc { animation: sp-tile .7s var(--sp-ease) backwards; }
+.sp-demo .lc:nth-child(2) { animation-delay: .45s; }
+.sp-demo .lc:nth-child(3) { animation-delay: .53s; }
+.sp-demo .lc:nth-child(4) { animation-delay: .61s; }
+.sp-demo .lc:nth-child(5) { animation-delay: .69s; }
+.sp-demo .lc:nth-child(6) { animation-delay: .77s; }
+.sp-demo .lc-foil { animation: sp-land 1s cubic-bezier(.34, 1.4, .5, 1) 1.05s backwards; }
+.sp-demo .lc-foil .lc-shine { animation: lc-shine 1.3s ease-out 1.75s both; }
+@keyframes sp-tile { from { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes sp-land { from { opacity: 0; transform: translateY(-34px) scale(1.08) rotate(-2deg); box-shadow: 0 40px 50px -24px rgb(0 0 0 / .4); } 55% { opacity: 1; } }
+
+.sp-price { border: 1.5px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, conic-gradient(from 200deg, #f7dc8a, color-mix(in srgb, #b07f22 55%, var(--border)) 22%, var(--border) 45%, var(--border) 60%, color-mix(in srgb, #d6a13a 50%, var(--border)) 82%, #f7dc8a) border-box; box-shadow: 0 30px 60px -40px color-mix(in srgb, #b07f22 70%, transparent); }
+
+.sp-fan { position: relative; width: 300px; max-width: 100%; height: 150px; }
+.sp-fan img { position: absolute; top: 8px; left: 50%; width: 128px; height: 128px; margin-left: -64px; border-radius: 22px; box-shadow: 0 18px 30px -16px rgb(0 0 0 / .45); transition: transform .7s var(--sp-ease); }
+.sp-fan img:nth-child(1) { transform: translateX(-58%) rotate(-8deg); }
+.sp-fan img:nth-child(2) { z-index: 1; transform: translateY(-6px); }
+.sp-fan img:nth-child(3) { transform: translateX(58%) rotate(8deg); }
+.sp-pack:hover .sp-fan img:nth-child(1) { transform: translateX(-84%) translateY(4px) rotate(-13deg); }
+.sp-pack:hover .sp-fan img:nth-child(2) { transform: translateY(-14px) scale(1.05); }
+.sp-pack:hover .sp-fan img:nth-child(3) { transform: translateX(84%) translateY(4px) rotate(13deg); }
+
+.sp-qr { position: relative; overflow: hidden; transition: transform .5s var(--sp-ease), box-shadow .5s; }
+.sp-qr::after { content: ""; position: absolute; inset-inline: 10%; top: 20%; height: 2px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 10px 1px color-mix(in srgb, var(--gold) 55%, transparent); opacity: 0; }
+.sp-give:hover .sp-qr { transform: translateY(-3px); box-shadow: 0 20px 34px -22px rgb(0 0 0 / .45); }
+.sp-give:hover .sp-qr::after { animation: sp-scan 1.5s ease-in-out infinite alternate; }
+@keyframes sp-scan { from { top: 22%; opacity: 1; } to { top: 74%; opacity: 1; } }
+
+.sp-q { interpolate-size: allow-keywords; }
+.sp-q summary { list-style: none; }
+.sp-q summary::-webkit-details-marker { display: none; }
+.sp-q summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.sp-q::details-content { block-size: 0; overflow: hidden; transition: block-size .5s var(--sp-ease), content-visibility .5s allow-discrete; }
+.sp-q[open]::details-content { block-size: auto; }
+.sp-q[open] .sp-q-a { animation: sp-fade .6s var(--sp-ease) both; }
+@keyframes sp-fade { from { opacity: 0; transform: translateY(-6px); } }
+
+@supports (animation-timeline: view()) {
+  .sp-rv { animation: sp-rv linear both; animation-timeline: view(); animation-range: entry 0% entry 65%; }
+  .sp-line { transform-origin: top; animation: sp-line linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
+}
+@keyframes sp-rv { from { opacity: 0; transform: translateY(28px); } }
+@keyframes sp-line { from { transform: scaleY(0); } }
+@media (prefers-reduced-motion: reduce) { .sp-rv, .sp-line { animation: none; } }
+
+/* Sponsor rail (SponsorRail) in the right margin of the home page, pinned below the header. Only where
+   the margin beside the 1180px frame can hold it; it slides in once, then the dots light up in order:
+   one per day a card stays up, a row a month, the paid month in full gold and the free ones faint.
+   The margin note on that side steps aside for it. */
+.sr-rail { display: none; }
+@media (min-width: 1860px) {
+  .sr-rail { position: fixed; z-index: 20; top: 84px; left: calc(50% + 590px + 28px); width: min(340px, calc(50vw - 590px - 56px)); max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: none; display: grid; gap: 12px; animation: sr-in .9s cubic-bezier(.16, 1, .3, 1) .5s backwards; }
+  .sr-rail::-webkit-scrollbar { display: none; }
+  main:has(.sr-rail) .mn[data-side="right"] { display: none; }
+}
+@keyframes sr-in { from { opacity: 0; transform: translateX(24px); } }
+.sr-dots { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 4px 3px; }
+.sr-dots i { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, #e7b14c 26%, transparent); }
+.sr-dots i.is-paid { background: #e7b14c; box-shadow: 0 0 0 1px rgb(255 230 160 / .25) inset; }
+.sr-dots[data-seen] i { animation: sr-dot .5s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--i) * 5ms + .8s); }
+.sr-dots[data-seen] i.is-paid { animation-name: sr-dot-paid; }
+@keyframes sr-dot { from { opacity: 0; transform: scale(.3); } }
+@keyframes sr-dot-paid { from { opacity: 0; transform: scale(.3); } 60% { transform: scale(1.35); background: #fff1c4; } }
+.sr-offer::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(231 177 76 / .16), transparent); pointer-events: none; }
