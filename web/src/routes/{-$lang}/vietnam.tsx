@@ -1,7 +1,6 @@
 // /vietnam/ and /vi/vietnam/: Building for Vietnam, a guide for teams outside Vietnam launching an app
 // or shop here. Payment logos, VietQR, the đồng, names, provinces and addresses, card statements and
 // line icons, each with code that uses the vnlogos package. Every outside fact is in SOURCES below.
-// TODO(qr/shop-stand): once /qr/ is merged, link the QR stand maker in the VietQR section (QrStand).
 import type { ReactNode } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
@@ -363,6 +362,8 @@ function Vietnam() {
               <>Ghi mã đơn vào nội dung (trường 62, trường con 08), không dấu: <Code>DH1024</Code>, không phải <Code>Đơn hàng 1024</Code>. Nội dung đi theo khoản chuyển, nhờ vậy bạn khớp được tiền với đơn.</>)}</p>
             <p>{t(<>A QR code only asks for money. To know it arrived, watch the account: your bank's notifications or API, or a service that reads the account's incoming transfers. The vnlogos <SiteLink className={link} to="sponsor/">sponsor checkout</SiteLink> works this way: VietQR with an order code in the note, confirmed when the transfer lands.</>,
               <>Mã QR chỉ là lời đề nghị trả tiền. Muốn biết tiền đã về, phải theo dõi tài khoản: thông báo hay API của ngân hàng, hoặc một dịch vụ đọc giao dịch đến của tài khoản. Trang <SiteLink className={link} to="sponsor/">ủng hộ vnlogos</SiteLink> chạy đúng như vậy: VietQR có mã đơn trong nội dung, xác nhận khi tiền về.</>)}</p>
+            <p>{t(<>For a shop counter, the <SiteLink className={link} to="qr/">QR stand maker</SiteLink> prints a card with the bank's logo and a VietQR code from an account number, or from the QR a bank app already gave you.</>,
+              <>Cho quầy thu ngân, <SiteLink className={link} to="qr/">trang tạo bảng QR</SiteLink> in một tấm bảng có logo ngân hàng và mã VietQR từ số tài khoản, hoặc từ mã QR app ngân hàng đã cấp.</>)}</p>
           </>}
           code={<CodeBlock title="vietqr.ts" code={QR_CODE} foot={t("Turn the text into a QR image with any QR library, then scan it with a bank app before you print it.", "Đổi chuỗi thành ảnh QR bằng thư viện QR bất kỳ, rồi quét thử bằng app ngân hàng trước khi in.")} />}
         />

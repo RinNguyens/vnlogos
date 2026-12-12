@@ -87,6 +87,9 @@ for (const f of bits) {
 }
 // Studio pages are prerendered but stay out of the sitemap while the section is a preview.
 const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits.map((f) => `studio/${f.replace(/\.tsx$/, "")}/`)];
+// Pages that are built but not ready to be found: prerendered, noindex, out of the sitemap.
+// Sao kê Wrapped waits for real exports from each bank (web/src/routes/{-$lang}/wrapped.tsx).
+const hiddenPages = ["wrapped/"];
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
@@ -99,7 +102,7 @@ const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.categor
 const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "changes/", "icons/", "payments/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
+const paths = ["", "docs/", "changes/", "icons/", "payments/", "qr/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
   ...categoryPages,
   "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
@@ -188,6 +191,6 @@ ${entries.join("\n")}
 
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
 writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, lineCount: lines.length, provinceCount: provinceIds.size }));
-writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages }, null, 2));
+writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);

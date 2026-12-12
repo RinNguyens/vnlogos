@@ -21,12 +21,14 @@ import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/l
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
 import { Route as Char123LangChar125PaymentsRouteImport } from './routes/{-$lang}/payments'
 import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}/privacy'
+import { Route as Char123LangChar125QrRouteImport } from './routes/{-$lang}/qr'
 import { Route as Char123LangChar125RequestRouteImport } from './routes/{-$lang}/request'
 import { Route as Char123LangChar125SkillsRouteImport } from './routes/{-$lang}/skills'
 import { Route as Char123LangChar125SponsorRouteImport } from './routes/{-$lang}/sponsor'
 import { Route as Char123LangChar125StudioRouteRouteImport } from './routes/{-$lang}/studio/route'
 import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet'
 import { Route as Char123LangChar125VietnamRouteImport } from './routes/{-$lang}/vietnam'
+import { Route as Char123LangChar125WrappedRouteImport } from './routes/{-$lang}/wrapped'
 import { Route as Char123LangChar125CategorySlugRouteImport } from './routes/{-$lang}/category/$slug'
 import { Route as Char123LangChar125DiSanIndexRouteImport } from './routes/{-$lang}/di-san/index'
 import { Route as Char123LangChar125DiSanIdRouteImport } from './routes/{-$lang}/di-san/$id'
@@ -106,6 +108,11 @@ const Char123LangChar125PrivacyRoute =
     path: '/privacy',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125QrRoute = Char123LangChar125QrRouteImport.update({
+  id: '/qr',
+  path: '/qr',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
 const Char123LangChar125RequestRoute =
   Char123LangChar125RequestRouteImport.update({
     id: '/request',
@@ -139,6 +146,12 @@ const Char123LangChar125VietnamRoute =
   Char123LangChar125VietnamRouteImport.update({
     id: '/vietnam',
     path: '/vietnam',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125WrappedRoute =
+  Char123LangChar125WrappedRouteImport.update({
+    id: '/wrapped',
+    path: '/wrapped',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125CategorySlugRoute =
@@ -233,11 +246,13 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
+  '/{-$lang}/qr': typeof Char123LangChar125QrRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/vietnam': typeof Char123LangChar125VietnamRoute
+  '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
@@ -264,11 +279,13 @@ export interface FileRoutesByTo {
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
+  '/{-$lang}/qr': typeof Char123LangChar125QrRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/vietnam': typeof Char123LangChar125VietnamRoute
+  '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
@@ -298,11 +315,13 @@ export interface FileRoutesById {
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
+  '/{-$lang}/qr': typeof Char123LangChar125QrRoute
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/vietnam': typeof Char123LangChar125VietnamRoute
+  '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/di-san/$id': typeof Char123LangChar125DiSanIdRoute
@@ -333,11 +352,13 @@ export interface FileRouteTypes {
     | '/{-$lang}/license'
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
+    | '/{-$lang}/qr'
     | '/{-$lang}/request'
     | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/vietnam'
+    | '/{-$lang}/wrapped'
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/di-san/$id'
@@ -364,11 +385,13 @@ export interface FileRouteTypes {
     | '/{-$lang}/license'
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
+    | '/{-$lang}/qr'
     | '/{-$lang}/request'
     | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/vietnam'
+    | '/{-$lang}/wrapped'
     | '/{-$lang}'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/di-san/$id'
@@ -397,11 +420,13 @@ export interface FileRouteTypes {
     | '/{-$lang}/license'
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
+    | '/{-$lang}/qr'
     | '/{-$lang}/request'
     | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
     | '/{-$lang}/tet'
     | '/{-$lang}/vietnam'
+    | '/{-$lang}/wrapped'
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/di-san/$id'
@@ -511,6 +536,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125PrivacyRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/qr': {
+      id: '/{-$lang}/qr'
+      path: '/qr'
+      fullPath: '/{-$lang}/qr'
+      preLoaderRoute: typeof Char123LangChar125QrRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/request': {
       id: '/{-$lang}/request'
       path: '/request'
@@ -551,6 +583,13 @@ declare module '@tanstack/react-router' {
       path: '/vietnam'
       fullPath: '/{-$lang}/vietnam'
       preLoaderRoute: typeof Char123LangChar125VietnamRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/wrapped': {
+      id: '/{-$lang}/wrapped'
+      path: '/wrapped'
+      fullPath: '/{-$lang}/wrapped'
+      preLoaderRoute: typeof Char123LangChar125WrappedRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/category/$slug': {
@@ -677,11 +716,13 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
   Char123LangChar125PaymentsRoute: typeof Char123LangChar125PaymentsRoute
   Char123LangChar125PrivacyRoute: typeof Char123LangChar125PrivacyRoute
+  Char123LangChar125QrRoute: typeof Char123LangChar125QrRoute
   Char123LangChar125RequestRoute: typeof Char123LangChar125RequestRoute
   Char123LangChar125SkillsRoute: typeof Char123LangChar125SkillsRoute
   Char123LangChar125SponsorRoute: typeof Char123LangChar125SponsorRoute
   Char123LangChar125TetRoute: typeof Char123LangChar125TetRoute
   Char123LangChar125VietnamRoute: typeof Char123LangChar125VietnamRoute
+  Char123LangChar125WrappedRoute: typeof Char123LangChar125WrappedRoute
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125CategorySlugRoute: typeof Char123LangChar125CategorySlugRoute
   Char123LangChar125DiSanIdRoute: typeof Char123LangChar125DiSanIdRoute
@@ -705,11 +746,13 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
     Char123LangChar125PaymentsRoute: Char123LangChar125PaymentsRoute,
     Char123LangChar125PrivacyRoute: Char123LangChar125PrivacyRoute,
+    Char123LangChar125QrRoute: Char123LangChar125QrRoute,
     Char123LangChar125RequestRoute: Char123LangChar125RequestRoute,
     Char123LangChar125SkillsRoute: Char123LangChar125SkillsRoute,
     Char123LangChar125SponsorRoute: Char123LangChar125SponsorRoute,
     Char123LangChar125TetRoute: Char123LangChar125TetRoute,
     Char123LangChar125VietnamRoute: Char123LangChar125VietnamRoute,
+    Char123LangChar125WrappedRoute: Char123LangChar125WrappedRoute,
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
     Char123LangChar125CategorySlugRoute: Char123LangChar125CategorySlugRoute,
     Char123LangChar125DiSanIdRoute: Char123LangChar125DiSanIdRoute,
