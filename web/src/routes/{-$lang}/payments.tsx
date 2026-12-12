@@ -123,8 +123,8 @@ function Payments() {
           )}
         </p>
         <p className="mt-3 text-[14.5px] text-muted-foreground">
-          {t(<>Need a QR code customers scan at the counter? <SiteLink to="qr/" className="underline underline-offset-3">Make a shop QR stand</SiteLink>.</>,
-            <>Cần mã QR cho khách quét ở quầy? <SiteLink to="qr/" className="underline underline-offset-3">Tạo bảng QR cho quán</SiteLink>.</>)}
+          {t(<>Need a QR code customers scan at the counter? <SiteLink to="qr/" className="underline underline-offset-3">Make a shop QR stand</SiteLink>. For Tết, there's a <SiteLink to="li-xi/" className="underline underline-offset-3">lì xì card with your QR</SiteLink>.</>,
+            <>Cần mã QR cho khách quét ở quầy? <SiteLink to="qr/" className="underline underline-offset-3">Tạo bảng QR cho quán</SiteLink>. Dịp Tết thì có <SiteLink to="li-xi/" className="underline underline-offset-3">thiệp lì xì kèm mã QR</SiteLink>.</>)}
         </p>
       </section>
 
