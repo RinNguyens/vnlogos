@@ -276,12 +276,14 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { react: "^19.0.0" } }));
   writeFileSync(join(app, "tsconfig.json"), "{}");
   const run = (...a) => spawnSync("node", [bin, ...a], { cwd: app });
-  assert.equal(run("check").status, 0, "check with nothing to check");
+  // The CLI's own words go in the message, so a failure in CI says why.
+  const exits = (r, code, what) => assert.equal(r.status, code, `${what}\n${r.stdout}${r.stderr}`);
+  exits(run("check"), 0, "check with nothing to check");
   execFileSync("node", [bin, "add", "vcb", "pho-bo", "khue-van-cac", "gs25"], { cwd: app, stdio: "pipe" });
   execFileSync("node", [bin, "add", "tcb", "--vue", "--dir", "vue"], { cwd: app, stdio: "pipe" });
   execFileSync("node", [bin, "copy", "public/logos", "--banks"], { cwd: app, stdio: "pipe" });
   const clean = run("check");
-  assert.equal(clean.status, 0, "fresh files are up to date");
+  exits(clean, 0, "fresh files are up to date");
   assert.match(clean.stdout.toString(), /up to date with vnlogos/);
   // Age them: the old files go back into the components and the copied folder.
   const comps = join(app, "src/components/logos");
@@ -297,7 +299,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   writeFileSync(join(comps, "gs25.tsx"), readFileSync(join(comps, "gs25.tsx"), "utf8").replace("base64,iVBORw0KGgoAAAANSUhEUgAA", "base64,iVBORw0KGgoAAAANSUhEUgAB"));
   const stale = run("check");
   const text = stale.stdout.toString();
-  assert.equal(stale.status, 1, "check exits 1 when something is out of date");
+  exits(stale, 1, "check exits 1 when something is out of date");
   assert.match(text, /✗ src\/components\/logos\/vcb\.tsx {2}Vietcombank, from before 0\.0\.2/);
   assert.match(text, /✗ src\/components\/logos\/khue-van-cac-icon\.tsx/, "line icons are known by their drawing");
   assert.match(text, /src\/old-logo\.png .*removed from vnlogos/);
@@ -315,7 +317,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   execFileSync("node", [bin, "copy", "public/logos", "--banks", "--overwrite"], { cwd: app, stdio: "pipe" });
   rmSync(join(app, "public/logos/banks/vcb.png"));
   rmSync(join(app, "src/old-logo.png"));
-  assert.equal(run("check").status, 0, "the update commands fix it");
+  exits(run("check"), 0, "the update commands fix it");
   assert.equal(run("check", "nope").status, 1, "check needs a real folder");
   rmSync(tmp, { recursive: true, force: true });
   console.log(`ok · changes in ${versions.length} releases, ${Object.keys(changes.past).length} replaced files; CLI check`);
