@@ -4,6 +4,8 @@
 //   data/dishes.json  Vietnamese dishes: name, region, place, tile colours
 //   data/lines.json   line icons of places and culture, grouped by province (34 after 1/7/2025)
 //   data/tech.json    tech logos: programming languages, frameworks, cloud, AI and dev tools, in groups
+//   data/provinces.json  the 34 provinces since 1/7/2025: code, name, type, merged provinces, line icon
+//   data/wards.json      their phường, xã and đặc khu (scripts/address-import.mjs); empty until imported
 //   logos/brands/<id>.png           square tile, 512 px
 //   logos/banks/<id>.(svg|png)      colour wordmark
 //   logos/banks/<id>-mono.(svg|png) one-colour wordmark (optional)
@@ -17,6 +19,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { checkProvinces, checkWards } from "./address-check.mjs";
 import { iconSet } from "./iconify.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -269,6 +272,23 @@ const tech = techData.logos.map(({ files: own, ...l }) => {
   for (const f of techFiles.values()) if (!named.has(f.file)) errors.push(`logos/${f.file}: not in data/tech.json`);
 }
 
+// Addresses (vnlogos/address): provinces always; wards only once the official list is imported.
+// The hand-copied fixture in data/wards.json is for tests and never reaches dist/ or meta.json.
+const provincesData = read("data/provinces.json");
+const wardsData = read("data/wards.json");
+errors.push(...checkProvinces(provincesData, linesData));
+const wardsReady = Array.isArray(wardsData.wards) && wardsData.wards.length > 0;
+if (wardsReady) {
+  errors.push(...checkWards(wardsData.wards, provincesData.provinces ?? []).map((e) => `wards.json: ${e}`));
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(wardsData.asOf || "")) errors.push("wards.json: asOf must be YYYY-MM-DD once wards are imported");
+}
+errors.push(...checkWards(wardsData.fixture?.wards ?? [], provincesData.provinces ?? [], { full: false }).map((e) => `wards.json fixture: ${e}`));
+const address = {
+  asOf: { provinces: provincesData.asOf, wards: wardsReady ? wardsData.asOf : null },
+  provinces: provincesData.provinces,
+  wards: wardsReady ? wardsData.wards.map(({ code, name, type, provinceCode }) => ({ code, name, type, provinceCode })) : null,
+};
+
 if (errors.length) {
   console.error(`vnlogos: ${errors.length} problem(s)\n  ` + errors.join("\n  "));
   process.exit(1);
@@ -276,7 +296,7 @@ if (errors.length) {
 
 // ---------- Emit ----------
 
-const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, lines, techCategories, tech }, null, 2) + "\n";
+const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, lines, techCategories, tech, address }, null, 2) + "\n";
 if (mode === "--metadata") {
   writeFileSync(metadataPath, metadata);
   process.exit(0);
@@ -533,6 +553,118 @@ export declare function accountOk(account: string): boolean;
   writeFileSync(join(dist, "vietqr.d.cts"), types.replace('from "./index.js"', 'from "./index.cjs"'));
 }
 
+// Addresses (vnlogos/address): src/address.js with the provinces, and the wards once imported
+// (null before that, so every ward lookup throws instead of answering from an empty list).
+{
+  const src = banner +
+    `const addressAsOf = ${JSON.stringify(address.asOf)};\nconst addressProvinces = ${JSON.stringify(address.provinces, null, 2)};\nconst addressWards = ${JSON.stringify(address.wards)};\n` +
+    readFileSync(join(root, "src/address.js"), "utf8");
+  const names = [...src.matchAll(/^export (?:function|const) (\w+)/gm)].map((m) => m[1]);
+  writeFileSync(join(dist, "address.js"), src);
+  writeFileSync(
+    join(dist, "address.cjs"),
+    src.replace(banner, banner + '"use strict";\n').replace(/^export (function|const) /gm, "$1 ") + `\nmodule.exports = { ${names.join(", ")} };\n`,
+  );
+  const slugs = address.provinces.map((p) => JSON.stringify(p.slug)).join(" | ");
+  const codes = address.provinces.map((p) => JSON.stringify(p.code)).join(" | ");
+  const types = banner + `import type { LineId } from "./index.js";
+
+export type ProvinceCode = ${codes};
+export type ProvinceSlug = ${slugs};
+
+/** A province (tỉnh) or centrally-run city (thành phố) since 1 July 2025. */
+export interface Province {
+  /** Two digits, from Quyết định 19/2025/QĐ-TTg: "01". */
+  code: ProvinceCode;
+  /** Same id as the line icons' \`province\`: "ha-noi". */
+  slug: ProvinceSlug;
+  /** "Hà Nội". */
+  name: string;
+  /** Official name: "Thành phố Hà Nội". */
+  fullName: string;
+  type: "tỉnh" | "thành phố";
+  region: "bac" | "trung" | "nam";
+  /** The provinces before 1/7/2025 that make it up: ["Hồ Chí Minh", "Bình Dương", "Bà Rịa - Vũng Tàu"]. */
+  mergedFrom: string[];
+  /** Other names people type: "HCM", "Sài Gòn". */
+  aliases?: string[];
+  /** A line icon of the province (\`getLine\`, \`<LineIcon>\`), or null while it has none. */
+  icon: LineId | null;
+  /** The 2025 resolution that set its wards: "1656/NQ-UBTVQH15". */
+  wardsResolution: string;
+  /** The 2026 resolution that made it a centrally-run city, for Đồng Nai, Quảng Ninh and Bắc Ninh. */
+  cityResolution?: string;
+}
+
+/** A ward (phường), commune (xã) or special zone (đặc khu). */
+export interface Ward {
+  /** Five digits: "00004". */
+  code: string;
+  /** Without the type: "Ba Đình". */
+  name: string;
+  /** With it: "Phường Ba Đình". */
+  fullName: string;
+  type: "phường" | "xã" | "đặc khu";
+  provinceCode: ProvinceCode;
+}
+
+/** A province: its code ("01" or 1), slug, name in any case and accents, or an alias. */
+export type ProvinceKey = ProvinceCode | ProvinceSlug | Province | number | (string & {});
+
+export interface Address {
+  /** False while there is no ward list; the ward functions throw then. */
+  readonly hasWards: boolean;
+  provinces(): Province[];
+  province(key: ProvinceKey): Province | null;
+  searchProvinces(query: string, options?: { limit?: number }): Province[];
+  lineIcon(key: ProvinceKey): LineId | null;
+  wards(province: ProvinceKey): Ward[];
+  ward(code: string | number): Ward | null;
+  search(query: string, options?: { province?: ProvinceKey; limit?: number }): Ward[];
+}
+
+export interface WardInput {
+  code: string;
+  name: string;
+  type: "phường" | "xã" | "đặc khu";
+  provinceCode: string;
+  fullName?: string;
+}
+
+/** The message the ward functions throw while the build has no ward list. */
+export declare const NO_WARDS: string;
+/** When the lists were checked; \`wards\` is null until the official list is imported. */
+export declare const asOf: { provinces: string; wards: string | null };
+/** False until the build has the official ward list; \`wards\`, \`ward\` and \`search\` throw meanwhile. */
+export declare const hasWards: boolean;
+/** The 34 provinces since 1/7/2025, by code. */
+export declare function provinces(): Province[];
+/** By code ("01" or 1), slug ("ha-noi"), name in any case and accents, or an alias ("HCM"); null if none. */
+export declare function province(key: ProvinceKey): Province | null;
+/** Provinces matching a name, an alias or a province merged into it ("Bình Dương" → Hồ Chí Minh), best first. */
+export declare function searchProvinces(query: string, options?: { limit?: number }): Province[];
+/** The province's line icon id, or null while it has none. */
+export declare function lineIcon(key: ProvinceKey): LineId | null;
+/** The wards of a province, by code. Throws while the build has no ward list. */
+export declare function wards(province: ProvinceKey): Ward[];
+/** A ward by its five-digit code ("00004" or 4). Throws while the build has no ward list. */
+export declare function ward(code: string | number): Ward | null;
+/** Wards matching a name or code, best first, accents and case ignored. Throws while the build has no ward list. */
+export declare function search(query: string, options?: { province?: ProvinceKey; limit?: number }): Ward[];
+/** An address book over lists you pass: your own ward list, or a test fixture. */
+export declare function createAddress(lists: { provinces: Province[]; wards?: WardInput[] | null }): Address;
+/** "Đắk Lắk" → "dak lak": lower case, no accents, single spaces. */
+export declare function fold(text: string): string;
+/** What a key does in a combobox, for building your own picker; null for keys that edit the text. */
+export declare function comboboxKey(
+  key: string,
+  state: { open: boolean; active: number; count: number; altKey?: boolean },
+): { open?: boolean; active?: number; choose?: number; clear?: boolean; prevent?: boolean } | null;
+`;
+  writeFileSync(join(dist, "address.d.ts"), types);
+  writeFileSync(join(dist, "address.d.cts"), types.replace('from "./index.js"', 'from "./index.cjs"'));
+}
+
 // Inline data URIs: one module per logo so bundlers keep only what is imported.
 const camel = (s) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
 const inline = [];
@@ -559,6 +691,7 @@ writeFileSync(
   banner +
     `import type { ReactElement, ReactNode, HTMLAttributes, ImgHTMLAttributes } from "react";
 import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "./index.js";
+import type { Address, Province, Ward } from "./address.js";
 
 export declare function LogoProvider(props: { baseUrl: string; children?: ReactNode }): ReactElement;
 
@@ -650,6 +783,44 @@ export interface TechLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
 }
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
 export declare function TechLogo(props: TechLogoProps): ReactElement | null;
+
+export interface AddressValue {
+  /** Province code, "01". */
+  province?: string | null;
+  /** Ward code, "00004". */
+  ward?: string | null;
+}
+export interface AddressPickerLabels {
+  province: string;
+  ward: string;
+  provincePlaceholder: string;
+  wardPlaceholder: string;
+  noResults: string;
+  results: (count: number) => string;
+}
+export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
+  /** Codes of the chosen province and ward (controlled). */
+  value?: AddressValue;
+  defaultValue?: AddressValue;
+  onChange?: (value: { province: string | null; ward: string | null }, entries: { province: Province | null; ward: Ward | null }) => void;
+  /** Which units to list: the built-in lists, or \`createAddress({ provinces, wards })\` from vnlogos/address. */
+  address?: Address;
+  /** Ask for the ward too. Default true; throws while the address book has no ward list. */
+  wards?: boolean;
+  /** Show each province's line icon in the list (needs the logos served, see baseUrl). Default false. */
+  icons?: boolean;
+  /** Field labels and messages, Vietnamese by default. */
+  labels?: Partial<AddressPickerLabels>;
+  disabled?: boolean;
+  /** Prefix for the fields' ids. Default: generated. */
+  id?: string;
+  baseUrl?: string;
+}
+/**
+ * Province then ward (no districts since 1/7/2025): two comboboxes, accent-insensitive search,
+ * keyboard as in any combobox, unstyled. Throws when \`wards\` is on and there is no ward list.
+ */
+export declare function AddressPicker(props: AddressPickerProps): ReactElement;
 `,
 );
 
@@ -723,6 +894,7 @@ writeFileSync(
   banner +
     `import type { DefineComponent, Plugin } from "vue";
 import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "./index.js";
+import type { Address } from "./address.js";
 ${sharedProps}
 /** Where the logo files are served from, for everything inside it. Default "/logos". */
 export declare const LogoProvider: DefineComponent<{ baseUrl: string }>;
@@ -735,6 +907,43 @@ export declare const DishLogo: DefineComponent<DishLogoProps>;
 export declare const LineIcon: DefineComponent<LineIconProps>;
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
 export declare const TechLogo: DefineComponent<TechLogoProps>;
+
+export interface AddressValue {
+  /** Province code, "01". */
+  province?: string | null;
+  /** Ward code, "00004". */
+  ward?: string | null;
+}
+export interface AddressPickerLabels {
+  province: string;
+  ward: string;
+  provincePlaceholder: string;
+  wardPlaceholder: string;
+  noResults: string;
+  results: (count: number) => string;
+}
+export interface AddressPickerProps {
+  /** v-model: codes of the chosen province and ward. */
+  modelValue?: AddressValue;
+  /** Which units to list: the built-in lists, or \`createAddress({ provinces, wards })\` from vnlogos/address. */
+  address?: Address;
+  /** Ask for the ward too. Default true; throws while the address book has no ward list. */
+  wards?: boolean;
+  /** Show each province's line icon in the list (needs the logos served, see baseUrl). Default false. */
+  icons?: boolean;
+  /** Field labels and messages, Vietnamese by default. */
+  labels?: Partial<AddressPickerLabels>;
+  disabled?: boolean;
+  /** Prefix for the fields' ids. Default: generated. */
+  id?: string;
+  baseUrl?: string;
+}
+/**
+ * Province then ward (no districts since 1/7/2025): two comboboxes, accent-insensitive search,
+ * keyboard as in any combobox, unstyled. Emits update:modelValue and change(value, { province, ward }).
+ * Throws when \`wards\` is on and there is no ward list.
+ */
+export declare const AddressPicker: DefineComponent<AddressPickerProps>;
 `,
 );
 

@@ -59,6 +59,9 @@
       "vietqr": [
         "dist/vietqr.d.ts"
       ],
+      "address": [
+        "dist/address.d.ts"
+      ],
       "inline": [
         "dist/inline/index.d.ts"
       ],
@@ -115,6 +118,16 @@
         "default": "./dist/vietqr.cjs"
       }
     },
+    "./address": {
+      "import": {
+        "types": "./dist/address.d.ts",
+        "default": "./dist/address.js"
+      },
+      "require": {
+        "types": "./dist/address.d.cts",
+        "default": "./dist/address.cjs"
+      }
+    },
     "./meta.json": "./dist/meta.json",
     "./iconify": "./dist/iconify/vnlogos-lines.json",
     "./iconify/*": "./dist/iconify/*",
@@ -134,9 +147,10 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node scripts/test.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs && node --test scripts/test-address.mjs",
     "test:worker": "node scripts/build.mjs && node --test scripts/test-worker.mjs",
     "test:qr": "node scripts/build.mjs && node --test scripts/test-vietqr.mjs",
+    "test:address": "node scripts/build.mjs && node --test scripts/test-address.mjs",
     "test:lixi": "node scripts/build.mjs && node --test scripts/test-lixi.mjs",
     "test:wrapped": "node --test scripts/test-wrapped.mjs",
     "readme": "node scripts/build.mjs && node scripts/readme.mjs",

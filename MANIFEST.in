@@ -1,5 +1,6 @@
 include package.json
 include scripts/build.mjs
+include scripts/address-check.mjs
 include scripts/iconify.mjs
 recursive-include data *.json
 recursive-include logos *.png *.svg
