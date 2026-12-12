@@ -26,6 +26,7 @@
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN và JSON</a>
       <a href="#strip">Ảnh dải thanh toán</a>
+      <a href="#address-api">Địa chỉ qua HTTP</a>
       <a href="#contributing">Đóng góp</a>
       <a href="#trademarks">Nhãn hiệu</a>
     </div>
@@ -442,6 +443,30 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       <tr><td><code>title</code></td><td>Dòng chữ trên dải logo, tối đa 60 ký tự</td><td>không có</td></tr>
     </table>
     <p>Tham số lạ, id không có trong thư viện hay giá trị ngoài danh sách đều nhận <code>400</code> kèm một dòng lý do. Trình duyệt giữ ảnh một ngày, edge giữ một tuần, có <code>ETag</code>. Link bên trong SVG không chạy khi hiện bằng <code>&lt;img&gt;</code>, nên hãy giữ thẻ link bao quanh.</p>
+
+    <h2 id="address-api">Địa chỉ qua HTTP</h2>
+    <p>Cho shop trên Haravan, Sapo hay WordPress không cài được gói: 34 tỉnh thành và 3.321 phường, xã của <code>vnlogos/address</code>, gọi bằng <code>GET</code> thường, trả về JSON. Mở cho mọi trang (CORS), không cần key. Kết quả nào cũng có <code>asOf</code>, ngày từng danh sách được đối chiếu với Cục Thống kê.</p>
+    <table>
+      <tr><th>Địa chỉ</th><th>Trả về</th></tr>
+      <tr><td><code>/api/address?q=ben thanh&amp;province=79&amp;limit=10</code></td><td>Phường, xã có tên (hoặc mã) khớp, khớp nhất trước, không phân biệt dấu và hoa thường. <code>province</code> giới hạn trong một tỉnh; <code>limit</code> từ 1 đến 50, mặc định 10</td></tr>
+      <tr><td><code>/api/address/provinces</code></td><td>34 tỉnh thành. <code>?q=binh duong</code> tìm được cả theo tên tỉnh trước đợt sáp nhập 2025</td></tr>
+      <tr><td><code>/api/address/provinces/79</code></td><td>Một tỉnh, kèm số phường, xã</td></tr>
+      <tr><td><code>/api/address/provinces/79/wards</code></td><td>Mọi phường, xã của tỉnh đó</td></tr>
+      <tr><td><code>/api/address/wards/26743</code></td><td>Một phường, xã, kèm tỉnh của nó</td></tr>
+      <tr><td><code>/api/address/check?province=79&amp;ward=26743</code></td><td><code>{ "ok": true, … }</code>, hoặc <code>"ok": false</code> kèm <code>reason</code> và câu báo bằng tiếng Anh và tiếng Việt</td></tr>
+    </table>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/address?q=ben%20thanh&amp;province=79"
+# {"asOf":{"provinces":"2026-12-12","wards":"2026-12-12"},"q":"ben thanh","province":"79","count":1,
+#  "wards":[{"code":"26743","name":"Bến Thành","fullName":"Phường Bến Thành","type":"phường",
+#   "provinceCode":"79","provinceName":"Hồ Chí Minh"}]}
+
+curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
+# {"asOf":{…},"ok":false,"province":"01","ward":"26743","reason":"ward-not-in-province",
+#  "message":"Phường Bến Thành (26743) is in Thành phố Hồ Chí Minh (79), not Thành phố Hà Nội (01)",
+#  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
+#  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
+    <p>Hãy lưu mã, đừng lưu tên: tỉnh hai chữ số, phường xã năm chữ số, theo mã của Cục Thống kê. <code>reason</code> là <code>unknown-province</code>, <code>unknown-ward</code> hoặc <code>ward-not-in-province</code>. Mã không đủ hai hoặc năm chữ số, <code>q</code> dài quá 64 ký tự, <code>limit</code> ngoài khoảng 1 đến 50, hay tham số mà địa chỉ đó không nhận thì nhận <code>400</code> kèm một dòng giải thích; mã đúng dạng nhưng không có tỉnh hay phường nào thì nhận <code>404</code>; gọi bằng gì khác <code>GET</code> thì nhận <code>405</code>.</p>
+    <p>Không có key, mỗi địa chỉ IP được 60 lượt một phút, đủ cho ô chọn tìm theo từng chữ người mua gõ; quá thì nhận <code>429</code> với <code>Retry-After: 60</code>. <a href="#match-keys">API key của phần khớp sao kê</a> dùng được ở đây, 1.200 lượt một phút cho mỗi key; lượt gọi được đếm theo từng key, từng ngày, không ghi nội dung tìm. Kết quả chỉ đổi khi danh sách đổi, nên được cache công khai: trình duyệt giữ một giờ, edge giữ một ngày.</p>
 
     <h2 id="contributing">Đóng góp</h2>
     <p>Thiếu ngân hàng hay thương hiệu? <a href="{{REPO}}/issues/new?template=add-logo.yml">Đề xuất nó</a>, hoặc gửi một pull request:</p>

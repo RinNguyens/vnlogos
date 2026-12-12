@@ -26,6 +26,7 @@
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN and JSON</a>
       <a href="#strip">Payment strip image</a>
+      <a href="#address-api">Addresses over HTTP</a>
       <a href="#contributing">Contributing</a>
       <a href="#trademarks">Trademarks</a>
     </div>
@@ -442,6 +443,30 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       <tr><td><code>title</code></td><td>A line above the logos, up to 60 characters</td><td>none</td></tr>
     </table>
     <p>Anything else, an unknown id, or a value not on the list gets <code>400</code> with a line saying why. The image is cached a day by browsers and a week at the edge, with an <code>ETag</code>. Links inside an SVG don't work in an <code>&lt;img&gt;</code>, so keep the link around it.</p>
+
+    <h2 id="address-api">Addresses over HTTP</h2>
+    <p>For a shop on Haravan, Sapo or WordPress that can't install a package: the 34 provinces and 3,321 wards of <code>vnlogos/address</code>, as plain <code>GET</code> calls that answer JSON. Open to every site (CORS), no key needed. Every answer has <code>asOf</code>, the day each list was checked against Cục Thống kê.</p>
+    <table>
+      <tr><th>Address</th><th>Answers</th></tr>
+      <tr><td><code>/api/address?q=ben thanh&amp;province=79&amp;limit=10</code></td><td>Wards whose name (or code) matches, best first, accents and case ignored. <code>province</code> keeps to one province; <code>limit</code> 1 to 50, 10 by default</td></tr>
+      <tr><td><code>/api/address/provinces</code></td><td>The 34 provinces. <code>?q=binh duong</code> also finds a province by a name from before the 2025 merger</td></tr>
+      <tr><td><code>/api/address/provinces/79</code></td><td>One province, with how many wards it has</td></tr>
+      <tr><td><code>/api/address/provinces/79/wards</code></td><td>All its wards</td></tr>
+      <tr><td><code>/api/address/wards/26743</code></td><td>One ward, with its province</td></tr>
+      <tr><td><code>/api/address/check?province=79&amp;ward=26743</code></td><td><code>{ "ok": true, … }</code>, or <code>"ok": false</code> with a <code>reason</code> and a message in English and Vietnamese</td></tr>
+    </table>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/address?q=ben%20thanh&amp;province=79"
+# {"asOf":{"provinces":"2026-12-12","wards":"2026-12-12"},"q":"ben thanh","province":"79","count":1,
+#  "wards":[{"code":"26743","name":"Bến Thành","fullName":"Phường Bến Thành","type":"phường",
+#   "provinceCode":"79","provinceName":"Hồ Chí Minh"}]}
+
+curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
+# {"asOf":{…},"ok":false,"province":"01","ward":"26743","reason":"ward-not-in-province",
+#  "message":"Phường Bến Thành (26743) is in Thành phố Hồ Chí Minh (79), not Thành phố Hà Nội (01)",
+#  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
+#  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
+    <p>Store the codes, not the names: a province is two digits, a ward five, as Cục Thống kê numbers them. <code>reason</code> is <code>unknown-province</code>, <code>unknown-ward</code> or <code>ward-not-in-province</code>. A code that isn't two or five digits, a <code>q</code> over 64 characters, a <code>limit</code> outside 1 to 50 or a parameter the address doesn't take gets <code>400</code> with a line saying why; a code that is no province or ward gets <code>404</code>; anything but <code>GET</code>, <code>405</code>.</p>
+    <p>Without a key each address gets 60 calls a minute, enough for a picker that searches as the buyer types; then <code>429</code> with <code>Retry-After: 60</code>. The <a href="#match-keys">statement-matching API keys</a> work here too, at 1,200 calls a minute per key; calls are counted per key and per day, nothing about what was asked. Answers change only when the lists do, so they are public: browsers keep them an hour and the edge a day.</p>
 
     <h2 id="contributing">Contributing</h2>
     <p>Missing a bank or brand? <a href="{{REPO}}/issues/new?template=add-logo.yml">Suggest it</a>, or send a pull request:</p>
