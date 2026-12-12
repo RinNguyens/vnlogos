@@ -179,12 +179,30 @@ matchBrand("Corner shop");             // undefined</pre>
       <li>Các từ trong <code>notWith</code> của một thương hiệu sẽ loại nó ra: <code>"AMAZON PRIME"</code> không phải Prime.</li>
     </ul>
     <h3 id="match-api">Từ ngôn ngữ bất kỳ: HTTP API</h3>
-    <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key.</p>
+    <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key: mỗi địa chỉ được 30 lượt gọi một phút, quá thì nhận <code>429</code> kèm <code>Retry-After: 60</code>.</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
 #   "background":"#0A8FD1","foreground":"#FFFFFF",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <p>API chỉ trả về thương hiệu và chỗ để lấy logo; không lưu lại dòng sao kê bạn gửi.</p>
+    <h3 id="match-batch">Cả bản sao kê một lần</h3>
+    <p><code>POST</code> một mảng JSON các dòng tới cùng địa chỉ. Kết quả luôn là <code>{ results }</code>, mỗi dòng một kết quả theo đúng thứ tự, <code>brand</code> là <code>null</code> ở dòng không khớp. Dòng dài hơn 200 ký tự bị cắt bớt.</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
+  -H "Authorization: Bearer $VNLOGOS_KEY" \
+  -H "content-type: application/json" \
+  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
+# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
+#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
+#   {"q":"Corner shop","brand":null}]}</pre>
+    <h3 id="match-keys">API key</h3>
+    <p>Sản phẩm gửi sao kê hằng ngày thì xin key bằng một <a href="https://github.com/RinNguyens/vnlogos/issues">issue trên GitHub</a>; hiện chưa có trang đăng ký. Gửi key trong header <code>Authorization: Bearer</code>, từ server của bạn, không đặt trong trang ai cũng mở được.</p>
+    <table>
+      <tr><th></th><th>Không có key</th><th>Có key</th></tr>
+      <tr><td>Số dòng mỗi lượt</td><td>50 (<code>GET</code> hoặc <code>POST</code>)</td><td>1.000 với <code>POST</code>, 50 với <code>GET</code></td></tr>
+      <tr><td>Lượt gọi mỗi phút</td><td>30 cho mỗi địa chỉ</td><td>600 cho mỗi key</td></tr>
+      <tr><td>Lưu cache kết quả</td><td><code>GET</code>, một ngày</td><td>Không bao giờ</td></tr>
+    </table>
+    <p>Key sai hoặc đã bị thu hồi nhận <code>401</code>, không bao giờ nhận kết quả như khi không có key, nên lỗi lộ ra ngay. Số dòng gửi và số dòng khớp được đếm theo từng key, từng ngày.</p>
+    <p>Dòng không khớp thương hiệu nào được giữ lại để bổ sung thương hiệu còn thiếu: viết thường, bỏ dấu, mọi dãy từ bốn chữ số trở lên (số thẻ, số tài khoản, số điện thoại) thay bằng <code>#</code>, kèm số lần gặp, ngày đầu và ngày cuối. Dòng trông như chuyển khoản giữa người với người (có tên người) hoặc có địa chỉ email thì không giữ gì cả. Ngoài ra không ghi gì khác: không ghi ai gửi, key nào, địa chỉ nào hay giờ nào.</p>
 
     <h2 id="files">File và data URI</h2>
     <p>Mỗi logo là một file trong gói. Vite, Next.js và webpack biến lệnh import thành một URL.</p>
