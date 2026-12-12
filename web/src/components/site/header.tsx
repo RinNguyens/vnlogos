@@ -1,13 +1,14 @@
 // The top bar: brand, sections, language, theme, and the GitHub star count.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
-import { MegaphoneIcon, MenuIcon } from "lucide-react"
+import { MenuIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Magnetic } from "@/components/sen/magnetic"
 import { ThemeReveal } from "@/components/sen/theme-reveal"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
+import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { REPO, site, starText } from "@/lib/data"
 import { otherLang, useLang, useT } from "@/lib/i18n"
 import { setTheme, useTheme } from "@/lib/theme"
@@ -55,7 +56,7 @@ export function SiteHeader() {
     ["skills", "skills/", "Skills"],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
-    ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><MegaphoneIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
+    ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
   ]
   const link = (s: Section, to: string, label: ReactNode, cls = "") => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
