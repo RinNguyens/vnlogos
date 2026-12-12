@@ -67,7 +67,7 @@ function Note({ note, top }: { note: MarginNote; top: number }) {
   const left = note.side === "left"
   return (
     <div
-      ref={el} data-shown={shown || undefined}
+      ref={el} data-shown={shown || undefined} data-side={note.side}
       className={cn("mn absolute flex w-[122px] flex-col", left ? "right-[calc(100%+12px)] items-end text-right" : "left-[calc(100%+12px)] items-start text-left", arrow === "up" && "flex-col-reverse")}
       style={{ top }}
     >
