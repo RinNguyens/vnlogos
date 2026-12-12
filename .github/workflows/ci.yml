@@ -47,6 +47,8 @@ jobs:
           cache-dependency-path: scripts/svg/pnpm-lock.yaml
       - run: pnpm --dir scripts/svg install --frozen-lockfile
       - run: pnpm --dir scripts/svg check
+      - run: npm run build
+      - run: pnpm --dir scripts/svg iconify
 
   # The Worker behind vnlogos.com: sponsor orders, SePay payments, slots, the stats sign-in.
   # Runs against an in-memory SQLite database, no Cloudflare account needed.
