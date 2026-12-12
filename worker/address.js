@@ -14,10 +14,11 @@
 // longer than MAX_Q gets 400 with a line saying why.
 //
 // Keys are the /api/match keys (match.js, scripts/match-keys.mjs). Without one: ADDRESS_LIMIT calls a
-// minute per address; with one, ADDRESS_KEY_LIMIT per key (wrangler.jsonc). Each answered call adds to
-// api_usage under key_id "address:<key id>" ("address:" without a key), so no new table: calls, lines
+// minute per address; with one, ADDRESS_KEY_LIMIT per key (wrangler.jsonc). Each answered call with a
+// key adds to api_usage under key_id "address:<key id>", so no new table: calls, lines
 // (wards or provinces in the answer) and matched (calls that found something). Nothing about the query
-// or the caller is written.
+// or the caller is written. Calls without a key are not written at all: a checkout picker calls as
+// the buyer types, and a D1 write per keystroke would cost more than the number is worth.
 //
 // Answers are the same for everyone and change only when the lists do, so they are public: browsers
 // keep them an hour, the edge a day, under a key made of the route, the normalised query, the lists'
@@ -203,7 +204,7 @@ export async function addressRoutes(req, env, ctx, url) {
   catch (e) { if (e instanceof Bad) return reply({ error: e.message, docs: DOCS }, e.status); throw e; }
 
   const count = (lines, matched) => {
-    if (env.DB && !head) ctx.waitUntil(record(env, PREFIX + (id || ""), lines, matched).catch((e) => console.error("address record", e)));
+    if (env.DB && !head && id) ctx.waitUntil(record(env, PREFIX + (id || ""), lines, matched).catch((e) => console.error("address record", e)));
   };
   const cache = globalThis.caches?.default, key = cacheKey(url, a, route, input);
   const hit = cache && (await cache.match(key));

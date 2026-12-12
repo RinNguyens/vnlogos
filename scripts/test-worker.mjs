@@ -1431,7 +1431,7 @@ test("/api/address: use counted per key and day in api_usage, apart from /api/ma
   await get(env, "/api/address?q=ben%20thanh&province=79", bearer(a));     // the same, from the edge
   await get(env, "/api/address/check?province=01&ward=26743", bearer(a));  // not ok
   await get(env, "/api/address/provinces/79/wards", bearer(b));
-  await get(env, "/api/address/provinces");                                // no key
+  await get(env, "/api/address/provinces");                                // no key: not counted
   await get(env, "/api/address?q=ba&limit=0", bearer(a));                  // refused: not counted
   await get(env, "/api/address/provinces", { ...bearer(a), method: "HEAD" }); // HEAD: not counted
   await batch(env, ["POS GS25 HCM"], a.key);                                // /api/match, its own row
@@ -1439,7 +1439,7 @@ test("/api/address: use counted per key and day in api_usage, apart from /api/ma
   const rows = Object.fromEntries(usage(env).map((r) => [r.key_id, { ...r }]));
   assert.deepEqual(rows[`address:${a.id}`], { key_id: `address:${a.id}`, day, calls: 3, lines: 2, matched: 2 });
   assert.deepEqual(rows[`address:${b.id}`], { key_id: `address:${b.id}`, day, calls: 1, lines: book.wards("79").length, matched: 1 });
-  assert.deepEqual(rows["address:"], { key_id: "address:", day, calls: 1, lines: 34, matched: 1 });
+  assert.equal(rows["address:"], undefined, "calls without a key are not written");
   assert.deepEqual(rows[a.id], { key_id: a.id, day, calls: 1, lines: 1, matched: 1 }, "/api/match's numbers stay its own");
   mock.timers.setTime(Date.now() + DAY);
   await get(env, "/api/address/provinces", bearer(a));
@@ -1452,7 +1452,6 @@ test("/api/address: use counted per key and day in api_usage, apart from /api/ma
   assert.equal(data.keys.find((x) => x.id === a.id).month, 1, "match lines only");
   const mine = data.address.find((r) => r.key_id === a.id);
   assert.equal(mine.month, 4);
-  assert.equal(data.address.find((r) => r.key_id === "").month, 1);
   assert.match(await (await api(admin, "/stats/match/")).text(), /api\/address/);
 });
 
