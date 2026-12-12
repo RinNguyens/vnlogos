@@ -277,7 +277,7 @@ const LABELS = {
 let lastId = 0;
 
 /** A text field with a list of options under it (WAI-ARIA combobox, list autocomplete). */
-const Combobox = defineComponent({
+const Combobox = /* @__PURE__ */ defineComponent({
   name: "VnlCombobox",
   props: {
     id: { type: String, required: true },
@@ -362,7 +362,8 @@ const Combobox = defineComponent({
  * pass `:address="createAddress({ provinces, wards })"` from vnlogos/address with a list of your own.
  * <AddressPicker v-model="address" />  ·  <AddressPicker :wards="false" icons />
  */
-export const AddressPicker = defineComponent({
+// Marked pure so a bundle without the picker drops it, and the ward list with it.
+export const AddressPicker = /* @__PURE__ */ defineComponent({
   name: "AddressPicker",
   props: {
     modelValue: { type: Object, default: undefined },
