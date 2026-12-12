@@ -29,12 +29,12 @@ function usePalette(slots: Slot[]) {
   const dark = theme === "dark"
   return {
     theme, colors, key: theme + colors.join(),
-    grid: dark ? "rgba(246,238,223,0.07)" : "rgba(23,18,14,0.07)",
-    tick: dark ? "#a3927c" : "#6b6158",
-    ink: dark ? "#f6eedf" : "#17120e",
-    tipBg: dark ? "#221913" : "#ffffff",
-    tipLine: dark ? "#3c2e24" : "#dcd5cb",
-    surface: dark ? "#1a130f" : "#fbfaf8",
+    grid: dark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.07)",
+    tick: dark ? "#a3a3a3" : "#737373",
+    ink: dark ? "#ffffff" : "#000000",
+    tipBg: dark ? "#171717" : "#ffffff",
+    tipLine: dark ? "#404040" : "#d4d4d4",
+    surface: dark ? "#0a0a0a" : "#ffffff",
   }
 }
 type Palette = ReturnType<typeof usePalette>

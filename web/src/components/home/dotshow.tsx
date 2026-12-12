@@ -201,7 +201,7 @@ function dotShow(root: HTMLElement, cv: HTMLCanvasElement, art: HTMLElement, ite
     c.clearRect(0, 0, W, H)
     const kt = ease(Math.min(1, Math.max(0, (now - t0) / DUR)))
     // Dust.
-    c.fillStyle = "rgb(246,238,223)"
+    c.fillStyle = "rgb(255,255,255)"
     for (const p of dust) {
       c.globalAlpha = p.a * (0.7 + 0.3 * Math.sin(now * 0.0012 + p.ph))
       c.beginPath(); c.arc(p.x + Math.sin(now * 0.00031 + p.ph) * 10, p.y + Math.cos(now * 0.00027 + p.ph * 1.7) * 8, p.r, 0, 6.2832); c.fill()
@@ -321,18 +321,18 @@ export function DotShow() {
         ref={root} id="dotshow"
         onPointerLeave={() => ds.current?.release()}
         onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) ds.current?.release() }}
-        className="hx-dotshow relative isolate grid items-center gap-[26px] overflow-hidden rounded-[18px] border px-5 pt-[26px] pb-[30px] text-[#f6eedf] min-[900px]:min-h-[480px] min-[900px]:grid-cols-[minmax(0,1fr)_auto] min-[900px]:gap-10 min-[900px]:py-10 min-[900px]:pr-14 min-[900px]:pl-11"
+        className="hx-dotshow relative isolate grid items-center gap-[26px] overflow-hidden rounded-[18px] border px-5 pt-[26px] pb-[30px] text-white min-[900px]:min-h-[480px] min-[900px]:grid-cols-[minmax(0,1fr)_auto] min-[900px]:gap-10 min-[900px]:py-10 min-[900px]:pr-14 min-[900px]:pl-11"
       >
         <canvas ref={canvas} className="pointer-events-none absolute inset-0 -z-10 size-full" aria-hidden="true" />
         <div className="grid min-w-0 justify-items-start">
-          <span className="hx-ds-eye inline-flex items-center gap-[9px] font-mono text-xs leading-none font-medium tracking-[.08em] text-[#f6eedf]/60 tabular-nums" aria-hidden="true">
+          <span className="hx-ds-eye inline-flex items-center gap-[9px] font-mono text-xs leading-none font-medium tracking-[.08em] text-white/60 tabular-nums" aria-hidden="true">
             <span id="ds-count">{pad2(cur + 1)} / {pad2(list.length)}</span>
           </span>
           <b key={`${it.kind}:${it.id}`} id="ds-name" className="hx-ds-name mt-[18px] mb-2 text-[clamp(32px,4.4vw,56px)] leading-none font-semibold tracking-[-0.04em] text-balance">{it.name}</b>
-          <small id="ds-cat" className="font-mono text-[12.5px] leading-[1.4] text-[#f6eedf]/60">{meta(it)}</small>
+          <small id="ds-cat" className="font-mono text-[12.5px] leading-[1.4] text-white/60">{meta(it)}</small>
           <SiteLink
             id="ds-open" to={hrefOf(it)}
-            className="group mt-[22px] inline-flex items-center gap-1.5 border-b border-[#f6eedf]/30 pb-0.5 text-[13.5px] font-medium text-[#f6eedf] transition-colors hover:border-[#e7b14c] hover:text-[#e7b14c] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e7b14c]"
+            className="group mt-[22px] inline-flex items-center gap-1.5 border-b border-white/30 pb-0.5 text-[13.5px] font-medium text-white transition-colors hover:border-[#e7b14c] hover:text-[#e7b14c] focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e7b14c]"
           >
             {t("Open it", "Mở hình này")} <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </SiteLink>
@@ -342,10 +342,10 @@ export function DotShow() {
                 <TooltipTrigger asChild>
                   <button
                     type="button" aria-pressed={i === cur} onClick={() => ds.current?.pick(i)}
-                    className="group relative rounded-xl border border-[#f6eedf]/15 bg-[#f6eedf]/[.04] p-1 transition-[border-color,transform,background-color] duration-200 outline-none hover:-translate-y-px hover:border-[#f6eedf]/35 focus-visible:ring-2 focus-visible:ring-[#e7b14c] aria-pressed:border-[#e7b14c] aria-pressed:bg-[#e7b14c]/10"
+                    className="group relative rounded-xl border border-white/15 bg-white/[.04] p-1 transition-[border-color,transform,background-color] duration-200 outline-none hover:-translate-y-px hover:border-white/35 focus-visible:ring-2 focus-visible:ring-[#e7b14c] aria-pressed:border-[#e7b14c] aria-pressed:bg-[#e7b14c]/10"
                   >
                     {d.kind === "line"
-                      ? <img src={`/logos/lines/${d.id}.svg`} alt="" width={40} height={40} loading="lazy" className="block size-10 rounded-lg bg-[#f6eedf] p-1.5" />
+                      ? <img src={`/logos/lines/${d.id}.svg`} alt="" width={40} height={40} loading="lazy" className="block size-10 rounded-lg bg-white p-1.5" />
                       : <img src={`/thumbs/brands/${d.id}.png`} alt="" width={40} height={40} loading="lazy" className="block size-10 rounded-lg" style={{ background: brandById.get(d.id)?.background }} />}
                     <span className="sr-only">{d.name}</span>
                     <i className="absolute -bottom-[9px] left-1/2 -ml-0.5 size-1 rounded-full bg-[#e7b14c] opacity-0 transition-opacity group-aria-pressed:opacity-100" aria-hidden="true" />
