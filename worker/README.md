@@ -142,8 +142,8 @@ preflight for `Authorization`.
 
 Without a key: 60 calls a minute per address (`ADDRESS_LIMIT`). With an `/api/match` key
 (`Authorization: Bearer vnl_…`): 1,200 a minute per key (`ADDRESS_KEY_LIMIT`). A wrong or revoked
-key gets `401`. Each answered `GET` adds to `api_usage` under `key_id` `address:<key id>` (`address:`
-without a key): `calls`, `lines` (wards or provinces in the answer) and `matched` (calls that found
+key gets `401`. Each answered `GET` with a key adds to `api_usage` under `key_id` `address:<key id>`
+(calls without a key are not written: a picker calls on every keystroke): `calls`, `lines` (wards or provinces in the answer) and `matched` (calls that found
 something). That is the existing table, so **no migration**; `/stats/match/` and
 `node scripts/match-keys.mjs list` show these calls apart from the statement lines. Nothing about the
 query or the caller is kept.
