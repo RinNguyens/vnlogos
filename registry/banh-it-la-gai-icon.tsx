@@ -32,7 +32,7 @@ export function BanhItLaGaiIcon({ size = 24, color, strokeWidth = 1.75, title = 
       {...props}
     >
       <title>{title}</title>
-      <path d="M5 18L12 3l7 15Z"/><path d="M12 3l1.6 15"/><path d="M7.4 13c3 1 6.2 1 9.2 0"/><path d="M12 3l-1.4-1.4M12 3l1.6-1.2"/><path d="M2 18.4c0 2 4.4 3.2 10 3.2s10-1.2 10-3.2"/>
+      <path d="M5 18.4L12 3.4l7 15Z"/><path d="M12 3.4l1.6 15"/><path d="M7.4 13.4c3 1 6.2 1 9.2 0"/><path d="M12 3.4l-1.4-1.4M12 3.4l1.6-1.2"/><path d="M2 18.8c0 2 4.4 3.2 10 3.2s10-1.2 10-3.2"/>
     </svg>
   );
 }

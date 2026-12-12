@@ -32,7 +32,7 @@ export function QuanHoBacNinhIcon({ size = 24, color, strokeWidth = 1.75, title 
       {...props}
     >
       <title>{title}</title>
-      <path d="M2.6 15.4h18.8l-2.6 3.6H5.2Z"/><path d="M6.8 10c0-3.4 2.4-5.8 5.2-5.8s5.2 2.4 5.2 5.8Z"/><path d="M12 10v5.4"/><path d="M2 21.6c1.6-1 3.4-1 5 0s3.4 1 5 0 3.4-1 5 0 3.4 1 5 0"/>
+      <path d="M2.6 15h18.8l-2.6 3.6H5.2Z"/><path d="M6.8 9.6c0-3.4 2.4-5.8 5.2-5.8s5.2 2.4 5.2 5.8Z"/><path d="M12 9.6v5.4"/><path d="M2 21.2c1.6-1 3.4-1 5 0s3.4 1 5 0 3.4-1 5 0 3.4 1 5 0"/>
     </svg>
   );
 }
