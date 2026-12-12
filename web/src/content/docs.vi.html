@@ -55,6 +55,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>. Dùng các cờ như của <code>list</code> để chỉ chép một loại.</td></tr>
         <tr><td><code>vnlogos skill</code></td><td>Dạy agent lập trình của bạn dùng vnlogos; xem <a href="#agents">Agent lập trình</a>.</td></tr>
+        <tr><td><code>vnlogos check [dir]</code></td><td>Tìm các logo bạn đã thêm hoặc chép mà bản mới hơn đã đổi, rồi in lệnh để cập nhật; xem <a href="#check">Giữ logo luôn mới</a>.</td></tr>
         <tr><td><code>vnlogos mcp</code></td><td>Chạy MCP server cho Claude Code, Cursor và Copilot; xem <a href="#mcp">MCP server</a>.</td></tr>
       </tbody>
     </table>
@@ -79,6 +80,21 @@ npx vnlogos copy public/logos --banks</pre>
 npx vnlogos info vcb tcb --json</pre>
     <p>Không khớp gì thì trả về mảng rỗng. Với <code>info</code>, id không tồn tại còn thoát với mã 1 và in gợi ý ra stderr.</p>
     <div class="note">Id viết thường, không dấu: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Ngân hàng dùng mã viết tắt: <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
+    <h3 id="check">Giữ logo luôn mới</h3>
+    <p>Ngân hàng và thương hiệu đổi nhận diện, và vnlogos vẽ lại logo khi họ đổi. <code>check</code> tìm trong dự án các component do <code>add</code> ghi và các file do <code>copy</code> ghi, rồi so logo bên trong mỗi cái với file của bản đang chạy. Lệnh bỏ qua <code>node_modules</code>, các thư mục build và thư mục có tên bắt đầu bằng dấu chấm.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos@latest check</pre>
+    <pre class="x" data-title="Kết quả">✗ src/components/logos/vcb.tsx  Vietcombank, from before 0.7.0
+✗ public/logos/banks/bidv.png  BIDV, from before 0.7.0 · now banks/bidv.svg: delete this file once you have the new one
+• src/components/logos/gs25.tsx  changed by hand, not checked
+✓ 12 files up to date with vnlogos 0.7.0
+
+2 out of date. Update with:
+  npx vnlogos@0.7.0 copy public/logos --banks --overwrite
+  npx vnlogos@0.7.0 add vcb --dir src/components/logos --overwrite
+Then delete the file marked “delete” above.</pre>
+    <p>File được nhận ra theo nội dung, không theo tên: <code>check</code> biết mọi file mà các bản trước từng phát hành, nên phân biệt được logo cũ với logo bạn đã tự sửa; logo tự sửa chỉ được liệt kê, không bị đụng tới. Mỗi thư mục có một lệnh, gắn với đúng phiên bản đã chạy kiểm tra. File đã đổi tên (PNG nay là SVG) và logo đã bị gỡ được đánh dấu để bạn xoá. Truyền một thư mục để chỉ kiểm tra thư mục đó, và <code>--json</code> để lấy kết quả dạng dữ liệu.</p>
+    <p>Lệnh thoát với mã 1 khi có file cũ, nên dùng được như một bước CI, ví dụ <code>- run: npx vnlogos@latest check</code> trong GitHub Actions. Mọi thay đổi theo từng bản có ở <a href="../changes/">trang thay đổi</a> và <a href="/changes.xml">Atom feed</a>.</p>
+    <div class="note">Hãy chạy với <code>@latest</code>. Gói <code>vnlogos</code> cài trong dự án chỉ biết các bản tới phiên bản của chính nó.</div>
 
     <h2 id="components">Component</h2>
     <p>Component thương hiệu vẽ một tile vuông; component ngân hàng vẽ logo chữ ở một chiều cao cố định.</p>

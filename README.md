@@ -105,6 +105,7 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 | `vnlogos info <id...>` | Colours, statement spellings, provinces, tech groups and files. `--json` adds each file's jsDelivr URL. |
 | `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes`, `--lines` or `--tech` picks one kind. Existing files are kept unless `--overwrite`. |
 | `vnlogos skill` | Writes the vnlogos skill for coding agents to `.claude/skills/vnlogos/`. `--global` for `~/.claude/skills`, `--dir <path>` for another agent's folder, `--overwrite` to update it. |
+| `vnlogos check [dir]` | Finds the components `add` wrote and the files `copy` wrote that a newer release changed, and prints the `add` or `copy` command to update them. Exits with 1 when something is out of date, so `npx vnlogos@latest check` works in CI. `--json` for scripts. What changed is on [vnlogos.com/changes](https://vnlogos.com/changes/) ([Atom feed](https://vnlogos.com/changes.xml)). |
 | `vnlogos mcp` | Runs the [MCP server](#mcp-server) over stdio for Claude Code, Cursor, Copilot and other AI tools. |
 
 Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. Other props go to the `<img>`.
@@ -357,6 +358,7 @@ python/    the Python SDK and its tests
 | `npm run build` | Checks `data/` and `logos/` and writes `dist/`. Fails on a missing file, a bad colour, a duplicate id or a script in an SVG. |
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `npm run readme` | Rebuilds the gallery below. |
+| `npm run changes` | Writes `data/changes.json`, what each release added, redrew, renamed or removed, from the git history between `v*` tags. Run it after bumping the version for a release and commit it: it feeds the [changes page](https://vnlogos.com/changes/), its feed and `vnlogos check`. Needs the tags (`git fetch --tags`). |
 | `npm run native` | Writes `native/assets/` for Swift and Android (on a Mac: SVGs are drawn to PNG with AppKit). Commit it after changing a logo. |
 | `npm run registry` | Writes `registry.json` and `registry/`, the shadcn GitHub registry. Commit it after changing a logo. |
 | `npm run web:assets` | Writes the website's files (logos, thumbnails, hosted copies of the shadcn registry, sitemap) and data into `web/`. |
@@ -408,6 +410,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 
 - Website: **[vnlogos.com](https://vnlogos.com/vi/)**, tìm (không cần gõ dấu), xem màu, tải file và copy code cho mọi logo, món ăn, line icon và logo công nghệ; trang chủ có sẵn lệnh cài cho npm, pnpm, yarn và bun; [gửi yêu cầu](https://vnlogos.com/vi/request/) logo còn thiếu.
 - `matchBrand("POS GS25 HCM")`: nhận diện thương hiệu từ tên trên sao kê, không phân biệt dấu và hoa thường.
+- `npx vnlogos@latest check`: tìm trong dự án các logo đã cũ vì ngân hàng, thương hiệu đổi nhận diện, rồi in lệnh cập nhật; chạy được trong CI. Logo nào đổi ở bản nào: [vnlogos.com/vi/changes](https://vnlogos.com/vi/changes/).
 - `<TechLogo tech="python" />` hoặc `npx vnlogos add python react golang`: logo công nghệ, có bản màu, một màu và nền tối. Xem theo nhóm ở mục Công nghệ trên [trang chủ](https://vnlogos.com/vi/#logos?cat=Tech).
 - `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 525 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
 - Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro): xem đủ 31 tỉnh, mỗi tỉnh 16 icon và 4 con dấu, rồi mua lẻ hoặc cả bộ ở trang [Di sản](https://vnlogos.com/vi/di-san/). Bộ Tết Đinh Mùi 2027 ở [trang Tết](https://vnlogos.com/vi/tet/).

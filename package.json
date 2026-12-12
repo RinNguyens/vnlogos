@@ -121,6 +121,7 @@
     "test:qr": "node --test scripts/test-vietqr.mjs",
     "test:wrapped": "node --test scripts/test-wrapped.mjs",
     "readme": "node scripts/build.mjs && node scripts/readme.mjs",
+    "changes": "node scripts/changes.mjs",
     "native": "node scripts/build.mjs && node scripts/native.mjs",
     "registry": "node scripts/build.mjs && node scripts/registry.mjs",
     "prepack": "node scripts/build.mjs && node scripts/test.mjs",

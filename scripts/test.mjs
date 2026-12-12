@@ -233,6 +233,97 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   console.log("ok · CLI add (React, Vue, Svelte), list, info, copy, --json, skill");
 }
 
+// What each release changed (data/changes.json, from scripts/changes.mjs) and `vnlogos check`.
+{
+  const { execFileSync, spawnSync } = await import("node:child_process");
+  const { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { fileKey, drawingKey } = await import(pathToFileURL(join(pkgDir, "bin/component.js")).href);
+  const changes = JSON.parse(readFileSync(join(pkgDir, "data/changes.json"), "utf8"));
+  const versions = changes.releases.map((r) => r.version);
+  assert.equal(fileKey(Buffer.from("hello\n")), "ce013625030b", "fileKey is the git blob hash");
+  assert.ok(versions.length >= 12 && versions.includes("0.1.0"), "every release since 0.1.0");
+  assert.ok(versions.every((v, i) => i === 0 || v !== versions[i - 1]) && changes.releases.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date)), "releases are dated");
+  const ids = new Set(meta.banks.concat(meta.brands, meta.dishes, meta.lines, meta.tech).map((e) => e.id));
+  for (const r of changes.releases.slice(0, 1)) {
+    for (const list of [...Object.values(r.added), ...Object.values(r.redrawn)]) for (const id of list) assert.ok(ids.has(id), `changes ${r.version}: ${id} is a logo`);
+  }
+  assert.ok(Object.entries(changes.past).every(([k, v]) => /^[0-9a-f]{12}$/.test(k) && /^(bank|brand|dish|line|tech):[a-z0-9-]+@\d+\.\d+\.\d+$/.test(v) && versions.includes(v.split("@")[1])), "past: hash → kind:id@version");
+  assert.deepEqual(JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8")).past, changes.past, "build ships the past files for check");
+  // Up to date with the tags, when this clone has them (CI checks out one commit without tags).
+  const tagged = spawnSync("git", ["tag", "-l", "v*"], { cwd: pkgDir }).stdout?.toString().trim();
+  const shallow = spawnSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: pkgDir }).stdout?.toString().trim() === "true";
+  if (tagged && !shallow) assert.equal(spawnSync("node", [join(pkgDir, "scripts/changes.mjs"), "--check"], { cwd: pkgDir }).status, 0, "data/changes.json is stale: run node scripts/changes.mjs");
+
+  // check, against a copy of the package whose changes.json knows a made-up older VCB, Phở bò
+  // and Khuê Văn Các, a removed logo, and nothing else.
+  const tmp = mkdtempSync(join(tmpdir(), "vnlogos-check-"));
+  const pkg = join(tmp, "pkg");
+  mkdirSync(join(pkg, "dist"), { recursive: true });
+  cpSync(join(pkgDir, "bin"), join(pkg, "bin"), { recursive: true });
+  symlinkSync(join(pkgDir, "logos"), join(pkg, "logos"), "dir");
+  cpSync(join(pkgDir, "dist/meta.json"), join(pkg, "dist/meta.json"));
+  cpSync(join(pkgDir, "package.json"), join(pkg, "package.json")); // "type": "module" for bin/
+  const oldVcb = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old vcb</title></svg>');
+  const oldPho = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old pho</title></svg>');
+  const oldGone = Buffer.from("old logo of a shop that asked to be removed");
+  const oldKhue = '<svg viewBox="0 0 24 24"><title>Khuê Văn Các</title><path d="M4 4h16"/></svg>';
+  writeFileSync(join(pkg, "dist/changes.json"), JSON.stringify({ releases: [{ version: "0.0.2" }, { version: "0.0.1" }], past: {
+    [fileKey(oldVcb)]: "bank:vcb@0.0.2", [fileKey(oldPho)]: "dish:pho-bo@0.0.2", [fileKey(oldGone)]: "brand:no-such-shop@0.0.2", [drawingKey(oldKhue)]: "line:khue-van-cac@0.0.2",
+  } }));
+  const bin = join(pkg, "bin/vnlogos.js");
+  const app = join(tmp, "app");
+  mkdirSync(join(app, "src"), { recursive: true });
+  writeFileSync(join(app, "package.json"), JSON.stringify({ dependencies: { react: "^19.0.0" } }));
+  writeFileSync(join(app, "tsconfig.json"), "{}");
+  const run = (...a) => spawnSync("node", [bin, ...a], { cwd: app });
+  // The CLI's own words go in the message, so a failure in CI says why.
+  const exits = (r, code, what) => assert.equal(r.status, code, `${what}\n${r.stdout}${r.stderr}`);
+  exits(run("check"), 0, "check with nothing to check");
+  execFileSync("node", [bin, "add", "vcb", "pho-bo", "khue-van-cac", "gs25"], { cwd: app, stdio: "pipe" });
+  execFileSync("node", [bin, "add", "tcb", "--vue", "--dir", "vue"], { cwd: app, stdio: "pipe" });
+  execFileSync("node", [bin, "copy", "public/logos", "--banks"], { cwd: app, stdio: "pipe" });
+  const clean = run("check");
+  exits(clean, 0, "fresh files are up to date");
+  assert.match(clean.stdout.toString(), /up to date with vnlogos/);
+  // Age them: the old files go back into the components and the copied folder.
+  const comps = join(app, "src/components/logos");
+  const uri = (b) => `data:image/svg+xml;base64,${b.toString("base64")}`;
+  const vcbTsx = readFileSync(join(comps, "vcb.tsx"), "utf8");
+  writeFileSync(join(comps, "vcb.tsx"), vcbTsx.replace(/data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+/, uri(oldVcb)));
+  writeFileSync(join(comps, "pho-bo.tsx"), readFileSync(join(comps, "pho-bo.tsx"), "utf8").replace(/data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+/, uri(oldPho)));
+  const khue = readFileSync(join(comps, "khue-van-cac-icon.tsx"), "utf8");
+  writeFileSync(join(comps, "khue-van-cac-icon.tsx"), khue.slice(0, khue.indexOf("</title>")) + '</title>\n      <path d="M4 4h16"/>\n    </svg>\n  );\n}\n');
+  writeFileSync(join(app, "public/logos/banks/vcb.svg"), oldVcb);
+  writeFileSync(join(app, "public/logos/banks/vcb.png"), oldVcb); // a PNG that became an SVG, beside its successor
+  writeFileSync(join(app, "src/old-logo.png"), oldGone);
+  writeFileSync(join(comps, "gs25.tsx"), readFileSync(join(comps, "gs25.tsx"), "utf8").replace("base64,iVBORw0KGgoAAAANSUhEUgAA", "base64,iVBORw0KGgoAAAANSUhEUgAB"));
+  const stale = run("check");
+  const text = stale.stdout.toString();
+  exits(stale, 1, "check exits 1 when something is out of date");
+  assert.match(text, /✗ src\/components\/logos\/vcb\.tsx {2}Vietcombank, from before 0\.0\.2/);
+  assert.match(text, /✗ src\/components\/logos\/khue-van-cac-icon\.tsx/, "line icons are known by their drawing");
+  assert.match(text, /src\/old-logo\.png .*removed from vnlogos/);
+  assert.match(text, /• src\/components\/logos\/gs25\.tsx {2}changed by hand/);
+  assert.match(text, /replaced by vcb\.svg: delete this file/);
+  assert.ok(!/tcb|HsbcLogo/.test(text.split("\n").filter((l) => l.startsWith("✗")).join("\n")), "up-to-date files are not reported");
+  assert.ok(text.includes("npx vnlogos@" + meta.version + " add khue-van-cac pho-bo vcb --dir src/components/logos --overwrite"), "one add command per folder");
+  assert.ok(text.includes("npx vnlogos@" + meta.version + " copy public/logos --banks --overwrite"), "copy command for the copied folder");
+  const report = JSON.parse(run("check", "--json").stdout.toString());
+  assert.equal(report.outOfDate, 6);
+  assert.equal(report.files.find((f) => f.file === "src/components/logos/pho-bo.tsx").changed, "0.0.2");
+  assert.equal(report.files.find((f) => f.file === "vue/TcbLogo.vue").state, "ok");
+  // Running the printed commands (and deleting what it says) brings everything up to date.
+  execFileSync("node", [bin, "add", "khue-van-cac", "pho-bo", "vcb", "--dir", "src/components/logos", "--overwrite"], { cwd: app, stdio: "pipe" });
+  execFileSync("node", [bin, "copy", "public/logos", "--banks", "--overwrite"], { cwd: app, stdio: "pipe" });
+  rmSync(join(app, "public/logos/banks/vcb.png"));
+  rmSync(join(app, "src/old-logo.png"));
+  exits(run("check"), 0, "the update commands fix it");
+  assert.equal(run("check", "nope").status, 1, "check needs a real folder");
+  rmSync(tmp, { recursive: true, force: true });
+  console.log(`ok · changes in ${versions.length} releases, ${Object.keys(changes.past).length} replaced files; CLI check`);
+}
+
 // MCP server: `npx vnlogos mcp` speaks JSON-RPC over stdio and its tools give what the CLI gives.
 {
   const { execFileSync, spawn } = await import("node:child_process");

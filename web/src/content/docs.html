@@ -55,6 +55,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Colours, statement spellings, provinces and file paths.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copies every PNG and SVG into a folder, such as <code>public/logos</code>. The same flags as <code>list</code> copy one kind only.</td></tr>
         <tr><td><code>vnlogos skill</code></td><td>Teaches your coding agent vnlogos; see <a href="#agents">Coding agents</a>.</td></tr>
+        <tr><td><code>vnlogos check [dir]</code></td><td>Finds the logos you added or copied that a newer release changed, and prints the commands to update them; see <a href="#check">Keep logos up to date</a>.</td></tr>
         <tr><td><code>vnlogos mcp</code></td><td>Runs the MCP server for Claude Code, Cursor and Copilot; see <a href="#mcp">MCP server</a>.</td></tr>
       </tbody>
     </table>
@@ -79,6 +80,21 @@ npx vnlogos copy public/logos --banks</pre>
 npx vnlogos info vcb tcb --json</pre>
     <p>No match gives an empty array. For <code>info</code>, an unknown id also exits with code 1 and prints suggestions on stderr.</p>
     <div class="note">Ids are lower case without accents: <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Banks use their short code: <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
+    <h3 id="check">Keep logos up to date</h3>
+    <p>Banks and brands rebrand, and vnlogos redraws their logos when they do. <code>check</code> looks through your project for the components <code>add</code> wrote and the files <code>copy</code> wrote, and compares the logo inside each one with the files of the release you run. It skips <code>node_modules</code>, build folders and folders whose name starts with a dot.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos@latest check</pre>
+    <pre class="x" data-title="Output">✗ src/components/logos/vcb.tsx  Vietcombank, from before 0.7.0
+✗ public/logos/banks/bidv.png  BIDV, from before 0.7.0 · now banks/bidv.svg: delete this file once you have the new one
+• src/components/logos/gs25.tsx  changed by hand, not checked
+✓ 12 files up to date with vnlogos 0.7.0
+
+2 out of date. Update with:
+  npx vnlogos@0.7.0 copy public/logos --banks --overwrite
+  npx vnlogos@0.7.0 add vcb --dir src/components/logos --overwrite
+Then delete the file marked “delete” above.</pre>
+    <p>Files are known by what they contain, not by their name: <code>check</code> knows every file that earlier releases shipped, so it tells an old logo from one you edited by hand, which it lists but leaves alone. It prints one command per folder, pinned to the version that ran the check. A file whose name changed (a PNG that is now an SVG) and a logo that was removed are marked for you to delete. Pass a folder to check only that one, and <code>--json</code> for the report as data.</p>
+    <p>It exits with code 1 when anything is out of date, so it works as a CI step, for example <code>- run: npx vnlogos@latest check</code> in GitHub Actions. Every change, release by release, is on the <a href="../changes/">changes page</a> and in its <a href="/changes.xml">Atom feed</a>.</p>
+    <div class="note">Run it with <code>@latest</code>. A <code>vnlogos</code> installed in your project only knows the releases up to its own version.</div>
 
     <h2 id="components">Components</h2>
     <p>Brand components draw a square tile; bank components draw the wordmark at a fixed height.</p>
