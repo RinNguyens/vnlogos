@@ -8,7 +8,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
-const { pages, studio = [] } = JSON.parse(readFileSync(new URL("./src/generated/pages.json", import.meta.url), "utf8")) as { pages: string[]; studio?: string[] }
+const { pages, studio = [], hidden = [] } = JSON.parse(readFileSync(new URL("./src/generated/pages.json", import.meta.url), "utf8")) as { pages: string[]; studio?: string[]; hidden?: string[] }
 
 // In `pnpm dev`, /art/* comes from ../art/ when the file is there (new previews show before
 // `node scripts/art-push.mjs`), and from the live site otherwise.
@@ -50,7 +50,7 @@ export default defineConfig({
       prerender: { enabled: true, crawlLinks: false, autoSubfolderIndex: true, failOnError: true, autoStaticPathsDiscovery: false },
       pages: [
         // Every page in English and in Vietnamese.
-        ...[...pages, ...studio].flatMap((p) => [`/${p}`, `/vi/${p}`]).map((path) => ({ path })),
+        ...[...pages, ...studio, ...hidden].flatMap((p) => [`/${p}`, `/vi/${p}`]).map((path) => ({ path })),
         { path: "/stats/" },
         { path: "/stats/login/" },
         { path: "/404", prerender: { enabled: true, outputPath: "/404.html" } },
