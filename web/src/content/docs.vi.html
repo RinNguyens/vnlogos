@@ -8,6 +8,7 @@
       <a href="#cli">CLI npx</a>
       <a href="#components">Component</a>
       <a href="#agents">Agent lập trình</a>
+      <a href="#mcp">MCP server</a>
       <h5>Gói npm</h5>
       <a href="#install">Cài đặt</a>
       <a href="#data">Dữ liệu</a>
@@ -54,6 +55,7 @@ import { HighlandsLogo } from "@/components/logos/highlands";
         <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Màu, cách in trên sao kê, tỉnh và đường dẫn file.</td></tr>
         <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Chép mọi file PNG và SVG vào một thư mục, như <code>public/logos</code>. Dùng các cờ như của <code>list</code> để chỉ chép một loại.</td></tr>
         <tr><td><code>vnlogos skill</code></td><td>Dạy agent lập trình của bạn dùng vnlogos; xem <a href="#agents">Agent lập trình</a>.</td></tr>
+        <tr><td><code>vnlogos mcp</code></td><td>Chạy MCP server cho Claude Code, Cursor và Copilot; xem <a href="#mcp">MCP server</a>.</td></tr>
       </tbody>
     </table>
     <h3>Tuỳ chọn của <code>add</code></h3>
@@ -105,6 +107,33 @@ npx vnlogos info vcb tcb --json</pre>
       </tbody>
     </table>
     <p>Agent nào dùng CLI skills thì lấy thẳng từ repo: <code>npx skills add RinNguyens/vnlogos</code>. Các skill khác trong repo, để vẽ icon, logo mang nét Việt và làm chúng chuyển động, có ở <a href="../skills/">trang skills</a>.</p>
+
+    <h2 id="mcp">MCP server</h2>
+    <p>Với các công cụ AI dùng Model Context Protocol, gói npm chạy được như một MCP server. Công cụ đó tự tìm trong vnlogos và tự thêm logo, không cần cài skill. Server chạy trên máy bạn qua stdio, chỉ đọc dữ liệu có sẵn trong gói và không kết nối mạng.</p>
+    <pre class="x" data-title="Terminal">claude mcp add vnlogos -- npx -y vnlogos mcp</pre>
+    <p>Lệnh trên thêm server vào Claude Code. Với Cursor, ghi vào <code>.cursor/mcp.json</code> (hoặc <code>~/.cursor/mcp.json</code> để dùng cho mọi dự án):</p>
+    <pre class="x" data-title=".cursor/mcp.json">{
+  "mcpServers": {
+    "vnlogos": { "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Với VS Code và Copilot, ghi vào <code>.vscode/mcp.json</code>:</p>
+    <pre class="x" data-title=".vscode/mcp.json">{
+  "servers": {
+    "vnlogos": { "type": "stdio", "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Các công cụ khác dùng cùng một lệnh: <code>npx -y vnlogos mcp</code>.</p>
+    <table>
+      <thead><tr><th>Tool</th><th>Làm gì</th></tr></thead>
+      <tbody>
+        <tr><td><code>search</code></td><td>Tìm logo, món ăn, line icon và logo công nghệ theo tên, tên khác, nhóm hoặc tỉnh, như <code>vnlogos list</code>. <code>kinds</code> để thu hẹp về <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> hoặc <code>tech</code>; <code>limit</code> giới hạn số kết quả (mặc định 25).</td></tr>
+        <tr><td><code>info</code></td><td>Màu, tên khác, tỉnh, website và các file kèm URL jsDelivr của một hay nhiều id, như <code>vnlogos info --json</code>.</td></tr>
+        <tr><td><code>add</code></td><td>Ghi component React, Vue hoặc Svelte vào dự án ở <code>project</code>, như <code>vnlogos add</code>, và trả về dòng import. Nhận <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> và <code>lines</code>. Đây là tool duy nhất ghi file, và nó giữ nguyên file đã có.</td></tr>
+        <tr><td><code>match</code></td><td>Từ tối đa 50 dòng sao kê thẻ, như “POS GS25 HCM”, tìm ra thương hiệu đứng sau mỗi dòng kèm logo, bằng <code>matchBrand()</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Bảo công cụ “thêm logo Techcombank cạnh thẻ” hay “line icon cho Huế” là nó tự gọi <code>search</code>, rồi <code>add</code>.</p>
 
     <h2 id="install">Cài gói npm</h2>
     <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
