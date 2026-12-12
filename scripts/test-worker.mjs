@@ -1,5 +1,6 @@
-// Tests for the Worker (worker/index.js, worker/sponsor.js): sponsor-card orders, SePay payments,
-// the card form, slots, the owner's turn-off link, and the /stats sign-in and /e counter.
+// Tests for the Worker (worker/index.js, worker/sponsor.js, worker/match.js): sponsor-card orders, SePay
+// payments, the card form, slots, the owner's turn-off link, the /stats sign-in and /e counter, and
+// /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view.
 // Run: npm run test:worker (Node 22.15 or later: it uses node:sqlite and module.registerHooks).
 //
 // Nothing here talks to Cloudflare. The bindings are small stand-ins: D1 is an in-memory SQLite
@@ -46,7 +47,9 @@ function d1() {
     all: async () => ({ results: db.prepare(sql).all(...args) }),
     run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...args).changes) } }),
   });
-  return { prepare: (sql) => stmt(sql), raw: db };
+  // D1 runs a batch as one transaction; here, one statement after the other is enough.
+  const batch = async (list) => { const out = []; for (const s of list) out.push(await s.run()); return out; };
+  return { prepare: (sql) => stmt(sql), batch, raw: db };
 }
 
 const edge = new Map();
@@ -461,7 +464,249 @@ test("/api/match: the brand and logo for statement lines, open to every site", a
   assert.deepEqual(many.results.map((x) => x.brand?.id ?? null), ["grab", null]);
   assert.equal((await hit(env, "/api/match")).status, 400);
   assert.equal((await hit(env, `/api/match?${"q=a&".repeat(51)}`)).status, 400);
-  assert.equal((await hit(env, "/api/match?q=gs25", { method: "POST" })).status, 405);
+  assert.equal((await hit(env, "/api/match?q=gs25", { method: "PUT" })).status, 405);
+  assert.match(one.headers.get("cache-control"), /^public/, "a GET without a key is cached");
+  assert.equal(one.headers.get("vary"), "authorization");
+});
+
+// ---------- /api/match: keys, batches, limits, usage and misses ----------
+
+const { newKey, scrub, hashKey, MAX_PUBLIC, MAX_KEYED } = await import(new URL("worker/match.js", root));
+const { tokens } = await import(new URL("dist/index.js", root));
+
+/** A request to the Worker that waits for what it left for after the reply (usage, misses). */
+async function api(env, path, init = {}) {
+  const later = [];
+  const res = await worker.fetch(new Request(SITE + path, init), env, { waitUntil: (p) => later.push(p) });
+  await Promise.all(later);
+  return res;
+}
+const batch = (env, lines, key, headers = {}) =>
+  api(env, "/api/match", { method: "POST", headers: { "content-type": "application/json", ...(key ? { authorization: `Bearer ${key}` } : {}), ...headers }, body: typeof lines === "string" ? lines : JSON.stringify(lines) });
+
+/** Makes a key the way scripts/match-keys.mjs does, straight into the test database. */
+async function keyFor(env, name = "Công ty Thử") {
+  const k = await newKey();
+  env.DB.raw.prepare("INSERT INTO api_keys (id, hash, name, created) VALUES (?, ?, ?, ?)").run(k.id, k.hash, name, new Date().toISOString());
+  return k;
+}
+/** Rate limiters that remember which key they were asked about, and say no once `max` is reached. */
+function limiter(max = Infinity) {
+  const seen = [];
+  return { seen, limit: async ({ key }) => ({ success: seen.push(key) <= max }) };
+}
+const usage = (env) => env.DB.raw.prepare("SELECT key_id, day, calls, lines, matched FROM api_usage ORDER BY key_id").all();
+const misses = (env) => env.DB.raw.prepare("SELECT text, n, first_day, last_day FROM match_misses ORDER BY text").all();
+
+test("keys: made with a hash only, sent as a Bearer header", async () => {
+  const env = fresh({ MATCH_LIMIT: limiter(), MATCH_KEY_LIMIT: limiter() });
+  const k = await keyFor(env);
+  assert.match(k.key, /^vnl_[a-z0-9]{8}_[A-Za-z0-9_-]{40}$/);
+  assert.equal(k.hash, await hashKey(k.key));
+  const stored = env.DB.raw.prepare("SELECT * FROM api_keys").get();
+  assert.ok(!Object.values(stored).includes(k.key), "the key itself is never stored");
+
+  const res = await api(env, "/api/match?q=POS%20GS25%20HCM", { headers: { authorization: `Bearer ${k.key}` } });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).brand.id, "gs25");
+  assert.match(res.headers.get("cache-control"), /no-store/, "a keyed answer is never cached");
+  assert.deepEqual(env.MATCH_KEY_LIMIT.seen, [k.id], "keyed calls count against the key");
+  assert.deepEqual(env.MATCH_LIMIT.seen, [], "not against the address");
+
+  const pre = await api(env, "/api/match", { method: "OPTIONS" });
+  assert.equal(pre.status, 204);
+  assert.match(pre.headers.get("access-control-allow-headers"), /authorization/);
+  assert.match(pre.headers.get("access-control-allow-methods"), /POST/);
+});
+
+test("keys: a wrong, made-up or revoked key gets 401, never the public answer", async () => {
+  const env = fresh();
+  const k = await keyFor(env);
+  const other = await newKey(); // well formed, never stored
+  for (const auth of ["Bearer nope", `Bearer ${other.key}`, `Bearer ${k.key}x`, `Bearer ${k.key.slice(0, -1)}`, "Basic abc"]) {
+    const res = await api(env, "/api/match?q=gs25", { headers: { authorization: auth } });
+    assert.equal(res.status, 401, auth);
+    assert.match(res.headers.get("www-authenticate"), /^Bearer/);
+  }
+  const ok = { headers: { authorization: `Bearer ${k.key}` } };
+  assert.equal((await api(env, "/api/match?q=gs25", ok)).status, 200);
+  env.DB.raw.prepare("UPDATE api_keys SET revoked = ? WHERE id = ?").run(new Date().toISOString(), k.id);
+  assert.equal((await api(env, "/api/match?q=gs25", ok)).status, 200, "trusted for up to a minute after the lookup");
+  mock.timers.setTime(Date.now() + 61e3);
+  assert.equal((await api(env, "/api/match?q=gs25", ok)).status, 401, "then revoked");
+});
+
+test("limits: a modest one per address without a key, a higher one per key", async () => {
+  const env = fresh({ MATCH_LIMIT: limiter(2), MATCH_KEY_LIMIT: limiter(3) });
+  const from = (ip) => ({ headers: { "cf-connecting-ip": ip } });
+  assert.equal((await api(env, "/api/match?q=gs25", from("203.0.113.9"))).status, 200);
+  assert.equal((await api(env, "/api/match?q=gs25", from("203.0.113.9"))).status, 200);
+  const over = await api(env, "/api/match?q=gs25", from("203.0.113.9"));
+  assert.equal(over.status, 429);
+  assert.equal(over.headers.get("retry-after"), "60");
+  assert.equal(over.headers.get("access-control-allow-origin"), "*", "the browser can read the 429");
+  assert.deepEqual(env.MATCH_LIMIT.seen, ["203.0.113.9", "203.0.113.9", "203.0.113.9"]);
+  const k = await keyFor(env);
+  for (let i = 0; i < 3; i++) assert.equal((await batch(env, ["gs25"], k.key, from("203.0.113.9"))).status, 200);
+  assert.equal((await batch(env, ["gs25"], k.key)).status, 429);
+  const wranglerLimits = readFileSync(new URL("wrangler.jsonc", root), "utf8");
+  const per = (name) => +wranglerLimits.match(new RegExp(`"${name}".*?"limit": (\\d+)`))[1];
+  assert.ok(per("MATCH_KEY_LIMIT") > per("MATCH_LIMIT"), "keyed calls get the higher limit in wrangler.jsonc");
+});
+
+test("batch: POST a JSON array, one result per line in the same order", async () => {
+  const env = fresh();
+  const k = await keyFor(env);
+  const lines = ["POS GS25 HCM", "random shop", "GRAB* A-8KZ2QW3 SINGAPORE SG", "MINISTOP Q.3", ""];
+  const res = await batch(env, lines, k.key);
+  assert.equal(res.status, 200);
+  const { results } = await res.json();
+  assert.deepEqual(results.map((r) => r.q), lines);
+  assert.deepEqual(results.map((r) => r.brand?.id ?? null), ["gs25", null, "grab", "ministop", null]);
+  const gs = results[0].brand;
+  assert.deepEqual(Object.keys(gs).sort(), ["background", "category", "foreground", "id", "logo", "name", "page"]);
+  assert.equal(gs.logo, "https://vnlogos.com/logos/brands/gs25.png");
+  assert.equal(gs.category, "Convenience");
+  const single = await (await batch(env, ["gs25"], k.key)).json();
+  assert.equal(single.results.length, 1, "a POST always answers with { results }");
+});
+
+test("batch: 1,000 lines with a key, 50 without, and only arrays of strings", async () => {
+  const env = fresh();
+  const k = await keyFor(env);
+  assert.equal(MAX_KEYED, 1000);
+  assert.equal(MAX_PUBLIC, 50);
+  const many = Array.from({ length: MAX_KEYED }, (_, i) => (i % 2 ? "POS GS25 HCM" : `shop ${i}`));
+  const big = await batch(env, many, k.key);
+  assert.equal(big.status, 200);
+  const { results } = await big.json();
+  assert.equal(results.length, MAX_KEYED);
+  assert.equal(results[999].brand.id, "gs25");
+  assert.equal(results[998].q, "shop 998");
+  assert.equal((await batch(env, [...many, "one more"], k.key)).status, 400);
+  assert.equal((await batch(env, many.slice(0, MAX_PUBLIC))).status, 200, "50 without a key");
+  const over = await batch(env, many.slice(0, MAX_PUBLIC + 1));
+  assert.equal(over.status, 400);
+  assert.match((await over.json()).error, /1000 with an API key/);
+  for (const body of ["not json", '{"q":"gs25"}', "[]", '["ok", 3]', "null"]) assert.equal((await batch(env, body, k.key)).status, 400, body);
+  const long = (await (await batch(env, ["x".repeat(500)], k.key)).json()).results[0];
+  assert.equal(long.q.length, 200, "long lines are cut");
+});
+
+test("usage: lines and matches per key per day, calls without a key apart", async () => {
+  const env = fresh();
+  const a = await keyFor(env, "A"), b = await keyFor(env, "B");
+  await batch(env, ["POS GS25 HCM", "random shop", "MINISTOP Q.3"], a.key);
+  await batch(env, ["gs25"], a.key);
+  await batch(env, ["nothing here"], b.key);
+  await api(env, "/api/match?q=gs25&q=circle%20k&q=no%20brand");
+  const day = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  const rows = Object.fromEntries(usage(env).map((r) => [r.key_id, r]));
+  assert.deepEqual({ ...rows[a.id] }, { key_id: a.id, day, calls: 2, lines: 4, matched: 3 });
+  assert.deepEqual({ ...rows[b.id] }, { key_id: b.id, day, calls: 1, lines: 1, matched: 0 });
+  assert.equal(rows[""].lines, 3);
+  assert.equal(rows[""].matched, 2);
+  mock.timers.setTime(Date.now() + DAY);
+  await batch(env, ["gs25"], a.key);
+  assert.equal(usage(env).filter((r) => r.key_id === a.id).length, 2, "a new row for a new day");
+});
+
+test("misses: lines that match nothing are kept scrubbed, counted, first and last day", async () => {
+  const env = fresh();
+  const k = await keyFor(env);
+  const day1 = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  await batch(env, ["Quán Cơm Tấm Bà Ba Q7", "QUAN COM TAM BA BA Q7", "POS GS25 HCM", "POS 4111 1111 1111 1111 BANH XEO MUOI XIEM"], k.key);
+  mock.timers.setTime(Date.now() + 3 * DAY);
+  await api(env, "/api/match?q=quan%20com%20tam%20ba%20ba%20q7");
+  const day2 = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  assert.deepEqual(misses(env).map((m) => ({ ...m })), [
+    { text: "pos # banh xeo muoi xiem", n: 1, first_day: day1, last_day: day1 },
+    { text: "quan com tam ba ba q7", n: 3, first_day: day1, last_day: day2 },
+  ]);
+  const cols = env.DB.raw.prepare("PRAGMA table_info(match_misses)").all().map((c) => c.name);
+  assert.deepEqual(cols, ["text", "n", "first_day", "last_day"], "nothing about the caller: no key, address or time");
+});
+
+test("misses: no card, account or phone number survives, and transfers with names are not kept", async () => {
+  const cases = {
+    "POS 4111 1111 1111 1111 PHO THIN": "pos # pho thin",
+    "TT VNPAY 970436******1234 CAFE MAI": "tt vnpay # cafe mai",
+    "4111-1111-1111-1111 TIEM BANH": "# tiem banh",
+    "SHOP MINH STK 19034567890123": "shop minh stk #",
+    "Tiệm hoa Lan 090 123 4567": "tiem hoa lan #",
+    "THE 411111XXXXXX1111 NHA SACH": "the #xxxxxx# nha sach",
+    "FT24345123456 BACH HOA AN": "ft# bach hoa an",
+    "QUAN 12 Q.7 CH 123": "quan 12 q 7 ch 123", // short numbers (store and district numbers) stay
+    "Cafe 12/12/2026 ABC": "cafe # abc",
+    "x1y2z3w4 Tiem": "x#y#z#w# tiem",
+  };
+  for (const [line, kept] of Object.entries(cases)) assert.equal(scrub(line, tokens), kept, line);
+  for (const line of ["NGUYEN VAN A chuyen tien", "CK cho mẹ", "MBVCB.1234.TRAN THI B", "IBFT 0123 LE C", "lienhe a@b.com shop", "1234 5678", "# 12"])
+    assert.equal(scrub(line, tokens), null, line);
+  // Whatever digits come in, no four of them in a row are kept, and no run of number words adds up to four.
+  let seed = 11;
+  const rnd = (n) => ((seed = (seed * 16807) % 2147483647) % n);
+  for (let i = 0; i < 500; i++) {
+    const parts = Array.from({ length: 2 + rnd(6) }, () => (rnd(2) ? String(rnd(1e6)).padStart(1 + rnd(6), "0") : ["shop", "q", "x", "ab12", "cafe"][rnd(5)]));
+    const out = scrub(`MERCHANT ${parts.join([" ", "-", "*", ".", ""][rnd(5)])}`, tokens);
+    if (out == null) continue;
+    assert.doesNotMatch(out, /\d{4}/, out);
+    const digitRuns = out.split(" ").reduce((acc, w) => (/^\d+$/.test(w) ? (acc.at(-1).push(w), acc) : (acc.push([]), acc)), [[]]);
+    assert.ok(digitRuns.every((r) => r.join("").length < 4), out);
+  }
+});
+
+test("misses: stored through the API scrubbed the same way", async () => {
+  const env = fresh();
+  await batch(env, ["POS 4111 1111 1111 1111 BANH XEO MUOI XIEM", "NGUYEN VAN A chuyen tien 0912345678", "STK 19034567890123 SHOP MINH"]);
+  const kept = misses(env).map((m) => m.text);
+  assert.deepEqual(kept, ["pos # banh xeo muoi xiem", "stk # shop minh"]);
+  const everything = JSON.stringify(env.DB.raw.prepare("SELECT text FROM match_misses").all());
+  assert.doesNotMatch(everything, /\d{4}/);
+  assert.doesNotMatch(everything, /nguyen/i);
+});
+
+test("/stats/match/: the owner's view, behind the /stats/ sign-in", async () => {
+  const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
+  const away = await api(locked, "/stats/match/");
+  assert.equal(away.status, 303);
+  assert.equal(away.headers.get("location"), `${SITE}/stats/login/`);
+  assert.equal((await api(locked, "/stats/match/?format=json")).status, 303);
+  assert.equal((await api(locked, "/stats/match/", { method: "POST", headers: { origin: SITE }, body: new URLSearchParams({ action: "clear-matched" }) })).status, 303);
+  assert.equal((await api(locked, "/stats/match")).headers.get("location"), `${SITE}/stats/login/`);
+
+  const env = fresh({ STATS_DEV: "1" });
+  const k = await keyFor(env, "Công ty <b>A</b>");
+  await batch(env, ["POS GS25 HCM", "tiem banh mi co ba", "tiem banh mi co ba", "lau de 404"], k.key);
+  await api(env, "/api/match?q=random%20shop");
+  env.DB.raw.prepare("INSERT INTO match_misses (text, n, first_day, last_day) VALUES (?, 1, '2030-03-01', '2030-03-01')").run("<script>alert(1)</script>");
+  env.DB.raw.prepare("INSERT INTO match_misses (text, n, first_day, last_day) VALUES ('pos gs25 hcm', 1, '2030-03-01', '2030-03-01')").run(); // added before the alias existed
+
+  const page = await api(env, "/stats/match/");
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get("cache-control"), /no-store/);
+  const text = await page.text();
+  assert.match(text, /tiem banh mi co ba/);
+  assert.doesNotMatch(text, /<script>alert/, "miss text is escaped");
+  assert.doesNotMatch(text, /<b>A<\/b>/, "key names are escaped");
+  const data = await (await api(env, "/stats/match/?format=json")).json();
+  assert.equal(data.misses.top[0].text, "tiem banh mi co ba");
+  assert.equal(data.misses.top[0].n, 2);
+  assert.equal(data.misses.top.find((m) => m.text === "pos gs25 hcm").now, "gs25", "shows what a miss matches now");
+  const mine = data.keys.find((x) => x.id === k.id);
+  assert.equal(mine.today, 4);
+  assert.equal(mine.month_matched, 1);
+  assert.equal(data.keys.find((x) => x.id === "").today, 1, "calls without a key are shown too");
+
+  const form = (body, origin = SITE) => api(env, "/stats/match/", { method: "POST", headers: { origin }, body: new URLSearchParams(body) });
+  assert.equal((await form({ action: "forget", text: "lau de 404" }, "https://evil.example")).status, 403);
+  const posted = (fetchSite) => api(env, "/stats/match/", { method: "POST", headers: { origin: "null", "sec-fetch-site": fetchSite }, body: new URLSearchParams({ action: "forget", text: "nothing" }) });
+  assert.equal((await posted("cross-site")).status, 403);
+  assert.equal((await posted("same-origin")).status, 303, "the page's own form, sent with Origin: null under no-referrer");
+  assert.equal((await form({ action: "forget", text: "lau de 404" })).status, 303);
+  assert.equal((await form({ action: "clear-matched" })).status, 303);
+  assert.deepEqual(misses(env).map((m) => m.text).sort(), ["<script>alert(1)</script>", "random shop", "tiem banh mi co ba"]);
+  assert.equal((await form({ action: "drop table" })).status, 400);
 });
 
 test("/stats: locked until signed in with the right name and password", async () => {
