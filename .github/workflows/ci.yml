@@ -15,6 +15,8 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      # The build sets server.json to the package.json version: if it changed anything, commit server.json.
+      - run: git diff --exit-code -- server.json
       - run: npm pack --dry-run
 
   # native/assets must match data/ and logos/: run `npm run native` on a Mac and commit.
