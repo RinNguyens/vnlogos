@@ -28,7 +28,7 @@ const localArt = (): Plugin => ({
   },
 })
 
-// `wrangler dev` for /api and /hooks; WORKER_DEV=http://127.0.0.1:<port> points at another one.
+// `wrangler dev` for /api, /hooks and /strip.svg; WORKER_DEV=http://127.0.0.1:<port> points at another one.
 const WORKER = process.env.WORKER_DEV || "http://127.0.0.1:8788"
 
 export default defineConfig({
@@ -37,13 +37,15 @@ export default defineConfig({
   // dated things on the page (the sponsor launch offer) start from it, then follow the visitor's clock.
   define: { __BUILD_DAY__: JSON.stringify(new Date().toLocaleDateString("sv-SE")) },
   // /art/* is served by the Worker from R2, not from public/: in `pnpm dev` it comes from the live site.
-  // /api and /hooks (sponsor cards, worker/sponsor.js, the numbers of /open/) go to `wrangler dev` (WORKER).
+  // /api and /hooks (sponsor cards, worker/sponsor.js, the numbers of /open/) and /strip.svg (the
+  // payment strip image, worker/strip.js) go to `wrangler dev` (WORKER).
   server: {
     port: 3000,
     proxy: {
       "/art": { target: "https://vnlogos.com", changeOrigin: true },
       "/api": { target: WORKER },
       "/hooks": { target: WORKER },
+      "/strip.svg": { target: WORKER },
     },
   },
   plugins: [

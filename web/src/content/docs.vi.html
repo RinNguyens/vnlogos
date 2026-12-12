@@ -25,6 +25,7 @@
       <h5>Thêm</h5>
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN và JSON</a>
+      <a href="#strip">Ảnh dải thanh toán</a>
       <a href="#contributing">Đóng góp</a>
       <a href="#trademarks">Nhãn hiệu</a>
     </div>
@@ -424,6 +425,23 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
     <p>Toàn bộ dữ liệu trong một file JSON: <code>{{CDN}}/dist/meta.json</code>.</p>
+
+    <h2 id="strip">Ảnh dải thanh toán</h2>
+    <p>Cho shop trên Haravan, Sapo, WordPress hay Shopify dán được HTML nhưng không cài được gói: một địa chỉ ảnh vẽ dải "Chấp nhận thanh toán" gồm logo ngân hàng, ví điện tử và thẻ, logo nằm sẵn trong file SVG. Tạo dải ở <a href="../payments/">trang tạo dải logo thanh toán</a>, trang sẽ viết code cho bạn.</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;a href="https://vnlogos.com/vi/payments/"&gt;&lt;img src="https://vnlogos.com/strip.svg?l=vcb,momo,visa,mastercard&amp;amp;title=Ch%E1%BA%A5p+nh%E1%BA%ADn+thanh+to%C3%A1n" alt="Chấp nhận thanh toán: Vietcombank, MoMo, Visa, Mastercard" height="97"&gt;&lt;/a&gt;</pre>
+    <table>
+      <tr><th>Tham số</th><th>Nhận</th><th>Mặc định</th></tr>
+      <tr><td><code>l</code></td><td>Id logo ngân hàng, thương hiệu hoặc công nghệ, cách nhau bằng dấu phẩy, theo thứ tự; tối đa 40, mỗi logo một lần</td><td>bắt buộc</td></tr>
+      <tr><td><code>h</code></td><td>Chiều cao logo, px: 24, 30, 36, 44, 56</td><td>36</td></tr>
+      <tr><td><code>s</code></td><td><code>badge</code> (thẻ) hoặc <code>plain</code> (trơn)</td><td>badge</td></tr>
+      <tr><td><code>t</code></td><td><code>color</code> (màu) hoặc <code>gray</code> (xám)</td><td>color</td></tr>
+      <tr><td><code>bg</code></td><td><code>light</code>, <code>dark</code> hoặc <code>none</code> (trong)</td><td>light</td></tr>
+      <tr><td><code>g</code></td><td>Khoảng cách, px: 6, 10, 16, 24</td><td>10</td></tr>
+      <tr><td><code>r</code></td><td>Số logo mỗi hàng: 0 (một hàng), 3, 4, 5, 6, 8</td><td>0</td></tr>
+      <tr><td><code>a</code></td><td><code>center</code> (giữa) hoặc <code>start</code> (trái)</td><td>center</td></tr>
+      <tr><td><code>title</code></td><td>Dòng chữ trên dải logo, tối đa 60 ký tự</td><td>không có</td></tr>
+    </table>
+    <p>Tham số lạ, id không có trong thư viện hay giá trị ngoài danh sách đều nhận <code>400</code> kèm một dòng lý do. Trình duyệt giữ ảnh một ngày, edge giữ một tuần, có <code>ETag</code>. Link bên trong SVG không chạy khi hiện bằng <code>&lt;img&gt;</code>, nên hãy giữ thẻ link bao quanh.</p>
 
     <h2 id="contributing">Đóng góp</h2>
     <p>Thiếu ngân hàng hay thương hiệu? <a href="{{REPO}}/issues/new?template=add-logo.yml">Đề xuất nó</a>, hoặc gửi một pull request:</p>
