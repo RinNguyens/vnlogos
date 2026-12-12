@@ -29,8 +29,9 @@ export function useSponsors(): Sponsor[] {
   useEffect(() => {
     let on = true
     const own = runningOn(new Date().toLocaleDateString("sv-SE"))
-    setList(own)
-    fetchLive().then((bought) => on && setList([...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))]))
+    setList([...own].sort((a, b) => b.from.localeCompare(a.from)))
+    // Newest card first: whoever went up last leads the row, on every page.
+    fetchLive().then((bought) => on && setList([...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))].sort((a, b) => b.from.localeCompare(a.from))))
     return () => { on = false }
   }, [])
   return list
