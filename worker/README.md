@@ -14,6 +14,7 @@
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
 | `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
 | `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. |
+| `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
 
@@ -110,6 +111,33 @@ node scripts/match-keys.mjs revoke <id> --remote
 
 `new` prints the key once. A revoked key stops working within a minute. Use `--local` instead of
 `--remote` for the database `wrangler dev` uses.
+
+## Payment strip image
+
+`strip.js` serves `GET /strip.svg?l=vcb,momo,visa&h=36&s=badge&t=color&bg=light&g=10&r=0&a=center&title=…`:
+the strip the `/payments/` maker shows, as one image a shop on Haravan, Sapo, WordPress or Shopify can
+paste in an HTML block. The maker's "Embed" box writes the snippet, an `<img>` inside
+`<a href="https://vnlogos.com/payments/">` (links inside an SVG do nothing in `<img>`, so the
+backlink is the wrapping link).
+
+- **One renderer.** Layout and the SVG writer are `web/src/lib/strip-core.ts`, used by the page and
+  here, with no DOM: the title's width is a guess (0.56 em a letter), and the page sizes the
+  snippet's `width` and `height` with the same guess. The data is the package's (`dist/index.js`,
+  loaded on the first call, like `match.js`).
+- **Self-contained.** Every logo is read from the site's files through `ASSETS` and put in the SVG as
+  a base64 `data:` URI; an SVG shown by `<img>` loads nothing from outside. Tech logos are measured
+  from their viewBox, as on the page. At most 2 MB of logo files per image.
+- **Strict.** Only `l h s t bg g r a title`, each once. `l`: 1 to 40 known ids (bank, brand or tech),
+  each once. `h`, `g`, `r`, `s`, `t`, `bg`, `a`: only the maker's own values. `title`: up to 60
+  characters, no control characters, escaped in the SVG. Anything else is `400` with a one-line
+  reason (cached a minute, never at the edge).
+- **Cached.** `public, max-age=86400, s-maxage=604800`, an `ETag` (SHA-256 of the SVG) and `304`s.
+  The edge copy in `caches.default` is keyed by the canonical query (the maker's `writeQuery()`, so
+  the same strip written another way is one copy) plus the package version, so a release redraws it.
+- The SVG goes out with `nosniff`, a CSP that allows only `data:` images, CORS open and
+  `Cross-Origin-Resource-Policy: cross-origin`, so any site may show it.
+
+`pnpm dev` in `web/` proxies `/strip.svg` to `wrangler dev` like `/api`.
 
 ## Sponsor cards
 
