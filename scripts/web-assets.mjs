@@ -6,7 +6,9 @@
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs
 //   public/meta.json, sitemap.xml, robots.txt, .nojekyll
+//   public/changes.xml    Atom feed of the logos each release added, redrawn, renamed or removed (data/changes.json)
 //   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
+//                         changes.json (the /changes/ page),
 //                         pages.json (the pages to prerender: read by vite.config.ts only, never by the browser)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -100,7 +102,7 @@ const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.categor
 const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "icons/", "payments/", "qr/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
+const paths = ["", "docs/", "changes/", "icons/", "payments/", "qr/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...heritage.map((e) => `di-san/${e.id}/`),
   ...categoryPages,
   "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
@@ -132,6 +134,61 @@ writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
   logos: techLogos.map(({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) })),
 }));
+// ---- What changed in each release: the /changes/ page and its Atom feed, from data/changes.json.
+// Each list is { kind: [[id, name], …] } in name order; a third element 1 marks a logo with no page
+// any more (removed, or renamed away).
+const changes = JSON.parse(readFileSync(join(root, "data/changes.json"), "utf8"));
+const KIND_ORDER = ["bank", "brand", "dish", "line", "tech"];
+const live = new Map([["bank", banks], ["brand", brands], ["dish", dishes], ["line", lines], ["tech", techLogos]].map(([k, list]) => [k, new Map(list.map((e) => [e.id, e]))]));
+const removedNames = new Map(changes.releases.flatMap((r) => [...r.removed.map((e) => [`${e.kind}:${e.id}`, e.name]), ...r.renamed.map((x) => [x.from, x.name])]));
+const ref = (k, id) => {
+  const e = live.get(k)?.get(id);
+  return e ? [id, e.name] : [id, removedNames.get(`${k}:${id}`) || id, 1];
+};
+const group = (byKind) => Object.fromEntries(KIND_ORDER.filter((k) => byKind[k]?.length).map((k) => [k, byKind[k].map((id) => ref(k, id)).sort((a, b) => a[1].localeCompare(b[1], "vi"))]));
+const split = (key) => key.split(/:(.*)/s);
+const releases = changes.releases.map((r) => ({
+  version: r.version, date: r.date,
+  redrawn: group(r.redrawn), added: group(r.added),
+  renamed: r.renamed.map((x) => ({ from: [split(x.from)[0], ...ref(...split(x.from))], to: [split(x.to)[0], ...ref(...split(x.to))] })),
+  removed: group(r.removed.reduce((o, e) => ({ ...o, [e.kind]: [...(o[e.kind] || []), e.id] }), {})),
+}));
+writeFileSync(join(gen, "changes.json"), JSON.stringify(releases));
+
+const pageOf = (k, [id, , gone]) => (gone ? null : `${SITE}${k === "line" ? "icons" : k === "tech" ? "tech" : "logo"}/${id}/`);
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const link = (k, item) => (pageOf(k, item) ? `<a href="${pageOf(k, item)}">${esc(item[1])}</a>` : esc(item[1]));
+const count = (g) => Object.values(g).reduce((n, l) => n + l.length, 0);
+const FEED_LIST = 60;
+const KIND_NAME = { bank: "Banks", brand: "Brands", dish: "Dishes", line: "Line icons", tech: "Tech logos" };
+const section = (title, g, version) => !count(g) ? "" : `<h3>${title} (${count(g)})</h3>` + Object.entries(g).map(([k, items]) =>
+  `<p>${KIND_NAME[k]}: ${items.slice(0, FEED_LIST).map((it) => link(k, it)).join(", ")}${items.length > FEED_LIST ? `, and ${items.length - FEED_LIST} more on <a href="${SITE}changes/#v${version}">the changes page</a>` : ""}.</p>`).join("");
+const entries = releases.filter((r) => count(r.redrawn) + count(r.added) + r.renamed.length + count(r.removed)).map((r) => {
+  const renamed = r.renamed.length ? `<h3>Renamed (${r.renamed.length})</h3><p>${r.renamed.map(({ from, to }) => `${esc(from[2])} (${from[0]}) → ${link(to[0], to.slice(1))} (${to[0]})`).join(", ")}.</p>` : "";
+  const body = section("Redrawn", r.redrawn, r.version) + section("Added", r.added, r.version) + renamed + section("Removed", r.removed, r.version);
+  const summary = [["redrawn", count(r.redrawn)], ["added", count(r.added)], ["renamed", r.renamed.length], ["removed", count(r.removed)]].filter(([, n]) => n).map(([w, n]) => `${n} ${w}`).join(", ");
+  const update = count(r.redrawn) || r.renamed.length || count(r.removed) ? `<p>Find the files in your project that need updating: <code>npx vnlogos@latest check</code></p>` : "";
+  return `  <entry>
+    <title>vnlogos ${r.version}: ${summary}</title>
+    <id>${SITE}changes/#v${r.version}</id>
+    <link href="${SITE}changes/#v${r.version}"/>
+    <updated>${r.date}T00:00:00Z</updated>
+    <content type="html">${esc(body + update)}</content>
+  </entry>`;
+});
+writeFileSync(join(pub, "changes.xml"), `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>vnlogos: logo changes</title>
+  <subtitle>Logos and line icons each vnlogos release added, redrawn, renamed or removed.</subtitle>
+  <id>${SITE}changes/</id>
+  <link rel="self" href="${SITE}changes.xml"/>
+  <link href="${SITE}changes/"/>
+  <updated>${releases[0].date}T00:00:00Z</updated>
+  <author><name>vnlogos</name></author>
+${entries.join("\n")}
+</feed>
+`);
+
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
 writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, lineCount: lines.length, provinceCount: provinceIds.size }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages, hidden: hiddenPages }, null, 2));
