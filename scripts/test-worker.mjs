@@ -2002,3 +2002,24 @@ test("claim: the rate limit answers 429 per address before any work, on every ro
   assert.equal(dns.calls.length, 0);
   assert.equal(env.mails.length, 0);
 }));
+
+// ---------- Di sản packs paid through the same webhook ----------
+
+test("sepay: a Di sản order is paid once, by the transfer that completes it", async () => {
+  const env = fresh();
+  const res = await hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ tier: "commercial", lang: "vi" }) });
+  assert.equal(res.status, 200);
+  const order = await res.json();
+  const half = Math.floor(order.amount / 2);
+  await sepay(env, { id: 541, content: `CK ${order.code}`, transferAmount: half });
+  assert.equal(row(env, "orders", order.code).status, "pending");
+  assert.match(env.mails.at(-1).subject, new RegExp(`Di sản ${order.code} mới nhận`));
+  await Promise.all([
+    sepay(env, { id: 542, content: `CK ${order.code}`, transferAmount: order.amount - half }),
+    sepay(env, { id: 543, content: `CK ${order.code}`, transferAmount: order.amount - half }),
+  ]);
+  const o = row(env, "orders", order.code);
+  assert.equal(o.status, "paid");
+  assert.ok(o.paid_at);
+  assert.equal(env.mails.filter((m) => new RegExp(`Di sản ${order.code} đã thanh toán`).test(m.subject)).length, 1);
+});

@@ -119,7 +119,10 @@ async function zip(req, env, ctx, url) {
 
 const tierName = (id) => TIERS.get(id)?.name || id || "?";
 
-/** `o` is the order after this transfer was added to it; `id` is SePay's id for the transfer. */
+/**
+ * `o` is the order after this transfer was added to it, with its status from before (so "pending" and
+ * paid in full means this transfer paid it); `id` is SePay's id for the transfer.
+ */
 export async function heritagePaid(req, env, ctx, o, id, amount) {
   const h = await env.DB.prepare("SELECT tier, edition FROM heritage_orders WHERE code = ?").bind(o.code).first();
   const what = h ? `${tierName(h.tier)}${h.edition ? ` · ${EDITIONS.get(h.edition)?.name || h.edition}` : ""}` : "?";
@@ -139,7 +142,7 @@ export async function heritagePaid(req, env, ctx, o, id, amount) {
     return;
   }
 
-  await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ?").bind(now(), o.code).run();
+  // The webhook has already marked the order paid, in the same transaction that added this transfer.
   ctx.waitUntil(mail(env, {
     to: env.NOTIFY_EMAIL,
     subject: `vnlogos: Di sản ${o.code} đã thanh toán ${vnd(o.paid)}, ${what}`,
