@@ -224,11 +224,16 @@ function buildDish(_sc: Scene, i: number, art: SVGSVGElement, st: HTMLElement) {
   const leaves: SVGGraphicsElement[] = []
   const walk = (p: Element) => { for (const c of [...p.children]) { if (SKIP.has(c.tagName)) continue; if (c.tagName === "g") walk(c); else if (c instanceof SVGGraphicsElement) leaves.push(c) } }
   walk(art)
-  const rel = (e: Element) => { const r = e.getBoundingClientRect(); return (r.width * r.height) / area }
+  // A dish has hundreds of leaves. Measure each once, up front: a read after a DOM write forces a
+  // fresh style and layout pass, and reading inside the loops (and the sorts) below cost ~150 ms.
+  const areaOf = (e: Element) => { const r = e.getBoundingClientRect(); return (r.width * r.height) / area }
+  const sizes = new Map(leaves.map((e) => [e, areaOf(e)]))
+  const rel = (e: Element) => sizes.get(e as SVGGraphicsElement) ?? areaOf(e)
+  const order = new Map(leaves.map((e, k) => [e, k]))
 
   // Pencil under-drawing: the outline of every shape big enough to matter.
   const big = leaves.filter((e) => e instanceof SVGGeometryElement && rel(e) > 0.005)
-    .sort((x, y) => rel(y) - rel(x)).slice(0, 36).sort((x, y) => leaves.indexOf(x) - leaves.indexOf(y)) as SVGGeometryElement[]
+    .sort((x, y) => rel(y) - rel(x)).slice(0, 36).sort((x, y) => (order.get(x) ?? 0) - (order.get(y) ?? 0)) as SVGGeometryElement[]
   const outlines = big.map((e) => {
     const m = e.getCTM(), c = e.cloneNode(false) as SVGGeometryElement
     for (const a of ["fill", "stroke", "style", "filter", "mask", "clip-path", "class", "id", "opacity", "stroke-dasharray"]) c.removeAttribute(a)
@@ -266,24 +271,34 @@ function buildDish(_sc: Scene, i: number, art: SVGSVGElement, st: HTMLElement) {
     units.push(u)
     run = small ? u : null
   }
-  let mk = 0
-  const items = units.map((u, k): Item => {
-    const first = u.els[0]
-    const cs = getComputedStyle(first)
+  // Reads, then writes, then reads again: each unit's colour first, then every wrap at once, then
+  // every wrap's box in one layout pass.
+  const looks = units.map((u) => {
+    const first = u.els[0], cs = getComputedStyle(first)
     const fill = cs.fill.startsWith("rgb") ? cs.fill : cs.stroke.startsWith("rgb") ? cs.stroke : "rgb(138 90 58)"
     const lineOnly = u.els.length === 1 && first instanceof SVGGeometryElement && cs.fill === "none" && cs.stroke !== "none" && (cs.strokeDasharray === "none" || cs.strokeDasharray === "")
-    if (lineOnly) return { el: first, space: first, tool: "brush", color: fill, weight: Math.max(400, rel(first) * 40000) }
+    return { fill, lineOnly }
+  })
+  const wraps = units.map((u, k) => {
+    if (looks[k].lineOnly) return null
     const wrap = el("g")
-    first.before(wrap)
+    u.els[0].before(wrap)
     wrap.append(...u.els)
-    const r = wrap.getBBox(), id = `rl-m-${i}-${mk++}`
+    return wrap
+  })
+  const boxes = wraps.map((w) => (w ? { r: w.getBBox(), rel: areaOf(w) } : null))
+  let mk = 0
+  const items = units.map((u, k): Item => {
+    const first = u.els[0], { fill } = looks[k], wrap = wraps[k], bx = boxes[k]
+    if (!wrap || !bx) return { el: first as SVGGeometryElement, space: first, tool: "brush", color: fill, weight: Math.max(400, rel(first) * 40000) }
+    const r = bx.r, id = `rl-m-${i}-${mk++}`
     const { d, width } = brushPath(r.x, r.y, r.width, r.height, k)
     const mask = el("mask", { id, maskUnits: "userSpaceOnUse", x: r.x - width, y: r.y - width, width: r.width + width * 2, height: r.height + width * 2 })
     const path = el("path", { d, fill: "none", stroke: "#fff", "stroke-width": width.toFixed(2), "stroke-linecap": "round", "stroke-linejoin": "round" })
     mask.append(path)
     defs.append(mask)
     wrap.setAttribute("mask", `url(#${id})`)
-    return { el: path, space: wrap, tool: "brush", color: fill, weight: 260 + Math.sqrt(rel(wrap)) * 9000 }
+    return { el: path, space: wrap, tool: "brush", color: fill, weight: 260 + Math.sqrt(bx.rel) * 9000 }
   })
 
   const a = lay(blocks.map((e) => ({ el: e, space: sp, tool: "blue" })), LEAD, [0.9, 1.2], 0.06)
@@ -367,22 +382,35 @@ export function DrawnReel() {
     const cleanups: (() => void)[] = []
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches
 
-    Promise.all(SCENES.map((sc) => fetch(`/logos/${sc.file}`).then((r) => (r.ok ? r.text() : Promise.reject(r.status))))).then((texts) => {
+    // Building the stage is heavy (parse eight SVGs, measure every stroke: ~0.6 s in one go), and
+    // the reel sits far down the home page. So wait until it comes within a screen or so, and
+    // build one scene per task, letting the browser paint in between, so nothing on the page stalls.
+    const pause = () => new Promise<void>((r) => setTimeout(r, 0))
+    const gone = () => dead // read through a call: the unmount flips it while a build awaits
+    const near = new Promise<void>((r) => {
+      if (!fig.current) return r()
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); r() } }, { rootMargin: "100% 0px" })
+      io.observe(fig.current)
+      cleanups.push(() => io.disconnect())
+    })
+    near.then(() => dead ? Promise.reject(new Error("gone")) : Promise.all(SCENES.map((sc) => fetch(`/logos/${sc.file}`).then((r) => (r.ok ? r.text() : Promise.reject(r.status)))))).then(async (texts) => {
       if (dead || !stage.current || !screen.current || !fig.current) return
       const st = stage.current, scr = screen.current, root = fig.current
 
-      // Build each scene once and measure it.
+      // Build each scene once and measure it, a scene per task.
       const built: Built[] = []
       let total = 0
-      SCENES.forEach((sc, i) => {
+      for (const [i, sc] of SCENES.entries()) {
+        await pause()
+        if (gone()) return
         const art = parse(texts[i])
-        if (!art) return
+        if (!art) continue
         const b = sc.kind === "line" ? buildLine(sc, i, art, st) : buildDish(sc, i, art, st)
         b.node.remove()
         const dur = b.end + HOLD
         built.push({ ...sc, i, ...b, start: total, dur })
         total += dur
-      })
+      }
       if (!built.length) return
 
       // ---- The tool: on the tip of whatever is being drawn, lifted and carried between strokes.
