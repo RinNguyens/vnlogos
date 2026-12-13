@@ -26,6 +26,12 @@ type Settings = {
   audience: { en: string; vi: string; days: number; views: number; vn: number; acted: number }
   /** The booked cards, shown from `from` to `to` (inclusive, YYYY-MM-DD). Logo under web/public/. */
   sponsors: Sponsor[]
+  /**
+   * Library ids of the sponsors whose logos the "Getting started" example adds (Docs, and the home
+   * page's "Add it as a component" card), a perk of the card: `npx vnlogos add senui gamikey`.
+   * In this order; the home card shows the first two. Keep at least one, and take an id out when its card ends.
+   */
+  example: string[]
 }
 
 export type Sponsor = {
@@ -71,6 +77,7 @@ export const SPONSOR: Settings = {
       tagline: { en: "Animated React components and creative labs.", vi: "Component React có chuyển động và lab sáng tạo." },
       from: "2026-12-10", to: "2027-01-08" },
   ],
+  example: ["senui", "gamikey"],
 }
 
 /** The launch offer if it runs on `day` (YYYY-MM-DD), else null. */

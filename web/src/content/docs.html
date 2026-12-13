@@ -40,13 +40,11 @@
 
     <h2 id="getting-started">Getting started</h2>
     <p>The quickest way: add a logo to your React project as a component.</p>
-    <pre class="x" data-title="Terminal">npx vnlogos add vcb highlands</pre>
-    <p>That writes <code>components/logos/vcb.tsx</code> and <code>components/logos/highlands.tsx</code>. Each file holds the logo as a data URI, so there is nothing else to copy or configure.</p>
-    <pre class="x" data-title="page.tsx" data-lang="js">import { VcbLogo } from "@/components/logos/vcb";
-import { HighlandsLogo } from "@/components/logos/highlands";
+    <pre class="x" data-title="Terminal">npx vnlogos add {{START_ADD}}</pre>
+    <p>That writes {{START_FILES}}. Each file holds the logo as a data URI, so there is nothing else to copy or configure.{{START_NOTE}}</p>
+    <pre class="x" data-title="page.tsx" data-lang="js">{{START_IMPORTS}}
 
-&lt;VcbLogo height={24} /&gt;
-&lt;HighlandsLogo size={40} /&gt;</pre>
+{{START_TAGS}}</pre>
     <p>On Vue or Svelte? The same command writes <code>.vue</code> or <code>.svelte</code> files, and the package has <a href="#vue-svelte">components for both</a>. On iOS or Android, use the <a href="#native">Swift package or Android library</a>; in Python, the <a href="#python">Python package</a>. For anything else, install the <a href="#install">npm package</a> for the files and data, or link a file from the <a href="#cdn">CDN</a>. Every logo also has its own page; find one with <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">The npx CLI</h2>
