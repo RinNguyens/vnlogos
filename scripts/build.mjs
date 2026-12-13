@@ -816,7 +816,7 @@ export interface TechLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
   src?: string;
   baseUrl?: string;
 }
-/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare function TechLogo(props: TechLogoProps): ReactElement | null;
 
 ${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
@@ -913,12 +913,12 @@ export interface TechLogoProps {
 writeFileSync(
   join(dist, "vue.d.ts"),
   banner +
-    `import type { DefineComponent, Plugin } from "vue";
+    `import type { DefineComponent, DefineSetupFnComponent, Plugin, SlotsType, VNode } from "vue";
 import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "./index.js";
-import type { Address } from "./address.js";
+import type { Address, Province, Ward } from "./address.js";
 ${sharedProps}
-/** Where the logo files are served from, for everything inside it. Default "/logos". */
-export declare const LogoProvider: DefineComponent<{ baseUrl: string }>;
+/** Where the logo files are served from, for everything inside it (its default slot). Default "/logos". */
+export declare const LogoProvider: DefineSetupFnComponent<{ baseUrl: string }, {}, SlotsType<{ default?: () => VNode[] }>>;
 /** \`app.use(vnlogos, { baseUrl: "/logos" })\` sets the base URL for the whole app. */
 export declare const vnlogos: Plugin<[{ baseUrl?: string }?]>;
 export declare const BrandTile: DefineComponent<BrandTileProps>;
@@ -926,7 +926,7 @@ export declare const BankLogo: DefineComponent<BankLogoProps>;
 export declare const DishLogo: DefineComponent<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
 export declare const LineIcon: DefineComponent<LineIconProps>;
-/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare const TechLogo: DefineComponent<TechLogoProps>;
 
 ${addressValueTypes}export interface AddressPickerProps {
@@ -950,7 +950,10 @@ ${addressValueTypes}export interface AddressPickerProps {
  * keyboard as in any combobox, unstyled. Emits update:modelValue and change(value, { province, ward }).
  * Throws when \`wards\` is on and there is no ward list.
  */
-export declare const AddressPicker: DefineComponent<AddressPickerProps>;
+export declare const AddressPicker: DefineSetupFnComponent<AddressPickerProps, {
+  "update:modelValue": (value: AddressValue) => true;
+  change: (value: AddressValue, entries: { province: Province | null; ward: Ward | null }) => true;
+}>;
 `,
 );
 
@@ -979,7 +982,7 @@ export declare const BankLogo: Component<BankLogoProps>;
 export declare const DishLogo: Component<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
 export declare const LineIcon: Component<LineIconProps>;
-/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare const TechLogo: Component<TechLogoProps>;
 
 ${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "id" | "style" | "onchange" | "value" | "disabled"> {

@@ -366,7 +366,9 @@ function scan(start) {
       try { if (statSync(path).size > MAX_BYTES) continue; bytes = readFileSync(path); } catch { continue; }
       const file = posix(relative(process.cwd(), path));
       if (ext === "png" || ext === "svg") {
-        const found = look(fileKey(bytes));
+        // An SVG checked out with CRLF line ends (git on Windows) is the same file as the LF one shipped.
+        const lf = ext === "svg" && bytes.includes(13) ? Buffer.from(bytes.toString("utf8").replace(/\r\n/g, "\n")) : null;
+        const found = look(fileKey(bytes)) ?? (lf && look(fileKey(lf)));
         if (found) report.push(row(file, found, { copied: path }));
         continue;
       }

@@ -213,6 +213,24 @@ test("status: only for the holder of the token", async () => {
 
 // ---------- SePay ----------
 
+test("order: a launch code holds its extra days for 72 hours; paid later, it is a plain card", { skip: !offer.promo }, async () => {
+  const env = fresh();
+  mock.timers.setTime(Date.parse(`${offer.promo.to}T05:00:00Z`));
+  const { order: kept } = await newOrder(env, { promo: offer.promo.code });
+  const { order: late } = await newOrder(env, { promo: offer.promo.code });
+  mock.timers.setTime(Date.now() + 71 * 3600e3);
+  await pay(env, kept);
+  assert.equal(row(env, "orders", kept.code).days, offer.promo.days, "paid in time");
+  mock.timers.setTime(Date.now() + 2 * 3600e3);
+  const st = await (await call(env, `/api/sponsor/status?code=${late.code}&t=${late.token}`)).json();
+  assert.deepEqual([st.days, st.promo], [offer.card.days, null], "the page shows what paying now gets");
+  await pay(env, late);
+  const o = row(env, "orders", late.code);
+  assert.deepEqual([o.status, o.days, o.promo], ["paid", offer.card.days, null]);
+  assert.match(env.mails.at(-1).text, new RegExp(`Mã ${offer.promo.code} không còn giữ`));
+  assert.equal(env.revenue.at(-1).meta.months, 1);
+});
+
 test("sepay: refuses a call it cannot prove is SePay's", async () => {
   const env = fresh();
   const { order } = await newOrder(env);
@@ -796,13 +814,13 @@ test("commission: long and odd text is trimmed, lines kept, links deduplicated",
   const { order } = await commissionOrder(env, {
     brief: `Dòng một\u0000\r\nDòng hai\n\n\n\n\nDòng ba ${"x".repeat(2000)}`,
     refs: ["https://example.com/a", "https://example.com/a"],
-    email: ` ${"b".repeat(110)}@example.com `,
+    email: ` ${"b".repeat(64)}@${"d".repeat(40)}.example.com `,
   });
   const c = row(env, "commissions", order.code);
   assert.equal(c.brief.length, 1200);
   assert.ok(c.brief.startsWith("Dòng một \nDòng hai\n\nDòng ba"));
   assert.equal(c.refs, "https://example.com/a");
-  assert.ok(c.email.length <= 120);
+  assert.equal(c.email, `${"b".repeat(64)}@${"d".repeat(40)}.example.com`, "trimmed, and whole");
 }));
 
 test("commission: the SePay webhook marks it paid and tells Rin, with the brief and a reply-to", () => opened(async () => {
@@ -1939,6 +1957,8 @@ test("claim submit: bad details are refused with the field, and nothing is maile
       [{ email: "lan@gmail.com" }, "email-domain"],
       [{ email: "lan@gs25-fake.com.vn" }, "email-domain"],
       [{ email: "lan@com.vn" }, "email-domain"],
+      [{ email: "attacker@evil.com,.gs25.com.vn" }, "email"],
+      [{ email: "Lan <lan@gs25.com.vn>" }, "email"],
       [{ files: "https://evil.example/gs25.svg" }, "files"],
       [{ files: "http://gs25.com.vn/logo.svg" }, "files"],
       [{ files: "https://gs25.com.vn/logo.jpg" }, "files"],

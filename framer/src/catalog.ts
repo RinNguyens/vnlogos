@@ -33,6 +33,8 @@ interface Meta {
 export interface Item {
   kind: Kind
   id: string
+  /** Unique in the catalog: a dish and a line icon can share an id (bun-bo-hue, mi-quang). */
+  key: string
   name: string
   /** The picture in the grid. */
   thumb: string
@@ -53,7 +55,7 @@ const hex = (c: string | null | undefined): string | undefined =>
   c && /^#[0-9a-f]{3,8}$/i.test(c) ? c.toUpperCase() : undefined
 
 export function toItems(meta: Meta): Item[] {
-  const out: Item[] = []
+  const out: Omit<Item, "key">[] = []
   for (const b of meta.banks) {
     const f = b.logos.color
     if (!f) continue
@@ -72,7 +74,7 @@ export function toItems(meta: Meta): Item[] {
   for (const l of meta.lines)
     out.push({ kind: "line", id: l.id, name: l.name, thumb: l.logo.file,
       files: [l.logo.file], hay: `${l.id} ${l.name} ${l.provinceName} ${l.place ?? ""} line icon` })
-  return out.map((it) => ({ ...it, hay: fold(it.hay) }))
+  return out.map((it) => ({ ...it, key: `${it.kind}:${it.id}`, hay: fold(it.hay) }))
 }
 
 export async function loadCatalog(signal?: AbortSignal): Promise<Item[]> {
