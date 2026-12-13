@@ -47,14 +47,34 @@ const QUIET = Date.parse("2030-03-10T05:00:00Z");
 function d1() {
   const db = new DatabaseSync(":memory:");
   db.exec(schema);
+  // Each call waits its turn the way a round trip to D1 does, so requests running at once interleave.
+  const trip = () => new Promise((r) => setImmediate(r));
+  // run() gives the rows of a RETURNING statement, as D1's does.
+  const exec = (sql, args) => {
+    const s = db.prepare(sql);
+    if (/\bRETURNING\b/i.test(sql)) { const results = s.all(...args); return { results, meta: { changes: results.length } }; }
+    return { results: [], meta: { changes: Number(s.run(...args).changes) } };
+  };
   const stmt = (sql, args = []) => ({
+    sql, args,
     bind: (...a) => stmt(sql, a),
-    first: async () => db.prepare(sql).get(...args) ?? null,
-    all: async () => ({ results: db.prepare(sql).all(...args) }),
-    run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...args).changes) } }),
+    first: async () => { await trip(); return db.prepare(sql).get(...args) ?? null; },
+    all: async () => { await trip(); return { results: db.prepare(sql).all(...args) }; },
+    run: async () => { await trip(); return exec(sql, args); },
   });
-  // D1 runs a batch as one transaction; here, one statement after the other is enough.
-  const batch = async (list) => { const out = []; for (const s of list) out.push(await s.run()); return out; };
+  // D1 runs a batch as one transaction: all of it, or (on an error) none of it, with nothing else in between.
+  const batch = async (list) => {
+    await trip();
+    db.exec("BEGIN");
+    try {
+      const out = list.map((s) => exec(s.sql, s.args));
+      db.exec("COMMIT");
+      return out;
+    } catch (e) {
+      db.exec("ROLLBACK");
+      throw e;
+    }
+  };
   return { prepare: (sql) => stmt(sql), batch, raw: db };
 }
 
@@ -252,6 +272,31 @@ test("sepay: transfers add up, and the same transfer never counts twice", async 
   assert.equal(env.revenue.length, 2);
 });
 
+test("sepay: two transfers landing at once pay the order once", async () => {
+  const env = fresh();
+  const { order } = await newOrder(env);
+  await Promise.all([pay(env, order, { id: 511 }), pay(env, order, { id: 512 })]);
+  const o = row(env, "orders", order.code);
+  assert.equal(o.status, "paid");
+  assert.equal(o.paid, 2 * offer.card.vnd, "both transfers are kept on the order");
+  assert.equal(env.mails.filter((m) => /đã thanh toán/.test(m.subject)).length, 1);
+});
+
+test("sepay: a transfer that fails halfway leaves nothing, and SePay's retry counts it", async () => {
+  const env = fresh();
+  const { order } = await newOrder(env);
+  const batch = env.DB.batch;
+  // The first try breaks on its last statement, inside the transaction.
+  env.DB.batch = async (list) => { env.DB.batch = batch; return batch([...list, env.DB.prepare("SELECT * FROM no_such_table")]); };
+  assert.equal((await pay(env, order, { id: 521 })).status, 500, "an error reply, so SePay tries again");
+  assert.equal(row(env, "orders", order.code).paid, 0);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM payments WHERE id = 521").get().n, 0, "the transfer is not marked as seen");
+  await pay(env, order, { id: 521 });
+  const o = row(env, "orders", order.code);
+  assert.equal(o.paid, offer.card.vnd);
+  assert.equal(o.status, "paid");
+});
+
 test("sepay: finds the code in any field, with a space, in any case", async () => {
   for (const where of ["code", "content", "description"]) {
     const env = fresh();
@@ -343,6 +388,23 @@ test("submit: long and odd text is trimmed, not stored whole", async () => {
   assert.equal(s.name.length, 60);
   assert.ok(s.name.startsWith("A B "));
   assert.equal(s.tagline.length, 90);
+});
+
+test("submit: a card waiting for its redraw can change its lines without a new file", async () => {
+  const env = fresh();
+  const order = await paidOrder(env);
+  await submit(env, order, { logo: null, file: new File(["<svg/>"], "logo.svg", { type: "image/svg+xml" }) });
+  const upload = row(env, "sponsors", order.code).upload;
+  const res = await submit(env, order, { logo: null, name: "Tên Mới" });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).status, "waiting");
+  const s = row(env, "sponsors", order.code);
+  assert.equal(s.name, "Tên Mới");
+  assert.equal(s.status, "waiting");
+  assert.equal(s.upload, upload, "the file sent before is still the one to redraw");
+  assert.equal(env.uploads.length, 1, "nothing new stored");
+  assert.equal(env.mails.at(-1).attachments, undefined);
+  assert.match(env.mails.at(-1).text, /sửa thông tin/);
 });
 
 test("submit: an uploaded logo waits for the redraw and goes to the owner", async () => {
@@ -486,6 +548,16 @@ test("renew: a new code and QR that adds 30 days to the same card, without a slo
   assert.equal(st.renewed, 1);
   assert.equal((await running(env)).taken, 1, "the renewal holds no slot");
   assert.equal((await submit(env, { code: r.code, token: order.token })).status, 404, "a renewal cannot become a second card");
+});
+
+test("renew: paying a renewal twice at once adds its days once", async () => {
+  const env = fresh();
+  const order = await liveCard(env);
+  const before = row(env, "sponsors", order.code);
+  const r = await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json();
+  await Promise.all([pay(env, r, { id: 531 }), pay(env, r, { id: 532 })]);
+  assert.equal(row(env, "sponsors", order.code).to_day, new Date(Date.parse(`${before.to_day}T00:00:00Z`) + offer.card.days * DAY).toISOString().slice(0, 10));
+  assert.equal(env.mails.filter((m) => /gia hạn/.test(m.subject)).length, 1);
 });
 
 test("renew: a card that ended comes back from today, if a slot is free", async () => {
@@ -831,8 +903,14 @@ test("/e: counts a known action from the site, and nothing else", async () => {
   await send({ a: "delete-everything", p: "/" });
   await send({ a: "view", id: "<script>", p: "/" });
   await send({ a: "view", p: "/", r: "x".repeat(700) });
+  await send({ a: "view", id: "dish:pho-bo", p: "/" });
+  await send({ a: "view", id: "tech:<b>", p: "/" });
   await hit(env, "/e");
   assert.equal(env.points.length, 1);
+  // Line icons and the Công nghệ set count under their prefix.
+  await send({ a: "copy-svg", id: "line:trang-an", p: "/icons/trang-an/" });
+  await send({ a: "download", id: "tech:react", p: "/tech/react/" });
+  assert.deepEqual(env.points.slice(1).map((x) => x.blobs[1]), ["line:trang-an", "tech:react"]);
 });
 
 test("/api/match: the brand and logo for statement lines, open to every site", async () => {
@@ -1924,3 +2002,24 @@ test("claim: the rate limit answers 429 per address before any work, on every ro
   assert.equal(dns.calls.length, 0);
   assert.equal(env.mails.length, 0);
 }));
+
+// ---------- Di sản packs paid through the same webhook ----------
+
+test("sepay: a Di sản order is paid once, by the transfer that completes it", async () => {
+  const env = fresh();
+  const res = await hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ tier: "commercial", lang: "vi" }) });
+  assert.equal(res.status, 200);
+  const order = await res.json();
+  const half = Math.floor(order.amount / 2);
+  await sepay(env, { id: 541, content: `CK ${order.code}`, transferAmount: half });
+  assert.equal(row(env, "orders", order.code).status, "pending");
+  assert.match(env.mails.at(-1).subject, new RegExp(`Di sản ${order.code} mới nhận`));
+  await Promise.all([
+    sepay(env, { id: 542, content: `CK ${order.code}`, transferAmount: order.amount - half }),
+    sepay(env, { id: 543, content: `CK ${order.code}`, transferAmount: order.amount - half }),
+  ]);
+  const o = row(env, "orders", order.code);
+  assert.equal(o.status, "paid");
+  assert.ok(o.paid_at);
+  assert.equal(env.mails.filter((m) => new RegExp(`Di sản ${order.code} đã thanh toán`).test(m.subject)).length, 1);
+});

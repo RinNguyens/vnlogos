@@ -137,7 +137,10 @@ async function status(env, url) {
 
 const pkgName = (id) => settings.packages.find((x) => x.id === id)?.name.vi || id || "?";
 
-/** `o` is the order after this transfer was added to it; `id` is SePay's id for the transfer. */
+/**
+ * `o` is the order after this transfer was added to it, with its status from before (so "pending" and
+ * paid in full means this transfer paid it); `id` is SePay's id for the transfer.
+ */
 export async function commissionPaid(req, env, ctx, o, id, amount) {
   const c = await env.DB.prepare("SELECT * FROM commissions WHERE code = ?").bind(o.code).first();
   if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.payment({
@@ -156,7 +159,7 @@ export async function commissionPaid(req, env, ctx, o, id, amount) {
     return;
   }
 
-  await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ?").bind(now(), o.code).run();
+  // The webhook has already marked the order paid, in the same transaction that added this transfer.
   // Two buyers can pay for the last place of the month at once: the owner is told, to refund or move one.
   const over = (await paidThisMonth(env)) > settings.perMonth;
   const brief = c ? `${c.brief}\n\nLink tham khảo:\n${c.refs || "(không có)"}\n\nEmail: ${c.email}` : "(không tìm thấy brief)";
