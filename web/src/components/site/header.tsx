@@ -83,7 +83,7 @@ export function SiteHeader() {
             ))}
           </nav>
           {/* SenUI Theme Reveal: the new theme spreads from the button as a growing circle. */}
-          <ThemeReveal theme={theme} onChange={setTheme} size={18} label={t("Dark theme", "Nền tối")} className="text-muted-foreground hover:text-foreground" />
+          <ThemeReveal theme={theme} onChange={setTheme} size={18} label={t("Dark theme", "Nền tối")} className="th-sync text-muted-foreground hover:text-foreground" />
           <Magnetic strength={0.25} radius={40} className="hidden lg:inline-flex">
           <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}
             className="gh relative hidden h-9 items-center gap-2 rounded-lg border border-input bg-popover pr-3.5 pl-3 text-[13.5px] font-medium whitespace-nowrap transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_0_0_3px_color-mix(in_srgb,var(--gold)_14%,transparent)] lg:inline-flex">
