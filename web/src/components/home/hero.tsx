@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { PmInstall } from "@/components/site/code"
+import { BeNon } from "@/components/home/be-non"
 import { SiteLink } from "@/components/site/site-link"
 import { AccentDrop } from "@/components/sen/accent-drop"
 import { DotField } from "@/components/sen/dot-field"
@@ -107,9 +108,9 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
               <Button type="submit" className="h-9 rounded-lg bg-vermilion px-3.5 text-[13.5px] font-semibold text-white hover:bg-vermilion hover:brightness-110">{t("Search", "Tìm")}</Button>
             </InputGroup>
           </form>
-          <div className="mt-4.5 flex w-full max-w-[460px] flex-col gap-2">
-            <span className="eyebrow" id="install-label">{t("Install vnlogos", "Cài vnlogos")}</span>
-            <div role="group" aria-labelledby="install-label"><PmInstall className="rounded-[14px]" /></div>
+          <div className="mt-20 flex w-full max-w-[460px] flex-col gap-2">
+            <span className="eyebrow self-start" id="install-label">{t("Install vnlogos", "Cài vnlogos")}</span>
+            <BeNon step="install-label"><div role="group" aria-labelledby="install-label"><PmInstall className="rounded-[14px]" /></div></BeNon>
           </div>
         </div>
         <div className="hm-drum relative aspect-square w-full max-w-[420px] justify-self-center text-gold md:max-w-[560px]" aria-hidden="true">
