@@ -35,8 +35,8 @@ function lookup(id: string): Example | null {
 const ALL = SPONSOR.example.map(lookup).filter((e): e is Example => e !== null)
 if (!ALL.length || ALL.length !== SPONSOR.example.length) console.warn("SPONSOR.example needs at least one id, all of them in the library")
 
-/** The sponsors' logos for the example, `max` at most. */
-export const startExample = (max: number) => ALL.slice(0, max)
+/** The sponsors' logos for the example: all of them (Docs, as /sponsor/ promises), or the first `max`. */
+export const startExample = (max = ALL.length) => ALL.slice(0, max)
 
 /** The ids after `npx vnlogos add`. */
 export const addArgs = (ex: Example[]) => ex.map((e) => e.id).join(" ")
