@@ -299,6 +299,19 @@ test("submit: a library logo puts the card up for the order's days", async () =>
   assert.equal(st.sponsor.status, "live");
 });
 
+test("submit: the line in Vietnamese and in English, each standing in for the other", async () => {
+  const env = fresh();
+  const order = await paidOrder(env);
+  let res = await submit(env, order, { tagline: "Dịch vụ số bản quyền", tagline_en: "Licensed digital services" });
+  assert.deepEqual((await res.json()).card.tagline, { vi: "Dịch vụ số bản quyền", en: "Licensed digital services" });
+  assert.deepEqual((await running(env)).sponsors[0].tagline, { vi: "Dịch vụ số bản quyền", en: "Licensed digital services" });
+  res = await submit(env, order, { tagline: "Chỉ tiếng Việt", tagline_en: "" });
+  assert.deepEqual((await res.json()).card.tagline, { vi: "Chỉ tiếng Việt", en: "Chỉ tiếng Việt" }, "no English line: the Vietnamese one stands in");
+  res = await submit(env, order, { tagline: "", tagline_en: "English only" });
+  assert.deepEqual((await res.json()).card.tagline, { vi: "English only", en: "English only" });
+  assert.equal(row(env, "sponsors", order.code).tagline_en, "English only");
+});
+
 test("submit: needs a paid order, the token, and sound details", async () => {
   const env = fresh();
   const { order } = await newOrder(env);
