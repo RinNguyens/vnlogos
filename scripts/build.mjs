@@ -816,7 +816,7 @@ export interface TechLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
   src?: string;
   baseUrl?: string;
 }
-/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare function TechLogo(props: TechLogoProps): ReactElement | null;
 
 ${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
@@ -926,7 +926,7 @@ export declare const BankLogo: DefineComponent<BankLogoProps>;
 export declare const DishLogo: DefineComponent<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
 export declare const LineIcon: DefineComponent<LineIconProps>;
-/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare const TechLogo: DefineComponent<TechLogoProps>;
 
 ${addressValueTypes}export interface AddressPickerProps {
@@ -979,7 +979,7 @@ export declare const BankLogo: Component<BankLogoProps>;
 export declare const DishLogo: Component<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
 export declare const LineIcon: Component<LineIconProps>;
-/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono". */
+/** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare const TechLogo: Component<TechLogoProps>;
 
 ${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "id" | "style" | "onchange" | "value" | "disabled"> {

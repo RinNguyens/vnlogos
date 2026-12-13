@@ -1,7 +1,8 @@
 <!--
   Tech logo: a programming language, framework, cloud or dev tool. variant="icon" (default) is
   the colour SVG, "dark" the version for dark backgrounds, "mono" one colour (the text colour, or
-  `color`) through a CSS mask.
+  `color`) through a CSS mask. A logo with no one-colour file (javascript, php, zod…) shows its
+  colour icon instead: masking that would fill its whole outline.
   <TechLogo tech="python" size={32} />  ·  <TechLogo tech="github" variant="mono" color="#fff" />
 -->
 <script>
@@ -15,7 +16,7 @@
   const mask = $derived(`${cssUrl(url)} center / contain no-repeat`);
 </script>
 
-{#if entry && variant === "mono"}
+{#if entry && variant === "mono" && (src || entry.logos.mono)}
   <span
     role="img"
     aria-label={alt ?? entry.name}
