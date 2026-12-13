@@ -1,8 +1,9 @@
 // Settings for /sponsor/ (web/src/routes/{-$lang}/sponsor.tsx): the sponsor card, the ways to give,
 // and the audience numbers. Change them here; the page reads nothing else.
 //
-// Polar sells the Di sản packs only. Its acceptable use policy forbids donations, sponsorship and
-// advertising, so the sponsor card and gifts are paid by bank transfer, never through Polar.
+// Polar's acceptable use policy forbids donations, sponsorship and advertising, so the sponsor card
+// and gifts are paid by bank transfer (VietQR), never through Polar. The Di sản packs are paid the
+// same way since December 2026 (worker/heritage.js).
 
 import offer from "./sponsor-offer.json"
 

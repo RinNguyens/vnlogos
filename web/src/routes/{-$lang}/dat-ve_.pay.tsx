@@ -3,13 +3,13 @@
 // The link itself is the way back to the order. Prerendered empty and noindex; everything happens in
 // the browser. Server: worker/commission.js.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowLeftIcon, CheckCircle2Icon, CheckIcon, CopyIcon, LoaderIcon } from "lucide-react"
+import { ArrowLeftIcon, CheckCircle2Icon, LoaderIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
+import { VietQrBox } from "@/components/site/vietqr-box"
 import { COMMISSION } from "@/content/commission"
 import { vnd } from "@/content/heritage"
-import { copyText } from "@/lib/actions"
 import { commissionStatus, forgetCommission, savedCommission, type CommissionStatus } from "@/lib/commission-api"
 import { useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -101,57 +101,12 @@ function Pay() {
             note={t("Your order's link, in case you need its code later.", "Link của đơn, phòng khi cần mã đơn về sau.")} />
         </div>
       ) : (
-        <QrBox st={st} keyed={key} />
+        <VietQrBox o={st} notes={[t("If Rin can't take the brief on, the whole amount is sent back.", "Nếu Rin không nhận brief, toàn bộ số tiền được chuyển trả lại.")]}>
+          <KeepLink code={key.code} token={key.token} path="dat-ve/pay/"
+            note={t(`Save this link: it brings you back to this order, on this or any other device, if you close the page. ${COMMISSION.buyerMail ? "It also comes in the receipt mailed to you once you've paid." : "No email is sent with it."}`,
+              `Lưu link này lại: lỡ đóng trang, nó đưa bạn về đúng đơn này, trên máy này hay máy khác. ${COMMISSION.buyerMail ? "Link cũng có trong email xác nhận gửi bạn khi tiền về." : "Không có email nào gửi kèm link này."}`)} />
+        </VietQrBox>
       ))}
     </main>
-  )
-}
-
-function QrBox({ st, keyed }: { st: CommissionStatus; keyed: { code: string; token: string } }) {
-  const t = useT()
-  const rows: [string, string, string?][] = [
-    [t("Bank", "Ngân hàng"), st.bank.name],
-    [t("Account", "Số tài khoản"), st.bank.account, st.bank.account],
-    [t("Name", "Chủ tài khoản"), st.bank.holder],
-    [t("Amount", "Số tiền"), vnd(st.amount), String(st.amount)],
-    [t("Transfer note", "Nội dung"), st.content, st.content],
-  ]
-  return (
-    <div className="mt-8 grid items-start gap-8 md:grid-cols-[auto_minmax(0,1fr)]">
-      <figure className="w-[260px] max-w-full">
-        <img src={st.qr} width={260} height={260} alt={t(`VietQR code to pay ${vnd(st.amount)}, note ${st.content}`, `Mã VietQR chuyển ${vnd(st.amount)}, nội dung ${st.content}`)} className="w-full rounded-2xl border bg-white" />
-        <figcaption className="mt-2 font-mono text-[11px] text-muted-foreground">VietQR · Napas 247 · SePay</figcaption>
-      </figure>
-      <div className="grid max-w-[30em] min-w-0 gap-5">
-        <p className="flex items-center gap-2.5 rounded-xl border border-gold/60 bg-gold/[.06] px-3.5 py-3 text-[14px]" aria-live="polite">
-          <LoaderIcon className="size-4 shrink-0 animate-spin text-gold" aria-hidden="true" />
-          {st.paid > 0
-            ? t(`Received ${vnd(st.paid)} of ${vnd(st.amount)}. Send the rest with the same note.`, `Đã nhận ${vnd(st.paid)} trên ${vnd(st.amount)}. Chuyển phần còn lại với cùng nội dung.`)
-            : t("Waiting for your transfer. Keep this page open.", "Đang chờ tiền về. Cứ để trang này mở.")}
-        </p>
-        <dl className="grid gap-px overflow-hidden rounded-xl border bg-border">
-          {rows.map(([k, v, copy]) => (
-            <div key={k} className="flex items-center justify-between gap-3 bg-card px-4 py-2.5">
-              <dt className="text-[13px] text-muted-foreground">{k}</dt>
-              <dd className="flex items-center gap-2 font-mono text-[14px] font-semibold">
-                {v}
-                {copy && (
-                  <button type="button" onClick={() => copyText(copy, t("Copied", "Đã chép"), t("Couldn't copy", "Không chép được"))} aria-label={t(`Copy ${k}`, `Chép ${k}`)} className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
-                    <CopyIcon className="size-3.5" aria-hidden="true" />
-                  </button>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <ul className="grid gap-2 text-[13.5px] text-muted-foreground">
-          <li className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{t(`Keep the note exactly “${st.content}”: it is how the payment finds your order.`, `Giữ đúng nội dung “${st.content}”: đó là cách hệ thống nhận ra đơn của bạn.`)}</li>
-          <li className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{t("If Rin can't take the brief on, the whole amount is sent back.", "Nếu Rin không nhận brief, toàn bộ số tiền được chuyển trả lại.")}</li>
-        </ul>
-        <KeepLink code={keyed.code} token={keyed.token} path="dat-ve/pay/"
-          note={t(`Save this link: it brings you back to this order, on this or any other device, if you close the page. ${COMMISSION.buyerMail ? "It also comes in the receipt mailed to you once you've paid." : "No email is sent with it."}`,
-            `Lưu link này lại: lỡ đóng trang, nó đưa bạn về đúng đơn này, trên máy này hay máy khác. ${COMMISSION.buyerMail ? "Link cũng có trong email xác nhận gửi bạn khi tiền về." : "Không có email nào gửi kèm link này."}`)} />
-      </div>
-    </div>
   )
 }
