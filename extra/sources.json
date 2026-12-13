@@ -4753,5 +4753,1951 @@
       "tile": "logos/phan-mem/gamikey-tile.svg"
     },
     "notes": "Gamikey (gamikey.com) sells licensed software and game accounts and upgrades. Logo: the full lockup from gamikey.com/brand/gamikey-logo.png (1870 × 512 PNG, the only file with the wordmark). The mark is gamikey.com's own icon.svg, a purple G that folds into a play triangle, three shapes with their gradients (#BB7CFF to #4F14C5), kept as they are and scaled onto the PNG's mark. The lowercase wordmark gamikey in #16101F was traced from that PNG at 4× and the two purple dots (gradient #AA55FE to #7224E6, 6 px corners) measured from it; rendered at the PNG's size it matches it to the anti-aliasing, no pixel off by more than half the colour range. The PNG sent with sponsor card VNL289061 is the owner's /brand/gamikey-icon.png, the same mark. Tile: the mark on white at the size of that app icon; logos/brands/gamikey.png is rendered from it at 512 px."
+  },
+  {
+    "id": "pacific-airlines",
+    "name": "Pacific Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.pacificairlines.com/wp-content/uploads/2024/10/Logo1-1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/pacific-airlines.svg",
+      "tile": "logos/di-lai/pacific-airlines-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Navy #333f6d, cam #f79633. Dò viền theo bảng màu từ PNG 2069 px (chữ nghiêng và đuôi máy bay ba mảng)."
+  },
+  {
+    "id": "sun-phuquoc-airways",
+    "name": "Sun PhuQuoc Airways",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Sun_PhuQuoc_Airways_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/sun-phuquoc-airways.svg",
+      "tile": "logos/di-lai/sun-phuquoc-airways-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #d72027, vàng #f1c219. Lấy hình học từ SVG Commons, làm phẳng, gộp path theo màu, làm tròn 2 số."
+  },
+  {
+    "id": "vietravel-airlines",
+    "name": "Vietravel Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Vietravel_Airlines_Logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/vietravel-airlines.svg",
+      "tile": "logos/di-lai/vietravel-airlines-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #0066b3, vàng #ffc80b, vệt vàng chanh #ffe800, viền trắng bao ngoài giữ như nguồn. Dò từ PNG 4020 px."
+  },
+  {
+    "id": "acv",
+    "name": "Tổng công ty Cảng hàng không Việt Nam (ACV)",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Airport_Corp_of_Vietnam_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/acv.svg",
+      "tile": "logos/di-lai/acv-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh đậm #1e439b, xanh #2860ad, ngọc #45bea7. Lấy hình học từ SVG Commons, bỏ clip-path, class, style; giữ dòng 'TỔNG CÔNG TY CẢNG HÀNG KHÔNG VIỆT NAM-CTCP' dạng path gốc."
+  },
+  {
+    "id": "becamex",
+    "name": "Becamex IDC",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://becamex.com.vn/wp-content/uploads/2025/08/Becamex_Logo-01-ko-nen.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/becamex.svg",
+      "tile": "logos/tap-doan/becamex-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Cam đỏ #e04826. Dò từ PNG 5027 px: BECAMEX GROUP chữ mảnh, chữ A thành mái nhà như nguồn."
+  },
+  {
+    "id": "gelex",
+    "name": "GELEX",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://gelex.vn/wp-content/uploads/2024/11/LOGO-GELEX-2.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/gelex.svg",
+      "tile": "logos/tap-doan/gelex-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #fd000d, tam giác xám #b2b2b2. Nguồn SVG chỉ bọc ảnh PNG base64: render 3000 px rồi dò lại thành path sạch."
+  },
+  {
+    "id": "geleximco",
+    "name": "Geleximco",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://geleximco.vn/wp-content/themes/main/assets/images/decor/logo2.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/geleximco.svg",
+      "tile": "logos/tap-doan/geleximco-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ea1d25. Lấy hình học từ SVG header, bỏ clip-path, class, style."
+  },
+  {
+    "id": "masan",
+    "name": "Masan Group",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Masan-group.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/masan.svg",
+      "tile": "logos/tap-doan/masan-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh đậm #00447c, xanh #4f8abe, xanh nhạt #95b9d8. Lấy hình học từ SVG Commons, bỏ clipPath, thu về khung 400."
+  },
+  {
+    "id": "ree",
+    "name": "REE Corporation",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.reecorp.com/wp-content/uploads/2022/09/Logo-REE-Corp.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/ree.svg",
+      "tile": "logos/tap-doan/ree-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #083f88, chữ và vạch trắng #ffffff trên khối xanh bo cong trên dưới. Dò theo bảng màu từ nguồn 300×210 phóng 6× (khối xanh dưới, lớp trắng trên). Serif REE và chữ Corporation giữ hình nguồn."
+  },
+  {
+    "id": "thaco",
+    "name": "THACO",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d1/03._LOGO_THACO.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/thaco.svg",
+      "tile": "logos/tap-doan/thaco-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #00529c. Dò từ PNG Commons 730 px."
+  },
+  {
+    "id": "vingroup",
+    "name": "Vingroup",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/98/Vingroup_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/vingroup.svg",
+      "tile": "logos/tap-doan/vingroup-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #e31c23 (vòng tròn), vàng #fdef03 (cánh chim, 5 sao), V-I #e21d26, NGROUP #970731. Lấy hình học từ SVG Commons, bỏ metadata Inkscape."
+  },
+  {
+    "id": "batdongsan",
+    "name": "Batdongsan.com.vn",
+    "group": "Bất động sản",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://staticfile.batdongsan.com.vn/images/logo/standard/red/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bat-dong-san/batdongsan.svg",
+      "tile": "logos/bat-dong-san/batdongsan-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #e03c31, navy #0e2638 (by PropertyGuru). Lấy hình học từ SVG, thu về khung 400, làm tròn 1 số."
+  },
+  {
+    "id": "idico",
+    "name": "IDICO",
+    "group": "Bất động sản",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://idico.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bat-dong-san/idico.svg",
+      "tile": "logos/bat-dong-san/idico-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Source: the inline SVG logo in the header of https://idico.com.vn/. Xanh rêu #004949, hoa văn đỏ #e71827. Lấy hình học từ SVG nhúng header, bỏ clip-path, làm tròn 2 số."
+  },
+  {
+    "id": "masterise",
+    "name": "Masterise Homes",
+    "group": "Bất động sản",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://revamp-ldp.masterisehomes.com/uploads/Logo_MH_Doc_2_f4a0854497.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bat-dong-san/masterise.svg",
+      "tile": "logos/bat-dong-san/masterise-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Biểu tượng M toà tháp ba tông nâu đồng #866d49, #a89780, vàng đồng #b9853f; chữ MASTERISE HOMES. Dò viền từ PNG 514 px."
+  },
+  {
+    "id": "phat-dat",
+    "name": "Phát Đạt",
+    "group": "Bất động sản",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://phatdat.com.vn/wp-content/logo-footer.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bat-dong-san/phat-dat.svg",
+      "tile": "logos/bat-dong-san/phat-dat-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Lục giác chữ e đỏ #d92128, cạnh dưới vàng #fbae17 và xanh #0067ab; chữ PHATDAT CORPORATION, Real Estate Development đen #231f20. Dò viền từ PNG 274 px (phóng 4 lần), chữ nhỏ dòng dưới còn hơi mềm mép."
+  },
+  {
+    "id": "vinhomes",
+    "name": "Vinhomes",
+    "group": "Bất động sản",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vinhomes.vn/themes/porto/img/vinhomes/ht/vinhomes_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bat-dong-san/vinhomes.svg",
+      "tile": "logos/bat-dong-san/vinhomes-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG nguồn: VIN vàng #c4842a, HOMES navy #0c1c56, ngọn lửa gradient vàng (#fdb913→#bb813b, có trong nguồn), khẩu hiệu NƠI HẠNH PHÚC NGẬP TRÀN và vạch vàng. Làm tròn 2 chữ số, path tương đối."
+  },
+  {
+    "id": "evn",
+    "name": "EVN",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/31/Vietnam_Electricity_full_textlogo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/evn.svg",
+      "tile": "logos/nang-luong-cong-nghiep/evn-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG Commons: vòng và sao bốn cánh xanh #164397, sao đỏ #ec2227, tâm vàng #fcee23, đĩa trắng trong vòng (thuộc biểu tượng); EVN và hai dòng TẬP ĐOÀN ĐIỆN LỰC VIỆT NAM / VIETNAM ELECTRICITY."
+  },
+  {
+    "id": "petrovietnam",
+    "name": "Petrovietnam",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.pvn.vn/Content/images/logo-pvn.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/petrovietnam.svg",
+      "tile": "logos/nang-luong-cong-nghiep/petrovietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Ngọn lửa hai lá xanh lá #009734, chữ PETROVIETNAM tím than #422c76 (đúng màu nguồn). Dò viền từ PNG 320 px."
+  },
+  {
+    "id": "pv-drilling",
+    "name": "PV Drilling",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.pvdrilling.com.vn/Data/Sites/1/media/logo/logo_pvd.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/pv-drilling.svg",
+      "tile": "logos/nang-luong-cong-nghiep/pv-drilling-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Ngọn lửa xanh #129d49, PETROVIETNAM xanh tím #354286, PV Drilling xanh lá. Nguồn PNG 318×100 (logo chỉ ~120 px), dò viền phóng 6 lần; mép chữ hơi mềm."
+  },
+  {
+    "id": "pv-power",
+    "name": "PV Power",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://pvpower.vn/pow-media/logo/untitled-1-copy.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/pv-power.svg",
+      "tile": "logos/nang-luong-cong-nghiep/pv-power-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Ngọn lửa và POWER xanh lá #009d48, PETROVIETNAM xanh #364085. Nguồn JPG 1919 px đặt trên ô nền navy #161d39: bỏ ô nền vì là nền ảnh, không phải thành phần logo (chữ xanh vốn làm cho nền sáng). Dò viền tách màu theo nền navy."
+  },
+  {
+    "id": "saigon-petro",
+    "name": "Saigon Petro",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://saigonpetro.com.vn/thumbs/115x100x1/upload/photo/logo-1765187895.png.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/saigon-petro.svg",
+      "tile": "logos/nang-luong-cong-nghiep/saigon-petro-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Lục giác xanh #016e2c và viền lục giác vàng #fefe03 dựng hình học theo số đo nguồn; chữ SP vàng dò từ WebP 115 px (phóng 8 lần, làm trơn); SAIGON PETRO trắng đặt bằng Arial Bold nén ngang."
+  },
+  {
+    "id": "trungnam",
+    "name": "Trung Nam Group",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://trungnamgroup.com.vn/Data/Sites/1/media/style/logo-trungnam-new.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/trungnam.svg",
+      "tile": "logos/nang-luong-cong-nghiep/trungnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. TRUNG NAM nghiêng xanh navy #003865, nét cong đỏ #e10600 trong chữ A, dấu sao đỏ/xanh lá #00aa13 cạnh chữ G. Dò viền từ PNG 4123 px (thu nhỏ trước khi dò)."
+  },
+  {
+    "id": "casumina",
+    "name": "Casumina",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://casumina.com.vn/langding/imgs/logo3.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/casumina.svg",
+      "tile": "logos/nang-luong-cong-nghiep/casumina-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG nguồn, giữ 3 gradient có thật (nền tròn vàng #ffdc00→#dbb724, sư tử và chữ CASUMINA đỏ #eb2028→#8a011c). Vành tròn và 16 chữ THE TRUE COMPANION vốn mỗi chữ một gradient gần như đồng màu: đổi thành màu đặc #930420 và #dc222a cho nhẹ file."
+  },
+  {
+    "id": "drc",
+    "name": "Cao su Đà Nẵng (DRC)",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://drc.com.vn/wp-content/uploads/2023/12/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/drc.svg",
+      "tile": "logos/nang-luong-cong-nghiep/drc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Sáu tam giác và chữ DRC đỏ #ed1b24, dò viền từ PNG 3440 px (thu nhỏ trước khi dò)."
+  },
+  {
+    "id": "duc-giang",
+    "name": "Hóa chất Đức Giang",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Logo-dgc.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/duc-giang.svg",
+      "tile": "logos/nang-luong-cong-nghiep/duc-giang-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Lục giác viền xanh lá #10a21a, chữ DGC và ® đỏ #f83143 (nguồn Commons bản thường, không kèm 60 năm). Dò viền từ PNG 3376 px."
+  },
+  {
+    "id": "nam-kim",
+    "name": "Thép Nam Kim",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tonnamkim.com/wp-content/uploads/2026/11/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/nam-kim.svg",
+      "tile": "logos/nang-luong-cong-nghiep/nam-kim-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG nguồn: bốn ô vuông cam #f8993a / xám #a8a9ac, TÔN NAM KIM xanh #0e5ca9, THƯƠNG HIỆU QUỐC GIA cam, dấu Thương hiệu quốc gia nhỏ (xanh #1f93d1, lục #a4cd39, chữ siêu nhỏ giữ nguyên hình từ nguồn)."
+  },
+  {
+    "id": "son-ha",
+    "name": "Sơn Hà Group",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.sonha.com.vn/wp-content/uploads/2025/11/logo_SONHA_25-01.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/son-ha.svg",
+      "tile": "logos/nang-luong-cong-nghiep/son-ha-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Chữ SONHA đỏ #cd212a, dò viền từ PNG 1874 px."
+  },
+  {
+    "id": "vnsteel",
+    "name": "VNSteel",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vnsteel.vn/Assets/images/logo.svg?v=0.0.1",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/vnsteel.svg",
+      "tile": "logos/nang-luong-cong-nghiep/vnsteel-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. đỏ #c51a1b, xám #6d7686; làm sạch SVG chính thức, làm tròn 2 số"
+  },
+  {
+    "id": "habeco",
+    "name": "HABECO (Bia Hà Nội)",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://habeco.com.vn/skins/habeco.com.vn/img/logo-new.png",
+    "tile_background": "#17120E",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/habeco.svg",
+      "tile": "logos/thuc-pham-do-uong/habeco-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. vàng #c2a43f (hoa hublông, Est. 1890, khẩu hiệu 'Sức bật Việt Nam'), chữ HABECO trắng #fff (flag trang); dò từ nguồn 200 px, dấu tiếng Việt đã kiểm"
+  },
+  {
+    "id": "heineken-vietnam",
+    "name": "HEINEKEN Việt Nam",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Heineken_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/heineken-vietnam.svg",
+      "tile": "logos/thuc-pham-do-uong/heineken-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. xanh #00a650, sao đỏ #f00; làm sạch SVG Commons, sửa khung (nguồn thiếu viewBox nên bảng nguồn bị kéo giãn)"
+  },
+  {
+    "id": "sabeco",
+    "name": "SABECO (Bia Saigon)",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.sabeco.com.vn/Data/Sites/1/media/logo/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/sabeco.svg",
+      "tile": "logos/thuc-pham-do-uong/sabeco-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. rồng vàng #e5b53b, chữ SABECO đỏ #e51937; dò từ nguồn 505 px, làm trơn"
+  },
+  {
+    "id": "tan-hiep-phat",
+    "name": "Tân Hiệp Phát",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://thp.vn/static/images/logo_thp.52928acb7e28.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/tan-hiep-phat.svg",
+      "tile": "logos/thuc-pham-do-uong/tan-hiep-phat-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. số 7 đỏ #ec1b24, HP xanh #0094d9, elip và 'Always with you' đen; dò từ nguồn 1200 px; nguồn tự cắt sát mép trên (đầu số 7) và mép trái elip, giữ nguyên"
+  },
+  {
+    "id": "ajinomoto-vietnam",
+    "name": "Ajinomoto Việt Nam",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.ajinomoto.com.vn/assets/img/logo-ajino.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/ajinomoto-vietnam.svg",
+      "tile": "logos/thuc-pham-do-uong/ajinomoto-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. đỏ #e61f26; 'Eat Well, Live Well.', dấu Aj, AJINOMOTO dò từ nguồn 168 px rồi làm trơn"
+  },
+  {
+    "id": "asia-foods",
+    "name": "Asia Foods (Gấu Đỏ)",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.asiafoods.vn/wp-content/uploads/2025/03/Group-1000007514.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/asia-foods.svg",
+      "tile": "logos/thuc-pham-do-uong/asia-foods-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. vàng #fff200 (chữ A, ASIAFOODS), nâu dải lượn; làm sạch SVG; nguồn SVG cắt mép dưới chữ ASIAFOODS, bản vẽ ôm đủ chữ; note nguồn ghi chưa tìm được site chính thức"
+  },
+  {
+    "id": "baf",
+    "name": "BAF Việt Nam",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://baf.vn/wp-content/uploads/2026/09/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/baf.svg",
+      "tile": "logos/thuc-pham-do-uong/baf-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. xanh lá #008b44, nâu #80331a, đỏ #eb1c24 (cụm lục giác); làm sạch SVG header baf.vn: bỏ clip-path phủ cả khung, toạ độ làm tròn số nguyên (khung 3211 px) để từ 79 KB xuống 9 KB; khẩu hiệu 'NÂNG TẦM CHẤT LƯỢNG CUỘC SỐNG' giữ path gốc"
+  },
+  {
+    "id": "bibica",
+    "name": "Bibica",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bizweb.dktcdn.net/100/512/219/themes/947942/assets/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/bibica.svg",
+      "tile": "logos/thuc-pham-do-uong/bibica-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. elip đỏ #ed1c24, chữ Bibica và hai dải lượn trắng dò từ nguồn 160 px rồi làm trơn; dòng 'A MEMBER OF THE PAN GROUP' dựng bằng Be Vietnam Pro Bold nén theo bề rộng nguồn"
+  },
+  {
+    "id": "cp-vietnam",
+    "name": "C.P. Việt Nam",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.cp.com.vn/_next/static/media/logo1.d9bf6284.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/cp-vietnam.svg",
+      "tile": "logos/thuc-pham-do-uong/cp-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. xanh lá #008c44; khung bo tròn, hình cây ba mũi, 'C.P.GROUP' theo cung; nguồn 144 px răng cưa nên làm trơn trước khi dò, mũi lá hơi tròn hơn nguồn"
+  },
+  {
+    "id": "dalat-milk",
+    "name": "Dalatmilk",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.dalatmilk.vn/wp-content/uploads/2025/12/logo-2-4.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/dalat-milk.svg",
+      "tile": "logos/thuc-pham-do-uong/dalat-milk-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. xanh #005da8 với viền trắng #f9fbfd quanh chữ Dalatmilk (như nguồn); 'DI SẢN TỪ CAO NGUYÊN' dò từ nguồn 520 px, dấu đúng"
+  },
+  {
+    "id": "dutch-lady",
+    "name": "Cô Gái Hà Lan (FrieslandCampina)",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.dutchlady.com.vn/themes/contrib/yg_business/logo1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/dutch-lady.svg",
+      "tile": "logos/thuc-pham-do-uong/dutch-lady-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. đĩa tròn trắng (là một phần của logo), hai dải cung xanh #00aeef, khối bo xanh đậm #294275, chữ DUTCH LADY và ® trắng; dò từ nguồn 1800 px"
+  },
+  {
+    "id": "hagl",
+    "name": "Hoàng Anh Gia Lai",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hagl.com.vn/storage/app/media/Logo/logo-xanh-2025/Logo%20HAGL%20-%20Group-mau-xanh-cu.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/hagl.svg",
+      "tile": "logos/thuc-pham-do-uong/hagl-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. khiên: viền xanh lá #009547, trời #27b4e8, mặt trời #ef4224, chữ 'HOANG ANH' (nguồn không dấu, giữ nguyên) đỏ cam #ef4224, 'GIA LAI' xanh #27b4e8, bánh răng #221f20; 'HAGL' xanh lá nghiêng, 'Group' cam #f89420; dò từ nguồn 1854 px"
+  },
+  {
+    "id": "minh-phu",
+    "name": "Thủy sản Minh Phú",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.minhphu.com/wp-content/uploads/2024/09/MP_LOGO.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/minh-phu.svg",
+      "tile": "logos/thuc-pham-do-uong/minh-phu-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Từ SVG chính thức: con tôm cam #F16C59, chữ MINH PHU + SHARING GOOD FOOD xanh #313894, dấu ®. Bỏ class/style, bỏ một mảnh path rác, làm tròn 2 số."
+  },
+  {
+    "id": "nutifood",
+    "name": "Nutifood",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://nutifood.com.vn/img/logo-nutifood-green.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/nutifood.svg",
+      "tile": "logos/thuc-pham-do-uong/nutifood-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Từ SVG chính thức: chữ Nutifood xanh #086D46, nụ cười vàng #FFCE02. Viết lại gọn, làm tròn."
+  },
+  {
+    "id": "vifon",
+    "name": "Vifon",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vifon.com.vn/vnt_upload/weblink/logo-tiengviet-chutdo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/vifon.svg",
+      "tile": "logos/thuc-pham-do-uong/vifon-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Từ SVG chính thức (Illustrator): khung vàng gradient (giữ, rút 35 stop còn 10), nền đỏ #EC1C24, vòng và nồi trắng, chữ VIFON trắng, ®, dòng 'Luôn Vì Hôm Nay Từ 1963' đỏ. Bỏ foreignObject, dữ liệu AI, nền trắng thừa, clip-path."
+  },
+  {
+    "id": "vinamilk",
+    "name": "Vinamilk",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/Vinamilk_new_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/vinamilk.svg",
+      "tile": "logos/thuc-pham-do-uong/vinamilk-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Từ SVG Commons (logo mới): chữ Vinamilk, EST 1976, ® một màu xanh #0213B0. Thêm viewBox (nguồn chỉ có width/height), làm tròn."
+  },
+  {
+    "id": "lixco",
+    "name": "LIXCO",
+    "group": "Hàng tiêu dùng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://lixco.com/resources/assets/images/lixco-logo-1.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/hang-tieu-dung/lixco.svg",
+      "tile": "logos/hang-tieu-dung/lixco-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Từ SVG chính thức: hai cung xám #A2A2A2, chữ LIXCO đỏ #E2000A với chữ O sọc sóng. Bỏ clip-path toàn khung, làm tròn 1 số (khung 580)."
+  },
+  {
+    "id": "lock-and-lock",
+    "name": "Lock&Lock",
+    "group": "Hàng tiêu dùng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.locknlock.vn/on/demandware.static/-/Sites-locknlock-vn-Library/default/dwf349c8e9/images/footer/footer-logo-2025.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/hang-tieu-dung/lock-and-lock.svg",
+      "tile": "logos/hang-tieu-dung/lock-and-lock-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Nguồn 158×28. Chữ LocknLock đen dựng bằng Avenir Next Demi Bold khớp chiều rộng và chiều cao chữ hoa nguồn; góc vuông xanh #3E29FF ở trên phải."
+  },
+  {
+    "id": "cocoon",
+    "name": "Cocoon Vietnam",
+    "group": "Nhà thuốc, làm đẹp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cocoonvietnam.com/_nuxt/img/logo.f502f17.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/cocoon.svg",
+      "tile": "logos/nha-thuoc-lam-dep/cocoon-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Từ SVG chính thức: 'the cocoon ORIGINAL VIETNAM' một màu vàng đồng #C5A25D. Viết lại gọn, làm tròn."
+  },
+  {
+    "id": "lemonade",
+    "name": "Lemonade Cosmetics",
+    "group": "Nhà thuốc, làm đẹp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://theme.hstatic.net/1000303351/1001070461/14/logo.png?v=2428",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/lemonade.svg",
+      "tile": "logos/nha-thuoc-lam-dep/lemonade-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Nguồn 1250 px: chữ LEMONADE xanh #005094, chữ O hình giọt riêng; đường biên lấy theo nguồn độ phân giải cao (potrace), 1 số thập phân."
+  },
+  {
+    "id": "asanzo",
+    "name": "Asanzo",
+    "group": "Điện tử & gia dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bizweb.dktcdn.net/100/441/580/themes/841444/assets/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/asanzo.svg",
+      "tile": "logos/dien-tu/asanzo-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Nguồn 1702 px: khung bo tròn có chữ A trong vòng và chữ ASANZO một màu xanh #008CD0; đường biên lấy theo nguồn (potrace), 1 số thập phân."
+  },
+  {
+    "id": "karofi",
+    "name": "Karofi",
+    "group": "Điện tử & gia dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://karofi.karofi.com/karofi-com/2026/03/karofi-logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/karofi.svg",
+      "tile": "logos/dien-tu/karofi-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Nguồn 500 px: chữ KAROFI với giọt nước có quả địa cầu khoét lục địa thay chữ O, ®; một màu xanh #26ACE2; đường biên lấy theo nguồn (potrace phóng 3x), 1 số thập phân."
+  },
+  {
+    "id": "dhg",
+    "name": "Dược Hậu Giang (DHG)",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://dhgpharma.com.vn/themes/custom/wosh_sub/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/dhg.svg",
+      "tile": "logos/y-te/dhg-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Từ SVG chính thức: DHG PHARMA và khẩu hiệu 'Vì một cuộc sống khỏe đẹp hơn' (dấu đúng) một màu xanh #0062B0. Bỏ clip-path, phóng khung lên 326 để làm tròn 2 số không mất nét."
+  },
+  {
+    "id": "imexpharm",
+    "name": "Imexpharm",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.imexpharm.com/Data/Sites/1/media/img/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/imexpharm.svg",
+      "tile": "logos/y-te/imexpharm-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG header chính thức: #8CC241 (giọt lá), #0E538F (chữ IMEXPHARM + slogan \"Sự cam kết ngay từ đầu\")."
+  },
+  {
+    "id": "traphaco",
+    "name": "Traphaco",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://traphaco.com.vn/media/settings/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/traphaco.svg",
+      "tile": "logos/y-te/traphaco-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Wordmark dò từ PNG 190×53 (#0F8F3E) kèm kim cương; slogan \"Con đường sức khỏe xanh\" dựng bằng Be Vietnam Pro SemiBold nén khớp bề rộng nguồn."
+  },
+  {
+    "id": "diag",
+    "name": "DIAG",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdn.diag.vn/2022/04/Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/diag.svg",
+      "tile": "logos/y-te/diag-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG chính thức, #0766F7 một màu, chữ Đ có dấu cộng."
+  },
+  {
+    "id": "fv-hospital",
+    "name": "FV Hospital",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.fvhospital.com/wp-content/uploads/2026/01/Logo-FV-Thomson.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/fv-hospital.svg",
+      "tile": "logos/y-te/fv-hospital-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG header (FV Thomson): F #4DB264, V #0488BB có viền trắng như nguồn, THOMSON #564E59, bướm #821083. Bỏ clipPath thừa."
+  },
+  {
+    "id": "hoan-my",
+    "name": "Hoàn Mỹ",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hoanmy.com/wp-content/themes/hoanmy/assets/img/logos/hm-logo-full-vn.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/hoan-my.svg",
+      "tile": "logos/y-te/hoan-my-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ PNG 1173×362: chữ thập #9ADADA + #00829B, chữ \"Hoàn Mỹ\" #006F97."
+  },
+  {
+    "id": "hong-ngoc",
+    "name": "Bệnh viện Hồng Ngọc",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hongngochospital.vn/logo/36/image-thumb__36__logo/logo.897c8e65.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/hong-ngoc.svg",
+      "tile": "logos/y-te/hong-ngoc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ webp 250×233 (bản favicon nhưng đủ logo): quạt xanh #0C9346, bán nguyệt đỏ #E32327 với chữ thập khoét rỗng như nguồn, hai vạch đỏ, HONG NGOC và chữ viết tay \"Hospital\". Làm trơn mép quạt và chữ in hoa; giữ nét mảnh chữ viết."
+  },
+  {
+    "id": "medlatec",
+    "name": "Medlatec",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://medlatec.vn/media/1532/content/logochuan-01.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/medlatec.svg",
+      "tile": "logos/y-te/medlatec-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Nguồn 107×120. Vòng tròn gradient tâm vàng nhạt #FFF9C6 → #F8E283 như nguồn, chim dò #0066B3, MEDLATEC dựng lại bằng Arial Black nén #E10D1B. Bỏ mấy điểm lạc dưới vòng tròn."
+  },
+  {
+    "id": "vinmec",
+    "name": "Vinmec",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vinmec.com/static/uploads/Logo_Vinmec_System_1_ba89716472.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/vinmec.svg",
+      "tile": "logos/y-te/vinmec-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ PNG 456×282: cánh chim gradient vàng #CB8B29 → #F3B51C (có trong nguồn), VINMEC và HEALTHCARE SYSTEM #0867AD."
+  },
+  {
+    "id": "vnvc",
+    "name": "VNVC",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vnvc.vn/wp-content/uploads/2025/04/logo-vnvc-new.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/vnvc.svg",
+      "tile": "logos/y-te/vnvc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ PNG 383×99, một màu #F7941D: khiên có chữ thập khoét + VNVC."
+  },
+  {
+    "id": "aia-vietnam",
+    "name": "AIA Việt Nam",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.aia.com.vn/content/dam/group-wise/images/system/icons/aia-logo-red.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/aia-vietnam.svg",
+      "tile": "logos/tai-chinh/aia-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG chính thức #D31145: vòng cung, núi, chữ AIA."
+  },
+  {
+    "id": "bao-minh",
+    "name": "Bảo Minh",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://baominh.com.vn/uploads/source/header/logo-new.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/bao-minh.svg",
+      "tile": "logos/tai-chinh/bao-minh-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ PNG 281×351: khung đỏ #EC2028 nền trắng trong khung (là một phần logo), búp sen #EA088C, đôi tay #14A751, dải đỏ chữ BAO MINH trắng và ®."
+  },
+  {
+    "id": "dai-ichi-life",
+    "name": "Dai-ichi Life Việt Nam",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://daiichilife.com.vn/static/logo-lightmode.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/dai-ichi-life.svg",
+      "tile": "logos/tai-chinh/dai-ichi-life-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG chính thức: dấu ba lớp #4EDAFF / #0091FF / #1746FF / #000064, chữ \"Daiichi Life\" #000."
+  },
+  {
+    "id": "fwd-vietnam",
+    "name": "FWD Việt Nam",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.fwd.com.vn/images/v3/assets/bltca0b25cb8321936d/blt8ed1e84030496b86/63285097d15bbb65d3d4215c/FWDLogoD.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/fwd-vietnam.svg",
+      "tile": "logos/tai-chinh/fwd-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG chính thức: FWD #183028, tam giác cam #EE7623."
+  },
+  {
+    "id": "pjico",
+    "name": "PJICO",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.pjico.com.vn/wp-content/uploads/2024/06/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/pjico.svg",
+      "tile": "logos/tai-chinh/pjico-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ PNG 1331×274: dấu chữ V/tim #00B8D6, PJICO #002B70."
+  },
+  {
+    "id": "prudential-vietnam",
+    "name": "Prudential Việt Nam",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.prudential.com.vn/content/dam/prudential-aem-lbu/pva/vi_VN/hinh-anh/icon/Prudential-Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/prudential-vietnam.svg",
+      "tile": "logos/tai-chinh/prudential-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Viết lại từ SVG chính thức: PRUDENTIAL #DA291C, đầu Prudence #5B6770 kèm dải băng đỏ."
+  },
+  {
+    "id": "saladin",
+    "name": "Saladin",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://saladin.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/saladin.svg",
+      "tile": "logos/tai-chinh/saladin-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Source: the inline SVG logo in the header of https://saladin.vn/. Viết lại từ SVG nhúng header: khiên #1E3888, lá #14C560, \"Salad\" #14C560 + \"in\" #1E3888."
+  },
+  {
+    "id": "f88",
+    "name": "F88",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://f88.vn/images/root/logo-f88-primary.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/f88.svg",
+      "tile": "logos/tai-chinh/f88-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #00844A. Lấy hình học từ SVG header, gộp 3 path, làm tròn 2 số; chữ F khoét trong vòng tròn giữ như nguồn (trong suốt)."
+  },
+  {
+    "id": "fe-credit",
+    "name": "FE CREDIT",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www-cdn.fecredit.com.vn/media/20ymppzv/fec-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/fe-credit.svg",
+      "tile": "logos/tai-chinh/fe-credit-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #e82629 (FE), xanh #008245 (CREDIT). Lấy từ SVG Illustrator, bỏ style/class, polygon và rect đổi thành path."
+  },
+  {
+    "id": "hd-saison",
+    "name": "HD SAISON",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.hdsaison.com.vn/vnt_upload/weblink/Logo_website_01.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/hd-saison.svg",
+      "tile": "logos/tai-chinh/hd-saison-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #da2128, xanh #0c4da2, ba vạch vàng #fad306, cam #f8ae19, cam đậm #ef8122; dòng \"Tài chính tiêu dùng\" trắng trên dải đỏ. Dò viền theo bảng màu từ PNG 361 px (phóng 8×, làm trơn), lớp màu xếp chồng để không hở mép."
+  },
+  {
+    "id": "home-credit",
+    "name": "Home Credit Việt Nam",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://homecredit.vn/static/a8655070be5ade6714ffc560af2654e2/64fa3/Red_11bab2dad8.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/home-credit.svg",
+      "tile": "logos/tai-chinh/home-credit-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #e41e2c. Dò từ WebP 624 px: HOME CREDIT (O có nửa vòng cười), vạch đứng, \"Tài chính số tận tâm\" giữ đủ dấu. Góc chữ hơi bo do làm trơn."
+  },
+  {
+    "id": "hsc",
+    "name": "HSC",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://storage.googleapis.com/hsc-cweb/email-template/logo-hsc.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/hsc.svg",
+      "tile": "logos/tai-chinh/hsc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #074B9B. Lấy hình học từ SVG của HSC (một path evenodd: ba chấm .: và hsc), làm tròn 2 số."
+  },
+  {
+    "id": "mbs",
+    "name": "MBS",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.mbs.com.vn/wp-content/uploads/2025/02/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/mbs.svg",
+      "tile": "logos/tai-chinh/mbs-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #1926d1 (MBS), đỏ hồng #e82c45 (ngôi sao 6 thanh bo tròn). Dò từ PNG 1200 px."
+  },
+  {
+    "id": "mirae-asset",
+    "name": "Mirae Asset Việt Nam",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://masvn.com/images/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/mirae-asset.svg",
+      "tile": "logos/tai-chinh/mirae-asset-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Navy #003F7E, cam #F08200 (nét cọ trên chữ T). Lấy hình học từ SVG, gộp 21 path theo màu, làm tròn 2 số; giữ dòng Securities."
+  },
+  {
+    "id": "napas",
+    "name": "NAPAS",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://napas.qltns.mediacdn.vn/479491956813160448/2025/6/23/logo-napas-16899065047812042806293-17506501221901132348312.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/napas.svg",
+      "tile": "logos/tai-chinh/napas-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Navy #093f7d (napas), xanh lá #a6ce3a và xanh trời #019bdb (dấu sao), giữ dấu ®. Dò từ PNG 1200 px."
+  },
+  {
+    "id": "ssi",
+    "name": "SSI",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.ssi.com.vn/frontend/images/logo_lg.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/ssi.svg",
+      "tile": "logos/tai-chinh/ssi-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Ô chữ nhật đỏ #e22127 (nền là một phần logo, tỷ lệ 4386×3967 như nguồn), chữ SSI ba nét song song màu trắng #ffffff vẽ thành mảng trắng riêng. Ô đỏ dựng bằng hình chữ nhật, nét trắng dò từ PNG 4407 px (thu về 881 px rồi dò), độ rộng nét khớp nguồn."
+  },
+  {
+    "id": "tcbs",
+    "name": "TCBS",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.tcbs.com.vn/wp-content/uploads/2025/10/logo-tcbs.png.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/tcbs.svg",
+      "tile": "logos/tai-chinh/tcbs-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ea2027 (TECHCOM, dấu kim cương 4 mảnh), đen ấm #231f20 (SECURITIES). Dò từ WebP 600×66 phóng 6×."
+  },
+  {
+    "id": "vietcap",
+    "name": "Vietcap",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vietcap.com.vn/assets/icons/logo-text.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vietcap.svg",
+      "tile": "logos/tai-chinh/vietcap-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đen #000000. Lấy hình học từ SVG header (8 path, sans hiện đại), gộp một path, làm tròn 2 số."
+  },
+  {
+    "id": "vps",
+    "name": "VPS",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vps.com.vn/_next/static/media/vps_logo.af6db381.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vps.svg",
+      "tile": "logos/tai-chinh/vps-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đen #1e1e1e (vps chữ thường), tím #8b27eb (hai cung vuông góc trên phải). Dò từ PNG 210×80 phóng 8×, viewBox ôm sát (nguồn có lề trống)."
+  },
+  {
+    "id": "galaxy-pay",
+    "name": "Galaxy Pay",
+    "group": "Ví điện tử",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://galaxypay.vn/wp-content/uploads/2023/09/Group-1024x296.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vi-dien-tu/galaxy-pay.svg",
+      "tile": "logos/vi-dien-tu/galaxy-pay-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Navy #1b3d99, chữ GALAXY nhiều màu (#00a0e8, #00be94, #8cc832, #cc2894, #ec1c24, #ff7800), PAY tím #562777. Dò viền theo bảng màu từ PNG 1024 px (potrace), giữ chữ A không gạch ngang như nguồn."
+  },
+  {
+    "id": "onepay",
+    "name": "OnePay",
+    "group": "Ví điện tử",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.onepay.vn/wp-content/uploads/2022/01/Logo_OnePay.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vi-dien-tu/onepay.svg",
+      "tile": "logos/vi-dien-tu/onepay-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG nguồn (class CSS chuyển thành fill): xanh đậm #1d559f, nét y xanh nhạt #00a7d7."
+  },
+  {
+    "id": "viettel-money",
+    "name": "Viettel Money",
+    "group": "Ví điện tử",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://viettelmoney.vn/wp-content/uploads/2021/11/logo_viettel_money_red_full_96.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vi-dien-tu/viettel-money.svg",
+      "tile": "logos/vi-dien-tu/viettel-money-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG nguồn, bỏ clip-path thừa: đỏ #ee0033, chữ money đen, khung điện thoại trắng trong hình tròn đỏ."
+  },
+  {
+    "id": "vnpt-money",
+    "name": "VNPT Money",
+    "group": "Ví điện tử",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vnptpay.vn/web/resources/assets/img/vnpt_money/logo_2x.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vi-dien-tu/vnpt-money.svg",
+      "tile": "logos/vi-dien-tu/vnpt-money-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Nguồn PNG 212×68: trái tim dựng lại bằng hình học (hai viên thuốc 45° r21, giao nhau xanh đậm #21409a; xanh #00b9f2, cam #fcaf17). Chữ VNPT/MONEY bằng Be Vietnam Pro SemiBold, nắn khớp khung mực đo trên nguồn."
+  },
+  {
+    "id": "itel",
+    "name": "iTel",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://itel.vn/logo/logo-color.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/itel.svg",
+      "tile": "logos/vien-thong/itel-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG header (nguồn đã sửa sang #ea0029), bỏ clip-path thừa; giữ gradient #ffdba5 → trong suốt trên nét l như nguồn."
+  },
+  {
+    "id": "vietnamobile",
+    "name": "Vietnamobile",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vietnamobile.com.vn/storage/1-5.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/vietnamobile.svg",
+      "tile": "logos/vien-thong/vietnamobile-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Cam #f36b22 một màu, dò viền từ PNG 223×90 phóng 8×."
+  },
+  {
+    "id": "vtvcab",
+    "name": "VTVcab",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d9/VTVcab_logo_2023_%282%29.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/vtvcab.svg",
+      "tile": "logos/vien-thong/vtvcab-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG Commons 2023: V đỏ #e32c26, T xanh lá #019549, V xanh #181c8b, cab xám #4d4d4d, ®; giữ viền trắng #f7fffd quanh chữ như nguồn."
+  },
+  {
+    "id": "wintel",
+    "name": "Wintel",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.wintel.vn/_next/static/media/app-logo.f37b89a8.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/wintel.svg",
+      "tile": "logos/vien-thong/wintel-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ec2024 với mảng chồng đậm #da1f26, chữ tel và 'keep you ON' #221f1f. Dò viền từ PNG 1249 px (lớp đỏ gộp rồi phủ mảng đậm)."
+  },
+  {
+    "id": "base-vn",
+    "name": "Base.vn",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://base.vn/brand/logo/logo-base.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/base-vn.svg",
+      "tile": "logos/phan-mem/base-vn-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #1e88e5 một màu, lòng lục giác khoét trong suốt như nguồn. Dò viền từ PNG 512 px phóng 6×."
+  },
+  {
+    "id": "elsa",
+    "name": "ELSA Speak",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vn.elsaspeak.com/wp-content/uploads/2020/09/LOGO-ELSA.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/elsa.svg",
+      "tile": "logos/phan-mem/elsa-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG chính thức: hoa văn giữ gradient dọc #007df7 → #46df83 → #f8da49 như nguồn, chữ ELSA màu xanh than của nguồn."
+  },
+  {
+    "id": "fpt",
+    "name": "FPT",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://fpt.com/fpt-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/fpt.svg",
+      "tile": "logos/phan-mem/fpt-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG header (class CSS chuyển thành fill): ba ô xanh dương, cam, xanh lá, chữ trắng, ®."
+  },
+  {
+    "id": "haravan",
+    "name": "Haravan",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.haravan.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/haravan.svg",
+      "tile": "logos/phan-mem/haravan-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Source: the inline SVG logo in the header of https://www.haravan.com/. Làm sạch từ SVG nhúng, một màu #08589d (nguồn đã sửa màu theo web)."
+  },
+  {
+    "id": "kiotviet",
+    "name": "KiotViet",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://logo.kiotviet.vn/KiotViet-Logo-Horizontal.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/kiotviet.svg",
+      "tile": "logos/phan-mem/kiotviet-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG chính thức, giữ hai gradient tròn của nguồn (#3ae3ff → #0070f4, #5be92a → #00b63e); chữ KiotViet xanh than."
+  },
+  {
+    "id": "misa",
+    "name": "MISA",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.misa.vn/wp-content/uploads/2021/03/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/misa.svg",
+      "tile": "logos/phan-mem/misa-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG WordPress, bỏ clip-path toạ độ lệch (nguồn không render được trong AppKit vì nó). Đen #221f1f, nét S đỏ #e82127, ®, slogan 'TIN CẬY - TIỆN ÍCH - TẬN TÌNH' giữ path gốc."
+  },
+  {
+    "id": "sapo",
+    "name": "Sapo",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.sapo.vn/Themes/Portal/Default/StylesV2/images/logo/Sapo-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/sapo.svg",
+      "tile": "logos/phan-mem/sapo-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Làm sạch từ SVG theme: ô chữ S xanh lá, chữ apo xanh dương như nguồn."
+  },
+  {
+    "id": "topcv",
+    "name": "TopCV",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://static.topcv.vn/v4/image/logo/topcv-logo-8.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/topcv.svg",
+      "tile": "logos/phan-mem/topcv-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Chữ top + cà vạt #212f3f, cv #00b14f, dò viền từ PNG 515 px; ® dựng lại (vòng + R Helvetica Bold). Slogan 'Tiếp lợi thế - Nối thành công' #263a4d bằng Be Vietnam Pro SemiBold khớp khung mực nguồn (hơi đậm hơn nguồn một chút). Bỏ hình chevron chấm xanh bên phải: là hoạ tiết banner, không thuộc logo."
+  },
+  {
+    "id": "vinai",
+    "name": "VinAI",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vinai.io/wp-content/uploads/2021/12/logo-1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/vinai.svg",
+      "tile": "logos/phan-mem/vinai-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Chữ 'Vin' #187cfa, 'Ai' #3a434b. Biểu tượng não mạch: nguồn có chuyển màu theo từng thanh, giữ bằng 12 gradient ngang (6 dải × 2 nửa) lấy mẫu từ nguồn, nối chồng 1 px để không hở. Dò viền từ PNG 292×99 phóng 10×."
+  },
+  {
+    "id": "vng",
+    "name": "VNG",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://img.zing.vn/products/vng/thumb.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/vng.svg",
+      "tile": "logos/phan-mem/vng-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Ô cam #f05922 (nguồn là cả khung 500×400 màu cam), chữ VNG trắng dò từ JPG, làm mờ nhẹ cho sạch nhiễu JPEG. Giữ tỷ lệ 5:4 của nguồn, ô cam là một phần logo."
+  },
+  {
+    "id": "cho-tot",
+    "name": "Chợ Tốt",
+    "group": "Thương mại điện tử",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://static.chotot.com/storage/default/logo-ct-primary.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuong-mai-dien-tu/cho-tot.svg",
+      "tile": "logos/thuong-mai-dien-tu/cho-tot-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Vàng #ffba00 một màu, dấu tích trong Ô là lỗ khoét trong suốt như nguồn. Dò viền từ PNG 209×76 phóng 10× (chữ viết tay, giữ nguyên dấu ơ, dấu nặng, dấu mũ và sắc)."
+  },
+  {
+    "id": "galaxy-play",
+    "name": "Galaxy Play",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://assets.glxplay.io/web/images/logoglx.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/galaxy-play.svg",
+      "tile": "logos/giai-tri/galaxy-play-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh chữ #0084c7, ô x nhiều màu (#f28021 #f7ac1c #0ab5e3 #5c9e43 #8bc441). Lấy nguyên hình học SVG nguồn, giữ 3 gradient của biểu tượng chữ P (gốc có gradient), bỏ class, style, data-name."
+  },
+  {
+    "id": "htv",
+    "name": "HTV",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://static.mediacdn.vn/htv/images/htv_logonotext.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/htv.svg",
+      "tile": "logos/giai-tri/htv-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Ba ô bình hành đỏ #d00000, xanh lá #009530, xanh tím than #08006e, chữ H T V nghiêng và viền ngoài trắng (giữ như nguồn, chữ trắng là phần lộ của lớp viền). Dò viền theo bảng màu từ PNG 298×88 phóng 6×, làm mờ nhẹ cho sạch nhiễu nén."
+  },
+  {
+    "id": "k-plus",
+    "name": "K+",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://kplus.vn/logo-kplus.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/k-plus.svg",
+      "tile": "logos/giai-tri/k-plus-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Ô đen #000000, cột đỏ #d41317, K và + trắng. Lấy nguyên hình học SVG nguồn, bỏ class, style, id."
+  },
+  {
+    "id": "nhaccuatui",
+    "name": "NhacCuaTui",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/8/86/NhacCuaTui_2024_logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/nhaccuatui.svg",
+      "tile": "logos/giai-tri/nhaccuatui-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Nền vuông đen (như nguồn Commons 2024), 6 vạch sóng là elip đo từ PNG 1024 px: 2 vạch cao chuyển vàng chanh #cbf337 → xanh lơ #44ccfe, 4 vạch thấp trắng → xanh nhạt #bcf0ff. Mỗi vạch một gradient chéo lấy mẫu 6 điểm từ nguồn (gốc có gradient)."
+  },
+  {
+    "id": "vieon",
+    "name": "VieON",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/2/25/Vieon_logo_.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/vieon.svg",
+      "tile": "logos/giai-tri/vieon-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. 'Vie' đen #231f20, 'ON' xanh lá #0ad418 (vòng mảnh, chấm tròn, chữ N cắt). Dò viền từ PNG 512×164 phóng 4×."
+  },
+  {
+    "id": "vtv",
+    "name": "VTV",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Vietnam_Television_Logo_from_07-09-2026.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/vtv.svg",
+      "tile": "logos/giai-tri/vtv-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. V đỏ #ff3c3c→#c80000, T xanh lá #14e614→#058c0f, V xanh dương #288cff→#052da5 (gradient dọc như nguồn), viền trắng bao ngoài giữ. Lấy hình học SVG Commons, nướng transform, thu toạ độ 1/100 cho gọn. Lưu ý: SVG nguồn không có viewBox nên bảng nguồn của sheet.py render méo thành dáng đứng; tỷ lệ đúng là 533×218."
+  },
+  {
+    "id": "dan-tri",
+    "name": "Dân Trí",
+    "group": "Báo chí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdnphoto.dantri.com.vn/VvtOwI074vZ8p5VN2--3a5gGTgQ=/2025/07/15/logo-3png-1752569761698.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/dan-tri.svg",
+      "tile": "logos/bao-chi/dan-tri-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh két #007669 một màu, chữ 'DÂN TRÍ' kiểu riêng (dấu mũ, dấu sắc giữ đúng). Dò viền từ PNG 236×92 phóng 8×."
+  },
+  {
+    "id": "thanh-nien",
+    "name": "Thanh Niên",
+    "group": "Báo chí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/59/Thanh_Ni%C3%AAn_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/thanh-nien.svg",
+      "tile": "logos/bao-chi/thanh-nien-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Chữ 'THANH NIÊN' xanh, dòng 'DIỄN ĐÀN CỦA HỘI LIÊN HIỆP THANH NIÊN VIỆT NAM' xám #414042 (giữ, đúng dấu). Lấy nguyên hình học SVG Commons, bỏ DOCTYPE, enable-background."
+  },
+  {
+    "id": "tuoi-tre",
+    "name": "Tuổi Trẻ",
+    "group": "Báo chí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://static-tuoitre.tuoitre.vn/tuoitre/web_images/ttologostarred_v2.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/tuoi-tre.svg",
+      "tile": "logos/bao-chi/tuoi-tre-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ed1c24 (chữ 'tuổi trẻ' và ngôi sao), dòng 'CƠ QUAN BÁO VÀ PHÁT THANH, TRUYỀN HÌNH TP.HCM' #222222 (mất trên nền tối như nguồn). Lấy hình học SVG nguồn, làm tròn 2 số."
+  },
+  {
+    "id": "vnexpress",
+    "name": "VnExpress",
+    "group": "Báo chí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://s1.vnecdn.net/vnexpress/restruct/i/v10003/v2_2019/pc/graphics/logo_tagline.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/vnexpress.svg",
+      "tile": "logos/bao-chi/vnexpress-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Chữ VN XPRESS xám #767676, ô E đỏ mận #9f224e chữ E trắng, tagline 'Báo tiếng Việt nhiều người xem nhất' kiểu pixel #222222 (giữ vì có trong header). Lấy hình học SVG nguồn, bỏ clip-rule."
+  },
+  {
+    "id": "ahamove",
+    "name": "Ahamove",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ahamove.com/static/icons/Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/ahamove.svg",
+      "tile": "logos/giao-hang/ahamove-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh navy #0d4073 (chữ, mắt, ®), cam #ff7f32 (chữ A chạy). Lấy hình học SVG nguồn, bỏ clip-path khung thừa."
+  },
+  {
+    "id": "gemadept",
+    "name": "Gemadept",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.gemadept.com.vn/wp-content/uploads/2025/01/logo.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/gemadept.svg",
+      "tile": "logos/giao-hang/gemadept-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #1275bb. Elip địa cầu đo bằng moment từ nguồn (nghiêng 15°); lưới 7 kinh tuyến và 5 vĩ tuyến dựng lại bằng hình học (khớp nguồn sai số <0,5%), nét trắng 0,85; chữ GEMADEPT trắng và 'THE WAY FORWARD' dò từ WebP 628×244. File 23 KB do chữ dò."
+  },
+  {
+    "id": "ghtk",
+    "name": "Giao Hàng Tiết Kiệm",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ghtk.vn/assets/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/ghtk.svg",
+      "tile": "logos/giao-hang/ghtk-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Mặt cười trắng viền xanh #00ee36 và #01b53b, mũ cam #fa4215, nét và chữ GHTK đen #0b100c (chữ đen mất trên nền tối như nguồn). Lấy hình học SVG nguồn, bỏ clip-path khung thừa."
+  },
+  {
+    "id": "jt-express",
+    "name": "J&T Express",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/01/J%26T_Express_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/jt-express.svg",
+      "tile": "logos/giao-hang/jt-express-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ff0000 một màu (J&T, vạch tốc độ, EXPRESS). Lấy hình học SVG Commons, bỏ DOCTYPE, opacity, id nhóm."
+  },
+  {
+    "id": "lalamove",
+    "name": "Lalamove",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.lalamove.com/hubfs/Lalamove%20Website%202020/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/lalamove.svg",
+      "tile": "logos/giao-hang/lalamove-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Cam #ff671d. Lấy hình học từ SVG nguồn (chim và chữ LALAMOVE), bỏ khung rỗng, làm tròn 2 số."
+  },
+  {
+    "id": "ninja-van",
+    "name": "Ninja Van",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Ninjavan.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/ninja-van.svg",
+      "tile": "logos/giao-hang/ninja-van-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #c52133, đen #000, mặt nạ ninja #232020 trên trắng. Lấy hình học từ SVG Commons, giữ các lớp trắng của ghim định vị và hộp."
+  },
+  {
+    "id": "spx-express",
+    "name": "SPX Express",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://spx.vn/new_static/assets/images/sea-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/spx-express.svg",
+      "tile": "logos/giao-hang/spx-express-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Cam đỏ #ee4d2d. Lấy hình học từ SVG nguồn (SPX, EXPRESS, vạch tốc độ), gộp path cùng màu."
+  },
+  {
+    "id": "transimex",
+    "name": "Transimex",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://transimex.com.vn/css/skin/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/transimex.svg",
+      "tile": "logos/giao-hang/transimex-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đen #000. Lấy hình học từ SVG nguồn (bản potrace), bỏ transform, làm tròn 2 số."
+  },
+  {
+    "id": "vimc",
+    "name": "VIMC (Vinalines)",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vimc.co/wp-content/uploads/2025/12/cropped-Logo-web-02.25-1-scaled-1.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/vimc.svg",
+      "tile": "logos/giao-hang/vimc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh đậm #00539b, xanh nhạt #2baae1, tia trắng trong đĩa. Dò viền bằng potrace từ PNG 2559 px theo bảng màu; giữ đường kẻ dọc và dòng 'TỔNG CÔNG TY / HÀNG HẢI VIỆT NAM', 'Vietnam Maritime Corporation' dạng dò (dấu đúng như nguồn)."
+  },
+  {
+    "id": "futa",
+    "name": "FUTA (Phương Trang)",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://futabus.vn/images/logo_square.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/futa.svg",
+      "tile": "logos/di-lai/futa-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #e91e44, xanh #0d623e, ô nền trắng có khung đỏ như nguồn. Lấy hình học từ SVG nguồn (bản sửa trên futabus.vn), giữ viền trắng quanh chữ và dấu ®. File 37 KB do path chữ PHƯƠNG TRANG và viền trắng đi kèm (dưới trần 40 KB)."
+  },
+  {
+    "id": "hanoi-metro",
+    "name": "Hanoi Metro",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://metrohanoi.vn/assets/img/icon-hnm/hanoimetro_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/hanoi-metro.svg",
+      "tile": "logos/di-lai/hanoi-metro-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #1d76bb, đỏ #ec1c24. Lấy hình học từ SVG nguồn: hai cung chữ M, sao đỏ (không phải quân hiệu), chữ HANOI METRO."
+  },
+  {
+    "id": "hoang-long",
+    "name": "Hoàng Long",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hoanglongasia.com/Images/logo-hl.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/hoang-long.svg",
+      "tile": "logos/di-lai/hoang-long-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #c4161c cho chữ, #ba131a cho biểu tượng tròn (hai tông như nguồn). Dò viền bằng potrace từ PNG 1000 px."
+  },
+  {
+    "id": "dat-bike",
+    "name": "Dat Bike",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://dat.bike/wp-content/uploads/2025/10/Logo-Horizontal-Orange-2.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/dat-bike.svg",
+      "tile": "logos/o-to-xe-may/dat-bike-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Cam #ec6624. Dò viền bằng potrace từ PNG 1080 px (biểu tượng xe đạp 'db' và chữ DAT.BIKE kiểu chữ hẹp)."
+  },
+  {
+    "id": "ford",
+    "name": "Ford",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ford_logo_flat.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/ford.svg",
+      "tile": "logos/o-to-xe-may/ford-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #00095b (màu trong style của SVG Commons, trình duyệt hiển thị màu này; thuộc tính fill cũ #064a93 bị style đè), chữ Ford và viền trắng. Lấy hình học từ SVG, bỏ rác Inkscape."
+  },
+  {
+    "id": "kia",
+    "name": "Kia",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://kiavietnam.com.vn/storage/logo-icon/logo-kia-new.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/kia.svg",
+      "tile": "logos/o-to-xe-may/kia-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đen xanh #03011d lấy mẫu từ nguồn. Nguồn chỉ 115×27 nên dựng lại bằng hình học: một đa giác liền (K, I, A không gạch ngang), các mép đo từng hàng điểm ảnh trên nguồn, độ dốc cánh K 1.68 và chân A 1.54 theo nguồn."
+  },
+  {
+    "id": "mazda",
+    "name": "Mazda",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Mazda_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/mazda.svg",
+      "tile": "logos/o-to-xe-may/mazda-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #0080c5. Lấy hình học từ SVG Commons (wordmark mazda)."
+  },
+  {
+    "id": "piaggio",
+    "name": "Piaggio",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/98/Piaggio_Group_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/piaggio.svg",
+      "tile": "logos/o-to-xe-may/piaggio-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #004f9e cho chữ PIAGGIO GROUP; khiên có gradient thật như nguồn (#00b4dc→#008fc8 và #0069b4→#004f9e, id piaggio-g1, piaggio-g2), viền #e3e3e3, chữ P và PIAGGIO trắng. Lấy hình học từ SVG nguồn."
+  },
+  {
+    "id": "suzuki",
+    "name": "Suzuki",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Suzuki_logo_2025_%28vertical%29.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/suzuki.svg",
+      "tile": "logos/o-to-xe-may/suzuki-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #de0039, xanh #00368f. Lấy hình học từ SVG Commons 2025, nướng transform của nhóm chữ, gộp theo màu, làm tròn 2 số."
+  },
+  {
+    "id": "toyota",
+    "name": "Toyota",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Toyota_carlogo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/toyota.svg",
+      "tile": "logos/o-to-xe-may/toyota-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #eb0a1e. SVG Commons đã sạch: một path, làm tròn, đổi sang lệnh tương đối, chừa lề 4%."
+  },
+  {
+    "id": "yamaha",
+    "name": "Yamaha",
+    "group": "Ô tô & xe máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://yamaha-motor.com.vn/wp/wp-content/themes/yamaha/assets/img/share/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/yamaha.svg",
+      "tile": "logos/o-to-xe-may/yamaha-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ff0000, đen #000000 (slogan Revs Your Heart). Dò viền theo bảng màu từ PNG 636 px (potrace, làm trơn); emblem ba âm thoa dò từ nguồn ~130 px nên khe nhỏ hơi mềm."
+  },
+  {
+    "id": "fiditour",
+    "name": "Fiditour",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://fiditour.com/wp-content/uploads/2022/11/logo-main-01.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/fiditour.svg",
+      "tile": "logos/di-lai/fiditour-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ff1703, xanh #007fb6. Lấy hình học từ SVG nguồn (class CSS → fill), gộp theo màu; giữ slogan 'Luôn nghĩ cho bạn' và ®."
+  },
+  {
+    "id": "muong-thanh",
+    "name": "Mường Thanh",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://muongthanh.com/images/config/hospitality-01_1573530857.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/muong-thanh.svg",
+      "tile": "logos/di-lai/muong-thanh-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Vàng #d3a53b (cánh, HOSPITALITY), đen #1d1d1b (MƯỜNG THANH). Dò viền theo bảng màu từ PNG 792 px; dấu Ư, ờ giữ đúng nguồn."
+  },
+  {
+    "id": "mytour",
+    "name": "Mytour",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://gcs.tripi.vn/tripi-assets/mytour/icons/ic_logo_mytour.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/mytour.svg",
+      "tile": "logos/di-lai/mytour-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Hồng #ff3366. SVG nguồn một path, làm tròn, đổi sang lệnh tương đối."
+  },
+  {
+    "id": "sun-world",
+    "name": "Sun World",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://sunworld.vn/images/revamp/Logo-Revamp.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/sun-world.svg",
+      "tile": "logos/di-lai/sun-world-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ed1c24, vàng #fcb415, cam #f37021, điểm sáng trắng trong mặt trời. Lấy hình học từ Logo-Revamp.svg, gộp theo màu giữ thứ tự lớp; giữ slogan THE WORLD OF WOW."
+  },
+  {
+    "id": "vexere",
+    "name": "VeXeRe",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vcms-cdn.vexere.com/logo_vexere_1ba8b1d67a/logo_vexere_1ba8b1d67a.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/vexere.svg",
+      "tile": "logos/di-lai/vexere-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #2474e5, vàng #ffd333 (hai nét cười). Nguồn 286×64, dò viền phóng 4× rồi làm trơn; cửa kính xe buýt để trong suốt như nguồn."
+  },
+  {
+    "id": "vietravel",
+    "name": "Vietravel",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://s3-cmc.travel.com.vn/static/logos/2026/LogoVTV_RGB.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/vietravel.svg",
+      "tile": "logos/di-lai/vietravel-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #0046c1, chấm đỏ #ed1d24, slogan xám #333333 YOUR JOURNEY - YOUR VALUE, giữ ®. Dò viền theo bảng màu từ PNG 4096 px (thu về 1400 px trước khi dò)."
+  },
+  {
+    "id": "vinpearl",
+    "name": "Vinpearl",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://statics.vinpearl.com/files/images/new-homepage/vp-logo-blue.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/vinpearl.svg",
+      "tile": "logos/di-lai/vinpearl-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #2a398c (VINPEARL), cánh vàng giữ gradient dọc #cf873c → #f2a842 như nguồn (id vinpearl-g). Lấy hình học từ SVG trang chính thức."
+  },
+  {
+    "id": "apollo-english",
+    "name": "Apollo English",
+    "group": "Giáo dục",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apollo.edu.vn/landings/home/assets/apollo/images/homePage2025/logo-apollo-new-2025.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-duc/apollo-english.svg",
+      "tile": "logos/giao-duc/apollo-english-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #1b77c3 (ô vuông có chữ A khoét trong suốt, chữ APOLLO ENGLISH serif). Dò viền từ WebP 1024 px."
+  },
+  {
+    "id": "prep",
+    "name": "PREP",
+    "group": "Giáo dục",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://static-assets.prepcdn.com/content-management-system/Logo_3b0d5df3cc.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-duc/prep.svg",
+      "tile": "logos/giao-duc/prep-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #1479f3 (khung), ô cam #ff9e00, chữ PREP xám #515151. Dò viền từ PNG 276 px phóng 4× rồi làm trơn."
+  },
+  {
+    "id": "vuihoc",
+    "name": "VUIHOC",
+    "group": "Giáo dục",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://static-xx.vuihoc.vn/theme/vuihoc/imgs/vuihoc_logo_footer.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-duc/vuihoc.svg",
+      "tile": "logos/giao-duc/vuihoc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Xanh #2ca9e2 (vui), cam #ff6609 (học, dấu nặng là chấm tròn như nguồn), xám #939393 (.vn). Dò viền từ PNG 226 px phóng 5× rồi làm trơn."
+  },
+  {
+    "id": "tops-market",
+    "name": "Tops Market",
+    "group": "Siêu thị",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://centralretail.com.vn/wp-content/uploads/2022/08/Topmarket-logo-1-300x150.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/tops-market.svg",
+      "tile": "logos/sieu-thi/tops-market-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ed1c24 (Tops), xanh #047648 (market, serif). Dò viền từ PNG 300 px phóng 4× rồi làm trơn."
   }
 ]
