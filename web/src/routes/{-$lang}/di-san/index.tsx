@@ -8,8 +8,8 @@ import { SiteLink } from "@/components/site/site-link"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Toggle } from "@/components/ui/toggle"
 import {
-  AREAS, EDITIONS, batchName, ICON_COUNT, SEAL_COUNT, TIERS, USD, areaName, coverSrc, directCheckout, fromPrice,
-  personalTier, regionCheckout, tierName, tierUse, vnd, type Edition,
+  AREAS, EDITIONS, batchName, ICON_COUNT, SEAL_COUNT, TIERS, USD, areaName, coverSrc, fromPrice,
+  payPath, personalTier, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
 import { fold } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
@@ -161,7 +161,7 @@ function Shop() {
       <Section id="goi" eyebrow={t("Packs", "Các gói")} title={t("One province, or every province", "Một tỉnh, hay mọi tỉnh")}>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {TIERS.map((tier) => {
-            const direct = directCheckout(tier)
+            const one = tier === personalTier
             const featured = tier.id === "commercial"
             return (
               <div key={tier.id} className={cn("flex flex-col rounded-2xl border bg-card p-5", featured && "border-gold/60 ring-1 ring-gold/30")}>
@@ -172,11 +172,12 @@ function Shop() {
                 <span className="mt-3 text-[26px] leading-none font-bold tracking-tight">{vnd(tier.price)}</span>
                 {!vi && USD[tier.id] && <span className="mt-1 font-mono text-[11.5px] text-muted-foreground">US${USD[tier.id]}</span>}
                 <p className="mt-3 flex-1 text-[13.5px] leading-relaxed text-muted-foreground">{tierUse(lang, tier)}</p>
-                <a href={direct ?? "#tinh"} rel={direct ? "noopener" : undefined}
-                  className={cn("mt-5 flex h-9 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors",
-                    featured ? "bg-primary text-primary-foreground hover:bg-primary/85" : "border bg-background hover:bg-muted")}>
-                  {direct ? t("Buy", "Mua") : t("Pick a province", "Chọn tỉnh")} <ArrowRightIcon className="size-4" aria-hidden="true" />
-                </a>
+                {(() => {
+                  const cls = cn("mt-5 flex h-9 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors",
+                    featured ? "bg-primary text-primary-foreground hover:bg-primary/85" : "border bg-background hover:bg-muted")
+                  const label = <>{one ? t("Pick a province", "Chọn tỉnh") : t("Buy", "Mua")} <ArrowRightIcon className="size-4" aria-hidden="true" /></>
+                  return one ? <a href="#tinh" className={cls}>{label}</a> : <SiteLink to={payPath(tier)} className={cls}>{label}</SiteLink>
+                })()}
               </div>
             )
           })}
@@ -191,11 +192,11 @@ function Shop() {
           </div>
           <dl className="grid content-start gap-5">
             {t<[string, string][]>([
-              ["How do I pay?", "By card through Polar, which handles tax and the receipt. The download link comes right after paying, and by email."],
+              ["How do I pay?", "By bank transfer: a VietQR code with the amount and the note filled in, for any Vietnamese bank app. The download buttons show up as soon as the money arrives, usually within a minute, on a link you keep."],
               ["Can I use it in a client's project?", "Commercial covers apps, websites and ads, for your company or for a client. Printing on goods you sell needs Extended."],
               ["Are the line icons in the pack?", "No: they are free and MIT in the vnlogos npm package, for every province."],
             ], [
-              ["Trả tiền thế nào?", "Bằng thẻ qua Polar, bên lo thuế và hoá đơn. Link tải hiện ngay sau khi trả, và được gửi qua email."],
+              ["Trả tiền thế nào?", "Chuyển khoản bằng mã VietQR đã điền sẵn số tiền và nội dung, app ngân hàng nào cũng quét được. Tiền về là nút tải hiện ngay, thường trong vòng một phút, trên một link bạn giữ lại để tải về sau."],
               ["Làm cho khách hàng được không?", "Gói Thương mại dùng được cho app, website, quảng cáo, của công ty bạn hay của khách. In lên hàng hoá để bán thì cần gói Mở rộng."],
               ["Gói có kèm line icon không?", "Không: line icon của mọi tỉnh miễn phí, giấy phép MIT, nằm sẵn trong gói npm vnlogos."],
             ]).map(([k, v]) => (
@@ -218,7 +219,6 @@ function Shop() {
 function Card({ e, hits }: { e: Edition; hits: Edition["icons"] }) {
   const t = useT()
   const lang = useLang()
-  const url = regionCheckout(e.id)
   const price = personalTier?.price ?? fromPrice
   return (
     <li className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-gold/60">
@@ -240,10 +240,10 @@ function Card({ e, hits }: { e: Edition; hits: Edition["icons"] }) {
         <SiteLink to={`di-san/${e.id}/`} className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border bg-background text-[13.5px] font-medium transition-colors hover:bg-muted">
           {t("See all", "Xem cả bộ")}
         </SiteLink>
-        {url ? (
-          <a href={url} rel="noopener" className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+        {personalTier ? (
+          <SiteLink to={payPath(personalTier, e.id)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-primary/85">
             {t("Buy", "Mua")} · {vnd(price)}
-          </a>
+          </SiteLink>
         ) : (
           <span className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border text-[13px] text-muted-foreground">{t("Coming soon", "Sắp mở bán")}</span>
         )}

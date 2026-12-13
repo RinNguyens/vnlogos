@@ -2,16 +2,16 @@
 // checks every few seconds until SePay reports the transfer, and moves on to /sponsor/done/ to set
 // the card up. Prerendered empty; everything happens in the browser. Server: worker/sponsor.js.
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, CopyIcon, LoaderIcon, SparklesIcon } from "lucide-react"
+import { ArrowLeftIcon, ArrowRightIcon, LoaderIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { Steps } from "@/components/site/sponsor-steps"
 import { usePromo } from "@/components/site/sponsor-card"
+import { VietQrBox } from "@/components/site/vietqr-box"
 import { Input } from "@/components/ui/input"
 import { SPONSOR, promoDate } from "@/content/sponsor"
 import { vnd } from "@/content/heritage"
-import { copyText } from "@/lib/actions"
 import { REPO } from "@/lib/data"
 import { href, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -128,61 +128,15 @@ function Pay() {
           </button>
         </form>
       ) : (
-        <QrBox order={order} onCancel={() => { forgetOrder(); setOrder(null) }} />
+        <VietQrBox o={order} notes={[t(`Your card runs ${order.days} days from the day it goes up.`, `Thẻ chạy ${order.days} ngày, tính từ ngày lên.`)]}>
+          <KeepLink code={order.code} token={order.token}
+            note={t("Save this link: once the transfer is in, it opens your card, from this or any other device. It's also the way back if you close this page. No email is sent with it.",
+              "Lưu link này lại: khi tiền về, nó mở trang thẻ của bạn, trên máy này hay máy khác. Lỡ đóng trang này thì đây cũng là đường quay lại. Không có email nào gửi kèm link này.")} />
+          <button type="button" onClick={() => { forgetOrder(); setOrder(null) }} className="justify-self-start text-[13px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
+            {t("Start over with a new code", "Làm lại với mã mới")}
+          </button>
+        </VietQrBox>
       )}
     </main>
   )
 }
-
-function QrBox({ order, onCancel }: { order: Order; onCancel: () => void }) {
-  const t = useT()
-  const rows: [string, string, string?][] = [
-    [t("Bank", "Ngân hàng"), order.bank.name],
-    [t("Account", "Số tài khoản"), order.bank.account, order.bank.account],
-    [t("Name", "Chủ tài khoản"), order.bank.holder],
-    [t("Amount", "Số tiền"), vnd(order.amount), String(order.amount)],
-    [t("Transfer note", "Nội dung"), order.content, order.content],
-  ]
-  return (
-    <div className="mt-8 grid items-start gap-8 md:grid-cols-[auto_minmax(0,1fr)]">
-      <figure className="w-[260px] max-w-full">
-        <img src={order.qr} width={260} height={260} alt={t(`VietQR code to pay ${vnd(order.amount)}, note ${order.content}`, `Mã VietQR chuyển ${vnd(order.amount)}, nội dung ${order.content}`)} className="w-full rounded-2xl border bg-white" />
-        <figcaption className="mt-2 font-mono text-[11px] text-muted-foreground">VietQR · Napas 247 · SePay</figcaption>
-      </figure>
-      <div className="grid max-w-[30em] gap-5">
-        <p className="flex items-center gap-2.5 rounded-xl border border-gold/60 bg-gold/[.06] px-3.5 py-3 text-[14px]" aria-live="polite">
-          <LoaderIcon className="size-4 shrink-0 animate-spin text-gold" aria-hidden="true" />
-          {order.paid > 0
-            ? t(`Received ${vnd(order.paid)} of ${vnd(order.amount)}. Send the rest with the same note.`, `Đã nhận ${vnd(order.paid)} trên ${vnd(order.amount)}. Chuyển phần còn lại với cùng nội dung.`)
-            : t("Waiting for your transfer. Keep this page open.", "Đang chờ tiền về. Cứ để trang này mở.")}
-        </p>
-        <dl className="grid gap-px overflow-hidden rounded-xl border bg-border">
-          {rows.map(([k, v, copy]) => (
-            <div key={k} className="flex items-center justify-between gap-3 bg-card px-4 py-2.5">
-              <dt className="text-[13px] text-muted-foreground">{k}</dt>
-              <dd className="flex items-center gap-2 font-mono text-[14px] font-semibold">
-                {v}
-                {copy && (
-                  <button type="button" onClick={() => copyText(copy, t("Copied", "Đã chép"), t("Couldn't copy", "Không chép được"))} aria-label={t(`Copy ${k}`, `Chép ${k}`)} className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
-                    <CopyIcon className="size-3.5" aria-hidden="true" />
-                  </button>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <ul className="grid gap-2 text-[13.5px] text-muted-foreground">
-          <li className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{t(`Keep the note exactly “${order.content}”: it is how the payment finds your order.`, `Giữ đúng nội dung “${order.content}”: đó là cách hệ thống nhận ra đơn của bạn.`)}</li>
-          <li className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{t(`Your card runs ${order.days} days from the day it goes up.`, `Thẻ chạy ${order.days} ngày, tính từ ngày lên.`)}</li>
-        </ul>
-        <KeepLink code={order.code} token={order.token}
-          note={t("Save this link: once the transfer is in, it opens your card, from this or any other device. It's also the way back if you close this page. No email is sent with it.",
-            "Lưu link này lại: khi tiền về, nó mở trang thẻ của bạn, trên máy này hay máy khác. Lỡ đóng trang này thì đây cũng là đường quay lại. Không có email nào gửi kèm link này.")} />
-        <button type="button" onClick={onCancel} className="justify-self-start text-[13px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
-          {t("Start over with a new code", "Làm lại với mã mới")}
-        </button>
-      </div>
-    </div>
-  )
-}
-

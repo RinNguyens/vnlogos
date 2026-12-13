@@ -6,8 +6,9 @@
 
 -- One order per "Pay" click: a payment code (VNL + 6 digits) the buyer writes in the transfer, and
 -- a secret token that opens the after-payment form. `paid` adds up every transfer with the code.
--- `kind` is what was bought: 'sponsor' (a card; `days` it runs) or 'commission' (a hand-drawn set
--- from /dat-ve/, code VNV + 6 digits; `days` is the turnaround in working days). A database made
+-- `kind` is what was bought: 'sponsor' (a card; `days` it runs), 'commission' (a hand-drawn set
+-- from /dat-ve/, code VNV + 6 digits; `days` is the turnaround in working days) or 'heritage' (a Di
+-- sản pack from /di-san/pay/, code VNH + 6 digits; `days` is 0). A database made
 -- before December 2026 gets the column from worker/migrations/2026-12-commission.sql, run once.
 CREATE TABLE IF NOT EXISTS orders (
   code     TEXT PRIMARY KEY,
@@ -85,6 +86,16 @@ CREATE TABLE IF NOT EXISTS commissions (
   refs     TEXT NOT NULL DEFAULT '',
   email    TEXT NOT NULL,
   created  TEXT NOT NULL
+);
+
+-- A Di sản pack bought by VietQR (/di-san/pay/, worker/heritage.js), one per order of kind 'heritage'
+-- (code VNH + 6 digits): the tier from extra/pro/pro.json, the province for Personal (NULL for the
+-- tiers that open every province), and how many zips were downloaded. Nothing about the buyer.
+CREATE TABLE IF NOT EXISTS heritage_orders (
+  code      TEXT PRIMARY KEY REFERENCES orders(code),
+  tier      TEXT NOT NULL,
+  edition   TEXT,
+  downloads INTEGER NOT NULL DEFAULT 0
 );
 
 -- ---------- Statement matching (/api/match, worker/match.js) ----------
