@@ -1,6 +1,6 @@
 {
   "_note": "Official brand pages (/claim/): a brand proves it owns the domain on its vnlogos page by a DNS TXT record, then sends its official files and colours. Read by both the website (web/src/content/claim.ts) and the Worker (worker/claim.js), so the page and the checks always agree. While `open` is false the page is noindex, out of the sitemap, not linked from the site (no 'Claim this page' on brand pages, nothing in the footer or /privacy/), shows no claim form, and the Worker refuses every claim. The Worker also needs the secret CLAIM_SECRET (npx wrangler secret put CLAIM_SECRET) and answers 503 without it. `record` + '.' + the domain is the TXT record's name, `prefix` + the token its value. `reviewDays` is how long Rin takes to read a claim. `copy` holds the words the page shows and the Worker sends back; {ref} and {days} are filled in. Free to claim; no price is set for any extra.",
-  "open": false,
+  "open": true,
   "record": "_vnlogos-claim",
   "prefix": "vnlogos-claim=",
   "reviewDays": 7,

@@ -1715,8 +1715,7 @@ const claimForm = (fields = {}) => ({
 const tableRows = (env) => env.DB.raw.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all()
   .reduce((n, t) => n + env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM "${t.name}"`).get().n, 0);
 
-test("claim: while `open` is false, every claim route is refused and DNS is never asked", async () => {
-  assert.equal(claim.open, false, "the committed settings keep claims closed until Rin opens them");
+test("claim: while `open` is false, every claim route is refused and DNS is never asked", () => withClaim({ open: false }, async () => {
   const env = claimEnv(), dns = doh({ [RECORD]: [claim.prefix + claimTok("gs25", GS25, vnMonth())] });
   await withFetch(dns, async () => {
     for (const p of ["token", "check", "submit"]) {
@@ -1727,7 +1726,7 @@ test("claim: while `open` is false, every claim route is refused and DNS is neve
   });
   assert.equal(dns.calls.length, 0);
   assert.equal(env.mails.length, 0);
-});
+}));
 
 test("claim: without CLAIM_SECRET it is not set up (503); POST only, from the site only; unknown paths 404", () => claimOpen(async () => {
   const noSecret = claimEnv({ CLAIM_SECRET: undefined });
