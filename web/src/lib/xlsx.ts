@@ -42,8 +42,10 @@ function unzip(buf: Uint8Array): Map<string, () => Promise<Uint8Array>> {
 }
 
 const ENT: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" }
+/** A character reference as its character; one past U+10FFFF (no such character) as U+FFFD. */
+const char = (n: number) => (n <= 0x10ffff ? String.fromCodePoint(n) : "\ufffd")
 const unxml = (s: string) => s.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (m, e: string) =>
-  e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ENT[e] ?? m)
+  e[0] === "#" ? char(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : Number(e.slice(1))) : ENT[e] ?? m)
 /** The text of every <t> in a piece of XML (rich text has several runs), without phonetic guides. */
 const texts = (xml: string) => [...xml.replace(/<rPh\b[\s\S]*?<\/rPh>/g, "").matchAll(/<t\b[^>]*>([\s\S]*?)<\/t>/g)].map((m) => unxml(m[1])).join("")
 const attr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1]
@@ -74,9 +76,13 @@ function sheetRows(xml: string, shared: string[], dates: Set<number>): Cell[][] 
     const groups = rm as (string | undefined)[]
     const r = Number(attr(groups[1] ?? groups[3] ?? "", "r") ?? rows.length + 1) - 1
     const row: Cell[] = []
+    let next = 0
     for (const cm of (groups[2] ?? "").matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
       const a = cm[1], body = (cm as (string | undefined)[])[2] ?? ""
-      const i = colIndex(attr(a, "r") ?? "")
+      // r is optional: a cell without one is the column after the cell before it.
+      const ref = attr(a, "r")
+      const i = ref ? colIndex(ref) : next
+      next = i + 1
       const type = attr(a, "t") ?? "n"
       const raw = body.match(/<v\b[^>]*>([\s\S]*?)<\/v>/)?.[1]
       let val: Cell = null

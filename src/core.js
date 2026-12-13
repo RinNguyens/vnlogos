@@ -35,7 +35,7 @@ export function getTech(id) {
  */
 export function logoUrl(entry, baseUrl = "/logos", variant = "color") {
   if (!entry) return undefined;
-  const pick = entry.logos && (entry.logos[variant] || entry.logos.color || entry.logos.icon);
+  const pick = entry.logos && ((Object.hasOwn(entry.logos, variant) && entry.logos[variant]) || entry.logos.color || entry.logos.icon);
   const file = entry.logo ? entry.logo.file : pick ? pick.file : undefined;
   if (!file) return undefined;
   return String(baseUrl ?? "/logos").replace(/\/+$/, "") + "/" + file;

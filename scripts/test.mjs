@@ -89,6 +89,7 @@ for (const mod of [esm, cjs]) {
   assert.equal(mod.logoUrl(mod.getBrand("gs25")), "/logos/brands/gs25.png");
   assert.equal(mod.logoUrl(mod.getBank("hsbc"), "https://cdn.example/x/", "mono"), "https://cdn.example/x/banks/hsbc-mono.svg");
   assert.equal(mod.logoUrl({ ...mod.getBank("vcb"), logos: {} }), undefined, "an entry without a file has no URL");
+  assert.equal(mod.logoUrl(mod.getBank("vcb"), "/logos", "toString"), mod.logoUrl(mod.getBank("vcb")), "a variant that is no file is the colour one");
   assert.equal(mod.getDish("pho-bo")?.name, "Phở bò");
   assert.equal(mod.getLine("khue-van-cac")?.province, "ha-noi");
   assert.equal(mod.logoUrl(mod.getLine("khue-van-cac")), "/logos/lines/khue-van-cac.svg");
