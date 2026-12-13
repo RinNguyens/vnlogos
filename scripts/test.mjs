@@ -347,7 +347,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   symlinkSync(join(pkgDir, "logos"), join(pkg, "logos"), "dir");
   cpSync(join(pkgDir, "dist/meta.json"), join(pkg, "dist/meta.json"));
   cpSync(join(pkgDir, "package.json"), join(pkg, "package.json")); // "type": "module" for bin/
-  const oldVcb = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old vcb</title></svg>');
+  const oldVcb = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg">\n  <title>old vcb</title>\n</svg>\n');
   const oldPho = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old pho</title></svg>');
   const oldGone = Buffer.from("old logo of a shop that asked to be removed");
   const oldKhue = '<svg viewBox="0 0 24 24"><title>Khuê Văn Các</title><path d="M4 4h16"/></svg>';
@@ -402,6 +402,15 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   rmSync(join(app, "public/logos/banks/vcb.png"));
   rmSync(join(app, "src/old-logo.png"));
   exits(run("check"), 0, "the update commands fix it");
+  // The same files checked out with CRLF line ends (git on Windows): still known, current or old.
+  const crlf = (f, b) => writeFileSync(f, b.toString("utf8").replace(/\r?\n/g, "\r\n"));
+  const stateOf = (f) => JSON.parse(run("check", "--json").stdout.toString()).files.find((x) => x.file === f)?.state;
+  const copied = join(app, "public/logos/banks/vcb.svg");
+  assert.ok(readFileSync(copied).includes(10), "the shipped SVG has line ends to turn into CRLF");
+  crlf(copied, readFileSync(copied));
+  assert.equal(stateOf("public/logos/banks/vcb.svg"), "ok", "a current SVG with CRLF line ends is up to date");
+  crlf(copied, oldVcb);
+  assert.equal(stateOf("public/logos/banks/vcb.svg"), "outdated", "an old SVG with CRLF line ends is out of date");
   assert.equal(run("check", "nope").status, 1, "check needs a real folder");
   rmSync(tmp, { recursive: true, force: true });
   console.log(`ok · changes in ${versions.length} releases, ${Object.keys(changes.past).length} replaced files; CLI check`);
