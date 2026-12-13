@@ -27,7 +27,7 @@ jobs:
 
 That is all: it uses the Node on the runner (setting up Node 22 only if there is none, or it is older than 18) and runs `npx --yes vnlogos@latest check . --json`. The job fails while a logo is out of date; set `fail-on-outdated: "false"` to only comment.
 
-The `check` command came after vnlogos 0.7.0. Until the release after it is on npm, the action stops with a message saying so.
+The `check` command came with vnlogos 0.8.0. With an older `version`, the action stops with a message saying so.
 
 A monorepo can check each app on its own; each folder keeps its own comment:
 
