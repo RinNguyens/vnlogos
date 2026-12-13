@@ -115,6 +115,9 @@ for (const mod of [esm, cjs]) {
   // React-only so far.
   assert.ok(readFileSync(join(pkgDir, "dist/react.js"), "utf8").includes("export function BankMarquee("), "react BankMarquee");
   assert.ok(readFileSync(join(pkgDir, "dist/react.d.ts"), "utf8").includes("export declare function BankMarquee("), "react BankMarquee types");
+  const vueTypes = readFileSync(join(pkgDir, "dist/vue.d.ts"), "utf8");
+  assert.match(vueTypes, /AddressPicker: DefineSetupFnComponent<AddressPickerProps, \{\n  "update:modelValue": [\s\S]*?change: \(value: AddressValue, entries:/, "vue AddressPicker emits are typed");
+  assert.match(vueTypes, /LogoProvider: DefineSetupFnComponent<\{ baseUrl: string \}, \{\}, SlotsType<\{ default\?/, "vue LogoProvider default slot is typed");
   const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
   const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
   for (const n of names) {
