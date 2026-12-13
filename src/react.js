@@ -255,7 +255,8 @@ export function LineIcon({ icon, size = 24, color, src, baseUrl, style, ...rest 
 /**
  * Tech logo: a programming language, framework, cloud or dev tool. "icon" (default) is the
  * colour SVG, "dark" the version for dark backgrounds, "mono" one colour (the text colour, or
- * `color`) through a CSS mask.
+ * `color`) through a CSS mask. A logo with no one-colour file (javascript, php, zod…) shows its
+ * colour icon instead: masking that would fill its whole outline.
  * <TechLogo tech="python" size={32} />  ·  <TechLogo tech="github" variant="mono" color="#fff" />
  */
 export function TechLogo({ tech, size = 48, variant = "icon", color, src, baseUrl, style, ...rest }) {
@@ -263,7 +264,7 @@ export function TechLogo({ tech, size = 48, variant = "icon", color, src, baseUr
   const entry = resolve(tech, getTech);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase, variant);
-  if (variant === "mono") {
+  if (variant === "mono" && (src || entry.logos.mono)) {
     const mask = `${cssUrl(url)} center / contain no-repeat`;
     return createElement("span", {
       role: "img",
