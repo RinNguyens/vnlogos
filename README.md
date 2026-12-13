@@ -302,7 +302,7 @@ VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
 
 ```kotlin
 // settings.gradle.kts: maven("https://jitpack.io")
-// implementation("com.github.RinNguyens:vnlogos:v0.7.0")
+// implementation("com.github.RinNguyens:vnlogos:v0.8.0")
 import com.vnlogos.*
 
 BrandTile("gs25")
@@ -459,9 +459,9 @@ Every logo, line icon and tech logo is also a shadcn registry item. The registry
 npx shadcn@latest add RinNguyens/vnlogos/vcb
 ```
 
-Pin a release with `#v0.7.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](#addresses--địa-chỉ), a province → ward field for forms.
+Pin a release with `#v0.8.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](#addresses--địa-chỉ), a province → ward field for forms.
 
-No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.7.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
+No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.8.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
 Raycast (coming to the Raycast Store): the extension in [`raycast/`](raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
 
