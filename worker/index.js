@@ -20,6 +20,7 @@
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by SePay (worker/sponsor.js)
 //   /api/commission/*    hand-drawn sets ordered on /dat-ve/ (worker/commission.js)
+//   /api/heritage/*      Di sản packs bought by VietQR on /di-san/pay/ (worker/heritage.js)
 //   /api/claim/*         official brand pages: a DNS TXT token, its check, and the claim mailed to the
 //                        owner, nothing stored (worker/claim.js; closed until claim.json says open)
 //   every page           served from the assets as before; a fetch by an AI crawler (GPTBot, ClaudeBot...)
@@ -30,6 +31,7 @@
 
 import { sponsorRoutes, visitorMeta } from "./sponsor.js";
 import { commissionRoutes } from "./commission.js";
+import { heritageRoutes } from "./heritage.js";
 import { claimRoutes } from "./claim.js";
 import { matchRoutes, matchAdmin } from "./match.js";
 import { addressRoutes } from "./address.js";
@@ -58,6 +60,7 @@ export default {
     if (url.pathname === "/strip.svg") return stripRoute(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/commission/")) return commissionRoutes(req, env, ctx, url);
+    if (url.pathname.startsWith("/api/heritage/")) return heritageRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/claim/")) return claimRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);

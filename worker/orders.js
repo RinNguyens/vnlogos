@@ -1,7 +1,7 @@
-// What the two things sold by VietQR share: sponsor cards (worker/sponsor.js) and hand-drawn sets
-// (worker/commission.js). Replies, the origin check, the Vietnamese day, mail, and the small crypto and
-// text helpers. Both kinds of order live in the same `orders` table, told apart by `kind`, and are
-// paid through the same SePay webhook (in sponsor.js).
+// What the things sold by VietQR share: sponsor cards (worker/sponsor.js), hand-drawn sets
+// (worker/commission.js) and Di sản packs (worker/heritage.js). Replies, the origin check, the
+// Vietnamese day, mail, and the small crypto and text helpers. Every kind of order lives in the same
+// `orders` table, told apart by `kind`, and is paid through the same SePay webhook (in sponsor.js).
 
 import offer from "../web/src/content/sponsor-offer.json";
 
