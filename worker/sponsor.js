@@ -23,13 +23,14 @@
 // the card, its counts, renewals (orders with `renews` set to the first code, sharing its token, which
 // add days to the same card and never hold a slot of their own) and the packs.
 //
-// The webhook also pays hand-drawn sets ordered on /dat-ve/ (orders of kind 'commission', codes with
-// their own prefix): it adds the transfer up here and hands the order to worker/commission.js.
+// The webhook also pays hand-drawn sets ordered on /dat-ve/ (orders of kind 'commission') and Di sản
+// packs bought on /di-san/pay/ (kind 'heritage'), each with its own code prefix: it adds the transfer
+// up here and hands the order to worker/commission.js or worker/heritage.js.
 // Helpers both share: worker/orders.js.
 
 import offer from "../web/src/content/sponsor-offer.json";
-import pro from "../extra/pro/pro.json";
 import { COMMISSION_CODE, commissionPaid } from "./commission.js";
+import { EDITIONS, HERITAGE_CODE, heritagePaid, packKey } from "./heritage.js";
 import { NO_STORE, SITE, addDays, clean, enc, esc, fail, hex, json, mail, newCode, newToken, now, qrUrl, same, sameSite, today, visitorMeta, vnd } from "./orders.js";
 
 export { visitorMeta }; // index.js counts pages with it
@@ -40,9 +41,6 @@ const UPLOAD_TYPES = { "image/svg+xml": "svg", "image/png": "png", "image/jpeg":
 
 /** Di sản packs a card comes with, picked by the sponsor on the manage page (Personal licence). */
 export const PACKS = offer.card.packs ?? 3;
-/** The packs on sale, by id: the zip pushed to R2 by scripts/art-push.mjs (premium/heritage/release/). */
-const EDITIONS = new Map(pro.editions.map((e) => [e.id, { name: e.name, version: e.version }]));
-const packKey = (id) => `premium/heritage/release/vnlogos-pro-${id}-${EDITIONS.get(id).version}.zip`;
 /** At most this far ahead a card can be paid for, so a slot is not held for years. */
 const AHEAD_DAYS = 366;
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|node-fetch/i;
@@ -196,7 +194,7 @@ async function sepay(req, env, ctx) {
   if (!t || typeof t.id !== "number") return fail(400, "Expected SePay's JSON");
   if (t.transferType !== "in") return json({ success: true });
   const amount = Math.round(Number(t.transferAmount) || 0);
-  const code = findCode(t, CODE, offer.prefix) || findCode(t, COMMISSION_CODE.re, COMMISSION_CODE.prefix);
+  const code = findCode(t, CODE, offer.prefix) || findCode(t, COMMISSION_CODE.re, COMMISSION_CODE.prefix) || findCode(t, HERITAGE_CODE.re, HERITAGE_CODE.prefix);
 
   const fresh = await env.DB.prepare("INSERT OR IGNORE INTO payments (id, code, amount, content, at) VALUES (?, ?, ?, ?, ?)")
     .bind(t.id, code, amount, String(t.content || "").slice(0, 300), now()).run();
@@ -206,6 +204,10 @@ async function sepay(req, env, ctx) {
   if (!o) return json({ success: true });
   if (o.kind === "commission") {
     await commissionPaid(req, env, ctx, o, t.id, amount);
+    return json({ success: true });
+  }
+  if (o.kind === "heritage") {
+    await heritagePaid(req, env, ctx, o, t.id, amount);
     return json({ success: true });
   }
   // minkview: revenue by source. Each transfer once (SePay's id), in VND, for the order's code.

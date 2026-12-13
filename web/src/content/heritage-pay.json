@@ -1,0 +1,4 @@
+{
+  "_note": "Di sản packs paid by VietQR (/di-san/pay/), read by both the website and the Worker (worker/heritage.js). Prices and tiers stay in extra/pro/pro.json; this only says how the transfer is recognised. `prefix` + 6 digits is the transfer note: add it in SePay (Cấu hình chung → Nhận diện mã thanh toán) beside VNL and VNV, or SePay will not pass the code on.",
+  "prefix": "VNH"
+}
