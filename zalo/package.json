@@ -1,0 +1,42 @@
+{
+  "name": "vnlogos-zalo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "vnlogos on Zalo: the shop QR stand and the lì xì card, as a Zalo Mini App",
+  "license": "MIT",
+  "type": "module",
+  "browserslist": [
+    "Android >= 5",
+    "IOS >= 9.3",
+    "Edge >= 15",
+    "Safari >= 9.1",
+    "Chrome >= 49",
+    "Firefox >= 31",
+    "Samsung >= 5"
+  ],
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "postinstall": "node scripts/assets.mjs",
+    "login": "zmp login",
+    "start": "node scripts/assets.mjs && zmp start",
+    "dev": "node scripts/assets.mjs && vite .",
+    "build": "node scripts/assets.mjs && vite build . --outDir www --emptyOutDir",
+    "typecheck": "node scripts/assets.mjs && tsc --noEmit -p .",
+    "deploy": "npm run build && zmp deploy"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "uqr": "0.1.2",
+    "zmp-sdk": "^2.54.0",
+    "zmp-ui": "^1.11.15-2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.21",
+    "zmp-vite-plugin": "^1.1.6"
+  }
+}
