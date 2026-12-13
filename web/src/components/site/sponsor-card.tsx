@@ -31,23 +31,32 @@ const cachedLive = (): Sponsor[] | null => {
 const fetchLive = () => (live ??= runningSponsors().then((r) => {
   try { sessionStorage.setItem(LIVE_KEY, JSON.stringify(r.sponsors)) } catch { /* private mode */ }
   return r.sponsors
-}, () => []))
+}, () => cachedLive() ?? []))
 
 // Newest card first: whoever went up last leads the row, on every page.
 const merge = (own: Sponsor[], bought: Sponsor[]) =>
   [...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))].sort((a, b) => b.from.localeCompare(a.from))
 
-export function useSponsors(): Sponsor[] {
-  const [list, setList] = useState<Sponsor[]>(SPONSOR.sponsors)
+/**
+ * The running sponsors, and whether the list has settled: true once it holds the bought cards (from
+ * this tab's last answer or a fresh one), or after 1.5 s if /api/sponsors is slow. The sponsor rail
+ * waits for it before it slides in, so it shows up once with every row instead of growing.
+ */
+export function useSponsorList(): { list: Sponsor[]; ready: boolean } {
+  const [state, setState] = useState({ list: SPONSOR.sponsors, ready: false })
   useEffect(() => {
     let on = true
     const own = runningOn(new Date().toLocaleDateString("sv-SE"))
-    setList(merge(own, cachedLive() ?? []))
-    fetchLive().then((bought) => on && setList(merge(own, bought)))
-    return () => { on = false }
+    const cached = cachedLive()
+    setState({ list: merge(own, cached ?? []), ready: cached !== null })
+    fetchLive().then((bought) => on && setState({ list: merge(own, bought), ready: true }))
+    const late = window.setTimeout(() => on && setState((s) => (s.ready ? s : { ...s, ready: true })), 1500)
+    return () => { on = false; window.clearTimeout(late) }
   }, [])
-  return list
+  return state
 }
+
+export const useSponsors = (): Sponsor[] => useSponsorList().list
 
 /**
  * What a sponsor's link needs to be counted: its href with utm_source=vnlogos, a ref that reports the
