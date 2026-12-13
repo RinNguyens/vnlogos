@@ -57,5 +57,7 @@
     { "pattern": "vnlogos.com", "custom_domain": true },
     { "pattern": "www.vnlogos.com", "custom_domain": true }
   ],
-  "workers_dev": true
+  // Served on vnlogos.com only: a second address on workers.dev would skip the zone's own rules and
+  // duplicate every page. The SePay webhook points at vnlogos.com (worker/README.md).
+  "workers_dev": false
 }

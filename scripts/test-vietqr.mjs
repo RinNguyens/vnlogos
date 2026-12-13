@@ -28,6 +28,15 @@ test("account is cleaned, bad input gives null", () => {
   assert.equal(vietqr({ bank: "vcb", account: "12" }), null)
   assert.equal(vietqr({ bank: "vcb", account: "0123456789012345678901" }), null)
   assert.equal(vietqr({ bank: "nope", account: "0123456789" }), null)
+  for (const bank of ["toString", "constructor", "__proto__", "hasOwnProperty"]) assert.equal(vietqr({ bank, account: "0123456789" }), null, bank)
+})
+
+test("amount: whole đồng up to 13 digits; nothing below 1, no code above", () => {
+  const amount = (a) => { const s = vietqr({ bank: "vcb", account: "0123456789", amount: a }); return s && (readTlv(s)["54"] ?? "") }
+  assert.equal(amount(2.5), "3")
+  assert.equal(amount(9_999_999_999_999), "9999999999999")
+  for (const a of [undefined, 0, 0.4, -5, NaN, -Infinity]) assert.equal(amount(a), "", String(a))
+  for (const a of [Infinity, 1e13, 1e21]) assert.equal(amount(a), null, String(a))
 })
 
 test("note is folded to ASCII and cut to 25 characters", () => {
