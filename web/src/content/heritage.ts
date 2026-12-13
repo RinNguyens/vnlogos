@@ -1,6 +1,7 @@
-// The Di sản packs as the site sells them: tiers, prices and one Polar checkout per province for the
-// Personal tier. Data: extra/pro/pro.json (written by premium/heritage/tools/publish_pro.py; edit
-// tiers and checkout links there). Previews are served from the private R2 bucket at /art/pro/.
+// The Di sản packs as the site sells them: tiers and prices, paid by VietQR on /di-san/pay/
+// (worker/heritage.js). Data: extra/pro/pro.json (written by premium/heritage/tools/publish_pro.py;
+// edit tiers there; its Polar checkout links are no longer used). Previews are served from the
+// private R2 bucket at /art/pro/.
 import pro from "../../../extra/pro/pro.json"
 import type { Lang } from "@/lib/i18n"
 
@@ -43,12 +44,13 @@ export const batchName = (lang: Lang, e: Edition) => (lang === "vi" ? e.batch : 
 export const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 export const fromPrice = Math.min(...TIERS.map((x) => x.price))
 
-/** The tier sold one province at a time, and its checkout for a province ("" = not on sale yet). */
-export const personalTier = TIERS.find((x) => typeof x.checkout === "object")
-export const regionCheckout = (id: string) =>
-  personalTier && typeof personalTier.checkout === "object" ? (personalTier.checkout[id] ?? "") : ""
-/** A tier with one checkout for everything (Commercial, Extended), or null. */
-export const directCheckout = (t: Tier) => (typeof t.checkout === "string" && t.checkout ? t.checkout : null)
+/** The tier sold one province at a time (Personal); every other tier is every province. */
+export const personalTier = TIERS.find((x) => x.id === "personal")
+/** The tiers that open every province (Commercial, Extended). */
+export const allTiers = TIERS.filter((x) => x !== personalTier && x.price > 0)
+/** The VietQR page for a tier, with the province for Personal, as a SiteLink path. */
+export const payPath = (tier: Tier, edition?: string) =>
+  `di-san/pay/?tier=${tier.id}${tier === personalTier && edition ? `&e=${edition}` : ""}`
 
 export const ART = "/art/pro"
 export const iconSrc = (e: Edition, id: string) => `${ART}/${e.id}/${id}.png`

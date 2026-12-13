@@ -6,7 +6,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import {
-  EDITIONS, TIERS, batchName, USD, areaName, directCheckout, editionById, iconSrc, personalTier, regionCheckout,
+  EDITIONS, allTiers, batchName, USD, areaName, editionById, iconSrc, payPath, personalTier,
   sealSrc, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
 import { maskVar } from "@/lib/data"
@@ -56,13 +56,12 @@ function Province({ e }: { e: Edition }) {
   const t = useT()
   const lang = useLang()
   const vi = lang === "vi"
-  const url = regionCheckout(e.id)
   const at = EDITIONS.indexOf(e)
   const prev = at > 0 ? EDITIONS[at - 1] : undefined
   const next = at < EDITIONS.length - 1 ? EDITIONS[at + 1] : undefined
   const near = EDITIONS.filter((x) => x.area === e.area && x.id !== e.id)
   const free = lines.filter((l) => l.province === e.id)
-  const bigger = TIERS.filter((x) => directCheckout(x))
+  const bigger = allTiers
 
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x">
@@ -106,14 +105,14 @@ function Province({ e }: { e: Edition }) {
               t("React components", "Component React"),
             ].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
           </ul>
-          {url ? (
-            <a href={url} rel="noopener" className="mt-5 flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+          {personalTier ? (
+            <SiteLink to={payPath(personalTier, e.id)} className="mt-5 flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
               {t(`Buy ${e.short}`, `Mua bộ ${e.short}`)} <ArrowRightIcon className="size-4" aria-hidden="true" />
-            </a>
+            </SiteLink>
           ) : (
             <span className="mt-5 flex h-10 items-center justify-center rounded-lg border text-sm text-muted-foreground">{t("Coming soon", "Sắp mở bán")}</span>
           )}
-          <p className="mt-2 text-center text-[11.5px] text-muted-foreground">{t("Card, through Polar. Download right away.", "Trả bằng thẻ qua Polar, tải về ngay.")}</p>
+          <p className="mt-2 text-center text-[11.5px] text-muted-foreground">{t("Bank transfer by VietQR. Download as soon as it arrives.", "Chuyển khoản VietQR, tiền về là tải ngay.")}</p>
 
           {bigger.length > 0 && (
             <div className="mt-5 border-t pt-4">
@@ -121,10 +120,10 @@ function Province({ e }: { e: Edition }) {
               <ul className="mt-2 grid gap-1.5">
                 {bigger.map((x) => (
                   <li key={x.id}>
-                    <a href={directCheckout(x)!} rel="noopener" className="flex items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2 text-[13px] transition-colors hover:border-gold">
+                    <SiteLink to={payPath(x)} className="flex items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2 text-[13px] transition-colors hover:border-gold">
                       <span>{tierName(lang, x)}</span>
                       <b className="font-semibold tabular-nums">{vnd(x.price)}</b>
-                    </a>
+                    </SiteLink>
                   </li>
                 ))}
               </ul>
