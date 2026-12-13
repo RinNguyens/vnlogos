@@ -34,13 +34,16 @@ CREATE TABLE IF NOT EXISTS payments (
 );
 
 -- The cards. live: on the site from from_day to to_day. waiting: paid, logo being redrawn.
--- off: turned off by the owner of vnlogos.
+-- off: turned off by the owner of vnlogos. tagline is the line in Vietnamese, tagline_en in English;
+-- each page falls back to the other when one is empty. A database made before this gets tagline_en
+-- from worker/migrations/2026-12-sponsor-tagline-en.sql, run once.
 CREATE TABLE IF NOT EXISTS sponsors (
   id       TEXT PRIMARY KEY,
   code     TEXT NOT NULL UNIQUE REFERENCES orders(code),
   name     TEXT NOT NULL,
   url      TEXT NOT NULL,
   tagline  TEXT NOT NULL DEFAULT '',
+  tagline_en TEXT NOT NULL DEFAULT '',
   email    TEXT NOT NULL,
   logo     TEXT,
   upload   TEXT,
