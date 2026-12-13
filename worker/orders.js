@@ -66,4 +66,9 @@ export const hex = (b) => [...b].map((x) => x.toString(16).padStart(2, "0")).joi
 export const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 export const vnd = (n) => `${Number(n).toLocaleString("vi-VN")} ₫`;
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/**
+ * One address: no spaces, commas, semicolons, angle brackets or quotes (which would make a list or a
+ * display name of it in a Reply-To), and a host of letters, digits and hyphens. "a@evil.com,.gs25.com.vn"
+ * is two addresses, so it is not one.
+ */
+export const EMAIL = /^[^\s@,;:<>()[\]\\"]{1,64}@(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{1,59})$/i;
