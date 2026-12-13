@@ -173,9 +173,72 @@ test("debit and credit filled in turn are found from the values alone", () => {
 test("a person's own column choice wins over the guess", () => {
   const table = csv("generic-signed.csv");
   const d = detect(table, "");
-  // Reading the balance as the amount gives nonsense, but it is the person's call.
+  // Reading the balance as the amount gives nonsense, but it is the person's call. Balances carry
+  // no minus sign, so the column reads as payments going out.
   const r = readRows(table, { ...d.columns, amount: 3 });
-  assert.equal(r.txns.every((t) => t.dir === "in"), true);
+  assert.equal(r.txns.length, 27);
+  assert.equal(r.txns.every((t) => t.dir === "out"), true);
+});
+
+test("one amount column with no minus sign is money going out; with one, the sign says which way", () => {
+  const rows = parseCsv("14/03/2026\tPOS GS25 NGUYEN TRAI HCM\t45.000\n15/03/2026\tGRAB* A-1 HCM\t62.000");
+  const c = guessFromValues(rows);
+  assert.equal(c.amount, 2);
+  assert.deepEqual(readRows(rows, c).txns.map((t) => [t.amount, t.dir]), [[45000, "out"], [62000, "out"]]);
+  const signed = parseCsv("14/03/2026\tPOS GS25\t-45.000\n15/03/2026\tLUONG THANG 3\t15.000.000");
+  assert.deepEqual(readRows(signed, guessFromValues(signed)).txns.map((t) => t.dir), ["out", "in"]);
+});
+
+test("debit or credit alone, the other column not picked, still reads its lines", () => {
+  const table = csv("pasted.tsv");
+  const c = guessFromValues(table);
+  const debits = readRows(table, { ...c, credit: -1 }).txns;
+  assert.equal(debits.length, 25, "the lines going out");
+  assert.equal(debits.every((t) => t.dir === "out"), true);
+  const credits = readRows(table, { ...c, debit: -1 }).txns;
+  assert.equal(credits.length, 2, "the lines coming in");
+  assert.equal(credits.every((t) => t.dir === "in"), true);
+});
+
+test("a long statement: no call-stack overflow guessing its columns", () => {
+  const table = Array.from({ length: 200_000 }, (_, i) => [`0${(i % 9) + 1}/03/2026`, `POS SHOP ${i}`, "45.000"]);
+  assert.equal(guessFromValues(table).amount, 2);
+});
+
+/** An .xlsx (a ZIP, stored without compression) holding the given XML files. */
+function xlsx(files) {
+  const enc = new TextEncoder(), parts = [], dir = [];
+  let at = 0;
+  for (const [name, text] of Object.entries(files)) {
+    const n = enc.encode(name), d = enc.encode(text);
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true); local.setUint32(18, d.length, true); local.setUint32(22, d.length, true); local.setUint16(26, n.length, true);
+    const central = new DataView(new ArrayBuffer(46));
+    central.setUint32(0, 0x02014b50, true); central.setUint32(20, d.length, true); central.setUint32(24, d.length, true); central.setUint16(28, n.length, true); central.setUint32(42, at, true);
+    parts.push(new Uint8Array(local.buffer), n, d);
+    dir.push(new Uint8Array(central.buffer), n);
+    at += 30 + n.length + d.length;
+  }
+  const size = dir.reduce((s, b) => s + b.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, dir.length / 2, true); end.setUint16(10, dir.length / 2, true); end.setUint32(12, size, true); end.setUint32(16, at, true);
+  const all = [...parts, ...dir, new Uint8Array(end.buffer)];
+  const out = new Uint8Array(all.reduce((s, b) => s + b.length, 0));
+  let p = 0;
+  for (const b of all) { out.set(b, p); p += b.length; }
+  return out;
+}
+const sheet = (rows) => xlsx({ "xl/worksheets/sheet1.xml": `<worksheet><sheetData>${rows}</sheetData></worksheet>` });
+
+test("xlsx: cells without an r attribute follow each other along the row", async () => {
+  const t = await readXlsx(sheet(`<row><c t="inlineStr"><is><t>a</t></is></c><c><v>2</v></c><c t="inlineStr"><is><t>c</t></is></c></row>` +
+    `<row><c r="B2"><v>5</v></c><c><v>6</v></c></row>`));
+  assert.deepEqual(t, [["a", 2, "c"], [null, 5, 6]]);
+});
+
+test("xlsx: a character reference past U+10FFFF reads as U+FFFD instead of throwing", async () => {
+  const t = await readXlsx(sheet(`<row><c r="A1" t="inlineStr"><is><t>&#x110000;&#65;&#x1F600;</t></is></c></row>`));
+  assert.deepEqual(t, [["\ufffdA😀"]]);
 });
 
 test("column labels show letters and header names", () => {

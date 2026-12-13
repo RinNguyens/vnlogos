@@ -56,6 +56,14 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(read_tlv(vietqr("vcb", "0123456789", amount=2.5))["54"], "3")
         self.assertEqual(vietqr("vcb", "0123456789", amount=0), STATIC)
         self.assertEqual(vietqr("vcb", "0123456789", amount=-5), STATIC)
+        self.assertEqual(vietqr("vcb", "0123456789", amount=0.4), STATIC)
+        self.assertEqual(vietqr("vcb", "0123456789", amount=float("nan")), STATIC)
+        self.assertEqual(vietqr("vcb", "0123456789", amount=float("-inf")), STATIC)
+
+    def test_an_amount_the_code_cannot_hold_makes_no_code(self):
+        self.assertEqual(read_tlv(vietqr("vcb", "0123456789", amount=9_999_999_999_999))["54"], "9999999999999")
+        for amount in (float("inf"), 1e13, 1e21):
+            self.assertIsNone(vietqr("vcb", "0123456789", amount=amount), amount)
 
     def test_a_six_digit_bin_works_in_place_of_an_id(self):
         self.assertEqual(vietqr("970436", "0123456789"), STATIC)

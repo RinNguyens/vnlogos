@@ -36,6 +36,9 @@ __all__ = [
 ]
 
 NOTE_MAX = 25
+
+# Largest amount the code carries: its amount tag holds at most 13 characters.
+AMOUNT_MAX = 9_999_999_999_999
 """Longest transfer note, in characters, that the code carries."""
 
 
@@ -133,17 +136,26 @@ def _six_digits(s: str) -> bool:
 
 
 def vietqr(bank: str, account: str, amount: float | None = None, note: str | None = None) -> str | None:
-    """The QR text for a transfer, or ``None`` when the bank or account can't make one.
+    """The QR text for a transfer, or ``None`` when the bank, account or amount can't make one.
 
-    ``bank`` is a vnlogos bank id (``"vcb"``) or a six-digit NAPAS BIN. ``amount`` is whole đồng;
-    leave it out for a stand where the payer types the amount. ``note`` is folded to plain ASCII
-    and cut to 25 characters.
+    ``bank`` is a vnlogos bank id (``"vcb"``) or a six-digit NAPAS BIN. ``amount`` is whole đồng,
+    up to 13 digits; leave it out for a stand where the payer types the amount. ``note`` is folded
+    to plain ASCII and cut to 25 characters.
     """
     bin = _bin_of().get(bank) or (bank if _six_digits(bank) else None)
     account = clean_account(account)
     if not bin or not account_ok(account):
         return None
-    money = str(math.floor(amount + 0.5)) if amount and amount > 0 else ""
+    # Whole đồng, rounded half up as JavaScript does. Nothing, zero or less leaves the amount to the
+    # payer; more than the 13 characters the amount tag holds (inf, 1e21) makes no code.
+    n = 0
+    if amount and math.isfinite(amount):
+        n = math.floor(amount + 0.5)
+    elif amount == math.inf:
+        return None
+    if n > AMOUNT_MAX:
+        return None
+    money = str(n) if n >= 1 else ""
     text = plain(note or "")[:NOTE_MAX].strip()
     merchant = _tlv("00", "A000000727") + _tlv("01", _tlv("00", bin) + _tlv("01", account)) + _tlv("02", "QRIBFTTA")
     body = "".join(

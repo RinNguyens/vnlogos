@@ -159,7 +159,7 @@ function Summary({ points, locale, seen, days, generated, lang }: { points: Poin
       ))}
       {generated && (
         <p className="col-span-3 font-mono text-[11px] leading-snug text-muted-foreground lg:col-span-1">
-          {t("Updated hourly · last at", "Cập nhật mỗi giờ · lần cuối")} {new Date(generated).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}
+          {t("Updated hourly · last at", "Cập nhật mỗi giờ · lần cuối")} {new Date(generated).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh", timeZoneName: "short" })}
         </p>
       )}
     </dl>

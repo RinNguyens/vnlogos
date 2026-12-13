@@ -124,11 +124,12 @@ function Wrapped() {
         </h2>
         <ul className="mt-5 grid max-w-[60em] gap-x-8 gap-y-2 text-[17px] leading-snug sm:grid-cols-3">
           <li><b>{t("No upload.", "Không tải lên.")}</b> {t("The file is read here, on your device.", "File được đọc ngay trên máy bạn.")}</li>
-          <li><b>{t("No server.", "Không máy chủ.")}</b> {t("Nothing in it is sent anywhere, vnlogos included.", "Không gì trong file được gửi đi, kể cả tới vnlogos.")}</li>
+          <li><b>{t("No server.", "Không máy chủ.")}</b> {t("Your lines and amounts are sent nowhere, vnlogos included.", "Các dòng và số tiền không được gửi đi đâu, kể cả tới vnlogos.")}</li>
           <li><b>{t("No analytics on it.", "Không đo đếm nội dung.")}</b> {t("Nothing is saved. Close the tab and it's gone.", "Không lưu lại gì. Đóng tab là mất.")}</li>
         </ul>
         <p className="mt-5 text-[13px] opacity-70">
-          {t("The page itself is counted as one visit, like every page on vnlogos. Nothing from your file is. ", "Bản thân trang được đếm là một lượt xem, như mọi trang trên vnlogos. Không gì từ file của bạn bị đếm. ")}
+          {t("The page itself is counted as one visit, like every page on vnlogos. Nothing from your file is. The logos of your bank and top brands load from vnlogos.com like any image, so its server sees which logos were asked for, never your lines or amounts. ",
+            "Bản thân trang được đếm là một lượt xem, như mọi trang trên vnlogos. Không gì từ file của bạn bị đếm. Logo ngân hàng và các thương hiệu đứng đầu được tải từ vnlogos.com như mọi hình ảnh, nên máy chủ thấy logo nào được tải, nhưng không bao giờ thấy các dòng hay số tiền. ")}
           <SiteLink to="privacy/" className="underline underline-offset-3">{t("Privacy", "Quyền riêng tư")}</SiteLink>
         </p>
       </section>

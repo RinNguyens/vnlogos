@@ -257,7 +257,8 @@ const isData = (row: Cell[] | undefined) => !!row && row.some((c) => parseDate(c
  */
 export function guessFromValues(table: Table): Columns {
   const rows = table.filter((r) => r.filter((c) => str(c)).length >= 2)
-  const width = Math.max(0, ...rows.map((r) => r.length))
+  // A reduce, not Math.max(...rows): spreading a long statement overflows the call stack.
+  const width = rows.reduce((w, r) => Math.max(w, r.length), 0)
   const n = rows.length || 1
   const share = (i: number, ok: (c: Cell | undefined) => boolean) => rows.filter((r) => ok(r[i])).length / n
   const cols = Array.from({ length: width }, (_, i) => ({
@@ -362,21 +363,26 @@ const FOOTER = /\b(so du dau ky|so du cuoi ky|tong cong|tong phat sinh|opening b
 export function readRows(table: Table, c: Columns): Read {
   const body = table.slice(c.header + 1)
   const order = c.date >= 0 ? dateOrder(body.map((r) => r[c.date])) : "dmy"
+  // One amount column with no minus sign anywhere and nothing saying which way is a list of
+  // payments (pasted from a spending export, say): every line is money going out.
+  const signed = c.amount >= 0 && body.some((r) => (parseAmount(r[c.amount]) ?? 0) < 0)
   const txns: Txn[] = []
   let skipped = 0
   body.forEach((r, k) => {
     if (!r.some((v) => str(v))) return
     const date = c.date >= 0 ? parseDate(r[c.date], order) : null
     let amount: number | null = null, dir: Dir = "out"
-    if (c.debit >= 0 && c.credit >= 0) {
-      const d = Math.abs(parseAmount(r[c.debit]) ?? 0), cr = Math.abs(parseAmount(r[c.credit]) ?? 0)
+    // Debit and credit columns, or only one of them (the other left unpicked); else the amount column.
+    const money = (i: number) => (i >= 0 ? Math.abs(parseAmount(r[i]) ?? 0) : 0)
+    if ((c.debit >= 0 && c.credit >= 0) || (c.amount < 0 && (c.debit >= 0 || c.credit >= 0))) {
+      const d = money(c.debit), cr = money(c.credit)
       if (d > 0) { amount = d; dir = "out" } else if (cr > 0) { amount = cr; dir = "in" }
     } else if (c.amount >= 0) {
       const a = parseAmount(r[c.amount])
       if (a) {
         amount = Math.abs(a)
         const way = c.dir >= 0 ? dirOf(r[c.dir]) : null
-        dir = way ?? (a < 0 ? "out" : "in")
+        dir = way ?? (a < 0 || !signed ? "out" : "in")
       }
     }
     const text = c.text >= 0 ? str(r[c.text]).replace(/\s+/g, " ") : ""
