@@ -1,4 +1,4 @@
-// swift-tools-version:5.9
+// swift-tools-version:5.10
 // vnlogos for Apple platforms: data, brand matching and SwiftUI views. Sources and files live in
 // native/ (native/assets is written by `npm run native`); this file sits at the root so Xcode
 // can add the package from https://github.com/RinNguyens/vnlogos.
