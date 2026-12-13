@@ -85,10 +85,20 @@ async function slotsTaken(env) {
   return r?.n ?? 0;
 }
 
-const publicOrder = (o) => ({
-  code: o.code, amount: o.amount, days: o.days, promo: o.promo, status: o.status, paid: o.paid, renews: o.renews || null,
-  qr: qrUrl(o.code, o.amount), bank: offer.bank, content: o.code,
-});
+// A launch-offer order keeps its extra days only if it is paid within this long of being made: else a
+// code taken on the offer's last day could be paid months later, offer and all. Paid later, it is a
+// plain card of card.days (same price), and the owner is told.
+const PROMO_HOLD_MS = 72 * 3600e3;
+const promoCutoff = () => new Date(Date.now() - PROMO_HOLD_MS).toISOString();
+const promoLapsed = (o) => Boolean(o.promo) && o.status === "pending" && o.created < promoCutoff();
+
+const publicOrder = (o) => {
+  const lapsed = promoLapsed(o);
+  return {
+    code: o.code, amount: o.amount, days: lapsed ? offer.card.days : o.days, promo: lapsed ? null : o.promo, status: o.status, paid: o.paid, renews: o.renews || null,
+    qr: qrUrl(o.code, o.amount), bank: offer.bank, content: o.code,
+  };
+};
 
 async function order(req, env, ctx) {
   const ip = req.headers.get("cf-connecting-ip") || "local";
@@ -197,19 +207,25 @@ async function sepay(req, env, ctx) {
   const code = findCode(t, CODE, offer.prefix) || findCode(t, COMMISSION_CODE.re, COMMISSION_CODE.prefix) || findCode(t, HERITAGE_CODE.re, HERITAGE_CODE.prefix);
 
   // One transaction: the transfer is added to its order only if it was not seen before, it is kept, and
-  // the order turns paid once it is paid in full. If any of it fails, none of it happened and SePay's
-  // retry starts over; and two transfers landing at once cannot both find the order still pending.
-  // `o` is the order with this transfer added and before that last step, so o.status is "pending"
-  // exactly when the order was not paid before; o.paid >= o.amount then says this transfer paid it.
-  const at = now();
+  // the order turns paid once it is paid in full (a launch offer paid too late losing its extra days).
+  // If any of it fails, none of it happened and SePay's retry starts over; and two transfers landing
+  // at once cannot both find the order still pending. `o` is the order with this transfer added and
+  // before that last step, so o.status is "pending" exactly when the order was not paid before;
+  // o.paid >= o.amount then says this transfer paid it.
+  const at = now(), cutoff = promoCutoff();
   const [added, fresh] = await env.DB.batch([
     env.DB.prepare("UPDATE orders SET paid = paid + ? WHERE code = ? AND NOT EXISTS (SELECT 1 FROM payments WHERE id = ?) RETURNING *").bind(amount, code, t.id),
     env.DB.prepare("INSERT OR IGNORE INTO payments (id, code, amount, content, at) VALUES (?, ?, ?, ?, ?)").bind(t.id, code, amount, String(t.content || "").slice(0, 300), at),
-    env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ? AND status = 'pending' AND paid >= amount").bind(at, code),
+    env.DB.prepare(`UPDATE orders SET status = 'paid', paid_at = ?,
+        days = CASE WHEN promo IS NOT NULL AND created < ? THEN ? ELSE days END, promo = CASE WHEN created < ? THEN NULL ELSE promo END
+      WHERE code = ? AND status = 'pending' AND paid >= amount`).bind(at, cutoff, offer.card.days, cutoff, code),
   ]);
   if (!fresh.meta.changes || !code) return json({ success: true }); // seen before, or not ours
   const o = added.results?.[0];
   if (!o) return json({ success: true });
+  // The promo a late payment lost (the batch has already set the plain card's days).
+  const lapsed = o.status === "pending" && o.paid >= o.amount && o.promo && o.created < cutoff ? o.promo : null;
+  if (lapsed) Object.assign(o, { days: offer.card.days, promo: null });
   if (o.kind === "commission") {
     await commissionPaid(req, env, ctx, o, t.id, amount);
     return json({ success: true });
@@ -233,7 +249,8 @@ async function sepay(req, env, ctx) {
     ctx.waitUntil(mail(env, {
       to: env.NOTIFY_EMAIL,
       subject: `vnlogos: ${code} đã thanh toán ${vnd(o.paid)}${over ? " (QUÁ SỐ CHỖ)" : ""}`,
-      text: `Đơn thẻ tài trợ ${code} đã nhận ${vnd(o.paid)} (${o.days} ngày${o.promo ? `, mã ${o.promo}` : ""}).\nNgười mua đang được chuyển sang trang điền thông tin.${over ? `\n\nLưu ý: đơn này trả tiền khi ${offer.card.slots} chỗ đều đã có người (hai người cùng mở mã QR). Cần hoàn tiền hoặc hẹn người mua chờ chỗ kế tiếp.` : ""}`,
+      text: `Đơn thẻ tài trợ ${code} đã nhận ${vnd(o.paid)} (${o.days} ngày${o.promo ? `, mã ${o.promo}` : ""}).\nNgười mua đang được chuyển sang trang điền thông tin.` +
+        (lapsed ? `\n\nMã ${lapsed} không còn giữ: đơn tạo lúc ${o.created}, trả sau ${PROMO_HOLD_MS / 3600e3} giờ, nên thẻ chạy ${o.days} ngày như thẻ thường. Muốn giữ ưu đãi cho người này thì sửa days của đơn bằng tay.` : "") + `${over ? `\n\nLưu ý: đơn này trả tiền khi ${offer.card.slots} chỗ đều đã có người (hai người cùng mở mã QR). Cần hoàn tiền hoặc hẹn người mua chờ chỗ kế tiếp.` : ""}`,
     }));
   } else if (o.status === "pending") {
     ctx.waitUntil(mail(env, {

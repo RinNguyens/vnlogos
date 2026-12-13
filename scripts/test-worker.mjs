@@ -213,6 +213,24 @@ test("status: only for the holder of the token", async () => {
 
 // ---------- SePay ----------
 
+test("order: a launch code holds its extra days for 72 hours; paid later, it is a plain card", { skip: !offer.promo }, async () => {
+  const env = fresh();
+  mock.timers.setTime(Date.parse(`${offer.promo.to}T05:00:00Z`));
+  const { order: kept } = await newOrder(env, { promo: offer.promo.code });
+  const { order: late } = await newOrder(env, { promo: offer.promo.code });
+  mock.timers.setTime(Date.now() + 71 * 3600e3);
+  await pay(env, kept);
+  assert.equal(row(env, "orders", kept.code).days, offer.promo.days, "paid in time");
+  mock.timers.setTime(Date.now() + 2 * 3600e3);
+  const st = await (await call(env, `/api/sponsor/status?code=${late.code}&t=${late.token}`)).json();
+  assert.deepEqual([st.days, st.promo], [offer.card.days, null], "the page shows what paying now gets");
+  await pay(env, late);
+  const o = row(env, "orders", late.code);
+  assert.deepEqual([o.status, o.days, o.promo], ["paid", offer.card.days, null]);
+  assert.match(env.mails.at(-1).text, new RegExp(`Mã ${offer.promo.code} không còn giữ`));
+  assert.equal(env.revenue.at(-1).meta.months, 1);
+});
+
 test("sepay: refuses a call it cannot prove is SePay's", async () => {
   const env = fresh();
   const { order } = await newOrder(env);
