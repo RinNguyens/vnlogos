@@ -67,6 +67,8 @@ const CAT_VI: Record<string, string> = {
   "Finance & investing": "Tài chính & đầu tư", "Software & apps": "Phần mềm & ứng dụng", Tech: "Công nghệ",
   Universities: "Đại học", Fashion: "Thời trang", Malls: "Trung tâm thương mại", Jewelry: "Vàng bạc & trang sức",
   Eyewear: "Mắt kính", "Mom & baby": "Mẹ & bé", Pets: "Thú cưng",
+  Conglomerates: "Tập đoàn", "Real estate": "Bất động sản", "Energy & industry": "Năng lượng & công nghiệp",
+  "Food & drinks": "Thực phẩm & đồ uống", "Consumer goods": "Hàng tiêu dùng", Health: "Y tế & dược", Media: "Báo chí", Education: "Giáo dục",
 }
 /** Brand categories are English in the data and stay the filter keys; they show translated. */
 export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : c)
