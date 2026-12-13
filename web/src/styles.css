@@ -353,7 +353,7 @@
 @media (min-width: 1860px) {
   .sr-rail { position: fixed; z-index: 20; top: 84px; left: calc(50% + 590px + 28px); width: min(340px, calc(50vw - 590px - 56px)); max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: none; display: grid; gap: 12px; animation: sr-in .9s cubic-bezier(.16, 1, .3, 1) .5s backwards; }
   .sr-rail::-webkit-scrollbar { display: none; }
-  main:has(.sr-rail) .mn[data-side="right"] { display: none; }
+  :root:has(.sr-rail) .mn[data-side="right"] { display: none; }
 }
 @keyframes sr-in { from { opacity: 0; transform: translateX(24px); } }
 /* Under 1860px the offer floats instead (OfferFloat): bottom-right, across the bottom on a phone. */
