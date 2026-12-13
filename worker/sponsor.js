@@ -198,11 +198,19 @@ async function sepay(req, env, ctx) {
   const amount = Math.round(Number(t.transferAmount) || 0);
   const code = findCode(t, CODE, offer.prefix) || findCode(t, COMMISSION_CODE.re, COMMISSION_CODE.prefix);
 
-  const fresh = await env.DB.prepare("INSERT OR IGNORE INTO payments (id, code, amount, content, at) VALUES (?, ?, ?, ?, ?)")
-    .bind(t.id, code, amount, String(t.content || "").slice(0, 300), now()).run();
+  // One transaction: the transfer is added to its order only if it was not seen before, it is kept, and
+  // the order turns paid once it is paid in full. If any of it fails, none of it happened and SePay's
+  // retry starts over; and two transfers landing at once cannot both find the order still pending.
+  // `o` is the order with this transfer added and before that last step, so o.status is "pending"
+  // exactly when the order was not paid before; o.paid >= o.amount then says this transfer paid it.
+  const at = now();
+  const [added, fresh] = await env.DB.batch([
+    env.DB.prepare("UPDATE orders SET paid = paid + ? WHERE code = ? AND NOT EXISTS (SELECT 1 FROM payments WHERE id = ?) RETURNING *").bind(amount, code, t.id),
+    env.DB.prepare("INSERT OR IGNORE INTO payments (id, code, amount, content, at) VALUES (?, ?, ?, ?, ?)").bind(t.id, code, amount, String(t.content || "").slice(0, 300), at),
+    env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ? AND status = 'pending' AND paid >= amount").bind(at, code),
+  ]);
   if (!fresh.meta.changes || !code) return json({ success: true }); // seen before, or not ours
-
-  const o = await env.DB.prepare("UPDATE orders SET paid = paid + ? WHERE code = ? RETURNING *").bind(amount, code).first();
+  const o = added.results?.[0];
   if (!o) return json({ success: true });
   if (o.kind === "commission") {
     await commissionPaid(req, env, ctx, o, t.id, amount);
@@ -214,10 +222,8 @@ async function sepay(req, env, ctx) {
     meta: { months: Math.round(o.days / 30) || 1, promo: o.promo || null },
   }).catch((e) => console.error("minkview", e)));
   if (o.status === "pending" && o.paid >= o.amount && o.renews) {
-    await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ?").bind(now(), code).run();
     ctx.waitUntil(renewed(req, env, o));
   } else if (o.status === "pending" && o.paid >= o.amount) {
-    await env.DB.prepare("UPDATE orders SET status = 'paid', paid_at = ? WHERE code = ?").bind(now(), code).run();
     // The paid order holds a slot from now on, so the count pages show must be read again.
     ctx.waitUntil(dropCache(new URL(req.url).origin));
     // Two buyers can have a QR open for the last slot and both pay: the owner is told, to refund or queue one.
@@ -294,6 +300,9 @@ async function submit(req, env, ctx, url) {
     logo = old?.status === "live" && old.logo ? old.logo : "";
   } else if (old?.logo) {
     logo = old.logo;
+  } else if (upload) {
+    // Waiting for the redraw of the file sent before: only the card's lines change, and it keeps waiting.
+    logo = "";
   } else {
     return fail(400, "nologo");
   }
@@ -314,7 +323,9 @@ async function submit(req, env, ctx, url) {
   const manage = `${SITE}${o.lang === "en" ? "" : "/vi"}/sponsor/done/?code=${o.code}&t=${o.token}`;
   const off = `${SITE}/hooks/sponsor-off?id=${id}&sig=${await sign(env, `off:${id}`)}`;
   const what = live && attachment ? `Thẻ vẫn chạy với logo cũ (${from} → ${to}); người mua gửi logo mới, file đính kèm. Vẽ xong, thêm vào thư viện rồi báo họ mở link quản lý để chọn.`
-    : live ? `Thẻ đã lên: ${from} → ${to}, logo ${SITE}${logo}` : "Chờ vẽ lại logo: file đính kèm. Vẽ xong, thêm vào thư viện rồi báo người mua mở lại link quản lý để chọn logo.";
+    : live ? `Thẻ đã lên: ${from} → ${to}, logo ${SITE}${logo}`
+    : !attachment ? `Người mua sửa thông tin thẻ; logo vẫn chờ vẽ lại từ file đã gửi trước (R2: ${upload}).`
+    : "Chờ vẽ lại logo: file đính kèm. Vẽ xong, thêm vào thư viện rồi báo người mua mở lại link quản lý để chọn logo.";
   ctx.waitUntil(mail(env, {
     to: env.NOTIFY_EMAIL,
     replyTo: email,

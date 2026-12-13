@@ -117,7 +117,7 @@ async function event(req, env) {
     e = JSON.parse(text);
   } catch { return none; }
   const a = String(e.a || ""), id = String(e.id || ""), p = String(e.p || "/"), r = String(e.r || "");
-  if (!ACTIONS.has(a) || !/^(line:)?[a-z0-9-]{0,64}$/.test(id) || !/^\/[\w\-/.]{0,160}$/.test(p) || !/^[a-z0-9.-]{0,80}$/.test(r)) return none;
+  if (!ACTIONS.has(a) || !/^((line|tech):)?[a-z0-9-]{0,64}$/.test(id) || !/^\/[\w\-/.]{0,160}$/.test(p) || !/^[a-z0-9.-]{0,80}$/.test(r)) return none;
   env.EVENTS?.writeDataPoint({
     blobs: [a, id, p, r === "vnlogos.com" || r === "www.vnlogos.com" ? "" : r, req.cf?.country || ""],
     doubles: [1],
