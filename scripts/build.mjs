@@ -524,7 +524,7 @@ export interface Transfer {
   bank: BankId | (string & {});
   /** Account number: letters and digits, 4 to 19 once spaces, dots and dashes are taken out. */
   account: string;
-  /** Whole đồng; leave out for a stand where the payer types the amount. */
+  /** Whole đồng, up to 13 digits (more makes no code); leave out for a stand where the payer types the amount. */
   amount?: number;
   /** Transfer note, shown to the payer and the receiver. Folded to plain ASCII, up to 25 characters. */
   note?: string;

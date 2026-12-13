@@ -46,6 +46,12 @@ export function SiteHeader() {
   const theme = useTheme()
   const stars = useStars()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  // The other language keeps the query (?code=&t= on an order's page). Added after the first render:
+  // prerendered pages have none, and the hydrated link must match them.
+  const searchStr = useRouterState({ select: (s) => s.location.searchStr })
+  const [query, setQuery] = useState("")
+  useEffect(() => setQuery(searchStr), [searchStr])
+  const other = otherLang(lang, pathname) + query
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
   const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/di-san/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/li-xi/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
@@ -79,7 +85,7 @@ export function SiteHeader() {
             {(["en", "vi"] as const).map((code) => code === lang ? (
               <span key={code} aria-current="true" lang={code} className="rounded-md bg-accent px-2 py-1 text-foreground">{code.toUpperCase()}</span>
             ) : (
-              <a key={code} href={otherLang(lang, pathname)} hrefLang={code} lang={code} className="rounded-md px-2 py-1 text-muted-foreground hover:text-foreground">{code.toUpperCase()}</a>
+              <a key={code} href={other} hrefLang={code} lang={code} className="rounded-md px-2 py-1 text-muted-foreground hover:text-foreground">{code.toUpperCase()}</a>
             ))}
           </nav>
           {/* SenUI Theme Reveal: the new theme spreads from the button as a growing circle. */}
@@ -104,7 +110,7 @@ export function SiteHeader() {
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label={t("Main", "Chính")}>
                 {nav.map(([s, to, l]) => link(s, to, l, "text-base"))}
-                <a href={otherLang(lang, pathname)} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
+                <a href={other} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
                 <a href={REPO} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">GitHub{stars !== null ? ` · ${starText(stars)} ★` : ""}</a>
               </nav>
             </SheetContent>

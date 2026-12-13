@@ -13,6 +13,9 @@ export const bankByBin = Object.fromEntries(vietqrBanks.map((b) => [b.bin, b.id]
 /** Longest transfer note, in characters, that the code carries. */
 export const NOTE_MAX = 25;
 
+// Largest amount the code carries: its amount tag holds at most 13 characters.
+const AMOUNT_MAX = 9_999_999_999_999;
+
 const tlv = (id, value) => `${id}${String(value.length).padStart(2, "0")}${value}`;
 
 /** CRC-16/CCITT-FALSE (poly 0x1021, start 0xFFFF) of the UTF-8 bytes, as four upper-case hex digits. */
@@ -41,12 +44,17 @@ export function accountOk(s) {
   return /^[0-9A-Z]{4,19}$/.test(cleanAccount(s));
 }
 
-/** The QR text for a transfer, or null when the bank or account can't make one. */
+/** The QR text for a transfer, or null when the bank, account or amount can't make one. */
 export function vietqr(t) {
-  const bin = BIN[t.bank] ?? (/^\d{6}$/.test(t.bank) ? t.bank : undefined);
+  // Own keys only: "toString" is no bank.
+  const bin = (Object.hasOwn(BIN, t.bank) ? BIN[t.bank] : undefined) ?? (/^\d{6}$/.test(t.bank) ? t.bank : undefined);
   const account = cleanAccount(t.account);
   if (!bin || !accountOk(account)) return null;
-  const amount = t.amount && t.amount > 0 ? String(Math.round(t.amount)) : "";
+  // Whole đồng. Nothing, zero or less (after rounding) leaves the amount to the payer; more than the
+  // code holds (Infinity, 1e21) makes no code rather than a wrong one.
+  const n = Math.round(Number(t.amount) || 0);
+  if (n > AMOUNT_MAX) return null;
+  const amount = n >= 1 ? String(n) : "";
   const note = plain(t.note ?? "").slice(0, NOTE_MAX).trim();
   const merchant = tlv("00", "A000000727") + tlv("01", tlv("00", bin) + tlv("01", account)) + tlv("02", "QRIBFTTA");
   const body = [
