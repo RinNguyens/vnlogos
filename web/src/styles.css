@@ -360,7 +360,10 @@ html:not(.dark) .sen-reveal.th-sync .sen-reveal-rays { transform: none; opacity:
    The margin note on that side steps aside for it. */
 .sr-rail { display: none; }
 @media (min-width: 1860px) {
-  .sr-rail { position: fixed; z-index: 20; top: 84px; left: calc(50% + 590px + 28px); width: min(340px, calc(50vw - 590px - 56px)); max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: none; display: grid; gap: 12px; animation: sr-in .9s cubic-bezier(.16, 1, .3, 1) .5s backwards; }
+  .sr-rail { position: fixed; z-index: 20; top: 84px; left: calc(50% + 590px + 28px); width: min(340px, calc(50vw - 590px - 56px)); max-height: calc(100vh - 100px); overflow-y: auto; scrollbar-width: none; display: grid; gap: 12px; animation: sr-in .9s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
+  /* Hidden until the sponsor list has settled (data-ready, useSponsorList), so the rail slides in
+     once with every row instead of growing by a few rows halfway through its entrance. */
+  .sr-rail:not([data-ready]) { visibility: hidden; animation: none; }
   .sr-rail::-webkit-scrollbar { display: none; }
   :root:has(.sr-rail) .mn[data-side="right"] { display: none; }
 }
