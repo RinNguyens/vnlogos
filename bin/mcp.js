@@ -3,7 +3,7 @@
 // written by hand to keep the package free of dependencies. The tools wrap what the CLI does
 // (bin/catalog.js) and the package's matchBrand(); nothing here calls the network.
 import { existsSync, statSync } from "node:fs";
-import { isAbsolute, join, relative } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { UsageError, addComponents, byId, files, find, kinds, lineEntries, meta, near, pkgDir, posix, record, search } from "./catalog.js";
 
@@ -67,14 +67,15 @@ const tools = [
         project: { type: "string", description: "Absolute path of the app's folder (where its package.json is)." },
         framework: { type: "string", enum: ["react", "vue", "svelte"], description: "Default: what package.json depends on, else React." },
         language: { type: "string", enum: ["ts", "js"], description: "Default: ts when the project has a tsconfig.json, else js." },
-        dir: { type: "string", description: "Folder for the components, relative to project. Default as described above." },
+        dir: { type: "string", description: "Folder for the components, relative to project and inside it. Default as described above." },
         overwrite: { type: "boolean", default: false, description: "Replace component files that already exist." },
         lines: { type: "boolean", default: false, description: "Take the line icon when an id is also a dish (bun-bo-hue, mi-quang)." },
       },
       required: ["ids", "project"],
       additionalProperties: false,
     },
-    annotations: { title: "Add logo components", readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    // Destructive only with overwrite (it replaces component files it wrote before), but the hint is per tool.
+    annotations: { title: "Add logo components", readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
   },
   {
     name: "match",
@@ -148,12 +149,18 @@ const run = {
     if (framework && !["react", "vue", "svelte"].includes(framework)) throw new ArgError("framework must be react, vue or svelte.");
     const language = optional(args, "language", "string");
     if (language && !["ts", "js"].includes(language)) throw new ArgError("language must be ts or js.");
+    // Files go inside the project the client named, never next to it or above it.
+    const dir = optional(args, "dir", "string");
+    if (dir !== undefined && (isAbsolute(dir) || !inside(project, resolve(project, dir)))) {
+      throw new ArgError("dir must be a folder inside project, relative to it.");
+    }
     let done;
     try {
       done = addComponents(ids, {
         cwd: project,
+        root: project,
         framework,
-        dir: optional(args, "dir", "string"),
+        dir,
         ts: language ? language === "ts" : undefined,
         overwrite: optional(args, "overwrite", "boolean") ?? false,
         lines: optional(args, "lines", "boolean") ?? false,
@@ -246,11 +253,24 @@ export async function handle(msg) {
   }
 }
 
+/** `path` is `root` or a folder or file under it. */
+const inside = (root, path) => { const r = relative(root, path); return r === "" || (!r.startsWith("..") && !isAbsolute(r)); };
+
+/** The longest line read before it is answered as a parse error: no request comes near it. */
+const MAX_LINE = 4 << 20;
+
 /** Reads newline-delimited JSON-RPC from `input` and writes the answers to `output`, in order. */
 export function serve({ input = process.stdin, output = process.stdout } = {}) {
   let buffer = "";
   let queue = Promise.resolve();
   const send = (msg) => { if (msg) output.write(JSON.stringify(msg) + "\n"); };
+  // One request that fails in a way handle() did not catch must not stop the ones after it.
+  const next = (line) => {
+    queue = queue.then(() => take(line)).catch((e) => {
+      process.stderr.write(`vnlogos mcp: ${e?.stack || e}\n`);
+      send(failure(null, -32603, "Internal error"));
+    });
+  };
   const take = async (line) => {
     let msg;
     try {
@@ -271,12 +291,16 @@ export function serve({ input = process.stdin, output = process.stdout } = {}) {
     while ((nl = buffer.indexOf("\n")) !== -1) {
       const line = buffer.slice(0, nl).trim();
       buffer = buffer.slice(nl + 1);
-      if (line) queue = queue.then(() => take(line));
+      if (line) next(line);
+    }
+    if (buffer.length > MAX_LINE) {
+      buffer = "";
+      queue = queue.then(() => send(failure(null, -32700, "Parse error: line too long")));
     }
   });
   input.on("end", () => {
     const line = buffer.trim();
-    if (line) queue = queue.then(() => take(line));
+    if (line) next(line);
     queue.then(() => { if (output !== process.stdout) output.end?.(); });
   });
   process.stderr.write(`vnlogos ${meta.version} MCP server on stdio · tools: ${tools.map((t) => t.name).join(", ")}\n`);

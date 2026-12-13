@@ -215,7 +215,8 @@ export const LineIcon = defineComponent({
 /**
  * Tech logo: a programming language, framework, cloud or dev tool. `variant="icon"` (default) is
  * the colour SVG, `"dark"` the version for dark backgrounds, `"mono"` one colour (the text colour,
- * or `color`) through a CSS mask.
+ * or `color`) through a CSS mask. A logo with no one-colour file (javascript, php, zod…) shows its
+ * colour icon instead: masking that would fill its whole outline.
  * <TechLogo tech="python" :size="32" />  ·  <TechLogo tech="github" variant="mono" color="#fff" />
  */
 export const TechLogo = defineComponent({
@@ -235,7 +236,8 @@ export const TechLogo = defineComponent({
       if (!entry) return null;
       const size = px(props.size);
       const url = props.src || logoUrl(entry, base(), props.variant);
-      if (props.variant === "mono") {
+      // No one-colour file: the colour icon, since a mask of it would be a filled outline.
+      if (props.variant === "mono" && (props.src || entry.logos.mono)) {
         const mask = `${cssUrl(url)} center / contain no-repeat`;
         return h("span", {
           role: "img",

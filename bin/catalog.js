@@ -160,8 +160,9 @@ function ensureDir(dir, cwd) {
  * resolved from `cwd`. Ids that are unknown or have no file come back in `problems`, in order;
  * every other id is in `results`, "written" or "kept" (the file was there and `overwrite` is off).
  */
-export function addComponents(ids, { cwd = process.cwd(), framework, dir, ts, overwrite = false, lines = false } = {}) {
-  const root = projectRoot(cwd);
+export function addComponents(ids, { cwd = process.cwd(), root: given, framework, dir, ts, overwrite = false, lines = false } = {}) {
+  // The CLI looks up from cwd for the nearest package.json; the MCP server names the project itself.
+  const root = given ?? projectRoot(cwd);
   const fw = framework || detectFramework(root);
   if (!["react", "vue", "svelte"].includes(fw)) throw new UsageError(`Unknown framework "${fw}": pick react, vue or svelte.`);
   // SvelteKit and Nuxt keep a generated tsconfig in .svelte-kit/ or .nuxt/ that the root one extends.

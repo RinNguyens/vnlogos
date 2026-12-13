@@ -391,6 +391,24 @@ test("React AddressPicker renders an accessible pair of comboboxes", { skip: (!r
   }
 });
 
+test("React TechLogo mono: masked where there is a one-colour file, the colour icon where there is none", { skip: (!reactPaths && "no react in web/node_modules") || (typeof registerHooks !== "function" && "needs Node 22.15+") }, async () => {
+  const hooks = registerHooks({
+    resolve: (specifier, context, next) => (specifier === "react" ? { url: pathToFileURL(reactPaths.react).href, format: "commonjs", shortCircuit: true } : next(specifier, context)),
+  });
+  try {
+    const React = webRequire("react");
+    const { renderToString } = webRequire("react-dom/server");
+    const { TechLogo } = await import(pathToFileURL(join(root, "dist/react.js")).href);
+    const python = renderToString(React.createElement(TechLogo, { tech: "python", variant: "mono" }));
+    assert.match(python, /^<span role="img" aria-label="Python"[^>]*mask:url\(&quot;\/logos\/tech\/python-mono\.svg/);
+    const js = renderToString(React.createElement(TechLogo, { tech: "javascript", variant: "mono" }));
+    assert.match(js, /<img src="\/logos\/tech\/javascript\.svg" alt="JavaScript"/, "no mask that would fill its square");
+    assert.doesNotMatch(js, /mask/);
+  } finally {
+    hooks.deregister();
+  }
+});
+
 // Svelte: the .svelte files ship as source and the app compiles them. There is no Svelte compiler
 // in the repo, so this runs the rules the two files share (dist/svelte/picker.js, plain JS) and
 // checks the files are wired the way the React and Vue pickers are.

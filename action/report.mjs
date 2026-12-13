@@ -15,10 +15,19 @@ export const marker = (path = ".") => `<!-- vnlogos-check${path && path !== "." 
 /** The rows `vnlogos check --json` reports as out of date: a changed logo, or one vnlogos removed. */
 export const stale = (report) => (report.files || []).filter((f) => f.state === "outdated" || f.state === "removed");
 
-const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+// File and folder names come from the pull request, so they are text: no table breaks, no HTML.
+const cell = (s) => String(s ?? "").replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ").replace(/</g, "&lt;");
 const code = (s) => (String(s).includes("`") ? cell(s) : `\`${cell(s)}\``);
 const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const changesLink = (v) => (v ? `[${v}](${CHANGES}#v${encodeURIComponent(v)})` : "");
+
+/** Lines in a code block whose fence is longer than any run of backticks in them, so none can close it early. */
+function fence(lines, lang = "") {
+  const one = lines.map((l) => String(l).replace(/[\r\n]+/g, " "));
+  const longest = Math.max(2, ...one.map((l) => Math.max(0, ...(l.match(/`+/g) || []).map((m) => m.length))));
+  const f = "`".repeat(longest + 1);
+  return [f + lang, ...one, f];
+}
 
 function todo(f) {
   if (f.state === "removed") return "removed from vnlogos: delete this file";
@@ -61,7 +70,7 @@ export function render(report, { path = ".", for: where = "summary" } = {}) {
     out.push(`${rows.length === 1 ? "This file uses a logo" : "These files use logos"} that a newer vnlogos release changed or removed. ` +
       `vnlogos ${version} has the current ${rows.length === 1 ? "one" : "ones"}.`, "");
     out.push(table(rows));
-    if (report.update?.length) out.push("", "Update with:", "", "```sh", ...report.update, "```");
+    if (report.update?.length) out.push("", "Update with:", "", ...fence(report.update, "sh"));
     const gone = rows.filter((f) => f.delete).length;
     if (gone) out.push("", `${report.update?.length ? "Then delete" : "Delete"} the ${gone === 1 ? "file" : `${gone} files`} marked “delete” above.`);
   }
@@ -143,10 +152,17 @@ export function github({ token, repo, api = "https://api.github.com", fetch = gl
   };
 }
 
+/**
+ * Who may have written this action's comment: a bot (the workflow's own token posts as
+ * github-actions[bot], an app token as its app) or someone with write access (a personal token).
+ * Anyone else could paste the marker into a comment of their own to stop the real one updating.
+ */
+const trusted = (c) => c.user?.type === "Bot" || ["OWNER", "MEMBER", "COLLABORATOR"].includes(c.author_association);
+
 /** The earlier comment this action left for `path`, if any (the newest, should there be more). */
 export async function findComment(client, issue, path) {
   const tag = marker(path);
-  const mine = (await client.list(issue)).filter((c) => typeof c.body === "string" && c.body.includes(tag));
+  const mine = (await client.list(issue)).filter((c) => typeof c.body === "string" && c.body.includes(tag) && trusted(c));
   return mine.at(-1) || null;
 }
 

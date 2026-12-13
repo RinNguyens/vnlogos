@@ -115,6 +115,9 @@ for (const mod of [esm, cjs]) {
   // React-only so far.
   assert.ok(readFileSync(join(pkgDir, "dist/react.js"), "utf8").includes("export function BankMarquee("), "react BankMarquee");
   assert.ok(readFileSync(join(pkgDir, "dist/react.d.ts"), "utf8").includes("export declare function BankMarquee("), "react BankMarquee types");
+  const vueTypes = readFileSync(join(pkgDir, "dist/vue.d.ts"), "utf8");
+  assert.match(vueTypes, /AddressPicker: DefineSetupFnComponent<AddressPickerProps, \{\n  "update:modelValue": [\s\S]*?change: \(value: AddressValue, entries:/, "vue AddressPicker emits are typed");
+  assert.match(vueTypes, /LogoProvider: DefineSetupFnComponent<\{ baseUrl: string \}, \{\}, SlotsType<\{ default\?/, "vue LogoProvider default slot is typed");
   const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
   const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
   for (const n of names) {
@@ -347,7 +350,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   symlinkSync(join(pkgDir, "logos"), join(pkg, "logos"), "dir");
   cpSync(join(pkgDir, "dist/meta.json"), join(pkg, "dist/meta.json"));
   cpSync(join(pkgDir, "package.json"), join(pkg, "package.json")); // "type": "module" for bin/
-  const oldVcb = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old vcb</title></svg>');
+  const oldVcb = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg">\n  <title>old vcb</title>\n</svg>\n');
   const oldPho = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old pho</title></svg>');
   const oldGone = Buffer.from("old logo of a shop that asked to be removed");
   const oldKhue = '<svg viewBox="0 0 24 24"><title>Khuê Văn Các</title><path d="M4 4h16"/></svg>';
@@ -402,6 +405,15 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   rmSync(join(app, "public/logos/banks/vcb.png"));
   rmSync(join(app, "src/old-logo.png"));
   exits(run("check"), 0, "the update commands fix it");
+  // The same files checked out with CRLF line ends (git on Windows): still known, current or old.
+  const crlf = (f, b) => writeFileSync(f, b.toString("utf8").replace(/\r?\n/g, "\r\n"));
+  const stateOf = (f) => JSON.parse(run("check", "--json").stdout.toString()).files.find((x) => x.file === f)?.state;
+  const copied = join(app, "public/logos/banks/vcb.svg");
+  assert.ok(readFileSync(copied).includes(10), "the shipped SVG has line ends to turn into CRLF");
+  crlf(copied, readFileSync(copied));
+  assert.equal(stateOf("public/logos/banks/vcb.svg"), "ok", "a current SVG with CRLF line ends is up to date");
+  crlf(copied, oldVcb);
+  assert.equal(stateOf("public/logos/banks/vcb.svg"), "outdated", "an old SVG with CRLF line ends is out of date");
   assert.equal(run("check", "nope").status, 1, "check needs a real folder");
   rmSync(tmp, { recursive: true, force: true });
   console.log(`ok · changes in ${versions.length} releases, ${Object.keys(changes.past).length} replaced files; CLI check`);
@@ -453,6 +465,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.deepEqual(tools.map((t) => t.name).sort(), ["add", "info", "match", "search"]);
   for (const t of tools) assert.ok(t.description.length > 50 && t.inputSchema.type === "object" && t.annotations, `${t.name} schema`);
   assert.equal(tools.filter((t) => t.annotations.readOnlyHint).length, 3, "only add writes");
+  assert.equal(tools.find((t) => t.name === "add").annotations.destructiveHint, true, "add can replace files (overwrite)");
 
   // search: the same rows as `list --json`, cut to limit.
   const listed = JSON.parse(execFileSync("node", [join(pkgDir, "bin/vnlogos.js"), "list", "hue", "--json"]).toString());
@@ -485,6 +498,16 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.equal(read(join(project, "src/components/logos/HsbcLogo.vue"), "utf8"), "mine", "add keeps existing files");
   const react = await data("add", { ids: ["python"], project, framework: "react", language: "ts", dir: "ui/logos" });
   assert.ok(existsSync(join(project, "ui/logos/python.tsx")) && react.written[0].component === "PythonLogo", "framework, language, dir");
+  for (const dir of ["../outside", "ui/../../outside", tmpdir()]) {
+    assert.ok((await call("add", { ids: ["vcb"], project, dir })).isError, `dir ${dir} must stay inside project`);
+  }
+  assert.ok(!existsSync(join(project, "../outside")), "nothing written next to the project");
+  // A folder without its own package.json is still the project: nothing goes into the one above it.
+  const sub = join(project, "packages/site");
+  mkdir(sub, { recursive: true });
+  const nested = await data("add", { ids: ["vcb"], project: sub, framework: "react", language: "js" });
+  assert.equal(nested.written[0].file, "components/logos/vcb.jsx");
+  assert.ok(existsSync(join(sub, "components/logos/vcb.jsx")));
   assert.ok((await call("add", { ids: ["vcb"], project: "relative/path" })).isError, "project must be absolute");
   assert.ok((await call("add", { ids: ["vcb"], project: join(project, "package.json") })).isError, "project must be a folder");
 

@@ -44,7 +44,7 @@ export function App() {
       framer.notify("You need edit access to this project to add logos.", { variant: "warning" })
       return
     }
-    setBusy(item.id)
+    setBusy(item.key)
     try {
       await insert(item, size)
       framer.notify(`${item.name} added`, { variant: "success", durationMs: 1500 })
@@ -106,8 +106,8 @@ export function App() {
           </p>
         )}
         {found.slice(0, SHOWN).map((it) => (
-          <div key={it.id} className="item" aria-busy={busy === it.id}>
-            <button type="button" className="pick" title={`Add ${it.name}`} onClick={() => add(it)} disabled={busy === it.id}>
+          <div key={it.key} className="item" aria-busy={busy === it.key}>
+            <button type="button" className="pick" title={`Add ${it.name}`} onClick={() => add(it)} disabled={busy === it.key}>
               <span className={`pic${it.kind === "line" ? " line" : ""}${it.full ? " full" : ""}`}>
                 <img loading="lazy" alt="" src={fileUrl(it.thumb)} draggable={false} />
               </span>

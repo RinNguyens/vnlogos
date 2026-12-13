@@ -95,7 +95,7 @@ function fakeGitHub({ comments = [], status } = {}) {
       return reply(200, comments.slice((page - 1) * per, page * per));
     }
     if (init.method === "POST" && /^\/repos\/me\/app\/issues\/\d+\/comments$/.test(u.pathname)) {
-      const c = { id: next++, body: JSON.parse(init.body).body, html_url: `https://github.com/me/app/pull/7#issuecomment-${next}` };
+      const c = { id: next++, body: JSON.parse(init.body).body, html_url: `https://github.com/me/app/pull/7#issuecomment-${next}`, user: { login: "github-actions[bot]", type: "Bot" }, author_association: "NONE" };
       comments.push(c);
       return reply(201, c);
     }
@@ -112,12 +112,26 @@ function fakeGitHub({ comments = [], status } = {}) {
 test("finds its comment past the first page of 100", async () => {
   const comments = Array.from({ length: 130 }, (_, i) => ({ id: i + 1, body: `chatter ${i}` }));
   comments[120].body = `${marker(".")}\nold`;
+  comments[120].user = { login: "github-actions[bot]", type: "Bot" };
+  // Someone without write access pastes the marker later on: it is not taken for the action's comment.
+  comments[125] = { id: 126, body: `${marker(".")}\nmine now`, user: { login: "someone", type: "User" }, author_association: "CONTRIBUTOR" };
   const gh = fakeGitHub({ comments });
   const client = github({ token: "t", repo: "me/app", fetch: gh.fetch });
   assert.equal((await findComment(client, 7, ".")).id, 121);
   assert.deepEqual(gh.calls.map((c) => c.path), ["/repos/me/app/issues/7/comments?per_page=100&page=1", "/repos/me/app/issues/7/comments?per_page=100&page=2"]);
   assert.equal(gh.calls[0].auth, "Bearer t");
   assert.equal(await findComment(client, 7, "apps/web"), null, "another folder's marker is another comment");
+});
+
+test("file names from the pull request cannot break the table or the code block", () => {
+  const evil = { version: "0.8.0", upToDate: 0, update: ["npx vnlogos add vcb --dir 'a\n```\n<img src=x onerror=alert(1)>'"],
+    files: [{ file: "src/a|b\n<script>.tsx", state: "outdated", kind: "bank", id: "vcb", name: "Vietcombank", changed: "0.8.0" }] };
+  const md = render(evil, { for: "comment" });
+  const [rows, block] = md.split("Update with:");
+  assert.ok(!rows.includes("<script>"), "no raw HTML from names in the table");
+  assert.match(rows, /src\/a\\\|b &lt;script>\.tsx/);
+  // In a code block HTML is only text; what matters is that the block cannot be closed early.
+  assert.match(block, /\n````sh\nnpx vnlogos add vcb --dir 'a ``` <img src=x onerror=alert\(1\)>'\n````\n/, "one line, in a fence longer than the backticks inside");
 });
 
 test("one sticky comment: posted, edited, left alone, resolved", async () => {
