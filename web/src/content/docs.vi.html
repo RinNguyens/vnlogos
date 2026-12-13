@@ -40,13 +40,11 @@
 
     <h2 id="getting-started">Bắt đầu nhanh</h2>
     <p>Cách nhanh nhất: thêm logo vào dự án React dưới dạng component.</p>
-    <pre class="x" data-title="Terminal">npx vnlogos add vcb highlands</pre>
-    <p>Lệnh này ghi <code>components/logos/vcb.tsx</code> và <code>components/logos/highlands.tsx</code>. Mỗi file chứa logo dạng data URI, nên không cần chép hay cấu hình gì thêm.</p>
-    <pre class="x" data-title="page.tsx" data-lang="js">import { VcbLogo } from "@/components/logos/vcb";
-import { HighlandsLogo } from "@/components/logos/highlands";
+    <pre class="x" data-title="Terminal">npx vnlogos add {{START_ADD}}</pre>
+    <p>Lệnh này ghi {{START_FILES}}. Mỗi file chứa logo dạng data URI, nên không cần chép hay cấu hình gì thêm.{{START_NOTE}}</p>
+    <pre class="x" data-title="page.tsx" data-lang="js">{{START_IMPORTS}}
 
-&lt;VcbLogo height={24} /&gt;
-&lt;HighlandsLogo size={40} /&gt;</pre>
+{{START_TAGS}}</pre>
     <p>Dùng Vue hay Svelte? Cùng lệnh đó sẽ ghi file <code>.vue</code> hoặc <code>.svelte</code>, và gói có sẵn <a href="#vue-svelte">component cho cả hai</a>. Với iOS hay Android, dùng <a href="#native">Swift package hoặc thư viện Android</a>; với Python, dùng <a href="#python">gói Python</a>. Framework khác thì cài <a href="#install">gói npm</a> để lấy file và dữ liệu, hoặc dẫn file từ <a href="#cdn">CDN</a>. Mỗi logo còn có trang riêng; tìm bằng <kbd>⌘</kbd> <kbd>K</kbd>.</p>
 
     <h2 id="cli">CLI npx</h2>

@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card"
 import { CopyButton, paint } from "@/components/site/code"
 import { DrumMark } from "@/components/site/drum"
 import { useT } from "@/lib/i18n"
+import { addArgs, startExample } from "@/lib/sponsor-example"
 import { cn } from "@/lib/utils"
 import { Sec, SecHead } from "./section"
 
@@ -66,6 +67,9 @@ function ColourOrMono() {
 
 const PKG = `import { BrandTile } from "vnlogos/react"\n\n<BrandTile brand="gs25" size={44} />`
 
+// The sponsors' logos, a perk of the sponsor card (lib/sponsor-example.ts).
+const START = startExample(2)
+
 export function Ways() {
   const t = useT()
   return (
@@ -79,9 +83,10 @@ export function Ways() {
         <Way
           art={
             <div className={cn(ART, "flex flex-col justify-center overflow-hidden px-4 font-mono text-[12.5px] leading-[1.8] whitespace-nowrap text-secondary-foreground")}>
-              <span className="truncate"><span className="text-muted-foreground select-none">$ </span>npx vnlogos add vcb highlands</span>
-              <span className="truncate"><span className="text-primary">✓</span> components/logos/vcb.tsx</span>
-              <span className="truncate"><span className="text-primary">✓</span> components/logos/highlands.tsx</span>
+              <span className="truncate"><span className="text-muted-foreground select-none">$ </span>npx vnlogos add {addArgs(START)}</span>
+              {START.map((e) => (
+                <span key={e.file} className="truncate"><span className="text-primary">✓</span> components/logos/{e.file}.tsx</span>
+              ))}
             </div>
           }
           title={t("Add it as a component", "Thêm dạng component")}
