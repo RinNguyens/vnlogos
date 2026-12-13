@@ -612,7 +612,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   // The paid Pro collection is hand-drawn only: its page data names no bank or brand.
   // Names match with their capitals, so "Thanh long Châu Thành" is not the Long Châu pharmacy.
   // Brand names that are also the name of a place, which the heritage drawings may name.
-  const PLACES = new Set(["hoa-binh", "Hòa Bình"]);
+  const PLACES = new Set(["hoa-binh", "Hòa Bình", "Mường Thanh"]);
   if (existsSync(join(pkgDir, "extra/pro/pro.json"))) {
     const pro = read("extra/pro/pro.json").replace(/https?:\/\/\S+/g, "");
     const names = [...esm.brands, ...esm.banks, ...sources.filter((s) => s.status === "ok")].flatMap((b) => [b.id, b.name]).filter((n) => n.length > 3 && !PLACES.has(n));
