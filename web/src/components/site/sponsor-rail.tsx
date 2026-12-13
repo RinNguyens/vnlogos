@@ -9,7 +9,7 @@ import { ArrowRightIcon, PlusIcon, XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
-import { COIN, KindBadge, SponsorLink, SponsorLogo, usePromo, useSponsors } from "@/components/site/sponsor-card"
+import { COIN, KindBadge, SponsorLink, SponsorLogo, usePromo, useSponsorList } from "@/components/site/sponsor-card"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { SPONSOR } from "@/content/sponsor"
 import { REPO } from "@/lib/data"
@@ -23,7 +23,7 @@ export function SponsorRail() {
   const t = useT()
   const lang = useLang()
   const vi = lang === "vi"
-  const list = useSponsors()
+  const { list, ready } = useSponsorList()
   const promo = usePromo()
   const { card } = SPONSOR
   const free = Math.max(0, card.slots - list.length)
@@ -47,7 +47,7 @@ export function SponsorRail() {
     : ""
 
   return (
-    <aside aria-label={t("Sponsors", "Nhà tài trợ")} className="sr-rail">
+    <aside aria-label={t("Sponsors", "Nhà tài trợ")} className="sr-rail" data-ready={ready ? "" : undefined}>
       {promo && (
         <div className="sr-offer relative overflow-hidden rounded-[22px] bg-[#25221d] p-5 text-[#f3efe6] ring-1 ring-white/10 dark:bg-[#1b1915]">
           <div className="relative flex items-center justify-between gap-3">
