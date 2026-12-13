@@ -26,7 +26,7 @@ export const Route = createFileRoute("/{-$lang}/docs")({
 
 /** "Getting started" with these logos: the command, the files it writes, the imports and the tags. */
 function withStart(parts: Part[], lang: Lang): Part[] {
-  const ex = startExample(3)
+  const ex = startExample()
   const vi = lang === "vi"
   const and = vi ? " và " : " and "
   const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")}${and}${xs.at(-1)}` : xs[0])

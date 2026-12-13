@@ -230,6 +230,7 @@ function Sponsor() {
                 <Ticks items={[
                   t("First in the logo grid on the home page and the Icons page, whenever no search or filter is on. Never inside search results.", "Ô đầu tiên trong lưới logo ở trang chủ và trang Icon, khi chưa tìm hay lọc gì. Không bao giờ chen vào kết quả tìm kiếm."),
                   t(`Next to the details on all ${PAGES} logo and icon pages, the pages people land on from Google.`, `Cạnh phần chi tiết trên cả ${PAGES} trang logo và icon, những trang người ta vào thẳng từ Google.`),
+                  t("In the Getting started example on the Docs: the command, the import and the component use your logo.", "Trong ví dụ Bắt đầu nhanh ở trang Tài liệu: lệnh, dòng import và component đều dùng logo của bạn."),
                   t("In English and in Vietnamese, light and dark.", "Cả bản tiếng Việt và tiếng Anh, giao diện sáng và tối."),
                 ]} />
               </div>
@@ -282,6 +283,8 @@ function Sponsor() {
                 t(<><b className="font-semibold text-foreground">{card.packs} Di sản packs</b> of your choice to keep: hand-drawn illustrations and seals, Personal licence</>, <><b className="font-semibold text-foreground">{card.packs} bộ Di sản</b> tự chọn, giữ luôn: minh hoạ và con dấu vẽ tay, giấy phép Cá nhân</>),
                 t("A manage page: views and clicks per day, renew in one tap, edit or take the card down any time", "Trang quản lý: lượt xem và lượt bấm từng ngày, gia hạn một chạm, sửa hoặc gỡ thẻ bất cứ lúc nào"),
                 t("A “Sponsor of vnlogos” badge for your site or README, and your logo in the vnlogos README on GitHub", "Huy hiệu “Nhà tài trợ vnlogos” cho web hoặc README của bạn, và logo của bạn trong README vnlogos trên GitHub"),
+                t(<>Your logo in <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-gold">Getting started</SiteLink> on the Docs, the first command developers copy: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add your-brand</code></>,
+                  <>Logo của bạn trong <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-gold">Bắt đầu nhanh</SiteLink> ở trang Tài liệu, lệnh đầu tiên dev chép về: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add thuong-hieu-cua-ban</code></>),
               ]} />
             </div>
             <SiteLink to={pay} className={cn(PRIMARY, "mt-7 w-full justify-center")}>
