@@ -1,4 +1,4 @@
-// The sponsor rail in the empty right margin of the home page, pinned while the page scrolls. It
+// The sponsor rail in the empty right margin of every page, pinned while the page scrolls. It
 // shows only where that margin can hold it (1860px and up). On top, while the launch offer runs, a
 // dark card that sells it: one dot per day a card stays up, a row a month, the paid month in full
 // gold and the free ones faint, with the code, the days left and a button to book. Under it, who

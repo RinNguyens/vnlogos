@@ -16,7 +16,6 @@ import { Stats, Strip } from "@/components/home/strip"
 import { Wall } from "@/components/home/wall"
 import { Ways } from "@/components/home/ways"
 import { MarginNotes, type MarginNote } from "@/components/site/margin-note"
-import { OfferFloat, SponsorRail } from "@/components/site/sponsor-rail"
 import { LotusDivider } from "@/components/sen/lotus-divider"
 import { ReadingProgress } from "@/components/sen/reading-progress"
 import { ALL, banks, brands, dishes, lineCount } from "@/lib/data"
@@ -71,8 +70,6 @@ function Home() {
       </div>
       <Contribute />
       <MarginNotes notes={NOTES} />
-      <SponsorRail />
-      <OfferFloat />
     </main>
   )
 }

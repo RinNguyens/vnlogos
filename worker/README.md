@@ -272,6 +272,7 @@ Before deploying, once:
 ```bash
 npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-sponsor-dashboard.sql   # adds orders.renews
 npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql                                 # adds sponsor_stats, sponsor_packs
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-sponsor-tagline-en.sql  # adds sponsors.tagline_en
 ```
 
 The slot count reads `orders.renews`, so the column must be there before the Worker is.

@@ -247,7 +247,8 @@ function findCode(t, re, prefix) {
 
 const publicCard = (s) => ({
   id: s.id, name: s.name, kind: "paid", url: s.url, logo: s.logo || "",
-  tagline: { en: s.tagline, vi: s.tagline }, from: s.from_day || "", to: s.to_day || "",
+  // tagline is the Vietnamese line, tagline_en the English one; either stands in for the other.
+  tagline: { en: s.tagline_en || s.tagline, vi: s.tagline || s.tagline_en || "" }, from: s.from_day || "", to: s.to_day || "",
 });
 
 /** A logo or icon from the library, as a path the site serves. Checked against the built site. */
@@ -263,6 +264,7 @@ async function submit(req, env, ctx, url) {
   const name = clean(form.get("name"), 60);
   const site = clean(form.get("url"), 200);
   const tagline = clean(form.get("tagline"), 90);
+  const taglineEn = clean(form.get("tagline_en"), 90);
   const email = clean(form.get("email"), 120);
   if (!name) return fail(400, "name");
   if (!/^https?:\/\/[^\s/$.?#][^\s]*$/i.test(site)) return fail(400, "url");
@@ -302,11 +304,11 @@ async function submit(req, env, ctx, url) {
   const from = live ? (old?.status === "live" ? old.from_day : day) : null;
   const to = live ? (old?.status === "live" ? old.to_day : addDays(day, o.days - 1)) : null;
   const id = old?.id || o.code.toLowerCase();
-  await env.DB.prepare(`INSERT INTO sponsors (id, code, name, url, tagline, email, logo, upload, status, from_day, to_day, created, updated)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(code) DO UPDATE SET name = excluded.name, url = excluded.url, tagline = excluded.tagline, email = excluded.email,
+  await env.DB.prepare(`INSERT INTO sponsors (id, code, name, url, tagline, tagline_en, email, logo, upload, status, from_day, to_day, created, updated)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT(code) DO UPDATE SET name = excluded.name, url = excluded.url, tagline = excluded.tagline, tagline_en = excluded.tagline_en, email = excluded.email,
         logo = excluded.logo, upload = excluded.upload, status = excluded.status, from_day = excluded.from_day, to_day = excluded.to_day, updated = excluded.updated`)
-    .bind(id, o.code, name, site, tagline, email, logo || null, upload, live ? "live" : "waiting", from, to, old?.created || now(), now()).run();
+    .bind(id, o.code, name, site, tagline, taglineEn, email, logo || null, upload, live ? "live" : "waiting", from, to, old?.created || now(), now()).run();
   ctx.waitUntil(dropCache(url.origin));
 
   const manage = `${SITE}${o.lang === "en" ? "" : "/vi"}/sponsor/done/?code=${o.code}&t=${o.token}`;
@@ -317,10 +319,10 @@ async function submit(req, env, ctx, url) {
     to: env.NOTIFY_EMAIL,
     replyTo: email,
     subject: `vnlogos: thẻ tài trợ ${name} (${o.code}) ${live ? "đã lên" : "chờ vẽ logo"}`,
-    text: `${name}\n${site}\n${tagline}\n${email}\n\n${what}\n\nTắt thẻ: ${off}\nLink quản lý của người mua: ${manage}`,
+    text: `${name}\n${site}\n${tagline}${taglineEn ? `\n${taglineEn}` : ""}\n${email}\n\n${what}\n\nTắt thẻ: ${off}\nLink quản lý của người mua: ${manage}`,
     attachments: attachment ? [attachment] : undefined,
   }));
-  return json({ ok: true, status: live ? "live" : "waiting", card: publicCard({ id, name, url: site, logo, tagline, from_day: from, to_day: to }) });
+  return json({ ok: true, status: live ? "live" : "waiting", card: publicCard({ id, name, url: site, logo, tagline, tagline_en: taglineEn, from_day: from, to_day: to }) });
 }
 
 /**

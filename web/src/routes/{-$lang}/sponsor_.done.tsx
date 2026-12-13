@@ -41,7 +41,7 @@ function Done() {
   const [st, setSt] = useState<Status | null>(null)
   const [state, setState] = useState<"loading" | "missing" | "ready">("loading")
   const [mode, setMode] = useState<"library" | "upload">("library")
-  const [f, setF] = useState({ name: "", url: "https://", tagline: "", email: "", logo: "" })
+  const [f, setF] = useState({ name: "", url: "https://", tagline: "", tagline_en: "", email: "", logo: "" })
   const [file, setFile] = useState<File | null>(null)
   const [fileUrl, setFileUrl] = useState("")
   const [over, setOver] = useState(false)
@@ -56,7 +56,8 @@ function Done() {
       setState("ready")
       if (s.status === "paid") forgetOrder()
       const c = s.sponsor
-      if (c) setF({ name: c.name, url: c.url, tagline: c.tagline.vi || c.tagline.en, email: c.email, logo: c.logo })
+      // The Worker fills an empty line with the other one: only a different English line is its own.
+      if (c) setF({ name: c.name, url: c.url, tagline: c.tagline.vi, tagline_en: c.tagline.en === c.tagline.vi ? "" : c.tagline.en, email: c.email, logo: c.logo })
     }, () => setState("missing")), [])
 
   useEffect(() => {
@@ -94,7 +95,7 @@ function Done() {
     const form = new FormData()
     form.set("code", key.code)
     form.set("t", key.token)
-    for (const k of ["name", "url", "tagline", "email"] as const) form.set(k, f[k])
+    for (const k of ["name", "url", "tagline", "tagline_en", "email"] as const) form.set(k, f[k])
     if (mode === "library") form.set("logo", f.logo)
     else if (file) form.set("file", file)
     setBusy(true)
@@ -151,7 +152,8 @@ function Done() {
   if (st.sponsor && key && !editing)
     return <Shell manage><SponsorDashboard st={st} k={key} onEdit={() => { setEditing(true); window.scrollTo({ top: 0 }) }} reload={reload} /></Shell>
 
-  const preview: Sponsor = { id: "preview", name: f.name || t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: mode === "library" ? f.logo : fileUrl, tagline: { en: f.tagline, vi: f.tagline }, from: "", to: "" }
+  const preview: Sponsor = { id: "preview", name: f.name || t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: mode === "library" ? f.logo : fileUrl, tagline: { en: f.tagline_en || f.tagline, vi: f.tagline || f.tagline_en }, from: "", to: "" }
+  const line = lang === "vi" ? preview.tagline.vi : preview.tagline.en
   const field = (k: keyof typeof f, label: string, props: React.ComponentProps<"input"> = {}) => (
     <label className="grid gap-1.5">
       <span className="text-[13.5px] font-medium">{label}</span>
@@ -174,7 +176,9 @@ function Done() {
         <div className="grid max-w-[40em] gap-5">
           {field("name", t("Product name", "Tên sản phẩm"), { required: true, maxLength: 60 })}
           {field("url", t("Link", "Link"), { required: true, type: "url", maxLength: 200 })}
-          {field("tagline", t("One line about it", "Một dòng giới thiệu"), { maxLength: 90, placeholder: t("Deploy in one command", "Deploy bằng một lệnh") })}
+          {field("tagline", t("One line about it, in Vietnamese", "Một dòng giới thiệu, tiếng Việt"), { maxLength: 90, placeholder: "Deploy bằng một lệnh", lang: "vi" })}
+          {field("tagline_en", t("The same line in English (optional)", "Dòng đó bằng tiếng Anh (không bắt buộc)"), { maxLength: 90, placeholder: "Deploy in one command", lang: "en" })}
+          <p className="-mt-3 text-[12px] text-muted-foreground">{t("Leave one empty and the other shows on both the English and the Vietnamese site.", "Bỏ trống một dòng thì dòng còn lại hiện ở cả bản tiếng Việt và tiếng Anh.")}</p>
           {field("email", t("Your email (not shown on the site)", "Email của bạn (không hiện trên site)"), { required: true, type: "email", maxLength: 120 })}
 
           <fieldset className="grid gap-3">
@@ -228,7 +232,7 @@ function Done() {
         <aside className="grid gap-2 lg:sticky lg:top-24">
           <span className="font-mono text-[11px] tracking-wider text-muted-foreground uppercase">{t("Preview", "Xem trước")}</span>
           <div className="w-[160px]"><SponsorTile s={preview} preview /></div>
-          {f.tagline && <p className="text-[12.5px] text-muted-foreground">{f.tagline}</p>}
+          {line && <p className="text-[12.5px] text-muted-foreground">{line}</p>}
           <p className="text-[11.5px] text-muted-foreground">{lang === "vi" ? "Mã đơn" : "Order"} <span className="font-mono">{st.code}</span></p>
         </aside>
       </form>
