@@ -66,7 +66,7 @@ export function countryName(c: string) {
   return c && c !== "?" && region ? `${region.of(c)} (${c})` : "Không rõ"
 }
 
-// ---- Logos and icons by id ("line:<id>" for line icons)
+// ---- Logos and icons by id ("line:<id>" for line icons, "tech:<id>" for the Công nghệ set)
 export const KIND_LABEL: Record<Kind, string> = { brand: "Thương hiệu", bank: "Ngân hàng", dish: "Món ăn", line: "Icon nét" }
 export type Meta = { kind: Kind; name: string; img?: string; line?: string; bg?: string; wordmark?: boolean; sub?: string }
 
@@ -91,7 +91,8 @@ export function fileId(path: string): string | null {
   if (m[1] === "lines") return lineById.has(m[2]) ? `line:${m[2]}` : null
   return metaOf(m[2]) ? m[2] : null
 }
-export const itemHref = (id: string) => (id.startsWith("line:") ? `/icons/${id.slice(5)}/` : `/logo/${id}/`)
+export const itemHref = (id: string) =>
+  id.startsWith("line:") ? `/icons/${id.slice(5)}/` : id.startsWith("tech:") ? `/tech/${id.slice(5)}/` : `/logo/${id}/`
 
 export type ItemRow = { id: string; meta?: Meta; view: number; svg: number; url: number; dl: number; cdn: number; use: number }
 
