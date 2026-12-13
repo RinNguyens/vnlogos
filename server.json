@@ -3,7 +3,7 @@
   "name": "io.github.RinNguyens/vnlogos",
   "title": "vnlogos",
   "description": "Vietnamese logos and line icons: banks, brands, dishes, provinces, tech. Search, add, match.",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "websiteUrl": "https://vnlogos.com",
   "repository": {
     "url": "https://github.com/RinNguyens/vnlogos",
@@ -15,7 +15,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "vnlogos",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"
