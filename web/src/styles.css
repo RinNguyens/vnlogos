@@ -205,6 +205,15 @@
 
 
 /* GitHub button: a hand waving hi. */
+/* The header's theme switch draws its sun or moon from the class on <html>, which the theme script
+   sets before the first paint. Its aria-pressed comes from React state, which is "dark" in the
+   prerendered page and only learns the real theme after hydration, so light pages flashed a moon
+   that turned into a sun. These beat the [aria-pressed] rules in theme-reveal.tsx. */
+html.dark .sen-reveal.th-sync .sen-reveal-core, html.dark .sen-reveal.th-sync .sen-reveal-bite { transform: none; }
+html.dark .sen-reveal.th-sync .sen-reveal-rays { transform: rotate(-60deg) scale(.4); opacity: 0; }
+html:not(.dark) .sen-reveal.th-sync .sen-reveal-core { transform: scale(.55); }
+html:not(.dark) .sen-reveal.th-sync .sen-reveal-bite { transform: translate(9px, -9px); }
+html:not(.dark) .sen-reveal.th-sync .sen-reveal-rays { transform: none; opacity: 1; }
 .gh-peace { position: absolute; top: -11px; right: -9px; width: 18px; height: 18px; pointer-events: none; }
 .gh-peace svg { width: 100%; height: 100%; overflow: visible; fill: #f6c445; stroke: #b9800f; stroke-width: 1.1; stroke-linejoin: round; filter: drop-shadow(0 2px 2.5px rgb(0 0 0 / .35)); transform-origin: 50% 90%; animation: peace-wag 4s ease-in-out infinite; }
 .gh-peace .fold { fill: none; stroke-linecap: round; }

@@ -36,7 +36,11 @@ jobs:
           cache-dependency-path: web/pnpm-lock.yaml
       - run: npm test
       - run: pnpm --dir web install --frozen-lockfile
+      # The token lets the build read the GitHub star count for the header (runners share IPs, so
+      # unauthenticated calls are often rate-limited and the header would be built without it).
       - run: npm run site
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Deploy to vnlogos.com (Cloudflare)
         if: env.CLOUDFLARE_API_TOKEN != ''
         run: npx --yes wrangler@4 deploy
