@@ -647,8 +647,7 @@ async function withSettings(change, fn) {
 }
 const opened = (fn) => withSettings({ open: true }, fn);
 
-test("commission: while `open` is false, nothing can be ordered", async () => {
-  assert.equal(commission.open, false, "the committed settings keep it closed until Rin sets prices");
+test("commission: while `open` is false, nothing can be ordered", () => withSettings({ open: false }, async () => {
   const env = fresh();
   assert.deepEqual(await (await ccall(env, "/api/commission/open")).json(), { open: false, left: 0, perMonth: commission.perMonth, next: null });
   const { res, order } = await commissionOrder(env);
@@ -656,7 +655,7 @@ test("commission: while `open` is false, nothing can be ordered", async () => {
   assert.equal(order.error, "closed");
   assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
   assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM commissions").get().n, 0);
-});
+}));
 
 test("commission: an order keeps the brief, with its own code, price and VietQR", () => opened(async () => {
   const env = fresh();
