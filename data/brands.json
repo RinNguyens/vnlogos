@@ -4600,5 +4600,1492 @@
     ],
     "category": "Software & apps",
     "website": "https://gamikey.com/"
+  },
+  {
+    "id": "pacific-airlines",
+    "name": "Pacific Airlines",
+    "mark": "PA",
+    "background": "#FFFFFF",
+    "foreground": "#333F6D",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://www.pacificairlines.com/"
+  },
+  {
+    "id": "sun-phuquoc-airways",
+    "name": "Sun PhuQuoc Airways",
+    "mark": "SPA",
+    "background": "#FFFFFF",
+    "foreground": "#D72027",
+    "aliases": [
+      "sun phu quoc airways"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://www.sunphuquocairways.com/"
+  },
+  {
+    "id": "vietravel-airlines",
+    "name": "Vietravel Airlines",
+    "mark": "VA",
+    "background": "#FFFFFF",
+    "foreground": "#0066B3",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://www.vietravelairlines.com/"
+  },
+  {
+    "id": "acv",
+    "name": "Tổng công ty Cảng hàng không Việt Nam (ACV)",
+    "mark": "ACV",
+    "background": "#FFFFFF",
+    "foreground": "#2860AD",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://www.acv.vn/"
+  },
+  {
+    "id": "becamex",
+    "name": "Becamex IDC",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#E04826",
+    "aliases": [],
+    "category": "Conglomerates",
+    "website": "https://becamex.com.vn/"
+  },
+  {
+    "id": "gelex",
+    "name": "GELEX",
+    "mark": "G",
+    "background": "#FFFFFF",
+    "foreground": "#FD000D",
+    "aliases": [],
+    "category": "Conglomerates",
+    "website": "https://gelex.vn/"
+  },
+  {
+    "id": "geleximco",
+    "name": "Geleximco",
+    "mark": "G",
+    "background": "#FFFFFF",
+    "foreground": "#EA1D25",
+    "aliases": [],
+    "category": "Conglomerates",
+    "website": "https://geleximco.vn/"
+  },
+  {
+    "id": "masan",
+    "name": "Masan Group",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#00447C",
+    "aliases": [],
+    "category": "Conglomerates",
+    "website": "https://www.masangroup.com/"
+  },
+  {
+    "id": "ree",
+    "name": "REE Corporation",
+    "mark": "REE",
+    "background": "#FFFFFF",
+    "foreground": "#083F88",
+    "aliases": [],
+    "category": "Conglomerates",
+    "website": "https://www.reecorp.com/"
+  },
+  {
+    "id": "thaco",
+    "name": "THACO",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#00529C",
+    "aliases": [],
+    "category": "Conglomerates",
+    "website": "https://thacogroup.vn/"
+  },
+  {
+    "id": "vingroup",
+    "name": "Vingroup",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#E21D26",
+    "aliases": [],
+    "category": "Conglomerates",
+    "website": "https://vingroup.net/"
+  },
+  {
+    "id": "batdongsan",
+    "name": "Batdongsan.com.vn",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#E03C31",
+    "aliases": [],
+    "category": "Real estate",
+    "website": "https://batdongsan.com.vn/"
+  },
+  {
+    "id": "idico",
+    "name": "IDICO",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#004949",
+    "aliases": [],
+    "category": "Real estate",
+    "website": "https://idico.com.vn/"
+  },
+  {
+    "id": "masterise",
+    "name": "Masterise Homes",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#866D49",
+    "aliases": [],
+    "category": "Real estate",
+    "website": "https://www.masterisehomes.com/"
+  },
+  {
+    "id": "phat-dat",
+    "name": "Phát Đạt",
+    "mark": "PD",
+    "background": "#FFFFFF",
+    "foreground": "#D92128",
+    "aliases": [],
+    "category": "Real estate",
+    "website": "https://phatdat.com.vn/"
+  },
+  {
+    "id": "vinhomes",
+    "name": "Vinhomes",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#C4842A",
+    "aliases": [],
+    "category": "Real estate",
+    "website": "https://vinhomes.vn/"
+  },
+  {
+    "id": "evn",
+    "name": "EVN",
+    "mark": "EVN",
+    "background": "#FFFFFF",
+    "foreground": "#164397",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://www.evn.com.vn/"
+  },
+  {
+    "id": "petrovietnam",
+    "name": "Petrovietnam",
+    "mark": "PV",
+    "background": "#FFFFFF",
+    "foreground": "#422C76",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://petrovietnam.vn/"
+  },
+  {
+    "id": "pv-drilling",
+    "name": "PV Drilling",
+    "mark": "PVD",
+    "background": "#FFFFFF",
+    "foreground": "#354286",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://www.pvdrilling.com.vn/"
+  },
+  {
+    "id": "pv-power",
+    "name": "PV Power",
+    "mark": "POW",
+    "background": "#FFFFFF",
+    "foreground": "#364085",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://pvpower.vn/"
+  },
+  {
+    "id": "saigon-petro",
+    "name": "Saigon Petro",
+    "mark": "SP",
+    "background": "#FFFFFF",
+    "foreground": "#016E2C",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://saigonpetro.com.vn/"
+  },
+  {
+    "id": "trungnam",
+    "name": "Trung Nam Group",
+    "mark": "TN",
+    "background": "#FFFFFF",
+    "foreground": "#003865",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://trungnamgroup.com.vn/"
+  },
+  {
+    "id": "casumina",
+    "name": "Casumina",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#DC222A",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://casumina.com.vn/"
+  },
+  {
+    "id": "drc",
+    "name": "Cao su Đà Nẵng (DRC)",
+    "mark": "DRC",
+    "background": "#FFFFFF",
+    "foreground": "#ED1B24",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://drc.com.vn/"
+  },
+  {
+    "id": "duc-giang",
+    "name": "Hóa chất Đức Giang",
+    "mark": "DGC",
+    "background": "#FFFFFF",
+    "foreground": "#F83143",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://ducgiangchem.vn/"
+  },
+  {
+    "id": "nam-kim",
+    "name": "Thép Nam Kim",
+    "mark": "NK",
+    "background": "#FFFFFF",
+    "foreground": "#F8993A",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://www.tonnamkim.com/"
+  },
+  {
+    "id": "son-ha",
+    "name": "Sơn Hà Group",
+    "mark": "SH",
+    "background": "#FFFFFF",
+    "foreground": "#CD212A",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://www.sonha.com.vn/"
+  },
+  {
+    "id": "vnsteel",
+    "name": "VNSteel",
+    "mark": "VS",
+    "background": "#FFFFFF",
+    "foreground": "#C51A1B",
+    "aliases": [],
+    "category": "Energy & industry",
+    "website": "https://vnsteel.vn/"
+  },
+  {
+    "id": "habeco",
+    "name": "HABECO (Bia Hà Nội)",
+    "mark": "H",
+    "background": "#17120E",
+    "foreground": "#C2A43F",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://habeco.com.vn/"
+  },
+  {
+    "id": "heineken-vietnam",
+    "name": "HEINEKEN Việt Nam",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#00A650",
+    "aliases": [
+      "heineken"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.heineken.com/vn/"
+  },
+  {
+    "id": "sabeco",
+    "name": "SABECO (Bia Saigon)",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.sabeco.com.vn/"
+  },
+  {
+    "id": "tan-hiep-phat",
+    "name": "Tân Hiệp Phát",
+    "mark": "THP",
+    "background": "#FFFFFF",
+    "foreground": "#EC1B24",
+    "aliases": [
+      "thp"
+    ],
+    "category": "Food & drinks",
+    "website": "https://thp.vn/"
+  },
+  {
+    "id": "ajinomoto-vietnam",
+    "name": "Ajinomoto Việt Nam",
+    "mark": "Aj",
+    "background": "#FFFFFF",
+    "foreground": "#E61F26",
+    "aliases": [
+      "ajinomoto"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.ajinomoto.com.vn/"
+  },
+  {
+    "id": "asia-foods",
+    "name": "Asia Foods (Gấu Đỏ)",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#663A29",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.asiafoods.vn/"
+  },
+  {
+    "id": "baf",
+    "name": "BAF Việt Nam",
+    "mark": "BAF",
+    "background": "#FFFFFF",
+    "foreground": "#81331A",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://baf.vn/"
+  },
+  {
+    "id": "bibica",
+    "name": "Bibica",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.bibica.com.vn/"
+  },
+  {
+    "id": "cp-vietnam",
+    "name": "C.P. Việt Nam",
+    "mark": "CP",
+    "background": "#FFFFFF",
+    "foreground": "#008C44",
+    "aliases": [
+      "c.p. vietnam",
+      "cp group"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.cp.com.vn/"
+  },
+  {
+    "id": "dalat-milk",
+    "name": "Dalatmilk",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#005DA8",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.dalatmilk.vn/"
+  },
+  {
+    "id": "dutch-lady",
+    "name": "Cô Gái Hà Lan (FrieslandCampina)",
+    "mark": "DL",
+    "background": "#FFFFFF",
+    "foreground": "#294275",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.dutchlady.com.vn/"
+  },
+  {
+    "id": "hagl",
+    "name": "Hoàng Anh Gia Lai",
+    "mark": "HAGL",
+    "background": "#FFFFFF",
+    "foreground": "#009547",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://hagl.com.vn/"
+  },
+  {
+    "id": "minh-phu",
+    "name": "Thủy sản Minh Phú",
+    "mark": "MP",
+    "background": "#FFFFFF",
+    "foreground": "#313894",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.minhphu.com/"
+  },
+  {
+    "id": "nutifood",
+    "name": "Nutifood",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#086D46",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://nutifood.com.vn/"
+  },
+  {
+    "id": "vifon",
+    "name": "Vifon",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#EC1C24",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://vifon.com.vn/"
+  },
+  {
+    "id": "vinamilk",
+    "name": "Vinamilk",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#0213B0",
+    "aliases": [
+      "vina milk"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.vinamilk.com.vn/"
+  },
+  {
+    "id": "lixco",
+    "name": "LIXCO",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#E2000A",
+    "aliases": [],
+    "category": "Consumer goods",
+    "website": "https://lixco.com/"
+  },
+  {
+    "id": "lock-and-lock",
+    "name": "Lock&Lock",
+    "mark": "LL",
+    "background": "#FFFFFF",
+    "foreground": "#3E29FF",
+    "aliases": [
+      "locknlock"
+    ],
+    "category": "Consumer goods",
+    "website": "https://www.locknlock.vn/"
+  },
+  {
+    "id": "cocoon",
+    "name": "Cocoon Vietnam",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#C5A25D",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "website": "https://cocoonvietnam.com/"
+  },
+  {
+    "id": "lemonade",
+    "name": "Lemonade Cosmetics",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#005094",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "website": "https://www.lemonade.vn/"
+  },
+  {
+    "id": "asanzo",
+    "name": "Asanzo",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#008CD0",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://asanzo.vn/"
+  },
+  {
+    "id": "karofi",
+    "name": "Karofi",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#26ACE2",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://karofi.com/"
+  },
+  {
+    "id": "dhg",
+    "name": "Dược Hậu Giang (DHG)",
+    "mark": "DHG",
+    "background": "#FFFFFF",
+    "foreground": "#0062B0",
+    "aliases": [
+      "dhg pharma",
+      "duoc hau giang"
+    ],
+    "category": "Health",
+    "website": "https://dhgpharma.com.vn/"
+  },
+  {
+    "id": "imexpharm",
+    "name": "Imexpharm",
+    "mark": "IMP",
+    "background": "#FFFFFF",
+    "foreground": "#0E538F",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://www.imexpharm.com/"
+  },
+  {
+    "id": "traphaco",
+    "name": "Traphaco",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#0F8F3E",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://traphaco.com.vn/"
+  },
+  {
+    "id": "diag",
+    "name": "DIAG",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#0766F7",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://diag.vn/"
+  },
+  {
+    "id": "fv-hospital",
+    "name": "FV Hospital",
+    "mark": "FV",
+    "background": "#FFFFFF",
+    "foreground": "#0488BB",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://www.fvhospital.com/"
+  },
+  {
+    "id": "hoan-my",
+    "name": "Hoàn Mỹ",
+    "mark": "HM",
+    "background": "#FFFFFF",
+    "foreground": "#006F97",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://hoanmy.com/"
+  },
+  {
+    "id": "hong-ngoc",
+    "name": "Bệnh viện Hồng Ngọc",
+    "mark": "HN",
+    "background": "#FFFFFF",
+    "foreground": "#0C9346",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://hongngochospital.vn/"
+  },
+  {
+    "id": "medlatec",
+    "name": "Medlatec",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#0066B3",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://medlatec.vn/"
+  },
+  {
+    "id": "vinmec",
+    "name": "Vinmec",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#0867AD",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://www.vinmec.com/"
+  },
+  {
+    "id": "vnvc",
+    "name": "VNVC",
+    "mark": "VNVC",
+    "background": "#FFFFFF",
+    "foreground": "#F7941D",
+    "aliases": [],
+    "category": "Health",
+    "website": "https://vnvc.vn/"
+  },
+  {
+    "id": "aia-vietnam",
+    "name": "AIA Việt Nam",
+    "mark": "AIA",
+    "background": "#FFFFFF",
+    "foreground": "#D31145",
+    "aliases": [
+      "aia"
+    ],
+    "category": "Finance & investing",
+    "website": "https://www.aia.com.vn/"
+  },
+  {
+    "id": "bao-minh",
+    "name": "Bảo Minh",
+    "mark": "BM",
+    "background": "#FFFFFF",
+    "foreground": "#EC2028",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://baominh.com.vn/"
+  },
+  {
+    "id": "dai-ichi-life",
+    "name": "Dai-ichi Life Việt Nam",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "dai ichi",
+      "daiichi"
+    ],
+    "category": "Finance & investing",
+    "website": "https://daiichilife.com.vn/"
+  },
+  {
+    "id": "fwd-vietnam",
+    "name": "FWD Việt Nam",
+    "mark": "FWD",
+    "background": "#FFFFFF",
+    "foreground": "#EE7623",
+    "aliases": [
+      "fwd"
+    ],
+    "category": "Finance & investing",
+    "website": "https://www.fwd.com.vn/"
+  },
+  {
+    "id": "pjico",
+    "name": "PJICO",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#002B70",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://www.pjico.com.vn/"
+  },
+  {
+    "id": "prudential-vietnam",
+    "name": "Prudential Việt Nam",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#DA291C",
+    "aliases": [
+      "prudential"
+    ],
+    "category": "Finance & investing",
+    "website": "https://www.prudential.com.vn/"
+  },
+  {
+    "id": "saladin",
+    "name": "Saladin",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#14C560",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://saladin.vn/"
+  },
+  {
+    "id": "f88",
+    "name": "F88",
+    "mark": "F88",
+    "background": "#FFFFFF",
+    "foreground": "#00844A",
+    "aliases": [
+      "f 88"
+    ],
+    "category": "Finance & investing",
+    "website": "https://f88.vn/"
+  },
+  {
+    "id": "fe-credit",
+    "name": "FE CREDIT",
+    "mark": "FE",
+    "background": "#FFFFFF",
+    "foreground": "#008245",
+    "aliases": [
+      "fecredit"
+    ],
+    "category": "Finance & investing",
+    "website": "https://fecredit.com.vn/"
+  },
+  {
+    "id": "hd-saison",
+    "name": "HD SAISON",
+    "mark": "HD",
+    "background": "#FFFFFF",
+    "foreground": "#DA2128",
+    "aliases": [
+      "hdsaison"
+    ],
+    "category": "Finance & investing",
+    "website": "https://www.hdsaison.com.vn/"
+  },
+  {
+    "id": "home-credit",
+    "name": "Home Credit Việt Nam",
+    "mark": "HC",
+    "background": "#FFFFFF",
+    "foreground": "#E41E2C",
+    "aliases": [
+      "homecredit"
+    ],
+    "category": "Finance & investing",
+    "website": "https://www.homecredit.vn/"
+  },
+  {
+    "id": "hsc",
+    "name": "HSC",
+    "mark": "HSC",
+    "background": "#FFFFFF",
+    "foreground": "#074B9B",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://www.hsc.com.vn/"
+  },
+  {
+    "id": "mbs",
+    "name": "MBS",
+    "mark": "MBS",
+    "background": "#FFFFFF",
+    "foreground": "#E82C45",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://mbs.com.vn/"
+  },
+  {
+    "id": "mirae-asset",
+    "name": "Mirae Asset Việt Nam",
+    "mark": "MA",
+    "background": "#FFFFFF",
+    "foreground": "#003F7E",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://masvn.com/"
+  },
+  {
+    "id": "napas",
+    "name": "NAPAS",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#093F7D",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://www.napas.com.vn/"
+  },
+  {
+    "id": "ssi",
+    "name": "SSI",
+    "mark": "SSI",
+    "background": "#FFFFFF",
+    "foreground": "#E22127",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://www.ssi.com.vn/"
+  },
+  {
+    "id": "tcbs",
+    "name": "TCBS",
+    "mark": "TCBS",
+    "background": "#FFFFFF",
+    "foreground": "#EA2027",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://tcbs.com.vn/"
+  },
+  {
+    "id": "vietcap",
+    "name": "Vietcap",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://www.vietcap.com.vn/"
+  },
+  {
+    "id": "vps",
+    "name": "VPS",
+    "mark": "VPS",
+    "background": "#FFFFFF",
+    "foreground": "#8B27EB",
+    "aliases": [],
+    "category": "Finance & investing",
+    "website": "https://vps.com.vn/",
+    "notWith": [
+      "server",
+      "hosting",
+      "cloud"
+    ]
+  },
+  {
+    "id": "galaxy-pay",
+    "name": "Galaxy Pay",
+    "mark": "GP",
+    "background": "#FFFFFF",
+    "foreground": "#1B3D99",
+    "aliases": [
+      "galaxypay"
+    ],
+    "category": "E-wallets",
+    "website": "https://galaxypay.vn/"
+  },
+  {
+    "id": "onepay",
+    "name": "OnePay",
+    "mark": "OP",
+    "background": "#FFFFFF",
+    "foreground": "#1D559F",
+    "aliases": [
+      "one pay"
+    ],
+    "category": "E-wallets",
+    "website": "https://onepay.vn/"
+  },
+  {
+    "id": "viettel-money",
+    "name": "Viettel Money",
+    "mark": "VM",
+    "background": "#FFFFFF",
+    "foreground": "#EE0033",
+    "aliases": [
+      "viettelmoney",
+      "viettel pay",
+      "viettelpay"
+    ],
+    "category": "E-wallets",
+    "website": "https://viettelmoney.vn/"
+  },
+  {
+    "id": "vnpt-money",
+    "name": "VNPT Money",
+    "mark": "VM",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "vnptmoney",
+      "vnpt pay"
+    ],
+    "category": "E-wallets",
+    "website": "https://vnptpay.vn/"
+  },
+  {
+    "id": "itel",
+    "name": "iTel",
+    "mark": "i",
+    "background": "#FFFFFF",
+    "foreground": "#EA0029",
+    "aliases": [],
+    "category": "Telecom",
+    "website": "https://itel.vn/"
+  },
+  {
+    "id": "vietnamobile",
+    "name": "Vietnamobile",
+    "mark": "VM",
+    "background": "#FFFFFF",
+    "foreground": "#F36B22",
+    "aliases": [],
+    "category": "Telecom",
+    "website": "https://www.vietnamobile.com.vn/"
+  },
+  {
+    "id": "vtvcab",
+    "name": "VTVcab",
+    "mark": "VTV",
+    "background": "#FFFFFF",
+    "foreground": "#E32C26",
+    "aliases": [
+      "vtv cab"
+    ],
+    "category": "Telecom",
+    "website": "https://www.vtvcab.vn/"
+  },
+  {
+    "id": "wintel",
+    "name": "Wintel",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#DA1F26",
+    "aliases": [],
+    "category": "Telecom",
+    "website": "https://www.wintel.vn/"
+  },
+  {
+    "id": "base-vn",
+    "name": "Base.vn",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#1E88E5",
+    "aliases": [],
+    "category": "Software & apps",
+    "website": "https://base.vn/"
+  },
+  {
+    "id": "elsa",
+    "name": "ELSA Speak",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#042132",
+    "aliases": [],
+    "category": "Software & apps",
+    "website": "https://vn.elsaspeak.com/"
+  },
+  {
+    "id": "fpt",
+    "name": "FPT",
+    "mark": "FPT",
+    "background": "#FFFFFF",
+    "foreground": "#0B67B1",
+    "aliases": [
+      "fpt corporation"
+    ],
+    "category": "Software & apps",
+    "website": "https://fpt.com/"
+  },
+  {
+    "id": "haravan",
+    "name": "Haravan",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#08589D",
+    "aliases": [],
+    "category": "Software & apps",
+    "website": "https://www.haravan.com/"
+  },
+  {
+    "id": "kiotviet",
+    "name": "KiotViet",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#002957",
+    "aliases": [
+      "kiot viet"
+    ],
+    "category": "Software & apps",
+    "website": "https://kiotviet.vn/"
+  },
+  {
+    "id": "misa",
+    "name": "MISA",
+    "mark": "MISA",
+    "background": "#FFFFFF",
+    "foreground": "#E82127",
+    "aliases": [],
+    "category": "Software & apps",
+    "website": "https://misa.vn/"
+  },
+  {
+    "id": "sapo",
+    "name": "Sapo",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#0089FF",
+    "aliases": [],
+    "category": "Software & apps",
+    "website": "https://www.sapo.vn/"
+  },
+  {
+    "id": "topcv",
+    "name": "TopCV",
+    "mark": "TCV",
+    "background": "#FFFFFF",
+    "foreground": "#00B14F",
+    "aliases": [
+      "top cv"
+    ],
+    "category": "Software & apps",
+    "website": "https://www.topcv.vn/"
+  },
+  {
+    "id": "vinai",
+    "name": "VinAI",
+    "mark": "VAI",
+    "background": "#FFFFFF",
+    "foreground": "#187CFA",
+    "aliases": [],
+    "category": "Software & apps",
+    "website": "https://vinai.io/"
+  },
+  {
+    "id": "vng",
+    "name": "VNG",
+    "mark": "VNG",
+    "background": "#FFFFFF",
+    "foreground": "#F05922",
+    "aliases": [],
+    "category": "Software & apps",
+    "website": "https://vng.com.vn/"
+  },
+  {
+    "id": "cho-tot",
+    "name": "Chợ Tốt",
+    "mark": "CT",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "chotot"
+    ],
+    "category": "E-commerce",
+    "website": "https://www.chotot.com/"
+  },
+  {
+    "id": "galaxy-play",
+    "name": "Galaxy Play",
+    "mark": "GP",
+    "background": "#FFFFFF",
+    "foreground": "#0084C7",
+    "aliases": [
+      "galaxyplay"
+    ],
+    "category": "Entertainment",
+    "website": "https://galaxyplay.vn/"
+  },
+  {
+    "id": "htv",
+    "name": "HTV",
+    "mark": "HTV",
+    "background": "#FFFFFF",
+    "foreground": "#009530",
+    "aliases": [],
+    "category": "Entertainment",
+    "website": "https://htv.vn/"
+  },
+  {
+    "id": "k-plus",
+    "name": "K+",
+    "mark": "K+",
+    "background": "#FFFFFF",
+    "foreground": "#D41317",
+    "aliases": [
+      "kplus"
+    ],
+    "category": "Entertainment",
+    "website": "https://kplus.vn/"
+  },
+  {
+    "id": "nhaccuatui",
+    "name": "NhacCuaTui",
+    "mark": "NCT",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "nhac cua tui"
+    ],
+    "category": "Entertainment",
+    "website": "https://www.nhaccuatui.com/"
+  },
+  {
+    "id": "vieon",
+    "name": "VieON",
+    "mark": "VO",
+    "background": "#FFFFFF",
+    "foreground": "#0AD418",
+    "aliases": [
+      "vie on"
+    ],
+    "category": "Entertainment",
+    "website": "https://vieon.vn/"
+  },
+  {
+    "id": "vtv",
+    "name": "VTV",
+    "mark": "VTV",
+    "background": "#FFFFFF",
+    "foreground": "#E52421",
+    "aliases": [],
+    "category": "Entertainment",
+    "website": "https://vtv.vn/"
+  },
+  {
+    "id": "dan-tri",
+    "name": "Dân Trí",
+    "mark": "DT",
+    "background": "#FFFFFF",
+    "foreground": "#007669",
+    "aliases": [],
+    "category": "Media",
+    "website": "https://dantri.com.vn/"
+  },
+  {
+    "id": "thanh-nien",
+    "name": "Thanh Niên",
+    "mark": "TN",
+    "background": "#FFFFFF",
+    "foreground": "#009CD7",
+    "aliases": [],
+    "category": "Media",
+    "website": "https://thanhnien.vn/"
+  },
+  {
+    "id": "tuoi-tre",
+    "name": "Tuổi Trẻ",
+    "mark": "TT",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [],
+    "category": "Media",
+    "website": "https://tuoitre.vn/"
+  },
+  {
+    "id": "vnexpress",
+    "name": "VnExpress",
+    "mark": "VNE",
+    "background": "#FFFFFF",
+    "foreground": "#9F224E",
+    "aliases": [
+      "vn express"
+    ],
+    "category": "Media",
+    "website": "https://vnexpress.net/"
+  },
+  {
+    "id": "ahamove",
+    "name": "Ahamove",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#0D4073",
+    "aliases": [
+      "aha move"
+    ],
+    "category": "Delivery & logistics",
+    "website": "https://ahamove.com/"
+  },
+  {
+    "id": "gemadept",
+    "name": "Gemadept",
+    "mark": "G",
+    "background": "#FFFFFF",
+    "foreground": "#1275BB",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "website": "https://gemadept.com.vn/"
+  },
+  {
+    "id": "ghtk",
+    "name": "Giao Hàng Tiết Kiệm",
+    "mark": "GHTK",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "website": "https://ghtk.vn/"
+  },
+  {
+    "id": "jt-express",
+    "name": "J&T Express",
+    "mark": "J&T",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [
+      "j&t",
+      "jt express",
+      "j and t express"
+    ],
+    "category": "Delivery & logistics",
+    "website": "https://www.jtexpress.com/en"
+  },
+  {
+    "id": "lalamove",
+    "name": "Lalamove",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#FF671D",
+    "aliases": [
+      "lala move"
+    ],
+    "category": "Delivery & logistics",
+    "website": "https://www.lalamove.com/"
+  },
+  {
+    "id": "ninja-van",
+    "name": "Ninja Van",
+    "mark": "NV",
+    "background": "#FFFFFF",
+    "foreground": "#C52133",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "website": "https://www.ninjavan.co/"
+  },
+  {
+    "id": "spx-express",
+    "name": "SPX Express",
+    "mark": "SPX",
+    "background": "#FFFFFF",
+    "foreground": "#EE4D2D",
+    "aliases": [
+      "shopee express",
+      "spx"
+    ],
+    "category": "Delivery & logistics",
+    "website": "https://spx.vn/"
+  },
+  {
+    "id": "transimex",
+    "name": "Transimex",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "website": "https://transimex.com.vn/"
+  },
+  {
+    "id": "vimc",
+    "name": "VIMC (Vinalines)",
+    "mark": "VIMC",
+    "background": "#FFFFFF",
+    "foreground": "#00539B",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "website": "https://vimc.co/"
+  },
+  {
+    "id": "futa",
+    "name": "FUTA (Phương Trang)",
+    "mark": "FUTA",
+    "background": "#FFFFFF",
+    "foreground": "#0D623E",
+    "aliases": [
+      "phuong trang",
+      "futa bus"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://futabus.vn/"
+  },
+  {
+    "id": "hanoi-metro",
+    "name": "Hanoi Metro",
+    "mark": "HM",
+    "background": "#FFFFFF",
+    "foreground": "#1D76BB",
+    "aliases": [
+      "metro ha noi"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://metrohanoi.vn/"
+  },
+  {
+    "id": "hoang-long",
+    "name": "Hoàng Long",
+    "mark": "HL",
+    "background": "#FFFFFF",
+    "foreground": "#C4161C",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://hoanglongasia.com/"
+  },
+  {
+    "id": "dat-bike",
+    "name": "Dat Bike",
+    "mark": "DB",
+    "background": "#FFFFFF",
+    "foreground": "#EC6624",
+    "aliases": [
+      "datbike"
+    ],
+    "category": "Cars & motorbikes",
+    "website": "https://dat.bike/"
+  },
+  {
+    "id": "ford",
+    "name": "Ford",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#00095B",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.ford.com.vn/"
+  },
+  {
+    "id": "kia",
+    "name": "Kia",
+    "mark": "KIA",
+    "background": "#FFFFFF",
+    "foreground": "#03011D",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://kiavietnam.com.vn/"
+  },
+  {
+    "id": "mazda",
+    "name": "Mazda",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#0080C5",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.mazda.com/"
+  },
+  {
+    "id": "piaggio",
+    "name": "Piaggio",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#004F9E",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.piaggio.com/"
+  },
+  {
+    "id": "suzuki",
+    "name": "Suzuki",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#00368F",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.suzuki.com.vn/"
+  },
+  {
+    "id": "toyota",
+    "name": "Toyota",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#EB0A1E",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.toyota.com.vn/"
+  },
+  {
+    "id": "yamaha",
+    "name": "Yamaha",
+    "mark": "Y",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://yamaha-motor.com.vn/"
+  },
+  {
+    "id": "fiditour",
+    "name": "Fiditour",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#007FB6",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://fiditour.com/"
+  },
+  {
+    "id": "muong-thanh",
+    "name": "Mường Thanh",
+    "mark": "MT",
+    "background": "#FFFFFF",
+    "foreground": "#D3A53B",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://muongthanh.com/"
+  },
+  {
+    "id": "mytour",
+    "name": "Mytour",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#FF3366",
+    "aliases": [
+      "mytour.vn"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://mytour.vn/"
+  },
+  {
+    "id": "sun-world",
+    "name": "Sun World",
+    "mark": "SW",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [
+      "sunworld"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://sunworld.vn/"
+  },
+  {
+    "id": "vexere",
+    "name": "VeXeRe",
+    "mark": "VXR",
+    "background": "#FFFFFF",
+    "foreground": "#2474E5",
+    "aliases": [
+      "vexere.com"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://vexere.com/"
+  },
+  {
+    "id": "vietravel",
+    "name": "Vietravel",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#0046C1",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://vietravel.com/"
+  },
+  {
+    "id": "vinpearl",
+    "name": "Vinpearl",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#2A398C",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "website": "https://vinpearl.com/"
+  },
+  {
+    "id": "apollo-english",
+    "name": "Apollo English",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#1B77C3",
+    "aliases": [],
+    "category": "Education",
+    "website": "https://apollo.edu.vn/"
+  },
+  {
+    "id": "prep",
+    "name": "PREP",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#1479F3",
+    "aliases": [],
+    "category": "Education",
+    "website": "https://prepedu.com/vi/"
+  },
+  {
+    "id": "vuihoc",
+    "name": "VUIHOC",
+    "mark": "VH",
+    "background": "#FFFFFF",
+    "foreground": "#FF6609",
+    "aliases": [
+      "vui hoc"
+    ],
+    "category": "Education",
+    "website": "https://vuihoc.vn/"
+  },
+  {
+    "id": "tops-market",
+    "name": "Tops Market",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#047648",
+    "aliases": [],
+    "category": "Supermarkets",
+    "website": "https://centralretail.com.vn/"
   }
 ]
