@@ -28,8 +28,9 @@ type Settings = {
   sponsors: Sponsor[]
   /**
    * Library ids of the sponsors whose logos the "Getting started" example adds (Docs, and the home
-   * page's "Add it as a component" card), a perk of the card: `npx vnlogos add senui gamikey`.
-   * In this order; the home card shows the first two. Keep at least one, and take an id out when its card ends.
+   * page's "Add it as a component" card), a perk of the card listed on /sponsor/: `npx vnlogos add
+   * senui gamikey`. In this order; Docs shows them all, the home card the first two. Keep at least
+   * one, and take an id out when its card ends.
    */
   example: string[]
 }
