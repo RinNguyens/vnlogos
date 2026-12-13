@@ -1,0 +1,9 @@
+node_modules/
+# The build, uploaded by zmp deploy
+www/
+# Written by scripts/assets.mjs from ../dist and ../logos
+src/generated/
+# APP_ID and the zmp login token (ZMP_TOKEN): never commit
+.env
+*.log
+.DS_Store

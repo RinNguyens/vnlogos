@@ -1,0 +1,97 @@
+/* vnlogos on Zalo. ZaUI does the controls; this is the layout, close to vnlogos.com/qr/ and /li-xi/. */
+:root {
+  --red: #b3121d;
+  --gold: #f3c35b;
+  --ink: #141414;
+  --soft: #5c5c5c;
+  --line: #e6e6e6;
+  --paper: #f4f4f2;
+}
+[zaui-theme="dark"] {
+  --ink: #f4f4f2;
+  --soft: #a8a8a8;
+  --line: #2c2c2c;
+  --paper: #0d0d0d;
+}
+
+.page {
+  padding: 16px 16px calc(96px + env(safe-area-inset-bottom)) 16px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.intro { padding: 8px 4px 16px; }
+.intro h1 { margin: 6px 0 8px; font-size: 24px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--red); }
+.muted { margin: 0; color: var(--soft); font-size: 14.5px; line-height: 1.5; }
+.small { font-size: 13px; }
+
+.preview {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border-radius: 16px;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 20px 20px;
+}
+.card { width: 100%; overflow: hidden; border-radius: 10px; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45); background: #fff; }
+.card > svg { display: block; width: 100%; height: auto; }
+.card.stand { max-width: 300px; }
+.card.lixi { max-width: 260px; }
+
+.actions { display: grid; gap: 8px; margin: 12px 0 20px; }
+.actions .muted { text-align: center; }
+
+.panel { margin-bottom: 12px; padding: 16px; border-radius: 12px; background: #fff; display: grid; gap: 14px; }
+[zaui-theme="dark"] .panel { background: #1a1a1a; }
+.panel-title { margin: 0; font-size: 12px; font-weight: 500; color: var(--soft); font-family: ui-monospace, "Roboto Mono", monospace; }
+
+.field { display: grid; gap: 8px; }
+.label { font-size: 14px; font-weight: 500; }
+.mono input { font-family: ui-monospace, "Roboto Mono", monospace; letter-spacing: 0.04em; }
+.upper input { text-transform: uppercase; }
+
+.select {
+  height: 48px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line);
+  background: transparent; color: inherit; font-size: 16px;
+}
+
+/* Chips: 44 pt tall, the Zalo minimum tap target. */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button {
+  min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: transparent; color: inherit; font-size: 14px;
+}
+.chips button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+
+.toggle { min-height: 44px; display: flex; align-items: center; }
+
+/* The bank picker: the picked bank, and a sheet of logo buttons. */
+.bank-current {
+  width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 8px 12px;
+  border-radius: 10px; border: 1px solid var(--line); background: transparent; color: inherit; text-align: left;
+}
+.bank-logo { width: 96px; height: 36px; display: grid; place-items: center; border-radius: 8px; background: #fff; flex: none; }
+.bank-logo img { max-width: 84px; max-height: 22px; }
+.bank-name { flex: 1; font-weight: 600; font-size: 15px; }
+.bank-change { display: inline-flex; align-items: center; gap: 2px; color: var(--soft); font-size: 14px; }
+
+.sheet-body { padding: 0 16px calc(16px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+.bank-grid {
+  list-style: none; margin: 0; padding: 0 2px 2px; display: grid; gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); max-height: 56vh; overflow-y: auto;
+}
+.bank-grid button {
+  position: relative; width: 100%; height: 52px; display: grid; place-items: center; padding: 0 8px;
+  border-radius: 10px; border: 1px solid #e6e6e6; background: #fff;
+}
+.bank-grid button[aria-pressed="true"] { border-color: #141414; box-shadow: 0 0 0 2px rgba(20, 20, 20, 0.15); }
+.bank-grid img { max-width: 100%; max-height: 20px; }
+.bank-tick { position: absolute; top: 3px; right: 3px; color: #141414; }
+
+.steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14.5px; line-height: 1.5; }
+
+.privacy { display: flex; gap: 8px; margin: 16px 4px 8px; color: var(--soft); font-size: 13px; line-height: 1.5; }
+.privacy .zaui-icon { flex: none; margin-top: 1px; }
+.fine { margin: 0 4px; color: var(--soft); font-size: 12.5px; line-height: 1.5; }

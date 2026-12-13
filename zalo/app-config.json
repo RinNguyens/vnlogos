@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "vnlogos: QR và lì xì",
+    "headerTitle": "vnlogos",
+    "headerColor": { "light": "#ffffff", "dark": "#141414" },
+    "textColor": { "light": "black", "dark": "white" },
+    "leftButton": "back",
+    "statusBar": "normal",
+    "actionBarHidden": false,
+    "hideIOSSafeAreaBottom": false,
+    "hideAndroidBottomNavigationBar": false
+  },
+  "listCSS": [],
+  "listSyncJS": [],
+  "listAsyncJS": []
+}
