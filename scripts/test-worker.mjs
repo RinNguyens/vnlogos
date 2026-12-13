@@ -814,13 +814,13 @@ test("commission: long and odd text is trimmed, lines kept, links deduplicated",
   const { order } = await commissionOrder(env, {
     brief: `Dòng một\u0000\r\nDòng hai\n\n\n\n\nDòng ba ${"x".repeat(2000)}`,
     refs: ["https://example.com/a", "https://example.com/a"],
-    email: ` ${"b".repeat(110)}@example.com `,
+    email: ` ${"b".repeat(64)}@${"d".repeat(40)}.example.com `,
   });
   const c = row(env, "commissions", order.code);
   assert.equal(c.brief.length, 1200);
   assert.ok(c.brief.startsWith("Dòng một \nDòng hai\n\nDòng ba"));
   assert.equal(c.refs, "https://example.com/a");
-  assert.ok(c.email.length <= 120);
+  assert.equal(c.email, `${"b".repeat(64)}@${"d".repeat(40)}.example.com`, "trimmed, and whole");
 }));
 
 test("commission: the SePay webhook marks it paid and tells Rin, with the brief and a reply-to", () => opened(async () => {
@@ -1957,6 +1957,8 @@ test("claim submit: bad details are refused with the field, and nothing is maile
       [{ email: "lan@gmail.com" }, "email-domain"],
       [{ email: "lan@gs25-fake.com.vn" }, "email-domain"],
       [{ email: "lan@com.vn" }, "email-domain"],
+      [{ email: "attacker@evil.com,.gs25.com.vn" }, "email"],
+      [{ email: "Lan <lan@gs25.com.vn>" }, "email"],
       [{ files: "https://evil.example/gs25.svg" }, "files"],
       [{ files: "http://gs25.com.vn/logo.svg" }, "files"],
       [{ files: "https://gs25.com.vn/logo.jpg" }, "files"],

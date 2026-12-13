@@ -31,7 +31,7 @@
 import offer from "../web/src/content/sponsor-offer.json";
 import { COMMISSION_CODE, commissionPaid } from "./commission.js";
 import { EDITIONS, HERITAGE_CODE, heritagePaid, packKey } from "./heritage.js";
-import { NO_STORE, SITE, addDays, clean, enc, esc, fail, hex, json, mail, newCode, newToken, now, qrUrl, same, sameSite, today, visitorMeta, vnd } from "./orders.js";
+import { EMAIL, NO_STORE, SITE, addDays, clean, enc, esc, fail, hex, json, mail, newCode, newToken, now, qrUrl, same, sameSite, today, visitorMeta, vnd } from "./orders.js";
 
 export { visitorMeta }; // index.js counts pages with it
 
@@ -293,7 +293,7 @@ async function submit(req, env, ctx, url) {
   const email = clean(form.get("email"), 120);
   if (!name) return fail(400, "name");
   if (!/^https?:\/\/[^\s/$.?#][^\s]*$/i.test(site)) return fail(400, "url");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, "email");
+  if (!EMAIL.test(email)) return fail(400, "email");
 
   const old = await env.DB.prepare("SELECT * FROM sponsors WHERE code = ?").bind(o.code).first();
   if (old?.status === "off") return fail(403, "off");
