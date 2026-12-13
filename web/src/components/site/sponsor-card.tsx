@@ -22,16 +22,28 @@ const BOOK = "sponsor/#the-tai-tro"
  * page load, shared by every slot on the page.
  */
 let live: Promise<Sponsor[]> | null = null
-const fetchLive = () => (live ??= runningSponsors().then((r) => r.sponsors, () => []))
+// The bought cards from the last answer in this tab, so a reload or the next page shows the full
+// list at once instead of growing it when /api/sponsors answers (the rail jumped by a few rows).
+const LIVE_KEY = "vn-sponsors-live"
+const cachedLive = (): Sponsor[] | null => {
+  try { const v = JSON.parse(sessionStorage.getItem(LIVE_KEY) || "null"); return Array.isArray(v) ? v : null } catch { return null }
+}
+const fetchLive = () => (live ??= runningSponsors().then((r) => {
+  try { sessionStorage.setItem(LIVE_KEY, JSON.stringify(r.sponsors)) } catch { /* private mode */ }
+  return r.sponsors
+}, () => []))
+
+// Newest card first: whoever went up last leads the row, on every page.
+const merge = (own: Sponsor[], bought: Sponsor[]) =>
+  [...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))].sort((a, b) => b.from.localeCompare(a.from))
 
 export function useSponsors(): Sponsor[] {
   const [list, setList] = useState<Sponsor[]>(SPONSOR.sponsors)
   useEffect(() => {
     let on = true
     const own = runningOn(new Date().toLocaleDateString("sv-SE"))
-    setList([...own].sort((a, b) => b.from.localeCompare(a.from)))
-    // Newest card first: whoever went up last leads the row, on every page.
-    fetchLive().then((bought) => on && setList([...own, ...bought.filter((b) => !own.some((o) => o.id === b.id))].sort((a, b) => b.from.localeCompare(a.from))))
+    setList(merge(own, cachedLive() ?? []))
+    fetchLive().then((bought) => on && setList(merge(own, bought)))
     return () => { on = false }
   }, [])
   return list

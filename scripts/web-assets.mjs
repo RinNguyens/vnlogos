@@ -128,8 +128,13 @@ writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\
 writeFileSync(join(pub, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: ${SITE}sitemap.xml\n`);
 
 // ---- Data for the app
-const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { headers: { accept: "application/vnd.github+json" }, signal: AbortSignal.timeout(5000) })
-  .then((r) => (r.ok ? r.json() : null)).then((j) => j?.stargazers_count ?? null).catch(() => null);
+// The star count goes into the prerendered header. Unauthenticated calls from CI runners are often
+// rate-limited, so use GITHUB_TOKEN when there is one, and keep the last count we had otherwise: a
+// header built without it grows a number after hydration and shifts the buttons beside it.
+const lastStars = (() => { try { return JSON.parse(readFileSync(join(gen, "site.json"), "utf8")).stars ?? null; } catch { return null; } })();
+const ghHeaders = { accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
+const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { headers: ghHeaders, signal: AbortSignal.timeout(5000) })
+  .then((r) => (r.ok ? r.json() : null)).then((j) => j?.stargazers_count ?? lastStars).catch(() => lastStars);
 // Every page imports meta.json, so the 1,009 tech logos go apart, in tech.json: only the home Logos
 // browser and the /tech/<id>/ pages load it (web/src/lib/tech.ts).
 // The 513 line icons go apart too, in lines.json: the icon pages, the home page and the palette load
