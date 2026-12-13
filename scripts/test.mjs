@@ -453,6 +453,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.deepEqual(tools.map((t) => t.name).sort(), ["add", "info", "match", "search"]);
   for (const t of tools) assert.ok(t.description.length > 50 && t.inputSchema.type === "object" && t.annotations, `${t.name} schema`);
   assert.equal(tools.filter((t) => t.annotations.readOnlyHint).length, 3, "only add writes");
+  assert.equal(tools.find((t) => t.name === "add").annotations.destructiveHint, true, "add can replace files (overwrite)");
 
   // search: the same rows as `list --json`, cut to limit.
   const listed = JSON.parse(execFileSync("node", [join(pkgDir, "bin/vnlogos.js"), "list", "hue", "--json"]).toString());
@@ -485,6 +486,16 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.equal(read(join(project, "src/components/logos/HsbcLogo.vue"), "utf8"), "mine", "add keeps existing files");
   const react = await data("add", { ids: ["python"], project, framework: "react", language: "ts", dir: "ui/logos" });
   assert.ok(existsSync(join(project, "ui/logos/python.tsx")) && react.written[0].component === "PythonLogo", "framework, language, dir");
+  for (const dir of ["../outside", "ui/../../outside", tmpdir()]) {
+    assert.ok((await call("add", { ids: ["vcb"], project, dir })).isError, `dir ${dir} must stay inside project`);
+  }
+  assert.ok(!existsSync(join(project, "../outside")), "nothing written next to the project");
+  // A folder without its own package.json is still the project: nothing goes into the one above it.
+  const sub = join(project, "packages/site");
+  mkdir(sub, { recursive: true });
+  const nested = await data("add", { ids: ["vcb"], project: sub, framework: "react", language: "js" });
+  assert.equal(nested.written[0].file, "components/logos/vcb.jsx");
+  assert.ok(existsSync(join(sub, "components/logos/vcb.jsx")));
   assert.ok((await call("add", { ids: ["vcb"], project: "relative/path" })).isError, "project must be absolute");
   assert.ok((await call("add", { ids: ["vcb"], project: join(project, "package.json") })).isError, "project must be a folder");
 
