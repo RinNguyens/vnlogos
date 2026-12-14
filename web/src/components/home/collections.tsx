@@ -7,16 +7,17 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { BentoGrid, BentoItem } from "@/components/sen/bento-grid"
 import { SealStamp } from "@/components/sen/seal-stamp"
 import { EDITIONS, ICON_COUNT, coverSrc } from "@/content/heritage"
-import { REGION, banks, dishes, maskVar, type Region } from "@/lib/data"
+import { REGION, banks, dishes, maskVar, techCount, type Region } from "@/lib/data"
 import { lineById, lines } from "@/lib/lines"
 import { href, useLang, useT } from "@/lib/i18n"
-import { techFile, techById, techs } from "@/lib/tech"
+import { techFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { Sec, SecHead } from "./section"
 
 const LINE_IDS = ["chua-mot-cot", "ngo-mon-hue", "chua-cau-hoi-an", "cho-ben-thanh", "den-long-hoi-an", "trong-dong-ngoc-lu", "ao-dai-hue", "khue-van-cac"]
 const SHOW_LINES = LINE_IDS.map((id) => lineById.get(id)).filter((l) => !!l).concat(lines).filter((l, i, a) => a.indexOf(l) === i).slice(0, 8)
-const SHOW_TECH = ["react", "vue", "svelte", "python", "golang", "typescript", "tailwindcss", "vite"].map((id) => techById.get(id)).filter((l) => !!l).slice(0, 6)
+// By id: the 1,008 tech logos load only when the Logos browser needs them (browse.tsx), not for this row.
+const SHOW_TECH = ["react", "vue", "svelte", "python", "golang", "typescript"].map((id) => ({ id }))
 const SHOW_BANKS = banks.filter((b) => b.logos.color).slice(0, 6)
 const COVER = EDITIONS[0]
 
@@ -79,15 +80,15 @@ export function Collections() {
             text={t(`${ICON_COUNT} full-colour icons and seals.`, `${ICON_COUNT} icon màu và con dấu.`)} />
           <div className="relative -mx-5 mt-auto">
             <img src={coverSrc(COVER)} alt="" width={320} height={320} loading="lazy" className="block aspect-square w-full object-cover object-top [mask-image:linear-gradient(transparent,#000_30%)]" />
-            <SealStamp className="!absolute top-1 right-4" tilt={-10} ink="var(--vermilion)" multiply={false}>
-              <span className="grid size-15 place-items-center rounded-full border-2 border-white/70 bg-vermilion text-center font-mono text-[10.5px] leading-tight font-bold tracking-wide text-white shadow-[0_0_0_3px_var(--vermilion)]">{t("HAND", "VẼ")}<br />{t("DRAWN", "TAY")}</span>
+            <SealStamp className="!absolute top-1 right-4" tilt={-10} ink="var(--vermilion-deep)" multiply={false}>
+              <span className="grid size-15 place-items-center rounded-full border-2 border-white/70 bg-vermilion-deep text-center font-mono text-[11px] leading-tight font-bold tracking-wide text-white shadow-[0_0_0_3px_var(--vermilion-deep)]">{t("HAND", "VẼ")}<br />{t("DRAWN", "TAY")}</span>
             </SealStamp>
           </div>
         </BentoItem>
 
         {/* Tech logos. */}
         <BentoItem as="a" href={href(lang, "#logos?cat=Tech")} className={tile}>
-          <Head eyebrow={t("Tech", "Công nghệ")} title={t(`${techs.length} dev logos`, `${techs.length} logo công nghệ`)} />
+          <Head eyebrow={t("Tech", "Công nghệ")} title={t(`${techCount} dev logos`, `${techCount} logo công nghệ`)} />
           <div className="flex gap-2" aria-hidden="true">
             {SHOW_TECH.map((l, i) => (
               <img key={l.id} src={techFile(l)} alt="" width={26} height={26} loading="lazy" className={cn("size-6.5 transition-transform duration-300 group-hover:-translate-y-1", i > 3 && "max-lg:hidden")} style={{ transitionDelay: `${i * 40}ms` }} />

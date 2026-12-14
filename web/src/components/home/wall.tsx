@@ -1,14 +1,16 @@
 // The wall (#wall): what developers said when vnlogos launched, in three columns that drift past
 // slowly. Every card is a real comment from the launch post in "Vibe Code kiếm cơm"
 // (content/testimonials.ts), linked to the comment itself. Hover or focus holds the drift still.
-import { ArrowRightIcon } from "lucide-react"
+import { useState } from "react"
+import { ArrowRightIcon, PauseIcon, PlayIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { THREAD, THREAD_STATS, TESTIMONIALS, type Testimonial } from "@/content/testimonials"
 import { useT } from "@/lib/i18n"
 import { Sec, SecHead } from "./section"
 
 /** Avatar colours: the same name always gets the same one. */
-const HUES = ["#d9503f", "#3a78d0", "#2a9466", "#d49a1f", "#7556cf", "#d16d26", "#2a9c95", "#c2417a"]
+// Each one holds white initials at 4.6:1 or more.
+const HUES = ["#d43d2a", "#3474cf", "#25845b", "#966d16", "#7556cf", "#b35d21", "#23827c", "#c2417a"]
 function hue(name: string) {
   let h = 2166136261
   for (const ch of name) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
@@ -55,6 +57,8 @@ const deal = <T,>(list: T[], n: number) => Array.from({ length: n }, (_, c) => l
 export function Wall() {
   const t = useT()
   const cols = deal(TESTIMONIALS, 3)
+  // Hover and focus already hold the wall; a phone has neither, so it gets a button (WCAG 2.2.2).
+  const [paused, setPaused] = useState(false)
   return (
     <Sec id="wall" aria-labelledby="wall-title">
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -66,14 +70,20 @@ export function Wall() {
             `Ngày vnlogos ra mắt trong nhóm Vibe Code kiếm cơm, ${THREAD_STATS.comments} người đã bình luận. Đây là lời của họ, giữ nguyên văn, bấm vào để xem tận nơi.`,
           )}
         />
-        <Button asChild variant="outline" size="lg" className="h-10 px-3.5">
-          <a href={THREAD} target="_blank" rel="noreferrer"><FbMark /> {t("Read the thread", "Đọc bài gốc")} <ArrowRightIcon /></a>
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="outline" size="lg" className="h-10 px-3.5 motion-reduce:hidden" aria-controls="wall-cols" onClick={() => setPaused((p) => !p)}>
+            {paused ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}
+            {paused ? t("Play", "Chạy tiếp") : t("Pause", "Tạm dừng")}
+          </Button>
+          <Button asChild variant="outline" size="lg" className="h-10 px-3.5">
+            <a href={THREAD} target="_blank" rel="noreferrer"><FbMark /> {t("Read the thread", "Đọc bài gốc")} <ArrowRightIcon /></a>
+          </Button>
+        </div>
       </div>
       <p className="mt-3 font-mono text-[12px] text-muted-foreground">
         {t(`${THREAD_STATS.reactions} reactions · ${THREAD_STATS.comments} comments · ${THREAD_STATS.shares} shares`, `${THREAD_STATS.reactions} cảm xúc · ${THREAD_STATS.comments} bình luận · ${THREAD_STATS.shares} lượt chia sẻ`)}
       </p>
-      <div className="wall mt-7">
+      <div id="wall-cols" className="wall mt-7" data-paused={paused || undefined}>
         {/* Phones get one column with every comment; wider screens deal them into two or three. */}
         <div className="grid h-full gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Column cards={TESTIMONIALS} seconds={150} className="sm:hidden" />

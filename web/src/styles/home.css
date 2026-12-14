@@ -41,7 +41,9 @@
   background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); opacity: .7; transform: scale(.7);
 }
 .hm-cross::before { left: -6px; } .hm-cross::after { right: -6px; }
-@media (max-width: 560px) { .hm-cross::before, .hm-cross::after { display: none; } }
+/* The diamonds hang 6px past main's side borders. Below about 1180px plus a scrollbar main meets the
+   window's edges, so they would run off it and scroll the page sideways: they show only with room. */
+@media (max-width: 1219px) { .hm-cross::before, .hm-cross::after { display: none; } }
 
 /* Hero: a warm glow behind the drum, the copy rising in, the pill's red star. */
 .hm-hero { background: radial-gradient(60% 70% at 78% 50%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 70%); }

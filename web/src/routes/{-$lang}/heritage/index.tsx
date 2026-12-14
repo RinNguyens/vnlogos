@@ -2,7 +2,8 @@
 // cover), filtered by area or by what is drawn, then the three packs and what is in them.
 // Each card opens /heritage/<id>/ with every drawing and seal, and adds its province to the cart
 // (@/lib/heritage-cart; the bar at the bottom goes to /heritage/pay/). Behind the title, the face of a
-// bronze drum turns, its sun bumping each time the cart changes. Data: @/content/heritage.
+// bronze drum turns, its sun bumping each time the cart changes. Data: @/content/heritage; the search
+// also reads each drawing's place (@/content/heritage-detail).
 import { useState, type ReactNode } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, CheckIcon, SearchIcon } from "lucide-react"
@@ -15,6 +16,7 @@ import {
   AREAS, EDITIONS, batchName, ICON_COUNT, SEAL_COUNT, TIERS, USD, areaName, coverSrc, fromPrice,
   payPath, personalTier, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
+import { detailById } from "@/content/heritage-detail"
 import { fold } from "@/lib/data"
 import { count, useCart } from "@/lib/heritage-cart"
 import { useLang, useT } from "@/lib/i18n"
@@ -43,7 +45,7 @@ type Hay = { plain: string; toned: string }
 const hayOf = (s: string): Hay => ({ plain: ` ${fold(s)}`, toned: ` ${s.normalize("NFC").toLowerCase()}` })
 const hit = (h: Hay, w: string) => (fold(w) === w ? h.plain : h.toned).includes(` ${w}`)
 const names = new Map(EDITIONS.map((e) => [e.id, hayOf([e.name, e.short, e.id.replace(/-/g, " "), ...e.seals.map((s) => s.name)].join(" "))]))
-const iconHay = new Map(EDITIONS.flatMap((e) => e.icons.map((i) => [`${e.id}/${i.id}`, hayOf(`${i.name} ${i.oldProvince} ${i.place}`)] as const)))
+const iconHay = new Map(EDITIONS.flatMap((e) => detailById.get(e.id)!.icons.map((i) => [`${e.id}/${i.id}`, hayOf(`${i.name} ${i.oldProvince} ${i.place}`)] as const)))
 const byName = (e: Edition, words: string[]) => words.every((w) => hit(names.get(e.id)!, w))
 const matches = (e: Edition, words: string[]) => e.icons.filter((i) => words.every((w) => hit(iconHay.get(`${e.id}/${i.id}`)!, w)))
 

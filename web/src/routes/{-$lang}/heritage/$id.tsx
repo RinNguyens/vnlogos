@@ -1,6 +1,7 @@
 // /heritage/<id>/: one Di sản province. Every drawing with where it is and one fact, the four seals,
 // a buy box (this province, or every province), its free line icons, and the other provinces of
-// the same area. Data: @/content/heritage; previews from /art/pro/<id>/.
+// the same area. Data: @/content/heritage, the places, facts and seal lines from
+// @/content/heritage-detail; previews from /art/pro/<id>/.
 import type { ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "lucide-react"
@@ -12,6 +13,7 @@ import {
   EDITIONS, allTiers, batchName, USD, areaName, editionById, iconSrc, payPath, personalTier,
   sealSrc, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
+import { detailById, type EditionDetail } from "@/content/heritage-detail"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
@@ -41,7 +43,7 @@ export const Route = createFileRoute("/{-$lang}/heritage/$id")({
   },
   component: () => {
     const { id } = Route.useParams()
-    return <Province key={id} e={editionById.get(id)!} />
+    return <Province key={id} e={detailById.get(id)!} />
   },
 })
 
@@ -55,7 +57,7 @@ function Section({ id, eyebrow, title, children, className }: { id: string; eyeb
   )
 }
 
-function Province({ e }: { e: Edition }) {
+function Province({ e }: { e: EditionDetail }) {
   const t = useT()
   const lang = useLang()
   const vi = lang === "vi"

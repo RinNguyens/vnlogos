@@ -16,13 +16,14 @@ import { CDN, SHADCN, VERSION, componentName, maskVar } from "@/lib/data"
 import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { imageLd, seo } from "@/lib/seo"
-import { TECH, techById, techCatName, techFile, techs, type Tech, type TechVariant } from "@/lib/tech"
+import { TECH, techById, techCatName, techs } from "@/lib/tech"
+import { techFile, type Tech, type TechVariant } from "@/lib/tech-file"
 
 const cats = (slug?: string) => `#logos?cat=${TECH}${slug ? `&sub=${slug}` : ""}`
 
-function descOf(lang: Lang, l: Tech) {
+/** `groups`: its groups' names, from the loader (the head can't reach @/lib/tech, see below). */
+function descOf(lang: Lang, l: Tech, groups: string) {
   const t = tFor(lang)
-  const groups = l.categories.map((c) => techCatName(lang, c).toLowerCase()).join(t(" and ", " và "))
   const vers = 1 + Number(l.mono) + Number(l.dark)
   return t(
     `The ${l.name} logo (${groups}) as SVG${vers > 1 ? ` in ${vers} versions: colour${l.mono ? ", one colour" : ""}${l.dark ? ", for dark backgrounds" : ""}` : ""}. Copy it, download it as SVG or PNG, or add it to a React, Vue, Svelte, Swift or Android app.`,
@@ -31,16 +32,21 @@ function descOf(lang: Lang, l: Tech) {
 }
 
 export const Route = createFileRoute("/{-$lang}/tech/$id")({
-  loader: ({ params }) => {
-    if (!techById.has(params.id)) throw notFound()
-    return {}
-  },
-  head: ({ params }) => {
+  // The tech data is imported here, not at the top: the loader and head stay in the main bundle,
+  // which every page loads, and the logo and its groups reach the head through the loader's data.
+  loader: async ({ params }) => {
+    const data = await import("@/lib/tech")
+    const l = data.techById.get(params.id)
+    if (!l) throw notFound()
     const lang: Lang = params.lang === "vi" ? "vi" : "en"
-    const l = techById.get(params.id)
+    return { tech: l, groups: l.categories.map((c) => data.techCatName(lang, c).toLowerCase()).join(tFor(lang)(" and ", " và ")) }
+  },
+  head: ({ params, loaderData }) => {
+    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const l = loaderData?.tech
     if (!l) return {}
     const t = tFor(lang)
-    const path = `tech/${l.id}/`, description = descOf(lang, l), image = techFile(l).slice(1)
+    const path = `tech/${l.id}/`, description = descOf(lang, l, loaderData.groups), image = techFile(l).slice(1)
     return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image,
       ld: imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }) })
   },
@@ -56,6 +62,7 @@ function TechRoute() {
 function TechPage({ l }: { l: Tech }) {
   const t = useT()
   const lang = useLang()
+  const { groups } = Route.useLoaderData()
   const id = `tech:${l.id}`
   const hex = l.hex?.toUpperCase() ?? null
   const brand = hex ?? "#18181b"
@@ -113,7 +120,7 @@ function TechPage({ l }: { l: Tech }) {
   return (
     <main id="main" className={FRAME}>
       <PageHead back={cats()} crumbs={[[`Logo${t("s", "")}`, "#logos"], [t("Tech", "Công nghệ"), cats()], [techCatName(lang, first), cats(first)], [l.name, ""]]}
-        title={t(`${l.name} logo`, `Logo ${l.name}`)} desc={descOf(lang, l)} website={l.website ?? undefined} />
+        title={t(`${l.name} logo`, `Logo ${l.name}`)} desc={descOf(lang, l, groups)} website={l.website ?? undefined} />
       <Show brand={brand} side={<>
         <Facts facts={facts} />
         <SponsorSide />
