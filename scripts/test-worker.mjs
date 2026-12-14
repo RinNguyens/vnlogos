@@ -16,7 +16,7 @@
 
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { registerHooks } from "node:module";
 import { DatabaseSync } from "node:sqlite";
@@ -855,8 +855,8 @@ test("commission: the migration adds `kind` to an old orders table, every old or
   const db = new DatabaseSync(":memory:");
   db.exec("CREATE TABLE orders (code TEXT PRIMARY KEY, token TEXT NOT NULL, amount INTEGER NOT NULL, days INTEGER NOT NULL, promo TEXT, lang TEXT NOT NULL DEFAULT 'vi', status TEXT NOT NULL DEFAULT 'pending', paid INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, paid_at TEXT)");
   db.exec("INSERT INTO orders (code, token, amount, days, created) VALUES ('VNL826491', 't', 259000, 180, '2026-12-03')");
-  db.exec(readFileSync(new URL("worker/migrations/2026-12-commission.sql", root), "utf8"));
-  db.exec(schema); // and schema.sql after it still runs, adding the commissions table
+  for (const m of ["commission", "buyer", "accounts"]) db.exec(readFileSync(new URL(`worker/migrations/2026-12-${m}.sql`, root), "utf8"));
+  db.exec(schema); // and schema.sql after the migrations still runs, adding the commissions table
   assert.equal(db.prepare("SELECT kind FROM orders WHERE code = 'VNL826491'").get().kind, "sponsor");
   assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name = 'commissions'").get());
 });
@@ -865,9 +865,24 @@ test("orders: the buyer migration adds name and email to an old orders table, th
   const db = new DatabaseSync(":memory:");
   db.exec("CREATE TABLE orders (code TEXT PRIMARY KEY, token TEXT NOT NULL, amount INTEGER NOT NULL, days INTEGER NOT NULL, promo TEXT, lang TEXT NOT NULL DEFAULT 'vi', status TEXT NOT NULL DEFAULT 'pending', paid INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, paid_at TEXT, kind TEXT NOT NULL DEFAULT 'sponsor', renews TEXT)");
   db.exec("INSERT INTO orders (code, token, amount, days, created) VALUES ('VNL826491', 't', 259000, 180, '2026-12-03')");
-  db.exec(readFileSync(new URL("worker/migrations/2026-12-buyer.sql", root), "utf8"));
+  for (const m of ["buyer", "accounts"]) db.exec(readFileSync(new URL(`worker/migrations/2026-12-${m}.sql`, root), "utf8"));
   db.exec(schema);
   assert.deepEqual({ ...db.prepare("SELECT name, email FROM orders WHERE code = 'VNL826491'").get() }, { name: "", email: "" });
+});
+
+test("orders: the cart and accounts migrations give old Di sản orders their line and every order a user_id", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE orders (code TEXT PRIMARY KEY, token TEXT NOT NULL, amount INTEGER NOT NULL, days INTEGER NOT NULL, promo TEXT, lang TEXT NOT NULL DEFAULT 'vi', status TEXT NOT NULL DEFAULT 'pending', paid INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, paid_at TEXT, kind TEXT NOT NULL DEFAULT 'sponsor', renews TEXT, name TEXT NOT NULL DEFAULT '', email TEXT NOT NULL DEFAULT '')");
+  db.exec("CREATE TABLE heritage_orders (code TEXT PRIMARY KEY REFERENCES orders(code), tier TEXT NOT NULL, edition TEXT, downloads INTEGER NOT NULL DEFAULT 0)");
+  db.exec("INSERT INTO orders (code, token, amount, days, created, kind) VALUES ('VNH111111', 't', 69000, 0, '2026-12-13', 'heritage'), ('VNH222222', 't', 349000, 0, '2026-12-13', 'heritage')");
+  db.exec("INSERT INTO heritage_orders (code, tier, edition) VALUES ('VNH111111', 'personal', 'hue'), ('VNH222222', 'commercial', NULL)");
+  for (const m of ["heritage-items", "heritage-items", "accounts"]) db.exec(readFileSync(new URL(`worker/migrations/2026-12-${m}.sql`, root), "utf8"));
+  db.exec(schema);
+  assert.deepEqual(db.prepare("SELECT code, tier, edition, price FROM heritage_items ORDER BY code").all().map((r) => ({ ...r })), [
+    { code: "VNH111111", tier: "personal", edition: "hue", price: 69000 },
+    { code: "VNH222222", tier: "commercial", edition: null, price: 349000 },
+  ], "one line each, even when the migration runs twice");
+  assert.equal(db.prepare("SELECT user_id FROM orders WHERE code = 'VNH111111'").get().user_id, null);
 });
 
 // ---------- /stats/orders/: the owner's list (worker/orders-admin.js) ----------
@@ -2167,4 +2182,192 @@ test("heritage: a cart of several provinces is one order, one code, and opens ju
   env.DB.raw.prepare("DELETE FROM heritage_items WHERE code = ?").run(old.code);
   await pay(env, old);
   assert.deepEqual((await (await hit(env, `/api/heritage/status?code=${old.code}&t=${old.token}`)).json()).packs.map((p) => p.id), [c]);
+});
+
+// ---------- Accounts (worker/auth.js) ----------
+
+const AUTH = { AUTH_SECRET: "test-auth-secret", GOOGLE_CLIENT_ID: "gid.apps", GOOGLE_CLIENT_SECRET: "gsec", GITHUB_CLIENT_ID: "hid", GITHUB_CLIENT_SECRET: "hsec" };
+const jar = (res) => Object.fromEntries(res.headers.getSetCookie().map((c) => { const [kv] = c.split(";"); const i = kv.indexOf("="); return [kv.slice(0, i), kv.slice(i + 1)]; }));
+const rawCookie = (res, name) => res.headers.getSetCookie().find((c) => c.startsWith(`${name}=`));
+const idToken = (claims) => `h.${Buffer.from(JSON.stringify(claims)).toString("base64url")}.s`;
+const GOOGLE_PERSON = (nonce, extra = {}) => ({
+  iss: "https://accounts.google.com", aud: AUTH.GOOGLE_CLIENT_ID, sub: "g-123", nonce, exp: Math.floor(Date.now() / 1000) + 600,
+  email: "Linh@Example.com", email_verified: true, name: "Trần Linh", ...extra,
+});
+const GITHUB_PERSON = { user: { id: 4242, login: "linhtran", name: "Linh T" }, emails: [{ email: "old@example.com", primary: false, verified: true }, { email: "linh@example.com", primary: true, verified: true }] };
+
+/** Google and GitHub as the Worker sees them: the token endpoints and GitHub's API. */
+function providerStub({ google, github = GITHUB_PERSON } = {}) {
+  const seen = [];
+  const fetch = async (input, init = {}) => {
+    const u = String(input);
+    const body = new URLSearchParams(init.body ? String(init.body) : "");
+    seen.push({ u, body, headers: init.headers });
+    if (u === "https://oauth2.googleapis.com/token") return body.get("code") === "good" ? Response.json({ id_token: idToken(google) }) : Response.json({ error: "invalid_grant" }, { status: 400 });
+    if (u === "https://github.com/login/oauth/access_token") return body.get("code") === "good" ? Response.json({ access_token: "gho_test" }) : Response.json({ error: "bad_verification_code" });
+    if (u === "https://api.github.com/user") return Response.json(github.user);
+    if (u === "https://api.github.com/user/emails") return Response.json(github.emails);
+    return new Response("not stubbed", { status: 599 });
+  };
+  return { fetch, seen };
+}
+
+/** The whole round trip: /auth/<provider>, the provider's page (skipped), the callback. */
+async function signIn(env, provider, { back = "/vi/di-san/", person, code = "good", tamper } = {}) {
+  const start = await hit(env, `/auth/${provider}?back=${encodeURIComponent(back)}`);
+  const to = new URL(start.headers.get("location"));
+  let oauth = jar(start).vn_oauth;
+  if (tamper) oauth = tamper(oauth);
+  const state = to.searchParams.get("state");
+  const stub = providerStub({ google: person ? person(to.searchParams.get("nonce")) : GOOGLE_PERSON(to.searchParams.get("nonce")), github: provider === "github" && person ? person() : undefined });
+  const cb = await withFetch(stub, () => hit(env, `/auth/callback/${provider}?code=${code}&state=${state}`, { headers: { cookie: `vn_oauth=${oauth}` } }));
+  return { start, to, cb, stub, sid: jar(cb).vn_sid, back: cb.headers.get("location") };
+}
+const meOf = async (env, sid) => (await hit(env, "/api/me", { headers: sid ? { cookie: `vn_sid=${sid}` } : {} })).json();
+
+test("auth: nothing is offered until the secrets are set", async () => {
+  const env = fresh();
+  assert.deepEqual(await meOf(env), { user: null, providers: [] });
+  const r = await hit(env, "/auth/google?back=/vi/di-san/");
+  assert.equal(r.status, 302);
+  assert.equal(r.headers.get("location"), "/vi/di-san/?signin=off");
+  assert.deepEqual((await meOf(fresh({ ...AUTH, GITHUB_CLIENT_SECRET: "" }))).providers, ["google"]);
+  assert.deepEqual((await meOf(fresh({ ...AUTH, AUTH_SECRET: "" }))).providers, [], "no AUTH_SECRET, nothing can be signed");
+});
+
+test("auth: Google sign-in checks state, PKCE and the id token, and keeps only a hash of the session", async () => {
+  const env = fresh(AUTH);
+  const { start, to, cb, stub, sid, back } = await signIn(env, "google");
+  assert.equal(to.origin + to.pathname, "https://accounts.google.com/o/oauth2/v2/auth");
+  assert.equal(to.searchParams.get("client_id"), AUTH.GOOGLE_CLIENT_ID);
+  assert.equal(to.searchParams.get("redirect_uri"), "https://vnlogos.com/auth/callback/google");
+  assert.equal(to.searchParams.get("scope"), "openid email profile");
+  assert.equal(to.searchParams.get("code_challenge_method"), "S256");
+  assert.match(rawCookie(start, "vn_oauth"), /; Path=\/auth\/; Max-Age=600; HttpOnly; Secure; SameSite=Lax$/);
+  assert.match(start.headers.get("cache-control"), /no-store/);
+
+  const verifier = stub.seen[0].body.get("code_verifier");
+  assert.equal(createHash("sha256").update(verifier).digest("base64url"), to.searchParams.get("code_challenge"), "the verifier matches the challenge");
+  assert.equal(stub.seen[0].body.get("client_secret"), AUTH.GOOGLE_CLIENT_SECRET);
+
+  assert.equal(cb.status, 302);
+  assert.equal(back, "/vi/di-san/?signin=ok");
+  assert.match(sid, /^[0-9a-f]{64}$/);
+  assert.match(rawCookie(cb, "vn_sid"), /; Path=\/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax$/);
+  assert.match(rawCookie(cb, "vn_oauth"), /Max-Age=0/, "the one-time cookie goes");
+
+  const me = await meOf(env, sid);
+  assert.deepEqual(me.user, { name: "Trần Linh", email: "linh@example.com", identities: [{ provider: "google", email: "linh@example.com", login: "" }] });
+  const rows = env.DB.raw.prepare("SELECT hash FROM sessions").all();
+  assert.equal(rows.length, 1);
+  assert.notEqual(rows[0].hash, sid, "only the hash is stored");
+  assert.equal(rows[0].hash, createHash("sha256").update(sid).digest("hex"));
+
+  // Signing in again is the same user, a second session.
+  const again = await signIn(env, "google");
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM users").get().n, 1);
+  assert.equal((await meOf(env, again.sid)).user.name, "Trần Linh");
+});
+
+test("auth: a callback that doesn't match its start signs nobody in", async () => {
+  const env = fresh(AUTH);
+  const forged = await signIn(env, "google", { tamper: (c) => c.replace(/.$/, (x) => (x === "A" ? "B" : "A")) });
+  assert.equal(forged.back, "/?signin=fail", "a forged cookie: not even its back is trusted");
+  assert.equal(forged.sid, undefined);
+  const cases = [
+    await signIn(env, "google", { person: (n) => GOOGLE_PERSON(n, { aud: "someone-else" }) }),
+    await signIn(env, "google", { person: (n) => GOOGLE_PERSON(`${n}x`) }),
+    await signIn(env, "google", { person: (n) => GOOGLE_PERSON(n, { iss: "https://evil.example" }) }),
+    await signIn(env, "google", { person: (n) => GOOGLE_PERSON(n, { exp: Math.floor(Date.now() / 1000) - 5 }) }),
+    await signIn(env, "google", { code: "bad" }),
+    await signIn(env, "github", { code: "bad" }),
+  ];
+  for (const c of cases) {
+    assert.equal(c.back, "/vi/di-san/?signin=fail");
+    assert.equal(c.sid, undefined);
+  }
+  // No cookie at all, a state from another start, a provider that differs from the start, too late.
+  const s = await hit(env, "/auth/google?back=/x/");
+  const state = new URL(s.headers.get("location")).searchParams.get("state");
+  const oauth = jar(s).vn_oauth;
+  assert.equal((await hit(env, `/auth/callback/google?code=good&state=${state}`)).headers.get("location"), "/?signin=fail");
+  assert.equal((await hit(env, `/auth/callback/google?code=good&state=other`, { headers: { cookie: `vn_oauth=${oauth}` } })).headers.get("location"), "/x/?signin=fail");
+  assert.equal((await hit(env, `/auth/callback/github?code=good&state=${state}`, { headers: { cookie: `vn_oauth=${oauth}` } })).headers.get("location"), "/x/?signin=fail");
+  mock.timers.tick(11 * 60e3);
+  assert.equal((await hit(env, `/auth/callback/google?code=good&state=${state}`, { headers: { cookie: `vn_oauth=${oauth}` } })).headers.get("location"), "/x/?signin=fail");
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM users").get().n, 0);
+
+  // Cancelled on the provider's page.
+  const s2 = await hit(env, "/auth/github?back=/vi/");
+  const st2 = new URL(s2.headers.get("location")).searchParams.get("state");
+  assert.equal((await hit(env, `/auth/callback/github?error=access_denied&state=${st2}`, { headers: { cookie: `vn_oauth=${jar(s2).vn_oauth}` } })).headers.get("location"), "/vi/?signin=cancel");
+});
+
+test("auth: back only goes to a path of this site", async () => {
+  const env = fresh(AUTH);
+  for (const evil of ["https://evil.example/", "//evil.example/", "/\\evil.example", "javascript:alert(1)", `/${"a".repeat(400)}`]) {
+    assert.equal((await signIn(env, "google", { back: evil })).back, "/?signin=ok", evil);
+  }
+  assert.equal((await signIn(env, "google", { back: "/vi/di-san/pay/?x=1#gio" })).back, "/vi/di-san/pay/?x=1&signin=ok#gio");
+});
+
+test("auth: GitHub with the same verified email is the same user; an unverified one is not", async () => {
+  const env = fresh(AUTH);
+  const g = await signIn(env, "google");
+  const h = await signIn(env, "github");
+  assert.equal(h.back, "/vi/di-san/?signin=ok");
+  const [, user] = h.stub.seen.filter((x) => x.u === "https://api.github.com/user");
+  assert.equal(user, undefined, "one /user call");
+  const gh = h.stub.seen.find((x) => x.u === "https://api.github.com/user");
+  assert.equal(gh.headers.authorization, "Bearer gho_test");
+  assert.equal(gh.headers["user-agent"], "vnlogos.com");
+  assert.equal(h.stub.seen[0].body.get("code_verifier").length > 40, true);
+  const me = await meOf(env, h.sid);
+  assert.deepEqual(me.user.identities.map((i) => [i.provider, i.email, i.login]), [["google", "linh@example.com", ""], ["github", "linh@example.com", "linhtran"]]);
+  assert.equal((await meOf(env, g.sid)).user.identities.length, 2);
+
+  const other = await signIn(env, "github", { person: () => ({ user: { id: 99, login: "anon" }, emails: [{ email: "linh@example.com", primary: true, verified: false }] }) });
+  const anon = await meOf(env, other.sid);
+  assert.deepEqual([anon.user.name, anon.user.email], ["anon", ""], "an unverified email links nothing and is not kept");
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM users").get().n, 2);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM identities").get().n, 3);
+  assert.equal(JSON.stringify(env.DB.raw.prepare("SELECT * FROM identities").all()).includes("gho_test"), false, "no provider token is kept");
+});
+
+test("auth: sessions renew while used, end on sign-out, and expire", async () => {
+  const env = fresh(AUTH);
+  const { sid } = await signIn(env, "google");
+  assert.equal((await hit(env, "/api/me", { headers: { cookie: `vn_sid=${sid}` } })).headers.getSetCookie().length, 0, "fresh: not renewed yet");
+  mock.timers.tick(2 * DAY);
+  const renewed = await hit(env, "/api/me", { headers: { cookie: `vn_sid=${sid}` } });
+  assert.match(rawCookie(renewed, "vn_sid"), /Max-Age=2592000/);
+  mock.timers.tick(29 * DAY);
+  assert.equal((await meOf(env, sid)).user.name, "Trần Linh", "31 days on, still in: it was renewed on day 2");
+
+  assert.equal((await hit(env, "/auth/logout", { method: "POST", headers: { cookie: `vn_sid=${sid}` } })).status, 403, "no origin, no sign-out from another site");
+  const out = await hit(env, "/auth/logout", { method: "POST", headers: { origin: SITE, cookie: `vn_sid=${sid}` } });
+  assert.equal(out.status, 200);
+  assert.match(rawCookie(out, "vn_sid"), /Max-Age=0/);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM sessions").get().n, 0);
+  const gone = await hit(env, "/api/me", { headers: { cookie: `vn_sid=${sid}` } });
+  assert.equal((await gone.json()).user, null);
+  assert.match(rawCookie(gone, "vn_sid"), /Max-Age=0/, "a dead cookie is cleared");
+
+  const later = await signIn(env, "google");
+  mock.timers.tick(31 * DAY);
+  assert.equal((await meOf(env, later.sid)).user, null, "unused for 30 days, it ends");
+  assert.equal((await meOf(env, "zz")).user, null);
+});
+
+test("auth: starts on the callback's host, and is rate limited", async () => {
+  const env = fresh(AUTH);
+  const www = await worker.fetch(new Request("https://www.vnlogos.com/auth/google?back=/vi/"), env, { waitUntil() {} });
+  assert.equal(www.headers.get("location"), "https://vnlogos.com/auth/google?back=/vi/");
+  const dev = fresh({ ...AUTH, AUTH_ORIGIN: "http://localhost:3000" });
+  const local = await worker.fetch(new Request("http://localhost:3000/auth/github?back=/"), dev, { waitUntil() {} });
+  assert.equal(new URL(local.headers.get("location")).searchParams.get("redirect_uri"), "http://localhost:3000/auth/callback/github");
+  const busy = fresh({ ...AUTH, AUTH_LIMIT: { limit: async () => ({ success: false }) } });
+  assert.equal((await hit(busy, "/auth/google")).status, 429);
+  assert.equal((await hit(env, "/auth/nowhere")).status, 404);
+  assert.equal((await hit(env, "/api/me", { method: "POST" })).status, 405);
 });

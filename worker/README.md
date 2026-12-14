@@ -307,6 +307,41 @@ npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/202
 
 The slot count reads `orders.renews`, so the column must be there before the Worker is.
 
+## Accounts: signing in with Google or GitHub
+
+`worker/auth.js`, written by hand on Web Crypto (no auth library). `/auth/google` and `/auth/github`
+send the buyer to the provider with a state, a nonce and a PKCE challenge in a signed, 10-minute
+cookie (`vn_oauth`, `Path=/auth/`). `/auth/callback/<provider>` checks them, trades the code, and finds
+the user by provider id, else by the same verified email, else makes one. The session is a random id
+in `vn_sid` (HttpOnly, Secure, SameSite=Lax, 30 days, renewed while it is used); D1 keeps only its
+SHA-256 (`users`, `identities`, `sessions` in `schema.sql`). `GET /api/me` says who is signed in and
+which providers are set up: the site offers only those, so nothing shows before the secrets are in.
+Twenty tries a minute per address (`AUTH_LIMIT`).
+
+Setup, once:
+
+1. Google Cloud console → APIs & Services → Credentials → OAuth client ID, type "Web application".
+   Authorised redirect URI `https://vnlogos.com/auth/callback/google` (and
+   `http://localhost:3000/auth/callback/google` for local tries). Consent screen: scopes
+   `openid`, `email`, `profile` only.
+2. GitHub → Settings → Developer settings → OAuth Apps → New. Homepage `https://vnlogos.com`,
+   callback `https://vnlogos.com/auth/callback/github`. (A second app for localhost, since an OAuth
+   App has one callback.)
+3. The secrets, then the migration:
+
+```bash
+npx wrangler@4 secret put GOOGLE_CLIENT_ID
+npx wrangler@4 secret put GOOGLE_CLIENT_SECRET
+npx wrangler@4 secret put GITHUB_CLIENT_ID
+npx wrangler@4 secret put GITHUB_CLIENT_SECRET
+npx wrangler@4 secret put AUTH_SECRET      # any long random string: signs vn_oauth
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-accounts.sql
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
+```
+
+Locally, put the same five in `.dev.vars` and run `wrangler dev --var AUTH_ORIGIN:http://localhost:3000`,
+so the callback comes back through Vite, which proxies `/auth` too.
+
 ## Official brand pages (claims)
 
 `claim.js` lets a brand claim its page on `/claim/` by proving it owns its domain. Settings and the
