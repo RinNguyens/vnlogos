@@ -1,7 +1,11 @@
 // Under the hero: two rails of logos running opposite ways (SenUI Logo Marquee), then the library
 // in numbers, which roll up digit by digit when they come into view (SenUI Number Flow).
+// The rails stop under the pointer or focus, and with the Pause button (a phone has neither:
+// WCAG 2.2.2); under reduced motion they stand still and the button is hidden.
 import { useEffect, useRef, useState } from "react"
+import { PauseIcon, PlayIcon } from "lucide-react"
 import { LogoMarquee } from "@/components/sen/logo-marquee"
+import { Button } from "@/components/ui/button"
 import { NumberFlow } from "@/components/sen/number-flow"
 import { SiteLink } from "@/components/site/site-link"
 import { banks, brands, dishes, type Bank, type Brand } from "@/lib/data"
@@ -33,9 +37,9 @@ const BRAND_RAIL: Tag[] = brands.filter((_, i) => i % 4 === 0).map((e) => ({ kin
 const WITH_BANKS = banks.filter((b) => b.logos.color).slice(0, 18)
 const MIX_RAIL: Tag[] = brands.filter((_, i) => i % 4 === 2).flatMap((e, i): Tag[] => (WITH_BANKS[i] ? [{ kind: "brand", e }, { kind: "bank", e: WITH_BANKS[i] }] : [{ kind: "brand", e }]))
 
-function Rail({ list, rev, label }: { list: Tag[]; rev?: boolean; label: string }) {
+function Rail({ list, rev, label, paused }: { list: Tag[]; rev?: boolean; label: string; paused: boolean }) {
   return (
-    <LogoMarquee direction={rev ? "right" : "left"} speed={1} gap={10} fade={96} dim={1} label={label} className="min-w-0 py-[3px]">
+    <LogoMarquee direction={rev ? "right" : "left"} speed={1} gap={10} fade={96} dim={1} label={label} paused={paused} className="min-w-0 py-[3px]">
       {list.map((tag) => <TagLink key={`${tag.kind}:${tag.e.id}`} tag={tag} />)}
     </LogoMarquee>
   )
@@ -43,12 +47,21 @@ function Rail({ list, rev, label }: { list: Tag[]; rev?: boolean; label: string 
 
 export function Strip() {
   const t = useT()
+  const [paused, setPaused] = useState(false)
   return (
     <section className="overflow-hidden pt-11 pb-10 text-center" aria-label={t("Logos in the library", "Logo trong thư viện")}>
-      <p className="mb-5.5 px-4 text-[13.5px] text-muted-foreground">{t("From the phở stall and the corner café to supermarkets, airlines and banks", "Từ quán phở, quán cà phê đầu ngõ đến siêu thị, hãng bay và ngân hàng")}</p>
-      <div className="grid gap-2.5">
-        <Rail list={BRAND_RAIL} label={t("Brands", "Thương hiệu")} />
-        <Rail list={MIX_RAIL} rev label={t("Brands and banks", "Thương hiệu và ngân hàng")} />
+      <div className="mb-5.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4">
+        <p className="text-[13.5px] text-muted-foreground">{t("From the phở stall and the corner café to supermarkets, airlines and banks", "Từ quán phở, quán cà phê đầu ngõ đến siêu thị, hãng bay và ngân hàng")}</p>
+        {/* Drawn at 28px; the after: box makes the tap target 44px tall. */}
+        <Button type="button" variant="ghost" size="sm" aria-controls="strip-rails" onClick={() => setPaused((p) => !p)}
+          className="relative text-muted-foreground after:absolute after:-inset-x-1 after:-inset-y-2 motion-reduce:hidden">
+          {paused ? <PlayIcon aria-hidden="true" /> : <PauseIcon aria-hidden="true" />}
+          {paused ? t("Play", "Chạy tiếp") : t("Pause", "Tạm dừng")}
+        </Button>
+      </div>
+      <div id="strip-rails" className="grid gap-2.5">
+        <Rail list={BRAND_RAIL} label={t("Brands", "Thương hiệu")} paused={paused} />
+        <Rail list={MIX_RAIL} rev label={t("Brands and banks", "Thương hiệu và ngân hàng")} paused={paused} />
       </div>
     </section>
   )
