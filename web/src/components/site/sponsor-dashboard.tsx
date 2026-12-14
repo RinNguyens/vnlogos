@@ -188,8 +188,8 @@ function RenewPanel({ k, st, ended, reload }: { k: Key; st: Status; ended: boole
           <img src={order.qr} width={200} height={200} alt={t(`VietQR code to pay ${vnd(order.amount)}, note ${order.content}`, `Mã VietQR chuyển ${vnd(order.amount)}, nội dung ${order.content}`)} className="w-[200px] rounded-xl border bg-white" />
           <div className="grid gap-2 text-[14px]">
             <p>{t(<>Scan with any Vietnamese bank app: <b>{vnd(order.amount)}</b>, note <code className="font-mono font-semibold">{order.content}</code>.</>, <>Quét bằng app ngân hàng nào cũng được: <b>{vnd(order.amount)}</b>, nội dung <code className="font-mono font-semibold">{order.content}</code>.</>)}</p>
-            <p className="text-muted-foreground">{t(`${order.days} days go on the end of your card. This page updates by itself once the money arrives.`, `${order.days} ngày được cộng nối tiếp vào thẻ. Tiền về là trang tự cập nhật.`)}</p>
-            <p className="flex items-center gap-2 font-mono text-[12px] text-muted-foreground"><LoaderIcon className="size-3.5 animate-spin" aria-hidden="true" />{t("Waiting for the transfer…", "Đang chờ tiền về…")}</p>
+            <p className="text-muted-foreground">{t(`${order.days} days go on the end of your card. Rin confirms the transfer by hand, usually within a few hours; this page updates by itself.`, `${order.days} ngày được cộng nối tiếp vào thẻ. Rin xác nhận khoản chuyển bằng tay, thường trong vài giờ; trang tự cập nhật.`)}</p>
+            <p className="flex items-center gap-2 font-mono text-[12px] text-muted-foreground"><LoaderIcon className="size-3.5 animate-spin" aria-hidden="true" />{t("Waiting for Rin to confirm the transfer…", "Đang chờ Rin xác nhận khoản chuyển…")}</p>
             <p className="font-mono text-[11.5px] text-muted-foreground">{order.bank.name} · {order.bank.account} · {order.bank.holder}</p>
           </div>
         </div>

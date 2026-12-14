@@ -1,6 +1,6 @@
 // Tests for the Worker (worker/index.js, worker/sponsor.js, worker/commission.js, worker/match.js,
-// worker/address.js): sponsor-card orders, SePay payments, the card form, slots, the owner's turn-off
-// link, hand-drawn sets from /dat-ve/ (closed, open, full, paid), the /stats sign-in and /e counter, and
+// worker/address.js, worker/orders-admin.js): sponsor-card orders with the buyer's name and email,
+// payments confirmed by the owner on /stats/orders/, the card form, slots, the owner's turn-off link, hand-drawn sets from /dat-ve/ (closed, open, full, paid), the /stats sign-in and /e counter, and
 // /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
 // /api/address with its search, lists, ward, check, strict input, CORS, limits, use per key and edge
 // cache, /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
@@ -36,7 +36,7 @@ const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
 const worker = (await import(new URL("worker/index.js", root))).default;
 
 const SITE = "https://vnlogos.com";
-const SECRET = "test-sepay-secret";
+const SECRET = "test-order-secret";
 const LOGO = "/logos/banks/vcb.png";
 const DAY = 864e5;
 // Noon in Vietnam on a day when no launch offer runs.
@@ -93,7 +93,7 @@ function fresh(extra = {}) {
   mock.timers.enable({ apis: ["Date"], now: QUIET });
   const env = {
     DB: d1(),
-    SEPAY_API_KEY: SECRET,
+    ORDER_SECRET: SECRET,
     NOTIFY_EMAIL: "owner@example.com",
     mails: [], uploads: [], visits: [], revenue: [], points: [],
     EMAIL: { send: async (m) => void env.mails.push(m) },
@@ -121,18 +121,23 @@ async function call(env, path, init = {}) {
 const post = (env, path, body, headers = {}) =>
   call(env, path, { method: "POST", headers: { origin: SITE, ...(typeof body === "string" ? { "content-type": "application/json" } : {}), ...headers }, body });
 
+const BUYER = { name: "Nguyễn Thị Mua", email: "mua@example.com" };
 async function newOrder(env, body = {}) {
-  const res = await post(env, "/api/sponsor/order", JSON.stringify({ lang: "vi", ...body }));
+  const res = await post(env, "/api/sponsor/order", JSON.stringify({ lang: "vi", ...BUYER, ...body }));
   return { res, order: await res.json() };
 }
 
-let transfer = 1000;
-/** SePay reporting one incoming transfer, signed with the API key unless `headers` says otherwise. */
-function sepay(env, fields, headers = { authorization: `Apikey ${SECRET}` }) {
-  const body = JSON.stringify({ id: ++transfer, transferType: "in", transferAmount: offer.card.vnd, content: "", ...fields });
-  return call(env, "/hooks/sepay-payment", { method: "POST", headers: { "content-type": "application/json", ...(typeof headers === "function" ? headers(body) : headers) }, body });
+/** The owner pressing "Đã nhận tiền" for one order on /stats/orders/ (signed in: STATS_DEV). The page's JSON call. */
+async function pay(env, order) {
+  const later = [];
+  const req = new Request(`${SITE}/stats/orders/api`, { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ action: "paid", codes: [order.code] }) });
+  const res = await worker.fetch(req, { ...env, STATS_DEV: "1" }, { waitUntil: (p) => later.push(p) });
+  await Promise.all(later);
+  assert.equal(res.status, 200);
+  return (await res.json()).results[0];
 }
-const pay = (env, order, fields = {}) => sepay(env, { content: `CK ${order.code} tai tro`, ...fields });
+/** What the page says after a press: ["ok", …the order's notes ("over", "lapsed", …)] or ["gone"]. */
+const after = (r) => (r.ok ? ["ok", ...r.notes] : ["gone"]);
 
 function card(order, fields = {}) {
   const f = new FormData();
@@ -164,9 +169,9 @@ test("order: a payment code, the price and a VietQR for it", async () => {
   assert.equal(order.days, offer.card.days);
   assert.equal(order.status, "pending");
   const qr = new URL(order.qr);
-  assert.equal(qr.searchParams.get("des"), order.code);
+  assert.equal(qr.searchParams.get("addInfo"), order.code);
   assert.equal(qr.searchParams.get("amount"), String(offer.card.vnd));
-  assert.equal(qr.searchParams.get("acc"), offer.bank.account);
+  assert.match(qr.pathname, new RegExp(`-${offer.bank.account}-`));
   assert.equal(row(env, "orders", order.code).lang, "vi");
   assert.equal(env.visits[0][1], order.code, "minkview ties the order to the visit");
 });
@@ -176,7 +181,7 @@ test("order: only POST, only from the site", async () => {
   assert.equal((await call(env, "/api/sponsor/order")).status, 405);
   assert.equal((await post(env, "/api/sponsor/order", "{}", { origin: "https://evil.example" })).status, 403);
   assert.equal((await post(env, "/api/sponsor/order", "{}", { origin: "http://localhost:3000" })).status, 403, "localhost only with SPONSOR_DEV");
-  assert.equal((await post(fresh({ SPONSOR_DEV: "1" }), "/api/sponsor/order", "{}", { origin: "http://localhost:3000" })).status, 200);
+  assert.equal((await post(fresh({ SPONSOR_DEV: "1" }), "/api/sponsor/order", JSON.stringify(BUYER), { origin: "http://localhost:3000" })).status, 200);
 });
 
 test("order: the rate limit answers 429", async () => {
@@ -211,7 +216,7 @@ test("status: only for the holder of the token", async () => {
   assert.equal((await call(env, `/api/sponsor/status?code=${offer.prefix}000000&t=${order.token}`)).status, 404);
 });
 
-// ---------- SePay ----------
+// ---------- Paying: the owner presses "Đã nhận tiền" ----------
 
 test("order: a launch code holds its extra days for 72 hours; paid later, it is a plain card", { skip: !offer.promo }, async () => {
   const env = fresh();
@@ -224,118 +229,73 @@ test("order: a launch code holds its extra days for 72 hours; paid later, it is 
   mock.timers.setTime(Date.now() + 2 * 3600e3);
   const st = await (await call(env, `/api/sponsor/status?code=${late.code}&t=${late.token}`)).json();
   assert.deepEqual([st.days, st.promo], [offer.card.days, null], "the page shows what paying now gets");
-  await pay(env, late);
+  assert.deepEqual(after(await pay(env, late)), ["ok", "lapsed"], "the owner is told the offer lapsed");
   const o = row(env, "orders", late.code);
   assert.deepEqual([o.status, o.days, o.promo], ["paid", offer.card.days, null]);
-  assert.match(env.mails.at(-1).text, new RegExp(`Mã ${offer.promo.code} không còn giữ`));
   assert.equal(env.revenue.at(-1).meta.months, 1);
 });
 
-test("sepay: refuses a call it cannot prove is SePay's", async () => {
+test("order: asks the buyer's name and email, keeps them, and mails the owner where to confirm", async () => {
   const env = fresh();
-  const { order } = await newOrder(env);
-  assert.equal((await pay(env, order)).status, 200); // signed: the control
-  for (const headers of [{}, { authorization: "Apikey wrong" }, { authorization: `Bearer ${SECRET}` }, { "x-sepay-signature": "sha256=00", "x-sepay-timestamp": String(Math.floor(Date.now() / 1000)) }]) {
-    const { order: o } = await newOrder(env);
-    assert.equal((await sepay(env, { content: o.code }, headers)).status, 401, JSON.stringify(headers));
-    assert.equal(row(env, "orders", o.code).paid, 0);
+  for (const [body, error] of [[{ name: "" }, "name"], [{ name: " x " }, "name"], [{ email: "" }, "email"], [{ email: "a@b" }, "email"], [{ email: "a@evil.com,b@x.com" }, "email"]]) {
+    const { res, order } = await newOrder(env, body);
+    assert.equal(res.status, 400, JSON.stringify(body));
+    assert.equal(order.error, error, JSON.stringify(body));
   }
-  assert.equal((await call(env, "/hooks/sepay-payment")).status, 405);
-  assert.equal((await pay(fresh({ SEPAY_API_KEY: "" }), order)).status, 503);
+  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM orders").get().n, 0);
+  const { order } = await newOrder(env, { name: "  Nguyễn\u0000 Thị Mua ", email: " mua@example.com " });
+  const o = row(env, "orders", order.code);
+  assert.deepEqual([o.name, o.email], ["Nguyễn  Thị Mua", "mua@example.com"]);
+  assert.equal(order.name, undefined, "the order's page is not sent the buyer back");
+  assert.equal(env.mails.length, 1);
+  const m = env.mails[0];
+  assert.equal(m.to, "owner@example.com");
+  assert.equal(m.replyTo, "mua@example.com");
+  assert.match(m.subject, new RegExp(`đơn mới ${order.code}`));
+  assert.match(m.text, new RegExp(`/stats/orders/\\?q=${order.code}`));
 });
 
-test("sepay: HMAC signature, at most five minutes old", async () => {
-  const env = fresh();
-  const signed = (ts) => (body) => ({ "x-sepay-timestamp": String(ts), "x-sepay-signature": `sha256=${createHmac("sha256", SECRET).update(`${ts}.${body}`).digest("hex")}` });
-  const now = Math.floor(Date.now() / 1000);
-  const a = (await newOrder(env)).order;
-  assert.equal((await sepay(env, { content: a.code }, signed(now - 60))).status, 200);
-  assert.equal(row(env, "orders", a.code).status, "paid");
-  const b = (await newOrder(env)).order;
-  assert.equal((await sepay(env, { content: b.code }, signed(now - 301))).status, 401, "too old");
-  assert.equal(row(env, "orders", b.code).status, "pending");
-});
-
-test("sepay: a full transfer pays the order and tells the owner", async () => {
+test("paid: the owner's button marks the order paid in full, once", async () => {
   const env = fresh();
   const { order } = await newOrder(env);
-  const res = await pay(env, order);
-  assert.deepEqual(await res.json(), { success: true });
+  assert.equal((await call(env, `/api/sponsor/status?code=${order.code}&t=${order.token}`).then((r) => r.json())).status, "pending");
+  assert.deepEqual(after(await pay(env, order)), ["ok"]);
   const o = row(env, "orders", order.code);
-  assert.equal(o.status, "paid");
-  assert.equal(o.paid, offer.card.vnd);
+  assert.deepEqual([o.status, o.paid], ["paid", offer.card.vnd]);
   assert.ok(o.paid_at);
-  assert.equal(env.mails.length, 1);
-  assert.equal(env.mails[0].to, "owner@example.com");
-  assert.match(env.mails[0].subject, new RegExp(`${order.code} đã thanh toán`));
-  assert.doesNotMatch(env.mails[0].subject, /QUÁ SỐ CHỖ/);
-  assert.equal(env.revenue[0].amount, offer.card.vnd);
-  assert.equal(env.revenue[0].customer, order.code);
+  assert.equal((await call(env, `/api/sponsor/status?code=${order.code}&t=${order.token}`).then((r) => r.json())).status, "paid", "the buyer's page moves on");
+  assert.deepEqual(env.revenue.map((r) => [r.customer, r.amount, r.provider, r.eventId]), [[order.code, offer.card.vnd, "vietqr", `vietqr-${order.code}`]]);
+  assert.equal(env.mails.length, 1, "only the new-order mail: the owner pressed it");
+  assert.deepEqual(after(await pay(env, order)), ["gone"], "a second press changes nothing");
+  assert.deepEqual(after(await pay(env, { code: `${offer.prefix}000000` })), ["gone"], "nor one for an order that isn't there");
+  assert.equal(env.revenue.length, 1);
 });
 
-test("sepay: transfers add up, and the same transfer never counts twice", async () => {
+test("paid: two presses at once pay the order once", async () => {
   const env = fresh();
   const { order } = await newOrder(env);
-  const half = Math.floor(offer.card.vnd / 2);
-  await pay(env, order, { id: 501, transferAmount: half });
+  const both = await Promise.all([pay(env, order), pay(env, order)]);
+  assert.deepEqual(both.map(after).map((x) => x[0]).sort(), ["gone", "ok"]);
+  assert.equal(row(env, "orders", order.code).paid, offer.card.vnd);
+  assert.equal(env.revenue.length, 1);
+});
+
+test("paid: the SePay webhook is gone", async () => {
+  const env = fresh();
+  const { order } = await newOrder(env);
+  const res = await call(env, "/hooks/sepay-payment", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: 1, transferType: "in", transferAmount: offer.card.vnd, content: order.code }) });
+  assert.equal(res.status, 404);
   assert.equal(row(env, "orders", order.code).status, "pending");
-  assert.match(env.mails[0].subject, /mới nhận/);
-  await pay(env, order, { id: 501, transferAmount: half }); // SePay sends it again
-  assert.equal(row(env, "orders", order.code).paid, half);
-  assert.equal(env.mails.length, 1);
-  await pay(env, order, { id: 502, transferAmount: offer.card.vnd - half });
-  const o = row(env, "orders", order.code);
-  assert.equal(o.paid, offer.card.vnd);
-  assert.equal(o.status, "paid");
-  assert.equal(env.revenue.length, 2);
 });
 
-test("sepay: two transfers landing at once pay the order once", async () => {
+test("order: the VietQR image is VietQR's own link to the account, with the amount and the code", async () => {
   const env = fresh();
   const { order } = await newOrder(env);
-  await Promise.all([pay(env, order, { id: 511 }), pay(env, order, { id: 512 })]);
-  const o = row(env, "orders", order.code);
-  assert.equal(o.status, "paid");
-  assert.equal(o.paid, 2 * offer.card.vnd, "both transfers are kept on the order");
-  assert.equal(env.mails.filter((m) => /đã thanh toán/.test(m.subject)).length, 1);
-});
-
-test("sepay: a transfer that fails halfway leaves nothing, and SePay's retry counts it", async () => {
-  const env = fresh();
-  const { order } = await newOrder(env);
-  const batch = env.DB.batch;
-  // The first try breaks on its last statement, inside the transaction.
-  env.DB.batch = async (list) => { env.DB.batch = batch; return batch([...list, env.DB.prepare("SELECT * FROM no_such_table")]); };
-  assert.equal((await pay(env, order, { id: 521 })).status, 500, "an error reply, so SePay tries again");
-  assert.equal(row(env, "orders", order.code).paid, 0);
-  assert.equal(env.DB.raw.prepare("SELECT COUNT(*) AS n FROM payments WHERE id = 521").get().n, 0, "the transfer is not marked as seen");
-  await pay(env, order, { id: 521 });
-  const o = row(env, "orders", order.code);
-  assert.equal(o.paid, offer.card.vnd);
-  assert.equal(o.status, "paid");
-});
-
-test("sepay: finds the code in any field, with a space, in any case", async () => {
-  for (const where of ["code", "content", "description"]) {
-    const env = fresh();
-    const { order } = await newOrder(env);
-    const digits = order.code.slice(offer.prefix.length);
-    await sepay(env, { [where]: `MBVCB.123 ${offer.prefix.toLowerCase()} ${digits} GD 99` });
-    assert.equal(row(env, "orders", order.code).status, "paid", where);
-  }
-});
-
-test("sepay: money going out and transfers that are not ours change nothing", async () => {
-  const env = fresh();
-  const { order } = await newOrder(env);
-  assert.equal((await pay(env, order, { transferType: "out" })).status, 200);
-  assert.equal((await sepay(env, { id: 601, content: "tien an trua" })).status, 200);
-  assert.equal((await sepay(env, { id: 602, content: `${offer.prefix}000001` })).status, 200, "a code no order has");
-  assert.equal(row(env, "orders", order.code).paid, 0);
-  assert.equal(env.mails.length, 0);
-  assert.equal(env.DB.raw.prepare("SELECT code FROM payments WHERE id = 601").get().code, null, "kept, matched to nothing");
-  const bad = await call(env, "/hooks/sepay-payment", { method: "POST", headers: { authorization: `Apikey ${SECRET}` }, body: "not json" });
-  assert.equal(bad.status, 400);
+  const qr = new URL(order.qr);
+  assert.equal(qr.origin, "https://img.vietqr.io");
+  assert.equal(qr.pathname, `/image/${offer.bank.bin}-${offer.bank.account}-compact.png`);
+  assert.equal(qr.searchParams.get("addInfo"), order.code);
+  assert.equal(qr.searchParams.get("amount"), String(offer.card.vnd));
 });
 
 // ---------- The card ----------
@@ -475,11 +435,9 @@ test("slots: unpaid orders hold nothing; a payment past the last slot is flagged
   const open = [];
   for (let i = 0; i <= offer.card.slots; i++) open.push((await newOrder(env)).order); // one more QR than slots
   assert.equal((await running(env)).taken, 0);
-  for (const o of open) await pay(env, o);
-  const paid = env.mails.filter((m) => /đã thanh toán/.test(m.subject));
-  assert.equal(paid.length, offer.card.slots + 1);
-  assert.deepEqual(paid.map((m) => /QUÁ SỐ CHỖ/.test(m.subject)), [...Array(offer.card.slots).fill(false), true]);
-  assert.match(paid.at(-1).text, /hoàn tiền/);
+  const notes = [];
+  for (const o of open) notes.push(after(await pay(env, o)));
+  assert.deepEqual(notes, [...Array(offer.card.slots).fill(["ok"]), ["ok", "over"]], "the last one is flagged to refund or queue");
 });
 
 test("slots: a card that ended, or was turned off, frees its slot", async () => {
@@ -551,16 +509,17 @@ test("renew: a new code and QR that adds 30 days to the same card, without a slo
   assert.notEqual(r.code, order.code);
   assert.equal(r.renews, order.code);
   assert.equal(r.amount, offer.card.vnd);
-  assert.equal(new URL(r.qr).searchParams.get("des"), r.code);
+  assert.equal(new URL(r.qr).searchParams.get("addInfo"), r.code);
+  assert.deepEqual([row(env, "orders", r.code).name, row(env, "orders", r.code).email], [BUYER.name, BUYER.email], "the buyer carries over");
+  assert.match(env.mails.at(-1).text, /Gia hạn thẻ tài trợ/, "the owner hears of the renewal order");
   assert.equal((await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json()).code, r.code, "asking again gives the same unpaid order");
   assert.equal((await status(env, order)).renewal.code, r.code);
   assert.equal((await status(env, { code: r.code, token: order.token })).status, "pending", "the renewal is polled with the same token");
 
-  await pay(env, r);
-  const after = row(env, "sponsors", order.code);
-  assert.equal(after.from_day, before.from_day);
-  assert.equal(after.to_day, new Date(Date.parse(`${before.to_day}T00:00:00Z`) + offer.card.days * DAY).toISOString().slice(0, 10));
-  assert.match(env.mails.at(-1).subject, /gia hạn/);
+  assert.deepEqual(after(await pay(env, r)), ["ok"]);
+  const later = row(env, "sponsors", order.code);
+  assert.equal(later.from_day, before.from_day);
+  assert.equal(later.to_day, new Date(Date.parse(`${before.to_day}T00:00:00Z`) + offer.card.days * DAY).toISOString().slice(0, 10));
   const st = await status(env, order);
   assert.equal(st.renewal, null);
   assert.equal(st.renewed, 1);
@@ -573,9 +532,9 @@ test("renew: paying a renewal twice at once adds its days once", async () => {
   const order = await liveCard(env);
   const before = row(env, "sponsors", order.code);
   const r = await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json();
-  await Promise.all([pay(env, r, { id: 531 }), pay(env, r, { id: 532 })]);
+  await Promise.all([pay(env, r), pay(env, r)]);
   assert.equal(row(env, "sponsors", order.code).to_day, new Date(Date.parse(`${before.to_day}T00:00:00Z`) + offer.card.days * DAY).toISOString().slice(0, 10));
-  assert.equal(env.mails.filter((m) => /gia hạn/.test(m.subject)).length, 1);
+  assert.equal(env.revenue.filter((x) => x.customer === r.code).length, 1);
 });
 
 test("renew: a card that ended comes back from today, if a slot is free", async () => {
@@ -599,7 +558,10 @@ test("renew: refused for a card turned off, one being redrawn, or paid far ahead
   assert.equal((await postJson(env, "/api/sponsor/renew", { code: waiting.code, t: "0".repeat(32) })).status, 404);
 
   const order = await liveCard(env);
-  for (let i = 0; i < 12; i++) await pay(env, await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json());
+  for (let i = 0; i < 12; i++) {
+    const r = await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json();
+    if (r.code) await pay(env, r); // once it is far enough ahead, renew answers "ahead" and there is nothing to pay
+  }
   assert.equal((await (await postJson(env, "/api/sponsor/renew", { code: order.code, t: order.token })).json()).error, "ahead");
 
   await postJson(env, "/api/sponsor/off", { code: order.code, t: order.token });
@@ -721,7 +683,7 @@ async function ccall(env, path, init = {}) {
   return res;
 }
 const brief = (fields = {}) => ({
-  package: PKG.id, lang: "vi", agree: true, email: "buyer@example.com",
+  package: PKG.id, lang: "vi", agree: true, name: "Chủ quán", email: "buyer@example.com",
   brief: "Quán bún chả Hàng Mành: bún, chả, nước chấm, rổ rau, quạt nan, biển quán.",
   refs: "https://example.com/quan.jpg\nhttps://maps.example.com/x", ...fields,
 });
@@ -758,16 +720,22 @@ test("commission: an order keeps the brief, with its own code, price and VietQR"
   assert.equal(order.package, PKG.id);
   assert.equal(order.status, "pending");
   const qr = new URL(order.qr);
-  assert.equal(qr.searchParams.get("des"), order.code);
+  assert.equal(qr.searchParams.get("addInfo"), order.code);
   assert.equal(qr.searchParams.get("amount"), String(PKG.vnd));
   const o = row(env, "orders", order.code);
   assert.equal(o.kind, "commission");
+  assert.deepEqual([o.name, o.email], ["Chủ quán", "buyer@example.com"]);
   assert.equal(o.days, PKG.days);
   const c = row(env, "commissions", order.code);
   assert.deepEqual([c.package, c.email, c.refs], [PKG.id, "buyer@example.com", "https://example.com/quan.jpg\nhttps://maps.example.com/x"]);
   assert.match(c.brief, /^Quán bún chả/);
   assert.equal(env.visits[0][1], order.code, "minkview ties the order to the visit");
-  assert.equal(env.mails.length, 0, "nobody is mailed before the money comes in");
+  assert.equal(env.mails.length, 1, "the owner gets the brief at once");
+  const m = env.mails[0];
+  assert.deepEqual([m.to, m.replyTo], ["owner@example.com", "buyer@example.com"]);
+  assert.match(m.subject, new RegExp(`đơn mới ${order.code}`));
+  assert.match(m.text, /Quán bún chả/);
+  assert.match(m.text, /https:\/\/example\.com\/quan\.jpg/);
 
   const st = await ccall(env, `/api/commission/status?code=${order.code}&t=${order.token}`);
   assert.equal(st.status, 200);
@@ -794,6 +762,7 @@ test("commission: bad input is refused and nothing is stored", () => opened(asyn
   await refused({ refs: "ftp://example.com/a" }, "refs");
   await refused({ refs: "not a link" }, "refs");
   await refused({ refs: Array.from({ length: 6 }, (_, i) => `https://example.com/${i}`).join("\n") }, "refs");
+  await refused({ name: "" }, "name");
   await refused({ email: "not-an-email" }, "email");
   await refused({ email: "" }, "email");
   await refused({ agree: undefined }, "agree");
@@ -823,39 +792,24 @@ test("commission: long and odd text is trimmed, lines kept, links deduplicated",
   assert.equal(c.email, `${"b".repeat(64)}@${"d".repeat(40)}.example.com`, "trimmed, and whole");
 }));
 
-test("commission: the SePay webhook marks it paid and tells Rin, with the brief and a reply-to", () => opened(async () => {
+test("commission: the owner's button marks it paid; the buyer's page says so", () => opened(async () => {
   const env = fresh();
   const { order } = await commissionOrder(env, { lang: "en" });
-  const digits = order.code.slice(commission.prefix.length);
-  await sepay(env, { id: 9001, transferAmount: 100000, content: `MBVCB.1 ${commission.prefix.toLowerCase()} ${digits} ve` });
-  assert.equal(row(env, "orders", order.code).status, "pending", "a part of the amount");
-  assert.match(env.mails[0].subject, new RegExp(`${order.code} mới nhận`));
-  await sepay(env, { id: 9002, transferAmount: PKG.vnd - 100000, description: `${order.code}` });
+  assert.deepEqual(after(await pay(env, order)), ["ok"]);
   const o = row(env, "orders", order.code);
-  assert.equal(o.status, "paid");
-  assert.equal(o.paid, PKG.vnd);
+  assert.deepEqual([o.status, o.paid], ["paid", PKG.vnd]);
   assert.ok(o.paid_at);
-  const mail = env.mails.at(-1);
-  assert.equal(mail.to, "owner@example.com");
-  assert.equal(mail.replyTo, "buyer@example.com");
-  assert.match(mail.subject, new RegExp(`đặt vẽ ${order.code} đã thanh toán`));
-  assert.match(mail.subject, new RegExp(PKG.name.vi));
-  assert.doesNotMatch(mail.subject, /QUÁ/);
-  assert.match(mail.text, /Quán bún chả/);
-  assert.match(mail.text, /https:\/\/example\.com\/quan\.jpg/);
-  assert.match(mail.text, new RegExp(`/dat-ve/pay/\\?code=${order.code}&t=${order.token}`));
   assert.equal(env.mails.filter((m) => m.to === "buyer@example.com").length, 0, "no receipt while buyerMail is off");
-  assert.deepEqual(env.revenue.map((r) => [r.customer, r.amount, r.meta.product]), [[order.code, 100000, "commission"], [order.code, PKG.vnd - 100000, "commission"]]);
+  assert.deepEqual(env.revenue.map((r) => [r.customer, r.amount, r.meta.product]), [[order.code, PKG.vnd, "commission"]]);
   assert.equal((await (await ccall(env, `/api/commission/status?code=${order.code}&t=${order.token}`)).json()).status, "paid");
-  await sepay(env, { id: 9002, transferAmount: PKG.vnd, content: order.code }); // SePay sends it again
-  assert.equal(row(env, "orders", order.code).paid, PKG.vnd);
+  assert.deepEqual(after(await pay(env, order)), ["gone"]);
   assert.equal((await running(env)).taken, 0, "a paid commission holds no sponsor slot");
 }));
 
 test("commission: with buyerMail on, the buyer gets a receipt in their language", () => withSettings({ open: true, buyerMail: true }, async () => {
   const env = fresh();
   const { order } = await commissionOrder(env, { lang: "en" });
-  await sepay(env, { transferAmount: PKG.vnd, content: order.code });
+  await pay(env, order);
   const receipt = env.mails.find((m) => m.to === "buyer@example.com");
   assert.ok(receipt);
   assert.match(receipt.subject, /payment received/);
@@ -868,9 +822,9 @@ test("commission: full once the month's paid orders reach the cap, open again ne
   const open = [];
   for (let i = 0; i < 3; i++) open.push((await commissionOrder(env)).order); // unpaid orders hold nothing
   assert.equal((await (await ccall(env, "/api/commission/open")).json()).left, 2);
-  for (const o of open) await sepay(env, { transferAmount: PKG.vnd, content: o.code });
-  const paid = env.mails.filter((m) => /đã thanh toán/.test(m.subject));
-  assert.deepEqual(paid.map((m) => /QUÁ SỐ SUẤT/.test(m.subject)), [false, false, true], "the third payment is flagged to refund or move");
+  const notes = [];
+  for (const o of open) notes.push(after(await pay(env, o)));
+  assert.deepEqual(notes, [["ok"], ["ok"], ["ok", "over"]], "the third payment is flagged to refund or move");
   const av = await (await ccall(env, "/api/commission/open")).json();
   assert.deepEqual(av, { open: true, left: 0, perMonth: 2, next: "2030-04-01" });
   const { res, order } = await commissionOrder(env);
@@ -885,14 +839,13 @@ test("commission: full once the month's paid orders reach the cap, open again ne
 test("commission: sponsor cards behave as before beside it", () => opened(async () => {
   const env = fresh();
   const { order: drawing } = await commissionOrder(env);
-  await sepay(env, { transferAmount: PKG.vnd, content: drawing.code });
+  await pay(env, drawing);
   const { order: card } = await newOrder(env);
   assert.match(card.code, new RegExp(`^${offer.prefix}\\d{6}$`));
   assert.equal(row(env, "orders", card.code).kind, "sponsor");
   assert.equal((await ccall(env, `/api/commission/status?code=${card.code}&t=${card.token}`)).status, 404, "not a commission");
   await pay(env, card);
   assert.equal(row(env, "orders", card.code).status, "paid");
-  assert.match(env.mails.at(-1).subject, new RegExp(`^vnlogos: ${card.code} đã thanh toán`));
   assert.equal((await submit(env, card)).status, 200);
   assert.equal((await running(env)).taken, 1, "only the sponsor card holds a slot");
   assert.equal((await post(env, "/api/sponsor/submit", (() => { const f = new FormData(); f.set("code", drawing.code); f.set("t", drawing.token); return f; })())).status, 404, "a paid drawing can't become a card");
@@ -907,6 +860,77 @@ test("commission: the migration adds `kind` to an old orders table, every old or
   assert.equal(db.prepare("SELECT kind FROM orders WHERE code = 'VNL826491'").get().kind, "sponsor");
   assert.ok(db.prepare("SELECT name FROM sqlite_master WHERE name = 'commissions'").get());
 });
+
+test("orders: the buyer migration adds name and email to an old orders table, then schema.sql still runs", () => {
+  const db = new DatabaseSync(":memory:");
+  db.exec("CREATE TABLE orders (code TEXT PRIMARY KEY, token TEXT NOT NULL, amount INTEGER NOT NULL, days INTEGER NOT NULL, promo TEXT, lang TEXT NOT NULL DEFAULT 'vi', status TEXT NOT NULL DEFAULT 'pending', paid INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, paid_at TEXT, kind TEXT NOT NULL DEFAULT 'sponsor', renews TEXT)");
+  db.exec("INSERT INTO orders (code, token, amount, days, created) VALUES ('VNL826491', 't', 259000, 180, '2026-12-03')");
+  db.exec(readFileSync(new URL("worker/migrations/2026-12-buyer.sql", root), "utf8"));
+  db.exec(schema);
+  assert.deepEqual({ ...db.prepare("SELECT name, email FROM orders WHERE code = 'VNL826491'").get() }, { name: "", email: "" });
+});
+
+// ---------- /stats/orders/: the owner's list (worker/orders-admin.js) ----------
+
+test("/stats/orders/: behind the sign-in; every kind of order with its buyer as JSON, the static page, CSV, bulk confirm", () => opened(async () => {
+  const w = (e, path, init) => worker.fetch(new Request(SITE + path, init), e, { waitUntil() {} });
+  const json = (codes, headers = { origin: SITE, "content-type": "application/json" }) => ({ method: "POST", headers, body: JSON.stringify({ action: "paid", codes }) });
+
+  const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
+  const { order: o0 } = await newOrder(locked);
+  const away = await w(locked, "/stats/orders/");
+  assert.equal(away.status, 303);
+  assert.equal(away.headers.get("location"), `${SITE}/stats/login/`);
+  assert.equal((await w(locked, "/stats/orders/api")).status, 401, "the page's own calls get 401, not a redirect");
+  assert.equal((await w(locked, "/stats/orders/api", json([o0.code]))).status, 401);
+  assert.equal((await w(locked, "/stats/orders/?format=csv")).status, 303);
+  assert.equal(row(locked, "orders", o0.code).status, "pending", "nothing is paid without signing in");
+
+  const env = fresh({ STATS_DEV: "1" });
+  const { order: card } = await newOrder(env, { name: "<b>Mua</b> & co", email: "card@example.com" });
+  const { order: drawing } = await commissionOrder(env, { name: "Chủ quán", email: "ve@example.com" });
+  const h = await (await w(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ tier: "commercial", lang: "en", name: "Heritage Buyer", email: "ds@example.com" }) })).json();
+  assert.match(h.code, /^VNH\d{6}$/);
+
+  const shell = await w(env, "/stats/orders/");
+  assert.equal(shell.status, 200);
+  assert.equal(await shell.text(), "file", "the prerendered page from the assets");
+  assert.match(shell.headers.get("cache-control"), /no-store/);
+
+  const api = await w(env, "/stats/orders/api");
+  assert.match(api.headers.get("cache-control"), /no-store/);
+  const data = await api.json();
+  assert.equal(data.bank.account, offer.bank.account);
+  const by = new Map(data.orders.map((o) => [o.code, o]));
+  assert.deepEqual([...by.keys()].sort(), [card.code, drawing.code, h.code].sort());
+  assert.deepEqual([by.get(card.code).name, by.get(card.code).email, by.get(card.code).kind, by.get(card.code).status], ["<b>Mua</b> & co", "card@example.com", "sponsor", "pending"], "raw text: React escapes it");
+  assert.match(by.get(drawing.code).brief, /Quán bún chả/);
+  assert.equal(by.get(drawing.code).kind, "commission");
+  assert.equal(by.get(h.code).link, `/di-san/pay/?code=${h.code}&t=${h.token}`, "a link to the buyer's own page");
+  assert.equal(by.get(card.code).token, undefined, "the token only inside the link");
+
+  const bulk = await (await w(env, "/stats/orders/api", json([h.code, drawing.code.toLowerCase(), h.code]))).json();
+  assert.deepEqual(bulk.results.map((r) => [r.code, r.ok]), [[h.code, true], [drawing.code, true]], "codes deduplicated, case ignored");
+  assert.equal((await (await w(env, `/api/heritage/status?code=${h.code}&t=${h.token}`)).json()).status, "paid", "the Di sản page shows its downloads");
+  assert.deepEqual((await (await w(env, "/stats/orders/api", json([h.code]))).json()).results, [{ code: h.code, ok: false, notes: [] }]);
+
+  const csv = await w(env, "/stats/orders/?format=csv");
+  assert.match(csv.headers.get("content-type"), /text\/csv/);
+  const lines = (await csv.text()).replace(/^﻿/, "").trim().split("\r\n");
+  assert.equal(lines[0].split(",")[0], "code");
+  assert.equal(lines.length, 4);
+  assert.ok(lines.some((l) => l.startsWith(card.code) && l.includes("<b>Mua</b> & co,card@example.com")));
+
+  assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "https://evil.example", "content-type": "application/json" }))).status, 403);
+  assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "null", "sec-fetch-site": "cross-site", "content-type": "application/json" }))).status, 403);
+  assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: SITE, "content-type": "application/x-www-form-urlencoded" }))).status, 415, "JSON only");
+  assert.equal(row(env, "orders", card.code).status, "pending");
+  for (const body of [{ action: "delete", codes: [card.code] }, { action: "paid", codes: [] }, { action: "paid", codes: ["DROP TABLE"] }, { action: "paid", codes: Array.from({ length: 51 }, (_, i) => `VNL${String(i).padStart(6, "0")}`) }]) {
+    assert.equal((await w(env, "/stats/orders/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(body) })).status, 400, JSON.stringify(body).slice(0, 60));
+  }
+  assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "null", "sec-fetch-site": "same-origin", "content-type": "application/json" }))).status, 200, "the page's own call, under no-referrer");
+  assert.equal(row(env, "orders", card.code).status, "paid");
+}));
 
 // ---------- worker/index.js: the counter and the stats sign-in ----------
 
@@ -2023,23 +2047,22 @@ test("claim: the rate limit answers 429 per address before any work, on every ro
   assert.equal(env.mails.length, 0);
 }));
 
-// ---------- Di sản packs paid through the same webhook ----------
+// ---------- Di sản packs, confirmed the same way ----------
 
-test("sepay: a Di sản order is paid once, by the transfer that completes it", async () => {
+test("heritage: an order asks the buyer, and opens its downloads once the owner confirms it", async () => {
   const env = fresh();
-  const res = await hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ tier: "commercial", lang: "vi" }) });
+  const make = (body) => hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ tier: "commercial", lang: "vi", ...body }) });
+  assert.equal((await (await make({})).json()).error, "name");
+  assert.equal((await (await make({ name: "Người mua" })).json()).error, "email");
+  const res = await make(BUYER);
   assert.equal(res.status, 200);
   const order = await res.json();
-  const half = Math.floor(order.amount / 2);
-  await sepay(env, { id: 541, content: `CK ${order.code}`, transferAmount: half });
-  assert.equal(row(env, "orders", order.code).status, "pending");
-  assert.match(env.mails.at(-1).subject, new RegExp(`Di sản ${order.code} mới nhận`));
-  await Promise.all([
-    sepay(env, { id: 542, content: `CK ${order.code}`, transferAmount: order.amount - half }),
-    sepay(env, { id: 543, content: `CK ${order.code}`, transferAmount: order.amount - half }),
-  ]);
+  assert.match(env.mails.at(-1).subject, new RegExp(`đơn mới ${order.code}`));
+  assert.equal((await hit(env, `/api/heritage/zip?code=${order.code}&t=${order.token}&e=x`)).status, 402);
+  await Promise.all([pay(env, order), pay(env, order)]);
   const o = row(env, "orders", order.code);
-  assert.equal(o.status, "paid");
-  assert.ok(o.paid_at);
-  assert.equal(env.mails.filter((m) => new RegExp(`Di sản ${order.code} đã thanh toán`).test(m.subject)).length, 1);
+  assert.deepEqual([o.status, o.paid, o.name, o.email], ["paid", order.amount, BUYER.name, BUYER.email]);
+  assert.equal(env.revenue.filter((r) => r.customer === order.code).length, 1);
+  const st = await (await hit(env, `/api/heritage/status?code=${order.code}&t=${order.token}`)).json();
+  assert.ok(st.packs.length > 0);
 });

@@ -36,8 +36,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T
 }
 
-export const createOrder = (promo: string, lang: string) =>
-  call<Order>("/api/sponsor/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ promo: promo || undefined, lang }) })
+export const createOrder = (promo: string, lang: string, buyer: { name: string; email: string }) =>
+  call<Order>("/api/sponsor/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ promo: promo || undefined, lang, name: buyer.name.trim(), email: buyer.email.trim() }) })
 
 export const orderStatus = (code: string, token: string) =>
   call<Status>(`/api/sponsor/status?code=${encodeURIComponent(code)}&t=${encodeURIComponent(token)}`)

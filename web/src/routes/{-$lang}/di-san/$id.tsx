@@ -112,7 +112,7 @@ function Province({ e }: { e: Edition }) {
           ) : (
             <span className="mt-5 flex h-10 items-center justify-center rounded-lg border text-sm text-muted-foreground">{t("Coming soon", "Sắp mở bán")}</span>
           )}
-          <p className="mt-2 text-center text-[11.5px] text-muted-foreground">{t("Bank transfer by VietQR. Download as soon as it arrives.", "Chuyển khoản VietQR, tiền về là tải ngay.")}</p>
+          <p className="mt-2 text-center text-[11.5px] text-muted-foreground">{t("Bank transfer by VietQR. Download once Rin confirms it.", "Chuyển khoản VietQR, Rin xác nhận là tải được.")}</p>
 
           {bigger.length > 0 && (
             <div className="mt-5 border-t pt-4">

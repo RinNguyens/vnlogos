@@ -192,11 +192,11 @@ function Shop() {
           </div>
           <dl className="grid content-start gap-5">
             {t<[string, string][]>([
-              ["How do I pay?", "By bank transfer: a VietQR code with the amount and the note filled in, for any Vietnamese bank app. The download buttons show up as soon as the money arrives, usually within a minute, on a link you keep."],
+              ["How do I pay?", "By bank transfer: a VietQR code with the amount and the note filled in, for any Vietnamese bank app. Rin confirms the transfer by hand, usually within a few hours, and the download buttons show up on a link you keep."],
               ["Can I use it in a client's project?", "Commercial covers apps, websites and ads, for your company or for a client. Printing on goods you sell needs Extended."],
               ["Are the line icons in the pack?", "No: they are free and MIT in the vnlogos npm package, for every province."],
             ], [
-              ["Trả tiền thế nào?", "Chuyển khoản bằng mã VietQR đã điền sẵn số tiền và nội dung, app ngân hàng nào cũng quét được. Tiền về là nút tải hiện ngay, thường trong vòng một phút, trên một link bạn giữ lại để tải về sau."],
+              ["Trả tiền thế nào?", "Chuyển khoản bằng mã VietQR đã điền sẵn số tiền và nội dung, app ngân hàng nào cũng quét được. Rin xác nhận khoản chuyển bằng tay, thường trong vài giờ, rồi nút tải hiện trên một link bạn giữ lại để tải về sau."],
               ["Làm cho khách hàng được không?", "Gói Thương mại dùng được cho app, website, quảng cáo, của công ty bạn hay của khách. In lên hàng hoá để bán thì cần gói Mở rộng."],
               ["Gói có kèm line icon không?", "Không: line icon của mọi tỉnh miễn phí, giấy phép MIT, nằm sẵn trong gói npm vnlogos."],
             ]).map(([k, v]) => (

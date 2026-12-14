@@ -27,8 +27,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T
 }
 
-export const createHeritageOrder = (tier: string, edition: string | null, lang: string) =>
-  call<HeritageOrder>("/api/heritage/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tier, edition, lang }) })
+export const createHeritageOrder = (tier: string, edition: string | null, lang: string, buyer: { name: string; email: string }) =>
+  call<HeritageOrder>("/api/heritage/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tier, edition, lang, name: buyer.name.trim(), email: buyer.email.trim() }) })
 
 export const heritageStatus = (code: string, token: string) =>
   call<HeritageStatus>(`/api/heritage/status?code=${encodeURIComponent(code)}&t=${encodeURIComponent(token)}`, { cache: "no-store" })

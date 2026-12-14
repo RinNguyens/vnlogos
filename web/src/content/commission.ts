@@ -27,7 +27,7 @@ export type Package = {
 
 type Settings = {
   open: boolean
-  /** The transfer note: prefix + 6 digits. Must also be set in SePay beside the sponsor prefix. */
+  /** The transfer note: prefix + 6 digits, told apart from the sponsor prefix on /stats/orders/. */
   prefix: string
   /** Paid orders per calendar month (Vietnam time). */
   perMonth: number
