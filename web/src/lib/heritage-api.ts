@@ -7,6 +7,8 @@ export { ApiError }
 
 export type HeritageOrder = {
   code: string; token: string; amount: number; tier: string; edition: string | null
+  /** The cart's lines: Personal provinces, or one tier that opens every province. */
+  items: { tier: string; edition: string | null; price: number }[]
   status: "pending" | "paid"; paid: number; qr: string
   bank: { bin: string; name: string; account: string; holder: string }; content: string
 }
@@ -27,8 +29,11 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T
 }
 
-export const createHeritageOrder = (tier: string, edition: string | null, lang: string, buyer: { name: string; email: string }) =>
-  call<HeritageOrder>("/api/heritage/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tier, edition, lang, name: buyer.name.trim(), email: buyer.email.trim() }) })
+export type CartItem = { tier: string; edition: string | null }
+
+/** One order for the whole cart: one payment code, one VietQR. The Worker prices it. */
+export const createHeritageOrder = (items: CartItem[], lang: string, buyer: { name: string; email: string }) =>
+  call<HeritageOrder>("/api/heritage/order", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ items, lang, name: buyer.name.trim(), email: buyer.email.trim() }) })
 
 export const heritageStatus = (code: string, token: string) =>
   call<HeritageStatus>(`/api/heritage/status?code=${encodeURIComponent(code)}&t=${encodeURIComponent(token)}`, { cache: "no-store" })

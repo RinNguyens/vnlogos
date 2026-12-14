@@ -20,7 +20,10 @@ export type OrderView = {
     card: { name: string; status: "live" | "waiting" | "off"; from: string | null; to: string | null } | null
   }
   commission?: { package: string; days: number; brief: string; refs: string[] }
-  heritage?: { tier: string; edition: string | null; editionName: string | null; downloads: number }
+  heritage?: {
+    tier: string; edition: string | null; editionName: string | null; downloads: number
+    items?: { tier: string; edition: string | null; editionName: string | null; price: number }[]
+  }
 }
 
 export async function orderView(code: string, token: string): Promise<OrderView> {

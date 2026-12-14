@@ -2125,3 +2125,46 @@ test("heritage: an order asks the buyer, and opens its downloads once the owner 
   const st = await (await hit(env, `/api/heritage/status?code=${order.code}&t=${order.token}`)).json();
   assert.ok(st.packs.length > 0);
 });
+
+test("heritage: a cart of several provinces is one order, one code, and opens just those zips", async () => {
+  const env = fresh({ STATS_DEV: "1" });
+  const make = (items) => hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ items, lang: "vi", ...BUYER }) });
+  const [a, b, c] = pro.editions.map((e) => e.id);
+  const personal = pro.tiers.find((t) => t.id === "personal").price;
+  const commercial = pro.tiers.find((t) => t.id === "commercial").price;
+
+  assert.equal((await (await make([])).json()).error, "items");
+  assert.equal((await (await make([{ tier: "personal", edition: "nowhere" }])).json()).error, "edition");
+  assert.equal((await (await make([{ tier: "commercial" }, { tier: "personal", edition: a }])).json()).error, "mix", "every province already has the one picked");
+  assert.equal((await (await make([{ tier: "commercial" }, { tier: "extended" }])).json()).error, "mix");
+
+  const res = await make([{ tier: "personal", edition: a }, { tier: "personal", edition: b }, { tier: "personal", edition: a }, { tier: "personal", edition: c }]);
+  assert.equal(res.status, 200);
+  const order = await res.json();
+  assert.equal(order.amount, 3 * personal, "the server prices it, a twice-picked province once");
+  assert.deepEqual(order.items.map((i) => i.edition), [a, b, c]);
+  assert.match(order.qr, new RegExp(`amount=${3 * personal}`));
+  assert.deepEqual([row(env, "heritage_orders", order.code).tier, row(env, "heritage_orders", order.code).edition], ["personal", null]);
+  assert.match(env.mails.at(-1).text, new RegExp(pro.editions[1].name));
+
+  const view = await (await hit(env, `/api/order?code=${order.code}&t=${order.token}`)).json();
+  assert.deepEqual(view.heritage.items.map((i) => [i.edition, i.editionName, i.price]), pro.editions.slice(0, 3).map((e) => [e.id, e.name, personal]));
+  const admin = (await (await hit(env, "/stats/orders/api")).json()).orders.find((o) => o.code === order.code);
+  assert.match(admin.what, new RegExp(`${pro.editions[0].name}, ${pro.editions[1].name}, ${pro.editions[2].name}`));
+
+  await pay(env, order);
+  const st = await (await hit(env, `/api/heritage/status?code=${order.code}&t=${order.token}`)).json();
+  assert.deepEqual(st.packs.map((p) => p.id), [a, b, c]);
+  assert.equal((await hit(env, `/api/heritage/zip?code=${order.code}&t=${order.token}&e=${b}`)).status, 200);
+  assert.equal((await hit(env, `/api/heritage/zip?code=${order.code}&t=${order.token}&e=${pro.editions[3].id}`)).status, 403, "not in the cart");
+
+  const all = await (await make([{ tier: "commercial" }])).json();
+  assert.equal(all.amount, commercial);
+  assert.deepEqual(all.items, [{ tier: "commercial", edition: null, price: commercial }]);
+
+  // An order made before carts (no heritage_items row) still opens its one pack.
+  const old = await (await make([{ tier: "personal", edition: c }])).json();
+  env.DB.raw.prepare("DELETE FROM heritage_items WHERE code = ?").run(old.code);
+  await pay(env, old);
+  assert.deepEqual((await (await hit(env, `/api/heritage/status?code=${old.code}&t=${old.token}`)).json()).packs.map((p) => p.id), [c]);
+});

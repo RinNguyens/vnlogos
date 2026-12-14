@@ -2,6 +2,7 @@
 // image, the waiting line, the bank details with copy buttons, a few notes, and the order's keep link.
 import { CheckIcon, CopyIcon, LoaderIcon } from "lucide-react"
 import type { ReactNode } from "react"
+import { Ripples } from "@/components/site/heritage-motion"
 import { vnd } from "@/content/heritage"
 import { copyText } from "@/lib/actions"
 import { useT } from "@/lib/i18n"
@@ -23,7 +24,10 @@ export function VietQrBox({ o, notes, children }: { o: Transfer; notes: ReactNod
   ]
   return (
     <div className="mt-8 grid items-start gap-8 md:grid-cols-[auto_minmax(0,1fr)]">
-      <figure className="w-[260px] max-w-full">
+      <figure className="relative isolate w-[260px] max-w-full">
+        {/* While it waits, rings spread from the code, and a line reads it like a bank app would. */}
+        <Ripples right="50%" top="130px" />
+        <span aria-hidden="true" className="ds-scan" />
         <img src={o.qr} width={260} height={260} alt={t(`VietQR code to pay ${vnd(o.amount)}, note ${o.content}`, `Mã VietQR chuyển ${vnd(o.amount)}, nội dung ${o.content}`)} className="w-full rounded-2xl border bg-white" />
         <figcaption className="mt-2 font-mono text-[11px] text-muted-foreground">VietQR · Napas 247</figcaption>
       </figure>

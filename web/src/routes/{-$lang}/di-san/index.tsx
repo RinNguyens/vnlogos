@@ -1,10 +1,14 @@
 // /di-san/ and /vi/di-san/: the Di sản shop. Every province as a card (its 16 drawings on one
 // cover), filtered by area or by what is drawn, then the three packs and what is in them.
-// Each card opens /di-san/<id>/ with every drawing and seal. Data: @/content/heritage.
+// Each card opens /di-san/<id>/ with every drawing and seal, and adds its province to the cart
+// (@/lib/heritage-cart; the bar at the bottom goes to /di-san/pay/). Behind the title, the face of a
+// bronze drum turns, its sun bumping each time the cart changes. Data: @/content/heritage.
 import { useState, type ReactNode } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, CheckIcon, SearchIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
+import { AddButton, CartBar } from "@/components/site/heritage-cart"
+import { DrumFace } from "@/components/site/heritage-motion"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Toggle } from "@/components/ui/toggle"
 import {
@@ -12,6 +16,7 @@ import {
   payPath, personalTier, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
 import { fold } from "@/lib/data"
+import { count, useCart } from "@/lib/heritage-cart"
 import { useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -62,6 +67,7 @@ function Shop() {
   const shown = EDITIONS.filter((e) => (area === "all" || e.area === area) && (!words.length || byName(e, words) || matches(e, words).length > 0))
   const n = shown.length
   const personal = personalTier?.price ?? fromPrice
+  const inCart = count(useCart())
 
   const inPack: string[] = t([
     "16 illustrated icons as SVG, 160 px, each with a small version for 64 px and below",
@@ -77,12 +83,13 @@ function Shop() {
 
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x">
-      <section aria-labelledby="h-ds" className="px-5 pt-14 pb-12 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("Heritage · drawn by hand", "Di sản · vẽ tay")}</span>
-        <h1 id="h-ds" className="mt-3 max-w-[17em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
+      <section aria-labelledby="h-ds" className="relative isolate overflow-hidden px-5 pt-14 pb-12 sm:px-8 lg:px-12">
+        <DrumFace size={820} pulse={inCart} className="top-1/2 -right-[300px] -translate-y-1/2 max-sm:-right-[520px]" />
+        <span className="eyebrow ds-rise">{t("Heritage · drawn by hand", "Di sản · vẽ tay")}</span>
+        <h1 id="h-ds" className="ds-rise mt-3 max-w-[17em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t(`The places, food and festivals of ${EDITIONS.length} provinces, in full colour`, `Danh thắng, món ăn, lễ hội của ${EDITIONS.length} tỉnh, thành, vẽ màu`)}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="ds-rise mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             <>Each province is a pack of 16 illustrated icons and 4 seals, each drawn from dated, sourced photographs. Open a province to see every drawing, then buy it on its own or take them all. The free <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icons</SiteLink> are line versions of the same drawings.</>,
             <>Mỗi tỉnh là một bộ 16 icon minh hoạ và 4 con dấu, vẽ theo ảnh chụp có nguồn, có ngày. Mở từng tỉnh để xem đủ các hình, rồi mua riêng tỉnh đó hoặc lấy cả bộ. Bộ <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icon</SiteLink> miễn phí là bản nét của chính các hình này.</>,
@@ -102,7 +109,7 @@ function Shop() {
           ))}
         </dl>
         <div className="mt-7 flex flex-wrap gap-2.5">
-          <a href="#tinh" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+          <a href="#tinh" className="ds-press ds-shine inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
             {t("Pick a province", "Chọn tỉnh")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </a>
           <a href="#goi" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
@@ -212,6 +219,7 @@ function Shop() {
             <>Bộ Di sản không theo giấy phép MIT: giấy phép nằm trong file zip, mỗi gói cho một phạm vi dùng riêng. Cần hỏi trước khi mua: xem <SiteLink to="license/" className="underline underline-offset-2">giấy phép</SiteLink>.</>)}
         </p>
       </Section>
+      <CartBar />
     </main>
   )
 }
@@ -219,12 +227,12 @@ function Shop() {
 function Card({ e, hits }: { e: Edition; hits: Edition["icons"] }) {
   const t = useT()
   const lang = useLang()
-  const price = personalTier?.price ?? fromPrice
+  const picked = useCart().editions.includes(e.id)
   return (
-    <li className="group flex flex-col overflow-hidden rounded-2xl border bg-card transition-colors hover:border-gold/60">
+    <li className={cn("ds-lift group flex flex-col overflow-hidden rounded-2xl border bg-card hover:border-gold/60", picked && "border-gold ring-1 ring-gold/40")}>
       <SiteLink to={`di-san/${e.id}/`} className="block flex-1 p-3 pb-0">
         <img src={coverSrc(e)} alt={t(`The 16 drawings of ${e.short}`, `16 hình của bộ ${e.short}`)} width={670} height={670} loading="lazy" decoding="async"
-          className="aspect-square w-full rounded-xl bg-muted/40 transition-transform duration-300 group-hover:scale-[1.015]" />
+          className="aspect-square w-full rounded-xl bg-muted/40" />
         <div className="px-1.5 pt-3.5">
           <span className="font-mono text-[11px] text-muted-foreground">{batchName(lang, e)} · v{e.version}</span>
           <h4 lang="vi" className="mt-1 text-[18px] leading-tight font-semibold tracking-tight">{e.name}</h4>
@@ -237,16 +245,10 @@ function Card({ e, hits }: { e: Edition; hits: Edition["icons"] }) {
         </div>
       </SiteLink>
       <div className="flex items-center gap-2 p-4 pt-3.5">
-        <SiteLink to={`di-san/${e.id}/`} className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border bg-background text-[13.5px] font-medium transition-colors hover:bg-muted">
+        <SiteLink to={`di-san/${e.id}/`} className="ds-press inline-flex h-9 flex-1 items-center justify-center rounded-lg border bg-background text-[13.5px] font-medium transition-colors hover:bg-muted">
           {t("See all", "Xem cả bộ")}
         </SiteLink>
-        {personalTier ? (
-          <SiteLink to={payPath(personalTier, e.id)} className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-primary/85">
-            {t("Buy", "Mua")} · {vnd(price)}
-          </SiteLink>
-        ) : (
-          <span className="inline-flex h-9 flex-1 items-center justify-center rounded-lg border text-[13px] text-muted-foreground">{t("Coming soon", "Sắp mở bán")}</span>
-        )}
+        <AddButton id={e.id} className="flex-1" />
       </div>
     </li>
   )

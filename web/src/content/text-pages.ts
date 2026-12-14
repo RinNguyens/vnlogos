@@ -155,9 +155,10 @@ const TEXT_VI: Record<Slug, Text> = {
 
 ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <h2 id="storage">Lưu trong trình duyệt</h2>
-    <p>Hai cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
+    <p>Vài cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
     ${tbl(["Khoá", "Ghi nhớ điều gì"], [
-      ["<code>vn-theme</code>", "Nền tối hay sáng, khi bạn đã đổi"],
+      ["<code>vn-theme</code>", "Nền tối, sáng, hay theo máy, khi bạn đã đổi"],
+      ["<code>vnlogos:heritage-cart</code>", "Các bộ Di sản bạn bỏ vào giỏ, tới khi đặt đơn"],
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
     ])}
     <p>Số sao GitHub được giữ trong session storage dưới khoá <code>vn-stars</code> để không phải hỏi lại trên mỗi trang. Nó mất khi bạn đóng tab.</p>
@@ -324,9 +325,10 @@ const TEXT_EN: Record<Slug, Text> = {
 
 ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <h2 id="storage">Stored in your browser</h2>
-    <p>Two small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
+    <p>A few small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
     ${tbl(["Key", "What it remembers"], [
-      ["<code>vn-theme</code>", "Dark or light theme, once you switch it"],
+      ["<code>vn-theme</code>", "Dark, light, or the device's theme, once you switch it"],
+      ["<code>vnlogos:heritage-cart</code>", "The Heritage packs in your cart, until you order them"],
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
     ])}
     <p>The GitHub star count is kept in session storage under <code>vn-stars</code>, so it is not asked for again on every page. It goes when you close the tab.</p>

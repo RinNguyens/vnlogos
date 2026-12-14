@@ -5,6 +5,9 @@ import type { ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
+import { AddButton, CartBar } from "@/components/site/heritage-cart"
+import { DrumFace } from "@/components/site/heritage-motion"
+import { count, useCart } from "@/lib/heritage-cart"
 import {
   EDITIONS, allTiers, batchName, USD, areaName, editionById, iconSrc, payPath, personalTier,
   sealSrc, tierName, tierUse, vnd, type Edition,
@@ -62,6 +65,7 @@ function Province({ e }: { e: Edition }) {
   const near = EDITIONS.filter((x) => x.area === e.area && x.id !== e.id)
   const free = lines.filter((l) => l.province === e.id)
   const bigger = allTiers
+  const inCart = count(useCart())
 
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x">
@@ -73,14 +77,15 @@ function Province({ e }: { e: Edition }) {
         <span aria-current="page" lang="vi" className="text-foreground">{e.short}</span>
       </nav>
 
-      <section aria-labelledby="h-prov" className="grid gap-10 px-5 pt-8 pb-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-12">
+      <section aria-labelledby="h-prov" className="relative isolate grid gap-10 overflow-clip px-5 pt-8 pb-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-12">
+        <DrumFace size={760} pulse={inCart} className="-top-[260px] -left-[300px]" />
         <div>
-          <span className="eyebrow">{batchName(lang, e)} · {areaName(lang, e.area)} · v{e.version}</span>
-          <h1 id="h-prov" lang="vi" className="mt-3 text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">{e.name}</h1>
+          <span className="eyebrow ds-rise">{batchName(lang, e)} · {areaName(lang, e.area)} · v{e.version}</span>
+          <h1 id="h-prov" lang="vi" className="ds-rise mt-3 text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">{e.name}</h1>
           <p lang="vi" className="mt-4 max-w-[40em] text-[16px] leading-relaxed text-pretty text-muted-foreground">{e.lead}</p>
           <ul className="mt-8 grid grid-cols-4 gap-2 sm:grid-cols-8">
-            {e.icons.map((i) => (
-              <li key={i.id}>
+            {e.icons.map((i, k) => (
+              <li key={i.id} className="ds-rise" style={{ "--i": k } as React.CSSProperties}>
                 <a href={`#${i.id}`} title={i.name} className="block rounded-xl transition-transform hover:-translate-y-0.5">
                   <img src={iconSrc(e, i.id)} alt="" width={320} height={320} className="aspect-square w-full rounded-xl" />
                 </a>
@@ -91,7 +96,7 @@ function Province({ e }: { e: Edition }) {
         </div>
 
         {/* The buy box: this province, or every province. Stays in view while scrolling on wide screens. */}
-        <aside aria-label={t("Buy", "Mua")} className="self-start rounded-2xl border border-gold/60 bg-card p-5 ring-1 ring-gold/30 lg:sticky lg:top-20">
+        <aside aria-label={t("Buy", "Mua")} className="ds-ring self-start rounded-2xl border bg-card p-5 lg:sticky lg:top-20">
           <span className="text-[13px] text-muted-foreground">{personalTier ? tierName(lang, personalTier) : ""} · <span lang="vi">{e.short}</span></span>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-[30px] leading-none font-bold tracking-tight">{vnd(personalTier?.price ?? 0)}</span>
@@ -105,13 +110,7 @@ function Province({ e }: { e: Edition }) {
               t("React components", "Component React"),
             ].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
           </ul>
-          {personalTier ? (
-            <SiteLink to={payPath(personalTier, e.id)} className="mt-5 flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
-              {t(`Buy ${e.short}`, `Mua bộ ${e.short}`)} <ArrowRightIcon className="size-4" aria-hidden="true" />
-            </SiteLink>
-          ) : (
-            <span className="mt-5 flex h-10 items-center justify-center rounded-lg border text-sm text-muted-foreground">{t("Coming soon", "Sắp mở bán")}</span>
-          )}
+          <AddButton id={e.id} className="mt-5 flex h-10 w-full" />
           <p className="mt-2 text-center text-[11.5px] text-muted-foreground">{t("Bank transfer by VietQR. Download once Rin confirms it.", "Chuyển khoản VietQR, Rin xác nhận là tải được.")}</p>
 
           {bigger.length > 0 && (
@@ -211,6 +210,7 @@ function Province({ e }: { e: Edition }) {
           )}
         </div>
       </section>
+      <CartBar />
     </main>
   )
 }

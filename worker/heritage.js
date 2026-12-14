@@ -1,6 +1,7 @@
 // Di sản packs bought by VietQR bank transfer, confirmed by the owner by hand, then downloaded from R2.
 //
-//   POST /api/heritage/order    a new order: tier, and the province for Personal; a payment code, amount, VietQR
+//   POST /api/heritage/order    a new order: the cart's lines (`items: [{tier, edition}]`, or one `tier` and
+//                               `edition` as before), one payment code and VietQR for all of them
 //   GET  /api/heritage/status   an order, for the holder of its token; once paid, the packs it can download
 //   GET  /api/heritage/zip      the zip of one of those packs, from the private R2 bucket
 //
@@ -11,8 +12,12 @@
 // province on sale, those added later included, so the list is read when the buyer asks, not stored.
 //
 // What is kept (D1, worker/schema.sql): the order (code, token, amount, language, payment, the buyer's
-// name and email) and in heritage_orders its tier, its province and how often it was downloaded. The
-// link with the token is the only key to the files, and the page tells them to keep it.
+// name and email), in heritage_orders its tier, its province when it has one, and how often it was
+// downloaded, and in heritage_items each line of the cart with what it cost. The link with the token is
+// the only key to the files, and the page tells them to keep it.
+//
+// A cart is either Personal provinces, one line each, or one tier that opens every province; never both,
+// since every province already holds the ones picked one by one.
 
 import pro from "../extra/pro/pro.json";
 import settings from "../web/src/content/heritage-pay.json";
@@ -47,11 +52,42 @@ export async function heritageRoutes(req, env, ctx, url) {
 
 // ---------- Orders ----------
 
-/** The packs an order opens: its province for Personal, every province on sale for the others. */
-const packsOf = (o) => (o.tier === ONE ? (EDITIONS.has(o.edition) ? [o.edition] : []) : [...EDITIONS.keys()]);
+/** The lines of an order, oldest first. An order from before carts has its one line from heritage_orders. */
+export async function linesOf(env, o) {
+  const { results } = await env.DB.prepare("SELECT tier, edition, price FROM heritage_items WHERE code = ? ORDER BY rowid").bind(o.code).all();
+  return results.length ? results : o.tier ? [{ tier: o.tier, edition: o.edition ?? null, price: o.amount }] : [];
+}
 
-const publicOrder = (o) => ({
+/** The packs an order's lines open: their provinces for Personal, every province on sale for the others. */
+export const packsOf = (lines) =>
+  lines.some((l) => l.tier !== ONE) ? [...EDITIONS.keys()] : [...new Set(lines.map((l) => l.edition))].filter((e) => EDITIONS.has(e));
+
+/** The cart a buyer sent, checked against what is on sale: `{ lines, tier, edition, amount }` or `{ error }`. */
+export function cartOf(body) {
+  const raw = Array.isArray(body.items) ? body.items : [{ tier: body.tier, edition: body.edition }];
+  if (!raw.length || raw.length > EDITIONS.size) return { error: "items" };
+  const lines = [];
+  for (const it of raw) {
+    const tier = TIERS.get(String(it?.tier || ""));
+    if (!tier) return { error: "tier" };
+    if (tier.id !== ONE) { lines.push({ tier: tier.id, edition: null, price: tier.price }); continue; }
+    const edition = String(it.edition || "");
+    if (!EDITIONS.has(edition)) return { error: "edition" };
+    if (!lines.some((l) => l.edition === edition)) lines.push({ tier: ONE, edition, price: tier.price });
+  }
+  if (lines.some((l) => l.tier !== ONE) && lines.length > 1) return { error: "mix" };
+  return { lines, tier: lines[0].tier, edition: lines.length === 1 ? lines[0].edition : null, amount: lines.reduce((n, l) => n + l.price, 0) };
+}
+
+/** The cart in a few words, for the owner's mail and /stats/orders/. */
+export const linesText = (lines) => {
+  if (lines.some((l) => l.tier !== ONE)) return tierName(lines[0].tier);
+  return `${tierName(ONE)} · ${lines.map((l) => EDITIONS.get(l.edition)?.name || l.edition).join(", ")}`;
+};
+
+const publicOrder = (o, lines) => ({
   code: o.code, amount: o.amount, tier: o.tier, edition: o.edition || null, status: o.status, paid: o.paid,
+  items: lines.map((l) => ({ tier: l.tier, edition: l.edition ?? null, price: l.price })),
   qr: qrUrl(o.code, o.amount), bank: BANK, content: o.code,
 });
 
@@ -60,10 +96,9 @@ async function order(req, env, ctx) {
   if (env.ORDER_LIMIT && !(await env.ORDER_LIMIT.limit({ key: ip })).success) return fail(429, "Too many orders at once. Try again in a minute.");
   const body = await req.json().catch(() => null);
   if (!body || typeof body !== "object") return fail(400, "Expected JSON");
-  const tier = TIERS.get(String(body.tier || ""));
-  if (!tier) return fail(400, "tier");
-  const edition = tier.id === ONE ? String(body.edition || "") : null;
-  if (tier.id === ONE && !EDITIONS.has(edition)) return fail(400, "edition");
+  const cart = cartOf(body);
+  if (cart.error) return fail(400, cart.error);
+  const { lines, tier, edition, amount } = cart;
   const who = buyer(body);
   if (who.error) return fail(400, who.error);
 
@@ -72,13 +107,16 @@ async function order(req, env, ctx) {
   for (let i = 0; i < 6; i++) {
     const code = newCode(settings.prefix);
     const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, kind, name, email) VALUES (?, ?, ?, 0, NULL, ?, ?, 'heritage', ?, ?)")
-      .bind(code, token, tier.price, lang, now(), who.name, who.email).run();
+      .bind(code, token, amount, lang, now(), who.name, who.email).run();
     if (!r.meta.changes) continue;
-    await env.DB.prepare("INSERT INTO heritage_orders (code, tier, edition) VALUES (?, ?, ?)").bind(code, tier.id, edition).run();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO heritage_orders (code, tier, edition) VALUES (?, ?, ?)").bind(code, tier, edition),
+      ...lines.map((l) => env.DB.prepare("INSERT INTO heritage_items (code, tier, edition, price) VALUES (?, ?, ?, ?)").bind(code, l.tier, l.edition, l.price)),
+    ]);
     // minkview: tie the order to the visit it came from (source, landing page), not to a person
     if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.identify("vnlogos.com", code, visitorMeta(req)).catch((e) => console.error("minkview", e)));
-    ctx.waitUntil(newOrderMail(env, { code, amount: tier.price, ...who }, `Di sản: ${tierName(tier.id)}${edition ? ` · ${EDITIONS.get(edition).name}` : ""}`));
-    return json({ ...publicOrder({ code, amount: tier.price, tier: tier.id, edition, status: "pending", paid: 0 }), token });
+    ctx.waitUntil(newOrderMail(env, { code, amount, ...who }, `Di sản: ${linesText(lines)}`));
+    return json({ ...publicOrder({ code, amount, tier, edition, status: "pending", paid: 0 }, lines), token });
   }
   return fail(500, "Could not make a payment code. Try again.");
 }
@@ -93,9 +131,10 @@ async function byToken(env, code, token) {
 async function status(env, url) {
   const o = await byToken(env, url.searchParams.get("code"), url.searchParams.get("t"));
   if (!o) return fail(404, "No such order");
-  const out = publicOrder(o);
+  const lines = await linesOf(env, o);
+  const out = publicOrder(o, lines);
   // The packs (names and versions) only once it is paid; the page builds each download link from them.
-  if (o.status === "paid") out.packs = packsOf(o).map((id) => ({ id, name: EDITIONS.get(id).name, version: EDITIONS.get(id).version }));
+  if (o.status === "paid") out.packs = packsOf(lines).map((id) => ({ id, name: EDITIONS.get(id).name, version: EDITIONS.get(id).version }));
   return json(out);
 }
 
@@ -106,7 +145,7 @@ async function zip(req, env, ctx, url) {
   if (!o) return fail(404, "No such order");
   if (o.status !== "paid") return fail(402, "unpaid");
   const id = url.searchParams.get("e") || "";
-  if (!packsOf(o).includes(id)) return fail(403, "notincluded");
+  if (!packsOf(await linesOf(env, o)).includes(id)) return fail(403, "notincluded");
   const ip = req.headers.get("cf-connecting-ip") || "local";
   if (env.ART_LIMIT && !(await env.ART_LIMIT.limit({ key: ip })).success) return fail(429, "Too many downloads at once. Try again in a minute.");
   const key = packKey(id);
