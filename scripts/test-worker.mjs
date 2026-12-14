@@ -814,7 +814,7 @@ test("commission: with buyerMail on, the buyer gets a receipt in their language"
   assert.ok(receipt);
   assert.match(receipt.subject, /payment received/);
   assert.equal(receipt.replyTo, "owner@example.com");
-  assert.match(receipt.text, new RegExp(`vnlogos.com/dat-ve/pay/\\?code=${order.code}`));
+  assert.match(receipt.text, new RegExp(`vnlogos.com/order/\\?code=${order.code}`));
 }));
 
 test("commission: full once the month's paid orders reach the cap, open again next month", () => withSettings({ open: true, perMonth: 2 }, async () => {
@@ -906,7 +906,7 @@ test("/stats/orders/: behind the sign-in; every kind of order with its buyer as 
   assert.deepEqual([by.get(card.code).name, by.get(card.code).email, by.get(card.code).kind, by.get(card.code).status], ["<b>Mua</b> & co", "card@example.com", "sponsor", "pending"], "raw text: React escapes it");
   assert.match(by.get(drawing.code).brief, /Quán bún chả/);
   assert.equal(by.get(drawing.code).kind, "commission");
-  assert.equal(by.get(h.code).link, `/di-san/pay/?code=${h.code}&t=${h.token}`, "a link to the buyer's own page");
+  assert.equal(by.get(h.code).link, `/order/?code=${h.code}&t=${h.token}`, "a link to the buyer's order page");
   assert.equal(by.get(card.code).token, undefined, "the token only inside the link");
 
   const bulk = await (await w(env, "/stats/orders/api", json([h.code, drawing.code.toLowerCase(), h.code]))).json();
@@ -931,6 +931,65 @@ test("/stats/orders/: behind the sign-in; every kind of order with its buyer as 
   assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "null", "sec-fetch-site": "same-origin", "content-type": "application/json" }))).status, 200, "the page's own call, under no-referrer");
   assert.equal(row(env, "orders", card.code).status, "paid");
 }));
+
+// ---------- /api/order: the order page, for every kind (worker/receipt.js) ----------
+
+test("/api/order: one view of any order for its token holder, from checkout to receipt", () => opened(async () => {
+  const env = fresh();
+  const w = (path, init) => worker.fetch(new Request(SITE + path, init), env, { waitUntil() {} });
+  const get = async (o, t = o.token, code = o.code) => {
+    const r = await w(`/api/order?code=${code}&t=${t}`);
+    return { status: r.status, headers: r.headers, body: await r.json() };
+  };
+  const { order: card } = await newOrder(env);
+  const { order: drawing } = await commissionOrder(env);
+  const h = await (await w("/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ tier: "commercial", lang: "en", ...BUYER }) })).json();
+
+  const c = await get(card);
+  assert.equal(c.status, 200);
+  assert.match(c.headers.get("cache-control"), /no-store/);
+  assert.deepEqual([c.body.kind, c.body.status, c.body.amount, c.body.paid, c.body.content, c.body.bank.account, c.body.paidAt],
+    ["sponsor", "pending", offer.card.vnd, 0, card.code, offer.bank.account, null]);
+  assert.match(c.body.qr, new RegExp(`addInfo=${card.code}`));
+  assert.deepEqual(c.body.buyer, { name: BUYER.name, email: "m••@example.com" }, "the email half hidden");
+  assert.ok(!JSON.stringify(c.body).includes(BUYER.email));
+  assert.equal(c.body.token, undefined);
+  assert.deepEqual(c.body.sponsor, { days: offer.card.days, promo: null, lapsed: false, promoUntil: null, renews: null, card: null });
+
+  const d = (await get(drawing)).body;
+  assert.equal(d.kind, "commission");
+  assert.equal(d.commission.package, PKG.id);
+  assert.match(d.commission.brief, /Quán bún chả/);
+  assert.deepEqual(d.commission.refs, ["https://example.com/quan.jpg", "https://maps.example.com/x"]);
+
+  const hv = (await get(h)).body;
+  assert.deepEqual([hv.kind, hv.lang, hv.heritage.tier, hv.heritage.edition, hv.heritage.downloads], ["heritage", "en", "commercial", null, 0]);
+
+  assert.equal((await get(card, card.token, card.code.toLowerCase())).status, 200, "the code in any case");
+  assert.equal((await get(card, "0".repeat(32))).status, 404, "wrong token");
+  assert.equal((await get(card, drawing.token)).status, 404, "another order's token");
+  assert.equal((await get(card, card.token, "ABC123456")).status, 404, "not an order code");
+  assert.equal((await get(card, "nope")).status, 404);
+  assert.equal((await w(`/api/order?code=${card.code}&t=${card.token}`, { method: "POST", headers: { origin: SITE } })).status, 405);
+
+  await pay(env, card);
+  const paid = (await get(card)).body;
+  assert.deepEqual([paid.status, paid.paid], ["paid", offer.card.vnd]);
+  assert.equal(typeof paid.paidAt, "string");
+}));
+
+test("/api/order: a launch offer shows until when it holds, then the plain card once it lapses", async () => {
+  const env = fresh();
+  mock.timers.setTime(Date.parse(`${offer.promo.from}T05:00:00Z`));
+  const { order } = await newOrder(env, { promo: offer.promo.code });
+  const get = async () => (await worker.fetch(new Request(`${SITE}/api/order?code=${order.code}&t=${order.token}`), env, { waitUntil() {} })).json();
+  const on = (await get()).sponsor;
+  assert.deepEqual([on.promo, on.days, on.lapsed], [offer.promo.code, offer.promo.days, false]);
+  assert.equal(on.promoUntil, new Date(Date.now() + 72 * 3600e3).toISOString());
+  mock.timers.setTime(Date.now() + 73 * 3600e3);
+  const off = (await get()).sponsor;
+  assert.deepEqual([off.promo, off.days, off.lapsed, off.promoUntil], [null, offer.card.days, true, null]);
+});
 
 // ---------- worker/index.js: the counter and the stats sign-in ----------
 

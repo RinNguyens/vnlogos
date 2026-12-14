@@ -1,16 +1,15 @@
 // /di-san/pay/?tier=personal&e=<id> (or ?tier=commercial, ?tier=extended): buy a Di sản pack by
 // VietQR. Shows what is bought, asks the buyer's name and email, makes an order (a payment code and its
-// QR), checks every few seconds until the owner confirms the transfer on /stats/orders/, then lists the
-// zips to download. ?code=VNH…&t=… opens an order
-// again: that link is the only key, no email carries it. Prerendered empty and noindex; everything
+// QR) and sends the buyer to the order page (/order/), which shows the QR and waits for the owner to
+// confirm the transfer on /stats/orders/. Once paid, this page lists the zips to download. ?code=VNH…&t=…
+// opens an order again (an unpaid one on its order page): that link is the only key, no email carries it. Prerendered empty and noindex; everything
 // happens in the browser. Server: worker/heritage.js.
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, DownloadIcon, LoaderIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
-import { VietQrBox } from "@/components/site/vietqr-box"
 import { EDITIONS, TIERS, USD, coverSrc, editionById, personalTier, tierName, tierUse, vnd, type Tier } from "@/content/heritage"
 import {
   ApiError, createHeritageOrder, forgetHeritage, heritageStatus, saveHeritage, savedHeritage, zipUrl, type HeritageStatus,
@@ -71,6 +70,9 @@ function Pay() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const buyerMessage = useBuyerMessage()
+  const navigate = useNavigate()
+  // An unpaid order is paid on the order page: the QR, the bank details and the wait live there.
+  const toOrder = (k: Key) => navigate({ to: href(lang, "order/") as never, search: { code: k.code, t: k.token } as never, replace: true })
 
   // The order from the link; else this browser's last order, if it is for the same pack; else a new one to start.
   useEffect(() => {
@@ -82,23 +84,16 @@ function Pay() {
     if (!k) return setState(w ? "ready" : "missing")
     heritageStatus(k.code, k.token).then(
       (s) => {
-        if (fromLink || !w || sameAs(s, w)) { setKey(k); setSt(s) }
+        if (fromLink || !w || sameAs(s, w)) {
+          if (s.status !== "paid") return toOrder(k)
+          setKey(k); setSt(s)
+        }
         else if (s.status === "paid") setEarlier({ ...k, st: s })
         setState("ready")
       },
       () => { if (!fromLink) forgetHeritage(); setState(w ? "ready" : "missing") },
     )
   }, [])
-
-  // While unpaid, ask every 4 seconds whether the money came in.
-  useEffect(() => {
-    if (!key || !st || st.status === "paid") return
-    const id = setInterval(async () => {
-      const s = await heritageStatus(key.code, key.token).catch(() => null)
-      if (s && (s.status !== st.status || s.paid !== st.paid)) setSt(s)
-    }, 4000)
-    return () => clearInterval(id)
-  }, [key, st])
 
   async function start(e: React.FormEvent) {
     e.preventDefault()
@@ -111,8 +106,7 @@ function Pay() {
     try {
       const { token, ...o } = await createHeritageOrder(want.tier.id, want.edition, lang, who)
       saveHeritage(o.code, token)
-      setKey({ code: o.code, token })
-      setSt(o)
+      toOrder({ code: o.code, token })
     } catch (err) {
       const c = err instanceof ApiError ? err.code : "server"
       if (c === "name" || c === "email") setBadField(c)
@@ -148,16 +142,7 @@ function Pay() {
             <>Không có đơn nào ở đây. Mở link bạn đã lưu, hoặc <SiteLink to="di-san/#tinh" className="text-foreground underline underline-offset-3">chọn một tỉnh</SiteLink>.</>)}
         </p>
       )}
-      {state === "ready" && (st && key ? (paid ? <Downloads st={st} k={key} /> : (
-        <VietQrBox o={st} notes={[t("Once Rin confirms the transfer, the download buttons show up right here.", "Rin xác nhận khoản chuyển là nút tải hiện ngay trên trang này.")]}>
-          <KeepLink code={key.code} token={key.token} path="di-san/pay/"
-            note={t("Save this link: once the transfer is confirmed, it opens your downloads, on this or any other device, now or later. No email is sent with it.",
-              "Lưu link này lại: khi tiền được xác nhận, nó mở trang tải file, trên máy này hay máy khác, bây giờ hay về sau. Không có email nào gửi kèm link này.")} />
-          <button type="button" onClick={() => { forgetHeritage(); setWant(tier ? { tier, edition: st.edition } : null); setKey(null); setSt(null) }} className="justify-self-start text-[13px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
-            {t("Start over with a new code", "Làm lại với mã mới")}
-          </button>
-        </VietQrBox>
-      )) : want ? (
+      {state === "ready" && (st && key ? <Downloads st={st} k={key} /> : want ? (
         <form onSubmit={start} className="mt-8 grid max-w-[36em] gap-5 rounded-2xl border bg-card p-6">
           <div className="flex items-start gap-4">
             {edition && <img src={coverSrc(edition)} alt="" width={96} height={96} className="size-24 shrink-0 rounded-xl bg-muted/40" />}
