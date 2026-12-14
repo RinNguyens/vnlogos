@@ -31,7 +31,7 @@ function Installation() {
         <h1 className="text-[clamp(28px,4vw,42px)] leading-[1.05] font-[650] tracking-[-0.03em]">{t("Installation", "Cài đặt")}</h1>
         <p className="mt-3 max-w-[40em] text-lg text-pretty text-muted-foreground">{t("There is no package to depend on. Each component is one file that lands in your project and is yours to change.", "Không có gói nào để phụ thuộc. Mỗi component là một file nằm trong dự án của bạn, muốn sửa gì thì sửa.")}</p>
       </header>
-      <section className="grid max-w-[860px] gap-9 border-t px-4 py-10 sm:px-6 lg:px-10">
+      <section className="grid max-w-[860px] grid-cols-1 gap-9 border-t px-4 py-10 sm:px-6 lg:px-10">
         <div>
           <h2 className={H2}>{t("With the shadcn CLI", "Dùng shadcn CLI")}</h2>
           <p className="mb-3 text-muted-foreground">{t("Every component page shows its own command. This one adds", "Trang của mỗi component có lệnh riêng. Lệnh này thêm")} <SiteLink to={`studio/${sample.id}/`} className="text-foreground underline underline-offset-3 hover:text-gold">{sample.name}</SiteLink>.</p>

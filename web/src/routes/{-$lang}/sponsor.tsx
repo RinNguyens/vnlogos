@@ -212,7 +212,7 @@ function Sponsor() {
               </div>
             ))}
           </dl>
-          <p className="border-t px-5 py-2.5 font-mono text-[11px] text-muted-foreground sm:px-6">
+          <p className="border-t px-5 py-2.5 font-mono text-xs text-muted-foreground sm:px-6">
             {t(<>Counted without cookies, {audience.en}. What is counted: <SiteLink to="privacy/" className="underline underline-offset-2">privacy</SiteLink>.</>,
               <>Đếm không cookie, {audience.vi}. Đếm những gì: xem <SiteLink to="privacy/" className="underline underline-offset-2">quyền riêng tư</SiteLink>.</>)}
           </p>
@@ -272,7 +272,7 @@ function Sponsor() {
                   {t(<>Book by <b className="text-foreground">{until}</b> with the code (it is filled in for you): pay US${card.usd} ({vnd(card.vnd)}) once, and the card stays up <b className="text-foreground">{promo.months} months</b> instead of {card.days} days.</>,
                     <>Đặt chỗ trước hết ngày <b className="text-foreground">{until}</b> với mã này (đã điền sẵn): chuyển {vnd(card.vnd)} một lần, thẻ ở <b className="text-foreground">{promo.months} tháng</b> thay vì {card.days} ngày.</>)}
                 </p>
-                <p className="mt-1.5 font-mono text-[11px] text-muted-foreground">{t(`Only for vnlogos's launch · while the ${card.slots} slots last`, `Chỉ trong dịp vnlogos ra mắt · đến khi hết ${card.slots} chỗ`)}</p>
+                <p className="mt-1.5 font-mono text-xs text-muted-foreground">{t(`Only for vnlogos's launch · while the ${card.slots} slots last`, `Chỉ trong dịp vnlogos ra mắt · đến khi hết ${card.slots} chỗ`)}</p>
               </div>
             )}
             <div className="mt-6">
@@ -316,7 +316,7 @@ function Sponsor() {
       {/* The other two ways: a Di sản pack, or any amount by VietQR. */}
       <section id="support" aria-labelledby="h-support" className="scroll-mt-20 border-t">
         <h2 id="h-support" className={cn(H2, "px-5 pt-16 sm:px-8 lg:px-12 lg:pt-20")}>{t("Two other ways to keep it going", "Thêm hai cách để giữ dự án chạy")}</h2>
-        <div className="mt-10 grid border-t md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 border-t md:grid-cols-2">
           <div id="heritage" className="sp-pack sp-rv flex scroll-mt-20 flex-col px-5 py-10 sm:px-8 lg:px-12">
             <div aria-hidden="true" className="sp-fan">
               {fan.map(([file]) => <img key={file} src={`/art/pro/${file}.png`} alt="" width={320} height={320} loading="lazy" />)}
@@ -339,7 +339,7 @@ function Sponsor() {
                 <div className="sp-qr rounded-2xl border bg-white">
                   <img src={qr.src} width={150} height={Math.round((qr.height / qr.width) * 150)} alt={t("VietQR code to give to vnlogos", "Mã VietQR để ủng hộ vnlogos")} loading="lazy" className="w-full rounded-2xl" />
                 </div>
-                <figcaption className="mt-2 font-mono text-[10.5px] text-muted-foreground">{qr.bank} · Napas 247</figcaption>
+                <figcaption className="mt-2 font-mono text-[11px] text-muted-foreground">{qr.bank} · Napas 247</figcaption>
               </figure>
             )}
             <div>

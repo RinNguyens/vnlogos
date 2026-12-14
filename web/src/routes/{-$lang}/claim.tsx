@@ -216,7 +216,7 @@ function Preview() {
         <span className="mt-1 block break-all text-gold">"{prefix}3f9c…e1"</span>
       </div>
       <div className="mt-3 flex items-center gap-3 rounded-xl border bg-card p-4">
-        <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-lg bg-[#0A8FD1] text-[13px] font-bold text-white">YB</span>
+        <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-lg bg-[#097bb4] text-[13px] font-bold text-white">YB</span>
         <span className="grid gap-1">
           <b className="text-sm font-semibold">{t("Your Brand logo", "Logo Your Brand")}</b>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-gold/50 bg-gold/[.07] px-2 py-[3px] text-[12px]">

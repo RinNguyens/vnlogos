@@ -52,7 +52,7 @@ function Section({ id, eyebrow, title, lead, children, className }: { id: string
     <section id={id} aria-labelledby={`h-${id}`} className={cn("scroll-mt-20 border-t px-5 py-14 sm:px-8 lg:px-12", className)}>
       <span className="eyebrow">{eyebrow}</span>
       <h2 id={`h-${id}`} className="mt-3 max-w-[22em] text-[clamp(24px,3vw,32px)] leading-tight font-semibold tracking-tight text-balance">{title}</h2>
-      {lead && <p className="mt-4 max-w-[46em] text-[15.5px] leading-relaxed text-pretty text-muted-foreground">{lead}</p>}
+      {lead && <p className="mt-4 max-w-[39em] text-[15.5px] leading-relaxed text-pretty text-muted-foreground">{lead}</p>}
       {children}
     </section>
   )
@@ -168,7 +168,7 @@ function PhinDemo() {
     "Component React có kiểu, và trang xem trước để nhìn cả bộ một lượt",
   ])
   return (
-    <div className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+    <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
       <ul className="grid grid-cols-4 gap-2.5">
         {tiles.map(([label, style, art, span]) => (
           <li key={label} className={cn("flex flex-col", span)}>
@@ -316,7 +316,7 @@ function Skills() {
         <h1 id="h-skills" className="mt-3 max-w-[15em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("Teach your AI agent to draw Vietnam right", "Dạy AI agent vẽ Việt Nam cho đúng")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             "Four skills for Claude Code, Codex, Cursor and any agent that reads SKILL.md. One finds the logos already in vnlogos. Three draw new things: icons true to each region, a logo grown from a real story with its whole kit, and line icons that move like the real thing.",
             "Bốn skill cho Claude Code, Codex, Cursor và mọi agent đọc được SKILL.md. Một skill tìm logo có sẵn trong vnlogos. Ba skill vẽ cái mới: icon đúng từng vùng miền, logo mọc ra từ câu chuyện thật kèm cả bộ nhận diện, và line icon chuyển động như vật thật.",
@@ -392,7 +392,7 @@ function Skills() {
       </Section>
 
       <Section id="install" eyebrow={t("Install", "Cài đặt")} title={t("Add them to your agent", "Thêm vào agent của bạn")}>
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
+        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div>
             <h3 className="text-[15px] font-semibold">{t("Any agent", "Mọi agent")}</h3>
             <p className="mt-1 text-[14px] text-muted-foreground">{t("Claude Code, Codex, Cursor, Copilot, OpenCode and others.", "Claude Code, Codex, Cursor, Copilot, OpenCode và các agent khác.")}</p>

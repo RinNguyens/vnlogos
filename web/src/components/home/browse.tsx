@@ -3,6 +3,9 @@
 // server and the first paint in the browser agree); a search lists its hits in rank order.
 // Tech logos (lib/tech.ts) stay out of "All", which is Vietnam only: they show under their own
 // "Tech" chip, with a row of sub-categories, in name order; each opens its page at /tech/<id>/.
+// Their 1,008 entries load only when wanted: the Tech chip, or anything typed in the search (and a
+// moment sooner, on focusing the search or pointing at the chip). Until then the counts come from
+// techCount in lib/data.ts.
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useLocation } from "@tanstack/react-router"
 import { ChevronLeftIcon, ChevronRightIcon, SearchIcon, ShuffleIcon } from "lucide-react"
@@ -12,35 +15,52 @@ import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SponsorCells } from "@/components/site/sponsor-card"
-import { ALL, COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items as libraryItems, search, type Item } from "@/lib/data"
+import { ALL, COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items as libraryItems, search, techCount, type Item } from "@/lib/data"
 import { lineById, lineItems, lines } from "@/lib/lines"
-import { TECH, techById, techCatCount, techCatName, techCats, techItems, techs } from "@/lib/tech"
+import { TECH } from "@/lib/tech-file"
+import type * as TechModule from "@/lib/tech"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { Sec, SecHead } from "./section"
 
 /** Cards per page: eight rows of seven on a wide screen. */
 export const PAGE = 56
-const items = [...libraryItems, ...lineItems, ...techItems]
-const TOTAL = ALL + techs.length
+/** Everything but tech, which joins once it has loaded (useTech). */
+const base = [...libraryItems, ...lineItems]
+const TOTAL = ALL + techCount
+
+type TechMod = typeof TechModule
+let techMod: TechMod | null = null
+let techLoad: Promise<TechMod> | null = null
+/** Starts loading the tech logos, once; safe to call on every hint that they will be wanted. */
+const loadTech = () => (techLoad ??= import("@/lib/tech").then((m) => (techMod = m)))
+/** The tech module once loaded, asking for it when `want` turns true. */
+function useTech(want: boolean) {
+  const [mod, setMod] = useState(techMod)
+  useEffect(() => { if (want && !mod) void loadTech().then(setMod) }, [want, mod])
+  return mod
+}
 // Line icons are two thirds of the library, so "All" deals the kinds out in these shares per 60 cards.
 // (Tech is never shuffled into "All"; its share only keeps the type whole.)
 const SHARE = { brand: 28, line: 14, dish: 9, bank: 9, tech: 1 } as const
 
-function entryOf(it: Item): Entry {
+function entryOf(it: Item, tech: TechMod | null): Entry {
   if (it.kind === "bank") return { kind: "bank", e: bankById.get(it.id)! }
   if (it.kind === "brand") return { kind: "brand", e: brandById.get(it.id)! }
   if (it.kind === "dish") return { kind: "dish", e: dishById.get(it.id)! }
-  if (it.kind === "tech") return { kind: "tech", e: techById.get(it.id)! }
+  if (it.kind === "tech") return { kind: "tech", e: tech!.techById.get(it.id)! }
   return { kind: "line", e: lineById.get(it.id)! }
 }
 
 type Rank = Map<string, number>
-/** A rank for every item: from a fixed seed (first paint) or from Math.random (Shuffle). */
+/**
+ * A rank for every item but tech (only ever listed in name or search order): from a fixed seed
+ * (first paint) or from Math.random (Shuffle).
+ */
 function makeRank(seeded: boolean): Rank {
   let seed = 7
   const rnd = seeded ? () => (seed = (seed * 16807) % 2147483647) / 2147483647 : Math.random
-  return new Map(items.map((it) => [it.key, rnd()]))
+  return new Map(base.map((it) => [it.key, rnd()]))
 }
 const SEEDED = makeRank(true)
 
@@ -114,10 +134,15 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   // A new chip starts on all its sub-categories, unless the link asked for one (#logos?cat=Tech&sub=…).
   const askedSub = useRef<string | null>(null)
   useEffect(() => { setSub(askedSub.current ?? "all"); askedSub.current = null }, [cat])
+  const tech = useTech(cat === TECH || Boolean(q.trim()))
+  // Waiting on the tech logos: say so rather than show a list that is about to change.
+  const pending = !tech && (cat === TECH || Boolean(q.trim()))
+  // A sub-category from a link is checked once the categories are here.
+  useEffect(() => { if (tech && sub !== "all" && !tech.techCatCount.has(sub)) setSub("all") }, [tech, sub])
 
   const chips: [string, string, number][] = [
     ["all", t("All", "Tất cả"), ALL],
-    [TECH, catName(lang, TECH), techs.length],
+    [TECH, catName(lang, TECH), techCount],
     ["Banks", catName(lang, "Banks"), banks.length],
     ...categories.map((c): [string, string, number] => [c, catName(lang, c), counts.get(c)!]),
     ["Dishes", catName(lang, "Dishes"), dishes.length],
@@ -125,13 +150,15 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   ]
 
   const { hits, random } = useMemo(() => {
+    const items = tech ? [...base, ...tech.techItems] : base
+    const inSub = (it: Item) => cat !== TECH || sub === "all" || !tech!.techCatCount.has(sub) || tech!.techById.get(it.id)!.categories.includes(sub)
     // A search looks everywhere, tech included; with nothing typed, "All" is the Vietnamese library.
-    const inCat = items.filter((it) => (cat === "all" ? Boolean(q.trim()) || it.kind !== "tech" : it.group === cat) && (cat !== TECH || sub === "all" || techById.get(it.id)!.categories.includes(sub)))
+    const inCat = items.filter((it) => (cat === "all" ? Boolean(q.trim()) || it.kind !== "tech" : it.group === cat) && inSub(it))
     const isRandom = !q.trim()
     // Tech on its own reads better in name order than shuffled: Python next to PyTorch.
     if (isRandom && cat === TECH) return { hits: inCat, random: false }
     return { hits: isRandom ? shuffled(inCat, cat, rank) : search(q, inCat), random: isRandom }
-  }, [q, cat, sub, rank])
+  }, [q, cat, sub, rank, tech])
 
   const pages = Math.max(1, Math.ceil(hits.length / PAGE))
   const at = Math.min(page, pages)
@@ -142,7 +169,8 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   }
 
   const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
-  const countText = hits.length === 0 ? fill(t("{n} logos", "{n} logo"), { n: 0 })
+  const countText = pending ? t("Loading…", "Đang tải…")
+    : hits.length === 0 ? fill(t("{n} logos", "{n} logo"), { n: 0 })
     : random ? fill(t("{a}–{b} of {m}, in random order", "{a}–{b} / {m}, thứ tự ngẫu nhiên"), { a: from, b: to, m: hits.length })
     : hits.length === 1 ? "1 logo"
     : pages > 1 ? fill(t("{a}–{b} of {m} logos", "{a}–{b} / {m} logo"), { a: from, b: to, m: hits.length })
@@ -156,7 +184,8 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
     const p = new URLSearchParams(raw.split("?")[1] || "")
     const want = p.get("cat"), wantQ = p.get("q"), wantSub = p.get("sub")
     if (want && chips.some(([k]) => k === want)) {
-      const s = want === TECH && wantSub && techCatCount.has(wantSub) ? wantSub : "all"
+      // Checked against the tech categories once they load (the effect after useTech).
+      const s = want === TECH && wantSub ? wantSub : "all"
       if (want !== cat) askedSub.current = s
       setCat(want)
       setSub(s)
@@ -180,8 +209,8 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
             <InputGroupAddon><SearchIcon className="size-[17px]" /></InputGroupAddon>
             <InputGroupInput
               id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
-              onKeyDown={(e) => { if (e.key === "Escape") setQ("") }}
-              placeholder={t(`Search ${COUNT + dishes.length + techs.length} logos and ${lines.length} icons…`, `Tìm trong ${COUNT + dishes.length + techs.length} logo và ${lines.length} icon…`)}
+              onKeyDown={(e) => { if (e.key === "Escape") setQ("") }} onFocus={() => void loadTech()}
+              placeholder={t(`Search ${COUNT + dishes.length + techCount} logos and ${lines.length} icons…`, `Tìm trong ${COUNT + dishes.length + techCount} logo và ${lines.length} icon…`)}
               autoComplete="off" spellCheck={false} className="text-[14.5px]"
             />
             <InputGroupAddon align="inline-end"><Kbd>/</Kbd></InputGroupAddon>
@@ -208,25 +237,25 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       >
         {chips.map(([k, label, n]) => (
           <ToggleGroupItem
-            key={k} value={k}
+            key={k} value={k} onPointerEnter={k === TECH ? () => void loadTech() : undefined}
             className="h-9 rounded-full border border-input px-2.75 text-[12.5px] font-normal text-secondary-foreground hover:border-muted-foreground hover:bg-transparent active:scale-[.97] sm:h-7.5 data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background"
           >
-            {label} <small className="font-mono text-[11px] opacity-55">{n}</small>
+            {label} <small className="font-mono text-[11px] opacity-65">{n}</small>
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
 
-      {cat === TECH && (
+      {cat === TECH && tech && (
         <ToggleGroup
           type="single" spacing={1.5} value={sub} onValueChange={(v) => v && setSub(v)}
           aria-label={t("Tech category", "Nhóm công nghệ")} className="mb-5.5 w-full flex-wrap border-l-2 border-gold/60 pl-3"
         >
-          {[["all", t("All tech", "Mọi công nghệ"), techs.length] as const, ...techCats.map((c) => [c.slug, techCatName(lang, c.slug), techCatCount.get(c.slug)!] as const)].map(([k, label, n]) => (
+          {[["all", t("All tech", "Mọi công nghệ"), techCount] as const, ...tech.techCats.map((c) => [c.slug, tech.techCatName(lang, c.slug), tech.techCatCount.get(c.slug)!] as const)].map(([k, label, n]) => (
             <ToggleGroupItem
               key={k} value={k}
               className="h-8 rounded-full px-2.5 text-[12px] font-normal text-muted-foreground hover:bg-accent hover:text-foreground sm:h-7 data-[state=on]:bg-gold/15 data-[state=on]:text-foreground"
             >
-              {label} <small className="font-mono text-[10.5px] opacity-55">{n}</small>
+              {label} <small className="font-mono text-[11px] opacity-65">{n}</small>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
@@ -235,10 +264,10 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       <LogoGrid className="grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
         {cat === "all" && random && at === 1 && <SponsorCells />}
         {shown.map((it) => {
-          const entry = entryOf(it)
+          const entry = entryOf(it, tech)
           return <LogoCard key={it.key} entry={entry} mono={mono} />
         })}
-        {shown.length === 0 && (
+        {shown.length === 0 && !pending && (
           <p id="empty" className="col-span-full py-14 text-center text-muted-foreground">
             {t("No logo matches that yet.", "Chưa có logo nào khớp.")}{" "}
             <Link id="empty-ask" to={href(lang, "request/") as never} search={(ask ? { name: ask } : {}) as never} className="text-foreground underline underline-offset-3">{t("Request it", "Gửi yêu cầu")}</Link>.

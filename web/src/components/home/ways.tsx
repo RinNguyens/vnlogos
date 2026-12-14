@@ -51,13 +51,15 @@ function ColourOrMono() {
         <span role="img" aria-label={t("The vnlogos logo in one colour", "Logo vnlogos bản một màu")} className="transition-colors duration-200" style={{ color: tint }}>
           <Mark />
         </span>
-        <span className="absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5" role="group" aria-label={t("Pick the one colour", "Chọn một màu")}>
+        {/* Each dot sits in a 24px button, side by side: the tap target WCAG asks for, the same 12px dots. */}
+        <span className="absolute bottom-1 left-1/2 flex -translate-x-1/2" role="group" aria-label={t("Pick the one colour", "Chọn một màu")}>
           {TINTS.map(([hex, en, vi]) => (
             <button
               key={hex} type="button" aria-pressed={tint === hex} aria-label={t(en, vi)} title={t(en, vi)} onClick={() => setTint(hex)}
-              className="size-3 rounded-full ring-1 ring-white/20 ring-offset-2 ring-offset-black transition-transform hover:scale-125 aria-pressed:ring-white/80"
-              style={{ background: hex }}
-            />
+              className="group/tint grid size-6 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-white/80"
+            >
+              <span aria-hidden="true" className="size-3 rounded-full ring-1 ring-white/20 ring-offset-2 ring-offset-black transition-transform group-hover/tint:scale-125 group-aria-pressed/tint:ring-white/80" style={{ background: hex }} />
+            </button>
           ))}
         </span>
       </span>

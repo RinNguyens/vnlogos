@@ -153,12 +153,12 @@ function Summary({ points, locale, seen, days, generated, lang }: { points: Poin
       </div>
       {rows.map(([label, n, note]) => (
         <div key={label}>
-          <dt className="text-[13px] text-muted-foreground">{label}{note && <span className="ml-1.5 font-mono text-[11px]">{note}</span>}</dt>
+          <dt className="text-[13px] text-muted-foreground">{label}{note && <span className="ml-1.5 font-mono text-xs">{note}</span>}</dt>
           <dd><NumberFlow value={seen ? n : 0} locales={locale} className="text-[clamp(17px,2vw,20px)] leading-tight font-semibold tracking-[-0.02em]" /></dd>
         </div>
       ))}
       {generated && (
-        <p className="col-span-3 font-mono text-[11px] leading-snug text-muted-foreground lg:col-span-1">
+        <p className="col-span-3 font-mono text-xs leading-snug text-muted-foreground lg:col-span-1">
           {t("Updated hourly · last at", "Cập nhật mỗi giờ · lần cuối")} {new Date(generated).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh", timeZoneName: "short" })}
         </p>
       )}
@@ -208,7 +208,11 @@ function nice(v: number) {
  *  Read it day by day with the pointer, or focus it and use the arrow keys. Also on /open/. */
 export function DayChart({ points, label, locale, lang, seen, height = 240 }: { points: Point[]; label: string; locale: string; lang: Lang; seen: boolean; height?: number }) {
   const plot = useRef<HTMLDivElement>(null)
-  const [w, setW] = useState(640)
+  // Until the plot is measured (the prerendered page, before hydration) the chart is drawn 640 wide
+  // and scaled down by its viewBox to fit, at its full height so nothing moves once it is measured:
+  // a fixed 640 px svg would scroll a phone sideways.
+  const [measured, setW] = useState<number | null>(null)
+  const w = measured ?? 640
   const [hover, setHover] = useState<number | null>(null)
   const H = height, pad = { t: 14, b: 26 }, ih = H - pad.t - pad.b
   const fill = `pulse-fill-${useId().replace(/[^\w-]/g, "")}`
@@ -257,7 +261,7 @@ export function DayChart({ points, label, locale, lang, seen, height = 240 }: { 
     <div ref={plot} tabIndex={0} role="img" aria-label={summary}
       className={cn("relative mt-4 touch-pan-y rounded-lg text-gold outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-panel", !seen && "pulse-wait")}
       onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHover(null)} onKeyDown={key} onBlur={() => setHover(null)}>
-      <svg width={w} height={H} className="block overflow-visible" aria-hidden>
+      <svg width={w} height={H} viewBox={measured == null ? `0 0 ${w} ${H}` : undefined} preserveAspectRatio="xMinYMid meet" className={cn("block overflow-visible", measured == null && "max-w-full")} aria-hidden>
         <defs>
           <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="currentColor" stopOpacity=".28" />
@@ -267,11 +271,11 @@ export function DayChart({ points, label, locale, lang, seen, height = 240 }: { 
         {[0, 0.5, 1].map((k) => (
           <g key={k}>
             <line x1={0} x2={w} y1={Y(k * top)} y2={Y(k * top)} className="stroke-border" strokeDasharray={k ? "2 4" : undefined} />
-            {k ? <text x={0} y={Y(k * top) - 5} className="fill-muted-foreground font-mono text-[10.5px]">{(top < 1e5 ? fmt : compact).format(k * top)}</text> : null}
+            {k ? <text x={0} y={Y(k * top) - 5} className="fill-muted-foreground font-mono text-[11px]">{(top < 1e5 ? fmt : compact).format(k * top)}</text> : null}
           </g>
         ))}
         {xl.map((i, j) => (
-          <text key={i} x={X(i)} y={H - 6} textAnchor={j === 0 ? "start" : j === xl.length - 1 ? "end" : "middle"} className="fill-muted-foreground font-mono text-[10.5px]">{ddmm(points[i].d)}</text>
+          <text key={i} x={X(i)} y={H - 6} textAnchor={j === 0 ? "start" : j === xl.length - 1 ? "end" : "middle"} className="fill-muted-foreground font-mono text-[11px]">{ddmm(points[i].d)}</text>
         ))}
         {/* Days the source has not counted yet: a faint dashed run to the end of the axis. */}
         {last && counted.at(-1)![0] < n - 1 && <line x1={last[0]} x2={X(n - 1)} y1={pad.t + ih} y2={pad.t + ih} stroke="currentColor" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="1 5" strokeLinecap="round" />}

@@ -1,6 +1,7 @@
 // /heritage/<id>/: one Di sản province. Every drawing with where it is and one fact, the four seals,
 // a buy box (this province, or every province), its free line icons, and the other provinces of
-// the same area. Data: @/content/heritage; previews from /art/pro/<id>/.
+// the same area. Data: @/content/heritage, the places, facts and seal lines from
+// @/content/heritage-detail; previews from /art/pro/<id>/.
 import type { ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "lucide-react"
@@ -12,6 +13,7 @@ import {
   EDITIONS, allTiers, batchName, USD, areaName, editionById, iconSrc, payPath, personalTier,
   sealSrc, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
+import { detailById, type EditionDetail } from "@/content/heritage-detail"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
@@ -41,7 +43,7 @@ export const Route = createFileRoute("/{-$lang}/heritage/$id")({
   },
   component: () => {
     const { id } = Route.useParams()
-    return <Province key={id} e={editionById.get(id)!} />
+    return <Province key={id} e={detailById.get(id)!} />
   },
 })
 
@@ -55,7 +57,7 @@ function Section({ id, eyebrow, title, children, className }: { id: string; eyeb
   )
 }
 
-function Province({ e }: { e: Edition }) {
+function Province({ e }: { e: EditionDetail }) {
   const t = useT()
   const lang = useLang()
   const vi = lang === "vi"
@@ -92,7 +94,7 @@ function Province({ e }: { e: Edition }) {
               </li>
             ))}
           </ul>
-          <p className="mt-2 font-mono text-[11px] text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
+          <p className="mt-2 font-mono text-xs text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
         </div>
 
         {/* The buy box: this province, or every province. Stays in view while scrolling on wide screens. */}
@@ -111,7 +113,7 @@ function Province({ e }: { e: Edition }) {
             ].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
           </ul>
           <AddButton id={e.id} className="mt-5 flex h-10 w-full" />
-          <p className="mt-2 text-center text-[11.5px] text-muted-foreground">{t("Bank transfer by VietQR. Download once Rin confirms it.", "Chuyển khoản VietQR, Rin xác nhận là tải được.")}</p>
+          <p className="mt-2 text-center text-xs text-muted-foreground">{t("Bank transfer by VietQR. Download once Rin confirms it.", "Chuyển khoản VietQR, Rin xác nhận là tải được.")}</p>
 
           {bigger.length > 0 && (
             <div className="mt-5 border-t pt-4">
@@ -159,11 +161,11 @@ function Province({ e }: { e: Edition }) {
             <li key={s.id} className="text-center">
               <img src={sealSrc(e, s.id)} alt={s.name} lang="vi" width={320} height={320} loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[200px]" />
               <span lang="vi" className="mt-2 block text-[14px] font-medium">{s.name}</span>
-              <span lang="vi" className="mt-0.5 block font-mono text-[10.5px] leading-snug text-muted-foreground">{s.top} · {s.bottom}</span>
+              <span lang="vi" className="mt-0.5 block font-mono text-[11px] leading-snug text-muted-foreground">{s.top} · {s.bottom}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-6 max-w-[46em] text-[14.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-[39em] text-[14.5px] leading-relaxed text-muted-foreground">
           {t("Every seal also comes in one-colour vermilion with the letters cut out, for stamping over photos, and in ink, for print in one colour. The letters are drawn as paths, so they look the same without the font.",
             "Mỗi con dấu có thêm bản một màu son khoét chữ, để đóng lên ảnh, và bản mực, để in một màu. Chữ trên dấu đã chuyển thành nét vẽ, nên máy không có font vẫn hiện đúng.")}
         </p>
@@ -171,7 +173,7 @@ function Province({ e }: { e: Edition }) {
 
       {free.length > 0 && (
         <Section id="line-icons" eyebrow={t("Free · MIT", "Miễn phí · MIT")} title={t(`The ${e.short} line icons are free`, `Line icon ${e.short} thì miễn phí`)}>
-          <p className="mt-4 max-w-[46em] text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-[39em] text-[15px] leading-relaxed text-muted-foreground">
             {t("Line versions of the same drawings, 24 × 24 in currentColor, in the vnlogos npm package. Open one to copy its SVG.",
               "Bản nét của chính các hình trên, 24 × 24 bằng currentColor, có sẵn trong gói npm vnlogos. Mở từng icon để chép SVG.")}
           </p>

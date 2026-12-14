@@ -1,6 +1,6 @@
 // Shared pieces of the Studio page: the section frame, the stage a tool draws on, the controls
 // beside it, and the export row (copy SVG, copy CSS, download).
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 import { DownloadIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { copyText } from "@/lib/actions"
@@ -48,11 +48,13 @@ export function Bench({ stage, children }: { stage: ReactNode; children: ReactNo
 export function Range({ label, value, min, max, step = 1, unit = "", onChange }: {
   label: string; value: number; min: number; max: number; step?: number; unit?: string; onChange: (v: number) => void
 }) {
+  // The label names the slider by id: wrapped round both, it would name the <output>, which comes first.
+  const id = useId()
   return (
-    <label className="block text-[13px]">
-      <span className="mb-1 flex justify-between"><span>{label}</span><output className="font-mono text-xs text-muted-foreground tabular-nums">{value}{unit}</output></span>
-      <input type="range" className="st-range w-full" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
-    </label>
+    <div className="text-[13px]">
+      <span className="mb-1 flex justify-between"><label htmlFor={id}>{label}</label><output htmlFor={id} className="font-mono text-xs text-muted-foreground tabular-nums">{value}{unit}</output></span>
+      <input id={id} type="range" className="st-range w-full" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
+    </div>
   )
 }
 

@@ -184,7 +184,7 @@ function Commission() {
       {/* Packages. */}
       <Section id="packages" eyebrow={t("Packages", "Các gói")} title={t("Pick the size of the set", "Chọn cỡ bộ hình")}>
         {!open && (
-          <p className="mt-4 max-w-[46em] text-[14px] leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-[39em] text-[14px] leading-relaxed text-muted-foreground">
             {t("Planned prices: they may still change before orders open.", "Giá dự kiến: có thể còn thay đổi trước khi mở nhận đơn.")}
           </p>
         )}

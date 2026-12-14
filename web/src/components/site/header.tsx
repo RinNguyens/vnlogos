@@ -1,10 +1,9 @@
 // The top bar: brand, sections, language, theme, and the GitHub star count.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
-import { MenuIcon } from "lucide-react"
+import { MenuIcon, StarIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { Magnetic } from "@/components/sen/magnetic"
 import { ThemeMenu } from "@/components/site/theme-menu"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
@@ -45,6 +44,8 @@ export function SiteHeader() {
   const t = useT()
   const lang = useLang()
   const stars = useStars()
+  // The full count for screen readers ("1,234 stars"), where the button shows "1.2k".
+  const starCount = stars === null ? "" : `${stars.toLocaleString(lang === "vi" ? "vi-VN" : "en-US")} ${t(stars === 1 ? "star" : "stars", "sao")}`
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   // The other language keeps the query (?code=&t= on an order's page). Added after the first render:
   // prerendered pages have none, and the hydrated link must match them.
@@ -66,7 +67,7 @@ export function SiteHeader() {
   ]
   const link = (s: Section, to: string, label: ReactNode, cls = "") => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className={cn("rounded-lg px-3 py-2 text-sm whitespace-nowrap md:px-2 lg:px-3 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
+      className={cn("rounded-lg px-3 py-2 text-sm whitespace-nowrap lg:px-1.5 xl:px-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
       {label}
     </SiteLink>
   )
@@ -74,13 +75,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b print:hidden bg-background/80 backdrop-blur-xl backdrop-saturate-150">
       <a href="#main" className="absolute -top-16 left-3 z-[100] rounded-lg bg-foreground px-3.5 py-2.5 text-background focus:top-3">{t("Skip to content", "Bỏ qua, tới nội dung")}</a>
-      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-3 px-4 sm:px-6 lg:gap-5">
+      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 xl:gap-5">
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>
-        <nav aria-label={t("Main", "Chính")} className="hidden gap-0.5 md:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
+        <nav aria-label={t("Main", "Chính")} className="hidden gap-0.5 lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        {/* Under 360px a cart and "Sign in" fill the row: a little less padding and gap there. */}
+        <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5">
           <nav aria-label={t("Language", "Ngôn ngữ")} className="hidden items-center rounded-lg border border-input p-0.5 text-xs font-semibold sm:flex">
             {(["en", "vi"] as const).map((code) => code === lang ? (
               <span key={code} aria-current="true" lang={code} className="rounded-md bg-accent px-2 py-1 text-foreground">{code.toUpperCase()}</span>
@@ -91,28 +93,29 @@ export function SiteHeader() {
           <CartLink />
           <ThemeMenu />
           <AccountButton />
-          <Magnetic strength={0.25} radius={40} className="hidden lg:inline-flex">
-          <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}
-            className="gh relative hidden h-9 items-center gap-2 rounded-lg border border-input bg-popover pr-3.5 pl-3 text-[13.5px] font-medium whitespace-nowrap transition-[border-color,box-shadow] hover:border-gold hover:shadow-[0_0_0_3px_color-mix(in_srgb,var(--gold)_14%,transparent)] lg:inline-flex">
-            <GitHubIcon className="size-[17px]" />
-            <span className="hidden xl:inline">{t("Star on GitHub", "Gắn sao GitHub")}</span>
-            {stars !== null && <b className="border-input font-mono xl:ml-0.5 xl:border-l xl:pl-2.5 text-[12.5px] text-gold tabular-nums" title={t("Stars on GitHub", "Số sao trên GitHub")}>{starText(stars)}</b>}
-            <span className="gh-peace" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="5.9" y="1.6" width="3.6" height="12.5" rx="1.8" transform="rotate(-13 7.7 13.5)" /><rect x="11.9" y="1.2" width="3.6" height="12.9" rx="1.8" transform="rotate(13 13.7 13.5)" /><path d="M5.4 13.8c0-1.5 1.1-2.4 2.5-2.4h7.6c2.2 0 3.6 1.4 3.6 3.6v3.2c0 2.6-2 4.4-4.6 4.4H9.6c-2.4 0-4.2-1.8-4.2-4.2Z" /><path className="fold" d="M12.4 12.2c2.2-.2 3.4.5 3.4 1.7s-1.2 1.8-3.4 1.6M12.6 15.6c2.6-.2 4 .6 4 1.8" /><rect x="4.6" y="14.6" width="9.2" height="3.6" rx="1.8" transform="rotate(-10 9.2 16.4)" /></svg>
-              <i>hi</i><i>hi</i>
+          <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
+            className="hidden h-9 items-center rounded-lg border border-input bg-popover text-[13px] font-medium whitespace-nowrap transition-colors hover:bg-accent lg:inline-flex">
+            <span className="flex items-center gap-2 px-3">
+              <GitHubIcon className="size-4" />
+              <span className="hidden xl:inline">{t("Star", "Gắn sao")}</span>
             </span>
+            {stars !== null && (
+              <span className="flex h-full items-center gap-1 border-l border-input px-2.5 font-mono text-[12.5px] tabular-nums text-muted-foreground">
+                <StarIcon className="size-3.5 fill-gold text-gold" aria-hidden="true" />{starText(stars)}
+              </span>
+            )}
           </a>
-          </Magnetic>
           <Sheet>
+            {/* Drawn at 36px like the theme button; the after: box (5px past the 1px border) makes the tap target 44px. */}
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="md:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
+              <Button variant="outline" size="icon" className="relative size-9 after:absolute after:-inset-[5px] lg:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label={t("Main", "Chính")}>
                 {nav.map(([s, to, l]) => link(s, to, l, "text-base"))}
-                <a href={other} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
-                <a href={REPO} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">GitHub{stars !== null ? ` · ${starText(stars)} ★` : ""}</a>
+                <a href={other} hrefLang={lang === "vi" ? "en" : "vi"} lang={lang === "vi" ? "en" : "vi"} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
+                <a href={REPO} aria-label={"GitHub" + (starCount && `, ${starCount}`)} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">GitHub{stars !== null ? ` · ${starText(stars)} ★` : ""}</a>
               </nav>
             </SheetContent>
           </Sheet>

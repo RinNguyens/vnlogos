@@ -609,11 +609,11 @@ export function DrawnReel() {
         className="m-0 overflow-hidden rounded-2xl border bg-black shadow-[0_0_0_1px_rgb(231_177_76/.08),0_20px_44px_-20px_rgb(0_0_0/.85)]"
       >
         <div ref={screen} className="hx-reel-screen relative aspect-[4/3] overflow-hidden text-[#231a13]">
-          <span className="absolute top-3.5 left-4 z-[3] inline-flex items-center gap-[7px] font-mono text-[11px] leading-none font-medium tracking-[.08em] text-[#6b5a45] uppercase">
+          <span className="absolute top-3.5 left-4 z-[3] inline-flex items-center gap-[7px] font-mono text-[11px] leading-none font-medium tracking-[.08em] text-[#5c4c39] uppercase">
             <i className={cn("size-2 rounded-full bg-[#d8402c]", playing ? "hx-rec" : "opacity-40")} aria-hidden="true" />
             <span ref={phaseEl}>{t("Blocking in", "Dựng hình")}</span>
           </span>
-          <span className="absolute top-3.5 right-4 z-[3] font-mono text-[11px] leading-none font-medium tracking-[.08em] text-[#6b5a45] tabular-nums">{count}</span>
+          <span className="absolute top-3.5 right-4 z-[3] font-mono text-[11px] leading-none font-medium tracking-[.08em] text-[#5c4c39] tabular-nums">{count}</span>
           <div ref={stage} className="hx-reel-stage absolute inset-[13%_10%_17%]" data-kind={sc.kind} />
           {!ready && <div className="absolute inset-[13%_10%_17%] grid place-items-center" aria-hidden="true"><span className="size-[38%] animate-pulse rounded-full bg-[#231a13]/5" /></div>}
           {TOOLS.map((k) => (
@@ -641,8 +641,8 @@ export function DrawnReel() {
             </svg>
           </div>
           <figcaption className="absolute bottom-3.5 left-4 z-[2] flex items-baseline gap-2 text-[15px] font-semibold text-[#231a13]">
-            <b className="font-mono text-[11px] leading-none font-medium text-[#b04a17]">{pad2(scene + 1)}</b> {sc.name}
-            <small className="font-mono text-[11.5px] leading-none font-normal text-[#6b5a45]">{sc.place}</small>
+            <b className="font-mono text-[11px] leading-none font-medium text-[#873610]">{pad2(scene + 1)}</b> {sc.name}
+            <small className="font-mono text-[11.5px] leading-none font-normal text-[#5c4c39]">{sc.place}</small>
           </figcaption>
         </div>
         <div className="flex h-12 items-center gap-3 pr-3.5 pl-2 text-[#ffffff]">

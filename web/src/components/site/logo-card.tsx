@@ -3,7 +3,7 @@ import { ArrowUpRightIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { VerifiedTick } from "@/components/logo/verified"
 import { maskVar, type Bank, type Brand, type Dish, type Line } from "@/lib/data"
-import { techFile, type Tech } from "@/lib/tech"
+import { techFile, type Tech } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
 export type Entry = { kind: "brand"; e: Brand } | { kind: "bank"; e: Bank } | { kind: "dish"; e: Dish } | { kind: "line"; e: Line } | { kind: "tech"; e: Tech }

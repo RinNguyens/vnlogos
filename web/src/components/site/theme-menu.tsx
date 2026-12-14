@@ -81,9 +81,10 @@ export function ThemeMenu({ className }: { className?: string }) {
   return (
     <div ref={box} className={cn("relative", className)}>
       <style href="vn-theme-menu" precedence="default">{css}</style>
+      {/* Drawn at 36px; the after: box makes the tap target 44px. */}
       <button ref={btn} type="button" onClick={() => setOpen((v) => !v)} aria-haspopup="menu" aria-expanded={open} aria-label={label} title={label}
         onKeyDown={(e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); setOpen(true) } }}
-        className="inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+        className="relative inline-flex size-9 items-center justify-center rounded-full text-muted-foreground after:absolute after:-inset-1 transition-colors hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
         <Sun className="tm-ico tm-ico-light size-[18px]" />
         <Moon className="tm-ico tm-ico-dark size-[17px]" />
         <Screen className="tm-ico tm-ico-system size-[17px]" />
