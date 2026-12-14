@@ -1,7 +1,8 @@
 // The account in the site's top bar: "Sign in" (a dialog with the providers the Worker has set up), or
 // the signed-in person's initials with a small menu. Nothing shows until /api/me answers, and nothing at
 // all while no provider is set up. Any page can open the dialog with openSignIn().
-import { LogOutIcon } from "lucide-react"
+import { LibraryIcon, LogOutIcon } from "lucide-react"
+import { SiteLink } from "@/components/site/site-link"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { GitHubIcon } from "@/components/site/header"
@@ -115,6 +116,9 @@ export function AccountButton() {
             </p>
           </div>
           <div className="my-1 border-t" />
+          <SiteLink to="tai-khoan/" onClick={() => setMenu(false)} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13.5px] hover:bg-accent">
+            <LibraryIcon className="size-4 text-muted-foreground" aria-hidden="true" />{t("Library and orders", "Thư viện và đơn hàng")}
+          </SiteLink>
           <button type="button" onClick={() => { setMenu(false); void signOut().then(() => toast(t("Signed out", "Đã đăng xuất"))) }}
             className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[13.5px] hover:bg-accent">
             <LogOutIcon className="size-4 text-muted-foreground" aria-hidden="true" />{t("Sign out", "Đăng xuất")}

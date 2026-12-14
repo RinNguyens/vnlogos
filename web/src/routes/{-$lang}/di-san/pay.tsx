@@ -14,11 +14,13 @@ import { useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
 import { CartFlow } from "@/components/site/heritage-motion"
+import { openSignIn } from "@/components/site/account"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { EDITIONS, TIERS, USD, allTiers, coverSrc, editionById, personalTier, tierName, tierUse, vnd } from "@/content/heritage"
 import {
   ApiError, createHeritageOrder, forgetHeritage, heritageStatus, saveHeritage, savedHeritage, zipUrl, type HeritageStatus,
 } from "@/lib/heritage-api"
+import { owns, refreshLibrary, useLibrary, useMe } from "@/lib/account"
 import { cart, count, linesOf, total, useCart } from "@/lib/heritage-cart"
 import { href, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -76,6 +78,21 @@ function Pay() {
   const [error, setError] = useState("")
   // The provinces picked before switching to a tier for every province, to bring back when switching back.
   const kept = useRef<string[]>([])
+  const me = useMe()
+  const lib = useLibrary()
+  // Signed in: the buyer fields start from the account.
+  useEffect(() => {
+    if (me?.user) setWho((w) => (w.name || w.email ? w : { name: me.user!.name, email: me.user!.email }))
+  }, [me?.user])
+  // Provinces the account already has leave the cart, with a word on why.
+  const [dropped, setDropped] = useState<string[]>([])
+  useEffect(() => {
+    if (!lib) return
+    const have = c.editions.filter((e) => owns(lib, e))
+    if (!have.length) return
+    have.forEach((e) => cart.remove(e))
+    setDropped((d) => [...new Set([...d, ...have])])
+  }, [lib, c.editions])
   const buyerMessage = useBuyerMessage()
   const navigate = useNavigate()
   // An unpaid order is paid on the order page: the QR, the bank details and the wait live there.
@@ -130,8 +147,10 @@ function Pay() {
     } catch (err) {
       const code = err instanceof ApiError ? err.code : "server"
       if (code === "name" || code === "email") setBadField(code)
+      if (code === "owned") void refreshLibrary()
       setError(code === "name" || code === "email" ? buyerMessage(code)
         : code === "network" ? t("Can't reach the server. Check your connection.", "Không kết nối được máy chủ. Kiểm tra mạng.")
+        : code === "owned" ? t("Your account already has some of this. It's been taken out of the cart; check it and try again.", "Tài khoản của bạn đã có một phần trong giỏ. Phần đó đã được bỏ ra; xem lại rồi thử lại.")
         : code === "tier" || code === "edition" || code === "mix" || code === "items" ? t("Something in the cart isn't on sale any more. Check it and try again.", "Có món trong giỏ không còn bán. Xem lại giỏ rồi thử lại.")
         : t("Something went wrong. Try again in a minute.", "Có lỗi. Thử lại sau một phút."))
     } finally {
@@ -174,6 +193,13 @@ function Pay() {
               </div>
             )}
 
+            {dropped.length > 0 && (
+              <p role="status" className="ds-fade rounded-xl border border-gold/50 bg-gold/[.06] px-4 py-3 text-[13.5px] leading-relaxed">
+                {t("Taken out of the cart, already in your account: ", "Đã bỏ khỏi giỏ vì tài khoản đã có: ")}
+                <span lang="vi" className="font-medium">{dropped.map((e) => editionById.get(e)?.short ?? e).join(", ")}</span>.{" "}
+                <SiteLink to="tai-khoan/" className="underline underline-offset-3">{t("Download them", "Tải về")}</SiteLink>
+              </p>
+            )}
             {lines.length === 0 ? (
               <div className="ds-fade rounded-2xl border border-dashed bg-card/70 p-8 text-center backdrop-blur">
                 <p className="text-[16px] font-semibold">{t("The cart is empty", "Giỏ đang trống")}</p>
@@ -229,6 +255,18 @@ function Pay() {
                 t("The license is in every zip", "Giấy phép nằm trong mỗi file zip"),
                 t("One transfer for the whole cart", "Chuyển khoản một lần cho cả giỏ")].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
             </ul>
+            {me?.user ? (
+              <p className="flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px] text-muted-foreground">
+                <CheckIcon className="size-4 shrink-0 text-gold" aria-hidden="true" />
+                <span>{t("Kept in your account", "Đơn được lưu vào tài khoản")} <b className="font-medium text-foreground">{me.user.email || me.user.name}</b></span>
+              </p>
+            ) : me && me.providers.length > 0 ? (
+              <p className="text-[13px] text-muted-foreground">
+                {t("Want it in an account, to download again anywhere? ", "Muốn giữ đơn trong tài khoản, tải lại ở đâu cũng được? ")}
+                <button type="button" onClick={openSignIn} className="font-medium text-foreground underline underline-offset-3">{t("Sign in", "Đăng nhập")}</button>
+                {t(" (the cart stays).", " (giỏ vẫn giữ nguyên).")}
+              </p>
+            ) : null}
             <BuyerFields id="ds" value={who} onChange={(b) => { setWho(b); setBadField(null); setError("") }} invalid={badField} />
             <p className="text-[13px] leading-relaxed text-muted-foreground">
               {t("You get a VietQR code with the amount and a payment code filled in. Scan it with any Vietnamese bank app. Rin confirms by hand, usually within a few hours (8am–10pm, Vietnam time); the downloads then show up by themselves.",

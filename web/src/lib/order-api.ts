@@ -14,6 +14,8 @@ export type OrderView = {
   code: string; kind: OrderKind; status: "pending" | "paid"; amount: number; paid: number; lang: "vi" | "en"
   created: string; paidAt: string | null
   buyer: { name: string; email: string }
+  /** To a signed-in visitor: whether the order is in their account, in nobody's, or in someone else's. */
+  account?: "mine" | "none" | "other" | null
   qr: string; bank: { bin: string; name: string; account: string; holder: string }; content: string
   sponsor?: {
     days: number; promo: string | null; lapsed: boolean; promoUntil: string | null; renews: string | null
