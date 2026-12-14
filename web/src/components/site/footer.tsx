@@ -113,7 +113,7 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="space-y-2 border-t px-6 py-6 text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-foreground">
-        <p>{t(<>Bank and brand names and logos belong to their owners. They are shown here only to identify the bank or shop, and their use does not imply endorsement. Owners can ask for a change or removal with a <SiteLink to="legal/#removal">removal request</SiteLink>. The dish drawings and line icons are original and <SiteLink to="license/">MIT licensed</SiteLink>.</>,
+        <p className="max-w-[75ch]">{t(<>Bank and brand names and logos belong to their owners. They are shown here only to identify the bank or shop, and their use does not imply endorsement. Owners can ask for a change or removal with a <SiteLink to="legal/#removal">removal request</SiteLink>. The dish drawings and line icons are original and <SiteLink to="license/">MIT licensed</SiteLink>.</>,
           <>Tên và logo ngân hàng, thương hiệu thuộc về chủ sở hữu. Chúng chỉ có ở đây để nhận ra ngân hàng hay cửa hàng, và việc dùng chúng không có nghĩa là được chủ sở hữu bảo trợ. Chủ sở hữu có thể gửi <SiteLink to="legal/#removal">yêu cầu sửa hoặc gỡ</SiteLink>. Hình món ăn và line icon là tranh vẽ riêng, theo <SiteLink to="license/">giấy phép MIT</SiteLink>.</>)}</p>
         <p>{t(<>Code and data open source on <a href={REPO}>GitHub</a> · Made in Vietnam by <a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> · v{VERSION}</>,
           <>Mã nguồn và dữ liệu mở trên <a href={REPO}>GitHub</a> · Làm tại Việt Nam bởi <a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> · v{VERSION}</>)}</p>

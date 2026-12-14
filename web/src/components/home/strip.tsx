@@ -107,7 +107,7 @@ export function Stats() {
           <div key={i} className={cn("flex flex-col-reverse justify-end gap-1.5 bg-background px-4 py-5 sm:px-5.5 sm:pt-6.5 sm:pb-6", i === stats.length - 1 && "col-span-2 lg:col-span-1")}>
             <dt className="text-[13px] font-[550] text-secondary-foreground">
               <span>{label}</span>
-              <small className="block font-mono text-[11px] leading-snug font-normal text-muted-foreground">{note}</small>
+              <small className="block font-mono text-xs leading-snug font-normal text-muted-foreground">{note}</small>
             </dt>
             <dd className={cn("text-[clamp(28px,3.2vw,40px)] leading-none font-bold tracking-[-0.04em] tabular-nums", i % 2 === 0 && "text-gold")}>
               <NumberFlow value={on ? n : 0} format={{ useGrouping: false }} duration={1100 + i * 90} />

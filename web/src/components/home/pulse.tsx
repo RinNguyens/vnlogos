@@ -153,12 +153,12 @@ function Summary({ points, locale, seen, days, generated, lang }: { points: Poin
       </div>
       {rows.map(([label, n, note]) => (
         <div key={label}>
-          <dt className="text-[13px] text-muted-foreground">{label}{note && <span className="ml-1.5 font-mono text-[11px]">{note}</span>}</dt>
+          <dt className="text-[13px] text-muted-foreground">{label}{note && <span className="ml-1.5 font-mono text-xs">{note}</span>}</dt>
           <dd><NumberFlow value={seen ? n : 0} locales={locale} className="text-[clamp(17px,2vw,20px)] leading-tight font-semibold tracking-[-0.02em]" /></dd>
         </div>
       ))}
       {generated && (
-        <p className="col-span-3 font-mono text-[11px] leading-snug text-muted-foreground lg:col-span-1">
+        <p className="col-span-3 font-mono text-xs leading-snug text-muted-foreground lg:col-span-1">
           {t("Updated hourly · last at", "Cập nhật mỗi giờ · lần cuối")} {new Date(generated).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Ho_Chi_Minh", timeZoneName: "short" })}
         </p>
       )}
@@ -271,11 +271,11 @@ export function DayChart({ points, label, locale, lang, seen, height = 240 }: { 
         {[0, 0.5, 1].map((k) => (
           <g key={k}>
             <line x1={0} x2={w} y1={Y(k * top)} y2={Y(k * top)} className="stroke-border" strokeDasharray={k ? "2 4" : undefined} />
-            {k ? <text x={0} y={Y(k * top) - 5} className="fill-muted-foreground font-mono text-[10.5px]">{(top < 1e5 ? fmt : compact).format(k * top)}</text> : null}
+            {k ? <text x={0} y={Y(k * top) - 5} className="fill-muted-foreground font-mono text-[11px]">{(top < 1e5 ? fmt : compact).format(k * top)}</text> : null}
           </g>
         ))}
         {xl.map((i, j) => (
-          <text key={i} x={X(i)} y={H - 6} textAnchor={j === 0 ? "start" : j === xl.length - 1 ? "end" : "middle"} className="fill-muted-foreground font-mono text-[10.5px]">{ddmm(points[i].d)}</text>
+          <text key={i} x={X(i)} y={H - 6} textAnchor={j === 0 ? "start" : j === xl.length - 1 ? "end" : "middle"} className="fill-muted-foreground font-mono text-[11px]">{ddmm(points[i].d)}</text>
         ))}
         {/* Days the source has not counted yet: a faint dashed run to the end of the axis. */}
         {last && counted.at(-1)![0] < n - 1 && <line x1={last[0]} x2={X(n - 1)} y1={pad.t + ih} y2={pad.t + ih} stroke="currentColor" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="1 5" strokeLinecap="round" />}

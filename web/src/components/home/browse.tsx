@@ -240,7 +240,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
             key={k} value={k} onPointerEnter={k === TECH ? () => void loadTech() : undefined}
             className="h-9 rounded-full border border-input px-2.75 text-[12.5px] font-normal text-secondary-foreground hover:border-muted-foreground hover:bg-transparent active:scale-[.97] sm:h-7.5 data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background"
           >
-            {label} <small className="font-mono text-[11px] opacity-55">{n}</small>
+            {label} <small className="font-mono text-[11px] opacity-65">{n}</small>
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
@@ -255,7 +255,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
               key={k} value={k}
               className="h-8 rounded-full px-2.5 text-[12px] font-normal text-muted-foreground hover:bg-accent hover:text-foreground sm:h-7 data-[state=on]:bg-gold/15 data-[state=on]:text-foreground"
             >
-              {label} <small className="font-mono text-[10.5px] opacity-55">{n}</small>
+              {label} <small className="font-mono text-[11px] opacity-65">{n}</small>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
