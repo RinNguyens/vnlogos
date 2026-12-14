@@ -1,0 +1,11 @@
+#!/bin/sh
+# Gỡ mọi dòng ghi tên AI khỏi commit message (xem AGENTS.md).
+msg="$1"
+pattern='^[[:space:]]*(co-authored-by:.*(claude|anthropic|codex|openai|chatgpt|gpt|copilot|cursor|gemini|devin)|.*generated (with|by) .*(claude|codex|copilot|cursor|chatgpt)|🤖)'
+if grep -Eiq "$pattern" "$msg"; then
+  tmp="$msg.tmp.$$"
+  grep -Eiv "$pattern" "$msg" | cat -s > "$tmp"
+  mv "$tmp" "$msg"
+  echo "commit-msg: đã gỡ dòng ghi tên AI khỏi commit message" >&2
+fi
+exit 0
