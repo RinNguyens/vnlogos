@@ -8,7 +8,7 @@
 //   public/meta.json, sitemap.xml, robots.txt, .nojekyll
 //   public/changes.xml    Atom feed of the logos each release added, redrawn, renamed or removed (data/changes.json)
 //   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
-//                         changes.json (the /changes/ page),
+//                         heritage.json (the Di sản packs, without each drawing's place and fact), changes.json (the /changes/ page),
 //                         pages.json (the pages to prerender: read by vite.config.ts only, never by the browser)
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -24,7 +24,8 @@ const SITE = "https://vnlogos.com/";
 const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 // Di sản provinces on sale (each has a page at /heritage/<id>/); written by premium/heritage/tools/publish_pro.py.
-const heritage = JSON.parse(readFileSync(join(root, "extra/pro/pro.json"), "utf8")).editions;
+const pro = JSON.parse(readFileSync(join(root, "extra/pro/pro.json"), "utf8"));
+const heritage = pro.editions;
 const { brands, banks, dishes, lines, tech: techLogos, techCategories, ...rest } = meta;
 
 for (const d of ["logos", "thumbs", "svg", "r"]) rmSync(join(pub, d), { recursive: true, force: true });
@@ -147,6 +148,14 @@ writeFileSync(join(gen, "lines.json"), JSON.stringify(lines));
 writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
   logos: techLogos.map(({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) })),
+}));
+// The Di sản packs go to every page too (the header's cart, the home page), so they go light: the
+// tiers (without their old Polar checkout links), and each province with only the id and name of its drawings and seals. The place and fact
+// of each drawing and the lines of each seal (three quarters of pro.json) are shown only on
+// /heritage/ and /heritage/<id>/, which import extra/pro/pro.json (web/src/content/heritage-detail.ts).
+writeFileSync(join(gen, "heritage.json"), JSON.stringify({
+  tiers: pro.tiers.map(({ checkout, ...tier }) => tier),
+  editions: heritage.map(({ icons, seals, ...e }) => ({ ...e, icons: icons.map(({ id, no, name }) => ({ id, no, name })), seals: seals.map(({ id, name }) => ({ id, name })) })),
 }));
 // ---- What changed in each release: the /changes/ page and its Atom feed, from data/changes.json.
 // Each list is { kind: [[id, name], …] } in name order; a third element 1 marks a logo with no page

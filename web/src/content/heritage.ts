@@ -2,12 +2,15 @@
 // (worker/heritage.js). Data: extra/pro/pro.json (written by premium/heritage/tools/publish_pro.py;
 // edit tiers there; its Polar checkout links are no longer used). Previews are served from the
 // private R2 bucket at /art/pro/.
-import pro from "../../../extra/pro/pro.json"
+// The header's cart puts this module on every page, so it reads src/generated/heritage.json, which
+// scripts/web-assets.mjs writes from pro.json without each drawing's place and fact. The pages
+// that show those take them from @/content/heritage-detail.
+import pro from "@/generated/heritage.json"
 import type { Lang } from "@/lib/i18n"
 
-export type Tier = { id: string; name: string; price: number; checkout: string | Record<string, string> }
-export type HeritageIcon = { id: string; no: number; name: string; oldProvince: string; place: string; fact: string }
-export type HeritageSeal = { id: string; name: string; top: string; bottom: string }
+export type Tier = { id: string; name: string; price: number }
+export type HeritageIcon = { id: string; no: number; name: string }
+export type HeritageSeal = { id: string; name: string }
 export type Edition = {
   id: string; order: number; batch: string; name: string; short: string; area: string; version: string
   lead: string; icons: HeritageIcon[]; seals: HeritageSeal[]
