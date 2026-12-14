@@ -208,7 +208,11 @@ function nice(v: number) {
  *  Read it day by day with the pointer, or focus it and use the arrow keys. Also on /open/. */
 export function DayChart({ points, label, locale, lang, seen, height = 240 }: { points: Point[]; label: string; locale: string; lang: Lang; seen: boolean; height?: number }) {
   const plot = useRef<HTMLDivElement>(null)
-  const [w, setW] = useState(640)
+  // Until the plot is measured (the prerendered page, before hydration) the chart is drawn 640 wide
+  // and scaled down by its viewBox to fit, at its full height so nothing moves once it is measured:
+  // a fixed 640 px svg would scroll a phone sideways.
+  const [measured, setW] = useState<number | null>(null)
+  const w = measured ?? 640
   const [hover, setHover] = useState<number | null>(null)
   const H = height, pad = { t: 14, b: 26 }, ih = H - pad.t - pad.b
   const fill = `pulse-fill-${useId().replace(/[^\w-]/g, "")}`
@@ -257,7 +261,7 @@ export function DayChart({ points, label, locale, lang, seen, height = 240 }: { 
     <div ref={plot} tabIndex={0} role="img" aria-label={summary}
       className={cn("relative mt-4 touch-pan-y rounded-lg text-gold outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-panel", !seen && "pulse-wait")}
       onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHover(null)} onKeyDown={key} onBlur={() => setHover(null)}>
-      <svg width={w} height={H} className="block overflow-visible" aria-hidden>
+      <svg width={w} height={H} viewBox={measured == null ? `0 0 ${w} ${H}` : undefined} preserveAspectRatio="xMinYMid meet" className={cn("block overflow-visible", measured == null && "max-w-full")} aria-hidden>
         <defs>
           <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="currentColor" stopOpacity=".28" />
