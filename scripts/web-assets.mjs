@@ -143,7 +143,9 @@ const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { h
 // browser and the /tech/<id>/ pages load it (web/src/lib/tech.ts).
 // The 513 line icons go apart too, in lines.json: the icon pages, the home page and the palette load
 // it (web/src/lib/lines.ts); site.json carries their count, and the tech logos', for every other page.
-writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, ...rest }));
+// The province and ward lists (rest.address, ~300 KB) are for the /api/address worker and
+// public/meta.json only: no page reads them, so they stay out of the bundle.
+writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, version: rest.version }));
 writeFileSync(join(gen, "lines.json"), JSON.stringify(lines));
 writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
