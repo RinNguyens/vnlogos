@@ -112,7 +112,7 @@ export function SiteHeader() {
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label={t("Main", "Chính")}>
                 {nav.map(([s, to, l]) => link(s, to, l, "text-base"))}
-                <a href={other} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
+                <a href={other} hrefLang={lang === "vi" ? "en" : "vi"} lang={lang === "vi" ? "en" : "vi"} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
                 <a href={REPO} aria-label={"GitHub" + (starCount && `, ${starCount}`)} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">GitHub{stars !== null ? ` · ${starText(stars)} ★` : ""}</a>
               </nav>
             </SheetContent>

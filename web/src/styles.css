@@ -217,6 +217,12 @@
 /* Small mono label above a heading. */
 .eyebrow { display: inline-block; font: 500 12px/1 var(--font-mono); color: var(--gold); letter-spacing: .04em; }
 
+/* Top bar and its menu: a solid ring in place of the browser's faint one. In a layer, so controls
+   that draw their own (outline-none and a ring) keep it. */
+@layer components {
+  header :is(a, button):focus-visible, [data-slot="sheet-content"] a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
 /* Logo cards: dozens per page, so one short class each instead of long utility strings. */
 @layer components {
   /* Every card the same size: the art on a stage, the name under it in a two-line slot. */
