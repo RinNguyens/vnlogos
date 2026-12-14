@@ -338,7 +338,7 @@ function OrderForm({ left }: { left: number | null }) {
     try {
       const o = await createCommission({ package: pkg, brief: brief.trim(), refs: refs.trim(), name: name.trim(), email: email.trim(), agree, lang })
       saveCommission(o.code, o.token)
-      navigate({ to: href(lang, "dat-ve/pay/") as never, search: { code: o.code, t: o.token } as never })
+      navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token } as never })
     } catch (error) {
       const c = error instanceof ApiError ? error.code : "server"
       const next = (error as { next?: string }).next

@@ -91,7 +91,7 @@ export function SiteFooter() {
     ? <a key={to} href={to} className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</a>
     : <SiteLink key={to} to={to} className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</SiteLink>
   return (
-    <footer className="mx-auto mt-10 max-w-[1180px] border-x border-t">
+    <footer className="mx-auto mt-10 max-w-[1180px] border-x border-t print:hidden">
       {heritage ? <MuonLoai key="muon-loai" /> : <NinhBinh key="ninh-binh" />}
       <div className="grid gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
         <div className="max-w-sm">

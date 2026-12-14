@@ -92,11 +92,12 @@ const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits
 // Sao kê Wrapped waits for real exports from each bank (web/src/routes/{-$lang}/wrapped.tsx).
 // Đặt vẽ riêng (/dat-ve/) waits for Rin's prices: hidden until `open` in web/src/content/commission.json.
 // Its payment page is noindex and stays out of the sitemap either way.
-// So does the Di sản payment page (/di-san/pay/), which only makes sense with a pack or an order in its link.
+// So does the Di sản payment page (/di-san/pay/), which only makes sense with a pack or an order in its link,
+// and the order page (/order/), which only opens with an order's code and token in its link.
 const commissionOpen = JSON.parse(readFileSync(join(root, "web/src/content/commission.json"), "utf8")).open === true;
 // Official brand pages (/claim/) stay hidden until `open` in web/src/content/claim.json.
 const claimOpen = JSON.parse(readFileSync(join(root, "web/src/content/claim.json"), "utf8")).open === true;
-const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["dat-ve/"]), "dat-ve/pay/", "di-san/pay/", ...(claimOpen ? [] : ["claim/"])];
+const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["dat-ve/"]), "dat-ve/pay/", "di-san/pay/", "order/", ...(claimOpen ? [] : ["claim/"])];
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 

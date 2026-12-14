@@ -1,22 +1,22 @@
 // /sponsor/pay/: pay for a sponsor card by VietQR. Asks the buyer's name and email, makes an order (a
-// payment code and its QR), then checks every few seconds until the owner confirms the transfer on
-// /stats/orders/, and moves on to /sponsor/done/ to set the card up. Prerendered empty; everything happens in the browser. Server: worker/sponsor.js.
+// payment code and its QR), then sends the buyer to the order page (/order/), which shows the QR, checks
+// every few seconds until the owner confirms the transfer on /stats/orders/, and leads on to
+// /sponsor/done/ to set the card up. An order this browser made before opens its order page, or its
+// card once paid. Prerendered empty; everything happens in the browser. Server: worker/sponsor.js.
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, LoaderIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
-import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { Steps } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
 import { usePromo } from "@/components/site/sponsor-card"
-import { VietQrBox } from "@/components/site/vietqr-box"
 import { Input } from "@/components/ui/input"
 import { SPONSOR, promoDate } from "@/content/sponsor"
 import { vnd } from "@/content/heritage"
 import { REPO } from "@/lib/data"
 import { href, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
-import { ApiError, createOrder, forgetOrder, orderStatus, saveOrder, savedOrder, type Order } from "@/lib/sponsor-api"
+import { ApiError, createOrder, forgetOrder, orderStatus, saveOrder, savedOrder } from "@/lib/sponsor-api"
 
 export const Route = createFileRoute("/{-$lang}/sponsor_/pay")({
   head: ({ params }) => {
@@ -37,7 +37,6 @@ function Pay() {
   const promo = usePromo()
   const { card } = SPONSOR
   const [code, setCode] = useState("")
-  const [order, setOrder] = useState<Order | null>(null)
   const [who, setWho] = useState<Buyer>(NO_BUYER)
   const [badField, setBadField] = useState<"name" | "email" | null>(null)
   const [busy, setBusy] = useState(false)
@@ -46,6 +45,9 @@ function Pay() {
 
   const done = (o: { code: string; token: string }) =>
     navigate({ to: href(lang, "sponsor/done/") as never, search: { code: o.code, t: o.token } as never })
+  // The QR, the bank details and the wait for Rin's confirmation live on the order page.
+  const toOrder = (o: { code: string; token: string }) =>
+    navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token } as never, replace: true })
 
   // Pick up an order from an earlier visit, and the code from ?promo= or the running offer.
   useEffect(() => {
@@ -55,23 +57,11 @@ function Pay() {
     const s = savedOrder()
     if (!s) return
     orderStatus(s.code, s.token).then(
-      (st) => (st.status === "paid" ? done(s) : setOrder({ ...st, token: s.token })),
+      (st) => (st.status === "paid" ? done(s) : toOrder(s)),
       () => forgetOrder(),
     )
     // Once, on arrival: later changes to the promo code must not restart it.
   }, [])
-
-  // While the QR is up, ask the server every 4 seconds whether the money came in.
-  useEffect(() => {
-    if (!order || order.status === "paid") return
-    const id = setInterval(async () => {
-      const st = await orderStatus(order.code, order.token).catch(() => null)
-      if (!st) return
-      if (st.status === "paid") return done(order)
-      if (st.paid !== order.paid) setOrder({ ...order, paid: st.paid })
-    }, 4000)
-    return () => clearInterval(id)
-  }, [order])
 
   async function start(e: React.FormEvent) {
     e.preventDefault()
@@ -83,7 +73,7 @@ function Pay() {
     try {
       const o = await createOrder(code.trim(), lang, who)
       saveOrder(o.code, o.token)
-      setOrder(o)
+      toOrder(o)
     } catch (err) {
       const c = err instanceof ApiError ? err.code : "server"
       if (c === "name" || c === "email") setBadField(c)
@@ -108,10 +98,9 @@ function Pay() {
         <ArrowLeftIcon className="size-4" aria-hidden="true" /> {t("Sponsor card", "Thẻ tài trợ")}
       </SiteLink>
       <h1 className="mt-4 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{t("Pay for a sponsor card", "Thanh toán thẻ tài trợ")}</h1>
-      <Steps at={order ? 2 : 1} />
+      <Steps at={1} />
 
-      {!order ? (
-        <form onSubmit={start} className="mt-8 grid max-w-[34em] gap-5 rounded-2xl border bg-card p-6">
+      <form onSubmit={start} className="mt-8 grid max-w-[34em] gap-5 rounded-2xl border bg-card p-6">
           <div className="flex items-baseline gap-2">
             <span className="text-[34px] leading-none font-bold tracking-tight">{vnd(card.vnd)}</span>
             <span className="text-sm text-muted-foreground">/ {length}</span>
@@ -137,16 +126,6 @@ function Pay() {
             {t("Get the payment code", "Lấy mã thanh toán")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </button>
         </form>
-      ) : (
-        <VietQrBox o={order} notes={[t(`Your card runs ${order.days} days from the day it goes up.`, `Thẻ chạy ${order.days} ngày, tính từ ngày lên.`)]}>
-          <KeepLink code={order.code} token={order.token}
-            note={t("Save this link: once the transfer is confirmed, it opens your card, from this or any other device. It's also the way back if you close this page. No email is sent with it.",
-              "Lưu link này lại: khi tiền được xác nhận, nó mở trang thẻ của bạn, trên máy này hay máy khác. Lỡ đóng trang này thì đây cũng là đường quay lại. Không có email nào gửi kèm link này.")} />
-          <button type="button" onClick={() => { forgetOrder(); setOrder(null) }} className="justify-self-start text-[13px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
-            {t("Start over with a new code", "Làm lại với mã mới")}
-          </button>
-        </VietQrBox>
-      )}
     </main>
   )
 }

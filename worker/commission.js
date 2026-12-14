@@ -146,7 +146,7 @@ async function status(env, url) {
  */
 export async function commissionPaid(req, env, ctx, o) {
   const c = await env.DB.prepare("SELECT * FROM commissions WHERE code = ?").bind(o.code).first();
-  const link = `${SITE}${o.lang === "en" ? "" : "/vi"}/dat-ve/pay/?code=${o.code}&t=${o.token}`;
+  const link = `${SITE}${o.lang === "en" ? "" : "/vi"}/order/?code=${o.code}&t=${o.token}`;
   if (settings.buyerMail && c?.email) {
     const en = o.lang === "en";
     ctx.waitUntil(mail(env, {

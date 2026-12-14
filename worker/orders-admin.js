@@ -82,11 +82,8 @@ function what(o) {
   return `${o.renews ? `Gia hạn ${o.renews}` : "Thẻ"} · ${o.days} ngày${o.promo ? ` · ${o.promo}` : ""}`;
 }
 
-const buyerLink = (o) => {
-  const kind = o.kind || "sponsor";
-  const path = kind === "commission" ? "dat-ve/pay/" : kind === "heritage" ? "di-san/pay/" : o.renews ? "" : "sponsor/done/";
-  return path ? `/${o.lang === "en" ? "" : "vi/"}${path}?code=${o.code}&t=${o.token}` : "";
-};
+/** The buyer's order page (/order/), the same for every kind of order, renewals included. */
+const buyerLink = (o) => `/${o.lang === "en" ? "" : "vi/"}order/?code=${o.code}&t=${o.token}`;
 
 function csv(rows) {
   const cell = (v) => {

@@ -16,16 +16,15 @@ function Layout() {
   // Studio is an app shell that fills the window under the header, so it has no footer.
   const path = useRouterState({ select: (s) => s.location.pathname })
   const studio = /^(\/vi)?\/studio(\/|$)/.test(path)
-  // No rail where it would be in the way: Studio fills the window, and the sponsor pages sell the
-  // card themselves (or are paying for it).
-  const rail = !studio && !/^(\/vi)?\/sponsor(\/|$)/.test(path)
+  // No rail where it would be in the way: Studio fills the window, the sponsor pages sell the
+  // card themselves (or are paying for it), and the order page is a checkout and a receipt.
+  const rail = !studio && !/^(\/vi)?\/(sponsor|order)(\/|$)/.test(path)
   return (
     <>
       <SiteHeader />
       <Outlet />
       {!studio && <SiteFooter />}
-      {rail && <SponsorRail />}
-      {rail && <OfferFloat />}
+      {rail && <div className="contents print:hidden"><SponsorRail /><OfferFloat /></div>}
     </>
   )
 }
