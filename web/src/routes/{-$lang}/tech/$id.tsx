@@ -35,11 +35,11 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
   // The tech data is imported here, not at the top: the loader and head stay in the main bundle,
   // which every page loads, and the logo and its groups reach the head through the loader's data.
   loader: async ({ params }) => {
-    const { techById, techCatName } = await import("@/lib/tech")
-    const l = techById.get(params.id)
+    const data = await import("@/lib/tech")
+    const l = data.techById.get(params.id)
     if (!l) throw notFound()
     const lang: Lang = params.lang === "vi" ? "vi" : "en"
-    return { tech: l, groups: l.categories.map((c) => techCatName(lang, c).toLowerCase()).join(tFor(lang)(" and ", " và ")) }
+    return { tech: l, groups: l.categories.map((c) => data.techCatName(lang, c).toLowerCase()).join(tFor(lang)(" and ", " và ")) }
   },
   head: ({ params, loaderData }) => {
     const lang: Lang = params.lang === "vi" ? "vi" : "en"

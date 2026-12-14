@@ -18,6 +18,7 @@ import { SponsorCells } from "@/components/site/sponsor-card"
 import { ALL, COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items as libraryItems, search, techCount, type Item } from "@/lib/data"
 import { lineById, lineItems, lines } from "@/lib/lines"
 import { TECH } from "@/lib/tech-file"
+import type * as TechModule from "@/lib/tech"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { Sec, SecHead } from "./section"
@@ -28,7 +29,7 @@ export const PAGE = 56
 const base = [...libraryItems, ...lineItems]
 const TOTAL = ALL + techCount
 
-type TechMod = typeof import("@/lib/tech")
+type TechMod = typeof TechModule
 let techMod: TechMod | null = null
 let techLoad: Promise<TechMod> | null = null
 /** Starts loading the tech logos, once; safe to call on every hint that they will be wanted. */
