@@ -105,8 +105,9 @@ export function SiteHeader() {
             )}
           </a>
           <Sheet>
+            {/* Drawn at 36px like the theme button; the after: box (5px past the 1px border) makes the tap target 44px. */}
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="lg:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
+              <Button variant="outline" size="icon" className="relative size-9 after:absolute after:-inset-[5px] lg:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
