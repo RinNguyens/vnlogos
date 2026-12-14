@@ -2574,14 +2574,13 @@ test("usedby: a home page's title, icon, language and the vnlogos files it loads
   assert.deepEqual(usedby.readPage("<html><title>x</title></html>", "https://a.example/").how, []);
 });
 
-test("/stats/sites/: behind the sign-in; the cron reads Cloudflare, GitHub and each home page; hide and note", async () => {
+test("/stats/sites/: behind the sign-in; the cron reads the /_ref/ counts, GitHub and each home page; hide and note", async () => {
   const w = (e, path, init) => worker.fetch(new Request(SITE + path, init), e, { waitUntil() {} });
   const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
   assert.equal((await w(locked, "/stats/sites/")).status, 303);
   assert.equal((await w(locked, "/stats/sites/api")).status, 401);
 
-  const fileRow = (host, path, file, count) => ({ count, dimensions: { clientRefererHost: host, clientRefererPath: path, clientRequestPath: file } });
-  const ccRow = (host, path, cc, count) => ({ count, dimensions: { clientRefererHost: host, clientRefererPath: path, clientCountryName: cc } });
+  const row = (host, page, file, cc, n) => ({ host, page, file, cc, n: String(n) });
   const pages = {
     "https://example.com/": `<html lang="vi"><head><title>Example shop</title></head><body><script src="https://cdn.jsdelivr.net/npm/vnlogos/logos/brands/grab.png"></script></body></html>`,
     "https://app.example.org/": `<html><head><title>App</title></head><body>nothing here</body></html>`,
@@ -2591,28 +2590,27 @@ test("/stats/sites/: behind the sign-in; the cron reads Cloudflare, GitHub and e
   globalThis.fetch = async (input, init = {}) => {
     const u = String(input instanceof Request ? input.url : input);
     seen.push({ u, headers: init.headers || {} });
-    if (u.endsWith("/graphql")) {
-      const q = JSON.parse(init.body).query;
-      return Response.json({ data: { viewer: { zones: [{ g: q.includes("clientCountryName")
-        ? [ccRow("example.com", "/pay/", "VN", 9), ccRow("www.example.com", "/", "SG", 1)]
-        : [fileRow("example.com", "/pay/", "/logos/brands/momo.png", 6), fileRow("www.example.com", "/?ref=mail&token=abc", "/logos/brands/momo.png", 4),
-          fileRow("localhost", "/", "/logos/brands/momo.png", 50), fileRow("vnlogos.com", "/", "/logos/brands/momo.png", 80), fileRow("10.0.0.1", "/", "/logos/brands/momo.png", 3),
-          fileRow("github.com", "/someone/readme-repo/blob/main/README.md", "/logos/banks/vcb.png", 2)] }] } } });
+    if (u.endsWith("/analytics_engine/sql")) {
+      assert.match(String(init.body), /FROM vnlogos_refs/);
+      return Response.json({ data: [row("example.com", "/pay/", "/logos/brands/momo.png", "VN", 6), row("www.example.com", "/", "/logos/brands/momo.png", "VN", 3),
+        row("www.example.com", "/", "/logos/brands/momo.png", "SG", 1), row("localhost", "/", "/logos/brands/momo.png", "VN", 50), row("vnlogos.com", "/", "/logos/brands/momo.png", "VN", 80),
+        row("10.0.0.1", "/", "/logos/brands/momo.png", "VN", 3), row("github.com", "/someone/readme-repo/blob/main/README.md", "/logos/banks/vcb.png", "VN", 2)] });
     }
     if (u.includes("api.github.com/search/code")) {
       const q = decodeURIComponent(new URL(u).searchParams.get("q"));
       return Response.json({ items: q.includes("package.json") ? [{ path: "web/package.json", repository: { full_name: "someone/app", owner: { login: "someone" } }, text_matches: [{ fragment: '"vnlogos": "^0.5.0"' }] }] : [] });
     }
-    if (u.includes("api.github.com/repos/")) return Response.json({ full_name: u.split("/repos/")[1], description: "An app", homepage: "https://app.example.org", stargazers_count: 4, language: "TypeScript", pushed_at: "2030-03-01T00:00:00Z", owner: { type: "User", avatar_url: "https://avatars.example/1" } });
+    if (u.includes("api.github.com/repos/")) return Response.json({ full_name: u.split("/repos/")[1], description: "An app", homepage: u.endsWith("/someone/app") ? "https://app.example.org" : "", stargazers_count: 4, language: "TypeScript", pushed_at: "2030-03-01T00:00:00Z", owner: { type: "User", avatar_url: "https://avatars.example/1" } });
     if (pages[u]) return new Response(pages[u], { headers: { "content-type": "text/html; charset=utf-8" } });
     return new Response("nope", { status: 404, headers: { "content-type": "text/plain" } });
   };
   try {
-    const env = fresh({ STATS_DEV: "1", CF_API_TOKEN: "token", CF_ZONE_ID: "zone", GITHUB_TOKEN: "gh" });
+    const env = fresh({ STATS_DEV: "1", CF_API_TOKEN: "token", CF_ACCOUNT_ID: "acct", GITHUB_TOKEN: "gh" });
     const ran = await (await w(env, "/stats/sites/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ action: "run" }) })).json();
     assert.equal(ran.ok, true, JSON.stringify(ran));
     assert.ok(!ran.log.some((l) => /:.*(error|Set the)/i.test(l)), ran.log.join("; "));
-    assert.ok(seen.filter((s) => s.u.endsWith("/graphql")).length <= 6, "three days a run, two reads each");
+    const reads = seen.filter((s) => s.u.endsWith("/analytics_engine/sql")).length;
+    assert.ok(reads >= 1 && reads <= 4, "today, then at most three older days a run");
     assert.ok(seen.filter((s) => pages[s.u]).every((s) => /vnlogos-usedby/.test(s.headers["user-agent"])), "sites are opened with a user agent that says who asks");
 
     const res = await w(env, "/stats/sites/api");
@@ -2624,10 +2622,10 @@ test("/stats/sites/: behind the sign-in; the cron reads Cloudflare, GitHub and e
     assert.deepEqual(Object.keys(by).sort(), ["app.example.org", "example.com", "github:someone/app", "github:someone/readme-repo"]);
     const ex = by["example.com"];
     assert.deepEqual(ex.sources, ["embed"]);
-    assert.equal(ex.total, 30, "www folded in, three days of 10");
-    assert.deepEqual(ex.files, [{ k: "/logos/brands/momo.png", n: 30 }]);
+    assert.equal(ex.total, 10 * reads, "www folded in, 10 a day");
+    assert.deepEqual(ex.files, [{ k: "/logos/brands/momo.png", n: 10 * reads }]);
     assert.deepEqual(ex.pages.map((p) => p.k).sort(), ["example.com/pay/", "www.example.com/"]);
-    assert.deepEqual(ex.countries, [{ k: "VN", n: 27 }, { k: "SG", n: 3 }]);
+    assert.deepEqual(ex.countries, [{ k: "VN", n: 9 * reads }, { k: "SG", n: reads }]);
     assert.equal(ex.title, "Example shop");
     assert.deepEqual(ex.found, ["jsdelivr"]);
     assert.equal(ex.check_status, 200);
@@ -2646,3 +2644,22 @@ test("/stats/sites/: behind the sign-in; the cron reads Cloudflare, GitHub and e
     assert.equal((await w(env, "/stats/sites/api", { method: "POST", headers: { origin: "https://evil.example", "content-type": "application/json" }, body: "{}" })).status, 403);
   } finally { globalThis.fetch = real; }
 });
+
+test("/_ref/<file>: counts a file fetched from another site, then serves it as usual", async () => {
+  const env = fresh({ REFS: { writeDataPoint: (p) => void env.points.push(p) } });
+  const get = (path, referer) => worker.fetch(new Request(SITE + path, { headers: referer ? { referer } : {} }), env, { waitUntil() {} });
+
+  const res = await get(`/_ref${LOGO}?v=2`, "https://www.shop.example/pay/?order=123&email=a@b.c#top");
+  assert.equal(res.status, 200);
+  assert.equal(await res.text(), "file", "the same file as without /_ref/");
+  assert.equal(env.points.length, 1);
+  assert.deepEqual(env.points[0].blobs, ["www.shop.example", "/pay/", LOGO, ""]);
+  assert.deepEqual(env.points[0].indexes, ["shop.example"]);
+  assert.doesNotMatch(JSON.stringify(env.points), /order|email|123/, "no query, no fragment");
+
+  for (const referer of ["https://vnlogos.com/logo/vcb/", "http://localhost:5173/", "http://192.168.1.4/", "", "not a url"]) await get(`/_ref${LOGO}`, referer);
+  assert.equal(env.points.length, 1, "our own pages, local machines and no Referer are not counted");
+  assert.equal((await get("/_ref/stats/", "https://shop.example/")).status, 404, "only the logo folders");
+  assert.equal(env.points.length, 1);
+});
+

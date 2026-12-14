@@ -253,19 +253,35 @@ and turn the webhook off in SePay (`/hooks/sepay-payment` now answers 404).
 An hourly cron (`triggers` in `wrangler.jsonc`, `scheduled()` in `index.js`) runs `usedbyCron()` in
 `usedby.js`, a little each time to stay under a Worker's subrequest limit:
 
-- **Cloudflare** (secret `CF_API_TOKEN`, Zone › Analytics › Read, the one `/stats/` uses): files under
-  `/logos/`, `/svg/`, `/thumbs/` and `/r/` fetched with another site's page as Referer, from
-  `httpRequestsAdaptiveGroups` (30 days kept on every plan). Three UTC days a run until the last 30 are
-  in; yesterday is read again the next day. Kept: the Referer's host and path (no query), the file, the
-  country, the count. Those files skip the Worker, so this is the only place that sees them.
+- **Files fetched from other sites** (`/_ref/`, dataset `vnlogos_refs`, read with `CF_ACCOUNT_ID` and
+  `CF_API_TOKEN`, Account › Analytics › Read, as `/stats/` does). Files under `/logos/`, `/svg/`,
+  `/thumbs/` and `/r/` skip the Worker, and the Free plan's analytics API has no Referer, so a Transform
+  Rule on the zone sends the ones fetched from another site to `/_ref/<path>` (below). The Worker writes
+  one data point (Referer host and path without the query, the file, the country) and serves the file.
+  The cron sums today on every run, then yesterday and older days not read yet, three a run.
 - **GitHub** (secret `GITHUB_TOKEN`; code search needs any valid token): once a day, public repositories
   whose `package.json`, `requirements.txt` or `pyproject.toml` names vnlogos, or whose code links
   `cdn.jsdelivr.net/npm/vnlogos`, `unpkg.com/vnlogos` or `vnlogos.com/logos`. Then eight repositories a
   run get their public details; a homepage becomes a site.
 - **Home pages**: eight sites a run, each once a week, 256 KB at most, user agent `vnlogos-usedby`.
 
-No visitor IP or browser string is read or kept. Hide, note and check again from the page. Before the
-first deploy with it, add the tables:
+No visitor IP or browser string is read or kept. Hide, note and check again from the page.
+
+The Transform Rule (Rules › Transform Rules › Rewrite URL, on vnlogos.com; the Free plan allows ten).
+Name "vnlogos: count files fetched from other sites", custom filter expression:
+
+```
+(starts_with(http.request.uri.path, "/logos/") or starts_with(http.request.uri.path, "/svg/")
+ or starts_with(http.request.uri.path, "/thumbs/") or starts_with(http.request.uri.path, "/r/"))
+and http.referer ne ""
+and not starts_with(http.referer, "https://vnlogos.com/")
+and not starts_with(http.referer, "https://www.vnlogos.com/")
+```
+
+Path: rewrite to Dynamic `concat("/_ref", http.request.uri.path)`; query: preserve. Without the rule
+nothing breaks, the embed count stays at zero.
+
+Before the first deploy with it, add the tables:
 
 ```bash
 npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-usedby.sql
