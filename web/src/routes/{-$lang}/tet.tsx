@@ -80,7 +80,7 @@ function Tet() {
         <h1 id="h-tet" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("Vietnamese Tết, drawn by hand for your campaign", "Tranh Tết Việt vẽ tay cho chiến dịch Tết của bạn")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             "16 illustrated icons, 4 seals and 2 seamless patterns for Lunar New Year 2027, which falls on 6 February. Made for agencies, hotels, travel, restaurants and shops that want a Tết that looks Vietnamese.",
             "16 icon minh hoạ, 4 con dấu và 2 hoạ tiết nền cho Tết Đinh Mùi, mùng 1 Tết là 6/2/2027. Dành cho agency, khách sạn, du lịch, quán ăn, cửa hàng muốn một cái Tết trông đúng là Tết Việt.",
@@ -102,7 +102,7 @@ function Tet() {
             </li>
           ))}
         </ul>
-        <p className="mt-2 font-mono text-[11px] text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
+        <p className="mt-2 font-mono text-xs text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
       </section>
 
       <Section id="seals" eyebrow={t("Seals and patterns", "Con dấu và hoạ tiết")} title={t("Four seals in Vietnamese script", "Bốn con dấu chữ Quốc ngữ")}>
@@ -114,7 +114,7 @@ function Tet() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 max-w-[46em] text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-[39em] text-[15px] leading-relaxed text-muted-foreground">
           {t("Every seal also comes in one-colour vermilion with the letters cut out, and in ink. Two seamless patterns of peach and apricot blossom, on red and on paper, tile under banners, menus and packaging.",
             "Mỗi con dấu có thêm bản một màu son khoét chữ và bản mực. Hai hoạ tiết hoa đào, hoa mai lặp liền trên nền son và nền giấy, lót được dưới banner, menu, bao bì.")}
         </p>
@@ -132,7 +132,7 @@ function Tet() {
       </Section>
 
       <Section id="line-icons" eyebrow={t("Free · MIT", "Miễn phí · MIT")} title={t("16 Tết line icons, free in the vnlogos library", "16 line icon Tết, miễn phí trong thư viện vnlogos")}>
-        <p className="mt-4 max-w-[46em] text-[15.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-4 max-w-[39em] text-[15.5px] leading-relaxed text-muted-foreground">
           {t(<>Line versions of the same drawings: 24 × 24, <code>currentColor</code>, on the Lucide grid. Use them in any project with <code>npm i vnlogos</code>, or open one to copy its SVG.</>,
             <>Bản nét của chính các hình trong bộ: 24 × 24, <code>currentColor</code>, cùng lưới Lucide. Dùng trong mọi dự án bằng <code>npm i vnlogos</code>, hoặc mở từng icon để chép SVG.</>)}
         </p>
@@ -146,7 +146,7 @@ function Tet() {
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-[46em] text-[14.5px] text-muted-foreground">
+        <p className="mt-6 max-w-[39em] text-[14.5px] text-muted-foreground">
           {t(<>Sending lì xì by bank transfer? <SiteLink to="lucky-money/" className="underline underline-offset-3">Make a lì xì card</SiteLink> with your account's QR, framed with these icons.</>,
             <>Lì xì bằng chuyển khoản? <SiteLink to="lucky-money/" className="underline underline-offset-3">Tạo thiệp lì xì</SiteLink> có mã QR tài khoản của bạn, viền bằng chính các icon này.</>)}
         </p>
@@ -185,7 +185,7 @@ function Tet() {
             </SiteLink>
           </div>
         </div>
-        <p className="mt-6 max-w-[46em] text-[13.5px] leading-relaxed text-muted-foreground">
+        <p className="mt-6 max-w-[39em] text-[13.5px] leading-relaxed text-muted-foreground">
           {t(<>Pay by card through Polar and download the zip right away. The paid art is not MIT: the zip carries its license, and each pack allows its own range of uses. The cây nêu and the Táo quân offering are customs of worship: use them with respect.</>,
             <>Trả bằng thẻ qua Polar, tải file zip ngay sau đó. Bộ tranh trả phí không theo MIT: giấy phép nằm trong file zip, mỗi gói cho một phạm vi dùng riêng. Cây nêu và lễ tiễn ông Táo là phong tục thờ cúng: hãy dùng trang trọng.</>)}
         </p>

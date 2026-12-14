@@ -94,7 +94,7 @@ function Part({ title, note, group, thumb }: { title: string; note?: ReactNode; 
   return (
     <div className="space-y-3">
       <h3 className="text-[15px] font-semibold">{title} <span className="font-mono text-xs font-normal text-muted-foreground tabular-nums">{n}</span></h3>
-      {note && <p className="max-w-[44em] text-sm text-muted-foreground">{note}</p>}
+      {note && <p className="max-w-[38em] text-sm text-muted-foreground">{note}</p>}
       {(Object.entries(group) as [ChangeKind, Ref[]][]).map(([k, items]) => (
         <div key={k} className="space-y-1.5">
           <h4 className="font-mono text-xs text-muted-foreground">{names[k]}</h4>
@@ -158,7 +158,7 @@ function Changes() {
         <h1 id="h-changes" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("Which logos changed, release by release", "Logo nào đã đổi, qua từng bản")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(`Banks and brands rebrand more often than people expect, and apps keep shipping the old logo. Every logo and line icon a release added, redrew, renamed or removed is listed here. ${latest.version} changed ${touched} that may already be in your project.`,
             `Ngân hàng và thương hiệu đổi logo thường hơn ta nghĩ, còn app thì vẫn mang logo cũ. Mọi logo và line icon mà một bản vnlogos thêm, vẽ lại, đổi tên hay gỡ đều có ở đây. Bản ${latest.version} đổi ${touched} logo có thể đang nằm trong dự án của bạn.`)}
         </p>

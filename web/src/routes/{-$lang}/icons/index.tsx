@@ -56,7 +56,7 @@ function IconsPage() {
       <section className="px-4 py-12 sm:px-8 md:py-16" aria-labelledby="h-icons">
         <span className="eyebrow">{t("Free · MIT", "Miễn phí · MIT")}</span>
         <h1 id="h-icons" className="mt-3 mb-3.5 text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">{t("Line icons of every province", "Line icon của mọi tỉnh, thành")}</h1>
-        <p className="max-w-[44em] text-muted-foreground [&_code]:font-mono [&_code]:text-[.9em] [&_code]:text-foreground/80">
+        <p className="max-w-[38em] text-muted-foreground [&_code]:font-mono [&_code]:text-[.9em] [&_code]:text-foreground/80">
           <Note html={t(`${lines.length} line icons of places, festivals, crafts and food from ${provinceCount} provinces and cities of Vietnam, grouped by the provinces formed on 1 July 2025. Each is a 24 × 24 stroke drawing in <code>currentColor</code>, on the same grid as Lucide, so it takes your text colour. Click one to open it, or use its copy button to copy the SVG.`, `${lines.length} line icon về địa danh, lễ hội, nghề thủ công và món ăn của ${provinceCount} tỉnh, thành Việt Nam, xếp theo địa giới mới từ 1/7/2025. Mỗi icon là nét vẽ 24 × 24 bằng <code>currentColor</code>, cùng lưới với Lucide, nên tự lấy màu chữ của bạn. Bấm vào một icon để mở trang của nó, hoặc bấm nút chép ở góc để chép SVG.`)} />
         </p>
         <div className="mt-6 flex flex-wrap items-center gap-3">

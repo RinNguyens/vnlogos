@@ -49,7 +49,7 @@ export function BitCard({ meta }: { meta: Meta }) {
         {bit && near && <DemoBoundary><bit.Demo v={bit.defaults} small /></DemoBoundary>}
       </div>
       <SiteLink to={`studio/${meta.id}/`} className="block rounded-lg px-2.5 pt-3.5 pb-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <h3 className="text-[15px] font-semibold group-hover:text-gold">{meta.name}</h3>
+        <h2 className="text-[15px] font-semibold group-hover:text-gold">{meta.name}</h2>
         <span className="mt-1 block font-mono text-[11px] tracking-[.08em] text-muted-foreground uppercase">{catName(t, meta.cat)}</span>
       </SiteLink>
     </article>
@@ -77,7 +77,7 @@ export function StudioSidebar() {
       <nav aria-label="Studio">
         {!q.trim() && (
           <>
-            <h2 className="mb-1 px-2.5 text-[13px] text-muted-foreground/70">{t("Get started", "Bắt đầu")}</h2>
+            <h2 className="mb-1 px-2.5 text-[13px] text-muted-foreground">{t("Get started", "Bắt đầu")}</h2>
             <ul className="mb-5">{start.map(([to, name]) => <li key={to}><SiteLink to={to} aria-current={at(to)} className={side}>{name}</SiteLink></li>)}</ul>
           </>
         )}
@@ -86,7 +86,7 @@ export function StudioSidebar() {
           if (!list.length) return null
           return (
             <div key={cat} className="mb-5">
-              <h2 className="mb-1 px-2.5 text-[13px] text-muted-foreground/70">{catName(t, cat)}</h2>
+              <h2 className="mb-1 px-2.5 text-[13px] text-muted-foreground">{catName(t, cat)}</h2>
               <ul>{list.map((b) => <li key={b.id}><SiteLink to={`studio/${b.id}/`} aria-current={at(`studio/${b.id}/`)} className={side}>{b.name}</SiteLink></li>)}</ul>
             </div>
           )

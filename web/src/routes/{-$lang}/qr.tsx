@@ -127,7 +127,7 @@ function QrStand() {
         <h1 id="h-qr" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("Make a QR stand for your shop", "Tạo bảng QR chuyển khoản cho quán")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             `Pick your bank from ${banks.length}, type the account number, and print a card customers scan with any banking app. Your bank's logo on top, and a frame drawn from your province's line icons, or red and gold for Tết.`,
             `Chọn ngân hàng trong ${banks.length} ngân hàng, nhập số tài khoản, rồi in tấm bảng khách quét bằng app ngân hàng nào cũng được. Logo ngân hàng ở trên, viền vẽ từ line icon tỉnh bạn, hoặc đỏ vàng cho Tết.`,
@@ -247,11 +247,11 @@ function QrStand() {
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-[52em] text-[14.5px] text-muted-foreground">
+        <p className="mt-6 max-w-[42em] text-[14.5px] text-muted-foreground">
           {t(<>The code is a standard VietQR transfer code, so every Vietnamese banking app reads it. Want more for Tết? The <SiteLink to="tet/" className="underline underline-offset-3">Tết Đinh Mùi pack</SiteLink> has the full-colour art.</>,
             <>Mã là mã VietQR chuyển khoản chuẩn, app ngân hàng Việt Nam nào cũng đọc được. Muốn đẹp hơn cho Tết? <SiteLink to="tet/" className="underline underline-offset-3">Bộ Tết Đinh Mùi</SiteLink> có tranh màu đầy đủ.</>)}
         </p>
-        <p className="mt-3 max-w-[52em] text-[13px] text-muted-foreground">
+        <p className="mt-3 max-w-[42em] text-[13px] text-muted-foreground">
           {t(<>Bank names and logos belong to the banks. Use your own bank's logo, for your own account. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Trademark notes</SiteLink>.</>,
             <>Tên và logo ngân hàng thuộc về ngân hàng. Chỉ dùng logo ngân hàng của bạn, cho tài khoản của bạn. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Ghi chú về nhãn hiệu</SiteLink>.</>)}
         </p>

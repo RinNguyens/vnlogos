@@ -124,7 +124,7 @@ function Payments() {
         <h1 id="h-pay" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("Make a payment logo strip", "Tạo dải logo thanh toán")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             `Pick the e-wallets, cards and banks you take, from ${banks.length} Vietnamese banks, MoMo, ZaloPay, VNPAY, Visa, Mastercard and more. Set the size and look, then download an SVG or PNG, or copy the HTML or React code.`,
             `Chọn ví điện tử, thẻ và ngân hàng bạn nhận, từ ${banks.length} ngân hàng Việt Nam, MoMo, ZaloPay, VNPAY, Visa, Mastercard và nhiều hơn nữa. Chỉnh cỡ và kiểu, rồi tải SVG, PNG hoặc chép code HTML, React.`,
@@ -194,7 +194,7 @@ function Payments() {
         <h2 id="h-code" className="text-[clamp(24px,3vw,32px)] font-semibold tracking-tight">{t("Put it in your site", "Gắn vào trang của bạn")}</h2>
         <div id="embed" className="mt-6 scroll-mt-24">
           <h3 className="text-[18px] font-semibold tracking-tight">{t("Embed it as one image", "Nhúng thành một ảnh")}</h3>
-          <p className="mt-2 mb-4 max-w-[44em] text-[15px] text-muted-foreground">
+          <p className="mt-2 mb-4 max-w-[38em] text-[15px] text-muted-foreground">
             {t("No package to install and no files to upload: one image address draws this strip, with every logo inside the image. It suits shop builders that take a bit of HTML, like Haravan, Sapo, WordPress and Shopify. Change the strip above and the code follows.",
               "Không cần cài gói hay tải file lên: một địa chỉ ảnh vẽ đúng dải này, logo nằm sẵn trong ảnh. Hợp với các nền tảng làm shop nhận một đoạn HTML như Haravan, Sapo, WordPress, Shopify. Sửa dải ở trên thì code đổi theo.")}
           </p>
@@ -206,12 +206,12 @@ function Payments() {
           ]} />}
         </div>
         <h3 className="mt-10 text-[18px] font-semibold tracking-tight">{t("Or build it from the files", "Hoặc dựng từ file logo")}</h3>
-        <p className="mt-2 mb-4 max-w-[44em] text-[15px] text-muted-foreground">
+        <p className="mt-2 mb-4 max-w-[38em] text-[15px] text-muted-foreground">
           {t(<>The HTML loads the files from the jsDelivr CDN. The React code uses the <code className="font-mono text-[0.9em]">vnlogos</code> package, so the logos ship with your app (<SiteLink to="docs/#components" className="underline underline-offset-3">components</SiteLink>).</>,
             <>Code HTML lấy file từ CDN jsDelivr. Code React dùng gói <code className="font-mono text-[0.9em]">vnlogos</code>, logo đi kèm app của bạn (<SiteLink to="docs/#components" className="underline underline-offset-3">component</SiteLink>).</>)}
         </p>
         {empty ? null : <CodeTabs panes={[{ tab: "HTML", code: html }, { tab: "React", code: react }]} className="[&>pre]:max-h-[420px]" />}
-        <p className="mt-5 max-w-[52em] text-[13px] text-muted-foreground">
+        <p className="mt-5 max-w-[42em] text-[13px] text-muted-foreground">
           {t(<>Bank, wallet and card names and logos belong to their owners. Show them only for the payment methods you really take. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Trademark notes</SiteLink>.</>,
             <>Tên và logo ngân hàng, ví, thẻ thuộc về chủ sở hữu. Chỉ hiện các phương thức bạn thật sự nhận. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Ghi chú về nhãn hiệu</SiteLink>.</>)}
         </p>

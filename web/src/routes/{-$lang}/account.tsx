@@ -41,7 +41,7 @@ function Account() {
   const [tab, setTab] = useState<Tab>("library")
 
   if (!me || (me.user && !lib)) {
-    return <Shell><p className="mt-10 flex items-center gap-2 text-sm text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading…", "Đang tải…")}</p></Shell>
+    return <Shell><h1 className="mt-10 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{t("Your account", "Tài khoản")}</h1><p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading…", "Đang tải…")}</p></Shell>
   }
   if (!me.user || !lib) {
     return (
@@ -247,7 +247,7 @@ function DeleteAccount() {
           </DialogDescription>
           <div className="mt-2 flex justify-end gap-2">
             <button type="button" disabled={busy} onClick={() => setOpen(false)} className="h-10 rounded-lg border px-4 text-[14px]">{t("Keep it", "Giữ lại")}</button>
-            <button type="button" disabled={busy} onClick={go} className="inline-flex h-10 items-center gap-2 rounded-lg bg-destructive px-4 text-[14px] font-medium text-white disabled:opacity-60">
+            <button type="button" disabled={busy} onClick={go} className="inline-flex h-10 items-center gap-2 rounded-lg bg-vermilion-deep px-4 text-[14px] font-medium text-white disabled:opacity-60">
               {busy && <LoaderIcon className="size-4 animate-spin" aria-hidden="true" />}{t("Delete", "Xoá")}
             </button>
           </div>

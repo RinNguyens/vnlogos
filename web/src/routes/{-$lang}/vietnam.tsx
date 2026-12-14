@@ -49,7 +49,7 @@ function Section({ id, eyebrow, title, lead, children, className }: { id: string
     <section id={id} aria-labelledby={`h-${id}`} className={cn("scroll-mt-20 border-t px-5 py-14 sm:px-8 lg:px-12", className)}>
       <span className="eyebrow">{eyebrow}</span>
       <h2 id={`h-${id}`} className="mt-3 max-w-[22em] text-[clamp(24px,3vw,32px)] leading-tight font-semibold tracking-tight text-balance">{title}</h2>
-      {lead && <p className="mt-4 max-w-[46em] text-[15.5px] leading-relaxed text-pretty text-muted-foreground">{lead}</p>}
+      {lead && <p className="mt-4 max-w-[39em] text-[15.5px] leading-relaxed text-pretty text-muted-foreground">{lead}</p>}
       {children}
     </section>
   )
@@ -318,7 +318,7 @@ function Vietnam() {
         <h1 id="h-vietnam" className="mt-3 max-w-[15em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("Building for Vietnam", "Làm sản phẩm cho người Việt")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             "Launching an app or a shop in Vietnam from somewhere else? This page is what a team usually has to find out in its first weeks: which payment logos people look for, how a VietQR transfer code is built, how to write the đồng, how names and addresses work after the 2025 merger of provinces, and how to turn a card statement line into a brand. The code uses the vnlogos package; the facts link to their sources.",
             "Đội của bạn ở nước ngoài và sắp ra mắt app hay cửa hàng ở Việt Nam? Trang này gom những thứ một đội thường phải tự tìm trong mấy tuần đầu: người dùng tìm logo thanh toán nào, mã VietQR được dựng ra sao, viết tiền đồng thế nào, tên người và địa chỉ sau đợt sáp nhập tỉnh năm 2025, và cách đổi một dòng sao kê thẻ thành thương hiệu. Code dùng gói vnlogos; mỗi dữ kiện đều dẫn nguồn.",

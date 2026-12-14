@@ -57,7 +57,7 @@ export function PageHead({ back, crumbs, title, titleLang, desc, website, mark }
           {mark}
         </div>
       )}
-      <p className="max-w-[42em] text-[15.5px] text-muted-foreground">{desc}</p>
+      <p className="max-w-[38em] text-[15.5px] text-muted-foreground">{desc}</p>
     </div>
   )
 }

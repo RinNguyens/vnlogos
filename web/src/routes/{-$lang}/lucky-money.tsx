@@ -109,7 +109,7 @@ function LixiCard() {
         <h1 id="h-lixi" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("A lì xì card with a transfer QR", "Thiệp lì xì có mã QR chuyển khoản")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             "Lì xì goes by bank transfer now. Put your own account on a red and gold card framed with the Tết line icons, then send it to family and friends on Zalo or Messenger, or print it small to slip into an envelope. Any banking app scans it.",
             "Giờ lì xì cũng chuyển khoản. Đưa tài khoản của bạn lên tấm thiệp đỏ vàng viền line icon Tết, rồi gửi cho người thân, bạn bè qua Zalo, Messenger, hoặc in nhỏ bỏ vào bao lì xì. App ngân hàng nào cũng quét được.",
@@ -226,11 +226,11 @@ function LixiCard() {
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-[52em] text-[14.5px] text-muted-foreground">
+        <p className="mt-6 max-w-[42em] text-[14.5px] text-muted-foreground">
           {t(<>The frame is the 16 free <SiteLink to="icons/" className="underline underline-offset-3">Tết line icons</SiteLink>. Want full-colour Tết art for your own cards? The <SiteLink to="tet/" className="underline underline-offset-3">Tết Đinh Mùi pack</SiteLink> has it.</>,
             <>Viền là 16 <SiteLink to="icons/" className="underline underline-offset-3">line icon Tết</SiteLink> miễn phí. Muốn tranh Tết màu đầy đủ cho thiệp của mình? Có trong <SiteLink to="tet/" className="underline underline-offset-3">Bộ Tết Đinh Mùi</SiteLink>.</>)}
         </p>
-        <p className="mt-3 max-w-[52em] text-[13px] text-muted-foreground">
+        <p className="mt-3 max-w-[42em] text-[13px] text-muted-foreground">
           {t(<>For a shop counter, make a <SiteLink to="qr/" className="underline underline-offset-3">QR stand</SiteLink> instead. Bank names and logos belong to the banks: use your own bank's logo, for your own account. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Trademark notes</SiteLink>.</>,
             <>Cho quầy thu ngân, hãy tạo <SiteLink to="qr/" className="underline underline-offset-3">bảng QR cho quán</SiteLink>. Tên và logo ngân hàng thuộc về ngân hàng: chỉ dùng logo ngân hàng của bạn, cho tài khoản của bạn. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Ghi chú về nhãn hiệu</SiteLink>.</>)}
         </p>

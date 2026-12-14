@@ -103,7 +103,7 @@ function OpenNumbers() {
         <h1 id="h-open" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("How much vnlogos is used, in public", "vnlogos được dùng bao nhiêu, công khai")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t("Views and downloads on vnlogos.com, files fetched through jsDelivr, installs from npm and PyPI, and GitHub stars. Daily totals for the last 30 full days (UTC), updated every day. Each number says where it comes from.",
             "Lượt xem và lượt tải trên vnlogos.com, file tải qua jsDelivr, lượt cài từ npm và PyPI, và số sao GitHub. Tổng theo ngày của 30 ngày trọn gần nhất (giờ UTC), cập nhật mỗi ngày. Mỗi con số ghi rõ nguồn.")}
         </p>
@@ -163,7 +163,7 @@ function OpenNumbers() {
             )
           })}
         </div>
-        <p className="mt-4 max-w-[48em] text-sm text-muted-foreground">
+        <p className="mt-4 max-w-[40em] text-sm text-muted-foreground">
           {t("Unique IPs are Cloudflare's count of different IP addresses that reached vnlogos.com each day. They are not people: one person can come from several addresses, many people can share one, and bots count too. That is why the card shows a daily average rather than a 30-day sum.",
             "IP duy nhất là số địa chỉ IP khác nhau mà Cloudflare thấy truy cập vnlogos.com mỗi ngày. Đó không phải số người: một người có thể dùng nhiều địa chỉ, nhiều người có thể chung một địa chỉ, và bot cũng được tính. Vì vậy thẻ này ghi trung bình mỗi ngày thay vì cộng 30 ngày.")}
         </p>

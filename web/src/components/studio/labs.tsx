@@ -37,7 +37,7 @@ export function BackgroundStudio() {
     <Tool id="backgrounds" n="03 · Background Studio" title={t("Backgrounds from Vietnamese ornament", "Nền từ hoa văn Việt")}
       lead={t("Water waves from Lý–Trần stone, cement tile, highland brocade, the face of a Đông Sơn drum, and free stippling. Tune it, then take the SVG or the CSS.", "Sóng nước thời Lý–Trần, gạch bông, thổ cẩm, mặt trống đồng Đông Sơn và chấm tự do. Chỉnh xong thì lấy SVG hoặc CSS.")}>
       <Bench stage={
-        <Stage className="aspect-[2/1] min-h-56" style={{ background: `${o.bg} ${svgDataUri(svg)} center / cover no-repeat` }}>
+        <Stage className="aspect-[2/1] min-h-56 w-full" style={{ background: `${o.bg} ${svgDataUri(svg)} center / cover no-repeat` }}>
           <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7" style={{ color: o.fg }}>
             <p className="text-[clamp(20px,3vw,32px)] leading-tight font-[650] tracking-tight">{t("Websites people remember", "Trang web người ta nhớ")}</p>
             <p className="mt-1 text-sm opacity-80">{t("Sample text, to judge the contrast.", "Chữ mẫu, để xem độ tương phản.")}</p>
@@ -141,7 +141,7 @@ export function TextureLab() {
     <Tool id="textures" n="05 · Texture Lab" title={t("Paper, shell and cloth", "Giấy, điệp và vải")}
       lead={t("Dó paper with its bark fibres, the shell-dust ground of a Đông Hồ print, coarse cloth, and the grain of a woodblock that did not take ink everywhere.", "Giấy dó còn thấy xơ vỏ cây, nền điệp của tranh Đông Hồ, vải bố, và hạt của bản khắc gỗ chỗ ăn mực chỗ không.")}>
       <Bench stage={
-        <Stage className="flex aspect-[3/2] min-h-56 items-center justify-center" style={{ background: `${o.base} ${svgDataUri(svg)} center / cover` }}>
+        <Stage className="flex aspect-[3/2] min-h-56 w-full items-center justify-center" style={{ background: `${o.base} ${svgDataUri(svg)} center / cover` }}>
           <div className="max-w-[80%] text-center text-[#2b2118]">
             <p className="font-serif text-[clamp(22px,3.4vw,38px)] leading-tight">{t("Paper you can almost feel", "Tờ giấy gần như sờ được")}</p>
             <p className="mt-2 text-sm opacity-75">{t("Lay it under a card, a hero or a whole page.", "Đặt dưới một thẻ, một hero hay cả trang.")}</p>

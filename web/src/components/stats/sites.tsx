@@ -130,7 +130,7 @@ export function SitesPage() {
       <div className="mt-6 flex flex-wrap items-end gap-x-6 gap-y-2">
         <div className="min-w-0 flex-[1_1_520px]">
           <h1 className="text-2xl font-semibold tracking-[-0.015em]">Website đang dùng vnlogos</h1>
-          <p className="mt-1.5 max-w-[46em] text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-1.5 max-w-[39em] text-sm leading-relaxed text-muted-foreground">
             Trang tải file từ vnlogos.com (Cloudflare ghi theo Referer), repo trên GitHub khai báo gói hoặc link file, và những gì trang chủ của mỗi trang tự nói. Không có ai chỉ dùng qua jsDelivr hay npm: hai nơi đó không cho biết ai tải.
           </p>
         </div>
