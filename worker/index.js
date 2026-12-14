@@ -15,6 +15,7 @@
 //   /api/address/*       provinces and wards (vnlogos/address) for shops that can't npm install: search,
 //                        lists, a ward by code, and a province–ward check; the same API keys; worker/address.js
 //   /stats/match/        the owner's view of statement lines that matched nothing and of use per API key
+//   /stats/sites/        the websites and repositories that use vnlogos (worker/usedby.js, filled hourly)
 //   /stats/orders/       the owner's list of orders and buyers (a static page filled from /stats/orders/api),
 //                        and the "Đã nhận tiền" button that marks orders paid once their VietQR transfer is in
 //                        the bank (worker/orders-admin.js)
@@ -47,6 +48,7 @@ import { matchRoutes, matchAdmin } from "./match.js";
 import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
 import { ordersAdmin } from "./orders-admin.js";
+import { usedbyAdmin, usedbyCron } from "./usedby.js";
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -83,6 +85,10 @@ export default {
     const res = await env.ASSETS.fetch(req);
     aiCrawler(req, env, ctx, url, res);
     return res;
+  },
+  // Hourly (wrangler.jsonc triggers): who uses vnlogos, a little at a time (worker/usedby.js).
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(usedbyCron(env).then((log) => console.log("usedby", log.join("; "))));
   },
 };
 
@@ -121,7 +127,7 @@ async function statsRoutes(req, env, ctx, url) {
   }
   if (p === "/stats/logout") return to(url, "/stats/login/?e=out", { "set-cookie": cookie("", 0) });
   if (!(await signedIn(req, env))) {
-    if (p === "/stats/api" || p === "/stats/orders/api") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
+    if (p === "/stats/api" || p === "/stats/orders/api" || p === "/stats/sites/api") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
     return to(url, "/stats/login/");
   }
   if (p === "/stats/") return asset(req, env, url, "/stats/");
@@ -132,6 +138,9 @@ async function statsRoutes(req, env, ctx, url) {
   // The page is a static shell; its data, the payment button and the CSV come from orders-admin.js.
   if (p === "/stats/orders/" && url.searchParams.get("format") !== "csv") return asset(req, env, url, "/stats/orders/");
   if (p === "/stats/orders/" || p === "/stats/orders/api") return ordersAdmin(req, env, ctx, url);
+  if (p === "/stats/sites") return to(url, "/stats/sites/");
+  if (p === "/stats/sites/") return asset(req, env, url, "/stats/sites/");
+  if (p === "/stats/sites/api") return usedbyAdmin(req, env, ctx, url);
   return new Response("Not found", { status: 404, headers: PRIVATE });
 }
 

@@ -48,6 +48,8 @@ export default defineConfig({
       // Signing in (worker/auth.js); run `wrangler dev` with AUTH_ORIGIN set to this server's origin.
       "/auth": { target: WORKER },
       "/strip.svg": { target: WORKER },
+      // The private stats pages' data (the pages themselves come from here, unlocked).
+      "^/stats/(sites/|orders/)?api": { target: WORKER },
     },
   },
   plugins: [
@@ -61,6 +63,7 @@ export default defineConfig({
         { path: "/stats/" },
         { path: "/stats/login/" },
         { path: "/stats/orders/" },
+        { path: "/stats/sites/" },
         { path: "/404", prerender: { enabled: true, outputPath: "/404.html" } },
       ],
     }),

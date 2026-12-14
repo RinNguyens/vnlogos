@@ -2533,3 +2533,116 @@ test("pages that moved to English paths send old links on, with the rest of the 
   assert.equal(movedPage(new URL(`${SITE}/logo/di-san/`)), null);
   assert.equal(movedPage(new URL(`${SITE}/studio/li-xi/`)), null, "component pages keep their names");
 });
+
+// ---------- /stats/sites/: who uses vnlogos (worker/usedby.js) ----------
+
+const usedby = await import(new URL("worker/usedby.js", root));
+
+test("usedby: which Referer is which site, and which are never kept", () => {
+  const { siteKey, cleanPath } = usedby;
+  assert.equal(siteKey("www.Example.com"), "example.com");
+  assert.equal(siteKey("shop.example.vn:8443"), "shop.example.vn");
+  for (const h of ["", "vnlogos.com", "www.vnlogos.com", "localhost", "app.localhost", "printer.local", "10.0.0.1", "[::1]", "intranet"]) assert.equal(siteKey(h), null, h || "(empty)");
+  assert.equal(siteKey("github.com", "/Someone/Repo/blob/main/README.md"), "github:someone/repo");
+  assert.equal(siteKey("github.com", "/orgs/x/repositories"), null);
+  assert.equal(siteKey("deploy-preview-12--my-site.netlify.app"), "my-site.netlify.app");
+  assert.equal(siteKey("abc123.my-proj.pages.dev"), "my-proj.pages.dev");
+  assert.equal(cleanPath("/pay/?token=abc#x"), "/pay/");
+});
+
+test("usedby: a dependency file counts only when it names the package; forks and the owner's own repos are left out", () => {
+  const s = { file: "package.json", dep: /"vnlogos"\s*:\s*"([^"]*)"/ };
+  const item = (full, frag, extra = {}) => ({ path: "package.json", repository: { full_name: full, owner: { login: full.split("/")[0] }, ...extra }, text_matches: [{ fragment: frag }] });
+  const got = usedby.reposFromSearch([
+    item("Someone/App", '"dependencies": { "vnlogos": "^0.5.0" }'),
+    item("other/notes", "we looked at vnlogos once"),
+    item("RinNguyens/vnlogos-demo", '"vnlogos": "*"'),
+    item("fork/app", '"vnlogos": "1"', { fork: true }),
+  ], s);
+  assert.deepEqual(got, [{ key: "github:someone/app", version: "^0.5.0", files: ["package.json"] }]);
+});
+
+test("usedby: a home page's title, icon, language and the vnlogos files it loads", () => {
+  const p = usedby.readPage(`<!doctype html><html lang="vi"><head><title> Bánh &amp; mì </title><meta name="description" content="Đặt bánh"><link rel="shortcut icon" href="/i.png"></head>
+    <body><img src="https://cdn.jsdelivr.net/npm/vnlogos@0.5.0/logos/brands/momo.png"><img src="https://vnlogos.com/logos/banks/vcb.png"></body></html>`, "https://banh.example/");
+  assert.equal(p.title, "Bánh & mì");
+  assert.equal(p.description, "Đặt bánh");
+  assert.equal(p.icon, "https://banh.example/i.png");
+  assert.equal(p.lang, "vi");
+  assert.deepEqual(p.how, ["jsdelivr", "vnlogos.com"]);
+  assert.deepEqual(p.files, ["/logos/brands/momo.png", "/logos/banks/vcb.png"]);
+  assert.deepEqual(usedby.readPage("<html><title>x</title></html>", "https://a.example/").how, []);
+});
+
+test("/stats/sites/: behind the sign-in; the cron reads Cloudflare, GitHub and each home page; hide and note", async () => {
+  const w = (e, path, init) => worker.fetch(new Request(SITE + path, init), e, { waitUntil() {} });
+  const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
+  assert.equal((await w(locked, "/stats/sites/")).status, 303);
+  assert.equal((await w(locked, "/stats/sites/api")).status, 401);
+
+  const fileRow = (host, path, file, count) => ({ count, dimensions: { clientRefererHost: host, clientRefererPath: path, clientRequestPath: file } });
+  const ccRow = (host, path, cc, count) => ({ count, dimensions: { clientRefererHost: host, clientRefererPath: path, clientCountryName: cc } });
+  const pages = {
+    "https://example.com/": `<html lang="vi"><head><title>Example shop</title></head><body><script src="https://cdn.jsdelivr.net/npm/vnlogos/logos/brands/grab.png"></script></body></html>`,
+    "https://app.example.org/": `<html><head><title>App</title></head><body>nothing here</body></html>`,
+  };
+  const seen = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (input, init = {}) => {
+    const u = String(input instanceof Request ? input.url : input);
+    seen.push({ u, headers: init.headers || {} });
+    if (u.endsWith("/graphql")) {
+      const q = JSON.parse(init.body).query;
+      return Response.json({ data: { viewer: { zones: [{ g: q.includes("clientCountryName")
+        ? [ccRow("example.com", "/pay/", "VN", 9), ccRow("www.example.com", "/", "SG", 1)]
+        : [fileRow("example.com", "/pay/", "/logos/brands/momo.png", 6), fileRow("www.example.com", "/?ref=mail&token=abc", "/logos/brands/momo.png", 4),
+          fileRow("localhost", "/", "/logos/brands/momo.png", 50), fileRow("vnlogos.com", "/", "/logos/brands/momo.png", 80), fileRow("10.0.0.1", "/", "/logos/brands/momo.png", 3),
+          fileRow("github.com", "/someone/readme-repo/blob/main/README.md", "/logos/banks/vcb.png", 2)] }] } } });
+    }
+    if (u.includes("api.github.com/search/code")) {
+      const q = decodeURIComponent(new URL(u).searchParams.get("q"));
+      return Response.json({ items: q.includes("package.json") ? [{ path: "web/package.json", repository: { full_name: "someone/app", owner: { login: "someone" } }, text_matches: [{ fragment: '"vnlogos": "^0.5.0"' }] }] : [] });
+    }
+    if (u.includes("api.github.com/repos/")) return Response.json({ full_name: u.split("/repos/")[1], description: "An app", homepage: "https://app.example.org", stargazers_count: 4, language: "TypeScript", pushed_at: "2030-03-01T00:00:00Z", owner: { type: "User", avatar_url: "https://avatars.example/1" } });
+    if (pages[u]) return new Response(pages[u], { headers: { "content-type": "text/html; charset=utf-8" } });
+    return new Response("nope", { status: 404, headers: { "content-type": "text/plain" } });
+  };
+  try {
+    const env = fresh({ STATS_DEV: "1", CF_API_TOKEN: "token", CF_ZONE_ID: "zone", GITHUB_TOKEN: "gh" });
+    const ran = await (await w(env, "/stats/sites/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ action: "run" }) })).json();
+    assert.equal(ran.ok, true, JSON.stringify(ran));
+    assert.ok(!ran.log.some((l) => /:.*(error|Set the)/i.test(l)), ran.log.join("; "));
+    assert.ok(seen.filter((s) => s.u.endsWith("/graphql")).length <= 6, "three days a run, two reads each");
+    assert.ok(seen.filter((s) => pages[s.u]).every((s) => /vnlogos-usedby/.test(s.headers["user-agent"])), "sites are opened with a user agent that says who asks");
+
+    const res = await w(env, "/stats/sites/api");
+    assert.match(res.headers.get("cache-control"), /no-store/);
+    const body = await res.text();
+    assert.doesNotMatch(body, /token=abc|localhost|10\.0\.0\.1/, "no query strings, no local machines");
+    const r = JSON.parse(body);
+    const by = Object.fromEntries(r.sites.map((s) => [s.key, s]));
+    assert.deepEqual(Object.keys(by).sort(), ["app.example.org", "example.com", "github:someone/app", "github:someone/readme-repo"]);
+    const ex = by["example.com"];
+    assert.deepEqual(ex.sources, ["embed"]);
+    assert.equal(ex.total, 30, "www folded in, three days of 10");
+    assert.deepEqual(ex.files, [{ k: "/logos/brands/momo.png", n: 30 }]);
+    assert.deepEqual(ex.pages.map((p) => p.k).sort(), ["example.com/pay/", "www.example.com/"]);
+    assert.deepEqual(ex.countries, [{ k: "VN", n: 27 }, { k: "SG", n: 3 }]);
+    assert.equal(ex.title, "Example shop");
+    assert.deepEqual(ex.found, ["jsdelivr"]);
+    assert.equal(ex.check_status, 200);
+    const app = by["github:someone/app"];
+    assert.deepEqual(app.sources.sort(), ["github", "npm"]);
+    assert.equal(app.version, "^0.5.0");
+    assert.equal(app.where, "web/package.json");
+    assert.equal(app.stars, 4);
+    assert.equal(by["app.example.org"].repo, "github:someone/app", "a repository's homepage becomes a site, linked back");
+    assert.deepEqual(by["github:someone/readme-repo"].sources, ["embed"], "a README on github.com that shows a logo");
+
+    const act = (body) => w(env, "/stats/sites/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(body) });
+    assert.equal((await (await act({ action: "hide", key: "example.com" })).json()).site.hidden, true);
+    assert.equal((await (await act({ action: "note", key: "example.com", note: "đã email" })).json()).site.note, "đã email");
+    assert.equal((await act({ action: "hide", key: "nope.example" })).status, 404);
+    assert.equal((await w(env, "/stats/sites/api", { method: "POST", headers: { origin: "https://evil.example", "content-type": "application/json" }, body: "{}" })).status, 403);
+  } finally { globalThis.fetch = real; }
+});
