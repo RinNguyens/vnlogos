@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { fixOldAnchor } from "@/lib/old-anchors"
 import { HeadContent, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
@@ -36,7 +37,7 @@ export const Route = createRootRoute({
 /** A page view on every page, counted once per path (vnlogos.com only). */
 function PageViews() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  useEffect(() => { count("view", pageItem(pathname)) }, [pathname])
+  useEffect(() => { count("view", pageItem(pathname)); fixOldAnchor() }, [pathname])
   return null
 }
 

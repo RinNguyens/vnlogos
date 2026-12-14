@@ -1,4 +1,4 @@
-// /dat-ve/ and /vi/dat-ve/: Đặt vẽ riêng. Order a hand-drawn line-icon set or seal from Rin, in the
+// /commission/ and /vi/commission/: Đặt vẽ riêng. Order a hand-drawn line-icon set or seal from Rin, in the
 // vnlogos line style, with a commercial licence. What you get, samples (free files only), the four
 // steps, the packages, the order form, what is not taken on, and a FAQ.
 // Settings: web/src/content/commission.ts (values in commission.json). While `open` is false the page
@@ -21,11 +21,11 @@ import { href, useLang, useT, type T } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-export const Route = createFileRoute("/{-$lang}/dat-ve")({
+export const Route = createFileRoute("/{-$lang}/commission")({
   head: ({ params }) => {
     const vi = params.lang === "vi"
     return seo({
-      lang: vi ? "vi" : "en", path: "dat-ve/", noindex: !COMMISSION.open,
+      lang: vi ? "vi" : "en", path: "commission/", noindex: !COMMISSION.open,
       title: vi ? "Đặt vẽ riêng bộ line icon, con dấu cho quán, sản phẩm · vnlogos" : "Commission hand-drawn line icons or a seal · vnlogos",
       description: vi
         ? "Đặt Rin vẽ tay một bộ 6 hoặc 12 line icon, hoặc một con dấu, cho quán, sản phẩm, công ty hay quê của bạn, cùng nét với thư viện vnlogos. Nhận SVG, PNG và giấy phép dùng thương mại."
@@ -135,7 +135,7 @@ function Commission() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
             {open ? (
-              <a href="#dat" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+              <a href="#order" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
                 {t("Order a set", "Đặt vẽ")} <ArrowRightIcon className="size-4" aria-hidden="true" />
               </a>
             ) : (
@@ -143,7 +143,7 @@ function Commission() {
                 <ClockIcon className="size-4 text-gold" aria-hidden="true" /> {t("Opening soon", "Sắp mở")}
               </span>
             )}
-            <a href="#goi" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
+            <a href="#packages" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
               {t("See the packages", "Xem các gói")}
             </a>
           </div>
@@ -152,7 +152,7 @@ function Commission() {
       </section>
 
       {/* What you get. */}
-      <Section id="nhan-gi" eyebrow={t("What you get", "Bạn nhận được gì")} title={t("A small set that looks like it belongs to you", "Một bộ hình nhỏ, nhìn là biết của bạn")}>
+      <Section id="what-you-get" eyebrow={t("What you get", "Bạn nhận được gì")} title={t("A small set that looks like it belongs to you", "Một bộ hình nhỏ, nhìn là biết của bạn")}>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <Ticks items={[
             t("Drawn by hand from your references, not generated: the real bowl, the real shopfront, the real dish.", "Vẽ tay từ ảnh tham khảo của bạn, không phải ảnh AI: đúng cái bát, đúng mặt tiền quán, đúng món ăn."),
@@ -169,7 +169,7 @@ function Commission() {
       </Section>
 
       {/* How it works. */}
-      <Section id="cach-lam" eyebrow={t("How it works", "Cách làm")} title={t("Four steps, all by email after the first", "Bốn bước, từ bước hai là qua email")}>
+      <Section id="how-it-works" eyebrow={t("How it works", "Cách làm")} title={t("Four steps, all by email after the first", "Bốn bước, từ bước hai là qua email")}>
         <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map(([b, s], i) => (
             <li key={b} className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-3 gap-y-0.5">
@@ -182,7 +182,7 @@ function Commission() {
       </Section>
 
       {/* Packages. */}
-      <Section id="goi" eyebrow={t("Packages", "Các gói")} title={t("Pick the size of the set", "Chọn cỡ bộ hình")}>
+      <Section id="packages" eyebrow={t("Packages", "Các gói")} title={t("Pick the size of the set", "Chọn cỡ bộ hình")}>
         {!open && (
           <p className="mt-4 max-w-[46em] text-[14px] leading-relaxed text-muted-foreground">
             {t("Planned prices: they may still change before orders open.", "Giá dự kiến: có thể còn thay đổi trước khi mở nhận đơn.")}
@@ -203,7 +203,7 @@ function Commission() {
       </Section>
 
       {/* The order form, or why it isn't here. */}
-      <Section id="dat" eyebrow={t("Order", "Đặt vẽ")} title={open && !full ? t("Tell Rin what to draw", "Kể Rin nghe cần vẽ gì") : t("Not taking orders right now", "Chưa nhận đơn lúc này")}>
+      <Section id="order" eyebrow={t("Order", "Đặt vẽ")} title={open && !full ? t("Tell Rin what to draw", "Kể Rin nghe cần vẽ gì") : t("Not taking orders right now", "Chưa nhận đơn lúc này")}>
         {!open ? (
           <Note>
             <b className="text-foreground">{t("Opening soon.", "Sắp mở.")}</b>{" "}
@@ -223,7 +223,7 @@ function Commission() {
       </Section>
 
       {/* Not taken on. */}
-      <Section id="khong-nhan" eyebrow={t("Not taken on", "Không nhận")} title={t("What Rin doesn't draw", "Những gì Rin không vẽ")}>
+      <Section id="not-taken" eyebrow={t("Not taken on", "Không nhận")} title={t("What Rin doesn't draw", "Những gì Rin không vẽ")}>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <Ticks icon="x" items={[
             t("Redrawing someone else's logo, or a “version” of a brand's logo.", "Vẽ lại logo của người khác, hay một “phiên bản” logo của thương hiệu."),
@@ -238,7 +238,7 @@ function Commission() {
         </div>
       </Section>
 
-      <Section id="hoi-dap" eyebrow={t("FAQ", "Hỏi đáp")} title={t("Questions before you order", "Hỏi trước khi đặt")}>
+      <Section id="faq" eyebrow={t("FAQ", "Hỏi đáp")} title={t("Questions before you order", "Hỏi trước khi đặt")}>
         <Accordion type="multiple" defaultValue={["q0"]} className="mt-8 max-w-[52em] rounded-xl border bg-card">
           {faq.map(([q, a], i) => (
             <AccordionItem key={i} value={`q${i}`} className="px-4">

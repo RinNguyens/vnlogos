@@ -1,4 +1,4 @@
-// /di-san/<id>/: one Di sản province. Every drawing with where it is and one fact, the four seals,
+// /heritage/<id>/: one Di sản province. Every drawing with where it is and one fact, the four seals,
 // a buy box (this province, or every province), its free line icons, and the other provinces of
 // the same area. Data: @/content/heritage; previews from /art/pro/<id>/.
 import type { ReactNode } from "react"
@@ -26,7 +26,7 @@ function descOf(lang: Lang, e: Edition) {
   )
 }
 
-export const Route = createFileRoute("/{-$lang}/di-san/$id")({
+export const Route = createFileRoute("/{-$lang}/heritage/$id")({
   loader: ({ params }) => {
     if (!editionById.has(params.id)) throw notFound()
   },
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/{-$lang}/di-san/$id")({
     const e = editionById.get(params.id)
     if (!e) return {}
     return seo({
-      lang, path: `di-san/${e.id}/`, description: descOf(lang, e),
+      lang, path: `heritage/${e.id}/`, description: descOf(lang, e),
       title: tFor(lang)(`${e.short} illustrated icons and seals · Heritage · vnlogos`, `Bộ icon minh hoạ ${e.short} · Di sản · vnlogos`),
     })
   },
@@ -70,9 +70,9 @@ function Province({ e }: { e: Edition }) {
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x">
       <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="px-5 pt-6 font-mono text-[12px] text-muted-foreground sm:px-8 lg:px-12">
-        <SiteLink to="di-san/" className="hover:text-foreground">{t("Heritage", "Di sản")}</SiteLink>
+        <SiteLink to="heritage/" className="hover:text-foreground">{t("Heritage", "Di sản")}</SiteLink>
         <span className="mx-2 opacity-50">/</span>
-        <SiteLink to="di-san/#tinh" className="hover:text-foreground">{areaName(lang, e.area)}</SiteLink>
+        <SiteLink to="heritage/#provinces" className="hover:text-foreground">{areaName(lang, e.area)}</SiteLink>
         <span className="mx-2 opacity-50">/</span>
         <span aria-current="page" lang="vi" className="text-foreground">{e.short}</span>
       </nav>
@@ -126,7 +126,7 @@ function Province({ e }: { e: Edition }) {
                   </li>
                 ))}
               </ul>
-              <SiteLink to="di-san/#goi" className="mt-2.5 inline-block text-[12.5px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
+              <SiteLink to="heritage/#packs" className="mt-2.5 inline-block text-[12.5px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
                 {t("What each pack allows", "Mỗi gói dùng được vào đâu")}
               </SiteLink>
             </div>
@@ -134,7 +134,7 @@ function Province({ e }: { e: Edition }) {
         </aside>
       </section>
 
-      <Section id="hinh" eyebrow={t(`${e.icons.length} illustrated icons`, `${e.icons.length} icon minh hoạ`)} title={t(`Every drawing in the ${e.short} pack`, `Mọi hình trong bộ ${e.short}`)}>
+      <Section id="icons" eyebrow={t(`${e.icons.length} illustrated icons`, `${e.icons.length} icon minh hoạ`)} title={t(`Every drawing in the ${e.short} pack`, `Mọi hình trong bộ ${e.short}`)}>
         <ol className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {e.icons.map((i) => {
             const where = [...new Set([i.place, i.oldProvince].filter(Boolean))].join(", ")
@@ -153,7 +153,7 @@ function Province({ e }: { e: Edition }) {
         </ol>
       </Section>
 
-      <Section id="con-dau" eyebrow={t(`${e.seals.length} seals`, `${e.seals.length} con dấu`)} title={t("Seals in Vietnamese script", "Con dấu chữ Quốc ngữ")}>
+      <Section id="seals" eyebrow={t(`${e.seals.length} seals`, `${e.seals.length} con dấu`)} title={t("Seals in Vietnamese script", "Con dấu chữ Quốc ngữ")}>
         <ul className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
           {e.seals.map((s) => (
             <li key={s.id} className="text-center">
@@ -170,7 +170,7 @@ function Province({ e }: { e: Edition }) {
       </Section>
 
       {free.length > 0 && (
-        <Section id="line-icon" eyebrow={t("Free · MIT", "Miễn phí · MIT")} title={t(`The ${e.short} line icons are free`, `Line icon ${e.short} thì miễn phí`)}>
+        <Section id="line-icons" eyebrow={t("Free · MIT", "Miễn phí · MIT")} title={t(`The ${e.short} line icons are free`, `Line icon ${e.short} thì miễn phí`)}>
           <p className="mt-4 max-w-[46em] text-[15px] leading-relaxed text-muted-foreground">
             {t("Line versions of the same drawings, 24 × 24 in currentColor, in the vnlogos npm package. Open one to copy its SVG.",
               "Bản nét của chính các hình trên, 24 × 24 bằng currentColor, có sẵn trong gói npm vnlogos. Mở từng icon để chép SVG.")}
@@ -192,19 +192,19 @@ function Province({ e }: { e: Edition }) {
         <h2 id="h-near" className="text-[15px] font-semibold">{t(`More of the ${areaName(lang, e.area).toLowerCase()}`, `Các tỉnh khác ở ${e.area.toLowerCase()}`)}</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {near.map((x) => (
-            <SiteLink key={x.id} to={`di-san/${x.id}/`} lang={lang} className="rounded-full border bg-background px-3 py-1.5 text-[13px] transition-colors hover:border-gold">
+            <SiteLink key={x.id} to={`heritage/${x.id}/`} lang={lang} className="rounded-full border bg-background px-3 py-1.5 text-[13px] transition-colors hover:border-gold">
               <span lang="vi">{x.short}</span>
             </SiteLink>
           ))}
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-3">
           {prev ? (
-            <SiteLink to={`di-san/${prev.id}/`} className="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-[14px] transition-colors hover:bg-muted">
+            <SiteLink to={`heritage/${prev.id}/`} className="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-[14px] transition-colors hover:bg-muted">
               <ArrowLeftIcon className="size-4" aria-hidden="true" /><span lang="vi">{prev.short}</span>
             </SiteLink>
           ) : <span />}
           {next && (
-            <SiteLink to={`di-san/${next.id}/`} className="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-[14px] transition-colors hover:bg-muted">
+            <SiteLink to={`heritage/${next.id}/`} className="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-[14px] transition-colors hover:bg-muted">
               <span lang="vi">{next.short}</span><ArrowRightIcon className="size-4" aria-hidden="true" />
             </SiteLink>
           )}

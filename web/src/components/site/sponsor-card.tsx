@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 declare const __BUILD_DAY__: string
 
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
-const BOOK = "sponsor/#the-tai-tro"
+const BOOK = "sponsor/#card"
 
 /**
  * The sponsors running today: the cards booked by hand in sponsor.ts, then the cards bought on the

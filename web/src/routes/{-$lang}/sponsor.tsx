@@ -140,7 +140,7 @@ function Sponsor() {
       <section aria-labelledby="h-sp" className="grid items-center gap-12 px-5 pt-14 pb-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12 lg:pt-20 lg:pb-20">
         <div>
           {promo && (
-            <a href="#uu-dai" style={{ "--i": 0 } as React.CSSProperties}
+            <a href="#offer" style={{ "--i": 0 } as React.CSSProperties}
               className="sp-up group mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gold/60 bg-card py-1.5 pr-3.5 pl-1.5 text-[13px] leading-snug transition-colors hover:border-gold">
               <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><TicketPercentIcon className="size-3.5 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
               <span>
@@ -162,7 +162,7 @@ function Sponsor() {
             <SiteLink to={pay} className={PRIMARY}>
               {t("Book a sponsor card", "Đặt thẻ tài trợ")} <ArrowRightIcon className={ARROW} aria-hidden="true" />
             </SiteLink>
-            <a href="#ung-ho" className="text-sm font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-gold">
+            <a href="#support" className="text-sm font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-gold">
               {t("Or give any amount", "Hoặc ủng hộ tuỳ tâm")}
             </a>
           </div>
@@ -192,9 +192,9 @@ function Sponsor() {
       </section>
 
       {/* Who sees it: real numbers, dated. */}
-      <section id="ai-thay" aria-labelledby="h-ai-thay" className="grid scroll-mt-20 border-t lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <section id="audience" aria-labelledby="h-audience" className="grid scroll-mt-20 border-t lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
         <div className="px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-          <h2 id="h-ai-thay" className="text-[17px] font-semibold tracking-tight">{t("Developers in Vietnam, while they build", "Dev ở Việt Nam, đúng lúc họ đang làm sản phẩm")}</h2>
+          <h2 id="h-audience" className="text-[17px] font-semibold tracking-tight">{t("Developers in Vietnam, while they build", "Dev ở Việt Nam, đúng lúc họ đang làm sản phẩm")}</h2>
           <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
             {t(
               "People come for a bank logo for a payment screen, a brand tile for a delivery app, or a place icon for a travel site. Most arrive from Facebook groups, GitHub and search, and many copy or download something before they leave.",
@@ -220,10 +220,10 @@ function Sponsor() {
       </section>
 
       {/* The sponsor card: where, how to book, the price; then who is on now. */}
-      <section id="the-tai-tro" aria-labelledby="h-the-tai-tro" className="scroll-mt-20 border-t px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+      <section id="card" aria-labelledby="h-card" className="scroll-mt-20 border-t px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
           <div>
-            <h2 id="h-the-tai-tro" className={H2}>{t("One card, two places people already look", "Một thẻ, ở hai nơi người ta đang nhìn")}</h2>
+            <h2 id="h-card" className={H2}>{t("One card, two places people already look", "Một thẻ, ở hai nơi người ta đang nhìn")}</h2>
             <div className="sp-rv mt-10">
               <h3 className={H3}>{t("Where it shows", "Hiện ở đâu")}</h3>
               <div className="mt-3.5">
@@ -263,7 +263,7 @@ function Sponsor() {
               {t(`about US$${card.usd} · ${card.slots} cards at a time · VietQR`, `khoảng US$${card.usd} · ${card.slots} thẻ cùng lúc · VietQR`)}
             </p>
             {promo && (
-              <div id="uu-dai" className="mt-5 scroll-mt-24 rounded-xl border border-dashed border-gold/70 bg-gold/[.06] p-4">
+              <div id="offer" className="mt-5 scroll-mt-24 rounded-xl border border-dashed border-gold/70 bg-gold/[.06] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><TicketPercentIcon className="size-4 text-gold" aria-hidden="true" />{t("Launch offer", "Ưu đãi ra mắt")}</span>
                   <code className="rounded-md border border-gold/60 bg-card px-2 py-0.5 font-mono text-[13px] font-bold tracking-wider select-all">{promo.code}</code>
@@ -298,7 +298,7 @@ function Sponsor() {
         </div>
 
         {running.length > 0 && (
-          <div id="dang-tai-tro" className="sp-rv mt-16 scroll-mt-20 border-t pt-8">
+          <div id="sponsors-now" className="sp-rv mt-16 scroll-mt-20 border-t pt-8">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h3 className={H3}>{t("On now: the companies keeping vnlogos free", "Đang tài trợ: những đơn vị giữ vnlogos miễn phí")}</h3>
               <span className="font-mono text-[11.5px] text-muted-foreground">
@@ -314,10 +314,10 @@ function Sponsor() {
       </section>
 
       {/* The other two ways: a Di sản pack, or any amount by VietQR. */}
-      <section id="ung-ho" aria-labelledby="h-ung-ho" className="scroll-mt-20 border-t">
-        <h2 id="h-ung-ho" className={cn(H2, "px-5 pt-16 sm:px-8 lg:px-12 lg:pt-20")}>{t("Two other ways to keep it going", "Thêm hai cách để giữ dự án chạy")}</h2>
+      <section id="support" aria-labelledby="h-support" className="scroll-mt-20 border-t">
+        <h2 id="h-support" className={cn(H2, "px-5 pt-16 sm:px-8 lg:px-12 lg:pt-20")}>{t("Two other ways to keep it going", "Thêm hai cách để giữ dự án chạy")}</h2>
         <div className="mt-10 grid border-t md:grid-cols-2">
-          <div id="di-san" className="sp-pack sp-rv flex scroll-mt-20 flex-col px-5 py-10 sm:px-8 lg:px-12">
+          <div id="heritage" className="sp-pack sp-rv flex scroll-mt-20 flex-col px-5 py-10 sm:px-8 lg:px-12">
             <div aria-hidden="true" className="sp-fan">
               {fan.map(([file]) => <img key={file} src={`/art/pro/${file}.png`} alt="" width={320} height={320} loading="lazy" />)}
             </div>
@@ -328,7 +328,7 @@ function Sponsor() {
                 "Icon minh hoạ màu và con dấu của 31 tỉnh, thành, vẽ tay. Bạn có file để dùng, dự án có tiền để vẽ tiếp. Bộ line icon miễn phí là bản nét của chính các hình này.")}
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-              <SiteLink to="di-san/" className={PRIMARY}>{t("See the packs", "Xem các gói")} <ArrowRightIcon className={ARROW} aria-hidden="true" /></SiteLink>
+              <SiteLink to="heritage/" className={PRIMARY}>{t("See the packs", "Xem các gói")} <ArrowRightIcon className={ARROW} aria-hidden="true" /></SiteLink>
               <SiteLink to="tet/" className="text-sm font-medium underline decoration-gold/50 underline-offset-4 transition-colors hover:decoration-gold">{t("New: Tết Đinh Mùi 2027", "Mới: bộ Tết Đinh Mùi 2027")}</SiteLink>
             </div>
           </div>
@@ -370,16 +370,16 @@ function Sponsor() {
       </section>
 
       {/* The details, folded. */}
-      <section id="hoi-dap" aria-labelledby="h-hoi-dap" className="grid scroll-mt-20 gap-8 border-t px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:px-12 lg:py-20">
+      <section id="faq" aria-labelledby="h-faq" className="grid scroll-mt-20 gap-8 border-t px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:px-12 lg:py-20">
         <div className="h-fit lg:sticky lg:top-24">
-          <h2 id="h-hoi-dap" className={H2}>{t("Questions", "Hỏi đáp")}</h2>
+          <h2 id="h-faq" className={H2}>{t("Questions", "Hỏi đáp")}</h2>
           <p className="mt-3 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">
             {t(<>Something else? <a href={book} target={SPONSOR.contact ? undefined : "_blank"} rel="noopener" className={LINK}>Ask on {SPONSOR.contact ? "email" : "GitHub"}</a>.</>,
               <>Còn điều gì khác? <a href={book} target={SPONSOR.contact ? undefined : "_blank"} rel="noopener" className={LINK}>Hỏi qua {SPONSOR.contact ? "email" : "GitHub"}</a>.</>)}
           </p>
         </div>
         <div className="divide-y border-y">
-          <Question id="hai-loai-the" q={t("What is the difference between “Sponsor” and “In kind”?", "Thẻ “Tài trợ” và “Hiện vật” khác nhau thế nào?")}>
+          <Question id="card-types" q={t("What is the difference between “Sponsor” and “In kind”?", "Thẻ “Tài trợ” và “Hiện vật” khác nhau thế nào?")}>
             <p>{t("Every card says which kind it is, so a visitor always knows who is on the page and why.", "Thẻ nào cũng ghi rõ mình thuộc loại nào, để người xem luôn biết ai đang có mặt trên trang và vì sao.")}</p>
             <dl className="mt-4 grid gap-4">
               {([
@@ -394,7 +394,7 @@ function Sponsor() {
             </dl>
           </Question>
 
-          <Question id="noi-quy" q={t("Which products can book a card?", "Sản phẩm nào được đặt thẻ?")}>
+          <Question id="rules" q={t("Which products can book a card?", "Sản phẩm nào được đặt thẻ?")}>
             <p>{t("Products for people who build: tools, APIs, hosting, courses, communities, tech jobs.", "Sản phẩm cho người làm sản phẩm: công cụ, API, hosting, khoá học, cộng đồng, tuyển dụng IT.")}</p>
             <ul className="my-4 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">
               {SAMPLES.map((s) => (
@@ -428,7 +428,7 @@ function Sponsor() {
             ]} />
           </Question>
 
-          <Question id="mien-phi" q={t("Can I help without paying?", "Giúp mà không tốn đồng nào được không?")}>
+          <Question id="free-help" q={t("Can I help without paying?", "Giúp mà không tốn đồng nào được không?")}>
             <ul className="grid gap-2.5">
               <li><a href={REPO} className={LINK}>{t("Star it on GitHub", "Thả sao trên GitHub")}</a>: {t("stars are how other developers find vnlogos.", "sao là cách dev khác tìm ra vnlogos.")}</li>
               <li><b className="font-medium text-foreground">{t("Share it", "Chia sẻ")}</b> {t("with anyone building a Vietnamese app, site or design.", "với ai đang làm app, web hay thiết kế có chất Việt.")}</li>

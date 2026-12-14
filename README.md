@@ -26,7 +26,7 @@
 <p align="center">
   <a href="https://vnlogos.com/"><b>vnlogos.com</b></a> ·
   <a href="https://vnlogos.com/icons/">Line icons</a> ·
-  <a href="https://vnlogos.com/di-san/">Heritage</a> ·
+  <a href="https://vnlogos.com/heritage/">Heritage</a> ·
   <a href="https://vnlogos.com/docs/">Docs</a> ·
   <a href="https://www.npmjs.com/package/vnlogos">npm</a> ·
   <a href="#swift-and-android">Swift &amp; Android</a> ·
@@ -448,7 +448,7 @@ Each entry has its groups (`techCategories` names them), aliases, the brand colo
 - a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package, Vue, Svelte, Swift, Kotlin or plain HTML, and one per tech logo with its versions;
 - the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
 - the industries of the library drawn in dots, one card per group;
-- [Heritage](https://vnlogos.com/di-san/), every province's illustrated icons and seals to browse and buy (see [vnlogos Pro](#vnlogos-pro)), and the [Tết Đinh Mùi 2027](https://vnlogos.com/tet/) page;
+- [Heritage](https://vnlogos.com/heritage/), every province's illustrated icons and seals to browse and buy (see [vnlogos Pro](#vnlogos-pro)), and the [Tết Đinh Mùi 2027](https://vnlogos.com/tet/) page;
 - the [docs](https://vnlogos.com/docs/), a [request page](https://vnlogos.com/request/) for the logo your app is missing, and a [sponsor page](https://vnlogos.com/sponsor/).
 
 Copy buttons still copy where the browser or an embedded view denies the Clipboard API.
@@ -473,7 +473,7 @@ The site has no accounts, cookies or ads. It counts page views, copies and downl
 
 ## vnlogos Pro
 
-The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package. The [Heritage page](https://vnlogos.com/di-san/) shows all 31 provinces, 16 icons and 4 seals each, filtered by area or by what is drawn; open a province to see every drawing with its place, then buy it alone or take the whole set. Payment goes through Polar. `extra/pro/` keeps the catalogue; the watermarked previews are served from a private bucket at `vnlogos.com/art/pro/`.
+The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package. The [Heritage page](https://vnlogos.com/heritage/) shows all 31 provinces, 16 icons and 4 seals each, filtered by area or by what is drawn; open a province to see every drawing with its place, then buy it alone or take the whole set. Payment goes through Polar. `extra/pro/` keeps the catalogue; the watermarked previews are served from a private bucket at `vnlogos.com/art/pro/`.
 
 ## Development
 
@@ -561,7 +561,7 @@ npm install vnlogos                     # dữ liệu, file, data URI, component
 - `<TechLogo tech="python" />` hoặc `npx vnlogos add python react golang`: logo công nghệ, có bản màu, một màu và nền tối. Xem theo nhóm ở mục Công nghệ trên [trang chủ](https://vnlogos.com/vi/#logos?cat=Tech).
 - `<LineIcon icon="khue-van-cac" />`: line icon nhận màu chữ. Xem, đổi màu và copy cả 525 icon ở [trang Line icons](https://vnlogos.com/vi/icons/).
 - Iconify: `vnlogos/iconify` là cả 525 line icon thành một bộ icon Iconify, prefix `vnlogos-lines`, dùng với UnoCSS (`i-vnlogos-lines-khue-van-cac`), Tailwind (`icon-[vnlogos-lines--khue-van-cac]`) hay `@iconify/react`. Xem [phần Iconify](#iconify).
-- Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro): xem đủ 31 tỉnh, mỗi tỉnh 16 icon và 4 con dấu, rồi mua lẻ hoặc cả bộ ở trang [Di sản](https://vnlogos.com/vi/di-san/). Bộ Tết Đinh Mùi 2027 ở [trang Tết](https://vnlogos.com/vi/tet/).
+- Bản minh hoạ màu và con dấu của từng tỉnh là bộ trả phí riêng (vnlogos Pro): xem đủ 31 tỉnh, mỗi tỉnh 16 icon và 4 con dấu, rồi mua lẻ hoặc cả bộ ở trang [Di sản](https://vnlogos.com/vi/heritage/). Bộ Tết Đinh Mùi 2027 ở [trang Tết](https://vnlogos.com/vi/tet/).
 - Muốn ủng hộ dự án? Xem [vnlogos.com/vi/sponsor](https://vnlogos.com/vi/sponsor/): ủng hộ bằng tiền, hoặc thả sao, chia sẻ, gửi yêu cầu logo.
 - Website không có tài khoản, cookie hay quảng cáo; chỉ đếm lượt xem, chép và tải theo từng logo, không biết ai làm ([quyền riêng tư](https://vnlogos.com/vi/privacy/)).
 

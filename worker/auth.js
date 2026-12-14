@@ -1,6 +1,6 @@
-// Signing in with Google or GitHub, so that what a buyer pays for stays in one place (/tai-khoan/).
+// Signing in with Google or GitHub, so that what a buyer pays for stays in one place (/account/).
 // Written by hand on the Web Crypto API, no library:
-//   GET  /auth/google, /auth/github   ?back=/vi/di-san/ (a path of this site): off to the provider, with a
+//   GET  /auth/google, /auth/github   ?back=/vi/heritage/ (a path of this site): off to the provider, with a
 //                                     state, a nonce and a PKCE challenge kept in a signed cookie (vn_oauth,
 //                                     10 minutes, only sent to /auth/)
 //   GET  /auth/callback/<provider>    back from it: checks the state, trades the code (with the PKCE

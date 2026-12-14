@@ -324,7 +324,7 @@ function Skills() {
         </p>
         <PmTabs className="mt-7 max-w-[34em]" cmd={add()} foot={t(<>Adds all four. Pick one with <code>--skill vn-logo</code>.</>, <>Cài cả bốn. Chọn một skill bằng <code>--skill vn-logo</code>.</>)} />
         <div className="mt-5 flex flex-wrap gap-2.5">
-          <a href="#bo-skill" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+          <a href="#the-set" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
             {t("See the four skills", "Xem bốn skill")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </a>
           <a href={SKILLS_TREE} className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
@@ -334,7 +334,7 @@ function Skills() {
         <MotionStrip />
       </section>
 
-      <Section id="bo-skill" eyebrow={t("The set", "Bộ skill")} title={t("One to find, three to draw", "Một skill để tìm, ba skill để vẽ")}
+      <Section id="the-set" eyebrow={t("The set", "Bộ skill")} title={t("One to find, three to draw", "Một skill để tìm, ba skill để vẽ")}
         lead={t("Each skill is a folder: a SKILL.md with the rules and the steps, references the agent reads only when a step needs them, and small scripts that check the work and exit with an error when it falls short.",
           "Mỗi skill là một thư mục: SKILL.md ghi luật và các bước, tài liệu tham khảo agent chỉ đọc khi bước đó cần, và vài script nhỏ kiểm bài, báo lỗi khi chưa đạt.")}>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
@@ -342,7 +342,7 @@ function Skills() {
         </div>
       </Section>
 
-      <Section id="quy-trinh" eyebrow="vn-icon" title={t("Draw from the field, not from memory", "Vẽ từ điền dã, không vẽ theo trí nhớ")}
+      <Section id="process" eyebrow="vn-icon" title={t("Draw from the field, not from memory", "Vẽ từ điền dã, không vẽ theo trí nhớ")}
         lead={t("Ask a model to draw the One Pillar Pagoda and you get a generic pagoda. vn-icon makes the agent work the way an illustrator does, and stop at the points where you should have a say.",
           "Bảo một model vẽ chùa Một Cột, bạn sẽ nhận một ngôi chùa chung chung. vn-icon bắt agent làm như người hoạ sĩ, và dừng lại đúng những chỗ bạn cần được hỏi.")}>
         <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
@@ -370,7 +370,7 @@ function Skills() {
         <PhinDemo />
       </Section>
 
-      <Section id="chuyen-dong" eyebrow="vn-motion" title={t("Five ways to move, each from something real", "Năm kiểu chuyển động, kiểu nào cũng từ vật thật")}
+      <Section id="motion" eyebrow="vn-motion" title={t("Five ways to move, each from something real", "Năm kiểu chuyển động, kiểu nào cũng từ vật thật")}
         lead={t("No JavaScript, no animation library, no loop that runs forever unless it is smoke. Every file honours reduced motion and stays small enough to inline.",
           "Không JavaScript, không thư viện animation, không lặp mãi trừ khói. File nào cũng tôn trọng chế độ giảm chuyển động và đủ nhỏ để nhúng thẳng vào trang.")}>
         <div className="mt-8 overflow-x-auto rounded-2xl border">
@@ -391,7 +391,7 @@ function Skills() {
         </div>
       </Section>
 
-      <Section id="cai-dat" eyebrow={t("Install", "Cài đặt")} title={t("Add them to your agent", "Thêm vào agent của bạn")}>
+      <Section id="install" eyebrow={t("Install", "Cài đặt")} title={t("Add them to your agent", "Thêm vào agent của bạn")}>
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           <div>
             <h3 className="text-[15px] font-semibold">{t("Any agent", "Mọi agent")}</h3>

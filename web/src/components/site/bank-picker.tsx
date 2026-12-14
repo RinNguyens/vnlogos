@@ -1,4 +1,4 @@
-// The banks as logo buttons with a search box, for the pages that make a transfer QR (/qr/, /li-xi/).
+// The banks as logo buttons with a search box, for the pages that make a transfer QR (/qr/, /lucky-money/).
 import { useEffect, useMemo, useRef, useState } from "react"
 import { CheckIcon, SearchIcon } from "lucide-react"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"

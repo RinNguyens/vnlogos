@@ -22,12 +22,12 @@
 //                        that paste HTML: the /payments/ maker's query, drawn by its own code; worker/strip.js
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by hand on /stats/orders/ (worker/sponsor.js)
-//   /api/commission/*    hand-drawn sets ordered on /dat-ve/ (worker/commission.js)
-//   /api/heritage/*      Di sản packs bought by VietQR on /di-san/pay/ (worker/heritage.js)
+//   /api/commission/*    hand-drawn sets ordered on /commission/ (worker/commission.js)
+//   /api/heritage/*      Di sản packs bought by VietQR on /heritage/pay/ (worker/heritage.js)
 //   /api/order           any of those orders for its token holder: the checkout and receipt of the
 //                        order page /order/ (worker/receipt.js)
 //   /auth/*, /api/me     signing in with Google or GitHub, and who is signed in (worker/auth.js)
-//   /api/account/*       what a signed-in buyer owns and their orders, for /tai-khoan/ (worker/account.js)
+//   /api/account/*       what a signed-in buyer owns and their orders, for /account/ (worker/account.js)
 //   /api/claim/*         official brand pages: a DNS TXT token, its check, and the claim mailed to the
 //                        owner, nothing stored (worker/claim.js; closed until claim.json says open)
 //   every page           served from the assets as before; a fetch by an AI crawler (GPTBot, ClaudeBot...)
@@ -77,12 +77,26 @@ export default {
     if (url.pathname.startsWith("/auth/") || url.pathname === "/api/me") return authRoutes(req, env, ctx, url);
     if (url.pathname === "/api/account" || url.pathname.startsWith("/api/account/")) return accountRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
+    const moved = movedPage(url);
+    if (moved) return Response.redirect(moved, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, ctx, url);
     const res = await env.ASSETS.fetch(req);
     aiCrawler(req, env, ctx, url, res);
     return res;
   },
 };
+
+// ---------- Pages that moved ----------
+// Every page path is English, in both languages (/heritage/ and /vi/heritage/); the Vietnamese ones
+// they had until Dec 2026 send old links (mails, order links, shared pages) on, with the rest of the
+// path and the query (?code=…&t=…) kept. A page's anchors moved too; web/src/lib/old-anchors.ts
+// handles those in the browser, since the server never sees a #.
+const MOVED = { "di-san": "heritage", "dat-ve": "commission", "li-xi": "lucky-money", "tai-khoan": "account" };
+export function movedPage(url) {
+  const m = url.pathname.match(/^(\/vi)?\/(di-san|dat-ve|li-xi|tai-khoan)(\/.*)?$/);
+  if (!m) return null;
+  return `${url.origin}${m[1] || ""}/${MOVED[m[2]]}${m[3] || "/"}${url.search}`;
+}
 
 // ---------- AI crawlers ----------
 // Bots of AI companies run no JavaScript, so minkview's script never sees them. A page fetch whose

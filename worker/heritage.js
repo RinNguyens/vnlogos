@@ -6,7 +6,7 @@
 //   GET  /api/heritage/zip      the zip of one of those packs, from the private R2 bucket: by the order's
 //                               code and token, or with no code for a signed-in buyer who owns it
 //
-// Page: /di-san/pay/ (web/src/routes/{-$lang}/di-san/pay.tsx). The owner is mailed the new order, sees
+// Page: /heritage/pay/ (web/src/routes/{-$lang}/heritage/pay.tsx). The owner is mailed the new order, sees
 // the transfer arrive, and marks it paid on /stats/orders/ (confirmPaid in worker/sponsor.js); the
 // page, asking every few seconds, then shows the downloads. Tiers and prices: extra/pro/pro.json (the page shows the same ones); the code prefix:
 // web/src/content/heritage-pay.json. Personal is one province; Commercial and Extended are every
@@ -21,7 +21,7 @@
 // since every province already holds the ones picked one by one.
 //
 // Signed in (worker/auth.js), the order is made in the buyer's account (orders.user_id), and a cart that
-// asks for what the account already has is refused ("owned", with the provinces): /tai-khoan/ lists it.
+// asks for what the account already has is refused ("owned", with the provinces): /account/ lists it.
 
 import pro from "../extra/pro/pro.json";
 import settings from "../web/src/content/heritage-pay.json";

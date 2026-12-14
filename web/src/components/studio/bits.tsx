@@ -149,7 +149,7 @@ export function StudioRail() {
         <p className="mt-3 flex gap-4 font-mono text-[11px] opacity-60"><span><span className="text-[#e7b14c]">●</span> {PAID} {t("Heritage", "Di sản")}</span><span>○ {FREE} {t("free", "miễn phí")}</span></p>
         <h2 className="mt-5 text-xl leading-snug font-semibold tracking-tight text-balance">{t("Line icons stay free. Heritage is one payment.", "Line icon vẫn miễn phí. Di sản trả một lần.")}</h2>
         <p className="mt-2 text-[13px] leading-relaxed text-pretty opacity-70">{t(`Full-colour illustrations and seals of ${EDITIONS.length} provinces, drawn by hand, in SVG and PNG.`, `Minh hoạ màu và con dấu vẽ tay của ${EDITIONS.length} tỉnh, thành, có SVG và PNG.`)}</p>
-        <SiteLink to="di-san/" className="ds-go mt-5 flex h-11 items-center justify-between rounded-full pr-1.5 pl-5 text-sm font-medium">
+        <SiteLink to="heritage/" className="ds-go mt-5 flex h-11 items-center justify-between rounded-full pr-1.5 pl-5 text-sm font-medium">
           {t("Get vnlogos Heritage", "Mua vnlogos Di sản")}<span className="grid size-8 place-items-center rounded-full bg-[#e7b14c] text-[#16130f]"><ArrowRightIcon className="size-4" /></span>
         </SiteLink>
       </section>
@@ -178,7 +178,7 @@ export function StudioRail() {
                 </SponsorLink>
               ))}
               {Array.from({ length: open }, (_, n) => (
-                <SiteLink key={n} to="sponsor/#the-tai-tro" title={price} aria-label={t(`An open sponsor place, ${price}`, `Một chỗ tài trợ còn trống, ${price}`)}
+                <SiteLink key={n} to="sponsor/#card" title={price} aria-label={t(`An open sponsor place, ${price}`, `Một chỗ tài trợ còn trống, ${price}`)}
                   className={cn("group grid h-12 place-items-center rounded-xl border border-dashed border-input text-muted-foreground transition-colors duration-300 hover:border-gold hover:text-gold", (rest.length + open) % 2 === 1 && n === open - 1 && "col-span-2")}>
                   <PlusIcon className="size-4 transition-transform duration-500 group-hover:rotate-90" aria-hidden="true" />
                 </SiteLink>

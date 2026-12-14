@@ -1,6 +1,6 @@
 // Tests for the Worker (worker/index.js, worker/sponsor.js, worker/commission.js, worker/match.js,
 // worker/address.js, worker/orders-admin.js): sponsor-card orders with the buyer's name and email,
-// payments confirmed by the owner on /stats/orders/, the card form, slots, the owner's turn-off link, hand-drawn sets from /dat-ve/ (closed, open, full, paid), the /stats sign-in and /e counter, and
+// payments confirmed by the owner on /stats/orders/, the card form, slots, the owner's turn-off link, hand-drawn sets from /commission/ (closed, open, full, paid), the /stats sign-in and /e counter, and
 // /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
 // /api/address with its search, lists, ward, check, strict input, CORS, limits, use per key and edge
 // cache, /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
@@ -33,7 +33,7 @@ const root = new URL("../", import.meta.url);
 const offer = JSON.parse(readFileSync(new URL("web/src/content/sponsor-offer.json", root), "utf8"));
 const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
 const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
-const worker = (await import(new URL("worker/index.js", root))).default;
+const { default: worker, movedPage } = await import(new URL("worker/index.js", root));
 
 const SITE = "https://vnlogos.com";
 const SECRET = "test-order-secret";
@@ -2213,7 +2213,7 @@ function providerStub({ google, github = GITHUB_PERSON } = {}) {
 }
 
 /** The whole round trip: /auth/<provider>, the provider's page (skipped), the callback. */
-async function signIn(env, provider, { back = "/vi/di-san/", person, code = "good", tamper } = {}) {
+async function signIn(env, provider, { back = "/vi/heritage/", person, code = "good", tamper } = {}) {
   const start = await hit(env, `/auth/${provider}?back=${encodeURIComponent(back)}`);
   const to = new URL(start.headers.get("location"));
   let oauth = jar(start).vn_oauth;
@@ -2228,9 +2228,9 @@ const meOf = async (env, sid) => (await hit(env, "/api/me", { headers: sid ? { c
 test("auth: nothing is offered until the secrets are set", async () => {
   const env = fresh();
   assert.deepEqual(await meOf(env), { user: null, providers: [] });
-  const r = await hit(env, "/auth/google?back=/vi/di-san/");
+  const r = await hit(env, "/auth/google?back=/vi/heritage/");
   assert.equal(r.status, 302);
-  assert.equal(r.headers.get("location"), "/vi/di-san/?signin=off");
+  assert.equal(r.headers.get("location"), "/vi/heritage/?signin=off");
   assert.deepEqual((await meOf(fresh({ ...AUTH, GITHUB_CLIENT_SECRET: "" }))).providers, ["google"]);
   assert.deepEqual((await meOf(fresh({ ...AUTH, AUTH_SECRET: "" }))).providers, [], "no AUTH_SECRET, nothing can be signed");
 });
@@ -2251,7 +2251,7 @@ test("auth: Google sign-in checks state, PKCE and the id token, and keeps only a
   assert.equal(stub.seen[0].body.get("client_secret"), AUTH.GOOGLE_CLIENT_SECRET);
 
   assert.equal(cb.status, 302);
-  assert.equal(back, "/vi/di-san/?signin=ok");
+  assert.equal(back, "/vi/heritage/?signin=ok");
   assert.match(sid, /^[0-9a-f]{64}$/);
   assert.match(rawCookie(cb, "vn_sid"), /; Path=\/; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax$/);
   assert.match(rawCookie(cb, "vn_oauth"), /Max-Age=0/, "the one-time cookie goes");
@@ -2283,7 +2283,7 @@ test("auth: a callback that doesn't match its start signs nobody in", async () =
     await signIn(env, "github", { code: "bad" }),
   ];
   for (const c of cases) {
-    assert.equal(c.back, "/vi/di-san/?signin=fail");
+    assert.equal(c.back, "/vi/heritage/?signin=fail");
     assert.equal(c.sid, undefined);
   }
   // No cookie at all, a state from another start, a provider that differs from the start, too late.
@@ -2308,14 +2308,14 @@ test("auth: back only goes to a path of this site", async () => {
   for (const evil of ["https://evil.example/", "//evil.example/", "/\\evil.example", "javascript:alert(1)", `/${"a".repeat(400)}`]) {
     assert.equal((await signIn(env, "google", { back: evil })).back, "/?signin=ok", evil);
   }
-  assert.equal((await signIn(env, "google", { back: "/vi/di-san/pay/?x=1#gio" })).back, "/vi/di-san/pay/?x=1&signin=ok#gio");
+  assert.equal((await signIn(env, "google", { back: "/vi/heritage/pay/?x=1#gio" })).back, "/vi/heritage/pay/?x=1&signin=ok#gio");
 });
 
 test("auth: GitHub with the same verified email is the same user; an unverified one is not", async () => {
   const env = fresh(AUTH);
   const g = await signIn(env, "google");
   const h = await signIn(env, "github");
-  assert.equal(h.back, "/vi/di-san/?signin=ok");
+  assert.equal(h.back, "/vi/heritage/?signin=ok");
   const [, user] = h.stub.seen.filter((x) => x.u === "https://api.github.com/user");
   assert.equal(user, undefined, "one /user call");
   const gh = h.stub.seen.find((x) => x.u === "https://api.github.com/user");
@@ -2517,4 +2517,19 @@ test("account: deleting it removes the user, its providers and sessions; the ord
   assert.deepEqual([lib.packs.length, lib.orders.length], [0, 0], "signing in again is a new, empty account");
   const again = await hit(env, "/api/account/claim", { method: "POST", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${back.sid}` }, body: JSON.stringify({ code: o.code, token: o.token }) });
   assert.deepEqual(await again.json(), { claimed: 1 }, "the old order can be kept in it again by its link");
+});
+
+test("pages that moved to English paths send old links on, with the rest of the path and the query", async () => {
+  const env = fresh();
+  const at = async (path) => { const r = await hit(env, path); return [r.status, r.headers.get("location")]; };
+  assert.deepEqual(await at("/di-san/"), [301, `${SITE}/heritage/`]);
+  assert.deepEqual(await at("/di-san"), [301, `${SITE}/heritage/`]);
+  assert.deepEqual(await at("/vi/di-san/ha-noi/"), [301, `${SITE}/vi/heritage/ha-noi/`]);
+  assert.deepEqual(await at("/vi/di-san/pay/?code=VNH123456&t=abc"), [301, `${SITE}/vi/heritage/pay/?code=VNH123456&t=abc`]);
+  assert.deepEqual(await at("/dat-ve/pay/?code=VNV1&t=x"), [301, `${SITE}/commission/pay/?code=VNV1&t=x`]);
+  assert.deepEqual(await at("/vi/li-xi/"), [301, `${SITE}/vi/lucky-money/`]);
+  assert.deepEqual(await at("/tai-khoan/"), [301, `${SITE}/account/`]);
+  assert.equal(movedPage(new URL(`${SITE}/di-sanx/`)), null, "only whole path segments");
+  assert.equal(movedPage(new URL(`${SITE}/logo/di-san/`)), null);
+  assert.equal(movedPage(new URL(`${SITE}/studio/li-xi/`)), null, "component pages keep their names");
 });

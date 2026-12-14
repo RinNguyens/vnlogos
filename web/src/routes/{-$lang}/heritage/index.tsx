@@ -1,7 +1,7 @@
-// /di-san/ and /vi/di-san/: the Di sản shop. Every province as a card (its 16 drawings on one
+// /heritage/ and /vi/heritage/: the Di sản shop. Every province as a card (its 16 drawings on one
 // cover), filtered by area or by what is drawn, then the three packs and what is in them.
-// Each card opens /di-san/<id>/ with every drawing and seal, and adds its province to the cart
-// (@/lib/heritage-cart; the bar at the bottom goes to /di-san/pay/). Behind the title, the face of a
+// Each card opens /heritage/<id>/ with every drawing and seal, and adds its province to the cart
+// (@/lib/heritage-cart; the bar at the bottom goes to /heritage/pay/). Behind the title, the face of a
 // bronze drum turns, its sun bumping each time the cart changes. Data: @/content/heritage.
 import { useState, type ReactNode } from "react"
 import { createFileRoute } from "@tanstack/react-router"
@@ -21,11 +21,11 @@ import { useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-export const Route = createFileRoute("/{-$lang}/di-san/")({
+export const Route = createFileRoute("/{-$lang}/heritage/")({
   head: ({ params }) => {
     const vi = params.lang === "vi"
     return seo({
-      lang: vi ? "vi" : "en", path: "di-san/",
+      lang: vi ? "vi" : "en", path: "heritage/",
       title: vi ? `Bộ icon Di sản vẽ tay của ${EDITIONS.length} tỉnh, thành · vnlogos` : `Heritage: hand-drawn icons of ${EDITIONS.length} Vietnamese provinces · vnlogos`,
       description: vi
         ? `Icon minh hoạ màu và con dấu của ${EDITIONS.length} tỉnh, thành Việt Nam, vẽ tay: ${ICON_COUNT} icon, ${SEAL_COUNT} con dấu, SVG và PNG nền trong suốt. Xem đủ từng bộ rồi mua một tỉnh từ ${vnd(fromPrice)}, hoặc cả bộ cho dự án thương mại.`
@@ -109,10 +109,10 @@ function Shop() {
           ))}
         </dl>
         <div className="mt-7 flex flex-wrap gap-2.5">
-          <a href="#tinh" className="ds-press ds-shine inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+          <a href="#provinces" className="ds-press ds-shine inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
             {t("Pick a province", "Chọn tỉnh")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </a>
-          <a href="#goi" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
+          <a href="#packs" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
             {t("Compare the packs", "So sánh các gói")}
           </a>
           <SiteLink to="tet/" className="inline-flex h-10 items-center gap-2 rounded-lg border border-gold/60 bg-card px-4 text-sm font-medium transition-colors hover:bg-muted">
@@ -121,8 +121,8 @@ function Shop() {
         </div>
       </section>
 
-      <section id="tinh" aria-labelledby="h-tinh" className="scroll-mt-16 border-t px-5 py-12 sm:px-8 lg:px-12">
-        <h2 id="h-tinh" className="sr-only">{t("Provinces", "Các tỉnh, thành")}</h2>
+      <section id="provinces" aria-labelledby="h-provinces" className="scroll-mt-16 border-t px-5 py-12 sm:px-8 lg:px-12">
+        <h2 id="h-provinces" className="sr-only">{t("Provinces", "Các tỉnh, thành")}</h2>
         <div className="z-10 -mx-5 sm:sticky sm:top-15 flex flex-wrap items-center gap-3 border-b bg-background/90 px-5 py-3 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
           <InputGroup className="h-10 max-w-[380px] flex-[1_1_260px] bg-card">
             <InputGroupAddon><SearchIcon /></InputGroupAddon>
@@ -165,7 +165,7 @@ function Shop() {
         <p className="mt-8 font-mono text-[11px] text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
       </section>
 
-      <Section id="goi" eyebrow={t("Packs", "Các gói")} title={t("One province, or every province", "Một tỉnh, hay mọi tỉnh")}>
+      <Section id="packs" eyebrow={t("Packs", "Các gói")} title={t("One province, or every province", "Một tỉnh, hay mọi tỉnh")}>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {TIERS.map((tier) => {
             const one = tier === personalTier
@@ -183,7 +183,7 @@ function Shop() {
                   const cls = cn("mt-5 flex h-9 items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors",
                     featured ? "bg-primary text-primary-foreground hover:bg-primary/85" : "border bg-background hover:bg-muted")
                   const label = <>{one ? t("Pick a province", "Chọn tỉnh") : t("Buy", "Mua")} <ArrowRightIcon className="size-4" aria-hidden="true" /></>
-                  return one ? <a href="#tinh" className={cls}>{label}</a> : <SiteLink to={payPath(tier)} className={cls}>{label}</SiteLink>
+                  return one ? <a href="#provinces" className={cls}>{label}</a> : <SiteLink to={payPath(tier)} className={cls}>{label}</SiteLink>
                 })()}
               </div>
             )
@@ -230,7 +230,7 @@ function Card({ e, hits }: { e: Edition; hits: Edition["icons"] }) {
   const picked = useCart().editions.includes(e.id)
   return (
     <li className={cn("ds-lift group flex flex-col overflow-hidden rounded-2xl border bg-card hover:border-gold/60", picked && "border-gold ring-1 ring-gold/40")}>
-      <SiteLink to={`di-san/${e.id}/`} className="block flex-1 p-3 pb-0">
+      <SiteLink to={`heritage/${e.id}/`} className="block flex-1 p-3 pb-0">
         <img src={coverSrc(e)} alt={t(`The 16 drawings of ${e.short}`, `16 hình của bộ ${e.short}`)} width={670} height={670} loading="lazy" decoding="async"
           className="aspect-square w-full rounded-xl bg-muted/40" />
         <div className="px-1.5 pt-3.5">
@@ -245,7 +245,7 @@ function Card({ e, hits }: { e: Edition; hits: Edition["icons"] }) {
         </div>
       </SiteLink>
       <div className="flex items-center gap-2 p-4 pt-3.5">
-        <SiteLink to={`di-san/${e.id}/`} className="ds-press inline-flex h-9 flex-1 items-center justify-center rounded-lg border bg-background text-[13.5px] font-medium transition-colors hover:bg-muted">
+        <SiteLink to={`heritage/${e.id}/`} className="ds-press inline-flex h-9 flex-1 items-center justify-center rounded-lg border bg-background text-[13.5px] font-medium transition-colors hover:bg-muted">
           {t("See all", "Xem cả bộ")}
         </SiteLink>
         <AddButton id={e.id} className="flex-1" />

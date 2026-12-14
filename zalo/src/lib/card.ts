@@ -1,6 +1,6 @@
 // Turning a card's SVG into a picture, and what the mini app does with the picture. The SVG comes
 // from the website's own layouts (web/src/lib/stand.ts and lixi.ts), so the card here is the card
-// on vnlogos.com/qr/ and /li-xi/.
+// on vnlogos.com/qr/ and /lucky-money/.
 //
 // Privacy, as on the website: the account number is drawn on the phone and goes to no server.
 // The picture leaves the app only when the person taps save (to their own photo library) or send

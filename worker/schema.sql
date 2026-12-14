@@ -8,8 +8,8 @@
 -- a secret token that opens the after-payment form. `name` and `email` are the buyer's, asked before
 -- the QR. The owner marks it paid on /stats/orders/ once the transfer is in (`paid` = `amount` then).
 -- `kind` is what was bought: 'sponsor' (a card; `days` it runs), 'commission' (a hand-drawn set
--- from /dat-ve/, code VNV + 6 digits; `days` is the turnaround in working days) or 'heritage' (a Di
--- sản pack from /di-san/pay/, code VNH + 6 digits; `days` is 0). A database made
+-- from /commission/, code VNV + 6 digits; `days` is the turnaround in working days) or 'heritage' (a Di
+-- sản pack from /heritage/pay/, code VNH + 6 digits; `days` is 0). A database made
 -- before December 2026 gets the column from worker/migrations/2026-12-commission.sql, run once, and
 -- `name` and `email` from worker/migrations/2026-12-buyer.sql, run once, and `user_id` from
 -- worker/migrations/2026-12-accounts.sql.
@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS sponsor_packs (
   PRIMARY KEY (code, edition)
 );
 
--- The brief of a hand-drawn set (/dat-ve/, worker/commission.js), one per commission order: the
+-- The brief of a hand-drawn set (/commission/, worker/commission.js), one per commission order: the
 -- package, what to draw, up to five reference links, and the email the files go to. Nothing else
 -- about the buyer. Cleared by hand once the files are delivered (see the migration file).
 CREATE TABLE IF NOT EXISTS commissions (
@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS commissions (
   created  TEXT NOT NULL
 );
 
--- A Di sản pack bought by VietQR (/di-san/pay/, worker/heritage.js), one per order of kind 'heritage'
+-- A Di sản pack bought by VietQR (/heritage/pay/, worker/heritage.js), one per order of kind 'heritage'
 -- (code VNH + 6 digits): the tier from extra/pro/pro.json, the province for Personal (NULL for the
 -- tiers that open every province), and how many zips were downloaded. Nothing about the buyer.
 CREATE TABLE IF NOT EXISTS heritage_orders (
@@ -110,7 +110,7 @@ CREATE TABLE IF NOT EXISTS heritage_items (
 CREATE INDEX IF NOT EXISTS heritage_items_code ON heritage_items (code);
 
 -- ---------- Accounts (worker/auth.js) ----------
--- Signing in with Google or GitHub, to keep what was bought in one place (/tai-khoan/). A person is a
+-- Signing in with Google or GitHub, to keep what was bought in one place (/account/). A person is a
 -- user; each provider account they signed in with is an identity of that user. Two providers with the
 -- same verified email are the same user. `email` is only ever a verified one ('' when no provider gave
 -- one). No password, no picture, no token from the provider is kept.

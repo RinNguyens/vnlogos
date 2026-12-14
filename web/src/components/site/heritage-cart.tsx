@@ -20,7 +20,7 @@ export function AddButton({ id, className }: { id: string; className?: string })
   const name = editionById.get(id)?.short ?? id
   if (owns(lib, id)) {
     return (
-      <SiteLink to="tai-khoan/" className={cn("inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-gold/60 text-[13px] font-medium text-gold", className)}>
+      <SiteLink to="account/" className={cn("inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-gold/60 text-[13px] font-medium text-gold", className)}>
         <CheckIcon className="size-4" aria-hidden="true" />{t("Bought · download", "Đã mua · tải về")}
       </SiteLink>
     )
@@ -28,7 +28,7 @@ export function AddButton({ id, className }: { id: string; className?: string })
   if (!personalTier) return <span className={cn("inline-flex h-9 items-center justify-center rounded-lg border text-[13px] text-muted-foreground", className)}>{t("Coming soon", "Sắp mở bán")}</span>
   if (c.all) {
     return (
-      <SiteLink to="di-san/pay/" className={cn("inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-gold/60 text-[13px] font-medium text-gold", className)}>
+      <SiteLink to="heritage/pay/" className={cn("inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-gold/60 text-[13px] font-medium text-gold", className)}>
         <CheckIcon className="size-4" aria-hidden="true" />{t("In your all-province pack", "Có trong gói mọi tỉnh")}
       </SiteLink>
     )
@@ -75,7 +75,7 @@ export function CartBar() {
           </p>
         </div>
         <span key={sum} className={`ds-b${n % 2} inline-block text-[20px] font-bold tracking-tight tabular-nums`}>{vnd(sum)}</span>
-        <SiteLink to="di-san/pay/" className="ds-press ds-shine inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[14px] font-semibold text-primary-foreground hover:bg-primary/85">
+        <SiteLink to="heritage/pay/" className="ds-press ds-shine inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[14px] font-semibold text-primary-foreground hover:bg-primary/85">
           {t("Cart and pay", "Xem giỏ và trả tiền")} <ArrowRightIcon className="size-4" aria-hidden="true" />
         </SiteLink>
       </div>
@@ -90,7 +90,7 @@ export function CartLink() {
   const n = count(c)
   if (!n) return null
   return (
-    <SiteLink to="di-san/pay/" aria-label={t(`Cart, ${n} in it`, `Giỏ, có ${n}`)}
+    <SiteLink to="heritage/pay/" aria-label={t(`Cart, ${n} in it`, `Giỏ, có ${n}`)}
       className="ds-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-gold/70 px-2.5 text-[13px] font-medium">
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /></svg>
       <span key={n} className={`ds-b${n % 2} inline-flex min-w-5 items-center justify-center rounded-full bg-gold px-1.5 font-mono text-[11px] text-background`}>{n}</span>

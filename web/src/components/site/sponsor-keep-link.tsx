@@ -1,4 +1,4 @@
-// The order's manage link (/sponsor/done/?code=…&t=…, or /dat-ve/pay/ for a hand-drawn set) with a copy
+// The order's manage link (/sponsor/done/?code=…&t=…, or /commission/pay/ for a hand-drawn set) with a copy
 // button. No email carries it (worker/sponsor.js), so the pay and done pages show it for the buyer to keep.
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { useState } from "react"
@@ -6,7 +6,7 @@ import { copyText } from "@/lib/actions"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-/** `path` is the page the link opens (the sponsor card's by default; /dat-ve/pay/ for a hand-drawn set). */
+/** `path` is the page the link opens (the sponsor card's by default; /commission/pay/ for a hand-drawn set). */
 export function KeepLink({ code, token, note, className, path = "sponsor/done/" }: { code: string; token: string; note?: React.ReactNode; className?: string; path?: string }) {
   const t = useT()
   const lang = useLang()

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One cover per Di sản province for the /di-san/ page: its 16 watermarked previews on a 4 × 4 grid.
+"""One cover per Di sản province for the /heritage/ page: its 16 watermarked previews on a 4 × 4 grid.
 
     python3 -P scripts/art-covers.py          then  node scripts/art-push.mjs --only art
 

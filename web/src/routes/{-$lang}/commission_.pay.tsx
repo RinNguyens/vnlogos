@@ -1,4 +1,4 @@
-// /dat-ve/pay/?code=VNV…&t=…: where an order for a hand-drawn set used to be paid. The order page
+// /commission/pay/?code=VNV…&t=…: where an order for a hand-drawn set used to be paid. The order page
 // (/order/, web/src/routes/{-$lang}/order.tsx) does that now, for every kind of order; this page sends
 // links saved before it there, and with no link, this browser's last order. Prerendered empty and noindex.
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
@@ -9,11 +9,11 @@ import { savedCommission } from "@/lib/commission-api"
 import { href, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 
-export const Route = createFileRoute("/{-$lang}/dat-ve_/pay")({
+export const Route = createFileRoute("/{-$lang}/commission_/pay")({
   head: ({ params }) => {
     const vi = params.lang === "vi"
     return seo({
-      lang: vi ? "vi" : "en", path: "dat-ve/pay/", noindex: true,
+      lang: vi ? "vi" : "en", path: "commission/pay/", noindex: true,
       title: vi ? "Thanh toán đơn đặt vẽ · vnlogos" : "Pay for a commissioned set · vnlogos",
       description: vi ? "Quét VietQR để thanh toán đơn đặt vẽ riêng." : "Scan the VietQR code to pay for a commissioned set.",
     })
@@ -36,13 +36,13 @@ function Pay() {
 
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x px-5 py-12 sm:px-8 lg:px-12">
-      <SiteLink to="dat-ve/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <SiteLink to="commission/" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" aria-hidden="true" /> {t("Commission a drawing", "Đặt vẽ riêng")}
       </SiteLink>
       {missing ? (
         <p className="mt-8 max-w-[34em] text-[14.5px] leading-relaxed text-muted-foreground">
-          {t(<>No order here. Open the link you saved, or <SiteLink to="dat-ve/#dat" className="text-foreground underline underline-offset-3">send a brief</SiteLink>.</>,
-            <>Không có đơn nào ở đây. Mở link bạn đã lưu, hoặc <SiteLink to="dat-ve/#dat" className="text-foreground underline underline-offset-3">gửi brief mới</SiteLink>.</>)}
+          {t(<>No order here. Open the link you saved, or <SiteLink to="commission/#order" className="text-foreground underline underline-offset-3">send a brief</SiteLink>.</>,
+            <>Không có đơn nào ở đây. Mở link bạn đã lưu, hoặc <SiteLink to="commission/#order" className="text-foreground underline underline-offset-3">gửi brief mới</SiteLink>.</>)}
         </p>
       ) : (
         <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Opening your order…", "Đang mở đơn…")}</p>

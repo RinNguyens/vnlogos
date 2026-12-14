@@ -1,10 +1,10 @@
-// Settings for Đặt vẽ riêng (/dat-ve/, web/src/routes/{-$lang}/dat-ve.tsx): a hand-drawn line-icon
+// Settings for Đặt vẽ riêng (/commission/, web/src/routes/{-$lang}/commission.tsx): a hand-drawn line-icon
 // set or seal, ordered from Rin and paid by VietQR. The numbers live in commission.json, which the
 // Worker (worker/commission.js) reads too, so the page and the payment always agree.
 //
 // PROPOSED VALUES: Rin has not set prices, turnaround or the monthly cap yet. Change them in
 // commission.json. With `open: false` (now):
-//   - /dat-ve/ is noindex, out of the sitemap (scripts/web-assets.mjs) and not linked from the site;
+//   - /commission/ is noindex, out of the sitemap (scripts/web-assets.mjs) and not linked from the site;
 //   - the page shows "Sắp mở / Opening soon" with a link to /request/ instead of the order form,
 //     and prices are marked as planned;
 //   - the Worker refuses every order, and /privacy/ says nothing about it.

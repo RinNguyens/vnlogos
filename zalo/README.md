@@ -3,7 +3,7 @@
 A Zalo Mini App with the two vnlogos tools people use on their phones:
 
 - **Bảng QR** (the shop QR stand, as on [vnlogos.com/qr/](https://vnlogos.com/qr/)): pick a bank, type the account number and the shop name, get an A6 stand with the bank's logo, a VietQR code and a plain, province or Tết frame. Save it to the photo library and print it.
-- **Lì xì** (the lì xì card, as on [vnlogos.com/li-xi/](https://vnlogos.com/li-xi/)): bank, account, a Tết wish and an optional amount on a red and gold 9:16 card framed with the 16 free Tết line icons. Send it into a Zalo chat, or save it.
+- **Lì xì** (the lì xì card, as on [vnlogos.com/lucky-money/](https://vnlogos.com/lucky-money/)): bank, account, a Tết wish and an optional amount on a red and gold 9:16 card framed with the 16 free Tết line icons. Send it into a Zalo chat, or save it.
 
 The UI is Vietnamese. Any Vietnamese banking app scans the codes.
 
@@ -67,7 +67,7 @@ zalo/
   app-config.json        Zalo app settings (title, header)
   scripts/assets.mjs     builds src/generated/ from the repo
   src/pages/qr.tsx       the QR stand
-  src/pages/li-xi.tsx    the lì xì card
+  src/pages/lucky-money.tsx    the lì xì card
   src/lib/banks.ts       bundled banks, logos and frames
   src/lib/card.ts        SVG to PNG; save and share through zmp-sdk
   src/lib/store.ts       nativeStorage, on the phone only

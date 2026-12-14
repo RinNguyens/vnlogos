@@ -1,4 +1,4 @@
-// The browser side of Đặt vẽ riêng (/dat-ve/): talks to worker/commission.js on the same origin
+// The browser side of Đặt vẽ riêng (/commission/): talks to worker/commission.js on the same origin
 // (in `pnpm dev`, Vite proxies /api to `wrangler dev`). The order's code and token are kept in
 // localStorage, so a reload or a closed tab comes back to the same payment.
 import { ApiError } from "@/lib/sponsor-api"

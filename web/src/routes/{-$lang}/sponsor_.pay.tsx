@@ -94,7 +94,7 @@ function Pay() {
 
   return (
     <main id="main" className="mx-auto max-w-[1180px] border-x px-5 py-12 sm:px-8 lg:px-12">
-      <SiteLink to="sponsor/#the-tai-tro" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <SiteLink to="sponsor/#card" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" aria-hidden="true" /> {t("Sponsor card", "Thẻ tài trợ")}
       </SiteLink>
       <h1 className="mt-4 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{t("Pay for a sponsor card", "Thanh toán thẻ tài trợ")}</h1>

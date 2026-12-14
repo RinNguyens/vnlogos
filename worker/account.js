@@ -1,4 +1,4 @@
-// What a signed-in buyer has (worker/auth.js signs them in), for /tai-khoan/:
+// What a signed-in buyer has (worker/auth.js signs them in), for /account/:
 //   GET  /api/account/library   the Di sản packs they own, each with the tier it was bought at (download:
 //                               /api/heritage/zip?e=<id>, by session), every order in the account, and how
 //                               many paid orders made with their verified email are not in it yet
