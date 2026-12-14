@@ -3,12 +3,13 @@
 // run by the hourly cron (index.js scheduled()), each a little at a time to stay under a Worker's
 // subrequest limit:
 //
-//   embed    Cloudflare's own logs of vnlogos.com, read through the GraphQL Analytics API
-//            (httpRequestsAdaptiveGroups, 30 days kept on every plan): requests for /logos/, /svg/,
-//            /thumbs/ and /r/ files whose Referer is another site. Those files skip the Worker, so this
-//            is the only place that sees them. Kept per site and UTC day: the Referer's host and path
-//            (no query, no fragment), the file asked for, the visitor's country, and the count. No IP,
-//            no browser string, nothing that tells one visitor from another.
+//   embed    Files fetched from other sites. Cloudflare's Free plan does not hand out the Referer of
+//            past requests, so a Transform Rule on the zone (worker/README.md) rewrites a request for
+//            /logos/, /svg/, /thumbs/ or /r/ whose Referer is another site to /_ref/<path>. Only those
+//            reach the Worker: countEmbed() below writes one data point (the Referer's host and path,
+//            no query, no fragment; the file; the visitor's country) to Analytics Engine
+//            (dataset vnlogos_refs) and serves the file as usual. The cron sums them per UTC day. No
+//            IP, no browser string, nothing that tells one visitor from another.
 //   github   GitHub code search, once a day: public repositories whose package.json, requirements.txt
 //            or pyproject.toml names vnlogos, or whose code links cdn.jsdelivr.net/npm/vnlogos,
 //            unpkg.com/vnlogos or vnlogos.com/logos. Then each repository's public details (stars,
@@ -26,12 +27,11 @@
 // Tables: usedby_* in schema.sql (and migrations/2026-12-usedby.sql for a database made before them).
 
 const PRIVATE = { "cache-control": "private, no-store", "x-robots-tag": "noindex", "referrer-policy": "no-referrer" };
-const LAUNCH = "2026-11-29";
 const OWNER = "rinnguyens";
 const UA = "vnlogos-usedby/1.0 (+https://vnlogos.com/privacy/)";
 const DAY = 864e5;
 const KEEP_DAYS = 30;
-// Per cron run: Cloudflare days fetched, repositories looked up, sites opened.
+// Per cron run: older days of /_ref/ counts read (today is read on every run), repositories looked up, sites opened.
 const PER_RUN = { days: 3, repos: 8, sites: 8 };
 const RECHECK = 7 * DAY;
 const FILES = /^\/(logos|svg|thumbs|r)\//;
@@ -66,56 +66,58 @@ export function siteKey(host, path = "/") {
 /** A Referer path as kept: no query or fragment, no trailing junk, at most 200 characters. */
 export const cleanPath = (p) => (String(p || "/").split(/[?#]/)[0] || "/").slice(0, 200);
 
-// ---------- Cloudflare: files fetched from other sites ----------
+// ---------- Files fetched from other sites ----------
 
-let zoneId;
-async function gql(env, query, variables) {
-  if (!env.CF_API_TOKEN) throw new Error("Set the CF_API_TOKEN secret (Zone › Analytics › Read)");
-  const auth = { authorization: `Bearer ${env.CF_API_TOKEN}`, "content-type": "application/json" };
-  zoneId ||= env.CF_ZONE_ID || (await (await fetch("https://api.cloudflare.com/client/v4/zones?name=vnlogos.com", { headers: auth })).json()).result?.[0]?.id;
-  if (!zoneId) throw new Error("Zone not found: give the token Zone › Zone › Read, or set CF_ZONE_ID");
-  const r = await fetch("https://api.cloudflare.com/client/v4/graphql", { method: "POST", headers: auth, body: JSON.stringify({ query, variables: { z: zoneId, ...variables } }) });
-  const j = await r.json();
-  if (j.errors?.length) throw new Error(j.errors[0].message);
-  return j.data?.viewer?.zones?.[0] || {};
+const REFS = "vnlogos_refs";
+// The day the /_ref/ counter went live: nothing to read before it.
+export const REF_START = "2026-12-14";
+
+/** /_ref/<file>: count it if the Referer is another site, then serve <file> as if asked for directly. */
+export function countEmbed(req, env, url) {
+  const file = url.pathname.slice(5);
+  if (!FILES.test(file)) return new Response("Not found", { status: 404 });
+  const ref = (() => { try { return new URL(req.headers.get("referer") || ""); } catch { return null; } })();
+  if (ref && /^https?:$/.test(ref.protocol) && siteKey(ref.hostname, ref.pathname)) {
+    env.REFS?.writeDataPoint({
+      blobs: [ref.hostname.toLowerCase().slice(0, 100), cleanPath(ref.pathname), file.slice(0, 200), String(req.cf?.country || "")],
+      doubles: [1],
+      indexes: [siteKey(ref.hostname, ref.pathname).slice(0, 96)],
+    });
+  }
+  const to = new URL(url);
+  to.pathname = file;
+  return env.ASSETS.fetch(new Request(to, req));
 }
 
-// One UTC day, in two reads: by Referer page and file, then by Referer host and country.
-const Q_FILES = (dims) => `query($z:String!,$a:Time!,$b:Time!){viewer{zones(filter:{zoneTag:$z}){g:httpRequestsAdaptiveGroups(limit:8000,filter:{datetime_geq:$a,datetime_lt:$b,clientRefererHost_neq:"",OR:[{clientRequestPath_like:"/logos/%"},{clientRequestPath_like:"/svg/%"},{clientRequestPath_like:"/thumbs/%"},{clientRequestPath_like:"/r/%"}]},orderBy:[count_DESC]){count dimensions{${dims}}}}}}`;
-
+/** One UTC day of /_ref/ counts from Analytics Engine: rows of { host, page, file, cc, n }. */
 export async function fetchDay(env, day) {
-  const vars = { a: `${day}T00:00:00Z`, b: `${dayBefore(day, -1)}T00:00:00Z` };
-  // clientRefererPath is asked for first; if this zone's dataset lacks it, the host alone will do.
-  let files, withPath = true;
-  try { files = (await gql(env, Q_FILES("clientRefererHost clientRefererPath clientRequestPath"), vars)).g || []; }
-  catch (e) {
-    if (!/clientRefererPath/i.test(String(e.message))) throw e;
-    withPath = false;
-    files = (await gql(env, Q_FILES("clientRefererHost clientRequestPath"), vars)).g || [];
-  }
-  const countries = (await gql(env, Q_FILES("clientRefererHost clientRefererPath clientCountryName").replace(withPath ? "" : " clientRefererPath", ""), vars)).g || [];
-  return { files, countries, withPath };
+  if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) throw new Error("Set the CF_ACCOUNT_ID and CF_API_TOKEN secrets (Account › Analytics › Read)");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`bad day ${day}`);
+  const q = `SELECT blob1 AS host, blob2 AS page, blob3 AS file, blob4 AS cc, SUM(_sample_interval) AS n FROM ${REFS}
+    WHERE timestamp >= toDateTime('${day} 00:00:00') AND timestamp < toDateTime('${dayBefore(day, -1)} 00:00:00')
+    GROUP BY host, page, file, cc ORDER BY n DESC LIMIT 20000 FORMAT JSON`;
+  const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, {
+    method: "POST", headers: { authorization: `Bearer ${env.CF_API_TOKEN}` }, body: q,
+  });
+  const text = await r.text();
+  // A dataset nobody has written to yet does not exist: that is an empty day, not an error.
+  if (!r.ok) { if (/unknown table|does not exist|not found/i.test(text)) return []; throw new Error(`Analytics Engine ${r.status}: ${text.slice(0, 160)}`); }
+  return (JSON.parse(text).data || []).map((x) => ({ host: x.host, page: x.page, file: x.file, cc: x.cc, n: Number(x.n) || 0 }));
 }
 
 /** Folds one day's rows into per-site totals: { key: { files: {path: n}, pages: {path: n}, countries: {cc: n} } }. */
-export function foldDay({ files, countries }) {
+export function foldDay(rows) {
   const sites = new Map();
-  const site = (k) => sites.get(k) || (sites.set(k, { files: {}, pages: {}, countries: {} }), sites.get(k));
-  for (const g of files) {
-    const d = g.dimensions || {};
-    const key = siteKey(d.clientRefererHost, d.clientRefererPath);
-    if (!key || !FILES.test(d.clientRequestPath || "")) continue;
-    const s = site(key), n = Number(g.count) || 0;
-    s.files[d.clientRequestPath] = (s.files[d.clientRequestPath] || 0) + n;
-    const page = d.clientRefererPath != null ? `${key.startsWith("github:") ? "" : String(d.clientRefererHost).toLowerCase()}${cleanPath(d.clientRefererPath)}` : null;
-    if (page) s.pages[page] = (s.pages[page] || 0) + n;
-  }
-  for (const g of countries) {
-    const d = g.dimensions || {};
-    const key = siteKey(d.clientRefererHost, d.clientRefererPath);
-    if (!key || !sites.has(key)) continue;
-    const s = sites.get(key), cc = d.clientCountryName || "XX";
-    s.countries[cc] = (s.countries[cc] || 0) + (Number(g.count) || 0);
+  for (const r of rows) {
+    const key = siteKey(r.host, r.page);
+    if (!key || !FILES.test(r.file || "") || !(r.n > 0)) continue;
+    if (!sites.has(key)) sites.set(key, { files: {}, pages: {}, countries: {} });
+    const s = sites.get(key);
+    s.files[r.file] = (s.files[r.file] || 0) + r.n;
+    const page = `${key.startsWith("github:") ? "" : String(r.host).toLowerCase()}${cleanPath(r.page)}`;
+    s.pages[page] = (s.pages[page] || 0) + r.n;
+    const cc = r.cc || "XX";
+    s.countries[cc] = (s.countries[cc] || 0) + r.n;
   }
   return sites;
 }
@@ -148,12 +150,13 @@ function upsertSite(env, key, source, day, extra = {}) {
 }
 
 async function cfJob(env, log) {
-  const end = dayBefore(today());
+  const now = today();
   const want = [];
-  for (let d = end; d >= LAUNCH && want.length < KEEP_DAYS; d = dayBefore(d)) want.push(d);
+  for (let d = dayBefore(now); d >= REF_START && want.length < KEEP_DAYS; d = dayBefore(d)) want.push(d);
   const done = new Set((await env.DB.prepare("SELECT job FROM usedby_runs WHERE job LIKE 'cf:%'").all()).results.map((r) => r.job.slice(3)));
-  // Yesterday is read again on the next day too, in case late requests reached the logs.
-  const todo = want.filter((d) => !done.has(d) || d === end).slice(0, PER_RUN.days);
+  // Today on every run, so a new site shows within the hour; yesterday once more, for its last hours;
+  // then any older day not read yet.
+  const todo = [now, ...want.filter((d, i) => i === 0 || !done.has(d))].slice(0, PER_RUN.days + 1);
   for (const day of todo) {
     const sites = foldDay(await fetchDay(env, day));
     await storeDay(env, day, sites);
@@ -372,7 +375,7 @@ async function report(env, only) {
   const by = (list) => { const m = new Map(); for (const r of list.results) (m.get(r.key) || m.set(r.key, []).get(r.key)).push(r); return m; };
   const D = by(daily), F = by(files), P = by(pages), C = by(countries);
   return {
-    generated: new Date().toISOString(), from, to: dayBefore(today()),
+    generated: new Date().toISOString(), from, to: today(),
     runs: Object.fromEntries(runs.results.map((r) => [r.job.startsWith("cf:") ? "cf" : r.job, { at: r.at, note: r.note, day: r.job.startsWith("cf:") ? r.job.slice(3) : undefined }])),
     sites: sites.results.map((s) => {
       const days = (D.get(s.key) || []).map((r) => ({ d: r.day, n: r.n })).sort((a, b) => (a.d < b.d ? -1 : 1));

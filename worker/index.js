@@ -48,7 +48,7 @@ import { matchRoutes, matchAdmin } from "./match.js";
 import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
 import { ordersAdmin } from "./orders-admin.js";
-import { usedbyAdmin, usedbyCron } from "./usedby.js";
+import { countEmbed, usedbyAdmin, usedbyCron } from "./usedby.js";
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -64,6 +64,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/e") return event(req, env);
+    if (url.pathname.startsWith("/_ref/")) return countEmbed(req, env, url);
     if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);

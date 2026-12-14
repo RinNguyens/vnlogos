@@ -1,5 +1,5 @@
 // /stats/sites/ (behind the /stats/ sign-in): the websites and GitHub repositories that use vnlogos.
-// Sites that fetch files from vnlogos.com (Cloudflare's logs, by Referer), repositories that name the
+// Sites that fetch files from vnlogos.com (counted by Referer at /_ref/), repositories that name the
 // package or link its files (GitHub code search), and what each site's home page says about itself.
 // Filled hourly by the Worker's cron; data and buttons: worker/usedby.js. Canvas: "Stats: website
 // đang dùng vnlogos".
@@ -131,12 +131,12 @@ export function SitesPage() {
         <div className="min-w-0 flex-[1_1_520px]">
           <h1 className="text-2xl font-semibold tracking-[-0.015em]">Website đang dùng vnlogos</h1>
           <p className="mt-1.5 max-w-[46em] text-sm leading-relaxed text-muted-foreground">
-            Trang tải file từ vnlogos.com (Cloudflare ghi theo Referer), repo trên GitHub khai báo gói hoặc link file, và những gì trang chủ của mỗi trang tự nói. Không có ai chỉ dùng qua jsDelivr hay npm: hai nơi đó không cho biết ai tải.
+            Trang tải file từ vnlogos.com (đếm theo Referer, từ 14/12/2026), repo trên GitHub khai báo gói hoặc link file, và những gì trang chủ của mỗi trang tự nói. Không có ai chỉ dùng qua jsDelivr hay npm: hai nơi đó không cho biết ai tải.
           </p>
         </div>
         {data && (
           <p className="text-xs text-muted-foreground">
-            Cloudflare đọc đến hết {data.runs.cf?.day ? dayLabel(data.runs.cf.day) : "–"} · GitHub lúc {time(data.runs.github?.at ?? null)}
+            Lượt nhúng cập nhật {time(data.runs.cf?.at ?? null)} · GitHub lúc {time(data.runs.github?.at ?? null)}
           </p>
         )}
       </div>
@@ -404,7 +404,7 @@ function Empty() {
   return (
     <Card><CardContent className="py-10 text-center">
       <p className="font-medium">Chưa thấy website nào dùng vnlogos</p>
-      <p className="mx-auto mt-1.5 max-w-[34em] text-sm text-muted-foreground">Cron chạy mỗi giờ. Lần đầu sau khi deploy, bấm Chạy ngay để đọc mấy ngày gần nhất từ Cloudflare và GitHub.</p>
+      <p className="mx-auto mt-1.5 max-w-[34em] text-sm text-muted-foreground">Cron chạy mỗi giờ. Lần đầu sau khi deploy, bấm Chạy ngay để đọc lượt nhúng và tìm trên GitHub.</p>
     </CardContent></Card>
   )
 }

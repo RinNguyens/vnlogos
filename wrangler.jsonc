@@ -22,7 +22,12 @@
   // collector, both first party. Its Collector entrypoint gets the visitor's IP and browser string to
   // hash with a salt that changes daily; neither is stored. Sponsor orders and payments go to it too.
   "services": [{ "binding": "MINKVIEW", "service": "minkview", "entrypoint": "Collector" }],
-  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "vnlogos_events" }],
+  // REFS: files fetched from other sites, counted at /_ref/ (a Transform Rule sends them there; see
+  // worker/usedby.js and worker/README.md).
+  "analytics_engine_datasets": [
+    { "binding": "EVENTS", "dataset": "vnlogos_events" },
+    { "binding": "REFS", "dataset": "vnlogos_refs" }
+  ],
   // Drawings kept off GitHub and npm (art/ and premium/, pushed by scripts/art-push.mjs).
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.
   // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served).
