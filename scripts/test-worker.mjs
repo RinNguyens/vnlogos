@@ -2466,3 +2466,55 @@ test("account: an order made before signing in is claimed by its link, or by the
   assert.equal((await hit(env, "/api/account/claim", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...theirs }, body: JSON.stringify({ code: one.code, token: one.token }) })).status, 409, "someone else's order stays theirs");
   assert.equal((await hit(env, "/api/account/claim", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...theirs }, body: JSON.stringify({ email: true }) })).status, 400, "no verified email, nothing to claim by");
 });
+
+test("account: sponsor cards, their renewals and hand-drawn sets made signed in are in the account too", () => opened(async () => {
+  const env = fresh({ ...AUTH, STATS_DEV: "1" });
+  const { sid } = await signIn(env, "google");
+  const as = { cookie: `vn_sid=${sid}` };
+  const uid = env.DB.raw.prepare("SELECT id FROM users").get().id;
+
+  const card = await (await post(env, "/api/sponsor/order", JSON.stringify({ lang: "vi", ...BUYER }), as)).json();
+  assert.equal(row(env, "orders", card.code).user_id, uid);
+  await pay(env, card);
+  await submit(env, card);
+  const renewal = await (await postJson(env, "/api/sponsor/renew", { code: card.code, t: card.token })).json();
+  assert.equal(row(env, "orders", renewal.code).user_id, uid, "a renewal, even made signed out, goes with the card's account");
+
+  const res = await ccall(env, "/api/commission/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...as }, body: JSON.stringify(brief()) });
+  const drawing = await res.json();
+  assert.equal(row(env, "orders", drawing.code).user_id, uid);
+  const guest = (await newOrder(env)).order;
+  assert.equal(row(env, "orders", guest.code).user_id, null);
+
+  const lib = await (await hit(env, "/api/account/library", { headers: as })).json();
+  assert.deepEqual(lib.orders.map((o) => o.kind).sort(), ["commission", "sponsor", "sponsor"]);
+  assert.deepEqual(lib.packs, [], "a sponsor card's picked packs stay on its manage page");
+}));
+
+test("account: deleting it removes the user, its providers and sessions; the orders stay, in no account", async () => {
+  const env = fresh({ ...AUTH, STATS_DEV: "1" });
+  const { sid } = await signIn(env, "google");
+  await signIn(env, "github");
+  const as = { cookie: `vn_sid=${sid}` };
+  const o = await (await hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...as }, body: JSON.stringify({ items: [{ tier: "personal", edition: pro.editions[0].id }], lang: "vi", ...BUYER }) })).json();
+  await pay(env, o);
+  const del = (body, headers = { origin: SITE }) => hit(env, "/api/account", { method: "DELETE", headers: { "content-type": "application/json", ...as, ...headers }, body: JSON.stringify(body) });
+
+  assert.equal((await del({})).status, 400, "asks to be sure");
+  assert.equal((await del({ confirm: true }, {})).status, 403, "same origin only");
+  const gone = await del({ confirm: true });
+  assert.equal(gone.status, 200);
+  assert.match(rawCookie(gone, "vn_sid"), /Max-Age=0/);
+  for (const t of ["users", "identities", "sessions"]) assert.equal(env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${t}`).get().n, 0, t);
+  assert.equal(row(env, "orders", o.code).user_id, null);
+  assert.equal(row(env, "orders", o.code).status, "paid", "the order itself stays");
+  assert.equal((await hit(env, `/api/heritage/status?code=${o.code}&t=${o.token}`)).status, 200, "and still opens by its link");
+  assert.equal((await meOf(env, sid)).user, null);
+  assert.equal((await hit(env, "/api/account", { method: "DELETE", headers: { origin: SITE, ...as }, body: "{}" })).status, 401);
+
+  const back = await signIn(env, "google");
+  const lib = await (await hit(env, "/api/account/library", { headers: { cookie: `vn_sid=${back.sid}` } })).json();
+  assert.deepEqual([lib.packs.length, lib.orders.length], [0, 0], "signing in again is a new, empty account");
+  const again = await hit(env, "/api/account/claim", { method: "POST", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${back.sid}` }, body: JSON.stringify({ code: o.code, token: o.token }) });
+  assert.deepEqual(await again.json(), { claimed: 1 }, "the old order can be kept in it again by its link");
+});

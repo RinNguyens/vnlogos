@@ -5,6 +5,9 @@
 //   POST /api/account/claim     puts orders made before signing in into the account: { code, token } for
 //                               one (the order page's "Keep it in my account"), or { email: true } for every
 //                               order made with the account's verified email that is in no account yet
+//   DELETE /api/account         deletes the account: the user, the providers it signs in with and every
+//                               session. Its orders stay (the owner keeps the books) but belong to no
+//                               account any more, and still open by their links. Asks { confirm: true }.
 // Orders stay guest orders until claimed: nothing joins them by email without the person asking.
 
 import { currentUser } from "./auth.js";
@@ -20,6 +23,7 @@ export async function accountRoutes(req, env, ctx, url) {
     if (p === "/api/account/library" && req.method === "GET") return await library(env, user);
     if (req.method !== "GET" && !sameSite(req, env, url)) return fail(403, "origin");
     if (p === "/api/account/claim" && req.method === "POST") return await claim(req, env, user);
+    if (p === "/api/account" && req.method === "DELETE") return await remove(req, env, user);
   } catch (e) {
     console.error("account", e?.stack || e);
     return fail(500, "Something went wrong on our side. Try again in a minute.");
@@ -68,4 +72,16 @@ async function claim(req, env, user) {
   const r = await env.DB.prepare("UPDATE orders SET user_id = ? WHERE code = ? AND user_id IS NULL").bind(user.id, code).run();
   await env.DB.prepare("UPDATE users SET seen = ? WHERE id = ?").bind(now(), user.id).run();
   return json({ claimed: r.meta.changes });
+}
+
+async function remove(req, env, user) {
+  const body = await req.json().catch(() => null);
+  if (body?.confirm !== true) return fail(400, "confirm");
+  await env.DB.batch([
+    env.DB.prepare("UPDATE orders SET user_id = NULL WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM identities WHERE user_id = ?").bind(user.id),
+    env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),
+  ]);
+  return json({ ok: true }, 200, { "set-cookie": "vn_sid=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax" });
 }

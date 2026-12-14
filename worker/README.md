@@ -318,6 +318,13 @@ SHA-256 (`users`, `identities`, `sessions` in `schema.sql`). `GET /api/me` says 
 which providers are set up: the site offers only those, so nothing shows before the secrets are in.
 Twenty tries a minute per address (`AUTH_LIMIT`).
 
+What the account holds (`worker/account.js`, the page `/tai-khoan/`): every order made while signed in
+(`orders.user_id`: Di sản, sponsor cards and their renewals, hand-drawn sets), the Di sản packs those
+paid for, zips by session (`/api/heritage/zip?e=<id>` with no code), and orders brought in later by
+their link or, when the buyer asks, by the verified email. A cart that asks for what the account
+already owns is refused (`409 owned`). `DELETE /api/account` removes the user, its providers and
+sessions; the orders stay in the books, in no account, and still open from their links.
+
 Setup, once:
 
 1. Google Cloud console → APIs & Services → Credentials → OAuth client ID, type "Web application".

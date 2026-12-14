@@ -30,6 +30,7 @@
 // seconds and move on once it is paid. Helpers they share: worker/orders.js.
 
 import offer from "../web/src/content/sponsor-offer.json";
+import { currentUser } from "./auth.js";
 import { commissionPaid } from "./commission.js";
 import { EDITIONS, packKey } from "./heritage.js";
 import { EMAIL, NO_STORE, SITE, addDays, buyer, clean, enc, esc, fail, hex, json, mail, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, today, visitorMeta } from "./orders.js";
@@ -129,8 +130,10 @@ async function order(req, env, ctx) {
   const token = newToken();
   for (let i = 0; i < 6; i++) {
     const code = newCode(offer.prefix);
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, name, email) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(code, token, offer.card.vnd, days, promo, lang, now(), who.name, who.email).run();
+    // Signed in (worker/auth.js): the order is kept in the buyer's account.
+    const user = await currentUser(req, env);
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, name, email, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(code, token, offer.card.vnd, days, promo, lang, now(), who.name, who.email, user?.id ?? null).run();
     if (r.meta.changes) {
       // minkview: tie the order to the visit it came from (source, landing page), not to a person
       if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.identify("vnlogos.com", code, visitorMeta(req)).catch((e) => console.error("minkview", e)));
@@ -379,8 +382,10 @@ async function renew(req, env, ctx) {
   if (s.to_day < day && (await slotsTaken(env)) >= offer.card.slots) return fail(409, "full");
   for (let i = 0; i < 6; i++) {
     const code = newCode(offer.prefix);
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, renews, name, email) VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)")
-      .bind(code, o.token, offer.card.vnd, offer.card.days, o.lang, now(), o.code, o.name || s.name, o.email || s.email).run();
+    // A renewal goes in the account of the card's first order, else in the one signed in now.
+    const owner = o.user_id ?? (await currentUser(req, env))?.id ?? null;
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, renews, name, email, user_id) VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, ?)")
+      .bind(code, o.token, offer.card.vnd, offer.card.days, o.lang, now(), o.code, o.name || s.name, o.email || s.email, owner).run();
     if (!r.meta.changes) continue;
     ctx.waitUntil(newOrderMail(env, { code, amount: offer.card.vnd, name: o.name || s.name, email: o.email || s.email }, `Gia hạn thẻ tài trợ ${s.name} (${o.code}), ${offer.card.days} ngày`));
     return json(publicOrder({ code, amount: offer.card.vnd, days: offer.card.days, promo: null, status: "pending", paid: 0, renews: o.code }));
