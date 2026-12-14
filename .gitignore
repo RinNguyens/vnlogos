@@ -33,3 +33,9 @@ __pycache__/
 
 # vn-logo example deck, rebuilt by skills/vn-logo/scripts/build.mjs
 skills/vn-logo/assets/vi-du/deck/
+
+# Rin's own notes, drafts and media (kept local, the repo is public)
+/reports/
+/research_notes/
+# Impeccable design plugin's config and cache
+/.impeccable/
