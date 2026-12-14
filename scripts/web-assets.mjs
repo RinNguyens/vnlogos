@@ -142,7 +142,7 @@ const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { h
 // Every page imports meta.json, so the 1,009 tech logos go apart, in tech.json: only the home Logos
 // browser and the /tech/<id>/ pages load it (web/src/lib/tech.ts).
 // The 513 line icons go apart too, in lines.json: the icon pages, the home page and the palette load
-// it (web/src/lib/lines.ts); site.json carries their count for every other page.
+// it (web/src/lib/lines.ts); site.json carries their count, and the tech logos', for every other page.
 writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, ...rest }));
 writeFileSync(join(gen, "lines.json"), JSON.stringify(lines));
 writeFileSync(join(gen, "tech.json"), JSON.stringify({
@@ -213,7 +213,7 @@ ${entries.join("\n")}
 `);
 
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, lineCount: lines.length, provinceCount: provinceIds.size }));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);

@@ -31,9 +31,9 @@ export type Kind = "brand" | "bank" | "dish" | "line"
 
 const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[] }
 export const { brands, banks, dishes } = meta
-export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; lineCount: number; provinceCount: number }
-/** Line icons are in lib/lines.ts, loaded where they are shown; their counts are here for every page. */
-export const { lineCount, provinceCount } = site
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; lineCount: number; provinceCount: number; techCount: number }
+/** Line icons are in lib/lines.ts and tech logos in lib/tech.ts, loaded where they are shown; their counts are here for every page. */
+export const { lineCount, provinceCount, techCount } = site
 
 export const SITE = "https://vnlogos.com/"
 export const REPO = "https://github.com/RinNguyens/vnlogos"
