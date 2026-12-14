@@ -50,11 +50,11 @@ function Login() {
             )}
             <div className="grid gap-2">
               <Label htmlFor="username">Tên đăng nhập</Label>
-              <Input id="username" name="username" autoComplete="username" autoCapitalize="none" spellCheck={false} required autoFocus />
+              <Input id="username" name="username" placeholder="Tên đăng nhập của bạn" autoComplete="username" autoCapitalize="none" spellCheck={false} required autoFocus />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="password">Mật khẩu</Label>
-              <Input id="password" name="password" type="password" autoComplete="current-password" required />
+              <Input id="password" name="password" type="password" placeholder="••••••••" autoComplete="current-password" required />
             </div>
             <Button type="submit" className="mt-1 w-full" disabled={busy}>
               <LogInIcon /> {busy ? "Đang đăng nhập…" : "Đăng nhập"}

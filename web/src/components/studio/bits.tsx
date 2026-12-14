@@ -107,7 +107,7 @@ export function StudioStrip() {
   )
 }
 
-function Control({ c, value, onChange }: { c: Ctl; value: Val; onChange: (v: Val) => void }) {
+function Control({ c, value, fallback, onChange }: { c: Ctl; value: Val; fallback?: Val; onChange: (v: Val) => void }) {
   const t = useT()
   const label = t(c.label[0], c.label[1])
   if (c.type === "range") return <Range label={label} value={value as number} min={c.min} max={c.max} step={c.step} unit={c.unit} onChange={onChange} />
@@ -117,13 +117,13 @@ function Control({ c, value, onChange }: { c: Ctl; value: Val; onChange: (v: Val
   return (
     <label className="block text-[13px]">
       <span className="mb-1 block">{label}</span>
-      <Input value={value as string} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
+      <Input value={value as string} placeholder={typeof fallback === "string" && fallback ? fallback : t("Type here", "Nhập nội dung")} onChange={(e) => onChange(e.target.value)} spellCheck={false} />
     </label>
   )
 }
 
 export function Controls({ bit, v, set }: { bit: Bit; v: Vals; set: (v: Vals) => void }) {
-  return <>{bit.controls.map((c) => <Control key={c.k} c={c} value={v[c.k]} onChange={(x) => set({ ...v, [c.k]: x })} />)}</>
+  return <>{bit.controls.map((c) => <Control key={c.k} c={c} value={v[c.k]} fallback={bit.defaults[c.k]} onChange={(x) => set({ ...v, [c.k]: x })} />)}</>
 }
 
 /** The right rail of the catalogue: a dark slip for Di sản, every free line icon and every paid

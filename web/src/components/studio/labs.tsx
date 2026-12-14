@@ -97,9 +97,9 @@ export function SealMaker() {
           <div role="img" aria-label={t(`Seal: ${top}, ${bottom}`, `Con dấu: ${top}, ${bottom}`)} className="aspect-square w-full max-w-[380px] -rotate-6 [&_svg]:size-full" dangerouslySetInnerHTML={{ __html: svg }} />
         </Stage>
       }>
-        <label className="block text-[13px]"><span className="mb-1 block">{t("Top line", "Dòng trên")}</span><input className={field} value={top} maxLength={28} onChange={(e) => setTop(e.target.value)} /></label>
-        <label className="block text-[13px]"><span className="mb-1 block">{t("Bottom line", "Dòng dưới")}</span><input className={field} value={bottom} maxLength={30} onChange={(e) => setBottom(e.target.value)} /></label>
-        <label className="block text-[13px]"><span className="mb-1 block">{t("Middle text (optional)", "Chữ ở giữa (không bắt buộc)")}</span><input className={field} value={middle} maxLength={10} onChange={(e) => setMiddle(e.target.value)} /></label>
+        <label className="block text-[13px]"><span className="mb-1 block">{t("Top line", "Dòng trên")}</span><input className={field} value={top} placeholder="Phở Thìn Lò Đúc" maxLength={28} onChange={(e) => setTop(e.target.value)} /></label>
+        <label className="block text-[13px]"><span className="mb-1 block">{t("Bottom line", "Dòng dưới")}</span><input className={field} value={bottom} placeholder="Hà Nội · 1979" maxLength={30} onChange={(e) => setBottom(e.target.value)} /></label>
+        <label className="block text-[13px]"><span className="mb-1 block">{t("Middle text (optional)", "Chữ ở giữa (không bắt buộc)")}</span><input className={field} value={middle} placeholder={t("e.g. 1979", "VD: 1979")} maxLength={10} onChange={(e) => setMiddle(e.target.value)} /></label>
         <fieldset className="text-[13px]">
           <legend className="mb-1.5">{t("Picture in the middle", "Hình ở giữa")}</legend>
           <div className="flex flex-wrap gap-1.5">
