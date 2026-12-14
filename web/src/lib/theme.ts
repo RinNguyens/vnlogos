@@ -1,7 +1,7 @@
-// Dark (lacquer) by default. The toggle switches between dark and light; "system" follows the
-// device's light or dark setting and keeps following it. The pick is remembered under "vn-theme",
-// the same key the old site used. The class on <html> is set before paint by an inline script in
-// __root.tsx, so there is no flash.
+// Dark (lacquer) by default. The header's theme menu picks light, dark, or "system", which follows
+// the device's light or dark setting and keeps following it. The pick is remembered under "vn-theme",
+// the same key the old site used. The class on <html> (and data-theme-pick, which the menu's icon
+// reads) is set before paint by an inline script in __root.tsx, so there is no flash.
 import { useEffect, useState } from "react"
 
 export type Theme = "dark" | "light"
@@ -57,6 +57,7 @@ export function useThemePick(): ThemePick {
 
 export function setTheme(next: ThemePick) {
   paint(resolve(next))
+  document.documentElement.dataset.themePick = next
   try {
     localStorage.setItem("vn-theme", next)
   } catch {
@@ -66,4 +67,4 @@ export function setTheme(next: ThemePick) {
 }
 
 /** Runs in <head> before anything paints. */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("vn-theme");if(t==="light"||(t==="system"&&matchMedia("${LIGHT}").matches)){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"}}catch(e){}`
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("vn-theme");document.documentElement.dataset.themePick=t==="light"||t==="system"?t:"dark";if(t==="light"||(t==="system"&&matchMedia("${LIGHT}").matches)){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"}}catch(e){}`
