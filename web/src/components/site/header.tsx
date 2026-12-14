@@ -44,6 +44,8 @@ export function SiteHeader() {
   const t = useT()
   const lang = useLang()
   const stars = useStars()
+  // The full count for screen readers ("1,234 stars"), where the button shows "1.2k".
+  const starCount = stars === null ? "" : `${stars.toLocaleString(lang === "vi" ? "vi-VN" : "en-US")} ${t(stars === 1 ? "star" : "stars", "sao")}`
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   // The other language keeps the query (?code=&t= on an order's page). Added after the first render:
   // prerendered pages have none, and the hydrated link must match them.
@@ -90,14 +92,14 @@ export function SiteHeader() {
           <CartLink />
           <ThemeMenu />
           <AccountButton />
-          <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub")}
+          <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
             className="hidden h-9 items-center rounded-lg border border-input bg-popover text-[13px] font-medium whitespace-nowrap transition-colors hover:bg-accent lg:inline-flex">
             <span className="flex items-center gap-2 px-3">
               <GitHubIcon className="size-4" />
               <span className="hidden xl:inline">{t("Star", "Gắn sao")}</span>
             </span>
             {stars !== null && (
-              <span className="flex h-full items-center gap-1 border-l border-input px-2.5 font-mono text-[12.5px] tabular-nums text-muted-foreground" title={t("Stars on GitHub", "Số sao trên GitHub")}>
+              <span className="flex h-full items-center gap-1 border-l border-input px-2.5 font-mono text-[12.5px] tabular-nums text-muted-foreground">
                 <StarIcon className="size-3.5 fill-gold text-gold" aria-hidden="true" />{starText(stars)}
               </span>
             )}
@@ -111,7 +113,7 @@ export function SiteHeader() {
               <nav className="flex flex-col gap-1 px-4" aria-label={t("Main", "Chính")}>
                 {nav.map(([s, to, l]) => link(s, to, l, "text-base"))}
                 <a href={other} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
-                <a href={REPO} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">GitHub{stars !== null ? ` · ${starText(stars)} ★` : ""}</a>
+                <a href={REPO} aria-label={"GitHub" + (starCount && `, ${starCount}`)} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">GitHub{stars !== null ? ` · ${starText(stars)} ★` : ""}</a>
               </nav>
             </SheetContent>
           </Sheet>
