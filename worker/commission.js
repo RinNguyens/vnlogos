@@ -13,6 +13,7 @@
 // files: references are links.
 
 import settings from "../web/src/content/commission.json";
+import { currentUser } from "./auth.js";
 import { BANK, SITE, buyer, clean, fail, json, mail, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, visitorMeta, vnd } from "./orders.js";
 
 export const COMMISSION_CODE = { prefix: settings.prefix, re: new RegExp(`${settings.prefix}\\s?(\\d{6})`, "i") };
@@ -110,8 +111,10 @@ async function order(req, env, ctx) {
   const token = newToken();
   for (let i = 0; i < 6; i++) {
     const code = newCode(settings.prefix);
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, kind, name, email) VALUES (?, ?, ?, ?, NULL, ?, ?, 'commission', ?, ?)")
-      .bind(code, token, pkg.vnd, pkg.days, lang, now(), who.name, email).run();
+    // Signed in (worker/auth.js): the order is kept in the buyer's account.
+    const user = await currentUser(req, env);
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, kind, name, email, user_id) VALUES (?, ?, ?, ?, NULL, ?, ?, 'commission', ?, ?, ?)")
+      .bind(code, token, pkg.vnd, pkg.days, lang, now(), who.name, email, user?.id ?? null).run();
     if (!r.meta.changes) continue;
     await env.DB.prepare("INSERT INTO commissions (code, package, brief, refs, email, created) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(code, pkg.id, brief, refs.join("\n"), email, now()).run();

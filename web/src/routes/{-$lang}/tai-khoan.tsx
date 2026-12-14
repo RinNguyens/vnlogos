@@ -1,19 +1,20 @@
 // /tai-khoan/: the signed-in buyer's account. Library: every Di sản pack they own, at the tier it was
 // bought at, each zip a click away (the session is the key). Orders: every order in the account, with
-// its link. Settings: the providers they sign in with, and signing out. Orders made before signing in
+// its link. Settings: the providers they sign in with, signing out, and deleting the account. Orders made before signing in
 // with the same verified email can be brought in from here. Prerendered empty and noindex; it fills in
 // the browser from /api/me and /api/account/library (worker/auth.js, worker/account.js). Behind the
 // profile, a band of sóng nước scales drifts by.
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, DownloadIcon, LoaderIcon, LogOutIcon } from "lucide-react"
+import { ArrowRightIcon, DownloadIcon, LoaderIcon, LogOutIcon, TrashIcon } from "lucide-react"
 import { useState, type ReactNode } from "react"
 import { toast } from "sonner"
 import { GoogleIcon, openSignIn } from "@/components/site/account"
 import { GitHubIcon } from "@/components/site/header"
 import { WaveBand } from "@/components/site/heritage-motion"
 import { SiteLink } from "@/components/site/site-link"
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { TIERS, coverSrc, editionById, tierName, vnd } from "@/content/heritage"
-import { claimByEmail, initials, libraryZip, signOut, useLibrary, useMe, type AccountOrder } from "@/lib/account"
+import { claimByEmail, deleteAccount, initials, libraryZip, signOut, useLibrary, useMe, type AccountOrder } from "@/lib/account"
 import { useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -214,6 +215,44 @@ function SettingsTab() {
           <LogOutIcon className="size-4" aria-hidden="true" />{t("Sign out on this device", "Đăng xuất trên máy này")}
         </button>
       </section>
+      <DeleteAccount />
     </div>
+  )
+}
+
+function DeleteAccount() {
+  const t = useT()
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const go = () => {
+    setBusy(true)
+    deleteAccount().then(() => { setOpen(false); toast(t("Account deleted", "Đã xoá tài khoản")) }, () => toast(t("Couldn't delete it. Try again.", "Chưa xoá được. Thử lại nhé."))).finally(() => setBusy(false))
+  }
+  return (
+    <section className="border-t pt-6">
+      <h2 className="text-[15px] font-semibold">{t("Delete the account", "Xoá tài khoản")}</h2>
+      <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
+        {t("Removes your name, email and sign-ins from vnlogos. Your orders stay with Rin's books and still open from their links; they just aren't in an account any more.",
+          "Xoá tên, email và các cách đăng nhập của bạn khỏi vnlogos. Đơn hàng vẫn được giữ trong sổ của Rin và vẫn mở được bằng link của đơn, chỉ không còn nằm trong tài khoản nào.")}
+      </p>
+      <button type="button" onClick={() => setOpen(true)} className="ds-press mt-3 inline-flex h-10 items-center gap-2 rounded-lg border border-destructive/50 px-4 text-[14px] font-medium text-destructive hover:bg-destructive/10">
+        <TrashIcon className="size-4" aria-hidden="true" />{t("Delete my account", "Xoá tài khoản của tôi")}
+      </button>
+      <Dialog open={open} onOpenChange={(v) => { if (!busy) setOpen(v) }}>
+        <DialogContent className="sm:max-w-[420px]">
+          <DialogTitle>{t("Delete your account?", "Xoá tài khoản?")}</DialogTitle>
+          <DialogDescription className="text-[14px] leading-relaxed">
+            {t("This can't be undone. Save the links of the orders you want to download again before you go: the Orders tab has them.",
+              "Không hoàn tác được. Hãy lưu link của các đơn muốn tải lại trước khi xoá: tab Đơn hàng có đủ.")}
+          </DialogDescription>
+          <div className="mt-2 flex justify-end gap-2">
+            <button type="button" disabled={busy} onClick={() => setOpen(false)} className="h-10 rounded-lg border px-4 text-[14px]">{t("Keep it", "Giữ lại")}</button>
+            <button type="button" disabled={busy} onClick={go} className="inline-flex h-10 items-center gap-2 rounded-lg bg-destructive px-4 text-[14px] font-medium text-white disabled:opacity-60">
+              {busy && <LoaderIcon className="size-4 animate-spin" aria-hidden="true" />}{t("Delete", "Xoá")}
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </section>
   )
 }

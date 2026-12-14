@@ -114,3 +114,10 @@ export const claimByEmail = () => post("/api/account/claim", { email: true })
 
 /** A pack's zip from the account's library: the session is the key, no order link needed. */
 export const libraryZip = (edition: string) => `/api/heritage/zip?e=${encodeURIComponent(edition)}`
+
+/** Deletes the account (its orders stay, in no account) and signs this browser out. */
+export async function deleteAccount() {
+  const res = await fetch("/api/account", { method: "DELETE", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify({ confirm: true }) })
+  if (!res.ok) throw new Error(String(res.status))
+  await refreshMe()
+}
