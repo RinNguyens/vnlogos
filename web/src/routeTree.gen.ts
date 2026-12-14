@@ -24,6 +24,7 @@ import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/l
 import { Route as Char123LangChar125LiXiRouteImport } from './routes/{-$lang}/li-xi'
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
 import { Route as Char123LangChar125OpenRouteImport } from './routes/{-$lang}/open'
+import { Route as Char123LangChar125OrderRouteImport } from './routes/{-$lang}/order'
 import { Route as Char123LangChar125PaymentsRouteImport } from './routes/{-$lang}/payments'
 import { Route as Char123LangChar125PrivacyRouteImport } from './routes/{-$lang}/privacy'
 import { Route as Char123LangChar125QrRouteImport } from './routes/{-$lang}/qr'
@@ -126,6 +127,11 @@ const Char123LangChar125LicenseRoute =
 const Char123LangChar125OpenRoute = Char123LangChar125OpenRouteImport.update({
   id: '/open',
   path: '/open',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
+const Char123LangChar125OrderRoute = Char123LangChar125OrderRouteImport.update({
+  id: '/order',
+  path: '/order',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
 const Char123LangChar125PaymentsRoute =
@@ -293,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/open': typeof Char123LangChar125OpenRoute
+  '/{-$lang}/order': typeof Char123LangChar125OrderRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/qr': typeof Char123LangChar125QrRoute
@@ -333,6 +340,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/open': typeof Char123LangChar125OpenRoute
+  '/{-$lang}/order': typeof Char123LangChar125OrderRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/qr': typeof Char123LangChar125QrRoute
@@ -376,6 +384,7 @@ export interface FileRoutesById {
   '/{-$lang}/li-xi': typeof Char123LangChar125LiXiRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/open': typeof Char123LangChar125OpenRoute
+  '/{-$lang}/order': typeof Char123LangChar125OrderRoute
   '/{-$lang}/payments': typeof Char123LangChar125PaymentsRoute
   '/{-$lang}/privacy': typeof Char123LangChar125PrivacyRoute
   '/{-$lang}/qr': typeof Char123LangChar125QrRoute
@@ -420,6 +429,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/li-xi'
     | '/{-$lang}/license'
     | '/{-$lang}/open'
+    | '/{-$lang}/order'
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/qr'
@@ -460,6 +470,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/li-xi'
     | '/{-$lang}/license'
     | '/{-$lang}/open'
+    | '/{-$lang}/order'
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/qr'
@@ -502,6 +513,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/li-xi'
     | '/{-$lang}/license'
     | '/{-$lang}/open'
+    | '/{-$lang}/order'
     | '/{-$lang}/payments'
     | '/{-$lang}/privacy'
     | '/{-$lang}/qr'
@@ -642,6 +654,13 @@ declare module '@tanstack/react-router' {
       path: '/open'
       fullPath: '/{-$lang}/open'
       preLoaderRoute: typeof Char123LangChar125OpenRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/order': {
+      id: '/{-$lang}/order'
+      path: '/order'
+      fullPath: '/{-$lang}/order'
+      preLoaderRoute: typeof Char123LangChar125OrderRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/payments': {
@@ -854,6 +873,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125LiXiRoute: typeof Char123LangChar125LiXiRoute
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
   Char123LangChar125OpenRoute: typeof Char123LangChar125OpenRoute
+  Char123LangChar125OrderRoute: typeof Char123LangChar125OrderRoute
   Char123LangChar125PaymentsRoute: typeof Char123LangChar125PaymentsRoute
   Char123LangChar125PrivacyRoute: typeof Char123LangChar125PrivacyRoute
   Char123LangChar125QrRoute: typeof Char123LangChar125QrRoute
@@ -890,6 +910,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125LiXiRoute: Char123LangChar125LiXiRoute,
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
     Char123LangChar125OpenRoute: Char123LangChar125OpenRoute,
+    Char123LangChar125OrderRoute: Char123LangChar125OrderRoute,
     Char123LangChar125PaymentsRoute: Char123LangChar125PaymentsRoute,
     Char123LangChar125PrivacyRoute: Char123LangChar125PrivacyRoute,
     Char123LangChar125QrRoute: Char123LangChar125QrRoute,

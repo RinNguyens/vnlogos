@@ -92,6 +92,20 @@ const PROMO_HOLD_MS = 72 * 3600e3;
 const promoCutoff = () => new Date(Date.now() - PROMO_HOLD_MS).toISOString();
 const promoLapsed = (o) => Boolean(o.promo) && o.status === "pending" && o.created < promoCutoff();
 
+/**
+ * What a sponsor order buys as it stands now, for the order page (worker/receipt.js): its days and
+ * offer code (both back to a plain card once an unpaid offer has lapsed), and while it is unpaid with
+ * the offer still on, until when it must be paid to keep it.
+ */
+export function sponsorTerms(o) {
+  const lapsed = promoLapsed(o);
+  const promo = lapsed ? null : o.promo || null;
+  return {
+    days: lapsed ? offer.card.days : o.days, promo, lapsed,
+    promoUntil: promo && o.status === "pending" ? new Date(Date.parse(o.created) + PROMO_HOLD_MS).toISOString() : null,
+  };
+}
+
 const publicOrder = (o) => {
   const lapsed = promoLapsed(o);
   return {
