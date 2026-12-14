@@ -45,6 +45,8 @@ export default defineConfig({
       "/art": { target: "https://vnlogos.com", changeOrigin: true },
       "/api": { target: WORKER },
       "/hooks": { target: WORKER },
+      // Signing in (worker/auth.js); run `wrangler dev` with AUTH_ORIGIN set to this server's origin.
+      "/auth": { target: WORKER },
       "/strip.svg": { target: WORKER },
     },
   },

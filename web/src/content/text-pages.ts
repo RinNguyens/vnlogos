@@ -154,6 +154,10 @@ const TEXT_VI: Record<Slug, Text> = {
     <p>Khi bot của một công ty AI (như GPTBot, ClaudeBot hay PerplexityBot, nhận ra qua thông tin trình duyệt mà nó tự khai) tải một trang, máy chủ đếm lượt đó vào minkview: chỉ tên bot, đường dẫn trang, ngày, và trang có trả lỗi hay không. Không có địa chỉ IP. Khi người mở trang thì không có gì thêm được gửi đi.</p>
 
 ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
+    <h2 id="accounts">Tài khoản</h2>
+    <p>Bạn có thể đăng nhập bằng Google hoặc GitHub để giữ các bộ Di sản đã mua ở một chỗ. Đăng nhập là tuỳ chọn: không đăng nhập vẫn mua được như cũ. Khi bạn đăng nhập, máy chủ lưu mã định danh tài khoản mà Google hay GitHub cấp cho vnlogos, email đã xác minh, tên hiển thị (với GitHub, cả tên đăng nhập), và ngày bạn đăng nhập lần đầu và lần gần nhất. Không lưu mật khẩu, ảnh đại diện hay mã truy cập của Google hoặc GitHub; mã đó chỉ được dùng một lần để hỏi ai đang đăng nhập rồi bỏ đi. Hai tài khoản có cùng email đã xác minh được xem là một người.</p>
+    <p>Đăng nhập đặt cookie <code>vn_sid</code> (HttpOnly, chỉ gửi về vnlogos.com, 30 ngày, gia hạn khi bạn còn dùng). Máy chủ chỉ giữ mã băm SHA-256 của cookie này. Trong lúc đăng nhập, cookie <code>vn_oauth</code> giữ một mã kiểm tra trong 10 phút rồi bị xoá. Đăng xuất là xoá phiên ngay. Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 của người duy trì, cùng chỗ với đơn hàng.</p>
+
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Vài cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
     ${tbl(["Khoá", "Ghi nhớ điều gì"], [
@@ -324,6 +328,10 @@ const TEXT_EN: Record<Slug, Text> = {
     <p>When an AI company's bot (such as GPTBot, ClaudeBot or PerplexityBot, recognised by the browser details it sends) fetches a page, the server counts it in minkview: only the bot's name, the page path, the day, and whether the page answered with an error. No IP address. Nothing extra is sent when a person opens a page.</p>
 
 ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
+    <h2 id="accounts">Accounts</h2>
+    <p>You can sign in with Google or GitHub to keep the Heritage packs you buy in one place. Signing in is optional: buying without it works as before. When you sign in, the server keeps the account id that Google or GitHub gives vnlogos, your verified email, your display name (and your login, for GitHub), and the days you first and last signed in. No password, picture or Google or GitHub access token is kept; the token is used once, to ask who is signing in, then dropped. Two accounts with the same verified email are taken to be the same person.</p>
+    <p>Signing in sets the <code>vn_sid</code> cookie (HttpOnly, sent only to vnlogos.com, 30 days, renewed while you use the site). The server keeps only a SHA-256 hash of it. While you sign in, the <code>vn_oauth</code> cookie holds a check value for 10 minutes, then is removed. Signing out ends the session at once. The data sits in the maintainer's Cloudflare D1 database, with the orders.</p>
+
     <h2 id="storage">Stored in your browser</h2>
     <p>A few small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
     ${tbl(["Key", "What it remembers"], [

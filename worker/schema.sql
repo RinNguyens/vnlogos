@@ -11,7 +11,8 @@
 -- from /dat-ve/, code VNV + 6 digits; `days` is the turnaround in working days) or 'heritage' (a Di
 -- sản pack from /di-san/pay/, code VNH + 6 digits; `days` is 0). A database made
 -- before December 2026 gets the column from worker/migrations/2026-12-commission.sql, run once, and
--- `name` and `email` from worker/migrations/2026-12-buyer.sql, run once.
+-- `name` and `email` from worker/migrations/2026-12-buyer.sql, run once, and `user_id` from
+-- worker/migrations/2026-12-accounts.sql.
 CREATE TABLE IF NOT EXISTS orders (
   code     TEXT PRIMARY KEY,
   token    TEXT NOT NULL,
@@ -26,9 +27,11 @@ CREATE TABLE IF NOT EXISTS orders (
   kind     TEXT NOT NULL DEFAULT 'sponsor',
   renews   TEXT, -- a renewal: the code of the card's first order, whose card it adds `days` to
   name     TEXT NOT NULL DEFAULT '',
-  email    TEXT NOT NULL DEFAULT ''
+  email    TEXT NOT NULL DEFAULT '',
+  user_id  TEXT -- the account it was made from or claimed into (worker/auth.js), NULL for a guest order
 );
 CREATE INDEX IF NOT EXISTS orders_by_status ON orders (status, created);
+CREATE INDEX IF NOT EXISTS orders_user ON orders (user_id);
 
 -- The cards. live: on the site from from_day to to_day. waiting: paid, logo being redrawn.
 -- off: turned off by the owner of vnlogos. tagline is the line in Vietnamese, tagline_en in English;
@@ -105,6 +108,40 @@ CREATE TABLE IF NOT EXISTS heritage_items (
   price     INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS heritage_items_code ON heritage_items (code);
+
+-- ---------- Accounts (worker/auth.js) ----------
+-- Signing in with Google or GitHub, to keep what was bought in one place (/tai-khoan/). A person is a
+-- user; each provider account they signed in with is an identity of that user. Two providers with the
+-- same verified email are the same user. `email` is only ever a verified one ('' when no provider gave
+-- one). No password, no picture, no token from the provider is kept.
+CREATE TABLE IF NOT EXISTS users (
+  id       TEXT PRIMARY KEY,
+  email    TEXT NOT NULL DEFAULT '',
+  name     TEXT NOT NULL DEFAULT '',
+  created  TEXT NOT NULL,
+  seen     TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS users_email ON users (email);
+-- provider 'google' (subject: the id token's sub) or 'github' (subject: the numeric user id).
+CREATE TABLE IF NOT EXISTS identities (
+  provider TEXT NOT NULL,
+  subject  TEXT NOT NULL,
+  user_id  TEXT NOT NULL REFERENCES users(id),
+  email    TEXT NOT NULL DEFAULT '',
+  login    TEXT NOT NULL DEFAULT '',
+  created  TEXT NOT NULL,
+  PRIMARY KEY (provider, subject)
+);
+CREATE INDEX IF NOT EXISTS identities_user ON identities (user_id);
+-- A signed-in browser: the SHA-256 of its vn_sid cookie, never the cookie itself. 30 days, renewed
+-- while it is used; signing out deletes the row.
+CREATE TABLE IF NOT EXISTS sessions (
+  hash     TEXT PRIMARY KEY,
+  user_id  TEXT NOT NULL REFERENCES users(id),
+  created  TEXT NOT NULL,
+  expires  TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id);
 
 -- ---------- Statement matching (/api/match, worker/match.js) ----------
 
