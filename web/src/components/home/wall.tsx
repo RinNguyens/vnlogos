@@ -9,7 +9,8 @@ import { useT } from "@/lib/i18n"
 import { Sec, SecHead } from "./section"
 
 /** Avatar colours: the same name always gets the same one. */
-const HUES = ["#d9503f", "#3a78d0", "#2a9466", "#d49a1f", "#7556cf", "#d16d26", "#2a9c95", "#c2417a"]
+// Each one holds white initials at 4.6:1 or more.
+const HUES = ["#d43d2a", "#3474cf", "#25845b", "#966d16", "#7556cf", "#b35d21", "#23827c", "#c2417a"]
 function hue(name: string) {
   let h = 2166136261
   for (const ch of name) h = Math.imul(h ^ ch.charCodeAt(0), 16777619)
