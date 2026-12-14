@@ -1,7 +1,7 @@
 // The account in the site's top bar: "Sign in" (a dialog with the providers the Worker has set up), or
 // the signed-in person's initials with a small menu. Nothing shows until /api/me answers, and nothing at
 // all while no provider is set up. Any page can open the dialog with openSignIn().
-import { LibraryIcon, LogOutIcon } from "lucide-react"
+import { LibraryIcon, LogInIcon, LogOutIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -87,8 +87,10 @@ export function AccountButton() {
   if (!me.user) {
     return (
       <>
-        <button type="button" onClick={() => setOpen(true)} className="ds-press inline-flex h-9 items-center rounded-lg border border-input px-3 text-[13px] font-medium whitespace-nowrap hover:border-gold">
-          {t("Sign in", "Đăng nhập")}
+        {/* On phones, and between lg and xl where the full nav takes the room, an icon; its name stays for screen readers. */}
+        <button type="button" onClick={() => setOpen(true)} title={t("Sign in", "Đăng nhập")} className="ds-press inline-flex h-9 items-center justify-center rounded-lg border border-input px-3 text-[13px] font-medium whitespace-nowrap hover:border-gold max-sm:w-9 max-sm:px-0 lg:max-xl:w-9 lg:max-xl:px-0">
+          <LogInIcon className="hidden size-4 max-sm:block lg:max-xl:block" aria-hidden="true" />
+          <span className="max-sm:sr-only lg:max-xl:sr-only">{t("Sign in", "Đăng nhập")}</span>
         </button>
         <SignInDialog open={open} onOpenChange={setOpen} providers={me.providers} />
       </>
