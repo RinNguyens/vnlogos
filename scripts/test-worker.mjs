@@ -2271,7 +2271,7 @@ test("auth: Google sign-in checks state, PKCE and the id token, and keeps only a
 
 test("auth: a callback that doesn't match its start signs nobody in", async () => {
   const env = fresh(AUTH);
-  const forged = await signIn(env, "google", { tamper: (c) => c.replace(/.$/, (x) => (x === "A" ? "B" : "A")) });
+  const forged = await signIn(env, "google", { tamper: (c) => c.replace(/\.(.)/, (m, x) => `.${x === "A" ? "B" : "A"}`) });
   assert.equal(forged.back, "/?signin=fail", "a forged cookie: not even its back is trusted");
   assert.equal(forged.sid, undefined);
   const cases = [
