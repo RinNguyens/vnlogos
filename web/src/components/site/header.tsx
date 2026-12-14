@@ -75,13 +75,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b print:hidden bg-background/80 backdrop-blur-xl backdrop-saturate-150">
       <a href="#main" className="absolute -top-16 left-3 z-[100] rounded-lg bg-foreground px-3.5 py-2.5 text-background focus:top-3">{t("Skip to content", "Bỏ qua, tới nội dung")}</a>
-      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-3 px-4 sm:px-6 xl:gap-5">
+      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 xl:gap-5">
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>
         <nav aria-label={t("Main", "Chính")} className="hidden gap-0.5 lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
-        <div className="ml-auto flex items-center gap-2">
+        {/* Under 360px a cart and "Sign in" fill the row: a little less padding and gap there. */}
+        <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5">
           <nav aria-label={t("Language", "Ngôn ngữ")} className="hidden items-center rounded-lg border border-input p-0.5 text-xs font-semibold sm:flex">
             {(["en", "vi"] as const).map((code) => code === lang ? (
               <span key={code} aria-current="true" lang={code} className="rounded-md bg-accent px-2 py-1 text-foreground">{code.toUpperCase()}</span>
