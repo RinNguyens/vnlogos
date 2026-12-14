@@ -1,7 +1,7 @@
-// Đặt vẽ riêng: a hand-drawn line-icon set or seal from Rin, ordered on /dat-ve/ and paid by VietQR.
+// Đặt vẽ riêng: a hand-drawn line-icon set or seal from Rin, ordered on /commission/ and paid by VietQR.
 //
 //   GET  /api/commission/open     whether orders are taken now: open, places left this month, next opening
-//   POST /api/commission/order    a new order: the brief, then a payment code, amount and VietQR (page: /dat-ve/pay/)
+//   POST /api/commission/order    a new order: the brief, then a payment code, amount and VietQR (page: /commission/pay/)
 //   GET  /api/commission/status   an order, for the holder of its token (polled while paying)
 //
 // The owner is mailed the brief when the order is made, sees the transfer arrive, and marks it paid on

@@ -1,4 +1,4 @@
-// /tai-khoan/: the signed-in buyer's account. Library: every Di sản pack they own, at the tier it was
+// /account/: the signed-in buyer's account. Library: every Di sản pack they own, at the tier it was
 // bought at, each zip a click away (the session is the key). Orders: every order in the account, with
 // its link. Settings: the providers they sign in with, signing out, and deleting the account. Orders made before signing in
 // with the same verified email can be brought in from here. Prerendered empty and noindex; it fills in
@@ -19,11 +19,11 @@ import { useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-export const Route = createFileRoute("/{-$lang}/tai-khoan")({
+export const Route = createFileRoute("/{-$lang}/account")({
   head: ({ params }) => {
     const vi = params.lang === "vi"
     return seo({
-      lang: vi ? "vi" : "en", path: "tai-khoan/", noindex: true,
+      lang: vi ? "vi" : "en", path: "account/", noindex: true,
       title: vi ? "Tài khoản · vnlogos" : "Your account · vnlogos",
       description: vi ? "Các bộ Di sản bạn đã mua và đơn hàng của bạn trên vnlogos." : "The Heritage packs you bought and your orders on vnlogos.",
     })
@@ -129,7 +129,7 @@ function LibraryTab() {
         <div className="rounded-2xl border border-dashed bg-card/70 p-8 text-center">
           <p className="text-[16px] font-semibold">{t("No packs yet", "Chưa có bộ nào")}</p>
           <p className="mx-auto mt-1.5 max-w-[30em] text-[14px] text-muted-foreground">{t("Packs show up here once Rin confirms the transfer.", "Bộ sẽ hiện ở đây khi Rin xác nhận khoản chuyển.")}</p>
-          <SiteLink to="di-san/" className="ds-press mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/85">
+          <SiteLink to="heritage/" className="ds-press mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/85">
             {t("See the provinces", "Xem các tỉnh")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </SiteLink>
         </div>
@@ -140,7 +140,7 @@ function LibraryTab() {
             const tier = TIERS.find((x) => x.id === p.tier)
             return (
               <li key={p.id} className="ds-rise ds-lift flex flex-col overflow-hidden rounded-2xl border bg-card" style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
-                <SiteLink to={`di-san/${p.id}/`} className="block p-3 pb-0">
+                <SiteLink to={`heritage/${p.id}/`} className="block p-3 pb-0">
                   {e && <img src={coverSrc(e)} alt="" width={670} height={670} loading="lazy" className="aspect-square w-full rounded-xl bg-muted/40" />}
                 </SiteLink>
                 <div className="flex flex-1 flex-col gap-1 p-4 pt-3">

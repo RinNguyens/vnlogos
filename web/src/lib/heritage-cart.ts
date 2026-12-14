@@ -1,7 +1,7 @@
 // The Di sản cart: the provinces picked one by one (Personal), or one tier that opens every province
 // (Commercial, Extended), never both, since every province already holds the ones picked. Kept in
 // localStorage, the same on every tab (the storage event), until an order is made from it on
-// /di-san/pay/. worker/heritage.js checks it again and prices it; nothing here is trusted.
+// /heritage/pay/. worker/heritage.js checks it again and prices it; nothing here is trusted.
 import { useSyncExternalStore } from "react"
 import { TIERS, editionById, personalTier, type Tier } from "@/content/heritage"
 

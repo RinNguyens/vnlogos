@@ -1,4 +1,4 @@
-// Tests for the lì xì card (web/src/lib/lixi.ts, page /li-xi/): the QR drawn on the card is read
+// Tests for the lì xì card (web/src/lib/lixi.ts, page /lucky-money/): the QR drawn on the card is read
 // back with jsQR and must be the same transfer (bank, account, amount, note) that was typed.
 // Needs the web dependencies (uqr, jsqr): pnpm --dir web install. Run: npm run test:lixi
 // (Node 22.18 or later: it runs the .ts files as they are, with type stripping).

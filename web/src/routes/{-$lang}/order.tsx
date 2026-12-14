@@ -107,8 +107,8 @@ function Missing() {
       </p>
       <ul className="grid gap-1.5 text-[14px]">
         <li><SiteLink to="sponsor/" className="underline underline-offset-3">{t("Sponsor card", "Thẻ tài trợ")}</SiteLink></li>
-        <li><SiteLink to="di-san/" className="underline underline-offset-3">{t("Heritage packs", "Bộ Di sản")}</SiteLink></li>
-        {COMMISSION.open && <li><SiteLink to="dat-ve/" className="underline underline-offset-3">{t("Commission a drawing", "Đặt vẽ riêng")}</SiteLink></li>}
+        <li><SiteLink to="heritage/" className="underline underline-offset-3">{t("Heritage packs", "Bộ Di sản")}</SiteLink></li>
+        {COMMISSION.open && <li><SiteLink to="commission/" className="underline underline-offset-3">{t("Commission a drawing", "Đặt vẽ riêng")}</SiteLink></li>}
       </ul>
     </div>
   )
@@ -140,7 +140,7 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
     return {
       title: pkg ? pkg.name[lang] : t("A hand-drawn set", "Bộ vẽ riêng"),
       subtitle: t("Drawn by hand for you by Rin", "Rin vẽ tay riêng cho bạn"),
-      back: ["dat-ve/", t("Commission a drawing", "Đặt vẽ riêng")],
+      back: ["commission/", t("Commission a drawing", "Đặt vẽ riêng")],
       usd: pkg?.usd,
       lines: [
         ...(pkg ? [[t("What", "Gồm"), pkg.seal && !pkg.icons ? t("One seal", "Một con dấu") : t(`${pkg.icons} line icons, SVG and PNG`, `${pkg.icons} line icon, SVG và PNG`)] as [ReactNode, ReactNode]] : []),
@@ -150,7 +150,7 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
       ],
       next: null,
       last: [t("Rin replies", "Rin trả lời"), false, t(`within ${COMMISSION.reviewDays} working days`, `trong ${COMMISSION.reviewDays} ngày làm việc`)],
-      again: "dat-ve/#dat",
+      again: "commission/#order",
       notes: [t("If Rin can't take the brief on, the whole amount is sent back.", "Nếu Rin không nhận brief, toàn bộ số tiền được chuyển trả lại.")],
       faq: [[t("What if Rin can't draw it?", "Nếu Rin không vẽ được thì sao?"),
         t(`Rin reads the brief within ${COMMISSION.reviewDays} working days of the payment and replies to your email, to confirm it or ask a question. If it can't be taken on, the whole amount goes back to the account it came from.`,
@@ -170,7 +170,7 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
       title: edition ? <span lang="vi">{edition.name}</span> : many ? t(`${provinces.length} provinces`, `${provinces.length} tỉnh, thành`) : t("Every province", "Mọi tỉnh, thành"),
       subtitle: t(`Heritage pack · ${tn}`, `Bộ Di sản · gói ${tn}`),
       image: provinces[0] ? coverSrc(provinces[0]) : undefined,
-      back: [edition ? `di-san/${edition.id}/` : "di-san/#tinh", t("Heritage", "Di sản")],
+      back: [edition ? `heritage/${edition.id}/` : "heritage/#provinces", t("Heritage", "Di sản")],
       usd: (USD[h.tier] ?? 0) * Math.max(1, provinces.length) || undefined,
       lines: [
         ...(many ? [[t("Provinces", "Các tỉnh"), (
@@ -185,9 +185,9 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
           : t("One zip per province, new provinces included as they come out", "Mỗi tỉnh một file zip, có cả các tỉnh ra sau")],
         ...(o.status === "paid" ? [[t("Downloads", "Lượt tải"), String(h.downloads)] as [ReactNode, ReactNode]] : []),
       ],
-      next: { path: `di-san/pay/${q}`, label: t("Download the files", "Tải file"), note: t("The zips are ready. The licence is inside each one.", "File zip đã sẵn sàng. Giấy phép nằm trong mỗi file.") },
+      next: { path: `heritage/pay/${q}`, label: t("Download the files", "Tải file"), note: t("The zips are ready. The licence is inside each one.", "File zip đã sẵn sàng. Giấy phép nằm trong mỗi file.") },
       last: [t("Download", "Tải về"), h.downloads > 0],
-      again: `di-san/pay/?tier=${h.tier}${h.tier === "personal" && provinces.length ? `&e=${provinces.map((e) => e.id).join(",")}` : ""}`,
+      again: `heritage/pay/?tier=${h.tier}${h.tier === "personal" && provinces.length ? `&e=${provinces.map((e) => e.id).join(",")}` : ""}`,
       notes: [t("Once Rin confirms the transfer, the download button shows up on this page.", "Rin xác nhận khoản chuyển là nút tải hiện ngay trên trang này.")],
       faq: [],
     }
@@ -345,7 +345,7 @@ function InAccount({ o, k }: { o: OrderView; k: Key }) {
       <p className="ds-fade flex max-w-[40em] items-center gap-2 text-[13.5px] text-muted-foreground print:hidden">
         <CheckIcon className="size-4 shrink-0 text-gold" aria-hidden="true" />
         {t("In your account. ", "Đơn đã nằm trong tài khoản của bạn. ")}
-        <SiteLink to="tai-khoan/" className="text-foreground underline underline-offset-3">{t("Open your library", "Mở thư viện")}</SiteLink>
+        <SiteLink to="account/" className="text-foreground underline underline-offset-3">{t("Open your library", "Mở thư viện")}</SiteLink>
       </p>
     )
   }

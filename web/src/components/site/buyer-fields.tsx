@@ -1,5 +1,5 @@
 // The buyer's name and email, asked on every page that sells by VietQR (sponsor cards, Di sản packs;
-// /dat-ve/ has its own form with the same two fields) before the QR is shown. The Worker keeps them on
+// /commission/ has its own form with the same two fields) before the QR is shown. The Worker keeps them on
 // the order so the owner knows whose transfer it is (worker/orders.js, buyer()).
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"

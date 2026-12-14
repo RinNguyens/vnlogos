@@ -125,7 +125,7 @@ function Claim() {
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-2.5">
             {open ? (
-              <a href="#nhan" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+              <a href="#claim" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
                 {t("Claim your page", "Nhận trang")} <ArrowRightIcon className="size-4" aria-hidden="true" />
               </a>
             ) : (
@@ -133,7 +133,7 @@ function Claim() {
                 <ClockIcon className="size-4 text-gold" aria-hidden="true" /> {t("Opening soon", "Sắp mở")}
               </span>
             )}
-            <a href="#cach-lam" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
+            <a href="#how-it-works" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
               {t("See the steps", "Xem các bước")}
             </a>
           </div>
@@ -141,7 +141,7 @@ function Claim() {
         <Preview />
       </section>
 
-      <Section id="nhan-gi" eyebrow={t("What claiming gives", "Nhận trang được gì")} title={t("The right logo, from the source", "Đúng logo, từ chính nguồn")}>
+      <Section id="what-you-get" eyebrow={t("What claiming gives", "Nhận trang được gì")} title={t("The right logo, from the source", "Đúng logo, từ chính nguồn")}>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <Ticks items={[
             t("Your official files replace ours: the SVG or PNG from your own site or press kit, checked at real size.", "File chính thức của bạn thay file đang có: SVG hoặc PNG từ website hay press kit của bạn, soát ở cỡ thật."),
@@ -156,7 +156,7 @@ function Claim() {
         </div>
       </Section>
 
-      <Section id="khong" eyebrow={t("What it isn't", "Không phải là")} title={t("A mark, not a licence or a paywall", "Một dấu xác minh, không phải giấy phép hay tường phí")}>
+      <Section id="what-it-isnt" eyebrow={t("What it isn't", "Không phải là")} title={t("A mark, not a licence or a paywall", "Một dấu xác minh, không phải giấy phép hay tường phí")}>
         <div className="mt-8 grid gap-10 md:grid-cols-2">
           <Ticks icon="x" items={[
             t("Not a trademark licence, either way: your logo stays yours, and vnlogos is still not affiliated with you.", "Không phải giấy phép nhãn hiệu, theo cả hai chiều: logo vẫn là của bạn, và vnlogos vẫn không liên kết với bạn."),
@@ -169,7 +169,7 @@ function Claim() {
         </div>
       </Section>
 
-      <Section id="cach-lam" eyebrow={t("How it works", "Cách làm")} title={t("Five steps, about ten minutes of your time", "Năm bước, chừng mười phút của bạn")}>
+      <Section id="how-it-works" eyebrow={t("How it works", "Cách làm")} title={t("Five steps, about ten minutes of your time", "Năm bước, chừng mười phút của bạn")}>
         <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map(([b, s], i) => (
             <li key={b} className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-3 gap-y-0.5">
@@ -181,7 +181,7 @@ function Claim() {
         </ol>
       </Section>
 
-      <Section id="nhan" eyebrow={t("Claim", "Nhận trang")} title={open ? t("Claim your page", "Nhận trang của bạn") : t("Not taking claims yet", "Chưa nhận yêu cầu")}>
+      <Section id="claim" eyebrow={t("Claim", "Nhận trang")} title={open ? t("Claim your page", "Nhận trang của bạn") : t("Not taking claims yet", "Chưa nhận yêu cầu")}>
         {open ? <ClaimFlow /> : (
           <Note>
             <b className="text-foreground">{t("Opening soon.", "Sắp mở.")}</b>{" "}
@@ -191,7 +191,7 @@ function Claim() {
         )}
       </Section>
 
-      <Section id="hoi-dap" eyebrow={t("FAQ", "Hỏi đáp")} title={t("Questions before you claim", "Hỏi trước khi nhận trang")}>
+      <Section id="faq" eyebrow={t("FAQ", "Hỏi đáp")} title={t("Questions before you claim", "Hỏi trước khi nhận trang")}>
         <Accordion type="multiple" defaultValue={["q0"]} className="mt-8 max-w-[52em] rounded-xl border bg-card">
           {faq.map(([q, a], i) => (
             <AccordionItem key={i} value={`q${i}`} className="px-4">

@@ -116,7 +116,7 @@ export function AccountButton() {
             </p>
           </div>
           <div className="my-1 border-t" />
-          <SiteLink to="tai-khoan/" onClick={() => setMenu(false)} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13.5px] hover:bg-accent">
+          <SiteLink to="account/" onClick={() => setMenu(false)} className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-[13.5px] hover:bg-accent">
             <LibraryIcon className="size-4 text-muted-foreground" aria-hidden="true" />{t("Library and orders", "Thư viện và đơn hàng")}
           </SiteLink>
           <button type="button" onClick={() => { setMenu(false); void signOut().then(() => toast(t("Signed out", "Đã đăng xuất"))) }}

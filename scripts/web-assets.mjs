@@ -23,7 +23,7 @@ const gen = join(web, "src/generated");
 const SITE = "https://vnlogos.com/";
 const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
-// Di sản provinces on sale (each has a page at /di-san/<id>/); written by premium/heritage/tools/publish_pro.py.
+// Di sản provinces on sale (each has a page at /heritage/<id>/); written by premium/heritage/tools/publish_pro.py.
 const heritage = JSON.parse(readFileSync(join(root, "extra/pro/pro.json"), "utf8")).editions;
 const { brands, banks, dishes, lines, tech: techLogos, techCategories, ...rest } = meta;
 
@@ -90,15 +90,15 @@ for (const f of bits) {
 const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits.map((f) => `studio/${f.replace(/\.tsx$/, "")}/`)];
 // Pages that are built but not ready to be found: prerendered, noindex, out of the sitemap.
 // Sao kê Wrapped waits for real exports from each bank (web/src/routes/{-$lang}/wrapped.tsx).
-// Đặt vẽ riêng (/dat-ve/) waits for Rin's prices: hidden until `open` in web/src/content/commission.json.
+// Đặt vẽ riêng (/commission/) waits for Rin's prices: hidden until `open` in web/src/content/commission.json.
 // Its payment page is noindex and stays out of the sitemap either way.
-// So does the Di sản payment page (/di-san/pay/), which only makes sense with a pack or an order in its link,
+// So does the Di sản payment page (/heritage/pay/), which only makes sense with a pack or an order in its link,
 // and the order page (/order/), which only opens with an order's code and token in its link,
-// and the account page (/tai-khoan/), which fills in only for someone signed in.
+// and the account page (/account/), which fills in only for someone signed in.
 const commissionOpen = JSON.parse(readFileSync(join(root, "web/src/content/commission.json"), "utf8")).open === true;
 // Official brand pages (/claim/) stay hidden until `open` in web/src/content/claim.json.
 const claimOpen = JSON.parse(readFileSync(join(root, "web/src/content/claim.json"), "utf8")).open === true;
-const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["dat-ve/"]), "dat-ve/pay/", "di-san/pay/", "order/", "tai-khoan/", ...(claimOpen ? [] : ["claim/"])];
+const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["commission/"]), "commission/pay/", "heritage/pay/", "order/", "account/", ...(claimOpen ? [] : ["claim/"])];
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
@@ -111,7 +111,7 @@ const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.categor
 const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "li-xi/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "di-san/", ...(commissionOpen ? ["dat-ve/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `di-san/${e.id}/`),
+const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages,
   "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];

@@ -1,4 +1,4 @@
-// The lì xì card, as on vnlogos.com/li-xi/: a red and gold Tết card (1080 × 1920, phone size)
+// The lì xì card, as on vnlogos.com/lucky-money/: a red and gold Tết card (1080 × 1920, phone size)
 // framed with the 16 free Tết line icons, with a VietQR transfer code to the person's own account.
 // They send it into a Zalo chat, or save it. The layout is the website's own (web/src/lib/lixi.ts).
 // Not here from the website: the 7 × 14 cm envelope insert and printing.

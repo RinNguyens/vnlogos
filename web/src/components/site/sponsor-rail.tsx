@@ -17,7 +17,7 @@ import { REPO } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-const BOOK = "sponsor/#the-tai-tro"
+const BOOK = "sponsor/#card"
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 
 export function SponsorRail() {

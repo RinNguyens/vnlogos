@@ -245,8 +245,8 @@ function PacksPanel({ k, st, off, reload }: { k: Key; st: Status; off: boolean; 
     <Panel title={t("Di sản packs with your card", "Bộ Di sản đi kèm thẻ")} icon={DownloadIcon}
       aside={<span className="font-mono text-[11px] text-muted-foreground">{t(`${packs.picked.length} of ${packs.limit} picked`, `Đã chọn ${packs.picked.length}/${packs.limit} bộ`)}</span>}>
       <p className="max-w-[46em] text-[14px] leading-relaxed text-muted-foreground">
-        {t(<>Pick any {packs.limit} provinces of <SiteLink to="di-san/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: illustrations and seals drawn by hand, SVG, PNG and React, under the Personal licence. A pick is final; the zip stays here to download again.</>,
-          <>Chọn {packs.limit} tỉnh bất kỳ của <SiteLink to="di-san/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: minh hoạ và con dấu vẽ tay, có SVG, PNG và React, theo giấy phép Cá nhân. Đã chọn thì không đổi được; file zip luôn ở đây để tải lại.</>)}
+        {t(<>Pick any {packs.limit} provinces of <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: illustrations and seals drawn by hand, SVG, PNG and React, under the Personal licence. A pick is final; the zip stays here to download again.</>,
+          <>Chọn {packs.limit} tỉnh bất kỳ của <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: minh hoạ và con dấu vẽ tay, có SVG, PNG và React, theo giấy phép Cá nhân. Đã chọn thì không đổi được; file zip luôn ở đây để tải lại.</>)}
       </p>
       {error && <p role="alert" className="mt-3 rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">{error}</p>}
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

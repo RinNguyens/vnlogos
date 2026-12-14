@@ -1,4 +1,4 @@
-// The lì xì card (/li-xi/): a Tết card with a bank-transfer VietQR inside, red and gold, framed
+// The lì xì card (/lucky-money/): a Tết card with a bank-transfer VietQR inside, red and gold, framed
 // with the 16 free Tết line icons. Two sizes from one layout: a phone card (1080 × 1920, 9:16, to
 // send on Zalo or Messenger) and a print insert (70 × 140 mm at 10 units a millimetre) that slides
 // into a standard 8 × 16 cm lì xì envelope, or sticks on its front. Pictures arrive as data URIs,

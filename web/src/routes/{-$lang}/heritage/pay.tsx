@@ -1,4 +1,4 @@
-// /di-san/pay/: the Di sản cart, paid by VietQR. Lists what is in the cart (Personal provinces, or one
+// /heritage/pay/: the Di sản cart, paid by VietQR. Lists what is in the cart (Personal provinces, or one
 // tier that opens every province; @/lib/heritage-cart), asks the buyer's name and email, makes one order
 // for all of it (one payment code and QR) and sends the buyer to the order page (/order/), which shows
 // the QR and waits for the owner to confirm the transfer on /stats/orders/. Once paid, this page lists
@@ -26,11 +26,11 @@ import { href, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-export const Route = createFileRoute("/{-$lang}/di-san/pay")({
+export const Route = createFileRoute("/{-$lang}/heritage/pay")({
   head: ({ params }) => {
     const vi = params.lang === "vi"
     return seo({
-      lang: vi ? "vi" : "en", path: "di-san/pay/", noindex: true,
+      lang: vi ? "vi" : "en", path: "heritage/pay/", noindex: true,
       title: vi ? "Giỏ Di sản và thanh toán · vnlogos" : "Heritage cart and payment · vnlogos",
       description: vi ? "Quét VietQR một lần cho cả giỏ bộ icon Di sản, tải về khi khoản chuyển được xác nhận." : "Scan one VietQR code for the whole cart of Heritage packs, and download them once the transfer is confirmed.",
     })
@@ -167,7 +167,7 @@ function Pay() {
   return (
     <main id="main" className="relative isolate mx-auto max-w-[1180px] overflow-clip border-x px-5 py-12 sm:px-8 lg:px-12">
       {!paid && <CartFlow pace={pace} />}
-      <SiteLink to={one ? `di-san/${one.id}/` : "di-san/#tinh"} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <SiteLink to={one ? `heritage/${one.id}/` : "heritage/#provinces"} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" aria-hidden="true" /> {one ? <span lang="vi">{one.short}</span> : t("Heritage", "Di sản")}
       </SiteLink>
       <h1 className="mt-4 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{title}</h1>
@@ -197,14 +197,14 @@ function Pay() {
               <p role="status" className="ds-fade rounded-xl border border-gold/50 bg-gold/[.06] px-4 py-3 text-[13.5px] leading-relaxed">
                 {t("Taken out of the cart, already in your account: ", "Đã bỏ khỏi giỏ vì tài khoản đã có: ")}
                 <span lang="vi" className="font-medium">{dropped.map((e) => editionById.get(e)?.short ?? e).join(", ")}</span>.{" "}
-                <SiteLink to="tai-khoan/" className="underline underline-offset-3">{t("Download them", "Tải về")}</SiteLink>
+                <SiteLink to="account/" className="underline underline-offset-3">{t("Download them", "Tải về")}</SiteLink>
               </p>
             )}
             {lines.length === 0 ? (
               <div className="ds-fade rounded-2xl border border-dashed bg-card/70 p-8 text-center backdrop-blur">
                 <p className="text-[16px] font-semibold">{t("The cart is empty", "Giỏ đang trống")}</p>
                 <p className="mx-auto mt-1.5 max-w-[30em] text-[14px] text-muted-foreground">{t("Add provinces from the shop, or pick a pack for every province above.", "Thêm tỉnh từ trang Di sản, hoặc chọn một gói cho mọi tỉnh ở trên.")}</p>
-                <SiteLink to="di-san/#tinh" className="ds-press mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/85">
+                <SiteLink to="heritage/#provinces" className="ds-press mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/85">
                   {t("Pick provinces", "Chọn tỉnh")} <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </SiteLink>
               </div>
@@ -235,7 +235,7 @@ function Pay() {
               </ul>
             )}
             {lines.length > 0 && !c.all && (
-              <SiteLink to="di-san/#tinh" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] text-muted-foreground underline underline-offset-3 hover:text-foreground">
+              <SiteLink to="heritage/#provinces" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] text-muted-foreground underline underline-offset-3 hover:text-foreground">
                 {t("Add another province", "Thêm tỉnh khác")}
               </SiteLink>
             )}
@@ -285,7 +285,7 @@ function Pay() {
               <p className="border-t pt-4 text-[13px] text-muted-foreground">
                 {t("You paid for ", "Bạn đã trả tiền đơn ")}<span className="font-mono">{earlier.st.code}</span>
                 {t(" on this browser before. ", " trên trình duyệt này. ")}
-                <a href={`${href(lang, "di-san/pay/")}?code=${earlier.code}&t=${earlier.token}`} className="text-foreground underline underline-offset-3">{t("Open its downloads", "Mở trang tải của đơn đó")}</a>
+                <a href={`${href(lang, "heritage/pay/")}?code=${earlier.code}&t=${earlier.token}`} className="text-foreground underline underline-offset-3">{t("Open its downloads", "Mở trang tải của đơn đó")}</a>
               </p>
             )}
           </form>
@@ -340,7 +340,7 @@ function Downloads({ st, k }: { st: HeritageStatus; k: Key }) {
         ))}
       </ul>
       {tier && tier !== personalTier && <p className="text-[13px] text-muted-foreground">{t("New provinces appear in this list when they come out. Come back with the same link.", "Tỉnh mới ra sẽ hiện thêm trong danh sách này. Quay lại bằng đúng link này.")}</p>}
-      <KeepLink code={k.code} token={k.token} path="di-san/pay/"
+      <KeepLink code={k.code} token={k.token} path="heritage/pay/"
         note={t("This link is your key to the files: save it to download them again later, on any device. No email is sent with it.",
           "Link này là chìa khoá tải file: lưu lại để tải lại về sau, trên máy nào cũng được. Không có email nào gửi kèm link này.")} />
     </div>

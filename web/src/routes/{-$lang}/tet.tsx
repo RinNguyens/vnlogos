@@ -87,10 +87,10 @@ function Tet() {
           )}
         </p>
         <div className="mt-7 flex flex-wrap gap-2.5">
-          <a href="#mua" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+          <a href="#buy" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
             {t("See the packs", "Xem các gói")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </a>
-          <a href="#line-icon" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
+          <a href="#line-icons" className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
             {t("Free Tết line icons", "Line icon Tết miễn phí")}
           </a>
         </div>
@@ -105,7 +105,7 @@ function Tet() {
         <p className="mt-2 font-mono text-[11px] text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
       </section>
 
-      <Section id="con-dau" eyebrow={t("Seals and patterns", "Con dấu và hoạ tiết")} title={t("Four seals in Vietnamese script", "Bốn con dấu chữ Quốc ngữ")}>
+      <Section id="seals" eyebrow={t("Seals and patterns", "Con dấu và hoạ tiết")} title={t("Four seals in Vietnamese script", "Bốn con dấu chữ Quốc ngữ")}>
         <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {tet.seals.map((s) => (
             <li key={s.id} className="text-center">
@@ -120,7 +120,7 @@ function Tet() {
         </p>
       </Section>
 
-      <Section id="dung-tet-viet" eyebrow={t("Why it looks Vietnamese", "Vì sao trông đúng Tết Việt")} title={t("Tết as it is kept here, not a generic Lunar New Year", "Tết như người Việt ăn Tết, không phải Tết chung chung")}>
+      <Section id="why-vietnamese" eyebrow={t("Why it looks Vietnamese", "Vì sao trông đúng Tết Việt")} title={t("Tết as it is kept here, not a generic Lunar New Year", "Tết như người Việt ăn Tết, không phải Tết chung chung")}>
         <dl className="mt-8 grid gap-6 sm:grid-cols-2">
           {truths.map(([k, v]) => (
             <div key={k}>
@@ -131,7 +131,7 @@ function Tet() {
         </dl>
       </Section>
 
-      <Section id="line-icon" eyebrow={t("Free · MIT", "Miễn phí · MIT")} title={t("16 Tết line icons, free in the vnlogos library", "16 line icon Tết, miễn phí trong thư viện vnlogos")}>
+      <Section id="line-icons" eyebrow={t("Free · MIT", "Miễn phí · MIT")} title={t("16 Tết line icons, free in the vnlogos library", "16 line icon Tết, miễn phí trong thư viện vnlogos")}>
         <p className="mt-4 max-w-[46em] text-[15.5px] leading-relaxed text-muted-foreground">
           {t(<>Line versions of the same drawings: 24 × 24, <code>currentColor</code>, on the Lucide grid. Use them in any project with <code>npm i vnlogos</code>, or open one to copy its SVG.</>,
             <>Bản nét của chính các hình trong bộ: 24 × 24, <code>currentColor</code>, cùng lưới Lucide. Dùng trong mọi dự án bằng <code>npm i vnlogos</code>, hoặc mở từng icon để chép SVG.</>)}
@@ -147,12 +147,12 @@ function Tet() {
           ))}
         </div>
         <p className="mt-6 max-w-[46em] text-[14.5px] text-muted-foreground">
-          {t(<>Sending lì xì by bank transfer? <SiteLink to="li-xi/" className="underline underline-offset-3">Make a lì xì card</SiteLink> with your account's QR, framed with these icons.</>,
-            <>Lì xì bằng chuyển khoản? <SiteLink to="li-xi/" className="underline underline-offset-3">Tạo thiệp lì xì</SiteLink> có mã QR tài khoản của bạn, viền bằng chính các icon này.</>)}
+          {t(<>Sending lì xì by bank transfer? <SiteLink to="lucky-money/" className="underline underline-offset-3">Make a lì xì card</SiteLink> with your account's QR, framed with these icons.</>,
+            <>Lì xì bằng chuyển khoản? <SiteLink to="lucky-money/" className="underline underline-offset-3">Tạo thiệp lì xì</SiteLink> có mã QR tài khoản của bạn, viền bằng chính các icon này.</>)}
         </p>
       </Section>
 
-      <Section id="mua" eyebrow={t("Buy", "Mua")} title={t("Two packs, or every province with Tết", "Hai gói, hoặc mọi tỉnh kèm bộ Tết")}>
+      <Section id="buy" eyebrow={t("Buy", "Mua")} title={t("Two packs, or every province with Tết", "Hai gói, hoặc mọi tỉnh kèm bộ Tết")}>
         <ul className="mt-6 grid max-w-[46em] gap-2 text-[15px] text-muted-foreground">
           {inPack.map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-1 size-4 shrink-0 text-foreground" aria-hidden="true" />{x}</li>)}
         </ul>
@@ -180,7 +180,7 @@ function Tet() {
               {t("The Tết pack and the illustrated icons of all 31 provinces, with every pack still to come. For printing on goods you sell, such as gift boxes, see Extended.",
                 "Bộ Tết và icon minh hoạ của cả 31 tỉnh, thành, cùng mọi bộ ra sau. Muốn in lên hàng hoá để bán như hộp quà Tết, xem gói Mở rộng.")}
             </p>
-            <SiteLink to="sponsor/#di-san" className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
+            <SiteLink to="sponsor/#heritage" className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
               {t("See every pack", "Xem mọi gói")} <ArrowRightIcon className="size-4" aria-hidden="true" />
             </SiteLink>
           </div>

@@ -23,16 +23,16 @@ const removalUrl = `${REPO}/issues/new?template=removal.yml`
 const addUrl = `${REPO}/issues/new?template=add-logo.yml`
 const licenseText = licenseRaw.trim()
 
-// Đặt vẽ riêng (/dat-ve/) collects a brief and an email. Described here only while orders are open
+// Đặt vẽ riêng (/commission/) collects a brief and an email. Described here only while orders are open
 // (`open` in web/src/content/commission.json): while it is closed nothing is collected.
 const COMMISSION_VI = `
     <h2 id="commission">Đặt vẽ riêng</h2>
-    <p>Khi bạn đặt vẽ ở trang <a href="../dat-ve/">Đặt vẽ riêng</a>, máy chủ lưu gói bạn chọn, phần mô tả cần vẽ, tối đa năm link tham khảo, tên của bạn, và email để gửi file. Không có số điện thoại hay file tải lên. Brief, tên và email được gửi cho người duy trì qua email ngay khi bạn gửi đơn, để trả lời bạn. Brief được xoá khỏi cơ sở dữ liệu 90 ngày sau khi giao file; đơn hàng (mã đơn, số tiền, tên, email, ngôn ngữ của trang, ngày trả) được giữ lại để đối chiếu sổ sách.</p>
+    <p>Khi bạn đặt vẽ ở trang <a href="../commission/">Đặt vẽ riêng</a>, máy chủ lưu gói bạn chọn, phần mô tả cần vẽ, tối đa năm link tham khảo, tên của bạn, và email để gửi file. Không có số điện thoại hay file tải lên. Brief, tên và email được gửi cho người duy trì qua email ngay khi bạn gửi đơn, để trả lời bạn. Brief được xoá khỏi cơ sở dữ liệu 90 ngày sau khi giao file; đơn hàng (mã đơn, số tiền, tên, email, ngôn ngữ của trang, ngày trả) được giữ lại để đối chiếu sổ sách.</p>
     <p>Mã đơn và một mã bí mật được giữ trong local storage của trình duyệt, khoá <code>vnlogos:commission-order</code>, để trang thanh toán nhớ đơn của bạn. Như đơn thẻ tài trợ, mã đơn được gắn với lượt truy cập mà nó đến từ đó (xem phần minkview ở trên). Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
 `
 const COMMISSION_EN = `
     <h2 id="commission">Commissioned drawings</h2>
-    <p>When you order on the <a href="../dat-ve/">commission page</a>, the server keeps the package you chose, what you asked to be drawn, up to five reference links, your name, and the email the files go to. No phone number or uploaded file. The brief, name and email are mailed to the maintainer as soon as you send the order, so he can reply to you. The brief is deleted from the database 90 days after the files are delivered; the order (its code, amount, name, email, page language and the day it was paid) is kept for the accounts.</p>
+    <p>When you order on the <a href="../commission/">commission page</a>, the server keeps the package you chose, what you asked to be drawn, up to five reference links, your name, and the email the files go to. No phone number or uploaded file. The brief, name and email are mailed to the maintainer as soon as you send the order, so he can reply to you. The brief is deleted from the database 90 days after the files are delivered; the order (its code, amount, name, email, page language and the day it was paid) is kept for the accounts.</p>
     <p>The order code and a secret token are kept in your browser's local storage under <code>vnlogos:commission-order</code>, so the payment page remembers your order. As with sponsor-card orders, the order code is tied to the visit it came from (see minkview above). The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
 `
 

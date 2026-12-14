@@ -1,4 +1,4 @@
-// The Di sản packs as the site sells them: tiers and prices, paid by VietQR on /di-san/pay/
+// The Di sản packs as the site sells them: tiers and prices, paid by VietQR on /heritage/pay/
 // (worker/heritage.js). Data: extra/pro/pro.json (written by premium/heritage/tools/publish_pro.py;
 // edit tiers there; its Polar checkout links are no longer used). Previews are served from the
 // private R2 bucket at /art/pro/.
@@ -50,7 +50,7 @@ export const personalTier = TIERS.find((x) => x.id === "personal")
 export const allTiers = TIERS.filter((x) => x !== personalTier && x.price > 0)
 /** The VietQR page for a tier, with the province for Personal, as a SiteLink path. */
 export const payPath = (tier: Tier, edition?: string) =>
-  `di-san/pay/?tier=${tier.id}${tier === personalTier && edition ? `&e=${edition}` : ""}`
+  `heritage/pay/?tier=${tier.id}${tier === personalTier && edition ? `&e=${edition}` : ""}`
 
 export const ART = "/art/pro"
 export const iconSrc = (e: Edition, id: string) => `${ART}/${e.id}/${id}.png`

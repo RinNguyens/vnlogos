@@ -74,7 +74,7 @@ export function Collections() {
         </BentoItem>
 
         {/* Heritage: the paid, hand-drawn set. */}
-        <BentoItem as="a" href={href(lang, "di-san/")} rowSpan={2} className={cn(tile, "!pb-0")}>
+        <BentoItem as="a" href={href(lang, "heritage/")} rowSpan={2} className={cn(tile, "!pb-0")}>
           <Head eyebrow={t("Heritage", "Di sản")} title={t(`${EDITIONS.length} provinces, drawn by hand`, `${EDITIONS.length} tỉnh, vẽ tay`)}
             text={t(`${ICON_COUNT} full-colour icons and seals.`, `${ICON_COUNT} icon màu và con dấu.`)} />
           <div className="relative -mx-5 mt-auto">

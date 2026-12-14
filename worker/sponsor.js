@@ -25,8 +25,8 @@
 // Nothing watches the bank account. Every order page asks the buyer's name and email, the owner is
 // mailed the new order, sees the transfer arrive in the bank app, and presses "Đã nhận tiền" on
 // /stats/orders/ (worker/orders-admin.js). That calls confirmPaid() here, for every kind of order:
-// sponsor cards, hand-drawn sets from /dat-ve/ (kind 'commission', handed to worker/commission.js) and
-// Di sản packs from /di-san/pay/ (kind 'heritage', worker/heritage.js). The pages ask every few
+// sponsor cards, hand-drawn sets from /commission/ (kind 'commission', handed to worker/commission.js) and
+// Di sản packs from /heritage/pay/ (kind 'heritage', worker/heritage.js). The pages ask every few
 // seconds and move on once it is paid. Helpers they share: worker/orders.js.
 
 import offer from "../web/src/content/sponsor-offer.json";

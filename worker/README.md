@@ -18,7 +18,7 @@
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
-| `/api/commission/*` | Hand-drawn sets ordered on `/dat-ve/`, paid by VietQR through the same webhook (`commission.js`); see below. |
+| `/api/commission/*` | Hand-drawn sets ordered on `/commission/`, paid by VietQR through the same webhook (`commission.js`); see below. |
 
 ## Drawings kept off GitHub and npm
 
@@ -249,7 +249,7 @@ and turn the webhook off in SePay (`/hooks/sepay-payment` now answers 404).
 
 ## Đặt vẽ riêng (hand-drawn sets)
 
-`commission.js` takes orders for a line-icon set or a seal drawn by Rin, on `/dat-ve/`. Packages,
+`commission.js` takes orders for a line-icon set or a seal drawn by Rin, on `/commission/`. Packages,
 prices, turnaround, the monthly cap and the switch `open` are in `web/src/content/commission.json`
 (read by the page too). While `open` is `false`, `POST /api/commission/order` answers 403 `closed`
 and the page shows "Sắp mở" with a link to `/request/`.
@@ -259,7 +259,7 @@ and the page shows "Sắp mở" with a link to `/request/`.
    refused with 409 `full` (and `next`, the 1st of next month) once `perMonth` orders were paid this
    month, Vietnam time. Unpaid orders hold nothing.
 2. The order is a row in `orders` with `kind = 'commission'` and a code `VNV` + 6 digits; the brief is
-   a row in `commissions`. `/dat-ve/pay/?code=…&t=…` shows the VietQR and polls
+   a row in `commissions`. `/commission/pay/?code=…&t=…` shows the VietQR and polls
    `GET /api/commission/status`.
 3. The owner is mailed the brief when the order is made, reply-to the buyer. Pressing "Đã nhận tiền"
    on `/stats/orders/` calls `commissionPaid()`, which flags the order if two people paid for the
@@ -318,7 +318,7 @@ SHA-256 (`users`, `identities`, `sessions` in `schema.sql`). `GET /api/me` says 
 which providers are set up: the site offers only those, so nothing shows before the secrets are in.
 Twenty tries a minute per address (`AUTH_LIMIT`).
 
-What the account holds (`worker/account.js`, the page `/tai-khoan/`): every order made while signed in
+What the account holds (`worker/account.js`, the page `/account/`): every order made while signed in
 (`orders.user_id`: Di sản, sponsor cards and their renewals, hand-drawn sets), the Di sản packs those
 paid for, zips by session (`/api/heritage/zip?e=<id>` with no code), and orders brought in later by
 their link or, when the buyer asks, by the verified email. A cart that asks for what the account

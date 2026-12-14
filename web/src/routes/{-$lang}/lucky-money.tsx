@@ -1,4 +1,4 @@
-// Lì xì QR (/li-xi/): a Tết card with a bank-transfer VietQR inside, for Tết Đinh Mùi. Anyone puts
+// Lì xì QR (/lucky-money/): a Tết card with a bank-transfer VietQR inside, for Tết Đinh Mùi. Anyone puts
 // their own account on it so family and friends can send lì xì by transfer, or prints it small for
 // an envelope. Two outputs: a 9:16 phone card (PNG, for Zalo or Messenger) and a 70 × 140 mm insert
 // for a standard 8 × 16 cm envelope (PNG, or print one or six on A4). Nothing typed leaves the page:
@@ -24,11 +24,11 @@ import { AMOUNTS, DEFAULT_LIXI, GOLD, GREETINGS, LIXI_PAPERS, SIZES, dong, lixiS
 import { NOTE_MAX, accountOk, cleanAccount, vietqr } from "@/lib/vietqr"
 import { cn } from "@/lib/utils"
 
-export const Route = createFileRoute("/{-$lang}/li-xi")({
+export const Route = createFileRoute("/{-$lang}/lucky-money")({
   head: ({ params }) => {
     const vi = params.lang === "vi"
     return seo({
-      lang: vi ? "vi" : "en", path: "li-xi/",
+      lang: vi ? "vi" : "en", path: "lucky-money/",
       title: vi ? "Thiệp lì xì có mã QR chuyển khoản, Tết Đinh Mùi 2027 · vnlogos" : "Lì xì QR: a Tết card with a bank-transfer QR · vnlogos",
       description: vi
         ? "Tạo thiệp lì xì đỏ vàng có mã VietQR chuyển khoản vào tài khoản của bạn: ảnh 9:16 gửi qua Zalo, Messenger, hoặc tấm 7 × 14 cm in bỏ vào bao lì xì 8 × 16 cm. Miễn phí, không gửi dữ liệu đi đâu."
