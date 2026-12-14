@@ -68,7 +68,9 @@ function Note({ note, top }: { note: MarginNote; top: number }) {
   return (
     <div
       ref={el} data-shown={shown || undefined} data-side={note.side}
-      className={cn("mn absolute flex w-[122px] flex-col", left ? "right-[calc(100%+12px)] items-end text-right" : "left-[calc(100%+12px)] items-start text-left", arrow === "up" && "flex-col-reverse")}
+      // As wide as the margin allows, up to 122px: at 1440px the margin is 130px, 12px of it the gap,
+      // and a scrollbar or the tilt would push a full-width note past the window.
+      className={cn("mn absolute flex w-[min(122px,calc((100vw-1180px)/2-24px))] flex-col", left ? "right-[calc(100%+12px)] items-end text-right" : "left-[calc(100%+12px)] items-start text-left", arrow === "up" && "flex-col-reverse")}
       style={{ top }}
     >
       <p className={cn("mn-words m-0 text-[14px] leading-[1.8]", left ? "-rotate-[4deg]" : "rotate-[3deg]")}>{t(note.en, note.vi)}</p>
