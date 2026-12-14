@@ -5,7 +5,7 @@
 | Path | What it does |
 |---|---|
 | `POST /e` | Counts a page view, Copy or Download sent by the site (`web/src/lib/actions.ts`) into Workers Analytics Engine (dataset `vnlogos_events`). Only from vnlogos.com; no cookie, no IP. The privacy page lists every field. |
-| `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Sponsor orders (`identify`) and SePay transfers (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
+| `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Orders (`identify`) and the payments confirmed on `/stats/orders/` (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
 | `/stats/login/` | The sign-in page (`web/src/routes/stats_.login.tsx`). Posting it checks the name and password and sets a session cookie. |
 | `POST /stats/logout` | Signs out. |
 | `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
@@ -184,12 +184,12 @@ backlink is the wrapping link).
 
 `sponsor.js` sells the sponsor card on `/sponsor/` without Polar (its policy forbids sponsorship).
 
-1. `/sponsor/pay/` asks `POST /api/sponsor/order` for an order: a payment code `VNL` + 6 digits, a
-   secret token, and a SePay VietQR image with the amount and the code filled in. The page polls
-   `GET /api/sponsor/status` every 4 seconds.
-2. SePay sees the transfer on the bank account and posts it to `POST /hooks/sepay-payment`
-   (signed with the secret `SEPAY_API_KEY`: HMAC-SHA256 or API Key). Transfers with the code add up; once they reach the
-   price, the order is paid. Each SePay transaction id counts once.
+1. `/sponsor/pay/` asks the buyer's name and email and posts them to `POST /api/sponsor/order`: back
+   come a payment code `VNL` + 6 digits, a secret token, and a VietQR image (VietQR's Quick Link,
+   `img.vietqr.io`) with the amount and the code filled in. The owner is mailed the new order. The
+   page polls `GET /api/sponsor/status` every 4 seconds.
+2. Nothing watches the bank account. When the transfer shows up in the bank app, the owner presses
+   "Đã nhận tiền" on `/stats/orders/` (see below) and the order is paid in full.
 3. The page moves to `/sponsor/done/?code=…&t=…`: name, link, one line, email, and the logo. A logo
    already in the library puts the card up at once for the order's days (30, or 180 with the launch
    code). An upload goes to R2 under `sponsor-uploads/` and is mailed to the owner to redraw; the
@@ -205,17 +205,47 @@ Setup, once:
 
 ```bash
 npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
-npx wrangler@4 secret put SEPAY_API_KEY     # the Secret Key (HMAC) or API Key set on the SePay webhook
+npx wrangler@4 secret put ORDER_SECRET      # signs the owner's take-down links (any long random string)
 npx wrangler@4 secret put NOTIFY_EMAIL      # where order mail goes
 npx wrangler@4 email sending enable vnlogos.com   # done 03/12/2026; binding EMAIL in wrangler.jsonc
 ```
 
-In SePay: Cấu hình chung → Nhận diện mã thanh toán, prefix `VNL` with 6 digits; a webhook to
-`https://vnlogos.com/hooks/sepay-payment`, money in, JSON, HMAC-SHA256 (or API Key), resend on error.
+Take-down links mailed before 14/12/2026 were signed with the old `SEPAY_API_KEY`: set
+`ORDER_SECRET` to that same value to keep them working, or to a new one to void them.
 
-Locally, `.dev.vars` takes `SEPAY_API_KEY="…"` and `SPONSOR_DEV="1"` (lets `localhost:3000` post),
+Locally, `.dev.vars` takes `ORDER_SECRET="…"`, `SPONSOR_DEV="1"` and `STATS_DEV="1"` (lets `localhost:3000` post),
 and `npx wrangler@4 d1 execute vnlogos-sponsors --local --file worker/schema.sql` makes the tables.
 `pnpm dev` in `web/` proxies `/api` and `/hooks` to `wrangler dev` on port 8788.
+
+## Orders and payments: `/stats/orders/`
+
+Every order sold by VietQR (sponsor cards `VNL…`, hand-drawn sets `VNV…`, Di sản packs `VNH…`) asks
+the buyer's name and email before it shows the QR, keeps them on the order (`orders.name`,
+`orders.email`) and mails the owner. There is no payment provider and no webhook: the VietQR image
+is VietQR's free Quick Link (`img.vietqr.io`), straight to the account in `sponsor-offer.json`.
+
+`/stats/orders/`, behind the `/stats/` sign-in, is a prerendered page (`web/src/routes/stats_.orders.tsx`,
+SenUI's Smart Table in `web/src/components/sen/smart-table.tsx`) filled from `GET /stats/orders/api`
+(`orders-admin.js`): every order newest first with what was bought, the amount, the buyer, and a link
+to the buyer's own page. It sorts, searches without accents, filters waiting / paid / all, and exports
+CSV (`?format=csv` for all, or the rows selected). When the bank app shows a transfer with an order's
+code and the full amount, press "Đã nhận tiền" on the row, or select several and confirm them at once
+(`POST /stats/orders/api`, `{"action":"paid","codes":[…]}`, up to 50, JSON only, same origin).
+`confirmPaid()` in `sponsor.js` marks each one paid once (two presses at once pay it once) and does
+what that kind needs (a sponsor slot and the card form, a renewal's days, a commission receipt, the
+Di sản downloads). The page says when a payment needs a refund: past the last slot or the month's
+places, a renewal for a card that is off, or a launch code paid after its 72 hours.
+
+Before deploying the Worker that has this, once:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-buyer.sql   # adds orders.name, orders.email
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
+npx wrangler@4 secret put ORDER_SECRET
+npx wrangler@4 secret delete SEPAY_API_KEY
+```
+
+and turn the webhook off in SePay (`/hooks/sepay-payment` now answers 404).
 
 ## Đặt vẽ riêng (hand-drawn sets)
 
@@ -225,15 +255,15 @@ prices, turnaround, the monthly cap and the switch `open` are in `web/src/conten
 and the page shows "Sắp mở" with a link to `/request/`.
 
 1. The form posts the brief to `POST /api/commission/order`: a package id, what to draw, up to five
-   reference links, an email, and a tick that the buyer has the right to the name and pictures. It is
+   reference links, the buyer's name and email, and a tick that the buyer has the right to the name and pictures. It is
    refused with 409 `full` (and `next`, the 1st of next month) once `perMonth` orders were paid this
    month, Vietnam time. Unpaid orders hold nothing.
 2. The order is a row in `orders` with `kind = 'commission'` and a code `VNV` + 6 digits; the brief is
    a row in `commissions`. `/dat-ve/pay/?code=…&t=…` shows the VietQR and polls
    `GET /api/commission/status`.
-3. `POST /hooks/sepay-payment` (in `sponsor.js`) adds the transfer up and calls `commissionPaid()`.
-   Once paid, the owner gets a mail with the brief, reply-to the buyer, flagged `QUÁ SỐ SUẤT THÁNG`
-   if two people paid for the last place. The buyer gets a receipt only with `buyerMail: true`.
+3. The owner is mailed the brief when the order is made, reply-to the buyer. Pressing "Đã nhận tiền"
+   on `/stats/orders/` calls `commissionPaid()`, which flags the order if two people paid for the
+   month's last place. The buyer gets a receipt only with `buyerMail: true`.
 
 Before opening, once:
 
@@ -243,7 +273,7 @@ npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql    
 ```
 
 Run both before deploying a Worker that has `commission.js`: the sponsor slot count reads
-`orders.kind`. In SePay, add the prefix `VNV` (6 digits) beside `VNL`.
+`orders.kind`.
 
 ## The sponsor's manage page
 

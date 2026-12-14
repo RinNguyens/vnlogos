@@ -87,7 +87,7 @@ function Commission() {
   const full = Boolean(avail && avail.open && avail.left === 0)
 
   const steps: [string, string][] = [
-    [t("Send the brief", "Gửi brief"), t("What to draw, a few reference links, and your email. Then pay the package by VietQR.", "Vẽ gì, vài link tham khảo và email của bạn. Rồi chuyển khoản gói đã chọn bằng VietQR.")],
+    [t("Send the brief", "Gửi brief"), t("What to draw, a few reference links, your name and email. Then pay the package by VietQR.", "Vẽ gì, vài link tham khảo, tên và email của bạn. Rồi chuyển khoản gói đã chọn bằng VietQR.")],
     [t("Confirm", "Chốt brief"), t(`Rin reads it and replies by email within ${reviewDays} working days: the list of drawings, or a question. If it can't be taken on, you get all the money back.`, `Rin đọc và trả lời qua email trong ${reviewDays} ngày làm việc: danh sách hình sẽ vẽ, hoặc câu hỏi thêm. Nếu không nhận được, bạn được hoàn lại toàn bộ.`)],
     [t("Drawing", "Vẽ"), t(`Drawn by hand, checked at real size, then sent as a preview. ${revisions === 1 ? "One round" : `${revisions} rounds`} of changes included.`, `Vẽ tay, soát ở đúng cỡ thật, rồi gửi bản xem trước. Có ${revisions} vòng sửa.`)],
     [t("Files", "Nhận file"), t("SVG and PNG for every drawing, and the licence, by email.", "SVG và PNG của từng hình, kèm giấy phép, gửi qua email.")],
@@ -295,7 +295,7 @@ function Samples() {
   )
 }
 
-type Field = "brief" | "refs" | "email" | "agree"
+type Field = "brief" | "refs" | "name" | "email" | "agree"
 
 function OrderForm({ left }: { left: number | null }) {
   const t = useT()
@@ -304,6 +304,7 @@ function OrderForm({ left }: { left: number | null }) {
   const [pkg, setPkg] = useState(packages[0].id)
   const [brief, setBrief] = useState("")
   const [refs, setRefs] = useState("")
+  const [name, setName] = useState("")
   const [email, setEmail] = useState("")
   const [agree, setAgree] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -313,6 +314,7 @@ function OrderForm({ left }: { left: number | null }) {
   const msg: Record<Field, string> = {
     brief: t("Say what to draw, in a sentence or two.", "Hãy viết vài câu về những gì cần vẽ."),
     refs: t(`Links only (https://…), one per line, at most ${MAX_REFS}.`, `Chỉ ghi link (https://…), mỗi dòng một link, tối đa ${MAX_REFS}.`),
+    name: t("Write your name, so Rin knows whose transfer it is.", "Hãy ghi tên của bạn, để Rin biết khoản chuyển khoản là của ai."),
     email: t("That email doesn't look right.", "Email này chưa đúng."),
     agree: t("Tick the box to confirm the name and pictures are yours to use.", "Đánh dấu ô xác nhận tên và hình là của bạn, hoặc bạn được phép dùng."),
   }
@@ -321,6 +323,7 @@ function OrderForm({ left }: { left: number | null }) {
     if (brief.trim().length < BRIEF_MIN) return "brief"
     const list = refs.split(/\s+/).filter(Boolean)
     if (list.length > MAX_REFS || list.some((l) => !/^https?:\/\/\S+$/i.test(l))) return "refs"
+    if (name.trim().length < 2) return "name"
     if (!EMAIL.test(email.trim())) return "email"
     if (!agree) return "agree"
     return null
@@ -333,7 +336,7 @@ function OrderForm({ left }: { left: number | null }) {
     setBusy(true)
     setErr(null)
     try {
-      const o = await createCommission({ package: pkg, brief: brief.trim(), refs: refs.trim(), email: email.trim(), agree, lang })
+      const o = await createCommission({ package: pkg, brief: brief.trim(), refs: refs.trim(), name: name.trim(), email: email.trim(), agree, lang })
       saveCommission(o.code, o.token)
       navigate({ to: href(lang, "dat-ve/pay/") as never, search: { code: o.code, t: o.token } as never })
     } catch (error) {
@@ -387,10 +390,17 @@ function OrderForm({ left }: { left: number | null }) {
         </small>
       </div>
 
-      <div className="grid gap-2">
-        <Label htmlFor="dv-email">{t("Email for the files", "Email nhận file")}</Label>
-        <Input id="dv-email" type="email" inputMode="email" autoComplete="email" maxLength={120} className="h-10" value={email}
-          onChange={(e) => { setEmail(e.target.value); clear() }} {...invalid("email")} />
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="grid gap-2">
+          <Label htmlFor="dv-name">{t("Your name", "Tên của bạn")}</Label>
+          <Input id="dv-name" autoComplete="name" maxLength={80} className="h-10" value={name}
+            onChange={(e) => { setName(e.target.value); clear() }} {...invalid("name")} />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="dv-email">{t("Email for the files", "Email nhận file")}</Label>
+          <Input id="dv-email" type="email" inputMode="email" autoComplete="email" maxLength={120} className="h-10" value={email}
+            onChange={(e) => { setEmail(e.target.value); clear() }} {...invalid("email")} />
+        </div>
       </div>
 
       <label className="flex items-start gap-2.5 text-[13.5px] leading-snug">

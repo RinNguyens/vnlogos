@@ -78,7 +78,7 @@ jobs:
       - run: npm run build
       - run: pnpm --dir scripts/svg iconify
 
-  # The Worker behind vnlogos.com: sponsor orders, SePay payments, slots, the stats sign-in.
+  # The Worker behind vnlogos.com: orders and their confirmation by hand, sponsor slots, the stats sign-in.
   # Runs against an in-memory SQLite database, no Cloudflare account needed.
   worker:
     runs-on: ubuntu-latest

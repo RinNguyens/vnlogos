@@ -1,4 +1,4 @@
-// Sponsor cards bought by VietQR bank transfer and confirmed by SePay, then set up by the buyer.
+// Sponsor cards bought by VietQR bank transfer, confirmed by the owner by hand, then set up by the buyer.
 //
 //   POST /api/sponsor/order       a new order: payment code, amount, the VietQR image (pages: /sponsor/pay/)
 //   GET  /api/sponsor/status      an order and its card, for the holder of its token (polled while paying)
@@ -10,7 +10,6 @@
 //   POST /api/sponsor/seen        the pages count cards on screen and clicks (sendBeacon, no cookies)
 //   GET  /api/sponsors            the cards running today, read by every page with a sponsor slot
 //   GET  /api/sponsors.svg        the same cards as one image, logos inside it, for the README
-//   POST /hooks/sepay-payment     SePay: a transfer came in (signed with SEPAY_API_KEY, HMAC-SHA256 or API Key)
 //   GET|POST /hooks/sponsor-off   the link in the owner's email that takes a card down
 //
 // Price and launch offer: web/src/content/sponsor-offer.json. Storage: D1 (binding DB, worker/schema.sql);
@@ -23,15 +22,17 @@
 // the card, its counts, renewals (orders with `renews` set to the first code, sharing its token, which
 // add days to the same card and never hold a slot of their own) and the packs.
 //
-// The webhook also pays hand-drawn sets ordered on /dat-ve/ (orders of kind 'commission') and Di sản
-// packs bought on /di-san/pay/ (kind 'heritage'), each with its own code prefix: it adds the transfer
-// up here and hands the order to worker/commission.js or worker/heritage.js.
-// Helpers both share: worker/orders.js.
+// Nothing watches the bank account. Every order page asks the buyer's name and email, the owner is
+// mailed the new order, sees the transfer arrive in the bank app, and presses "Đã nhận tiền" on
+// /stats/orders/ (worker/orders-admin.js). That calls confirmPaid() here, for every kind of order:
+// sponsor cards, hand-drawn sets from /dat-ve/ (kind 'commission', handed to worker/commission.js) and
+// Di sản packs from /di-san/pay/ (kind 'heritage', worker/heritage.js). The pages ask every few
+// seconds and move on once it is paid. Helpers they share: worker/orders.js.
 
 import offer from "../web/src/content/sponsor-offer.json";
-import { COMMISSION_CODE, commissionPaid } from "./commission.js";
-import { EDITIONS, HERITAGE_CODE, heritagePaid, packKey } from "./heritage.js";
-import { EMAIL, NO_STORE, SITE, addDays, clean, enc, esc, fail, hex, json, mail, newCode, newToken, now, qrUrl, same, sameSite, today, visitorMeta, vnd } from "./orders.js";
+import { commissionPaid } from "./commission.js";
+import { EDITIONS, packKey } from "./heritage.js";
+import { EMAIL, NO_STORE, SITE, addDays, buyer, clean, enc, esc, fail, hex, json, mail, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, today, visitorMeta } from "./orders.js";
 
 export { visitorMeta }; // index.js counts pages with it
 
@@ -52,7 +53,6 @@ export async function sponsorRoutes(req, env, ctx, url) {
   const p = url.pathname;
   if (!env.DB) return fail(503, "Sponsor cards are not set up on this server yet.");
   try {
-    if (p === "/hooks/sepay-payment") return await sepay(req, env, ctx);
     if (p === "/hooks/sponsor-off") return await turnOff(req, env, url);
     if (p === "/api/sponsors") return await running(env, ctx, url);
     if (p === "/api/sponsors.svg") return await runningSvg(env, ctx, url);
@@ -104,6 +104,8 @@ async function order(req, env, ctx) {
   const ip = req.headers.get("cf-connecting-ip") || "local";
   if (env.ORDER_LIMIT && !(await env.ORDER_LIMIT.limit({ key: ip })).success) return fail(429, "Too many orders at once. Try again in a minute.");
   const body = await req.json().catch(() => ({}));
+  const who = buyer(body);
+  if (who.error) return fail(400, who.error);
   if ((await slotsTaken(env)) >= offer.card.slots) return fail(409, "full");
   const day = today();
   const promo = promoOn(String(body.promo || ""), day) ? offer.promo.code : null;
@@ -113,11 +115,12 @@ async function order(req, env, ctx) {
   const token = newToken();
   for (let i = 0; i < 6; i++) {
     const code = newCode(offer.prefix);
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created) VALUES (?, ?, ?, ?, ?, ?, ?)")
-      .bind(code, token, offer.card.vnd, days, promo, lang, now()).run();
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, name, email) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
+      .bind(code, token, offer.card.vnd, days, promo, lang, now(), who.name, who.email).run();
     if (r.meta.changes) {
       // minkview: tie the order to the visit it came from (source, landing page), not to a person
       if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.identify("vnlogos.com", code, visitorMeta(req)).catch((e) => console.error("minkview", e)));
+      ctx.waitUntil(newOrderMail(env, { code, amount: offer.card.vnd, ...who }, `Thẻ tài trợ, ${days} ngày${promo ? `, mã ${promo}` : ""}`));
       return json({ ...publicOrder({ code, amount: offer.card.vnd, days, promo, status: "pending", paid: 0 }), token });
     }
   }
@@ -170,102 +173,45 @@ async function stats(env, id) {
   return { days, views: all?.views ?? 0, clicks: all?.clicks ?? 0 };
 }
 
-// ---------- SePay ----------
-// SePay posts every incoming transfer on the watched account. A transfer counts toward an order when
-// its content carries the order's code; transfers add up, and the order is paid once they reach its
-// amount. The reply must be 200 with {"success": true}, or SePay logs a failure.
+// ---------- Paid (pressed by the owner on /stats/orders/) ----------
 
-// The webhook proves it is SePay in one of two ways, whichever the webhook is set to; the secret is
-// SEPAY_API_KEY either way.
-//   HMAC-SHA256: X-SePay-Signature = "sha256=" + hex(HMAC(secret, `${X-SePay-Timestamp}.${raw body}`)),
-//                with the timestamp at most 5 minutes off.
-//   API Key:     Authorization: Apikey <secret>
-async function sepayAuthentic(req, env, raw) {
-  const sig = req.headers.get("x-sepay-signature");
-  if (sig) {
-    const ts = Number(req.headers.get("x-sepay-timestamp"));
-    if (!Number.isFinite(ts) || Math.abs(Date.now() / 1000 - ts) > 300) return false;
-    const key = await crypto.subtle.importKey("raw", enc.encode(env.SEPAY_API_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    const mac = hex(new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(`${ts}.${raw}`))));
-    return same(sig.trim().toLowerCase(), `sha256=${mac}`);
-  }
-  const auth = req.headers.get("authorization") || "";
-  return /^Apikey\s+/i.test(auth) && same(auth.replace(/^Apikey\s+/i, ""), env.SEPAY_API_KEY);
-}
-
-async function sepay(req, env, ctx) {
-  if (req.method !== "POST") return fail(405, "POST only");
-  if (!env.SEPAY_API_KEY) return fail(503, "SEPAY_API_KEY is not set");
-  const raw = await req.text();
-  if (!(await sepayAuthentic(req, env, raw))) return json({ success: false, message: "Unauthorized" }, 401);
-
-  let t = null;
-  try { t = JSON.parse(raw); } catch { /* not JSON */ }
-  if (!t || typeof t.id !== "number") return fail(400, "Expected SePay's JSON");
-  if (t.transferType !== "in") return json({ success: true });
-  const amount = Math.round(Number(t.transferAmount) || 0);
-  const code = findCode(t, CODE, offer.prefix) || findCode(t, COMMISSION_CODE.re, COMMISSION_CODE.prefix) || findCode(t, HERITAGE_CODE.re, HERITAGE_CODE.prefix);
-
-  // One transaction: the transfer is added to its order only if it was not seen before, it is kept, and
-  // the order turns paid once it is paid in full (a launch offer paid too late losing its extra days).
-  // If any of it fails, none of it happened and SePay's retry starts over; and two transfers landing
-  // at once cannot both find the order still pending. `o` is the order with this transfer added and
-  // before that last step, so o.status is "pending" exactly when the order was not paid before;
-  // o.paid >= o.amount then says this transfer paid it.
+/**
+ * The owner saw the transfer for `code` arrive and marks the order paid in full: once, whatever its
+ * kind. A launch offer paid more than PROMO_HOLD_MS after the order was made becomes a plain card (same
+ * price). Returns null when there is no such order or it was paid already; else the order and `notes`,
+ * the things the owner must act on (orders-admin.js words them): "lapsed" (the offer's days were
+ * dropped), "over" (paid when every slot or this month's places were taken), "renew-dead" (a renewal
+ * for a card that no longer runs).
+ */
+export async function confirmPaid(req, env, ctx, code) {
+  const before = await env.DB.prepare("SELECT * FROM orders WHERE code = ?").bind(code).first();
+  if (!before || before.status !== "pending") return null;
   const at = now(), cutoff = promoCutoff();
-  const [added, fresh] = await env.DB.batch([
-    env.DB.prepare("UPDATE orders SET paid = paid + ? WHERE code = ? AND NOT EXISTS (SELECT 1 FROM payments WHERE id = ?) RETURNING *").bind(amount, code, t.id),
-    env.DB.prepare("INSERT OR IGNORE INTO payments (id, code, amount, content, at) VALUES (?, ?, ?, ?, ?)").bind(t.id, code, amount, String(t.content || "").slice(0, 300), at),
-    env.DB.prepare(`UPDATE orders SET status = 'paid', paid_at = ?,
-        days = CASE WHEN promo IS NOT NULL AND created < ? THEN ? ELSE days END, promo = CASE WHEN created < ? THEN NULL ELSE promo END
-      WHERE code = ? AND status = 'pending' AND paid >= amount`).bind(at, cutoff, offer.card.days, cutoff, code),
-  ]);
-  if (!fresh.meta.changes || !code) return json({ success: true }); // seen before, or not ours
-  const o = added.results?.[0];
-  if (!o) return json({ success: true });
-  // The promo a late payment lost (the batch has already set the plain card's days).
-  const lapsed = o.status === "pending" && o.paid >= o.amount && o.promo && o.created < cutoff ? o.promo : null;
-  if (lapsed) Object.assign(o, { days: offer.card.days, promo: null });
-  if (o.kind === "commission") {
-    await commissionPaid(req, env, ctx, o, t.id, amount);
-    return json({ success: true });
-  }
-  if (o.kind === "heritage") {
-    await heritagePaid(req, env, ctx, o, t.id, amount);
-    return json({ success: true });
-  }
-  // minkview: revenue by source. Each transfer once (SePay's id), in VND, for the order's code.
+  // One statement, so two presses at once pay it once: only the one that finds it pending gets a row.
+  const o = await env.DB.prepare(`UPDATE orders SET status = 'paid', paid = amount, paid_at = ?,
+      days = CASE WHEN promo IS NOT NULL AND created < ? THEN ? ELSE days END, promo = CASE WHEN created < ? THEN NULL ELSE promo END
+    WHERE code = ? AND status = 'pending' RETURNING *`).bind(at, cutoff, offer.card.days, cutoff, code).first();
+  if (!o) return null;
+  const notes = [];
+  if (before.promo && !o.promo) notes.push("lapsed");
+  const kind = o.kind || "sponsor";
+  // minkview: revenue by source, once per order, in VND, for the order's code.
   if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.payment({
-    site: "vnlogos.com", eventId: `sepay-${t.id}`, provider: "sepay", customer: code, amount, currency: "VND",
-    meta: { months: Math.round(o.days / 30) || 1, promo: o.promo || null },
+    site: "vnlogos.com", eventId: `vietqr-${o.code}`, provider: "vietqr", customer: o.code, amount: o.amount, currency: "VND",
+    meta: kind === "sponsor" ? { months: Math.round(o.days / 30) || 1, promo: o.promo || null } : { product: kind },
   }).catch((e) => console.error("minkview", e)));
-  if (o.status === "pending" && o.paid >= o.amount && o.renews) {
-    ctx.waitUntil(renewed(req, env, o));
-  } else if (o.status === "pending" && o.paid >= o.amount) {
+  // A Di sản order needs nothing more: the buyer's page, asking every few seconds, shows the downloads.
+  if (kind === "commission") {
+    if (await commissionPaid(req, env, ctx, o)) notes.push("over");
+  } else if (kind === "sponsor" && o.renews) {
+    notes.push(...(await renewed(req, env, o)));
+  } else if (kind === "sponsor") {
     // The paid order holds a slot from now on, so the count pages show must be read again.
     ctx.waitUntil(dropCache(new URL(req.url).origin));
-    // Two buyers can have a QR open for the last slot and both pay: the owner is told, to refund or queue one.
-    const over = (await slotsTaken(env)) > offer.card.slots;
-    ctx.waitUntil(mail(env, {
-      to: env.NOTIFY_EMAIL,
-      subject: `vnlogos: ${code} đã thanh toán ${vnd(o.paid)}${over ? " (QUÁ SỐ CHỖ)" : ""}`,
-      text: `Đơn thẻ tài trợ ${code} đã nhận ${vnd(o.paid)} (${o.days} ngày${o.promo ? `, mã ${o.promo}` : ""}).\nNgười mua đang được chuyển sang trang điền thông tin.` +
-        (lapsed ? `\n\nMã ${lapsed} không còn giữ: đơn tạo lúc ${o.created}, trả sau ${PROMO_HOLD_MS / 3600e3} giờ, nên thẻ chạy ${o.days} ngày như thẻ thường. Muốn giữ ưu đãi cho người này thì sửa days của đơn bằng tay.` : "") + `${over ? `\n\nLưu ý: đơn này trả tiền khi ${offer.card.slots} chỗ đều đã có người (hai người cùng mở mã QR). Cần hoàn tiền hoặc hẹn người mua chờ chỗ kế tiếp.` : ""}`,
-    }));
-  } else if (o.status === "pending") {
-    ctx.waitUntil(mail(env, {
-      to: env.NOTIFY_EMAIL,
-      subject: `vnlogos: ${code} mới nhận ${vnd(o.paid)} / ${vnd(o.amount)}`,
-      text: `Đơn ${code} nhận thiếu: ${vnd(o.paid)} trên ${vnd(o.amount)}. Thẻ chưa mở; chuyển thêm phần còn lại với cùng nội dung ${code} là đủ.`,
-    }));
+    // Two buyers can have a QR open for the last slot and both pay: the owner refunds or queues one.
+    if ((await slotsTaken(env)) > offer.card.slots) notes.push("over");
   }
-  return json({ success: true });
-}
-
-/** The order code in a transfer: SePay's own `code` first, then the note, then the bank's description. */
-function findCode(t, re, prefix) {
-  const m = String(t.code || "").match(re) || String(t.content || "").match(re) || String(t.description || "").match(re);
-  return m ? `${prefix}${m[1]}` : null;
+  return { order: o, notes };
 }
 
 // ---------- The card ----------
@@ -340,7 +286,8 @@ async function submit(req, env, ctx, url) {
   ctx.waitUntil(dropCache(url.origin));
 
   const manage = `${SITE}${o.lang === "en" ? "" : "/vi"}/sponsor/done/?code=${o.code}&t=${o.token}`;
-  const off = `${SITE}/hooks/sponsor-off?id=${id}&sig=${await sign(env, `off:${id}`)}`;
+  const sig = await sign(env, `off:${id}`);
+  const off = sig ? `${SITE}/hooks/sponsor-off?id=${id}&sig=${sig}` : "(đặt ORDER_SECRET để có link tắt thẻ)";
   const what = live && attachment ? `Thẻ vẫn chạy với logo cũ (${from} → ${to}); người mua gửi logo mới, file đính kèm. Vẽ xong, thêm vào thư viện rồi báo họ mở link quản lý để chọn.`
     : live ? `Thẻ đã lên: ${from} → ${to}, logo ${SITE}${logo}`
     : !attachment ? `Người mua sửa thông tin thẻ; logo vẫn chờ vẽ lại từ file đã gửi trước (R2: ${upload}).`
@@ -378,7 +325,9 @@ async function running(env, ctx, url) {
 // can't take a card down; the POST does it.
 async function turnOff(req, env, url) {
   const id = url.searchParams.get("id") || "", sig = url.searchParams.get("sig") || "";
-  if (!/^[a-z0-9]{3,20}$/.test(id) || !(await same(sig, await sign(env, `off:${id}`)))) return page("Link không đúng.", 403);
+  const good = await sign(env, `off:${id}`);
+  if (!good) return page("ORDER_SECRET chưa đặt.", 503);
+  if (!/^[a-z0-9]{3,20}$/.test(id) || !(await same(sig, good))) return page("Link không đúng.", 403);
   const s = await env.DB.prepare("SELECT name, status FROM sponsors WHERE id = ?").bind(id).first();
   if (!s) return page("Không có thẻ này.", 404);
   if (req.method === "POST") {
@@ -401,7 +350,7 @@ const page = (body, status = 200) =>
  * One unpaid renewal at a time: asking again hands back the same code and QR. It shares the first
  * order's token, so the manage page polls it the way /sponsor/pay/ polls a new order.
  */
-async function renew(req, env) {
+async function renew(req, env, ctx) {
   const body = await req.json().catch(() => ({}));
   const o = await firstOrder(env, body.code, body.t);
   if (!o) return fail(404, "No such order");
@@ -416,28 +365,28 @@ async function renew(req, env) {
   if (s.to_day < day && (await slotsTaken(env)) >= offer.card.slots) return fail(409, "full");
   for (let i = 0; i < 6; i++) {
     const code = newCode(offer.prefix);
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, renews) VALUES (?, ?, ?, ?, NULL, ?, ?, ?)")
-      .bind(code, o.token, offer.card.vnd, offer.card.days, o.lang, now(), o.code).run();
-    if (r.meta.changes) return json(publicOrder({ code, amount: offer.card.vnd, days: offer.card.days, promo: null, status: "pending", paid: 0, renews: o.code }));
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, renews, name, email) VALUES (?, ?, ?, ?, NULL, ?, ?, ?, ?, ?)")
+      .bind(code, o.token, offer.card.vnd, offer.card.days, o.lang, now(), o.code, o.name || s.name, o.email || s.email).run();
+    if (!r.meta.changes) continue;
+    ctx.waitUntil(newOrderMail(env, { code, amount: offer.card.vnd, name: o.name || s.name, email: o.email || s.email }, `Gia hạn thẻ tài trợ ${s.name} (${o.code}), ${offer.card.days} ngày`));
+    return json(publicOrder({ code, amount: offer.card.vnd, days: offer.card.days, promo: null, status: "pending", paid: 0, renews: o.code }));
   }
   return fail(500, "Could not make a payment code. Try again.");
 }
 
-/** A renewal was paid: its days go on the end of the card, or start today if the card had ended. */
+/**
+ * A renewal was paid: its days go on the end of the card, or start today if the card had ended.
+ * Returns the notes for the owner (see confirmPaid).
+ */
 async function renewed(req, env, o) {
   const s = await env.DB.prepare("SELECT * FROM sponsors WHERE code = ?").bind(o.renews).first();
-  if (!s || s.status !== "live") {
-    return mail(env, { to: env.NOTIFY_EMAIL, subject: `vnlogos: gia hạn ${o.code} trả tiền cho thẻ không chạy`,
-      text: `Đơn gia hạn ${o.code} (thẻ ${o.renews}) đã nhận ${vnd(o.paid)}, nhưng thẻ ${s ? `đang ở trạng thái ${s.status}` : "không còn"}. Cần hoàn tiền hoặc bật lại thẻ bằng tay.` });
-  }
+  if (!s || s.status !== "live") return ["renew-dead"];
   const day = today(), running = s.to_day >= day;
   const from = running ? s.from_day : day;
   const to = addDays(running ? s.to_day : addDays(day, -1), o.days);
   await env.DB.prepare("UPDATE sponsors SET from_day = ?, to_day = ?, updated = ? WHERE code = ?").bind(from, to, now(), o.renews).run();
   await dropCache(new URL(req.url).origin);
-  const over = !running && (await slotsTaken(env)) > offer.card.slots;
-  await mail(env, { to: env.NOTIFY_EMAIL, subject: `vnlogos: ${s.name} gia hạn thẻ (${o.code})${over ? " (QUÁ SỐ CHỖ)" : ""}`,
-    text: `${s.name} gia hạn ${o.days} ngày, đã nhận ${vnd(o.paid)}. Thẻ chạy ${from} → ${to}.${over ? `\n\nThẻ đã hết hạn trước khi gia hạn, và giờ quá ${offer.card.slots} chỗ.` : ""}` });
+  return !running && (await slotsTaken(env)) > offer.card.slots ? ["over"] : [];
 }
 
 /** The buyer takes their card down. Final, as the owner's link is: the slot frees at once. */
@@ -567,8 +516,10 @@ const dropCache = (origin) => Promise.all(["/api/sponsors", "/api/sponsors.svg"]
 
 // ---------- Helpers ----------
 
+/** Signs the owner's take-down link with the secret ORDER_SECRET; null while it is not set. */
 async function sign(env, text) {
-  const k = await crypto.subtle.importKey("raw", enc.encode(`sponsor\n${env.SEPAY_API_KEY || ""}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  if (!env.ORDER_SECRET) return null;
+  const k = await crypto.subtle.importKey("raw", enc.encode(`sponsor\n${env.ORDER_SECRET}`), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return hex(new Uint8Array(await crypto.subtle.sign("HMAC", k, enc.encode(text)))).slice(0, 32);
 }
 
