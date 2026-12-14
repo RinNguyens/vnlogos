@@ -1,5 +1,6 @@
 // /dat-ve/pay/?code=VNV…&t=…: pay for a hand-drawn set by VietQR, after the brief is sent from
-// /dat-ve/. Checks every few seconds until SePay reports the transfer, then says what happens next.
+// /dat-ve/. Checks every few seconds until the owner confirms the transfer on /stats/orders/, then
+// says what happens next.
 // The link itself is the way back to the order. Prerendered empty and noindex; everything happens in
 // the browser. Server: worker/commission.js.
 import { createFileRoute } from "@tanstack/react-router"

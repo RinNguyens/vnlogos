@@ -15,10 +15,13 @@
 //   /api/address/*       provinces and wards (vnlogos/address) for shops that can't npm install: search,
 //                        lists, a ward by code, and a province–ward check; the same API keys; worker/address.js
 //   /stats/match/        the owner's view of statement lines that matched nothing and of use per API key
+//   /stats/orders/       the owner's list of orders and buyers (a static page filled from /stats/orders/api),
+//                        and the "Đã nhận tiền" button that marks orders paid once their VietQR transfer is in
+//                        the bank (worker/orders-admin.js)
 //   /strip.svg           a payment strip ("Chấp nhận thanh toán") as one self-contained image, for shops
 //                        that paste HTML: the /payments/ maker's query, drawn by its own code; worker/strip.js
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
-//   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by SePay (worker/sponsor.js)
+//   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by hand on /stats/orders/ (worker/sponsor.js)
 //   /api/commission/*    hand-drawn sets ordered on /dat-ve/ (worker/commission.js)
 //   /api/heritage/*      Di sản packs bought by VietQR on /di-san/pay/ (worker/heritage.js)
 //   /api/claim/*         official brand pages: a DNS TXT token, its check, and the claim mailed to the
@@ -36,6 +39,7 @@ import { claimRoutes } from "./claim.js";
 import { matchRoutes, matchAdmin } from "./match.js";
 import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
+import { ordersAdmin } from "./orders-admin.js";
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -63,7 +67,7 @@ export default {
     if (url.pathname.startsWith("/api/heritage/")) return heritageRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/claim/")) return claimRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
-    if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, url);
+    if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, ctx, url);
     const res = await env.ASSETS.fetch(req);
     aiCrawler(req, env, ctx, url, res);
     return res;
@@ -83,7 +87,7 @@ function aiCrawler(req, env, ctx, url, res) {
   ctx.waitUntil(env.MINKVIEW.crawl(ZONE, { ua, path: url.pathname, status: res.status }).catch((e) => console.error("minkview crawl", e)));
 }
 
-async function statsRoutes(req, env, url) {
+async function statsRoutes(req, env, ctx, url) {
   const p = url.pathname;
   if (!configured(env)) return html(setupPage(), 503);
   if (p === "/stats/login" || p === "/stats/login/") {
@@ -93,13 +97,17 @@ async function statsRoutes(req, env, url) {
   }
   if (p === "/stats/logout") return to(url, "/stats/login/?e=out", { "set-cookie": cookie("", 0) });
   if (!(await signedIn(req, env))) {
-    if (p === "/stats/api") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
+    if (p === "/stats/api" || p === "/stats/orders/api") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
     return to(url, "/stats/login/");
   }
   if (p === "/stats/") return asset(req, env, url, "/stats/");
   if (p === "/stats/api") return stats(url, env);
   if (p === "/stats/match") return to(url, "/stats/match/");
   if (p === "/stats/match/") return matchAdmin(req, env, url);
+  if (p === "/stats/orders") return to(url, "/stats/orders/");
+  // The page is a static shell; its data, the payment button and the CSV come from orders-admin.js.
+  if (p === "/stats/orders/" && url.searchParams.get("format") !== "csv") return asset(req, env, url, "/stats/orders/");
+  if (p === "/stats/orders/" || p === "/stats/orders/api") return ordersAdmin(req, env, ctx, url);
   return new Response("Not found", { status: 404, headers: PRIVATE });
 }
 

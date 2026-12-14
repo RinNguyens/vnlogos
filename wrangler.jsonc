@@ -27,13 +27,13 @@
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.
   // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served).
   "r2_buckets": [{ "binding": "ART", "bucket_name": "vnlogos-art" }],
-  // Sponsor-card orders, payments and cards; /api/match keys, use per day and misses (and /api/address use
+  // Orders paid by VietQR with their buyers, and sponsor cards; /api/match keys, use per day and misses (and /api/address use
   // per day, in the same api_usage table). Tables: worker/schema.sql.
   "d1_databases": [{ "binding": "DB", "database_name": "vnlogos-sponsors", "database_id": "5aa6ce6c-9db3-4f86-9464-a48c6c6cb110" }],
   // Mail to the owner (secret NOTIFY_EMAIL) and to sponsors, from sponsor@vnlogos.com. Email
   // Sending is on for vnlogos.com (npx wrangler email sending list).
   "send_email": [{ "name": "EMAIL" }],
-  // Secrets: SEPAY_API_KEY (the SePay webhook's Secret Key or API Key), NOTIFY_EMAIL, CLAIM_SECRET (signs the
+  // Secrets: ORDER_SECRET (signs the owner's take-down links for sponsor cards), NOTIFY_EMAIL, CLAIM_SECRET (signs the
   // DNS tokens of /api/claim/*, worker/claim.js; changing it voids every token handed out).
   // Sign-in tries on /stats/login: five a minute per address. Files from /art/*: 120 a minute.
   // New sponsor orders: 10 a minute. /api/match without a key: 30 calls a minute per address; with an
@@ -58,6 +58,6 @@
     { "pattern": "www.vnlogos.com", "custom_domain": true }
   ],
   // Served on vnlogos.com only: a second address on workers.dev would skip the zone's own rules and
-  // duplicate every page. The SePay webhook points at vnlogos.com (worker/README.md).
+  // duplicate every page.
   "workers_dev": false
 }

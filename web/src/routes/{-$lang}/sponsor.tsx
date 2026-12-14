@@ -241,7 +241,7 @@ function Sponsor() {
                 <span aria-hidden="true" className="sp-line absolute top-4 bottom-4 left-[15px] w-px bg-gold/45" />
                 {[
                   [t("Scan and pay", "Quét mã, thanh toán"), t("A VietQR code with the amount and a payment code filled in. Any Vietnamese bank app works.", "Mã VietQR đã điền sẵn số tiền và mã thanh toán. App ngân hàng nào cũng quét được.")],
-                  [t("Fill in your card", "Điền thông tin thẻ"), t("The page moves on by itself once the money arrives: name, link, one line, and your logo.", "Tiền về là trang tự chuyển tiếp: tên, link, một dòng giới thiệu và logo.")],
+                  [t("Fill in your card", "Điền thông tin thẻ"), t("Once Rin confirms the transfer, the page moves on by itself: name, link, one line, and your logo.", "Rin xác nhận khoản chuyển là trang tự chuyển tiếp: tên, link, một dòng giới thiệu và logo.")],
                   [t("Go live", "Lên sóng"), t(`Logo already in the library? Pick it and the card is up at once, for ${card.days} full days. If not, upload it: vnlogos redraws it, and your days start when it goes up.`, `Logo đã có trong thư viện? Chọn là thẻ lên ngay, đủ ${card.days} ngày. Chưa có thì tải lên: vnlogos vẽ lại, và ngày của bạn tính từ lúc thẻ lên.`)],
                 ].map(([b, s], i) => (
                   <li key={b} className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-4 gap-y-1">
