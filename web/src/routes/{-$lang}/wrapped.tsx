@@ -110,7 +110,7 @@ function Wrapped() {
         <h1 id="h-wrapped" className="mt-3 max-w-[16em] text-[clamp(34px,5vw,60px)] leading-[1.02] font-bold tracking-tight text-balance">
           {t("Your year, in logos", "Một năm của bạn, qua logo")}
         </h1>
-        <p className="mt-4 max-w-[42em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             "Drop in your bank's statement export and see where the money went: the brands you paid most, cups of coffee, Grab rides, your biggest month. Then take a story card to share.",
             "Thả file sao kê ngân hàng vào và xem tiền đã đi đâu: thương hiệu bạn trả nhiều nhất, bao nhiêu ly cà phê, bao nhiêu chuyến Grab, tháng tiêu nhiều nhất. Rồi tải thẻ story để khoe.",
@@ -163,7 +163,7 @@ function Wrapped() {
               placeholder={"14/03/2026\tPOS GS25 NGUYEN TRAI HCM\t45.000"} />
             <Button className="mt-3" variant="outline" disabled={!paste.trim()} onClick={readPaste}>{t("Read these rows", "Đọc các dòng này")}</Button>
           </details>
-          <p className="mt-5 max-w-[52em] text-[13px] text-muted-foreground">
+          <p className="mt-5 max-w-[42em] text-[13px] text-muted-foreground">
             {t("Made for Vietcombank, Techcombank, MB, ACB and BIDV exports, and reads most other banks too: you check the columns. Transfers to people and cash withdrawals have no logo, so they show up as not matched.",
               "Làm cho file của Vietcombank, Techcombank, MB, ACB và BIDV, và đọc được phần lớn ngân hàng khác: bạn kiểm tra lại các cột. Chuyển khoản cho người và rút tiền mặt không có logo, nên sẽ hiện là chưa khớp.")}
           </p>
@@ -381,7 +381,7 @@ function YearView({ t, lang, y, setYear, amounts, setAmounts, sample }: {
         <h2 id="h-un" className="text-[clamp(22px,2.6vw,28px)] font-semibold tracking-tight">
           {t(`${num(y.unmatched.count)} payments didn't match a brand`, `${num(y.unmatched.count)} lần chi chưa khớp thương hiệu`)}
         </h2>
-        <p className="mt-2 max-w-[48em] text-[15px] text-muted-foreground">
+        <p className="mt-2 max-w-[40em] text-[15px] text-muted-foreground">
           {t(`${fullVnd(y.unmatched.total, vi)} in all. Transfers to people, cash and bills have no logo. A shop that should have one? `,
             `Tổng ${fullVnd(y.unmatched.total, vi)}. Chuyển khoản cho người, rút tiền mặt và hoá đơn không có logo. Có cửa hàng đáng có logo? `)}
           <SiteLink to="request/" className="underline underline-offset-3">{t("Ask for it", "Yêu cầu thêm")}</SiteLink>.

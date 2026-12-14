@@ -107,7 +107,7 @@
     --pen: #000000;
     --panel: #f5f5f5;
     --code: #f5f5f5;
-    --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #737373;
+    --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #696969; /* comments 5.0:1 on --code */
     --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91; --nb-red: #c0321f; --nb-cream: #737373;
 }
 
@@ -126,7 +126,7 @@
     --muted-foreground: #a3a3a3;
     --accent: #262626;
     --accent-foreground: #ffffff;
-    --destructive: #d8402c;
+    --destructive: #ec5a40; /* 5.7:1 on --card as text; solid red fills use --vermilion-deep */
     --border: #262626;
     --input: #404040;
     --ring: #e7b14c;
@@ -150,7 +150,7 @@
     --pen: #ffffff;
     --panel: #0a0a0a;
     --code: #0a0a0a;
-    --tok-k: #ff8a70; --tok-s: #e7c178; --tok-t: #9cc3ff; --tok-c: #737373;
+    --tok-k: #ff8a70; --tok-s: #e7c178; --tok-t: #9cc3ff; --tok-c: #8a8a8a; /* comments 5.7:1 on --code */
     --nb-rock: #e7b14c; --nb-leaf: #86b45e; --nb-rice: #8f7d3a; --nb-rice-2: #5f6e35; --nb-water: #6fb7c4; --nb-red: #ec5a40; --nb-cream: #ffffff;
 }
 
@@ -172,6 +172,10 @@
 @layer base {
   html { scroll-padding-top: 76px; -webkit-font-smoothing: antialiased; }
   ::selection { background: color-mix(in srgb, var(--primary) 35%, transparent); }
+  /* No lone word on a paragraph's last line, no heading that ends on a stub. Utilities
+     (text-balance, text-pretty) still win, being outside the base layer. */
+  p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
 }
 
 /* Code colours, used by <CodeBlock>. */
@@ -181,7 +185,7 @@
 .prose-vn { line-height: 1.7; color: color-mix(in srgb, var(--foreground) 88%, transparent); }
 .prose-vn h2 { margin: 2.5rem 0 0.75rem; font-size: 1.35rem; font-weight: 650; letter-spacing: -0.015em; color: var(--foreground); }
 .prose-vn h3 { margin: 1.75rem 0 0.5rem; font-size: 1.05rem; font-weight: 600; color: var(--foreground); }
-.prose-vn p, .prose-vn ul, .prose-vn ol { margin: 0.75rem 0; }
+.prose-vn p, .prose-vn ul, .prose-vn ol { margin: 0.75rem 0; max-width: 40em; } /* about 78 characters a line; code and tables keep the column */
 .prose-vn ul { list-style: disc; padding-left: 1.25rem; } .prose-vn ol { list-style: decimal; padding-left: 1.25rem; }
 .prose-vn li { margin: 0.3rem 0; }
 .prose-vn a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }

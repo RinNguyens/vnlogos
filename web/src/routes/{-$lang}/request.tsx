@@ -57,7 +57,7 @@ function Request() {
         <h1 id="h-rq" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t("Ask for the logo your app is missing", "App còn thiếu logo nào? Cứ yêu cầu")}
         </h1>
-        <p className="mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t("Building a payment flow, a food delivery MVP or a weekend vibe-coded app, and can’t find the Vietnamese brand, bank, dish or place you need? Ask here. Every request is public on GitHub, and the ones with the most 👍 get made first.", "Đang làm luồng thanh toán, MVP giao đồ ăn hay app vibe code cuối tuần mà không tìm thấy thương hiệu, ngân hàng, món ăn hay địa danh Việt Nam bạn cần? Gửi yêu cầu ở đây. Mọi yêu cầu đều công khai trên GitHub, cái nào nhiều 👍 nhất được làm trước.")}
         </p>
       </section>

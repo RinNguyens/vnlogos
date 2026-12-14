@@ -126,7 +126,7 @@ function BitPage({ bit }: { bit: Bit }) {
 
       <section className="border-t px-4 py-10 sm:px-6 lg:px-10">
         <h2 className={H2}>{t("Source", "Mã nguồn")}</h2>
-        <p className="mb-3 max-w-[44em] text-sm text-muted-foreground">
+        <p className="mb-3 max-w-[38em] text-sm text-muted-foreground">
           {t("One file, MIT. It stops moving for readers who ask for less motion and pauses when it is off screen.", "Một file, giấy phép MIT. Component đứng yên với người bật giảm chuyển động và tạm nghỉ khi ra khỏi màn hình.")}
         </p>
         <CodeBlock className="[&_pre]:max-h-[520px] [&_pre]:overflow-y-auto" title={`components/vnlogos/${bit.id}.tsx`} code={source || "…"} />

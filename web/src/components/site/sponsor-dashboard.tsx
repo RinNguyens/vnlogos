@@ -244,7 +244,7 @@ function PacksPanel({ k, st, off, reload }: { k: Key; st: Status; off: boolean; 
   return (
     <Panel title={t("Di sản packs with your card", "Bộ Di sản đi kèm thẻ")} icon={DownloadIcon}
       aside={<span className="font-mono text-[11px] text-muted-foreground">{t(`${packs.picked.length} of ${packs.limit} picked`, `Đã chọn ${packs.picked.length}/${packs.limit} bộ`)}</span>}>
-      <p className="max-w-[46em] text-[14px] leading-relaxed text-muted-foreground">
+      <p className="max-w-[39em] text-[14px] leading-relaxed text-muted-foreground">
         {t(<>Pick any {packs.limit} provinces of <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: illustrations and seals drawn by hand, SVG, PNG and React, under the Personal licence. A pick is final; the zip stays here to download again.</>,
           <>Chọn {packs.limit} tỉnh bất kỳ của <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: minh hoạ và con dấu vẽ tay, có SVG, PNG và React, theo giấy phép Cá nhân. Đã chọn thì không đổi được; file zip luôn ở đây để tải lại.</>)}
       </p>
@@ -258,7 +258,7 @@ function PacksPanel({ k, st, off, reload }: { k: Key; st: Status; off: boolean; 
               <div className="grid gap-2 p-3">
                 <span className="grid">
                   <b className="truncate text-[13.5px] font-semibold">{e.name}</b>
-                  <span className="font-mono text-[10.5px] text-muted-foreground">{batchName(lang, e)} · {e.icons.length} icon · {e.seals.length} {vi ? "dấu" : "seals"}</span>
+                  <span className="font-mono text-[11px] text-muted-foreground">{batchName(lang, e)} · {e.icons.length} icon · {e.seals.length} {vi ? "dấu" : "seals"}</span>
                 </span>
                 {mine ? (
                   <a href={packUrl(k.code, k.token, e.id)} download className="flex h-8 items-center justify-center gap-1.5 rounded-lg bg-gold/15 text-[12.5px] font-medium text-gold transition-colors hover:bg-gold/25">
@@ -369,7 +369,7 @@ function OffPanel({ k, reload }: { k: Key; reload: () => void }) {
       </p>
       {asking ? (
         <span className="flex gap-2">
-          <button type="button" disabled={busy} onClick={off} className="flex h-9 items-center gap-1.5 rounded-lg bg-destructive px-3 text-[13px] font-medium text-white disabled:opacity-60">
+          <button type="button" disabled={busy} onClick={off} className="flex h-9 items-center gap-1.5 rounded-lg bg-vermilion-deep px-3 text-[13px] font-medium text-white disabled:opacity-60">
             {busy ? <LoaderIcon className="size-3.5 animate-spin" aria-hidden="true" /> : <PowerIcon className="size-3.5" aria-hidden="true" />}{t("Take it down", "Gỡ thẻ")}
           </button>
           <button type="button" onClick={() => setAsking(false)} className="h-9 rounded-lg border px-3 text-[13px]">{t("Keep it", "Giữ lại")}</button>

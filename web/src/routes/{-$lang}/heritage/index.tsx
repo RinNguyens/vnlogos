@@ -91,7 +91,7 @@ function Shop() {
         <h1 id="h-ds" className="ds-rise mt-3 max-w-[17em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
           {t(`The places, food and festivals of ${EDITIONS.length} provinces, in full colour`, `Danh thắng, món ăn, lễ hội của ${EDITIONS.length} tỉnh, thành, vẽ màu`)}
         </h1>
-        <p className="ds-rise mt-4 max-w-[44em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
+        <p className="ds-rise mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
           {t(
             <>Each province is a pack of 16 illustrated icons and 4 seals, each drawn from dated, sourced photographs. Open a province to see every drawing, then buy it on its own or take them all. The free <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icons</SiteLink> are line versions of the same drawings.</>,
             <>Mỗi tỉnh là một bộ 16 icon minh hoạ và 4 con dấu, vẽ theo ảnh chụp có nguồn, có ngày. Mở từng tỉnh để xem đủ các hình, rồi mua riêng tỉnh đó hoặc lấy cả bộ. Bộ <SiteLink to="icons/" className="text-foreground underline underline-offset-3">line icon</SiteLink> miễn phí là bản nét của chính các hình này.</>,
@@ -150,7 +150,7 @@ function Shop() {
           return (
             <div key={a} className="mt-10">
               <h3 className="font-mono text-[12px] tracking-wider text-muted-foreground uppercase">
-                {areaName(lang, a)} <span className="text-muted-foreground/60">· {list.length}</span>
+                {areaName(lang, a)} <span className="text-muted-foreground">· {list.length}</span>
               </h3>
               <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {list.map((e) => <Card key={e.id} e={e} hits={words.length && !byName(e, words) ? matches(e, words) : []} />)}
@@ -164,7 +164,7 @@ function Shop() {
             <SiteLink to="request/?kind=icon" className="text-foreground underline underline-offset-3">{t("Ask for it", "Gửi yêu cầu")}</SiteLink>
           </p>
         )}
-        <p className="mt-8 font-mono text-[11px] text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
+        <p className="mt-8 font-mono text-xs text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
       </section>
 
       <Section id="packs" eyebrow={t("Packs", "Các gói")} title={t("One province, or every province", "Một tỉnh, hay mọi tỉnh")}>
@@ -176,7 +176,7 @@ function Shop() {
               <div key={tier.id} className={cn("flex flex-col rounded-2xl border bg-card p-5", featured && "border-gold/60 ring-1 ring-gold/30")}>
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold">{tierName(lang, tier)}</span>
-                  {featured && <span className="rounded-full border border-gold/50 px-2 py-0.5 font-mono text-[10px] tracking-wider text-gold">{t("ALL PROVINCES", "MỌI TỈNH")}</span>}
+                  {featured && <span className="rounded-full border border-gold/50 px-2 py-0.5 font-mono text-[11px] tracking-wider text-gold">{t("ALL PROVINCES", "MỌI TỈNH")}</span>}
                 </div>
                 <span className="mt-3 text-[26px] leading-none font-bold tracking-tight">{vnd(tier.price)}</span>
                 {!vi && USD[tier.id] && <span className="mt-1 font-mono text-[11.5px] text-muted-foreground">US${USD[tier.id]}</span>}
@@ -216,7 +216,7 @@ function Shop() {
             ))}
           </dl>
         </div>
-        <p className="mt-10 max-w-[52em] text-[13px] leading-relaxed text-muted-foreground">
+        <p className="mt-10 max-w-[42em] text-[13px] leading-relaxed text-muted-foreground">
           {t(<>The Heritage packs (Di sản) are not MIT licensed: the zip carries its license, and each pack allows its own range of uses. Questions before buying: <SiteLink to="license/" className="underline underline-offset-2">license</SiteLink>.</>,
             <>Bộ Di sản không theo giấy phép MIT: giấy phép nằm trong file zip, mỗi gói cho một phạm vi dùng riêng. Cần hỏi trước khi mua: xem <SiteLink to="license/" className="underline underline-offset-2">giấy phép</SiteLink>.</>)}
         </p>

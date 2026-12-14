@@ -107,7 +107,7 @@ export function SiteFooter() {
         </div>
         {cols.map(([title, links]) => (
           <nav key={title} aria-label={title} className="flex flex-col">
-            <h4 className="mb-2 font-mono text-xs tracking-wide text-gold">{title}</h4>
+            <h2 className="mb-2 font-mono text-xs tracking-wide text-gold">{title}</h2>
             {links.map(([to, label]) => a(to, label))}
           </nav>
         ))}
