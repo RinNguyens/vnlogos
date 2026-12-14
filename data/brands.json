@@ -6087,5 +6087,18 @@
     "aliases": [],
     "category": "Supermarkets",
     "website": "https://centralretail.com.vn/"
+  },
+  {
+    "id": "zenlove",
+    "name": "ZenLove",
+    "mark": "ZL",
+    "background": "#FF868F",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "zenlove.me",
+      "zen love"
+    ],
+    "category": "Software & apps",
+    "website": "https://zenlove.me/"
   }
 ]

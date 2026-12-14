@@ -6699,5 +6699,19 @@
       "tile": "logos/sieu-thi/tops-market-tile.svg"
     },
     "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Đỏ #ed1c24 (Tops), xanh #047648 (market, serif). Dò viền từ PNG 300 px phóng 4× rồi làm trơn."
+  },
+  {
+    "id": "zenlove",
+    "name": "ZenLove",
+    "group": "Phần mềm & ứng dụng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://zenlove.me/assets/logo/app/logo-1v.svg",
+    "tile_background": "#FF868F",
+    "files": {
+      "logo": "logos/phan-mem/zenlove.svg",
+      "tile": "logos/phan-mem/zenlove-tile.svg"
+    },
+    "notes": "ZenLove (zenlove.me) is a platform for making wedding and other invitation cards online and sending them as a link. Its owner asked for it in issue #123 and agreed to vnlogos publishing the logo. Logo: the owner's app icon, assets/logo/app/logo-1v.svg, a white Z of two folded shapes on a rounded square shaded from pink #FF6EA1 to peach #FF9F7C; kept as it is, with the gradient id prefixed and a title added. Tile: the same icon filling the square (the site rounds tiles itself); logos/brands/zenlove.png is rendered from it at 512 px. tile_background is the gradient at the centre."
   }
 ]
