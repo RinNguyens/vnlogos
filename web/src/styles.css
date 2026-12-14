@@ -15,6 +15,7 @@
     --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     --color-gold: var(--gold);
     --color-vermilion: var(--vermilion);
+    --color-vermilion-deep: var(--vermilion-deep);
     --color-plate: var(--plate);
     --color-code: var(--code);
     --color-panel: var(--panel);
@@ -99,6 +100,9 @@
     /* vnlogos extras */
     --gold: #93650f;
     --vermilion: #c0321f;
+    /* Vermilion under white text, the same in both themes: 5.65:1 with white. Dark's brighter
+       --vermilion (4.48:1 under white) stays for vermilion drawn on the dark page. */
+    --vermilion-deep: #c0321f;
     --plate: #ffffff;
     --pen: #000000;
     --panel: #f5f5f5;

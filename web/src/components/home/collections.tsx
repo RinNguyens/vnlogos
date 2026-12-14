@@ -79,8 +79,8 @@ export function Collections() {
             text={t(`${ICON_COUNT} full-colour icons and seals.`, `${ICON_COUNT} icon màu và con dấu.`)} />
           <div className="relative -mx-5 mt-auto">
             <img src={coverSrc(COVER)} alt="" width={320} height={320} loading="lazy" className="block aspect-square w-full object-cover object-top [mask-image:linear-gradient(transparent,#000_30%)]" />
-            <SealStamp className="!absolute top-1 right-4" tilt={-10} ink="var(--vermilion)" multiply={false}>
-              <span className="grid size-15 place-items-center rounded-full border-2 border-white/70 bg-vermilion text-center font-mono text-[10.5px] leading-tight font-bold tracking-wide text-white shadow-[0_0_0_3px_var(--vermilion)]">{t("HAND", "VẼ")}<br />{t("DRAWN", "TAY")}</span>
+            <SealStamp className="!absolute top-1 right-4" tilt={-10} ink="var(--vermilion-deep)" multiply={false}>
+              <span className="grid size-15 place-items-center rounded-full border-2 border-white/70 bg-vermilion-deep text-center font-mono text-[10.5px] leading-tight font-bold tracking-wide text-white shadow-[0_0_0_3px_var(--vermilion-deep)]">{t("HAND", "VẼ")}<br />{t("DRAWN", "TAY")}</span>
             </SealStamp>
           </div>
         </BentoItem>
