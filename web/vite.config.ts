@@ -58,6 +58,7 @@ export default defineConfig({
         ...[...pages, ...studio, ...hidden].flatMap((p) => [`/${p}`, `/vi/${p}`]).map((path) => ({ path })),
         { path: "/stats/" },
         { path: "/stats/login/" },
+        { path: "/stats/orders/" },
         { path: "/404", prerender: { enabled: true, outputPath: "/404.html" } },
       ],
     }),

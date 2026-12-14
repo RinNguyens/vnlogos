@@ -1,22 +1,22 @@
-// Di sản packs bought by VietQR bank transfer and confirmed by SePay, then downloaded from R2.
+// Di sản packs bought by VietQR bank transfer, confirmed by the owner by hand, then downloaded from R2.
 //
 //   POST /api/heritage/order    a new order: tier, and the province for Personal; a payment code, amount, VietQR
 //   GET  /api/heritage/status   an order, for the holder of its token; once paid, the packs it can download
 //   GET  /api/heritage/zip      the zip of one of those packs, from the private R2 bucket
 //
-// Page: /di-san/pay/ (web/src/routes/{-$lang}/di-san/pay.tsx). Payment comes in through the SePay
-// webhook in worker/sponsor.js, which adds the transfer up and calls heritagePaid() here for orders of
-// kind 'heritage'. Tiers and prices: extra/pro/pro.json (the page shows the same ones); the code prefix:
+// Page: /di-san/pay/ (web/src/routes/{-$lang}/di-san/pay.tsx). The owner is mailed the new order, sees
+// the transfer arrive, and marks it paid on /stats/orders/ (confirmPaid in worker/sponsor.js); the
+// page, asking every few seconds, then shows the downloads. Tiers and prices: extra/pro/pro.json (the page shows the same ones); the code prefix:
 // web/src/content/heritage-pay.json. Personal is one province; Commercial and Extended are every
 // province on sale, those added later included, so the list is read when the buyer asks, not stored.
 //
-// What is kept (D1, worker/schema.sql): the order (code, token, amount, language, payment) and in
-// heritage_orders its tier, its province and how often it was downloaded. Nothing about the buyer:
-// the link with the token is the only key, and the page tells them to keep it.
+// What is kept (D1, worker/schema.sql): the order (code, token, amount, language, payment, the buyer's
+// name and email) and in heritage_orders its tier, its province and how often it was downloaded. The
+// link with the token is the only key to the files, and the page tells them to keep it.
 
 import pro from "../extra/pro/pro.json";
 import settings from "../web/src/content/heritage-pay.json";
-import { BANK, NO_STORE, SITE, fail, json, mail, newCode, newToken, now, qrUrl, same, sameSite, visitorMeta, vnd } from "./orders.js";
+import { BANK, NO_STORE, buyer, fail, json, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, visitorMeta } from "./orders.js";
 
 export const HERITAGE_CODE = { prefix: settings.prefix, re: new RegExp(`${settings.prefix}\\s?(\\d{6})`, "i") };
 
@@ -64,17 +64,20 @@ async function order(req, env, ctx) {
   if (!tier) return fail(400, "tier");
   const edition = tier.id === ONE ? String(body.edition || "") : null;
   if (tier.id === ONE && !EDITIONS.has(edition)) return fail(400, "edition");
+  const who = buyer(body);
+  if (who.error) return fail(400, who.error);
 
   const lang = body.lang === "en" ? "en" : "vi";
   const token = newToken();
   for (let i = 0; i < 6; i++) {
     const code = newCode(settings.prefix);
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, kind) VALUES (?, ?, ?, 0, NULL, ?, ?, 'heritage')")
-      .bind(code, token, tier.price, lang, now()).run();
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, kind, name, email) VALUES (?, ?, ?, 0, NULL, ?, ?, 'heritage', ?, ?)")
+      .bind(code, token, tier.price, lang, now(), who.name, who.email).run();
     if (!r.meta.changes) continue;
     await env.DB.prepare("INSERT INTO heritage_orders (code, tier, edition) VALUES (?, ?, ?)").bind(code, tier.id, edition).run();
     // minkview: tie the order to the visit it came from (source, landing page), not to a person
     if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.identify("vnlogos.com", code, visitorMeta(req)).catch((e) => console.error("minkview", e)));
+    ctx.waitUntil(newOrderMail(env, { code, amount: tier.price, ...who }, `Di sản: ${tierName(tier.id)}${edition ? ` · ${EDITIONS.get(edition).name}` : ""}`));
     return json({ ...publicOrder({ code, amount: tier.price, tier: tier.id, edition, status: "pending", paid: 0 }), token });
   }
   return fail(500, "Could not make a payment code. Try again.");
@@ -115,37 +118,5 @@ async function zip(req, env, ctx, url) {
   });
 }
 
-// ---------- Paid (called by the SePay webhook in sponsor.js) ----------
-
-const tierName = (id) => TIERS.get(id)?.name || id || "?";
-
-/**
- * `o` is the order after this transfer was added to it, with its status from before (so "pending" and
- * paid in full means this transfer paid it); `id` is SePay's id for the transfer.
- */
-export async function heritagePaid(req, env, ctx, o, id, amount) {
-  const h = await env.DB.prepare("SELECT tier, edition FROM heritage_orders WHERE code = ?").bind(o.code).first();
-  const what = h ? `${tierName(h.tier)}${h.edition ? ` · ${EDITIONS.get(h.edition)?.name || h.edition}` : ""}` : "?";
-  if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.payment({
-    site: "vnlogos.com", eventId: `sepay-${id}`, provider: "sepay", customer: o.code, amount, currency: "VND",
-    meta: { product: "heritage", tier: h?.tier || null, edition: h?.edition || null },
-  }).catch((e) => console.error("minkview", e)));
-  if (o.status !== "pending") return;
-  const link = `${SITE}${o.lang === "en" ? "" : "/vi"}/di-san/pay/?code=${o.code}&t=${o.token}`;
-
-  if (o.paid < o.amount) {
-    ctx.waitUntil(mail(env, {
-      to: env.NOTIFY_EMAIL,
-      subject: `vnlogos: Di sản ${o.code} mới nhận ${vnd(o.paid)} / ${vnd(o.amount)}`,
-      text: `Đơn Di sản ${o.code} (${what}) nhận thiếu: ${vnd(o.paid)} trên ${vnd(o.amount)}. Chuyển thêm phần còn lại với cùng nội dung ${o.code} là đủ.`,
-    }));
-    return;
-  }
-
-  // The webhook has already marked the order paid, in the same transaction that added this transfer.
-  ctx.waitUntil(mail(env, {
-    to: env.NOTIFY_EMAIL,
-    subject: `vnlogos: Di sản ${o.code} đã thanh toán ${vnd(o.paid)}, ${what}`,
-    text: `Đơn Di sản ${o.code}: ${what}, đã nhận ${vnd(o.paid)} (${o.lang === "en" ? "tiếng Anh" : "tiếng Việt"}).\nNgười mua tải file ngay trên trang đơn: ${link}`,
-  }));
-}
+/** A tier's name as pro.json gives it, for the owner's mail and /stats/orders/. */
+export const tierName = (id) => TIERS.get(id)?.name || id || "?";

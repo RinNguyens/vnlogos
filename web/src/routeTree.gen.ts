@@ -13,6 +13,7 @@ import { Route as R404RouteImport } from './routes/404'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
 import { Route as StatsLoginRouteImport } from './routes/stats_.login'
+import { Route as StatsOrdersRouteImport } from './routes/stats_.orders'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
 import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/claim'
@@ -67,6 +68,11 @@ const Char123LangChar125RouteRoute = Char123LangChar125RouteRouteImport.update({
 const StatsLoginRoute = StatsLoginRouteImport.update({
   id: '/stats_/login',
   path: '/stats/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatsOrdersRoute = StatsOrdersRouteImport.update({
+  id: '/stats_/orders',
+  path: '/stats/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
@@ -277,6 +283,7 @@ export interface FileRoutesByFullPath {
   '/stats': typeof StatsRoute
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats/login': typeof StatsLoginRoute
+  '/stats/orders': typeof StatsOrdersRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
@@ -316,6 +323,7 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
+  '/stats/orders': typeof StatsOrdersRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
@@ -358,6 +366,7 @@ export interface FileRoutesById {
   '/stats': typeof StatsRoute
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats_/login': typeof StatsLoginRoute
+  '/stats_/orders': typeof StatsOrdersRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
@@ -401,6 +410,7 @@ export interface FileRouteTypes {
     | '/stats'
     | '/{-$lang}/studio'
     | '/stats/login'
+    | '/stats/orders'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
     | '/{-$lang}/contributing'
@@ -440,6 +450,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/stats'
     | '/stats/login'
+    | '/stats/orders'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
     | '/{-$lang}/contributing'
@@ -481,6 +492,7 @@ export interface FileRouteTypes {
     | '/stats'
     | '/{-$lang}/studio'
     | '/stats_/login'
+    | '/stats_/orders'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
     | '/{-$lang}/contributing'
@@ -522,6 +534,7 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   StatsRoute: typeof StatsRoute
   StatsLoginRoute: typeof StatsLoginRoute
+  StatsOrdersRoute: typeof StatsOrdersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -552,6 +565,13 @@ declare module '@tanstack/react-router' {
       path: '/stats/login'
       fullPath: '/stats/login'
       preLoaderRoute: typeof StatsLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stats_/orders': {
+      id: '/stats_/orders'
+      path: '/stats/orders'
+      fullPath: '/stats/orders'
+      preLoaderRoute: typeof StatsOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/': {
@@ -903,6 +923,7 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   StatsRoute: StatsRoute,
   StatsLoginRoute: StatsLoginRoute,
+  StatsOrdersRoute: StatsOrdersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

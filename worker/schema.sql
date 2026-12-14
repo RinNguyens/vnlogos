@@ -1,15 +1,17 @@
--- D1 database vnlogos-sponsors (binding DB): sponsor-card orders, the bank transfers SePay reported,
--- and the cards themselves; and for /api/match, the API keys, use per day and lines that matched
+-- D1 database vnlogos-sponsors (binding DB): orders paid by VietQR (sponsor cards, hand-drawn sets,
+-- Di sản packs) with their buyers, and the sponsor cards themselves; and for /api/match, the API keys, use per day and lines that matched
 -- nothing. Apply with:
 --   npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
 -- (--local for `wrangler dev`). Every statement is safe to run again.
 
 -- One order per "Pay" click: a payment code (VNL + 6 digits) the buyer writes in the transfer, and
--- a secret token that opens the after-payment form. `paid` adds up every transfer with the code.
+-- a secret token that opens the after-payment form. `name` and `email` are the buyer's, asked before
+-- the QR. The owner marks it paid on /stats/orders/ once the transfer is in (`paid` = `amount` then).
 -- `kind` is what was bought: 'sponsor' (a card; `days` it runs), 'commission' (a hand-drawn set
 -- from /dat-ve/, code VNV + 6 digits; `days` is the turnaround in working days) or 'heritage' (a Di
 -- sản pack from /di-san/pay/, code VNH + 6 digits; `days` is 0). A database made
--- before December 2026 gets the column from worker/migrations/2026-12-commission.sql, run once.
+-- before December 2026 gets the column from worker/migrations/2026-12-commission.sql, run once, and
+-- `name` and `email` from worker/migrations/2026-12-buyer.sql, run once.
 CREATE TABLE IF NOT EXISTS orders (
   code     TEXT PRIMARY KEY,
   token    TEXT NOT NULL,
@@ -22,17 +24,11 @@ CREATE TABLE IF NOT EXISTS orders (
   created  TEXT NOT NULL,
   paid_at  TEXT,
   kind     TEXT NOT NULL DEFAULT 'sponsor',
-  renews   TEXT  -- a renewal: the code of the card's first order, whose card it adds `days` to
+  renews   TEXT, -- a renewal: the code of the card's first order, whose card it adds `days` to
+  name     TEXT NOT NULL DEFAULT '',
+  email    TEXT NOT NULL DEFAULT ''
 );
-
--- Every incoming transfer SePay sent, once (its `id` is unique), matched to an order or not.
-CREATE TABLE IF NOT EXISTS payments (
-  id       INTEGER PRIMARY KEY,
-  code     TEXT,
-  amount   INTEGER NOT NULL,
-  content  TEXT,
-  at       TEXT NOT NULL
-);
+CREATE INDEX IF NOT EXISTS orders_by_status ON orders (status, created);
 
 -- The cards. live: on the site from from_day to to_day. waiting: paid, logo being redrawn.
 -- off: turned off by the owner of vnlogos. tagline is the line in Vietnamese, tagline_en in English;

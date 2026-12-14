@@ -1,12 +1,14 @@
 // /di-san/pay/?tier=personal&e=<id> (or ?tier=commercial, ?tier=extended): buy a Di sản pack by
-// VietQR. Shows what is bought, makes an order (a payment code and its QR), checks every few seconds
-// until SePay reports the transfer, then lists the zips to download. ?code=VNH…&t=… opens an order
+// VietQR. Shows what is bought, asks the buyer's name and email, makes an order (a payment code and its
+// QR), checks every few seconds until the owner confirms the transfer on /stats/orders/, then lists the
+// zips to download. ?code=VNH…&t=… opens an order
 // again: that link is the only key, no email carries it. Prerendered empty and noindex; everything
 // happens in the browser. Server: worker/heritage.js.
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, DownloadIcon, LoaderIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
+import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { VietQrBox } from "@/components/site/vietqr-box"
 import { EDITIONS, TIERS, USD, coverSrc, editionById, personalTier, tierName, tierUse, vnd, type Tier } from "@/content/heritage"
@@ -22,7 +24,7 @@ export const Route = createFileRoute("/{-$lang}/di-san/pay")({
     return seo({
       lang: vi ? "vi" : "en", path: "di-san/pay/", noindex: true,
       title: vi ? "Thanh toán bộ Di sản · vnlogos" : "Pay for a Heritage pack · vnlogos",
-      description: vi ? "Quét VietQR để mua bộ icon Di sản, tải về ngay khi tiền về." : "Scan the VietQR code to buy a Heritage pack, and download it as soon as the money arrives.",
+      description: vi ? "Quét VietQR để mua bộ icon Di sản, tải về khi khoản chuyển được xác nhận." : "Scan the VietQR code to buy a Heritage pack, and download it once the transfer is confirmed.",
     })
   },
   component: Pay,
@@ -64,8 +66,11 @@ function Pay() {
   // An earlier order of this browser, paid, for something other than what the link asks for.
   const [earlier, setEarlier] = useState<(Key & { st: HeritageStatus }) | null>(null)
   const [state, setState] = useState<"loading" | "missing" | "ready">("loading")
+  const [who, setWho] = useState<Buyer>(NO_BUYER)
+  const [badField, setBadField] = useState<"name" | "email" | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
+  const buyerMessage = useBuyerMessage()
 
   // The order from the link; else this browser's last order, if it is for the same pack; else a new one to start.
   useEffect(() => {
@@ -98,16 +103,21 @@ function Pay() {
   async function start(e: React.FormEvent) {
     e.preventDefault()
     if (!want) return
+    const bad = buyerProblem(who)
+    setBadField(bad)
+    if (bad) { setError(buyerMessage(bad)); document.getElementById(`ds-${bad}`)?.focus(); return }
     setBusy(true)
     setError("")
     try {
-      const { token, ...o } = await createHeritageOrder(want.tier.id, want.edition, lang)
+      const { token, ...o } = await createHeritageOrder(want.tier.id, want.edition, lang, who)
       saveHeritage(o.code, token)
       setKey({ code: o.code, token })
       setSt(o)
     } catch (err) {
       const c = err instanceof ApiError ? err.code : "server"
-      setError(c === "network" ? t("Can't reach the server. Check your connection.", "Không kết nối được máy chủ. Kiểm tra mạng.")
+      if (c === "name" || c === "email") setBadField(c)
+      setError(c === "name" || c === "email" ? buyerMessage(c)
+        : c === "network" ? t("Can't reach the server. Check your connection.", "Không kết nối được máy chủ. Kiểm tra mạng.")
         : c === "tier" || c === "edition" ? t("That pack isn't on sale. Pick one again.", "Gói này không bán. Hãy chọn lại.")
         : t("Something went wrong. Try again in a minute.", "Có lỗi. Thử lại sau một phút."))
     } finally {
@@ -139,10 +149,10 @@ function Pay() {
         </p>
       )}
       {state === "ready" && (st && key ? (paid ? <Downloads st={st} k={key} /> : (
-        <VietQrBox o={st} notes={[t("Once the money is in, the download buttons show up right here.", "Tiền về là nút tải hiện ngay trên trang này.")]}>
+        <VietQrBox o={st} notes={[t("Once Rin confirms the transfer, the download buttons show up right here.", "Rin xác nhận khoản chuyển là nút tải hiện ngay trên trang này.")]}>
           <KeepLink code={key.code} token={key.token} path="di-san/pay/"
-            note={t("Save this link: once the transfer is in, it opens your downloads, on this or any other device, now or later. No email is sent with it.",
-              "Lưu link này lại: khi tiền về, nó mở trang tải file, trên máy này hay máy khác, bây giờ hay về sau. Không có email nào gửi kèm link này.")} />
+            note={t("Save this link: once the transfer is confirmed, it opens your downloads, on this or any other device, now or later. No email is sent with it.",
+              "Lưu link này lại: khi tiền được xác nhận, nó mở trang tải file, trên máy này hay máy khác, bây giờ hay về sau. Không có email nào gửi kèm link này.")} />
           <button type="button" onClick={() => { forgetHeritage(); setWant(tier ? { tier, edition: st.edition } : null); setKey(null); setSt(null) }} className="justify-self-start text-[13px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
             {t("Start over with a new code", "Làm lại với mã mới")}
           </button>
@@ -174,11 +184,12 @@ function Pay() {
               t("The license is in every zip", "Giấy phép nằm trong mỗi file zip"),
             ]).map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
           </ul>
+          <BuyerFields id="ds" value={who} onChange={(b) => { setWho(b); setBadField(null); setError("") }} invalid={badField} />
           <p className="text-[13.5px] leading-relaxed text-muted-foreground">
-            {t("You get a VietQR code with the amount and a payment code filled in. Scan it with any Vietnamese bank app; this page shows the downloads by itself once the money arrives, usually within a minute.",
-              "Bạn nhận một mã VietQR đã điền sẵn số tiền và mã thanh toán. Quét bằng app ngân hàng nào cũng được; tiền về là trang tự hiện nút tải, thường trong vòng một phút.")}
+            {t("You get a VietQR code with the amount and a payment code filled in. Scan it with any Vietnamese bank app. Rin checks the account and confirms by hand, usually within a few hours (8am–10pm, Vietnam time); the downloads then show up on this page by themselves.",
+              "Bạn nhận một mã VietQR đã điền sẵn số tiền và mã thanh toán. Quét bằng app ngân hàng nào cũng được. Rin kiểm tra tài khoản và xác nhận bằng tay, thường trong vài giờ (8h–22h); xác nhận xong là nút tải tự hiện trên trang này.")}
           </p>
-          {error && <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">{error}</p>}
+          {error && <p id="ds-err" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">{error}</p>}
           <button disabled={busy} className="flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 disabled:opacity-60">
             {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : null}
             {t("Get the payment code", "Lấy mã thanh toán")} <ArrowRightIcon className="size-4" aria-hidden="true" />

@@ -4,15 +4,16 @@
 //   POST /api/commission/order    a new order: the brief, then a payment code, amount and VietQR (page: /dat-ve/pay/)
 //   GET  /api/commission/status   an order, for the holder of its token (polled while paying)
 //
-// Payment comes in through the SePay webhook in worker/sponsor.js, which adds the transfer up and calls
-// commissionPaid() here for orders of kind 'commission'. Packages, prices, the monthly cap and `open`:
+// The owner is mailed the brief when the order is made, sees the transfer arrive, and marks it paid on
+// /stats/orders/; confirmPaid() in worker/sponsor.js then calls commissionPaid() here. Packages, prices, the monthly cap and `open`:
 // web/src/content/commission.json, read by the page too. While `open` is false every order is refused.
 //
-// What is kept (D1, worker/schema.sql): the order (code, token, amount, language, payment) and its brief
-// (package, what to draw, up to five links, an email). No name, no address, no files: references are links.
+// What is kept (D1, worker/schema.sql): the order (code, token, amount, language, payment, the buyer's
+// name and email) and its brief (package, what to draw, up to five links, the email). No address, no
+// files: references are links.
 
 import settings from "../web/src/content/commission.json";
-import { BANK, EMAIL, SITE, clean, fail, json, mail, newCode, newToken, now, qrUrl, same, sameSite, visitorMeta, vnd } from "./orders.js";
+import { BANK, SITE, buyer, clean, fail, json, mail, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, visitorMeta, vnd } from "./orders.js";
 
 export const COMMISSION_CODE = { prefix: settings.prefix, re: new RegExp(`${settings.prefix}\\s?(\\d{6})`, "i") };
 const MAX_REFS = 5;
@@ -96,8 +97,9 @@ async function order(req, env, ctx) {
   if (brief.length < BRIEF.min) return fail(400, "brief");
   const refs = links(body.refs);
   if (!refs) return fail(400, "refs");
-  const email = clean(body.email, 120);
-  if (!EMAIL.test(email)) return fail(400, "email");
+  const who = buyer(body);
+  if (who.error) return fail(400, who.error);
+  const { email } = who;
   // The buyer says the name and pictures are theirs to use, and that this is not someone else's logo.
   if (body.agree !== true) return fail(400, "agree");
 
@@ -108,13 +110,15 @@ async function order(req, env, ctx) {
   const token = newToken();
   for (let i = 0; i < 6; i++) {
     const code = newCode(settings.prefix);
-    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, kind) VALUES (?, ?, ?, ?, NULL, ?, ?, 'commission')")
-      .bind(code, token, pkg.vnd, pkg.days, lang, now()).run();
+    const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, kind, name, email) VALUES (?, ?, ?, ?, NULL, ?, ?, 'commission', ?, ?)")
+      .bind(code, token, pkg.vnd, pkg.days, lang, now(), who.name, email).run();
     if (!r.meta.changes) continue;
     await env.DB.prepare("INSERT INTO commissions (code, package, brief, refs, email, created) VALUES (?, ?, ?, ?, ?, ?)")
       .bind(code, pkg.id, brief, refs.join("\n"), email, now()).run();
     // minkview: tie the order to the visit it came from (source, landing page), not to a person
     if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.identify("vnlogos.com", code, visitorMeta(req)).catch((e) => console.error("minkview", e)));
+    ctx.waitUntil(newOrderMail(env, { code, amount: pkg.vnd, ...who },
+      `Đặt vẽ: ${pkg.name.vi} (${lang === "en" ? "tiếng Anh" : "tiếng Việt"}). Trả lời email này là tới người mua.\n\n${brief}\n\nLink tham khảo:\n${refs.join("\n") || "(không có)"}`));
     return json({ ...publicOrder({ code, amount: pkg.vnd, days: pkg.days, status: "pending", paid: 0 }, pkg.id), token });
   }
   return fail(500, "Could not make a payment code. Try again.");
@@ -133,45 +137,16 @@ async function status(env, url) {
   return json(publicOrder(o, o.package));
 }
 
-// ---------- Paid (called by the SePay webhook in sponsor.js) ----------
-
-const pkgName = (id) => settings.packages.find((x) => x.id === id)?.name.vi || id || "?";
+// ---------- Paid (marked by the owner on /stats/orders/, through confirmPaid in sponsor.js) ----------
 
 /**
- * `o` is the order after this transfer was added to it, with its status from before (so "pending" and
- * paid in full means this transfer paid it); `id` is SePay's id for the transfer.
+ * `o` is the order just marked paid. With `buyerMail` on, the buyer gets a receipt with the order's
+ * link. Returns true when it was paid after the month's places were all taken (two buyers had the QR
+ * for the last one open), for the owner to refund or move it to next month.
  */
-export async function commissionPaid(req, env, ctx, o, id, amount) {
+export async function commissionPaid(req, env, ctx, o) {
   const c = await env.DB.prepare("SELECT * FROM commissions WHERE code = ?").bind(o.code).first();
-  if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.payment({
-    site: "vnlogos.com", eventId: `sepay-${id}`, provider: "sepay", customer: o.code, amount, currency: "VND",
-    meta: { product: "commission", package: c?.package || null },
-  }).catch((e) => console.error("minkview", e)));
-  if (o.status !== "pending") return;
   const link = `${SITE}${o.lang === "en" ? "" : "/vi"}/dat-ve/pay/?code=${o.code}&t=${o.token}`;
-
-  if (o.paid < o.amount) {
-    ctx.waitUntil(mail(env, {
-      to: env.NOTIFY_EMAIL,
-      subject: `vnlogos: đặt vẽ ${o.code} mới nhận ${vnd(o.paid)} / ${vnd(o.amount)}`,
-      text: `Đơn đặt vẽ ${o.code} nhận thiếu: ${vnd(o.paid)} trên ${vnd(o.amount)}. Chuyển thêm phần còn lại với cùng nội dung ${o.code} là đủ.`,
-    }));
-    return;
-  }
-
-  // The webhook has already marked the order paid, in the same transaction that added this transfer.
-  // Two buyers can pay for the last place of the month at once: the owner is told, to refund or move one.
-  const over = (await paidThisMonth(env)) > settings.perMonth;
-  const brief = c ? `${c.brief}\n\nLink tham khảo:\n${c.refs || "(không có)"}\n\nEmail: ${c.email}` : "(không tìm thấy brief)";
-  ctx.waitUntil(mail(env, {
-    to: env.NOTIFY_EMAIL,
-    replyTo: c?.email,
-    subject: `vnlogos: đặt vẽ ${o.code} đã thanh toán ${vnd(o.paid)}, ${pkgName(c?.package)}${over ? " (QUÁ SỐ SUẤT THÁNG)" : ""}`,
-    text: `Đơn đặt vẽ ${o.code}: ${pkgName(c?.package)}, đã nhận ${vnd(o.paid)}. Hẹn giao trong ${o.days} ngày làm việc sau khi chốt brief.\n` +
-      `Trả lời email này là tới người mua (${o.lang === "en" ? "tiếng Anh" : "tiếng Việt"}). Cần xác nhận brief trong ${settings.reviewDays} ngày làm việc, hoặc hoàn tiền nếu không nhận.\n\n` +
-      `${brief}\n\nTrang đơn của người mua: ${link}` +
-      (over ? `\n\nLưu ý: đơn này trả tiền khi ${settings.perMonth} suất của tháng đã đủ (hai người cùng mở mã QR). Hoàn tiền hoặc hẹn người mua sang tháng sau.` : ""),
-  }));
   if (settings.buyerMail && c?.email) {
     const en = o.lang === "en";
     ctx.waitUntil(mail(env, {
@@ -183,4 +158,5 @@ export async function commissionPaid(req, env, ctx, o, id, amount) {
         : `Cảm ơn bạn. Đơn ${o.code} đã nhận ${vnd(o.paid)}.\n\nRin đọc brief và trả lời qua địa chỉ này trong ${settings.reviewDays} ngày làm việc, để chốt hoặc hỏi thêm. Nếu không nhận vẽ được, bạn được hoàn lại toàn bộ.\n\nĐơn của bạn: ${link}`,
     }));
   }
+  return (await paidThisMonth(env)) > settings.perMonth;
 }

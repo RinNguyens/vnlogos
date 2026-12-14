@@ -12,7 +12,7 @@ export type CommissionOrder = {
 }
 export type CommissionStatus = Omit<CommissionOrder, "token">
 export type Availability = { open: boolean; left: number; perMonth: number; next: string | null }
-export type Brief = { package: string; brief: string; refs: string; email: string; agree: boolean; lang: string }
+export type Brief = { package: string; brief: string; refs: string; name: string; email: string; agree: boolean; lang: string }
 
 const KEY = "vnlogos:commission-order"
 

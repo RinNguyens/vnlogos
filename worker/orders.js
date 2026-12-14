@@ -1,7 +1,9 @@
 // What the things sold by VietQR share: sponsor cards (worker/sponsor.js), hand-drawn sets
 // (worker/commission.js) and Di sản packs (worker/heritage.js). Replies, the origin check, the
 // Vietnamese day, mail, and the small crypto and text helpers. Every kind of order lives in the same
-// `orders` table, told apart by `kind`, and is paid through the same SePay webhook (in sponsor.js).
+// `orders` table, told apart by `kind`, with the buyer's name and email. Nothing watches the bank: the
+// owner sees the transfer come in and marks the order paid on /stats/orders/ (worker/orders-admin.js),
+// which calls confirmPaid() in sponsor.js.
 
 import offer from "../web/src/content/sponsor-offer.json";
 
@@ -25,10 +27,13 @@ export function sameSite(req, env, url) {
   return env.SPONSOR_DEV === "1" && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
 }
 
-/** The VietQR image for a transfer of `amount` with the order's code as its note, to the account in sponsor-offer.json. */
+/**
+ * The VietQR image for a transfer of `amount` with the order's code as its note, to the account in
+ * sponsor-offer.json: VietQR's own Quick Link (img.vietqr.io), which any Vietnamese bank app scans.
+ */
 export const qrUrl = (code, amount) => {
-  const q = new URLSearchParams({ acc: offer.bank.account, bank: offer.bank.bin, amount: String(amount), des: code, template: "compact" });
-  return `https://qr.sepay.vn/img?${q}`;
+  const q = new URLSearchParams({ amount: String(amount), addInfo: code, accountName: offer.bank.holder });
+  return `https://img.vietqr.io/image/${offer.bank.bin}-${offer.bank.account}-compact.png?${q}`;
 };
 export const BANK = offer.bank;
 
@@ -40,6 +45,28 @@ export function visitorMeta(req) {
     cc: req.cf?.country || "", region: req.cf?.region || "", city: req.cf?.city || "",
     lat: req.cf?.latitude || "", lng: req.cf?.longitude || "", // city level, rounded by minkview, for its map
   };
+}
+
+/**
+ * The buyer's name and email, asked before the QR on every order page, so the owner knows whose
+ * transfer it is. `{ error }` names the field that is wrong.
+ */
+export function buyer(body) {
+  const name = clean(body?.name, 80), email = clean(body?.email, 120);
+  if (name.length < 2) return { error: "name" };
+  if (!EMAIL.test(email)) return { error: "email" };
+  return { name, email };
+}
+
+/** Tells the owner an order was made: whose, for what, and where to mark it paid once the money is in. */
+export function newOrderMail(env, o, what) {
+  return mail(env, {
+    to: env.NOTIFY_EMAIL,
+    replyTo: o.email || undefined,
+    subject: `vnlogos: đơn mới ${o.code} · ${vnd(o.amount)} · ${o.name}`,
+    text: `${what}\n${vnd(o.amount)}, nội dung chuyển khoản ${o.code}\n\n${o.name}\n${o.email}\n\n` +
+      `Khi tiền về tài khoản với nội dung ${o.code}, bấm "Đã nhận tiền" ở ${SITE}/stats/orders/?q=${o.code}`,
+  });
 }
 
 export const newToken = () => hex(crypto.getRandomValues(new Uint8Array(16)));
