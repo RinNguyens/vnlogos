@@ -463,7 +463,7 @@ function ClaimDetails({ brand, domain, lang, onDone }: { brand: string; domain: 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="cl-name">{t("Your name", "Tên của bạn")}</Label>
-          <Input id="cl-name" className="h-10" maxLength={80} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); clear() }} {...invalid("name")} />
+          <Input id="cl-name" placeholder="Nguyễn Văn An" className="h-10" maxLength={80} autoComplete="name" value={name} onChange={(e) => { setName(e.target.value); clear() }} {...invalid("name")} />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="cl-email">{t("Work email", "Email công việc")}</Label>

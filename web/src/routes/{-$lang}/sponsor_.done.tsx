@@ -174,12 +174,12 @@ function Done() {
       {key && <KeepLink code={key.code} token={key.token} className="mt-5 max-w-[40em]" />}
       <form onSubmit={send} className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_220px]">
         <div className="grid max-w-[40em] gap-5">
-          {field("name", t("Product name", "Tên sản phẩm"), { required: true, maxLength: 60 })}
-          {field("url", t("Link", "Link"), { required: true, type: "url", maxLength: 200 })}
+          {field("name", t("Product name", "Tên sản phẩm"), { required: true, maxLength: 60, placeholder: "Sen UI" })}
+          {field("url", t("Link", "Link"), { required: true, type: "url", maxLength: 200, placeholder: "https://example.com" })}
           {field("tagline", t("One line about it, in Vietnamese", "Một dòng giới thiệu, tiếng Việt"), { maxLength: 90, placeholder: "Deploy bằng một lệnh", lang: "vi" })}
           {field("tagline_en", t("The same line in English (optional)", "Dòng đó bằng tiếng Anh (không bắt buộc)"), { maxLength: 90, placeholder: "Deploy in one command", lang: "en" })}
           <p className="-mt-3 text-[12px] text-muted-foreground">{t("Leave one empty and the other shows on both the English and the Vietnamese site.", "Bỏ trống một dòng thì dòng còn lại hiện ở cả bản tiếng Việt và tiếng Anh.")}</p>
-          {field("email", t("Your email (not shown on the site)", "Email của bạn (không hiện trên site)"), { required: true, type: "email", maxLength: 120 })}
+          {field("email", t("Your email (not shown on the site)", "Email của bạn (không hiện trên site)"), { required: true, type: "email", maxLength: 120, placeholder: t("you@example.com", "ban@example.com") })}
 
           <fieldset className="grid gap-3">
             <legend className="text-[13.5px] font-medium">{t("Logo", "Logo")}</legend>

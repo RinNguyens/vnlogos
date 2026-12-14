@@ -393,12 +393,12 @@ function OrderForm({ left }: { left: number | null }) {
       <div className="grid gap-6 sm:grid-cols-2">
         <div className="grid gap-2">
           <Label htmlFor="dv-name">{t("Your name", "Tên của bạn")}</Label>
-          <Input id="dv-name" autoComplete="name" maxLength={80} className="h-10" value={name}
+          <Input id="dv-name" placeholder="Nguyễn Văn An" autoComplete="name" maxLength={80} className="h-10" value={name}
             onChange={(e) => { setName(e.target.value); clear() }} {...invalid("name")} />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="dv-email">{t("Email for the files", "Email nhận file")}</Label>
-          <Input id="dv-email" type="email" inputMode="email" autoComplete="email" maxLength={120} className="h-10" value={email}
+          <Input id="dv-email" placeholder={t("you@example.com", "ban@example.com")} type="email" inputMode="email" autoComplete="email" maxLength={120} className="h-10" value={email}
             onChange={(e) => { setEmail(e.target.value); clear() }} {...invalid("email")} />
         </div>
       </div>

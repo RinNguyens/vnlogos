@@ -107,7 +107,7 @@ function Pay() {
           </div>
           <label className="grid gap-1.5">
             <span className="text-[13.5px] font-medium">{t("Offer code (optional)", "Mã ưu đãi (nếu có)")}</span>
-            <Input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} autoCapitalize="characters" spellCheck={false} className="h-10 font-mono tracking-wider" />
+            <Input value={code} placeholder={t("Type it here if you have one", "Nhập mã nếu bạn có")} onChange={(e) => setCode(e.target.value.toUpperCase())} autoCapitalize="characters" spellCheck={false} className="h-10 font-mono tracking-wider" />
             {withCode && promo && (
               <span className="inline-flex items-center gap-1.5 text-[12.5px] text-gold">
                 <SparklesIcon className="size-3.5" aria-hidden="true" />

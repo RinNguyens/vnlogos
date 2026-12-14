@@ -289,7 +289,7 @@ function Pick({ label, value, labels, onChange, t, optional }: { label: string; 
     <label className="flex min-w-0 flex-col gap-1.5">
       <span className="text-[12.5px] text-muted-foreground">{label}</span>
       <select value={value} onChange={(e) => onChange(Number(e.target.value))} className={SELECT}>
-        <option value={-1}>{optional ? t("None", "Không có") : t("Pick a column", "Chọn cột")}</option>
+        <option value={-1} disabled={!optional}>{optional ? t("None", "Không có") : t("Pick a column", "Chọn cột")}</option>
         {labels.map((l, i) => <option key={i} value={i}>{l}</option>)}
       </select>
     </label>
