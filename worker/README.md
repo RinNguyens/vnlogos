@@ -14,6 +14,7 @@
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
 | `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
 | `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. Same keys as `/api/match`. See below. |
+| `/stats/sites/`, `/stats/sites/api` | Who uses vnlogos (`usedby.js`): sites that fetch files from vnlogos.com, repositories that name the package, what each home page says. Behind the same sign-in. See below. |
 | `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. |
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
@@ -246,6 +247,32 @@ npx wrangler@4 secret delete SEPAY_API_KEY
 ```
 
 and turn the webhook off in SePay (`/hooks/sepay-payment` now answers 404).
+
+## Who uses vnlogos: `/stats/sites/`
+
+An hourly cron (`triggers` in `wrangler.jsonc`, `scheduled()` in `index.js`) runs `usedbyCron()` in
+`usedby.js`, a little each time to stay under a Worker's subrequest limit:
+
+- **Cloudflare** (secret `CF_API_TOKEN`, Zone › Analytics › Read, the one `/stats/` uses): files under
+  `/logos/`, `/svg/`, `/thumbs/` and `/r/` fetched with another site's page as Referer, from
+  `httpRequestsAdaptiveGroups` (30 days kept on every plan). Three UTC days a run until the last 30 are
+  in; yesterday is read again the next day. Kept: the Referer's host and path (no query), the file, the
+  country, the count. Those files skip the Worker, so this is the only place that sees them.
+- **GitHub** (secret `GITHUB_TOKEN`; code search needs any valid token): once a day, public repositories
+  whose `package.json`, `requirements.txt` or `pyproject.toml` names vnlogos, or whose code links
+  `cdn.jsdelivr.net/npm/vnlogos`, `unpkg.com/vnlogos` or `vnlogos.com/logos`. Then eight repositories a
+  run get their public details; a homepage becomes a site.
+- **Home pages**: eight sites a run, each once a week, 256 KB at most, user agent `vnlogos-usedby`.
+
+No visitor IP or browser string is read or kept. Hide, note and check again from the page. Before the
+first deploy with it, add the tables:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-usedby.sql
+```
+
+Then press "Chạy ngay" on `/stats/sites/` a few times (each press is one cron run) to fill the last days.
+In `wrangler dev` with `STATS_DEV=1` and empty tables, the page shows made-up sites.
 
 ## Đặt vẽ riêng (hand-drawn sets)
 

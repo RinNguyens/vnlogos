@@ -14,6 +14,7 @@ import { Route as StatsRouteImport } from './routes/stats'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
 import { Route as StatsLoginRouteImport } from './routes/stats_.login'
 import { Route as StatsOrdersRouteImport } from './routes/stats_.orders'
+import { Route as StatsSitesRouteImport } from './routes/stats_.sites'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125AccountRouteImport } from './routes/{-$lang}/account'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
@@ -75,6 +76,11 @@ const StatsLoginRoute = StatsLoginRouteImport.update({
 const StatsOrdersRoute = StatsOrdersRouteImport.update({
   id: '/stats_/orders',
   path: '/stats/orders',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatsSitesRoute = StatsSitesRouteImport.update({
+  id: '/stats_/sites',
+  path: '/stats/sites',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
@@ -299,6 +305,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats/login': typeof StatsLoginRoute
   '/stats/orders': typeof StatsOrdersRoute
+  '/stats/sites': typeof StatsSitesRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
@@ -341,6 +348,7 @@ export interface FileRoutesByTo {
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
   '/stats/orders': typeof StatsOrdersRoute
+  '/stats/sites': typeof StatsSitesRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
@@ -386,6 +394,7 @@ export interface FileRoutesById {
   '/{-$lang}/studio': typeof Char123LangChar125StudioRouteRouteWithChildren
   '/stats_/login': typeof StatsLoginRoute
   '/stats_/orders': typeof StatsOrdersRoute
+  '/stats_/sites': typeof StatsSitesRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
@@ -432,6 +441,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/studio'
     | '/stats/login'
     | '/stats/orders'
+    | '/stats/sites'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
@@ -474,6 +484,7 @@ export interface FileRouteTypes {
     | '/stats'
     | '/stats/login'
     | '/stats/orders'
+    | '/stats/sites'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
@@ -518,6 +529,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/studio'
     | '/stats_/login'
     | '/stats_/orders'
+    | '/stats_/sites'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
@@ -562,6 +574,7 @@ export interface RootRouteChildren {
   StatsRoute: typeof StatsRoute
   StatsLoginRoute: typeof StatsLoginRoute
   StatsOrdersRoute: typeof StatsOrdersRoute
+  StatsSitesRoute: typeof StatsSitesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -599,6 +612,13 @@ declare module '@tanstack/react-router' {
       path: '/stats/orders'
       fullPath: '/stats/orders'
       preLoaderRoute: typeof StatsOrdersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stats_/sites': {
+      id: '/stats_/sites'
+      path: '/stats/sites'
+      fullPath: '/stats/sites'
+      preLoaderRoute: typeof StatsSitesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/': {
@@ -969,6 +989,7 @@ const rootRouteChildren: RootRouteChildren = {
   StatsRoute: StatsRoute,
   StatsLoginRoute: StatsLoginRoute,
   StatsOrdersRoute: StatsOrdersRoute,
+  StatsSitesRoute: StatsSitesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
