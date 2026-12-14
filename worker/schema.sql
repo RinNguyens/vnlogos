@@ -94,6 +94,18 @@ CREATE TABLE IF NOT EXISTS heritage_orders (
   downloads INTEGER NOT NULL DEFAULT 0
 );
 
+-- What a Di sản order buys, one row per line of the cart (since 12/2026: several provinces in one order,
+-- one VietQR code). Personal is one row per province; Commercial and Extended are one row with edition
+-- NULL, every province. `price` is what the line cost when it was bought, from extra/pro/pro.json.
+-- heritage_orders keeps the order's tier (and its province when there is only one) and the download count.
+CREATE TABLE IF NOT EXISTS heritage_items (
+  code      TEXT NOT NULL REFERENCES orders(code),
+  tier      TEXT NOT NULL,
+  edition   TEXT,
+  price     INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS heritage_items_code ON heritage_items (code);
+
 -- ---------- Statement matching (/api/match, worker/match.js) ----------
 
 -- API keys, made and revoked by the owner with scripts/match-keys.mjs. Only the SHA-256 of a key is

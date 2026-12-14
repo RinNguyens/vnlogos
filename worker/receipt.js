@@ -12,7 +12,7 @@
 import commission from "../web/src/content/commission.json";
 import offer from "../web/src/content/sponsor-offer.json";
 import heritagePay from "../web/src/content/heritage-pay.json";
-import { EDITIONS } from "./heritage.js";
+import { EDITIONS, linesOf } from "./heritage.js";
 import { BANK, fail, json, qrUrl, same } from "./orders.js";
 import { sponsorTerms } from "./sponsor.js";
 
@@ -24,7 +24,8 @@ export async function receiptRoutes(req, env, ctx, url) {
   if (req.method !== "GET" && req.method !== "HEAD") return fail(405, "GET only");
   try {
     const o = await byToken(env, url.searchParams.get("code"), url.searchParams.get("t"));
-    return o ? json(view(o)) : fail(404, "No such order");
+    if (!o) return fail(404, "No such order");
+    return json(view(o, o.kind === "heritage" ? await linesOf(env, o) : []));
   } catch (e) {
     console.error("receipt", e?.stack || e);
     return fail(500, "Something went wrong on our side. Try again in a minute.");
@@ -51,7 +52,7 @@ export function maskEmail(email) {
   return `${local.slice(0, local.length > 3 ? 2 : 1)}${"•".repeat(Math.min(6, Math.max(2, local.length - 2)))}@${host}`;
 }
 
-function view(o) {
+function view(o, lines) {
   const kind = o.kind || "sponsor";
   const out = {
     code: o.code, kind, status: o.status, amount: o.amount, paid: o.paid, lang: o.lang,
@@ -69,7 +70,11 @@ function view(o) {
   } else if (kind === "commission") {
     out.commission = { package: o.package, days: o.days, brief: o.brief || "", refs: String(o.refs || "").split("\n").filter(Boolean) };
   } else if (kind === "heritage") {
-    out.heritage = { tier: o.tier, edition: o.edition || null, editionName: o.edition ? EDITIONS.get(o.edition)?.name || o.edition : null, downloads: o.downloads || 0 };
+    const name = (e) => (e ? EDITIONS.get(e)?.name || e : null);
+    out.heritage = {
+      tier: o.tier, edition: o.edition || null, editionName: name(o.edition), downloads: o.downloads || 0,
+      items: lines.map((l) => ({ tier: l.tier, edition: l.edition ?? null, editionName: name(l.edition), price: l.price })),
+    };
   }
   return out;
 }

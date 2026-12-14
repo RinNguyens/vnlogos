@@ -11,7 +11,8 @@ import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { REPO, site, starText } from "@/lib/data"
 import { otherLang, useLang, useT } from "@/lib/i18n"
-import { setTheme, useTheme } from "@/lib/theme"
+import { setTheme, useTheme, useThemePick } from "@/lib/theme"
+import { CartLink } from "@/components/site/heritage-cart"
 import { cn } from "@/lib/utils"
 
 export const GitHubIcon = ({ className }: { className?: string }) => (
@@ -44,6 +45,7 @@ export function SiteHeader() {
   const t = useT()
   const lang = useLang()
   const theme = useTheme()
+  const pick = useThemePick()
   const stars = useStars()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   // The other language keeps the query (?code=&t= on an order's page). Added after the first render:
@@ -88,6 +90,13 @@ export function SiteHeader() {
               <a key={code} href={other} hrefLang={code} lang={code} className="rounded-md px-2 py-1 text-muted-foreground hover:text-foreground">{code.toUpperCase()}</a>
             ))}
           </nav>
+          <CartLink />
+          {/* Follow the device's light or dark setting; the switch beside it picks one for good. */}
+          <button type="button" onClick={() => setTheme(pick === "system" ? theme : "system")} aria-pressed={pick === "system"}
+            aria-label={t("Follow the device's theme", "Giao diện theo máy")} title={t("Follow the device's theme", "Giao diện theo máy")}
+            className="hidden size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground sm:inline-flex">
+            <svg viewBox="0 0 24 24" className="size-[17px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" /><path d="M8 20h8M12 16v4" /></svg>
+          </button>
           {/* SenUI Theme Reveal: the new theme spreads from the button as a growing circle. */}
           <ThemeReveal theme={theme} onChange={setTheme} size={18} label={t("Dark theme", "Nền tối")} className="th-sync text-muted-foreground hover:text-foreground" />
           <Magnetic strength={0.25} radius={40} className="hidden lg:inline-flex">

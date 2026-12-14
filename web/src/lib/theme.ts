@@ -1,33 +1,69 @@
-// Dark (lacquer) by default; the toggle switches to light and remembers it under "vn-theme",
-// the same key the old site used. The class on <html> is set before paint by an inline script
-// in __root.tsx, so there is no flash.
+// Dark (lacquer) by default. The toggle switches between dark and light; "system" follows the
+// device's light or dark setting and keeps following it. The pick is remembered under "vn-theme",
+// the same key the old site used. The class on <html> is set before paint by an inline script in
+// __root.tsx, so there is no flash.
 import { useEffect, useState } from "react"
 
 export type Theme = "dark" | "light"
+export type ThemePick = Theme | "system"
 
+const LIGHT = "(prefers-color-scheme: light)"
 const read = (): Theme =>
   typeof document === "undefined" || document.documentElement.classList.contains("dark") ? "dark" : "light"
 
+function storedPick(): ThemePick {
+  try {
+    const t = localStorage.getItem("vn-theme")
+    return t === "light" || t === "system" ? t : "dark"
+  } catch {
+    return "dark"
+  }
+}
+
+function paint(t: Theme) {
+  document.documentElement.classList.toggle("dark", t === "dark")
+  document.documentElement.style.colorScheme = t
+}
+const resolve = (p: ThemePick): Theme => (p === "system" ? (matchMedia(LIGHT).matches ? "light" : "dark") : p)
+
+const pickers = new Set<(p: ThemePick) => void>()
+
+/** The theme painted now: dark or light, whatever was picked. */
 export function useTheme(): Theme {
   const [theme, setCurrent] = useState<Theme>("dark")
   useEffect(() => {
     setCurrent(read())
     const mo = new MutationObserver(() => setCurrent(read()))
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
-    return () => mo.disconnect()
+    // While "system" is picked, follow the device when it changes (sunset, a schedule).
+    const mq = matchMedia(LIGHT)
+    const follow = () => { if (storedPick() === "system") paint(resolve("system")) }
+    mq.addEventListener("change", follow)
+    return () => { mo.disconnect(); mq.removeEventListener("change", follow) }
   }, [])
   return theme
 }
 
-export function setTheme(next: Theme) {
-  document.documentElement.classList.toggle("dark", next === "dark")
-  document.documentElement.style.colorScheme = next
+/** What was picked: dark, light, or system. */
+export function useThemePick(): ThemePick {
+  const [pick, setPick] = useState<ThemePick>("dark")
+  useEffect(() => {
+    setPick(storedPick())
+    pickers.add(setPick)
+    return () => void pickers.delete(setPick)
+  }, [])
+  return pick
+}
+
+export function setTheme(next: ThemePick) {
+  paint(resolve(next))
   try {
     localStorage.setItem("vn-theme", next)
   } catch {
     /* private mode */
   }
+  pickers.forEach((f) => f(next))
 }
 
 /** Runs in <head> before anything paints. */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("vn-theme");if(t==="light"){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"}}catch(e){}`
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("vn-theme");if(t==="light"||(t==="system"&&matchMedia("${LIGHT}").matches)){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"}}catch(e){}`

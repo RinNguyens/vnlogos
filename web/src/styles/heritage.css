@@ -1,0 +1,79 @@
+/* Di sản shop, cart, order and account: the motion and the moving backgrounds
+   (web/src/components/site/heritage-motion.tsx). Everything stops under prefers-reduced-motion. */
+
+.ds-rise { animation: ds-rise .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes ds-rise { from { opacity: 0; transform: translateY(14px); } }
+.ds-fade { animation: ds-fade .35s ease both; }
+@keyframes ds-fade { from { opacity: 0; } }
+.ds-up { animation: ds-up .6s cubic-bezier(.2, 1, .25, 1) both; }
+@keyframes ds-up { from { opacity: 0; transform: translateY(48px); } }
+.ds-pop { animation: ds-pop .42s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes ds-pop { 0% { transform: scale(.9); } 60% { transform: scale(1.04); } }
+/* Two names for one bump, so that switching between them starts it again. */
+.ds-b0 { animation: ds-bA .45s cubic-bezier(.3, 1.6, .5, 1); }
+.ds-b1 { animation: ds-bB .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes ds-bA { 40% { transform: scale(1.22); } }
+@keyframes ds-bB { 40% { transform: scale(1.22); } }
+
+.ds-lift { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s, border-color .25s; }
+.ds-lift:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgb(0 0 0 / .55); }
+.ds-lift img { transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.ds-lift:hover img { transform: scale(1.03); }
+.ds-press { transition: transform .15s, background-color .25s, color .25s, border-color .25s; }
+.ds-press:active { transform: scale(.97); }
+.ds-shine { position: relative; overflow: hidden; }
+.ds-shine::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .38) 50%, transparent 70%); transform: translateX(-120%); transition: transform .9s; }
+.ds-shine:hover::after { transform: translateX(120%); }
+
+@property --ds-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.ds-ring {
+  border: 1px solid transparent !important;
+  background: linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--ds-a), color-mix(in srgb, var(--gold) 35%, var(--border)), var(--gold), color-mix(in srgb, var(--gold) 35%, var(--border)) 40%) border-box !important;
+  animation: ds-ringspin 6s linear infinite;
+}
+@keyframes ds-ringspin { to { --ds-a: 360deg; } }
+
+/* Backgrounds: behind the content of an `isolate` parent. */
+.ds-bg { position: absolute; pointer-events: none; z-index: -1; }
+.ds-drum * { transform-box: fill-box; transform-origin: center; }
+.ds-turn { animation: ds-turn 140s linear infinite; }
+.ds-turn.r2 { animation-duration: 100s; animation-direction: reverse; }
+.ds-turn.r3 { animation-duration: 70s; }
+.ds-turn.r4 { animation-duration: 160s; animation-direction: reverse; }
+.ds-turn.r5 { animation-duration: 240s; }
+@keyframes ds-turn { to { transform: rotate(360deg); } }
+.ds-glow { animation: ds-breathe 5s ease-in-out infinite; }
+@keyframes ds-breathe { 50% { opacity: .4; transform: scale(1.2); } }
+.ds-flow { position: absolute; left: 0; right: 0; height: 10px; background-image: radial-gradient(circle, var(--gold) 1.3px, transparent 1.9px); background-size: 28px 10px; animation: ds-flow var(--d, 6s) linear infinite; transition: animation-duration .6s; }
+@keyframes ds-flow { to { background-position-x: 28px; } }
+.ds-rip { position: absolute; left: -130px; top: -130px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; animation: ds-rip 7.2s cubic-bezier(.2, .6, .3, 1) infinite; }
+@keyframes ds-rip { 0% { transform: scale(.35); opacity: 0; } 12% { opacity: .7; } 100% { transform: scale(4.6); opacity: 0; } }
+.ds-waves { animation: ds-waves 60s linear infinite; }
+@keyframes ds-waves { to { transform: translateX(-1280px); } }
+.ds-orb { transform-box: view-box; transform-origin: center; animation: ds-turn 26s linear infinite; }
+.ds-orb.o2 { animation-duration: 40s; animation-direction: reverse; }
+.ds-fast .ds-orb { animation-duration: 2.6s; }
+.ds-fast .ds-orb.o2 { animation-duration: 3.8s; }
+
+.ds-spin { animation: ds-turn .8s linear infinite; }
+.ds-draw { stroke-dasharray: 64; stroke-dashoffset: 64; animation: ds-draw .8s .15s cubic-bezier(.6, 0, .2, 1) forwards; }
+@keyframes ds-draw { to { stroke-dashoffset: 0; } }
+.ds-ping { position: relative; }
+.ds-ping::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--gold); animation: ds-ping 1.6s cubic-bezier(0, 0, .2, 1) infinite; }
+@keyframes ds-ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.9); opacity: 0; } }
+.ds-scan { position: absolute; left: 12px; right: 12px; top: 14px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--gold), transparent); box-shadow: 0 0 14px var(--gold); animation: ds-scan 2.8s ease-in-out infinite; }
+@keyframes ds-scan { 50% { top: calc(100% - 16px); } }
+.ds-grow { animation: ds-grow 1.1s .25s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes ds-grow { from { width: 12%; } }
+.ds-fill { animation: ds-fill 1.2s cubic-bezier(.4, 0, .2, 1) forwards; }
+@keyframes ds-fill { from { width: 0; } to { width: 100%; } }
+
+/* How strong the backgrounds are: a little stronger on white. */
+.ds-faint { opacity: .2; }
+html:not(.dark) .ds-faint { opacity: .34; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="ds-"], [class*="ds-"] *, [class*="ds-"]::after { animation: none !important; transition: none !important; }
+  .ds-draw { stroke-dashoffset: 0; }
+}

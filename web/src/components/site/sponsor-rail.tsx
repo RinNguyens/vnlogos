@@ -7,6 +7,7 @@
 // can be closed. Styles: "Sponsor rail" (.sr-*) in styles.css.
 import { ArrowRightIcon, PlusIcon, XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+import { count, useCart } from "@/lib/heritage-cart"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { COIN, KindBadge, SponsorLink, SponsorLogo, usePromo, useSponsorList } from "@/components/site/sponsor-card"
@@ -125,6 +126,7 @@ export function SponsorRail() {
  * The launch offer for screens without room for the rail (under 1860px): a small dark card that rises
  * into the bottom-right corner (across the bottom on a phone) a moment after the page opens. Closing
  * it keeps it closed for the rest of that offer, remembered in localStorage under the offer's code.
+ * It stays away while the Di sản cart has something: its bar sits at the bottom then, and the buyer is busy.
  */
 export function OfferFloat() {
   const t = useT()
@@ -133,6 +135,7 @@ export function OfferFloat() {
   const [open, setOpen] = useState(false)
   const [left, setLeft] = useState<number | null>(null)
   const key = promo ? `vnl-offer-closed:${promo.code}` : ""
+  const shopping = count(useCart()) > 0
 
   useEffect(() => {
     if (!promo) return
@@ -143,7 +146,7 @@ export function OfferFloat() {
     return () => clearTimeout(id)
   }, [promo, key])
 
-  if (!promo || !open) return null
+  if (!promo || !open || shopping) return null
   const close = () => {
     setOpen(false)
     try { localStorage.setItem(key, "1") } catch { /* nothing to remember it in */ }

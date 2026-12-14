@@ -65,7 +65,8 @@ async function post(req, env, ctx, url) {
 async function list(env) {
   const { results } = await env.DB.prepare(`SELECT o.code, o.kind, o.amount, o.days, o.promo, o.lang, o.status, o.paid, o.created, o.paid_at, o.renews, o.token,
       o.name, COALESCE(NULLIF(o.email, ''), c.email, sp.email, '') AS email,
-      c.package, c.brief, c.refs, h.tier, h.edition, h.downloads, sp.name AS card, sp.url AS card_url, sp.status AS card_status
+      c.package, c.brief, c.refs, h.tier, h.edition, h.downloads,
+      (SELECT GROUP_CONCAT(i.edition) FROM heritage_items i WHERE i.code = o.code) AS editions, sp.name AS card, sp.url AS card_url, sp.status AS card_status
     FROM orders o
     LEFT JOIN commissions c ON c.code = o.code
     LEFT JOIN heritage_orders h ON h.code = o.code
@@ -78,7 +79,10 @@ async function list(env) {
 function what(o) {
   const kind = o.kind || "sponsor";
   if (kind === "commission") return commission.packages.find((p) => p.id === o.package)?.name.vi || o.package || "?";
-  if (kind === "heritage") return `${tierName(o.tier)}${o.edition ? ` · ${EDITIONS.get(o.edition)?.name || o.edition}` : ""}`;
+  if (kind === "heritage") {
+    const ids = o.editions ? String(o.editions).split(",") : o.edition ? [o.edition] : [];
+    return `${tierName(o.tier)}${o.tier === "personal" && ids.length ? ` · ${ids.map((e) => EDITIONS.get(e)?.name || e).join(", ")}` : ""}`;
+  }
   return `${o.renews ? `Gia hạn ${o.renews}` : "Thẻ"} · ${o.days} ngày${o.promo ? ` · ${o.promo}` : ""}`;
 }
 

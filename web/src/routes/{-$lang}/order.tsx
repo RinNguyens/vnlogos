@@ -79,7 +79,7 @@ function OrderPage() {
   }, [key, o])
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x px-5 py-12 sm:px-8 lg:px-12 print:max-w-none print:border-0 print:p-0">
+    <main id="main" className="relative isolate mx-auto max-w-[1180px] overflow-x-clip border-x px-5 py-12 sm:px-8 lg:px-12 print:max-w-none print:border-0 print:p-0">
       {state === "loading" && <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading your order…", "Đang tải đơn hàng…")}</p>}
       {state === "missing" && <Missing />}
       {state === "error" && (
@@ -158,24 +158,34 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
   if (o.kind === "heritage" && o.heritage) {
     const h = o.heritage
     const tier = TIERS.find((x) => x.id === h.tier)
-    const edition = editionById.get(h.edition ?? "")
+    // A cart of several provinces lists them; an order from before carts has its one line.
+    const items = h.items?.length ? h.items : [{ tier: h.tier, edition: h.edition, editionName: h.editionName, price: o.amount }]
+    const provinces = items.map((i) => editionById.get(i.edition ?? "")).filter((e) => e !== undefined)
+    const edition = items.length === 1 ? provinces[0] : undefined
     const tn = tier ? tierName(lang, tier) : h.tier
+    const many = provinces.length > 1
     return {
-      title: edition ? <span lang="vi">{edition.name}</span> : t("Every province", "Mọi tỉnh, thành"),
+      title: edition ? <span lang="vi">{edition.name}</span> : many ? t(`${provinces.length} provinces`, `${provinces.length} tỉnh, thành`) : t("Every province", "Mọi tỉnh, thành"),
       subtitle: t(`Heritage pack · ${tn}`, `Bộ Di sản · gói ${tn}`),
-      image: edition ? coverSrc(edition) : undefined,
-      back: [edition ? `di-san/${edition.id}/` : "di-san/#goi", t("Heritage", "Di sản")],
-      usd: USD[h.tier],
+      image: provinces[0] ? coverSrc(provinces[0]) : undefined,
+      back: [edition ? `di-san/${edition.id}/` : "di-san/#tinh", t("Heritage", "Di sản")],
+      usd: (USD[h.tier] ?? 0) * Math.max(1, provinces.length) || undefined,
       lines: [
+        ...(many ? [[t("Provinces", "Các tỉnh"), (
+          <ul key="p" lang="vi" className="grid gap-1">
+            {items.map((i) => <li key={i.edition} className="flex justify-between gap-3"><span>{i.editionName ?? i.edition}</span><span className="font-mono text-[12.5px] font-normal text-muted-foreground">{vnd(i.price)}</span></li>)}
+          </ul>
+        )] as [ReactNode, ReactNode]] : []),
         [t("Licence", "Giấy phép"), tier ? tierUse(lang, tier) || tn : tn],
         [t("Files", "Tệp"), edition
           ? t(`${edition.icons.length} icons, ${edition.seals.length} seals, PNG and React components`, `${edition.icons.length} icon, ${edition.seals.length} con dấu, PNG và component React`)
+          : many ? t(`One zip per province, ${provinces.length} zips`, `Mỗi tỉnh một file zip, ${provinces.length} file`)
           : t("One zip per province, new provinces included as they come out", "Mỗi tỉnh một file zip, có cả các tỉnh ra sau")],
         ...(o.status === "paid" ? [[t("Downloads", "Lượt tải"), String(h.downloads)] as [ReactNode, ReactNode]] : []),
       ],
       next: { path: `di-san/pay/${q}`, label: t("Download the files", "Tải file"), note: t("The zips are ready. The licence is inside each one.", "File zip đã sẵn sàng. Giấy phép nằm trong mỗi file.") },
       last: [t("Download", "Tải về"), h.downloads > 0],
-      again: `di-san/pay/?tier=${h.tier}${h.edition ? `&e=${h.edition}` : ""}`,
+      again: `di-san/pay/?tier=${h.tier}${h.tier === "personal" && provinces.length ? `&e=${provinces.map((e) => e.id).join(",")}` : ""}`,
       notes: [t("Once Rin confirms the transfer, the download button shows up on this page.", "Rin xác nhận khoản chuyển là nút tải hiện ngay trên trang này.")],
       faq: [],
     }
