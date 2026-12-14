@@ -7,11 +7,14 @@
 //
 // The token is the only key, as on each kind's own page (worker/sponsor.js, commission.js,
 // heritage.js). A renewal shares its card's token, so it opens the same way. The buyer's email comes
-// back half hidden: the link may be passed around, the address need not be.
+// back half hidden: the link may be passed around, the address need not be. To a signed-in visitor,
+// `account` says whether the order is in their account ("mine"), in nobody's ("none", so the page offers
+// to keep it there: POST /api/account/claim) or in someone else's ("other").
 
 import commission from "../web/src/content/commission.json";
 import offer from "../web/src/content/sponsor-offer.json";
 import heritagePay from "../web/src/content/heritage-pay.json";
+import { currentUser } from "./auth.js";
 import { EDITIONS, linesOf } from "./heritage.js";
 import { BANK, fail, json, qrUrl, same } from "./orders.js";
 import { sponsorTerms } from "./sponsor.js";
@@ -25,7 +28,10 @@ export async function receiptRoutes(req, env, ctx, url) {
   try {
     const o = await byToken(env, url.searchParams.get("code"), url.searchParams.get("t"));
     if (!o) return fail(404, "No such order");
-    return json(view(o, o.kind === "heritage" ? await linesOf(env, o) : []));
+    const out = view(o, o.kind === "heritage" ? await linesOf(env, o) : []);
+    const u = await currentUser(req, env);
+    out.account = !u ? null : o.user_id === u.id ? "mine" : o.user_id ? "other" : "none";
+    return json(out);
   } catch (e) {
     console.error("receipt", e?.stack || e);
     return fail(500, "Something went wrong on our side. Try again in a minute.");

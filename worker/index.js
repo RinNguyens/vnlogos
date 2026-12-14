@@ -27,6 +27,7 @@
 //   /api/order           any of those orders for its token holder: the checkout and receipt of the
 //                        order page /order/ (worker/receipt.js)
 //   /auth/*, /api/me     signing in with Google or GitHub, and who is signed in (worker/auth.js)
+//   /api/account/*       what a signed-in buyer owns and their orders, for /tai-khoan/ (worker/account.js)
 //   /api/claim/*         official brand pages: a DNS TXT token, its check, and the claim mailed to the
 //                        owner, nothing stored (worker/claim.js; closed until claim.json says open)
 //   every page           served from the assets as before; a fetch by an AI crawler (GPTBot, ClaudeBot...)
@@ -41,6 +42,7 @@ import { heritageRoutes } from "./heritage.js";
 import { receiptRoutes } from "./receipt.js";
 import { claimRoutes } from "./claim.js";
 import { authRoutes } from "./auth.js";
+import { accountRoutes } from "./account.js";
 import { matchRoutes, matchAdmin } from "./match.js";
 import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
@@ -73,6 +75,7 @@ export default {
     if (url.pathname === "/api/order") return receiptRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/claim/")) return claimRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/auth/") || url.pathname === "/api/me") return authRoutes(req, env, ctx, url);
+    if (url.pathname === "/api/account" || url.pathname.startsWith("/api/account/")) return accountRoutes(req, env, ctx, url);
     if (url.pathname === "/stats") return Response.redirect(`${url.origin}/stats/`, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, ctx, url);
     const res = await env.ASSETS.fetch(req);

@@ -13,6 +13,8 @@ import {
 import { useEffect, useState, type ReactNode } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
+import { openSignIn } from "@/components/site/account"
+import { claimOrder, useMe } from "@/lib/account"
 import { VietQrBox } from "@/components/site/vietqr-box"
 import { COMMISSION } from "@/content/commission"
 import { TIERS, USD, coverSrc, editionById, tierName, tierUse, vnd } from "@/content/heritage"
@@ -285,6 +287,7 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
                   {it.next.label} <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </SiteLink>
               )}
+              <InAccount o={o} k={k} />
               <KeepLink code={k.code} token={k.token} path="order/" className="max-w-[40em]"
                 note={t("This link opens this receipt and what you bought, on any device, now or later. No email is sent with it.",
                   "Link này mở biên nhận và món bạn đã mua, trên máy nào cũng được, bây giờ hay về sau. Không có email nào gửi kèm link này.")} />
@@ -312,6 +315,7 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
                 </p>
               )}
               <VietQrBox o={o} notes={it.notes}>
+                <InAccount o={o} k={k} />
                 <KeepLink code={k.code} token={k.token} path="order/"
                   note={t("Save this link: it brings you back to this order, on this or any other device, if you close the page. No email is sent with it.",
                     "Lưu link này lại: lỡ đóng trang, nó đưa bạn về đúng đơn này, trên máy này hay máy khác. Không có email nào gửi kèm link này.")} />
@@ -328,6 +332,45 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
       </div>
     </>
   )
+}
+
+/** Keep the order in the signed-in account, or a word that it is there; a sign-in link when nobody is. */
+function InAccount({ o, k }: { o: OrderView; k: Key }) {
+  const t = useT()
+  const me = useMe()
+  const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle")
+  if (!me) return null
+  if (o.account === "mine" || state === "done") {
+    return (
+      <p className="ds-fade flex max-w-[40em] items-center gap-2 text-[13.5px] text-muted-foreground print:hidden">
+        <CheckIcon className="size-4 shrink-0 text-gold" aria-hidden="true" />
+        {t("In your account. ", "Đơn đã nằm trong tài khoản của bạn. ")}
+        <SiteLink to="tai-khoan/" className="text-foreground underline underline-offset-3">{t("Open your library", "Mở thư viện")}</SiteLink>
+      </p>
+    )
+  }
+  if (o.account === "none") {
+    return (
+      <div className="flex max-w-[40em] flex-wrap items-center gap-3 rounded-xl border px-4 py-3 text-[13.5px] print:hidden">
+        <span className="min-w-0 flex-1">{t("Keep this order in your account, to download again from anywhere.", "Giữ đơn này trong tài khoản để tải lại ở đâu cũng được.")}</span>
+        <button type="button" disabled={state === "busy"} onClick={() => { setState("busy"); claimOrder(k.code, k.token).then(() => setState("done"), () => setState("error")) }}
+          className="ds-press inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-[13px] font-medium text-primary-foreground hover:bg-primary/85 disabled:opacity-60">
+          {state === "busy" && <LoaderIcon className="size-3.5 animate-spin" aria-hidden="true" />}{t("Keep it", "Lưu vào tài khoản")}
+        </button>
+        {state === "error" && <span role="alert" className="w-full text-[12.5px] text-muted-foreground">{t("Couldn't keep it. Try again in a minute.", "Chưa lưu được. Thử lại sau một phút.")}</span>}
+      </div>
+    )
+  }
+  if (!me.user && me.providers.length) {
+    return (
+      <p className="max-w-[40em] text-[13.5px] text-muted-foreground print:hidden">
+        {t("Have an account? ", "Có tài khoản? ")}
+        <button type="button" onClick={openSignIn} className="font-medium text-foreground underline underline-offset-3">{t("Sign in", "Đăng nhập")}</button>
+        {t(" to keep this order in it.", " để giữ đơn này trong đó.")}
+      </p>
+    )
+  }
+  return null
 }
 
 function CodeChip({ code }: { code: string }) {

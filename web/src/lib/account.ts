@@ -1,7 +1,7 @@
 // Who is signed in, as GET /api/me (worker/auth.js) says, asked once per page load and shared by every
 // component that needs it. Signing in is a plain navigation to /auth/<provider>?back=<this page>;
 // the Worker comes back with ?signin=ok (or fail, cancel, off), which takeSigninResult() reads once.
-import { useSyncExternalStore } from "react"
+import { useEffect, useSyncExternalStore } from "react"
 
 export type Provider = "google" | "github"
 export type Me = {
@@ -58,3 +58,59 @@ export const initials = (name: string, email: string) => {
   const words = (name || email.split("@")[0] || "?").trim().split(/\s+/)
   return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2)).toUpperCase()
 }
+
+// ---------- What the account owns (worker/account.js) ----------
+
+export type LibraryPack = { id: string; name: string; version: string; tier: string; code: string }
+export type AccountOrder = {
+  code: string; kind: "sponsor" | "commission" | "heritage"; amount: number; paid: number; status: "pending" | "paid"
+  created: string; paidAt: string | null; link: string; items?: { tier: string; edition: string | null; name: string | null }[]
+}
+export type Library = { all: string | null; packs: LibraryPack[]; orders: AccountOrder[]; unclaimed: number }
+
+let library: Library | null = null
+let libraryFor = ""
+const libraryListeners = new Set<() => void>()
+const tellLibrary = () => libraryListeners.forEach((f) => f())
+const subscribeLibrary = (f: () => void) => { libraryListeners.add(f); return () => void libraryListeners.delete(f) }
+
+export async function refreshLibrary() {
+  try {
+    const res = await fetch("/api/account/library", { cache: "no-store", credentials: "same-origin" })
+    library = res.ok ? ((await res.json()) as Library) : null
+  } catch {
+    library = null
+  }
+  tellLibrary()
+  return library
+}
+
+/** The library of whoever is signed in, null while unknown or signed out. Asked once per sign-in. */
+export function useLibrary(): Library | null {
+  const me = useMe()
+  const who = me?.user ? `${me.user.email}|${me.user.name}` : ""
+  useEffect(() => {
+    if (!who) { if (library) { library = null; libraryFor = ""; tellLibrary() } return }
+    if (who !== libraryFor) { libraryFor = who; void refreshLibrary() }
+  }, [who])
+  const lib = useSyncExternalStore(subscribeLibrary, () => library, () => null)
+  return who ? lib : null
+}
+
+/** Whether the signed-in account already has this province (bought alone, or with every province). */
+export const owns = (lib: Library | null, edition: string) => Boolean(lib && (lib.all || lib.packs.some((p) => p.id === edition)))
+
+async function post(path: string, body: unknown) {
+  const res = await fetch(path, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body) })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(String(data.error || res.status))
+  await refreshLibrary()
+  return data as { claimed: number }
+}
+/** Keeps one order in the account, by its link's code and token. */
+export const claimOrder = (code: string, token: string) => post("/api/account/claim", { code, token })
+/** Keeps every paid order made with the account's verified email. */
+export const claimByEmail = () => post("/api/account/claim", { email: true })
+
+/** A pack's zip from the account's library: the session is the key, no order link needed. */
+export const libraryZip = (edition: string) => `/api/heritage/zip?e=${encodeURIComponent(edition)}`

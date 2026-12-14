@@ -4,6 +4,7 @@
 import { ArrowRightIcon, CheckIcon, PlusIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { coverSrc, editionById, personalTier, TIERS, tierName, vnd } from "@/content/heritage"
+import { owns, useLibrary } from "@/lib/account"
 import { cart, count, linesOf, total, useCart } from "@/lib/heritage-cart"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -14,8 +15,16 @@ const commercial = TIERS.find((x) => x.id === "commercial")
 export function AddButton({ id, className }: { id: string; className?: string }) {
   const t = useT()
   const c = useCart()
+  const lib = useLibrary()
   const inCart = c.editions.includes(id)
   const name = editionById.get(id)?.short ?? id
+  if (owns(lib, id)) {
+    return (
+      <SiteLink to="tai-khoan/" className={cn("inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-gold/60 text-[13px] font-medium text-gold", className)}>
+        <CheckIcon className="size-4" aria-hidden="true" />{t("Bought · download", "Đã mua · tải về")}
+      </SiteLink>
+    )
+  }
   if (!personalTier) return <span className={cn("inline-flex h-9 items-center justify-center rounded-lg border text-[13px] text-muted-foreground", className)}>{t("Coming soon", "Sắp mở bán")}</span>
   if (c.all) {
     return (

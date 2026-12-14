@@ -2371,3 +2371,98 @@ test("auth: starts on the callback's host, and is rate limited", async () => {
   assert.equal((await hit(env, "/auth/nowhere")).status, 404);
   assert.equal((await hit(env, "/api/me", { method: "POST" })).status, 405);
 });
+
+// ---------- The account's library (worker/account.js) ----------
+
+test("account: orders made signed in are kept in the account; owned provinces can't be bought again; zips by session", async () => {
+  const env = fresh({ ...AUTH, STATS_DEV: "1" });
+  const { sid } = await signIn(env, "google");
+  const as = (s) => ({ cookie: `vn_sid=${s}` });
+  const make = (items, s = sid) => hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...(s ? as(s) : {}) }, body: JSON.stringify({ items, lang: "vi", ...BUYER }) });
+  const [a, b, c, d] = pro.editions.map((e) => e.id);
+
+  assert.equal((await hit(env, "/api/account/library")).status, 401);
+  const first = await (await make([{ tier: "personal", edition: a }, { tier: "personal", edition: b }])).json();
+  assert.equal(row(env, "orders", first.code).user_id, env.DB.raw.prepare("SELECT id FROM users").get().id);
+  const guest = await (await make([{ tier: "personal", edition: c }], null)).json();
+  assert.equal(row(env, "orders", guest.code).user_id, null, "a guest order is nobody's");
+
+  // Unpaid: owns nothing yet, so the same provinces can still be ordered.
+  let lib = await (await hit(env, "/api/account/library", { headers: as(sid) })).json();
+  assert.deepEqual(lib.packs, []);
+  assert.deepEqual(lib.orders.map((o) => [o.code, o.status, o.items.map((i) => i.edition)]), [[first.code, "pending", [a, b]]]);
+  assert.equal(lib.orders[0].link, `/order/?code=${first.code}&t=${first.token}`);
+
+  await pay(env, first);
+  lib = await (await hit(env, "/api/account/library", { headers: as(sid) })).json();
+  assert.deepEqual(lib.packs.map((p) => [p.id, p.tier, p.code]), [[a, "personal", first.code], [b, "personal", first.code]]);
+
+  const again = await make([{ tier: "personal", edition: b }, { tier: "personal", edition: d }]);
+  assert.equal(again.status, 409);
+  assert.deepEqual(await again.json(), { error: "owned", editions: [b] });
+  assert.equal((await make([{ tier: "personal", edition: d }])).status, 200, "a new province is fine");
+  assert.equal((await make([{ tier: "commercial" }])).status, 200, "and so is every province, above what is owned");
+
+  // Zips by session: only what the account owns, and nobody else's session.
+  const zip = await hit(env, `/api/heritage/zip?e=${a}`, { headers: as(sid) });
+  assert.equal(zip.status, 200);
+  assert.equal(await zip.text(), `zip:${`premium/heritage/release/vnlogos-pro-${a}-${pro.editions[0].version}.zip`}`);
+  for (let i = 0; i < 5; i++) await new Promise((r) => setImmediate(r)); // the count is written after the reply
+  assert.equal(row(env, "heritage_orders", first.code).downloads, 1, "counted on the order it came in");
+  assert.equal((await hit(env, `/api/heritage/zip?e=${d}`, { headers: as(sid) })).status, 403);
+  assert.equal((await hit(env, `/api/heritage/zip?e=${a}`)).status, 401);
+  const other = await signIn(env, "github", { person: () => ({ user: { id: 7, login: "someone" }, emails: [{ email: "someone@example.com", primary: true, verified: true }] }) });
+  assert.equal((await hit(env, `/api/heritage/zip?e=${a}`, { headers: as(other.sid) })).status, 403);
+
+  // Every province bought: Personal provinces can't be added, every pack is in the library at that tier.
+  const all = await (await make([{ tier: "commercial" }])).json();
+  await pay(env, all);
+  assert.deepEqual(await (await make([{ tier: "personal", edition: d }])).json(), { error: "owned", editions: [d] });
+  assert.deepEqual(await (await make([{ tier: "commercial" }])).json(), { error: "owned", editions: ["*"] });
+  assert.equal((await make([{ tier: "extended" }])).status, 200, "Extended allows more than Commercial");
+  lib = await (await hit(env, "/api/account/library", { headers: as(sid) })).json();
+  assert.equal(lib.all, "commercial");
+  assert.equal(lib.packs.length, pro.editions.length);
+  assert.ok(lib.packs.every((p) => p.tier === "commercial"));
+  assert.equal((await hit(env, `/api/heritage/zip?e=${d}`, { headers: as(sid) })).status, 200);
+});
+
+test("account: an order made before signing in is claimed by its link, or by the verified email when asked", async () => {
+  const env = fresh({ ...AUTH, STATS_DEV: "1" });
+  const make = (email) => hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ items: [{ tier: "personal", edition: pro.editions[0].id }], lang: "vi", name: "Linh", email }) });
+  const one = await (await make("mua@example.com")).json();
+  const two = await (await make("LINH@example.com")).json();
+  const three = await (await make("linh@example.com")).json();
+  const unpaid = await (await make("linh@example.com")).json();
+  for (const o of [one, two, three]) await pay(env, o);
+
+  const { sid } = await signIn(env, "google");
+  const as = { cookie: `vn_sid=${sid}` };
+  const claim = (body, headers = { origin: SITE }) => hit(env, "/api/account/claim", { method: "POST", headers: { "content-type": "application/json", ...as, ...headers }, body: JSON.stringify(body) });
+
+  // The order page tells a signed-in visitor whose order it is.
+  const view = async (o, h = as) => (await (await hit(env, `/api/order?code=${o.code}&t=${o.token}`, { headers: h })).json()).account;
+  assert.equal(await view(one, {}), null);
+  assert.equal(await view(one), "none");
+
+  let lib = await (await hit(env, "/api/account/library", { headers: as })).json();
+  assert.equal(lib.unclaimed, 2, "two paid orders with this verified email, case ignored; the unpaid one waits");
+  assert.equal(lib.packs.length, 0, "nothing joins by email until asked");
+
+  assert.equal((await claim({ code: one.code, token: one.token }, {})).status, 403, "same origin only");
+  assert.equal((await claim({ code: one.code, token: "0".repeat(32) })).status, 404);
+  assert.deepEqual(await (await claim({ code: one.code, token: one.token })).json(), { claimed: 1 }, "by its link, whatever email it was made with");
+  assert.equal(await view(one), "mine");
+  assert.deepEqual(await (await claim({ code: one.code, token: one.token })).json(), { claimed: 0 });
+  assert.deepEqual(await (await claim({ email: true })).json(), { claimed: 2 });
+  assert.equal(row(env, "orders", unpaid.code).user_id, null);
+  lib = await (await hit(env, "/api/account/library", { headers: as })).json();
+  assert.equal(lib.unclaimed, 0);
+  assert.equal(lib.orders.length, 3);
+
+  const other = await signIn(env, "github", { person: () => ({ user: { id: 8, login: "x" }, emails: [] }) });
+  const theirs = { cookie: `vn_sid=${other.sid}` };
+  assert.equal(await view(one, theirs), "other");
+  assert.equal((await hit(env, "/api/account/claim", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...theirs }, body: JSON.stringify({ code: one.code, token: one.token }) })).status, 409, "someone else's order stays theirs");
+  assert.equal((await hit(env, "/api/account/claim", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...theirs }, body: JSON.stringify({ email: true }) })).status, 400, "no verified email, nothing to claim by");
+});

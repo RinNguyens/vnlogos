@@ -32,6 +32,7 @@ import { Route as Char123LangChar125RequestRouteImport } from './routes/{-$lang}
 import { Route as Char123LangChar125SkillsRouteImport } from './routes/{-$lang}/skills'
 import { Route as Char123LangChar125SponsorRouteImport } from './routes/{-$lang}/sponsor'
 import { Route as Char123LangChar125StudioRouteRouteImport } from './routes/{-$lang}/studio/route'
+import { Route as Char123LangChar125TaiKhoanRouteImport } from './routes/{-$lang}/tai-khoan'
 import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet'
 import { Route as Char123LangChar125VietnamRouteImport } from './routes/{-$lang}/vietnam'
 import { Route as Char123LangChar125WrappedRouteImport } from './routes/{-$lang}/wrapped'
@@ -175,6 +176,12 @@ const Char123LangChar125StudioRouteRoute =
     path: '/studio',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125TaiKhoanRoute =
+  Char123LangChar125TaiKhoanRouteImport.update({
+    id: '/tai-khoan',
+    path: '/tai-khoan',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125TetRoute = Char123LangChar125TetRouteImport.update({
   id: '/tet',
   path: '/tet',
@@ -306,6 +313,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
+  '/{-$lang}/tai-khoan': typeof Char123LangChar125TaiKhoanRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/vietnam': typeof Char123LangChar125VietnamRoute
   '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
@@ -347,6 +355,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
+  '/{-$lang}/tai-khoan': typeof Char123LangChar125TaiKhoanRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/vietnam': typeof Char123LangChar125VietnamRoute
   '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
@@ -391,6 +400,7 @@ export interface FileRoutesById {
   '/{-$lang}/request': typeof Char123LangChar125RequestRoute
   '/{-$lang}/skills': typeof Char123LangChar125SkillsRoute
   '/{-$lang}/sponsor': typeof Char123LangChar125SponsorRoute
+  '/{-$lang}/tai-khoan': typeof Char123LangChar125TaiKhoanRoute
   '/{-$lang}/tet': typeof Char123LangChar125TetRoute
   '/{-$lang}/vietnam': typeof Char123LangChar125VietnamRoute
   '/{-$lang}/wrapped': typeof Char123LangChar125WrappedRoute
@@ -436,6 +446,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/request'
     | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
+    | '/{-$lang}/tai-khoan'
     | '/{-$lang}/tet'
     | '/{-$lang}/vietnam'
     | '/{-$lang}/wrapped'
@@ -477,6 +488,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/request'
     | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
+    | '/{-$lang}/tai-khoan'
     | '/{-$lang}/tet'
     | '/{-$lang}/vietnam'
     | '/{-$lang}/wrapped'
@@ -520,6 +532,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/request'
     | '/{-$lang}/skills'
     | '/{-$lang}/sponsor'
+    | '/{-$lang}/tai-khoan'
     | '/{-$lang}/tet'
     | '/{-$lang}/vietnam'
     | '/{-$lang}/wrapped'
@@ -712,6 +725,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125StudioRouteRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/tai-khoan': {
+      id: '/{-$lang}/tai-khoan'
+      path: '/tai-khoan'
+      fullPath: '/{-$lang}/tai-khoan'
+      preLoaderRoute: typeof Char123LangChar125TaiKhoanRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/tet': {
       id: '/{-$lang}/tet'
       path: '/tet'
@@ -880,6 +900,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125RequestRoute: typeof Char123LangChar125RequestRoute
   Char123LangChar125SkillsRoute: typeof Char123LangChar125SkillsRoute
   Char123LangChar125SponsorRoute: typeof Char123LangChar125SponsorRoute
+  Char123LangChar125TaiKhoanRoute: typeof Char123LangChar125TaiKhoanRoute
   Char123LangChar125TetRoute: typeof Char123LangChar125TetRoute
   Char123LangChar125VietnamRoute: typeof Char123LangChar125VietnamRoute
   Char123LangChar125WrappedRoute: typeof Char123LangChar125WrappedRoute
@@ -917,6 +938,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125RequestRoute: Char123LangChar125RequestRoute,
     Char123LangChar125SkillsRoute: Char123LangChar125SkillsRoute,
     Char123LangChar125SponsorRoute: Char123LangChar125SponsorRoute,
+    Char123LangChar125TaiKhoanRoute: Char123LangChar125TaiKhoanRoute,
     Char123LangChar125TetRoute: Char123LangChar125TetRoute,
     Char123LangChar125VietnamRoute: Char123LangChar125VietnamRoute,
     Char123LangChar125WrappedRoute: Char123LangChar125WrappedRoute,
