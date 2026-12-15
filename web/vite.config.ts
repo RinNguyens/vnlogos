@@ -52,6 +52,12 @@ export default defineConfig({
       "^/stats/(sites/|orders/)?api": { target: WORKER },
     },
   },
+  // The prerender (`vite build`) starts this preview server and fetches every page from it. With
+  // the default host, `localhost`, macOS binds it to ::1 only, and fetch tries ::1 and 127.0.0.1
+  // with a 250–500 ms timer per address. Rendering pages keeps the event loop busy past that timer,
+  // so fetch gives up on ::1, gets ECONNREFUSED on 127.0.0.1, and the build dies. An IP gives fetch
+  // one address and no timer.
+  preview: { host: "127.0.0.1" },
   plugins: [
     localArt(),
     tailwindcss(),
