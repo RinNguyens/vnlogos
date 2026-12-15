@@ -7,12 +7,28 @@
     "hash": "2dac2e717fcfe788",
     "why": "AppKit draws it differently after SVGO"
   },
+  "logos/dishes/banh-mi-hoi-an-seal.svg": {
+    "hash": "0bd5675d29d8970c",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/dishes/banh-mi-hoi-an.svg": {
+    "hash": "59cc6ad7c301dd90",
+    "why": "AppKit draws it differently after SVGO"
+  },
   "logos/dishes/com-tam-seal.svg": {
     "hash": "28b08896ba6e5c6d",
     "why": "AppKit draws it differently after SVGO"
   },
   "logos/dishes/com-tam.svg": {
     "hash": "dca36887c65c74c5",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/tech/lighthouse-dark.svg": {
+    "hash": "804f6f7fc412ffe1",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/tech/matplotlib-mono.svg": {
+    "hash": "7bd4b98899f20a15",
     "why": "AppKit draws it differently after SVGO"
   }
 }

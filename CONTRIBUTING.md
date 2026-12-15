@@ -9,7 +9,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
    - Merchant brand: `logos/brands/<id>.png`, square, at least 512 px. Use the brand's official app icon or its logo on a square in its own colour.
    - Bank: `logos/banks/<id>.svg` (preferred) or `.png` at most 240 px high. If a one-colour fill would paint over a detail (HSBC's white square), add a mask version without it as `logos/banks/<id>-mono.svg`. If the logo sits on a solid box and can't be drawn in one colour, set `"oneColour": false`.
    - SVGs must not contain scripts or event handlers.
-   - Optimise SVGs before you commit. SVGO runs with the repository's settings (it keeps `viewBox`, `width`, `height`, `<title>`, `role` and `aria-*`), and resvg draws every file before and after: a file is only rewritten if the picture is identical.
+   - Optimise SVGs before you commit. SVGO runs with the repository's settings (it keeps `viewBox`, `width`, `height`, `<title>`, `role` and `aria-*`), rounds each file to 1, 2 or 3 decimals, the fewest that keep its picture, and resvg draws every file before and after at 256 and 2048 px: a file is only rewritten if the picture is identical. `scripts/svg/digits.json` remembers each file's rounding, so commit it with the SVGs.
 
      ```bash
      pnpm --dir scripts/svg install
