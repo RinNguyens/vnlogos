@@ -84,7 +84,14 @@ export function useCardLink(s: Sponsor) {
  * for a light page) on the light plate, as in the logo grid. `raised` is for a card in a grid: the
  * grid's soft shadow, and a bank on its wide plate instead of a square one.
  */
-export function SponsorLogo({ src, className, raised = false }: { src: string; className?: string; raised?: boolean }) {
+export function SponsorLogo({ src, dark, className, raised = false }: { src: string; dark?: string; className?: string; raised?: boolean }) {
+  // A sponsor's own pair of files: the plain one in the light theme, the other in the dark.
+  if (dark) return (
+    <>
+      <img src={src} alt="" width={56} height={56} loading="lazy" className={cn("size-14 object-contain dark:hidden", className)} />
+      <img src={dark} alt="" width={56} height={56} loading="lazy" className={cn("hidden size-14 object-contain dark:block", className)} />
+    </>
+  )
   if (src.startsWith("/logos/lines/"))
     return <span aria-hidden="true" className={cn("mask-art block size-12 text-foreground", className)} style={maskVar(src)} />
   // A light plate under bank logos (the wide one in a grid card) and under a file the buyer just
@@ -178,7 +185,7 @@ export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: bool
       <span className="absolute top-2 left-1/2 flex -translate-x-1/2"><KindBadge kind={s.kind} coin /></span>
       <ArrowUpRightIcon aria-hidden="true" className="lc-go" />
       <span className="lc-stage">
-        {s.logo ? <SponsorLogo src={s.logo} raised /> : <LogoStandIn />}
+        {s.logo ? <SponsorLogo src={s.logo} dark={s.logoDark} raised /> : <LogoStandIn />}
       </span>
       <span className="lc-meta"><span>{s.name}</span></span>
       <span className="sr-only">{line}</span>
@@ -248,7 +255,7 @@ function SideRow({ s, line }: { s: Sponsor; line: string }) {
   const link = useCardLink(s)
   return (
     <a {...link} target="_blank" rel="sponsored noopener" className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
-      <SponsorLogo src={s.logo} className="size-10 rounded-[10px]" />
+      <SponsorLogo src={s.logo} dark={s.logoDark} className="size-10 rounded-[10px]" />
       <span className="min-w-0">
         <span className="flex items-center gap-2"><b className="truncate text-sm font-semibold">{s.name}</b><KindBadge kind={s.kind} small /></span>
         <span className="block truncate text-[12.5px] text-muted-foreground">{line}</span>

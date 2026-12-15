@@ -93,7 +93,7 @@ export function SponsorRail() {
             {list.map((s) => (
               <SponsorLink key={s.id} s={s} title={s.tagline[lang] || s.tagline.en || s.name}
                 className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
-                <SponsorLogo src={s.logo} className="size-9 shrink-0 rounded-[9px]" />
+                <SponsorLogo src={s.logo} dark={s.logoDark} className="size-9 shrink-0 rounded-[9px]" />
                 <b className="truncate text-[14px] font-semibold">{s.name}</b>
                 <span className="ml-auto"><KindBadge kind={s.kind} small /></span>
               </SponsorLink>

@@ -42,6 +42,8 @@ export type Sponsor = {
   kind: "paid" | "kind"
   url: string
   logo: string
+  /** The logo for the dark theme, when the plain one has dark lines that would vanish there. */
+  logoDark?: string
   tagline: { en: string; vi: string }
   from: string
   to: string
@@ -78,6 +80,9 @@ export const SPONSOR: Settings = {
     { id: "senui", name: "SenUI", kind: "paid", url: "https://senui.app/", logo: "/logos/brands/senui.png",
       tagline: { en: "Animated React components and creative labs.", vi: "Component React có chuyển động và lab sáng tạo." },
       from: "2026-12-10", to: "2027-01-08" },
+    { id: "winkuri", name: "Winkuri", kind: "paid", url: "https://winkuri.vercel.app/", logo: "/sponsor/logos/winkuri.svg", logoDark: "/sponsor/logos/winkuri-dark.svg",
+      tagline: { en: "Living SVG faces for people and animals: they follow your cursor, blink and react.", vi: "Khuôn mặt SVG sống cho người và động vật: nhìn theo con trỏ, chớp mắt và phản ứng theo cảm xúc." },
+      from: "2026-12-15", to: "2027-01-13" },
   ],
   example: ["senui", "gamikey"],
 }

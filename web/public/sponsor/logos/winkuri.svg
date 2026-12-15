@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="winkuri">
+  <title>winkuri</title>
+  <path d="M13 42C13 21 21.5 9.3 32 9.3s19 11.7 19 32.7z" fill="#ff6a3d"/>
+  <ellipse cx="25.5" cy="23.6" rx="3.8" ry="5" fill="#24201f"/>
+  <ellipse cx="38.5" cy="23.6" rx="3.8" ry="5" fill="#24201f"/>
+  <circle cx="26.7" cy="21.2" r="1.4" fill="#fff"/>
+  <circle cx="39.7" cy="21.2" r="1.4" fill="#fff"/>
+  <ellipse cx="19.5" cy="30.5" rx="3" ry="1.8" fill="#ffb3a0"/>
+  <ellipse cx="44.5" cy="30.5" rx="3" ry="1.8" fill="#ffb3a0"/>
+  <path d="M10.5 30L20.5 55L32 37L43.5 55L53.5 30" fill="none" stroke="#24201f" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#ff6a3d" stroke="#24201f" stroke-width="1.6">
+    <ellipse cx="8.2" cy="25.8" rx="2.7" ry="2.4"/>
+    <ellipse cx="12.9" cy="25.1" rx="2.7" ry="2.4"/>
+    <ellipse cx="51.1" cy="25.1" rx="2.7" ry="2.4"/>
+    <ellipse cx="55.8" cy="25.8" rx="2.7" ry="2.4"/>
+  </g>
+</svg>
