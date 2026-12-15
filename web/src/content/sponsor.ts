@@ -83,6 +83,9 @@ export const SPONSOR: Settings = {
     { id: "winkuri", name: "Winkuri", kind: "paid", url: "https://winkuri.vercel.app/", logo: "/sponsor/logos/winkuri.svg", logoDark: "/sponsor/logos/winkuri-dark.svg",
       tagline: { en: "Living SVG faces for people and animals: they follow your cursor, blink and react.", vi: "Khuôn mặt SVG sống cho người và động vật: nhìn theo con trỏ, chớp mắt và phản ứng theo cảm xúc." },
       from: "2026-12-15", to: "2027-01-13" },
+    { id: "minkview", name: "minkview", kind: "paid", url: "https://minkview-web.rinchan98-py.workers.dev/", logo: "/sponsor/logos/minkview.svg",
+      tagline: { en: "Website analytics that stores nothing in the browser and shows which traffic sources bring revenue.", vi: "Phân tích website không lưu gì trong trình duyệt và cho thấy nguồn truy cập nào mang lại doanh thu." },
+      from: "2026-12-15", to: "2027-01-13" },
   ],
   example: ["senui", "gamikey"],
 }
