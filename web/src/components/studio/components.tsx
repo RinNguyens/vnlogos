@@ -119,7 +119,7 @@ function BankPicker() {
 export function Components() {
   const t = useT()
   return (
-    <Tool id="components" n="01 · Logo components" title={t("Pieces that arrive with the logos in them", "Component có sẵn logo bên trong")}
+    <Tool id="components" title={t("Pieces that arrive with the logos in them", "Component có sẵn logo bên trong")}
       lead={t("A marquee is everywhere. A marquee that already knows forty Vietnamese banks, their colours and their one-colour marks is not.", "Marquee thì đâu cũng có. Marquee biết sẵn bốn mươi ngân hàng Việt, màu và bản một màu của từng logo thì chưa.")}>
       <div className="grid gap-10">
         <BankMarqueeDemo />

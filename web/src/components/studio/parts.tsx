@@ -7,16 +7,52 @@ import { copyText } from "@/lib/actions"
 import { useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-export function Tool({ id, n, title, lead, children }: { id: string; n: string; title: ReactNode; lead: ReactNode; children: ReactNode }) {
+/**
+ * Each tool's one name, in English and Vietnamese, keyed by its section id: the label above its
+ * heading and its entry in the index at the top of /studio/tools/. Not numbered: the tools are
+ * picked, not followed in order, and they sit on two pages.
+ */
+export const TOOL_NAMES = {
+  backgrounds: ["Backgrounds", "Nền hoa văn"],
+  seals: ["Seals", "Con dấu"],
+  textures: ["Textures", "Chất liệu"],
+  sounds: ["Sounds", "Âm thanh"],
+  components: ["Logo components", "Component logo"],
+  animations: ["Animals of Vietnam", "Muôn loài"],
+  add: ["Add a component", "Thêm component"],
+  stack: ["Your stack", "Stack của bạn"],
+  ai: ["Coding agents", "Agent lập trình"],
+} as const
+
+export type ToolId = keyof typeof TOOL_NAMES
+
+export function Tool({ id, title, lead, children }: { id: ToolId; title: ReactNode; lead: ReactNode; children: ReactNode }) {
+  const t = useT()
   return (
     <section id={id} aria-labelledby={`h-${id}`} className="scroll-mt-32 border-t px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
       <div className="mb-7 max-w-[44rem]">
-        <span className="eyebrow mb-3">{n}</span>
+        <span className="eyebrow mb-3">{t(TOOL_NAMES[id][0], TOOL_NAMES[id][1])}</span>
         <h2 id={`h-${id}`} className="mb-2 text-[clamp(24px,3vw,34px)] leading-[1.1] font-[650] tracking-[-0.03em] text-balance">{title}</h2>
         <p className="max-w-[38em] text-pretty text-muted-foreground">{lead}</p>
       </div>
       {children}
     </section>
+  )
+}
+
+/** The tools of a page as jump links, so one can be found by name without scrolling past the rest. */
+export function ToolIndex({ ids }: { ids: ToolId[] }) {
+  const t = useT()
+  return (
+    <nav aria-label={t("Tools on this page", "Các công cụ trong trang")} className="mt-7">
+      <ul className="flex flex-wrap gap-2">
+        {ids.map((id) => (
+          <li key={id}>
+            <a href={`#${id}`} className="inline-flex min-h-10 items-center rounded-lg border px-3 text-[13.5px] text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground">{t(TOOL_NAMES[id][0], TOOL_NAMES[id][1])}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }
 
