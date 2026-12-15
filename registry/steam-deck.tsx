@@ -3,7 +3,7 @@
 import type { ImgHTMLAttributes } from "react";
 
 const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiMxYTlmZmYiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTguOTk5IDB2NC4zMDljNC4yNDIgMCA3LjY5NCAzLjQ1IDcuNjk0IDcuNjkxcy0zLjQ1MiA3LjY5MS03LjY5NCA3LjY5MVYyNGM2LjYxNyAwIDEyLTUuMzgzIDEyLTEycy01LjM4My0xMi0xMi0xMm0wIDYuMDExYy0zLjMxMyAwLTYgMi42ODctNS45OTggNmE1Ljk5OSA1Ljk5OSAwIDEgMCA1Ljk5OC02Ii8+PC9zdmc+Cg==";
-const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOC45OTkgMHY0LjMwOWM0LjI0MiAwIDcuNjk0IDMuNDUgNy42OTQgNy42OTFzLTMuNDUyIDcuNjkxLTcuNjk0IDcuNjkxVjI0YzYuNjE3IDAgMTItNS4zODMgMTItMTJzLTUuMzgzLTEyLTEyLTEybTAgNi4wMTFjLTMuMzEzIDAtNiAyLjY4Ny01Ljk5OCA2YTUuOTk5IDUuOTk5IDAgMSAwIDUuOTk4LTYiLz48L3N2Zz4K\") center / contain no-repeat";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNOSAwdjQuM2E3LjcgNy43IDAgMCAxIDAgMTUuNFYyNEExMiAxMiAwIDAgMCA5IDBtMCA2YTYgNiAwIDAgMC02IDYgNiA2IDAgMSAwIDYtNiIvPjwvc3ZnPgo=\") center / contain no-repeat";
 
 export type SteamDeckLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
   /** Side in px. */

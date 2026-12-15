@@ -10,7 +10,7 @@ In Xcode: **File › Add Package Dependencies…** and paste `https://github.com
 `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/RinNguyens/vnlogos", from: "0.8.0")
+.package(url: "https://github.com/RinNguyens/vnlogos", from: "0.9.0")
 // target: .product(name: "VNLogos", package: "vnlogos")
 ```
 
@@ -47,7 +47,7 @@ dependencyResolutionManagement {
 ```
 
 ```kotlin
-implementation("com.github.RinNguyens:vnlogos:v0.8.0")
+implementation("com.github.RinNguyens:vnlogos:v0.9.0")
 ```
 
 ```kotlin

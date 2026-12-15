@@ -16,6 +16,10 @@
 //             hash → "kind:id@version", where id is the logo's id today (renames followed) and
 //             version the release that replaced it. Line icons are also keyed by their drawing
 //             (what `add` inlines): drawingKey() in bin/component.js.
+//   same      files a release re-encoded without changing the picture (data/reencoded.json, written
+//             by scripts/svg/svg.mjs): old hash → the hash shipped now. Such a logo is not counted
+//             as redrawn, and check calls the old file up to date. Should the new file be redrawn
+//             later, the old one goes into past with it.
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -27,6 +31,9 @@ const out = join(root, "data/changes.json");
 const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
 const KINDS = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech" };
 const SUFFIX = { bank: ["-mono"], dish: ["-seal"], tech: ["-mono", "-dark"] };
+const { _note, ...REENCODED } = (() => { try { return JSON.parse(readFileSync(join(root, "data/reencoded.json"), "utf8")); } catch { return {}; } })();
+/** Where a file ends up after every re-encoding, by its 12-digit hash. */
+const follow = (h, seen = new Set()) => { while (REENCODED[h] && !seen.has(h)) { seen.add(h); h = REENCODED[h]; } return h; };
 
 const semver = (v) => v.replace(/^v/, "").split(".").map(Number);
 const newer = (a, b) => { const x = semver(a), y = semver(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]; return 0; };
@@ -80,7 +87,7 @@ function idOf(kind, base, ids, file) {
   return base;
 }
 
-const same = (a, b) => a.size === b.size && [...a].every(([f, h]) => b.get(f) === h);
+const same = (a, b) => a.size === b.size && [...a].every(([f, h]) => b.get(f) === h || (b.has(f) && follow(h.slice(0, 12)) === b.get(f).slice(0, 12)));
 const byKind = (list) => {
   const o = {};
   for (const { kind, id } of list.sort((a, b) => a.kind.localeCompare(b.kind) || a.id.localeCompare(b.id))) (o[kind] ||= []).push(id);
@@ -90,6 +97,7 @@ const byKind = (list) => {
 export function buildChanges(snapshots = readHistory()) {
   const releases = [];
   const past = new Map(); // blob → { key, until }
+  const recoded = new Set(); // 12-digit hashes of shipped files that were only re-encoded
   const renamedTo = new Map(); // old key → new key
   for (let i = 0; i < snapshots.length; i++) {
     const cur = snapshots[i], prev = snapshots[i - 1];
@@ -114,7 +122,11 @@ export function buildChanges(snapshots = readHistory()) {
       }
       // Every file of the previous release that this one no longer ships, by content.
       const now = new Set([...cur.entries.values()].flatMap((e) => [...e.files.values()]));
-      for (const [key, e] of prev.entries) for (const h of e.files.values()) if (!now.has(h) && !past.has(h)) past.set(h, { key, until: cur.version, line: e.kind === "line" });
+      for (const [key, e] of prev.entries) for (const h of e.files.values()) {
+        if (now.has(h) || past.has(h)) continue;
+        if (follow(h.slice(0, 12)) !== h.slice(0, 12)) { recoded.add(h.slice(0, 12)); continue; }
+        past.set(h, { key, until: cur.version, line: e.kind === "line" });
+      }
     } else {
       added.push(...cur.entries.values());
     }
@@ -136,7 +148,16 @@ export function buildChanges(snapshots = readHistory()) {
     map[h.slice(0, 12)] = value;
     if (bodies.has(h)) map[drawingKey(bodies.get(h))] = value;
   }
-  return { releases: releases.reverse(), past: Object.fromEntries(Object.entries(map).sort(([a], [b]) => a.localeCompare(b))) };
+  // A re-encoded file is as current as the file it became: shipped now, or replaced since.
+  const shippedShort = new Set([...shipped].map((h) => h.slice(0, 12)));
+  const kept = {};
+  for (const h of recoded) {
+    const to = follow(h);
+    if (shippedShort.has(to)) kept[h] = to;
+    else if (map[to]) map[h] = map[to];
+  }
+  const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+  return { releases: releases.reverse(), past: sorted(map), same: sorted(kept) };
 }
 
 /** Contents of many blobs in one git call. */

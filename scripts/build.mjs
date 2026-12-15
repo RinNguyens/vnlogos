@@ -327,7 +327,7 @@ const exportNames = ["getBrand", "getBank", "getDish", "getLine", "getTech", "lo
 writeFileSync(join(dist, "meta.json"), metadata);
 // For `npx vnlogos check`: the files earlier releases shipped, by content (data/changes.json, from scripts/changes.mjs).
 const changes = read("data/changes.json");
-writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.releases.map(({ version, date }) => ({ version, date })), past: changes.past }));
+writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.releases.map(({ version, date }) => ({ version, date })), past: changes.past, same: changes.same || {} }));
 // The line icons as an Iconify icon set: "vnlogos/iconify" (scripts/iconify.mjs).
 mkdirSync(join(dist, "iconify"), { recursive: true });
 writeFileSync(join(dist, "iconify/vnlogos-lines.json"), JSON.stringify(iconSet(root, lines, pkg.version)));
