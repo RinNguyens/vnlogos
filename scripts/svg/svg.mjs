@@ -5,8 +5,16 @@
 //   pnpm --dir scripts/svg check               fails if a file is left to optimise or a line icon is cut
 //   node scripts/svg/svg.mjs logos/banks/acb.svg …   only these files (optimise, or --check)
 //
-// The pixel guard: every optimised file is drawn before and after with resvg, and written only
-// if the two pictures match. On macOS it is drawn with AppKit too (scripts/rasterize.swift, the
+// Digits: each file is rounded as far as its picture allows. SVGO rounds to a fixed number of
+// decimals, which is coarse in a 24-unit viewBox and needlessly fine in a 1000-unit one, so
+// `optimize` tries 1 decimal, then 2, then 3 (svgo.config.mjs) and keeps the first that passes
+// the pixel guard. digits.json records the choice with the file's hash, so the next run doesn't
+// draw the file again until it changes. `check` only runs the 3-decimal pass, which leaves a file
+// rounded to 1 or 2 decimals as it is.
+//
+// The pixel guard: every optimised file is drawn before and after with resvg, at 256 px and at
+// 2048 px (people download these to print, and a shift too small to see at 256 px shows when the
+// logo is blown up), and written only if the two pictures match. On macOS it is drawn with AppKit too (scripts/rasterize.swift, the
 // renderer of the native PNGs), which reads some SVG differently from browsers and resvg. A file
 // AppKit draws differently after SVGO is left as it is and listed in keep.json with its hash, so
 // `check` (on Linux, without AppKit) doesn't ask for it again until the file changes.
@@ -32,7 +40,8 @@ import config from "./svgo.config.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const OPTIMISED = ["banks", "dishes", "tech"];
 const MIN_GAIN = 64, MIN_RATIO = 0.02;
-const RENDER = 256, MAX_DIFF = 0.0005;
+const RENDER = 256, LARGE = 2048, MAX_DIFF = 0.0005;
+const DIGITS = [1, 2, config.floatPrecision];
 const LINE_CUT = 0.5, LINE_ROOM = 1.1;
 // the same list build.mjs rejects: a file carrying any of it is cleaned whatever the saving
 const JUNK = /<\?xml|<!DOCTYPE|<!--|<metadata\b|\s(?:sodipodi|inkscape):|\sdata-name=/;
@@ -54,11 +63,39 @@ function draw(svg, size = RENDER) {
   return { w: img.width, h: img.height, px: img.pixels };
 }
 
-/** Share of pixels that differ between two SVGs, or 1 if they don't even have the same size. */
-function difference(a, b) {
-  const x = draw(a), y = draw(b);
+/** Share of pixels that differ between two drawings, or 1 if they don't even have the same size. */
+function differ(x, y) {
   if (x.w !== y.w || x.h !== y.h) return 1;
   return pixelmatch(x.px, y.px, null, x.w, x.h, { threshold: 0.1 }) / (x.w * x.h);
+}
+
+/** The worse of the two differences between SVGs a and b, drawn at 256 and at 2048 px. `drawn`
+ *  caches a's drawings, which every try of one file shares. */
+function difference(a, b, drawn) {
+  drawn.small ??= draw(a);
+  const small = differ(drawn.small, draw(b));
+  if (small > MAX_DIFF) return small;
+  drawn.large ??= draw(a, LARGE);
+  return Math.max(small, differ(drawn.large, draw(b, LARGE)));
+}
+
+const worth = (svg, out) => {
+  const gain = Buffer.byteLength(svg) - Buffer.byteLength(out);
+  return gain > 0 && (JUNK.test(svg) || (gain >= MIN_GAIN && gain / Buffer.byteLength(svg) >= MIN_RATIO));
+};
+
+/** The first rounding from `digits` on that is worth writing and keeps the picture, or null.
+ *  Rejected tries go to `why`. */
+function pick(file, svg, digits, drawn, why) {
+  for (const d of DIGITS.filter((x) => x >= digits)) {
+    let out;
+    try { out = optimize(svg, { ...config, floatPrecision: d, path: file }).data; } catch { continue; }
+    if (!worth(svg, out)) continue;
+    const diff = difference(svg, out, drawn);
+    if (diff <= MAX_DIFF) return { out, digits: d };
+    why.push(`${(diff * 100).toFixed(2)} % at ${d} decimal${d > 1 ? "s" : ""}`);
+  }
+  return null;
 }
 
 /** Room between a line icon's ink and each edge of its 24 × 24 frame, in px (negative: cut off). */
@@ -102,6 +139,9 @@ function appkitDiffers(jobs) {
 const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
 const keepPath = join(dirname(fileURLToPath(import.meta.url)), "keep.json");
 const keep = existsSync(keepPath) ? JSON.parse(readFileSync(keepPath, "utf8")) : {};
+const digitsPath = join(dirname(fileURLToPath(import.meta.url)), "digits.json");
+const chosen = existsSync(digitsPath) ? JSON.parse(readFileSync(digitsPath, "utf8")) : {};
+const sortedJson = (o) => JSON.stringify(Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b))), null, 2) + "\n";
 
 const errors = [], warnings = [];
 let seen = 0, written = 0, before = 0, after = 0;
@@ -113,36 +153,54 @@ for (const kind of OPTIMISED) {
     seen++;
     const name = relative(root, file), svg = readFileSync(file, "utf8");
     if (keep[name]?.hash === hash(svg)) continue;
-    const out = optimize(svg, { ...config, path: file }).data;
-    const gain = Buffer.byteLength(svg) - Buffer.byteLength(out);
-    if (gain <= 0 || (!JUNK.test(svg) && (gain < MIN_GAIN || gain / Buffer.byteLength(svg) < MIN_RATIO))) continue;
-    const diff = difference(svg, out);
-    if (diff > MAX_DIFF) { kept.push(`${name} (${(diff * 100).toFixed(2)} % of pixels would change)`); continue; }
-    if (check) { errors.push(`${name}: SVGO saves ${gain} bytes, run pnpm --dir scripts/svg optimize`); continue; }
+    if (check) {
+      const out = optimize(svg, { ...config, path: file }).data;
+      if (!worth(svg, out)) continue;
+      const diff = difference(svg, out, {});
+      if (diff > MAX_DIFF) { kept.push(`${name} (${(diff * 100).toFixed(2)} % of pixels would change)`); continue; }
+      errors.push(`${name}: SVGO saves ${Buffer.byteLength(svg) - Buffer.byteLength(out)} bytes, run pnpm --dir scripts/svg optimize`);
+      continue;
+    }
+    if (chosen[name]?.hash === hash(svg)) continue;
+    const drawn = {}, why = [];
+    const best = pick(file, svg, DIGITS[0], drawn, why);
+    if (!best) {
+      if (why.length) kept.push(`${name} (pixels would change: ${why.join(", ")})`);
+      chosen[name] = { hash: hash(svg), digits: null };
+      continue;
+    }
     const { w, h } = draw(svg);
-    todo.push({ name, file, a: svg, b: out, w, h });
+    todo.push({ name, file, a: svg, b: best.out, digits: best.digits, drawn, w, h });
   }
 }
 
-if (todo.length) {
-  let differ = new Set();
-  if (process.platform === "darwin") differ = new Set(appkitDiffers(todo));
-  else console.log("not on macOS: AppKit guard skipped, resvg only");
-  for (const j of todo) {
-    if (differ.has(j.name)) {
+// AppKit draws the chosen files; one it draws differently tries the next rounding up, and is left
+// as it is in keep.json once none is left.
+if (todo.length && process.platform !== "darwin") console.log("not on macOS: AppKit guard skipped, resvg only");
+for (let round = todo; round.length; ) {
+  const differs = process.platform === "darwin" ? new Set(appkitDiffers(round)) : new Set();
+  const next = [];
+  for (const j of round) {
+    if (differs.has(j.name)) {
+      const best = pick(j.file, j.a, j.digits + 1, j.drawn, []);
+      if (best) { next.push({ ...j, b: best.out, digits: best.digits }); continue; }
       keep[j.name] = { hash: hash(j.a), why: "AppKit draws it differently after SVGO" };
       kept.push(`${j.name} (AppKit draws it differently)`);
       continue;
     }
     delete keep[j.name];
     writeFileSync(j.file, j.b);
+    chosen[j.name] = { hash: hash(j.b), digits: j.digits };
     written++; before += Buffer.byteLength(j.a); after += Buffer.byteLength(j.b);
   }
+  round = next;
 }
 if (!check) {
-  for (const name of Object.keys(keep)) if (!existsSync(join(root, name))) delete keep[name];
-  const sorted = Object.fromEntries(Object.entries(keep).sort(([a], [b]) => a.localeCompare(b)));
-  writeFileSync(keepPath, JSON.stringify(sorted, null, 2) + "\n");
+  for (const o of [keep, chosen]) for (const name of Object.keys(o)) if (!existsSync(join(root, name))) delete o[name];
+  writeFileSync(keepPath, sortedJson(keep));
+  // one line a file: 2,600 entries stay readable in a diff
+  const lines = Object.keys(chosen).sort().map((n) => `  ${JSON.stringify(n)}: ${JSON.stringify(chosen[n]).replace(/([:,])/g, "$1 ")}`);
+  writeFileSync(digitsPath, `{\n${lines.join(",\n")}\n}\n`);
 }
 
 for (const file of files("lines")) {

@@ -6,6 +6,8 @@
 //                           SVGs on one page never share an id; minified ids (a, b) would clash
 // logos/lines is not optimised here: those files are hand-written in premium/heritage/line
 // and copied over by publish_pro.py, so they are only checked.
+// floatPrecision is the finest rounding: svg.mjs tries 1 and 2 decimals first, file by file, and
+// keeps the first that draws the same picture.
 export default {
   multipass: true,
   floatPrecision: 3,
