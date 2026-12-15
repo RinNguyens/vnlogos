@@ -139,7 +139,7 @@ function Done() {
               {result.status === "live" ? t("Your card is live", "Thẻ của bạn đã lên") : t("Got it: we'll redraw your logo", "Đã nhận: mình sẽ vẽ lại logo của bạn")}</p>
             <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">
               {result.status === "live"
-                ? t(`It runs until ${promoDate(result.card.to, false)}, first in the logo grids and beside every logo page. It may take a minute to show everywhere.`, `Thẻ chạy đến ${promoDate(result.card.to, true)}, đứng đầu lưới logo và cạnh mọi trang logo. Có thể mất một phút để hiện ở mọi nơi.`)
+                ? t(`It runs until ${promoDate(result.card.to, false)}, first in the logo grids and in the sponsor column beside every page. It may take a minute to show everywhere.`, `Thẻ chạy đến ${promoDate(result.card.to, true)}, đứng đầu lưới logo và ở cột nhà tài trợ bên phải mọi trang. Có thể mất một phút để hiện ở mọi nơi.`)
                 : t("Your file went to vnlogos. Once the redrawn logo is in the library, you'll get an email: come back to this page and pick it, and the card goes up for its full time.", "File đã gửi tới vnlogos. Khi logo vẽ lại có trong thư viện, bạn sẽ nhận email: quay lại trang này chọn logo đó, thẻ lên và chạy đủ thời gian.")}
             </p>
             {key && <KeepLink code={key.code} token={key.token} className="mt-4" />}

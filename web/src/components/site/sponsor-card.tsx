@@ -1,5 +1,5 @@
-// Sponsor cards: the label, a booked card in a logo grid, the empty "your brand here" slot, and the
-// short list beside logo and icon pages. Who is on and when: web/src/content/sponsor.ts.
+// Sponsor cards: the label, a booked card in a logo grid and the empty "your brand here" slot.
+// Who is on and when: web/src/content/sponsor.ts.
 import { ArrowUpRightIcon, GiftIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
@@ -164,9 +164,6 @@ function LogoStandIn() {
   )
 }
 
-// The short list beside logo pages: a thin gold edge and a faint warm light from the top.
-const GLOW = "group border-gold/30 bg-[radial-gradient(90%_55%_at_50%_0%,color-mix(in_srgb,var(--gold)_9%,transparent),transparent_75%),var(--card)] [&_.lc-stage]:bg-none [&_.lc-stage]:pt-4"
-
 /**
  * A booked card in a logo grid. It keeps the logo card's frame (.lc in styles.css), so it is the
  * same size as every logo, with a gold-leaf edge (jade for in kind, .lc-foil) and a light that
@@ -220,47 +217,6 @@ export function SponsorCells() {
       {list.map((s) => <SponsorTile key={s.id} s={s} />)}
       {list.length < SPONSOR.card.slots && <SponsorSlot />}
     </>
-  )
-}
-
-/** Beside a logo or icon page: the running sponsors in a short list, or the empty slot. */
-export function SponsorSide() {
-  const t = useT()
-  const lang = useLang()
-  const list = useSponsors()
-  const { card } = SPONSOR
-  if (!list.length)
-    return (
-      <SiteLink to={BOOK} className="flex items-center gap-3 rounded-2xl border border-dashed p-4 text-[13px] text-muted-foreground transition-colors hover:border-gold">
-        <TienDongIcon className="size-5 shrink-0" aria-hidden="true" />
-        <span>
-          <b className="block text-sm font-semibold text-foreground">{t("Your brand here", "Thương hiệu của bạn ở đây")}</b>
-          {t(`A sponsor card on every logo page, ${vnd(card.vnd)} for ${card.days} days.`, `Thẻ tài trợ trên mọi trang logo, ${vnd(card.vnd)} cho ${card.days} ngày.`)}
-        </span>
-      </SiteLink>
-    )
-  return (
-    <div className={cn("grid gap-2 rounded-2xl border p-3", GLOW)}>
-      {list.map((s) => <SideRow key={s.id} s={s} line={s.tagline[lang] || s.tagline.en} />)}
-      {list.length < card.slots && (
-        <SiteLink to={BOOK} className="px-1.5 pb-0.5 font-mono text-[11px] text-muted-foreground hover:text-foreground">
-          {t(`Your brand here · ${vnd(card.vnd)} / ${card.days} days`, `Thương hiệu của bạn ở đây · ${vnd(card.vnd)} / ${card.days} ngày`)}
-        </SiteLink>
-      )}
-    </div>
-  )
-}
-
-function SideRow({ s, line }: { s: Sponsor; line: string }) {
-  const link = useCardLink(s)
-  return (
-    <a {...link} target="_blank" rel="sponsored noopener" className="group grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
-      <SponsorLogo src={s.logo} dark={s.logoDark} className="size-10 rounded-[10px]" />
-      <span className="min-w-0">
-        <span className="flex items-center gap-2"><b className="truncate text-sm font-semibold">{s.name}</b><KindBadge kind={s.kind} small /></span>
-        <span className="block truncate text-[12.5px] text-muted-foreground">{line}</span>
-      </span>
-    </a>
   )
 }
 

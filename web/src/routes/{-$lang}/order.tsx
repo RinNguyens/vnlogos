@@ -198,7 +198,7 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
   const live = s.card?.status === "live"
   return {
     title: renewal ? t(`Renewal: ${s.card?.name ?? s.renews}`, `Gia hạn thẻ ${s.card?.name ?? s.renews}`) : t("Sponsor card", "Thẻ tài trợ vnlogos"),
-    subtitle: renewal ? t(`${s.days} more days for card ${s.renews}`, `Thêm ${s.days} ngày cho thẻ ${s.renews}`) : t("Your logo on every logo page and grid", "Logo của bạn trên mọi trang logo và lưới icon"),
+    subtitle: renewal ? t(`${s.days} more days for card ${s.renews}`, `Thêm ${s.days} ngày cho thẻ ${s.renews}`) : t("Your logo first in the logo grids", "Logo của bạn đứng đầu lưới logo và icon"),
     image: "/assets/favicon.svg",
     back: ["sponsor/", t("Sponsor card", "Thẻ tài trợ")],
     usd: SPONSOR.card.usd,

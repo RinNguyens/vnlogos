@@ -6,7 +6,6 @@ import { useEffect, useRef, useState } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowUpRightIcon } from "lucide-react"
 import { LogoCard } from "@/components/site/logo-card"
-import { SponsorSide } from "@/components/site/sponsor-card"
 import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, ReportLogo, Seg, Show, SideCta, Swatch, SvgSource,
   UseBlock, UseSection, ViewerFoot, copySvg, savePng, siteLabel, useFileText, type Bg, type Download, type Fact,
@@ -123,7 +122,6 @@ function TechPage({ l }: { l: Tech }) {
         title={t(`${l.name} logo`, `Logo ${l.name}`)} desc={descOf(lang, l, groups)} website={l.website ?? undefined} />
       <Show brand={brand} side={<>
         <Facts facts={facts} />
-        <SponsorSide />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a language, framework or tool and we will add it.", "Yêu cầu một ngôn ngữ, framework hay công cụ, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
         <ReportLogo id={`tech/${l.id}`} name={l.name} />
       </>}>
