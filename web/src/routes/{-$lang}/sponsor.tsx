@@ -229,7 +229,7 @@ function Sponsor() {
               <div className="mt-3.5">
                 <Ticks items={[
                   t("First in the logo grid on the home page and the Icons page, whenever no search or filter is on. Never inside search results.", "Ô đầu tiên trong lưới logo ở trang chủ và trang Icon, khi chưa tìm hay lọc gì. Không bao giờ chen vào kết quả tìm kiếm."),
-                  t(`Next to the details on all ${PAGES} logo and icon pages, the pages people land on from Google.`, `Cạnh phần chi tiết trên cả ${PAGES} trang logo và icon, những trang người ta vào thẳng từ Google.`),
+                  t("In the sponsor column in the right margin of every page, on wide screens.", "Trong cột nhà tài trợ ở lề phải mọi trang, trên màn hình rộng."),
                   t("In the Getting started example on the Docs: the command, the import and the component use your logo.", "Trong ví dụ Bắt đầu nhanh ở trang Tài liệu: lệnh, dòng import và component đều dùng logo của bạn."),
                   t("In English and in Vietnamese, light and dark.", "Cả bản tiếng Việt và tiếng Anh, giao diện sáng và tối."),
                 ]} />
