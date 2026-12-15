@@ -137,6 +137,11 @@ function appkitDiffers(jobs) {
 }
 
 const hash = (s) => createHash("sha256").update(s).digest("hex").slice(0, 16);
+// git's blob hash, as scripts/changes.mjs and `vnlogos check` (fileKey in bin/component.js) know files
+const blob = (s) => { const b = Buffer.from(s); return createHash("sha1").update(`blob ${b.length}\0`).update(b).digest("hex").slice(0, 12); };
+// data/reencoded.json: every rewrite here keeps the picture, so the old file is not out of date
+const reencodedPath = join(root, "data/reencoded.json");
+const reencoded = existsSync(reencodedPath) ? JSON.parse(readFileSync(reencodedPath, "utf8")) : {};
 const keepPath = join(dirname(fileURLToPath(import.meta.url)), "keep.json");
 const keep = existsSync(keepPath) ? JSON.parse(readFileSync(keepPath, "utf8")) : {};
 const digitsPath = join(dirname(fileURLToPath(import.meta.url)), "digits.json");
@@ -191,6 +196,7 @@ for (let round = todo; round.length; ) {
     delete keep[j.name];
     writeFileSync(j.file, j.b);
     chosen[j.name] = { hash: hash(j.b), digits: j.digits };
+    reencoded[blob(j.a)] = blob(j.b);
     written++; before += Buffer.byteLength(j.a); after += Buffer.byteLength(j.b);
   }
   round = next;
@@ -201,6 +207,11 @@ if (!check) {
   // one line a file: 2,600 entries stay readable in a diff
   const lines = Object.keys(chosen).sort().map((n) => `  ${JSON.stringify(n)}: ${JSON.stringify(chosen[n]).replace(/([:,])/g, "$1 ")}`);
   writeFileSync(digitsPath, `{\n${lines.join(",\n")}\n}\n`);
+  if (written) {
+    const { _note, ...pairs } = reencoded;
+    const rows = Object.keys(pairs).sort().map((k) => `  ${JSON.stringify(k)}: ${JSON.stringify(pairs[k])}`);
+    writeFileSync(reencodedPath, `{\n  "_note": ${JSON.stringify(_note)},\n${rows.join(",\n")}\n}\n`);
+  }
 }
 
 for (const file of files("lines")) {

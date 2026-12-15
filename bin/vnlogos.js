@@ -335,18 +335,20 @@ function shipped() {
       if (hit.kind === "line") now.set(drawingKey(bytes.toString("utf8")), { hit, file: f.path.slice("logos/".length) });
     }
   }
-  let past = {};
-  try { past = JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8")).past; } catch {}
-  return { now, past };
+  let past = {}, same = {};
+  try { ({ past, same = {} } = JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8"))); } catch {}
+  return { now, past, same };
 }
 
 /** Every vnlogos component or file under `start`: its state, and what `add` or `copy` would need. */
 function scan(start) {
-  const { now, past } = shipped();
+  const { now, past, same } = shipped();
   const kinds = { bank: "banks", brand: "brands", dish: "dishes", line: "lines", tech: "tech" };
   const report = [];
   const look = (key) => {
     if (now.has(key)) return { state: "ok", ...now.get(key) };
+    // re-encoded since (smaller, same picture): still up to date
+    if (same[key] && now.has(same[key])) return { state: "ok", ...now.get(same[key]) };
     const was = past[key];
     if (!was) return null;
     const [, kind, id, changed] = was.match(/^(\w+):(.+)@(.+)$/);

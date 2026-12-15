@@ -336,6 +336,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   }
   assert.ok(Object.entries(changes.past).every(([k, v]) => /^[0-9a-f]{12}$/.test(k) && /^(bank|brand|dish|line|tech):[a-z0-9-]+@\d+\.\d+\.\d+$/.test(v) && versions.includes(v.split("@")[1])), "past: hash → kind:id@version");
   assert.deepEqual(JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8")).past, changes.past, "build ships the past files for check");
+  assert.deepEqual(JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8")).same, changes.same ?? {}, "build ships the re-encoded files for check");
   // Up to date with the tags, when this clone has them (CI checks out one commit without tags).
   const tagged = spawnSync("git", ["tag", "-l", "v*"], { cwd: pkgDir }).stdout?.toString().trim();
   const shallow = spawnSync("git", ["rev-parse", "--is-shallow-repository"], { cwd: pkgDir }).stdout?.toString().trim() === "true";
@@ -354,9 +355,12 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   const oldPho = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>old pho</title></svg>');
   const oldGone = Buffer.from("old logo of a shop that asked to be removed");
   const oldKhue = '<svg viewBox="0 0 24 24"><title>Khuê Văn Các</title><path d="M4 4h16"/></svg>';
+  // a TCB file from before a re-encoding (scripts/svg/svg.mjs): smaller now, the same picture
+  const oldTcb = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>tcb before svgo</title></svg>');
+  const tcbNow = fileKey(readFileSync(join(pkgDir, "logos/banks/tcb.svg")));
   writeFileSync(join(pkg, "dist/changes.json"), JSON.stringify({ releases: [{ version: "0.0.2" }, { version: "0.0.1" }], past: {
     [fileKey(oldVcb)]: "bank:vcb@0.0.2", [fileKey(oldPho)]: "dish:pho-bo@0.0.2", [fileKey(oldGone)]: "brand:no-such-shop@0.0.2", [drawingKey(oldKhue)]: "line:khue-van-cac@0.0.2",
-  } }));
+  }, same: { [fileKey(oldTcb)]: tcbNow } }));
   const bin = join(pkg, "bin/vnlogos.js");
   const app = join(tmp, "app");
   mkdirSync(join(app, "src"), { recursive: true });
@@ -383,6 +387,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   writeFileSync(join(app, "public/logos/banks/vcb.svg"), oldVcb);
   writeFileSync(join(app, "public/logos/banks/vcb.png"), oldVcb); // a PNG that became an SVG, beside its successor
   writeFileSync(join(app, "src/old-logo.png"), oldGone);
+  writeFileSync(join(app, "public/logos/banks/tcb.svg"), oldTcb);
   writeFileSync(join(comps, "gs25.tsx"), readFileSync(join(comps, "gs25.tsx"), "utf8").replace("base64,iVBORw0KGgoAAAANSUhEUgAA", "base64,iVBORw0KGgoAAAANSUhEUgAB"));
   const stale = run("check");
   const text = stale.stdout.toString();
@@ -397,6 +402,7 @@ console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inl
   assert.ok(text.includes("npx vnlogos@" + meta.version + " copy public/logos --banks --overwrite"), "copy command for the copied folder");
   const report = JSON.parse(run("check", "--json").stdout.toString());
   assert.equal(report.outOfDate, 6);
+  assert.equal(report.files.find((f) => f.file === "public/logos/banks/tcb.svg").state, "ok", "a re-encoded file is up to date");
   assert.equal(report.files.find((f) => f.file === "src/components/logos/pho-bo.tsx").changed, "0.0.2");
   assert.equal(report.files.find((f) => f.file === "vue/TcbLogo.vue").state, "ok");
   // Running the printed commands (and deleting what it says) brings everything up to date.
