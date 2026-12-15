@@ -159,7 +159,7 @@ export function StudioRail() {
           <SponsorLink s={main} className="group relative block overflow-hidden rounded-[14px] bg-foreground/[.045] p-4 transition-colors duration-300 hover:bg-foreground/[.08]">
             <img src={main.logo} alt="" aria-hidden="true" className="ds-spin ds-mark pointer-events-none absolute -top-12 -right-12 size-[132px] object-contain" />
             <span className="relative flex items-center gap-3">
-              <SponsorLogo src={main.logo} className="size-11 rounded-[12px]" />
+              <SponsorLogo src={main.logo} dark={main.logoDark} className="size-11 rounded-[12px]" />
               <span className="grid min-w-0">
                 <b className="truncate text-xl leading-tight font-semibold tracking-tight">{main.name}</b>
                 <span className="text-[12px] text-gold">{t("Main sponsor", "Nhà tài trợ chính")}</span>
@@ -174,7 +174,7 @@ export function StudioRail() {
             <div className="grid grid-cols-2 gap-2">
               {rest.map((s) => (
                 <SponsorLink key={s.id} s={s} title={s.name} className="grid h-12 place-items-center rounded-xl border bg-background transition-colors hover:border-gold">
-                  <SponsorLogo src={s.logo} className="size-8 rounded-[8px]" />
+                  <SponsorLogo src={s.logo} dark={s.logoDark} className="size-8 rounded-[8px]" />
                 </SponsorLink>
               ))}
               {Array.from({ length: open }, (_, n) => (
