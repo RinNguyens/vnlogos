@@ -23,6 +23,8 @@ todos.json
 /public/meta.json
 /public/sitemap.xml
 /public/robots.txt
+/public/llms.txt
+/public/llms-full.txt
 /public/changes.xml
 /public/.nojekyll
 /src/generated

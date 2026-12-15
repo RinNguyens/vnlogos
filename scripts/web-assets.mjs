@@ -5,7 +5,7 @@
 //   public/thumbs/brands/ 128 px brand tiles for grids (sips on macOS, else a copy)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs
-//   public/meta.json, sitemap.xml, robots.txt, .nojekyll
+//   public/meta.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, .nojekyll
 //   public/changes.xml    Atom feed of the logos each release added, redrawn, renamed or removed (data/changes.json)
 //   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
 //                         heritage.json (the Di sản packs, without each drawing's place and fact), changes.json (the /changes/ page),
@@ -15,6 +15,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItems } from "./registry.mjs";
+import { llmsTxt, robotsTxt } from "./llms.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
@@ -129,7 +130,11 @@ const urlEntry = (p, u) => {
   return pic ? `  <url><loc>${SITE}${u}</loc><image:image><image:loc>${SITE}${pic}</image:loc></image:image></url>` : `  <url><loc>${SITE}${u}</loc></url>`;
 };
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), urlEntry(p, `vi/${p}`)]).join("\n")}\n</urlset>\n`);
-writeFileSync(join(pub, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /stats/\n\nSitemap: ${SITE}sitemap.xml\n`);
+writeFileSync(join(pub, "robots.txt"), robotsTxt(SITE));
+// What vnlogos is, for language models, and the whole catalogue beside it (scripts/llms.mjs).
+const llms = llmsTxt({ site: SITE, meta, heritage, thin });
+writeFileSync(join(pub, "llms.txt"), llms.short);
+writeFileSync(join(pub, "llms-full.txt"), llms.full);
 
 // ---- Data for the app
 // The star count goes into the prerendered header. Unauthenticated calls from CI runners are often
