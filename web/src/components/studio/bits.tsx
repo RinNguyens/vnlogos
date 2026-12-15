@@ -99,10 +99,10 @@ export function StudioSidebar() {
 /** The same starting pages as a strip, for screens too narrow for the rail. */
 export function StudioStrip() {
   const t = useT()
-  const links: [string, string][] = [["studio/", "Components"], ["studio/installation/", t("Installation", "Cài đặt")], ["studio/tools/", t("Tools", "Công cụ")]]
+  const links: [string, string][] = [["studio/", t("Introduction", "Giới thiệu")], ["studio/installation/", t("Installation", "Cài đặt")], ["studio/tools/", t("Tools", "Công cụ")]]
   return (
     <nav aria-label="Studio" className="flex gap-1 overflow-x-auto border-b px-3 py-2 lg:hidden">
-      {links.map(([to, name]) => <SiteLink key={to} to={to} className="rounded-lg px-2.5 py-1.5 text-[13px] whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground">{name}</SiteLink>)}
+      {links.map(([to, name]) => <SiteLink key={to} to={to} className="rounded-lg px-2.5 py-1.5 text-[13px] whitespace-nowrap text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:bg-accent aria-[current=page]:text-foreground">{name}</SiteLink>)}
     </nav>
   )
 }

@@ -8,7 +8,7 @@ import { useT } from "@/lib/i18n"
 export function Stack() {
   const t = useT()
   return (
-    <Tool id="stack" n="07 · Pick your stack" title={t("One library, the stack you already have", "Một thư viện, đúng stack bạn đang dùng")}
+    <Tool id="stack" title={t("One library, the stack you already have", "Một thư viện, đúng stack bạn đang dùng")}
       lead={t("React, Vue and Svelte components, a shadcn registry, Swift and Android packages, Python, or one command that writes the file into your project.", "Component React, Vue và Svelte, registry shadcn, gói Swift và Android, Python, hoặc một lệnh ghi thẳng file vào dự án.")}>
       <CodeTabs panes={[
         { tab: "React", code: `import { BankLogo, BankMarquee, LineIcon } from "vnlogos/react";\n\n<BankMarquee mono rows={2} />\n<BankLogo bank="vcb" height={24} />\n<LineIcon icon="khue-van-cac" />` },
@@ -32,7 +32,7 @@ export function Stack() {
 export function AiReady() {
   const t = useT()
   return (
-    <Tool id="ai" n="08 · AI-ready" title={t("Your coding agent knows where the logos are", "Agent lập trình của bạn biết logo nằm ở đâu")}
+    <Tool id="ai" title={t("Your coding agent knows where the logos are", "Agent lập trình của bạn biết logo nằm ở đâu")}
       lead={t("An Agent Skill tells Claude Code, Codex or Cursor how to find an id and which command fits the project. The registry and one JSON file cover the rest.", "Một Agent Skill chỉ cho Claude Code, Codex hay Cursor cách tìm id và lệnh nào hợp với dự án. Registry và một file JSON lo phần còn lại.")}>
       <div className="grid gap-6 lg:grid-cols-3">
         <Piece title="Agent Skill" note={t("For Claude Code, Codex, Cursor, Copilot, OpenCode and others.", "Cho Claude Code, Codex, Cursor, Copilot, OpenCode và các agent khác.")}>

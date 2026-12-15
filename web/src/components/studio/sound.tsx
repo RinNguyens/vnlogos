@@ -100,7 +100,7 @@ export function SoundLab() {
   ]
   const btn = "rounded-xl border border-input bg-popover text-left transition-[border-color,transform] hover:border-gold active:scale-[0.98]"
   return (
-    <Tool id="sounds" n="06 · Sound Lab" title={t("Interface sounds from Vietnamese instruments", "Tiếng giao diện từ nhạc cụ Việt")}
+    <Tool id="sounds" title={t("Interface sounds from Vietnamese instruments", "Tiếng giao diện từ nhạc cụ Việt")}
       lead={t("A wooden mõ for a tap, a drum for “done”, a temple bell for a notice, a plucked đàn tranh for a scale. Made in the browser, so there is no audio file to load.", "Tiếng mõ cho một cú chạm, tiếng trống cho “xong”, chuông chùa cho thông báo, đàn tranh cho thang âm. Tạo ngay trong trình duyệt nên không phải tải file âm thanh nào.")}>
       <div className="grid gap-8 lg:grid-cols-2">
         <Piece title={t("Signals", "Tín hiệu")} note={t("Press to hear each one.", "Bấm để nghe từng tiếng.")}>

@@ -34,7 +34,7 @@ export function BackgroundStudio() {
       : `background: ${o.bg} ${svgDataUri(svg)} center / cover no-repeat;`
   }
   return (
-    <Tool id="backgrounds" n="03 · Background Studio" title={t("Backgrounds from Vietnamese ornament", "Nền từ hoa văn Việt")}
+    <Tool id="backgrounds" title={t("Backgrounds from Vietnamese ornament", "Nền từ hoa văn Việt")}
       lead={t("Water waves from Lý–Trần stone, cement tile, highland brocade, the face of a Đông Sơn drum, and free stippling. Tune it, then take the SVG or the CSS.", "Sóng nước thời Lý–Trần, gạch bông, thổ cẩm, mặt trống đồng Đông Sơn và chấm tự do. Chỉnh xong thì lấy SVG hoặc CSS.")}>
       <Bench stage={
         <Stage className="aspect-[2/1] min-h-56 w-full" style={{ background: `${o.bg} ${svgDataUri(svg)} center / cover no-repeat` }}>
@@ -90,7 +90,7 @@ export function SealMaker() {
   const svg = useMemo(() => seal({ top, bottom, middle, icon: body, frame, ink, paper, double, worn, seed }), [top, bottom, middle, body, frame, ink, double, worn, seed])
   const field = "h-9 w-full rounded-lg border border-input bg-transparent px-3 text-sm outline-none focus-visible:border-gold"
   return (
-    <Tool id="shapes" n="04 · Shape" title={t("Make a seal", "Tạo con dấu")}
+    <Tool id="seals" title={t("Make a seal", "Tạo con dấu")}
       lead={t("A shop's name round the rim, a landmark in the middle, ink a little worn. For a menu, a label, a footer, a receipt.", "Tên quán chạy quanh viền, một địa danh ở giữa, mực hơi mòn. Dùng cho thực đơn, nhãn hàng, chân trang, hoá đơn.")}>
       <Bench stage={
         <Stage className="st-paper flex aspect-square max-h-[520px] w-full items-center justify-center p-6">
@@ -138,7 +138,7 @@ export function TextureLab() {
   const svg = useMemo(() => texture({ kind, ...o, seed }), [kind, o, seed])
   const pick = (k: Texture) => { setKind(k); setO(TEX_PRESETS[k]) }
   return (
-    <Tool id="textures" n="05 · Texture Lab" title={t("Paper, shell and cloth", "Giấy, điệp và vải")}
+    <Tool id="textures" title={t("Paper, shell and cloth", "Giấy, điệp và vải")}
       lead={t("Dó paper with its bark fibres, the shell-dust ground of a Đông Hồ print, coarse cloth, and the grain of a woodblock that did not take ink everywhere.", "Giấy dó còn thấy xơ vỏ cây, nền điệp của tranh Đông Hồ, vải bố, và hạt của bản khắc gỗ chỗ ăn mực chỗ không.")}>
       <Bench stage={
         <Stage className="flex aspect-[3/2] min-h-56 w-full items-center justify-center" style={{ background: `${o.base} ${svgDataUri(svg)} center / cover` }}>
