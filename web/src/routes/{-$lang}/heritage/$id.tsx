@@ -17,7 +17,7 @@ import { detailById, type EditionDetail } from "@/content/heritage-detail"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { seo } from "@/lib/seo"
+import { breadcrumbLd, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 function descOf(lang: Lang, e: Edition) {
@@ -39,6 +39,7 @@ export const Route = createFileRoute("/{-$lang}/heritage/$id")({
     return seo({
       lang, path: `heritage/${e.id}/`, description: descOf(lang, e),
       title: tFor(lang)(`${e.short} illustrated icons and seals · Heritage · vnlogos`, `Bộ icon minh hoạ ${e.short} · Di sản · vnlogos`),
+      ld: breadcrumbLd(lang, [[tFor(lang)("Heritage", "Di sản"), "heritage/"], [e.short, `heritage/${e.id}/`]]),
     })
   },
   component: () => {

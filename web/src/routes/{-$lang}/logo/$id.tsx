@@ -40,7 +40,22 @@ function find(id: string): Found | null {
   return null
 }
 
-/** The page's description, in both languages word for word from site.mjs. */
+/**
+ * The letters a school or company goes by (ICTU, HUFLIT, VNU-UET), which is what people type to find
+ * its logo: an all-caps alias, else the mark when it spells the id. None when the name already has it.
+ */
+function acronym(e: Brand) {
+  const caps = (x?: string) => Boolean(x && /^[A-Z][A-Z0-9&-]{1,11}$/.test(x))
+  const a = e.aliases.find(caps) ?? (caps(e.mark) && e.mark!.toLowerCase() === e.id.replace(/-/g, "") ? e.mark : undefined)
+  return a && !e.name.includes(a) ? a : null
+}
+/** Whether a bank or brand logo comes as a vector: its own file is an SVG, or there is a redrawn SVG beside the PNG. */
+const isVector = (f: Exclude<Found, { kind: "dish" }>) => {
+  const color = f.kind === "bank" ? f.e.logos.color : f.e.logo
+  return Boolean(color && (color.format === "svg" || svgSrc(f.kind, f.e)))
+}
+
+/** The page's description, in both languages: the lede under the name and the search snippet. */
 function descOf(lang: Lang, f: Found) {
   const t = tFor(lang), VI = lang === "vi"
   if (f.kind === "dish") {
@@ -54,10 +69,12 @@ function descOf(lang: Lang, f: Found) {
       ? `${e.name} là một trong ${banks.length} ngân hàng phát hành thẻ tín dụng ở Việt Nam có trong vnlogos. ${color ? `Logo chữ có dạng ${color.format.toUpperCase()}${e.oneColour ? " và vẽ được bằng một màu bất kỳ" : ""}, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.` : "Chưa có file logo; gói npm sẽ in tên ngân hàng thay vào."}`
       : `${e.name} is one of ${banks.length} banks in vnlogos that issue credit cards in Vietnam. ${color ? `Its wordmark comes as ${color.format.toUpperCase()}${e.oneColour ? " and draws in any one colour" : ""}, ready to copy, download, or add to a React app as a component.` : "There is no logo file for it yet; the package prints the name instead."}`
   }
-  const e = f.e
+  // It starts with the words people search with ("logo HUFLIT"), and says what the file is.
+  const e = f.e, short = acronym(e), vector = isVector(f)
+  const name = short ? `${short} (${e.name})` : e.name
   return VI
-    ? `${e.name} xuất hiện trên sao kê thẻ ở Việt Nam trong nhóm ${catName(lang, e.category).toLowerCase()}. Logo là tile vuông ${e.logo.width} px trên màu thương hiệu, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.${cuts(f) ? " Tách nền ngay trên trang để lấy PNG nền trong." : ""}`
-    : `${e.name} shows up on Vietnamese card statements under ${e.category.toLowerCase()}. Its logo is a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.${cuts(f) ? " Take the background out on this page for a PNG with a clear ground." : ""}`
+    ? `Logo ${name}, nhóm ${catName(lang, e.category).toLowerCase()}: tile vuông ${e.logo.width} px trên màu thương hiệu${vector ? ", có bản SVG vector" : ""}, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.${cuts(f) ? " Tách nền ngay trên trang để lấy PNG nền trong." : ""}`
+    : `The ${short ? `${short} logo (${e.name})` : `${e.name} logo`}, under ${e.category.toLowerCase()}: a ${e.logo.width} px square tile on the brand colour${vector ? ", with an SVG vector" : ""}, ready to copy, download, or add to a React app as a component.${cuts(f) ? " Take the background out on this page for a PNG with a clear ground." : ""}`
 }
 
 export const Route = createFileRoute("/{-$lang}/logo/$id")({
@@ -79,11 +96,17 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     }
     const color = f.kind === "bank" ? f.e.logos.color : f.e.logo
     // Search for logos asks for "vector", "svg" and "png": the title names the formats there are.
-    const vector = Boolean(color && (color.format === "svg" || svgSrc(f.kind, f.e)))
+    // A school known by its letters puts them first ("Logo HUFLIT vector (SVG, PNG) – Trường…"): the
+    // result shows about 60 characters, and a long name would push the formats out of sight. A long
+    // title drops the site's name, which search shows above the result anyway.
+    const vector = isVector(f)
     const formats = vector ? "SVG, PNG" : "PNG"
-    const title = !color ? t(`${f.e.name} logo · vnlogos`, `Logo ${f.e.name} · vnlogos`)
-      : vector ? t(`${f.e.name} logo vector (${formats}) · vnlogos`, `Logo ${f.e.name} vector (${formats}) · vnlogos`)
-      : t(`${f.e.name} logo (${formats}) · vnlogos`, `Logo ${f.e.name} (${formats}) · vnlogos`)
+    const short = f.kind === "brand" ? acronym(f.e) : null
+    const lead = short ?? f.e.name, tail = short ? ` – ${f.e.name}` : ""
+    const base = !color ? t(`${lead} logo`, `Logo ${lead}`)
+      : vector ? t(`${lead} logo vector (${formats})`, `Logo ${lead} vector (${formats})`)
+      : t(`${lead} logo (${formats})`, `Logo ${lead} (${formats})`)
+    const title = `${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`
     const image = color ? `logos/${color.file}` : undefined
     const group = f.kind === "bank" ? "Banks" : f.e.category
     const crumbs = breadcrumbLd(lang, [[catName(lang, group), catHref(group)], [f.e.name, path]])

@@ -113,7 +113,7 @@ const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.categor
 const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
-const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "sponsor/pay/", "sponsor/done/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
+const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages,
   "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
@@ -125,9 +125,21 @@ const pictures = new Map([
   ...lines.map((l) => [`icons/${l.id}/`, `logos/${l.logo.file}`]),
   ...techLogos.map((l) => [`tech/${l.id}/`, `logos/tech/${l.id}.svg`]),
 ]);
+// <lastmod> for a logo or icon page: the day of the last release that added, redrew or renamed it
+// (data/changes.json), so a crawler comes back to the pages that changed and leaves the others.
+// A logo no release has shipped yet gets none: its date is not known until the release.
+const dirOf = { bank: "logo", brand: "logo", dish: "logo", line: "icons", tech: "tech" };
+const lastmod = new Map();
+for (const r of JSON.parse(readFileSync(join(root, "data/changes.json"), "utf8")).releases.slice().reverse()) {
+  const touched = [...Object.entries(r.added), ...Object.entries(r.redrawn)].flatMap(([k, ids]) => ids.map((id) => `${k}:${id}`));
+  for (const key of [...touched, ...r.renamed.map((x) => x.to)]) {
+    const [k, id] = key.split(":");
+    if (dirOf[k]) lastmod.set(`${dirOf[k]}/${id}/`, r.date);
+  }
+}
 const urlEntry = (p, u) => {
-  const pic = pictures.get(p);
-  return pic ? `  <url><loc>${SITE}${u}</loc><image:image><image:loc>${SITE}${pic}</image:loc></image:image></url>` : `  <url><loc>${SITE}${u}</loc></url>`;
+  const pic = pictures.get(p), day = lastmod.get(p);
+  return `  <url><loc>${SITE}${u}</loc>${day ? `<lastmod>${day}</lastmod>` : ""}${pic ? `<image:image><image:loc>${SITE}${pic}</image:loc></image:image>` : ""}</url>`;
 };
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), urlEntry(p, `vi/${p}`)]).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), robotsTxt(SITE));

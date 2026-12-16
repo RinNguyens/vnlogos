@@ -37,8 +37,8 @@ function words(lang: Lang, c: string) {
   return {
     title: t(`${name} logos from Vietnam: ${n} ${n === 1 ? "brand" : "brands"} (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()} Việt Nam: ${n} thương hiệu (SVG, PNG) · vnlogos`),
     h1: t(`${name} logos`, `Logo ${name.toLowerCase()}`),
-    desc: t(`${n} ${name.toLowerCase()} brands as Vietnamese card statements show them: ${some}${n > 6 ? " and more" : ""}. Each logo is a square tile on the brand colour, as SVG and PNG, with its colours.`,
-      `${n} thương hiệu ${name.toLowerCase()} như trên sao kê thẻ ở Việt Nam: ${some}${n > 6 ? " và các thương hiệu khác" : ""}. Mỗi logo là tile vuông trên màu thương hiệu, có SVG và PNG, kèm mã màu.`),
+    desc: t(`Logos of ${n} Vietnamese ${name.toLowerCase()}: ${some}${n > 6 ? " and more" : ""}. Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
+      `Logo ${n} ${name.toLowerCase()} ở Việt Nam: ${some}${n > 6 ? " và nhiều tên khác" : ""}. Mỗi logo là tile vuông trên màu thương hiệu, có SVG và PNG, kèm mã màu, tải về miễn phí.`),
   }
 }
 

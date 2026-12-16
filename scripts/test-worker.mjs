@@ -33,7 +33,7 @@ const root = new URL("../", import.meta.url);
 const offer = JSON.parse(readFileSync(new URL("web/src/content/sponsor-offer.json", root), "utf8"));
 const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
 const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
-const { default: worker, movedPage } = await import(new URL("worker/index.js", root));
+const { default: worker, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
 
 const SITE = "https://vnlogos.com";
 const SECRET = "test-order-secret";
@@ -2532,6 +2532,22 @@ test("pages that moved to English paths send old links on, with the rest of the 
   assert.equal(movedPage(new URL(`${SITE}/di-sanx/`)), null, "only whole path segments");
   assert.equal(movedPage(new URL(`${SITE}/logo/di-san/`)), null);
   assert.equal(movedPage(new URL(`${SITE}/studio/li-xi/`)), null, "component pages keep their names");
+});
+
+test("the trailing-slash hop of the static assets is a 301", () => {
+  const hop = (path, status, location) => slashRedirect(new Response(null, { status, headers: { location } }), new URL(`${SITE}${path}`));
+  let res = hop("/logo/vcb", 307, "/logo/vcb/");
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "/logo/vcb/");
+  res = hop("/vi/tech/react", 307, `${SITE}/vi/tech/react/`);
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("location"), "/vi/tech/react/");
+  assert.equal(hop("/qr", 307, "/qr/").headers.get("location"), "/qr/");
+  assert.equal(slashRedirect(new Response(null, { status: 307, headers: { location: "/qr/" } }), new URL(`${SITE}/qr?bank=vcb`)).headers.get("location"), "/qr/?bank=vcb", "the query stays");
+  assert.equal(hop("/logo/vcb", 307, "/logo/tcb/").status, 307, "only the same path with a slash");
+  assert.equal(hop("/logo/vcb", 307, "https://example.com/logo/vcb/").status, 307, "only this site");
+  const page = new Response("ok");
+  assert.equal(slashRedirect(page, new URL(`${SITE}/logo/vcb/`)), page, "pages pass through");
 });
 
 // ---------- /stats/sites/: who uses vnlogos (worker/usedby.js) ----------
