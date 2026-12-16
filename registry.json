@@ -25346,6 +25346,18 @@
       ]
     },
     {
+      "name": "wouter",
+      "type": "registry:component",
+      "title": "Wouter logo",
+      "description": "Wouter (libraries) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/wouter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "wpengine",
       "type": "registry:component",
       "title": "WP Engine logo",

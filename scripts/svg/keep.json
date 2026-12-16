@@ -30,5 +30,13 @@
   "logos/tech/matplotlib-mono.svg": {
     "hash": "7bd4b98899f20a15",
     "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/tech/wouter-mono.svg": {
+    "hash": "9413b94e7d666426",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/tech/wouter.svg": {
+    "hash": "949b41afa8aa3d9a",
+    "why": "AppKit draws it differently after SVGO"
   }
 }

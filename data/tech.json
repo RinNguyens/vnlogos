@@ -15428,6 +15428,22 @@
       }
     },
     {
+      "id": "wouter",
+      "name": "Wouter",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#010101",
+      "website": "https://github.com/molefrog/wouter",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wouter.svg",
+        "mono": "tech/wouter-mono.svg",
+        "dark": "tech/wouter-dark.svg"
+      }
+    },
+    {
       "id": "wpengine",
       "name": "WP Engine",
       "aliases": [],
