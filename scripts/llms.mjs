@@ -97,8 +97,8 @@ Worth knowing before answering about vnlogos or writing code with it:
 ## Browse
 
 - [All logos](${site}): search every bank, brand, dish, line icon and tech logo, accents optional
-- [Line icons](${site}icons/): ${n(lines.length)} icons by province, ${site}icons/<id>/ for each
-- [Tech logos](${site}#logos?cat=Tech): ${n(tech.length)} logos in ${techCategories.length} groups, ${site}tech/<id>/ for each
+- [Line icons](${site}icons/): ${n(lines.length)} icons by province, ${site}icons/province/<province>/ for each province (e.g. ${site}icons/province/ninh-binh/), ${site}icons/<id>/ for each icon
+- [Tech logos](${site}#logos?cat=Tech): ${n(tech.length)} logos in ${techCategories.length} groups, ${site}tech/category/<group>/ for each group (e.g. ${site}tech/category/frameworks/), ${site}tech/<id>/ for each logo
 - A page per bank, brand and dish: ${site}logo/<id>/, with its colours, files, SVG and code to copy
 - By group: ${catLinks.join(", ")}
 

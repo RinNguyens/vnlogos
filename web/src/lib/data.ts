@@ -53,6 +53,8 @@ export const COUNT = brands.length + banks.length
 export const ALL = COUNT + dishes.length + lineCount
 /** Nationwide sets have their own page: Tết → /tet/. */
 export const setPage = (province: string) => (province.startsWith("tet-") ? "tet/" : `icons/#${province}`)
+/** A province's line icons, /icons/province/<id>/ (the nationwide sets have none: setPage). */
+export const provinceHref = (province: string) => `icons/province/${province}/`
 
 // ---- Words
 const CAT_VI: Record<string, string> = {

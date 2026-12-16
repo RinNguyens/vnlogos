@@ -111,10 +111,16 @@ const categoryPages = ["Banks", "Dishes", ...new Set(brands.map((b) => b.categor
 // A group with one or two logos is too thin to offer search: its page exists (logo pages link to it),
 // carries noindex (THIN in the category route), and stays out of the sitemap.
 const thin = new Set([...new Set(brands.map((b) => b.category))].filter((c) => brands.filter((b) => b.category === c).length < 3).map((c) => `category/${catSlug(c)}/`));
+// A page per tech group, /tech/category/<slug>/ (web/src/routes/{-$lang}/tech/category/$slug.tsx), and per
+// province of line icons, /icons/province/<id>/ (…/icons/province/$slug.tsx). The nationwide sets (Tết,
+// instruments) have none. Thin ones the same way as above: under 3, noindex and out of the sitemap.
+const techCatPages = techCategories.map((c) => [`tech/category/${c.slug}/`, techLogos.filter((l) => l.categories.includes(c.slug)).length]);
+const provincePages = [...new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province))].map((p) => [`icons/province/${p}/`, lines.filter((l) => l.province === p).length]);
+for (const [p, n] of [...techCatPages, ...provincePages]) if (n < 3) thin.add(p);
 
 // ---- Sitemap and robots: every page in English and in Vietnamese.
 const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
-  ...categoryPages,
+  ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
   "vietnam/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
 // Each logo and icon page names its picture (an image sitemap), so Google Images can tie the file to the page.

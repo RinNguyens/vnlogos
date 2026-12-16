@@ -4,8 +4,9 @@
 // the SVG source, downloads and other logos from the same group.
 import { useEffect, useRef, useState } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { ArrowUpRightIcon } from "lucide-react"
+import { ArrowRightIcon, ArrowUpRightIcon } from "lucide-react"
 import { LogoCard } from "@/components/site/logo-card"
+import { SiteLink } from "@/components/site/site-link"
 import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, ReportLogo, Seg, Show, SideCta, Swatch, SvgSource,
   UseBlock, UseSection, ViewerFoot, copySvg, savePng, siteLabel, useFileText, type Bg, type Download, type Fact,
@@ -15,8 +16,8 @@ import { CDN, SHADCN, VERSION, componentName, maskVar } from "@/lib/data"
 import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, seo } from "@/lib/seo"
-import { TECH, techById, techCatName, techs } from "@/lib/tech"
-import { techFile, type Tech, type TechVariant } from "@/lib/tech-file"
+import { TECH, techById, techCatCount, techCatName, techs } from "@/lib/tech"
+import { techCatHref, techFile, type Tech, type TechVariant } from "@/lib/tech-file"
 
 const cats = (slug?: string) => `#logos?cat=${TECH}${slug ? `&sub=${slug}` : ""}`
 
@@ -38,7 +39,12 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     const l = data.techById.get(params.id)
     if (!l) throw notFound()
     const lang: Lang = params.lang === "vi" ? "vi" : "en"
-    return { tech: l, groups: l.categories.map((c) => data.techCatName(lang, c).toLowerCase()).join(tFor(lang)(" and ", " và ")) }
+    const first = l.categories[0]
+    return {
+      tech: l, groups: l.categories.map((c) => data.techCatName(lang, c).toLowerCase()).join(tFor(lang)(" and ", " và ")),
+      // Its first group's page is the middle step of the breadcrumb.
+      first: first ? { slug: first, name: data.techCatName(lang, first) } : null,
+    }
   },
   head: ({ params, loaderData }) => {
     const lang: Lang = params.lang === "vi" ? "vi" : "en"
@@ -47,7 +53,7 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     const t = tFor(lang)
     const path = `tech/${l.id}/`, description = descOf(lang, l, loaderData.groups), image = techFile(l).slice(1)
     return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image,
-      ld: { "@graph": [imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }), breadcrumbLd(lang, [[t(`${l.name} logo`, `Logo ${l.name}`), path]])] } })
+      ld: { "@graph": [imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }), breadcrumbLd(lang, [...(loaderData.first ? [[loaderData.first.name, techCatHref(loaderData.first.slug)] as [string, string]] : []), [t(`${l.name} logo`, `Logo ${l.name}`), path]])] } })
   },
   component: TechRoute,
 })
@@ -85,7 +91,7 @@ function TechPage({ l }: { l: Tech }) {
   const facts: Fact[] = [
     ...(hex ? [[t("Brand colour", "Màu thương hiệu"), <Swatch label={t("brand colour", "màu thương hiệu")} hex={hex} id={id} />] as Fact] : []),
     ...(l.website ? [[t("Website", "Website"), siteLink(l.website)] as Fact] : []),
-    [t("Group", "Nhóm"), l.categories.map((c) => <Mini key={c} to={cats(c)}>{techCatName(lang, c)}</Mini>)],
+    [t("Group", "Nhóm"), l.categories.map((c) => <Mini key={c} to={techCatHref(c)}>{techCatName(lang, c)}</Mini>)],
     ...(l.aliases.length ? [[t("Also called", "Tên khác"), l.aliases.slice(0, 4).map((a) => <Mini key={a}>{a}</Mini>)] as Fact] : []),
     [t("Versions", "Phiên bản"), variants.map(([, label]) => label).join(" · ")],
     [t("Files", "File"), t("SVG, clear background · PNG made here", "SVG nền trong · PNG tạo tại đây")],
@@ -118,7 +124,7 @@ function TechPage({ l }: { l: Tech }) {
 
   return (
     <main id="main" className={FRAME}>
-      <PageHead back={cats()} crumbs={[[`Logo${t("s", "")}`, "#logos"], [t("Tech", "Công nghệ"), cats()], [techCatName(lang, first), cats(first)], [l.name, ""]]}
+      <PageHead back={cats()} crumbs={[[`Logo${t("s", "")}`, "#logos"], [t("Tech", "Công nghệ"), cats()], [techCatName(lang, first), techCatHref(first)], [l.name, ""]]}
         title={t(`${l.name} logo`, `Logo ${l.name}`)} desc={descOf(lang, l, groups)} website={l.website ?? undefined} />
       <Show brand={brand} side={<>
         <Facts facts={facts} />
@@ -149,6 +155,7 @@ function TechPage({ l }: { l: Tech }) {
 
       {related.length > 0 && (
         <Related title={t(`More ${techCatName(lang, first).toLowerCase()}`, `Thêm ${techCatName(lang, first).toLowerCase()}`)}
+          more={<SiteLink to={techCatHref(first)} className="inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground">{t(`All ${techCatCount.get(first)} logos`, `Cả ${techCatCount.get(first)} logo`)} <ArrowRightIcon className="size-[15px]" /></SiteLink>}
           tm={t(
             <>{l.name} and its logo are trademarks of their owner. vnlogos is not affiliated with or endorsed by {l.name}; the logo is here to identify the project or company. Follow the owner's brand guidelines{l.guidelines && <> (<a href={l.guidelines} rel="noopener" target="_blank">{siteLabel(l.guidelines)}</a>)</>}.</>,
             <>{l.name} và logo của nó là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được {l.name} bảo trợ; logo ở đây để nhận ra dự án hay công ty đó. Hãy theo hướng dẫn thương hiệu của chủ sở hữu{l.guidelines && <> (<a href={l.guidelines} rel="noopener" target="_blank">{siteLabel(l.guidelines)}</a>)</>}.</>,
