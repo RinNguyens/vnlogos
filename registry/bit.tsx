@@ -1,0 +1,42 @@
+// Bit logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9IiM1OTJlYzEiIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTEwLjk4IDEyLjk2cTAgLjktLjUgMS40Mi0uNTIuNTItMS40Ny41Mi0uMzMgMC0uNjQtLjA3LS4zLS4wOC0uNTQtLjItLjMtLjE3LS4zMy0uMzYtLjA0LS4yLS4wNC0uMzlWOS44cTAtLjIyLjE0LS4zMi4xMy0uMTEuNC0uMTF0LjQuMS4xMy4zM3YxLjU2cS4xNS0uMS4zNS0uMTZ0LjQzLS4wNnEuNzIgMCAxLjIuNDcuNDcuNDguNDcgMS4zNW0tMi40NS45NHEuMS4wOC4yMy4xdC4yNi4wM3EuNCAwIC42My0uMjYuMjItLjI1LjIyLS43NCAwLS40OC0uMjItLjc1VDkuMDQgMTJxLS4xNSAwLS4yOC4wNXQtLjIzLjEyek0xMyAxMC4xcTAgLjI2LS4xOS40NHQtLjQ1LjE5cS0uMjkgMC0uNDctLjE5dC0uMTgtLjQ1cTAtLjI5LjE4LS40NnQuNDctLjE3cS4yNyAwIC40NS4xN3QuMTkuNDZtLS4xIDEuNDd2Mi44N3EwIC4yMi0uMTQuMzMtLjEzLjEtLjQuMXQtLjQtLjEtLjE1LS4zM3YtMi44NnEwLS4yMi4xNC0uMzN0LjQxLS4xMS40LjEuMTQuMzNtMy4yNyAyLjMzcS4yMiAwIC4zLjE5LjEuMTguMS4zMiAwIC4wOC0uMDYuMTYtLjA0LjA5LS4xNC4xNi0uMTUuMDctLjM3LjEyLS4yMS4wNS0uNDMuMDUtLjQ0IDAtLjctLjE2LS4yNy0uMTYtLjQyLS40LS4xMi0uMjItLjE0LS40Ny0uMDMtLjI2LS4wMy0uNTV2LTEuMTlIMTRxLS4yMiAwLS4zMy0uMTItLjEtLjEyLS4xLS4zNHQuMS0uMzQuMzMtLjEyaC4zdi0uN3EwLS4yMi4xMy0uMzN0LjQtLjExLjQuMTEuMTMuMzN2LjdoLjY4cS4yMiAwIC4zMy4xMi4xLjEyLjEuMzR0LS4xLjM0LS4zMy4xMmgtLjY4djEuMmwuMDEuMjVxLjAxLjEzLjA2LjI1LjA1LjA3LjEyLjExLjA4LjA0LjIuMDRsLjEyLS4wMS4xMi0uMDIuMS0uMDN6TS4wMSAxMi4wMXEwLTIuNS45NS00LjY4dDIuNTctMy44MVQ3LjM0Ljk1IDEyIDB0NC42Ni45NSAzLjgyIDIuNTcgMi41NiAzLjhxLjk1IDIuMi45NSA0LjcgMCAyLjQ3LS45NSA0LjY1LS45MiAyLjE4LTIuNTYgMy44MXQtMy44MiAyLjU3VDEyIDI0dC00LjY2LS45NXEtMi4xOC0uOTQtMy44MS0yLjU3dC0yLjU3LTMuOFEwIDE0LjQ3IDAgMTJNMTIgLjg3cS0yLjMgMC00LjMyLjg4LTIuMDQuODctMy41NCAyLjM5LTEuNSAxLjUxLTIuMzggMy41M1EuODkgOS43Ljg5IDEydC44NyA0LjMycS44NyAyLjA0IDIuMzggMy41NXQzLjU0IDIuMzdxMi4wMi44OCA0LjMyLjg4dDQuMzQtLjg4cTIuMDItLjg3IDMuNTItMi4zNyAxLjUtMS41MSAyLjM4LTMuNTUuOS0yLjAxLjktNC4zMnQtLjktNC4zNHEtLjg3LTIuMDItMi4zOC0zLjUzLTEuNS0xLjUyLTMuNTItMi40VDEyIC44OFpNOC4zOCAzLjQycS4wOC4xNy4wMy4zNHQtLjIyLjI3cS0xLjM4LjczLTIuMzQgMS42MVQ0LjEgNy45OHEtLjEuMTctLjI2LjIyLS4xNy4wNS0uMzItLjAyLS4xNy0uMS0uMjItLjI3dC4wMy0uMzFRNC4xOSA2IDUuMjQgNXExLjA2LS45OCAyLjU0LTEuNzYuMTctLjEuMzQtLjAzLjE3LjA2LjI2LjIiLz48L3N2Zz4K";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9ImN1cnJlbnRDb2xvciIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJNMTAuOTggMTIuOTZxMCAuOS0uNSAxLjQyLS41Mi41Mi0xLjQ3LjUyLS4zMyAwLS42NC0uMDctLjMtLjA4LS41NC0uMi0uMy0uMTctLjMzLS4zNi0uMDQtLjItLjA0LS4zOVY5LjhxMC0uMjIuMTQtLjMyLjEzLS4xMS40LS4xMXQuNC4xLjEzLjMzdjEuNTZxLjE1LS4xLjM1LS4xNnQuNDMtLjA2cS43MiAwIDEuMi40Ny40Ny40OC40NyAxLjM1bS0yLjQ1Ljk0cS4xLjA4LjIzLjF0LjI2LjAzcS40IDAgLjYzLS4yNi4yMi0uMjUuMjItLjc0IDAtLjQ4LS4yMi0uNzVUOS4wNCAxMnEtLjE1IDAtLjI4LjA1dC0uMjMuMTJ6TTEzIDEwLjFxMCAuMjYtLjE5LjQ0dC0uNDUuMTlxLS4yOSAwLS40Ny0uMTl0LS4xOC0uNDVxMC0uMjkuMTgtLjQ2dC40Ny0uMTdxLjI3IDAgLjQ1LjE3dC4xOS40Nm0tLjEgMS40N3YyLjg3cTAgLjIyLS4xNC4zMy0uMTMuMS0uNC4xdC0uNC0uMS0uMTUtLjMzdi0yLjg2cTAtLjIyLjE0LS4zM3QuNDEtLjExLjQuMS4xNC4zM20zLjI3IDIuMzNxLjIyIDAgLjMuMTkuMS4xOC4xLjMyIDAgLjA4LS4wNi4xNi0uMDQuMDktLjE0LjE2LS4xNS4wNy0uMzcuMTItLjIxLjA1LS40My4wNS0uNDQgMC0uNy0uMTYtLjI3LS4xNi0uNDItLjQtLjEyLS4yMi0uMTQtLjQ3LS4wMy0uMjYtLjAzLS41NXYtMS4xOUgxNHEtLjIyIDAtLjMzLS4xMi0uMS0uMTItLjEtLjM0dC4xLS4zNC4zMy0uMTJoLjN2LS43cTAtLjIyLjEzLS4zM3QuNC0uMTEuNC4xMS4xMy4zM3YuN2guNjhxLjIyIDAgLjMzLjEyLjEuMTIuMS4zNHQtLjEuMzQtLjMzLjEyaC0uNjh2MS4ybC4wMS4yNXEuMDEuMTMuMDYuMjUuMDUuMDcuMTIuMTEuMDguMDQuMi4wNGwuMTItLjAxLjEyLS4wMi4xLS4wM3pNLjAxIDEyLjAxcTAtMi41Ljk1LTQuNjh0Mi41Ny0zLjgxVDcuMzQuOTUgMTIgMHQ0LjY2Ljk1IDMuODIgMi41NyAyLjU2IDMuOHEuOTUgMi4yLjk1IDQuNyAwIDIuNDctLjk1IDQuNjUtLjkyIDIuMTgtMi41NiAzLjgxdC0zLjgyIDIuNTdUMTIgMjR0LTQuNjYtLjk1cS0yLjE4LS45NC0zLjgxLTIuNTd0LTIuNTctMy44UTAgMTQuNDcgMCAxMk0xMiAuODdxLTIuMyAwLTQuMzIuODgtMi4wNC44Ny0zLjU0IDIuMzktMS41IDEuNTEtMi4zOCAzLjUzUS44OSA5LjcuODkgMTJ0Ljg3IDQuMzJxLjg3IDIuMDQgMi4zOCAzLjU1dDMuNTQgMi4zN3EyLjAyLjg4IDQuMzIuODh0NC4zNC0uODhxMi4wMi0uODcgMy41Mi0yLjM3IDEuNS0xLjUxIDIuMzgtMy41NS45LTIuMDEuOS00LjMydC0uOS00LjM0cS0uODctMi4wMi0yLjM4LTMuNTMtMS41LTEuNTItMy41Mi0yLjRUMTIgLjg4Wk04LjM4IDMuNDJxLjA4LjE3LjAzLjM0dC0uMjIuMjdxLTEuMzguNzMtMi4zNCAxLjYxVDQuMSA3Ljk4cS0uMS4xNy0uMjYuMjItLjE3LjA1LS4zMi0uMDItLjE3LS4xLS4yMi0uMjd0LjAzLS4zMVE0LjE5IDYgNS4yNCA1cTEuMDYtLjk4IDIuNTQtMS43Ni4xNy0uMS4zNC0uMDMuMTcuMDYuMjYuMiIvPjwvc3ZnPgo=\") center / contain no-repeat";
+
+export type BitLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Bit, brand colour #592EC1. */
+export function BitLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Bit", style, ...props }: BitLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default BitLogo;

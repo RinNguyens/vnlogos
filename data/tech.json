@@ -538,6 +538,22 @@
       }
     },
     {
+      "id": "anaconda",
+      "name": "Anaconda",
+      "aliases": [],
+      "categories": [
+        "build",
+        "ai"
+      ],
+      "hex": "#44A833",
+      "website": "https://www.anaconda.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/anaconda.svg",
+        "mono": "tech/anaconda-mono.svg"
+      }
+    },
+    {
       "id": "analog",
       "name": "Analog",
       "aliases": [],
@@ -679,6 +695,23 @@
       }
     },
     {
+      "id": "apache-ant",
+      "name": "Apache Ant",
+      "aliases": [
+        "ant"
+      ],
+      "categories": [
+        "build"
+      ],
+      "hex": "#A81C7D",
+      "website": "https://ant.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-ant.svg",
+        "mono": "tech/apache-ant-mono.svg"
+      }
+    },
+    {
       "id": "apache-http",
       "name": "Apache HTTP Server",
       "aliases": [],
@@ -770,6 +803,21 @@
       "files": {
         "icon": "tech/appflowy.svg",
         "mono": "tech/appflowy-mono.svg"
+      }
+    },
+    {
+      "id": "appimage",
+      "name": "AppImage",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#739FB9",
+      "website": "https://appimage.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/appimage.svg",
+        "mono": "tech/appimage-mono.svg"
       }
     },
     {
@@ -1615,6 +1663,21 @@
       }
     },
     {
+      "id": "bazel",
+      "name": "Bazel",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#43A047",
+      "website": "https://bazel.build/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/bazel.svg",
+        "mono": "tech/bazel-mono.svg"
+      }
+    },
+    {
       "id": "behance",
       "name": "Behance",
       "aliases": [],
@@ -1720,6 +1783,23 @@
       "files": {
         "icon": "tech/biomejs.svg",
         "mono": "tech/biomejs-mono.svg"
+      }
+    },
+    {
+      "id": "bit",
+      "name": "Bit",
+      "aliases": [
+        "bit.dev"
+      ],
+      "categories": [
+        "build"
+      ],
+      "hex": "#592EC1",
+      "website": "https://bit.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/bit.svg",
+        "mono": "tech/bit-mono.svg"
       }
     },
     {
@@ -2435,6 +2515,23 @@
       }
     },
     {
+      "id": "chocolatey",
+      "name": "Chocolatey",
+      "aliases": [
+        "choco"
+      ],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#80B5E3",
+      "website": "https://chocolatey.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/chocolatey.svg",
+        "mono": "tech/chocolatey-mono.svg"
+      }
+    },
+    {
       "id": "chromatic",
       "name": "Chromatic",
       "aliases": [],
@@ -2679,6 +2776,36 @@
         "icon": "tech/cloudinary.svg",
         "mono": "tech/cloudinary-mono.svg",
         "dark": "tech/cloudinary-dark.svg"
+      }
+    },
+    {
+      "id": "cloudsmith",
+      "name": "Cloudsmith",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#2A6FE1",
+      "website": "https://cloudsmith.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cloudsmith.svg",
+        "mono": "tech/cloudsmith-mono.svg"
+      }
+    },
+    {
+      "id": "cmake",
+      "name": "CMake",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#064F8C",
+      "website": "https://cmake.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cmake.svg",
+        "mono": "tech/cmake-mono.svg"
       }
     },
     {
@@ -3040,6 +3167,23 @@
         "icon": "tech/composer.svg",
         "mono": "tech/composer-mono.svg",
         "dark": "tech/composer-dark.svg"
+      }
+    },
+    {
+      "id": "conan",
+      "name": "Conan",
+      "aliases": [
+        "conan.io"
+      ],
+      "categories": [
+        "build"
+      ],
+      "hex": "#6699CB",
+      "website": "https://conan.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/conan.svg",
+        "mono": "tech/conan-mono.svg"
       }
     },
     {
@@ -4910,6 +5054,37 @@
         "icon": "tech/flask.svg",
         "mono": "tech/flask-mono.svg",
         "dark": "tech/flask-dark.svg"
+      }
+    },
+    {
+      "id": "flathub",
+      "name": "Flathub",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#000000",
+      "website": "https://flathub.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/flathub.svg",
+        "mono": "tech/flathub-mono.svg",
+        "dark": "tech/flathub-dark.svg"
+      }
+    },
+    {
+      "id": "flatpak",
+      "name": "Flatpak",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#4A90D9",
+      "website": "https://flatpak.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/flatpak.svg",
+        "mono": "tech/flatpak-mono.svg"
       }
     },
     {
@@ -7029,6 +7204,23 @@
       }
     },
     {
+      "id": "jfrog",
+      "name": "JFrog",
+      "aliases": [
+        "artifactory"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#40BE46",
+      "website": "https://jfrog.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/jfrog.svg",
+        "mono": "tech/jfrog-mono.svg"
+      }
+    },
+    {
       "id": "jira",
       "name": "Jira",
       "aliases": [],
@@ -7042,6 +7234,22 @@
         "icon": "tech/jira.svg",
         "mono": "tech/jira-mono.svg",
         "dark": "tech/jira-dark.svg"
+      }
+    },
+    {
+      "id": "jitpack",
+      "name": "JitPack",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#000000",
+      "website": "https://jitpack.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/jitpack.svg",
+        "mono": "tech/jitpack-mono.svg",
+        "dark": "tech/jitpack-dark.svg"
       }
     },
     {
@@ -7182,6 +7390,23 @@
       "files": {
         "icon": "tech/jspm.svg",
         "mono": "tech/jspm-mono.svg"
+      }
+    },
+    {
+      "id": "jsr",
+      "name": "JSR",
+      "aliases": [
+        "jsr.io"
+      ],
+      "categories": [
+        "build"
+      ],
+      "hex": "#F7DF1E",
+      "website": "https://jsr.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/jsr.svg",
+        "mono": "tech/jsr-mono.svg"
       }
     },
     {
@@ -8248,6 +8473,21 @@
       }
     },
     {
+      "id": "macports",
+      "name": "MacPorts",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#1E79E9",
+      "website": "https://www.macports.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/macports.svg",
+        "mono": "tech/macports-mono.svg"
+      }
+    },
+    {
       "id": "mailchimp",
       "name": "Mailchimp",
       "aliases": [],
@@ -9046,6 +9286,24 @@
       }
     },
     {
+      "id": "mise",
+      "name": "mise",
+      "aliases": [
+        "mise-en-place"
+      ],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#0DAD8D",
+      "website": "https://mise.jdx.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/mise.svg",
+        "mono": "tech/mise-mono.svg",
+        "dark": "tech/mise-dark.svg"
+      }
+    },
+    {
       "id": "mistral",
       "name": "Mistral AI",
       "aliases": [],
@@ -9197,6 +9455,23 @@
         "icon": "tech/mongoose.svg",
         "mono": "tech/mongoose-mono.svg",
         "dark": "tech/mongoose-dark.svg"
+      }
+    },
+    {
+      "id": "moonrepo",
+      "name": "moon",
+      "aliases": [
+        "moonrepo"
+      ],
+      "categories": [
+        "build"
+      ],
+      "hex": "#6F53F3",
+      "website": "https://moonrepo.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/moonrepo.svg",
+        "mono": "tech/moonrepo-mono.svg"
       }
     },
     {
@@ -9543,6 +9818,38 @@
         "icon": "tech/nim.svg",
         "mono": "tech/nim-mono.svg",
         "dark": "tech/nim-dark.svg"
+      }
+    },
+    {
+      "id": "nimble",
+      "name": "Nimble",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#FFE953",
+      "website": "https://github.com/nim-lang/nimble",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/nimble.svg"
+      }
+    },
+    {
+      "id": "nixos",
+      "name": "NixOS",
+      "aliases": [
+        "nix"
+      ],
+      "categories": [
+        "platforms",
+        "build"
+      ],
+      "hex": "#5277C3",
+      "website": "https://nixos.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/nixos.svg",
+        "mono": "tech/nixos-mono.svg"
       }
     },
     {
@@ -10236,6 +10543,21 @@
       }
     },
     {
+      "id": "packagist",
+      "name": "Packagist",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#F28D1A",
+      "website": "https://packagist.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/packagist.svg",
+        "mono": "tech/packagist-mono.svg"
+      }
+    },
+    {
       "id": "packer",
       "name": "Packer",
       "aliases": [],
@@ -10419,6 +10741,21 @@
         "icon": "tech/paypal.svg",
         "mono": "tech/paypal-mono.svg",
         "dark": "tech/paypal-dark.svg"
+      }
+    },
+    {
+      "id": "pdm",
+      "name": "PDM",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#AC75D7",
+      "website": "https://pdm-project.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/pdm.svg",
+        "mono": "tech/pdm-mono.svg"
       }
     },
     {
@@ -10654,6 +10991,22 @@
         "icon": "tech/pipedream.svg",
         "mono": "tech/pipedream-mono.svg",
         "dark": "tech/pipedream-dark.svg"
+      }
+    },
+    {
+      "id": "pipx",
+      "name": "pipx",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#2CFFAA",
+      "website": "https://pipx.pypa.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/pipx.svg",
+        "mono": "tech/pipx-mono.svg",
+        "dark": "tech/pipx-dark.svg"
       }
     },
     {
@@ -12193,6 +12546,34 @@
       }
     },
     {
+      "id": "rsbuild",
+      "name": "Rsbuild",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#F28773",
+      "website": "https://rsbuild.rs/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/rsbuild.svg"
+      }
+    },
+    {
+      "id": "rspack",
+      "name": "Rspack",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#F28773",
+      "website": "https://rspack.rs/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/rspack.svg"
+      }
+    },
+    {
       "id": "ruby",
       "name": "Ruby",
       "aliases": [],
@@ -12783,6 +13164,23 @@
       }
     },
     {
+      "id": "snapcraft",
+      "name": "Snapcraft",
+      "aliases": [
+        "snap"
+      ],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#E95420",
+      "website": "https://snapcraft.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/snapcraft.svg",
+        "mono": "tech/snapcraft-mono.svg"
+      }
+    },
+    {
       "id": "snowflake",
       "name": "Snowflake",
       "aliases": [],
@@ -12827,6 +13225,23 @@
         "icon": "tech/snyk.svg",
         "mono": "tech/snyk-mono.svg",
         "dark": "tech/snyk-dark.svg"
+      }
+    },
+    {
+      "id": "socket-dev",
+      "name": "Socket",
+      "aliases": [
+        "socket.dev"
+      ],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#C93CD7",
+      "website": "https://socket.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/socket-dev.svg",
+        "mono": "tech/socket-dev-mono.svg"
       }
     },
     {
@@ -12925,6 +13340,25 @@
       }
     },
     {
+      "id": "sonatype",
+      "name": "Sonatype",
+      "aliases": [
+        "nexus",
+        "maven central"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#1B1C30",
+      "website": "https://www.sonatype.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/sonatype.svg",
+        "mono": "tech/sonatype-mono.svg",
+        "dark": "tech/sonatype-dark.svg"
+      }
+    },
+    {
       "id": "soundcloud",
       "name": "SoundCloud",
       "aliases": [],
@@ -12968,6 +13402,20 @@
         "icon": "tech/sourcetree.svg",
         "mono": "tech/sourcetree-mono.svg",
         "dark": "tech/sourcetree-dark.svg"
+      }
+    },
+    {
+      "id": "spack",
+      "name": "Spack",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#0F3A80",
+      "website": "https://spack.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/spack.svg"
       }
     },
     {
@@ -14545,6 +14993,23 @@
       }
     },
     {
+      "id": "unpkg",
+      "name": "unpkg",
+      "aliases": [],
+      "categories": [
+        "cloud",
+        "build"
+      ],
+      "hex": "#000000",
+      "website": "https://unpkg.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/unpkg.svg",
+        "mono": "tech/unpkg-mono.svg",
+        "dark": "tech/unpkg-dark.svg"
+      }
+    },
+    {
       "id": "unrealengine",
       "name": "Unreal Engine",
       "aliases": [],
@@ -14759,6 +15224,21 @@
         "icon": "tech/vercel-ai-sdk.svg",
         "mono": "tech/vercel-ai-sdk-mono.svg",
         "dark": "tech/vercel-ai-sdk-dark.svg"
+      }
+    },
+    {
+      "id": "verdaccio",
+      "name": "Verdaccio",
+      "aliases": [],
+      "categories": [
+        "build"
+      ],
+      "hex": "#4B5E40",
+      "website": "https://verdaccio.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/verdaccio.svg",
+        "mono": "tech/verdaccio-mono.svg"
       }
     },
     {
