@@ -20,7 +20,7 @@ import {
 import { fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
 import { href, tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, imageLd, seo } from "@/lib/seo"
+import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
 import { CLAIM, claimDomains } from "@/content/claim"
@@ -90,8 +90,7 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     if (!f) return {}
     const path = `logo/${f.e.id}/`, description = descOf(lang, f)
     if (f.kind === "dish") {
-      const image = `logos/${f.e.logos.seal.file}`
-      return seo({ lang, path, title: t(`${f.e.name} icon and logo · SVG and React · vnlogos`, `${f.e.name}: icon và logo · SVG và React · vnlogos`), description, image,
+      return seo({ lang, path, title: t(`${f.e.name} icon and logo · SVG and React · vnlogos`, `${f.e.name}: icon và logo · SVG và React · vnlogos`), description, image: ogCard("dish", f.e.id),
         ld: { "@graph": [imageLd({ lang, path, name: f.e.name, description, image: `logos/${f.e.logos.icon.file}`, own: true }), breadcrumbLd(lang, [[catName(lang, "Dishes"), catHref("Dishes")], [f.e.name, path]])] } })
     }
     const color = f.kind === "bank" ? f.e.logos.color : f.e.logo
@@ -108,9 +107,11 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
       : t(`${lead} logo (${formats})`, `Logo ${lead} (${formats})`)
     const title = `${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`
     const image = color ? `logos/${color.file}` : undefined
+    // A bank wordmark in SVG shares as its card; brand tiles and PNG wordmarks share as they are.
+    const card = f.kind === "bank" && color?.format === "svg" ? ogCard("bank", f.e.id) : image
     const group = f.kind === "bank" ? "Banks" : f.e.category
     const crumbs = breadcrumbLd(lang, [[catName(lang, group), catHref(group)], [f.e.name, path]])
-    return seo({ lang, path, title, description, image,
+    return seo({ lang, path, title, description, image: card,
       ld: { "@graph": image ? [imageLd({ lang, path, name: t(`${f.e.name} logo`, `Logo ${f.e.name}`), description, image: svgSrc(f.kind, f.e) ?? image }), crumbs] : [crumbs] } })
   },
   component: LogoPage,

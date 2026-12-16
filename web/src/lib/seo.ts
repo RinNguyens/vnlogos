@@ -11,10 +11,19 @@ export function snippet(text: string, max = 160) {
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,:;·–-]+$/, "") + "…"
 }
 
+/** Share cards are this many pixels square (OG_SIZE in scripts/og-cards.mjs). */
+const OG_SIZE = 600
+
+/**
+ * The share card of a logo that ships only as SVG: a PNG of it centred on a plain ground, which
+ * scripts/og-cards.mjs draws into web/public/og/ when the site is built.
+ */
+export const ogCard = (kind: "bank" | "dish" | "icon" | "tech", id: string) => `og/${kind}/${id}.png`
+
 /**
  * `path` is the page's path in the English tree, without a leading slash ("logo/vcb/", "" for home).
- * `image` is site-relative ("logos/brands/grab.png"). Social apps (Facebook, Zalo, X) don't draw SVG,
- * so an SVG falls back to the site's card.
+ * `image` is site-relative ("logos/brands/grab.png"). Social apps (Facebook, Zalo, X) don't draw SVG:
+ * give a logo's page its card (ogCard), and anything else in SVG falls back to the site's card.
  */
 export function seo({ lang, path, title, description, image = "assets/drum-og.png", noindex = false, ld }: {
   lang: Lang; path: string; title: string; description: string; image?: string; noindex?: boolean
@@ -33,6 +42,7 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
     { property: "og:description", content: description },
     { property: "og:url", content: `${SITE}${self}` },
     { property: "og:image", content: `${SITE}${card}` },
+    ...(card.startsWith("og/") ? [{ property: "og:image:width", content: String(OG_SIZE) }, { property: "og:image:height", content: String(OG_SIZE) }] : []),
     { property: "og:image:alt", content: title },
     { property: "og:locale", content: lang === "vi" ? "vi_VN" : "en_US" },
     { property: "og:locale:alternate", content: lang === "vi" ? "en_US" : "vi_VN" },
