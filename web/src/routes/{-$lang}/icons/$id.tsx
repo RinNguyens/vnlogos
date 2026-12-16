@@ -16,7 +16,7 @@ import { CDN, REGION, REGION_LONG, SHADCN, VERSION, bankById, brandById, camel, 
 import { lineById, lines } from "@/lib/lines"
 import { count } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, imageLd, seo } from "@/lib/seo"
+import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 
 function descOf(lang: Lang, l: Line) {
   const t = tFor(lang)
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/{-$lang}/icons/$id")({
     const l = loaderData?.line
     if (!l) return {}
     const path = `icons/${l.id}/`, description = descOf(lang, l)
-    return seo({ lang, path, title: tFor(lang)(`${l.name} line icon · SVG and React · vnlogos`, `Line icon ${l.name} · SVG và React · vnlogos`), description,
+    return seo({ lang, path, title: tFor(lang)(`${l.name} line icon · SVG and React · vnlogos`, `Line icon ${l.name} · SVG và React · vnlogos`), description, image: ogCard("icon", l.id),
       ld: { "@graph": [imageLd({ lang, path, name: l.name, description, image: `logos/${l.logo.file}`, own: true }), breadcrumbLd(lang, [[tFor(lang)("Line icons", "Line icon"), "icons/"], ...(l.region === "ca-nuoc" ? [] : [[shortProvince(l), provinceHref(l.province)] as [string, string]]), [l.name, path]])] } })
   },
   component: () => {

@@ -15,7 +15,7 @@ import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/f
 import { CDN, SHADCN, VERSION, componentName, maskVar } from "@/lib/data"
 import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, imageLd, seo } from "@/lib/seo"
+import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 import { TECH, techById, techCatCount, techCatName, techs } from "@/lib/tech"
 import { techCatHref, techFile, type Tech, type TechVariant } from "@/lib/tech-file"
 
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     if (!l) return {}
     const t = tFor(lang)
     const path = `tech/${l.id}/`, description = descOf(lang, l, loaderData.groups), image = techFile(l).slice(1)
-    return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image,
+    return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image: ogCard("tech", l.id),
       ld: { "@graph": [imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }), breadcrumbLd(lang, [...(loaderData.first ? [[loaderData.first.name, techCatHref(loaderData.first.slug)] as [string, string]] : []), [t(`${l.name} logo`, `Logo ${l.name}`), path]])] } })
   },
   component: TechRoute,
