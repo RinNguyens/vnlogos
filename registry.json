@@ -602,6 +602,18 @@
       ]
     },
     {
+      "name": "anaconda",
+      "type": "registry:component",
+      "title": "Anaconda logo",
+      "description": "Anaconda (build tools, ai) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/anaconda.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "analog",
       "type": "registry:component",
       "title": "Analog logo",
@@ -770,6 +782,18 @@
       ]
     },
     {
+      "name": "apache-ant",
+      "type": "registry:component",
+      "title": "Apache Ant logo",
+      "description": "Apache Ant (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/apache-ant.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "apache-http",
       "type": "registry:component",
       "title": "Apache HTTP Server logo",
@@ -861,6 +885,18 @@
       "files": [
         {
           "path": "registry/appflowy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "appimage",
+      "type": "registry:component",
+      "title": "AppImage logo",
+      "description": "AppImage (os & hardware) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/appimage.tsx",
           "type": "registry:component"
         }
       ]
@@ -2258,6 +2294,18 @@
       ]
     },
     {
+      "name": "bazel",
+      "type": "registry:component",
+      "title": "Bazel logo",
+      "description": "Bazel (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bazel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "be",
       "type": "registry:component",
       "title": "Be logo",
@@ -2481,6 +2529,18 @@
       "files": [
         {
           "path": "registry/biomejs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bit",
+      "type": "registry:component",
+      "title": "Bit logo",
+      "description": "Bit (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bit.tsx",
           "type": "registry:component"
         }
       ]
@@ -4142,6 +4202,18 @@
       ]
     },
     {
+      "name": "chocolatey",
+      "type": "registry:component",
+      "title": "Chocolatey logo",
+      "description": "Chocolatey (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/chocolatey.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "chol-chnam-thmay-nui-cat-tra-vinh-icon",
       "type": "registry:component",
       "title": "Núi cát Chôl Chnăm Thmây line icon",
@@ -4526,6 +4598,18 @@
       ]
     },
     {
+      "name": "cloudsmith",
+      "type": "registry:component",
+      "title": "Cloudsmith logo",
+      "description": "Cloudsmith (devops) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/cloudsmith.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "clownz",
       "type": "registry:component",
       "title": "ClownZ logo",
@@ -4533,6 +4617,18 @@
       "files": [
         {
           "path": "registry/clownz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cmake",
+      "type": "registry:component",
+      "title": "CMake logo",
+      "description": "CMake (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/cmake.tsx",
           "type": "registry:component"
         }
       ]
@@ -4965,6 +5061,18 @@
       "files": [
         {
           "path": "registry/con-vanh-thai-binh-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "conan",
+      "type": "registry:component",
+      "title": "Conan logo",
+      "description": "Conan (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/conan.tsx",
           "type": "registry:component"
         }
       ]
@@ -8145,6 +8253,30 @@
       "files": [
         {
           "path": "registry/flask.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flathub",
+      "type": "registry:component",
+      "title": "Flathub logo",
+      "description": "Flathub (os & hardware) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/flathub.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flatpak",
+      "type": "registry:component",
+      "title": "Flatpak logo",
+      "description": "Flatpak (os & hardware) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/flatpak.tsx",
           "type": "registry:component"
         }
       ]
@@ -11942,6 +12074,18 @@
       ]
     },
     {
+      "name": "jfrog",
+      "type": "registry:component",
+      "title": "JFrog logo",
+      "description": "JFrog (devops) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/jfrog.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "jira",
       "type": "registry:component",
       "title": "Jira logo",
@@ -11949,6 +12093,18 @@
       "files": [
         {
           "path": "registry/jira.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "jitpack",
+      "type": "registry:component",
+      "title": "JitPack logo",
+      "description": "JitPack (build tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/jitpack.tsx",
           "type": "registry:component"
         }
       ]
@@ -12069,6 +12225,18 @@
       "files": [
         {
           "path": "registry/jspm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "jsr",
+      "type": "registry:component",
+      "title": "JSR logo",
+      "description": "JSR (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/jsr.tsx",
           "type": "registry:component"
         }
       ]
@@ -13898,6 +14066,18 @@
       ]
     },
     {
+      "name": "macports",
+      "type": "registry:component",
+      "title": "MacPorts logo",
+      "description": "MacPorts (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/macports.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "mai-anh-dao-da-lat-icon",
       "type": "registry:component",
       "title": "Mai anh đào Đà Lạt line icon",
@@ -14954,6 +15134,18 @@
       ]
     },
     {
+      "name": "mise",
+      "type": "registry:component",
+      "title": "mise logo",
+      "description": "mise (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/mise.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "mistral",
       "type": "registry:component",
       "title": "Mistral AI logo",
@@ -15225,6 +15417,18 @@
       "files": [
         {
           "path": "registry/mongoose.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "moonrepo",
+      "type": "registry:component",
+      "title": "moon logo",
+      "description": "moon (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/moonrepo.tsx",
           "type": "registry:component"
         }
       ]
@@ -16310,6 +16514,18 @@
       ]
     },
     {
+      "name": "nimble",
+      "type": "registry:component",
+      "title": "Nimble logo",
+      "description": "Nimble (build tools) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/nimble.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ninja-van",
       "type": "registry:component",
       "title": "Ninja Van logo",
@@ -16329,6 +16545,18 @@
       "files": [
         {
           "path": "registry/ninomaxx.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nixos",
+      "type": "registry:component",
+      "title": "NixOS logo",
+      "description": "NixOS (os & hardware, build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/nixos.tsx",
           "type": "registry:component"
         }
       ]
@@ -17162,6 +17390,18 @@
       ]
     },
     {
+      "name": "packagist",
+      "type": "registry:component",
+      "title": "Packagist logo",
+      "description": "Packagist (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/packagist.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "packer",
       "type": "registry:component",
       "title": "Packer logo",
@@ -17385,6 +17625,18 @@
       "files": [
         {
           "path": "registry/pbvn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pdm",
+      "type": "registry:component",
+      "title": "PDM logo",
+      "description": "PDM (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pdm.tsx",
           "type": "registry:component"
         }
       ]
@@ -17829,6 +18081,18 @@
       "files": [
         {
           "path": "registry/pipedream.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pipx",
+      "type": "registry:component",
+      "title": "pipx logo",
+      "description": "pipx (build tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pipx.tsx",
           "type": "registry:component"
         }
       ]
@@ -19394,6 +19658,30 @@
       ]
     },
     {
+      "name": "rsbuild",
+      "type": "registry:component",
+      "title": "Rsbuild logo",
+      "description": "Rsbuild (build tools) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/rsbuild.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rspack",
+      "type": "registry:component",
+      "title": "Rspack logo",
+      "description": "Rspack (build tools) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/rspack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "rua-bien-con-dao-icon",
       "type": "registry:component",
       "title": "Rùa biển Côn Đảo line icon",
@@ -20282,6 +20570,18 @@
       ]
     },
     {
+      "name": "snapcraft",
+      "type": "registry:component",
+      "title": "Snapcraft logo",
+      "description": "Snapcraft (os & hardware) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/snapcraft.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "snowflake",
       "type": "registry:component",
       "title": "Snowflake logo",
@@ -20337,6 +20637,18 @@
       "files": [
         {
           "path": "registry/so-huyet-o-loan-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "socket-dev",
+      "type": "registry:component",
+      "title": "Socket logo",
+      "description": "Socket (auth & security) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/socket-dev.tsx",
           "type": "registry:component"
         }
       ]
@@ -20438,6 +20750,18 @@
       ]
     },
     {
+      "name": "sonatype",
+      "type": "registry:component",
+      "title": "Sonatype logo",
+      "description": "Sonatype (devops) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sonatype.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "song-da",
       "type": "registry:component",
       "title": "Sông Đà logo",
@@ -20517,6 +20841,18 @@
       "files": [
         {
           "path": "registry/sourcetree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spack",
+      "type": "registry:component",
+      "title": "Spack logo",
+      "description": "Spack (build tools) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/spack.tsx",
           "type": "registry:component"
         }
       ]
@@ -23570,6 +23906,18 @@
       ]
     },
     {
+      "name": "unpkg",
+      "type": "registry:component",
+      "title": "unpkg logo",
+      "description": "unpkg (cloud & hosting, build tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/unpkg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "unrealengine",
       "type": "registry:component",
       "title": "Unreal Engine logo",
@@ -23925,6 +24273,18 @@
       "files": [
         {
           "path": "registry/vercel-ai-sdk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "verdaccio",
+      "type": "registry:component",
+      "title": "Verdaccio logo",
+      "description": "Verdaccio (build tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/verdaccio.tsx",
           "type": "registry:component"
         }
       ]
