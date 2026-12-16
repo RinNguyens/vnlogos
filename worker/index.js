@@ -83,7 +83,7 @@ export default {
     const moved = movedPage(url);
     if (moved) return Response.redirect(moved, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, ctx, url);
-    const res = await env.ASSETS.fetch(req);
+    const res = slashRedirect(await env.ASSETS.fetch(req), url);
     aiCrawler(req, env, ctx, url, res);
     return res;
   },
@@ -103,6 +103,17 @@ export function movedPage(url) {
   const m = url.pathname.match(/^(\/vi)?\/(di-san|dat-ve|li-xi|tai-khoan)(\/.*)?$/);
   if (!m) return null;
   return `${url.origin}${m[1] || ""}/${MOVED[m[2]]}${m[3] || "/"}${url.search}`;
+}
+
+// ---------- The trailing slash ----------
+// Static assets send /logo/vcb on to /logo/vcb/ with a 307, which search engines read as "for now":
+// the link from another site keeps pointing at the old address. Every page lives at its slash for
+// good, so that hop is made a 301. Other redirects from the assets (none today) are left alone.
+export function slashRedirect(res, url) {
+  if (res.status !== 307 && res.status !== 302) return res;
+  const to = new URL(res.headers.get("location") || "", url);
+  if (to.origin !== url.origin || to.pathname !== `${url.pathname}/`) return res;
+  return new Response(null, { status: 301, headers: { location: `${to.pathname}${to.search || url.search}`, "cache-control": "public, max-age=86400" } });
 }
 
 // ---------- AI crawlers ----------

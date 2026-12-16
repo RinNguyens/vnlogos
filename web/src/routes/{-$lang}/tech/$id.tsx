@@ -14,7 +14,7 @@ import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/f
 import { CDN, SHADCN, VERSION, componentName, maskVar } from "@/lib/data"
 import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { imageLd, seo } from "@/lib/seo"
+import { breadcrumbLd, imageLd, seo } from "@/lib/seo"
 import { TECH, techById, techCatName, techs } from "@/lib/tech"
 import { techFile, type Tech, type TechVariant } from "@/lib/tech-file"
 
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     const t = tFor(lang)
     const path = `tech/${l.id}/`, description = descOf(lang, l, loaderData.groups), image = techFile(l).slice(1)
     return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image,
-      ld: imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }) })
+      ld: { "@graph": [imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }), breadcrumbLd(lang, [[t(`${l.name} logo`, `Logo ${l.name}`), path]])] } })
   },
   component: TechRoute,
 })
