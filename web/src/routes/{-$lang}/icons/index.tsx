@@ -9,7 +9,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { SponsorCells } from "@/components/site/sponsor-card"
 import { FRAME, Note, SEC, SvgSource, UseBlock, copySvg } from "@/components/logo/parts"
 import { publicText, tileSvg } from "@/components/logo/svg"
-import { CDN, REGION, camel, componentFile, fold, lineCount, maskVar, provinceCount, setPage, type Line, type LineRegion } from "@/lib/data"
+import { CDN, REGION, camel, componentFile, fold, lineCount, maskVar, provinceCount, provinceHref, setPage, type Line, type LineRegion } from "@/lib/data"
 import { lines, provinces } from "@/lib/lines"
 import { fileText } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
@@ -111,7 +111,7 @@ function IconsPage() {
             <h2 id={`h-${k}`} className="mt-2 text-[clamp(24px,2.6vw,30px)] font-semibold tracking-[-0.03em]">{k === "ca-nuoc" ? t(`${provs.length} ${provs.length === 1 ? "set" : "sets"}`, `${provs.length} bộ`) : `${provs.length} ${t("provinces", "tỉnh, thành")}`}</h2>
             {visible.map((p) => (
               <div key={p.id} id={p.id} className="lg-prov mt-[26px]">
-                <h3 className="mb-3 text-base font-semibold">{p.region === "ca-nuoc" ? <SiteLink to={setPage(p.id)} className="underline underline-offset-3">{p.name}</SiteLink> : p.name}</h3>
+                <h3 className="mb-3 text-base font-semibold"><SiteLink to={p.region === "ca-nuoc" ? setPage(p.id) : provinceHref(p.id)} className="underline underline-offset-3">{p.name}</SiteLink></h3>
                 <div className="grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(112px,1fr))]">
                   {lines.filter((l) => l.province === p.id && on.has(l.id)).map((l) => <Tile key={l.id} l={l} />)}
                 </div>

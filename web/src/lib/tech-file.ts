@@ -7,3 +7,5 @@ export type TechVariant = "icon" | "mono" | "dark"
 /** The chip in the Logos browser that holds them all. */
 export const TECH = "Tech"
 export const techFile = (l: Pick<Tech, "id">, v: TechVariant = "icon") => `/logos/tech/${l.id}${v === "icon" ? "" : `-${v}`}.svg`
+/** A tech group's own page, /tech/category/<slug>/: same slugs as the groups in data/tech.json. */
+export const techCatHref = (slug: string) => `tech/category/${slug}/`

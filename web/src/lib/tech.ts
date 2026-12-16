@@ -7,7 +7,7 @@ import { fold, type Item } from "@/lib/data"
 import type { Lang } from "@/lib/i18n"
 import { TECH, techFile, type Tech } from "@/lib/tech-file"
 
-export { TECH, techFile, type Tech, type TechVariant } from "@/lib/tech-file"
+export { TECH, techCatHref, techFile, type Tech, type TechVariant } from "@/lib/tech-file"
 export type TechCat = { slug: string; name: string }
 const data = techJson as { categories: TechCat[]; logos: Tech[] }
 

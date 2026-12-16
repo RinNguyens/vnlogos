@@ -52,6 +52,8 @@ import { Route as Char123LangChar125StudioIdRouteImport } from './routes/{-$lang
 import { Route as Char123LangChar125StudioInstallationRouteImport } from './routes/{-$lang}/studio/installation'
 import { Route as Char123LangChar125StudioToolsRouteImport } from './routes/{-$lang}/studio/tools'
 import { Route as Char123LangChar125TechIdRouteImport } from './routes/{-$lang}/tech/$id'
+import { Route as Char123LangChar125IconsProvinceSlugRouteImport } from './routes/{-$lang}/icons/province/$slug'
+import { Route as Char123LangChar125TechCategorySlugRouteImport } from './routes/{-$lang}/tech/category/$slug'
 
 const R404Route = R404RouteImport.update({
   id: '/404',
@@ -297,6 +299,18 @@ const Char123LangChar125TechIdRoute =
     path: '/tech/$id',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125IconsProvinceSlugRoute =
+  Char123LangChar125IconsProvinceSlugRouteImport.update({
+    id: '/icons/province/$slug',
+    path: '/icons/province/$slug',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125TechCategorySlugRoute =
+  Char123LangChar125TechCategorySlugRouteImport.update({
+    id: '/tech/category/$slug',
+    path: '/tech/category/$slug',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
@@ -342,6 +356,8 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
   '/{-$lang}/studio/': typeof Char123LangChar125StudioIndexRoute
+  '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
+  '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
 }
 export interface FileRoutesByTo {
   '/404': typeof R404Route
@@ -385,6 +401,8 @@ export interface FileRoutesByTo {
   '/{-$lang}/heritage': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons': typeof Char123LangChar125IconsIndexRoute
   '/{-$lang}/studio': typeof Char123LangChar125StudioIndexRoute
+  '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
+  '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -431,6 +449,8 @@ export interface FileRoutesById {
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
   '/{-$lang}/studio/': typeof Char123LangChar125StudioIndexRoute
+  '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
+  '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -478,6 +498,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
     | '/{-$lang}/studio/'
+    | '/{-$lang}/icons/province/$slug'
+    | '/{-$lang}/tech/category/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/404'
@@ -521,6 +543,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/heritage'
     | '/{-$lang}/icons'
     | '/{-$lang}/studio'
+    | '/{-$lang}/icons/province/$slug'
+    | '/{-$lang}/tech/category/$slug'
   id:
     | '__root__'
     | '/{-$lang}'
@@ -566,6 +590,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
     | '/{-$lang}/studio/'
+    | '/{-$lang}/icons/province/$slug'
+    | '/{-$lang}/tech/category/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -880,6 +906,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125TechIdRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/icons/province/$slug': {
+      id: '/{-$lang}/icons/province/$slug'
+      path: '/icons/province/$slug'
+      fullPath: '/{-$lang}/icons/province/$slug'
+      preLoaderRoute: typeof Char123LangChar125IconsProvinceSlugRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/tech/category/$slug': {
+      id: '/{-$lang}/tech/category/$slug'
+      path: '/tech/category/$slug'
+      fullPath: '/{-$lang}/tech/category/$slug'
+      preLoaderRoute: typeof Char123LangChar125TechCategorySlugRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
   }
 }
 
@@ -938,6 +978,8 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125TechIdRoute: typeof Char123LangChar125TechIdRoute
   Char123LangChar125HeritageIndexRoute: typeof Char123LangChar125HeritageIndexRoute
   Char123LangChar125IconsIndexRoute: typeof Char123LangChar125IconsIndexRoute
+  Char123LangChar125IconsProvinceSlugRoute: typeof Char123LangChar125IconsProvinceSlugRoute
+  Char123LangChar125TechCategorySlugRoute: typeof Char123LangChar125TechCategorySlugRoute
 }
 
 const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
@@ -976,6 +1018,10 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125TechIdRoute: Char123LangChar125TechIdRoute,
     Char123LangChar125HeritageIndexRoute: Char123LangChar125HeritageIndexRoute,
     Char123LangChar125IconsIndexRoute: Char123LangChar125IconsIndexRoute,
+    Char123LangChar125IconsProvinceSlugRoute:
+      Char123LangChar125IconsProvinceSlugRoute,
+    Char123LangChar125TechCategorySlugRoute:
+      Char123LangChar125TechCategorySlugRoute,
   }
 
 const Char123LangChar125RouteRouteWithChildren =

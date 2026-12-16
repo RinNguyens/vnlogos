@@ -12,7 +12,7 @@ import {
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
 import { TunePanel, useTune } from "@/components/logo/tune"
-import { CDN, REGION, REGION_LONG, SHADCN, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, setPage, shortProvince, type Line } from "@/lib/data"
+import { CDN, REGION, REGION_LONG, SHADCN, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, kb, provinceHref, setPage, shortProvince, type Line } from "@/lib/data"
 import { lineById, lines } from "@/lib/lines"
 import { count } from "@/lib/actions"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/{-$lang}/icons/$id")({
     if (!l) return {}
     const path = `icons/${l.id}/`, description = descOf(lang, l)
     return seo({ lang, path, title: tFor(lang)(`${l.name} line icon · SVG and React · vnlogos`, `Line icon ${l.name} · SVG và React · vnlogos`), description,
-      ld: { "@graph": [imageLd({ lang, path, name: l.name, description, image: `logos/${l.logo.file}`, own: true }), breadcrumbLd(lang, [[tFor(lang)("Line icons", "Line icon"), "icons/"], [l.name, path]])] } })
+      ld: { "@graph": [imageLd({ lang, path, name: l.name, description, image: `logos/${l.logo.file}`, own: true }), breadcrumbLd(lang, [[tFor(lang)("Line icons", "Line icon"), "icons/"], ...(l.region === "ca-nuoc" ? [] : [[shortProvince(l), provinceHref(l.province)] as [string, string]]), [l.name, path]])] } })
   },
   component: () => {
     const { id } = Route.useParams()
@@ -76,7 +76,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
   const facts: Fact[] = [
     l.region === "ca-nuoc"
       ? [t("Set", "Bộ"), <Mini to={setPage(l.province)}>{prov}</Mini>] as Fact
-      : [t("Province", "Tỉnh, thành"), <Mini to={`icons/#${l.province}`}>{prov}</Mini>] as Fact,
+      : [t("Province", "Tỉnh, thành"), <Mini to={provinceHref(l.province)}>{prov}</Mini>] as Fact,
     ...(l.region !== "ca-nuoc" && prov !== l.oldProvince ? [[t("Before 1 Jul 2025", "Trước 1/7/2025"), <Mini>{l.oldProvince}</Mini>] as Fact] : []),
     ...(l.place ? [[t("Place", "Địa danh"), <Mini lang="vi">{l.place}</Mini>] as Fact] : []),
     [t("Region", "Vùng"), <Mini>{REGION(lang)[l.region]}</Mini>],
@@ -88,7 +88,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
 
   return (
     <main id="main" className={FRAME}>
-      <PageHead back="icons/" crumbs={[["Icons", "icons/"], [prov, `icons/#${l.province}`], [l.name, ""]]} title={l.name} titleLang="vi" desc={descOf(lang, l)} />
+      <PageHead back="icons/" crumbs={[["Icons", "icons/"], [prov, l.region === "ca-nuoc" ? setPage(l.province) : provinceHref(l.province)], [l.name, ""]]} title={l.name} titleLang="vi" desc={descOf(lang, l)} />
       <Show brand="var(--primary)" side={<>
         <Facts facts={facts} />
         <SideCta title={t("Missing a place?", "Thiếu địa danh?")} text={t("Ask for an icon and we will draw it.", "Yêu cầu một icon, chúng tôi sẽ vẽ.")} link={t("Request an icon", "Gửi yêu cầu")} to="request/?kind=icon" />
@@ -125,7 +125,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
 
       {related.length > 0 && (
         <Related title={t(`More from ${prov}`, `Thêm icon ${prov}`)}
-          more={<SiteLink to={`icons/#${l.province}`} className="inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground">{t("All icons", "Tất cả icon")} <ArrowRightIcon className="size-[15px]" /></SiteLink>}
+          more={<SiteLink to={l.region === "ca-nuoc" ? setPage(l.province) : provinceHref(l.province)} className="inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground">{l.region === "ca-nuoc" ? t("All icons", "Tất cả icon") : t(`All of ${prov}`, `Cả bộ ${prov}`)} <ArrowRightIcon className="size-[15px]" /></SiteLink>}
           tm={t("The line icons are original drawings made for vnlogos and are MIT licensed with the code.", "Các line icon là nét vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.")}>
           {related.map((x) => <LogoCard key={x.id} entry={{ kind: "line", e: x }} />)}
         </Related>
