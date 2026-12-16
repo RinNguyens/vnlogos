@@ -28,3 +28,5 @@ todos.json
 /public/changes.xml
 /public/.nojekyll
 /src/generated
+# Written by scripts/og-cards.mjs
+/public/og
