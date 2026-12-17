@@ -5055,6 +5055,44 @@
     "website": "https://www.vinamilk.com.vn/"
   },
   {
+    "id": "acecook-vietnam",
+    "name": "Acecook Việt Nam",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [
+      "acecook"
+    ],
+    "category": "Food & drinks",
+    "website": "https://acecookvietnam.vn/"
+  },
+  {
+    "id": "coca-cola-vietnam",
+    "name": "Coca-Cola Việt Nam",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#E61D2B",
+    "aliases": [
+      "coca cola",
+      "cocacola"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.cocacolavietnam.com/"
+  },
+  {
+    "id": "orion-vietnam",
+    "name": "Orion Việt Nam",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#ED2024",
+    "aliases": [
+      "orion",
+      "orion vina"
+    ],
+    "category": "Food & drinks",
+    "website": "https://orion.vn/"
+  },
+  {
     "id": "lixco",
     "name": "LIXCO",
     "mark": "L",
@@ -5075,6 +5113,16 @@
     ],
     "category": "Consumer goods",
     "website": "https://www.locknlock.vn/"
+  },
+  {
+    "id": "masan-consumer",
+    "name": "Masan Consumer",
+    "mark": "MC",
+    "background": "#FFFFFF",
+    "foreground": "#034EA2",
+    "aliases": [],
+    "category": "Consumer goods",
+    "website": "https://masanconsumer.com/"
   },
   {
     "id": "cocoon",
@@ -5357,6 +5405,57 @@
     "website": "https://saladin.vn/"
   },
   {
+    "id": "bic",
+    "name": "BIC",
+    "mark": "BIC",
+    "background": "#FFFFFF",
+    "foreground": "#006B68",
+    "aliases": [
+      "bao hiem bidv",
+      "bic insurance"
+    ],
+    "category": "Insurance",
+    "website": "https://bic.vn/"
+  },
+  {
+    "id": "chubb",
+    "name": "Chubb",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "chubb life",
+      "chubb vietnam"
+    ],
+    "category": "Insurance",
+    "website": "https://www.chubb.com/vn-vi/"
+  },
+  {
+    "id": "pvi",
+    "name": "PVI",
+    "mark": "PVI",
+    "background": "#FFFFFF",
+    "foreground": "#183665",
+    "aliases": [
+      "bao hiem pvi",
+      "pvi insurance"
+    ],
+    "category": "Insurance",
+    "website": "https://www.pvi.com.vn/"
+  },
+  {
+    "id": "hanwha-life",
+    "name": "Hanwha Life Việt Nam",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#F58220",
+    "aliases": [
+      "hanwha life"
+    ],
+    "category": "Insurance",
+    "website": "https://www.hanwhalife.com.vn/"
+  },
+  {
     "id": "hsc",
     "name": "HSC",
     "mark": "HSC",
@@ -5430,6 +5529,174 @@
       "hosting",
       "cloud"
     ]
+  },
+  {
+    "id": "vndirect",
+    "name": "VNDIRECT",
+    "mark": "VND",
+    "background": "#FFFFFF",
+    "foreground": "#F7941D",
+    "aliases": [
+      "vn direct",
+      "chung khoan vndirect"
+    ],
+    "category": "Securities",
+    "website": "https://www.vndirect.com.vn/"
+  },
+  {
+    "id": "yuanta-vietnam",
+    "name": "Yuanta Việt Nam",
+    "mark": "Y",
+    "background": "#FFFFFF",
+    "foreground": "#0060B6",
+    "aliases": [
+      "yuanta",
+      "chung khoan yuanta"
+    ],
+    "category": "Securities",
+    "website": "https://yuanta.com.vn/"
+  },
+  {
+    "id": "pinetree",
+    "name": "Pinetree",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#0F547B",
+    "aliases": [
+      "chung khoan pinetree"
+    ],
+    "category": "Securities",
+    "website": "https://pinetree.vn/"
+  },
+  {
+    "id": "vpbanks",
+    "name": "VPBankS",
+    "mark": "VPBS",
+    "background": "#FFFFFF",
+    "foreground": "#2AB351",
+    "aliases": [
+      "vpbank securities",
+      "chung khoan vpbank",
+      "vpbank s"
+    ],
+    "category": "Securities",
+    "website": "https://www.vpbanks.com.vn/"
+  },
+  {
+    "id": "vbse",
+    "name": "VBSE",
+    "mark": "VBSE",
+    "background": "#FFFFFF",
+    "foreground": "#005993",
+    "aliases": [
+      "cts",
+      "vietinbank securities",
+      "chung khoan vietinbank"
+    ],
+    "category": "Securities",
+    "website": "https://www.vbse.vn/"
+  },
+  {
+    "id": "hose",
+    "name": "HOSE",
+    "mark": "HSX",
+    "background": "#FFFFFF",
+    "foreground": "#0000A0",
+    "aliases": [
+      "hsx",
+      "so giao dich chung khoan tp hcm",
+      "ho chi minh stock exchange"
+    ],
+    "category": "Securities",
+    "website": "https://www.hsx.vn/"
+  },
+  {
+    "id": "kis-vietnam",
+    "name": "KIS Việt Nam",
+    "mark": "KIS",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "kis",
+      "chung khoan kis"
+    ],
+    "category": "Securities",
+    "website": "https://www.kisvn.vn/"
+  },
+  {
+    "id": "shinhan-securities",
+    "name": "Shinhan Securities Việt Nam",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#0046FF",
+    "aliases": [
+      "shinhan securities",
+      "chung khoan shinhan",
+      "ssv"
+    ],
+    "category": "Securities",
+    "website": "https://shinhansec.com.vn/"
+  },
+  {
+    "id": "vix",
+    "name": "Chứng khoán VIX",
+    "mark": "VIX",
+    "background": "#FFFFFF",
+    "foreground": "#293C8F",
+    "aliases": [
+      "vixs"
+    ],
+    "category": "Securities",
+    "website": "https://vixs.vn/"
+  },
+  {
+    "id": "acbs",
+    "name": "ACBS",
+    "mark": "ACBS",
+    "background": "#FFFFFF",
+    "foreground": "#264395",
+    "aliases": [
+      "chung khoan acb"
+    ],
+    "category": "Securities",
+    "website": "https://acbs.com.vn/"
+  },
+  {
+    "id": "fpts",
+    "name": "FPTS",
+    "mark": "FPTS",
+    "background": "#FFFFFF",
+    "foreground": "#0066B3",
+    "aliases": [
+      "chung khoan fpt",
+      "fpt securities"
+    ],
+    "category": "Securities",
+    "website": "https://www.fpts.com.vn/"
+  },
+  {
+    "id": "dnse",
+    "name": "DNSE",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#91131C",
+    "aliases": [
+      "chung khoan dnse"
+    ],
+    "category": "Securities",
+    "website": "https://www.dnse.com.vn/"
+  },
+  {
+    "id": "shs",
+    "name": "SHS",
+    "mark": "SHS",
+    "background": "#FFFFFF",
+    "foreground": "#1F2F62",
+    "aliases": [
+      "chung khoan sai gon ha noi"
+    ],
+    "category": "Securities",
+    "website": "https://www.shs.com.vn/"
   },
   {
     "id": "galaxy-pay",

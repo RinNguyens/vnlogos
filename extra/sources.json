@@ -6715,6 +6715,300 @@
     "notes": "ZenLove (zenlove.me) is a platform for making wedding and other invitation cards online and sending them as a link. Its owner asked for it in issue #123 and agreed to vnlogos publishing the logo. Logo: the owner's app icon, assets/logo/app/logo-1v.svg, a white Z of two folded shapes on a rounded square shaded from pink #FF6EA1 to peach #FF9F7C; kept as it is, with the gradient id prefixed and a title added. Tile: the same icon filling the square (the site rounds tiles itself); logos/brands/zenlove.png is rendered from it at 512 px. tile_background is the gradient at the centre."
   },
   {
+    "id": "masan-consumer",
+    "name": "Masan Consumer",
+    "group": "Hàng tiêu dùng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://masanconsumer.com/wp-content/uploads/2024/12/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/hang-tieu-dung/masan-consumer.svg",
+      "tile": "logos/hang-tieu-dung/masan-consumer-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG chính thức viết lại gọn: cung cam #F36F21, cung và chữ xanh #034EA2; giữ nguyên hình học, làm tròn 2 số."
+  },
+  {
+    "id": "bic",
+    "name": "BIC",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bic.vn/upload/media/2026/08/04/14/04/c1b46885-485d-4fb2-bd05-7cc3964dff71.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/bic.svg",
+      "tile": "logos/tai-chinh/bic-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Biểu tượng lấy đúng SVG gốc (ref, teal #006B68, cam #F89C1C); chữ BIC helvetica-bold khớp hộp mực từng chữ trên nguồn, teal #006B68."
+  },
+  {
+    "id": "chubb",
+    "name": "Chubb",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.chubb.com/content/dam/chubb-sites/chubb/us-en/home_page/chubb-logo-black.png.rendition/cq5dam.web.original.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/chubb.svg",
+      "tile": "logos/tai-chinh/chubb-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Hình học SVG chính thức (ref, bản trắng) tô đen #000 như PNG, gồm ®. Chữ đen nên chìm trên nền tối, đúng như nguồn."
+  },
+  {
+    "id": "vndirect",
+    "name": "VNDIRECT",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vndirect.com.vn/nx/brand/vndirect-logo-color.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vndirect.svg",
+      "tile": "logos/tai-chinh/vndirect-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG chính thức viết lại gọn: xám #808285, chữ D cam #F7941D, dòng YOUR INVESTMENT HOME."
+  },
+  {
+    "id": "yuanta-vietnam",
+    "name": "Yuanta Việt Nam",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://yuanta.com.vn/wp-content/themes/yuanta/inc/assets/img/logo-yuanta-min.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/yuanta-vietnam.svg",
+      "tile": "logos/tai-chinh/yuanta-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Chỉ biểu tượng: SVG header viết lại, đã gộp transform, gradient dọc #004096→#009FE7."
+  },
+  {
+    "id": "pinetree",
+    "name": "Pinetree",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://pinetree.vn/wp-content/uploads/2022/11/logo-1.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/pinetree.svg",
+      "tile": "logos/tai-chinh/pinetree-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG header viết lại: bỏ mask hộp thừa; Pinetree #0F547B, SECURITIES #6C6E70."
+  },
+  {
+    "id": "vpbanks",
+    "name": "VPBankS",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vpbanks.com.vn/images/logo.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vpbanks.svg",
+      "tile": "logos/tai-chinh/vpbanks-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ webp 480 px (phóng 4x rồi potrace): hoa và nét k đỏ #E11F25, VPBank và Securities xanh lá #2AB351."
+  },
+  {
+    "id": "vbse",
+    "name": "VBSE",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vbse.vn/wp-content/uploads/2025/08/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vbse.svg",
+      "tile": "logos/tai-chinh/vbse-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG cts.vn viết lại: bỏ clip-path cả khung; VBSE và VIETINBANK SECURITIES #005993, dấu tick có phần đỏ #D71249."
+  },
+  {
+    "id": "acecook-vietnam",
+    "name": "Acecook Việt Nam",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://acecookvietnam.vn/wp/wp-content/themes/wp-templ/assets/img/common/main_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/acecook-vietnam.svg",
+      "tile": "logos/thuc-pham-do-uong/acecook-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò potrace theo 6 màu lấy mẫu (đỏ #ed1c24, đen, da #fdd1b0, khăn #c40c42, giày #472f91, viền trắng) từ PNG 760 px phóng 3x. Bóng đỏ mờ dưới viền sticker vẽ thành bản sao viền trắng lệch (2,4), #9b0000 fill-opacity .6, không blur. 29 KB vì chú bé đầu bếp và chữ có chân."
+  },
+  {
+    "id": "coca-cola-vietnam",
+    "name": "Coca-Cola Việt Nam",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/coca-cola-vietnam.svg",
+      "tile": "logos/thuc-pham-do-uong/coca-cola-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG Commons giữ nguyên hình học, #e61d2b, bỏ một subpath đuôi bị lặp hai lần, làm tròn, đổi sang toạ độ tương đối."
+  },
+  {
+    "id": "hose",
+    "name": "HOSE",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://commons.wikimedia.org/wiki/File:HOSE_logo.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/hose.svg",
+      "tile": "logos/tai-chinh/hose-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ JPG Commons 1912×2626, một màu #0000a0 theo note (JPG đo ra #0005aa). Trên nền tối xanh đậm khó đọc, đó là màu gốc."
+  },
+  {
+    "id": "kis-vietnam",
+    "name": "KIS Việt Nam",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://kisvn.vn/wp-content/uploads/2022/01/KIS-Social-Logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/kis-vietnam.svg",
+      "tile": "logos/tai-chinh/kis-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò từ bản 2000 px: true friend #6a2d00, nét xanh #547bac, KIS #090606, dòng nhỏ #231916. Không có khung. Chữ đen mất trên nền tối, đúng màu gốc vì nguồn không có bản trắng."
+  },
+  {
+    "id": "shinhan-securities",
+    "name": "Shinhan Securities Việt Nam",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://shinhansec.com.vn/images/logo/ssv-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/shinhan-securities.svg",
+      "tile": "logos/tai-chinh/shinhan-securities-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG header #0046ff giữ nguyên hình học, bỏ width/height, làm tròn 2 số, đổi sang toạ độ tương đối (24 KB còn 14 KB)."
+  },
+  {
+    "id": "vix",
+    "name": "Chứng khoán VIX",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vixs.vn/wp-content/uploads/2024/01/Logo-VIX.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vix.svg",
+      "tile": "logos/tai-chinh/vix-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG gốc: #293c8f và mũi #ab218e. Bỏ clip-path thừa và fill=none, gộp path theo màu, làm tròn số."
+  },
+  {
+    "id": "orion-vietnam",
+    "name": "Orion Việt Nam",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://orion.vn/assets/images/Logo%20Orion%20Header%20Web.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/orion-vietnam.svg",
+      "tile": "logos/thuc-pham-do-uong/orion-vietnam-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG chính thức orion.vn viết lại sạch (bỏ clip-path, width/height, làm tròn 2 số). Đỏ #ed2024, hình tròn có sao rỗng và ® giữ nguyên hình học."
+  },
+  {
+    "id": "pvi",
+    "name": "PVI",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.pvi.com.vn/images/pvi-logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/pvi.svg",
+      "tile": "logos/tai-chinh/pvi-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Bố cục và màu theo bản 440 px; hình nét đồ từ bản 972 px (ref1). Sao hở đỏ #e31f26, chữ PVI và INSURANCE navy #183665, giữ dáng chữ riêng của PVI."
+  },
+  {
+    "id": "hanwha-life",
+    "name": "Hanwha Life Việt Nam",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.hanwhalife.com.vn/resources/views/themes/hanwha/public/img/logo-mobile.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/hanwha-life.svg",
+      "tile": "logos/tai-chinh/hanwha-life-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Bố cục và màu theo header 240 px: ba vòng #f58220 / #f89848 / #fcbc86 (vòng sáng dưới cùng), chữ #231f20. Hình vòng và nét chữ lấy từ icon app 1024 px rồi đặt vào vị trí của header. Bỏ dấu + của app. Chữ tối nên chìm trên nền tối, đúng như bản gốc."
+  },
+  {
+    "id": "acbs",
+    "name": "ACBS",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://acbs.com.vn/wp-content/uploads/2025/05/acbs-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/acbs.svg",
+      "tile": "logos/tai-chinh/acbs-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG chính thức acbs.com.vn viết lại sạch. Navy #264395, chấm #c3d832 trong chữ C."
+  },
+  {
+    "id": "fpts",
+    "name": "FPTS",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.fpts.com.vn/Public/images/fpts-Logo/logo_doc.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/fpts.svg",
+      "tile": "logos/tai-chinh/fpts-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Bản dọc 489×350 đồ lại. Ba mảnh #0066b3 / #f36f21 / #22b24c, ® và chữ FPT Securities #0066b3."
+  },
+  {
+    "id": "dnse",
+    "name": "DNSE",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdn.dnse.com.vn/dnse-home/svg/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/dnse.svg",
+      "tile": "logos/tai-chinh/dnse-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG chính thức dnse.com.vn viết lại sạch. Lục giác đỏ đô #91131c gồm bốn mảnh, không có chữ."
+  },
+  {
+    "id": "shs",
+    "name": "SHS",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.shs.com.vn/images/shs_meta_logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/shs.svg",
+      "tile": "logos/tai-chinh/shs-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dải S tách thành 6 mặt (3 mặt cam, 3 mặt vàng), mỗi mặt có linearGradient lấy mẫu từ nguồn, cam đỏ dần về phía nếp gấp. Chữ SHS Helvetica Neue Bold #1f2f62, chìm trên nền tối."
+  },
+  {
     "id": "fpt-play",
     "name": "FPT Play",
     "group": "Giải trí",
