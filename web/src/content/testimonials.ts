@@ -6,7 +6,15 @@
 export const THREAD = "https://www.facebook.com/groups/1385451906420187/permalink/1686873869611321/"
 export const THREAD_STATS = { reactions: "1.6K", comments: 309, shares: 187 }
 
-export type Testimonial = { name: string; quote: string; url: string }
+/** `via` is where it was said (Facebook when left out); `handle` and `initial` are for posts on X,
+ * where a name is not always Vietnamese and the avatar letter cannot be read off its last word. */
+export type Testimonial = { name: string; quote: string; url: string; via?: "x"; handle?: string; initial?: string }
+
+// Posts on X about vnlogos (15–16 December 2026), word for word, linked to the post.
+export const X_POSTS: Testimonial[] = [
+  { name: "Kỳ Thanh", handle: "@kythanh", via: "x", quote: "ahhh check this out! really cool stuff 💯!", url: "https://x.com/kythanh/status/2132848820899991993" },
+  { name: "Sean Laurence", handle: "@onwithsean", via: "x", initial: "S", quote: "TYVM! I think this might be helpful in my classroom. I teach English in Vietnam.", url: "https://x.com/onwithsean/status/2133063179634966692" },
+]
 
 const c = (id: string) => `https://www.facebook.com/groups/1385451906420187/posts/1686873869611321/?comment_id=${id}`
 

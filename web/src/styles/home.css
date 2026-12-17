@@ -1,39 +1,5 @@
 /* Styles for the home pages that Tailwind classes can't express (keyframes, masks, canvas). */
 
-/* ---- Drawn reel, dot show (hx-): the reel's paper, the strokes it builds by hand, the pen. */
-/* Paper: warm, a little uneven, with the fibres of giấy dó showing under a raking light. */
-.hx-reel-screen {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .33 0 0 0 0 .18 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23f)'/%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"),
-    radial-gradient(120% 90% at 30% 20%, #fffaf0, #f4ead7 70%, #eadcc1);
-}
-.hx-reel-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 90px rgb(90 60 20 / .18); }
-.hx-reel-stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hx-rl-line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.hx-rl-line .hx-rl-ink { stroke: #231a13; stroke-width: .95; }
-.hx-rl-line .hx-rl-sketch { stroke: #4e463e; stroke-width: .22; opacity: .9; }
-.hx-rl-line .hx-rl-block { stroke: #5f8fc4; stroke-width: .13; }
-.hx-rl-anchors rect { fill: #fffaf0; stroke: #2f74c0; stroke-width: .13; opacity: 0; }
-.hx-rl-dish .hx-rl-block { fill: none; stroke: #5f8fc4; stroke-width: .9; stroke-linecap: round; }
-.hx-rl-dish .hx-rl-under { fill: none; stroke: #4e463e; stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; }
-/* The tools: drop shadow grows as the tool is lifted off the paper. */
-.hx-tool { --lift: 0; transform-origin: 2.75px 41.25px; will-change: transform; transition: opacity .25s;
-  filter: drop-shadow(calc(5px + var(--lift) * 6px) calc(9px + var(--lift) * 8px) calc(5px + var(--lift) * 4px) rgb(60 40 20 / calc(.32 - var(--lift) * .12))); }
-.hx-tool.off { opacity: 0; }
-.hx-brush .hx-tip { fill: var(--paint, #8a5a3a); }
-.hx-seal { transform-origin: 50% 50%; mix-blend-mode: multiply; }
-.hx-rec { animation: hx-rec 1.6s ease-in-out infinite; }
-@keyframes hx-rec { 50% { opacity: .25; } }
-.hx-dotshow {
-  background: radial-gradient(circle, rgb(255 255 255 / .07) .9px, transparent 1.4px) 0 0 / 12px 12px,
-    radial-gradient(55% 85% at 78% 50%, rgb(231 177 76 / .12), transparent 70%), #000000;
-}
-.hx-ds-eye::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #e7b14c; box-shadow: 0 0 0 3px rgb(231 177 76 / .2); }
-.hx-ds-name { animation: hx-ds-in .5s cubic-bezier(.2, .8, .2, 1); }
-@keyframes hx-ds-in { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } }
-@media (prefers-reduced-motion: reduce) { .hx-rec, .hx-ds-name { animation: none; } .hx-tool { transition: none; } }
-
 /* ---- Home main sections (hm-). */
 /* Section rule with a gold diamond where it meets each side border (the old .cross). */
 .hm-cross::before, .hm-cross::after {
@@ -53,21 +19,17 @@
 @keyframes hm-enter { from { opacity: 0; transform: translateY(10px); } }
 .hm-star { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 
-/* The drum turns slowly; the two orbits turn the other ways and keep their tiles upright. */
-.hm-drum-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: hm-spin 400s linear infinite; }
-.hm-orbit { position: absolute; inset: 0; --spin: 120s; animation: hm-spin var(--spin) linear infinite; }
-.hm-orbit.hm-o2 { --spin: 180s; animation-direction: reverse; }
-.hm-t { position: absolute; width: 9.5%; aspect-ratio: 1; transform: translate(-50%, -50%); }
-.hm-o2 .hm-t { width: 8.2%; }
-.hm-t img { width: 100%; height: 100%; border-radius: 26%; box-shadow: 0 0 0 2px var(--background), 0 10px 24px -10px rgb(0 0 0 / .8); animation: hm-spin var(--spin) linear infinite reverse; transition: scale .25s cubic-bezier(.2, .8, .2, 1); }
-.hm-o2 .hm-t img { animation-direction: normal; }
+/* The drum turns slowly and the two bands of tiles turn faster, all anticlockwise like the figures
+   cast on the bronze; the tiles turn back the other way to stay upright. */
+.hm-drum-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: hm-spin 520s linear infinite reverse; }
+.hm-orbit { position: absolute; inset: 0; --spin: 140s; animation: hm-spin var(--spin) linear infinite reverse; }
+.hm-orbit.hm-o2 { --spin: 210s; }
+.hm-t { position: absolute; z-index: 1; width: 9%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.hm-o2 .hm-t { width: 7.4%; }
+.hm-t img { width: 100%; height: 100%; border-radius: 26%; box-shadow: 0 0 0 2px var(--background), 0 10px 24px -10px rgb(0 0 0 / .8); animation: hm-spin var(--spin) linear infinite; transition: scale .25s cubic-bezier(.2, .8, .2, 1); }
 .hm-t:hover img { scale: 1.12; }
 .hm-drum:hover .hm-orbit, .hm-drum:hover .hm-t img, .hm-drum:hover .hm-drum-svg { animation-play-state: paused; }
 @keyframes hm-spin { to { rotate: 360deg; } }
-
-/* The phone in Ideas: a bezel and a speaker slot. */
-.hm-phone { box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px var(--input), 0 40px 70px -40px rgb(0 0 0 / .9); }
-.hm-phone::before { content: ""; position: absolute; top: 9px; left: 50%; translate: -50% 0; width: 64px; height: 5px; border-radius: 9px; background: var(--input); }
 
 @media (prefers-reduced-motion: reduce) {
   .hm-enter > *, .hm-drum-svg, .hm-orbit, .hm-t img { animation: none; }
@@ -83,3 +45,16 @@
 .hm-tag .hm-plate { height: 28px; padding: 0 8px; border-radius: 7px; background: var(--plate); display: grid; place-items: center; }
 .hm-tag .hm-plate img { height: 15px; width: auto; max-width: 80px; }
 @media (prefers-reduced-motion: reduce) { .hm-tag { transition: none; } }
+/* Places: a province's icons rise in one after another when it is picked. */
+.pl-in > li { animation: hm-enter .45s cubic-bezier(.2, .8, .2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .pl-in > li { animation: none; } }
+/* MCP: the assistants turn round the drum mark, each tile turning back so it stays upright. */
+.mcp-ring { animation: hm-spin 56s linear infinite; }
+.mcp-ring .mcp-tile { animation: hm-spin 56s linear infinite reverse; }
+.mcp-ring.mcp-rev, .mcp-ring.mcp-rev .mcp-tile { animation-duration: 40s; }
+.mcp-ring.mcp-rev { animation-direction: reverse; } .mcp-ring.mcp-rev .mcp-tile { animation-direction: normal; }
+.mcp-beat { animation: mcp-beat 3.6s ease-out infinite; }
+@keyframes mcp-beat { from { scale: 1; opacity: .55; } to { scale: 1.9; opacity: 0; } }
+.mcp-caret { animation: mcp-blink 1s steps(2) infinite; }
+@keyframes mcp-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mcp-ring, .mcp-ring .mcp-tile, .mcp-beat, .mcp-caret { animation: none; } .mcp-beat { opacity: 0; } }
