@@ -8575,5 +8575,103 @@
       "tile": "logos/mang-xa-hoi/bumble-tile.svg"
     },
     "notes": "Commons file Bumble Logo 2025.svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "unilever-vietnam",
+    "name": "Unilever Việt Nam",
+    "group": "Hàng tiêu dùng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.unilever.com/core-assets/logos/logo-static.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/hang-tieu-dung/unilever-vietnam.svg",
+      "tile": "logos/hang-tieu-dung/unilever-vietnam-tile.svg"
+    },
+    "notes": "The SVG logo unilever.com serves (its <animate> tags dropped), cleaned with SVGO; shapes and colours as in the file."
+  },
+  {
+    "id": "kido",
+    "name": "KIDO",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.kdc.vn/app/dscms/assets/addons/dscms/anomaly/bootstrap-theme/resources/img/logo/4dde7ffd09bf12b4610cc59519c7dc65.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/kido.svg",
+      "tile": "logos/thuc-pham-do-uong/kido-tile.svg"
+    },
+    "notes": "The 1021x300 PNG in kdc.vn's header. Traced from the official PNG with potrace (upscaled, one layer per colour), checked against it: 0.7% of logo pixels differ."
+  },
+  {
+    "id": "mondelez-kinh-do",
+    "name": "Mondelez Kinh Đô",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://images.ctfassets.net/zo243s55pyir/KTlgrnB7kV54nOrXm2oxw/2f79a5499357c310d324a9af117315e8/KinhDo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/mondelez-kinh-do.svg",
+      "tile": "logos/thuc-pham-do-uong/mondelez-kinh-do-tile.svg"
+    },
+    "notes": "The Kinh Đô crown logo, 3557 px, from the brand page on mondelezinternational.com. Traced from the official PNG with potrace (upscaled, one layer per colour), checked against it: 0.3% of logo pixels differ."
+  },
+  {
+    "id": "manulife-vietnam",
+    "name": "Manulife Việt Nam",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.manulife.com.vn/etc.clientlibs/coremfc/clientlibs/clientlib-site/resources/fonts/icons/manulife-icons.ttf",
+    "tile_background": "#00A758",
+    "files": {
+      "logo": "logos/tai-chinh/manulife-vietnam.svg",
+      "tile": "logos/tai-chinh/manulife-vietnam-tile.svg"
+    },
+    "notes": "manulife.com.vn draws its logo from its icon font: the wordmark is glyph U+EBB1 in black, the M glyph U+E917 white on a #00A758 square. Logo: the wordmark glyph as a path. Tile: the M glyph on #00A758, as the site's navigation shows it."
+  },
+  {
+    "id": "generali-vietnam",
+    "name": "Generali Việt Nam",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.generali.com/.resources/generalicom-templating-light/webresources/images/generali-logo-big.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/generali-vietnam.svg",
+      "tile": "logos/tai-chinh/generali-vietnam-tile.svg"
+    },
+    "notes": "The SVG logo on generali.com (winged lion and GENERALI), cleaned with SVGO; shapes and colours as in the file."
+  },
+  {
+    "id": "sun-life-vietnam",
+    "name": "Sun Life Việt Nam",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.sunlife.com.vn/content/dam/sunlife/global/logos/sunlife/sunlife-logo-horizontal-rgb-primary-public.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/sun-life-vietnam.svg",
+      "tile": "logos/tai-chinh/sun-life-vietnam-tile.svg"
+    },
+    "notes": "The SVG logo in sunlife.com.vn's header, cleaned with SVGO; shapes and colours as in the file."
+  },
+  {
+    "id": "vsdc",
+    "name": "VSDC",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://vsdc.vn/assets/img/logo-vi-light-new.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vsdc.svg",
+      "tile": "logos/tai-chinh/vsdc-tile.svg"
+    },
+    "notes": "The SVG logo in vsdc.vn's header (light version), cleaned with SVGO; shapes and colours as in the file."
   }
 ]

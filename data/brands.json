@@ -5126,6 +5126,18 @@
     "website": "https://masanconsumer.com/"
   },
   {
+    "id": "unilever-vietnam",
+    "name": "Unilever Việt Nam",
+    "mark": "U",
+    "background": "#FFFFFF",
+    "foreground": "#1F36C7",
+    "aliases": [
+      "unilever"
+    ],
+    "category": "Consumer goods",
+    "website": "https://www.unilever.com.vn/"
+  },
+  {
     "id": "cocoon",
     "name": "Cocoon Vietnam",
     "mark": "C",
@@ -5470,6 +5482,43 @@
     "website": "https://www.mblife.vn/"
   },
   {
+    "id": "manulife-vietnam",
+    "name": "Manulife Việt Nam",
+    "mark": "M",
+    "background": "#00A758",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "manulife"
+    ],
+    "category": "Insurance",
+    "website": "https://www.manulife.com.vn/"
+  },
+  {
+    "id": "generali-vietnam",
+    "name": "Generali Việt Nam",
+    "mark": "G",
+    "background": "#FFFFFF",
+    "foreground": "#C5281C",
+    "aliases": [
+      "generali"
+    ],
+    "category": "Insurance",
+    "website": "https://www.generali.com/"
+  },
+  {
+    "id": "sun-life-vietnam",
+    "name": "Sun Life Việt Nam",
+    "mark": "SL",
+    "background": "#FFFFFF",
+    "foreground": "#003946",
+    "aliases": [
+      "sun life",
+      "sunlife"
+    ],
+    "category": "Insurance",
+    "website": "https://www.sunlife.com.vn/"
+  },
+  {
     "id": "hsc",
     "name": "HSC",
     "mark": "HSC",
@@ -5789,6 +5838,20 @@
     ],
     "category": "Securities",
     "website": "https://www.vdsc.com.vn/"
+  },
+  {
+    "id": "vsdc",
+    "name": "VSDC",
+    "mark": "VSDC",
+    "background": "#FFFFFF",
+    "foreground": "#006CB7",
+    "aliases": [
+      "vsd",
+      "tong cong ty luu ky va bu tru chung khoan viet nam",
+      "trung tam luu ky chung khoan"
+    ],
+    "category": "Securities",
+    "website": "https://vsdc.vn/"
   },
   {
     "id": "galaxy-pay",
@@ -6764,6 +6827,32 @@
     "category": "Food & drinks",
     "global": true,
     "website": "https://www.baskinrobbins.com/"
+  },
+  {
+    "id": "kido",
+    "name": "KIDO",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#ED1F24",
+    "aliases": [
+      "kido group",
+      "tap doan kido"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.kdc.vn/"
+  },
+  {
+    "id": "mondelez-kinh-do",
+    "name": "Mondelez Kinh Đô",
+    "mark": "KD",
+    "background": "#FFFFFF",
+    "foreground": "#D6001C",
+    "aliases": [
+      "kinh do",
+      "mondelez kinh do"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.mondelezinternational.com/"
   },
   {
     "id": "nissan",
