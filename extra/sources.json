@@ -6841,20 +6841,6 @@
     "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dò potrace theo 6 màu lấy mẫu (đỏ #ed1c24, đen, da #fdd1b0, khăn #c40c42, giày #472f91, viền trắng) từ PNG 760 px phóng 3x. Bóng đỏ mờ dưới viền sticker vẽ thành bản sao viền trắng lệch (2,4), #9b0000 fill-opacity .6, không blur. 29 KB vì chú bé đầu bếp và chữ có chân."
   },
   {
-    "id": "coca-cola-vietnam",
-    "name": "Coca-Cola Việt Nam",
-    "group": "Thực phẩm & đồ uống",
-    "status": "ok",
-    "method": "redrawn",
-    "source": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
-    "tile_background": "#FFFFFF",
-    "files": {
-      "logo": "logos/thuc-pham-do-uong/coca-cola-vietnam.svg",
-      "tile": "logos/thuc-pham-do-uong/coca-cola-vietnam-tile.svg"
-    },
-    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. SVG Commons giữ nguyên hình học, #e61d2b, bỏ một subpath đuôi bị lặp hai lần, làm tròn, đổi sang toạ độ tương đối."
-  },
-  {
     "id": "hose",
     "name": "HOSE",
     "group": "Chứng khoán",

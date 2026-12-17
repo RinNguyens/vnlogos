@@ -5067,19 +5067,6 @@
     "website": "https://acecookvietnam.vn/"
   },
   {
-    "id": "coca-cola-vietnam",
-    "name": "Coca-Cola Việt Nam",
-    "mark": "C",
-    "background": "#FFFFFF",
-    "foreground": "#E61D2B",
-    "aliases": [
-      "coca cola",
-      "cocacola"
-    ],
-    "category": "Food & drinks",
-    "website": "https://www.cocacolavietnam.com/"
-  },
-  {
     "id": "orion-vietnam",
     "name": "Orion Việt Nam",
     "mark": "O",

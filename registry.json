@@ -5006,18 +5006,6 @@
       ]
     },
     {
-      "name": "coca-cola-vietnam",
-      "type": "registry:component",
-      "title": "Coca-Cola Việt Nam logo",
-      "description": "Coca-Cola Việt Nam shows up on Vietnamese card statements under food & drinks. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
-      "files": [
-        {
-          "path": "registry/coca-cola-vietnam.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "cockroachdb",
       "type": "registry:component",
       "title": "Cockroach Labs logo",
