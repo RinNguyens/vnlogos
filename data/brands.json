@@ -5093,6 +5093,20 @@
     "website": "https://orion.vn/"
   },
   {
+    "id": "th-true-milk",
+    "name": "TH true MILK",
+    "mark": "TH",
+    "background": "#FFFFFF",
+    "foreground": "#003D79",
+    "aliases": [
+      "th truemilk",
+      "th milk",
+      "th true mart"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.thmilk.vn/"
+  },
+  {
     "id": "lixco",
     "name": "LIXCO",
     "mark": "L",
@@ -5456,6 +5470,19 @@
     "website": "https://www.hanwhalife.com.vn/"
   },
   {
+    "id": "mb-life",
+    "name": "MB Life",
+    "mark": "MB",
+    "background": "#FFFFFF",
+    "foreground": "#131ED3",
+    "aliases": [
+      "mblife",
+      "mb ageas life"
+    ],
+    "category": "Insurance",
+    "website": "https://www.mblife.vn/"
+  },
+  {
     "id": "hsc",
     "name": "HSC",
     "mark": "HSC",
@@ -5697,6 +5724,84 @@
     ],
     "category": "Securities",
     "website": "https://www.shs.com.vn/"
+  },
+  {
+    "id": "vcbs",
+    "name": "VCBS",
+    "mark": "VCBS",
+    "background": "#FFFFFF",
+    "foreground": "#004B2C",
+    "aliases": [
+      "chung khoan vietcombank",
+      "vietcombank securities"
+    ],
+    "category": "Securities",
+    "website": "https://www.vcbs.com.vn/"
+  },
+  {
+    "id": "agriseco",
+    "name": "Agriseco",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#F39200",
+    "aliases": [
+      "chung khoan agribank"
+    ],
+    "category": "Securities",
+    "website": "https://agriseco.com.vn/"
+  },
+  {
+    "id": "bvsc",
+    "name": "BVSC",
+    "mark": "BVSC",
+    "background": "#FFFFFF",
+    "foreground": "#0D79BF",
+    "aliases": [
+      "chung khoan bao viet",
+      "baoviet securities"
+    ],
+    "category": "Securities",
+    "website": "https://www.bvsc.com.vn/"
+  },
+  {
+    "id": "bsc",
+    "name": "BSC",
+    "mark": "BSC",
+    "background": "#FFFFFF",
+    "foreground": "#2A5CAA",
+    "aliases": [
+      "chung khoan bidv",
+      "bidv securities"
+    ],
+    "category": "Securities",
+    "website": "https://www.bsc.com.vn/"
+  },
+  {
+    "id": "hnx",
+    "name": "HNX",
+    "mark": "HNX",
+    "background": "#FFFFFF",
+    "foreground": "#44812A",
+    "aliases": [
+      "so giao dich chung khoan ha noi",
+      "hanoi stock exchange"
+    ],
+    "category": "Securities",
+    "website": "https://hnx.vn/"
+  },
+  {
+    "id": "vdsc",
+    "name": "Rồng Việt (VDSC)",
+    "mark": "VDSC",
+    "background": "#FFFFFF",
+    "foreground": "#ED3030",
+    "aliases": [
+      "rong viet",
+      "chung khoan rong viet",
+      "rong viet securities"
+    ],
+    "category": "Securities",
+    "website": "https://www.vdsc.com.vn/"
   },
   {
     "id": "galaxy-pay",

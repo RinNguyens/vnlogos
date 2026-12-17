@@ -7009,6 +7009,118 @@
     "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Dải S tách thành 6 mặt (3 mặt cam, 3 mặt vàng), mỗi mặt có linearGradient lấy mẫu từ nguồn, cam đỏ dần về phía nếp gấp. Chữ SHS Helvetica Neue Bold #1f2f62, chìm trên nền tối."
   },
   {
+    "id": "th-true-milk",
+    "name": "TH true MILK",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e7/de/66/e7de6667-9e9d-2561-31a7-ce613906bee7/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/1024x1024bb.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/th-true-milk.svg",
+      "tile": "logos/thuc-pham-do-uong/th-true-milk-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. Chỉ dấu TH: chữ TH serif dò từ nguồn 1024 px, navy #003D79; bông hoa dò dáng, tô một gradient vàng kim #8E6F27→#DCBD7C; ngôi sao dựng lại thành đa giác, gradient trắng→#EACB58→kem. Bỏ các viền sáng mảnh giữa sao và cánh."
+  },
+  {
+    "id": "vcbs",
+    "name": "VCBS",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vcbs.com.vn/storage/upload/media/logo-header-compress.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vcbs.svg",
+      "tile": "logos/tai-chinh/vcbs-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. Chữ VCBS dò từ icon app 1024 px và khớp vào hộp của header, xanh đậm #004B2C; dòng Vietcombank Securities dùng font arial (nguồn là sans humanist, chỉ cao 8 px); chữ V dò từ icon app, hai gradient #96BF20→#05502D lấy màu từ header. Không vẽ chữ Mobile."
+  },
+  {
+    "id": "mb-life",
+    "name": "MB Life",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://mblife.vn/uploads/fAJAG-cIuu9LmA54QCIgG/1754118683314_original.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/mb-life.svg",
+      "tile": "logos/tai-chinh/mb-life-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. Chữ dựng bằng Verdana Bold, khớp từng chữ vào hộp mực đo trên ref2 180 px (nguồn nhỏ). MB #131ed3, Life #dd0071. Hoa tia 8 cánh dò từ icon app 1024 px (ref1), màu #d52f1f/#eb84ab/#5ac5f1/#131ed3/#dd0071, đặt theo hộp hoa trên header."
+  },
+  {
+    "id": "agriseco",
+    "name": "Agriseco",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/a7/c3/52a7c3a8-c70b-9eea-6451-05f8db3ef87f/AppIcon-1x_U007emarketing-0-7-0-85-220-0.png/1024x1024bb.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/agriseco.svg",
+      "tile": "logos/tai-chinh/agriseco-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. Dò hình từ PNG 1024. Vành, đĩa, nửa đậm và nửa sáng của bông lúa mỗi phần một linearGradient 3 điểm dừng khớp từ màu nguồn, nên dải màu chỉ gần đúng. Chữ AGRISECO trắng, các khe trắng để trong suốt như ref1. 26 KB."
+  },
+  {
+    "id": "bvsc",
+    "name": "BVSC",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.bvsc.com.vn/media/yiukrxqg/bvsc-logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/bvsc.svg",
+      "tile": "logos/tai-chinh/bvsc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. Hình học dò từ PNG trắng 1367 px nhúng trong ref2: BAOVIET và dòng CHỨNG KHOÁN BẢO VIỆT #0d79bf, Securities #bc8d0b. Quả cầu vàng 3D làm bằng radialGradient 4 điểm dừng, đường mạng và nút màu trắng."
+  },
+  {
+    "id": "bsc",
+    "name": "BSC",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://files.bsc.com.vn/websitebsc/wp-content/uploads/2024/10/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/bsc.svg",
+      "tile": "logos/tai-chinh/bsc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. BSC dựng bằng Helvetica Bold khớp từng chữ trên ref1 117 px, #2a5caa. Dòng BIDV SECURITIES JSC bằng Helvetica Bold giãn chữ. Dấu ba mảnh dò từ ref1 trắng, màu từ header: vàng #fdb525, xanh #2a5caa, ngọc #009c88. Mảnh xanh ở nguồn nhỏ hơi khác dáng."
+  },
+  {
+    "id": "hnx",
+    "name": "HNX",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hnx.vn/Content/images/logoHNX.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/hnx.svg",
+      "tile": "logos/tai-chinh/hnx-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. Nguồn JPEG 197 px. Hai dải xanh lá #44812a và đỏ #bb2f2e dựng thành nét đầu tròn khớp với nguồn (IoU khoảng 0.91). HANOI STOCK EXCHANGE dùng DIN Condensed Bold làm dày thêm 0.5, chữ Λ không có gạch ngang làm từ chữ V lật; dòng SỞ GIAO DỊCH CHỨNG KHOÁN HÀ NỘI dùng Arial. Chữ #231f20 chìm trên nền tối."
+  },
+  {
+    "id": "vdsc",
+    "name": "Rồng Việt (VDSC)",
+    "group": "Chứng khoán",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.vdsc.com.vn/assets/images/home-page/logo-header.webp",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/vdsc.svg",
+      "tile": "logos/tai-chinh/vdsc-tile.svg"
+    },
+    "notes": "Redrawn by hand as vector from the official logo (2026-12) and checked side by side with the source. Simplified where noted below; approved by Rin on 2026-12-17. Bố cục theo bản 400 px, hình học đồ từ bản 1200 px, không vẽ slogan. RONG VIET đỏ #ed3030 (gạch xanh trên chữ E), SECURITIES #13a64b, đường tròn đỏ #ed3030. Rồng vàng đồ đủ dáng nhưng phần ánh kim được giản lược thành một gradient nhạt (#e5cb78 → #e2be68) cộng các nếp tối #b8892c."
+  },
+  {
     "id": "fpt-play",
     "name": "FPT Play",
     "group": "Giải trí",

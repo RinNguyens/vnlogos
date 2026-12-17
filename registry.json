@@ -398,6 +398,18 @@
       ]
     },
     {
+      "name": "agriseco",
+      "type": "registry:component",
+      "title": "Agriseco logo",
+      "description": "Agriseco shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/agriseco.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ahamove",
       "type": "registry:component",
       "title": "Ahamove logo",
@@ -3038,6 +3050,18 @@
       ]
     },
     {
+      "name": "bsc",
+      "type": "registry:component",
+      "title": "BSC logo",
+      "description": "BSC shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bsc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bsmart",
       "type": "registry:component",
       "title": "B's Mart logo",
@@ -3333,6 +3357,18 @@
       "files": [
         {
           "path": "registry/bvbh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bvsc",
+      "type": "registry:component",
+      "title": "BVSC logo",
+      "description": "BVSC shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bvsc.tsx",
           "type": "registry:component"
         }
       ]
@@ -11150,6 +11186,18 @@
       ]
     },
     {
+      "name": "hnx",
+      "type": "registry:component",
+      "title": "HNX logo",
+      "description": "HNX shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/hnx.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ho-ba-be-icon",
       "type": "registry:component",
       "title": "Hồ Ba Bể line icon",
@@ -15333,6 +15381,18 @@
       "files": [
         {
           "path": "registry/mazda.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mb-life",
+      "type": "registry:component",
+      "title": "MB Life logo",
+      "description": "MB Life shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/mb-life.tsx",
           "type": "registry:component"
         }
       ]
@@ -23330,6 +23390,18 @@
       ]
     },
     {
+      "name": "th-true-milk",
+      "type": "registry:component",
+      "title": "TH true MILK logo",
+      "description": "TH true MILK shows up on Vietnamese card statements under food & drinks. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/th-true-milk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "thac-ban-gioc-icon",
       "type": "registry:component",
       "title": "Thác Bản Giốc line icon",
@@ -25605,6 +25677,30 @@
       "files": [
         {
           "path": "registry/vcbneo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vcbs",
+      "type": "registry:component",
+      "title": "VCBS logo",
+      "description": "VCBS shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vcbs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vdsc",
+      "type": "registry:component",
+      "title": "Rồng Việt (VDSC) logo",
+      "description": "Rồng Việt (VDSC) shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vdsc.tsx",
           "type": "registry:component"
         }
       ]
