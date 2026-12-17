@@ -6801,5 +6801,605 @@
     "category": "Electronics & appliances",
     "global": true,
     "website": "https://www.fujifilm.com/vn/"
+  },
+  {
+    "id": "airasia",
+    "name": "AirAsia",
+    "mark": "AA",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [
+      "air asia"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.airasia.com/"
+  },
+  {
+    "id": "singapore-airlines",
+    "name": "Singapore Airlines",
+    "mark": "SIA",
+    "background": "#FFFFFF",
+    "foreground": "#1D4886",
+    "aliases": [
+      "singaporeair",
+      "singapore air"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.singaporeair.com/"
+  },
+  {
+    "id": "korean-air",
+    "name": "Korean Air",
+    "mark": "KA",
+    "background": "#FFFFFF",
+    "foreground": "#051766",
+    "aliases": [
+      "koreanair"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.koreanair.com/"
+  },
+  {
+    "id": "emirates",
+    "name": "Emirates",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#D71A21",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "notWith": [
+      "nbd",
+      "bank"
+    ],
+    "website": "https://www.emirates.com/"
+  },
+  {
+    "id": "qatar-airways",
+    "name": "Qatar Airways",
+    "mark": "QA",
+    "background": "#FFFFFF",
+    "foreground": "#5C0632",
+    "aliases": [
+      "qatarairways"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.qatarairways.com/"
+  },
+  {
+    "id": "cathay-pacific",
+    "name": "Cathay Pacific",
+    "mark": "CP",
+    "background": "#FFFFFF",
+    "foreground": "#005D63",
+    "aliases": [
+      "cathay"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.cathaypacific.com/"
+  },
+  {
+    "id": "ana",
+    "name": "ANA (All Nippon Airways)",
+    "mark": "ANA",
+    "background": "#FFFFFF",
+    "foreground": "#223F9A",
+    "aliases": [
+      "all nippon airways",
+      "all nippon"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.ana.co.jp/"
+  },
+  {
+    "id": "japan-airlines",
+    "name": "Japan Airlines",
+    "mark": "JAL",
+    "background": "#FFFFFF",
+    "foreground": "#CC0000",
+    "aliases": [
+      "jal",
+      "japan air lines"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.jal.com/"
+  },
+  {
+    "id": "thai-airways",
+    "name": "Thai Airways",
+    "mark": "TG",
+    "background": "#FFFFFF",
+    "foreground": "#370E62",
+    "aliases": [
+      "thai airways international",
+      "thaiairways"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.thaiairways.com/"
+  },
+  {
+    "id": "scoot",
+    "name": "Scoot",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#1D1D1B",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.flyscoot.com/"
+  },
+  {
+    "id": "booking-com",
+    "name": "Booking.com",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#273B7D",
+    "aliases": [
+      "bookingcom"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.booking.com/"
+  },
+  {
+    "id": "agoda",
+    "name": "Agoda",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.agoda.com/"
+  },
+  {
+    "id": "klook",
+    "name": "Klook",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#FF5B00",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.klook.com/"
+  },
+  {
+    "id": "expedia",
+    "name": "Expedia",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.expedia.com/"
+  },
+  {
+    "id": "trip-com",
+    "name": "Trip.com",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#047BC1",
+    "aliases": [
+      "tripcom"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.trip.com/"
+  },
+  {
+    "id": "marriott",
+    "name": "Marriott",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "marriott international",
+      "marriott bonvoy"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.marriott.com/"
+  },
+  {
+    "id": "hilton",
+    "name": "Hilton",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "hilton hotels"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "notWith": [
+      "paris"
+    ],
+    "website": "https://www.hilton.com/"
+  },
+  {
+    "id": "accor",
+    "name": "Accor",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#A88054",
+    "aliases": [
+      "accorhotels",
+      "accor hotels"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://all.accor.com/"
+  },
+  {
+    "id": "ihg",
+    "name": "IHG Hotels & Resorts",
+    "mark": "IHG",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "ihg hotels",
+      "intercontinental hotels group"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.ihg.com/"
+  },
+  {
+    "id": "disney-plus",
+    "name": "Disney+",
+    "mark": "D+",
+    "background": "#FFFFFF",
+    "foreground": "#316777",
+    "aliases": [
+      "disney plus",
+      "disneyplus"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "notWith": [
+      "store",
+      "resort",
+      "world"
+    ],
+    "website": "https://www.disneyplus.com/"
+  },
+  {
+    "id": "hbo",
+    "name": "HBO",
+    "mark": "HBO",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "hbo go",
+      "hbo max"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.hbo.com/"
+  },
+  {
+    "id": "prime-video",
+    "name": "Prime Video",
+    "mark": "PV",
+    "background": "#FFFFFF",
+    "foreground": "#0779FF",
+    "aliases": [
+      "primevideo",
+      "amazon prime video"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.primevideo.com/"
+  },
+  {
+    "id": "apple-tv",
+    "name": "Apple TV",
+    "mark": "TV",
+    "background": "#FFFFFF",
+    "foreground": "#0D0D0D",
+    "aliases": [
+      "appletv",
+      "apple tv plus"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://tv.apple.com/"
+  },
+  {
+    "id": "iqiyi",
+    "name": "iQIYI",
+    "mark": "iQ",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "iq com"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.iq.com/"
+  },
+  {
+    "id": "wetv",
+    "name": "WeTV",
+    "mark": "WT",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "we tv"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://wetv.vip/"
+  },
+  {
+    "id": "xbox",
+    "name": "Xbox",
+    "mark": "X",
+    "background": "#FFFFFF",
+    "foreground": "#3A8300",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.xbox.com/"
+  },
+  {
+    "id": "nintendo",
+    "name": "Nintendo",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#E60012",
+    "aliases": [
+      "nintendo eshop"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.nintendo.com/"
+  },
+  {
+    "id": "riot-games",
+    "name": "Riot Games",
+    "mark": "RG",
+    "background": "#FFFFFF",
+    "foreground": "#EB0029",
+    "aliases": [
+      "riotgames",
+      "riot"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.riotgames.com/"
+  },
+  {
+    "id": "garena",
+    "name": "Garena",
+    "mark": "G",
+    "background": "#FFFFFF",
+    "foreground": "#E41E26",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.garena.vn/"
+  },
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "mark": "MC",
+    "background": "#FFFFFF",
+    "foreground": "#998F8B",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.minecraft.net/"
+  },
+  {
+    "id": "deezer",
+    "name": "Deezer",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#A238FF",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.deezer.com/"
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#FF6201",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "notWith": [
+      "cafe",
+      "coffee"
+    ],
+    "website": "https://www.amazon.com/"
+  },
+  {
+    "id": "aliexpress",
+    "name": "AliExpress",
+    "mark": "AE",
+    "background": "#FFFFFF",
+    "foreground": "#FD2751",
+    "aliases": [
+      "ali express"
+    ],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.aliexpress.com/"
+  },
+  {
+    "id": "taobao",
+    "name": "Taobao",
+    "mark": "TB",
+    "background": "#FFFFFF",
+    "foreground": "#F5812A",
+    "aliases": [
+      "tao bao"
+    ],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.taobao.com/"
+  },
+  {
+    "id": "temu",
+    "name": "Temu",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#FB7701",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.temu.com/"
+  },
+  {
+    "id": "ikea",
+    "name": "IKEA",
+    "mark": "IK",
+    "background": "#FFFFFF",
+    "foreground": "#0058AB",
+    "aliases": [],
+    "category": "Furniture",
+    "global": true,
+    "website": "https://www.ikea.com/"
+  },
+  {
+    "id": "costco",
+    "name": "Costco",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#005DAA",
+    "aliases": [
+      "costco wholesale"
+    ],
+    "category": "Supermarkets",
+    "global": true,
+    "website": "https://www.costco.com/"
+  },
+  {
+    "id": "walmart",
+    "name": "Walmart",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#007DC3",
+    "aliases": [
+      "wal mart"
+    ],
+    "category": "Supermarkets",
+    "global": true,
+    "website": "https://www.walmart.com/"
+  },
+  {
+    "id": "daiso",
+    "name": "Daiso",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#E4007F",
+    "aliases": [
+      "daiso japan"
+    ],
+    "category": "Furniture",
+    "global": true,
+    "website": "https://www.daiso-sangyo.co.jp/"
+  },
+  {
+    "id": "miniso",
+    "name": "Miniso",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [],
+    "category": "Furniture",
+    "global": true,
+    "website": "https://www.miniso.com/"
+  },
+  {
+    "id": "sephora",
+    "name": "Sephora",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Pharmacy & beauty",
+    "global": true,
+    "website": "https://www.sephora.com/"
+  },
+  {
+    "id": "line",
+    "name": "LINE",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#06C755",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "notWith": [
+      "hot",
+      "sky",
+      "air",
+      "on",
+      "time"
+    ],
+    "website": "https://line.me/"
+  },
+  {
+    "id": "kakaotalk",
+    "name": "KakaoTalk",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "kakao talk",
+      "kakao"
+    ],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://www.kakaocorp.com/"
+  },
+  {
+    "id": "viber",
+    "name": "Viber",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#655CAC",
+    "aliases": [
+      "rakuten viber"
+    ],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://www.viber.com/"
+  },
+  {
+    "id": "tinder",
+    "name": "Tinder",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#CD130A",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://tinder.com/"
+  },
+  {
+    "id": "bumble",
+    "name": "Bumble",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#3B3B3B",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://bumble.com/"
   }
 ]
