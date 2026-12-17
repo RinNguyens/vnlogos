@@ -6100,5 +6100,648 @@
     ],
     "category": "Software & apps",
     "website": "https://zenlove.me/"
+  },
+  {
+    "id": "fpt-play",
+    "name": "FPT Play",
+    "mark": "FP",
+    "background": "#FFFFFF",
+    "foreground": "#FF6400",
+    "aliases": [
+      "fptplay"
+    ],
+    "category": "Entertainment",
+    "website": "https://fptplay.vn/"
+  },
+  {
+    "id": "nike",
+    "name": "Nike",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.nike.com/vn/"
+  },
+  {
+    "id": "adidas",
+    "name": "Adidas",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.adidas.com.vn/"
+  },
+  {
+    "id": "puma",
+    "name": "Puma",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://vn.puma.com/"
+  },
+  {
+    "id": "new-balance",
+    "name": "New Balance",
+    "mark": "NB",
+    "background": "#FFFFFF",
+    "foreground": "#E21836",
+    "aliases": [
+      "newbalance"
+    ],
+    "category": "Fashion",
+    "website": "https://www.newbalance.com/"
+  },
+  {
+    "id": "converse",
+    "name": "Converse",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.converse.com/"
+  },
+  {
+    "id": "vans",
+    "name": "Vans",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#D51920",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.vans.com/"
+  },
+  {
+    "id": "skechers",
+    "name": "Skechers",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#343E5F",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.skechers.com/"
+  },
+  {
+    "id": "asics",
+    "name": "ASICS",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#000066",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.asics.com/"
+  },
+  {
+    "id": "zara",
+    "name": "Zara",
+    "mark": "Z",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.zara.com/vn/"
+  },
+  {
+    "id": "h-and-m",
+    "name": "H&M",
+    "mark": "H&M",
+    "background": "#FFFFFF",
+    "foreground": "#CC071E",
+    "aliases": [
+      "h&m",
+      "h and m",
+      "hm",
+      "h m"
+    ],
+    "category": "Fashion",
+    "website": "https://www2.hm.com/"
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "notWith": [
+      "sinh to",
+      "nuoc ep"
+    ],
+    "website": "https://shop.mango.com/"
+  },
+  {
+    "id": "decathlon",
+    "name": "Decathlon",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#3642B8",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.decathlon.vn/"
+  },
+  {
+    "id": "under-armour",
+    "name": "Under Armour",
+    "mark": "UA",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "underarmour",
+      "under armor"
+    ],
+    "category": "Fashion",
+    "website": "https://www.underarmour.com/"
+  },
+  {
+    "id": "chanel",
+    "name": "Chanel",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.chanel.com/"
+  },
+  {
+    "id": "prada",
+    "name": "Prada",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.prada.com/"
+  },
+  {
+    "id": "casio",
+    "name": "Casio",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#003296",
+    "aliases": [],
+    "category": "Fashion",
+    "website": "https://www.casio.com/"
+  },
+  {
+    "id": "pandora",
+    "name": "Pandora",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Jewelry",
+    "notWith": [
+      "radio",
+      "music"
+    ],
+    "website": "https://pandora.net/"
+  },
+  {
+    "id": "coca-cola",
+    "name": "Coca-Cola",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#E61D2B",
+    "aliases": [
+      "coca cola",
+      "cocacola",
+      "coke"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.coca-cola.com/vn/"
+  },
+  {
+    "id": "pepsi",
+    "name": "Pepsi",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#FF1400",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.pepsi.com/"
+  },
+  {
+    "id": "red-bull",
+    "name": "Red Bull",
+    "mark": "RB",
+    "background": "#FFFFFF",
+    "foreground": "#D2003C",
+    "aliases": [
+      "redbull"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.redbull.com/"
+  },
+  {
+    "id": "nestle",
+    "name": "Nestlé",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#939CA1",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.nestle.com.vn/"
+  },
+  {
+    "id": "lipton",
+    "name": "Lipton",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#D6271C",
+    "aliases": [],
+    "category": "Food & drinks",
+    "website": "https://www.lipton.com/"
+  },
+  {
+    "id": "kitkat",
+    "name": "KitKat",
+    "mark": "KK",
+    "background": "#FFFFFF",
+    "foreground": "#BB1122",
+    "aliases": [
+      "kit kat"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.kitkat.com/"
+  },
+  {
+    "id": "baskin-robbins",
+    "name": "Baskin-Robbins",
+    "mark": "BR",
+    "background": "#FFFFFF",
+    "foreground": "#F05097",
+    "aliases": [
+      "baskin robbins",
+      "baskinrobbins"
+    ],
+    "category": "Food & drinks",
+    "website": "https://www.baskinrobbins.com/"
+  },
+  {
+    "id": "nissan",
+    "name": "Nissan",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.nissan.com.vn/"
+  },
+  {
+    "id": "mitsubishi",
+    "name": "Mitsubishi Motors",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#E60013",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.mitsubishi-motors.com.vn/"
+  },
+  {
+    "id": "bmw",
+    "name": "BMW",
+    "mark": "BMW",
+    "background": "#FFFFFF",
+    "foreground": "#0166B1",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.bmw.vn/"
+  },
+  {
+    "id": "audi",
+    "name": "Audi",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.audi.vn/"
+  },
+  {
+    "id": "lexus",
+    "name": "Lexus",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.lexus.com.vn/"
+  },
+  {
+    "id": "porsche",
+    "name": "Porsche",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.porsche.com/"
+  },
+  {
+    "id": "volkswagen",
+    "name": "Volkswagen",
+    "mark": "VW",
+    "background": "#FFFFFF",
+    "foreground": "#001E50",
+    "aliases": [
+      "vw"
+    ],
+    "category": "Cars & motorbikes",
+    "website": "https://www.volkswagen.vn/"
+  },
+  {
+    "id": "peugeot",
+    "name": "Peugeot",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.peugeotvietnam.vn/"
+  },
+  {
+    "id": "tesla",
+    "name": "Tesla",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#E82127",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.tesla.com/"
+  },
+  {
+    "id": "chevrolet",
+    "name": "Chevrolet",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#141414",
+    "aliases": [
+      "chevy"
+    ],
+    "category": "Cars & motorbikes",
+    "website": "https://www.chevrolet.com/"
+  },
+  {
+    "id": "subaru",
+    "name": "Subaru",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.subaru.vn/"
+  },
+  {
+    "id": "volvo",
+    "name": "Volvo Cars",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "volvo"
+    ],
+    "category": "Cars & motorbikes",
+    "notWith": [
+      "truck",
+      "trucks",
+      "bus"
+    ],
+    "website": "https://www.volvocars.com/vn/"
+  },
+  {
+    "id": "mg",
+    "name": "MG",
+    "mark": "MG",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "mg motor"
+    ],
+    "category": "Cars & motorbikes",
+    "website": "https://mgvietnam.com.vn/"
+  },
+  {
+    "id": "ducati",
+    "name": "Ducati",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#E32431",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.ducati.com/"
+  },
+  {
+    "id": "vespa",
+    "name": "Vespa",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#2E3192",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.vespa.com/"
+  },
+  {
+    "id": "michelin",
+    "name": "Michelin",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#27509B",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.michelin.com.vn/"
+  },
+  {
+    "id": "bridgestone",
+    "name": "Bridgestone",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#E60012",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "website": "https://www.bridgestone.com.vn/"
+  },
+  {
+    "id": "huawei",
+    "name": "Huawei",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#232527",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://consumer.huawei.com/vn/"
+  },
+  {
+    "id": "oppo",
+    "name": "OPPO",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#006B33",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.oppo.com/vn/"
+  },
+  {
+    "id": "vivo",
+    "name": "vivo",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#415FFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "notWith": [
+      "city"
+    ],
+    "website": "https://www.vivo.com/vn"
+  },
+  {
+    "id": "oneplus",
+    "name": "OnePlus",
+    "mark": "1+",
+    "background": "#FFFFFF",
+    "foreground": "#F50514",
+    "aliases": [
+      "one plus"
+    ],
+    "category": "Electronics & appliances",
+    "website": "https://www.oneplus.com/"
+  },
+  {
+    "id": "nokia",
+    "name": "Nokia",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#005AFF",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.nokia.com/"
+  },
+  {
+    "id": "motorola",
+    "name": "Motorola",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.motorola.com/"
+  },
+  {
+    "id": "honor",
+    "name": "Honor",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.honor.com/vn/"
+  },
+  {
+    "id": "garmin",
+    "name": "Garmin",
+    "mark": "G",
+    "background": "#FFFFFF",
+    "foreground": "#007CC2",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.garmin.com.vn/"
+  },
+  {
+    "id": "jbl",
+    "name": "JBL",
+    "mark": "JBL",
+    "background": "#FFFFFF",
+    "foreground": "#FF3300",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.jbl.com/"
+  },
+  {
+    "id": "bose",
+    "name": "Bose",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.bose.com/"
+  },
+  {
+    "id": "sennheiser",
+    "name": "Sennheiser",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.sennheiser.com/"
+  },
+  {
+    "id": "anker",
+    "name": "Anker",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.anker.com/"
+  },
+  {
+    "id": "razer",
+    "name": "Razer",
+    "mark": "R",
+    "background": "#17120E",
+    "foreground": "#00FF00",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.razer.com/"
+  },
+  {
+    "id": "gopro",
+    "name": "GoPro",
+    "mark": "GP",
+    "background": "#FFFFFF",
+    "foreground": "#00ADEF",
+    "aliases": [
+      "go pro"
+    ],
+    "category": "Electronics & appliances",
+    "website": "https://gopro.com/"
+  },
+  {
+    "id": "dji",
+    "name": "DJI",
+    "mark": "DJI",
+    "background": "#FFFFFF",
+    "foreground": "#0971CE",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.dji.com/vn"
+  },
+  {
+    "id": "nikon",
+    "name": "Nikon",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "website": "https://www.nikon.com/"
+  },
+  {
+    "id": "fujifilm",
+    "name": "Fujifilm",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#ED1A3A",
+    "aliases": [
+      "fuji film"
+    ],
+    "category": "Electronics & appliances",
+    "website": "https://www.fujifilm.com/vn/"
   }
 ]
