@@ -27,6 +27,10 @@ const GROUPS: { id: string; cats: string[]; en: string; vi: string }[] = [
   { id: "food", cats: ["Food & drinks", "Consumer goods"], en: "Food & drinks", vi: "Đồ uống & thực phẩm" },
   { id: "cars", cats: ["Cars & motorbikes"], en: "Cars & motorbikes", vi: "Ô tô & xe máy" },
   { id: "electronics", cats: ["Electronics & appliances", "Computers", "Telecom"], en: "Phones & electronics", vi: "Điện thoại & điện tử" },
+  { id: "travel", cats: ["Fuel & travel"], en: "Airlines, travel & hotels", vi: "Hàng không, du lịch & khách sạn" },
+  { id: "entertainment", cats: ["Entertainment"], en: "Streaming & games", vi: "Phim, nhạc & game" },
+  { id: "shopping", cats: ["E-commerce", "Supermarkets", "Furniture", "Pharmacy & beauty"], en: "Shopping", vi: "Mua sắm" },
+  { id: "chat", cats: ["Social & ads"], en: "Chat & dating", vi: "Nhắn tin & hẹn hò" },
 ]
 
 type Group = { id: string; cat: string; label: Record<Lang, string>; list: Brand[]; local: number }
@@ -56,8 +60,8 @@ function words(lang: Lang) {
     title: t(`International brand logos: ${N} brands seen in Vietnam (SVG, PNG) · vnlogos`, `Logo thương hiệu quốc tế: ${N} thương hiệu người Việt hay gặp (SVG, PNG) · vnlogos`),
     h1: t("International brands Vietnam sees every day", "Thương hiệu quốc tế người Việt gặp mỗi ngày"),
     desc: t(
-      `Nike shoes, a BMW, an OPPO phone, a can of Coca-Cola. ${N} international brands, each a square tile on the brand's main colour, as SVG and PNG, ready for React, Vue, Svelte, Python and the CLI like the Vietnamese logos.`,
-      `Giày Nike, xe BMW, điện thoại OPPO, lon Coca-Cola. ${N} thương hiệu quốc tế, mỗi logo là một ô vuông trên màu chính của thương hiệu, tải được SVG và PNG, dùng được trong React, Vue, Svelte, Python và CLI như các logo Việt Nam.`),
+      `Nike shoes, a BMW, an OPPO phone, a can of Coca-Cola, a flight on AirAsia, a room on Agoda. ${N} international brands, each a square tile on the brand's main colour, as SVG and PNG, ready for React, Vue, Svelte, Python and the CLI like the Vietnamese logos.`,
+      `Giày Nike, xe BMW, điện thoại OPPO, lon Coca-Cola, chuyến bay AirAsia, phòng đặt trên Agoda. ${N} thương hiệu quốc tế, mỗi logo là một ô vuông trên màu chính của thương hiệu, tải được SVG và PNG, dùng được trong React, Vue, Svelte, Python và CLI như các logo Việt Nam.`),
   }
 }
 
@@ -119,7 +123,7 @@ function GlobalPage() {
 
         <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-7">
           <div className="min-w-0 flex-[1_1_520px]">
-            <span className="eyebrow">{t(`New · Batch 1 · ${N} logos`, `Mới · Đợt 1 · ${N} logo`)}</span>
+            <span className="eyebrow">{t(`New · Batch 2 · ${N} logos`, `Mới · Đợt 2 · ${N} logo`)}</span>
             <h1 className="mt-3 mb-3 max-w-[14em] text-[clamp(34px,4.4vw,50px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">{w.h1}</h1>
             <p className="max-w-[38em] text-[15.5px] text-muted-foreground">{w.desc}</p>
           </div>
@@ -191,7 +195,7 @@ function GlobalPage() {
           <div className="min-w-0 flex-[1_1_420px]">
             <h2 className="text-[19px] font-semibold tracking-[-0.02em]">{t("Missing a brand you need?", "Thiếu thương hiệu bạn cần?")}</h2>
             <p className="mt-1.5 max-w-[40em] text-[14px] text-muted-foreground">
-              {t("Batch 2 is on the way. Send the brand's name and it goes into the next batch.", "Đợt 2 đang chuẩn bị. Gửi tên thương hiệu, mình xếp vào đợt gần nhất.")}
+              {t("Send the brand's name and it goes into the next batch.", "Gửi tên thương hiệu, mình xếp vào đợt gần nhất.")}
             </p>
           </div>
           <Button asChild className="h-11 px-5">
