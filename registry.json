@@ -401,7 +401,7 @@
       "name": "aia-vietnam",
       "type": "registry:component",
       "title": "AIA Việt Nam logo",
-      "description": "AIA Việt Nam shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "AIA Việt Nam shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/aia-vietnam.tsx",
@@ -2321,7 +2321,7 @@
       "name": "bao-minh",
       "type": "registry:component",
       "title": "Bảo Minh logo",
-      "description": "Bảo Minh shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Bảo Minh shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bao-minh.tsx",
@@ -5993,7 +5993,7 @@
       "name": "dai-ichi-life",
       "type": "registry:component",
       "title": "Dai-ichi Life Việt Nam logo",
-      "description": "Dai-ichi Life Việt Nam shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Dai-ichi Life Việt Nam shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/dai-ichi-life.tsx",
@@ -8933,7 +8933,7 @@
       "name": "fwd-vietnam",
       "type": "registry:component",
       "title": "FWD Việt Nam logo",
-      "description": "FWD Việt Nam shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "FWD Việt Nam shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/fwd-vietnam.tsx",
@@ -11657,7 +11657,7 @@
       "name": "hsc",
       "type": "registry:component",
       "title": "HSC logo",
-      "description": "HSC shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "HSC shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/hsc.tsx",
@@ -15221,7 +15221,7 @@
       "name": "mbs",
       "type": "registry:component",
       "title": "MBS logo",
-      "description": "MBS shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "MBS shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/mbs.tsx",
@@ -15821,7 +15821,7 @@
       "name": "mirae-asset",
       "type": "registry:component",
       "title": "Mirae Asset Việt Nam logo",
-      "description": "Mirae Asset Việt Nam shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Mirae Asset Việt Nam shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/mirae-asset.tsx",
@@ -19037,7 +19037,7 @@
       "name": "pjico",
       "type": "registry:component",
       "title": "PJICO logo",
-      "description": "PJICO shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "PJICO shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/pjico.tsx",
@@ -19517,7 +19517,7 @@
       "name": "prudential-vietnam",
       "type": "registry:component",
       "title": "Prudential Việt Nam logo",
-      "description": "Prudential Việt Nam shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Prudential Việt Nam shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/prudential-vietnam.tsx",
@@ -20897,7 +20897,7 @@
       "name": "saladin",
       "type": "registry:component",
       "title": "Saladin logo",
-      "description": "Saladin shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Saladin shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/saladin.tsx",
@@ -22025,7 +22025,7 @@
       "name": "ssi",
       "type": "registry:component",
       "title": "SSI logo",
-      "description": "SSI shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "SSI shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/ssi.tsx",
@@ -22925,7 +22925,7 @@
       "name": "tcbs",
       "type": "registry:component",
       "title": "TCBS logo",
-      "description": "TCBS shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "TCBS shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/tcbs.tsx",
@@ -25577,7 +25577,7 @@
       "name": "vietcap",
       "type": "registry:component",
       "title": "Vietcap logo",
-      "description": "Vietcap shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Vietcap shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vietcap.tsx",
@@ -26357,7 +26357,7 @@
       "name": "vps",
       "type": "registry:component",
       "title": "VPS logo",
-      "description": "VPS shows up on Vietnamese card statements under finance & investing. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "VPS shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/vps.tsx",

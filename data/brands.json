@@ -5220,85 +5220,6 @@
     "website": "https://vnvc.vn/"
   },
   {
-    "id": "aia-vietnam",
-    "name": "AIA Việt Nam",
-    "mark": "AIA",
-    "background": "#FFFFFF",
-    "foreground": "#D31145",
-    "aliases": [
-      "aia"
-    ],
-    "category": "Finance & investing",
-    "website": "https://www.aia.com.vn/"
-  },
-  {
-    "id": "bao-minh",
-    "name": "Bảo Minh",
-    "mark": "BM",
-    "background": "#FFFFFF",
-    "foreground": "#EC2028",
-    "aliases": [],
-    "category": "Finance & investing",
-    "website": "https://baominh.com.vn/"
-  },
-  {
-    "id": "dai-ichi-life",
-    "name": "Dai-ichi Life Việt Nam",
-    "mark": "D",
-    "background": "#FFFFFF",
-    "foreground": "#111111",
-    "aliases": [
-      "dai ichi",
-      "daiichi"
-    ],
-    "category": "Finance & investing",
-    "website": "https://daiichilife.com.vn/"
-  },
-  {
-    "id": "fwd-vietnam",
-    "name": "FWD Việt Nam",
-    "mark": "FWD",
-    "background": "#FFFFFF",
-    "foreground": "#EE7623",
-    "aliases": [
-      "fwd"
-    ],
-    "category": "Finance & investing",
-    "website": "https://www.fwd.com.vn/"
-  },
-  {
-    "id": "pjico",
-    "name": "PJICO",
-    "mark": "P",
-    "background": "#FFFFFF",
-    "foreground": "#002B70",
-    "aliases": [],
-    "category": "Finance & investing",
-    "website": "https://www.pjico.com.vn/"
-  },
-  {
-    "id": "prudential-vietnam",
-    "name": "Prudential Việt Nam",
-    "mark": "P",
-    "background": "#FFFFFF",
-    "foreground": "#DA291C",
-    "aliases": [
-      "prudential"
-    ],
-    "category": "Finance & investing",
-    "website": "https://www.prudential.com.vn/"
-  },
-  {
-    "id": "saladin",
-    "name": "Saladin",
-    "mark": "S",
-    "background": "#FFFFFF",
-    "foreground": "#14C560",
-    "aliases": [],
-    "category": "Finance & investing",
-    "website": "https://saladin.vn/"
-  },
-  {
     "id": "f88",
     "name": "F88",
     "mark": "F88",
@@ -5347,36 +5268,6 @@
     "website": "https://www.homecredit.vn/"
   },
   {
-    "id": "hsc",
-    "name": "HSC",
-    "mark": "HSC",
-    "background": "#FFFFFF",
-    "foreground": "#074B9B",
-    "aliases": [],
-    "category": "Finance & investing",
-    "website": "https://www.hsc.com.vn/"
-  },
-  {
-    "id": "mbs",
-    "name": "MBS",
-    "mark": "MBS",
-    "background": "#FFFFFF",
-    "foreground": "#E82C45",
-    "aliases": [],
-    "category": "Finance & investing",
-    "website": "https://mbs.com.vn/"
-  },
-  {
-    "id": "mirae-asset",
-    "name": "Mirae Asset Việt Nam",
-    "mark": "MA",
-    "background": "#FFFFFF",
-    "foreground": "#003F7E",
-    "aliases": [],
-    "category": "Finance & investing",
-    "website": "https://masvn.com/"
-  },
-  {
     "id": "napas",
     "name": "NAPAS",
     "mark": "N",
@@ -5387,13 +5278,122 @@
     "website": "https://www.napas.com.vn/"
   },
   {
+    "id": "aia-vietnam",
+    "name": "AIA Việt Nam",
+    "mark": "AIA",
+    "background": "#FFFFFF",
+    "foreground": "#D31145",
+    "aliases": [
+      "aia"
+    ],
+    "category": "Insurance",
+    "website": "https://www.aia.com.vn/"
+  },
+  {
+    "id": "bao-minh",
+    "name": "Bảo Minh",
+    "mark": "BM",
+    "background": "#FFFFFF",
+    "foreground": "#EC2028",
+    "aliases": [],
+    "category": "Insurance",
+    "website": "https://baominh.com.vn/"
+  },
+  {
+    "id": "dai-ichi-life",
+    "name": "Dai-ichi Life Việt Nam",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "dai ichi",
+      "daiichi"
+    ],
+    "category": "Insurance",
+    "website": "https://daiichilife.com.vn/"
+  },
+  {
+    "id": "fwd-vietnam",
+    "name": "FWD Việt Nam",
+    "mark": "FWD",
+    "background": "#FFFFFF",
+    "foreground": "#EE7623",
+    "aliases": [
+      "fwd"
+    ],
+    "category": "Insurance",
+    "website": "https://www.fwd.com.vn/"
+  },
+  {
+    "id": "pjico",
+    "name": "PJICO",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#002B70",
+    "aliases": [],
+    "category": "Insurance",
+    "website": "https://www.pjico.com.vn/"
+  },
+  {
+    "id": "prudential-vietnam",
+    "name": "Prudential Việt Nam",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#DA291C",
+    "aliases": [
+      "prudential"
+    ],
+    "category": "Insurance",
+    "website": "https://www.prudential.com.vn/"
+  },
+  {
+    "id": "saladin",
+    "name": "Saladin",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#14C560",
+    "aliases": [],
+    "category": "Insurance",
+    "website": "https://saladin.vn/"
+  },
+  {
+    "id": "hsc",
+    "name": "HSC",
+    "mark": "HSC",
+    "background": "#FFFFFF",
+    "foreground": "#074B9B",
+    "aliases": [],
+    "category": "Securities",
+    "website": "https://www.hsc.com.vn/"
+  },
+  {
+    "id": "mbs",
+    "name": "MBS",
+    "mark": "MBS",
+    "background": "#FFFFFF",
+    "foreground": "#E82C45",
+    "aliases": [],
+    "category": "Securities",
+    "website": "https://mbs.com.vn/"
+  },
+  {
+    "id": "mirae-asset",
+    "name": "Mirae Asset Việt Nam",
+    "mark": "MA",
+    "background": "#FFFFFF",
+    "foreground": "#003F7E",
+    "aliases": [],
+    "category": "Securities",
+    "website": "https://masvn.com/"
+  },
+  {
     "id": "ssi",
     "name": "SSI",
     "mark": "SSI",
     "background": "#FFFFFF",
     "foreground": "#E22127",
     "aliases": [],
-    "category": "Finance & investing",
+    "category": "Securities",
     "website": "https://www.ssi.com.vn/"
   },
   {
@@ -5403,7 +5403,7 @@
     "background": "#FFFFFF",
     "foreground": "#EA2027",
     "aliases": [],
-    "category": "Finance & investing",
+    "category": "Securities",
     "website": "https://tcbs.com.vn/"
   },
   {
@@ -5413,7 +5413,7 @@
     "background": "#FFFFFF",
     "foreground": "#000000",
     "aliases": [],
-    "category": "Finance & investing",
+    "category": "Securities",
     "website": "https://www.vietcap.com.vn/"
   },
   {
@@ -5423,7 +5423,7 @@
     "background": "#FFFFFF",
     "foreground": "#8B27EB",
     "aliases": [],
-    "category": "Finance & investing",
+    "category": "Securities",
     "website": "https://vps.com.vn/",
     "notWith": [
       "server",

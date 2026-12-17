@@ -5597,7 +5597,7 @@
   {
     "id": "aia-vietnam",
     "name": "AIA Việt Nam",
-    "group": "Tài chính & đầu tư",
+    "group": "Bảo hiểm",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.aia.com.vn/content/dam/group-wise/images/system/icons/aia-logo-red.svg",
@@ -5611,7 +5611,7 @@
   {
     "id": "bao-minh",
     "name": "Bảo Minh",
-    "group": "Tài chính & đầu tư",
+    "group": "Bảo hiểm",
     "status": "ok",
     "method": "redrawn",
     "source": "https://baominh.com.vn/uploads/source/header/logo-new.png",
@@ -5625,7 +5625,7 @@
   {
     "id": "dai-ichi-life",
     "name": "Dai-ichi Life Việt Nam",
-    "group": "Tài chính & đầu tư",
+    "group": "Bảo hiểm",
     "status": "ok",
     "method": "redrawn",
     "source": "https://daiichilife.com.vn/static/logo-lightmode.svg",
@@ -5639,7 +5639,7 @@
   {
     "id": "fwd-vietnam",
     "name": "FWD Việt Nam",
-    "group": "Tài chính & đầu tư",
+    "group": "Bảo hiểm",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.fwd.com.vn/images/v3/assets/bltca0b25cb8321936d/blt8ed1e84030496b86/63285097d15bbb65d3d4215c/FWDLogoD.svg",
@@ -5653,7 +5653,7 @@
   {
     "id": "pjico",
     "name": "PJICO",
-    "group": "Tài chính & đầu tư",
+    "group": "Bảo hiểm",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.pjico.com.vn/wp-content/uploads/2024/06/logo.png",
@@ -5667,7 +5667,7 @@
   {
     "id": "prudential-vietnam",
     "name": "Prudential Việt Nam",
-    "group": "Tài chính & đầu tư",
+    "group": "Bảo hiểm",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.prudential.com.vn/content/dam/prudential-aem-lbu/pva/vi_VN/hinh-anh/icon/Prudential-Logo.svg",
@@ -5681,7 +5681,7 @@
   {
     "id": "saladin",
     "name": "Saladin",
-    "group": "Tài chính & đầu tư",
+    "group": "Bảo hiểm",
     "status": "ok",
     "method": "redrawn",
     "source": "https://saladin.vn/",
@@ -5751,7 +5751,7 @@
   {
     "id": "hsc",
     "name": "HSC",
-    "group": "Tài chính & đầu tư",
+    "group": "Chứng khoán",
     "status": "ok",
     "method": "redrawn",
     "source": "https://storage.googleapis.com/hsc-cweb/email-template/logo-hsc.svg",
@@ -5765,7 +5765,7 @@
   {
     "id": "mbs",
     "name": "MBS",
-    "group": "Tài chính & đầu tư",
+    "group": "Chứng khoán",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.mbs.com.vn/wp-content/uploads/2025/02/logo.png",
@@ -5779,7 +5779,7 @@
   {
     "id": "mirae-asset",
     "name": "Mirae Asset Việt Nam",
-    "group": "Tài chính & đầu tư",
+    "group": "Chứng khoán",
     "status": "ok",
     "method": "redrawn",
     "source": "https://masvn.com/images/logo.svg",
@@ -5807,7 +5807,7 @@
   {
     "id": "ssi",
     "name": "SSI",
-    "group": "Tài chính & đầu tư",
+    "group": "Chứng khoán",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.ssi.com.vn/frontend/images/logo_lg.png",
@@ -5821,7 +5821,7 @@
   {
     "id": "tcbs",
     "name": "TCBS",
-    "group": "Tài chính & đầu tư",
+    "group": "Chứng khoán",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.tcbs.com.vn/wp-content/uploads/2025/10/logo-tcbs.png.webp",
@@ -5835,7 +5835,7 @@
   {
     "id": "vietcap",
     "name": "Vietcap",
-    "group": "Tài chính & đầu tư",
+    "group": "Chứng khoán",
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.vietcap.com.vn/assets/icons/logo-text.svg",
@@ -5849,7 +5849,7 @@
   {
     "id": "vps",
     "name": "VPS",
-    "group": "Tài chính & đầu tư",
+    "group": "Chứng khoán",
     "status": "ok",
     "method": "redrawn",
     "source": "https://vps.com.vn/_next/static/media/vps_logo.af6db381.png",
