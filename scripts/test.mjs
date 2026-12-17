@@ -129,6 +129,16 @@ for (const mod of [esm, cjs]) {
 const meta = JSON.parse(readFileSync(join(pkgDir, "dist/meta.json"), "utf8"));
 assert.equal(meta.brands.length, esm.brands.length);
 assert.equal(meta.dishes.length, esm.dishes.length);
+// International brands (vnlogos.com/global/) carry global: true through to the package and meta.json;
+// Vietnamese ones leave it out. FPT Play came in the same batch but is Vietnamese.
+{
+  const global = esm.brands.filter((b) => b.global);
+  assert.ok(global.length >= 58, "international brands");
+  assert.ok(esm.brands.every((b) => b.global === undefined || b.global === true), "global is true or left out");
+  for (const id of ["nike", "bmw", "oppo", "coca-cola", "pandora"]) assert.equal(esm.getBrand(id).global, true, `${id} is global`);
+  for (const id of ["fpt-play", "vinfast", "highlands", "gs25"]) assert.equal(esm.getBrand(id)?.global, undefined, `${id} is Vietnamese`);
+  assert.deepEqual(meta.brands.filter((b) => b.global).map((b) => b.id), global.map((b) => b.id), "meta.json keeps global");
+}
 console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inline exports`);
 
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by

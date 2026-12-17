@@ -2,18 +2,23 @@
 // has a page for "logo ngân hàng việt nam" or "logo cà phê" and every logo page a real parent in its
 // breadcrumb. The home Logos browser (#logos?cat=…) filters the same groups in place.
 import { createFileRoute, notFound } from "@tanstack/react-router"
+import { ArrowRightIcon } from "lucide-react"
 import { FRAME, PageHead, SEC } from "@/components/logo/parts"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, SITE, banks, brands, catBySlug, catHref, catName, catPages, dishes } from "@/lib/data"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, seo } from "@/lib/seo"
+import { cn } from "@/lib/utils"
 
+/** The group's logos: Vietnamese brands first, then the international ones (`global`, also on /global/). */
 function entriesOf(c: string): Entry[] {
   if (c === "Banks") return banks.map((e) => ({ kind: "bank", e }))
   if (c === "Dishes") return dishes.map((e) => ({ kind: "dish", e }))
-  return brands.filter((b) => b.category === c).map((e) => ({ kind: "brand", e }))
+  const list = brands.filter((b) => b.category === c)
+  return [...list.filter((b) => !b.global), ...list.filter((b) => b.global)].map((e) => ({ kind: "brand", e }))
 }
+const isGlobal = (x: Entry) => x.kind === "brand" && x.e.global === true
 /** Fewer logos than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
 const THIN = 3
 const names = (list: Entry[], n = 6) => list.slice(0, n).map((x) => x.e.name).join(", ")
@@ -34,6 +39,20 @@ function words(lang: Lang, c: string) {
       `${n} món ăn Việt Nam vẽ riêng cho vnlogos, mỗi món có một icon và một logo con dấu tròn: ${some} và nhiều món khác. SVG, giấy phép MIT, dùng miễn phí cho mọi dự án.`),
   }
   const name = catName(lang, c)
+  // A group with international brands (Nike in Fashion, BMW in Cars) says so: they are not "from Vietnam".
+  const g = list.filter(isGlobal), local = list.filter((x) => !isGlobal(x)), nl = local.length, ng = g.length
+  if (ng) {
+    const v = nl ? names(local) : names(g), w = names(g, 4)
+    return {
+      title: t(`${name} logos: ${n} Vietnamese and international brands (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()}: ${n} thương hiệu Việt Nam và quốc tế (SVG, PNG) · vnlogos`),
+      h1: t(`${name} logos`, `Logo ${name.toLowerCase()}`),
+      desc: nl
+        ? t(`Logos of ${nl} Vietnamese ${name.toLowerCase()} brands (${v}${nl > 6 ? " and more" : ""}) and ${ng} international ones sold here (${w}${ng > 4 ? "…" : ""}). Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
+          `Logo ${nl} thương hiệu ${name.toLowerCase()} Việt Nam (${v}${nl > 6 ? " và nhiều tên khác" : ""}) và ${ng} thương hiệu quốc tế có mặt ở Việt Nam (${w}${ng > 4 ? "…" : ""}). Mỗi logo là tile vuông trên màu thương hiệu, có SVG và PNG, kèm mã màu, tải về miễn phí.`)
+        : t(`Logos of ${ng} international ${name.toLowerCase()} brands sold in Vietnam: ${w}${ng > 4 ? " and more" : ""}. Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
+          `Logo ${ng} thương hiệu ${name.toLowerCase()} quốc tế có mặt ở Việt Nam: ${w}${ng > 4 ? " và nhiều tên khác" : ""}. Mỗi logo là tile vuông trên màu thương hiệu, có SVG và PNG, kèm mã màu, tải về miễn phí.`),
+    }
+  }
   return {
     title: t(`${name} logos from Vietnam: ${n} ${n === 1 ? "brand" : "brands"} (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()} Việt Nam: ${n} thương hiệu (SVG, PNG) · vnlogos`),
     h1: t(`${name} logos`, `Logo ${name.toLowerCase()}`),
@@ -81,11 +100,25 @@ function CategoryPage() {
   const c = catBySlug.get(slug)!
   const w = words(lang, c)
   const list = entriesOf(c)
+  const local = list.filter((x) => !isGlobal(x)), global = list.filter(isGlobal)
   return (
     <main id="main" className={FRAME}>
       <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, c), ""]]} title={w.h1} desc={w.desc} />
       <section className="px-4 pb-12 sm:px-8 md:pb-16" aria-label={w.h1}>
-        <LogoGrid>{list.map((x) => <LogoCard key={x.e.id} entry={x} />)}</LogoGrid>
+        {local.length > 0 && <LogoGrid>{local.map((x) => <LogoCard key={x.e.id} entry={x} />)}</LogoGrid>}
+        {global.length > 0 && (
+          <>
+            <div className={cn("mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b pb-2.5", local.length > 0 && "mt-10")}>
+              <h2 id="h-global" className="text-[clamp(20px,2.2vw,24px)] font-semibold tracking-[-0.03em]">
+                {t("International brands", "Thương hiệu quốc tế")} <span className="font-mono text-[12px] font-normal text-muted-foreground">{global.length}</span>
+              </h2>
+              <SiteLink to="global/" className="inline-flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
+                {t("All international brands", "Mọi thương hiệu quốc tế")} <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+              </SiteLink>
+            </div>
+            <LogoGrid>{global.map((x) => <LogoCard key={x.e.id} entry={x} />)}</LogoGrid>
+          </>
+        )}
         {c !== "Dishes" && (
           <p className="mt-[26px] rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3">
             {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,

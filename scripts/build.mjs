@@ -160,6 +160,8 @@ for (const b of brandsData) {
     errors.push(`brand ${b.id}: mark colour ${b.foreground} is unreadable on ${b.background}`);
   if (b.notWith !== undefined && (!Array.isArray(b.notWith) || b.notWith.some((w) => typeof w !== "string" || !w.trim())))
     errors.push(`brand ${b.id}: notWith must be an array of words`);
+  // An international brand (vnlogos.com/global/): true or left out, never false, so a filter on it is one test.
+  if (b.global !== undefined && b.global !== true) errors.push(`brand ${b.id}: global is true or left out`);
 }
 
 // ---------- Logo files ----------
@@ -387,6 +389,8 @@ export interface Brand {
   /** Words that rule the brand out: Prime (tiles) is not "AMAZON PRIME". */
   notWith?: string[];
   category: string;
+  /** An international brand sold in Vietnam (Nike, BMW, OPPO…), listed at vnlogos.com/global/. Left out for Vietnamese ones. */
+  global?: true;
   /** The brand's official homepage in Vietnam. */
   website?: string;
   /** Set once the brand has claimed its page and proved its domain (vnlogos.com/claim/). */

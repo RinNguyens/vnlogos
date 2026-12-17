@@ -6121,6 +6121,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.nike.com/vn/"
   },
   {
@@ -6131,6 +6132,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.adidas.com.vn/"
   },
   {
@@ -6141,6 +6143,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://vn.puma.com/"
   },
   {
@@ -6153,6 +6156,7 @@
       "newbalance"
     ],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.newbalance.com/"
   },
   {
@@ -6163,6 +6167,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.converse.com/"
   },
   {
@@ -6173,6 +6178,7 @@
     "foreground": "#D51920",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.vans.com/"
   },
   {
@@ -6183,6 +6189,7 @@
     "foreground": "#343E5F",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.skechers.com/"
   },
   {
@@ -6193,6 +6200,7 @@
     "foreground": "#000066",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.asics.com/"
   },
   {
@@ -6203,6 +6211,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.zara.com/vn/"
   },
   {
@@ -6218,6 +6227,7 @@
       "h m"
     ],
     "category": "Fashion",
+    "global": true,
     "website": "https://www2.hm.com/"
   },
   {
@@ -6228,6 +6238,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "notWith": [
       "sinh to",
       "nuoc ep"
@@ -6242,6 +6253,7 @@
     "foreground": "#3642B8",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.decathlon.vn/"
   },
   {
@@ -6255,6 +6267,7 @@
       "under armor"
     ],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.underarmour.com/"
   },
   {
@@ -6265,6 +6278,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.chanel.com/"
   },
   {
@@ -6275,6 +6289,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.prada.com/"
   },
   {
@@ -6285,6 +6300,7 @@
     "foreground": "#003296",
     "aliases": [],
     "category": "Fashion",
+    "global": true,
     "website": "https://www.casio.com/"
   },
   {
@@ -6295,6 +6311,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Jewelry",
+    "global": true,
     "notWith": [
       "radio",
       "music"
@@ -6313,6 +6330,7 @@
       "coke"
     ],
     "category": "Food & drinks",
+    "global": true,
     "website": "https://www.coca-cola.com/vn/"
   },
   {
@@ -6323,6 +6341,7 @@
     "foreground": "#FF1400",
     "aliases": [],
     "category": "Food & drinks",
+    "global": true,
     "website": "https://www.pepsi.com/"
   },
   {
@@ -6335,6 +6354,7 @@
       "redbull"
     ],
     "category": "Food & drinks",
+    "global": true,
     "website": "https://www.redbull.com/"
   },
   {
@@ -6345,6 +6365,7 @@
     "foreground": "#939CA1",
     "aliases": [],
     "category": "Food & drinks",
+    "global": true,
     "website": "https://www.nestle.com.vn/"
   },
   {
@@ -6355,6 +6376,7 @@
     "foreground": "#D6271C",
     "aliases": [],
     "category": "Food & drinks",
+    "global": true,
     "website": "https://www.lipton.com/"
   },
   {
@@ -6367,6 +6389,7 @@
       "kit kat"
     ],
     "category": "Food & drinks",
+    "global": true,
     "website": "https://www.kitkat.com/"
   },
   {
@@ -6380,6 +6403,7 @@
       "baskinrobbins"
     ],
     "category": "Food & drinks",
+    "global": true,
     "website": "https://www.baskinrobbins.com/"
   },
   {
@@ -6390,6 +6414,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.nissan.com.vn/"
   },
   {
@@ -6400,6 +6425,7 @@
     "foreground": "#E60013",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.mitsubishi-motors.com.vn/"
   },
   {
@@ -6410,6 +6436,7 @@
     "foreground": "#0166B1",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.bmw.vn/"
   },
   {
@@ -6420,6 +6447,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.audi.vn/"
   },
   {
@@ -6430,6 +6458,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.lexus.com.vn/"
   },
   {
@@ -6440,6 +6469,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.porsche.com/"
   },
   {
@@ -6452,6 +6482,7 @@
       "vw"
     ],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.volkswagen.vn/"
   },
   {
@@ -6462,6 +6493,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.peugeotvietnam.vn/"
   },
   {
@@ -6472,6 +6504,7 @@
     "foreground": "#E82127",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.tesla.com/"
   },
   {
@@ -6484,6 +6517,7 @@
       "chevy"
     ],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.chevrolet.com/"
   },
   {
@@ -6494,6 +6528,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.subaru.vn/"
   },
   {
@@ -6506,6 +6541,7 @@
       "volvo"
     ],
     "category": "Cars & motorbikes",
+    "global": true,
     "notWith": [
       "truck",
       "trucks",
@@ -6523,6 +6559,7 @@
       "mg motor"
     ],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://mgvietnam.com.vn/"
   },
   {
@@ -6533,6 +6570,7 @@
     "foreground": "#E32431",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.ducati.com/"
   },
   {
@@ -6543,6 +6581,7 @@
     "foreground": "#2E3192",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.vespa.com/"
   },
   {
@@ -6553,6 +6592,7 @@
     "foreground": "#27509B",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.michelin.com.vn/"
   },
   {
@@ -6563,6 +6603,7 @@
     "foreground": "#E60012",
     "aliases": [],
     "category": "Cars & motorbikes",
+    "global": true,
     "website": "https://www.bridgestone.com.vn/"
   },
   {
@@ -6573,6 +6614,7 @@
     "foreground": "#232527",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://consumer.huawei.com/vn/"
   },
   {
@@ -6583,6 +6625,7 @@
     "foreground": "#006B33",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.oppo.com/vn/"
   },
   {
@@ -6593,6 +6636,7 @@
     "foreground": "#415FFF",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "notWith": [
       "city"
     ],
@@ -6608,6 +6652,7 @@
       "one plus"
     ],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.oneplus.com/"
   },
   {
@@ -6618,6 +6663,7 @@
     "foreground": "#005AFF",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.nokia.com/"
   },
   {
@@ -6628,6 +6674,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.motorola.com/"
   },
   {
@@ -6638,6 +6685,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.honor.com/vn/"
   },
   {
@@ -6648,6 +6696,7 @@
     "foreground": "#007CC2",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.garmin.com.vn/"
   },
   {
@@ -6658,6 +6707,7 @@
     "foreground": "#FF3300",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.jbl.com/"
   },
   {
@@ -6668,6 +6718,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.bose.com/"
   },
   {
@@ -6678,6 +6729,7 @@
     "foreground": "#000000",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.sennheiser.com/"
   },
   {
@@ -6688,6 +6740,7 @@
     "foreground": "#111111",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.anker.com/"
   },
   {
@@ -6698,6 +6751,7 @@
     "foreground": "#00FF00",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.razer.com/"
   },
   {
@@ -6710,6 +6764,7 @@
       "go pro"
     ],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://gopro.com/"
   },
   {
@@ -6720,6 +6775,7 @@
     "foreground": "#0971CE",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.dji.com/vn"
   },
   {
@@ -6730,6 +6786,7 @@
     "foreground": "#111111",
     "aliases": [],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.nikon.com/"
   },
   {
@@ -6742,6 +6799,7 @@
       "fuji film"
     ],
     "category": "Electronics & appliances",
+    "global": true,
     "website": "https://www.fujifilm.com/vn/"
   }
 ]
