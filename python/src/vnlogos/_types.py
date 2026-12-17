@@ -31,8 +31,12 @@ class _BrandOptional(TypedDict, total=False):
     verified: Verified
 
 
-class Brand(_BrandOptional):
-    """A merchant brand as it appears on card statements."""
+# "global" is a Python keyword, so the key is declared the functional way: brand.get("global").
+_BrandGlobal = TypedDict("_BrandGlobal", {"global": Literal[True]}, total=False)
+
+
+class Brand(_BrandOptional, _BrandGlobal):
+    """A merchant brand as it appears on card statements. ``global`` is True for international brands (vnlogos.com/global/)."""
 
     id: str
     name: str

@@ -22,6 +22,7 @@ import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/c
 import { Route as Char123LangChar125CommissionRouteImport } from './routes/{-$lang}/commission'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
+import { Route as Char123LangChar125GlobalRouteImport } from './routes/{-$lang}/global'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
 import { Route as Char123LangChar125LuckyMoneyRouteImport } from './routes/{-$lang}/lucky-money'
@@ -124,6 +125,12 @@ const Char123LangChar125DocsRoute = Char123LangChar125DocsRouteImport.update({
   path: '/docs',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
+const Char123LangChar125GlobalRoute =
+  Char123LangChar125GlobalRouteImport.update({
+    id: '/global',
+    path: '/global',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125LegalRoute = Char123LangChar125LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
@@ -326,6 +333,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
+  '/{-$lang}/global': typeof Char123LangChar125GlobalRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -371,6 +379,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
+  '/{-$lang}/global': typeof Char123LangChar125GlobalRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -419,6 +428,7 @@ export interface FileRoutesById {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
+  '/{-$lang}/global': typeof Char123LangChar125GlobalRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -468,6 +478,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
+    | '/{-$lang}/global'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -513,6 +524,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
+    | '/{-$lang}/global'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -560,6 +572,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
+    | '/{-$lang}/global'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -694,6 +707,13 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/{-$lang}/docs'
       preLoaderRoute: typeof Char123LangChar125DocsRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/global': {
+      id: '/{-$lang}/global'
+      path: '/global'
+      fullPath: '/{-$lang}/global'
+      preLoaderRoute: typeof Char123LangChar125GlobalRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/legal': {
@@ -952,6 +972,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125CommissionRoute: typeof Char123LangChar125CommissionRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
+  Char123LangChar125GlobalRoute: typeof Char123LangChar125GlobalRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
   Char123LangChar125LuckyMoneyRoute: typeof Char123LangChar125LuckyMoneyRoute
@@ -992,6 +1013,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125CommissionRoute: Char123LangChar125CommissionRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
+    Char123LangChar125GlobalRoute: Char123LangChar125GlobalRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
     Char123LangChar125LuckyMoneyRoute: Char123LangChar125LuckyMoneyRoute,
