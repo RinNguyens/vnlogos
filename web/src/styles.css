@@ -266,15 +266,16 @@
   @keyframes lc-shine-again { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
   @media (prefers-reduced-motion: reduce) { .lc-shine { display: none; } }
 
-  /* The wall (components/home/wall.tsx): three columns of launch comments drifting up forever.
-     Each column holds its cards twice, so moving it by half has no seam; hover, focus or the Pause button holds it. */
+  /* The wall (components/home/shared.tsx): columns of launch comments drifting up forever.
+     Each column holds its cards twice, so moving it by half has no seam; hover or focus holds it. */
   .wall { position: relative; height: clamp(30rem, 64vh, 40rem); overflow: hidden; mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); }
   .wall-col { animation: wall-up var(--wall-s, 70s) linear infinite; }
-  .wall:hover .wall-col, .wall:focus-within .wall-col, .wall[data-paused] .wall-col { animation-play-state: paused; }
+  .wall:hover .wall-col, .wall:focus-within .wall-col { animation-play-state: paused; }
   .wall-card { display: block; padding: 16px 16px 15px; border: 1px solid var(--border); border-radius: calc(var(--radius) * 1.4); background: var(--card); outline: none; transition: border-color .2s, transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s; }
   .wall-card:hover { border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); transform: translateY(-2px); box-shadow: 0 14px 30px -18px rgb(0 0 0 / .45); }
   .wall-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-  .wall-fb { color: var(--muted-foreground); transition: color .2s; }
+  .wall-fb, .wall-x { color: var(--muted-foreground); transition: color .2s; }
+  .wall-card:hover .wall-x { color: var(--foreground); }
   .wall-card:hover .wall-fb { color: #1877f2; }
   @media (prefers-reduced-motion: reduce) { .wall { overflow-y: auto; } .wall-col { animation: none; } .wall-col > [aria-hidden] { display: none; } .wall-card:hover { transform: none; } }
   .lc-mono { filter: grayscale(1) contrast(1.05); }

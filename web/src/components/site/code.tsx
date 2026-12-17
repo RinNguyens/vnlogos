@@ -101,6 +101,8 @@ const pmStore = {
   sub: (f: () => void) => { subs.add(f); return () => subs.delete(f) },
 }
 export const usePm = (): Pm => useSyncExternalStore(pmStore.sub, pmStore.get, (): Pm => "npm")
+/** Change the site-wide pick, the same one the package-manager tabs use. */
+export const setPm = (v: Pm) => pmStore.set(v)
 
 const PM_ICON: Record<Pm, ReactNode> = {
   npm: <path fill="currentColor" fillRule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z" />,

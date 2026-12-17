@@ -1,20 +1,20 @@
-// Home, in four movements. Find: hero, rails, numbers and the browsable library. Explore: the
-// collections past brand logos (a SenUI bento) and the wall of what people said at launch. Watch:
-// the drawing reel and logos in dots. Use and join: how to use it, the open numbers, and how to contribute.
+// Home, in three movements. Find: hero, rails, numbers and the browsable library. Explore: the
+// collections past brand logos (a SenUI bento) and the line icons province by province. Use and
+// join: the MCP server for AI editors, the line to paste for each way of using it, what builders
+// said on Facebook and X when it launched, and how to contribute.
 // A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
 import { Contribute } from "@/components/home/contribute"
 import { Collections } from "@/components/home/collections"
-import { DotShow } from "@/components/home/dotshow"
+import { BuildLine } from "@/components/home/build-line"
 import { Hero } from "@/components/home/hero"
-import { Pulse } from "@/components/home/pulse"
-import { DrawnReel } from "@/components/home/reel"
+import { Mcp } from "@/components/home/mcp"
+import { Places } from "@/components/home/places"
+import { Shared } from "@/components/home/shared"
 import { reducedMotion } from "@/components/home/section"
 import { Stats, Strip } from "@/components/home/strip"
-import { Wall } from "@/components/home/wall"
-import { Ways } from "@/components/home/ways"
 import { MarginNotes, type MarginNote } from "@/components/site/margin-note"
 import { LotusDivider } from "@/components/sen/lotus-divider"
 import { ReadingProgress } from "@/components/sen/reading-progress"
@@ -25,11 +25,7 @@ import { seo, siteLd } from "@/lib/seo"
 // Hand-written hints in the margin, beside the parts of the page that do something when touched.
 const NOTES: MarginNote[] = [
   { at: "#hero-find", side: "left", arrow: "down", dy: -66, en: "try a café, a dish or a bank", vi: "gõ thử tên quán, món hay ngân hàng" },
-  { at: ".hm-drum", side: "right", arrow: "up", dy: 150, en: "move your cursor over the drum", vi: "rê chuột lên mặt trống xem" },
-  { at: "#dr-chapters", side: "left", arrow: "down", dy: -64, en: "pick a scene to watch it drawn", vi: "chọn một cảnh để xem vẽ" },
-  { at: "#reel-track", side: "right", arrow: "up", dy: -8, en: "drag to scrub", vi: "kéo để tua" },
-  { at: "#ds-picks", side: "left", arrow: "level", dy: 4, en: "click one, it flies there", vi: "bấm một logo, chấm sẽ bay tới" },
-  { at: "#pulse-totals", side: "left", arrow: "down", dy: -40, en: "pick a number to see its days", vi: "bấm một số để xem từng ngày" },
+  { at: ".hm-drum", side: "right", arrow: "up", dy: 150, en: "tap the drum to sound it", vi: "gõ lên mặt trống xem" },
 ]
 
 export const Route = createFileRoute("/{-$lang}/")({
@@ -60,11 +56,10 @@ function Home() {
       <Stats />
       <Browse q={q} setQ={setQ} />
       <Collections />
-      <Wall />
-      <DrawnReel />
-      <DotShow />
-      <Ways />
-      <Pulse />
+      <Places />
+      <Mcp />
+      <BuildLine />
+      <Shared />
       <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
         <LotusDivider className="w-full max-w-[520px]" height={34} />
       </div>

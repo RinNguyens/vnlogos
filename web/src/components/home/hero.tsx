@@ -1,7 +1,8 @@
-// Hero: the copy and search on the left, a Đông Sơn drum face with two orbits of brand tiles on
-// the right. SenUI motion: the headline rotates through the apps the logos go into (Rotating Words),
-// the tagline's diacritics drop onto their letters (Accent Drop), and a field of dots lifts under
-// the pointer behind it all (Dot Field).
+// Hero: the copy and search on the left, the face of the Ngọc Lũ drum on the right (drum-face.ts).
+// Brand tiles turn in two of its picture bands: the inner ones where the drum shows people, the
+// outer ones among the flying chim Lạc. Behind it all, dots stand in rings round the drum and carry
+// its beat outward (drum-field.tsx). SenUI motion: the headline rotates through the apps the logos
+// go into (Rotating Words) and the tagline's diacritics drop onto their letters (Accent Drop).
 import { useState, type FormEvent } from "react"
 import { SearchIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -9,44 +10,19 @@ import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { PmInstall } from "@/components/site/code"
 import { BeNon } from "@/components/home/be-non"
+import { drumFace, lac } from "@/components/home/drum-face"
+import { DrumField } from "@/components/home/drum-field"
+import { reducedMotion } from "@/components/home/section"
 import { SiteLink } from "@/components/site/site-link"
 import { AccentDrop } from "@/components/sen/accent-drop"
-import { DotField } from "@/components/sen/dot-field"
 import { RotatingWords } from "@/components/sen/rotating-words"
 import { ALL, banks, brandById, brands, dishes, type Brand } from "@/lib/data"
 import { lines } from "@/lib/lines"
 import { useLang, useT } from "@/lib/i18n"
 
-// Mặt trống đồng: a Đông Sơn drum face (14-point star, ring bands), in currentColor.
-function drum() {
-  const C = 300
-  const P = (r: number, deg: number) => { const a = ((deg - 90) * Math.PI) / 180; return [C + r * Math.cos(a), C + r * Math.sin(a)].map((v) => +v.toFixed(2)) }
-  const ring = (r: number, o = 0.5, w = 1) => `<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="currentColor" stroke-width="${w}" opacity="${o}"/>`
-  let s = `<defs><radialGradient id="hm-sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>`
-  s += `<circle cx="${C}" cy="${C}" r="140" fill="url(#hm-sun)"/>`
-  // 14-point star with hatched wedges between the rays.
-  const star: string[] = []
-  for (let i = 0; i < 28; i++) star.push(P(i % 2 ? 24 : 88, i * (360 / 28)).join(","))
-  s += `<polygon points="${star.join(" ")}" fill="currentColor" opacity=".92"/>`
-  for (let i = 0; i < 14; i++) {
-    const mid = i * (360 / 14) + 360 / 28
-    for (const r of [44, 56, 68]) { const [a, b] = [P(r, mid - 4), P(r, mid + 4)]; s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-width="1.2" opacity=".55"/>` }
-  }
-  s += `<circle cx="${C}" cy="${C}" r="9" fill="var(--background)"/>` + ring(98, 0.6)
-  // Band: lozenges.
-  for (let d = 0; d < 360; d += 15) { const [x, y] = P(110, d); s += `<rect x="${(x - 3.2).toFixed(2)}" y="${(y - 3.2).toFixed(2)}" width="6.4" height="6.4" transform="rotate(${d + 45} ${x} ${y})" fill="currentColor" opacity=".55"/>` }
-  s += ring(122, 0.55)
-  s += ring(182, 0.4)
-  // Band: comb ticks.
-  for (let d = 0; d < 360; d += 3) { const [a, b] = [P(186, d), P(200, d)]; s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-width="1" opacity=".45"/>` }
-  s += ring(204, 0.5)
-  s += ring(262, 0.4)
-  // Band: tangent circles with a dot.
-  for (let d = 0; d < 360; d += 9) { const [x, y] = P(276, d); s += `<circle cx="${x}" cy="${y}" r="5.6" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="${x}" cy="${y}" r="1.6" fill="currentColor" opacity=".6"/>` }
-  s += ring(290, 0.45) + ring(297, 0.3)
-  return s
-}
-const DRUM = drum()
+const DRUM = drumFace()
+// Twelve chim Lạc for the band of birds, one in each gap between the outer tiles.
+const FLOCK = Array.from({ length: 12 }, (_, i) => `<g transform="rotate(${i * 30 + 15})">${lac(253, 0.92)}</g>`).join("")
 
 const pick = (ids: string[]) => ids.map((id) => brandById.get(id)).filter((b): b is Brand => !!b)
 const INNER = pick(["highlands", "gs25", "grab", "phuc-long", "shopee", "banh-mi-huynh-hoa"])
@@ -65,6 +41,7 @@ function Orbit({ list, r, outer }: { list: Brand[]; r: number; outer?: boolean }
           </SiteLink>
         )
       })}
+      {outer && <svg className="pointer-events-none absolute inset-0 size-full text-gold opacity-80" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: FLOCK }} />}
     </div>
   )
 }
@@ -75,9 +52,8 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
   const [q, setQ] = useState("")
   const submit = (e: FormEvent) => { e.preventDefault(); onSearch(q) }
   return (
-    // The dot field wraps the whole hero, so the pointer lifts the dots wherever it is over it; it
-    // waits for the pointer (auto off), so nothing wanders behind the copy.
-    <DotField className="border-b text-border" colors={["currentColor", "#e7b14c"]} gap={24} size={1.4} radius={170} auto={false}>
+    // The field wraps the whole hero, so the pointer lifts the dots wherever it is over it.
+    <DrumField anchor=".hm-drum" className="border-b text-border">
       <section aria-labelledby="hero-title" className="hm-hero text-foreground relative grid items-center gap-6 overflow-hidden px-4 pt-10 pb-8 sm:px-6 sm:pt-12 sm:pb-10 md:min-h-[640px] md:grid-cols-2 md:pt-14 md:pr-10 md:pb-12 md:pl-14">
         <div className="hm-enter relative z-[1] min-w-0">
           <Badge variant="outline" className="h-auto gap-2 border-input bg-panel py-1.5 pr-3 pl-2.5 font-mono text-xs font-medium text-muted-foreground">
@@ -113,12 +89,14 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
             <BeNon step="install-label"><div role="group" aria-labelledby="install-label"><PmInstall className="rounded-[14px]" /></div></BeNon>
           </div>
         </div>
-        <div className="hm-drum relative aspect-square w-full max-w-[420px] justify-self-center text-gold md:max-w-[560px]" aria-hidden="true">
-          <svg className="hm-drum-svg" viewBox="0 0 600 600" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: DRUM }} />
-          <Orbit list={INNER} r={150} />
-          <Orbit list={OUTER.slice(0, 12)} r={233} outer />
+        {/* A tap lands on the drum: the face gives a little, and the field behind carries the beat out. */}
+        <div className="hm-drum relative aspect-square w-full max-w-[420px] justify-self-center text-gold md:max-w-[560px]" aria-hidden="true"
+          onPointerDown={(e) => { if (!reducedMotion()) e.currentTarget.animate([{ scale: 1 }, { scale: 0.982 }, { scale: 1 }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" }) }}>
+          <svg className="hm-drum-svg" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: DRUM }} />
+          <Orbit list={INNER} r={153} />
+          <Orbit list={OUTER.slice(0, 12)} r={253} outer />
         </div>
       </section>
-    </DotField>
+    </DrumField>
   )
 }
