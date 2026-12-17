@@ -366,6 +366,22 @@ const ICONS = {
     [seg(1.2, [2.6, 10.2], [7.6, 6.2], [10.6, 7.8], [15.6, 3.2]), C.gold],
     [poly([17.6, 1.6], [13.8, 2.2], [17, 5.4]), C.gold],
   ],
+  // Bảo hiểm: a shield with a tick, what a policy promises.
+  Insurance: [
+    [poly([10, 1.6], [17, 4.2], [16.6, 10.4], [10, 18.4], [3.4, 10.4], [3, 4.2]), C.blue],
+    [poly([10, 1.6], [17, 4.2], [16.6, 10.4], [10, 18.4]), C.navy],
+    [seg(1.6, [6.4, 9.8], [9, 12.4], [13.8, 6.8]), C.paper],
+  ],
+  // Chứng khoán: candlesticks on the price board, green up and red down.
+  Securities: [
+    [seg(0.5, [4.4, 7.4], [4.4, 16.6]), C.greenD],
+    [rect(3, 9.4, 2.8, 5.6, 0.3), C.green],
+    [seg(0.5, [10, 3.6], [10, 13.8]), C.redD],
+    [rect(8.6, 5.6, 2.8, 6, 0.3), C.red],
+    [seg(0.5, [15.6, 2], [15.6, 11.6]), C.greenD],
+    [rect(14.2, 3.6, 2.8, 6.2, 0.3), C.green],
+    [rect(1.8, 17.6, 16.4, 1, 0.4), C.ink],
+  ],
   // Phần mềm & ứng dụng: a grid of app icons.
   "Software & apps": [
     [rect(2.6, 2.6, 6.6, 6.6, 1.8), C.blue],
