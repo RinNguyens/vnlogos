@@ -416,6 +416,23 @@
   .lgx-pop { animation: lgx-pop .45s cubic-bezier(.34,1.6,.5,1) both; }
   /* A logo page's art, each time the variant changes. */
   .lgx-in { animation: lgx-art .55s cubic-bezier(.34,1.4,.5,1) both; }
+  /* The logo page's preview: the art leans toward the pointer (--rx, --ry set in routes/logo/$id.tsx),
+     floats a little at rest, and a glow in the brand's colour follows the pointer. */
+  .lgx-stage .lgx-tilt { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.75rem; z-index: 1;
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  @media (min-width: 40rem) { .lgx-stage .lgx-tilt { padding: 2.5rem; } }
+  .lgx-stage .lgx-float { display: grid; place-items: center; width: 100%; height: 100%; animation: lgx-float 6s ease-in-out infinite; }
+  .lgx-stage .lgx-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(42% 42% at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 30%, transparent), transparent 72%); }
+  .lgx-stage:hover .lgx-glow { opacity: 1; }
+  .lg-canvas[data-bg="brand"] .lgx-glow { background: radial-gradient(42% 42% at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .22), transparent 72%); }
+  .lgx-stage .lg-canvas > button, .lgx-stage .lg-canvas > div { z-index: 2; }
+  /* A command that changes with the package manager. */
+  .lgx-swap { animation: lgx-swap .35s cubic-bezier(.2,.8,.2,1) both; }
+  /* Panels further down come in as they scroll into view, where the browser can tie it to the scroll. */
+  @supports (animation-timeline: view()) {
+    .lgx-reveal { animation: lgx-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
   .lgx-pill { position: absolute; left: 0; right: 0; top: 0; border-radius: 8px; background: var(--accent); pointer-events: none; transition: transform .42s cubic-bezier(.3,1.3,.5,1), height .3s; }
   .lgx-pill::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; background: var(--gold); }
   .lgx-tab-pill { view-transition-name: logos-tab; }
@@ -424,7 +441,8 @@
   .lgx-tab-label[data-tab="global"] { view-transition-name: logos-tab-global; }
 
   @media (prefers-reduced-motion: reduce) {
-    .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop, .lgx-in { animation: none; }
+    .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop, .lgx-in, .lgx-stage .lgx-float, .lgx-swap, .lgx-reveal { animation: none; }
+    .lgx-stage .lgx-tilt { transform: none; }
     .lgx-col { animation: none; }
     .lgx-card:hover, .lgx-card:hover .lc-stage > * { transform: none; }
     .lgx-pill { transition: none; }
@@ -435,5 +453,8 @@
 @keyframes lgx-up { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
 @keyframes lgx-fade { from { opacity: 0; } }
 @keyframes lgx-card { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes lgx-float { 50% { translate: 0 -6px; } }
+@keyframes lgx-swap { from { opacity: 0; transform: translateY(4px); } }
+@keyframes lgx-reveal { from { opacity: 0; transform: translateY(24px) scale(.985); } }
 @keyframes lgx-art { from { opacity: 0; transform: translateY(8px) scale(.9); } }
 @keyframes lgx-pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }

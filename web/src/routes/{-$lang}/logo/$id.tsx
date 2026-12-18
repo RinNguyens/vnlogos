@@ -4,7 +4,7 @@
 // ground taken out in the browser ("Tách nền", lib/cutout.ts); dishes are drawn clear and save as PNG.
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { ArrowUpRightIcon, CopyIcon, DownloadIcon } from "lucide-react"
+import { ArrowUpRightIcon, CopyIcon, DownloadIcon, GlobeIcon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { LogoCard, type Entry } from "@/components/site/logo-card"
@@ -189,7 +189,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   const siteLink = (url: string) => <a href={url} rel="noopener" target="_blank" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{siteLabel(url)} <ArrowUpRightIcon className="size-[13px]" /></a>
   const websiteFact: Fact[] = [
-    ...(e.website ? [[t("Website", "Website"), siteLink(e.website)] as Fact] : []),
     ...(e.verified?.guidelines ? [[t("Brand guidelines", "Hướng dẫn thương hiệu"), siteLink(e.verified.guidelines)] as Fact] : []),
   ]
   const usage = brand
@@ -250,6 +249,18 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     [t("Use", "Sử dụng"), t("To name the brand", "Để nhận diện thương hiệu")],
   ]
 
+  // The art leans toward the pointer and the brand's glow follows it; both settle back when it leaves.
+  const tilt = (ev: React.PointerEvent<HTMLDivElement>) => {
+    if (ev.pointerType !== "mouse") return
+    const r = ev.currentTarget.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height
+    const st = ev.currentTarget.style
+    st.setProperty("--rx", `${((0.5 - y) * 14).toFixed(2)}deg`); st.setProperty("--ry", `${((x - 0.5) * 16).toFixed(2)}deg`)
+    st.setProperty("--mx", `${(x * 100).toFixed(1)}%`); st.setProperty("--my", `${(y * 100).toFixed(1)}%`)
+  }
+  const untilt = (ev: React.PointerEvent<HTMLDivElement>) => {
+    for (const k of ["--rx", "--ry", "--mx", "--my"]) ev.currentTarget.style.removeProperty(k)
+  }
+
   return (
     <main id="main" className={FRAME}>
       <div className="px-4 pt-6 pb-4 sm:px-8"><BackRow tab={tab} tabLabel={tabLabel} cat={catSlug(group)} catLabel={catName(lang, group)} /></div>
@@ -263,6 +274,14 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
                   <SiteLink to={groupHref} className="rounded-full border px-2.5 py-0.5 text-[12px] text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground">{catName(lang, group)}</SiteLink>
                   {e.verified && <VerifiedMark name={e.name} verified={e.verified} />}
                 </div>
+                {e.website && (
+                  <a href={e.website} rel="noopener" target="_blank"
+                    className="group/site mt-3 inline-flex max-w-full items-center gap-1.5 rounded-full border bg-card py-1 pr-3 pl-1.5 text-[13px] text-secondary-foreground transition-colors hover:border-muted-foreground hover:text-foreground">
+                    <span className="grid size-5 flex-none place-items-center rounded-full bg-secondary"><GlobeIcon className="size-3" aria-hidden="true" /></span>
+                    <span className="truncate">{siteLabel(e.website)}</span>
+                    <ArrowUpRightIcon className="size-3.5 flex-none transition-transform group-hover/site:translate-x-0.5 group-hover/site:-translate-y-0.5" aria-hidden="true" />
+                  </a>
+                )}
               </div>
               {color && (
                 <div className="flex flex-wrap gap-2">
@@ -285,11 +304,12 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         </div>
         {/* The preview and its facts, kept in view on a wide screen. */}
         <aside className="lgx-rise flex min-w-0 flex-col gap-3 lg:sticky lg:top-20 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start" aria-label={t("Preview and details", "Xem trước và thông tin")}>
-          <div className="overflow-hidden rounded-2xl border bg-card" style={{ "--brand": brandBg } as React.CSSProperties}>
+          <div className="lgx-stage overflow-hidden rounded-2xl border bg-card" style={{ "--brand": brandBg } as React.CSSProperties} onPointerMove={tilt} onPointerLeave={untilt}>
             <Canvas bg={bg} className={cn("aspect-square min-h-0 sm:min-h-0", bank && variant === "mono" && "is-mono")}
               tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? () => fileText(`/${svgNow}`) : null} cdnFile={color.file}
                 download={showCut ? showCut.url : `/logos/${color.file}`} downloadName={showCut ? cutName : undefined} />}>
-              {art}
+              <span className="lgx-glow" aria-hidden="true" />
+              <span className="lgx-tilt"><span className="lgx-float">{art}</span></span>
               <button type="button" onClick={() => copyText(brandBg, `${t("Copied", "Đã chép")} ${brandBg}`, t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-hex", e.id])}
                 aria-label={`${t("Copy the brand colour", "Chép màu thương hiệu")} ${brandBg}`}
                 className="absolute top-3 left-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-[rgb(20_20_24/.72)] px-2.5 font-mono text-[11.5px] text-white backdrop-blur-md transition-transform outline-none hover:scale-[1.04] focus-visible:ring-3 focus-visible:ring-ring/50">
@@ -332,7 +352,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         <div className="flex min-w-0 flex-col gap-5">
 
           {variants.length > 0 && (
-            <Panel title={t("Variants", "Biến thể")} aside={
+            <Panel className="lgx-reveal" title={t("Variants", "Biến thể")} aside={
               showCut && showCut.inner > 0.002 ? (
                 <Seg label={t("Background closed in by the logo", "Nền nằm trong logo")} value={inside} onChange={setInside}
                   options={[["auto", t("Auto", "Tự động")], ["all", t("Clear inside", "Xoá bên trong")], ["outer", t("Keep inside", "Giữ bên trong")]]} />
@@ -345,7 +365,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
           {color ? <>
             <HowToUse add={`add ${e.id}`} cdn={`${CDN}/logos/${color.file}`} />
-            <div className="grid min-w-0 gap-3 xl:grid-cols-2">
+            <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
               <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
                 { tab: "React", code: usage },
                 ...frameworkPanes(t, brand
@@ -361,7 +381,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
               {svgNow ? <SvgSource id={e.id} src={svgNow} text={text} onCopy={copyNow} /> : null}
             </div>
 
-            <Panel title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Transparent", "Trong suốt") : variants.find(([k]) => k === variant)?.[1]}</span>}>
+            <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Transparent", "Trong suốt") : variants.find(([k]) => k === variant)?.[1]}</span>}>
               <PngExport round={Boolean(brand) && !showCut} onSave={savePngAt}
                 preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : brand
                   ? <img src={`/thumbs/brands/${e.id}.png`} alt="" className={cn("size-full", variant === "mono" && "grayscale")} />
@@ -384,19 +404,19 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
           )}
 
           {sameCo.length > 0 && (
-            <section>
+            <section className="lgx-reveal">
               <NearHead title={t("From the same company", "Cùng công ty")} more={catName(lang, group)} to={groupHref} />
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6">{sameCo.slice(0, 12).map((b, i) => <NearTile key={b.id} entry={{ kind: "brand", e: b }} i={i} />)}</div>
             </section>
           )}
           {near.length > 0 && (
-            <section>
+            <section className="lgx-reveal">
               <NearHead title={bank ? t("Other banks", "Ngân hàng khác") : t(`More in ${catName(lang, group)}`, `Thêm trong ${catName(lang, group)}`)} more={t("See all", "Xem tất cả")} to={groupHref} />
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6">{near.map((x, i) => <NearTile key={x.e.id} entry={x as Extract<Entry, { kind: "brand" | "bank" }>} i={i} />)}</div>
             </section>
           )}
 
-          <Panel title={t(`About the ${e.name} logo`, `Về logo ${e.name}`)}>
+          <Panel className="lgx-reveal" title={t(`About the ${e.name} logo`, `Về logo ${e.name}`)}>
             <p className="text-[13.5px] leading-relaxed text-muted-foreground">
               {t(`Use it in React, Vue, Svelte, plain HTML or a native app through the npm package, the CLI or the CDN: ${RUN.npm} vnlogos add ${e.id}.`, `Dùng trong React, Vue, Svelte, HTML thuần hay app native qua gói npm, CLI hoặc CDN: ${RUN.npm} vnlogos add ${e.id}.`)}
             </p>

@@ -66,7 +66,7 @@ export function VariantPicker<TKey extends string>({ label, variants, value, onC
           key={v.key} type="button" aria-pressed={v.key === value} onClick={() => onChange(v.key)}
           className="group/v flex w-[92px] flex-col items-center gap-2 rounded-xl border bg-background/40 p-2 pb-2.5 text-[12px] text-muted-foreground transition-[border-color,box-shadow,color,transform] outline-none hover:-translate-y-0.5 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-pressed:border-gold aria-pressed:text-foreground aria-pressed:shadow-[0_0_0_3px_color-mix(in_srgb,var(--gold)_18%,transparent)]"
         >
-          <span className="grid h-[60px] w-full place-items-center overflow-hidden rounded-lg">{v.art}</span>
+          <span className="grid h-[60px] w-full place-items-center overflow-hidden rounded-lg [&>*]:transition-transform [&>*]:duration-300 group-hover/v:[&>*]:scale-[1.06] group-aria-pressed/v:[&>*]:scale-[1.04]">{v.art}</span>
           {v.label}
         </button>
       ))}
@@ -79,7 +79,7 @@ function UseRow({ label, icon, text }: { label: string; icon: ReactNode; text: s
   return (
     <div className="flex min-h-12 items-center gap-3 px-4 py-2">
       <span className="flex w-[74px] flex-none items-center gap-2 text-[12.5px] text-muted-foreground [&_svg]:size-3.5">{icon}{label}</span>
-      <code className="min-w-0 flex-1 truncate font-mono text-[12.5px]" title={text}>{text}</code>
+      <code key={text} className="lgx-swap min-w-0 flex-1 truncate font-mono text-[12.5px]" title={text}>{text}</code>
       <CopyButton text={text} className="flex-none" track={["copy-code", ""]} />
     </div>
   )
@@ -90,7 +90,7 @@ export function HowToUse({ add, cdn }: { add: string; cdn: string }) {
   const t = useT()
   const pm = usePm()
   return (
-    <Panel pad={false} title={t("How to use", "Cách dùng")} aside={
+    <Panel className="lgx-reveal" pad={false} title={t("How to use", "Cách dùng")} aside={
       <div role="group" aria-label={t("Package manager", "Trình quản lý gói")} className="flex gap-0.5">
         {PMS.map((p) => (
           <button key={p} type="button" aria-pressed={p === pm} onClick={() => setPm(p)}
@@ -120,7 +120,7 @@ export function PngExport({ preview, onSave, round }: { preview: ReactNode; onSa
           className="lgx-card group/png flex flex-col items-center gap-2 rounded-xl border bg-background/40 px-2 pt-3 pb-2.5 outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
           style={{ "--i": i } as React.CSSProperties}>
           <span className="grid h-14 place-items-center">
-            <span className={cn("block overflow-hidden", round && "rounded-[22%]")} style={{ width: Math.min(14 + i * 9, 52), height: Math.min(14 + i * 9, 52) }}>{preview}</span>
+            <span className={cn("block overflow-hidden transition-transform duration-300 ease-[cubic-bezier(.34,1.6,.5,1)] group-hover/png:-translate-y-0.5 group-hover/png:scale-110", round && "rounded-[22%]")} style={{ width: Math.min(14 + i * 9, 52), height: Math.min(14 + i * 9, 52) }}>{preview}</span>
           </span>
           <span className="inline-flex items-center gap-1 font-mono text-[11.5px] text-muted-foreground group-hover/png:text-foreground">
             <DownloadIcon className="size-3" aria-hidden="true" />{n}px
