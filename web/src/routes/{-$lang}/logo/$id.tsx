@@ -247,7 +247,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     ...(brand ? [["File", `${brand.logo.width}×${brand.logo.height} · ${kb(brand.logo.bytes)}`] as [ReactNode, ReactNode]] : []),
     ...(bank ? [[t("One colour", "Một màu"), bank.oneColour ? t("Yes, as a CSS mask", "Có, qua CSS mask") : t("No", "Không")] as [ReactNode, ReactNode]] : []),
     clearFact,
-    [t("Use", "Sử dụng"), t("To name the brand", "Để nhận diện thương hiệu")],
   ]
 
   // The art leans toward the pointer and the brand's glow follows it; both settle back when it leaves.
