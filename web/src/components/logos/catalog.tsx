@@ -86,7 +86,7 @@ const pale = (hex: string) => {
   return hex.length >= 7 && 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255) > 225
 }
 /** The brand's main colour, for the card's glow on hover: its tile colour, or the ink on a white tile (Puma, Nike). */
-const tint = (entry: Card["entry"]) => {
+export const tint = (entry: Extract<Entry, { kind: "brand" | "bank" }>) => {
   if (entry.kind === "bank") return entry.e.color
   const { background, foreground } = entry.e
   return pale(background) && !pale(foreground) ? foreground : background

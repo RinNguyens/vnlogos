@@ -2,22 +2,26 @@
 // background switches, facts, the code to use it, the SVG source, downloads and related logos.
 // Every picture can be had on a clear ground: brand tiles and a bank file on a solid box have their
 // ground taken out in the browser ("Tách nền", lib/cutout.ts); dishes are drawn clear and save as PNG.
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { ArrowUpRightIcon } from "lucide-react"
+import { ArrowUpRightIcon, CopyIcon, DownloadIcon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
-import { LogoCard } from "@/components/site/logo-card"
+import { LogoCard, type Entry } from "@/components/site/logo-card"
+import { SiteLink } from "@/components/site/site-link"
+import { CodeTabs, RUN } from "@/components/site/code"
+import { BackRow, HowToUse, NearHead, NearTile, Panel, PngExport, Rows, VariantPicker } from "@/components/logo/detail"
+import { TAB_PATH } from "@/components/logos/catalog"
 import {
   BgDots, Canvas, CanvasTools, FRAME, Facts, Mini, Note, PageHead, Related, ReportLogo, Seg, Show, SideCta, Swatch, SvgSource,
-  UseBlock, UseSection, ViewerFoot, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg, type Download, type Fact,
+  UseBlock, UseSection, ViewerFoot, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg, type Fact,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, REGION, REGION_LONG, REPO, catHref, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, sameCompany, svgSrc,
+  CDN, REGION, REGION_LONG, REPO, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, kb, maskVar, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
-import { fileText, saveFile } from "@/lib/actions"
+import { copyText, count, fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
 import { href, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
@@ -188,25 +192,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     ...(e.website ? [[t("Website", "Website"), siteLink(e.website)] as Fact] : []),
     ...(e.verified?.guidelines ? [[t("Brand guidelines", "Hướng dẫn thương hiệu"), siteLink(e.verified.guidelines)] as Fact] : []),
   ]
-  const facts: Fact[] = brand ? [
-    [t("Brand colour", "Màu thương hiệu"), <Swatch label={t("brand colour", "màu thương hiệu")} hex={brand.background} id={e.id} />],
-    [t("Mark colour", "Màu biểu tượng"), <Swatch label={t("mark colour", "màu biểu tượng")} hex={brand.foreground} id={e.id} />],
-    ...websiteFact,
-    [t("Category", "Nhóm"), <Mini to={catHref(brand.category)}>{catName(lang, brand.category)}</Mini>],
-    ...(brand.aliases.length ? [[t("On statements", "Trên sao kê"), brand.aliases.slice(0, 4).map((a) => <Mini key={a}>{a}</Mini>)] as Fact] : []),
-    ["File", `PNG · ${brand.logo.width}×${brand.logo.height} · ${kb(brand.logo.bytes)}`],
-    clearFact,
-  ] : [
-    [t("Brand colour", "Màu thương hiệu"), <Swatch label={t("brand colour", "màu thương hiệu")} hex={bank!.color} id={e.id} />],
-    [t("Accent", "Màu phụ"), <Swatch label={t("accent colour", "màu phụ")} hex={bank!.accent} id={e.id} />],
-    ...websiteFact,
-    [t("Category", "Nhóm"), <Mini to={catHref("Banks")}>{catName(lang, "Banks")}</Mini>],
-    [t("Files", "File"), files.length ? files.map(([v, x]) => `${v} ${x.format.toUpperCase()}`).join(" · ") : t("None yet", "Chưa có")],
-    [t("One colour", "Một màu"), bank!.oneColour ? t("Yes, as a CSS mask", "Có, qua CSS mask") : color ? t("No, the file has a solid box", "Không, file có nền đặc") : t("None yet", "Chưa có")],
-    clearFact,
-    [t("Credit cards", "Thẻ tín dụng"), <a href={bank!.cardsUrl} rel="noopener" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{host} <ArrowUpRightIcon className="size-[13px]" /></a>],
-  ]
-
   const usage = brand
     ? `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} size={40} />\n<${name} size={24} radius={6} />`
     : `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} height={24} />${bank!.oneColour ? `\n<${name} variant="mono" tint="#ffffff" />` : ""}`
@@ -215,98 +200,215 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     : `import { getBank } from "vnlogos";\nimport { BankLogo } from "vnlogos/react";\nimport logo from "vnlogos/${color ? color.file : `banks/${e.id}.png`}";\n\ngetBank("${e.id}");\n<BankLogo bank="${e.id}" height={24} />`
   const html = color ? `<img src="${CDN}/logos/${color.file}"\n     ${brand ? 'width="44" height="44"' : 'height="24"'} alt="${e.name}">` : ""
 
-  const related = bank
-    ? banks.filter((b) => b.id !== e.id && b.logos.color).slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "bank", e: b }} />)
-    : [...new Set([
-        ...brands.filter((b) => sameCompany(brand!, b)),
-        ...brands.filter((b) => b.category === brand!.category && b.id !== e.id),
-      ])].slice(0, 12).map((b) => <LogoCard key={b.id} entry={{ kind: "brand", e: b }} />)
+  // Around it: the same company first (Vinamilk's other brands), then its category; banks, other banks.
+  const sameCo = brand ? brands.filter((b) => b.id !== e.id && sameCompany(brand, b)) : []
+  const near: Entry[] = bank
+    ? banks.filter((b) => b.id !== e.id && b.logos.color).slice(0, 12).map((b) => ({ kind: "bank", e: b }))
+    : brands.filter((b) => b.category === brand!.category && b.id !== e.id && !sameCo.includes(b)).slice(0, 12).map((b) => ({ kind: "brand", e: b }))
+  const tab = brand?.global ? TAB_PATH.global : TAB_PATH.vn
+  const tabLabel = brand?.global ? t("Global brands", "Thương hiệu quốc tế") : t("Vietnamese brands", "Thương hiệu Việt Nam")
+  const groupHref = `${tab}?cat=${catSlug(group)}`
+
+  // A PNG at a fixed size: from the cut-out when that is shown, else the SVG, else the file.
+  const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? `/logos/${color.file}` : null
+  const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : ""}-${n}.png`, n, e.id)
+
+  const thumb = (v: "color" | "cut" | "mono") => !color ? null : brand
+    ? <img src={`/thumbs/brands/${e.id}.png`} alt="" width={46} height={46} className={cn("size-[46px] rounded-[11px]", v === "mono" && "grayscale")} />
+    : v === "mono" && bank!.oneColour
+      ? <span className="mask-art block h-5 w-[64px] text-foreground" style={{ ...maskVar(`/logos/${(mono || color).file}`) }} />
+      : <img src={`/logos/${color.file}`} alt="" className="max-h-5 w-auto max-w-[64px]" />
+  const variantArt = (v: "color" | "cut" | "mono") => (
+    <span className={cn("grid size-full place-items-center", v === "cut" ? "lg-canvas" : "bg-white")} data-bg={v === "cut" ? "grid" : undefined}>
+      {v === "cut" && cutNow && !cutNow.none ? <img src={cutNow.url} alt="" className="max-h-[46px] max-w-[64px]" /> : thumb(v)}
+    </span>
+  )
 
   const art = !color
     ? <span className="lg-none">{e.name}</span>
     : brand
       ? showCut
-        ? <img className="lg-cut" src={showCut.url} alt={t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`)} width={230} height={230} />
-        : <img className={cn("lg-sq", variant === "mono" && "is-mono", variant === "cut" && !cutNow && "is-busy")} src={`/logos/${color.file}`} alt={t(`${e.name} logo`, `Logo ${e.name}`)} width={190} height={190} />
+        ? <img key="cut" className="lg-cut lgx-in" src={showCut.url} alt={t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`)} width={230} height={230} />
+        : <img key={variant} className={cn("lg-sq lgx-in", variant === "mono" && "is-mono", variant === "cut" && !cutNow && "is-busy")} src={`/logos/${color.file}`} alt={t(`${e.name} logo`, `Logo ${e.name}`)} width={190} height={190} />
       : <>
-          <img className={cn("lg-wm", showCut && "is-cut", variant === "cut" && !cutNow && "is-busy")} src={showCut ? showCut.url : `/logos/${color.file}`}
+          <img key={showCut ? "cut" : "wm"} className={cn("lg-wm lgx-in", showCut && "is-cut", variant === "cut" && !cutNow && "is-busy")} src={showCut ? showCut.url : `/logos/${color.file}`}
             alt={showCut ? t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`) : t(`${e.name} logo`, `Logo ${e.name}`)} width={color.width} height={color.height} />
           {bank!.oneColour && <span className="lg-wm-mask mask-art" aria-hidden="true" style={{ ...maskVar(`/logos/${(mono || color).file}`), aspectRatio: `${color.width} / ${color.height}` }} />}
         </>
 
+  const linkRows: [ReactNode, ReactNode][] = [
+    ...websiteFact,
+    ...(bank ? [[t("Credit cards", "Thẻ tín dụng"), <a href={bank.cardsUrl} rel="noopener" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{host} <ArrowUpRightIcon className="size-[13px]" /></a>] as [ReactNode, ReactNode]] : []),
+  ]
+  const infoRows: [ReactNode, ReactNode][] = [
+    [t("Category", "Danh mục"), <Mini to={groupHref}>{catName(lang, group)}</Mini>],
+    [t("Variants", "Biến thể"), String(variants.length || 0)],
+    [t("Formats", "Định dạng"), [...new Set([...(color ? [color.format.toUpperCase()] : []), ...(svg ? ["SVG"] : []), ...(mono ? [mono.format.toUpperCase()] : [])])].join(" · ") || t("None yet", "Chưa có")],
+    ...(brand ? [["File", `${brand.logo.width}×${brand.logo.height} · ${kb(brand.logo.bytes)}`] as [ReactNode, ReactNode]] : []),
+    ...(bank ? [[t("One colour", "Một màu"), bank.oneColour ? t("Yes, as a CSS mask", "Có, qua CSS mask") : t("No", "Không")] as [ReactNode, ReactNode]] : []),
+    clearFact,
+    [t("Use", "Sử dụng"), t("To name the brand", "Để nhận diện thương hiệu")],
+  ]
+
   return (
     <main id="main" className={FRAME}>
-      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, group), catHref(group)], [e.name, ""]]} title={t(`${e.name} logo`, `Logo ${e.name}`)} desc={desc} website={e.website}
-        mark={e.verified && <VerifiedMark name={e.name} verified={e.verified} />} />
-      <Show brand={brandBg} side={<>
-        <Facts facts={facts} />
-        <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a bank or brand and we will add it.", "Yêu cầu ngân hàng hay thương hiệu, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
-        <ReportLogo id={e.id} name={e.name} />
-        {CLAIM.open && !e.verified && claimDomains(e).length > 0 && (
-          <p className="px-1 text-[13px] text-muted-foreground">
-            {t(`Is this your ${bank ? "bank" : "brand"}?`, `Đây là ${bank ? "ngân hàng" : "thương hiệu"} của bạn?`)}{" "}
-            <a href={href(lang, `claim/?brand=${e.id}`)} className="text-foreground underline underline-offset-3 hover:text-gold">{t("Claim this page", "Nhận trang này")}</a>
-          </p>
-        )}
-      </>}>
-        <Canvas bg={bg} className={cn(bank && variant === "mono" && "is-mono")}
-          tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? () => fileText(`/${svgNow}`) : null} cdnFile={color.file}
-            download={showCut ? showCut.url : `/logos/${color.file}`} downloadName={showCut ? cutName : undefined} />}>
-          {art}
-        </Canvas>
-        <ViewerFoot>
-          <div className="flex flex-wrap items-center gap-2">
-            <Seg label={t("Variant", "Phiên bản")} options={variants} value={variant} onChange={setVariant} />
-            {/* Ground the logo closes in (the eye of an "O", the white field of a seal): the cut decides, and this overrules it. */}
-            {showCut && showCut.inner > 0.002 && (
-              <Seg label={t("Background closed in by the logo", "Nền nằm trong logo")} value={inside} onChange={setInside}
-                options={[["auto", t("Auto", "Tự động")], ["all", t("Clear inside", "Xoá bên trong")], ["outer", t("Keep inside", "Giữ bên trong")]]} />
-            )}
-            {variant === "cut" && cutNow?.none && <span className="text-[12.5px] text-muted-foreground">{t("A picture from edge to edge: nothing to take out.", "Hình tràn viền: không có nền để tách.")}</span>}
+      <div className="px-4 pt-6 pb-4 sm:px-8"><BackRow tab={tab} tabLabel={tabLabel} cat={catSlug(group)} catLabel={catName(lang, group)} /></div>
+      <div className="grid gap-5 px-4 pb-12 sm:px-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-x-7 lg:gap-y-5 md:pb-16">
+        <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
+            <header className="lgx-rise flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+              <div className="min-w-0">
+                <h1 className="text-[clamp(30px,3.6vw,42px)] leading-[1.05] font-semibold tracking-[-0.04em] text-balance">{t(`${e.name} logo`, `Logo ${e.name}`)}</h1>
+                <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-[12px] text-muted-foreground">{e.id}</span>
+                  <SiteLink to={groupHref} className="rounded-full border px-2.5 py-0.5 text-[12px] text-muted-foreground transition-colors hover:border-muted-foreground hover:text-foreground">{catName(lang, group)}</SiteLink>
+                  {e.verified && <VerifiedMark name={e.name} verified={e.verified} />}
+                </div>
+              </div>
+              {color && (
+                <div className="flex flex-wrap gap-2">
+                  {svgNow && !showCut && (
+                    <Button variant="outline" className="h-10 gap-2 px-3.5" onClick={copyNow}><CopyIcon />{t("Copy SVG", "Chép SVG")}</Button>
+                  )}
+                  {showCut ? (
+                    <Button className="h-10 gap-2 px-4" onClick={saveCut}><DownloadIcon />{t("Download PNG", "Tải PNG")}</Button>
+                  ) : (
+                    <Button asChild className="h-10 gap-2 px-4">
+                      <a href={`/${svgNow ?? `logos/${color.file}`}`} download={(svgNow ?? color.file).split("/").pop()} onClick={() => count("download", e.id)}>
+                        <DownloadIcon />{t(`Download ${svgNow ? "SVG" : color.format.toUpperCase()}`, `Tải ${svgNow ? "SVG" : color.format.toUpperCase()}`)}
+                      </a>
+                    </Button>
+                  )}
+                </div>
+              )}
+            </header>
+            <p className="lgx-rise max-w-[44em] text-[15px] leading-relaxed text-muted-foreground">{desc}</p>
+        </div>
+        {/* The preview and its facts, kept in view on a wide screen. */}
+        <aside className="lgx-rise flex min-w-0 flex-col gap-3 lg:sticky lg:top-20 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start" aria-label={t("Preview and details", "Xem trước và thông tin")}>
+          <div className="overflow-hidden rounded-2xl border bg-card" style={{ "--brand": brandBg } as React.CSSProperties}>
+            <Canvas bg={bg} className={cn("aspect-square min-h-0 sm:min-h-0", bank && variant === "mono" && "is-mono")}
+              tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? () => fileText(`/${svgNow}`) : null} cdnFile={color.file}
+                download={showCut ? showCut.url : `/logos/${color.file}`} downloadName={showCut ? cutName : undefined} />}>
+              {art}
+              <button type="button" onClick={() => copyText(brandBg, `${t("Copied", "Đã chép")} ${brandBg}`, t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-hex", e.id])}
+                aria-label={`${t("Copy the brand colour", "Chép màu thương hiệu")} ${brandBg}`}
+                className="absolute top-3 left-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-white/10 bg-[rgb(20_20_24/.72)] px-2.5 font-mono text-[11.5px] text-white backdrop-blur-md transition-transform outline-none hover:scale-[1.04] focus-visible:ring-3 focus-visible:ring-ring/50">
+                <i className="size-3 rounded-full shadow-[inset_0_0_0_1px_rgb(255_255_255/.3)]" style={{ background: brandBg }} />{brandBg}
+              </button>
+            </Canvas>
+            <div className="flex items-center justify-between gap-2 border-t px-3 py-2.5">
+              <span className="font-mono text-[11px] text-muted-foreground">{t("Background", "Nền")}</span>
+              <BgDots value={bg} onChange={setBg} brand={brandBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")} />
+            </div>
           </div>
-          <BgDots value={bg} onChange={setBg} brand={brandBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")} />
-        </ViewerFoot>
-      </Show>
+          <Panel pad={false}><Rows rows={infoRows} /></Panel>
+          <Panel title={t("Colours", "Màu")}>
+            <div className="flex flex-wrap gap-2">
+              {brand ? <>
+                <Swatch label={t("brand colour", "màu thương hiệu")} hex={brand.background} id={e.id} />
+                <Swatch label={t("mark colour", "màu biểu tượng")} hex={brand.foreground} id={e.id} />
+              </> : <>
+                <Swatch label={t("brand colour", "màu thương hiệu")} hex={bank!.color} id={e.id} />
+                <Swatch label={t("accent colour", "màu phụ")} hex={bank!.accent} id={e.id} />
+              </>}
+            </div>
+          </Panel>
+          {brand && brand.aliases.length > 0 && (
+            <Panel title={t("Also known as", "Còn gọi là")}>
+              <div className="flex flex-wrap gap-1.5">{brand.aliases.slice(0, 8).map((a) => <Mini key={a}>{a}</Mini>)}</div>
+            </Panel>
+          )}
+          {linkRows.length > 0 && <Panel pad={false}><Rows rows={linkRows} /></Panel>}
+          <SideCta title={t("Missing a variant?", "Thiếu một phiên bản?")} text={t("Ask for a file and it goes into the next batch.", "Gửi yêu cầu, mình xếp vào đợt gần nhất.")} link={t("Request it", "Gửi yêu cầu")} to="request/" />
+          <ReportLogo id={e.id} name={e.name} />
+          {CLAIM.open && !e.verified && claimDomains(e).length > 0 && (
+            <p className="px-1 text-[13px] text-muted-foreground">
+              {t(`Is this your ${bank ? "bank" : "brand"}?`, `Đây là ${bank ? "ngân hàng" : "thương hiệu"} của bạn?`)}{" "}
+              <a href={href(lang, `claim/?brand=${e.id}`)} className="text-foreground underline underline-offset-3 hover:text-gold">{t("Claim this page", "Nhận trang này")}</a>
+            </p>
+          )}
+        </aside>
 
-      <UseSection title={t(`Use the ${e.name} logo`, `Dùng logo ${e.name}`)}
-        lead={color ? t("Add it as a component, import it from the package, or link the file.", "Thêm dạng component, import từ gói npm, hoặc dẫn link tới file.") : t("There is no file yet. The package components print the name until one is added.", "Chưa có file. Component trong gói sẽ in tên cho tới khi có file.")}>
-        {color ? (
-          <UseBlock
-            id={e.id} cli={`add ${e.id}`}
-            cliNote={<Note html={t(`Writes <code>components/logos/${e.id}.tsx</code> with the logo inside (<code>.jsx</code> without a tsconfig).`, `Ghi file <code>components/logos/${e.id}.tsx</code> có sẵn logo bên trong (<code>.jsx</code> nếu không có tsconfig).`)} />}
-            panes={[
-              { tab: "React", code: usage },
-              ...frameworkPanes(t, brand
-                ? { add: e.id, name, own: [[["size", 40]], [["size", 24], ["radius", 6]]], pkg: ["BrandTile", [[["brand", e.id], ["size", 44]]]] }
-                : { add: e.id, name, own: [[["height", 24]], ...(bank!.oneColour ? [[["variant", "mono"], ["tint", "#ffffff"]] as [string, string][]] : [])], pkg: ["BankLogo", [[["bank", e.id], ["height", 24]]]] }),
-              ...nativePanes(t, brand
-                ? { view: "BrandTile", id: e.id, version: VERSION, uses: [[["size", "dp", 44]], [["size", "dp", 24], ["radius", "dp", 6]]] }
-                : { view: "BankLogo", id: e.id, version: VERSION, uses: [[["height", "dp", 24]], ...(bank!.oneColour ? [[["variant", "variant", "BankLogoVariant.Mono"], ["tint", "color", "#ffffff"]] as NativeArg[]] : [])] }),
-              { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${e.id}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
-              { tab: t("Package", "Gói npm"), code: pkgUse },
-              { tab: "HTML", code: html },
-            ]}
-            source={svgNow && <SvgSource id={e.id} src={svgNow} text={text} onCopy={copyNow} />}
-            downloads={[
-              ...files.map(([v, x]): Download => ({ label: `${v} ${x.format.toUpperCase()}`, src: `logos/${x.file}` })),
-              ...svgDownloads.map(([v, src]): Download => ({ label: `${v} SVG`, src })),
-              ...(canCut ? [{ label: t("No-background PNG", "PNG tách nền"), src: "cut", save: saveCut }] : []),
-            ]}
-          />
-        ) : (
-          <Button asChild><a href={`${REPO}/issues/new?template=add-logo.yml`}>{t("Send an official file", "Gửi file chính thức")}</a></Button>
-        )}
-      </UseSection>
+        <div className="flex min-w-0 flex-col gap-5">
 
-      {related.length > 0 && (
-        <Related title={bank ? t("Other banks", "Ngân hàng khác") : t("Related logos", "Logo liên quan")}
-          tm={t(
-            <>{e.name} and its logo are trademarks of their owner. vnlogos is not affiliated with or endorsed by {e.name}; the logo is here to identify {bank ? "the bank" : "the brand"}. Follow the owner's brand guidelines. Own this brand and want it changed or removed? <a href={`${REPO}/issues/new?template=removal.yml`}>Tell us</a>.</>,
-            <>{e.name} và logo của nó là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được {e.name} bảo trợ; logo ở đây để nhận ra {bank ? "ngân hàng" : "thương hiệu"}. Hãy theo hướng dẫn thương hiệu của chủ sở hữu. Bạn là chủ thương hiệu và muốn sửa hoặc gỡ? <a href={`${REPO}/issues/new?template=removal.yml`}>Báo cho chúng tôi</a>.</>,
-          )}>
-          {related}
-        </Related>
-      )}
+          {variants.length > 0 && (
+            <Panel title={t("Variants", "Biến thể")} aside={
+              showCut && showCut.inner > 0.002 ? (
+                <Seg label={t("Background closed in by the logo", "Nền nằm trong logo")} value={inside} onChange={setInside}
+                  options={[["auto", t("Auto", "Tự động")], ["all", t("Clear inside", "Xoá bên trong")], ["outer", t("Keep inside", "Giữ bên trong")]]} />
+              ) : variant === "cut" && cutNow?.none ? <span className="text-[12px] text-muted-foreground">{t("Edge to edge: nothing to take out.", "Hình tràn viền: không có nền để tách.")}</span> : null
+            }>
+              <VariantPicker label={t("Variant", "Phiên bản")} value={variant} onChange={setVariant}
+                variants={variants.map(([k, label]) => ({ key: k, label, art: variantArt(k) }))} />
+            </Panel>
+          )}
+
+          {color ? <>
+            <HowToUse add={`add ${e.id}`} cdn={`${CDN}/logos/${color.file}`} />
+            <div className="grid min-w-0 gap-3 xl:grid-cols-2">
+              <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
+                { tab: "React", code: usage },
+                ...frameworkPanes(t, brand
+                  ? { add: e.id, name, own: [[["size", 40]], [["size", 24], ["radius", 6]]], pkg: ["BrandTile", [[["brand", e.id], ["size", 44]]]] }
+                  : { add: e.id, name, own: [[["height", 24]], ...(bank!.oneColour ? [[["variant", "mono"], ["tint", "#ffffff"]] as [string, string][]] : [])], pkg: ["BankLogo", [[["bank", e.id], ["height", 24]]]] }),
+                ...nativePanes(t, brand
+                  ? { view: "BrandTile", id: e.id, version: VERSION, uses: [[["size", "dp", 44]], [["size", "dp", 24], ["radius", "dp", 6]]] }
+                  : { view: "BankLogo", id: e.id, version: VERSION, uses: [[["height", "dp", 24]], ...(bank!.oneColour ? [[["variant", "variant", "BankLogoVariant.Mono"], ["tint", "color", "#ffffff"]] as NativeArg[]] : [])] }),
+                { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${e.id}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
+                { tab: t("Package", "Gói npm"), code: pkgUse },
+                { tab: "HTML", code: html },
+              ]} />
+              {svgNow ? <SvgSource id={e.id} src={svgNow} text={text} onCopy={copyNow} /> : null}
+            </div>
+
+            <Panel title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Clear", "Nền trong") : variants.find(([k]) => k === variant)?.[1]}</span>}>
+              <PngExport round={Boolean(brand) && !showCut} onSave={savePngAt}
+                preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : brand
+                  ? <img src={`/thumbs/brands/${e.id}.png`} alt="" className={cn("size-full", variant === "mono" && "grayscale")} />
+                  : <img src={`/logos/${color.file}`} alt="" className="size-full object-contain" />} />
+              <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t pt-3.5">
+                <span className="mr-1 font-mono text-[11px] text-muted-foreground">{t("Files", "File")}</span>
+                {[...files.map(([v, x]) => ({ label: `${v} ${x.format.toUpperCase()}`, src: `logos/${x.file}` })), ...svgDownloads.map(([v, src]) => ({ label: `${v} SVG`, src }))].map((d) => (
+                  <Button key={d.src} variant="outline" asChild className="h-8 gap-1.5 px-2.5 text-[12.5px]">
+                    <a href={`/${d.src}`} download={d.src.split("/").pop()} onClick={() => count("download", e.id)}><DownloadIcon className="size-3.5" />{d.label}</a>
+                  </Button>
+                ))}
+                {canCut && <Button variant="outline" className="h-8 gap-1.5 px-2.5 text-[12.5px]" onClick={saveCut}><DownloadIcon className="size-3.5" />{t("Clear PNG", "PNG nền trong")}</Button>}
+              </div>
+            </Panel>
+          </> : (
+            <Panel title={t("No file yet", "Chưa có file")}>
+              <p className="mb-3 text-[14px] text-muted-foreground">{t("The package components print the name until one is added.", "Component trong gói sẽ in tên cho tới khi có file.")}</p>
+              <Button asChild><a href={`${REPO}/issues/new?template=add-logo.yml`}>{t("Send an official file", "Gửi file chính thức")}</a></Button>
+            </Panel>
+          )}
+
+          {sameCo.length > 0 && (
+            <section>
+              <NearHead title={t("From the same company", "Cùng công ty")} more={catName(lang, group)} to={groupHref} />
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6">{sameCo.slice(0, 12).map((b, i) => <NearTile key={b.id} entry={{ kind: "brand", e: b }} i={i} />)}</div>
+            </section>
+          )}
+          {near.length > 0 && (
+            <section>
+              <NearHead title={bank ? t("Other banks", "Ngân hàng khác") : t(`More in ${catName(lang, group)}`, `Thêm trong ${catName(lang, group)}`)} more={t("See all", "Xem tất cả")} to={groupHref} />
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6">{near.map((x, i) => <NearTile key={x.e.id} entry={x as Extract<Entry, { kind: "brand" | "bank" }>} i={i} />)}</div>
+            </section>
+          )}
+
+          <Panel title={t(`About the ${e.name} logo`, `Về logo ${e.name}`)}>
+            <p className="text-[13.5px] leading-relaxed text-muted-foreground">
+              {t(`Use it in React, Vue, Svelte, plain HTML or a native app through the npm package, the CLI or the CDN: ${RUN.npm} vnlogos add ${e.id}.`, `Dùng trong React, Vue, Svelte, HTML thuần hay app native qua gói npm, CLI hoặc CDN: ${RUN.npm} vnlogos add ${e.id}.`)}
+            </p>
+            <p className="mt-3 text-[12.5px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a:hover]:text-foreground">
+              {t(
+                <>{e.name} and its logo are trademarks of their owner. vnlogos is not affiliated with or endorsed by {e.name}; the logo is here to identify {bank ? "the bank" : "the brand"}. Follow the owner's brand guidelines. Own this brand and want it changed or removed? <a href={`${REPO}/issues/new?template=removal.yml`}>Tell us</a>.</>,
+                <>{e.name} và logo của nó là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được {e.name} bảo trợ; logo ở đây để nhận ra {bank ? "ngân hàng" : "thương hiệu"}. Hãy theo hướng dẫn thương hiệu của chủ sở hữu. Bạn là chủ thương hiệu và muốn sửa hoặc gỡ? <a href={`${REPO}/issues/new?template=removal.yml`}>Báo cho chúng tôi</a>.</>,
+              )}
+            </p>
+          </Panel>
+        </div>
+      </div>
     </main>
   )
 }

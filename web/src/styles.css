@@ -414,6 +414,8 @@
   .lgx-card .lc-stage > * { position: relative; z-index: 1; transition: transform .4s cubic-bezier(.34,1.5,.5,1); }
   .lgx-card:hover .lc-stage > * { transform: translateY(-3px) scale(1.07) rotate(-2deg); }
   .lgx-pop { animation: lgx-pop .45s cubic-bezier(.34,1.6,.5,1) both; }
+  /* A logo page's art, each time the variant changes. */
+  .lgx-in { animation: lgx-art .55s cubic-bezier(.34,1.4,.5,1) both; }
   .lgx-pill { position: absolute; left: 0; right: 0; top: 0; border-radius: 8px; background: var(--accent); pointer-events: none; transition: transform .42s cubic-bezier(.3,1.3,.5,1), height .3s; }
   .lgx-pill::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; background: var(--gold); }
   .lgx-tab-pill { view-transition-name: logos-tab; }
@@ -422,7 +424,7 @@
   .lgx-tab-label[data-tab="global"] { view-transition-name: logos-tab-global; }
 
   @media (prefers-reduced-motion: reduce) {
-    .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop { animation: none; }
+    .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop, .lgx-in { animation: none; }
     .lgx-col { animation: none; }
     .lgx-card:hover, .lgx-card:hover .lc-stage > * { transform: none; }
     .lgx-pill { transition: none; }
@@ -433,4 +435,5 @@
 @keyframes lgx-up { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
 @keyframes lgx-fade { from { opacity: 0; } }
 @keyframes lgx-card { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes lgx-art { from { opacity: 0; transform: translateY(8px) scale(.9); } }
 @keyframes lgx-pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
