@@ -244,7 +244,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   return (
     <DetailShell
       back={[[tabLabel, tab], [catName(lang, group), groupHref]]}
-      title={t(`${e.name} logo`, `Logo ${e.name}`)} desc={desc} website={e.website}
+      title={e.name} desc={desc} website={e.website}
       meta={<>
         <MetaId>{e.id}</MetaId>
         <MetaChip to={groupHref}>{catName(lang, group)}</MetaChip>

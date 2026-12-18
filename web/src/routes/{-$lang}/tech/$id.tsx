@@ -127,7 +127,7 @@ function TechPage({ l }: { l: Tech }) {
   return (
     <DetailShell
       back={[[t("Tech", "Công nghệ"), tab], [techCatName(lang, first), groupHref]]}
-      title={t(`${l.name} logo`, `Logo ${l.name}`)} desc={descOf(lang, l, groups)} website={l.website}
+      title={l.name} desc={descOf(lang, l, groups)} website={l.website}
       meta={<><MetaId>{l.id}</MetaId>{l.categories.map((c) => <MetaChip key={c} to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</MetaChip>)}</>}
       actions={<>
         <Button variant="outline" className="h-10 gap-2 px-3.5" onClick={copyNow}><CopyIcon />{t("Copy SVG", "Chép SVG")}</Button>
