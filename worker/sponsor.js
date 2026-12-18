@@ -494,9 +494,9 @@ async function seen(req, env) {
  * Cached at the edge for an hour; a card going up or off clears it.
  */
 async function runningSvg(env, ctx, url) {
-  const key = new Request(`${url.origin}/api/sponsors.svg`);
+  const key = svgKey(url.origin);
   const hit = await caches.default.match(key);
-  if (hit) return hit;
+  if (hit) return svgFresh(hit);
   const day = today();
   const { results } = await env.DB.prepare("SELECT * FROM sponsors WHERE status = 'live' AND from_day <= ? AND to_day >= ? ORDER BY from_day")
     .bind(day, day).all();
@@ -520,8 +520,16 @@ async function runningSvg(env, ctx, url) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img"><title>vnlogos sponsors</title>${body}</svg>`;
   const res = new Response(svg, { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=3600", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:", "x-content-type-options": "nosniff" } });
   ctx.waitUntil(caches.default.put(key, res.clone()));
-  return res;
+  return svgFresh(res);
 }
+
+// The picture sits in the edge cache for an hour under a key that changes with the hand-kept cards
+// (sponsors.json), so a deploy that changes them shows at once. What leaves the Worker says ten
+// minutes, written on a new Response: GitHub's image proxy follows it, and the cached copy's own
+// header (which the zone's browser TTL stretches to hours) never reaches it.
+const OWN_KEY = [...JSON.stringify(own)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36);
+const svgKey = (origin) => new Request(`${origin}/api/sponsors.svg?own=${OWN_KEY}`);
+const svgFresh = (r) => { r = new Response(r.body, r); r.headers.set("cache-control", "public, max-age=600"); return r; };
 
 /** A hand-kept sponsor's own logo file, under web/public/sponsor/logos/. */
 const OWN_LOGO = /^\/sponsor\/logos\/[a-z0-9][a-z0-9_.-]{0,80}\.(svg|png|webp)$/;
@@ -539,7 +547,7 @@ async function inline(env, url, path) {
 }
 
 /** The cached card list and its picture, read again after any card changes. */
-const dropCache = (origin) => Promise.all(["/api/sponsors", "/api/sponsors.svg"].map((p) => caches.default.delete(new Request(`${origin}${p}`))));
+const dropCache = (origin) => Promise.all([caches.default.delete(new Request(`${origin}/api/sponsors`)), caches.default.delete(svgKey(origin))]);
 
 // ---------- Helpers ----------
 

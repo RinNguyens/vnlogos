@@ -205,7 +205,7 @@ HTML पेस्ट करने वाली दुकानों के ल�
 
 vnlogos मुफ़्त है और इसमें कोई विज्ञापन नहीं है। हर लाइन आइकन और व्यंजन हाथ से बना है; सपोर्ट से ऐसे और चित्र बनते हैं, और लोगो जुड़ते हैं, और डेटा को सही रखने का समय मिलता है। देने के तरीके, और मदद के मुफ़्त तरीके (एक स्टार, एक शेयर, एक लोगो अनुरोध), [vnlogos.com/sponsor](https://vnlogos.com/hi/sponsor/) पर हैं।
 
-<a href="https://vnlogos.com/hi/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="vnlogos के स्पॉन्सर"></a>
+<a href="https://vnlogos.com/hi/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos के स्पॉन्सर"></a>
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
   <picture>

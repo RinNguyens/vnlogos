@@ -205,7 +205,7 @@ Nouvelles banques, nouvelles marques et meilleurs fichiers sont les bienvenus. A
 
 vnlogos est gratuit et sans publicité. Chaque icône au trait et chaque plat est dessiné à la main ; votre soutien finance de nouveaux dessins, de nouveaux logos et le temps de garder les données exactes. Les façons de donner, et les façons gratuites d'aider (une étoile, un partage, une demande de logo), sont sur [vnlogos.com/sponsor](https://vnlogos.com/fr/sponsor/).
 
-<a href="https://vnlogos.com/fr/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="Sponsors de vnlogos"></a>
+<a href="https://vnlogos.com/fr/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Sponsors de vnlogos"></a>
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
   <picture>

@@ -663,6 +663,12 @@ test("sponsors.svg: the running cards as one image, logos inlined, names escaped
   assert.match(svg, /href="data:image\/png;base64,/);
   assert.doesNotMatch(svg, /<b>/);
   assert.match(svg, /&#60;b&#62;Acme/);
+  assert.equal(res.headers.get("cache-control"), "public, max-age=600", "GitHub's proxy is told ten minutes");
+  const again = await call(env, "/api/sponsors.svg?v=2");
+  assert.equal(again.headers.get("cache-control"), "public, max-age=600", "and so is a copy from the edge cache");
+  assert.equal(await again.text(), svg);
+  await postJson(env, "/api/sponsor/off", { code: order.code, t: order.token });
+  assert.doesNotMatch(await (await call(env, "/api/sponsors.svg")).text(), /Acme/, "a card taken down leaves the picture at once");
 });
 
 test("sponsors.svg: the cards set up by hand show too, as on the site, only while they run", async () => {

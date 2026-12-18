@@ -205,7 +205,7 @@ New banks, brands and better files are welcome. Add the file and its entry in `d
 
 vnlogos is free and has no ads. Every line icon and dish is drawn by hand; support pays for more of them, more logos and the time to keep the data right. The ways to give, and the free ways to help (a star, a share, a logo request), are on [vnlogos.com/sponsor](https://vnlogos.com/sponsor/).
 
-<a href="https://vnlogos.com/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="vnlogos sponsors"></a>
+<a href="https://vnlogos.com/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos sponsors"></a>
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
   <picture>
