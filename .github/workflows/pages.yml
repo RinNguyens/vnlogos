@@ -50,6 +50,8 @@ jobs:
           n=$(find web/dist/client -type f | wc -l)
           echo "$n static files (Workers Free limit: 20,000)"
           test "$n" -le 19500
+      # Links, canonical, hreflang and the sitemap, as a crawler sees the built pages.
+      - run: node web/scripts/site-check.mjs
       - id: cloudflare
         run: echo "token=$HAS_TOKEN" >> "$GITHUB_OUTPUT"
         env:

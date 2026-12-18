@@ -134,10 +134,12 @@ const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits
 // So does the Di sản payment page (/heritage/pay/), which only makes sense with a pack or an order in its link,
 // and the order page (/order/), which only opens with an order's code and token in its link,
 // and the account page (/account/), which fills in only for someone signed in.
+// The sponsor card's payment and set-up pages (/sponsor/pay/, /sponsor/done/) are noindex too, but every
+// sponsor slot on the site links to them: they must be built, only left out of the sitemap.
 const commissionOpen = JSON.parse(readFileSync(join(root, "web/src/content/commission.json"), "utf8")).open === true;
 // Official brand pages (/claim/) stay hidden until `open` in web/src/content/claim.json.
 const claimOpen = JSON.parse(readFileSync(join(root, "web/src/content/claim.json"), "utf8")).open === true;
-const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["commission/"]), "commission/pay/", "heritage/pay/", "order/", "account/", ...(claimOpen ? [] : ["claim/"])];
+const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["commission/"]), "commission/pay/", "heritage/pay/", "sponsor/pay/", "sponsor/done/", "order/", "account/", ...(claimOpen ? [] : ["claim/"])];
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
