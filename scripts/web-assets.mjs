@@ -4,7 +4,8 @@
 //   public/logos/         the logo files, as in the package
 //   public/thumbs/brands/ 128 px brand tiles for grids (sips on macOS, else a copy)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
-//   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs
+//   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json,
+//                         studio/<id>.json, and the logo items in shards, _/<key>.json (worker/registry-shards.js)
 //   public/meta.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, .nojekyll
 //   public/changes.xml    Atom feed of the logos each release added, redrawn, renamed or removed (data/changes.json)
 //   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
@@ -15,6 +16,7 @@ import { execFileSync } from "node:child_process";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItems } from "./registry.mjs";
+import { shardKey } from "../worker/registry-shards.js";
 import { llmsTxt, robotsTxt } from "./llms.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,16 +66,24 @@ for (const g of readdirSync(join(root, "extra/logos"))) {
 
 // ---- shadcn registry, hosted copies: the source is registry.json and registry/ in the repo
 // (installed as RinNguyens/vnlogos/<name>); these keep older vnlogos.com/r/<name>.json commands working.
-mkdirSync(join(pub, "r"), { recursive: true });
+// One file per item would be ~2,300 static files, so they go into shards, r/_/<key>.json, each
+// { "<name>": <item>, ... }, with the key from shardKey() (worker/registry-shards.js: FNV-1a of the name,
+// low 8 bits, "00" to "ff"). The Worker answers /r/<name>.json from its shard with JSON.stringify(item),
+// the bytes the single file had.
+mkdirSync(join(pub, "r", "_"), { recursive: true });
 const items = [];
+const shards = new Map();
 for (const { name, title, description, content, dependencies, registryDependencies } of registryItems(root, meta)) {
   const file = { path: dependencies ? `components/${name}.tsx` : `logos/${name}.tsx`, type: "registry:component" };
   const deps = dependencies && { dependencies, registryDependencies };
-  writeFileSync(join(pub, "r", `${name}.json`), JSON.stringify({
+  const key = shardKey(name);
+  if (!shards.has(key)) shards.set(key, {});
+  shards.get(key)[name] = {
     $schema: "https://ui.shadcn.com/schema/registry-item.json", name, type: "registry:component", title, description, ...deps, files: [{ ...file, content }],
-  }));
+  };
   items.push({ name, type: "registry:component", title, description, ...deps, files: [file] });
 }
+for (const [key, shard] of shards) writeFileSync(join(pub, "r", "_", `${key}.json`), JSON.stringify(shard));
 // ---- Studio components (web/src/bits/): each is one self-contained file, served as a registry
 // item at vnlogos.com/r/studio/<id>.json. The first comment line of the file is "Name: what it does".
 const bitsDir = join(root, "web/src/bits");

@@ -5,7 +5,8 @@
 // /api/address with its search, lists, ward, check, strict input, CORS, limits, use per key and edge
 // cache, /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
-// every parameter, escaping and caching.
+// every parameter, escaping and caching; and /r/<name>.json, shadcn registry items read from their shard
+// (worker/registry-shards.js).
 // Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
 // web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
@@ -34,6 +35,7 @@ const offer = JSON.parse(readFileSync(new URL("web/src/content/sponsor-offer.jso
 const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
 const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
 const { default: worker, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
+const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 
 const SITE = "https://vnlogos.com";
 const SECRET = "test-order-secret";
@@ -2682,3 +2684,58 @@ test("/_ref/<file>: counts a file fetched from another site, then serves it as u
   assert.equal(env.points.length, 1);
 });
 
+test("/r/<name>.json: a registry item from its shard, the same bytes as the file it replaced", async () => {
+  const item = (name) => ({ $schema: "https://ui.shadcn.com/schema/registry-item.json", name, type: "registry:component", title: name.toUpperCase(), description: "Logo của " + name, files: [{ path: `logos/${name}.tsx`, type: "registry:component", content: `export const ${name} = () => <svg>"\\n"</svg>;\n` }] });
+  const names = ["vcb", "momo", "highlands-coffee", "react"];
+  const shards = {};
+  for (const n of names) (shards[`${SHARD_DIR}${shardKey(n)}.json`] ??= {})[n] = item(n);
+  const fetched = [];
+  const files = { "/r/registry.json": '{"name":"vnlogos"}', "/r/studio/marquee.json": '{"name":"marquee"}' };
+  const env = fresh({
+    ASSETS: {
+      fetch: async (req) => {
+        const p = new URL(req.url).pathname;
+        fetched.push(p);
+        const body = shards[p] ? JSON.stringify(shards[p]) : files[p];
+        return body
+          ? new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=0, must-revalidate", etag: '"shard"', "x-content-type-options": "nosniff" } })
+          : new Response("404 page", { status: 404, headers: { "content-type": "text/html" } });
+      },
+    },
+  });
+  const get = (path, method = "GET") => worker.fetch(new Request(SITE + path, { method }), env, { waitUntil() {} });
+
+  assert.match(shardKey("vcb"), /^[0-9a-f]{2}$/);
+  assert.equal(shardKey("vcb"), shardKey("vcb"), "the same name, the same shard");
+  for (const n of names) {
+    fetched.length = 0;
+    const res = await get(`/r/${n}.json`);
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), JSON.stringify(item(n)), "byte for byte the old file");
+    assert.equal(res.headers.get("content-type"), "application/json");
+    assert.equal(res.headers.get("cache-control"), "public, max-age=0, must-revalidate", "the cache the static file had");
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(res.headers.get("etag"), null, "the shard's ETag is not the item's");
+    assert.deepEqual(fetched, [`${SHARD_DIR}${shardKey(n)}.json`], "one fetch, of its shard");
+  }
+  const head = await get("/r/vcb.json", "HEAD");
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+
+  const missing = await get("/r/no-such-logo.json");
+  assert.equal(missing.status, 404, "an unknown name is the 404 page, as before");
+  assert.equal(await missing.text(), "404 page");
+  assert.equal((await get("/r/constructor.json")).status, 404, "only the shard's own names");
+
+  fetched.length = 0;
+  const studio = await get("/r/studio/marquee.json");
+  assert.equal(await studio.text(), '{"name":"marquee"}', "studio items are the static files");
+  assert.deepEqual(fetched, ["/r/studio/marquee.json"], "no shard read for them");
+  assert.equal(await (await get("/r/registry.json")).text(), '{"name":"vnlogos"}', "registry.json is the static file");
+  fetched.length = 0;
+  assert.equal((await get("/r/a/b.json")).status, 404);
+  assert.deepEqual(fetched, ["/r/a/b.json"], "two segments are not an item");
+  fetched.length = 0;
+  assert.equal((await get("/r/vcb.json", "POST")).status, 404);
+  assert.deepEqual(fetched, ["/r/vcb.json"], "only GET and HEAD read a shard");
+});
