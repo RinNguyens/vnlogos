@@ -15,11 +15,11 @@ import { CanvasTools, Mini, Note, ReportLogo, SideCta, SvgSource, copySvg, saveP
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { CDN, SHADCN, VERSION, componentName, maskVar } from "@/lib/data"
 import { count, fileText } from "@/lib/actions"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { techById, techCatCount, techCatName, techs } from "@/lib/tech"
-import { techCatHref, techFile, type Tech, type TechVariant } from "@/lib/tech-file"
+import { techCatHref, techUrl, type Tech, type TechVariant } from "@/lib/tech-file"
 
 /** `groups`: its groups' names, from the loader (the head can't reach @/lib/tech, see below). */
 function descOf(lang: Lang, l: Tech, groups: string) {
@@ -38,7 +38,7 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     const data = await import("@/lib/tech")
     const l = data.techById.get(params.id)
     if (!l) throw notFound()
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const first = l.categories[0]
     return {
       tech: l, groups: l.categories.map((c) => data.techCatName(lang, c).toLowerCase()).join(tFor(lang)(" and ", " và ")),
@@ -47,11 +47,11 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     }
   },
   head: ({ params, loaderData }) => {
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const l = loaderData?.tech
     if (!l) return {}
     const t = tFor(lang)
-    const path = `tech/${l.id}/`, description = descOf(lang, l, loaderData.groups), image = techFile(l).slice(1)
+    const path = `tech/${l.id}/`, description = descOf(lang, l, loaderData.groups), image = techUrl(l)
     return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image: ogCard("tech", l.id),
       ld: { "@graph": [imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }), breadcrumbLd(lang, [...(loaderData.first ? [[loaderData.first.name, techCatHref(loaderData.first.slug)] as [string, string]] : []), [t(`${l.name} logo`, `Logo ${l.name}`), path]])] } })
   },
@@ -82,8 +82,8 @@ function TechPage({ l }: { l: Tech }) {
   const setBg = (b: Bg) => { picked.current = true; setGround(b) }
   useEffect(() => { if (!picked.current) setGround(v === "dark" ? "dark" : "light") }, [v])
 
-  const file = techFile(l, v)
-  const src = file.slice(1)
+  const file = techUrl(l, v)
+  const src = file.replace(/^\//, "")
   const text = useFileText(src)
   const copyNow = () => copySvg(t, l.name, fileText(file), id)
 
@@ -120,8 +120,8 @@ function TechPage({ l }: { l: Tech }) {
 
   // The art of a version: the colour file, the one-colour one as a mask in ink, the dark one on black.
   const artOf = (k: TechVariant, small?: boolean) => k === "mono"
-    ? <i className={cn("mask-art block", small ? "size-[40px] text-foreground" : "lg-tech lg-tech-mask")} style={maskVar(techFile(l, "mono"))} role={small ? undefined : "img"} aria-label={small ? undefined : t(`${l.name} logo in one colour`, `Logo ${l.name} một màu`)} />
-    : <img className={small ? "size-[40px] object-contain" : "lg-tech"} src={techFile(l, k)} alt={small ? "" : t(`${l.name} logo`, `Logo ${l.name}`)} width={small ? 40 : 200} height={small ? 40 : 200} />
+    ? <i className={cn("mask-art block", small ? "size-[40px] text-foreground" : "lg-tech lg-tech-mask")} style={maskVar(techUrl(l, "mono"))} role={small ? undefined : "img"} aria-label={small ? undefined : t(`${l.name} logo in one colour`, `Logo ${l.name} một màu`)} />
+    : <img className={small ? "size-[40px] object-contain" : "lg-tech"} src={techUrl(l, k)} alt={small ? "" : t(`${l.name} logo`, `Logo ${l.name}`)} width={small ? 40 : 200} height={small ? 40 : 200} />
   const near: Entry[] = techs.filter((x) => x.id !== l.id && x.categories.includes(first)).slice(0, 12).map((x) => ({ kind: "tech", e: x }))
 
   return (
@@ -160,7 +160,7 @@ function TechPage({ l }: { l: Tech }) {
       </div>
       <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{variants.find(([k]) => k === v)?.[1]}</span>}>
         <PngExport onSave={savePngAt} preview={<img src={file} alt="" className="size-full object-contain" />} />
-        <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techFile(l, k).slice(1) }))} />
+        <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
       </Panel>
       <Near title={t(`More in ${techCatName(lang, first)}`, `Thêm trong ${techCatName(lang, first)}`)} more={t(`All ${techCatCount.get(first)}`, `Cả ${techCatCount.get(first)} logo`)} to={groupHref} list={near} />
       <AboutPanel title={t(`About the ${l.name} logo`, `Về logo ${l.name}`)} use={useLine(t, l.id)} note={t(

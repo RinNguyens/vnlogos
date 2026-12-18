@@ -7,6 +7,7 @@ import { NotFound } from "@/components/site/not-found"
 import { Palette } from "@/components/site/palette"
 import { count, pageItem } from "@/lib/actions"
 import { THEME_SCRIPT } from "@/lib/theme"
+import { LANG_TAG, langOf, tFor } from "@/lib/i18n"
 import appCss from "../styles.css?url"
 
 export const Route = createRootRoute({
@@ -43,7 +44,8 @@ function PageViews() {
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const lang = /^\/vi(\/|$)/.test(pathname) ? "vi" : "en"
+  const t = tFor(langOf(pathname))
+  const lang = LANG_TAG[langOf(pathname)]
   return (
     <html lang={lang} className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
       <head>
@@ -56,7 +58,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <TooltipProvider delayDuration={300}>
           {children}
           <Palette />
-          <Toaster position="bottom-center" />
+          <Toaster position="bottom-center" containerAriaLabel={t("Notifications", "Thông báo")} />
           <PageViews />
         </TooltipProvider>
         <Scripts />

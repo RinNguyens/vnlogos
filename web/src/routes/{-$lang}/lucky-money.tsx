@@ -16,7 +16,7 @@ import { count, fileText, saveFile } from "@/lib/actions"
 import { svgPng } from "@/lib/cutout"
 import { bankById } from "@/lib/data"
 import { lines } from "@/lib/lines"
-import { useT } from "@/lib/i18n"
+import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { dataUri } from "@/lib/strip"
 import { tintIcon } from "@/lib/stand"
@@ -26,13 +26,11 @@ import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/lucky-money")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "lucky-money/",
-      title: vi ? "Thiệp lì xì có mã QR chuyển khoản, Tết Đinh Mùi 2027 · vnlogos" : "Lì xì QR: a Tết card with a bank-transfer QR · vnlogos",
-      description: vi
-        ? "Tạo thiệp lì xì đỏ vàng có mã VietQR chuyển khoản vào tài khoản của bạn: ảnh 9:16 gửi qua Zalo, Messenger, hoặc tấm 7 × 14 cm in bỏ vào bao lì xì 8 × 16 cm. Miễn phí, không gửi dữ liệu đi đâu."
-        : "Make a red and gold Tết lì xì card with a VietQR transfer code for your own bank account: a 9:16 picture for Zalo or Messenger, or a 7 × 14 cm insert to print for an 8 × 16 cm envelope. Free, and nothing you type leaves the page.",
+      lang: toLang(params.lang), path: "lucky-money/",
+      title: t("Lì xì QR: a Tết card with a bank-transfer QR · vnlogos", "Thiệp lì xì có mã QR chuyển khoản, Tết Đinh Mùi 2027 · vnlogos"),
+      description: t("Make a red and gold Tết lì xì card with a VietQR transfer code for your own bank account: a 9:16 picture for Zalo or Messenger, or a 7 × 14 cm insert to print for an 8 × 16 cm envelope. Free, and nothing you type leaves the page.", "Tạo thiệp lì xì đỏ vàng có mã VietQR chuyển khoản vào tài khoản của bạn: ảnh 9:16 gửi qua Zalo, Messenger, hoặc tấm 7 × 14 cm in bỏ vào bao lì xì 8 × 16 cm. Miễn phí, không gửi dữ liệu đi đâu."),
     })
   },
   component: LixiCard,

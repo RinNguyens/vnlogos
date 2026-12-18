@@ -12,7 +12,7 @@
 // `open: true` turns the rest on at the next build and deploy (with CLAIM_SECRET set on the Worker).
 
 import settings from "./claim.json"
-import type { Lang } from "@/lib/i18n"
+import { type Lang, tr } from "@/lib/i18n"
 
 type Copy = { en: string; vi: string }
 type Settings = {
@@ -31,7 +31,8 @@ type Settings = {
 export const CLAIM = settings as Settings
 
 /** A line of `copy` in the page's language, with {days} filled in. */
-export const claimCopy = (key: keyof Settings["copy"], lang: Lang) => CLAIM.copy[key][lang].replace("{days}", String(CLAIM.reviewDays))
+export const claimCopy = (key: keyof Settings["copy"], lang: Lang) =>
+  (lang === "vi" ? CLAIM.copy[key].vi : tr(lang, CLAIM.copy[key].en)).replace("{days}", String(CLAIM.reviewDays))
 
 /**
  * The domains that may claim an entry: its website's host (and a bank's credit-card page's), without

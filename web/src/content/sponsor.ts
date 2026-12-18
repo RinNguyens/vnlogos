@@ -6,6 +6,7 @@
 // same way since December 2026 (worker/heritage.js).
 
 import offer from "./sponsor-offer.json"
+import { longDate, type Lang } from "@/lib/i18n"
 
 export const OFFER = offer
 
@@ -59,6 +60,7 @@ export const SPONSOR: Settings = {
   // `amounts` are only suggestions shown beside the code: the QR itself carries no amount.
   qr: {
     src: "/sponsor/vietqr.png", width: 680, height: 1035, bank: "Techcombank",
+    // i18n
     amounts: [
       { vnd: 20000, en: "an iced coffee", vi: "một ly cà phê đá" },
       { vnd: 50000, en: "a bowl of phở", vi: "một bát phở" },
@@ -93,9 +95,8 @@ export const SPONSOR: Settings = {
 /** The launch offer if it runs on `day` (YYYY-MM-DD), else null. */
 export const promoOn = (day: string) => (SPONSOR.promo && SPONSOR.promo.from <= day && day <= SPONSOR.promo.to ? SPONSOR.promo : null)
 
-/** "2026-12-16" → "16/12/2026" in Vietnamese, "16 December 2026" in English. */
-export const promoDate = (day: string, vi: boolean) =>
-  new Date(`${day}T00:00:00`).toLocaleDateString(vi ? "vi-VN" : "en-GB", vi ? { day: "2-digit", month: "2-digit", year: "numeric" } : { day: "numeric", month: "long", year: "numeric" })
+/** "2026-12-16" → "16/12/2026" in Vietnamese, "16 December 2026" in English, and each other language its own way. */
+export const promoDate = (day: string, lang: boolean | Lang) => longDate(day, lang)
 
 /** Sponsors running on `day` (YYYY-MM-DD). */
 export const runningOn = (day: string) => SPONSOR.sponsors.filter((s) => s.from <= day && day <= s.to)

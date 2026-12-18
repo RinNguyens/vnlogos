@@ -17,19 +17,17 @@ import { CLAIM, claimCopy, claimDomains } from "@/content/claim"
 import { copyText } from "@/lib/actions"
 import { ApiError, claimCheck, claimSubmit, claimToken, type ClaimDone, type ClaimToken } from "@/lib/claim-api"
 import { REPO, banks, brands, fold, type Bank, type Brand } from "@/lib/data"
-import { useLang, useT, type T } from "@/lib/i18n"
+import { useLang, useT, type T, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/claim")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "claim/", noindex: !CLAIM.open,
-      title: vi ? "Nhận trang chính chủ cho thương hiệu trên vnlogos" : "Claim your brand's official page on vnlogos",
-      description: vi
-        ? "Thương hiệu hay ngân hàng của bạn có trên vnlogos? Chứng minh tên miền bằng một bản ghi DNS, gửi file logo và màu chính thức, và trang của bạn có dấu Chính chủ. Miễn phí."
-        : "Is your brand or bank on vnlogos? Prove your domain with one DNS record, send your official logo files and colours, and your page gets an Official mark. Free.",
+      lang: toLang(params.lang), path: "claim/", noindex: !CLAIM.open,
+      title: t("Claim your brand's official page on vnlogos", "Nhận trang chính chủ cho thương hiệu trên vnlogos"),
+      description: t("Is your brand or bank on vnlogos? Prove your domain with one DNS record, send your official logo files and colours, and your page gets an Official mark. Free.", "Thương hiệu hay ngân hàng của bạn có trên vnlogos? Chứng minh tên miền bằng một bản ghi DNS, gửi file logo và màu chính thức, và trang của bạn có dấu Chính chủ. Miễn phí."),
     })
   },
   component: Claim,

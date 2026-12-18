@@ -16,7 +16,7 @@ import { TunePanel, useTune } from "@/components/logo/tune"
 import { CDN, REGION, REGION_LONG, SHADCN, VERSION, bankById, brandById, camel, componentFile, componentName, dishById, provinceHref, setPage, shortProvince, type Line } from "@/lib/data"
 import { lineById, lines } from "@/lib/lines"
 import { count } from "@/lib/actions"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -41,7 +41,7 @@ export const Route = createFileRoute("/{-$lang}/icons/$id")({
     return { line: l, svg: await publicText(`logos/${l.logo.file}`) }
   },
   head: ({ params, loaderData }) => {
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const l = loaderData?.line
     if (!l) return {}
     const path = `icons/${l.id}/`, description = descOf(lang, l)

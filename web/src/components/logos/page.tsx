@@ -5,8 +5,8 @@ import { FRAME } from "@/components/logo/parts"
 import { entryHref } from "@/components/site/logo-card"
 import { SITE, banks, brands, site } from "@/lib/data"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { seo } from "@/lib/seo"
-import { techFile } from "@/lib/tech-file"
+import { seo, pageUrl } from "@/lib/seo"
+import { techUrl } from "@/lib/tech-file"
 import { Catalog, TAB_PATH, Tabs, tabCount, type Tab, type TabData } from "./catalog"
 
 const vn = brands.filter((b) => !b.global)
@@ -45,10 +45,10 @@ export function words(lang: Lang, tab: Tab) {
 }
 
 export function logosHead(lang: Lang, tab: Tab, data: TabData) {
-  const w = words(lang, tab), pre = lang === "vi" ? "vi/" : ""
+  const w = words(lang, tab)
   const path = TAB_PATH[tab]
-  const page = `${SITE}${pre}${path}`
-  const list = data.cards.map((c) => ({ name: c.entry.e.name, url: `${SITE}${pre}${entryHref(c.entry)}` }))
+  const page = pageUrl(lang, path)
+  const list = data.cards.map((c) => ({ name: c.entry.e.name, url: pageUrl(lang, entryHref(c.entry)) }))
   return seo({
     lang, path, title: w.title, description: w.desc,
     ld: {
@@ -71,7 +71,7 @@ const COLS = 6, PER = 8
 type Tile = { src: string; bg?: string }
 function wallOf(data: TabData): Tile[][] {
   const list = data.cards.flatMap((c): Tile[] => c.entry.kind === "brand" ? (c.entry.e.background ? [{ src: `/thumbs/brands/${c.entry.e.id}.png`, bg: c.entry.e.background }] : [])
-    : c.entry.kind === "tech" && !c.entry.e.dark ? [{ src: techFile(c.entry.e) }] : [])
+    : c.entry.kind === "tech" && !c.entry.e.dark ? [{ src: techUrl(c.entry.e) }] : [])
   const step = Math.max(1, Math.floor(list.length / (COLS * PER)))
   const picked = list.filter((_, i) => i % step === 0).slice(0, COLS * PER)
   return Array.from({ length: COLS }, (_, c) => picked.filter((__, i) => i % COLS === c))
@@ -103,7 +103,7 @@ export function LogosPage({ tab, data }: { tab: Tab; data: TabData }) {
   const t = useT()
   const lang = useLang()
   const w = words(lang, tab)
-  const nums: [number, string][] = [[data.cards.length, `Logo${t("s", "")}`], [data.cats.length, t("Categories", "Danh mục")], [withSvg(tab, data), t("With SVG", "Có SVG")]]
+  const nums: [number, string][] = [[data.cards.length, t("Logos", "Logo")], [data.cats.length, t("Categories", "Danh mục")], [withSvg(tab, data), t("With SVG", "Có SVG")]]
   return (
     <main id="main" className={FRAME}>
       <div className="lgx-hero lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">

@@ -6,13 +6,17 @@ import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/
 import { COMMISSION } from "@/content/commission"
 import { CLAIM } from "@/content/claim"
 import { REPO, banks, brands, dishes, lineCount } from "@/lib/data"
-import type { Lang } from "@/lib/i18n"
+import { LOCALE, type Lang, type Duo } from "@/lib/i18n"
 
 export type Slug = "legal" | "license" | "privacy" | "contributing"
 type Text = { slug: Slug; title: string; description: string; intro: string; body: string }
 
-export const UPDATED: Record<Lang, string> = { en: "29 November 2026", vi: "29/11/2026" }
-export const PAGES: [Slug, Record<Lang, string>][] = [
+export const UPDATED: Record<Duo, string> = { en: "29 November 2026", vi: "29/11/2026" }
+/** The same day, for the dictionary languages. */
+export const updatedIn = (lang: Lang) =>
+  lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 10, 29)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
+// i18n
+export const PAGES: [Slug, Record<Duo, string>][] = [
   ["legal", { en: "Legal notice", vi: "Thông tin pháp lý" }],
   ["license", { en: "MIT license", vi: "Giấy phép MIT" }],
   ["privacy", { en: "Privacy", vi: "Quyền riêng tư" }],
@@ -226,7 +230,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
   },
 };
 
-const TEXT_EN: Record<Slug, Text> = {
+export const TEXT_EN: Record<Slug, Text> = {
   legal: {
   slug: "legal", title: "Legal notice",
   description: "What the MIT license covers in vnlogos, how bank and brand logos may be used, where they come from, and how owners can ask for a change or removal.",
@@ -405,13 +409,28 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
   },
 }
 
+// The dictionary languages: src/content/text/<lang>.json, translated from text/en.json (written
+// from TEXT_EN by scripts/text-en.mjs, with the counts as {{banks}}, {{brands}}, {{dishes}} and
+// {{lines}}). Loaded before the page renders: in the layout route and in src/client.tsx.
+type Translated = Record<Slug, Omit<Text, "slug">>
+const files = import.meta.glob<Translated>(["./text/*.json", "!./text/en.json"], { import: "default" })
+const TEXTS: Partial<Record<Lang, Record<Slug, Text>>> = { en: TEXT_EN, vi: TEXT_VI }
+const COUNTS: Record<string, number> = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: lineCount }
+export async function loadText(lang: Lang) {
+  const file = files[`./text/${lang}.json`]
+  if (TEXTS[lang] || !file) return
+  const j = await file()
+  const fill = (s: string) => s.replace(/\{\{(\w+)\}\}/g, (m, k: string) => (k in COUNTS ? String(COUNTS[k]) : m))
+  TEXTS[lang] = Object.fromEntries(Object.entries(j).map(([slug, p]) => [slug, { slug, title: fill(p.title), description: fill(p.description), intro: fill(p.intro), body: fill(p.body) }])) as Record<Slug, Text>
+}
+
 export type TextPage = Text & { parts: Part[]; heads: Head[] }
 const cache = new Map<string, TextPage>()
 export function textPage(lang: Lang, slug: Slug): TextPage {
   const key = `${lang}:${slug}`
   let page = cache.get(key)
   if (!page) {
-    const text = (lang === "vi" ? TEXT_VI : TEXT_EN)[slug]
+    const text = (TEXTS[lang] ?? TEXT_EN)[slug]
     const parts = parse(text.body, lang)
     page = { ...text, parts, heads: heads(parts) }
     cache.set(key, page)

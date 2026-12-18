@@ -10,7 +10,7 @@ import { EDITIONS, ICON_COUNT, coverSrc } from "@/content/heritage"
 import { REGION, banks, dishes, maskVar, techCount, type Region } from "@/lib/data"
 import { lineById, lines } from "@/lib/lines"
 import { href, useLang, useT } from "@/lib/i18n"
-import { techFile } from "@/lib/tech-file"
+import { techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { Sec, SecHead } from "./section"
 
@@ -91,7 +91,7 @@ export function Collections() {
           <Head eyebrow={t("Tech", "Công nghệ")} title={t(`${techCount} dev logos`, `${techCount} logo công nghệ`)} />
           <div className="flex gap-2" aria-hidden="true">
             {SHOW_TECH.map((l, i) => (
-              <img key={l.id} src={techFile(l)} alt="" width={26} height={26} loading="lazy" className={cn("size-6.5 transition-transform duration-300 group-hover:-translate-y-1", i > 3 && "max-lg:hidden")} style={{ transitionDelay: `${i * 40}ms` }} />
+              <img key={l.id} src={techUrl(l)} alt="" width={26} height={26} loading="lazy" className={cn("size-6.5 transition-transform duration-300 group-hover:-translate-y-1", i > 3 && "max-lg:hidden")} style={{ transitionDelay: `${i * 40}ms` }} />
             ))}
           </div>
         </BentoItem>

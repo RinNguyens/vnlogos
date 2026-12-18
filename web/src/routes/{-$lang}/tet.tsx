@@ -8,19 +8,17 @@ import tet from "../../../../extra/pro/tet.json"
 import { SiteLink } from "@/components/site/site-link"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
-import { useLang, useT } from "@/lib/i18n"
+import { useLang, useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/tet")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "tet/",
-      title: vi ? "Icon, hoạ tiết Tết Đinh Mùi 2027 vẽ tay · vnlogos" : "Tết 2027 icons and patterns, drawn by hand · vnlogos",
-      description: vi
-        ? "Bộ tranh Tết Việt vẽ tay cho chiến dịch Tết Đinh Mùi 2027: 16 icon minh hoạ, 4 con dấu chữ Quốc ngữ, 2 hoạ tiết nền lặp liền. Đào Bắc, mai Nam, bánh chưng, bánh tét, mâm ngũ quả hai miền, con dê năm Mùi. Kèm 16 line icon Tết miễn phí."
-        : "Hand-drawn Vietnamese Lunar New Year art for Tết 2027 campaigns: 16 illustrated icons, 4 seals in Vietnamese script, 2 seamless patterns. Peach blossom, apricot blossom, bánh chưng, five-fruit trays of the north and south, the goat of the year. With 16 free Tết line icons.",
+      lang: toLang(params.lang), path: "tet/",
+      title: t("Tết 2027 icons and patterns, drawn by hand · vnlogos", "Icon, hoạ tiết Tết Đinh Mùi 2027 vẽ tay · vnlogos"),
+      description: t("Hand-drawn Vietnamese Lunar New Year art for Tết 2027 campaigns: 16 illustrated icons, 4 seals in Vietnamese script, 2 seamless patterns. Peach blossom, apricot blossom, bánh chưng, five-fruit trays of the north and south, the goat of the year. With 16 free Tết line icons.", "Bộ tranh Tết Việt vẽ tay cho chiến dịch Tết Đinh Mùi 2027: 16 icon minh hoạ, 4 con dấu chữ Quốc ngữ, 2 hoạ tiết nền lặp liền. Đào Bắc, mai Nam, bánh chưng, bánh tét, mâm ngũ quả hai miền, con dê năm Mùi. Kèm 16 line icon Tết miễn phí."),
     })
   },
   component: Tet,
@@ -159,7 +157,7 @@ function Tet() {
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {TIERS.map((tier) => (
             <div key={tier.id} className={cn("flex flex-col rounded-2xl border bg-card p-5", tier.id === "commercial" && "border-gold/60 ring-1 ring-gold/30")}>
-              <span className="text-[15px] font-semibold">{vi ? `Tết · ${tier.name}` : `Tết · ${tier.id === "personal" ? "Personal" : "Commercial"}`}</span>
+              <span className="text-[15px] font-semibold">{t(`Tết · ${tier.id === "personal" ? "Personal" : "Commercial"}`, `Tết · ${tier.name}`)}</span>
               <span className="mt-3 text-[26px] leading-none font-bold tracking-tight">{vnd(tier.price)}</span>
               {!vi && <span className="mt-1 font-mono text-[11.5px] text-muted-foreground">US${tier.usd}</span>}
               <p className="mt-3 flex-1 text-[14px] leading-relaxed text-muted-foreground">{use[tier.id]}</p>

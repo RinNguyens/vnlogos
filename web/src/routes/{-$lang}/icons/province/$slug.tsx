@@ -8,8 +8,8 @@ import { FRAME, PageHead, SEC } from "@/components/logo/parts"
 import { LogoCard, LogoGrid } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REGION, REGION_LONG, SITE, provinceHref, shortProvince, type LineRegion } from "@/lib/data"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, seo } from "@/lib/seo"
+import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { breadcrumbLd, seo, pageUrl } from "@/lib/seo"
 import { lines, provinces } from "@/lib/lines"
 
 /** Fewer icons than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
@@ -26,7 +26,7 @@ function words(lang: Lang, g: Group) {
   return {
     title: t(`${g.name} line icons: ${n} free SVG icons · vnlogos`, `Line icon ${g.name}: ${n} icon SVG miễn phí · vnlogos`),
     h1: t(`${g.name} line icons`, `Line icon ${g.name}`),
-    desc: t(`${n} line icons of ${g.name}${merged}, in ${REGION_LONG(lang)[g.region]}: ${some}${more ? " and more" : ""}. 24 × 24 stroke drawings in currentColor on the Lucide grid, MIT licensed: copy the SVG, download it, or add it to a React app.`,
+    desc: t(`${n} line icons of ${g.name}${merged}, in ${REGION_LONG(lang)[g.region]}: ${some}${more ? t(" and more", " và nhiều icon khác") : ""}. 24 × 24 stroke drawings in currentColor on the Lucide grid, MIT licensed: copy the SVG, download it, or add it to a React app.`,
       `${n} line icon về ${g.name}${merged}, ${REGION_LONG(lang)[g.region]}: ${some}${more ? " và nhiều icon khác" : ""}. Nét vẽ 24 × 24 bằng currentColor, cùng lưới với Lucide, giấy phép MIT: chép SVG, tải về hoặc thêm vào app React.`),
   }
 }
@@ -47,9 +47,9 @@ export const Route = createFileRoute("/{-$lang}/icons/province/$slug")({
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) return {}
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
-    const w = words(lang, loaderData), path = provinceHref(params.slug), pre = lang === "vi" ? "vi/" : ""
-    const page = `${SITE}${pre}${path}`
+    const lang: Lang = toLang(params.lang)
+    const w = words(lang, loaderData), path = provinceHref(params.slug)
+    const page = pageUrl(lang, path)
     const { list } = loaderData
     return seo({
       lang, path, title: w.title, description: w.desc, noindex: list.length < THIN,
@@ -60,7 +60,7 @@ export const Route = createFileRoute("/{-$lang}/icons/province/$slug")({
             isPartOf: { "@type": "WebSite", name: "vnlogos", url: SITE },
             mainEntity: {
               "@type": "ItemList", numberOfItems: list.length,
-              itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: `${SITE}${pre}icons/${x.id}/` })),
+              itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, url: pageUrl(lang, `icons/${x.id}/`) })),
             },
           },
           breadcrumbLd(lang, [[tFor(lang)("Line icons", "Line icon"), "icons/"], [loaderData.name, path]]),

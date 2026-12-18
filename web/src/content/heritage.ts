@@ -6,7 +6,7 @@
 // scripts/web-assets.mjs writes from pro.json without each drawing's place and fact. The pages
 // that show those take them from @/content/heritage-detail.
 import pro from "@/generated/heritage.json"
-import type { Lang } from "@/lib/i18n"
+import { type Lang, msg, tr } from "@/lib/i18n"
 
 export type Tier = { id: string; name: string; price: number }
 export type HeritageIcon = { id: string; no: number; name: string }
@@ -24,25 +24,26 @@ export const SEAL_COUNT = EDITIONS.reduce((n, e) => n + e.seals.length, 0)
 
 export const USD: Partial<Record<string, number>> = { personal: 3, commercial: 14, extended: 35 }
 export const TIER_EN: Partial<Record<string, [name: string, use: string]>> = {
-  personal: ["Personal", "One province. Blogs, portfolios, school work, projects that sell nothing."],
-  commercial: ["Commercial", "Every province, and those still to come. Apps, websites, ads, hotels, travel. The whole team."],
-  extended: ["Extended", "All of Commercial, plus printing on goods for sale: shirts, mugs, packaging, souvenirs."],
+  personal: [msg("Personal"), msg("One province. Blogs, portfolios, school work, projects that sell nothing.")],
+  commercial: [msg("Commercial"), msg("Every province, and those still to come. Apps, websites, ads, hotels, travel. The whole team.")],
+  extended: [msg("Extended"), msg("All of Commercial, plus printing on goods for sale: shirts, mugs, packaging, souvenirs.")],
 }
 export const TIER_VI: Partial<Record<string, string>> = {
   personal: "Một vùng tự chọn. Blog, portfolio, đồ án, dự án không bán hàng.",
   commercial: "Mọi vùng, kể cả vùng ra sau. App, website, quảng cáo, khách sạn, du lịch. Cả nhóm dùng chung.",
   extended: "Mọi quyền của gói Thương mại, thêm quyền in lên hàng hoá để bán: áo, cốc, bao bì, quà lưu niệm.",
 }
-export const tierName = (lang: Lang, t: Tier) => (lang === "vi" ? t.name : (TIER_EN[t.id]?.[0] ?? t.name))
-export const tierUse = (lang: Lang, t: Tier) => (lang === "vi" ? TIER_VI[t.id] : TIER_EN[t.id]?.[1]) ?? ""
+export const tierName = (lang: Lang, t: Tier) => (lang === "vi" ? t.name : tr(lang, TIER_EN[t.id]?.[0] ?? t.name))
+export const tierUse = (lang: Lang, t: Tier) => (lang === "vi" ? TIER_VI[t.id] : tr(lang, TIER_EN[t.id]?.[1] ?? "")) ?? ""
 
 /** Areas in the order of the map, north to south. */
 export const AREAS = ["Miền Bắc", "Miền Trung", "Miền Nam"] as const
-export const AREA_EN: Partial<Record<string, string>> = { "Miền Bắc": "North", "Miền Trung": "Centre", "Miền Nam": "South" }
-export const areaName = (lang: Lang, area: string) => (lang === "vi" ? area : (AREA_EN[area] ?? area))
+export const AREA_EN: Partial<Record<string, string>> = { "Miền Bắc": msg("North"), "Miền Trung": msg("Centre"), "Miền Nam": msg("South") }
+export const areaName = (lang: Lang, area: string) => (lang === "vi" ? area : tr(lang, AREA_EN[area] ?? area))
 
 /** "Đợt 20" → "Pack 20" in English. */
-export const batchName = (lang: Lang, e: Edition) => (lang === "vi" ? e.batch : e.batch.replace(/^Đợt/, "Pack"))
+const PACK = msg("Pack {0}")
+export const batchName = (lang: Lang, e: Edition) => (lang === "vi" ? e.batch : tr(lang, e.batch.replace(/^Đợt (.*)$/, (_, n) => PACK.replace("{0}", n))))
 
 export const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 export const fromPrice = Math.min(...TIERS.map((x) => x.price))

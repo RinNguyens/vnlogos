@@ -4,8 +4,9 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { LogosPage, logosHead } from "@/components/logos/page"
 import { TECH_TAB } from "@/components/logos/tech"
+import { toLang } from "@/lib/i18n"
 
 export const Route = createFileRoute("/{-$lang}/logos/tech")({
-  head: ({ params }) => logosHead(params.lang === "vi" ? "vi" : "en", "tech", TECH_TAB),
+  head: ({ params }) => logosHead(toLang(params.lang), "tech", TECH_TAB),
   component: () => <LogosPage tab="tech" data={TECH_TAB} />,
 })

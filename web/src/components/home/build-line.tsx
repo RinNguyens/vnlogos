@@ -8,6 +8,7 @@ import { brandById, VERSION, type Brand } from "@/lib/data"
 import { useT } from "@/lib/i18n"
 import { LineBox } from "./line-box"
 import { Sec, SecHead } from "./section"
+import { siteFile } from "@/lib/tech-file"
 
 const BRANDS = ["highlands", "gs25", "grab", "phuc-long", "shopee", "pho-thin"].map((id) => brandById.get(id)).filter((b): b is Brand => !!b)
 type Mode = "add" | "pkg" | "cdn"
@@ -34,7 +35,7 @@ export function BuildLine() {
   const code = mode === "add" ? `${RUN[pm]} vnlogos add ${b.id}`
     : mode === "pkg" ? `import { BrandTile } from "vnlogos/react"\n\n<BrandTile brand="${b.id}" />`
     : `<img src="https://cdn.jsdelivr.net/npm/vnlogos@${VERSION}/logos/brands/${b.id}.png"\n     alt="${b.name}" width="64" height="64">`
-  const logo = `/logos/tech/${mode === "add" ? PM_LOGO[pm] : mode === "pkg" ? "react" : "jsdelivr"}.svg`
+  const logo = siteFile(`/logos/tech/${mode === "add" ? PM_LOGO[pm] : mode === "pkg" ? "react" : "jsdelivr"}.svg`)
   const note = mode === "add" ? t("writes one file into your project", "ghi một file vào dự án") : mode === "pkg" ? t("after npm i vnlogos", "sau khi npm i vnlogos") : t("no build step", "không cần build")
   const MODES: [Mode, string][] = [["add", t("Component", "Component")], ["pkg", t("Package", "Gói npm")], ["cdn", t("CDN file", "File CDN")]]
   return (
@@ -66,7 +67,7 @@ export function BuildLine() {
               <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("Package manager", "Trình quản lý gói")}>
                 {PMS.map((k) => (
                   <button key={k} type="button" aria-pressed={k === pm} onClick={() => setPm(k)} className={`${pill} inline-flex items-center gap-2 pl-1.5 font-mono text-[12px]`}>
-                    <span className="grid size-7 flex-none place-items-center rounded-lg border bg-white"><img src={`/logos/tech/${PM_LOGO[k]}.svg`} alt="" width={18} height={18} className="size-[18px]" /></span>{RUN[k]}
+                    <span className="grid size-7 flex-none place-items-center rounded-lg border bg-white"><img src={siteFile(`/logos/tech/${PM_LOGO[k]}.svg`)} alt="" width={18} height={18} className="size-[18px]" /></span>{RUN[k]}
                   </button>
                 ))}
               </div>

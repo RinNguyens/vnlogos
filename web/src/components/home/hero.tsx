@@ -18,7 +18,7 @@ import { AccentDrop } from "@/components/sen/accent-drop"
 import { RotatingWords } from "@/components/sen/rotating-words"
 import { ALL, banks, brandById, brands, dishes, type Brand } from "@/lib/data"
 import { lines } from "@/lib/lines"
-import { useLang, useT } from "@/lib/i18n"
+import { useT } from "@/lib/i18n"
 
 const DRUM = drumFace()
 // Twelve chim Lạc for the band of birds, one in each gap between the outer tiles.
@@ -48,7 +48,6 @@ function Orbit({ list, r, outer }: { list: Brand[]; r: number; outer?: boolean }
 
 export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
   const t = useT()
-  const vi = useLang() === "vi"
   const [q, setQ] = useState("")
   const submit = (e: FormEvent) => { e.preventDefault(); onSearch(q) }
   return (
@@ -64,7 +63,7 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
             {t("Vietnamese logos and icons, ready for ", "Logo và icon Việt Nam, sẵn sàng cho ")}
             <br />
             <RotatingWords className="text-gold" interval={2600}
-              words={vi ? ["app của bạn", "app ngân hàng", "ví điện tử", "app đồ ăn", "web du lịch"] : ["your app", "a bank app", "a wallet", "a food app", "a travel site"]} />
+              words={t(["your app", "a bank app", "a wallet", "a food app", "a travel site"], ["app của bạn", "app ngân hàng", "ví điện tử", "app đồ ăn", "web du lịch"])} />
           </h1>
           <p className="mb-4.5 text-[clamp(18px,1.8vw,22px)] tracking-[-0.01em] text-gold italic">
             <AccentDrop loop={false} stagger={90} accent="var(--vermilion)" text={t("Brands, phở and bánh mì, cà phê, banks and places", "Thương hiệu, quán ăn, cà phê, ngân hàng, địa danh")} />

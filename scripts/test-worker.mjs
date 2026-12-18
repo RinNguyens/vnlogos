@@ -1330,15 +1330,19 @@ test("/stats: the rate limit and a Worker with no password set", async () => {
 
 // ---------- /strip.svg: the payment strip as one image ----------
 
-/** The site's own logo files, as the assets binding serves them; counts what it is asked for. */
+/**
+ * The site's own logo files, as the assets binding serves them; counts what it is asked for. The tech
+ * logos are not among them but load from jsDelivr (worker/tech-files.js): here they are all in
+ * /svg/tech/, as the ones changed since the release are, so no test goes out to the network.
+ */
 function logoFiles(env) {
   env.assetCalls = [];
   env.ASSETS = {
     fetch: async (req) => {
       const p = new URL(req.url).pathname;
       env.assetCalls.push(p);
-      if (!/^\/logos\/[a-z0-9/-]+\.(svg|png)$/.test(p)) return new Response("none", { status: 404 });
-      try { return new Response(readFileSync(new URL(`.${p}`, root))); } catch { return new Response("none", { status: 404 }); }
+      if (/^\/logos\/tech\//.test(p) || !/^\/(logos|svg\/tech)\/[a-z0-9/-]+\.(svg|png)$/.test(p)) return new Response("none", { status: 404 });
+      try { return new Response(readFileSync(new URL(`.${p.replace(/^\/svg\/tech\//, "/logos/tech/")}`, root))); } catch { return new Response("none", { status: 404 }); }
     },
   };
   return env;
@@ -1393,7 +1397,7 @@ test("/strip.svg: the maker's look options, drawn the same way", async () => {
   const dark = await (await strip(env, "?l=vcb,visa&s=plain&bg=dark")).text();
   assert.match(dark, /fill="#111114"/, "dark ground");
   assert.match(dark, /filter="url\(#vnl-white\)"/, "a one-colour bank wordmark turns white on dark");
-  assert.ok(env.assetCalls.includes("/logos/tech/visa-dark.svg"), "card marks take their dark-ground file");
+  assert.ok(env.assetCalls.includes("/svg/tech/visa-dark.svg"), "card marks take their dark-ground file");
   const gray = await (await strip(env, "?l=momo,zalopay&t=gray&bg=none&h=56&g=24&r=3&a=start")).text();
   assert.equal(wellFormed(gray), null);
   assert.match(gray, /<g filter="url\(#vnl-gray\)" opacity="0\.8">/);
@@ -2738,4 +2742,47 @@ test("/r/<name>.json: a registry item from its shard, the same bytes as the file
   fetched.length = 0;
   assert.equal((await get("/r/vcb.json", "POST")).status, 404);
   assert.deepEqual(fetched, ["/r/vcb.json"], "only GET and HEAD read a shard");
+});
+
+test("/logos/tech/<file>.svg: older links go on to where the file is now", async () => {
+  const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));
+  const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  assert.equal(TECH_CDN, `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}/logos/tech/`);
+  const local = new Set(["/svg/tech/new-logo.svg"]);
+  const env = fresh({
+    ASSETS: {
+      fetch: async (req) => {
+        const p = new URL(req.url).pathname;
+        if (p === "/logos/tech/youtube.svg") return new Response(null, { status: 301, headers: { location: "/logos/brands/youtube.png" } });
+        return local.has(p) ? new Response("<svg/>") : new Response("404 page", { status: 404 });
+      },
+    },
+  });
+  const get = (path, method = "GET") => worker.fetch(new Request(SITE + path, { method }), env, { waitUntil() {} });
+
+  const react = await get("/logos/tech/react.svg");
+  assert.equal(react.status, 302, "not 301: the next release moves it");
+  assert.equal(react.headers.get("location"), `${TECH_CDN}react.svg`);
+  assert.equal((await get("/logos/tech/react-dark.svg", "HEAD")).headers.get("location"), `${TECH_CDN}react-dark.svg`);
+  const fresh_ = await get("/logos/tech/new-logo.svg");
+  assert.equal(fresh_.headers.get("location"), `${SITE}/svg/tech/new-logo.svg`, "one changed since the release is on the site");
+  const moved = await get("/logos/tech/youtube.svg");
+  assert.equal(moved.status, 301, "the assets' own redirects come first");
+  assert.equal(moved.headers.get("location"), "/logos/brands/youtube.png");
+  assert.equal((await get("/logos/tech/a/b.svg")).status, 404, "one file name only");
+});
+
+test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", async () => {
+  const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));
+  const env = logoFiles(fresh());
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { asked.push(String(u)); return new Response(readFileSync(new URL("logos/tech/visa.svg", root))); };
+  const files = env.ASSETS.fetch;
+  env.ASSETS = { fetch: async (req) => (new URL(req.url).pathname.startsWith("/svg/tech/") ? new Response("none", { status: 404 }) : files(req)) };
+  try {
+    const res = await strip(env, "?l=vcb,visa");
+    assert.equal(res.status, 200);
+    assert.deepEqual(asked, [`${TECH_CDN}visa.svg`]);
+  } finally { globalThis.fetch = real; }
 });

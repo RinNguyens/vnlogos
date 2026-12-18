@@ -10,8 +10,9 @@ import { PmTabs, RUN } from "@/components/site/code"
 import { SiteLink } from "@/components/site/site-link"
 import { FRAME } from "@/components/logo/parts"
 import { SITE, bankById, maskVar } from "@/lib/data"
-import { useLang, useT, type T } from "@/lib/i18n"
+import { LOCALE, useLang, useT, type Lang, type T, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
+import { siteFile } from "@/lib/tech-file"
 
 type ChangeKind = "bank" | "brand" | "dish" | "line" | "tech"
 /** [id, name] or [id, name, 1] when the logo has no page any more. */
@@ -22,13 +23,11 @@ const releases = releasesJson as unknown as Release[]
 
 export const Route = createFileRoute("/{-$lang}/changes")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     const page = seo({
-      lang: vi ? "vi" : "en", path: "changes/",
-      title: vi ? "Logo nào đã đổi trong từng bản vnlogos · vnlogos" : "Logo changes in each vnlogos release · vnlogos",
-      description: vi
-        ? "Ngân hàng và thương hiệu đổi logo thường hơn ta nghĩ. Đây là danh sách logo và line icon được thêm, vẽ lại, đổi tên hay gỡ trong từng bản vnlogos, kèm lệnh npx vnlogos check để tìm file cũ trong dự án."
-        : "Banks and brands rebrand more often than you'd think. Here is every logo and line icon each vnlogos release added, redrawn, renamed or removed, and npx vnlogos check to find the old files in your project.",
+      lang: toLang(params.lang), path: "changes/",
+      title: t("Logo changes in each vnlogos release · vnlogos", "Logo nào đã đổi trong từng bản vnlogos · vnlogos"),
+      description: t("Banks and brands rebrand more often than you'd think. Here is every logo and line icon each vnlogos release added, redrawn, renamed or removed, and npx vnlogos check to find the old files in your project.", "Ngân hàng và thương hiệu đổi logo thường hơn ta nghĩ. Đây là danh sách logo và line icon được thêm, vẽ lại, đổi tên hay gỡ trong từng bản vnlogos, kèm lệnh npx vnlogos check để tìm file cũ trong dự án."),
     })
     return { ...page, links: [...page.links, { rel: "alternate", type: "application/atom+xml", title: "vnlogos: logo changes", href: `${SITE}changes.xml` }] }
   },
@@ -45,9 +44,11 @@ const KIND_NAME = (t: T): Record<ChangeKind, string> => t(
 const SHORT = 36
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-const day = (iso: string, vi: boolean) => {
+const day = (iso: string, lang: Lang) => {
   const [y, m, d] = iso.split("-").map(Number)
-  return vi ? `${d}/${m}/${y}` : `${d} ${MONTHS[m - 1]} ${y}`
+  if (lang === "vi") return `${d}/${m}/${y}`
+  if (lang === "en") return `${d} ${MONTHS[m - 1]} ${y}`
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
 }
 
 /** The logo as it is now, small: what a redrawn logo looks like today. */
@@ -58,7 +59,7 @@ function Thumb({ k, id }: { k: ChangeKind; id: string }) {
     const file = bankById.get(id)?.logos.color?.file
     return <span className="grid h-6 w-10 shrink-0 place-items-center rounded bg-white px-1">{file && <img src={`/logos/${file}`} alt="" loading="lazy" className="max-h-3.5 w-auto max-w-full" />}</span>
   }
-  const src = k === "brand" ? `/thumbs/brands/${id}.png` : k === "dish" ? `/logos/dishes/${id}.svg` : `/logos/tech/${id}.svg`
+  const src = k === "brand" ? `/thumbs/brands/${id}.png` : k === "dish" ? `/logos/dishes/${id}.svg` : siteFile(`/logos/tech/${id}.svg`)
   return <img src={src} alt="" loading="lazy" width={24} height={24} className={k === "tech" ? "size-6 shrink-0 object-contain" : box} />
 }
 
@@ -107,7 +108,7 @@ function Part({ title, note, group, thumb }: { title: string; note?: ReactNode; 
 
 function ReleaseSection({ r, first }: { r: Release; first: boolean }) {
   const t = useT()
-  const vi = useLang() === "vi"
+  const lang = useLang()
   const names = KIND_NAME(t)
   const empty = !count(r.redrawn) && !count(r.added) && !r.renamed.length && !count(r.removed)
   const initial = r === releases.at(-1)
@@ -116,7 +117,7 @@ function ReleaseSection({ r, first }: { r: Release; first: boolean }) {
       <div>
         <h2 id={`h-v${r.version}`} className="font-mono text-xl font-semibold tracking-tight md:sticky md:top-20">
           <a href={`#v${r.version}`} className="hover:underline">{r.version}</a>
-          <span className="mt-1 block font-sans text-sm font-normal text-muted-foreground">{day(r.date, vi)}</span>
+          <span className="mt-1 block font-sans text-sm font-normal text-muted-foreground">{day(r.date, lang)}</span>
           {first && <span className="mt-2 inline-block rounded-full border px-2 py-0.5 font-sans text-xs font-medium">{t("Latest", "Mới nhất")}</span>}
         </h2>
       </div>

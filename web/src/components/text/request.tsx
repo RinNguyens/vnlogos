@@ -14,23 +14,25 @@ import { Textarea } from "@/components/ui/textarea"
 import { GitHubIcon } from "@/components/site/header"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, search, type Item } from "@/lib/data"
-import { tFor, useLang, type Lang } from "@/lib/i18n"
+import { tFor, useLang, type Lang, type Duo } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export type Kind = "brand" | "own" | "icon"
 // The dropdown options of request.yml, word for word: GitHub pre-selects the one that matches.
-const KINDS: [Kind, string, Record<Lang, string>, Record<Lang, string>][] = [
+// i18n
+const KINDS: [Kind, string, Record<Duo, string>, Record<Duo, string>][] = [
   ["brand", "A brand or bank logo · Logo thương hiệu / ngân hàng", { en: "A brand or bank logo", vi: "Logo thương hiệu, ngân hàng" }, { en: "It exists, and you can point to the official file.", vi: "Đã có sẵn, và bạn chỉ được ra file chính thức." }],
   ["own", "My own startup's logo · Logo startup của tôi", { en: "My startup's logo", vi: "Logo startup của tôi" }, { en: "You own the brand and want it in the library.", vi: "Bạn sở hữu thương hiệu và muốn nó có trong thư viện." }],
   ["icon", "A new icon or drawing · Icon hoặc hình vẽ mới", { en: "A new icon or drawing", vi: "Icon hay hình vẽ mới" }, { en: "A place, a dish or an object, drawn for vnlogos under MIT.", vi: "Một địa danh, món ăn hay đồ vật, vẽ riêng cho vnlogos theo MIT." }],
 ]
 const KIND_OPT = Object.fromEntries(KINDS.map(([k, opt]) => [k, opt])) as Record<Kind, string>
 
+// i18n
 const UI = {
   en: {
     kindShort: { brand: "Logo", own: "Startup", icon: "Icon" },
     ph: { brand: "Phúc Long, MoMo, Vietjet…", own: "Your startup's name", icon: "Cầu Rồng Đà Nẵng, bánh xèo, VietQR…" },
-    src: { brand: "Link to the official logo", own: "Your website or press kit", icon: "A reference photo or link" },
+    srcLabel: { brand: "Link to the official logo", own: "Your website or press kit", icon: "A reference photo or link" },
     srcPh: { brand: "https://… the brand's site, app icon or press kit", own: "https://yourstartup.vn/press", icon: "https://… optional" },
     have: "Already in vnlogos:", needName: "Give it a name first.", needSrc: "Add a link to the official file or website.",
     comments1: "1 comment", comments: "{n} comments", empty: "No open requests yet. Yours can be the first.",
@@ -40,14 +42,14 @@ const UI = {
   vi: {
     kindShort: { brand: "Logo", own: "Startup", icon: "Icon" },
     ph: { brand: "Phúc Long, MoMo, Vietjet…", own: "Tên startup của bạn", icon: "Cầu Rồng Đà Nẵng, bánh xèo, VietQR…" },
-    src: { brand: "Link tới logo chính thức", own: "Website hoặc bộ tài liệu báo chí", icon: "Ảnh hoặc link tham khảo" },
+    srcLabel: { brand: "Link tới logo chính thức", own: "Website hoặc bộ tài liệu báo chí", icon: "Ảnh hoặc link tham khảo" },
     srcPh: { brand: "https://… website, icon app hoặc press kit của thương hiệu", own: "https://startupcuaban.vn/press", icon: "https://… không bắt buộc" },
     have: "Đã có trong vnlogos:", needName: "Hãy ghi tên trước đã.", needSrc: "Thêm link tới file hoặc website chính thức.",
     comments1: "1 bình luận", comments: "{n} bình luận", empty: "Chưa có yêu cầu nào đang mở. Yêu cầu của bạn có thể là cái đầu tiên.",
     error: "Lúc này chưa tải được danh sách từ GitHub.", errorLink: "Xem các yêu cầu trên GitHub",
     opened: "Yêu cầu đã mở ở tab mới. Bấm Create trên GitHub để đăng.",
   },
-} satisfies Record<Lang, unknown>
+} satisfies Record<Duo, unknown>
 
 const repo = REPO.split("github.com/")[1]
 export const listUrl = `${REPO}/issues?q=${encodeURIComponent("is:issue is:open label:request")}`
@@ -56,7 +58,7 @@ export const listUrl = `${REPO}/issues?q=${encodeURIComponent("is:issue is:open 
 export function RequestForm() {
   const lang = useLang()
   const t = tFor(lang)
-  const ui = UI[lang]
+  const ui = t(UI.en, UI.vi)
   const [kind, setKind] = useState<Kind>("brand")
   const [name, setName] = useState("")
   const [source, setSource] = useState("")
@@ -107,8 +109,8 @@ export function RequestForm() {
               className="relative flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-3.5 font-normal transition-colors hover:border-muted-foreground has-[[data-state=checked]]:border-gold has-[[data-state=checked]]:bg-gold/8 has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-gold has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-gold/30">
               <RadioGroupItem id={`rq-kind-${k}`} value={k} className="mt-0.5 data-[state=checked]:border-gold data-[state=checked]:bg-gold" />
               <span className="grid gap-1">
-                <b className="text-sm font-semibold">{label[lang]}</b>
-                <small className="text-[12.5px] leading-snug text-muted-foreground">{hint[lang]}</small>
+                <b className="text-sm font-semibold">{t(label.en, label.vi)}</b>
+                <small className="text-[12.5px] leading-snug text-muted-foreground">{t(hint.en, hint.vi)}</small>
               </span>
             </Label>
           ))}
@@ -132,7 +134,7 @@ export function RequestForm() {
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="rq-source" data-rq-src>{ui.src[kind]}</Label>
+        <Label htmlFor="rq-source" data-rq-src>{ui.srcLabel[kind]}</Label>
         <Input ref={sourceRef} id="rq-source" name="source" type="url" inputMode="url" autoComplete="off" spellCheck={false} placeholder={ui.srcPh[kind]} className="h-10"
           required={needSource} value={source} onChange={(e) => { setSource(e.target.value); setErr(null) }} {...invalid("source")} />
       </div>
@@ -207,7 +209,7 @@ function useIssues(): State {
 export function RequestBoard() {
   const lang = useLang()
   const t = tFor(lang)
-  const ui = UI[lang]
+  const ui = t(UI.en, UI.vi)
   const state = useIssues()
   const ago = agoFor(lang)
 

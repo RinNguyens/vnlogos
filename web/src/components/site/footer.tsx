@@ -10,7 +10,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { COMMISSION } from "@/content/commission"
 import { CLAIM } from "@/content/claim"
 import { NPM, REPO, VERSION } from "@/lib/data"
-import { useLang, useT } from "@/lib/i18n"
+import { useLang, useT, stripLang, LOCALE } from "@/lib/i18n"
 
 const NpmIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z" /></svg>
 
@@ -43,6 +43,7 @@ function lazyStart(el: HTMLElement | null, load: (el: HTMLElement) => Promise<()
 }
 
 // Muôn loài in the order the drawing places them, forest to sea (SPECS in muon-loai.ts).
+// i18n
 const ANIMAL_NAMES: Record<string, [string, string]> = {
   voi: ["Asian elephant", "Voi châu Á"], trau: ["Swamp buffalo", "Trâu ta"], ho: ["Indochinese tiger", "Hổ Đông Dương"], ran: ["King cobra", "Rắn hổ mang chúa"],
   "co-trang": ["Little egret", "Cò trắng"], khi: ["Red-shanked douc", "Voọc chà vá chân nâu"], chim: ["Red-whiskered bulbul", "Chào mào"], seu: ["Sarus crane", "Sếu đầu đỏ"],
@@ -63,12 +64,12 @@ export function MuonLoai() {
   const ref = useRef<HTMLDivElement>(null)
   const [count, setCount] = useState(0)
   useEffect(() => lazyStart(ref.current, (el) => import("@/components/site/muon-loai").then((m) => m.startMuonLoai(el, DOTS, setCount))), [])
-  const k = lang === "vi" ? 1 : 0
-  const n = <b>{count ? count.toLocaleString(lang === "vi" ? "vi-VN" : "en-US") : t("thousands of", "hàng chục nghìn")}</b>
+  const names = ANIMALS.map((id) => t(ANIMAL_NAMES[id][0], ANIMAL_NAMES[id][1]))
+  const n = <b>{count ? count.toLocaleString(LOCALE[lang]) : t("thousands of", "hàng chục nghìn")}</b>
   return (
     <div className="nb" ref={ref}>
-      <canvas role="img" aria-label={t(`Animals of Vietnam drawn in dots, from forest to sea: ${ANIMALS.map((id) => ANIMAL_NAMES[id][0]).join(", ")}.`, `Muôn loài Việt Nam vẽ bằng chấm, từ rừng ra biển: ${ANIMALS.map((id) => ANIMAL_NAMES[id][1]).join(", ")}.`)} />
-      <div className="nb-tags" aria-hidden="true">{ANIMALS.map((id) => <span key={id} data-tag={id}>{ANIMAL_NAMES[id][k]}</span>)}</div>
+      <canvas role="img" aria-label={t(`Animals of Vietnam drawn in dots, from forest to sea: ${names.join(", ")}.`, `Muôn loài Việt Nam vẽ bằng chấm, từ rừng ra biển: ${names.join(", ")}.`)} />
+      <div className="nb-tags" aria-hidden="true">{ANIMALS.map((id, i) => <span key={id} data-tag={id}>{names[i]}</span>)}</div>
       <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px]">
         <span className="eyebrow mb-1.5">{t("Animals of Vietnam", "Muôn loài")}</span>
         <p className="text-xs text-muted-foreground sm:text-[13px] [&_b]:font-semibold [&_b]:text-secondary-foreground [&_b]:tabular-nums">
@@ -84,7 +85,7 @@ export function SiteFooter() {
   const heritage = useRouterState({ select: (s) => /\/heritage(\/|$)/.test(s.location.pathname) })
   // The catalogue and the logo and icon pages end on their own note: no scene, no columns. Group pages
   // (/tech/category/…, /icons/province/…) and the icon index keep them.
-  const catalogue = useRouterState({ select: (s) => /^(?:\/vi)?\/(?:logos(?:\/|$)|logo\/[^/]+|tech\/(?!category\/)[^/]+|icons\/(?!province\/)[^/]+)/.test(s.location.pathname) })
+  const catalogue = useRouterState({ select: (s) => /^\/(?:logos(?:\/|$)|logo\/[^/]+|tech\/(?!category\/)[^/]+|icons\/(?!province\/)[^/]+)/.test(stripLang(s.location.pathname)) })
   const cols: [string, [string, string][]][] = [
     [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["logos/", t("Vietnamese brands", "Thương hiệu Việt Nam")], ["logos/global/", t("Global brands", "Thương hiệu quốc tế")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["logos/tech/", t("Tech logos", "Logo công nghệ")], ["heritage/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["qr/", t("Shop QR stand maker", "Tạo bảng QR cho quán")], ["lucky-money/", t("Lì xì QR card", "Thiệp lì xì QR")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#wall", t("What people say", "Người dùng nói gì")], ["open/", t("Open numbers", "Số liệu mở")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["skills/", t("Agent Skills", "Agent Skills")], ["vietnam/", t("Building for Vietnam", "Làm sản phẩm cho người Việt")], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")], ["changes/", t("Logo changes", "Logo đã đổi")]]],

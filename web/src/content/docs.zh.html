@@ -1,0 +1,509 @@
+<div class="frame docs">
+  <aside class="side" id="side" aria-label="文档导航">
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-links">本页内容
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="side-links" id="side-links">
+      <h5>开始</h5>
+      <a href="#getting-started">快速开始</a>
+      <a href="#cli">npx CLI</a>
+      <a href="#components">组件</a>
+      <a href="#agents">编程智能体</a>
+      <a href="#mcp">MCP 服务器</a>
+      <h5>包</h5>
+      <a href="#install">安装</a>
+      <a href="#data">数据</a>
+      <a href="#match">流水匹配</a>
+      <a href="#files">文件和 data URI</a>
+      <a href="#react">React 辅助组件</a>
+      <a href="#vue-svelte">Vue 和 Svelte</a>
+      <a href="#native">Swift 和 Android</a>
+      <a href="#python">Python</a>
+      <a href="#vietqr">VietQR</a>
+      <a href="#address">地址</a>
+      <a href="#dishes">菜品</a>
+      <a href="#lines">线性图标</a>
+      <a href="#tech">技术 Logo</a>
+      <h5>更多</h5>
+      <a href="#shadcn">shadcn registry</a>
+      <a href="#cdn">CDN 和 JSON</a>
+      <a href="#strip">支付 Logo 条图片</a>
+      <a href="#address-api">通过 HTTP 获取地址</a>
+      <a href="#contributing">参与贡献</a>
+      <a href="#trademarks">商标</a>
+    </div>
+  </aside>
+
+  <main id="main" class="doc">
+    <nav class="crumbs" aria-label="面包屑导航"><a href="../">vnlogos</a>/<b>文档</b></nav>
+    <h1>文档</h1>
+    <p class="intro">{{COUNT}} 个 Logo，包括 {{BANKS}} 家越南银行和 {{BRANDS}} 个商户品牌，另有 {{DISHES}} 道越南菜品、{{LINES}} 个线性图标和 1,000 多个技术 Logo，适用于 Web、iOS、Android 和 Python。选择适合你的方式即可。</p>
+
+    <h2 id="getting-started">快速开始</h2>
+    <p>最快的方式：把 Logo 作为组件添加到你的 React 项目中。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add {{START_ADD}}</pre>
+    <p>这会写入 {{START_FILES}}。每个文件都以 data URI 形式包含 Logo，所以不需要再复制或配置任何东西。{{START_NOTE}}</p>
+    <pre class="x" data-title="page.tsx" data-lang="js">{{START_IMPORTS}}
+
+{{START_TAGS}}</pre>
+    <p>用 Vue 或 Svelte？同一条命令会写入 <code>.vue</code> 或 <code>.svelte</code> 文件，包里也有<a href="#vue-svelte">两者的组件</a>。在 iOS 或 Android 上，使用 <a href="#native">Swift 包或 Android 库</a>；在 Python 中，使用 <a href="#python">Python 包</a>。其他场景，可以安装 <a href="#install">npm 包</a>获取文件和数据，或从 <a href="#cdn">CDN</a> 链接文件。每个 Logo 还有自己的页面；按 <kbd>⌘</kbd> <kbd>K</kbd> 即可查找。</p>
+
+    <h2 id="cli">npx CLI</h2>
+    <p>无需安装。每条命令都可以用 <code>npx</code>、<code>pnpm dlx</code>、<code>yarn dlx</code> 和 <code>bunx</code> 运行。</p>
+    <table>
+      <thead><tr><th>命令</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>为每个 Logo、线性图标或技术 Logo 在你的项目中写入一个 React、Vue 或 Svelte 组件，与你的 <code>package.json</code> 所用框架一致。当某个 id 同时也是菜品时，<code>--lines</code> 选择图标。</td></tr>
+        <tr><td><code>vnlogos list [query]</code></td><td>列出 id 和名称；查询词也会匹配省份。<code>--banks</code>、<code>--brands</code>、<code>--dishes</code>、<code>--lines</code> 或 <code>--tech</code> 用于缩小范围。</td></tr>
+        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>颜色、流水写法、省份和文件路径。</td></tr>
+        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>把所有 PNG 和 SVG 复制到一个文件夹，例如 <code>public/logos</code>。使用与 <code>list</code> 相同的参数可以只复制一类。</td></tr>
+        <tr><td><code>vnlogos skill</code></td><td>让你的编程智能体学会使用 vnlogos；参见<a href="#agents">编程智能体</a>。</td></tr>
+        <tr><td><code>vnlogos check [dir]</code></td><td>找出你添加或复制的、在较新版本中已有变化的 Logo，并打印更新它们的命令；参见<a href="#check">保持 Logo 最新</a>。</td></tr>
+        <tr><td><code>vnlogos mcp</code></td><td>为 Claude Code、Cursor 和 Copilot 运行 MCP 服务器；参见 <a href="#mcp">MCP 服务器</a>。</td></tr>
+      </tbody>
+    </table>
+    <h3><code>add</code> 的选项</h3>
+    <table>
+      <thead><tr><th>选项</th><th>默认值</th></tr></thead>
+      <tbody>
+        <tr><td><code>--react</code>、<code>--vue</code>、<code>--svelte</code></td><td>你的 <code>package.json</code> 所依赖的框架，否则为 React</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td>有 <code>src</code> 文件夹时为 <code>src/components/logos</code>，否则为 <code>components/logos</code>；SvelteKit 中为 <code>src/lib/components/logos</code></td></tr>
+        <tr><td><code>--js</code></td><td>写入 JavaScript（<code>.jsx</code>，或不带 <code>lang="ts"</code> 的 <code>.vue</code> 或 <code>.svelte</code> 文件）。没有 <code>tsconfig.json</code> 时，这本来就是默认行为。</td></tr>
+        <tr><td><code>--ts</code></td><td>即使没有 <code>tsconfig.json</code> 也写入 TypeScript。</td></tr>
+        <tr><td><code>--overwrite</code></td><td>替换已存在的文件；否则保留原文件。</td></tr>
+      </tbody>
+    </table>
+    <pre class="x" data-title="Terminal">npx vnlogos list coffee
+npx vnlogos info phuc-long
+npx vnlogos list --lines "ha noi"
+npx vnlogos copy public/logos --banks</pre>
+    <h3 id="cli-json">供脚本使用的 JSON</h3>
+    <p><code>list</code> 和 <code>info</code> 支持 <code>--json</code>。<code>list --json</code> 每行输出一个条目：类型、id、名称、类别、别名、省份、是否有文件，以及对应的 <code>add</code> 命令。<code>info --json</code> 另外加上颜色、网站、描述，以及每个文件在包中的路径和固定到已安装版本的 jsDelivr URL。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos list --tech database --json
+npx vnlogos info vcb tcb --json</pre>
+    <p>没有匹配时返回空数组。对于 <code>info</code>，未知的 id 还会以退出码 1 结束，并在 stderr 上打印建议。</p>
+    <div class="note">id 都是不带声调的小写字母：<code>phuc-long</code>、<code>bach-hoa-xanh</code>。银行使用简短代码：<code>vcb</code>、<code>tcb</code>、<code>mbb</code>。</div>
+    <h3 id="check">保持 Logo 最新</h3>
+    <p>银行和品牌会更换形象，vnlogos 也会随之重绘它们的 Logo。<code>check</code> 会在你的项目中查找 <code>add</code> 写入的组件和 <code>copy</code> 写入的文件，并把每个文件中的 Logo 与你运行的版本中的文件进行比较。它会跳过 <code>node_modules</code>、构建文件夹以及名称以点开头的文件夹。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos@latest check</pre>
+    <pre class="x" data-title="Output">✗ src/components/logos/vcb.tsx  Vietcombank, from before 0.7.0
+✗ public/logos/banks/bidv.png  BIDV, from before 0.7.0 · now banks/bidv.svg: delete this file once you have the new one
+• src/components/logos/gs25.tsx  changed by hand, not checked
+✓ 12 files up to date with vnlogos 0.7.0
+
+2 out of date. Update with:
+  npx vnlogos@0.7.0 copy public/logos --banks --overwrite
+  npx vnlogos@0.7.0 add vcb --dir src/components/logos --overwrite
+Then delete the file marked “delete” above.</pre>
+    <p>文件是按内容识别的，而不是按名称：<code>check</code> 认识之前每个版本发布过的所有文件，所以能分辨旧 Logo 和你手动修改过的 Logo，后者只会列出而不会改动。它为每个文件夹打印一条命令，固定到运行检查的那个版本。改了名的文件（原来的 PNG 现在是 SVG）和已被删除的 Logo 会被标记出来，由你删除。传入一个文件夹即可只检查它，传入 <code>--json</code> 可以获取数据形式的报告。</p>
+    <p>只要有任何内容过时，它就以退出码 1 结束，所以可以作为 CI 步骤使用，例如在 GitHub Actions 中写 <code>- run: npx vnlogos@latest check</code>。每个版本的所有变更都在<a href="../changes/">变更页面</a>及其 <a href="/changes.xml">Atom 源</a>中。</p>
+    <div class="note">请用 <code>@latest</code> 运行。安装在你项目里的 <code>vnlogos</code> 只知道截至它自身版本的发布。</div>
+
+    <h2 id="components">组件</h2>
+    <p>品牌组件绘制方形图块；银行组件以固定高度绘制文字标。</p>
+    <table>
+      <thead><tr><th>Prop</th><th>适用于</th><th>默认值</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>size</code></td><td>品牌</td><td><code>40</code></td><td>图块边长，单位 px。</td></tr>
+        <tr><td><code>radius</code></td><td>品牌</td><td>size 的 24%</td><td>圆角半径，单位 px。</td></tr>
+        <tr><td><code>height</code></td><td>银行</td><td><code>24</code></td><td>高度，单位 px；宽度随 Logo 而定。</td></tr>
+        <tr><td><code>variant</code></td><td>银行</td><td><code>"color"</code></td><td><code>"mono"</code> 通过 CSS 遮罩以单色绘制 Logo。</td></tr>
+        <tr><td><code>tint</code></td><td>银行</td><td><code>currentColor</code></td><td><code>variant="mono"</code> 使用的颜色。</td></tr>
+      </tbody>
+    </table>
+    <p>其他所有 prop 都会传给 <code>&lt;img&gt;</code>：<code>className</code>、<code>alt</code>、<code>loading</code> 等。彩色银行 Logo 是为浅色背景设计的。在深色背景上，请使用 <code>variant="mono"</code> 配合浅色 <code>tint</code>，或者把 Logo 放在白色底板上。</p>
+
+    <h2 id="agents">编程智能体</h2>
+    <p>vnlogos 附带一个 Agent 技能：一个简短的 <code>SKILL.md</code>，告诉 Claude Code、Cursor 和其他编程智能体先用 CLI 查找 id，再添加真实的 Logo，而不是猜一个 id 或自己画一个。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos skill</pre>
+    <p>这会在你的项目中写入 <code>.claude/skills/vnlogos/SKILL.md</code>。提出“Vietcombank 的 Logo”或“一个 phở 图标”，智能体就会用 <code>npx vnlogos list --json</code> 找到它。</p>
+    <table>
+      <thead><tr><th>选项</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>--global</code></td><td>为所有项目安装，位置在 <code>~/.claude/skills</code>。</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td>其他技能文件夹，例如 <code>.agents/skills</code> 或 <code>.cursor/skills</code>。</td></tr>
+        <tr><td><code>--overwrite</code></td><td>替换旧版本留下的副本。</td></tr>
+      </tbody>
+    </table>
+    <p>使用 skills CLI 的智能体可以直接从仓库获取：<code>npx skills add RinNguyens/vnlogos</code>。仓库中的其他技能，用于绘制越南图标和 Logo 并为它们制作动画，在<a href="../skills/">技能页面</a>上。</p>
+
+    <h2 id="mcp">MCP 服务器</h2>
+    <p>对于支持 Model Context Protocol 的 AI 工具，这个包也可以作为 MCP 服务器运行。这样工具就能自行搜索 vnlogos 并添加 Logo，无需安装技能。它通过 stdio 在你的电脑上运行，只读取包中的数据，从不联网。</p>
+    <pre class="x" data-title="Terminal">claude mcp add vnlogos -- npx -y vnlogos mcp</pre>
+    <p>这会把它添加到 Claude Code。在 Cursor 中，把它写进 <code>.cursor/mcp.json</code>（或者写进 <code>~/.cursor/mcp.json</code>，对所有项目生效）：</p>
+    <pre class="x" data-title=".cursor/mcp.json">{
+  "mcpServers": {
+    "vnlogos": { "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>在带 Copilot 的 VS Code 中，把它写进 <code>.vscode/mcp.json</code>：</p>
+    <pre class="x" data-title=".vscode/mcp.json">{
+  "servers": {
+    "vnlogos": { "type": "stdio", "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>其他客户端使用同样的命令：<code>npx -y vnlogos mcp</code>。</p>
+    <table>
+      <thead><tr><th>工具</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>search</code></td><td>按名称、别名、类别或省份查找 Logo、菜品、线性图标和技术 Logo，类似 <code>vnlogos list</code>。<code>kinds</code> 把范围缩小到 <code>bank</code>、<code>brand</code>、<code>dish</code>、<code>line</code> 或 <code>tech</code>；<code>limit</code> 限制结果数量（默认 25）。</td></tr>
+        <tr><td><code>info</code></td><td>一个或多个 id 的颜色、别名、省份、网站，以及带 jsDelivr URL 的文件，类似 <code>vnlogos info --json</code>。</td></tr>
+        <tr><td><code>add</code></td><td>把 React、Vue 或 Svelte 组件写入位于 <code>project</code> 的项目，类似 <code>vnlogos add</code>，并返回导入语句。接受 <code>framework</code>、<code>language</code>、<code>dir</code>、<code>overwrite</code> 和 <code>lines</code>。它是唯一会写入文件的工具，并且会保留已存在的文件。</td></tr>
+        <tr><td><code>match</code></td><td>用 <code>matchBrand()</code> 把最多 50 行银行卡流水（例如“POS GS25 HCM”）转换为每行背后的品牌及其 Logo。</td></tr>
+      </tbody>
+    </table>
+    <p>提出“在卡片旁边放 Techcombank 的 Logo”或“Huế 的线性图标”，工具就会先调用 <code>search</code>，再调用 <code>add</code>。</p>
+
+    <h2 id="install">安装包</h2>
+    <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
+    <p>需要 Node 18 或更高版本。没有依赖；只有使用 <code>vnlogos/react</code>、<code>vnlogos/vue</code> 或 <code>vnlogos/svelte</code> 时才需要 React、Vue 或 Svelte。包含 ESM、CommonJS 和 TypeScript 类型。</p>
+
+    <h2 id="data">数据</h2>
+    <pre class="x" data-title="data.ts" data-lang="js">import { brands, banks, getBrand, getBank } from "vnlogos";
+
+getBrand("gs25");
+// { id: "gs25", name: "GS25", mark: "GS25",
+//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   aliases: ["gs 25"], category: "Convenience",
+//   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
+
+getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
+    <table>
+      <thead><tr><th>字段</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>mark</code></td><td>没有图片时绘制的一到四个字符。</td></tr>
+        <tr><td><code>background</code><br><code>foreground</code></td><td>图块和标记的颜色，<code>#RRGGBB</code>。背景色与 Logo 边缘一致。</td></tr>
+        <tr><td><code>aliases</code></td><td>名称在收据和流水上的其他写法。</td></tr>
+        <tr><td><code>category</code></td><td>商户的类型。</td></tr>
+        <tr><td><code>color</code><br><code>accent</code></td><td>银行 Logo 的两种颜色。</td></tr>
+        <tr><td><code>bin</code></td><td>银行的六位 NAPAS id，VietQR 转账码用它来指代银行。参见 <a href="#vietqr">VietQR</a>。</td></tr>
+        <tr><td><code>logos.color</code></td><td>银行官方发布的 Logo 文件。</td></tr>
+        <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>要以单色绘制银行 Logo，请把 <code>logos.mono ?? logos.color</code> 用作遮罩。只有当彩色文件中有会被填充覆盖的细节时，才存在 <code>mono</code>。当文件位于实心方框上时，<code>oneColour</code> 为 false。</td></tr>
+        <tr><td><code>cardsUrl</code></td><td>银行的信用卡页面。</td></tr>
+        <tr><td><code>website</code></td><td>品牌或银行的官方主页，经人工核实。无法确认的则没有此字段。</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="match">流水匹配</h2>
+    <p><code>matchBrand()</code> 从银行打印的商户名称中找出品牌。声调和大小写无关。</p>
+    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
+
+matchBrand("POS GS25 HCM")?.id;        // "gs25"
+matchBrand("MINISTOP Q.3")?.id;        // "ministop"
+matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
+matchBrand("Corner shop");             // undefined</pre>
+    <ul>
+      <li>名称或别名必须作为完整的词出现，所以“Bé Mart”不会匹配到 Be。</li>
+      <li>多个品牌同时匹配时，文本中最早出现的优先，其次是最长的。</li>
+      <li>一个和两个字母的别名只匹配整段文本。</li>
+      <li>品牌的 <code>notWith</code> 词会排除它：<code>"AMAZON PRIME"</code> 不是 Prime。</li>
+    </ul>
+    <h3 id="match-api">从任何语言调用：HTTP API</h3>
+    <p>同样的匹配，供不使用 JavaScript 的服务器或应用使用：<code>GET https://vnlogos.com/api/match?q=…</code>。最多可传 50 个 <code>q</code>；一个时直接返回其结果，多个时按相同顺序返回 <code>{ results }</code>。对所有网站开放（CORS），无需密钥：每个地址每分钟可调用 30 次，超出后返回 <code>429</code> 和 <code>Retry-After: 60</code>。</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
+# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
+#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
+    <h3 id="match-batch">一次处理整份流水</h3>
+    <p>向同一地址 <code>POST</code> 一个由各行组成的 JSON 数组。返回的始终是 <code>{ results }</code>，每行一个，顺序相同，没有匹配的行 <code>brand</code> 为 <code>null</code>。超过 200 个字符的行会被截断。</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
+  -H "Authorization: Bearer $VNLOGOS_KEY" \
+  -H "content-type: application/json" \
+  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
+# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
+#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
+#   {"q":"Corner shop","brand":null}]}</pre>
+    <h3 id="match-keys">API 密钥</h3>
+    <p>如果你的产品每天都要发送流水，请在 <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub 上提交 issue</a> 申请密钥；目前还没有注册页面。在 <code>Authorization: Bearer</code> 请求头中发送它，要从你的服务器发送，不要从任何人都能打开的页面发送。</p>
+    <table>
+      <tr><th></th><th>无密钥</th><th>有密钥</th></tr>
+      <tr><td>每次调用的行数</td><td>50（<code>GET</code> 或 <code>POST</code>）</td><td><code>POST</code> 为 1,000，<code>GET</code> 为 50</td></tr>
+      <tr><td>每分钟调用次数</td><td>每个地址 30 次</td><td>每个密钥 600 次</td></tr>
+      <tr><td>响应缓存</td><td><code>GET</code>，缓存一天</td><td>从不缓存</td></tr>
+    </table>
+    <p>错误或已吊销的密钥会得到 <code>401</code>，绝不会退回到无密钥的响应，所以错误会立即暴露。发送的行数和匹配的行数按密钥、按天统计。</p>
+    <p>没有匹配到任何品牌的行会被保留，以便补充缺失的品牌：转为小写、去掉声调，所有连续四位及以上的数字（卡号、账号和电话号码）替换为 <code>#</code>，并记录次数以及首次和最后出现的日期。看起来像个人之间转账的行（其中带有姓名），或包含邮箱地址的行，完全不保留。除此之外不写入任何内容：不记录发送者、密钥、地址或时间。</p>
+
+    <h2 id="files">文件和 data URI</h2>
+    <p>每个 Logo 都是包中的一个文件。Vite、Next.js 和 webpack 会把导入转换为 URL。</p>
+    <pre class="x" data-title="files.ts" data-lang="js">import gs25 from "vnlogos/brands/gs25.png";
+import vcb from "vnlogos/banks/vcb.svg";
+import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
+    <p>用于邮件、canvas 或 PDF 时，请改为导入 <code>data:</code> URI。每个 Logo 都是独立的模块，所以打包工具只保留你导入的内容。</p>
+    <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
+import tcb from "vnlogos/inline/banks/tcb";</pre>
+    <div class="note">不要从 <code>vnlogos/inline</code> 中 <code>import *</code>：那会引入所有 Logo 文件，包括技术 Logo，大约 24 MB。</div>
+
+    <h2 id="react">React 辅助组件</h2>
+    <p>如果你不想复制组件，包里有两个从文件夹加载文件的组件。先把文件复制一次，再把 provider 指向那个文件夹。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+
+&lt;LogoProvider baseUrl="/logos"&gt;
+  &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BankLogo bank="vcb" height={24} /&gt;
+  &lt;BankLogo bank="hsbc" variant="mono" /&gt;
+&lt;/LogoProvider&gt;</pre>
+    <p>图片缺失时，<code>BrandTile</code> 会退回为在品牌色上显示品牌的 <code>mark</code>；<code>BankLogo</code> 会退回为显示银行名称。两者都接受 <code>src</code>，用来使用导入的 URL 或 data URI。</p>
+    <p><code>BankMarquee</code> 是一条无限横向滚动的银行 Logo 条，用于展示你支持的银行。鼠标悬停时停止，读者要求减少动态效果时保持静止。目前仅支持 React。</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
+
+&lt;BankMarquee /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
+
+    <h2 id="vue-svelte">Vue 和 Svelte</h2>
+    <p>同样的组件也为 Vue 3 和 Svelte 5 提供，props 相同。它们和 React 版本一样从文件夹加载文件。</p>
+    <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
+app.use(vnlogos, { baseUrl: "/logos" });</pre>
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
+
+&lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" :size="32" /&gt;
+&lt;TechLogo tech="python" :size="32" /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
+  setLogoBaseUrl("/logos"); // once, e.g. in +layout.svelte
+&lt;/script&gt;
+
+&lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;
+&lt;TechLogo tech="python" size={32} /&gt;</pre>
+    <p>Vue 还有 <code>&lt;LogoProvider base-url="/logos"&gt;</code>，Svelte 有 <code>&lt;LogoProvider baseUrl="/logos"&gt;</code>，用于页面的某一部分。Svelte 组件以 <code>.svelte</code> 文件发布，由你的应用编译，这和其他 Svelte 库一样。如果想把 Logo 嵌入你自己的文件，请运行 <code>npx vnlogos add</code>：在 Vue 或 Svelte 项目中，它会写入 <code>VcbLogo.vue</code> 或 <code>VcbLogo.svelte</code>。</p>
+
+    <h2 id="native">Swift 和 Android</h2>
+    <p>同样的 Logo 也提供给 SwiftUI（iOS 15、macOS 12、tvOS、watchOS、visionOS）和 Jetpack Compose（Android 5.0，minSdk 21）。Logo 和菜品是 PNG；线性图标是矢量路径，所以可以使用任意颜色和描边宽度。</p>
+    <p>在 Xcode 中，选择 <b>File › Add Package Dependencies…</b>，然后粘贴 <code>https://github.com/RinNguyens/vnlogos</code>。</p>
+    <pre class="x" data-title="ContentView.swift" data-lang="js">import VNLogos
+
+BrandTile("gs25")
+BankLogo("hsbc", variant: .mono, tint: .white)
+DishLogo("pho-bo", size: 48, tile: true)
+LineIcon("khue-van-cac", size: 32, color: .orange)
+TechLogo("swift", size: 32)
+
+VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>在 Android 上，从 JitPack 添加这个库：</p>
+    <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
+dependencyResolutionManagement {
+  repositories { maven("https://jitpack.io") }
+}
+
+// build.gradle.kts
+implementation("com.github.RinNguyens:vnlogos:v0.9.0")</pre>
+    <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
+
+BrandTile("gs25")
+BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
+DishLogo("pho-bo", tile = true)
+LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
+TechLogo("kotlin", size = 32.dp)
+
+VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>除非你传入颜色，否则线性图标会跟随前景色（SwiftUI）或 <code>LocalContentColor</code>（Compose）。单色模式下的 <code>BankLogo</code> 以一种颜色绘制文字标；没有文件的银行会显示其名称。</p>
+
+    <h2 id="python">Python</h2>
+    <p>同样的目录、Logo 文件和流水匹配器，适用于 Python 3.10 及更新版本。包中包含所有文件，可离线使用，没有依赖。</p>
+    <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+
+match_brand("POS GS25 HCM")["id"]               # "gs25"
+logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
+data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
+inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
+    <p><code>data_uri()</code> 用于 HTML 邮件、PDF 报告和 notebook；<code>inline_svg()</code> 生成会采用周围文字颜色的标记。<code>read_logo()</code> 返回文件的字节。用 pandas 给整份流水打上品牌标签：</p>
+    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p>条目是字典，键与 npm 包相同，类型为 <code>Brand</code>、<code>Bank</code>、<code>Dish</code>、<code>Line</code> 和 <code>Tech</code>。完整 API 见 <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">Python README</a>。</p>
+
+    <h2 id="vietqr">VietQR</h2>
+    <p><code>vnlogos/vietqr</code> 用于生成和读取 VietQR 银行转账码中的文本，也就是任何越南银行应用都能扫的那种码。每家银行的 NAPAS BIN 就是它的 <code>bin</code> 字段，和 Logo 放在一起。用任意二维码库绘制这段文本即可。</p>
+    <pre class="x" data-title="vietqr.ts" data-lang="js">import { vietqr, parseVietqr, bankForVietqr } from "vnlogos/vietqr";
+
+const text = vietqr({ bank: "vcb", account: "0123456789", amount: 45000, note: "Cà phê" });
+parseVietqr(text);         // { bin: "970436", bank: "vcb", account: "0123456789", amount: 45000, note: "Ca phe" }
+bankForVietqr("970436");   // { id: "vcb", name: "Vietcombank", bin: "970436", logo: "banks/vcb.svg" }</pre>
+    <ul>
+      <li><code>bank</code> 是 vnlogos 的银行 id 或任意六位 BIN。省略 <code>amount</code> 即生成由付款人填写金额的码。</li>
+      <li>备注会折叠为纯 ASCII，并截断为 25 个字符，这是银行应用所要求的。</li>
+      <li>对于未知银行，或者账号不是 4 到 19 位字母和数字的情况，<code>vietqr()</code> 返回 <code>null</code>。</li>
+      <li><code>bankForVietqr()</code> 接受 id、BIN 或名称（<code>"MBBank"</code>、<code>"Nam A Bank"</code>）；<code>crcOk()</code> 用于检查扫描到的码。</li>
+    </ul>
+    <p>Python 在 <code>vnlogos.vietqr</code> 中有相同的函数，输出逐字节一致：</p>
+    <pre class="x" data-title="vietqr.py" data-lang="py">from vnlogos.vietqr import bank_for_vietqr, parse_vietqr, vietqr
+
+text = vietqr("vcb", "0123456789", amount=45000, note="Cà phê")
+parse_vietqr(text)["bank"]          # "vcb"
+bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"</pre>
+    <p><a href="../qr/">店铺二维码立牌生成器</a>就是基于它构建的。</p>
+
+    <h2 id="address">地址</h2>
+    <p>自 2025 年 7 月 1 日起，越南的地址只有两级：34 个省级单位和 3,321 个社级单位（phường、xã、đặc khu），没有县级。<code>vnlogos/address</code> 包含这两份列表，数据来自 Cục Thống kê（越南统计局），搜索时可以不输入声调。</p>
+    <pre class="x" data-title="address.ts" data-lang="js">import { provinces, province, wards, search } from "vnlogos/address";
+
+provinces().length;                    // 34
+province("hcm").name;                  // "Hồ Chí Minh"
+wards("01").length;                    // 126
+search("ben thanh", { limit: 1 })[0];  // { code: "26743", name: "Bến Thành", type: "phường", provinceCode: "79", … }</pre>
+    <p><code>AddressPicker</code> 先询问省份，再询问坊/社，以两个无障碍的组合框呈现（方向键、Page Up/Down、Enter、Escape），不带样式，标签为越南语（可用 <code>labels</code> 修改）。它的值是代码：<code>{ province: "79", ward: "26743" }</code>。</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { AddressPicker } from "vnlogos/react";
+
+&lt;AddressPicker onChange={(value, { province, ward }) =&gt; save(value)} /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { AddressPicker } from "vnlogos/svelte";
+  let address = $state({});
+&lt;/script&gt;
+
+&lt;AddressPicker bind:value={address} /&gt;</pre>
+    <p>在 Vue 中是来自 <code>vnlogos/vue</code> 的 <code>&lt;AddressPicker v-model="address" /&gt;</code>。使用 shadcn/ui 时，请改为添加 <code>address-picker</code> 项：同样的两个字段，基于 shadcn 的 Popover 和 Command，样式与你表单的其余部分一致。</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/address-picker</pre>
+    <p>坊/社列表大约增加 250 KB，并且只会加进导入了地址模块或选择器的包中。Python 在 <code>vnlogos.address</code> 中有同样的查询功能。</p>
+
+    <h2 id="dishes">菜品</h2>
+    <p>来自三个地区的 {{DISHES}} 道菜，为 vnlogos 绘制。每道菜都有一个图标（<code>dishes/&lt;id&gt;.svg</code>，透明底上的菜品）和一个印章（<code>dishes/&lt;id&gt;-seal.svg</code>，写有菜名和家乡的圆形印章）。两者都是 SVG，200 × 200。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add pho-bo bun-bo-hue com-tam</pre>
+    <pre class="x" data-title="dish.tsx" data-lang="js">import { getDish, logoUrl } from "vnlogos";
+import { DishLogo } from "vnlogos/react";
+
+getDish("bun-bo-hue").english;              // "Spicy lemongrass beef noodle soup"
+logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.svg"
+
+&lt;DishLogo dish="pho-bo" size={48} tile /&gt;
+&lt;DishLogo dish="bun-bo-hue" variant="seal" size={96} /&gt;</pre>
+    <table>
+      <thead><tr><th>字段</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code><br><code>english</code></td><td>带声调的越南语名称，以及简短的英文释义。</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>、<code>trung</code> 或 <code>nam</code>，以及这道菜闻名的城镇。</td></tr>
+        <tr><td><code>description</code></td><td>一句越南语，说明它的用料。</td></tr>
+        <tr><td><code>background</code><br><code>color</code></td><td>该地区的图块颜色和印章颜色。</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.seal</code></td><td>两个 SVG 文件。</td></tr>
+      </tbody>
+    </table>
+    <p>这些插图是为 vnlogos 绘制的原创作品，与代码一样采用 MIT 许可。</p>
+
+    <h2 id="lines">线性图标</h2>
+    <p>{{LINES}} 个地点、地标、节庆和手工艺图标：2025 年 7 月 1 日合并后的 {{PROVINCES}} 个省份每个至少 16 个，另有一套 Tết 图标和 12 种越南乐器。每个都是 24 × 24 的 SVG，以 1.75 的描边绘制，使用 <code>currentColor</code>，所以会采用周围文字的颜色。在<a href="../icons/">图标页面</a>上浏览它们。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add khue-van-cac cho-noi-cai-rang
+npx vnlogos list --lines "ha noi"
+npx vnlogos copy public/logos --lines</pre>
+    <pre class="x" data-title="icons.tsx" data-lang="js">import { getLine, lines } from "vnlogos";
+import { LineIcon } from "vnlogos/react";
+import trangAn from "vnlogos/lines/trang-an.svg";
+import { lineKhueVanCac } from "vnlogos/inline";
+
+getLine("trang-an").provinceName;                    // "Ninh Bình mới"
+lines.filter((l) =&gt; l.province === "ha-noi").length;
+
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;
+&lt;LineIcon icon="cho-noi-cai-rang" color="#A8541F" /&gt;</pre>
+    <table>
+      <thead><tr><th>字段</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>地点或事物，用带声调的越南语书写。</td></tr>
+        <tr><td><code>province</code><br><code>provinceName</code></td><td>合并后的省份，分别是 id 和名称。对于全国性的图标集，它是图标集本身，例如 <code>nhac-cu</code>。</td></tr>
+        <tr><td><code>oldProvince</code></td><td>合并前的省份。</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>、<code>trung</code>、<code>nam</code>，全国性图标集为 <code>ca-nuoc</code>，以及所在的城镇或县（如果有）。</td></tr>
+        <tr><td><code>logo</code></td><td>SVG 文件，<code>lines/&lt;id&gt;.svg</code>。</td></tr>
+      </tbody>
+    </table>
+    <p>在 Web 上，<code>LineIcon</code> 通过 CSS 遮罩绘制文件：<code>size</code> 默认为 24，<code>color</code> 默认为文字颜色。要修改描边宽度，请内联 SVG（Python 中用 <code>inline_svg()</code>）并设置 <code>stroke-width</code>。在 Swift 和 Compose 中，图标是路径，所以 <code>LineIcon</code> 接受 <code>strokeWidth</code>。少数 id 同时也是菜品（<code>bun-bo-hue</code>、<code>mi-quang</code>）：除非你加上 <code>--lines</code>，否则 CLI 给出的是菜品，shadcn 项则以 <code>-icon</code> 结尾。这些图标为 vnlogos 绘制，采用 MIT 许可。</p>
+
+    <h2 id="tech">技术 Logo</h2>
+    <p>1,000 多个编程语言、框架、数据库、云服务、开发工具和软件公司的 Logo，自成一套，与越南品牌分开。每个都有彩色版本（<code>tech/&lt;id&gt;.svg</code>），很多还有单色版本（<code>-mono</code>）或用于深色背景的版本（<code>-dark</code>）。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add python react golang
+npx vnlogos list --tech docker</pre>
+    <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
+import { TechLogo } from "vnlogos/react";
+import python from "vnlogos/tech/python.svg";
+
+getTech("golang").aliases;                   // ["go"]
+logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
+
+&lt;TechLogo tech="python" size={48} /&gt;
+&lt;TechLogo tech="github" variant="mono" color="#fff" /&gt;
+&lt;TechLogo tech="nextjs" variant="dark" /&gt;</pre>
+    <table>
+      <thead><tr><th>字段</th><th>含义</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code><br><code>aliases</code></td><td>项目或公司名称，以及人们会搜索的其他名称。</td></tr>
+        <tr><td><code>categories</code></td><td>分组 slug，例如 <code>languages</code> 或 <code>databases</code>；<code>techCategories</code> 列出它们及其名称。</td></tr>
+        <tr><td><code>hex</code></td><td>品牌色，或 <code>null</code>。</td></tr>
+        <tr><td><code>website</code><br><code>guidelines</code></td><td>官方网站和品牌规范（如果有）。</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG 文件；只有 <code>icon</code> 一定存在。缺少的版本会退回到彩色版本。</td></tr>
+      </tbody>
+    </table>
+    <p>技术 Logo 的 id 与银行和品牌共用同一个 id 空间，所以 Go 语言是 <code>golang</code>（<code>go</code> 是 GO! 超市）。在内联导入中，它们以 <code>tech</code> 开头：<code>techPython</code>、<code>techGithubMono</code>。Swift 有 <code>TechLogo("swift")</code>，Kotlin 有 <code>TechLogo("kotlin")</code>；Python 有 <code>get_tech()</code> 和 <code>tech()</code>。这些 Logo 是其所有者的商标，不附带任何许可；请遵守各所有者的规范。</p>
+
+    <h2 id="shadcn">shadcn registry</h2>
+    <p>每个 Logo、线性图标和技术 Logo 也都是一个 registry 项。registry 就是 GitHub 仓库本身，所以 shadcn CLI 会直接从那里添加同样的组件：</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/vcb</pre>
+    <p>把 <code>vcb</code> 换成任意 id；线性图标以 <code>-icon</code> 结尾，技术 Logo 使用原本的 id。文件与 <code>npx vnlogos add</code> 写入的相同。加上 <code>#v{{VERSION}}</code> 可以固定版本，运行 <code>npx shadcn@latest list RinNguyens/vnlogos</code> 可以查看所有项。有一项不是 Logo：<a href="#address"><code>address-picker</code></a>，一个用于表单的省份和坊/社字段。</p>
+
+    <h2 id="cdn">CDN 和 JSON</h2>
+    <p>没有构建步骤？从 jsDelivr 链接文件，并固定到某个版本：</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
+&lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
+    <p>所有数据合为一个 JSON 文件：<code>{{CDN}}/dist/meta.json</code>。</p>
+
+    <h2 id="strip">支付 Logo 条图片</h2>
+    <p>适用于 Haravan、Sapo、WordPress 或 Shopify 上能粘贴 HTML 但不能安装包的店铺：一个图片地址就能画出一条“我们接受”的银行、电子钱包和银行卡 Logo 条，所有 Logo 都在 SVG 内部。在<a href="../payments/">支付 Logo 条生成器</a>上制作一条，它会帮你写好代码。</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;a href="https://vnlogos.com/payments/"&gt;&lt;img src="https://vnlogos.com/strip.svg?l=vcb,momo,visa,mastercard&amp;amp;title=We+accept" alt="We accept: Vietcombank, MoMo, Visa, Mastercard" height="97"&gt;&lt;/a&gt;</pre>
+    <table>
+      <tr><th>参数</th><th>取值</th><th>默认值</th></tr>
+      <tr><td><code>l</code></td><td>银行、品牌或技术 Logo 的 id，用逗号分隔，按顺序排列；最多 40 个，每个只出现一次</td><td>必填</td></tr>
+      <tr><td><code>h</code></td><td>Logo 高度，单位 px：24、30、36、44、56</td><td>36</td></tr>
+      <tr><td><code>s</code></td><td><code>badge</code> 或 <code>plain</code></td><td>badge</td></tr>
+      <tr><td><code>t</code></td><td><code>color</code> 或 <code>gray</code></td><td>color</td></tr>
+      <tr><td><code>bg</code></td><td><code>light</code>、<code>dark</code> 或 <code>none</code></td><td>light</td></tr>
+      <tr><td><code>g</code></td><td>间距，单位 px：6、10、16、24</td><td>10</td></tr>
+      <tr><td><code>r</code></td><td>每行 Logo 数：0（全部一行）、3、4、5、6、8</td><td>0</td></tr>
+      <tr><td><code>a</code></td><td><code>center</code> 或 <code>start</code></td><td>center</td></tr>
+      <tr><td><code>title</code></td><td>Logo 上方的一行文字，最多 60 个字符</td><td>无</td></tr>
+    </table>
+    <p>其他参数、未知的 id 或不在列表中的值都会得到 <code>400</code>，并附一行原因说明。图片在浏览器中缓存一天，在边缘节点缓存一周，带有 <code>ETag</code>。SVG 内部的链接在 <code>&lt;img&gt;</code> 中不起作用，所以请保留外面那层链接。</p>
+
+    <h2 id="address-api">通过 HTTP 获取地址</h2>
+    <p>适用于 Haravan、Sapo 或 WordPress 上不能安装包的店铺：<code>vnlogos/address</code> 中的 34 个省级单位和 3,321 个社级单位，以返回 JSON 的普通 <code>GET</code> 调用提供。对所有网站开放（CORS），无需密钥。每个响应都带有 <code>asOf</code>，即各列表与 Cục Thống kê 核对的日期。</p>
+    <table>
+      <tr><th>地址</th><th>返回</th></tr>
+      <tr><td><code>/api/address?q=ben thanh&amp;province=79&amp;limit=10</code></td><td>名称（或代码）匹配的坊/社，最佳匹配在前，忽略声调和大小写。<code>province</code> 限定在一个省内；<code>limit</code> 为 1 到 50，默认 10</td></tr>
+      <tr><td><code>/api/address/provinces</code></td><td>34 个省级单位。<code>?q=binh duong</code> 也能按 2025 年合并前的名称找到省份</td></tr>
+      <tr><td><code>/api/address/provinces/79</code></td><td>一个省份，以及它有多少个坊/社</td></tr>
+      <tr><td><code>/api/address/provinces/79/wards</code></td><td>它的所有坊/社</td></tr>
+      <tr><td><code>/api/address/wards/26743</code></td><td>一个坊/社，以及它所属的省份</td></tr>
+      <tr><td><code>/api/address/check?province=79&amp;ward=26743</code></td><td><code>{ "ok": true, … }</code>，或者 <code>"ok": false</code>，附带 <code>reason</code> 以及英文和越南语的提示信息</td></tr>
+    </table>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/address?q=ben%20thanh&amp;province=79"
+# {"asOf":{"provinces":"2026-12-12","wards":"2026-12-12"},"q":"ben thanh","province":"79","count":1,
+#  "wards":[{"code":"26743","name":"Bến Thành","fullName":"Phường Bến Thành","type":"phường",
+#   "provinceCode":"79","provinceName":"Hồ Chí Minh"}]}
+
+curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
+# {"asOf":{…},"ok":false,"province":"01","ward":"26743","reason":"ward-not-in-province",
+#  "message":"Phường Bến Thành (26743) is in Thành phố Hồ Chí Minh (79), not Thành phố Hà Nội (01)",
+#  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
+#  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
+    <p>请保存代码，而不是名称：省份是两位数字，坊/社是五位，按 Cục Thống kê 的编号。<code>reason</code> 为 <code>unknown-province</code>、<code>unknown-ward</code> 或 <code>ward-not-in-province</code>。不是两位或五位数字的代码、超过 64 个字符的 <code>q</code>、超出 1 到 50 的 <code>limit</code>，或该地址不接受的参数，都会得到 <code>400</code>，并附一行原因说明；不对应任何省份或坊/社的代码得到 <code>404</code>；<code>GET</code> 以外的方法得到 <code>405</code>。</p>
+    <p>无密钥时，每个地址每分钟可调用 60 次，足够支持随买家输入而搜索的选择器；超出后返回 <code>429</code> 和 <code>Retry-After: 60</code>。<a href="#match-keys">流水匹配的 API 密钥</a>在这里同样有效，每个密钥每分钟 1,200 次；调用按密钥、按天统计，不记录查询内容。响应只在列表变化时才会变，所以它们是公开缓存的：浏览器缓存一小时，边缘节点缓存一天。</p>
+
+    <h2 id="contributing">参与贡献</h2>
+    <p>缺少某家银行或某个品牌？<a href="{{REPO}}/issues/new?template=add-logo.yml">提出建议</a>，或者提交 pull request：</p>
+    <ul>
+      <li>品牌：<code>logos/brands/&lt;id&gt;.png</code>，方形，至少 512 px。</li>
+      <li>银行：<code>logos/banks/&lt;id&gt;.svg</code>（首选），或高度不超过 240 px 的 PNG；用于单色绘制的遮罩为 <code>&lt;id&gt;-mono</code>。</li>
+      <li>提交前优化 SVG：先运行 <code>pnpm --dir scripts/svg install</code>，再运行 <code>pnpm --dir scripts/svg optimize</code>。SVGO 使用仓库的设置运行，resvg 会在优化前后分别渲染每个文件，只有画面完全一致时才会改写文件。CI 会运行 <code>check</code>，如果线性图标的笔画碰到画框边缘，它也会失败。</li>
+      <li>把条目添加到 <code>data/brands.json</code> 或 <code>data/banks.json</code>，然后运行 <code>npm test</code>。</li>
+      <li>只接受官方来源：品牌官网或媒体资料包、它在 App Store 或 Google Play 上的图标，或 Wikimedia Commons。</li>
+    </ul>
+    <p>详见<a href="../contributing/">贡献指南</a>。</p>
+
+    <h2 id="trademarks">商标</h2>
+    <p>每个银行和品牌 Logo 都是其所有者的商标。vnlogos 与其中任何银行或品牌都没有关联，也未获其认可，MIT 许可证只涵盖代码、数据、菜品插图和线性图标。使用 Logo 是为了标识银行或商户，例如放在银行卡或交易记录旁边，而不是为了暗示合作关系。</p>
+    <p>你拥有某个品牌，想修改或删除它的 Logo？<a href="{{REPO}}/issues/new?template=removal.yml">提交删除请求</a>。更多内容见<a href="../legal/">法律声明</a>和 <a href="../license/">MIT 许可证</a>。</p>
+  </main>
+
+  <nav class="toc" aria-label="本页内容"><h5>本页内容</h5><div id="toc"></div></nav>
+</div>

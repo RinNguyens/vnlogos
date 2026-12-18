@@ -14,7 +14,7 @@ import { COIN, KindBadge, SponsorLink, SponsorLogo, usePromo, useSponsorList } f
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { SPONSOR } from "@/content/sponsor"
 import { REPO } from "@/lib/data"
-import { useLang, useT } from "@/lib/i18n"
+import { useLang, useT, duo, LOCALE } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 const BOOK = "sponsor/#card"
@@ -44,7 +44,7 @@ export function SponsorRail() {
 
   const total = promo ? promo.months * card.days : 0
   const until = promo
-    ? new Date(`${promo.to}T00:00:00`).toLocaleDateString(vi ? "vi-VN" : "en-GB", vi ? { day: "2-digit", month: "2-digit", year: "numeric" } : { day: "numeric", month: "long" })
+    ? new Date(`${promo.to}T00:00:00`).toLocaleDateString(vi ? "vi-VN" : lang === "en" ? "en-GB" : LOCALE[lang], vi ? { day: "2-digit", month: "2-digit", year: "numeric" } : { day: "numeric", month: "long" })
     : ""
 
   return (
@@ -91,7 +91,7 @@ export function SponsorRail() {
         {list.length > 0 && (
           <div className="relative -mx-1.5 mt-2.5 grid gap-0.5">
             {list.map((s) => (
-              <SponsorLink key={s.id} s={s} title={s.tagline[lang] || s.tagline.en || s.name}
+              <SponsorLink key={s.id} s={s} title={s.tagline[duo(lang)] || s.tagline.en || s.name}
                 className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
                 <SponsorLogo src={s.logo} dark={s.logoDark} className="size-9 shrink-0 rounded-[9px]" />
                 <b className="truncate text-[14px] font-semibold">{s.name}</b>

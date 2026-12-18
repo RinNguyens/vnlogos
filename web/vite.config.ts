@@ -9,6 +9,9 @@ import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 
 const { pages, studio = [], hidden = [] } = JSON.parse(readFileSync(new URL("./src/generated/pages.json", import.meta.url), "utf8")) as { pages: string[]; studio?: string[]; hidden?: string[] }
+// The pages that are only in English and Vietnamese; the rest are in Korean, Japanese, Chinese, French and Hindi too (src/lib/wide.ts).
+const duoOnly: string[] = JSON.parse(readFileSync(new URL("./src/i18n/duo-only.json", import.meta.url), "utf8"))
+const wide = [...pages, ...hidden].filter((p) => !duoOnly.some((d) => p.startsWith(d)))
 
 // In `pnpm dev`, /art/* comes from ../art/ when the file is there (new previews show before
 // `node scripts/art-push.mjs`), and from the live site otherwise.
@@ -64,8 +67,9 @@ export default defineConfig({
     tanstackStart({
       prerender: { enabled: true, crawlLinks: false, autoSubfolderIndex: true, failOnError: true, autoStaticPathsDiscovery: false },
       pages: [
-        // Every page in English and in Vietnamese.
+        // Every page in English and in Vietnamese, and all but Tech, Studio and the private pages in the dictionary languages.
         ...[...pages, ...studio, ...hidden].flatMap((p) => [`/${p}`, `/vi/${p}`]).map((path) => ({ path })),
+        ...wide.flatMap((p) => ["ko", "ja", "zh", "fr", "hi"].map((l) => ({ path: `/${l}/${p}` }))),
         { path: "/stats/" },
         { path: "/stats/login/" },
         { path: "/stats/orders/" },

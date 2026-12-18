@@ -5,12 +5,13 @@
 // preview; the download swaps them for data URIs so the file stands alone and draws on a canvas for
 // the PNG.
 import { CDN, SITE, bankById, brandById } from "@/lib/data"
-import { techById, techFile } from "@/lib/tech"
+import { siteFile, techById, techFile } from "@/lib/tech"
 import { esc, guessWidth, layout, needsRing, partFrom, stripSvg, titleSize, writeQuery, type Catalog, type Layout, type Part, type StripOpts } from "@/lib/strip-core"
 
 export * from "@/lib/strip-core"
 
 /** Ready-made sets. Ids are unique across banks, brands and tech, so a plain id is enough. */
+// i18n
 export const PRESETS: { key: string; en: string; vi: string; ids: string[] }[] = [
   { key: "checkout", en: "Online checkout", vi: "Thanh toán online", ids: ["momo", "zalopay", "vnpay", "visa", "mastercard", "jcb"] },
   { key: "wallets", en: "E-wallets", vi: "Ví điện tử", ids: ["momo", "zalopay", "vnpay"] },
@@ -47,7 +48,7 @@ export function dataUri(src: string): Promise<string> {
 /** The SVG with every picture inside it, for the download and the PNG. */
 export async function standaloneSvg(L: Layout, o: StripOpts): Promise<string> {
   const map = new Map<string, string>()
-  await Promise.all(L.boxes.map(async (b) => { map.set(b.part.src, await dataUri(b.part.src)) }))
+  await Promise.all(L.boxes.map(async (b) => { map.set(b.part.src, await dataUri(siteFile(b.part.src))) }))
   return stripSvg(L, o, (p) => map.get(p.src)!)
 }
 

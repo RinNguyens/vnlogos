@@ -1,7 +1,7 @@
 // The day-by-day chart of vnlogos's public numbers (/api/pulse, worker/index.js), drawn on /open/.
 // It was made for the home page's "since launch" section, which is gone; the chart stayed.
 import { useId, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react"
-import type { Lang } from "@/lib/i18n"
+import { type Lang, tFor } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export type Point = { d: string; n: number | null }
@@ -68,7 +68,7 @@ export function DayChart({ points, label, locale, lang, seen, height = 240 }: { 
   const hp = hover != null && points[hover]?.n != null ? hover : null
   const tipW = 140
   const tx = hp == null ? 0 : Math.max(0, Math.min(w - tipW, X(hp) - tipW / 2))
-  const t = (en: string, vi: string) => (lang === "vi" ? vi : en)
+  const t = tFor(lang)
 
   const pick = (i: number) => setHover(Math.max(0, Math.min(n - 1, i)))
   const move = (e: PointerEvent<HTMLDivElement>) => {

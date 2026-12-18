@@ -7,7 +7,7 @@ import { FRAME, PageHead, SEC } from "@/components/logo/parts"
 import { LogoCard, LogoGrid } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, SITE } from "@/lib/data"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { toLang, duo, tFor, useLang, useT, type Lang, type Duo } from "@/lib/i18n"
 import { breadcrumbLd, seo } from "@/lib/seo"
 import { TECH, techCatCount, techCatHref, techCatName, techCats, techs } from "@/lib/tech"
 
@@ -16,7 +16,7 @@ const THIN = 3
 const cats = (slug?: string) => `#logos?cat=${TECH}${slug ? `&sub=${slug}` : ""}`
 
 // What people type: "framework logos", "logo ngôn ngữ lập trình". A group missing here reads its name.
-const PHRASE: Record<Lang, Record<string, string>> = {
+const PHRASE: Record<Duo, Record<string, string>> = {
   en: {
     ai: "AI", frameworks: "framework", libraries: "library", ui: "UI and CSS", languages: "programming language", runtimes: "runtime",
     databases: "database", cloud: "cloud and hosting", devops: "DevOps", devtools: "developer tool", learning: "coding school",
@@ -43,7 +43,7 @@ type Item = { id: string; name: string }
 /** Title, heading and description, in the page's language. `name` is the group's own name, the fallback. */
 function words(lang: Lang, slug: string, name: string, list: Item[]) {
   const t = tFor(lang), n = list.length
-  const p = PHRASE[lang][slug] ?? lower(name)
+  const p = PHRASE[duo(lang)][slug] ?? lower(name)
   const some = list.slice(0, 6).map((x) => x.name).join(", "), more = n > 6
   return {
     title: t(`${cap(p)} logos, vector (SVG): ${n} logos · vnlogos`, `Logo ${p} vector (SVG): ${n} logo · vnlogos`),
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/{-$lang}/tech/category/$slug")({
   loader: async ({ params }) => {
     const data = await import("@/lib/tech")
     if (!data.techCats.some((c) => c.slug === params.slug)) throw notFound()
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     return {
       name: data.techCatName(lang, params.slug),
       list: data.techs.filter((l) => l.categories.includes(params.slug)).map(({ id, name }) => ({ id, name })),
@@ -67,7 +67,7 @@ export const Route = createFileRoute("/{-$lang}/tech/category/$slug")({
   },
   head: ({ params, loaderData }) => {
     if (!loaderData) return {}
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const { name, list } = loaderData
     const w = words(lang, params.slug, name, list), path = techCatHref(params.slug), pre = lang === "vi" ? "vi/" : ""
     const page = `${SITE}${pre}${path}`

@@ -176,6 +176,10 @@
      (text-balance, text-pretty) still win, being outside the base layer. */
   p, li, dd, figcaption, blockquote { text-wrap: pretty; }
   h1, h2, h3 { text-wrap: balance; }
+  /* Korean breaks between words, as it is written, not inside one (아/이콘). Chinese and Japanese
+     break anywhere, and must: they have no spaces. Code and long ids still break as before. */
+  html:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+  html:lang(ko) :is(code, pre, kbd) { word-break: normal; }
 }
 
 /* Code colours, used by <CodeBlock>. */

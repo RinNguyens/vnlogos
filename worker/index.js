@@ -21,6 +21,8 @@
 //                        the bank (worker/orders-admin.js)
 //   /strip.svg           a payment strip ("Chấp nhận thanh toán") as one self-contained image, for shops
 //                        that paste HTML: the /payments/ maker's query, drawn by its own code; worker/strip.js
+//   /logos/tech/*.svg    older links to the tech logos, which load from jsDelivr now: a 302 there
+//                        (worker/tech-files.js)
 //   /r/<name>.json       a shadcn registry item for older `npx shadcn add` links, read from its shard in
 //                        /r/_/ (worker/registry-shards.js); /r/studio/* and /r/registry.json stay static
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
@@ -50,6 +52,7 @@ import { matchRoutes, matchAdmin } from "./match.js";
 import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
 import { registryItem } from "./registry-shards.js";
+import { techRedirect } from "./tech-files.js";
 import { ordersAdmin } from "./orders-admin.js";
 import { countEmbed, usedbyAdmin, usedbyCron } from "./usedby.js";
 
@@ -75,6 +78,10 @@ export default {
     if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
     if (url.pathname === "/api/address" || url.pathname.startsWith("/api/address/")) return addressRoutes(req, env, ctx, url);
     if (url.pathname === "/strip.svg") return stripRoute(req, env, ctx, url);
+    if (url.pathname.startsWith("/logos/tech/")) {
+      const res = await techRedirect(req, env, url);
+      if (res) return res;
+    }
     if (url.pathname.startsWith("/r/")) {
       const item = await registryItem(req, env, url);
       if (item) return item;

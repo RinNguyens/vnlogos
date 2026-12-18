@@ -17,7 +17,7 @@ import { WaterPuppet } from "@/bits/water-puppet"
 import { CATS, code, num, str, tag, type Bit, type Body, type Meta, type Vals } from "@/components/studio/kit"
 import { dishes } from "@/lib/data"
 import { lineById, lines } from "@/lib/lines"
-import { useLang } from "@/lib/i18n"
+import { useLang, duo } from "@/lib/i18n"
 
 /** A line icon in the text colour, as a silhouette. */
 function Icon({ id, size }: { id: string; size: number }) {
@@ -59,7 +59,7 @@ function SealDemo({ v, small }: { v: Vals; small?: boolean }) {
 
 function LichDemo({ v, small }: { v: Vals; small?: boolean }) {
   const lang = useLang()
-  return <LichBloc width={small ? 124 : num(v.width)} locale={v.locale === "auto" ? lang : (v.locale as "vi" | "en")} accent={str(v.accent)} />
+  return <LichBloc width={small ? 124 : num(v.width)} locale={v.locale === "auto" ? duo(lang) : (v.locale as "vi" | "en")} accent={str(v.accent)} />
 }
 
 const CORE: Bit[] = [

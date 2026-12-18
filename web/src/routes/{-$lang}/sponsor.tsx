@@ -13,19 +13,17 @@ import { PREVIEWS, SAMPLES, SPONSOR, promoDate, sponsorUrl } from "@/content/spo
 import { fromPrice, vnd } from "@/content/heritage"
 import { ALL, REPO, bankById, brandById, dishById, site } from "@/lib/data"
 import { lineById } from "@/lib/lines"
-import { useLang, useT } from "@/lib/i18n"
+import { useLang, useT, duo, tFor, toLang, LOCALE } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/sponsor")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "sponsor/",
-      title: vi ? "Tài trợ và ủng hộ vnlogos" : "Sponsor and support vnlogos",
-      description: vi
-        ? "Đặt thẻ tài trợ trong thư viện logo mà dev Việt mở mỗi ngày, mua bộ icon Di sản, hoặc ủng hộ tuỳ tâm qua VietQR. Mọi thứ khác trên vnlogos vẫn miễn phí."
-        : "Book a sponsor card in the logo library Vietnamese developers open every day, buy the Heritage icon packs, or give any amount by VietQR. Everything else on vnlogos stays free.",
+      lang: toLang(params.lang), path: "sponsor/",
+      title: t("Sponsor and support vnlogos", "Tài trợ và ủng hộ vnlogos"),
+      description: t("Book a sponsor card in the logo library Vietnamese developers open every day, buy the Heritage icon packs, or give any amount by VietQR. Everything else on vnlogos stays free.", "Đặt thẻ tài trợ trong thư viện logo mà dev Việt mở mỗi ngày, mua bộ icon Di sản, hoặc ủng hộ tuỳ tâm qua VietQR. Mọi thứ khác trên vnlogos vẫn miễn phí."),
     })
   },
   component: Sponsor,
@@ -97,12 +95,11 @@ function Question({ id, q, children }: { id?: string; q: ReactNode; children: Re
 function Sponsor() {
   const t = useT()
   const lang = useLang()
-  const vi = lang === "vi"
-  const locale = vi ? "vi-VN" : "en-US"
+  const locale = LOCALE[lang]
   const { card, qr, audience } = SPONSOR
   const running = useSponsors()
   const promo = usePromo()
-  const until = promo ? promoDate(promo.to, vi) : ""
+  const until = promo ? promoDate(promo.to, lang) : ""
   const free = Math.max(0, card.slots - running.length)
 
   const sample: Entry[] = [
@@ -352,7 +349,7 @@ function Sponsor() {
                 <ul aria-label={t("Suggested amounts", "Gợi ý số tiền")} className="mt-4 grid gap-1.5">
                   {qr.amounts.map((a) => (
                     <li key={a.vnd} className="flex items-baseline justify-between gap-4 border-b border-dashed pb-1.5 text-[13.5px]">
-                      <span className="text-muted-foreground">{vi ? a.vi : a.en}</span>
+                      <span className="text-muted-foreground">{t(a.en, a.vi)}</span>
                       <span className="font-semibold tabular-nums">{vnd(a.vnd)}</span>
                     </li>
                   ))}
@@ -400,7 +397,7 @@ function Sponsor() {
               {SAMPLES.map((s) => (
                 <li key={s.icon} className="flex items-center gap-2.5 text-[13px] text-foreground">
                   <IconCoin id={s.icon} className="size-8" iconClassName="size-5" />
-                  {s.name[lang] || s.name.en}
+                  {s.name[duo(lang)] || s.name.en}
                 </li>
               ))}
             </ul>

@@ -15,7 +15,7 @@ import { SPONSOR } from "@/content/sponsor"
 import { EDITIONS, ICON_COUNT, SEAL_COUNT, USD, fromPrice } from "@/content/heritage"
 import { REPO, fold } from "@/lib/data"
 import { lines } from "@/lib/lines"
-import { useLang, useT } from "@/lib/i18n"
+import { useLang, useT, duo, stripLang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export const catName = (t: ReturnType<typeof useT>, cat: Cat) => { const [, [en, vi]] = CATS.find(([c]) => c === cat)!; return t(en, vi) }
@@ -63,7 +63,7 @@ export function StudioSidebar() {
   const t = useT()
   const [q, setQ] = useState("")
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const rest = pathname.replace(/^\/vi(?=\/|$)/, "").replace(/\/?$/, "/")
+  const rest = stripLang(pathname).replace(/\/?$/, "/")
   const at = (to: string) => (rest === `/${to}` ? "page" : undefined)
   const hit = (b: Meta) => !q.trim() || fold(`${b.name} ${b.id} ${b.desc[0]} ${b.desc[1]}`).includes(fold(q.trim()))
   const start: [string, string][] = [["studio/", t("Introduction", "Giới thiệu")], ["studio/installation/", t("Installation", "Cài đặt")], ["studio/tools/", t("Tools", "Công cụ")]]
@@ -166,7 +166,7 @@ export function StudioRail() {
               </span>
               <ArrowUpRightIcon className="ml-auto size-4 self-start text-muted-foreground transition-colors group-hover:text-foreground" aria-hidden="true" />
             </span>
-            <span className="relative mt-3 block text-[13px] leading-relaxed text-muted-foreground">{main.tagline[lang] || main.tagline.en}</span>
+            <span className="relative mt-3 block text-[13px] leading-relaxed text-muted-foreground">{main.tagline[duo(lang)] || main.tagline.en}</span>
           </SponsorLink>
         )}
         <div className="px-3 pt-4 pb-2">

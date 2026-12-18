@@ -19,19 +19,17 @@ import {
 import { detailById } from "@/content/heritage-detail"
 import { fold } from "@/lib/data"
 import { count, useCart } from "@/lib/heritage-cart"
-import { useLang, useT } from "@/lib/i18n"
+import { useLang, useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/heritage/")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "heritage/",
-      title: vi ? `Bộ icon Di sản vẽ tay của ${EDITIONS.length} tỉnh, thành · vnlogos` : `Heritage: hand-drawn icons of ${EDITIONS.length} Vietnamese provinces · vnlogos`,
-      description: vi
-        ? `Icon minh hoạ màu và con dấu của ${EDITIONS.length} tỉnh, thành Việt Nam, vẽ tay: ${ICON_COUNT} icon, ${SEAL_COUNT} con dấu, SVG và PNG nền trong suốt. Xem đủ từng bộ rồi mua một tỉnh từ ${vnd(fromPrice)}, hoặc cả bộ cho dự án thương mại.`
-        : `Full-colour illustrated icons and seals of ${EDITIONS.length} Vietnamese provinces, drawn by hand: ${ICON_COUNT} icons, ${SEAL_COUNT} seals, SVG and transparent PNG. See every drawing, then buy one province or the whole set for commercial work.`,
+      lang: toLang(params.lang), path: "heritage/",
+      title: t(`Heritage: hand-drawn icons of ${EDITIONS.length} Vietnamese provinces · vnlogos`, `Bộ icon Di sản vẽ tay của ${EDITIONS.length} tỉnh, thành · vnlogos`),
+      description: t(`Full-colour illustrated icons and seals of ${EDITIONS.length} Vietnamese provinces, drawn by hand: ${ICON_COUNT} icons, ${SEAL_COUNT} seals, SVG and transparent PNG. See every drawing, then buy one province or the whole set for commercial work.`, `Icon minh hoạ màu và con dấu của ${EDITIONS.length} tỉnh, thành Việt Nam, vẽ tay: ${ICON_COUNT} icon, ${SEAL_COUNT} con dấu, SVG và PNG nền trong suốt. Xem đủ từng bộ rồi mua một tỉnh từ ${vnd(fromPrice)}, hoặc cả bộ cho dự án thương mại.`),
     })
   },
   component: Shop,

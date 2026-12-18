@@ -78,6 +78,21 @@ export async function copyText(text: string | Promise<string>, label: string, fa
   }
 }
 
+/** A file's address for a link: a site path ("logos/banks/vcb.svg") from the root, a full URL as it is. */
+export const fileHref = (src: string) => (/^https?:\/\//.test(src) ? src : `/${src}`)
+
+/**
+ * For a download link's click. A browser saves a file of the site itself but only opens one from
+ * elsewhere (the tech logos come from jsDelivr), so that one is fetched and saved here.
+ */
+export function downloadClick(e: { preventDefault(): void; currentTarget: EventTarget }, name: string) {
+  const href = (e.currentTarget as HTMLAnchorElement).href
+  if (!href || new URL(href).origin === location.origin) return
+  e.preventDefault()
+  fetch(href).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))))
+    .then((b) => saveFile(b, name), () => { window.open(href, "_blank", "noopener") })
+}
+
 /** Saves a Blob or URL as a file. */
 export function saveFile(src: Blob | string, name: string, track?: [Action, string]) {
   const url = typeof src === "string" ? src : URL.createObjectURL(src)

@@ -7,6 +7,7 @@ import { banks, brands, type Bank } from "@/lib/data"
 import { useT } from "@/lib/i18n"
 import { techs } from "@/lib/tech"
 import { cn } from "@/lib/utils"
+import { siteFile } from "@/lib/tech-file"
 
 /** Anything in a row, sliding sideways forever. Two copies of the row; the track moves by one. */
 export function Marquee({ children, seconds, reverse, gap, className }: { children: ReactNode; seconds: number; reverse?: boolean; gap: number; className?: string }) {
@@ -84,7 +85,7 @@ function MoreStrips() {
       <Piece title="TechStack" note={t("For the “built with” row of a portfolio or a docs site.", "Cho hàng “xây bằng” của một portfolio hay trang tài liệu.")}>
         <Stage className="st-fade py-7">
           <Marquee seconds={34} gap={40} reverse>
-            {STACK.map((x) => <img key={x.id} src={`/logos/tech/${x.id}.svg`} alt={x.name} title={x.name} width={40} height={40} loading="lazy" className="size-10 shrink-0 object-contain" />)}
+            {STACK.map((x) => <img key={x.id} src={siteFile(`/logos/tech/${x.id}.svg`)} alt={x.name} title={x.name} width={40} height={40} loading="lazy" className="size-10 shrink-0 object-contain" />)}
           </Marquee>
         </Stage>
       </Piece>
