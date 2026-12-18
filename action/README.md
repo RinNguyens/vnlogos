@@ -1,6 +1,6 @@
 # vnlogos check action
 
-A GitHub Action that runs [`npx vnlogos check`](../README.md#cli) on every pull request. When the project ships a bank, brand, dish, line icon or tech logo that a newer vnlogos release redrew or removed, it says so in the job summary, puts a warning on the file, and keeps one comment on the pull request with the command that updates it. When everything is current again, it edits that comment to say so.
+A GitHub Action that runs [`npx vnlogos check`](../docs/usage.md#cli) on every pull request. When the project ships a bank, brand, dish, line icon or tech logo that a newer vnlogos release redrew or removed, it says so in the job summary, puts a warning on the file, and keeps one comment on the pull request with the command that updates it. When everything is current again, it edits that comment to say so.
 
 It finds the components `vnlogos add` wrote and the files `vnlogos copy` wrote by their content, so renamed files are found too. Files changed by hand are listed but not checked.
 

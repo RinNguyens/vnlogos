@@ -1,6 +1,8 @@
-// Rewrites the gallery in README.md between the GALLERY markers, and draws the line icon
-// sheet it shows (.github/readme/readme-lines-{light,dark}.svg). Run after build.
-import { readFileSync, writeFileSync } from "node:fs";
+// Rewrites the gallery in docs/gallery.md between the GALLERY markers, draws the line icon
+// sheet it shows (.github/readme/readme-lines-{light,dark}.svg), and sets the counts in README.md
+// and its translations (docs/readme/README.<lang>.md), the numbers between <!-- n:<what> -->
+// and <!-- /n -->. Run after build.
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,7 +17,7 @@ const out = [];
 {
   const body = ["| | id | Name |", "| --- | --- | --- |"];
   for (const b of banks) {
-    const img = b.logos.color ? `<img src="logos/${b.logos.color.file}" height="20" alt="${esc(b.name)}">` : "—";
+    const img = b.logos.color ? `<img src="../logos/${b.logos.color.file}" height="20" alt="${esc(b.name)}">` : "—";
     body.push(`| ${img} | \`${b.id}\` | ${esc(b.name)} |`);
   }
   out.push(...fold(`Banks · Ngân hàng (${banks.length})`, [...body, ""]));
@@ -28,7 +30,7 @@ const out = [];
   const body = [];
   for (const [category, list] of groups) {
     body.push(`**${esc(category)}**`, "");
-    body.push(list.map((b) => `<img src="logos/${b.logo.file}" width="36" height="36" alt="${esc(b.name)}" title="${esc(b.name)} (${b.id})">`).join(" "), "");
+    body.push(list.map((b) => `<img src="../logos/${b.logo.file}" width="36" height="36" alt="${esc(b.name)}" title="${esc(b.name)} (${b.id})">`).join(" "), "");
   }
   out.push(...fold(`Brands · Thương hiệu (${brands.length})`, body));
 }
@@ -40,8 +42,8 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
   for (const [region, label] of Object.entries(REGION)) {
     const list = dishes.filter((d) => d.region === region);
     body.push(`**${label}**`, "");
-    body.push(list.map((d) => `<img src="logos/${d.logos.icon.file}" width="56" height="56" alt="${esc(d.name)}" title="${esc(d.name)} (${d.id})">`).join(" "), "");
-    body.push(list.map((d) => `<img src="logos/${d.logos.seal.file}" width="56" height="56" alt="${esc(d.name)} seal" title="${esc(d.name)} · ${esc(d.place)}">`).join(" "), "");
+    body.push(list.map((d) => `<img src="../logos/${d.logos.icon.file}" width="56" height="56" alt="${esc(d.name)}" title="${esc(d.name)} (${d.id})">`).join(" "), "");
+    body.push(list.map((d) => `<img src="../logos/${d.logos.seal.file}" width="56" height="56" alt="${esc(d.name)} seal" title="${esc(d.name)} · ${esc(d.place)}">`).join(" "), "");
   }
   out.push(...fold(`Dishes · Món ăn (${dishes.length})`, body));
 }
@@ -66,7 +68,7 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
   out.push(...fold(`Line icons · Di sản (${icons.length})`, [
     `Three icons from each of the ${provinces.length} provinces. All ${icons.length}, with names and a copy button, are on the [icons page](https://vnlogos.com/icons/).`,
     "",
-    `<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/readme-lines-dark.svg"><img src=".github/readme/readme-lines-light.svg" width="${w}" alt="${pick.length} line icons, three from each province: ${esc(pick.slice(0, 6).map((l) => l.name).join(", "))}…"></picture>`,
+    `<picture><source media="(prefers-color-scheme: dark)" srcset="../.github/readme/readme-lines-dark.svg"><img src="../.github/readme/readme-lines-light.svg" width="${w}" alt="${pick.length} line icons, three from each province: ${esc(pick.slice(0, 6).map((l) => l.name).join(", "))}…"></picture>`,
     "",
   ]));
 }
@@ -78,14 +80,28 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
     const list = tech.filter((l) => l.categories[0] === c.slug);
     if (!list.length) continue;
     body.push(`**${esc(c.name)}** (${list.length})`, "");
-    body.push(list.map((l) => `<img src="logos/${l.logos.icon.file}" height="28" alt="${esc(l.name)}" title="${esc(l.name)} (${l.id})">`).join(" "), "");
+    body.push(list.map((l) => `<img src="../logos/${l.logos.icon.file}" height="28" alt="${esc(l.name)}" title="${esc(l.name)} (${l.id})">`).join(" "), "");
   }
   out.push(...fold(`Tech logos · Công nghệ (${tech.length})`, body));
 }
 
-const readme = readFileSync(join(root, "README.md"), "utf8");
+const galleryFile = join(root, "docs/gallery.md");
+const gallery = readFileSync(galleryFile, "utf8");
 const start = "<!-- GALLERY:START -->", end = "<!-- GALLERY:END -->";
-const i = readme.indexOf(start), j = readme.indexOf(end);
-if (i < 0 || j < 0) throw new Error("README.md has no GALLERY markers");
-writeFileSync(join(root, "README.md"), readme.slice(0, i + start.length) + "\n" + out.join("\n") + "\n" + readme.slice(j));
-console.log(`README gallery: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);
+const i = gallery.indexOf(start), j = gallery.indexOf(end);
+if (i < 0 || j < 0) throw new Error("docs/gallery.md has no GALLERY markers");
+writeFileSync(galleryFile, gallery.slice(0, i + start.length) + "\n" + out.join("\n") + "\n" + gallery.slice(j));
+
+// ---- Counts in the README and its translations, written the way each language writes numbers
+const counts = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: icons.length, tech: tech.length, categories: new Set(brands.map((b) => b.category)).size };
+const readmes = [["README.md", "en-US"], ...readdirSync(join(root, "docs/readme")).filter((f) => /^README\..+\.md$/.test(f))
+  .map((f) => [`docs/readme/${f}`, { vi: "vi-VN", fr: "fr-FR", "zh-Hans": "zh-CN" }[f.slice(7, -3)] ?? f.slice(7, -3)])];
+for (const [file, locale] of readmes) {
+  const text = readFileSync(join(root, file), "utf8");
+  const next = text.replace(/<!-- n:(\w+) -->[^<]*<!-- \/n -->/g, (m, k) => {
+    if (!(k in counts)) throw new Error(`${file}: no count named ${k}`);
+    return `<!-- n:${k} -->${counts[k].toLocaleString(locale)}<!-- /n -->`;
+  });
+  if (next !== text) writeFileSync(join(root, file), next);
+}
+console.log(`docs/gallery.md and ${readmes.length} READMEs: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);

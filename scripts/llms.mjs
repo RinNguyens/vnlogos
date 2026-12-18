@@ -71,7 +71,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 ## Docs
 
 - [Docs](${site}docs/): the npx CLI, components, the npm package, every data field, files, CDN links, the shadcn registry and the HTTP APIs
-- [README](https://github.com/RinNguyens/vnlogos#readme): the whole library on one page, with code for every platform
+- [README](https://github.com/RinNguyens/vnlogos#readme): the library at a glance; [usage](https://github.com/RinNguyens/vnlogos/blob/main/docs/usage.md) has the code for every platform
 - [npm package](https://www.npmjs.com/package/vnlogos): \`npm install vnlogos\`, ESM, CommonJS and TypeScript types, Node 18+
 - [Python package](https://pypi.org/project/vnlogos/): \`pip install vnlogos\`, the catalogue and every file, offline
 - [Swift and Android](https://github.com/RinNguyens/vnlogos/blob/main/native/README.md): SwiftUI and Jetpack Compose components
@@ -80,7 +80,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 
 ## For AI agents
 
-- [MCP server](https://github.com/RinNguyens/vnlogos#mcp-server): \`claude mcp add vnlogos -- npx -y vnlogos mcp\`; tools \`search\`, \`info\`, \`add\` and \`match\`, local over stdio, offline
+- [MCP server](https://github.com/RinNguyens/vnlogos/blob/main/docs/agents.md#mcp-server): \`claude mcp add vnlogos -- npx -y vnlogos mcp\`; tools \`search\`, \`info\`, \`add\` and \`match\`, local over stdio, offline
 - [Agent Skill](https://github.com/RinNguyens/vnlogos/blob/main/skills/vnlogos/SKILL.md): \`npx skills add RinNguyens/vnlogos\`; tells a coding agent how to find an id and add a logo
 - [Drawing skills](${site}skills/): vn-icon, vn-logo and vn-motion, for agents that draw Vietnamese icons, logos and motion
 - [Full catalogue](${site}llms-full.txt): every logo and icon with its id and page

@@ -33,7 +33,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
    npm run readme
    ```
 
-   The build fails on a missing file, a bad colour, a duplicate id, a non-square tile, editor leftovers in an SVG (`<?xml>`, comments, `<metadata>`, `data-name`) or a `width` × `height` that stretches the `viewBox`. `npm run readme` refreshes the logo gallery in the README.
+   The build fails on a missing file, a bad colour, a duplicate id, a non-square tile, editor leftovers in an SVG (`<?xml>`, comments, `<metadata>`, `data-name`) or a `width` × `height` that stretches the `viewBox`. `npm run readme` refreshes the logo gallery in [docs/gallery.md](docs/gallery.md) and the counts in the README.
 5. **Open a pull request** with a link to where the logo came from.
 
 Never add back a logo listed in `data/removed.json`: its owner asked for it to be removed, and `npm test` fails if it returns. Read [TRADEMARKS.md](TRADEMARKS.md) for what the logos may and may not be used for.
