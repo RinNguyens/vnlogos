@@ -16,7 +16,6 @@
     "strict": true,
     "resolveJsonModule": true,
     "types": ["vite/client"],
-    "baseUrl": ".",
     "paths": {
       "@/lib/vietqr": ["../web/src/lib/vietqr.ts"],
       "@web/*": ["../web/src/lib/*"],
