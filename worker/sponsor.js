@@ -30,6 +30,7 @@
 // seconds and move on once it is paid. Helpers they share: worker/orders.js.
 
 import offer from "../web/src/content/sponsor-offer.json";
+import own from "../web/src/content/sponsors.json";
 import { currentUser } from "./auth.js";
 import { commissionPaid } from "./commission.js";
 import { EDITIONS, packKey } from "./heritage.js";
@@ -500,7 +501,11 @@ async function runningSvg(env, ctx, url) {
   const { results } = await env.DB.prepare("SELECT * FROM sponsors WHERE status = 'live' AND from_day <= ? AND to_day >= ? ORDER BY from_day")
     .bind(day, day).all();
   const W = 132, H = 132, GAP = 12, PER = 5;
-  const tiles = await Promise.all(results.map(async (s) => ({ s, logo: s.logo ? await inline(env, url, s.logo) : "" })));
+  // The same cards the site shows (web/src/components/site/sponsor-card.tsx): the ones set up by hand,
+  // then the ones bought here, newest first.
+  const hand = own.filter((s) => s.from <= day && day <= s.to);
+  const cards = [...hand, ...results.filter((r) => !hand.some((h) => h.id === r.id)).map(publicCard)].sort((a, b) => b.from.localeCompare(a.from));
+  const tiles = await Promise.all(cards.map(async (s) => ({ s, logo: s.logo ? await inline(env, url, s.logo) : "" })));
   const cells = [...tiles, ...(tiles.length < offer.card.slots ? [null] : [])];
   const cols = Math.min(PER, cells.length), rows = Math.ceil(cells.length / PER);
   const width = cols * W + (cols - 1) * GAP, height = rows * H + (rows - 1) * GAP;
@@ -518,9 +523,12 @@ async function runningSvg(env, ctx, url) {
   return res;
 }
 
-/** A library logo as a data: URL, or "" if the site does not have it. */
+/** A hand-kept sponsor's own logo file, under web/public/sponsor/logos/. */
+const OWN_LOGO = /^\/sponsor\/logos\/[a-z0-9][a-z0-9_.-]{0,80}\.(svg|png|webp)$/;
+
+/** A library logo, or a hand-kept sponsor's file, as a data: URL, or "" if the site does not have it. */
 async function inline(env, url, path) {
-  if (!LIB.test(path) || path.includes("..")) return "";
+  if (!(LIB.test(path) || OWN_LOGO.test(path)) || path.includes("..")) return "";
   const r = await env.ASSETS.fetch(new Request(new URL(path, url.origin))).catch(() => null);
   if (!r?.ok) return "";
   const bytes = new Uint8Array(await r.arrayBuffer());

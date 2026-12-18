@@ -6,6 +6,7 @@
 // same way since December 2026 (worker/heritage.js).
 
 import offer from "./sponsor-offer.json"
+import own from "./sponsors.json"
 import { longDate, type Lang } from "@/lib/i18n"
 
 export const OFFER = offer
@@ -26,7 +27,10 @@ type Settings = {
   qr: { src: string; width: number; height: number; bank: string; amounts: { vnd: number; en: string; vi: string }[] } | null
   /** Numbers from the stats page and the dates they cover. Updated by hand. */
   audience: { en: string; vi: string; days: number; views: number; vn: number; acted: number }
-  /** The booked cards, shown from `from` to `to` (inclusive, YYYY-MM-DD). Logo under web/public/. */
+  /**
+   * The cards set up by hand (web/src/content/sponsors.json), shown from `from` to `to` (inclusive,
+   * YYYY-MM-DD) next to the ones bought on the site. Logo under web/public/.
+   */
   sponsors: Sponsor[]
   /**
    * Library ids of the sponsors whose logos the "Getting started" example adds (Docs, and the home
@@ -75,20 +79,10 @@ export const SPONSOR: Settings = {
     vn: 94,
     acted: 8,
   },
-  // Example, kept out of the list:
-  // { id: "acme", name: "Acme", kind: "paid", url: "https://acme.dev", logo: "/sponsor/logos/acme.svg",
-  //   tagline: { en: "Deploy in one command", vi: "Deploy bằng một lệnh" }, from: "2026-12-01", to: "2026-12-30" },
-  sponsors: [
-    { id: "senui", name: "SenUI", kind: "paid", url: "https://senui.app/", logo: "/logos/brands/senui.png",
-      tagline: { en: "Animated React components and creative labs.", vi: "Component React có chuyển động và lab sáng tạo." },
-      from: "2026-12-10", to: "2027-01-08" },
-    { id: "winkuri", name: "Winkuri", kind: "paid", url: "https://winkuri.vercel.app/", logo: "/sponsor/logos/winkuri.svg", logoDark: "/sponsor/logos/winkuri-dark.svg",
-      tagline: { en: "Living SVG faces for people and animals: they follow your cursor, blink and react.", vi: "Khuôn mặt SVG sống cho người và động vật: nhìn theo con trỏ, chớp mắt và phản ứng theo cảm xúc." },
-      from: "2026-12-15", to: "2027-01-13" },
-    { id: "minkview", name: "minkview", kind: "paid", url: "https://minkview-web.rinchan98-py.workers.dev/", logo: "/sponsor/logos/minkview.svg",
-      tagline: { en: "Website analytics that stores nothing in the browser and shows which traffic sources bring revenue.", vi: "Phân tích website không lưu gì trong trình duyệt và cho thấy nguồn truy cập nào mang lại doanh thu." },
-      from: "2026-12-15", to: "2027-01-13" },
-  ],
+  // The cards set up by hand live in sponsors.json, so the Worker's README picture (/api/sponsors.svg)
+  // shows them too. One entry: { "id": "acme", "name": "Acme", "kind": "paid", "url": "https://acme.dev",
+  // "logo": "/sponsor/logos/acme.svg", "tagline": { "en": "…", "vi": "…" }, "from": "2026-12-01", "to": "2026-12-30" }
+  sponsors: own as Sponsor[],
   example: ["senui", "gamikey"],
 }
 

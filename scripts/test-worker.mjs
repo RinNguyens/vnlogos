@@ -665,6 +665,22 @@ test("sponsors.svg: the running cards as one image, logos inlined, names escaped
   assert.match(svg, /&#60;b&#62;Acme/);
 });
 
+test("sponsors.svg: the cards set up by hand show too, as on the site, only while they run", async () => {
+  const own = (await import(new URL("web/src/content/sponsors.json", root), { with: { type: "json" } })).default;
+  const env = fresh();
+  const files = [];
+  env.ASSETS = { fetch: async (req) => { const p = new URL(req.url).pathname; files.push(p); return new Response("<svg/>", { headers: { "content-type": "image/svg+xml" } }); } };
+  const s = own[0];
+  mock.timers.setTime(Date.parse(`${s.from}T05:00:00Z`));
+  let svg = await (await call(env, "/api/sponsors.svg")).text();
+  assert.match(svg, new RegExp(`>${s.name}<`));
+  assert.ok(files.includes(s.logo), "its logo is inlined");
+  edge.clear();
+  mock.timers.setTime(Date.parse(`${own.map((x) => x.to).sort().at(-1)}T05:00:00Z`) + 2 * DAY);
+  svg = await (await call(env, "/api/sponsors.svg")).text();
+  for (const x of own) assert.doesNotMatch(svg, new RegExp(`>${x.name}<`), `${x.name} is gone once its card ends`);
+});
+
 test("sponsor routes: 503 without the database, 404 for unknown paths", async () => {
   assert.equal((await call(fresh({ DB: undefined }), "/api/sponsors")).status, 503);
   assert.equal((await call(fresh(), "/api/sponsor/nothing")).status, 404);
