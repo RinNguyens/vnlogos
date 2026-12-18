@@ -4,9 +4,9 @@
 // sort and colour/mono over the grid, and cards with Copy SVG and Download under the art.
 // The tab's state (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page
 // has loaded, so a filtered view can be shared; the prerendered page always starts on everything.
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Link } from "@tanstack/react-router"
-import { ArrowUpRightIcon, CopyIcon, DownloadIcon, SearchIcon, XIcon } from "lucide-react"
+import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, SearchIcon, XIcon } from "lucide-react"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -80,14 +80,28 @@ function Act({ label, onClick, to, download, children }: { label: string; onClic
   )
 }
 
-function BrandCard({ card, mono, lang }: { card: Card; mono: boolean; lang: Lang }) {
+/** Whether a #rrggbb colour is close to white. */
+const pale = (hex: string) => {
+  const n = parseInt(hex.slice(1, 7), 16)
+  return hex.length >= 7 && 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255) > 225
+}
+/** The brand's main colour, for the card's glow on hover: its tile colour, or the ink on a white tile (Puma, Nike). */
+const tint = (entry: Card["entry"]) => {
+  if (entry.kind === "bank") return entry.e.color
+  const { background, foreground } = entry.e
+  return pale(background) && !pale(foreground) ? foreground : background
+}
+
+function BrandCard({ card, mono, lang, i }: { card: Card; mono: boolean; lang: Lang; i: number }) {
   const t = useT()
   const { entry } = card
   const e = entry.e
   const { svg, file } = files(entry)
   const ext = file.split(".").pop()!.toUpperCase()
+  const [copied, setCopied] = useState(false)
+  useEffect(() => { if (copied) { const id = setTimeout(() => setCopied(false), 1600); return () => clearTimeout(id) } }, [copied])
   return (
-    <div className="lg-card group relative flex flex-col overflow-hidden rounded-[var(--radius)] border bg-card transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-input hover:shadow-[0_12px_28px_-16px_rgb(0_0_0/.55)]">
+    <div className="lg-card lgx-card group relative flex flex-col overflow-hidden rounded-[var(--radius)] border bg-card" style={{ "--b": tint(entry), "--i": i } as React.CSSProperties}>
       <SiteLink to={`logo/${e.id}/`} title={e.name} className="flex flex-col items-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
         <span className="lc-stage !h-[112px]"><LogoArt entry={entry} mono={mono} /></span>
         <span className="flex w-full flex-col items-center gap-1.5 px-2.5 pt-1 pb-3">
@@ -100,11 +114,11 @@ function BrandCard({ card, mono, lang }: { card: Card; mono: boolean; lang: Lang
       <div className="mt-auto flex items-center justify-between border-t px-1.5 py-1">
         {svg ? (
           <button
-            type="button" onClick={() => copySvg(t, e.name, fileText(`/${svg}`), e.id)}
+            type="button" onClick={() => void copySvg(t, e.name, fileText(`/${svg}`), e.id).then((ok) => ok && setCopied(true))}
             className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12px] text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-[14px]"
             aria-label={t(`Copy the ${e.name} SVG`, `Chép SVG ${e.name}`)}
           >
-            <CopyIcon />{t("Copy", "Chép")}
+            {copied ? <><CheckIcon key="ok" className="lgx-pop text-gold" />{t("Copied", "Đã chép")}</> : <><CopyIcon key="copy" />{t("Copy", "Chép")}</>}
           </button>
         ) : <span className="px-2 font-mono text-[10.5px] text-muted-foreground/70">PNG</span>}
         {file && (
@@ -211,6 +225,17 @@ export function Catalog({ tab }: { tab: Tab }) {
     : pages > 1 ? t(`${from}–${to} of ${hits.length}`, `${from}–${to} / ${hits.length}`)
     : t(`${hits.length} logo${hits.length === 1 ? "" : "s"}`, `${hits.length} logo`)
 
+  // In the side list a pill slides to the category picked, rather than each row lighting up.
+  const list = useRef<HTMLUListElement>(null)
+  const [pill, setPill] = useState<{ y: number; h: number } | null>(null)
+  useLayoutEffect(() => {
+    const el = list.current?.querySelector<HTMLElement>("[aria-current=true]")?.parentElement
+    setPill(el ? { y: el.offsetTop, h: el.offsetHeight } : null)
+  }, [cat, catQ])
+  // A new view replays the cards' entrance.
+  const view = `${cat}|${q.trim()}|${sort}|${at}`
+  const grid = "grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 sm:grid-cols-4 xl:grid-cols-6"
+
   const side = "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-[7px] text-left text-[13px] transition-colors hover:bg-accent hover:text-foreground aria-[current=true]:bg-accent aria-[current=true]:font-medium aria-[current=true]:text-foreground"
   const chip = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12.5px] whitespace-nowrap text-secondary-foreground transition-colors aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"
 
@@ -235,10 +260,11 @@ export function Catalog({ tab }: { tab: Tab }) {
             </label>
           )}
           <nav className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 [scrollbar-width:thin]">
-            <ul className="grid gap-px">
+            <ul ref={list} className="relative grid gap-px">
+              {pill && <li aria-hidden="true" className="lgx-pill" style={{ transform: `translateY(${pill.y}px)`, height: pill.h }} />}
               {shownCats.map((c) => (
-                <li key={c.slug}>
-                  <button type="button" className={cn(side, "text-muted-foreground")} aria-current={cat === c.slug} onClick={() => pick(c.slug)}>
+                <li key={c.slug} className="relative">
+                  <button type="button" className={cn(side, "text-muted-foreground hover:bg-accent/50 aria-[current=true]:bg-transparent")} aria-current={cat === c.slug} onClick={() => pick(c.slug)}>
                     <span className="truncate">{catName(lang, c.cat)}</span><span className="font-mono text-[11px] opacity-70">{c.n}</span>
                   </button>
                 </li>
@@ -291,8 +317,8 @@ export function Catalog({ tab }: { tab: Tab }) {
           <span aria-live="polite" className="font-mono text-[12px] text-muted-foreground">{countText}</span>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 sm:grid-cols-4 xl:grid-cols-6">
-          {shown.map((c) => <BrandCard key={`${c.entry.kind}:${c.entry.e.id}`} card={c} mono={mono} lang={lang} />)}
+        <div key={view} className={grid}>
+          {shown.map((c, i) => <BrandCard key={`${c.entry.kind}:${c.entry.e.id}`} card={c} mono={mono} lang={lang} i={i} />)}
         </div>
         {elsewhere > 0 && (
           <p className="py-14 text-center text-muted-foreground">
@@ -320,22 +346,29 @@ export function Catalog({ tab }: { tab: Tab }) {
   )
 }
 
-/** The two tabs, as links: each is its own page. */
+/**
+ * The two tabs, as links: each is its own page. Going from one to the other is a view transition
+ * where the browser has them: the white pill slides across while the page crossfades under it.
+ */
 export function Tabs({ tab }: { tab: Tab }) {
   const t = useT()
-  const item = (k: Tab, label: string) => (
+  const item = (k: Tab, label: string, short: string) => (
     <SiteLink
       key={k} to={TAB_PATH[k]} role="tab" aria-selected={k === tab} aria-current={k === tab ? "page" : undefined}
-      className="inline-flex h-10 items-center gap-2 rounded-[10px] px-4 text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-[0_1px_2px_rgb(0_0_0/.12),0_0_0_1px_var(--border)]"
+      {...({ viewTransition: true } as object)}
+      className="relative inline-flex h-10 flex-1 items-center justify-center rounded-[10px] px-4 whitespace-nowrap sm:flex-none text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:text-foreground"
     >
-      {label}
-      <span className="rounded-full bg-muted px-1.5 py-px font-mono text-[11px] text-muted-foreground">{tabCount(k)}</span>
+      {k === tab && <span aria-hidden="true" className="lgx-tab-pill absolute inset-0 rounded-[10px] bg-background shadow-[0_1px_2px_rgb(0_0_0/.12),0_0_0_1px_var(--border)]" />}
+      <span data-tab={k} className="lgx-tab-label inline-flex items-center gap-2">
+        <span className="sm:hidden">{short}</span><span className="hidden sm:inline">{label}</span>
+        <span className="rounded-full bg-muted px-1.5 py-px font-mono text-[11px] text-muted-foreground">{tabCount(k)}</span>
+      </span>
     </SiteLink>
   )
   return (
-    <div role="tablist" aria-label={t("Brands", "Thương hiệu")} className="inline-flex gap-1 rounded-[13px] border bg-panel p-1">
-      {item("vn", t("Vietnamese brands", "Thương hiệu Việt Nam"))}
-      {item("global", t("Global brands", "Thương hiệu quốc tế"))}
+    <div role="tablist" aria-label={t("Brands", "Thương hiệu")} className="flex w-full gap-1 rounded-[13px] border bg-panel p-1 sm:inline-flex sm:w-auto">
+      {item("vn", t("Vietnamese brands", "Thương hiệu Việt Nam"), t("Vietnam", "Việt Nam"))}
+      {item("global", t("Global brands", "Thương hiệu quốc tế"), t("Global", "Quốc tế"))}
     </div>
   )
 }

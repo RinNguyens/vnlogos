@@ -1,11 +1,9 @@
-// The page around the catalogue: head (title, description, structured data), breadcrumb, title,
-// numbers and the two tabs. /logos/ and /logos/global/ are this page with a different tab.
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+// The page around the catalogue: head (title, description, structured data), title, numbers,
+// a wall of drifting brand tiles and the two tabs. No breadcrumb: the tabs say where you are. /logos/ and /logos/global/ are this page with a different tab.
 import { FRAME } from "@/components/logo/parts"
-import { SiteLink } from "@/components/site/site-link"
-import { SITE, banks, brands, site } from "@/lib/data"
+import { SITE, banks, brands, site, type Brand } from "@/lib/data"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, seo } from "@/lib/seo"
+import { seo } from "@/lib/seo"
 import { Catalog, TAB_PATH, Tabs, tabCats, tabCount, type Tab } from "./catalog"
 
 const vn = brands.filter((b) => !b.global)
@@ -37,7 +35,7 @@ export function words(lang: Lang, tab: Tab) {
 }
 
 export function logosHead(lang: Lang, tab: Tab) {
-  const t = tFor(lang), w = words(lang, tab), pre = lang === "vi" ? "vi/" : ""
+  const w = words(lang, tab), pre = lang === "vi" ? "vi/" : ""
   const path = TAB_PATH[tab]
   const page = `${SITE}${pre}${path}`
   const list = tab === "vn" ? [...banks, ...vn] : gl
@@ -53,49 +51,63 @@ export function logosHead(lang: Lang, tab: Tab) {
             itemListElement: list.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, url: `${SITE}${pre}logo/${b.id}/` })),
           },
         },
-        breadcrumbLd(lang, tab === "vn" ? [[t("Logos", "Logo"), path]] : [[t("Logos", "Logo"), TAB_PATH.vn], [w.crumb, path]]),
       ],
     },
   })
+}
+
+/** Tiles for the hero wall: every brand of the tab has a turn, spread over the columns. */
+const COLS = 6, PER = 8
+function wallOf(tab: Tab) {
+  const list = (tab === "vn" ? vn : gl).filter((b) => b.background)
+  const step = Math.max(1, Math.floor(list.length / (COLS * PER)))
+  const picked = list.filter((_, i) => i % step === 0).slice(0, COLS * PER)
+  return Array.from({ length: COLS }, (_, c) => picked.filter((__, i) => i % COLS === c))
+}
+const WALL: Record<Tab, Brand[][]> = { vn: wallOf("vn"), global: wallOf("global") }
+
+/** A tilted wall of the tab's brand tiles, its columns drifting up and down. Decoration only: every tile is in the grid below. */
+function LogoWall({ tab }: { tab: Tab }) {
+  return (
+    <div className="lgx-wall" aria-hidden="true">
+      <div className="lgx-wall-in">
+        {WALL[tab].map((col, c) => (
+          <div key={c} className="lgx-col" style={{ "--s": `${52 + ((c * 7) % 5) * 6}s` } as React.CSSProperties}>
+            {[...col, ...col].map((b, i) => (
+              <span key={i} className="lgx-tile" style={{ background: b.background }}>
+                <img src={`/thumbs/brands/${b.id}.png`} alt="" width={78} height={78} decoding="async" draggable={false} />
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 export function LogosPage({ tab }: { tab: Tab }) {
   const t = useT()
   const lang = useLang()
   const w = words(lang, tab)
-  const stat = "bg-background px-4 py-3.5"
+  const nums: [number, string][] = [[tabCount(tab), `Logo${t("s", "")}`], [tabCats(tab).length, t("Categories", "Danh mục")], [withSvg(tab), t("With SVG", "Có SVG")]]
   return (
     <main id="main" className={FRAME}>
-      <div className="px-4 pt-8 pb-7 sm:px-8">
-        <Breadcrumb aria-label={t("Breadcrumb", "Đường dẫn")}>
-          <BreadcrumbList className="gap-2.5 text-[13px]">
-            <BreadcrumbItem><BreadcrumbLink asChild><SiteLink to="">vnlogos</SiteLink></BreadcrumbLink></BreadcrumbItem>
-            <BreadcrumbSeparator>/</BreadcrumbSeparator>
-            {tab === "vn" ? (
-              <BreadcrumbItem><BreadcrumbPage className="font-medium">{t("Logos", "Logo")}</BreadcrumbPage></BreadcrumbItem>
-            ) : (
-              <>
-                <BreadcrumbItem><BreadcrumbLink asChild><SiteLink to={TAB_PATH.vn}>{t("Logos", "Logo")}</SiteLink></BreadcrumbLink></BreadcrumbItem>
-                <BreadcrumbSeparator>/</BreadcrumbSeparator>
-                <BreadcrumbItem><BreadcrumbPage className="font-medium">{w.crumb}</BreadcrumbPage></BreadcrumbItem>
-              </>
-            )}
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-7">
-          <div className="min-w-0 flex-[1_1_520px]">
-            <span className="eyebrow">{t("Brand logos", "Logo thương hiệu")}</span>
-            <h1 className="mt-3 mb-3 max-w-[16em] text-[clamp(32px,4.2vw,48px)] leading-[1.05] font-semibold tracking-[-0.045em] text-balance">{w.h1}</h1>
-            <p className="max-w-[40em] text-[15.5px] text-muted-foreground">{w.desc}</p>
-          </div>
-          <dl className="grid min-w-0 flex-[0_1_380px] grid-cols-3 gap-px overflow-hidden rounded-xl border bg-border">
-            <div className={stat}><dt className="text-[12px] text-muted-foreground">Logo{t("s", "")}</dt><dd className="mt-1 text-[26px] leading-tight font-semibold tracking-tight">{tabCount(tab)}</dd></div>
-            <div className={stat}><dt className="text-[12px] text-muted-foreground">{t("Categories", "Danh mục")}</dt><dd className="mt-1 text-[26px] leading-tight font-semibold tracking-tight">{tabCats(tab).length}</dd></div>
-            <div className={stat}><dt className="text-[12px] text-muted-foreground">{t("With SVG", "Có SVG")}</dt><dd className="mt-1 text-[26px] leading-tight font-semibold tracking-tight">{withSvg(tab)}</dd></div>
+      <div className="lgx-hero lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
+        <div className="lgx-rise relative px-4 pt-10 pb-8 sm:px-8 lg:pt-12">
+          <span className="eyebrow">{t("Brand logos", "Logo thương hiệu")}</span>
+          <h1 className="mt-3 mb-3 max-w-[14em] text-[clamp(32px,4.4vw,52px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">{w.h1}</h1>
+          <p className="max-w-[36em] text-[15.5px] text-muted-foreground">{w.desc}</p>
+          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            {nums.map(([n, label]) => (
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="text-[12px] text-muted-foreground">{label}</dt>
+                <dd className="text-[28px] leading-tight font-semibold tracking-tight tabular-nums">{n}</dd>
+              </div>
+            ))}
           </dl>
+          <div className="mt-7"><Tabs tab={tab} /></div>
         </div>
-        <div className="mt-8"><Tabs tab={tab} /></div>
+        <div className="-mt-4 h-[190px] lg:mt-0 lg:h-auto"><LogoWall tab={tab} /></div>
       </div>
       <Catalog key={tab} tab={tab} />
     </main>
