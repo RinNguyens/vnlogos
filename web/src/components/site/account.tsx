@@ -1,7 +1,7 @@
 // The account in the site's top bar: a round sign-in icon, which opens a dialog with the providers the
 // Worker has set up, or the signed-in person's initials with a small menu. Nothing shows until /api/me
 // answers, and nothing at all while no provider is set up. Any page can open the dialog with openSignIn().
-import { LibraryIcon, LogOutIcon, UserRoundIcon } from "lucide-react"
+import { LibraryIcon, LogOutIcon, StarIcon, UserRoundIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -9,7 +9,9 @@ import { GitHubIcon } from "@/components/site/header"
 import { Orbits } from "@/components/site/heritage-motion"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { initials, signInHref, signOut, takeSigninResult, useMe, type Provider } from "@/lib/account"
+import { REPO } from "@/lib/data"
 import { useT } from "@/lib/i18n"
+import { markStarAsked } from "@/lib/star-nudge"
 import { cn } from "@/lib/utils"
 
 const OPEN = "vn:signin"
@@ -30,7 +32,9 @@ export function GoogleIcon({ className }: { className?: string }) {
 export function SignInDialog({ open, onOpenChange, providers }: { open: boolean; onOpenChange: (v: boolean) => void; providers: Provider[] }) {
   const t = useT()
   const [going, setGoing] = useState<Provider | null>(null)
-  const go = (p: Provider) => { setGoing(p); location.assign(signInHref(p)) }
+  // Unticked until the person ticks it: GitHub only stars the repo for someone who asked to.
+  const [star, setStar] = useState(false)
+  const go = (p: Provider) => { setGoing(p); location.assign(signInHref(p, star)) }
   const label: Record<Provider, string> = { google: t("Continue with Google", "Tiếp tục với Google"), github: t("Continue with GitHub", "Tiếp tục với GitHub") }
   return (
     <Dialog open={open} onOpenChange={(v) => { if (!going) onOpenChange(v) }}>
@@ -49,6 +53,19 @@ export function SignInDialog({ open, onOpenChange, providers }: { open: boolean;
               {going === p ? t("Opening…", "Đang mở…") : label[p]}
             </button>
           ))}
+          {providers.includes("github") && (
+            <label className="flex cursor-pointer items-start gap-2.5 rounded-xl px-1 py-1 text-[13px] leading-snug">
+              <input type="checkbox" checked={star} disabled={Boolean(going)} onChange={(e) => setStar(e.target.checked)}
+                className="mt-0.5 size-4 shrink-0 accent-[var(--gold)]" />
+              <span>
+                <span className="inline-flex items-center gap-1 font-medium"><StarIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Also star vnlogos on GitHub", "Star vnlogos trên GitHub luôn")}</span>
+                <span className="mt-0.5 block text-[12px] text-muted-foreground">
+                  {t("With GitHub only. GitHub asks for one more permission (public repositories) to give the star; vnlogos uses it once and keeps no token.",
+                    "Chỉ khi đăng nhập bằng GitHub. GitHub sẽ xin thêm một quyền (repo công khai) để bấm sao; vnlogos dùng một lần rồi bỏ, không giữ mã truy cập.")}
+                </span>
+              </span>
+            </label>
+          )}
         </div>
         <p className="text-[12.5px] leading-relaxed text-muted-foreground">
           {t("vnlogos keeps your name and verified email, nothing else from the account. Buying without signing in still works.",
@@ -68,9 +85,14 @@ export function AccountButton() {
   const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const r = takeSigninResult()
-    if (r === "ok") toast(t("Signed in", "Đã đăng nhập"))
-    else if (r === "fail") toast(t("Couldn't sign in. Try again.", "Chưa đăng nhập được. Thử lại nhé."))
+    const { signin: r, star } = takeSigninResult()
+    if (r === "ok") {
+      if (star) markStarAsked()
+      if (star === "ok") toast(t("Signed in, and starred on GitHub. Thank you!", "Đã đăng nhập và star trên GitHub. Cảm ơn bạn!"))
+      else if (star === "fail") toast(t("Signed in. The GitHub star didn't go through: you can give it on the repo.", "Đã đăng nhập. Chưa star được trên GitHub: bạn có thể bấm sao ở repo."),
+        { action: { label: t("Open GitHub", "Mở GitHub"), onClick: () => window.open(REPO, "_blank", "noopener") } })
+      else toast(t("Signed in", "Đã đăng nhập"))
+    } else if (r === "fail") toast(t("Couldn't sign in. Try again.", "Chưa đăng nhập được. Thử lại nhé."))
     const show = () => setOpen(true)
     window.addEventListener(OPEN, show)
     return () => window.removeEventListener(OPEN, show)

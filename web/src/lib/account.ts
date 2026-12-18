@@ -1,6 +1,7 @@
 // Who is signed in, as GET /api/me (worker/auth.js) says, asked once per page load and shared by every
 // component that needs it. Signing in is a plain navigation to /auth/<provider>?back=<this page>;
 // the Worker comes back with ?signin=ok (or fail, cancel, off), which takeSigninResult() reads once.
+// GitHub with the "Star vnlogos" box ticked adds &star=1, and comes back with &star=ok (or fail).
 import { useEffect, useSyncExternalStore } from "react"
 
 export type Provider = "google" | "github"
@@ -35,8 +36,9 @@ function subscribe(f: () => void) {
 /** Null until /api/me answers (and on the server): show nothing for the account until then. */
 export const useMe = () => useSyncExternalStore(subscribe, () => current, () => null)
 
-/** Where a provider's button goes: the Worker, then back to this very page. */
-export const signInHref = (p: Provider) => `/auth/${p}?back=${encodeURIComponent(location.pathname + location.search + location.hash)}`
+/** Where a provider's button goes: the Worker, then back to this very page. `star` only for GitHub, and only when ticked. */
+export const signInHref = (p: Provider, star = false) =>
+  `/auth/${p}?back=${encodeURIComponent(location.pathname + location.search + location.hash)}${star && p === "github" ? "&star=1" : ""}`
 
 export async function signOut() {
   await fetch("/auth/logout", { method: "POST", credentials: "same-origin" }).catch(() => undefined)
@@ -44,14 +46,22 @@ export async function signOut() {
   tell()
 }
 
-/** The ?signin= the Worker came back with, once, taken out of the address so a reload doesn't repeat it. */
-export function takeSigninResult(): "ok" | "fail" | "cancel" | "off" | null {
+/**
+ * The ?signin= (and ?star=) the Worker came back with, once, taken out of the address so a reload
+ * doesn't repeat it.
+ */
+export function takeSigninResult(): { signin: "ok" | "fail" | "cancel" | "off" | null; star: "ok" | "fail" | null } {
   const u = new URL(location.href)
   const v = u.searchParams.get("signin")
-  if (!v) return null
+  const s = u.searchParams.get("star")
+  if (!v) return { signin: null, star: null }
   u.searchParams.delete("signin")
+  u.searchParams.delete("star")
   history.replaceState(history.state, "", u.pathname + u.search + u.hash)
-  return v === "ok" || v === "fail" || v === "cancel" || v === "off" ? v : null
+  return {
+    signin: v === "ok" || v === "fail" || v === "cancel" || v === "off" ? v : null,
+    star: s === "ok" || s === "fail" ? s : null,
+  }
 }
 
 export const initials = (name: string, email: string) => {

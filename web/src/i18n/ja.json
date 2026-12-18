@@ -1453,5 +1453,13 @@
  "Iced coffee with condensed milk": "練乳入りアイスコーヒー",
  "Mixed rice paper salad": "ライスペーパーの和え物",
  "Switch to light theme": "ライトテーマに切り替え",
- "Switch to dark theme": "ダークテーマに切り替え"
+ "Switch to dark theme": "ダークテーマに切り替え",
+ "Also star vnlogos on GitHub": "GitHub で vnlogos にスターも付ける",
+ "With GitHub only. GitHub asks for one more permission (public repositories) to give the star; vnlogos uses it once and keeps no token.": "GitHub でサインインする場合のみ。スターを付けるため、GitHub が権限(公開リポジトリ)をもう一つ求めます。vnlogos は一度だけ使い、トークンは保存しません。",
+ "Signed in, and starred on GitHub. Thank you!": "サインインし、GitHub でスターも付けました。ありがとうございます!",
+ "Signed in. The GitHub star didn't go through: you can give it on the repo.": "サインインしました。GitHub のスターは付けられませんでした。リポジトリで付けられます。",
+ "Open GitHub": "GitHub を開く",
+ "Glad it helped": "お役に立てて嬉しいです",
+ "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos は無料で、一人で運営しています。GitHub のスターがほかの人に見つけてもらう助けになります。",
+ "Star on GitHub": "GitHub でスターを付ける"
 }

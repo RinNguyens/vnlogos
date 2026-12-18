@@ -160,6 +160,7 @@ const TEXT_VI: Record<Slug, Text> = {
 ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <h2 id="accounts">Tài khoản</h2>
     <p>Bạn có thể đăng nhập bằng Google hoặc GitHub để giữ các bộ Di sản đã mua ở một chỗ. Đăng nhập là tuỳ chọn: không đăng nhập vẫn mua được như cũ. Khi bạn đăng nhập, máy chủ lưu mã định danh tài khoản mà Google hay GitHub cấp cho vnlogos, email đã xác minh, tên hiển thị (với GitHub, cả tên đăng nhập), và ngày bạn đăng nhập lần đầu và lần gần nhất. Không lưu mật khẩu, ảnh đại diện hay mã truy cập của Google hoặc GitHub; mã đó chỉ được dùng một lần để hỏi ai đang đăng nhập rồi bỏ đi. Hai tài khoản có cùng email đã xác minh được xem là một người.</p>
+    <p>Khi đăng nhập bằng GitHub, bạn có thể tick ô <b>Star vnlogos trên GitHub luôn</b> (mặc định để trống). Chỉ khi đó GitHub mới xin thêm quyền <code>public_repo</code>, và máy chủ dùng mã truy cập đúng một lần để star repo <code>RinNguyens/vnlogos</code>, rồi bỏ mã đi như thường. Không tick thì không xin thêm quyền nào và không star gì. Bạn bỏ star hay thu hồi quyền ở GitHub lúc nào cũng được.</p>
     <p>Đăng nhập đặt cookie <code>vn_sid</code> (HttpOnly, chỉ gửi về vnlogos.com, 30 ngày, gia hạn khi bạn còn dùng). Máy chủ chỉ giữ mã băm SHA-256 của cookie này. Trong lúc đăng nhập, cookie <code>vn_oauth</code> giữ một mã kiểm tra trong 10 phút rồi bị xoá. Đăng xuất là xoá phiên ngay. Bạn có thể xoá tài khoản ở trang Tài khoản: tên, email và các cách đăng nhập bị xoá; đơn hàng vẫn ở lại trong sổ sách và vẫn mở được bằng link của đơn. Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 của người duy trì, cùng chỗ với đơn hàng.</p>
 
     <h2 id="storage">Lưu trong trình duyệt</h2>
@@ -168,6 +169,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       ["<code>vn-theme</code>", "Nền tối, sáng, hay theo máy, khi bạn đã đổi"],
       ["<code>vnlogos:heritage-cart</code>", "Các bộ Di sản bạn bỏ vào giỏ, tới khi đặt đơn"],
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
+      ["<code>vn-star-asked</code>", "Website đã mời bạn star trên GitHub một lần (sau lần Copy hay Tải đầu tiên), để không hỏi lại"],
     ])}
     <p>Số sao GitHub được giữ trong session storage dưới khoá <code>vn-stars</code> để không phải hỏi lại trên mỗi trang. Nó mất khi bạn đóng tab.</p>
     <p>Xoá dữ liệu trang web trong trình duyệt để xoá chúng.</p>
@@ -338,6 +340,7 @@ export const TEXT_EN: Record<Slug, Text> = {
 ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <h2 id="accounts">Accounts</h2>
     <p>You can sign in with Google or GitHub to keep the Heritage packs you buy in one place. Signing in is optional: buying without it works as before. When you sign in, the server keeps the account id that Google or GitHub gives vnlogos, your verified email, your display name (and your login, for GitHub), and the days you first and last signed in. No password, picture or Google or GitHub access token is kept; the token is used once, to ask who is signing in, then dropped. Two accounts with the same verified email are taken to be the same person.</p>
+    <p>When you sign in with GitHub you can tick <b>Also star vnlogos on GitHub</b> (it starts unticked). Only then does GitHub ask for the extra <code>public_repo</code> permission, and the server uses the token once to star <code>RinNguyens/vnlogos</code>, then drops it as usual. Without the tick no extra permission is asked for and nothing is starred. You can unstar the repo or revoke the permission on GitHub at any time.</p>
     <p>Signing in sets the <code>vn_sid</code> cookie (HttpOnly, sent only to vnlogos.com, 30 days, renewed while you use the site). The server keeps only a SHA-256 hash of it. While you sign in, the <code>vn_oauth</code> cookie holds a check value for 10 minutes, then is removed. Signing out ends the session at once. You can delete the account on the Account page: your name, email and sign-ins go; the orders stay in the books and still open from their links. The data sits in the maintainer's Cloudflare D1 database, with the orders.</p>
 
     <h2 id="storage">Stored in your browser</h2>
@@ -346,6 +349,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       ["<code>vn-theme</code>", "Dark, light, or the device's theme, once you switch it"],
       ["<code>vnlogos:heritage-cart</code>", "The Heritage packs in your cart, until you order them"],
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
+      ["<code>vn-star-asked</code>", "That the site has asked you once for a GitHub star (after your first copy or download), so it doesn't ask again"],
     ])}
     <p>The GitHub star count is kept in session storage under <code>vn-stars</code>, so it is not asked for again on every page. It goes when you close the tab.</p>
     <p>Clear your site data in the browser to remove them.</p>

@@ -1453,5 +1453,13 @@
  "Iced coffee with condensed milk": "गाढ़े दूध वाली आइस्ड कॉफ़ी",
  "Mixed rice paper salad": "मिली-जुली राइस पेपर सलाद",
  "Switch to light theme": "लाइट थीम पर जाएँ",
- "Switch to dark theme": "डार्क थीम पर जाएँ"
+ "Switch to dark theme": "डार्क थीम पर जाएँ",
+ "Also star vnlogos on GitHub": "GitHub पर vnlogos को स्टार भी दें",
+ "With GitHub only. GitHub asks for one more permission (public repositories) to give the star; vnlogos uses it once and keeps no token.": "सिर्फ़ GitHub से साइन इन करने पर। स्टार देने के लिए GitHub एक और अनुमति (सार्वजनिक रिपॉज़िटरी) माँगता है; vnlogos इसे एक बार इस्तेमाल करता है और कोई टोकन नहीं रखता।",
+ "Signed in, and starred on GitHub. Thank you!": "साइन इन हो गया, और GitHub पर स्टार भी दे दिया। धन्यवाद!",
+ "Signed in. The GitHub star didn't go through: you can give it on the repo.": "साइन इन हो गया। GitHub स्टार नहीं हो पाया: आप रिपॉज़िटरी पर स्टार दे सकते हैं।",
+ "Open GitHub": "GitHub खोलें",
+ "Glad it helped": "खुशी है कि यह काम आया",
+ "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos मुफ़्त है और एक व्यक्ति इसे संभालता है। GitHub पर एक स्टार दूसरों को इसे ढूँढने में मदद करता है।",
+ "Star on GitHub": "GitHub पर स्टार दें"
 }

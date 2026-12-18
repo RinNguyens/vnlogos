@@ -2,7 +2,9 @@
 // Written by hand on the Web Crypto API, no library:
 //   GET  /auth/google, /auth/github   ?back=/vi/heritage/ (a path of this site): off to the provider, with a
 //                                     state, a nonce and a PKCE challenge kept in a signed cookie (vn_oauth,
-//                                     10 minutes, only sent to /auth/)
+//                                     10 minutes, only sent to /auth/). GitHub with &star=1, a box the person
+//                                     ticked themself: it also asks for public_repo and stars this repo, once,
+//                                     back with &star=ok (or =fail); never without the tick
 //   GET  /auth/callback/<provider>    back from it: checks the state, trades the code (with the PKCE
 //                                     verifier) for who the person is, finds or makes their user, starts a
 //                                     session and goes back to `back` with ?signin=ok (or =fail, =cancel)
@@ -42,6 +44,9 @@ const PROVIDERS = {
 export const providersOn = (env) => (env.AUTH_SECRET ? Object.keys(PROVIDERS).filter((p) => PROVIDERS[p].id(env) && PROVIDERS[p].secret(env)) : []);
 
 const origin = (env) => env.AUTH_ORIGIN || SITE;
+/** The repo a ticked "Star vnlogos on GitHub" stars; public_repo is the narrowest scope that can. */
+const STAR_REPO = "RinNguyens/vnlogos";
+const STAR_SCOPE = "public_repo";
 
 export async function authRoutes(req, env, ctx, url) {
   const p = url.pathname;
@@ -63,9 +68,10 @@ export function safeBack(v) {
   const s = String(v || "");
   return s.length <= 300 && /^\/(?![/\\])[\w\-./~%?=&#+,:]*$/.test(s) ? s : "/";
 }
-const withSignin = (back, v) => {
+const withSignin = (back, v, star) => {
   const u = new URL(back, SITE);
   u.searchParams.set("signin", v);
+  if (star) u.searchParams.set("star", star);
   return u.pathname + u.search + u.hash;
 };
 const go = (to, cookies = []) => {
@@ -80,15 +86,16 @@ async function start(env, url, name) {
   // The callback is registered on vnlogos.com: start there, so the cookie below is on the host that reads it.
   if (url.hostname === "www.vnlogos.com") return go(`${SITE}${url.pathname}${url.search}`);
   const pr = PROVIDERS[name];
+  const star = name === "github" && url.searchParams.get("star") === "1";
   const state = b64(rand(16)), nonce = b64(rand(16)), verifier = b64(rand(32));
   const challenge = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(verifier))));
   const q = new URLSearchParams({
     client_id: pr.id(env), redirect_uri: `${origin(env)}/auth/callback/${name}`, response_type: "code",
-    scope: pr.scope, state, code_challenge: challenge, code_challenge_method: "S256",
+    scope: star ? `${pr.scope} ${STAR_SCOPE}` : pr.scope, state, code_challenge: challenge, code_challenge_method: "S256",
   });
   if (name === "google") { q.set("nonce", nonce); q.set("prompt", "select_account"); }
   if (name === "github") q.set("allow_signup", "true");
-  const seal = await sign(env, { p: name, s: state, n: nonce, v: verifier, b: back, e: Date.now() + 600e3 });
+  const seal = await sign(env, { p: name, s: state, n: nonce, v: verifier, b: back, e: Date.now() + 600e3, ...(star && { st: 1 }) });
   return go(`${pr.authorize}?${q}`, [`vn_oauth=${seal}; Path=/auth/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`]);
 }
 
@@ -104,7 +111,7 @@ async function callback(req, env, url, name) {
     const who = await (name === "google" ? google : github)(env, url.searchParams.get("code") || "", st);
     const user = await findOrMake(env, name, who);
     const sid = await newSession(env, user);
-    return go(withSignin(back, "ok"), [clear, sidCookie(sid)]);
+    return go(withSignin(back, "ok", st.st ? (who.starred ? "ok" : "fail") : ""), [clear, sidCookie(sid)]);
   } catch (e) {
     console.error("auth", name, e?.message || e);
     return go(withSignin(back, "fail"), [clear]);
@@ -142,13 +149,27 @@ async function github(env, code, st) {
   const t = await tokenFor(env, "github", code, st);
   if (!t.access_token) throw new Error("no access token");
   const h = { authorization: `Bearer ${t.access_token}`, accept: "application/vnd.github+json", "user-agent": "vnlogos.com", "x-github-api-version": "2022-11-28" };
-  const [u, m] = await Promise.all(["user", "user/emails"].map((p) => fetch(`https://api.github.com/${p}`, { headers: h })));
+  const [u, m, starred] = await Promise.all([
+    ...["user", "user/emails"].map((p) => fetch(`https://api.github.com/${p}`, { headers: h })),
+    st.st ? starRepo(h, t.scope) : false,
+  ]);
   if (!u.ok) throw new Error(`user ${u.status}`);
   const user = await u.json();
   const emails = m.ok ? await m.json() : [];
   const e = Array.isArray(emails) ? emails.find((x) => x.primary && x.verified) || emails.find((x) => x.verified) : null;
   if (!user.id) throw new Error("no id");
-  return { subject: String(user.id), email: mailOf(e?.email), name: clean(user.name || user.login || "", 80), login: clean(user.login, 40) };
+  return { subject: String(user.id), email: mailOf(e?.email), name: clean(user.name || user.login || "", 80), login: clean(user.login, 40), starred };
+}
+
+/** Stars this repo for the person who ticked the box, if GitHub granted public_repo. A failure never stops the sign-in. */
+async function starRepo(h, scope) {
+  if (!String(scope || "").split(/[\s,]+/).includes(STAR_SCOPE)) return false;
+  try {
+    const r = await fetch(`https://api.github.com/user/starred/${STAR_REPO}`, { method: "PUT", headers: { ...h, "content-length": "0" } });
+    return r.status === 204;
+  } catch {
+    return false;
+  }
 }
 
 const mailOf = (v) => {
