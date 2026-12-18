@@ -1453,5 +1453,13 @@
  "Iced coffee with condensed milk": "炼乳冰咖啡",
  "Mixed rice paper salad": "凉拌米纸",
  "Switch to light theme": "切换到浅色主题",
- "Switch to dark theme": "切换到深色主题"
+ "Switch to dark theme": "切换到深色主题",
+ "Also star vnlogos on GitHub": "同时在 GitHub 上给 vnlogos 加星",
+ "With GitHub only. GitHub asks for one more permission (public repositories) to give the star; vnlogos uses it once and keeps no token.": "仅限使用 GitHub 登录。为了加星,GitHub 会多请求一项权限(公开仓库);vnlogos 只用一次,不保存令牌。",
+ "Signed in, and starred on GitHub. Thank you!": "已登录,并已在 GitHub 上加星。谢谢!",
+ "Signed in. The GitHub star didn't go through: you can give it on the repo.": "已登录。GitHub 加星没有成功:你可以在仓库页面手动加星。",
+ "Open GitHub": "打开 GitHub",
+ "Glad it helped": "很高兴能帮上忙",
+ "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos 免费,由一个人维护。在 GitHub 上加星能帮助更多人找到它。",
+ "Star on GitHub": "在 GitHub 上加星"
 }

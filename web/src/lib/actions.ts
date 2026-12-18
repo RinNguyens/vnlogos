@@ -1,8 +1,10 @@
 // Copy, download and counting, shared by every page.
 //
 // Counting (vnlogos.com only, see /privacy/): a page view, and each Copy or Download, with the logo
-// or icon it was for, sent to the Worker at /e. No cookie, no id, nothing stored in the browser.
+// or icon it was for, sent to the Worker at /e. No cookie, no id, nothing stored in the browser for it.
+// The first Copy or Download also asks once for a GitHub star (lib/star-nudge.ts), on every host.
 import { toast } from "sonner"
+import { nudgeStar } from "@/lib/star-nudge"
 
 export type Action = "view" | "copy-svg" | "copy-url" | "copy-hex" | "copy-code" | "download"
 
@@ -15,6 +17,7 @@ const EVENT_NAMES: Partial<Record<Action, string>> = {
 declare global { interface Window { minkview?: (name: string, props?: Record<string, string>) => void } }
 
 export function count(a: Action, id = "") {
+  if (a === "copy-svg" || a === "copy-code" || a === "download") nudgeStar()
   if (!counting()) return
   const name = EVENT_NAMES[a]
   if (name) {

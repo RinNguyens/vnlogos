@@ -2225,14 +2225,15 @@ const GOOGLE_PERSON = (nonce, extra = {}) => ({
 const GITHUB_PERSON = { user: { id: 4242, login: "linhtran", name: "Linh T" }, emails: [{ email: "old@example.com", primary: false, verified: true }, { email: "linh@example.com", primary: true, verified: true }] };
 
 /** Google and GitHub as the Worker sees them: the token endpoints and GitHub's API. */
-function providerStub({ google, github = GITHUB_PERSON } = {}) {
+function providerStub({ google, github = GITHUB_PERSON, scope = "read:user,user:email", star = 204 } = {}) {
   const seen = [];
   const fetch = async (input, init = {}) => {
     const u = String(input);
     const body = new URLSearchParams(init.body ? String(init.body) : "");
     seen.push({ u, body, headers: init.headers });
     if (u === "https://oauth2.googleapis.com/token") return body.get("code") === "good" ? Response.json({ id_token: idToken(google) }) : Response.json({ error: "invalid_grant" }, { status: 400 });
-    if (u === "https://github.com/login/oauth/access_token") return body.get("code") === "good" ? Response.json({ access_token: "gho_test" }) : Response.json({ error: "bad_verification_code" });
+    if (u === "https://github.com/login/oauth/access_token") return body.get("code") === "good" ? Response.json({ access_token: "gho_test", scope }) : Response.json({ error: "bad_verification_code" });
+    if (u === "https://api.github.com/user/starred/RinNguyens/vnlogos" && init.method === "PUT") return new Response(null, { status: star });
     if (u === "https://api.github.com/user") return Response.json(github.user);
     if (u === "https://api.github.com/user/emails") return Response.json(github.emails);
     return new Response("not stubbed", { status: 599 });
@@ -2241,13 +2242,13 @@ function providerStub({ google, github = GITHUB_PERSON } = {}) {
 }
 
 /** The whole round trip: /auth/<provider>, the provider's page (skipped), the callback. */
-async function signIn(env, provider, { back = "/vi/heritage/", person, code = "good", tamper } = {}) {
-  const start = await hit(env, `/auth/${provider}?back=${encodeURIComponent(back)}`);
+async function signIn(env, provider, { back = "/vi/heritage/", person, code = "good", tamper, star, grant } = {}) {
+  const start = await hit(env, `/auth/${provider}?back=${encodeURIComponent(back)}${star ? "&star=1" : ""}`);
   const to = new URL(start.headers.get("location"));
   let oauth = jar(start).vn_oauth;
   if (tamper) oauth = tamper(oauth);
   const state = to.searchParams.get("state");
-  const stub = providerStub({ google: person ? person(to.searchParams.get("nonce")) : GOOGLE_PERSON(to.searchParams.get("nonce")), github: provider === "github" && person ? person() : undefined });
+  const stub = providerStub({ google: person ? person(to.searchParams.get("nonce")) : GOOGLE_PERSON(to.searchParams.get("nonce")), github: provider === "github" && person ? person() : undefined, ...grant });
   const cb = await withFetch(stub, () => hit(env, `/auth/callback/${provider}?code=${code}&state=${state}`, { headers: { cookie: `vn_oauth=${oauth}` } }));
   return { start, to, cb, stub, sid: jar(cb).vn_sid, back: cb.headers.get("location") };
 }
@@ -2329,6 +2330,37 @@ test("auth: a callback that doesn't match its start signs nobody in", async () =
   const s2 = await hit(env, "/auth/github?back=/vi/");
   const st2 = new URL(s2.headers.get("location")).searchParams.get("state");
   assert.equal((await hit(env, `/auth/callback/github?error=access_denied&state=${st2}`, { headers: { cookie: `vn_oauth=${jar(s2).vn_oauth}` } })).headers.get("location"), "/vi/?signin=cancel");
+});
+
+test("auth: GitHub stars the repo only when the box was ticked, and only with public_repo granted", async () => {
+  const env = fresh(AUTH);
+  const starCalls = (h) => h.stub.seen.filter((x) => x.u.startsWith("https://api.github.com/user/starred/"));
+
+  const plain = await signIn(env, "github");
+  assert.equal(plain.to.searchParams.get("scope"), "read:user user:email", "no tick, no extra scope");
+  assert.equal(starCalls(plain).length, 0);
+  assert.equal(plain.back, "/vi/heritage/?signin=ok");
+
+  const g = await signIn(env, "google", { star: true });
+  assert.equal(g.to.searchParams.get("scope"), "openid email profile", "star is GitHub only");
+  assert.equal(g.back, "/vi/heritage/?signin=ok");
+
+  const ticked = await signIn(env, "github", { star: true, grant: { scope: "public_repo,read:user,user:email" } });
+  assert.equal(ticked.to.searchParams.get("scope"), "read:user user:email public_repo");
+  const [put] = starCalls(ticked);
+  assert.equal(put.u, "https://api.github.com/user/starred/RinNguyens/vnlogos");
+  assert.equal(put.headers.authorization, "Bearer gho_test");
+  assert.equal(ticked.back, "/vi/heritage/?signin=ok&star=ok");
+  assert.match(ticked.sid, /^[0-9a-f]{64}$/);
+
+  // public_repo unticked on GitHub's page: signed in, nothing starred.
+  const narrowed = await signIn(env, "github", { star: true, grant: { scope: "read:user,user:email" } });
+  assert.equal(starCalls(narrowed).length, 0);
+  assert.equal(narrowed.back, "/vi/heritage/?signin=ok&star=fail");
+  // GitHub refuses the star: still signed in.
+  const refused = await signIn(env, "github", { star: true, grant: { scope: "public_repo", star: 403 } });
+  assert.equal(refused.back, "/vi/heritage/?signin=ok&star=fail");
+  assert.match(refused.sid, /^[0-9a-f]{64}$/);
 });
 
 test("auth: back only goes to a path of this site", async () => {

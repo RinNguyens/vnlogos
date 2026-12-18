@@ -1453,5 +1453,13 @@
  "Iced coffee with condensed milk": "연유를 넣은 아이스커피",
  "Mixed rice paper salad": "라이스페이퍼 무침",
  "Switch to light theme": "라이트 테마로 바꾸기",
- "Switch to dark theme": "다크 테마로 바꾸기"
+ "Switch to dark theme": "다크 테마로 바꾸기",
+ "Also star vnlogos on GitHub": "GitHub에서 vnlogos에 스타도 주기",
+ "With GitHub only. GitHub asks for one more permission (public repositories) to give the star; vnlogos uses it once and keeps no token.": "GitHub로 로그인할 때만 해당됩니다. 스타를 주려면 GitHub이 권한(공개 저장소)을 하나 더 요청합니다. vnlogos는 한 번만 쓰고 토큰을 보관하지 않습니다.",
+ "Signed in, and starred on GitHub. Thank you!": "로그인했고 GitHub에서 스타도 줬어요. 고맙습니다!",
+ "Signed in. The GitHub star didn't go through: you can give it on the repo.": "로그인했어요. GitHub 스타는 실패했어요. 저장소에서 직접 줄 수 있어요.",
+ "Open GitHub": "GitHub 열기",
+ "Glad it helped": "도움이 되었다니 기뻐요",
+ "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos는 무료이고 한 사람이 관리합니다. GitHub 스타는 다른 사람들이 찾는 데 도움이 돼요.",
+ "Star on GitHub": "GitHub에서 스타 주기"
 }

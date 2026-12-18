@@ -1453,5 +1453,13 @@
  "Iced coffee with condensed milk": "Café glacé au lait concentré",
  "Mixed rice paper salad": "Salade de galettes de riz mélangée",
  "Switch to light theme": "Passer au thème clair",
- "Switch to dark theme": "Passer au thème sombre"
+ "Switch to dark theme": "Passer au thème sombre",
+ "Also star vnlogos on GitHub": "Ajouter aussi une étoile à vnlogos sur GitHub",
+ "With GitHub only. GitHub asks for one more permission (public repositories) to give the star; vnlogos uses it once and keeps no token.": "Avec GitHub uniquement. GitHub demande une autorisation de plus (dépôts publics) pour ajouter l'étoile ; vnlogos l'utilise une fois et ne garde aucun jeton.",
+ "Signed in, and starred on GitHub. Thank you!": "Connecté, et étoile ajoutée sur GitHub. Merci !",
+ "Signed in. The GitHub star didn't go through: you can give it on the repo.": "Connecté. L'étoile GitHub n'a pas pu être ajoutée : vous pouvez la donner sur le dépôt.",
+ "Open GitHub": "Ouvrir GitHub",
+ "Glad it helped": "Ravi que ça vous serve",
+ "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos est gratuit et tenu par une seule personne. Une étoile sur GitHub aide d'autres personnes à le trouver.",
+ "Star on GitHub": "Étoile sur GitHub"
 }
