@@ -9278,6 +9278,18 @@
       ]
     },
     {
+      "name": "generali-vietnam",
+      "type": "registry:component",
+      "title": "Generali Việt Nam logo",
+      "description": "Generali Việt Nam shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/generali-vietnam.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ghe-ngo-soc-trang-icon",
       "type": "registry:component",
       "title": "Đua ghe ngo Sóc Trăng line icon",
@@ -13490,6 +13502,18 @@
       ]
     },
     {
+      "name": "kido",
+      "type": "registry:component",
+      "title": "KIDO logo",
+      "description": "KIDO shows up on Vietnamese card statements under food & drinks. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/kido.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "kids-plaza",
       "type": "registry:component",
       "title": "Kids Plaza logo",
@@ -15062,6 +15086,18 @@
       ]
     },
     {
+      "name": "manulife-vietnam",
+      "type": "registry:component",
+      "title": "Manulife Việt Nam logo",
+      "description": "Manulife Việt Nam shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/manulife-vietnam.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "manwah",
       "type": "registry:component",
       "title": "Manwah logo",
@@ -16281,6 +16317,18 @@
       "files": [
         {
           "path": "registry/monday.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mondelez-kinh-do",
+      "type": "registry:component",
+      "title": "Mondelez Kinh Đô logo",
+      "description": "Mondelez Kinh Đô shows up on Vietnamese card statements under food & drinks. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/mondelez-kinh-do.tsx",
           "type": "registry:component"
         }
       ]
@@ -22646,6 +22694,18 @@
       ]
     },
     {
+      "name": "sun-life-vietnam",
+      "type": "registry:component",
+      "title": "Sun Life Việt Nam logo",
+      "description": "Sun Life Việt Nam shows up on Vietnamese card statements under insurance. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sun-life-vietnam.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "sun-phuquoc-airways",
       "type": "registry:component",
       "title": "Sun PhuQuoc Airways logo",
@@ -25238,6 +25298,18 @@
       ]
     },
     {
+      "name": "unilever-vietnam",
+      "type": "registry:component",
+      "title": "Unilever Việt Nam logo",
+      "description": "Unilever Việt Nam shows up on Vietnamese card statements under consumer goods. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/unilever-vietnam.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "unionpay",
       "type": "registry:component",
       "title": "UnionPay logo",
@@ -26709,6 +26781,18 @@
       "files": [
         {
           "path": "registry/vscode.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vsdc",
+      "type": "registry:component",
+      "title": "VSDC logo",
+      "description": "VSDC shows up on Vietnamese card statements under securities. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vsdc.tsx",
           "type": "registry:component"
         }
       ]
