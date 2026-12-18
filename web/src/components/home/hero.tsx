@@ -79,7 +79,7 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
               <InputGroupAddon><SearchIcon className="size-[17px]" /></InputGroupAddon>
               <InputGroupInput
                 id="hero-q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
-                placeholder={t("highlands, phở, áo dài…", "highlands, phở, áo dài…")} autoComplete="off" spellCheck={false} className="text-[14.5px]"
+                placeholder={t("highlands, phở, vietcombank…", "highlands, phở, vietcombank…")} autoComplete="off" spellCheck={false} className="text-[14.5px]"
               />
               <Button type="submit" className="h-9 rounded-lg bg-vermilion-deep px-3.5 text-[13.5px] font-semibold text-white hover:bg-vermilion-deep hover:brightness-110">{t("Search", "Tìm")}</Button>
             </InputGroup>
