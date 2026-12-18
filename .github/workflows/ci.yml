@@ -119,6 +119,8 @@ jobs:
       - run: npm run test:lixi
       - run: pnpm --dir web typecheck
       - run: pnpm --dir web lint
+      # The five dictionaries against the t() text, as pages.yml checks before a deploy.
+      - run: node web/scripts/i18n.mjs check
       - run: pnpm --dir web build
       - run: pnpm --dir web audit --audit-level high
 
