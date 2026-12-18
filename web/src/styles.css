@@ -378,3 +378,91 @@
 @keyframes sr-dot { from { opacity: 0; transform: scale(.3); } }
 @keyframes sr-dot-paid { from { opacity: 0; transform: scale(.3); } 60% { transform: scale(1.35); background: #fff1c4; } }
 .sr-offer::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgb(231 177 76 / .16), transparent); pointer-events: none; }
+
+/* The brand catalogue (components/logos/). The hero: a dotted glow, its words rising in one after
+   another, and a tilted wall of brand tiles drifting up and down in columns (each holds its tiles
+   twice, so moving it by half has no seam). Cards come in with a short stagger each time the view
+   changes, and take the brand's colour (--b) on hover. Under reduced motion all of it stands still. */
+@layer components {
+  .lgx-hero { position: relative; isolation: isolate; overflow: hidden; }
+  .lgx-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(60% 80% at 82% 40%, color-mix(in srgb, var(--gold) 13%, transparent), transparent 70%),
+      radial-gradient(color-mix(in srgb, var(--foreground) 16%, transparent) 1px, transparent 1.4px) 0 0 / 18px 18px;
+    mask-image: radial-gradient(75% 90% at 75% 45%, #000, transparent 85%); }
+  .lgx-rise > * { animation: lgx-up .7s cubic-bezier(.2,.8,.2,1) both; }
+  .lgx-rise > :nth-child(2) { animation-delay: .06s; } .lgx-rise > :nth-child(3) { animation-delay: .12s; }
+  .lgx-rise > :nth-child(4) { animation-delay: .18s; } .lgx-rise > :nth-child(5) { animation-delay: .24s; }
+  .lgx-rise > :nth-child(6) { animation-delay: .3s; }
+
+  .lgx-wall { position: relative; height: 100%; min-height: 220px; overflow: hidden; perspective: 1100px;
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent), linear-gradient(to right, transparent, #000 14%, #000 90%, transparent);
+    mask-composite: intersect; }
+  .lgx-wall-in { position: absolute; inset: -30% -10%; display: flex; justify-content: center; gap: 14px; transform: rotateX(22deg) rotateZ(-14deg); transform-style: preserve-3d; animation: lgx-fade 1.2s .2s ease both; }
+  .lgx-col { display: flex; flex-direction: column; gap: 14px; animation: wall-up var(--s, 60s) linear infinite; }
+  .lgx-col:nth-child(even) { animation-direction: reverse; margin-top: -46px; }
+  .lgx-wall:hover .lgx-col { animation-play-state: paused; }
+  .lgx-tile { display: grid; place-items: center; width: 78px; height: 78px; flex: none; border-radius: 20px; box-shadow: 0 14px 28px -14px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(255 255 255 / .08); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .lgx-tile.is-mark { background: var(--plate); box-shadow: 0 14px 28px -14px rgb(0 0 0 / .35), inset 0 0 0 1px var(--border); }
+  .lgx-tile.is-mark img { padding: 20px; object-fit: contain; }
+  .lgx-tile img { width: 78px; height: 78px; border-radius: 20px; }
+  .lgx-tile:hover { transform: translateZ(30px) scale(1.08); }
+
+  .lgx-card { --b: var(--gold); animation: lgx-card .55s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(min(var(--i, 0), 20) * 24ms);
+    transition: border-color .25s, box-shadow .3s, transform .3s cubic-bezier(.2,.8,.2,1); }
+  .lgx-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--b) 45%, var(--border)); box-shadow: 0 18px 34px -20px color-mix(in srgb, var(--b) 75%, transparent); }
+  .lgx-card .lc-stage { position: relative; transition: background .3s; }
+  .lgx-card .lc-stage::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .35s; background: radial-gradient(60% 70% at 50% 45%, color-mix(in srgb, var(--b) 26%, transparent), transparent 75%); }
+  .lgx-card:hover .lc-stage::after { opacity: 1; }
+  .lgx-card .lc-stage > * { position: relative; z-index: 1; transition: transform .4s cubic-bezier(.34,1.5,.5,1); }
+  .lgx-card:hover .lc-stage > * { transform: translateY(-3px) scale(1.07) rotate(-2deg); }
+  .lgx-pop { animation: lgx-pop .45s cubic-bezier(.34,1.6,.5,1) both; }
+  /* A logo page's art, each time the variant changes. */
+  .lgx-in { animation: lgx-art .55s cubic-bezier(.34,1.4,.5,1) both; }
+  /* The logo page's preview: the art leans toward the pointer (--rx, --ry set in routes/logo/$id.tsx),
+     floats a little at rest, and a glow in the brand's colour follows the pointer. */
+  .lgx-stage .lgx-tilt { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.75rem; z-index: 1;
+    transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  @media (min-width: 40rem) { .lgx-stage .lgx-tilt { padding: 2.5rem; } }
+  .lgx-stage .lgx-float { display: grid; place-items: center; width: 100%; height: 100%; animation: lgx-float 6s ease-in-out infinite; }
+  .lgx-stage .lgx-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+    background: radial-gradient(42% 42% at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--brand) 30%, transparent), transparent 72%); }
+  .lgx-stage:hover .lgx-glow { opacity: 1; }
+  .lg-canvas[data-bg="brand"] .lgx-glow { background: radial-gradient(42% 42% at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .22), transparent 72%); }
+  .lgx-stage .lg-canvas > button, .lgx-stage .lg-canvas > div { z-index: 2; }
+  /* The logo page's corner: the drum face, large and faint, turning once every 4 minutes and fading toward the page. */
+  .lgx-drum { position: absolute; top: 0; right: 0; width: 440px; height: 440px; overflow: hidden; pointer-events: none; color: var(--gold); opacity: .26; animation: lgx-fade 1.2s ease both;
+    -webkit-mask: radial-gradient(circle at 100% 0, #000 30%, transparent 72%); mask: radial-gradient(circle at 100% 0, #000 30%, transparent 72%); }
+  .lgx-drum svg { position: absolute; top: -300px; right: -300px; width: 600px; height: 600px; animation: lgx-spin 240s linear infinite; }
+  @media (max-width: 40rem) { .lgx-drum { width: 240px; height: 240px; opacity: .14; } .lgx-drum svg { width: 380px; height: 380px; top: -190px; right: -190px; } }
+  /* A command that changes with the package manager. */
+  .lgx-swap { animation: lgx-swap .35s cubic-bezier(.2,.8,.2,1) both; }
+  /* Panels further down come in as they scroll into view, where the browser can tie it to the scroll. */
+  @supports (animation-timeline: view()) {
+    .lgx-reveal { animation: lgx-reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+  .lgx-pill { position: absolute; left: 0; right: 0; top: 0; border-radius: 8px; background: var(--accent); pointer-events: none; transition: transform .42s cubic-bezier(.3,1.3,.5,1), height .3s; }
+  .lgx-pill::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; background: var(--gold); }
+  .lgx-tab-pill { view-transition-name: logos-tab; }
+  .lgx-tab-label { position: relative; z-index: 1; }
+  .lgx-tab-label[data-tab="vn"] { view-transition-name: logos-tab-vn; }
+  .lgx-tab-label[data-tab="global"] { view-transition-name: logos-tab-global; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop, .lgx-in, .lgx-stage .lgx-float, .lgx-swap, .lgx-reveal, .lgx-drum svg { animation: none; }
+    .lgx-stage .lgx-tilt { transform: none; }
+    .lgx-col { animation: none; }
+    .lgx-card:hover, .lgx-card:hover .lc-stage > * { transform: none; }
+    .lgx-pill { transition: none; }
+  }
+}
+::view-transition-group(logos-tab) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3,1.2,.5,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+@keyframes lgx-up { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
+@keyframes lgx-fade { from { opacity: 0; } }
+@keyframes lgx-card { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes lgx-spin { to { rotate: 360deg; } }
+@keyframes lgx-float { 50% { translate: 0 -6px; } }
+@keyframes lgx-swap { from { opacity: 0; transform: translateY(4px); } }
+@keyframes lgx-reveal { from { opacity: 0; transform: translateY(24px) scale(.985); } }
+@keyframes lgx-art { from { opacity: 0; transform: translateY(8px) scale(.9); } }
+@keyframes lgx-pop { 0% { transform: scale(.4); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }

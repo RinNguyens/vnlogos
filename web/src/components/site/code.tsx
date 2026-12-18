@@ -85,7 +85,7 @@ export const PMS = ["npm", "pnpm", "yarn", "bun"] as const
 export type Pm = (typeof PMS)[number]
 /** How each package manager runs a package once. */
 export const RUN: Record<Pm, string> = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx" }
-const ADD: Record<Pm, string> = { npm: "npm i", pnpm: "pnpm add", yarn: "yarn add", bun: "bun add" }
+export const ADD: Record<Pm, string> = { npm: "npm i", pnpm: "pnpm add", yarn: "yarn add", bun: "bun add" }
 let pm: Pm = "npm"
 const subs = new Set<() => void>()
 let loaded = false
@@ -104,7 +104,7 @@ export const usePm = (): Pm => useSyncExternalStore(pmStore.sub, pmStore.get, ()
 /** Change the site-wide pick, the same one the package-manager tabs use. */
 export const setPm = (v: Pm) => pmStore.set(v)
 
-const PM_ICON: Record<Pm, ReactNode> = {
+export const PM_ICON: Record<Pm, ReactNode> = {
   npm: <path fill="currentColor" fillRule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z" />,
   pnpm: <g fill="currentColor"><path d="M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM16 9h6v6h-6z" /><path opacity=".45" d="M9 9h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z" /></g>,
   yarn: <g fill="none" stroke="currentColor" strokeLinecap="round"><circle cx="12" cy="12" r="9.2" strokeWidth="2" /><path strokeWidth="1.6" d="M6.4 9.6c3 .7 7.4-.2 10.6-3M5.6 13.4c3.6.8 8.6-.1 12.6-3.3M7.6 17.4c3 .1 6.8-1 9.6-3.6" /></g>,

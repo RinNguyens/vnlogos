@@ -11,7 +11,7 @@ import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
-/** The group's logos: Vietnamese brands first, then the international ones (`global`, also on /global/). */
+/** The group's logos: Vietnamese brands first, then the international ones (`global`, also on /logos/global/). */
 function entriesOf(c: string): Entry[] {
   if (c === "Banks") return banks.map((e) => ({ kind: "bank", e }))
   if (c === "Dishes") return dishes.map((e) => ({ kind: "dish", e }))
@@ -112,7 +112,7 @@ function CategoryPage() {
               <h2 id="h-global" className="text-[clamp(20px,2.2vw,24px)] font-semibold tracking-[-0.03em]">
                 {t("International brands", "Thương hiệu quốc tế")} <span className="font-mono text-[12px] font-normal text-muted-foreground">{global.length}</span>
               </h2>
-              <SiteLink to="global/" className="inline-flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
+              <SiteLink to="logos/global/" className="inline-flex items-center gap-1 text-[13px] text-muted-foreground hover:text-foreground">
                 {t("All international brands", "Mọi thương hiệu quốc tế")} <ArrowRightIcon className="size-3.5" aria-hidden="true" />
               </SiteLink>
             </div>

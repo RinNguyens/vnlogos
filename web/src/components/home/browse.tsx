@@ -15,8 +15,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SponsorCells } from "@/components/site/sponsor-card"
-import { ALL, COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items as libraryItems, search, techCount, type Item } from "@/lib/data"
-import { lineById, lineItems, lines } from "@/lib/lines"
+import { COUNT, bankById, banks, brandById, brands, catName, categories, dishById, dishes, items as libraryItems, search, techCount, type Item } from "@/lib/data"
 import { TECH } from "@/lib/tech-file"
 import type * as TechModule from "@/lib/tech"
 import { href, useLang, useT } from "@/lib/i18n"
@@ -25,9 +24,14 @@ import { Sec, SecHead } from "./section"
 
 /** Cards per page: eight rows of seven on a wide screen. */
 export const PAGE = 56
-/** Everything but tech, which joins once it has loaded (useTech). */
-const base = [...libraryItems, ...lineItems]
-const TOTAL = ALL + techCount
+/**
+ * The logos but tech, which joins once it has loaded (useTech). Line icons have their own page
+ * (/icons/) and stay out of here, in the list and in search.
+ */
+const base = libraryItems
+/** Logos in the list with nothing typed: brands, banks and dishes. */
+const LOGOS = COUNT + dishes.length
+const TOTAL = LOGOS + techCount
 
 type TechMod = typeof TechModule
 let techMod: TechMod | null = null
@@ -40,16 +44,15 @@ function useTech(want: boolean) {
   useEffect(() => { if (want && !mod) void loadTech().then(setMod) }, [want, mod])
   return mod
 }
-// Line icons are two thirds of the library, so "All" deals the kinds out in these shares per 60 cards.
-// (Tech is never shuffled into "All"; its share only keeps the type whole.)
-const SHARE = { brand: 28, line: 14, dish: 9, bank: 9, tech: 1 } as const
+// "All" deals the kinds out in these shares per 60 cards, so every page mixes them.
+// (Tech is never shuffled into "All", nor line icons listed here; their shares only keep the type whole.)
+const SHARE = { brand: 42, line: 1, dish: 9, bank: 9, tech: 1 } as const
 
 function entryOf(it: Item, tech: TechMod | null): Entry {
   if (it.kind === "bank") return { kind: "bank", e: bankById.get(it.id)! }
   if (it.kind === "brand") return { kind: "brand", e: brandById.get(it.id)! }
   if (it.kind === "dish") return { kind: "dish", e: dishById.get(it.id)! }
-  if (it.kind === "tech") return { kind: "tech", e: tech!.techById.get(it.id)! }
-  return { kind: "line", e: lineById.get(it.id)! }
+  return { kind: "tech", e: tech!.techById.get(it.id)! }
 }
 
 type Rank = Map<string, number>
@@ -66,7 +69,7 @@ const SEEDED = makeRank(true)
 
 /**
  * The whole pool in random order. For "All", each kind is spread out by its share, so every page
- * mixes brands, icons, dishes and banks; other digits of the same random number jitter the mix.
+ * mixes brands, dishes and banks; other digits of the same random number jitter the mix.
  */
 function shuffled(pool: Item[], cat: string, rank: Rank) {
   const sorted = [...pool].sort((a, b) => rank.get(a.key)! - rank.get(b.key)!)
@@ -82,7 +85,7 @@ function shuffled(pool: Item[], cat: string, rank: Rank) {
 }
 
 /** Page numbers to show: the first, the last, and the current one with a neighbour each side. */
-function pageList(page: number, pages: number): (number | "gap")[] {
+export function pageList(page: number, pages: number): (number | "gap")[] {
   const keep = [...new Set([1, page - 1, page, page + 1, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)
   const out: (number | "gap")[] = []
   keep.forEach((n, i) => {
@@ -93,7 +96,7 @@ function pageList(page: number, pages: number): (number | "gap")[] {
   return out
 }
 
-function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (n: number) => void }) {
+export function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (n: number) => void }) {
   const t = useT()
   if (pages < 2) return null
   const cell = "grid size-8 place-items-center rounded-lg font-mono text-[12.5px] transition-colors"
@@ -141,12 +144,11 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   useEffect(() => { if (tech && sub !== "all" && !tech.techCatCount.has(sub)) setSub("all") }, [tech, sub])
 
   const chips: [string, string, number][] = [
-    ["all", t("All", "Tất cả"), ALL],
+    ["all", t("All", "Tất cả"), LOGOS],
     [TECH, catName(lang, TECH), techCount],
     ["Banks", catName(lang, "Banks"), banks.length],
     ...categories.map((c): [string, string, number] => [c, catName(lang, c), counts.get(c)!]),
     ["Dishes", catName(lang, "Dishes"), dishes.length],
-    ["Line icons", catName(lang, "Line icons"), lines.length],
   ]
 
   const { hits, random } = useMemo(() => {
@@ -199,7 +201,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
     <Sec id="logos" aria-labelledby="logos-title">
       <SecHead
         eyebrow={t("Browse", "Duyệt")} id="logos-title"
-        title={t(`Search ${TOTAL} logos and icons`, `Tìm trong ${TOTAL} logo và icon`)}
+        title={t(`Search ${TOTAL} logos`, `Tìm trong ${TOTAL} logo`)}
         lead={t(`The whole library, ${PAGE} to a page in random order. Search by name or place, or shuffle for a new order.`, `Cả thư viện, ${PAGE} logo mỗi trang theo thứ tự ngẫu nhiên. Tìm theo tên hay địa danh, hoặc xáo để đổi thứ tự.`)}
       />
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
@@ -210,7 +212,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
             <InputGroupInput
               id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Escape") setQ("") }} onFocus={() => void loadTech()}
-              placeholder={t(`Search ${COUNT + dishes.length + techCount} logos and ${lines.length} icons…`, `Tìm trong ${COUNT + dishes.length + techCount} logo và ${lines.length} icon…`)}
+              placeholder={t(`Search ${TOTAL} logos…`, `Tìm trong ${TOTAL} logo…`)}
               autoComplete="off" spellCheck={false} className="text-[14.5px]"
             />
             <InputGroupAddon align="inline-end"><Kbd>/</Kbd></InputGroupAddon>

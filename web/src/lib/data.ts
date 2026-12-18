@@ -11,7 +11,7 @@ export type Verified = { domain: string; date: string; guidelines?: string }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
   aliases: string[]; notWith?: string[]; category: string; logo: LogoFile; website?: string; verified?: Verified
-  /** An international brand sold in Vietnam (Nike, BMW, OPPO…), listed on /global/. */
+  /** An international brand sold in Vietnam (Nike, BMW, OPPO…), listed on /logos/global/. */
   global?: true
 }
 export type Bank = {
@@ -49,7 +49,7 @@ export const brandById = new Map(brands.map((b) => [b.id, b]))
 export const bankById = new Map(banks.map((b) => [b.id, b]))
 export const dishById = new Map(dishes.map((d) => [d.id, d]))
 export const categories = [...new Set(brands.map((b) => b.category))]
-/** International brands (Nike, BMW, OPPO…), on /global/; the category pages list them after the Vietnamese ones. */
+/** International brands (Nike, BMW, OPPO…), on /logos/global/; the category pages list them after the Vietnamese ones. */
 export const globalBrands = brands.filter((b) => b.global)
 export const bankFiles = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0)
 export const TOTAL_FILES = brands.length + bankFiles + dishes.length * 2

@@ -129,7 +129,7 @@ for (const mod of [esm, cjs]) {
 const meta = JSON.parse(readFileSync(join(pkgDir, "dist/meta.json"), "utf8"));
 assert.equal(meta.brands.length, esm.brands.length);
 assert.equal(meta.dishes.length, esm.dishes.length);
-// International brands (vnlogos.com/global/) carry global: true through to the package and meta.json;
+// International brands (vnlogos.com/logos/global/) carry global: true through to the package and meta.json;
 // Vietnamese ones leave it out. FPT Play came in the same batch but is Vietnamese.
 {
   const global = esm.brands.filter((b) => b.global);

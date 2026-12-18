@@ -1,4 +1,5 @@
 // The footer: Ninh Bình in dots (Muôn loài on the Di sản pages), link columns, the trademark note.
+// None on the logo catalogue, /logos/, nor on a logo or icon page (/logo/<id>/, /tech/<id>/, /icons/<id>/).
 import { useEffect, useRef, useState } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { BracesIcon } from "lucide-react"
@@ -81,8 +82,11 @@ export function MuonLoai() {
 export function SiteFooter() {
   const t = useT()
   const heritage = useRouterState({ select: (s) => /\/heritage(\/|$)/.test(s.location.pathname) })
+  // The catalogue and the logo and icon pages end on their own note: no scene, no columns. Group pages
+  // (/tech/category/…, /icons/province/…) and the icon index keep them.
+  const catalogue = useRouterState({ select: (s) => /^(?:\/vi)?\/(?:logos(?:\/|$)|logo\/[^/]+|tech\/(?!category\/)[^/]+|icons\/(?!province\/)[^/]+)/.test(s.location.pathname) })
   const cols: [string, [string, string][]][] = [
-    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["#logos?cat=Tech", t("Tech logos", "Logo công nghệ")], ["heritage/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["qr/", t("Shop QR stand maker", "Tạo bảng QR cho quán")], ["lucky-money/", t("Lì xì QR card", "Thiệp lì xì QR")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#wall", t("What people say", "Người dùng nói gì")], ["open/", t("Open numbers", "Số liệu mở")]]],
+    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["logos/", t("Vietnamese brands", "Thương hiệu Việt Nam")], ["logos/global/", t("Global brands", "Thương hiệu quốc tế")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["logos/tech/", t("Tech logos", "Logo công nghệ")], ["heritage/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["qr/", t("Shop QR stand maker", "Tạo bảng QR cho quán")], ["lucky-money/", t("Lì xì QR card", "Thiệp lì xì QR")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#wall", t("What people say", "Người dùng nói gì")], ["open/", t("Open numbers", "Số liệu mở")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["skills/", t("Agent Skills", "Agent Skills")], ["vietnam/", t("Building for Vietnam", "Làm sản phẩm cho người Việt")], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")], ["changes/", t("Logo changes", "Logo đã đổi")]]],
     [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ...(COMMISSION.open ? [["commission/", t("Commission a drawing", "Đặt vẽ riêng")] as [string, string]] : []), ...(CLAIM.open ? [["claim/", t("Claim your brand's page", "Nhận trang chính chủ")] as [string, string]] : []), ["contributing/", t("Contributing", "Đóng góp")], ["sponsor/", t("Support vnlogos", "Ủng hộ vnlogos")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
     [t("Legal", "Pháp lý"), [["legal/", t("Legal notice", "Thông tin pháp lý")], ["legal/#trademarks", t("Trademarks", "Nhãn hiệu")], ["license/", t("MIT license", "Giấy phép MIT")], ["privacy/", t("Privacy", "Quyền riêng tư")], ["legal/#removal", t("Request removal", "Yêu cầu gỡ logo")]]],
@@ -90,6 +94,7 @@ export function SiteFooter() {
   const a = (to: string, label: string) => /^https?:/.test(to)
     ? <a key={to} href={to} className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</a>
     : <SiteLink key={to} to={to} className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</SiteLink>
+  if (catalogue) return null
   return (
     <footer className="mx-auto mt-10 max-w-[1180px] border-x border-t print:hidden">
       {heritage ? <MuonLoai key="muon-loai" /> : <NinhBinh key="ninh-binh" />}

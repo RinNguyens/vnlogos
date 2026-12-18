@@ -22,7 +22,6 @@ import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/c
 import { Route as Char123LangChar125CommissionRouteImport } from './routes/{-$lang}/commission'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
-import { Route as Char123LangChar125GlobalRouteImport } from './routes/{-$lang}/global'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
 import { Route as Char123LangChar125LuckyMoneyRouteImport } from './routes/{-$lang}/lucky-money'
@@ -46,6 +45,9 @@ import { Route as Char123LangChar125HeritagePayRouteImport } from './routes/{-$l
 import { Route as Char123LangChar125IconsIndexRouteImport } from './routes/{-$lang}/icons/index'
 import { Route as Char123LangChar125IconsIdRouteImport } from './routes/{-$lang}/icons/$id'
 import { Route as Char123LangChar125LogoIdRouteImport } from './routes/{-$lang}/logo/$id'
+import { Route as Char123LangChar125LogosIndexRouteImport } from './routes/{-$lang}/logos/index'
+import { Route as Char123LangChar125LogosGlobalRouteImport } from './routes/{-$lang}/logos/global'
+import { Route as Char123LangChar125LogosTechRouteImport } from './routes/{-$lang}/logos/tech'
 import { Route as Char123LangChar125SponsorDoneRouteImport } from './routes/{-$lang}/sponsor_.done'
 import { Route as Char123LangChar125SponsorPayRouteImport } from './routes/{-$lang}/sponsor_.pay'
 import { Route as Char123LangChar125StudioIndexRouteImport } from './routes/{-$lang}/studio/index'
@@ -125,12 +127,6 @@ const Char123LangChar125DocsRoute = Char123LangChar125DocsRouteImport.update({
   path: '/docs',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
-const Char123LangChar125GlobalRoute =
-  Char123LangChar125GlobalRouteImport.update({
-    id: '/global',
-    path: '/global',
-    getParentRoute: () => Char123LangChar125RouteRoute,
-  } as any)
 const Char123LangChar125LegalRoute = Char123LangChar125LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
@@ -264,6 +260,24 @@ const Char123LangChar125LogoIdRoute =
     path: '/logo/$id',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125LogosIndexRoute =
+  Char123LangChar125LogosIndexRouteImport.update({
+    id: '/logos/',
+    path: '/logos/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125LogosGlobalRoute =
+  Char123LangChar125LogosGlobalRouteImport.update({
+    id: '/logos/global',
+    path: '/logos/global',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125LogosTechRoute =
+  Char123LangChar125LogosTechRouteImport.update({
+    id: '/logos/tech',
+    path: '/logos/tech',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125SponsorDoneRoute =
   Char123LangChar125SponsorDoneRouteImport.update({
     id: '/sponsor_/done',
@@ -333,7 +347,6 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
-  '/{-$lang}/global': typeof Char123LangChar125GlobalRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -355,6 +368,8 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/logos/global': typeof Char123LangChar125LogosGlobalRoute
+  '/{-$lang}/logos/tech': typeof Char123LangChar125LogosTechRoute
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
@@ -363,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
+  '/{-$lang}/logos/': typeof Char123LangChar125LogosIndexRoute
   '/{-$lang}/studio/': typeof Char123LangChar125StudioIndexRoute
   '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
   '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
@@ -379,7 +395,6 @@ export interface FileRoutesByTo {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
-  '/{-$lang}/global': typeof Char123LangChar125GlobalRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -401,6 +416,8 @@ export interface FileRoutesByTo {
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/logos/global': typeof Char123LangChar125LogosGlobalRoute
+  '/{-$lang}/logos/tech': typeof Char123LangChar125LogosTechRoute
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
@@ -409,6 +426,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
   '/{-$lang}/heritage': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons': typeof Char123LangChar125IconsIndexRoute
+  '/{-$lang}/logos': typeof Char123LangChar125LogosIndexRoute
   '/{-$lang}/studio': typeof Char123LangChar125StudioIndexRoute
   '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
   '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
@@ -428,7 +446,6 @@ export interface FileRoutesById {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
-  '/{-$lang}/global': typeof Char123LangChar125GlobalRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -450,6 +467,8 @@ export interface FileRoutesById {
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
+  '/{-$lang}/logos/global': typeof Char123LangChar125LogosGlobalRoute
+  '/{-$lang}/logos/tech': typeof Char123LangChar125LogosTechRoute
   '/{-$lang}/sponsor_/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor_/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
@@ -458,6 +477,7 @@ export interface FileRoutesById {
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
+  '/{-$lang}/logos/': typeof Char123LangChar125LogosIndexRoute
   '/{-$lang}/studio/': typeof Char123LangChar125StudioIndexRoute
   '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
   '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
@@ -478,7 +498,6 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
-    | '/{-$lang}/global'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -500,6 +519,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/logos/global'
+    | '/{-$lang}/logos/tech'
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/studio/$id'
@@ -508,6 +529,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/tech/$id'
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
+    | '/{-$lang}/logos/'
     | '/{-$lang}/studio/'
     | '/{-$lang}/icons/province/$slug'
     | '/{-$lang}/tech/category/$slug'
@@ -524,7 +546,6 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
-    | '/{-$lang}/global'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -546,6 +567,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/logos/global'
+    | '/{-$lang}/logos/tech'
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/studio/$id'
@@ -554,6 +577,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/tech/$id'
     | '/{-$lang}/heritage'
     | '/{-$lang}/icons'
+    | '/{-$lang}/logos'
     | '/{-$lang}/studio'
     | '/{-$lang}/icons/province/$slug'
     | '/{-$lang}/tech/category/$slug'
@@ -572,7 +596,6 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
-    | '/{-$lang}/global'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -594,6 +617,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
+    | '/{-$lang}/logos/global'
+    | '/{-$lang}/logos/tech'
     | '/{-$lang}/sponsor_/done'
     | '/{-$lang}/sponsor_/pay'
     | '/{-$lang}/studio/$id'
@@ -602,6 +627,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/tech/$id'
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
+    | '/{-$lang}/logos/'
     | '/{-$lang}/studio/'
     | '/{-$lang}/icons/province/$slug'
     | '/{-$lang}/tech/category/$slug'
@@ -707,13 +733,6 @@ declare module '@tanstack/react-router' {
       path: '/docs'
       fullPath: '/{-$lang}/docs'
       preLoaderRoute: typeof Char123LangChar125DocsRouteImport
-      parentRoute: typeof Char123LangChar125RouteRoute
-    }
-    '/{-$lang}/global': {
-      id: '/{-$lang}/global'
-      path: '/global'
-      fullPath: '/{-$lang}/global'
-      preLoaderRoute: typeof Char123LangChar125GlobalRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/legal': {
@@ -877,6 +896,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125LogoIdRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/logos/': {
+      id: '/{-$lang}/logos/'
+      path: '/logos'
+      fullPath: '/{-$lang}/logos/'
+      preLoaderRoute: typeof Char123LangChar125LogosIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/logos/global': {
+      id: '/{-$lang}/logos/global'
+      path: '/logos/global'
+      fullPath: '/{-$lang}/logos/global'
+      preLoaderRoute: typeof Char123LangChar125LogosGlobalRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/logos/tech': {
+      id: '/{-$lang}/logos/tech'
+      path: '/logos/tech'
+      fullPath: '/{-$lang}/logos/tech'
+      preLoaderRoute: typeof Char123LangChar125LogosTechRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/sponsor_/done': {
       id: '/{-$lang}/sponsor_/done'
       path: '/sponsor/done'
@@ -972,7 +1012,6 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125CommissionRoute: typeof Char123LangChar125CommissionRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
-  Char123LangChar125GlobalRoute: typeof Char123LangChar125GlobalRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
   Char123LangChar125LuckyMoneyRoute: typeof Char123LangChar125LuckyMoneyRoute
@@ -994,11 +1033,14 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125HeritagePayRoute: typeof Char123LangChar125HeritagePayRoute
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
   Char123LangChar125LogoIdRoute: typeof Char123LangChar125LogoIdRoute
+  Char123LangChar125LogosGlobalRoute: typeof Char123LangChar125LogosGlobalRoute
+  Char123LangChar125LogosTechRoute: typeof Char123LangChar125LogosTechRoute
   Char123LangChar125SponsorDoneRoute: typeof Char123LangChar125SponsorDoneRoute
   Char123LangChar125SponsorPayRoute: typeof Char123LangChar125SponsorPayRoute
   Char123LangChar125TechIdRoute: typeof Char123LangChar125TechIdRoute
   Char123LangChar125HeritageIndexRoute: typeof Char123LangChar125HeritageIndexRoute
   Char123LangChar125IconsIndexRoute: typeof Char123LangChar125IconsIndexRoute
+  Char123LangChar125LogosIndexRoute: typeof Char123LangChar125LogosIndexRoute
   Char123LangChar125IconsProvinceSlugRoute: typeof Char123LangChar125IconsProvinceSlugRoute
   Char123LangChar125TechCategorySlugRoute: typeof Char123LangChar125TechCategorySlugRoute
 }
@@ -1013,7 +1055,6 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125CommissionRoute: Char123LangChar125CommissionRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
-    Char123LangChar125GlobalRoute: Char123LangChar125GlobalRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
     Char123LangChar125LuckyMoneyRoute: Char123LangChar125LuckyMoneyRoute,
@@ -1035,11 +1076,14 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125HeritagePayRoute: Char123LangChar125HeritagePayRoute,
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,
     Char123LangChar125LogoIdRoute: Char123LangChar125LogoIdRoute,
+    Char123LangChar125LogosGlobalRoute: Char123LangChar125LogosGlobalRoute,
+    Char123LangChar125LogosTechRoute: Char123LangChar125LogosTechRoute,
     Char123LangChar125SponsorDoneRoute: Char123LangChar125SponsorDoneRoute,
     Char123LangChar125SponsorPayRoute: Char123LangChar125SponsorPayRoute,
     Char123LangChar125TechIdRoute: Char123LangChar125TechIdRoute,
     Char123LangChar125HeritageIndexRoute: Char123LangChar125HeritageIndexRoute,
     Char123LangChar125IconsIndexRoute: Char123LangChar125IconsIndexRoute,
+    Char123LangChar125LogosIndexRoute: Char123LangChar125LogosIndexRoute,
     Char123LangChar125IconsProvinceSlugRoute:
       Char123LangChar125IconsProvinceSlugRoute,
     Char123LangChar125TechCategorySlugRoute:
