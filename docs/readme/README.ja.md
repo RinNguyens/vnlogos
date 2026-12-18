@@ -205,7 +205,7 @@ HTML を貼り付けて使うお店向けに、決済ロゴを並べたストリ
 
 vnlogos は無料で、広告もありません。ラインアイコンと料理はすべて手描きです。支援は、さらに多くのイラストとロゴ、そしてデータを正しく保つための時間に使われます。寄付の方法と、お金をかけずに手伝う方法(スター、シェア、ロゴのリクエスト)は [vnlogos.com/sponsor](https://vnlogos.com/ja/sponsor/) にあります。
 
-<a href="https://vnlogos.com/ja/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="vnlogos のスポンサー"></a>
+<a href="https://vnlogos.com/ja/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos のスポンサー"></a>
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
   <picture>

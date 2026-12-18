@@ -205,7 +205,7 @@ curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # 按名称查
 
 vnlogos 免费，没有广告。每个线性图标和菜品都是手绘的；你的支持会用来画更多图标、收录更多 Logo，以及花时间保证数据准确。赞助方式，以及不花钱的帮忙方式（点星、分享、请求 Logo），都在 [vnlogos.com/sponsor](https://vnlogos.com/zh/sponsor/) 上。
 
-<a href="https://vnlogos.com/zh/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="vnlogos 赞助者"></a>
+<a href="https://vnlogos.com/zh/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos 赞助者"></a>
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
   <picture>

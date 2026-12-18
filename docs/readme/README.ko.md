@@ -205,7 +205,7 @@ HTML을 붙여 넣는 쇼핑몰이라면 결제 스트립을 이미지 하나로
 
 vnlogos는 무료이며 광고가 없습니다. 라인 아이콘과 음식은 모두 손으로 그립니다. 후원금은 더 많은 그림과 로고, 그리고 데이터를 정확하게 유지하는 시간에 쓰입니다. 후원 방법과 무료로 돕는 방법(스타, 공유, 로고 요청)은 [vnlogos.com/sponsor](https://vnlogos.com/ko/sponsor/)에 있습니다.
 
-<a href="https://vnlogos.com/ko/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="vnlogos 후원사"></a>
+<a href="https://vnlogos.com/ko/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos 후원사"></a>
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
   <picture>

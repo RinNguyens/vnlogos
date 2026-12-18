@@ -205,7 +205,7 @@ Rất hoan nghênh bạn thêm ngân hàng, thương hiệu mới hoặc gửi f
 
 vnlogos miễn phí và không có quảng cáo. Mọi line icon và món ăn đều được vẽ tay; tiền ủng hộ dùng để vẽ thêm hình, thêm logo và có thời gian giữ dữ liệu luôn đúng. Các cách ủng hộ, và cả những cách giúp không tốn tiền (thả sao, chia sẻ, gửi yêu cầu logo), đều có ở [vnlogos.com/sponsor](https://vnlogos.com/vi/sponsor/).
 
-<a href="https://vnlogos.com/vi/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg" alt="Nhà tài trợ vnlogos"></a>
+<a href="https://vnlogos.com/vi/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Nhà tài trợ vnlogos"></a>
 
 <a href="https://star-history.com/#RinNguyens/vnlogos&Date">
   <picture>
