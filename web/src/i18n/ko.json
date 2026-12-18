@@ -382,11 +382,7 @@
  "Code": "코드",
  "Transfer": "송금",
  "Your card": "내 카드",
- "Light": "라이트",
  "Dark": "다크",
- "Same as device": "기기 설정과 같게",
- "Theme: {0}": "테마: {0}",
- "Theme": "테마",
  "Account": "계좌",
  "Name": "예금주",
  "Amount": "금액",
@@ -1455,5 +1451,7 @@
  "Three-colour bean dessert": "삼색 콩 디저트",
  "Cylindrical sticky rice cake": "원통형 찹쌀떡",
  "Iced coffee with condensed milk": "연유를 넣은 아이스커피",
- "Mixed rice paper salad": "라이스페이퍼 무침"
+ "Mixed rice paper salad": "라이스페이퍼 무침",
+ "Switch to light theme": "라이트 테마로 바꾸기",
+ "Switch to dark theme": "다크 테마로 바꾸기"
 }

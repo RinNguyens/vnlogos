@@ -1,7 +1,8 @@
-// Dark (lacquer) by default. The header's theme menu picks light, dark, or "system", which follows
-// the device's light or dark setting and keeps following it. The pick is remembered under "vn-theme",
-// the same key the old site used. The class on <html> (and data-theme-pick, which the menu's icon
-// reads) is set before paint by an inline script in __root.tsx, so there is no flash.
+// Dark (lacquer) by default. The header's theme button flips between light and dark. The old menu
+// could also pick "system", which follows the device's light or dark setting; a pick of it left in a
+// browser keeps working until the next click. The pick is remembered under "vn-theme", the same key
+// the old site used. The class on <html> (which the button's icon reads) is set before paint by an
+// inline script in __root.tsx, so there is no flash.
 import { useEffect, useState } from "react"
 
 export type Theme = "dark" | "light"

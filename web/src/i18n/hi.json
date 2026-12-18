@@ -382,11 +382,7 @@
  "Code": "कोड",
  "Transfer": "ट्रांसफ़र",
  "Your card": "आपका कार्ड",
- "Light": "लाइट",
  "Dark": "डार्क",
- "Same as device": "डिवाइस के अनुसार",
- "Theme: {0}": "थीम: {0}",
- "Theme": "थीम",
  "Account": "खाता",
  "Name": "नाम",
  "Amount": "राशि",
@@ -1455,5 +1451,7 @@
  "Three-colour bean dessert": "तीन रंगों वाली बीन्स की मिठाई",
  "Cylindrical sticky rice cake": "बेलनाकार चिपचिपे चावल का केक",
  "Iced coffee with condensed milk": "गाढ़े दूध वाली आइस्ड कॉफ़ी",
- "Mixed rice paper salad": "मिली-जुली राइस पेपर सलाद"
+ "Mixed rice paper salad": "मिली-जुली राइस पेपर सलाद",
+ "Switch to light theme": "लाइट थीम पर जाएँ",
+ "Switch to dark theme": "डार्क थीम पर जाएँ"
 }
