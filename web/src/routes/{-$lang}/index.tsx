@@ -19,10 +19,11 @@ import { MarginNotes, type MarginNote } from "@/components/site/margin-note"
 import { LotusDivider } from "@/components/sen/lotus-divider"
 import { ReadingProgress } from "@/components/sen/reading-progress"
 import { ALL, banks, brands, dishes, lineCount } from "@/lib/data"
-import { tFor } from "@/lib/i18n"
+import { toLang, tFor } from "@/lib/i18n"
 import { seo, siteLd } from "@/lib/seo"
 
 // Hand-written hints in the margin, beside the parts of the page that do something when touched.
+// i18n
 const NOTES: MarginNote[] = [
   { at: "#hero-find", side: "left", arrow: "down", dy: -66, en: "try a café, a dish or a bank", vi: "gõ thử tên quán, món hay ngân hàng" },
   { at: ".hm-drum", side: "right", arrow: "up", dy: 150, en: "tap the drum to sound it", vi: "gõ lên mặt trống xem" },
@@ -30,7 +31,7 @@ const NOTES: MarginNote[] = [
 
 export const Route = createFileRoute("/{-$lang}/")({
   head: ({ params }) => {
-    const lang = params.lang === "vi" ? "vi" : "en"
+    const lang = toLang(params.lang)
     const t = tFor(lang)
     const description = t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
     return seo({

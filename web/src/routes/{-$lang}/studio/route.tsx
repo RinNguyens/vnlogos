@@ -4,6 +4,7 @@
 import { useEffect, useRef } from "react"
 import { Outlet, createFileRoute, useRouterState } from "@tanstack/react-router"
 import { StudioRail, StudioSidebar, StudioStrip } from "@/components/studio/bits"
+import { stripLang } from "@/lib/i18n"
 
 // Studio is hidden: no link in the site header, and search engines are told to stay out.
 export const Route = createFileRoute("/{-$lang}/studio")({
@@ -16,7 +17,7 @@ function StudioLayout() {
   const page = useRef<HTMLDivElement>(null)
   // The router restores the window's scroll; this pane is not the window, so a new page starts at its top.
   useEffect(() => { page.current?.scrollTo(0, 0) }, [pathname])
-  const catalogue = /^(\/vi)?\/studio\/?$/.test(pathname)
+  const catalogue = /^\/studio\/?$/.test(stripLang(pathname))
   return (
     <div className="mx-auto flex w-full max-w-[1680px] lg:h-[calc(100dvh-3.75rem-1px)] lg:overflow-hidden">
       <StudioSidebar />

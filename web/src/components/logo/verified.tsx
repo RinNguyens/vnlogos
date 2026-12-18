@@ -4,18 +4,17 @@
 import { BadgeCheckIcon } from "lucide-react"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import type { Verified } from "@/lib/data"
-import { useT } from "@/lib/i18n"
+import { LOCALE, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-/** "2026-12-12" → "12/12/2026" in Vietnamese, "12 Dec 2026" in English. Read as a date in UTC, so every clock agrees. */
-const day = (d: string, vi: boolean) =>
-  new Date(`${d}T00:00:00Z`).toLocaleDateString(vi ? "vi-VN" : "en-GB", { timeZone: "UTC", day: vi ? "2-digit" : "numeric", month: vi ? "2-digit" : "short", year: "numeric" })
+/** "2026-12-12" → "12/12/2026" in Vietnamese, "12 Dec 2026" in English, each other language its own way. Read as a date in UTC, so every clock agrees. */
+const day = (d: string, lang: Lang) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString(lang === "en" ? "en-GB" : LOCALE[lang], { timeZone: "UTC", day: lang === "vi" ? "2-digit" : "numeric", month: lang === "vi" ? "2-digit" : "short", year: "numeric" })
 
 /** Beside the official-website pill on a logo page: "Official · verified by GS25 · 12 Dec 2026". */
 export function VerifiedMark({ name, verified }: { name: string; verified: Verified }) {
   const t = useT()
-  const vi = t(false, true)
-  const when = day(verified.date, vi)
+  const when = day(verified.date, useLang())
   return (
     <Tooltip>
       <TooltipTrigger asChild>

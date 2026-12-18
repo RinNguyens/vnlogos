@@ -3,7 +3,8 @@
 // Writes into web/ (all git-ignored):
 //   public/logos/         the logo files, as in the package
 //   public/thumbs/brands/ 128 px brand tiles for grids (sips on macOS, else a copy)
-//   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/)
+//   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), and in svg/tech/
+//                         the tech logos changed since the last release (the rest load from jsDelivr)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json,
 //                         studio/<id>.json, and the logo items in shards, _/<key>.json (worker/registry-shards.js)
 //   public/meta.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, .nojekyll
@@ -37,6 +38,32 @@ mkdirSync(gen, { recursive: true });
 // ---- Files
 cpSync(join(root, "logos"), join(pub, "logos"), { recursive: true });
 writeFileSync(join(pub, "meta.json"), JSON.stringify(meta));
+
+// ---- Tech logos come from jsDelivr: ~2,600 files the site need not hold (Workers Free serves at most
+// 20,000). The site loads them from the npm package of this version, the one the CDN links on the
+// pages name too. Files added or changed since that release are not in it yet: those few are served
+// from public/svg/tech/ until the next release. vnlogos.com/logos/tech/* redirects to the CDN for
+// older links (public/_redirects). Read by web/src/lib/tech-file.ts through site.json.
+rmSync(join(pub, "logos/tech"), { recursive: true, force: true });
+const TECH_CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}/logos/tech/`;
+const techLocal = (() => {
+  const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  const tag = `v${pkg.version}`;
+  try {
+    try { git("rev-parse", "--verify", "--quiet", `refs/tags/${tag}`); }
+    catch { git("fetch", "--depth=1", "--no-tags", "origin", `refs/tags/${tag}:refs/tags/${tag}`); }
+    const changed = git("diff", "--name-only", "--no-renames", "--diff-filter=AMR", tag, "--", "logos/tech").split("\n");
+    const added = git("ls-files", "--others", "--exclude-standard", "--", "logos/tech").split("\n");
+    return [...changed, ...added].filter(Boolean).map((f) => f.slice("logos/tech/".length));
+  } catch {
+    // No release tag to compare with: every file stays here, which the file count in pages.yml will catch.
+    console.warn(`web-assets: no git tag ${tag}, so every tech logo is served from vnlogos.com`);
+    return readdirSync(join(root, "logos/tech"));
+  }
+})().sort();
+mkdirSync(join(pub, "svg/tech"), { recursive: true });
+for (const f of techLocal) cpSync(join(root, "logos/tech", f), join(pub, "svg/tech", f));
+const techUrl = (file) => (techLocal.includes(file) ? `${SITE}svg/tech/${file}` : `${TECH_CDN}${file}`);
 
 writeFileSync(join(pub, ".nojekyll"), "");
 
@@ -107,10 +134,12 @@ const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits
 // So does the Di sản payment page (/heritage/pay/), which only makes sense with a pack or an order in its link,
 // and the order page (/order/), which only opens with an order's code and token in its link,
 // and the account page (/account/), which fills in only for someone signed in.
+// The sponsor card's payment and set-up pages (/sponsor/pay/, /sponsor/done/) are noindex too, but every
+// sponsor slot on the site links to them: they must be built, only left out of the sitemap.
 const commissionOpen = JSON.parse(readFileSync(join(root, "web/src/content/commission.json"), "utf8")).open === true;
 // Official brand pages (/claim/) stay hidden until `open` in web/src/content/claim.json.
 const claimOpen = JSON.parse(readFileSync(join(root, "web/src/content/claim.json"), "utf8")).open === true;
-const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["commission/"]), "commission/pay/", "heritage/pay/", "order/", "account/", ...(claimOpen ? [] : ["claim/"])];
+const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["commission/"]), "commission/pay/", "heritage/pay/", "sponsor/pay/", "sponsor/done/", "order/", "account/", ...(claimOpen ? [] : ["claim/"])];
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 
@@ -128,7 +157,10 @@ const techCatPages = techCategories.map((c) => [`tech/category/${c.slug}/`, tech
 const provincePages = [...new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province))].map((p) => [`icons/province/${p}/`, lines.filter((l) => l.province === p).length]);
 for (const [p, n] of [...techCatPages, ...provincePages]) if (n < 3) thin.add(p);
 
-// ---- Sitemap and robots: every page in English and in Vietnamese.
+// ---- Sitemap and robots: every page in English and in Vietnamese, and in Korean, Japanese, Chinese,
+// French and Hindi too but for the paths in web/src/i18n/duo-only.json (Tech, Studio, private pages).
+const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"), "utf8"));
+const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
 const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
   "vietnam/", "logos/", "logos/global/", "logos/tech/",
@@ -139,7 +171,7 @@ const pictures = new Map([
   ...brands.map((b) => [`logo/${b.id}/`, svgMap[`brands/${b.id}`] ?? `logos/${b.logo.file}`]),
   ...dishes.map((d) => [`logo/${d.id}/`, `logos/${d.logos.icon.file}`]),
   ...lines.map((l) => [`icons/${l.id}/`, `logos/${l.logo.file}`]),
-  ...techLogos.map((l) => [`tech/${l.id}/`, `logos/tech/${l.id}.svg`]),
+  ...techLogos.map((l) => [`tech/${l.id}/`, techUrl(`${l.id}.svg`)]),
 ]);
 // <lastmod> for a logo or icon page: the day of the last release that added, redrew or renamed it
 // (data/changes.json), so a crawler comes back to the pages that changed and leaves the others.
@@ -155,9 +187,9 @@ for (const r of JSON.parse(readFileSync(join(root, "data/changes.json"), "utf8")
 }
 const urlEntry = (p, u) => {
   const pic = pictures.get(p), day = lastmod.get(p);
-  return `  <url><loc>${SITE}${u}</loc>${day ? `<lastmod>${day}</lastmod>` : ""}${pic ? `<image:image><image:loc>${SITE}${pic}</image:loc></image:image>` : ""}</url>`;
+  return `  <url><loc>${SITE}${u}</loc>${day ? `<lastmod>${day}</lastmod>` : ""}${pic ? `<image:image><image:loc>${/^https:/.test(pic) ? pic : SITE + pic}</image:loc></image:image>` : ""}</url>`;
 };
-writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), urlEntry(p, `vi/${p}`)]).join("\n")}\n</urlset>\n`);
+writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), ...["vi", ...(wide(p) ? ["ko", "ja", "zh", "fr", "hi"] : [])].map((l) => urlEntry(p, `${l}/${p}`))]).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), robotsTxt(SITE));
 // What vnlogos is, for language models, and the whole catalogue beside it (scripts/llms.mjs).
 const llms = llmsTxt({ site: SITE, meta, heritage, thin });
@@ -248,7 +280,7 @@ ${entries.join("\n")}
 `);
 
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length }));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);

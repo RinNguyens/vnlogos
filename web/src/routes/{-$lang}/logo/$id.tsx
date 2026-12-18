@@ -22,7 +22,7 @@ import {
 } from "@/lib/data"
 import { count, fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
-import { href, tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
@@ -66,18 +66,28 @@ function descOf(lang: Lang, f: Found) {
     return t(`${e.name} (${e.english}) is a dish from ${e.place}, in ${REGION_LONG(lang)[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`,
       `${e.name} là món ăn của ${e.place}, ${REGION_LONG(lang)[e.region]}. vnlogos vẽ món này thành một icon và một con dấu tròn, đều là SVG, sẵn sàng để tải về hoặc thêm vào app React.`)
   }
+  // Each sentence on its own, so a dictionary language translates whole sentences.
   if (f.kind === "bank") {
-    const e = f.e, color = e.logos.color
-    return VI
-      ? `${e.name} là một trong ${banks.length} ngân hàng phát hành thẻ tín dụng ở Việt Nam có trong vnlogos. ${color ? `Logo chữ có dạng ${color.format.toUpperCase()}${e.oneColour ? " và vẽ được bằng một màu bất kỳ" : ""}, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.` : "Chưa có file logo; gói npm sẽ in tên ngân hàng thay vào."}`
-      : `${e.name} is one of ${banks.length} banks in vnlogos that issue credit cards in Vietnam. ${color ? `Its wordmark comes as ${color.format.toUpperCase()}${e.oneColour ? " and draws in any one colour" : ""}, ready to copy, download, or add to a React app as a component.` : "There is no logo file for it yet; the package prints the name instead."}`
+    const e = f.e, color = e.logos.color, fmt = color?.format.toUpperCase()
+    const first = t(`${e.name} is one of ${banks.length} banks in vnlogos that issue credit cards in Vietnam.`, `${e.name} là một trong ${banks.length} ngân hàng phát hành thẻ tín dụng ở Việt Nam có trong vnlogos.`)
+    const file = !color ? t("There is no logo file for it yet; the package prints the name instead.", "Chưa có file logo; gói npm sẽ in tên ngân hàng thay vào.")
+      : e.oneColour ? t(`Its wordmark comes as ${fmt} and draws in any one colour, ready to copy, download, or add to a React app as a component.`, `Logo chữ có dạng ${fmt} và vẽ được bằng một màu bất kỳ, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.`)
+      : t(`Its wordmark comes as ${fmt}, ready to copy, download, or add to a React app as a component.`, `Logo chữ có dạng ${fmt}, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.`)
+    return `${first} ${file}`
   }
   // It starts with the words people search with ("logo HUFLIT"), and says what the file is.
   const e = f.e, short = acronym(e), vector = isVector(f)
   const name = short ? `${short} (${e.name})` : e.name
-  return VI
-    ? `Logo ${name}, nhóm ${catName(lang, e.category).toLowerCase()}: tile vuông ${e.logo.width} px trên màu thương hiệu${vector ? ", có bản SVG vector" : ""}, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.${cuts(f) ? " Tách nền ngay trên trang để lấy PNG nền trong." : ""}`
-    : `The ${short ? `${short} logo (${e.name})` : `${e.name} logo`}, under ${e.category.toLowerCase()}: a ${e.logo.width} px square tile on the brand colour${vector ? ", with an SVG vector" : ""}, ready to copy, download, or add to a React app as a component.${cuts(f) ? " Take the background out on this page for a PNG with a clear ground." : ""}`
+  const cat = catName(lang, e.category).toLowerCase()
+  const tile = VI ? "" : short
+    ? tr(lang, `The ${short} logo (${e.name}), under ${cat}`)
+    : tr(lang, `The ${e.name} logo, under ${cat}`)
+  const lede = VI
+    ? `Logo ${name}, nhóm ${cat}: tile vuông ${e.logo.width} px trên màu thương hiệu${vector ? ", có bản SVG vector" : ""}, sẵn sàng để chép, tải về, hoặc thêm vào app React dạng component.`
+    : vector ? tr(lang, `${tile}: a ${e.logo.width} px square tile on the brand colour, with an SVG vector, ready to copy, download, or add to a React app as a component.`)
+    : tr(lang, `${tile}: a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.`)
+  const cut = !cuts(f) ? "" : t(" Take the background out on this page for a PNG with a clear ground.", " Tách nền ngay trên trang để lấy PNG nền trong.")
+  return lede + cut
 }
 
 export const Route = createFileRoute("/{-$lang}/logo/$id")({
@@ -87,7 +97,7 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     return { kind: f.kind }
   },
   head: ({ params }) => {
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const t = tFor(lang)
     const f = find(params.id)
     if (!f) return {}
@@ -408,7 +418,7 @@ function DishPage({ e }: { e: Dish }) {
       </div>
       <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{variants.find(([k]) => k === variant)?.[1]}</span>}>
         <PngExport onSave={savePngAt} preview={<img src={`/${src}`} alt="" className="size-full object-contain" />} />
-        <FileRow id={e.id} files={[{ label: "Icon SVG", src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
+        <FileRow id={e.id} files={[{ label: t("Icon SVG", "Icon SVG"), src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
       </Panel>
       <Near title={t(`More dishes from ${REGION_LONG(lang)[e.region]}`, `Thêm món ${REGION_LONG(lang)[e.region]}`)} more={t("All dishes", "Mọi món")} to={dishesHref} list={near} />
       <AboutPanel title={t(`About the ${e.name} icon`, `Về icon ${e.name}`)} use={useLine(t, e.id)}

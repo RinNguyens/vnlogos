@@ -16,7 +16,7 @@ import {
 import { detailById, type EditionDetail } from "@/content/heritage-detail"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/{-$lang}/heritage/$id")({
     if (!editionById.has(params.id)) throw notFound()
   },
   head: ({ params }) => {
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const e = editionById.get(params.id)
     if (!e) return {}
     return seo({

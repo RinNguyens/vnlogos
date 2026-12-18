@@ -4,8 +4,9 @@
 import { createFileRoute } from "@tanstack/react-router"
 import { BRAND_TABS } from "@/components/logos/catalog"
 import { LogosPage, logosHead } from "@/components/logos/page"
+import { toLang } from "@/lib/i18n"
 
 export const Route = createFileRoute("/{-$lang}/logos/global")({
-  head: ({ params }) => logosHead(params.lang === "vi" ? "vi" : "en", "global", BRAND_TABS.global),
+  head: ({ params }) => logosHead(toLang(params.lang), "global", BRAND_TABS.global),
   component: () => <LogosPage tab="global" data={BRAND_TABS.global} />,
 })

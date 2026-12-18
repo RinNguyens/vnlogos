@@ -1,6 +1,9 @@
-// <head> for a page: title, description, canonical, hreflang pair and Open Graph.
+// <head> for a page: title, description, canonical, hreflang alternates and Open Graph.
 import { SITE } from "@/lib/data"
-import type { Lang } from "@/lib/i18n"
+import { LANG_TAG, OG_LOCALE, href, pageLangs, type Lang } from "@/lib/i18n"
+
+/** "logo/vcb/" in a language, as a full address. */
+export const pageUrl = (lang: Lang, path: string) => SITE + href(lang, path).slice(1)
 
 /** Search results show about 160 characters: end on a sentence, else a word, under that. */
 export function snippet(text: string, max = 160) {
@@ -9,6 +12,17 @@ export function snippet(text: string, max = 160) {
   const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "))
   if (stop > max * 0.6) return cut.slice(0, stop + 1)
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,:;·–-]+$/, "") + "…"
+}
+
+/**
+ * Search results cut a title at about 600 px, some 65 Latin letters; Chinese, Japanese and Korean
+ * letters are about twice as wide. A title past that drops its " · vnlogos" ending, which would only
+ * be cut off, so the words that say what the page is stay whole (brand pages already do this).
+ */
+export function fitTitle(title: string, max = 65) {
+  const SUFFIX = " · vnlogos"
+  const width = [...title].reduce((n, c) => n + (/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uffef]/.test(c) ? 2 : 1), 0)
+  return width > max && title.endsWith(SUFFIX) ? title.slice(0, -SUFFIX.length) : title
 }
 
 /** Share cards are this many pixels square (OG_SIZE in scripts/og-cards.mjs). */
@@ -30,7 +44,8 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
   /** Structured data for the page (schema.org), written as a <script type="application/ld+json">. */
   ld?: Record<string, unknown>
 }) {
-  const self = lang === "vi" ? `vi/${path}` : path
+  const langs = pageLangs(path)
+  title = fitTitle(title)
   const card = image.endsWith(".svg") ? "assets/drum-og.png" : image
   const meta = [
     { title },
@@ -40,20 +55,19 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
     { property: "og:site_name", content: "vnlogos" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:url", content: `${SITE}${self}` },
+    { property: "og:url", content: pageUrl(lang, path) },
     { property: "og:image", content: `${SITE}${card}` },
     ...(card.startsWith("og/") ? [{ property: "og:image:width", content: String(OG_SIZE) }, { property: "og:image:height", content: String(OG_SIZE) }] : []),
     { property: "og:image:alt", content: title },
-    { property: "og:locale", content: lang === "vi" ? "vi_VN" : "en_US" },
-    { property: "og:locale:alternate", content: lang === "vi" ? "en_US" : "vi_VN" },
+    { property: "og:locale", content: OG_LOCALE[lang] },
+    ...langs.filter((l) => l !== lang).map((l) => ({ property: "og:locale:alternate", content: OG_LOCALE[l] })),
     { name: "twitter:card", content: "summary" },
     ...(ld && !noindex ? [{ "script:ld+json": { "@context": "https://schema.org", ...ld } }] : []),
   ]
   const links = noindex ? [] : [
-    { rel: "canonical", href: `${SITE}${self}` },
-    { rel: "alternate", hrefLang: "en", href: `${SITE}${path}` },
-    { rel: "alternate", hrefLang: "vi", href: `${SITE}vi/${path}` },
-    { rel: "alternate", hrefLang: "x-default", href: `${SITE}${path}` },
+    { rel: "canonical", href: pageUrl(lang, path) },
+    ...langs.map((l) => ({ rel: "alternate", hrefLang: LANG_TAG[l], href: pageUrl(l, path) })),
+    { rel: "alternate", hrefLang: "x-default", href: pageUrl("en", path) },
   ]
   return { meta, links }
 }
@@ -69,11 +83,11 @@ const WEBSITE = { "@type": "WebSite", name: "vnlogos", url: SITE }
 export function imageLd({ lang, path, name, description, image, own = false }: {
   lang: Lang; path: string; name: string; description: string; image: string; own?: boolean
 }) {
-  const page = `${SITE}${lang === "vi" ? "vi/" : ""}${path}`
+  const page = pageUrl(lang, path)
   return {
     "@type": "ImageObject",
-    name, description: snippet(description, 300), contentUrl: `${SITE}${image.replace(/^\//, "")}`, url: page,
-    encodingFormat: image.endsWith(".svg") ? "image/svg+xml" : "image/png", inLanguage: lang === "vi" ? "vi" : "en",
+    name, description: snippet(description, 300), contentUrl: /^https?:\/\//.test(image) ? image : `${SITE}${image.replace(/^\//, "")}`, url: page,
+    encodingFormat: image.endsWith(".svg") ? "image/svg+xml" : "image/png", inLanguage: LANG_TAG[lang],
     isPartOf: WEBSITE,
     ...(own && {
       creator: { "@type": "Organization", name: "vnlogos", url: SITE }, creditText: "vnlogos", copyrightNotice: "vnlogos · MIT",
@@ -85,16 +99,15 @@ export function imageLd({ lang, path, name, description, image, own = false }: {
 /** For the home page: the site's name (Google shows it above the result) and who makes it. */
 export const siteLd = (description: string) => ({
   "@graph": [
-    { ...WEBSITE, "@id": `${SITE}#site`, alternateName: "vnlogos.com", description, inLanguage: ["en", "vi"], publisher: { "@id": `${SITE}#org` } },
+    { ...WEBSITE, "@id": `${SITE}#site`, alternateName: "vnlogos.com", description, inLanguage: Object.values(LANG_TAG), publisher: { "@id": `${SITE}#org` } },
     { "@type": "Organization", "@id": `${SITE}#org`, name: "vnlogos", url: SITE, logo: `${SITE}assets/drum-og.png`, sameAs: ["https://github.com/RinNguyens/vnlogos", "https://www.npmjs.com/package/vnlogos"] },
   ],
 })
 
 /** schema.org BreadcrumbList from the home page down: [name, site path] pairs, the page itself last. */
 export function breadcrumbLd(lang: Lang, trail: [string, string][]) {
-  const pre = lang === "vi" ? "vi/" : ""
   return {
     "@type": "BreadcrumbList",
-    itemListElement: [["vnlogos", ""] as [string, string], ...trail].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${pre}${path}` })),
+    itemListElement: [["vnlogos", ""] as [string, string], ...trail].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: pageUrl(lang, path) })),
   }
 }

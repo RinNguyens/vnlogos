@@ -14,19 +14,17 @@ import phin from "../../../../skills/vn-logo/assets/vi-du/logo.json"
 import { CodeBlock, PmTabs, RUN } from "@/components/site/code"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO } from "@/lib/data"
-import { useT } from "@/lib/i18n"
+import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/skills")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "skills/",
-      title: vi ? "Agent Skills vẽ Việt Nam cho đúng: icon, logo, chuyển động · vnlogos" : "Agent Skills that draw Vietnam right: icons, logos, motion · vnlogos",
-      description: vi
-        ? "Bốn Agent Skill mã nguồn mở cho Claude Code, Codex, Cursor: tìm logo vnlogos, vẽ icon đúng văn hoá từng vùng miền, làm logo từ câu chuyện thật kèm cả bộ nhận diện, cho line icon chuyển động bằng SVG và CSS."
-        : "Four open Agent Skills for Claude Code, Codex and Cursor: find vnlogos logos, draw culturally accurate Vietnamese icons, make a logo from a real story with its whole identity kit, and animate line icons with SVG and CSS.",
+      lang: toLang(params.lang), path: "skills/",
+      title: t("Agent Skills that draw Vietnam right: icons, logos, motion · vnlogos", "Agent Skills vẽ Việt Nam cho đúng: icon, logo, chuyển động · vnlogos"),
+      description: t("Four open Agent Skills for Claude Code, Codex and Cursor: find vnlogos logos, draw culturally accurate Vietnamese icons, make a logo from a real story with its whole identity kit, and animate line icons with SVG and CSS.", "Bốn Agent Skill mã nguồn mở cho Claude Code, Codex, Cursor: tìm logo vnlogos, vẽ icon đúng văn hoá từng vùng miền, làm logo từ câu chuyện thật kèm cả bộ nhận diện, cho line icon chuyển động bằng SVG và CSS."),
     })
   },
   component: Skills,

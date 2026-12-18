@@ -13,7 +13,7 @@ import { DayChart, ddmm, type Point } from "@/components/home/pulse"
 import { FRAME } from "@/components/logo/parts"
 import { SiteLink } from "@/components/site/site-link"
 import { site } from "@/lib/data"
-import { useLang, useT, type Lang } from "@/lib/i18n"
+import { useLang, useT, type Lang, tFor, toLang, LOCALE } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -47,18 +47,16 @@ function fromSnapshot(): Open {
 
 export const Route = createFileRoute("/{-$lang}/open")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "open/",
-      title: vi ? "Số liệu mở: lượt xem, lượt tải và sao GitHub của vnlogos · vnlogos" : "Open numbers: vnlogos views, downloads and GitHub stars · vnlogos",
-      description: vi
-        ? "Lượt xem trang, IP duy nhất, lượt copy và tải logo trên vnlogos.com trong 30 ngày qua, cùng lượt tải npm, jsDelivr, PyPI và số sao GitHub. Cập nhật mỗi ngày, kèm nguồn của từng con số."
-        : "Page views, unique IPs, copies and logo downloads on vnlogos.com over the last 30 days, with npm, jsDelivr and PyPI downloads and GitHub stars. Updated daily, with the source of every number.",
+      lang: toLang(params.lang), path: "open/",
+      title: t("Open numbers: vnlogos views, downloads and GitHub stars · vnlogos", "Số liệu mở: lượt xem, lượt tải và sao GitHub của vnlogos · vnlogos"),
+      description: t("Page views, unique IPs, copies and logo downloads on vnlogos.com over the last 30 days, with npm, jsDelivr and PyPI downloads and GitHub stars. Updated daily, with the source of every number.", "Lượt xem trang, IP duy nhất, lượt copy và tải logo trên vnlogos.com trong 30 ngày qua, cùng lượt tải npm, jsDelivr, PyPI và số sao GitHub. Cập nhật mỗi ngày, kèm nguồn của từng con số."),
       ld: {
         "@type": "Dataset",
-        name: vi ? "Số liệu mở của vnlogos" : "vnlogos open numbers",
-        description: vi ? "Tổng theo ngày: lượt xem trang, IP duy nhất, lượt copy, lượt tải, jsDelivr, npm, PyPI, sao GitHub." : "Daily totals: page views, unique IPs, copies, downloads, jsDelivr, npm, PyPI, GitHub stars.",
-        url: `https://vnlogos.com/${vi ? "vi/" : ""}open/`,
+        name: t("vnlogos open numbers", "Số liệu mở của vnlogos"),
+        description: t("Daily totals: page views, unique IPs, copies, downloads, jsDelivr, npm, PyPI, GitHub stars.", "Tổng theo ngày: lượt xem trang, IP duy nhất, lượt copy, lượt tải, jsDelivr, npm, PyPI, sao GitHub."),
+        url: `https://vnlogos.com/${t("", "vi/")}open/`,
         isAccessibleForFree: true,
         distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: "https://vnlogos.com/api/open.json" },
       },
@@ -70,7 +68,7 @@ export const Route = createFileRoute("/{-$lang}/open")({
 function OpenNumbers() {
   const t = useT()
   const lang = useLang()
-  const locale = lang === "vi" ? "vi-VN" : "en-US"
+  const locale = LOCALE[lang]
   const [data, setData] = useState<Open>(fromSnapshot)
   const [state, setState] = useState<"loading" | "live" | "failed">("loading")
   const [seen, setSeen] = useState(false)
@@ -184,7 +182,7 @@ function OpenNumbers() {
 }
 
 function Status({ state, data, lang }: { state: "loading" | "live" | "failed"; data: Open; lang: Lang }) {
-  const t = (en: string, vi: string) => (lang === "vi" ? vi : en)
+  const t = tFor(lang)
   // Written out by hand, so the prerendered page and the browser agree whatever the locale.
   const at = `${data.generated.slice(11, 16)}, ${ddmm(data.generated.slice(0, 10))}`
   if (data.sample) return <span className="rounded-full border border-gold/40 px-2 py-0.5 text-gold">{t("Made-up numbers from wrangler dev", "Số bịa khi chạy wrangler dev")}</span>

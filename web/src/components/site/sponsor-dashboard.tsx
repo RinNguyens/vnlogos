@@ -21,7 +21,6 @@ const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00
 
 export function SponsorDashboard({ st, k, onEdit, reload }: { st: Status; k: Key; onEdit: () => void; reload: () => void }) {
   const t = useT()
-  const vi = useLang() === "vi"
   const card = st.sponsor!
   const day = todayVn()
   const ended = card.status === "live" && card.to < day
@@ -71,7 +70,7 @@ export function SponsorDashboard({ st, k, onEdit, reload }: { st: Status; k: Key
       <KeepLink code={k.code} token={k.token} className="max-w-[40em]" />
       {card.status !== "off" && <OffPanel k={k} reload={reload} />}
       <p className="text-[13px] text-muted-foreground">
-        {vi ? "Cần giúp gì? " : "Need a hand? "}
+        {t("Need a hand? ", "Cần giúp gì? ")}
         <SiteLink to="sponsor/" className="underline underline-offset-2">{t("Sponsor page", "Trang tài trợ")}</SiteLink>
       </p>
     </div>
@@ -146,7 +145,6 @@ function StatsPanel({ stats }: { stats: Stats }) {
 
 function RenewPanel({ k, st, ended, reload }: { k: Key; st: Status; ended: boolean; reload: () => void }) {
   const t = useT()
-  const vi = useLang() === "vi"
   const [order, setOrder] = useState<Renewal | null>(st.renewal ?? null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
@@ -203,7 +201,7 @@ function RenewPanel({ k, st, ended, reload }: { k: Key; st: Status; ended: boole
           <button type="button" disabled={busy} onClick={start}
             className="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 disabled:opacity-60">
             {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : <RefreshCwIcon className="size-4" aria-hidden="true" />}
-            {vi ? `Gia hạn ${card.days} ngày · ${vnd(card.vnd)}` : `Renew ${card.days} days · ${vnd(card.vnd)}`}
+            {t(`Renew ${card.days} days · ${vnd(card.vnd)}`, `Gia hạn ${card.days} ngày · ${vnd(card.vnd)}`)}
           </button>
         </div>
       )}
@@ -217,7 +215,6 @@ function RenewPanel({ k, st, ended, reload }: { k: Key; st: Status; ended: boole
 function PacksPanel({ k, st, off, reload }: { k: Key; st: Status; off: boolean; reload: () => void }) {
   const t = useT()
   const lang = useLang()
-  const vi = lang === "vi"
   const packs = st.packs!
   const picked = new Set(packs.picked.map((p) => p.id))
   const room = packs.limit - packs.picked.length
@@ -258,7 +255,7 @@ function PacksPanel({ k, st, off, reload }: { k: Key; st: Status; off: boolean; 
               <div className="grid gap-2 p-3">
                 <span className="grid">
                   <b className="truncate text-[13.5px] font-semibold">{e.name}</b>
-                  <span className="font-mono text-[11px] text-muted-foreground">{batchName(lang, e)} · {e.icons.length} icon · {e.seals.length} {vi ? "dấu" : "seals"}</span>
+                  <span className="font-mono text-[11px] text-muted-foreground">{batchName(lang, e)} · {e.icons.length} icon · {e.seals.length} {t("seals", "dấu")}</span>
                 </span>
                 {mine ? (
                   <a href={packUrl(k.code, k.token, e.id)} download className="flex h-8 items-center justify-center gap-1.5 rounded-lg bg-gold/15 text-[12.5px] font-medium text-gold transition-colors hover:bg-gold/25">
@@ -291,9 +288,9 @@ function PacksPanel({ k, st, off, reload }: { k: Key; st: Status; off: boolean; 
 function BadgePanel() {
   const t = useT()
   const [vi, setVi] = useState(useLang() === "vi")
-  const src = `https://vnlogos.com/sponsor/${vi ? "badge-vi" : "badge"}.svg`
-  const alt = vi ? "Nhà tài trợ vnlogos" : "Sponsor of vnlogos"
-  const page = `https://vnlogos.com/${vi ? "vi/" : ""}sponsor/`
+  const src = `https://vnlogos.com/sponsor/${t("badge", "badge-vi")}.svg`
+  const alt = t("Sponsor of vnlogos", "Nhà tài trợ vnlogos")
+  const page = `https://vnlogos.com/${t("", "vi/")}sponsor/`
   const html = `<a href="${page}"><img src="${src}" alt="${alt}" width="156" height="28"></a>`
   const md = `[![${alt}](${src})](${page})`
   return (
@@ -308,7 +305,7 @@ function BadgePanel() {
       }>
       <div className="grid items-start gap-5 md:grid-cols-[200px_minmax(0,1fr)]">
         <div className="grid gap-3">
-          <img src={`/sponsor/${vi ? "badge-vi" : "badge"}.svg`} alt={alt} width={156} height={28} />
+          <img src={`/sponsor/${t("badge", "badge-vi")}.svg`} alt={alt} width={156} height={28} />
           <p className="text-[12.5px] leading-relaxed text-muted-foreground">{t("For your site's footer or your README. It links to the sponsor page.", "Cho chân trang web hoặc README của bạn. Bấm vào dẫn tới trang tài trợ.")}</p>
         </div>
         <div className="grid gap-3">

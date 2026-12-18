@@ -12,7 +12,7 @@ import { CodeTabs, PmRun, paint, type Pane } from "@/components/site/code"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { CDN, REPO } from "@/lib/data"
-import { copyText, count, fileText, saveFile, type Action } from "@/lib/actions"
+import { copyText, count, downloadClick, fileHref, fileText, saveFile, type Action } from "@/lib/actions"
 import { cutFile, svgPng, type CutFile, type CutOptions } from "@/lib/cutout"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -233,7 +233,7 @@ export function useFileText(src: string | null, initial?: string | null) {
   useEffect(() => {
     if (!src || (got && got.src === src)) return
     let live = true
-    fileText(`/${src}`).then((text) => live && setGot({ src, text })).catch(() => { /* keep the link */ })
+    fileText(fileHref(src)).then((text) => live && setGot({ src, text })).catch(() => { /* keep the link */ })
     return () => { live = false }
   }, [src])
   return got && got.src === src ? got.text : null
@@ -275,12 +275,12 @@ export function SvgSource({ id, src, text, onCopy, onDownload }: {
         <span className="truncate font-mono text-xs text-muted-foreground">{file}</span>
         <span className="ml-auto inline-flex gap-0.5">
           <IconAction label={t("Copy SVG", "Chép SVG")} onClick={onCopy}><CopyIcon /></IconAction>
-          <IconAction label={t("Download SVG", "Tải SVG")} href={`/${src}`} download={file} onClick={(e) => { onDownload ? onDownload(e) : count("download", id) }}><DownloadIcon /></IconAction>
+          <IconAction label={t("Download SVG", "Tải SVG")} href={fileHref(src)} download={file} onClick={(e) => { downloadClick(e, file); onDownload ? onDownload(e) : count("download", id) }}><DownloadIcon /></IconAction>
         </span>
       </div>
       <pre className="lg-src min-h-0 flex-1 overflow-auto px-3.5 py-3.5 font-mono text-[11.5px] leading-[1.65] break-all whitespace-pre-wrap text-secondary-foreground">
         {text === null
-          ? <code><a href={`/${src}`} className="underline underline-offset-3">{t(`Open ${file}`, `Mở ${file}`)}</a></code>
+          ? <code><a href={fileHref(src)} className="underline underline-offset-3">{t(`Open ${file}`, `Mở ${file}`)}</a></code>
           : <code dangerouslySetInnerHTML={{ __html: paint(text) }} />}
       </pre>
     </div>
@@ -312,7 +312,7 @@ export function UseBlock({ cli, cliNote, panes, source, downloads, id, onDownloa
           </Button>
         ) : (
           <Button key={d.src} variant="outline" asChild className="h-[34px] gap-[7px] px-3 text-[13px]">
-            <a href={`/${d.src}`} download={d.name ?? d.src.split("/").pop()} onClick={(e) => { onDownload ? onDownload(e, d) : count("download", id) }}>
+            <a href={fileHref(d.src)} download={d.name ?? d.src.split("/").pop()} onClick={(e) => { downloadClick(e, d.name ?? d.src.split("/").pop()!); onDownload ? onDownload(e, d) : count("download", id) }}>
               <DownloadIcon className="size-[15px]" /> {d.label}
             </a>
           </Button>

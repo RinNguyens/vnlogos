@@ -1,0 +1,509 @@
+<div class="frame docs">
+  <aside class="side" id="side" aria-label="Navigation de la documentation">
+    <button class="side-toggle" type="button" aria-expanded="false" aria-controls="side-links">Sur cette page
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+    <div class="side-links" id="side-links">
+      <h5>Démarrer</h5>
+      <a href="#getting-started">Premiers pas</a>
+      <a href="#cli">La CLI npx</a>
+      <a href="#components">Composants</a>
+      <a href="#agents">Agents de code</a>
+      <a href="#mcp">Serveur MCP</a>
+      <h5>Paquet</h5>
+      <a href="#install">Installation</a>
+      <a href="#data">Données</a>
+      <a href="#match">Correspondance des relevés</a>
+      <a href="#files">Fichiers et data URI</a>
+      <a href="#react">Utilitaires React</a>
+      <a href="#vue-svelte">Vue et Svelte</a>
+      <a href="#native">Swift et Android</a>
+      <a href="#python">Python</a>
+      <a href="#vietqr">VietQR</a>
+      <a href="#address">Adresses</a>
+      <a href="#dishes">Plats</a>
+      <a href="#lines">Icônes au trait</a>
+      <a href="#tech">Logos tech</a>
+      <h5>Plus</h5>
+      <a href="#shadcn">Registre shadcn</a>
+      <a href="#cdn">CDN et JSON</a>
+      <a href="#strip">Image de bandeau de paiement</a>
+      <a href="#address-api">Adresses en HTTP</a>
+      <a href="#contributing">Contribuer</a>
+      <a href="#trademarks">Marques déposées</a>
+    </div>
+  </aside>
+
+  <main id="main" class="doc">
+    <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../">vnlogos</a>/<b>Docs</b></nav>
+    <h1>Documentation</h1>
+    <p class="intro">{{COUNT}} logos : {{BANKS}} banques vietnamiennes et {{BRANDS}} marques de commerçants, plus {{DISHES}} plats vietnamiens, {{LINES}} icônes au trait et plus de 1 000 logos tech, pour le web, iOS, Android et Python. Choisissez la méthode qui vous convient.</p>
+
+    <h2 id="getting-started">Premiers pas</h2>
+    <p>Le plus rapide : ajoutez un logo à votre projet React sous forme de composant.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add {{START_ADD}}</pre>
+    <p>Cela écrit {{START_FILES}}. Chaque fichier contient le logo en data URI : il n'y a rien d'autre à copier ni à configurer.{{START_NOTE}}</p>
+    <pre class="x" data-title="page.tsx" data-lang="js">{{START_IMPORTS}}
+
+{{START_TAGS}}</pre>
+    <p>Sur Vue ou Svelte ? La même commande écrit des fichiers <code>.vue</code> ou <code>.svelte</code>, et le paquet a <a href="#vue-svelte">des composants pour les deux</a>. Sur iOS ou Android, utilisez le <a href="#native">paquet Swift ou la bibliothèque Android</a> ; en Python, le <a href="#python">paquet Python</a>. Pour tout le reste, installez le <a href="#install">paquet npm</a> pour les fichiers et les données, ou liez un fichier depuis le <a href="#cdn">CDN</a>. Chaque logo a aussi sa propre page ; trouvez-la avec <kbd>⌘</kbd> <kbd>K</kbd>.</p>
+
+    <h2 id="cli">La CLI npx</h2>
+    <p>Aucune installation nécessaire. Chaque commande fonctionne avec <code>npx</code>, <code>pnpm dlx</code>, <code>yarn dlx</code> et <code>bunx</code>.</p>
+    <table>
+      <thead><tr><th>Commande</th><th>Ce qu'elle fait</th></tr></thead>
+      <tbody>
+        <tr><td><code>vnlogos add &lt;id...&gt;</code></td><td>Écrit dans votre projet un composant React, Vue ou Svelte par logo, icône au trait ou logo tech, selon ce qu'utilise votre <code>package.json</code>. <code>--lines</code> choisit l'icône quand un id est aussi un plat.</td></tr>
+        <tr><td><code>vnlogos list [query]</code></td><td>Liste les id et les noms ; la requête porte aussi sur les provinces. <code>--banks</code>, <code>--brands</code>, <code>--dishes</code>, <code>--lines</code> ou <code>--tech</code> la restreint.</td></tr>
+        <tr><td><code>vnlogos info &lt;id&gt;</code></td><td>Couleurs, graphies des relevés, provinces et chemins des fichiers.</td></tr>
+        <tr><td><code>vnlogos copy &lt;dir&gt;</code></td><td>Copie chaque PNG et SVG dans un dossier, comme <code>public/logos</code>. Les mêmes options que <code>list</code> ne copient qu'un seul type.</td></tr>
+        <tr><td><code>vnlogos skill</code></td><td>Apprend vnlogos à votre agent de code ; voir <a href="#agents">Agents de code</a>.</td></tr>
+        <tr><td><code>vnlogos check [dir]</code></td><td>Trouve les logos ajoutés ou copiés qu'une version plus récente a modifiés, et affiche les commandes pour les mettre à jour ; voir <a href="#check">Garder les logos à jour</a>.</td></tr>
+        <tr><td><code>vnlogos mcp</code></td><td>Lance le serveur MCP pour Claude Code, Cursor et Copilot ; voir <a href="#mcp">Serveur MCP</a>.</td></tr>
+      </tbody>
+    </table>
+    <h3>Options de <code>add</code></h3>
+    <table>
+      <thead><tr><th>Option</th><th>Par défaut</th></tr></thead>
+      <tbody>
+        <tr><td><code>--react</code>, <code>--vue</code>, <code>--svelte</code></td><td>Le framework dont dépend votre <code>package.json</code>, sinon React</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td><code>src/components/logos</code> s'il y a un dossier <code>src</code>, sinon <code>components/logos</code> ; <code>src/lib/components/logos</code> avec SvelteKit</td></tr>
+        <tr><td><code>--js</code></td><td>Écrit du JavaScript (<code>.jsx</code>, ou un fichier <code>.vue</code> ou <code>.svelte</code> sans <code>lang="ts"</code>). Sans <code>tsconfig.json</code>, c'est déjà le comportement par défaut.</td></tr>
+        <tr><td><code>--ts</code></td><td>Écrit du TypeScript même sans <code>tsconfig.json</code>.</td></tr>
+        <tr><td><code>--overwrite</code></td><td>Remplace un fichier qui existe déjà ; sinon il est conservé.</td></tr>
+      </tbody>
+    </table>
+    <pre class="x" data-title="Terminal">npx vnlogos list coffee
+npx vnlogos info phuc-long
+npx vnlogos list --lines "ha noi"
+npx vnlogos copy public/logos --banks</pre>
+    <h3 id="cli-json">JSON pour les scripts</h3>
+    <p><code>list</code> et <code>info</code> acceptent <code>--json</code>. <code>list --json</code> affiche une entrée par ligne : type, id, nom, catégorie, alias, province, présence d'un fichier, et la commande <code>add</code> correspondante. <code>info --json</code> ajoute les couleurs, le site, la description et chaque fichier avec son chemin dans le paquet et une URL jsDelivr épinglée sur la version installée.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos list --tech database --json
+npx vnlogos info vcb tcb --json</pre>
+    <p>Aucun résultat donne un tableau vide. Pour <code>info</code>, un id inconnu sort aussi avec le code 1 et affiche des suggestions sur stderr.</p>
+    <div class="note">Les id sont en minuscules sans accents : <code>phuc-long</code>, <code>bach-hoa-xanh</code>. Les banques utilisent leur code court : <code>vcb</code>, <code>tcb</code>, <code>mbb</code>.</div>
+    <h3 id="check">Garder les logos à jour</h3>
+    <p>Les banques et les marques changent d'identité, et vnlogos redessine alors leurs logos. <code>check</code> parcourt votre projet à la recherche des composants écrits par <code>add</code> et des fichiers écrits par <code>copy</code>, et compare le logo de chacun avec les fichiers de la version que vous lancez. Il ignore <code>node_modules</code>, les dossiers de build et les dossiers dont le nom commence par un point.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos@latest check</pre>
+    <pre class="x" data-title="Output">✗ src/components/logos/vcb.tsx  Vietcombank, from before 0.7.0
+✗ public/logos/banks/bidv.png  BIDV, from before 0.7.0 · now banks/bidv.svg: delete this file once you have the new one
+• src/components/logos/gs25.tsx  changed by hand, not checked
+✓ 12 files up to date with vnlogos 0.7.0
+
+2 out of date. Update with:
+  npx vnlogos@0.7.0 copy public/logos --banks --overwrite
+  npx vnlogos@0.7.0 add vcb --dir src/components/logos --overwrite
+Then delete the file marked “delete” above.</pre>
+    <p>Les fichiers sont reconnus par leur contenu, pas par leur nom : <code>check</code> connaît chaque fichier livré par les versions précédentes, il distingue donc un ancien logo d'un logo que vous avez modifié à la main, qu'il liste sans y toucher. Il affiche une commande par dossier, épinglée sur la version qui a fait la vérification. Un fichier dont le nom a changé (un PNG devenu SVG) et un logo retiré sont signalés pour que vous les supprimiez. Passez un dossier pour ne vérifier que celui-ci, et <code>--json</code> pour obtenir le rapport sous forme de données.</p>
+    <p>Il sort avec le code 1 dès que quelque chose est dépassé : il fonctionne donc comme étape de CI, par exemple <code>- run: npx vnlogos@latest check</code> dans GitHub Actions. Chaque changement, version par version, figure sur la <a href="../changes/">page des changements</a> et dans son <a href="/changes.xml">flux Atom</a>.</p>
+    <div class="note">Lancez-le avec <code>@latest</code>. Un <code>vnlogos</code> installé dans votre projet ne connaît que les versions jusqu'à la sienne.</div>
+
+    <h2 id="components">Composants</h2>
+    <p>Les composants de marques dessinent une tuile carrée ; les composants de banques dessinent le logotype à hauteur fixe.</p>
+    <table>
+      <thead><tr><th>Prop</th><th>S'applique à</th><th>Par défaut</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>size</code></td><td>Marques</td><td><code>40</code></td><td>Côté de la tuile en px.</td></tr>
+        <tr><td><code>radius</code></td><td>Marques</td><td>24 % de size</td><td>Rayon des coins en px.</td></tr>
+        <tr><td><code>height</code></td><td>Banques</td><td><code>24</code></td><td>Hauteur en px ; la largeur suit le logo.</td></tr>
+        <tr><td><code>variant</code></td><td>Banques</td><td><code>"color"</code></td><td><code>"mono"</code> dessine le logo d'une seule couleur via un masque CSS.</td></tr>
+        <tr><td><code>tint</code></td><td>Banques</td><td><code>currentColor</code></td><td>La couleur pour <code>variant="mono"</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Toutes les autres props vont à l'<code>&lt;img&gt;</code> : <code>className</code>, <code>alt</code>, <code>loading</code>, etc. Les logos de banques en couleur sont faits pour des fonds clairs. Sur un fond sombre, utilisez <code>variant="mono"</code> avec une <code>tint</code> claire, ou posez le logo sur une plaque blanche.</p>
+
+    <h2 id="agents">Agents de code</h2>
+    <p>vnlogos fournit une Agent Skill : un court <code>SKILL.md</code> qui dit à Claude Code, Cursor et aux autres agents de code de chercher l'id avec la CLI et d'ajouter le vrai logo, au lieu de deviner un id ou d'en dessiner un.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos skill</pre>
+    <p>Cela écrit <code>.claude/skills/vnlogos/SKILL.md</code> dans votre projet. Demandez « le logo Vietcombank » ou « une icône de phở » et l'agent le trouve avec <code>npx vnlogos list --json</code>.</p>
+    <table>
+      <thead><tr><th>Option</th><th>Ce qu'elle fait</th></tr></thead>
+      <tbody>
+        <tr><td><code>--global</code></td><td>L'installe pour tous les projets, dans <code>~/.claude/skills</code>.</td></tr>
+        <tr><td><code>--dir &lt;path&gt;</code></td><td>Un autre dossier de skills, comme <code>.agents/skills</code> ou <code>.cursor/skills</code>.</td></tr>
+        <tr><td><code>--overwrite</code></td><td>Remplace une copie d'une version précédente.</td></tr>
+      </tbody>
+    </table>
+    <p>Les agents qui utilisent la CLI skills peuvent la prendre directement depuis le dépôt : <code>npx skills add RinNguyens/vnlogos</code>. Les autres compétences du dépôt, pour dessiner des icônes et des logos vietnamiens et les animer, sont sur la <a href="../skills/">page des compétences</a>.</p>
+
+    <h2 id="mcp">Serveur MCP</h2>
+    <p>Pour les outils d'IA qui parlent le Model Context Protocol, le paquet tourne aussi comme serveur MCP. L'outil cherche alors dans vnlogos et ajoute des logos tout seul, sans skill à installer. Il tourne sur votre machine via stdio, ne lit que les données du paquet et ne va jamais en ligne.</p>
+    <pre class="x" data-title="Terminal">claude mcp add vnlogos -- npx -y vnlogos mcp</pre>
+    <p>Cela l'ajoute à Claude Code. Dans Cursor, mettez-le dans <code>.cursor/mcp.json</code> (ou <code>~/.cursor/mcp.json</code> pour tous les projets) :</p>
+    <pre class="x" data-title=".cursor/mcp.json">{
+  "mcpServers": {
+    "vnlogos": { "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Dans VS Code avec Copilot, mettez-le dans <code>.vscode/mcp.json</code> :</p>
+    <pre class="x" data-title=".vscode/mcp.json">{
+  "servers": {
+    "vnlogos": { "type": "stdio", "command": "npx", "args": ["-y", "vnlogos", "mcp"] }
+  }
+}</pre>
+    <p>Les autres clients prennent la même commande : <code>npx -y vnlogos mcp</code>.</p>
+    <table>
+      <thead><tr><th>Outil</th><th>Ce qu'il fait</th></tr></thead>
+      <tbody>
+        <tr><td><code>search</code></td><td>Trouve logos, plats, icônes au trait et logos tech par nom, alias, catégorie ou province, comme <code>vnlogos list</code>. <code>kinds</code> restreint à <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> ou <code>tech</code> ; <code>limit</code> plafonne les résultats (25 par défaut).</td></tr>
+        <tr><td><code>info</code></td><td>Couleurs, alias, provinces, site et fichiers avec leurs URL jsDelivr pour un ou plusieurs id, comme <code>vnlogos info --json</code>.</td></tr>
+        <tr><td><code>add</code></td><td>Écrit des composants React, Vue ou Svelte dans le projet situé à <code>project</code>, comme <code>vnlogos add</code>, et renvoie la ligne d'import. Accepte <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> et <code>lines</code>. C'est le seul outil qui écrit, et il conserve les fichiers déjà présents.</td></tr>
+        <tr><td><code>match</code></td><td>Transforme jusqu'à 50 lignes de relevé de carte, comme « POS GS25 HCM », en la marque derrière chacune et son logo, avec <code>matchBrand()</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Demandez « le logo Techcombank à côté de la carte » ou « des icônes au trait pour Huế » et l'outil appelle <code>search</code>, puis <code>add</code>.</p>
+
+    <h2 id="install">Installer le paquet</h2>
+    <div class="x-tabs"><pre data-tab="npm">npm install vnlogos</pre><pre data-tab="pnpm">pnpm add vnlogos</pre><pre data-tab="yarn">yarn add vnlogos</pre><pre data-tab="bun">bun add vnlogos</pre></div>
+    <p>Node 18 ou plus récent. Aucune dépendance ; React, Vue ou Svelte n'est nécessaire que pour <code>vnlogos/react</code>, <code>vnlogos/vue</code> ou <code>vnlogos/svelte</code>. ESM, CommonJS et les types TypeScript sont inclus.</p>
+
+    <h2 id="data">Données</h2>
+    <pre class="x" data-title="data.ts" data-lang="js">import { brands, banks, getBrand, getBank } from "vnlogos";
+
+getBrand("gs25");
+// { id: "gs25", name: "GS25", mark: "GS25",
+//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   aliases: ["gs 25"], category: "Convenience",
+//   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
+
+getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
+    <table>
+      <thead><tr><th>Champ</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>mark</code></td><td>Un à quatre caractères à dessiner quand il n'y a pas d'image.</td></tr>
+        <tr><td><code>background</code><br><code>foreground</code></td><td>Couleurs de la tuile et du signe, <code>#RRGGBB</code>. Le fond correspond au bord du logo.</td></tr>
+        <tr><td><code>aliases</code></td><td>Les autres façons dont le nom est imprimé sur les tickets et les relevés.</td></tr>
+        <tr><td><code>category</code></td><td>Le type de commerçant.</td></tr>
+        <tr><td><code>color</code><br><code>accent</code></td><td>Les deux couleurs du logo d'une banque.</td></tr>
+        <tr><td><code>bin</code></td><td>L'identifiant NAPAS à six chiffres de la banque, par lequel un code de virement VietQR la désigne. Voir <a href="#vietqr">VietQR</a>.</td></tr>
+        <tr><td><code>logos.color</code></td><td>Le fichier du logo de la banque tel que publié.</td></tr>
+        <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>Pour dessiner un logo de banque d'une seule couleur, utilisez <code>logos.mono ?? logos.color</code> comme masque. <code>mono</code> n'existe que là où le fichier en couleur a un détail qu'un remplissage masquerait. <code>oneColour</code> vaut false quand le fichier repose sur un cadre plein.</td></tr>
+        <tr><td><code>cardsUrl</code></td><td>La page des cartes de crédit de la banque.</td></tr>
+        <tr><td><code>website</code></td><td>La page d'accueil officielle de la marque ou de la banque, vérifiée à la main. Absente là où nous n'avons pas pu en confirmer une.</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="match">Correspondance des relevés</h2>
+    <p><code>matchBrand()</code> trouve la marque dans le nom de commerçant qu'imprime une banque. Les accents et la casse ne comptent pas.</p>
+    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
+
+matchBrand("POS GS25 HCM")?.id;        // "gs25"
+matchBrand("MINISTOP Q.3")?.id;        // "ministop"
+matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
+matchBrand("Corner shop");             // undefined</pre>
+    <ul>
+      <li>Un nom ou un alias doit apparaître en mots entiers : « Bé Mart » ne correspond donc pas à Be.</li>
+      <li>Quand plusieurs marques correspondent, la première dans le texte l'emporte, puis la plus longue.</li>
+      <li>Les alias d'une ou deux lettres ne correspondent qu'au texte entier.</li>
+      <li>Les mots <code>notWith</code> d'une marque l'excluent : <code>"AMAZON PRIME"</code> n'est pas Prime.</li>
+    </ul>
+    <h3 id="match-api">Depuis n'importe quel langage : l'API HTTP</h3>
+    <p>La même correspondance, pour un serveur ou une app qui n'est pas en JavaScript : <code>GET https://vnlogos.com/api/match?q=…</code>. Donnez jusqu'à 50 <code>q</code> ; un seul répond avec son résultat, plusieurs avec <code>{ results }</code> dans le même ordre. Ouvert à tous les sites (CORS), sans clé : chaque adresse a droit à 30 appels par minute, puis <code>429</code> avec <code>Retry-After: 60</code>.</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
+# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
+#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
+    <h3 id="match-batch">Un relevé entier d'un coup</h3>
+    <p>Envoyez en <code>POST</code> un tableau JSON de lignes à la même adresse. La réponse est toujours <code>{ results }</code>, une par ligne dans le même ordre, avec <code>brand</code> à <code>null</code> là où rien n'a correspondu. Les lignes de plus de 200 caractères sont coupées.</p>
+    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
+  -H "Authorization: Bearer $VNLOGOS_KEY" \
+  -H "content-type: application/json" \
+  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
+# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
+#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
+#   {"q":"Corner shop","brand":null}]}</pre>
+    <h3 id="match-keys">Clés d'API</h3>
+    <p>Pour un produit qui envoie des relevés chaque jour, demandez une clé dans une <a href="https://github.com/RinNguyens/vnlogos/issues">issue sur GitHub</a> ; il n'y a pas encore de page d'inscription. Envoyez-la dans l'en-tête <code>Authorization: Bearer</code>, depuis votre serveur, pas depuis une page que n'importe qui peut ouvrir.</p>
+    <table>
+      <tr><th></th><th>Sans clé</th><th>Avec une clé</th></tr>
+      <tr><td>Lignes par appel</td><td>50 (<code>GET</code> ou <code>POST</code>)</td><td>1 000 avec <code>POST</code>, 50 avec <code>GET</code></td></tr>
+      <tr><td>Appels par minute</td><td>30 par adresse</td><td>600 par clé</td></tr>
+      <tr><td>Réponses en cache</td><td><code>GET</code>, pendant un jour</td><td>Jamais</td></tr>
+    </table>
+    <p>Une clé fausse ou révoquée reçoit <code>401</code>, jamais la réponse sans clé : une erreur se voit donc tout de suite. Les lignes envoyées et les lignes reconnues sont comptées par clé et par jour.</p>
+    <p>Une ligne qui ne correspond à aucune marque est gardée pour que la marque manquante puisse être ajoutée : en minuscules, sans accents, chaque suite de quatre chiffres ou plus (numéros de carte, de compte et de téléphone) remplacée par <code>#</code>, comptée, avec le premier et le dernier jour où elle est arrivée. Les lignes qui ressemblent à un virement entre particuliers, qui portent des noms, ou qui contiennent une adresse e-mail ne sont pas gardées du tout. Rien d'autre n'est écrit : ni l'expéditeur, ni la clé, ni l'adresse, ni l'heure.</p>
+
+    <h2 id="files">Fichiers et data URI</h2>
+    <p>Chaque logo est un fichier du paquet. Vite, Next.js et webpack transforment un import en URL.</p>
+    <pre class="x" data-title="files.ts" data-lang="js">import gs25 from "vnlogos/brands/gs25.png";
+import vcb from "vnlogos/banks/vcb.svg";
+import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
+    <p>Pour un e-mail, un canvas ou un PDF, importez plutôt une URI <code>data:</code>. Chaque logo est son propre module : un bundler ne garde que ce que vous importez.</p>
+    <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
+import tcb from "vnlogos/inline/banks/tcb";</pre>
+    <div class="note">N'utilisez pas <code>import *</code> depuis <code>vnlogos/inline</code> : cela charge tous les fichiers de logos, logos tech compris, environ 24 Mo.</div>
+
+    <h2 id="react">Utilitaires React</h2>
+    <p>Si vous préférez ne pas copier de composants, le paquet en a deux qui chargent les fichiers depuis un dossier. Copiez les fichiers une fois, puis faites pointer le provider vers ce dossier.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+
+&lt;LogoProvider baseUrl="/logos"&gt;
+  &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BankLogo bank="vcb" height={24} /&gt;
+  &lt;BankLogo bank="hsbc" variant="mono" /&gt;
+&lt;/LogoProvider&gt;</pre>
+    <p><code>BrandTile</code> se rabat sur le <code>mark</code> de la marque sur sa couleur quand l'image manque ; <code>BankLogo</code> se rabat sur le nom de la banque. Les deux acceptent <code>src</code> pour utiliser une URL importée ou une data URI.</p>
+    <p><code>BankMarquee</code> est un bandeau de logos de banques qui défile latéralement sans fin, pour une rangée des banques que vous acceptez. Il s'arrête sous le pointeur et reste immobile quand le lecteur demande moins d'animation. React uniquement pour l'instant.</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
+
+&lt;BankMarquee /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
+
+    <h2 id="vue-svelte">Vue et Svelte</h2>
+    <p>Les mêmes composants sont livrés pour Vue 3 et Svelte 5, avec les mêmes props. Ils chargent les fichiers depuis un dossier, comme ceux de React.</p>
+    <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
+app.use(vnlogos, { baseUrl: "/logos" });</pre>
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
+
+&lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" :size="32" /&gt;
+&lt;TechLogo tech="python" :size="32" /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
+  setLogoBaseUrl("/logos"); // once, e.g. in +layout.svelte
+&lt;/script&gt;
+
+&lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
+&lt;DishLogo dish="pho-bo" tile /&gt;
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;
+&lt;TechLogo tech="python" size={32} /&gt;</pre>
+    <p>Vue a aussi <code>&lt;LogoProvider base-url="/logos"&gt;</code>, et Svelte <code>&lt;LogoProvider baseUrl="/logos"&gt;</code>, pour une partie de page. Les composants Svelte sont livrés en fichiers <code>.svelte</code> que votre app compile, comme le font les bibliothèques Svelte. Pour intégrer plutôt le logo dans un fichier à vous, lancez <code>npx vnlogos add</code> : dans un projet Vue ou Svelte, il écrit <code>VcbLogo.vue</code> ou <code>VcbLogo.svelte</code>.</p>
+
+    <h2 id="native">Swift et Android</h2>
+    <p>Les mêmes logos pour SwiftUI (iOS 15, macOS 12, tvOS, watchOS, visionOS) et Jetpack Compose (Android 5.0, minSdk 21). Les logos et les plats sont en PNG ; les icônes au trait sont des tracés vectoriels, elles acceptent donc n'importe quelle couleur et épaisseur de trait.</p>
+    <p>Dans Xcode, choisissez <b>File › Add Package Dependencies…</b> et collez <code>https://github.com/RinNguyens/vnlogos</code>.</p>
+    <pre class="x" data-title="ContentView.swift" data-lang="js">import VNLogos
+
+BrandTile("gs25")
+BankLogo("hsbc", variant: .mono, tint: .white)
+DishLogo("pho-bo", size: 48, tile: true)
+LineIcon("khue-van-cac", size: 32, color: .orange)
+TechLogo("swift", size: 32)
+
+VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>Sur Android, ajoutez la bibliothèque depuis JitPack :</p>
+    <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
+dependencyResolutionManagement {
+  repositories { maven("https://jitpack.io") }
+}
+
+// build.gradle.kts
+implementation("com.github.RinNguyens:vnlogos:v0.9.0")</pre>
+    <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
+
+BrandTile("gs25")
+BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
+DishLogo("pho-bo", tile = true)
+LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
+TechLogo("kotlin", size = 32.dp)
+
+VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+    <p>Les icônes au trait suivent la couleur de premier plan (SwiftUI) ou <code>LocalContentColor</code> (Compose), sauf si vous passez une couleur. <code>BankLogo</code> en mono dessine le logotype d'une seule couleur ; les banques sans fichier affichent leur nom.</p>
+
+    <h2 id="python">Python</h2>
+    <p>Le même catalogue, les mêmes fichiers de logos et le même matcher de relevés pour Python 3.10 et plus récent. Le paquet contient tous les fichiers, fonctionne hors ligne et n'a aucune dépendance.</p>
+    <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+
+match_brand("POS GS25 HCM")["id"]               # "gs25"
+logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
+data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
+inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
+    <p><code>data_uri()</code> sert pour les e-mails HTML, les rapports PDF et les notebooks ; <code>inline_svg()</code> donne un balisage qui prend la couleur du texte autour. <code>read_logo()</code> renvoie les octets du fichier. Pour étiqueter tout un relevé avec pandas :</p>
+    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p>Les entrées sont des dictionnaires avec les mêmes clés que le paquet npm, typés <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> et <code>Tech</code>. L'API complète est dans le <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">README Python</a>.</p>
+
+    <h2 id="vietqr">VietQR</h2>
+    <p><code>vnlogos/vietqr</code> écrit et lit le texte d'un code de virement bancaire VietQR, celui que scanne n'importe quelle app bancaire vietnamienne. Le BIN NAPAS de chaque banque est son champ <code>bin</code>, à côté de son logo. Dessinez le texte avec n'importe quelle bibliothèque QR.</p>
+    <pre class="x" data-title="vietqr.ts" data-lang="js">import { vietqr, parseVietqr, bankForVietqr } from "vnlogos/vietqr";
+
+const text = vietqr({ bank: "vcb", account: "0123456789", amount: 45000, note: "Cà phê" });
+parseVietqr(text);         // { bin: "970436", bank: "vcb", account: "0123456789", amount: 45000, note: "Ca phe" }
+bankForVietqr("970436");   // { id: "vcb", name: "Vietcombank", bin: "970436", logo: "banks/vcb.svg" }</pre>
+    <ul>
+      <li><code>bank</code> est un id de banque vnlogos ou n'importe quel BIN à six chiffres. Omettez <code>amount</code> pour un code dont le payeur saisit le montant.</li>
+      <li>Le message est ramené à de l'ASCII simple et coupé à 25 caractères, comme l'attendent les apps bancaires.</li>
+      <li><code>vietqr()</code> renvoie <code>null</code> pour une banque inconnue ou un compte qui ne fait pas de 4 à 19 lettres et chiffres.</li>
+      <li><code>bankForVietqr()</code> accepte un id, un BIN ou un nom (<code>"MBBank"</code>, <code>"Nam A Bank"</code>) ; <code>crcOk()</code> vérifie un code scanné.</li>
+    </ul>
+    <p>Python a les mêmes fonctions dans <code>vnlogos.vietqr</code>, avec une sortie identique octet pour octet :</p>
+    <pre class="x" data-title="vietqr.py" data-lang="py">from vnlogos.vietqr import bank_for_vietqr, parse_vietqr, vietqr
+
+text = vietqr("vcb", "0123456789", amount=45000, note="Cà phê")
+parse_vietqr(text)["bank"]          # "vcb"
+bank_for_vietqr("MBBank")["logo"]   # "banks/mbb.svg"</pre>
+    <p>Le <a href="../qr/">créateur de présentoir QR pour boutique</a> est construit dessus.</p>
+
+    <h2 id="address">Adresses</h2>
+    <p>Depuis le 1er juillet 2025, le Vietnam a deux niveaux d'adresse : 34 provinces et 3 321 quartiers et communes (phường, xã, đặc khu), sans districts. <code>vnlogos/address</code> contient les deux listes, issues du Cục Thống kê (l'office des statistiques), et y cherche avec ou sans accents.</p>
+    <pre class="x" data-title="address.ts" data-lang="js">import { provinces, province, wards, search } from "vnlogos/address";
+
+provinces().length;                    // 34
+province("hcm").name;                  // "Hồ Chí Minh"
+wards("01").length;                    // 126
+search("ben thanh", { limit: 1 })[0];  // { code: "26743", name: "Bến Thành", type: "phường", provinceCode: "79", … }</pre>
+    <p><code>AddressPicker</code> demande la province, puis le quartier, sous forme de deux combobox accessibles (flèches, Page Up/Down, Entrée, Échap), sans style et libellées en vietnamien (<code>labels</code> les change). Sa valeur, ce sont les codes : <code>{ province: "79", ward: "26743" }</code>.</p>
+    <pre class="x" data-title="app.tsx" data-lang="js">import { AddressPicker } from "vnlogos/react";
+
+&lt;AddressPicker onChange={(value, { province, ward }) =&gt; save(value)} /&gt;</pre>
+    <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
+  import { AddressPicker } from "vnlogos/svelte";
+  let address = $state({});
+&lt;/script&gt;
+
+&lt;AddressPicker bind:value={address} /&gt;</pre>
+    <p>En Vue, c'est <code>&lt;AddressPicker v-model="address" /&gt;</code> depuis <code>vnlogos/vue</code>. Avec shadcn/ui, ajoutez plutôt l'élément <code>address-picker</code> : les deux mêmes champs sur le Popover et le Command de shadcn, stylés comme le reste de votre formulaire.</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/address-picker</pre>
+    <p>La liste des quartiers ajoute environ 250 Ko, et seulement aux bundles qui importent le module d'adresses ou un sélecteur. Python a les mêmes recherches dans <code>vnlogos.address</code>.</p>
+
+    <h2 id="dishes">Plats</h2>
+    <p>{{DISHES}} plats des trois régions, dessinés pour vnlogos. Chacun a une icône (<code>dishes/&lt;id&gt;.svg</code>, le plat sur fond transparent) et un sceau (<code>dishes/&lt;id&gt;-seal.svg</code>, un tampon rond avec son nom et sa ville d'origine). Les deux sont en SVG, 200 × 200.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add pho-bo bun-bo-hue com-tam</pre>
+    <pre class="x" data-title="dish.tsx" data-lang="js">import { getDish, logoUrl } from "vnlogos";
+import { DishLogo } from "vnlogos/react";
+
+getDish("bun-bo-hue").english;              // "Spicy lemongrass beef noodle soup"
+logoUrl(getDish("com-tam"), "/logos", "seal"); // "/logos/dishes/com-tam-seal.svg"
+
+&lt;DishLogo dish="pho-bo" size={48} tile /&gt;
+&lt;DishLogo dish="bun-bo-hue" variant="seal" size={96} /&gt;</pre>
+    <table>
+      <thead><tr><th>Champ</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code><br><code>english</code></td><td>Le nom vietnamien avec accents, et une courte glose en anglais.</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>, <code>trung</code> ou <code>nam</code>, et la ville dont le plat est réputé.</td></tr>
+        <tr><td><code>description</code></td><td>Une phrase en vietnamien sur ce qui le compose.</td></tr>
+        <tr><td><code>background</code><br><code>color</code></td><td>La couleur de tuile et la couleur de sceau de la région.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.seal</code></td><td>Les deux fichiers SVG.</td></tr>
+      </tbody>
+    </table>
+    <p>Les dessins sont des œuvres originales faites pour vnlogos et sont sous licence MIT avec le code.</p>
+
+    <h2 id="lines">Icônes au trait</h2>
+    <p>{{LINES}} icônes de lieux, monuments, fêtes et artisanats : 16 ou plus pour chacune des {{PROVINCES}} provinces issues de la fusion du 1er juillet 2025, plus une série Tết et 12 instruments vietnamiens. Chacune est un SVG de 24 × 24 dessiné avec un trait de 1,75 en <code>currentColor</code> : elle prend donc la couleur du texte autour. Parcourez-les sur la <a href="../icons/">page des icônes</a>.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add khue-van-cac cho-noi-cai-rang
+npx vnlogos list --lines "ha noi"
+npx vnlogos copy public/logos --lines</pre>
+    <pre class="x" data-title="icons.tsx" data-lang="js">import { getLine, lines } from "vnlogos";
+import { LineIcon } from "vnlogos/react";
+import trangAn from "vnlogos/lines/trang-an.svg";
+import { lineKhueVanCac } from "vnlogos/inline";
+
+getLine("trang-an").provinceName;                    // "Ninh Bình mới"
+lines.filter((l) =&gt; l.province === "ha-noi").length;
+
+&lt;LineIcon icon="khue-van-cac" size={32} /&gt;
+&lt;LineIcon icon="cho-noi-cai-rang" color="#A8541F" /&gt;</pre>
+    <table>
+      <thead><tr><th>Champ</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code></td><td>Le lieu ou la chose, en vietnamien avec accents.</td></tr>
+        <tr><td><code>province</code><br><code>provinceName</code></td><td>La province après la fusion, en id et en nom. Pour une série nationale, c'est la série, comme <code>nhac-cu</code>.</td></tr>
+        <tr><td><code>oldProvince</code></td><td>La province avant la fusion.</td></tr>
+        <tr><td><code>region</code><br><code>place</code></td><td><code>bac</code>, <code>trung</code>, <code>nam</code>, ou <code>ca-nuoc</code> pour les séries nationales, et la ville ou le district quand il y en a un.</td></tr>
+        <tr><td><code>logo</code></td><td>Le fichier SVG, <code>lines/&lt;id&gt;.svg</code>.</td></tr>
+      </tbody>
+    </table>
+    <p>Sur le web, <code>LineIcon</code> peint le fichier via un masque CSS : <code>size</code> vaut 24 par défaut et <code>color</code> la couleur du texte. Pour changer l'épaisseur du trait, intégrez le SVG en ligne (<code>inline_svg()</code> en Python) et réglez <code>stroke-width</code>. En Swift et Compose, les icônes sont des tracés : <code>LineIcon</code> accepte donc <code>strokeWidth</code>. Quelques id sont aussi des plats (<code>bun-bo-hue</code>, <code>mi-quang</code>) : la CLI donne le plat sauf si vous ajoutez <code>--lines</code>, et l'élément shadcn se termine par <code>-icon</code>. Les icônes sont dessinées pour vnlogos et sous licence MIT.</p>
+
+    <h2 id="tech">Logos tech</h2>
+    <p>Plus de 1 000 logos de langages de programmation, frameworks, bases de données, services cloud, outils de dev et éditeurs de logiciels, dans leur propre série, à part des marques vietnamiennes. Chacun a une version en couleur (<code>tech/&lt;id&gt;.svg</code>), et beaucoup une version monochrome (<code>-mono</code>) ou une pour fonds sombres (<code>-dark</code>).</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add python react golang
+npx vnlogos list --tech docker</pre>
+    <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
+import { TechLogo } from "vnlogos/react";
+import python from "vnlogos/tech/python.svg";
+
+getTech("golang").aliases;                   // ["go"]
+logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
+
+&lt;TechLogo tech="python" size={48} /&gt;
+&lt;TechLogo tech="github" variant="mono" color="#fff" /&gt;
+&lt;TechLogo tech="nextjs" variant="dark" /&gt;</pre>
+    <table>
+      <thead><tr><th>Champ</th><th>Signification</th></tr></thead>
+      <tbody>
+        <tr><td><code>name</code><br><code>aliases</code></td><td>Le nom du projet ou de l'entreprise, et les autres noms que l'on cherche.</td></tr>
+        <tr><td><code>categories</code></td><td>Des slugs de groupes comme <code>languages</code> ou <code>databases</code> ; <code>techCategories</code> les liste avec leurs noms.</td></tr>
+        <tr><td><code>hex</code></td><td>La couleur de la marque, ou <code>null</code>.</td></tr>
+        <tr><td><code>website</code><br><code>guidelines</code></td><td>Le site officiel et la charte graphique, quand il y en a.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Les fichiers SVG ; seul <code>icon</code> est toujours présent. Une version manquante se rabat sur celle en couleur.</td></tr>
+      </tbody>
+    </table>
+    <p>Les id tech partagent l'espace des id avec les banques et les marques : le langage Go est donc <code>golang</code> (<code>go</code> est le supermarché GO!). Dans les imports inline, ils commencent par <code>tech</code> : <code>techPython</code>, <code>techGithubMono</code>. Swift a <code>TechLogo("swift")</code> et Kotlin <code>TechLogo("kotlin")</code> ; Python a <code>get_tech()</code> et <code>tech()</code>. Les logos sont des marques de leurs propriétaires et ne viennent avec aucune licence ; suivez la charte de chaque propriétaire.</p>
+
+    <h2 id="shadcn">Registre shadcn</h2>
+    <p>Chaque logo, icône au trait et logo tech est aussi un élément de registre. Le registre est le dépôt GitHub : la CLI shadcn ajoute donc le même composant directement depuis celui-ci :</p>
+    <pre class="x" data-title="Terminal">npx shadcn@latest add RinNguyens/vnlogos/vcb</pre>
+    <p>Remplacez <code>vcb</code> par n'importe quel id ; les icônes au trait se terminent par <code>-icon</code>, les logos tech utilisent leur id simple. Le fichier est celui qu'écrit <code>npx vnlogos add</code>. Ajoutez <code>#v{{VERSION}}</code> pour épingler une version, et lancez <code>npx shadcn@latest list RinNguyens/vnlogos</code> pour voir tous les éléments. Un élément n'est pas un logo : <a href="#address"><code>address-picker</code></a>, un champ province et quartier pour les formulaires.</p>
+
+    <h2 id="cdn">CDN et JSON</h2>
+    <p>Pas d'étape de build ? Liez un fichier depuis jsDelivr, épinglé sur une version :</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
+&lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
+    <p>Toutes les données dans un seul fichier JSON : <code>{{CDN}}/dist/meta.json</code>.</p>
+
+    <h2 id="strip">Image de bandeau de paiement</h2>
+    <p>Pour une boutique sur Haravan, Sapo, WordPress ou Shopify qui peut coller du HTML mais pas installer de paquet : une seule adresse d'image dessine un bandeau « Nous acceptons » de logos de banques, de portefeuilles électroniques et de cartes, avec chaque logo dans le SVG. Créez-en un avec le <a href="../payments/">créateur de bandeau de paiement</a>, qui écrit le code pour vous.</p>
+    <pre class="x" data-title="index.html" data-lang="js">&lt;a href="https://vnlogos.com/payments/"&gt;&lt;img src="https://vnlogos.com/strip.svg?l=vcb,momo,visa,mastercard&amp;amp;title=We+accept" alt="We accept: Vietcombank, MoMo, Visa, Mastercard" height="97"&gt;&lt;/a&gt;</pre>
+    <table>
+      <tr><th>Paramètre</th><th>Accepte</th><th>Par défaut</th></tr>
+      <tr><td><code>l</code></td><td>Des id de logos de banques, de marques ou tech, séparés par des virgules, dans l'ordre ; jusqu'à 40, chacun une fois</td><td>obligatoire</td></tr>
+      <tr><td><code>h</code></td><td>Hauteur d'un logo en px : 24, 30, 36, 44, 56</td><td>36</td></tr>
+      <tr><td><code>s</code></td><td><code>badge</code> ou <code>plain</code></td><td>badge</td></tr>
+      <tr><td><code>t</code></td><td><code>color</code> ou <code>gray</code></td><td>color</td></tr>
+      <tr><td><code>bg</code></td><td><code>light</code>, <code>dark</code> ou <code>none</code></td><td>light</td></tr>
+      <tr><td><code>g</code></td><td>Espacement en px : 6, 10, 16, 24</td><td>10</td></tr>
+      <tr><td><code>r</code></td><td>Logos par ligne : 0 (tous sur une ligne), 3, 4, 5, 6, 8</td><td>0</td></tr>
+      <tr><td><code>a</code></td><td><code>center</code> ou <code>start</code></td><td>center</td></tr>
+      <tr><td><code>title</code></td><td>Une ligne au-dessus des logos, jusqu'à 60 caractères</td><td>aucun</td></tr>
+    </table>
+    <p>Tout autre paramètre, un id inconnu ou une valeur hors liste reçoit <code>400</code> avec une ligne expliquant pourquoi. L'image est mise en cache un jour par les navigateurs et une semaine en périphérie, avec un <code>ETag</code>. Les liens à l'intérieur d'un SVG ne fonctionnent pas dans une <code>&lt;img&gt;</code> : gardez donc le lien autour.</p>
+
+    <h2 id="address-api">Adresses en HTTP</h2>
+    <p>Pour une boutique sur Haravan, Sapo ou WordPress qui ne peut pas installer de paquet : les 34 provinces et 3 321 quartiers et communes de <code>vnlogos/address</code>, en simples appels <code>GET</code> qui répondent en JSON. Ouvert à tous les sites (CORS), sans clé. Chaque réponse a <code>asOf</code>, le jour où chaque liste a été vérifiée auprès du Cục Thống kê.</p>
+    <table>
+      <tr><th>Adresse</th><th>Répond</th></tr>
+      <tr><td><code>/api/address?q=ben thanh&amp;province=79&amp;limit=10</code></td><td>Les quartiers dont le nom (ou le code) correspond, les meilleurs d'abord, accents et casse ignorés. <code>province</code> limite à une province ; <code>limit</code> de 1 à 50, 10 par défaut</td></tr>
+      <tr><td><code>/api/address/provinces</code></td><td>Les 34 provinces. <code>?q=binh duong</code> trouve aussi une province par un nom d'avant la fusion de 2025</td></tr>
+      <tr><td><code>/api/address/provinces/79</code></td><td>Une province, avec son nombre de quartiers</td></tr>
+      <tr><td><code>/api/address/provinces/79/wards</code></td><td>Tous ses quartiers</td></tr>
+      <tr><td><code>/api/address/wards/26743</code></td><td>Un quartier, avec sa province</td></tr>
+      <tr><td><code>/api/address/check?province=79&amp;ward=26743</code></td><td><code>{ "ok": true, … }</code>, ou <code>"ok": false</code> avec une <code>reason</code> et un message en anglais et en vietnamien</td></tr>
+    </table>
+    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/address?q=ben%20thanh&amp;province=79"
+# {"asOf":{"provinces":"2026-12-12","wards":"2026-12-12"},"q":"ben thanh","province":"79","count":1,
+#  "wards":[{"code":"26743","name":"Bến Thành","fullName":"Phường Bến Thành","type":"phường",
+#   "provinceCode":"79","provinceName":"Hồ Chí Minh"}]}
+
+curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
+# {"asOf":{…},"ok":false,"province":"01","ward":"26743","reason":"ward-not-in-province",
+#  "message":"Phường Bến Thành (26743) is in Thành phố Hồ Chí Minh (79), not Thành phố Hà Nội (01)",
+#  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
+#  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
+    <p>Stockez les codes, pas les noms : une province fait deux chiffres, un quartier cinq, selon la numérotation du Cục Thống kê. <code>reason</code> vaut <code>unknown-province</code>, <code>unknown-ward</code> ou <code>ward-not-in-province</code>. Un code qui ne fait pas deux ou cinq chiffres, un <code>q</code> de plus de 64 caractères, un <code>limit</code> hors de 1 à 50 ou un paramètre que l'adresse n'accepte pas reçoit <code>400</code> avec une ligne expliquant pourquoi ; un code qui n'est ni une province ni un quartier reçoit <code>404</code> ; tout autre chose que <code>GET</code>, <code>405</code>.</p>
+    <p>Sans clé, chaque adresse a droit à 60 appels par minute, assez pour un sélecteur qui cherche pendant que l'acheteur tape ; ensuite <code>429</code> avec <code>Retry-After: 60</code>. Les <a href="#match-keys">clés de l'API de correspondance des relevés</a> fonctionnent ici aussi, à 1 200 appels par minute et par clé ; les appels sont comptés par clé et par jour, sans rien sur ce qui a été demandé. Les réponses ne changent que lorsque les listes changent, elles sont donc publiques : les navigateurs les gardent une heure et la périphérie un jour.</p>
+
+    <h2 id="contributing">Contribuer</h2>
+    <p>Une banque ou une marque manque ? <a href="{{REPO}}/issues/new?template=add-logo.yml">Suggérez-la</a>, ou envoyez une pull request :</p>
+    <ul>
+      <li>Marques : <code>logos/brands/&lt;id&gt;.png</code>, carré, d'au moins 512 px.</li>
+      <li>Banques : <code>logos/banks/&lt;id&gt;.svg</code> (de préférence) ou un PNG d'au plus 240 px de haut ; un masque pour le dessin d'une seule couleur est <code>&lt;id&gt;-mono</code>.</li>
+      <li>Optimisez les SVG avant de committer : <code>pnpm --dir scripts/svg install</code>, puis <code>pnpm --dir scripts/svg optimize</code>. SVGO tourne avec les réglages du dépôt et resvg dessine chaque fichier avant et après : un fichier n'est réécrit que si l'image reste identique. La CI lance <code>check</code>, qui échoue aussi quand les traits d'une icône au trait touchent le bord de son cadre.</li>
+      <li>Ajoutez l'entrée dans <code>data/brands.json</code> ou <code>data/banks.json</code> et lancez <code>npm test</code>.</li>
+      <li>Sources officielles uniquement : le site ou le kit presse de la marque, son icône sur l'App Store ou Google Play, ou Wikimedia Commons.</li>
+    </ul>
+    <p>Détails dans le <a href="../contributing/">guide de contribution</a>.</p>
+
+    <h2 id="trademarks">Marques déposées</h2>
+    <p>Chaque logo de banque et de marque est une marque de son propriétaire. vnlogos n'est affilié à aucune banque ni marque qu'il contient ni approuvé par elles, et la licence MIT ne couvre que le code, les données, les dessins de plats et les icônes au trait. Utilisez un logo pour identifier la banque ou le commerçant, par exemple à côté d'une carte ou d'une transaction, pas pour suggérer un partenariat.</p>
+    <p>Vous possédez une marque et voulez faire modifier ou retirer son logo ? <a href="{{REPO}}/issues/new?template=removal.yml">Ouvrez une demande de retrait</a>. Plus d'informations dans les <a href="../legal/">mentions légales</a> et la <a href="../license/">licence MIT</a>.</p>
+  </main>
+
+  <nav class="toc" aria-label="Sur cette page"><h5>Sur cette page</h5><div id="toc"></div></nav>
+</div>

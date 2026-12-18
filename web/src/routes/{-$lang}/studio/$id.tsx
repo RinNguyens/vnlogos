@@ -11,7 +11,7 @@ import { Controls, DemoBoundary, catName } from "@/components/studio/bits"
 import { METAS, bitView, registryUrl } from "@/components/studio/catalog"
 import type { Bit } from "@/components/studio/kit"
 import { Stage } from "@/components/studio/parts"
-import { tFor, useT, type Lang } from "@/lib/i18n"
+import { toLang, tFor, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/{-$lang}/studio/$id")({
     return { id: b.id, name: b.name, desc: b.desc }
   },
   head: ({ params, loaderData: b }) => {
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     if (!b) return {}
     const t = tFor(lang)
     return seo({ lang, path: `studio/${b.id}/`, noindex: true, title: t(`${b.name} · React component · vnlogos Studio`, `${b.name} · Component React · vnlogos Studio`), description: t(b.desc[0], b.desc[1]) })

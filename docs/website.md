@@ -1,0 +1,41 @@
+# The website
+
+What [vnlogos.com](https://vnlogos.com/) has, and the paid Heritage packs.
+
+## Website
+
+**[vnlogos.com](https://vnlogos.com/)** is the home of the library, in English, [Vietnamese](https://vnlogos.com/vi/), [Korean](https://vnlogos.com/ko/), [Japanese](https://vnlogos.com/ja/), [Chinese](https://vnlogos.com/zh/), [French](https://vnlogos.com/fr/) and [Hindi](https://vnlogos.com/hi/) (the tech logos in English and Vietnamese):
+
+- a home page with search and the install command for npm, pnpm, yarn or bun, one click to copy;
+- every logo, dish and line icon in one searchable grid, with the tech logos under their own Tech chip, of equal cards, seven to a row and split into pages, with accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>);
+- a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package, Vue, Svelte, Swift, Kotlin or plain HTML, and one per tech logo with its versions;
+- the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
+- the industries of the library drawn in dots, one card per group;
+- [Heritage](https://vnlogos.com/heritage/), every province's illustrated icons and seals to browse and buy (see [vnlogos Pro](#vnlogos-pro)), and the [Tết Đinh Mùi 2027](https://vnlogos.com/tet/) page;
+- the [docs](https://vnlogos.com/docs/), a [request page](https://vnlogos.com/request/) for the logo your app is missing, and a [sponsor page](https://vnlogos.com/sponsor/).
+
+Copy buttons still copy where the browser or an embedded view denies the Clipboard API.
+
+Every logo, line icon and tech logo is also a shadcn registry item. The registry is this repository ([`registry.json`](../registry.json)), so the shadcn CLI reads it from GitHub:
+
+```bash
+npx shadcn@latest add RinNguyens/vnlogos/vcb
+```
+
+Pin a release with `#v0.9.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](address.md), a province → ward field for forms.
+
+No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.9.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
+
+Raycast (coming to the Raycast Store): the extension in [`raycast/`](../raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
+
+Framer (not yet on the Framer Marketplace): the plugin in [`framer/`](../framer/) searches every logo and icon the same way and adds the one you click to the canvas, as an SVG layer when Framer takes it, with the brand colour beside each tile.
+
+VS Code and Cursor (not yet on the Marketplace or Open VSX): the extension in [`vscode/`](../vscode/) completes ids in `<BankLogo bank="…">`, `getBank("…")` and the other components and lookups with a logo preview, shows the logo on hover, and inserts any logo as a React, Vue or Svelte component, an HTML `<img>` or the id.
+
+The site has no accounts, cookies or ads. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
+
+## vnlogos Pro
+
+The full-colour illustrated icons and seals behind the line icons, one pack per province, are a paid collection. They are not in this repository or the npm package. The [Heritage page](https://vnlogos.com/heritage/) shows all 31 provinces, 16 icons and 4 seals each, filtered by area or by what is drawn; open a province to see every drawing with its place, then buy it alone or take the whole set. Payment is a VietQR bank transfer, confirmed by hand. `extra/pro/` keeps the catalogue; the watermarked previews are served from a private bucket at `vnlogos.com/art/pro/`.
+
+Back to the [README](../README.md).

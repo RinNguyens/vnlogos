@@ -18,7 +18,8 @@ import { copySvg } from "@/components/logo/parts"
 import { VerifiedTick } from "@/components/logo/verified"
 import { LogoArt, entryHref, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { count, fileText } from "@/lib/actions"
+import { count, downloadClick, fileHref, fileText } from "@/lib/actions"
+import { siteFile } from "@/lib/tech-file"
 import { REPO, banks, brands, catName, catSlug, fold, site, techCount, type Bank, type Brand } from "@/lib/data"
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -63,7 +64,7 @@ const svgOf = (key: string): string | null => (key in site.svg ? site.svg[key] :
 /** Where a card's SVG is, when it has one, and the file Download saves. */
 function files(entry: CardEntry): { svg: string | null; file: string } {
   if (entry.kind === "tech") {
-    const svg = `logos/tech/${entry.e.id}.svg`
+    const svg = siteFile(`/logos/tech/${entry.e.id}.svg`).replace(/^\//, "")
     return { svg, file: svg }
   }
   if (entry.kind === "bank") {
@@ -78,7 +79,7 @@ function files(entry: CardEntry): { svg: string | null; file: string } {
 }
 
 /** A small square action under the art, with a tooltip. */
-function Act({ label, onClick, to, download, children }: { label: string; onClick?: () => void; to?: string; download?: string; children: React.ReactNode }) {
+function Act({ label, onClick, to, download, children }: { label: string; onClick?: (e: React.MouseEvent<HTMLElement>) => void; to?: string; download?: string; children: React.ReactNode }) {
   const cls = "inline-grid size-8 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-[15px]"
   return (
     <Tooltip>
@@ -126,7 +127,7 @@ function BrandCard({ card, mono, lang, i, label }: { card: Card; mono: boolean; 
       <div className="mt-auto flex items-center justify-between border-t px-1.5 py-1">
         {svg ? (
           <button
-            type="button" onClick={() => void copySvg(t, e.name, fileText(`/${svg}`), e.id).then((ok) => ok && setCopied(true))}
+            type="button" onClick={() => void copySvg(t, e.name, fileText(fileHref(svg)), e.id).then((ok) => ok && setCopied(true))}
             className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12px] text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-[14px]"
             aria-label={t(`Copy the ${e.name} SVG`, `Chép SVG ${e.name}`)}
           >
@@ -134,7 +135,7 @@ function BrandCard({ card, mono, lang, i, label }: { card: Card; mono: boolean; 
           </button>
         ) : <span className="px-2 font-mono text-[10.5px] text-muted-foreground/70">PNG</span>}
         {file && (
-          <Act label={t(`Download ${ext}`, `Tải ${ext}`)} to={`/${file}`} download={`${e.id}.${ext.toLowerCase()}`} onClick={() => count("download", e.id)}>
+          <Act label={t(`Download ${ext}`, `Tải ${ext}`)} to={fileHref(file)} download={`${e.id}.${ext.toLowerCase()}`} onClick={(ev) => { downloadClick(ev, `${e.id}.${ext.toLowerCase()}`); count("download", e.id) }}>
             <DownloadIcon />
           </Act>
         )}
@@ -238,7 +239,7 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
   const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
   const countText = hits.length === 0 ? t("0 logos", "0 logo")
     : pages > 1 ? t(`${from}–${to} of ${hits.length}`, `${from}–${to} / ${hits.length}`)
-    : t(`${hits.length} logo${hits.length === 1 ? "" : "s"}`, `${hits.length} logo`)
+    : hits.length === 1 ? t("1 logo", "1 logo") : t(`${hits.length} logos`, `${hits.length} logo`)
 
   // In the side list a pill slides to the category picked, rather than each row lighting up.
   const list = useRef<HTMLUListElement>(null)
@@ -339,7 +340,9 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
           <p className="py-14 text-center text-muted-foreground">
             {t("Not on this tab, but ", "Tab này chưa có, nhưng ")}
             <SiteLink to={`${TAB_PATH[other]}?q=${encodeURIComponent(ask)}`} className="text-foreground underline underline-offset-3">
-              {other === "global" ? t(`${elsewhere} global brand${elsewhere === 1 ? "" : "s"} match`, `${elsewhere} thương hiệu quốc tế khớp`) : t(`${elsewhere} Vietnamese brand${elsewhere === 1 ? "" : "s"} match`, `${elsewhere} thương hiệu Việt khớp`)}
+              {other === "global"
+                ? (elsewhere === 1 ? t("1 global brand matches", "1 thương hiệu quốc tế khớp") : t(`${elsewhere} global brands match`, `${elsewhere} thương hiệu quốc tế khớp`))
+                : (elsewhere === 1 ? t("1 Vietnamese brand matches", "1 thương hiệu Việt khớp") : t(`${elsewhere} Vietnamese brands match`, `${elsewhere} thương hiệu Việt khớp`))}
             </SiteLink>.
           </p>
         )}

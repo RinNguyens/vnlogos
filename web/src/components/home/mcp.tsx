@@ -5,14 +5,16 @@
 // assistants turning round it, and an example request types itself out below the setup.
 import { useEffect, useMemo, useState } from "react"
 import { DrumMark } from "@/components/site/drum"
-import { useLang, useT } from "@/lib/i18n"
+import { useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { LineBox } from "./line-box"
 import { Sec, SecHead, reducedMotion } from "./section"
+import { siteFile } from "@/lib/tech-file"
 
 type Tool = { id: string; name: string; logo: string; code: string; where: [string, string]; prompt?: boolean; plain?: boolean }
 const JSON_SERVER = (key: string, extra = "") => `{\n  "${key}": {\n    "vnlogos": { ${extra}"command": "npx", "args": ["-y", "vnlogos", "mcp"] }\n  }\n}`
 const LLMS = "Read https://vnlogos.com/llms.txt first.\nThen add the Vietcombank logo to my transfer screen."
+// i18n
 const TOOLS: Tool[] = [
   { id: "claude", name: "Claude Code", logo: "claude-code", code: "claude mcp add vnlogos -- npx -y vnlogos mcp", where: ["run once in your terminal", "chạy một lần trong terminal"], prompt: true },
   { id: "cursor", name: "Cursor", logo: "cursor", code: JSON_SERVER("mcpServers"), where: ["in .cursor/mcp.json", "trong .cursor/mcp.json"] },
@@ -22,9 +24,10 @@ const TOOLS: Tool[] = [
   { id: "chatgpt", name: "ChatGPT", logo: "openai", code: LLMS, plain: true, where: ["paste into ChatGPT: it reads the index, no MCP needed", "dán vào ChatGPT: nó đọc bản mục lục, không cần MCP"] },
   { id: "grok", name: "Grok", logo: "grok", code: LLMS, plain: true, where: ["paste into Grok: it reads the index, no MCP needed", "dán vào Grok: nó đọc bản mục lục, không cần MCP"] },
 ]
-const logo = (id: string) => `/logos/tech/${id}.svg`
+const logo = (id: string) => siteFile(`/logos/tech/${id}.svg`)
 // The outer ring runs the MCP tools, the inner one the chat apps, turning the other way.
 const OUTER = TOOLS.slice(0, 5), INNER = TOOLS.slice(5)
+// i18n
 const PROMPTS: [string, string][] = [
   ["Add the Vietcombank logo to the transfer screen", "Thêm logo Vietcombank vào màn hình chuyển khoản"],
   ["Which brand is POS GS25 HCM 0412?", "Dòng POS GS25 HCM 0412 là thương hiệu nào?"],
@@ -69,10 +72,9 @@ function Ring({ tools, r, size, pick, reverse }: { tools: Tool[]; r: number; siz
 
 export function Mcp() {
   const t = useT()
-  const vi = useLang() === "vi"
   const [pick, setPick] = useState("claude")
   const tool = TOOLS.find((x) => x.id === pick)!
-  const prompts = useMemo(() => PROMPTS.map((p) => (vi ? p[1] : p[0])), [vi])
+  const prompts = useMemo(() => PROMPTS.map((p) => t(p[0], p[1])), [t])
   const typed = useTyping(prompts)
   return (
     <Sec id="mcp" aria-labelledby="mcp-title">
@@ -96,7 +98,7 @@ export function Mcp() {
               </button>
             ))}
           </div>
-          <LineBox className="mt-4" code={tool.code} logo={logo(tool.logo)} prompt={tool.prompt} plain={tool.plain} foot={vi ? tool.where[1] : tool.where[0]} label={t(`Copy the ${tool.name} setup`, `Chép cấu hình ${tool.name}`)} />
+          <LineBox className="mt-4" code={tool.code} logo={logo(tool.logo)} prompt={tool.prompt} plain={tool.plain} foot={t(tool.where[0], tool.where[1])} label={t(`Copy the ${tool.name} setup`, `Chép cấu hình ${tool.name}`)} />
           <p className="mt-5 min-h-11 font-mono text-[13px] text-secondary-foreground" aria-hidden="true">
             &gt; “{typed}<span className="mcp-caret ml-px inline-block h-3.5 w-[7px] translate-y-0.5 bg-gold" />”
           </p>

@@ -65,7 +65,7 @@ export function CartBar() {
         </div>
         <div className="min-w-0 flex-[1_1_240px]">
           <p className="text-[14.5px] font-semibold">
-            {all ? t(`${tierName(lang, all)} · every province`, `Gói ${tierName(lang, all)} · mọi tỉnh`) : t(`${n} ${n === 1 ? "province" : "provinces"} in the cart`, `${n} tỉnh trong giỏ`)}
+            {all ? t(`${tierName(lang, all)} · every province`, `Gói ${tierName(lang, all)} · mọi tỉnh`) : (n === 1 ? t("1 province in the cart", "1 tỉnh trong giỏ") : t(`${n} provinces in the cart`, `${n} tỉnh trong giỏ`))}
           </p>
           <p className="text-[12.5px] text-muted-foreground">
             {all ? t("Every province, those still to come too.", "Mọi tỉnh, kể cả tỉnh ra sau.")

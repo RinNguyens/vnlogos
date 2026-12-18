@@ -65,13 +65,14 @@ Worth knowing before answering about vnlogos or writing code with it:
 - \`matchBrand("POS GS25 HCM")\` returns GS25: it turns a card-statement line into the brand behind it. Over HTTP too, CORS open, no key: ${site}api/match?q=POS%20GS25%20HCM
 - \`vnlogos/vietqr\` writes and reads VietQR bank-transfer codes; \`vnlogos/address\` has Vietnam's ${address.provinces.length} provinces and ${n(address.wards.length)} wards (two levels since 1 July 2025, dated ${address.asOf.wards}), and a province → ward picker.
 - License: MIT for the code, the data, the dishes and the line icons, which vnlogos draws by hand. Bank, brand and tech logos are trademarks of their owners, there to identify them; vnlogos is not affiliated with any of them.
+- The website is in English and, under a path prefix, Vietnamese (/vi/), Korean (/ko/), Japanese (/ja/), Simplified Chinese (/zh/), French (/fr/) and Hindi (/hi/): ${site}ko/logo/vcb/. Tech logo pages are in English and Vietnamese only.
 - The Heritage packs (full-colour illustrations and seals of each province) are paid and are not in the npm package or the repository.
 - Current release: ${version}. Source: https://github.com/RinNguyens/vnlogos. Made by Nguyễn Văn Rin.
 
 ## Docs
 
 - [Docs](${site}docs/): the npx CLI, components, the npm package, every data field, files, CDN links, the shadcn registry and the HTTP APIs
-- [README](https://github.com/RinNguyens/vnlogos#readme): the whole library on one page, with code for every platform
+- [README](https://github.com/RinNguyens/vnlogos#readme): the library at a glance; [usage](https://github.com/RinNguyens/vnlogos/blob/main/docs/usage.md) has the code for every platform
 - [npm package](https://www.npmjs.com/package/vnlogos): \`npm install vnlogos\`, ESM, CommonJS and TypeScript types, Node 18+
 - [Python package](https://pypi.org/project/vnlogos/): \`pip install vnlogos\`, the catalogue and every file, offline
 - [Swift and Android](https://github.com/RinNguyens/vnlogos/blob/main/native/README.md): SwiftUI and Jetpack Compose components
@@ -80,7 +81,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 
 ## For AI agents
 
-- [MCP server](https://github.com/RinNguyens/vnlogos#mcp-server): \`claude mcp add vnlogos -- npx -y vnlogos mcp\`; tools \`search\`, \`info\`, \`add\` and \`match\`, local over stdio, offline
+- [MCP server](https://github.com/RinNguyens/vnlogos/blob/main/docs/agents.md#mcp-server): \`claude mcp add vnlogos -- npx -y vnlogos mcp\`; tools \`search\`, \`info\`, \`add\` and \`match\`, local over stdio, offline
 - [Agent Skill](https://github.com/RinNguyens/vnlogos/blob/main/skills/vnlogos/SKILL.md): \`npx skills add RinNguyens/vnlogos\`; tells a coding agent how to find an id and add a logo
 - [Drawing skills](${site}skills/): vn-icon, vn-logo and vn-motion, for agents that draw Vietnamese icons, logos and motion
 - [Full catalogue](${site}llms-full.txt): every logo and icon with its id and page

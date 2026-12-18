@@ -11,6 +11,7 @@
 // `open: true` turns all of that on at the next build and deploy.
 
 import settings from "./commission.json"
+import { longDate, type Lang } from "@/lib/i18n"
 
 export type Package = {
   id: string
@@ -49,6 +50,5 @@ export const SAMPLE_ICONS = ["pho-ha-noi", "ca-phe-phin-sai-gon", "gom-bat-trang
 /** Free dish seals (logos/dishes/*-seal.svg, MIT) shown as samples of a seal. */
 export const SAMPLE_SEALS = ["mi-quang", "bun-dau-mam-tom"]
 
-/** "2027-01-01" → "01/01/2027" in Vietnamese, "1 January 2027" in English. */
-export const openingDate = (day: string, vi: boolean) =>
-  new Date(`${day}T00:00:00`).toLocaleDateString(vi ? "vi-VN" : "en-GB", vi ? { day: "2-digit", month: "2-digit", year: "numeric" } : { day: "numeric", month: "long", year: "numeric" })
+/** "2027-01-01" → "01/01/2027" in Vietnamese, "1 January 2027" in English, and each other language its own way. */
+export const openingDate = (day: string, lang: boolean | Lang) => longDate(day, lang)

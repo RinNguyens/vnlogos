@@ -11,7 +11,7 @@ import { BgDots, Canvas, FRAME, siteLabel, type Bg } from "@/components/logo/par
 import { CopyButton, ADD, PMS, PM_ICON, RUN, setPm, usePm } from "@/components/site/code"
 import { LogoArt, entryHref, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { copyText, count } from "@/lib/actions"
+import { copyText, count, downloadClick, fileHref } from "@/lib/actions"
 import { useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -265,7 +265,7 @@ export function FileRow({ id, files, extra }: { id: string; files: { label: stri
     <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t pt-3.5">
       <span className="mr-1 font-mono text-[11px] text-muted-foreground">{t("Files", "File")}</span>
       {files.map((d) => (
-        <a key={d.src} href={`/${d.src}`} download={d.src.split("/").pop()} onClick={() => count("download", id)}
+        <a key={d.src} href={fileHref(d.src)} download={d.src.split("/").pop()} onClick={(e) => { downloadClick(e, d.src.split("/").pop()!); count("download", id) }}
           className="inline-flex h-8 items-center gap-1.5 rounded-lg border bg-background px-2.5 text-[12.5px] transition-colors hover:bg-accent hover:text-foreground">
           <DownloadIcon className="size-3.5" aria-hidden="true" />{d.label}
         </a>

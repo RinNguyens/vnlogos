@@ -37,11 +37,21 @@ jobs:
           cache-dependency-path: web/pnpm-lock.yaml
       - run: npm test
       - run: pnpm --dir web install --frozen-lockfile
+      # Every ko/ja/zh/fr/hi translation keeps the placeholders, tags and HTML of its English.
+      - run: node web/scripts/i18n.mjs check
       # The token lets the build read the GitHub star count for the header (runners share IPs, so
       # unauthenticated calls are often rate-limited and the header would be built without it).
       - run: npm run site
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # Workers Free serves at most 20,000 static files: stop here, not at the deploy.
+      - name: Count the static files
+        run: |
+          n=$(find web/dist/client -type f | wc -l)
+          echo "$n static files (Workers Free limit: 20,000)"
+          test "$n" -le 19500
+      # Links, canonical, hreflang and the sitemap, as a crawler sees the built pages.
+      - run: node web/scripts/site-check.mjs
       - id: cloudflare
         run: echo "token=$HAS_TOKEN" >> "$GITHUB_OUTPUT"
         env:

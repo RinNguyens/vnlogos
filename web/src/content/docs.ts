@@ -1,9 +1,9 @@
-// The Docs page, from the two HTML templates (docs.html, docs.vi.html), parsed once at load:
+// The Docs page, from the HTML templates (docs.html, docs.vi.html, docs.<lang>.html), parsed once at load:
 // the sidebar groups, the labels, the intro and the body as parts for the page to draw.
 import en from "./docs.html?raw"
 import vi from "./docs.vi.html?raw"
 import { fill, heads, parse, type Head, type Part } from "@/components/text/parse"
-import type { Lang } from "@/lib/i18n"
+import { type Lang, type Duo } from "@/lib/i18n"
 
 export type DocsPage = {
   title: string; intro: string; sideLabel: string; toggle: string; crumbs: string; tocLabel: string
@@ -34,4 +34,16 @@ function load(tpl: string, lang: Lang): DocsPage {
   }
 }
 
-export const DOCS: Record<Lang, DocsPage> = { en: load(en, "en"), vi: load(vi, "vi") }
+export const DOCS: Record<Duo, DocsPage> = { en: load(en, "en"), vi: load(vi, "vi") }
+
+// The dictionary languages: docs.<lang>.html, translated from docs.html. Loaded before the page
+// renders: in the layout route and in src/client.tsx.
+const files = import.meta.glob<string>(["./docs.*.html", "!./docs.vi.html"], { query: "?raw", import: "default" })
+const MORE: Partial<Record<Lang, DocsPage>> = {}
+export async function loadDocs(lang: Lang) {
+  const file = files[`./docs.${lang}.html`] as (() => Promise<string>) | undefined
+  if (lang === "en" || lang === "vi" || MORE[lang] || !file) return
+  MORE[lang] = load(await file(), lang)
+}
+/** The Docs page in a language: English when it has none. */
+export const docsIn = (lang: Lang): DocsPage => (lang === "en" || lang === "vi" ? DOCS[lang] : MORE[lang] ?? DOCS.en)

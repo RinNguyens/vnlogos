@@ -12,7 +12,7 @@ import { publicText, tileSvg } from "@/components/logo/svg"
 import { CDN, REGION, camel, componentFile, fold, lineCount, maskVar, provinceCount, provinceHref, setPage, type Line, type LineRegion } from "@/lib/data"
 import { lines, provinces } from "@/lib/lines"
 import { fileText } from "@/lib/actions"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 
 const sample = lines.find((l) => l.id === "khue-van-cac") || lines[0]
@@ -22,7 +22,7 @@ export const Route = createFileRoute("/{-$lang}/icons/")({
   // A fixed file, not `sample`: this part of the route is in the main bundle, which has no line data.
   loader: async () => ({ svg: await publicText("logos/lines/khue-van-cac.svg") }),
   head: ({ params }) => {
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const t = tFor(lang)
     return seo({
       lang, path: "icons/",
@@ -108,7 +108,7 @@ function IconsPage() {
         return (
           <section key={k} className={SEC} data-region={k} aria-labelledby={`h-${k}`}>
             <span className="eyebrow">{label}</span>
-            <h2 id={`h-${k}`} className="mt-2 text-[clamp(24px,2.6vw,30px)] font-semibold tracking-[-0.03em]">{k === "ca-nuoc" ? t(`${provs.length} ${provs.length === 1 ? "set" : "sets"}`, `${provs.length} bộ`) : `${provs.length} ${t("provinces", "tỉnh, thành")}`}</h2>
+            <h2 id={`h-${k}`} className="mt-2 text-[clamp(24px,2.6vw,30px)] font-semibold tracking-[-0.03em]">{k === "ca-nuoc" ? (provs.length === 1 ? t("1 set", "1 bộ") : t(`${provs.length} sets`, `${provs.length} bộ`)) : `${provs.length} ${t("provinces", "tỉnh, thành")}`}</h2>
             {visible.map((p) => (
               <div key={p.id} id={p.id} className="lg-prov mt-[26px]">
                 <h3 className="mb-3 text-base font-semibold"><SiteLink to={p.region === "ca-nuoc" ? setPage(p.id) : provinceHref(p.id)} className="underline underline-offset-3">{p.name}</SiteLink></h3>

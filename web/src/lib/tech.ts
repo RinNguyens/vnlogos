@@ -5,9 +5,9 @@
 import techJson from "@/generated/tech.json"
 import { fold, type Item } from "@/lib/data"
 import type { Lang } from "@/lib/i18n"
-import { TECH, techFile, type Tech } from "@/lib/tech-file"
+import { TECH, techUrl, type Tech } from "@/lib/tech-file"
 
-export { TECH, techCatHref, techFile, type Tech, type TechVariant } from "@/lib/tech-file"
+export { TECH, siteFile, techCatHref, techFile, techUrl, type Tech, type TechVariant } from "@/lib/tech-file"
 export type TechCat = { slug: string; name: string }
 const data = techJson as { categories: TechCat[]; logos: Tech[] }
 
@@ -29,6 +29,6 @@ export const techCatCount = new Map(techCats.map((c) => [c.slug, techs.filter((l
 
 /** As search items, keyed tech:<id> (ids can match a brand's: "go" is also GO! the supermarket). */
 export const techItems: Item[] = techs.map((l) => ({
-  kind: "tech", id: l.id, key: `tech:${l.id}`, name: l.name, group: TECH, img: techFile(l), meta: "", url: "",
+  kind: "tech", id: l.id, key: `tech:${l.id}`, name: l.name, group: TECH, img: techUrl(l), meta: "", url: "",
   hay: fold([l.id, l.name, ...l.aliases, ...l.categories, ...l.categories.map((c) => CAT_VI[c] || ""), "tech cong nghe"].join(" ")),
 }))

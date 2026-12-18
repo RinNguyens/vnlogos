@@ -5,18 +5,16 @@ import type { ReactNode } from "react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { SiteLink } from "@/components/site/site-link"
 import { RequestBoard, RequestForm } from "@/components/text/request"
-import { useT } from "@/lib/i18n"
+import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 
 export const Route = createFileRoute("/{-$lang}/request")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "request/",
-      title: vi ? "Yêu cầu logo, icon Việt Nam · vnlogos" : "Request a Vietnamese logo or icon · vnlogos",
-      description: vi
-        ? "Thiếu logo thương hiệu, ngân hàng, món ăn hay icon địa danh Việt Nam cho app của bạn? Gửi yêu cầu. Yêu cầu được đăng công khai trên GitHub, cái nào nhiều bình chọn nhất được làm trước."
-        : "Missing a Vietnamese brand, bank, dish or place icon for your app? Ask for it. Requests are public on GitHub, and the most-voted are made first.",
+      lang: toLang(params.lang), path: "request/",
+      title: t("Request a Vietnamese logo or icon · vnlogos", "Yêu cầu logo, icon Việt Nam · vnlogos"),
+      description: t("Missing a Vietnamese brand, bank, dish or place icon for your app? Ask for it. Requests are public on GitHub, and the most-voted are made first.", "Thiếu logo thương hiệu, ngân hàng, món ăn hay icon địa danh Việt Nam cho app của bạn? Gửi yêu cầu. Yêu cầu được đăng công khai trên GitHub, cái nào nhiều bình chọn nhất được làm trước."),
     })
   },
   component: Request,

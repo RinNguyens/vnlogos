@@ -16,23 +16,22 @@ import { copyText, fileText, saveFile } from "@/lib/actions"
 import { svgPng } from "@/lib/cutout"
 import { SITE, bankById, banks, brandById, items, search, type Item } from "@/lib/data"
 import { techById, techItems } from "@/lib/tech"
-import { href, useLang, useT } from "@/lib/i18n"
+import { href, useLang, useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import {
   DEFAULT_OPTS, GAPS, MAX_LOGOS, MAX_TITLE, PER_ROW, PRESETS, SIZES, layout, partOf, readQuery, standaloneSvg, stripEmbed, stripHtml, stripReact, stripSvg, svgRatio, writeQuery,
   type Part, type StripAlign, type StripBg, type StripOpts, type StripStyle, type StripTone,
 } from "@/lib/strip"
 import { cn } from "@/lib/utils"
+import { siteFile } from "@/lib/tech-file"
 
 export const Route = createFileRoute("/{-$lang}/payments")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "payments/",
-      title: vi ? "Tạo dải logo thanh toán: ngân hàng, ví điện tử, thẻ · vnlogos" : "Payment logo strip maker: Vietnamese banks, e-wallets, cards · vnlogos",
-      description: vi
-        ? `Chọn MoMo, ZaloPay, VNPAY, Visa, Mastercard và ${banks.length} ngân hàng Việt Nam, xếp thành dải “Chấp nhận thanh toán” cho trang checkout, rồi tải SVG, PNG hoặc chép code HTML, React.`
-        : `Pick MoMo, ZaloPay, VNPAY, Visa, Mastercard and ${banks.length} Vietnamese banks, lay them out as a “We accept” strip for your checkout, and take it as SVG, PNG, HTML or React.`,
+      lang: toLang(params.lang), path: "payments/",
+      title: t("Payment logo strip maker: Vietnamese banks, e-wallets, cards · vnlogos", "Tạo dải logo thanh toán: ngân hàng, ví điện tử, thẻ · vnlogos"),
+      description: t(`Pick MoMo, ZaloPay, VNPAY, Visa, Mastercard and ${banks.length} Vietnamese banks, lay them out as a “We accept” strip for your checkout, and take it as SVG, PNG, HTML or React.`, `Chọn MoMo, ZaloPay, VNPAY, Visa, Mastercard và ${banks.length} ngân hàng Việt Nam, xếp thành dải “Chấp nhận thanh toán” cho trang checkout, rồi tải SVG, PNG hoặc chép code HTML, React.`),
     })
   },
   component: Payments,
@@ -84,7 +83,7 @@ function Payments() {
     for (const id of ids) {
       const tech = techById.get(id)
       if (!tech || ratios.has(id)) continue
-      fileText(partOf(id, ratios)!.src).then((text) => {
+      fileText(siteFile(partOf(id, ratios)!.src)).then((text) => {
         const r = svgRatio(text)
         if (r) setRatios((m) => new Map(m).set(id, r))
       }).catch(() => { /* stays square */ })
@@ -94,7 +93,7 @@ function Payments() {
   const darkPlain = o.bg === "dark" && o.style === "plain"
   const parts = useMemo(() => ids.map((id) => partOf(id, ratios, darkPlain)).filter((p): p is Part => p !== null), [ids, ratios, darkPlain])
   const L = useMemo(() => layout(parts, o, measure), [parts, o])
-  const preview = useMemo(() => stripSvg(L, o, (p) => p.src), [L, o])
+  const preview = useMemo(() => stripSvg(L, o, (p) => siteFile(p.src)), [L, o])
   const html = useMemo(() => stripHtml(L, o), [L, o])
   const react = useMemo(() => stripReact(L, o), [L, o])
   const embed = useMemo(() => stripEmbed(parts, o, t("We accept", "Chấp nhận thanh toán"), `${SITE.slice(0, -1)}${href(lang, "payments/")}`), [parts, o, t, lang])
@@ -263,7 +262,7 @@ function Picked({ parts, move, remove }: { parts: Part[]; move: (i: number, by: 
 
 function Thumb({ part }: { part: Part }) {
   if (part.kind === "brand") return <img src={`/thumbs/brands/${part.id}.png`} alt="" className="size-6 flex-none rounded-[6px]" style={{ background: part.bg }} />
-  return <span className="grid h-6 w-10 flex-none place-items-center rounded-[6px] bg-white px-1"><img src={part.src} alt="" className="max-h-[70%] max-w-full" /></span>
+  return <span className="grid h-6 w-10 flex-none place-items-center rounded-[6px] bg-white px-1"><img src={siteFile(part.src)} alt="" className="max-h-[70%] max-w-full" /></span>
 }
 
 /** Search banks, brands and tech logos and add one. With nothing typed, it offers wallets and cards. */

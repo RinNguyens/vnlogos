@@ -21,7 +21,7 @@ import { TIERS, USD, coverSrc, editionById, tierName, tierUse, vnd } from "@/con
 import { SPONSOR } from "@/content/sponsor"
 import { copyText } from "@/lib/actions"
 import { REPO } from "@/lib/data"
-import { href, useLang, useT, type Lang, type T } from "@/lib/i18n"
+import { href, useLang, useT, type Lang, type T, duo } from "@/lib/i18n"
 import { forgetSaved, orderView, type OrderView } from "@/lib/order-api"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -138,7 +138,7 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
     const c = o.commission
     const pkg = COMMISSION.packages.find((p) => p.id === c.package)
     return {
-      title: pkg ? pkg.name[lang] : t("A hand-drawn set", "Bộ vẽ riêng"),
+      title: pkg ? pkg.name[duo(lang)] : t("A hand-drawn set", "Bộ vẽ riêng"),
       subtitle: t("Drawn by hand for you by Rin", "Rin vẽ tay riêng cho bạn"),
       back: ["commission/", t("Commission a drawing", "Đặt vẽ riêng")],
       usd: pkg?.usd,

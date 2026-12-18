@@ -16,7 +16,7 @@ import { FRAME, SEC, Seg } from "@/components/logo/parts"
 import { saveFile } from "@/lib/actions"
 import { svgPng } from "@/lib/cutout"
 import { bankById, catName, matchBrand } from "@/lib/data"
-import { useLang, useT, type T } from "@/lib/i18n"
+import { useLang, useT, type T, duo } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import {
   GENERIC, NO_COLUMNS, columnLabels, decodeText, detect, parseCsv, readRows,
@@ -174,7 +174,7 @@ function Wrapped() {
         <>
           <ColumnsPanel t={t} file={file} cols={cols} setCols={setCols} read={read} confirmed={confirmed} vi={vi}
             onConfirm={() => setConfirmed(true)} onReset={reset} />
-          {confirmed && summary && <YearView t={t} lang={lang} y={summary} setYear={setYear} amounts={amounts} setAmounts={setAmounts} sample={file.name === "sample"} />}
+          {confirmed && summary && <YearView t={t} lang={duo(lang)} y={summary} setYear={setYear} amounts={amounts} setAmounts={setAmounts} sample={file.name === "sample"} />}
         </>
       )}
     </main>

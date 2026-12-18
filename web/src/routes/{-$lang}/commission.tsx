@@ -17,19 +17,17 @@ import { vnd } from "@/content/heritage"
 import { ApiError, availability, createCommission, saveCommission, type Availability } from "@/lib/commission-api"
 import { dishById, maskVar } from "@/lib/data"
 import { lineById } from "@/lib/lines"
-import { href, useLang, useT, type T } from "@/lib/i18n"
+import { href, tr, useLang, useT, type T, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/commission")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "commission/", noindex: !COMMISSION.open,
-      title: vi ? "Đặt vẽ riêng bộ line icon, con dấu cho quán, sản phẩm · vnlogos" : "Commission hand-drawn line icons or a seal · vnlogos",
-      description: vi
-        ? "Đặt Rin vẽ tay một bộ 6 hoặc 12 line icon, hoặc một con dấu, cho quán, sản phẩm, công ty hay quê của bạn, cùng nét với thư viện vnlogos. Nhận SVG, PNG và giấy phép dùng thương mại."
-        : "Have Rin draw a set of 6 or 12 line icons, or a seal, for your shop, product, company or hometown, in the vnlogos line style. You get SVG, PNG and a commercial licence.",
+      lang: toLang(params.lang), path: "commission/", noindex: !COMMISSION.open,
+      title: t("Commission hand-drawn line icons or a seal · vnlogos", "Đặt vẽ riêng bộ line icon, con dấu cho quán, sản phẩm · vnlogos"),
+      description: t("Have Rin draw a set of 6 or 12 line icons, or a seal, for your shop, product, company or hometown, in the vnlogos line style. You get SVG, PNG and a commercial licence.", "Đặt Rin vẽ tay một bộ 6 hoặc 12 line icon, hoặc một con dấu, cho quán, sản phẩm, công ty hay quê của bạn, cùng nét với thư viện vnlogos. Nhận SVG, PNG và giấy phép dùng thương mại."),
     })
   },
   component: Commission,
@@ -85,11 +83,12 @@ function Commission() {
   const vi = lang === "vi"
   const avail = useAvailability()
   const full = Boolean(avail && avail.open && avail.left === 0)
+  const rounds = revisions === 1 ? t("One round", "Một vòng") : t(`${revisions} rounds`, `${revisions} vòng`)
 
   const steps: [string, string][] = [
     [t("Send the brief", "Gửi brief"), t("What to draw, a few reference links, your name and email. Then pay the package by VietQR.", "Vẽ gì, vài link tham khảo, tên và email của bạn. Rồi chuyển khoản gói đã chọn bằng VietQR.")],
     [t("Confirm", "Chốt brief"), t(`Rin reads it and replies by email within ${reviewDays} working days: the list of drawings, or a question. If it can't be taken on, you get all the money back.`, `Rin đọc và trả lời qua email trong ${reviewDays} ngày làm việc: danh sách hình sẽ vẽ, hoặc câu hỏi thêm. Nếu không nhận được, bạn được hoàn lại toàn bộ.`)],
-    [t("Drawing", "Vẽ"), t(`Drawn by hand, checked at real size, then sent as a preview. ${revisions === 1 ? "One round" : `${revisions} rounds`} of changes included.`, `Vẽ tay, soát ở đúng cỡ thật, rồi gửi bản xem trước. Có ${revisions} vòng sửa.`)],
+    [t("Drawing", "Vẽ"), t(`Drawn by hand, checked at real size, then sent as a preview. ${rounds} of changes included.`, `Vẽ tay, soát ở đúng cỡ thật, rồi gửi bản xem trước. Có ${revisions} vòng sửa.`)],
     [t("Files", "Nhận file"), t("SVG and PNG for every drawing, and the licence, by email.", "SVG và PNG của từng hình, kèm giấy phép, gửi qua email.")],
   ]
 
@@ -109,10 +108,10 @@ function Commission() {
     [t("Is the seal a legal company seal?", "Con dấu có phải con dấu pháp nhân không?"),
       t("No. It is a drawing in the shape of a seal, for a logo, a sticker or packaging. It is not the seal a company stamps on documents.", "Không. Đó là hình vẽ theo kiểu con dấu, để làm logo, sticker hay in lên bao bì. Không phải con dấu doanh nghiệp đóng lên giấy tờ.")],
     [t("How long does it take?", "Bao lâu thì xong?"),
-      t(`A reply to the brief within ${reviewDays} working days. Then ${packages.map((p) => `${p.days} working days for ${p.name.en.replace(/^A /, "a ")}`).join(", ")}. Only ${perMonth} orders are taken each month, so each gets the time it needs.`,
+      t(`A reply to the brief within ${reviewDays} working days. Then ${packages.map((p) => t(`${p.days} working days for ${lang === "en" ? p.name.en.replace(/^A /, "a ") : tr(lang, p.name.en)}`, "")).join(", ")}. Only ${perMonth} orders are taken each month, so each gets the time it needs.`,
         `Trả lời brief trong ${reviewDays} ngày làm việc. Sau đó ${packages.map((p) => `${p.name.vi.toLowerCase()} mất ${p.days} ngày làm việc`).join(", ")}. Mỗi tháng chỉ nhận ${perMonth} đơn, để đơn nào cũng đủ thời gian.`)],
     [t("What if I want more changes, or more icons?", "Muốn sửa thêm, hay thêm icon thì sao?"),
-      t(`${revisions === 1 ? "One round" : `${revisions} rounds`} of changes come with every package. More rounds or more drawings are quoted by email before any work starts.`, `Gói nào cũng có ${revisions} vòng sửa. Sửa thêm hay vẽ thêm hình thì Rin báo giá qua email trước khi làm.`)],
+      t(`${rounds} of changes come with every package. More rounds or more drawings are quoted by email before any work starts.`, `Gói nào cũng có ${revisions} vòng sửa. Sửa thêm hay vẽ thêm hình thì Rin báo giá qua email trước khi làm.`)],
     [t("Can I get a refund?", "Có được hoàn tiền không?"),
       t("If Rin can't take the brief on, you get the whole amount back. Once the brief is confirmed and drawing has started, there is no refund, but you always get the finished files.", "Nếu Rin không nhận brief, bạn được hoàn lại toàn bộ. Khi đã chốt brief và bắt đầu vẽ thì không hoàn tiền, nhưng bạn luôn nhận đủ file.")],
     [t("I'm paying from abroad, or need an invoice.", "Tôi trả từ nước ngoài, hoặc cần hoá đơn."),
@@ -162,7 +161,7 @@ function Commission() {
           ]} />
           <Ticks items={[
             t("A commercial licence made out to you or your company.", "Giấy phép thương mại đứng tên bạn hoặc công ty."),
-            t(`${revisions === 1 ? "One round" : `${revisions} rounds`} of changes after the preview.`, `${revisions} vòng sửa sau bản xem trước.`),
+            t(`${rounds} of changes after the preview.`, `${revisions} vòng sửa sau bản xem trước.`),
             t(`At most ${perMonth} orders a month, so each one is drawn with care.`, `Tối đa ${perMonth} đơn mỗi tháng, để đơn nào cũng được vẽ kỹ.`),
           ]} />
         </div>
@@ -212,8 +211,8 @@ function Commission() {
           </Note>
         ) : full ? (
           <Note>
-            <b className="text-foreground">{t(`This month is full (${perMonth} ${perMonth === 1 ? "order" : "orders"} a month).`, `Tháng này đã đủ ${perMonth} đơn.`)}</b>{" "}
-            {avail?.next && t(`Orders open again on ${openingDate(avail.next, false)}.`, `Đợt sau mở ngày ${openingDate(avail.next, true)}.`)}{" "}
+            <b className="text-foreground">{(perMonth === 1 ? t("This month is full (1 order a month).", "Tháng này đã đủ 1 đơn.") : t(`This month is full (${perMonth} orders a month).`, `Tháng này đã đủ ${perMonth} đơn.`))}</b>{" "}
+            {avail?.next && t(`Orders open again on ${openingDate(avail.next, lang)}.`, `Đợt sau mở ngày ${openingDate(avail.next, true)}.`)}{" "}
             {t(<>Meanwhile, the <SiteLink to="request/" className="text-foreground underline underline-offset-3">requests page</SiteLink> takes free icon requests.</>,
               <>Trong lúc chờ, <SiteLink to="request/" className="text-foreground underline underline-offset-3">trang Yêu cầu</SiteLink> vẫn nhận yêu cầu icon miễn phí.</>)}
           </Note>
@@ -343,7 +342,7 @@ function OrderForm({ left }: { left: number | null }) {
       const c = error instanceof ApiError ? error.code : "server"
       const next = (error as { next?: string }).next
       setErr(c in msg ? { field: c as Field, msg: msg[c as Field] }
-        : { msg: c === "full" ? t(`This month's places were just taken.${next ? ` Orders open again on ${openingDate(next, false)}.` : ""}`, `Vừa hết suất của tháng này.${next ? ` Đợt sau mở ngày ${openingDate(next, true)}.` : ""}`)
+        : { msg: c === "full" ? t(`This month's places were just taken.${next ? ` Orders open again on ${openingDate(next, lang)}.` : ""}`, `Vừa hết suất của tháng này.${next ? ` Đợt sau mở ngày ${openingDate(next, true)}.` : ""}`)
           : c === "closed" ? t("Orders aren't open right now.", "Hiện chưa nhận đơn.")
           : c === "network" ? t("Can't reach the server. Check your connection.", "Không kết nối được máy chủ. Kiểm tra mạng.")
           : t("Something went wrong. Try again in a minute.", "Có lỗi. Thử lại sau một phút.") })

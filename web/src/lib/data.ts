@@ -2,7 +2,7 @@
 // dist/meta.json (npm run build), so it always matches the package.
 import metaJson from "@/generated/meta.json"
 import siteJson from "@/generated/site.json"
-import type { Lang } from "@/lib/i18n"
+import { type Lang, tFor, tr } from "@/lib/i18n"
 import { brandMatcher } from "@/lib/match"
 
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
@@ -61,6 +61,7 @@ export const setPage = (province: string) => (province.startsWith("tet-") ? "tet
 export const provinceHref = (province: string) => `icons/province/${province}/`
 
 // ---- Words
+// i18n keys
 const CAT_VI: Record<string, string> = {
   Banks: "Ngân hàng", Dishes: "Món ăn", "Line icons": "Line icon",
   Convenience: "Cửa hàng tiện lợi", Supermarkets: "Siêu thị", "Coffee & fast food": "Cà phê & đồ ăn nhanh", "Coffee & tea": "Cà phê & trà",
@@ -77,11 +78,15 @@ const CAT_VI: Record<string, string> = {
   "Food & drinks": "Thực phẩm & đồ uống", "Consumer goods": "Hàng tiêu dùng", Health: "Y tế & dược", Media: "Báo chí", Education: "Giáo dục",
 }
 /** Brand categories are English in the data and stay the filter keys; they show translated. */
-export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : c)
-export const REGION = (lang: Lang): Record<LineRegion, string> =>
-  lang === "vi" ? { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam", "ca-nuoc": "Tết, nhạc cụ" } : { bac: "North", trung: "Central", nam: "South", "ca-nuoc": "Tết, instruments" }
-export const REGION_LONG = (lang: Lang): Record<LineRegion, string> =>
-  lang === "vi" ? { bac: "miền Bắc", trung: "miền Trung", nam: "miền Nam", "ca-nuoc": "cả nước" } : { bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam", "ca-nuoc": "all of Vietnam" }
+export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : tr(lang, c))
+export const REGION = (lang: Lang): Record<LineRegion, string> => {
+  const t = tFor(lang)
+  return t({ bac: "North", trung: "Central", nam: "South", "ca-nuoc": "Tết, instruments" }, { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam", "ca-nuoc": "Tết, nhạc cụ" })
+}
+export const REGION_LONG = (lang: Lang): Record<LineRegion, string> => {
+  const t = tFor(lang)
+  return t({ bac: "northern Vietnam", trung: "central Vietnam", nam: "southern Vietnam", "ca-nuoc": "all of Vietnam" }, { bac: "miền Bắc", trung: "miền Trung", nam: "miền Nam", "ca-nuoc": "cả nước" })
+}
 export const shortProvince = (l: Line) => l.provinceName.replace(/ mới$/, "")
 
 // ---- Helpers

@@ -9,7 +9,9 @@ import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { REPO, site, starText } from "@/lib/data"
-import { otherLang, useLang, useT } from "@/lib/i18n"
+import { LANG_NAME, LANG_TAG, LOCALE, stripLang, useLang, useT } from "@/lib/i18n"
+import { LangMenu, useLangLinks } from "@/components/site/lang-menu"
+import { LangFlag } from "@/components/site/lang-flag"
 import { CartLink } from "@/components/site/heritage-cart"
 import { AccountButton } from "@/components/site/account"
 import { cn } from "@/lib/utils"
@@ -45,22 +47,17 @@ export function SiteHeader() {
   const lang = useLang()
   const stars = useStars()
   // The full count for screen readers ("1,234 stars"), where the button shows "1.2k".
-  const starCount = stars === null ? "" : `${stars.toLocaleString(lang === "vi" ? "vi-VN" : "en-US")} ${t(stars === 1 ? "star" : "stars", "sao")}`
+  const starCount = stars === null ? "" : `${stars.toLocaleString(LOCALE[lang])} ${t(stars === 1 ? "star" : "stars", "sao")}`
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  // The other language keeps the query (?code=&t= on an order's page). Added after the first render:
-  // prerendered pages have none, and the hydrated link must match them.
-  const searchStr = useRouterState({ select: (s) => s.location.searchStr })
-  const [query, setQuery] = useState("")
-  useEffect(() => setQuery(searchStr), [searchStr])
-  const other = otherLang(lang, pathname) + query
-  const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
+  const langLinks = useLangLinks()
+  const rest = stripLang(pathname)
   const active: Section = rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
     ["logos", "logos/", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
     ["heritage", "heritage/", t("Heritage", "Di sản")],
     ["payments", "payments/", t("Payments", "Thanh toán")],
-    ["skills", "skills/", "Skills"],
+    ["skills", "skills/", t("Skills", "Skills")],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
     ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
@@ -82,13 +79,7 @@ export function SiteHeader() {
 
         {/* Under 360px a cart and "Sign in" fill the row: a little less padding and gap there. */}
         <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5">
-          <nav aria-label={t("Language", "Ngôn ngữ")} className="hidden items-center rounded-lg border border-input p-0.5 text-xs font-semibold sm:flex">
-            {(["en", "vi"] as const).map((code) => code === lang ? (
-              <span key={code} aria-current="true" lang={code} className="rounded-md bg-accent px-2 py-1 text-foreground">{code.toUpperCase()}</span>
-            ) : (
-              <a key={code} href={other} hrefLang={code} lang={code} className="rounded-md px-2 py-1 text-muted-foreground hover:text-foreground">{code.toUpperCase()}</a>
-            ))}
-          </nav>
+          <LangMenu className="hidden sm:block" />
           <CartLink />
           <ThemeMenu />
           <AccountButton />
@@ -113,7 +104,9 @@ export function SiteHeader() {
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label={t("Main", "Chính")}>
                 {nav.map(([s, to, l]) => link(s, to, l, "text-base"))}
-                <a href={other} hrefLang={lang === "vi" ? "en" : "vi"} lang={lang === "vi" ? "en" : "vi"} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">{lang === "vi" ? "English" : "Tiếng Việt"}</a>
+                {langLinks.filter(([l]) => l !== lang).map(([l, to]) => (
+                  <a key={l} href={to} hrefLang={LANG_TAG[l]} lang={LANG_TAG[l]} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground"><LangFlag lang={l} />{LANG_NAME[l]}</a>
+                ))}
                 <a href={REPO} aria-label={"GitHub" + (starCount && `, ${starCount}`)} className="rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground">GitHub{stars !== null ? ` · ${starText(stars)} ★` : ""}</a>
               </nav>
             </SheetContent>

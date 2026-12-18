@@ -16,7 +16,7 @@ import { count, fileText, saveFile } from "@/lib/actions"
 import { svgPng } from "@/lib/cutout"
 import { bankById, banks } from "@/lib/data"
 import { lines, provinces } from "@/lib/lines"
-import { useT } from "@/lib/i18n"
+import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { dataUri } from "@/lib/strip"
 import { DEFAULT_STAND, H, PAPERS, TET_GOLD, W, standSvg, tintIcon, type Ink, type Look, type Measure, type Paper, type StandArt, type StandLang, type StandOpts } from "@/lib/stand"
@@ -26,13 +26,11 @@ import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/qr")({
   head: ({ params }) => {
-    const vi = params.lang === "vi"
+    const t = tFor(toLang(params.lang))
     return seo({
-      lang: vi ? "vi" : "en", path: "qr/",
-      title: vi ? "Tạo bảng QR chuyển khoản cho quán, in A6 · vnlogos" : "Shop QR stand maker: VietQR for any Vietnamese bank · vnlogos",
-      description: vi
-        ? `Chọn 1 trong ${banks.length} ngân hàng, nhập số tài khoản và tên quán, rồi in bảng QR chuyển khoản khổ A6 có logo ngân hàng, viền line icon tỉnh bạn hoặc kiểu Tết. Miễn phí, không gửi dữ liệu đi đâu.`
-        : `Pick one of ${banks.length} Vietnamese banks, type the account number and shop name, and print an A6 transfer QR stand with the bank's logo, a frame of your province's line icons or a Tết look. Free, and nothing you type leaves the page.`,
+      lang: toLang(params.lang), path: "qr/",
+      title: t("Shop QR stand maker: VietQR for any Vietnamese bank · vnlogos", "Tạo bảng QR chuyển khoản cho quán, in A6 · vnlogos"),
+      description: t(`Pick one of ${banks.length} Vietnamese banks, type the account number and shop name, and print an A6 transfer QR stand with the bank's logo, a frame of your province's line icons or a Tết look. Free, and nothing you type leaves the page.`, `Chọn 1 trong ${banks.length} ngân hàng, nhập số tài khoản và tên quán, rồi in bảng QR chuyển khoản khổ A6 có logo ngân hàng, viền line icon tỉnh bạn hoặc kiểu Tết. Miễn phí, không gửi dữ liệu đi đâu.`),
     })
   },
   component: QrStand,

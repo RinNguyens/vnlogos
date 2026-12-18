@@ -81,7 +81,7 @@ export function Stats() {
   const stats: [number, string, string][] = [
     [brands.length, t("Brands", "Thương hiệu"), t("food, cafés, shops and apps", "ăn uống, cà phê, cửa hàng, ứng dụng")],
     [dishes.length, t("Dishes", "Món ăn"), t("drawn for vnlogos", "vẽ riêng cho vnlogos")],
-    [lines.length, "Line icon" + t("s", ""), t("places and culture, 31 provinces", "địa danh và văn hoá, 31 tỉnh")],
+    [lines.length, t("Line icons", "Line icon"), t("places and culture, 31 provinces", "địa danh và văn hoá, 31 tỉnh")],
     [banks.length, t("Banks", "Ngân hàng"), t("logos and wordmarks", "logo và logo chữ")],
     [CATEGORIES, t("Categories", "Nhóm"), t("kinds of shops and services", "loại cửa hàng và dịch vụ")],
     [ALIASES, t("Statement spellings", "Cách in trên sao kê"), t("aliases the matcher knows", "bí danh bộ so khớp nhận ra")],

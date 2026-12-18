@@ -7,8 +7,8 @@ import { FRAME, PageHead, SEC } from "@/components/logo/parts"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, SITE, banks, brands, catBySlug, catHref, catName, catPages, dishes } from "@/lib/data"
-import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, seo } from "@/lib/seo"
+import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
+import { breadcrumbLd, seo, pageUrl } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 /** The group's logos: Vietnamese brands first, then the international ones (`global`, also on /logos/global/). */
@@ -47,16 +47,16 @@ function words(lang: Lang, c: string) {
       title: t(`${name} logos: ${n} Vietnamese and international brands (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()}: ${n} thương hiệu Việt Nam và quốc tế (SVG, PNG) · vnlogos`),
       h1: t(`${name} logos`, `Logo ${name.toLowerCase()}`),
       desc: nl
-        ? t(`Logos of ${nl} Vietnamese ${name.toLowerCase()} brands (${v}${nl > 6 ? " and more" : ""}) and ${ng} international ones sold here (${w}${ng > 4 ? "…" : ""}). Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
+        ? t(`Logos of ${nl} Vietnamese ${name.toLowerCase()} brands (${v}${nl > 6 ? t(" and more", " và nhiều tên khác") : ""}) and ${ng} international ones sold here (${w}${ng > 4 ? t("…", "…") : ""}). Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
           `Logo ${nl} thương hiệu ${name.toLowerCase()} Việt Nam (${v}${nl > 6 ? " và nhiều tên khác" : ""}) và ${ng} thương hiệu quốc tế có mặt ở Việt Nam (${w}${ng > 4 ? "…" : ""}). Mỗi logo là tile vuông trên màu thương hiệu, có SVG và PNG, kèm mã màu, tải về miễn phí.`)
-        : t(`Logos of ${ng} international ${name.toLowerCase()} brands sold in Vietnam: ${w}${ng > 4 ? " and more" : ""}. Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
+        : t(`Logos of ${ng} international ${name.toLowerCase()} brands sold in Vietnam: ${w}${ng > 4 ? t(" and more", " và nhiều tên khác") : ""}. Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
           `Logo ${ng} thương hiệu ${name.toLowerCase()} quốc tế có mặt ở Việt Nam: ${w}${ng > 4 ? " và nhiều tên khác" : ""}. Mỗi logo là tile vuông trên màu thương hiệu, có SVG và PNG, kèm mã màu, tải về miễn phí.`),
     }
   }
   return {
-    title: t(`${name} logos from Vietnam: ${n} ${n === 1 ? "brand" : "brands"} (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()} Việt Nam: ${n} thương hiệu (SVG, PNG) · vnlogos`),
+    title: (n === 1 ? t(`${name} logos from Vietnam: 1 brand (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()} Việt Nam: 1 thương hiệu (SVG, PNG) · vnlogos`) : t(`${name} logos from Vietnam: ${n} brands (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()} Việt Nam: ${n} thương hiệu (SVG, PNG) · vnlogos`)),
     h1: t(`${name} logos`, `Logo ${name.toLowerCase()}`),
-    desc: t(`Logos of ${n} Vietnamese ${name.toLowerCase()}: ${some}${n > 6 ? " and more" : ""}. Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
+    desc: t(`Logos of ${n} Vietnamese ${name.toLowerCase()}: ${some}${n > 6 ? t(" and more", " và nhiều tên khác") : ""}. Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,
       `Logo ${n} ${name.toLowerCase()} ở Việt Nam: ${some}${n > 6 ? " và nhiều tên khác" : ""}. Mỗi logo là tile vuông trên màu thương hiệu, có SVG và PNG, kèm mã màu, tải về miễn phí.`),
   }
 }
@@ -67,11 +67,11 @@ export const Route = createFileRoute("/{-$lang}/category/$slug")({
     return null
   },
   head: ({ params }) => {
-    const lang: Lang = params.lang === "vi" ? "vi" : "en"
+    const lang: Lang = toLang(params.lang)
     const c = catBySlug.get(params.slug)
     if (!c) return {}
-    const w = words(lang, c), path = catHref(c), pre = lang === "vi" ? "vi/" : ""
-    const page = `${SITE}${pre}${path}`
+    const w = words(lang, c), path = catHref(c)
+    const page = pageUrl(lang, path)
     const list = entriesOf(c)
     return seo({
       lang, path, title: w.title, description: w.desc, noindex: list.length < THIN,
@@ -82,7 +82,7 @@ export const Route = createFileRoute("/{-$lang}/category/$slug")({
             isPartOf: { "@type": "WebSite", name: "vnlogos", url: SITE },
             mainEntity: {
               "@type": "ItemList", numberOfItems: list.length,
-              itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.e.name, url: `${SITE}${pre}logo/${x.e.id}/` })),
+              itemListElement: list.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.e.name, url: pageUrl(lang, `logo/${x.e.id}/`) })),
             },
           },
           breadcrumbLd(lang, [[catName(lang, c), path]]),
@@ -103,7 +103,7 @@ function CategoryPage() {
   const local = list.filter((x) => !isGlobal(x)), global = list.filter(isGlobal)
   return (
     <main id="main" className={FRAME}>
-      <PageHead back="#logos" crumbs={[[`Logo${t("s", "")}`, "#logos"], [catName(lang, c), ""]]} title={w.h1} desc={w.desc} />
+      <PageHead back="#logos" crumbs={[[t("Logos", "Logo"), "#logos"], [catName(lang, c), ""]]} title={w.h1} desc={w.desc} />
       <section className="px-4 pb-12 sm:px-8 md:pb-16" aria-label={w.h1}>
         {local.length > 0 && <LogoGrid>{local.map((x) => <LogoCard key={x.e.id} entry={x} />)}</LogoGrid>}
         {global.length > 0 && (

@@ -6,7 +6,7 @@
 
 1. Create a public repository, e.g. `RinNguyens/vnlogos-check`, with no workflows (no `.github/workflows/`). Its tests run here, in vnlogos's CI.
 2. Copy into its root, from `action/`: `action.yml`, `run.mjs`, `report.mjs`, `README.md`, and a `LICENSE` (MIT, as here). Leave out `test/` and this file.
-3. In the copied README, change `RinNguyens/vnlogos/action@main` to `RinNguyens/vnlogos-check@v1`, and the relative links (`../README.md#cli`, `PUBLISHING.md`) to full `https://github.com/RinNguyens/vnlogos/...` URLs. In `report.mjs`, set `HOME` to `https://github.com/RinNguyens/vnlogos-check`.
+3. In the copied README, change `RinNguyens/vnlogos/action@main` to `RinNguyens/vnlogos-check@v1`, and the relative links (`../docs/usage.md#cli`, `PUBLISHING.md`) to full `https://github.com/RinNguyens/vnlogos/...` URLs. In `report.mjs`, set `HOME` to `https://github.com/RinNguyens/vnlogos-check`.
 4. Check `action.yml` at the root: `name` must be unique on the Marketplace (`vnlogos check`; if it is taken, `vnlogos logo check`), `description` under 125 characters, and `branding` (`icon: image`, `color: red`) is already there.
 5. Accept the Marketplace developer agreement if GitHub asks (once per account, with two-factor auth on).
 
