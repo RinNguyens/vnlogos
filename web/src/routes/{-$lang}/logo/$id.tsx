@@ -178,10 +178,10 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     svgMono && mono?.format !== "svg" && [t("Mask", "Mask"), svgMono],
   ].filter(Boolean)) as [string, string][]
 
-  const cutTab: ["cut", string][] = canCut ? [["cut", t("No background", "Tách nền")]] : []
+  const cutTab: ["cut", string][] = canCut ? [["cut", t("Transparent", "Trong suốt")]] : []
   const variants: ["color" | "cut" | "mono", string][] = brand
-    ? [["color", "Tile"], ...cutTab, ["mono", t("Mono", "Một màu")]]
-    : color ? [["color", t("Colour", "Màu")], ...cutTab, ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
+    ? [["color", t("Default", "Mặc định")], ...cutTab, ["mono", t("Mono", "Một màu")]]
+    : color ? [["color", t("Default", "Mặc định")], ...cutTab, ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
   const clearFact: Fact = [t("Background", "Nền"), !color ? t("None yet", "Chưa có")
     : canCut ? t("Comes off here, as a PNG", "Tách được tại đây, ra PNG nền trong")
     : brand ? t("Stays: the tile is a picture edge to edge", "Giữ nguyên: tile là hình tràn viền")
@@ -361,7 +361,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
               {svgNow ? <SvgSource id={e.id} src={svgNow} text={text} onCopy={copyNow} /> : null}
             </div>
 
-            <Panel title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Clear", "Nền trong") : variants.find(([k]) => k === variant)?.[1]}</span>}>
+            <Panel title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Transparent", "Trong suốt") : variants.find(([k]) => k === variant)?.[1]}</span>}>
               <PngExport round={Boolean(brand) && !showCut} onSave={savePngAt}
                 preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : brand
                   ? <img src={`/thumbs/brands/${e.id}.png`} alt="" className={cn("size-full", variant === "mono" && "grayscale")} />
@@ -373,7 +373,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
                     <a href={`/${d.src}`} download={d.src.split("/").pop()} onClick={() => count("download", e.id)}><DownloadIcon className="size-3.5" />{d.label}</a>
                   </Button>
                 ))}
-                {canCut && <Button variant="outline" className="h-8 gap-1.5 px-2.5 text-[12.5px]" onClick={saveCut}><DownloadIcon className="size-3.5" />{t("Clear PNG", "PNG nền trong")}</Button>}
+                {canCut && <Button variant="outline" className="h-8 gap-1.5 px-2.5 text-[12.5px]" onClick={saveCut}><DownloadIcon className="size-3.5" />{t("Transparent PNG", "PNG trong suốt")}</Button>}
               </div>
             </Panel>
           </> : (
