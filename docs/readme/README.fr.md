@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/fr/"><img src="../../.github/readme/readme-website.jpg" width="760" alt="La page d'accueil de vnlogos.com : un champ de recherche, une commande d'installation pour npm, pnpm, yarn et bun, et des tuiles de marques autour d'un tambour de Đông Sơn"></a>
+  <a href="https://vnlogos.com/fr/"><img src="../../.github/readme/readme-website.gif" width="880" alt="La page d'accueil de vnlogos.com : un champ de recherche, une commande d'installation pour npm, pnpm, yarn et bun, et des tuiles de marques autour d'un tambour de Đông Sơn"></a>
 </p>
 
 <p align="center"><sub>Tous les logos ci-dessous sont servis directement par vnlogos.com.</sub></p>

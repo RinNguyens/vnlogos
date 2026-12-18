@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/"><img src=".github/readme/readme-website.jpg" width="760" alt="The vnlogos.com home page: a search box, an install snippet for npm, pnpm, yarn and bun, and brand tiles circling a Đông Sơn drum"></a>
+  <a href="https://vnlogos.com/"><img src=".github/readme/readme-website.gif" width="880" alt="The vnlogos.com home page: a search box, an install snippet for npm, pnpm, yarn and bun, and brand tiles circling a Đông Sơn drum"></a>
 </p>
 
 <p align="center"><sub>Every logo below is served straight from vnlogos.com.</sub></p>

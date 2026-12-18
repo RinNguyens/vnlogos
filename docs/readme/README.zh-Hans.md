@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/zh/"><img src="../../.github/readme/readme-website.jpg" width="760" alt="vnlogos.com 首页：一个搜索框，npm、pnpm、yarn 和 bun 的安装命令，以及围绕 Đông Sơn 铜鼓排列的品牌图块"></a>
+  <a href="https://vnlogos.com/zh/"><img src="../../.github/readme/readme-website.gif" width="880" alt="vnlogos.com 首页：一个搜索框，npm、pnpm、yarn 和 bun 的安装命令，以及围绕 Đông Sơn 铜鼓排列的品牌图块"></a>
 </p>
 
 <p align="center"><sub>下面的每个 Logo 都直接由 vnlogos.com 提供。</sub></p>

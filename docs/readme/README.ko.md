@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/ko/"><img src="../../.github/readme/readme-website.jpg" width="760" alt="vnlogos.com 홈페이지: 검색창, npm·pnpm·yarn·bun 설치 스니펫, Đông Sơn 북을 둘러싼 브랜드 타일"></a>
+  <a href="https://vnlogos.com/ko/"><img src="../../.github/readme/readme-website.gif" width="880" alt="vnlogos.com 홈페이지: 검색창, npm·pnpm·yarn·bun 설치 스니펫, Đông Sơn 북을 둘러싼 브랜드 타일"></a>
 </p>
 
 <p align="center"><sub>아래 로고는 모두 vnlogos.com에서 바로 불러옵니다.</sub></p>

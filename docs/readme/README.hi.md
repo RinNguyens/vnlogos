@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/hi/"><img src="../../.github/readme/readme-website.jpg" width="760" alt="vnlogos.com का होम पेज: एक खोज बॉक्स, npm, pnpm, yarn और bun के लिए इंस्टॉल स्निपेट, और Đông Sơn ढोल के चारों ओर घूमती ब्रांड टाइलें"></a>
+  <a href="https://vnlogos.com/hi/"><img src="../../.github/readme/readme-website.gif" width="880" alt="vnlogos.com का होम पेज: एक खोज बॉक्स, npm, pnpm, yarn और bun के लिए इंस्टॉल स्निपेट, और Đông Sơn ढोल के चारों ओर घूमती ब्रांड टाइलें"></a>
 </p>
 
 <p align="center"><sub>नीचे का हर लोगो सीधे vnlogos.com से आता है।</sub></p>

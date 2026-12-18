@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/vi/"><img src="../../.github/readme/readme-website.jpg" width="760" alt="Trang chủ vnlogos.com: ô tìm kiếm, lệnh cài cho npm, pnpm, yarn và bun, và các ô thương hiệu xếp quanh một chiếc trống đồng Đông Sơn"></a>
+  <a href="https://vnlogos.com/vi/"><img src="../../.github/readme/readme-website.gif" width="880" alt="Trang chủ vnlogos.com: ô tìm kiếm, lệnh cài cho npm, pnpm, yarn và bun, và các ô thương hiệu xếp quanh một chiếc trống đồng Đông Sơn"></a>
 </p>
 
 <p align="center"><sub>Các logo dưới đây đều lấy thẳng từ vnlogos.com.</sub></p>

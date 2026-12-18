@@ -29,7 +29,7 @@
 </p>
 
 <p align="center">
-  <a href="https://vnlogos.com/ja/"><img src="../../.github/readme/readme-website.jpg" width="760" alt="vnlogos.com のトップページ: 検索ボックス、npm、pnpm、yarn、bun のインストールコマンド、Đông Sơn の銅鼓を囲むブランドのタイル"></a>
+  <a href="https://vnlogos.com/ja/"><img src="../../.github/readme/readme-website.gif" width="880" alt="vnlogos.com のトップページ: 検索ボックス、npm、pnpm、yarn、bun のインストールコマンド、Đông Sơn の銅鼓を囲むブランドのタイル"></a>
 </p>
 
 <p align="center"><sub>下のロゴはすべて vnlogos.com から直接配信しています。</sub></p>
