@@ -82,7 +82,7 @@ function shuffled(pool: Item[], cat: string, rank: Rank) {
 }
 
 /** Page numbers to show: the first, the last, and the current one with a neighbour each side. */
-function pageList(page: number, pages: number): (number | "gap")[] {
+export function pageList(page: number, pages: number): (number | "gap")[] {
   const keep = [...new Set([1, page - 1, page, page + 1, pages])].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b)
   const out: (number | "gap")[] = []
   keep.forEach((n, i) => {
@@ -93,7 +93,7 @@ function pageList(page: number, pages: number): (number | "gap")[] {
   return out
 }
 
-function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (n: number) => void }) {
+export function Pager({ page, pages, onPage }: { page: number; pages: number; onPage: (n: number) => void }) {
   const t = useT()
   if (pages < 2) return null
   const cell = "grid size-8 place-items-center rounded-lg font-mono text-[12.5px] transition-colors"

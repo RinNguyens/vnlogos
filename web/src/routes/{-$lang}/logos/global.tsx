@@ -1,0 +1,10 @@
+// /logos/global/ and /vi/logos/global/: the brand catalogue, on its international tab: every brand
+// with `global: true` in data/brands.json (Nike, BMW, OPPO…). It was /global/ until Dec 2026; the
+// Worker sends that address here (worker/index.js, MOVED).
+import { createFileRoute } from "@tanstack/react-router"
+import { LogosPage, logosHead } from "@/components/logos/page"
+
+export const Route = createFileRoute("/{-$lang}/logos/global")({
+  head: ({ params }) => logosHead(params.lang === "vi" ? "vi" : "en", "global"),
+  component: () => <LogosPage tab="global" />,
+})

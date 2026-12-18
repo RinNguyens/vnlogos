@@ -1,0 +1,341 @@
+// The brand catalogue at /logos/ (Vietnamese brands and banks) and /logos/global/ (international
+// brands seen in Vietnam): two tabs, each a page of its own so both are prerendered and indexed.
+// A category list on the left (searchable, with counts; a row of chips on small screens), a search,
+// sort and colour/mono over the grid, and cards with Copy SVG and Download under the art.
+// The tab's state (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page
+// has loaded, so a filtered view can be shared; the prerendered page always starts on everything.
+import { useEffect, useMemo, useRef, useState } from "react"
+import { Link } from "@tanstack/react-router"
+import { ArrowUpRightIcon, CopyIcon, DownloadIcon, SearchIcon, XIcon } from "lucide-react"
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
+import { Kbd } from "@/components/ui/kbd"
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { Pager } from "@/components/home/browse"
+import { copySvg } from "@/components/logo/parts"
+import { VerifiedTick } from "@/components/logo/verified"
+import { LogoArt, type Entry } from "@/components/site/logo-card"
+import { SiteLink } from "@/components/site/site-link"
+import { count, fileText } from "@/lib/actions"
+import { REPO, banks, brands, catName, catSlug, fold, site, type Bank, type Brand } from "@/lib/data"
+import { href, useLang, useT, type Lang } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
+
+export type Tab = "vn" | "global"
+export const TAB_PATH: Record<Tab, string> = { vn: "logos/", global: "logos/global/" }
+
+/** Cards per page: ten rows of six on a wide screen. */
+const PAGE = 60
+
+type Card = { entry: Extract<Entry, { kind: "brand" | "bank" }>; cat: string; hay: string; order: number }
+
+const vnBrands = brands.filter((b) => !b.global)
+const glBrands = brands.filter((b) => b.global)
+
+function cards(tab: Tab): Card[] {
+  const list: Card[] = []
+  const add = (entry: Card["entry"], cat: string, aliases: string[] = []) =>
+    list.push({ entry, cat, order: list.length, hay: fold([entry.e.id, entry.e.name, ...aliases, catName("en", cat), catName("vi", cat)].join(" ")) })
+  for (const b of tab === "vn" ? vnBrands : glBrands) add({ kind: "brand", e: b }, b.category, b.aliases)
+  if (tab === "vn") for (const b of banks) add({ kind: "bank", e: b }, "Banks")
+  return list
+}
+/** Both tabs, built once: the route modules share this file. */
+const CARDS: Record<Tab, Card[]> = { vn: cards("vn"), global: cards("global") }
+export const tabCount = (tab: Tab) => CARDS[tab].length
+/** The tab's categories, in the data's order (banks last on the Vietnamese tab), with their counts. */
+function catsOf(tab: Tab) {
+  const m = new Map<string, number>()
+  for (const c of CARDS[tab]) m.set(c.cat, (m.get(c.cat) ?? 0) + 1)
+  return [...m].map(([cat, n]) => ({ cat, slug: catSlug(cat), n }))
+}
+const CATS: Record<Tab, ReturnType<typeof catsOf>> = { vn: catsOf("vn"), global: catsOf("global") }
+export const tabCats = (tab: Tab) => CATS[tab]
+
+const svgOf = (key: string): string | null => (key in site.svg ? site.svg[key] : null)
+/** Where a card's SVG is, when it has one, and the file Download saves. */
+function files(entry: Card["entry"]): { svg: string | null; file: string } {
+  if (entry.kind === "bank") {
+    const b: Bank = entry.e
+    const f = b.logos.color ?? b.logos.mono
+    const svg = f?.format === "svg" ? `logos/${f.file}` : svgOf(`banks/${b.id}`)
+    return { svg, file: svg ?? (f ? `logos/${f.file}` : "") }
+  }
+  const b: Brand = entry.e
+  const svg = svgOf(`brands/${b.id}`)
+  return { svg, file: svg ?? `logos/${b.logo.file}` }
+}
+
+/** A small square action under the art, with a tooltip. */
+function Act({ label, onClick, to, download, children }: { label: string; onClick?: () => void; to?: string; download?: string; children: React.ReactNode }) {
+  const cls = "inline-grid size-8 place-items-center rounded-md text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-[15px]"
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        {to ? <a href={to} download={download ?? ""} aria-label={label} className={cls} onClick={onClick}>{children}</a>
+          : <button type="button" aria-label={label} className={cls} onClick={onClick}>{children}</button>}
+      </TooltipTrigger>
+      <TooltipContent>{label}</TooltipContent>
+    </Tooltip>
+  )
+}
+
+function BrandCard({ card, mono, lang }: { card: Card; mono: boolean; lang: Lang }) {
+  const t = useT()
+  const { entry } = card
+  const e = entry.e
+  const { svg, file } = files(entry)
+  const ext = file.split(".").pop()!.toUpperCase()
+  return (
+    <div className="lg-card group relative flex flex-col overflow-hidden rounded-[var(--radius)] border bg-card transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-input hover:shadow-[0_12px_28px_-16px_rgb(0_0_0/.55)]">
+      <SiteLink to={`logo/${e.id}/`} title={e.name} className="flex flex-col items-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
+        <span className="lc-stage !h-[112px]"><LogoArt entry={entry} mono={mono} /></span>
+        <span className="flex w-full flex-col items-center gap-1.5 px-2.5 pt-1 pb-3">
+          <span className="line-clamp-1 text-[12.5px] font-semibold">{e.name}</span>
+          <span className="max-w-full truncate rounded-full border px-2 py-px text-[10.5px] text-muted-foreground">{catName(lang, card.cat)}</span>
+        </span>
+      </SiteLink>
+      <ArrowUpRightIcon className="pointer-events-none absolute top-2 right-2 size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
+      {e.verified && <VerifiedTick />}
+      <div className="mt-auto flex items-center justify-between border-t px-1.5 py-1">
+        {svg ? (
+          <button
+            type="button" onClick={() => copySvg(t, e.name, fileText(`/${svg}`), e.id)}
+            className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12px] text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-[14px]"
+            aria-label={t(`Copy the ${e.name} SVG`, `Chép SVG ${e.name}`)}
+          >
+            <CopyIcon />{t("Copy", "Chép")}
+          </button>
+        ) : <span className="px-2 font-mono text-[10.5px] text-muted-foreground/70">PNG</span>}
+        {file && (
+          <Act label={t(`Download ${ext}`, `Tải ${ext}`)} to={`/${file}`} download={`${e.id}.${ext.toLowerCase()}`} onClick={() => count("download", e.id)}>
+            <DownloadIcon />
+          </Act>
+        )}
+      </div>
+    </div>
+  )
+}
+
+type Sort = "group" | "az"
+
+/** The words that change from tab to tab. */
+function tabWords(t: ReturnType<typeof useT>, tab: Tab) {
+  return tab === "vn"
+    ? { label: t("Vietnam", "Việt Nam"), all: t("All Vietnamese brands", "Mọi thương hiệu Việt"), examples: ["highlands", "vinfast", "momo"] }
+    : { label: t("Global", "Quốc tế"), all: t("All international brands", "Mọi thương hiệu quốc tế"), examples: ["nike", "bmw", "oppo"] }
+}
+
+export function Catalog({ tab }: { tab: Tab }) {
+  const t = useT()
+  const lang = useLang()
+  const all = CARDS[tab]
+  const cats = CATS[tab]
+  const w = tabWords(t, tab)
+  const [q, setQ] = useState("")
+  const [cat, setCat] = useState("all") // a category slug, or "all"
+  const [sort, setSort] = useState<Sort>("group")
+  const [mono, setMono] = useState(false)
+  const [page, setPage] = useState(1)
+  const [catQ, setCatQ] = useState("")
+  const ready = useRef(false)
+  const top = useRef<HTMLDivElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+
+  // The query asks for a view (a shared link); read once, after the prerendered first paint.
+  useEffect(() => {
+    const p = new URLSearchParams(location.search)
+    const c = p.get("cat"), qq = p.get("q"), s = p.get("sort"), n = Number(p.get("page"))
+    if (c && cats.some((x) => x.slug === c)) setCat(c)
+    if (qq) setQ(qq)
+    if (s === "az") setSort("az")
+    if (n > 1) setPage(n)
+    ready.current = true
+  }, [])
+  // …and is kept in step with what is shown.
+  useEffect(() => {
+    if (!ready.current) return
+    const p = new URLSearchParams()
+    if (cat !== "all") p.set("cat", cat)
+    if (q.trim()) p.set("q", q.trim())
+    if (sort === "az") p.set("sort", "az")
+    if (page > 1) p.set("page", String(page))
+    const s = p.toString()
+    history.replaceState(history.state, "", `${location.pathname}${s ? `?${s}` : ""}`)
+  }, [cat, q, sort, page])
+  // "/" focuses the search, as on the home page.
+  useEffect(() => {
+    const on = (e: KeyboardEvent) => {
+      const el = e.target as HTMLElement
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || el.closest("input, textarea, [contenteditable]")) return
+      e.preventDefault()
+      input.current?.focus()
+    }
+    addEventListener("keydown", on)
+    return () => removeEventListener("keydown", on)
+  }, [])
+
+  const hits = useMemo(() => {
+    const terms = fold(q).trim().split(/\s+/).filter(Boolean)
+    const inCat = cat === "all" ? all : all.filter((c) => catSlug(c.cat) === cat)
+    const found = terms.length ? inCat.filter((c) => terms.every((x) => c.hay.includes(x))) : inCat
+    if (terms.length) {
+      // A name that starts with what was typed comes first, then the data's order.
+      const head = fold(q).trim()
+      const score = (c: Card) => (fold(c.entry.e.name).startsWith(head) || c.entry.e.id.startsWith(head) ? 0 : 1)
+      return [...found].sort((a, b) => score(a) - score(b) || (sort === "az" ? a.entry.e.name.localeCompare(b.entry.e.name, "vi") : a.order - b.order))
+    }
+    return sort === "az" ? [...found].sort((a, b) => a.entry.e.name.localeCompare(b.entry.e.name, "vi")) : found
+  }, [all, q, cat, sort])
+
+  const pages = Math.max(1, Math.ceil(hits.length / PAGE))
+  const at = Math.min(page, pages)
+  const shown = hits.slice((at - 1) * PAGE, at * PAGE)
+  const pick = (c: string) => { setCat(c); setPage(1) }
+  const goTo = (n: number) => {
+    setPage(n)
+    requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }))
+  }
+  const catLabel = cat === "all" ? w.all : catName(lang, cats.find((c) => c.slug === cat)?.cat ?? cat)
+  const shownCats = catQ.trim() ? cats.filter((c) => fold(`${catName("en", c.cat)} ${catName("vi", c.cat)}`).includes(fold(catQ.trim()))) : cats
+  const ask = q.trim()
+  // Nothing here, but the other tab has it (Nike on the Vietnamese tab): say so, with a link.
+  const other: Tab = tab === "vn" ? "global" : "vn"
+  const elsewhere = useMemo(() => {
+    const terms = fold(q).trim().split(/\s+/).filter(Boolean)
+    return terms.length && hits.length === 0 ? CARDS[other].filter((c) => terms.every((x) => c.hay.includes(x))).length : 0
+  }, [q, hits.length, other])
+
+  const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
+  const countText = hits.length === 0 ? t("0 logos", "0 logo")
+    : pages > 1 ? t(`${from}–${to} of ${hits.length}`, `${from}–${to} / ${hits.length}`)
+    : t(`${hits.length} logo${hits.length === 1 ? "" : "s"}`, `${hits.length} logo`)
+
+  const side = "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-[7px] text-left text-[13px] transition-colors hover:bg-accent hover:text-foreground aria-[current=true]:bg-accent aria-[current=true]:font-medium aria-[current=true]:text-foreground"
+  const chip = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12.5px] whitespace-nowrap text-secondary-foreground transition-colors aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"
+
+  return (
+    <div ref={top} className="scroll-mt-20 border-t lg:grid lg:grid-cols-[236px_minmax(0,1fr)]">
+      {/* Categories: a list down the side on wide screens. */}
+      <aside className="hidden border-r lg:block" aria-label={t("Categories", "Danh mục")}>
+        <div className="sticky top-15 flex max-h-[calc(100dvh-60px)] flex-col px-3 pt-5 pb-4">
+          <button type="button" className={cn(side, "mb-1")} aria-current={cat === "all"} onClick={() => pick("all")}>
+            <span>{w.all}</span><span className="font-mono text-[11px] text-muted-foreground">{all.length}</span>
+          </button>
+          <div className="mt-3 mb-2 flex items-center justify-between px-2.5 font-mono text-[10.5px] tracking-[.08em] text-muted-foreground uppercase">
+            <span>{t("Categories", "Danh mục")}</span><span>{cats.length}</span>
+          </div>
+          {cats.length > 12 && (
+            <label className="mb-2 block px-0.5">
+              <span className="sr-only">{t("Search categories", "Tìm danh mục")}</span>
+              <input
+                type="search" value={catQ} onChange={(e) => setCatQ(e.target.value)} placeholder={t("Search categories", "Tìm danh mục")}
+                className="h-8 w-full rounded-lg border bg-panel px-2.5 text-[12.5px] outline-none placeholder:text-muted-foreground focus-visible:border-gold"
+              />
+            </label>
+          )}
+          <nav className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 [scrollbar-width:thin]">
+            <ul className="grid gap-px">
+              {shownCats.map((c) => (
+                <li key={c.slug}>
+                  <button type="button" className={cn(side, "text-muted-foreground")} aria-current={cat === c.slug} onClick={() => pick(c.slug)}>
+                    <span className="truncate">{catName(lang, c.cat)}</span><span className="font-mono text-[11px] opacity-70">{c.n}</span>
+                  </button>
+                </li>
+              ))}
+              {shownCats.length === 0 && <li className="px-2.5 py-2 text-[12.5px] text-muted-foreground">{t("No category by that name.", "Không có danh mục này.")}</li>}
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <section className="min-w-0 px-4 pt-5 pb-12 sm:px-6 md:pb-16" aria-label={w.label}>
+        {/* …and a row of chips that scrolls sideways on small ones. */}
+        <div className="-mx-4 mb-4 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 lg:hidden">
+          <button type="button" className={chip} aria-current={cat === "all"} onClick={() => pick("all")}>{t("All", "Tất cả")} <small className="font-mono text-[11px] opacity-65">{all.length}</small></button>
+          {cats.map((c) => (
+            <button key={c.slug} type="button" className={chip} aria-current={cat === c.slug} onClick={() => pick(c.slug)}>
+              {catName(lang, c.cat)} <small className="font-mono text-[11px] opacity-65">{c.n}</small>
+            </button>
+          ))}
+        </div>
+
+        <div className="mb-3 flex flex-wrap items-center gap-2.5">
+          <label className="contents">
+            <span className="sr-only">{t("Search logos", "Tìm logo")}</span>
+            <InputGroup className="h-[42px] min-w-0 flex-[1_1_300px] rounded-[11px] bg-panel dark:bg-panel has-[[data-slot=input-group-control]:focus-visible]:border-gold has-[[data-slot=input-group-control]:focus-visible]:ring-gold/15">
+              <InputGroupAddon><SearchIcon className="size-[17px]" /></InputGroupAddon>
+              <InputGroupInput
+                ref={input} type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }}
+                onKeyDown={(e) => { if (e.key === "Escape") setQ("") }}
+                placeholder={t(`Search ${all.length} logos: ${w.examples.join(", ")}…`, `Tìm trong ${all.length} logo: ${w.examples.join(", ")}…`)}
+                autoComplete="off" spellCheck={false} className="text-[14.5px]"
+              />
+              <InputGroupAddon align="inline-end">
+                {q ? <InputGroupButton size="icon-xs" aria-label={t("Clear the search", "Xoá ô tìm")} onClick={() => { setQ(""); input.current?.focus() }}><XIcon /></InputGroupButton> : <Kbd>/</Kbd>}
+              </InputGroupAddon>
+            </InputGroup>
+          </label>
+          <ToggleGroup type="single" variant="outline" spacing={0} value={sort} onValueChange={(v) => v && setSort(v as Sort)} aria-label={t("Order", "Thứ tự")} className="h-9">
+            <ToggleGroupItem value="group" className="h-9 px-3 text-[13px] data-[state=on]:bg-accent data-[state=on]:text-foreground">{t("By group", "Theo nhóm")}</ToggleGroupItem>
+            <ToggleGroupItem value="az" className="h-9 px-3 text-[13px] data-[state=on]:bg-accent data-[state=on]:text-foreground">A–Z</ToggleGroupItem>
+          </ToggleGroup>
+          <ToggleGroup type="single" variant="outline" spacing={0} value={mono ? "mono" : "color"} onValueChange={(v) => v && setMono(v === "mono")} aria-label={t("Logo colour", "Màu logo")} className="h-9">
+            <ToggleGroupItem value="color" className="h-9 px-3 text-[13px] data-[state=on]:bg-accent data-[state=on]:text-foreground">{t("Color", "Màu")}</ToggleGroupItem>
+            <ToggleGroupItem value="mono" className="h-9 px-3 text-[13px] data-[state=on]:bg-accent data-[state=on]:text-foreground">{t("Mono", "Một màu")}</ToggleGroupItem>
+          </ToggleGroup>
+        </div>
+
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h2 className="text-[17px] font-semibold tracking-[-0.02em]">{catLabel}</h2>
+          <span aria-live="polite" className="font-mono text-[12px] text-muted-foreground">{countText}</span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 sm:grid-cols-4 xl:grid-cols-6">
+          {shown.map((c) => <BrandCard key={`${c.entry.kind}:${c.entry.e.id}`} card={c} mono={mono} lang={lang} />)}
+        </div>
+        {elsewhere > 0 && (
+          <p className="py-14 text-center text-muted-foreground">
+            {t("Not on this tab, but ", "Tab này chưa có, nhưng ")}
+            <SiteLink to={`${TAB_PATH[other]}?q=${encodeURIComponent(ask)}`} className="text-foreground underline underline-offset-3">
+              {other === "global" ? t(`${elsewhere} global brand${elsewhere === 1 ? "" : "s"} match`, `${elsewhere} thương hiệu quốc tế khớp`) : t(`${elsewhere} Vietnamese brand${elsewhere === 1 ? "" : "s"} match`, `${elsewhere} thương hiệu Việt khớp`)}
+            </SiteLink>.
+          </p>
+        )}
+        {hits.length === 0 && elsewhere === 0 && (
+          <p className="py-14 text-center text-muted-foreground">
+            {t("No logo matches that yet.", "Chưa có logo nào khớp.")}{" "}
+            {cat !== "all" && <><button type="button" className="text-foreground underline underline-offset-3" onClick={() => pick("all")}>{t("Search every category", "Tìm ở mọi danh mục")}</button>{t(", or ", ", hoặc ")}</>}
+            <Link to={href(lang, "request/") as never} search={(ask ? { name: ask } : {}) as never} className="text-foreground underline underline-offset-3">{t("request it", "gửi yêu cầu")}</Link>.
+          </p>
+        )}
+        <Pager page={at} pages={pages} onPage={goTo} />
+
+        <p className="mt-10 max-w-[48em] text-[12.5px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3">
+          {t(<>These names and logos are trademarks of their owners, shown to identify the brands; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
+            <>Các tên và logo này là nhãn hiệu của chủ sở hữu, đăng ở đây để nhận diện thương hiệu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
+        </p>
+      </section>
+    </div>
+  )
+}
+
+/** The two tabs, as links: each is its own page. */
+export function Tabs({ tab }: { tab: Tab }) {
+  const t = useT()
+  const item = (k: Tab, label: string) => (
+    <SiteLink
+      key={k} to={TAB_PATH[k]} role="tab" aria-selected={k === tab} aria-current={k === tab ? "page" : undefined}
+      className="inline-flex h-10 items-center gap-2 rounded-[10px] px-4 text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:bg-background aria-selected:text-foreground aria-selected:shadow-[0_1px_2px_rgb(0_0_0/.12),0_0_0_1px_var(--border)]"
+    >
+      {label}
+      <span className="rounded-full bg-muted px-1.5 py-px font-mono text-[11px] text-muted-foreground">{tabCount(k)}</span>
+    </SiteLink>
+  )
+  return (
+    <div role="tablist" aria-label={t("Brands", "Thương hiệu")} className="inline-flex gap-1 rounded-[13px] border bg-panel p-1">
+      {item("vn", t("Vietnamese brands", "Thương hiệu Việt Nam"))}
+      {item("global", t("Global brands", "Thương hiệu quốc tế"))}
+    </div>
+  )
+}

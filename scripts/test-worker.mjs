@@ -2529,8 +2529,11 @@ test("pages that moved to English paths send old links on, with the rest of the 
   assert.deepEqual(await at("/dat-ve/pay/?code=VNV1&t=x"), [301, `${SITE}/commission/pay/?code=VNV1&t=x`]);
   assert.deepEqual(await at("/vi/li-xi/"), [301, `${SITE}/vi/lucky-money/`]);
   assert.deepEqual(await at("/tai-khoan/"), [301, `${SITE}/account/`]);
+  assert.deepEqual(await at("/global/"), [301, `${SITE}/logos/global/`], "international brands are a tab of /logos/");
+  assert.deepEqual(await at("/vi/global/"), [301, `${SITE}/vi/logos/global/`]);
   assert.equal(movedPage(new URL(`${SITE}/di-sanx/`)), null, "only whole path segments");
   assert.equal(movedPage(new URL(`${SITE}/logo/di-san/`)), null);
+  assert.equal(movedPage(new URL(`${SITE}/logos/global/`)), null, "the new address stays");
   assert.equal(movedPage(new URL(`${SITE}/studio/li-xi/`)), null, "component pages keep their names");
 });
 

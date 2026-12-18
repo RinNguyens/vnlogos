@@ -38,7 +38,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "global" | "icons" | "heritage" | "payments" | "skills" | "studio" | "docs" | "request" | "sponsor" | ""
+export type Section = "logos" | "icons" | "heritage" | "payments" | "skills" | "studio" | "docs" | "request" | "sponsor" | ""
 
 export function SiteHeader() {
   const t = useT()
@@ -54,10 +54,9 @@ export function SiteHeader() {
   useEffect(() => setQuery(searchStr), [searchStr])
   const other = otherLang(lang, pathname) + query
   const rest = pathname.replace(/^\/vi(?=\/|$)/, "")
-  const active: Section = rest === "/" || rest.startsWith("/logo/") ? "logos" : rest.startsWith("/global/") ? "global" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
-    ["logos", "#logos", t("Logos", "Logo")],
-    ["global", "global/", t("Global", "Quốc tế")],
+    ["logos", "logos/", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],
     ["heritage", "heritage/", t("Heritage", "Di sản")],
     ["payments", "payments/", t("Payments", "Thanh toán")],

@@ -97,10 +97,11 @@ export default {
 // Every page path is English, in both languages (/heritage/ and /vi/heritage/); the Vietnamese ones
 // they had until Dec 2026 send old links (mails, order links, shared pages) on, with the rest of the
 // path and the query (?code=…&t=…) kept. A page's anchors moved too; web/src/lib/old-anchors.ts
-// handles those in the browser, since the server never sees a #.
-const MOVED = { "di-san": "heritage", "dat-ve": "commission", "li-xi": "lucky-money", "tai-khoan": "account" };
+// handles those in the browser, since the server never sees a #. The international brands at
+// /global/ became the second tab of /logos/ on 18 Dec 2026.
+const MOVED = { "di-san": "heritage", "dat-ve": "commission", "li-xi": "lucky-money", "tai-khoan": "account", global: "logos/global" };
 export function movedPage(url) {
-  const m = url.pathname.match(/^(\/vi)?\/(di-san|dat-ve|li-xi|tai-khoan)(\/.*)?$/);
+  const m = url.pathname.match(/^(\/vi)?\/(di-san|dat-ve|li-xi|tai-khoan|global)(\/.*)?$/);
   if (!m) return null;
   return `${url.origin}${m[1] || ""}/${MOVED[m[2]]}${m[3] || "/"}${url.search}`;
 }
