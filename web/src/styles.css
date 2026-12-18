@@ -427,6 +427,11 @@
   .lgx-stage:hover .lgx-glow { opacity: 1; }
   .lg-canvas[data-bg="brand"] .lgx-glow { background: radial-gradient(42% 42% at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .22), transparent 72%); }
   .lgx-stage .lg-canvas > button, .lgx-stage .lg-canvas > div { z-index: 2; }
+  /* The logo page's corner: the drum face, large and faint, turning once every 4 minutes and fading toward the page. */
+  .lgx-drum { position: absolute; top: 0; right: 0; width: 440px; height: 440px; overflow: hidden; pointer-events: none; color: var(--gold); opacity: .26; animation: lgx-fade 1.2s ease both;
+    -webkit-mask: radial-gradient(circle at 100% 0, #000 30%, transparent 72%); mask: radial-gradient(circle at 100% 0, #000 30%, transparent 72%); }
+  .lgx-drum svg { position: absolute; top: -300px; right: -300px; width: 600px; height: 600px; animation: lgx-spin 240s linear infinite; }
+  @media (max-width: 40rem) { .lgx-drum { width: 240px; height: 240px; opacity: .14; } .lgx-drum svg { width: 380px; height: 380px; top: -190px; right: -190px; } }
   /* A command that changes with the package manager. */
   .lgx-swap { animation: lgx-swap .35s cubic-bezier(.2,.8,.2,1) both; }
   /* Panels further down come in as they scroll into view, where the browser can tie it to the scroll. */
@@ -441,7 +446,7 @@
   .lgx-tab-label[data-tab="global"] { view-transition-name: logos-tab-global; }
 
   @media (prefers-reduced-motion: reduce) {
-    .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop, .lgx-in, .lgx-stage .lgx-float, .lgx-swap, .lgx-reveal { animation: none; }
+    .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop, .lgx-in, .lgx-stage .lgx-float, .lgx-swap, .lgx-reveal, .lgx-drum svg { animation: none; }
     .lgx-stage .lgx-tilt { transform: none; }
     .lgx-col { animation: none; }
     .lgx-card:hover, .lgx-card:hover .lc-stage > * { transform: none; }
@@ -453,6 +458,7 @@
 @keyframes lgx-up { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
 @keyframes lgx-fade { from { opacity: 0; } }
 @keyframes lgx-card { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes lgx-spin { to { rotate: 360deg; } }
 @keyframes lgx-float { 50% { translate: 0 -6px; } }
 @keyframes lgx-swap { from { opacity: 0; transform: translateY(4px); } }
 @keyframes lgx-reveal { from { opacity: 0; transform: translateY(24px) scale(.985); } }

@@ -27,7 +27,11 @@ import { href, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
+import { drumFace } from "@/components/home/drum-face"
 import { CLAIM, claimDomains } from "@/content/claim"
+
+/** The drum face, drawn once for every logo page. */
+const DRUM = drumFace()
 
 type Found = { kind: "bank"; e: Bank } | { kind: "brand"; e: Brand } | { kind: "dish"; e: Dish }
 const PLAIN: CutOptions = {}
@@ -182,10 +186,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const variants: ["color" | "cut" | "mono", string][] = brand
     ? [["color", t("Default", "Mặc định")], ...cutTab, ["mono", t("Mono", "Một màu")]]
     : color ? [["color", t("Default", "Mặc định")], ...cutTab, ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
-  const clearFact: Fact = [t("Background", "Nền"), !color ? t("None yet", "Chưa có")
-    : canCut ? t("Comes off here, as a PNG", "Tách được tại đây, ra PNG nền trong")
-    : brand ? t("Stays: the tile is a picture edge to edge", "Giữ nguyên: tile là hình tràn viền")
-    : t("Clear already", "Đã trong suốt")]
 
   const siteLink = (url: string) => <a href={url} rel="noopener" target="_blank" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{siteLabel(url)} <ArrowUpRightIcon className="size-[13px]" /></a>
   const websiteFact: Fact[] = [
@@ -243,10 +243,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     [t("Category", "Danh mục"), <Mini to={groupHref}>{catName(lang, group)}</Mini>],
     [t("License", "Giấy phép"), <SiteLink to="legal/" className="hover:underline hover:underline-offset-3">{t("Trademark", "Nhãn hiệu")}</SiteLink>],
     [t("Variants", "Biến thể"), String(variants.length || 0)],
-    [t("Formats", "Định dạng"), [...new Set([...(color ? [color.format.toUpperCase()] : []), ...(svg ? ["SVG"] : []), ...(mono ? [mono.format.toUpperCase()] : [])])].join(" · ") || t("None yet", "Chưa có")],
-    ...(brand ? [["File", `${brand.logo.width}×${brand.logo.height} · ${kb(brand.logo.bytes)}`] as [ReactNode, ReactNode]] : []),
     ...(bank ? [[t("One colour", "Một màu"), bank.oneColour ? t("Yes, as a CSS mask", "Có, qua CSS mask") : t("No", "Không")] as [ReactNode, ReactNode]] : []),
-    clearFact,
   ]
 
   // The art leans toward the pointer and the brand's glow follows it; both settle back when it leaves.
@@ -262,9 +259,11 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   }
 
   return (
-    <main id="main" className={FRAME}>
-      <div className="px-4 pt-6 pb-4 sm:px-8"><BackRow tab={tab} tabLabel={tabLabel} cat={catSlug(group)} catLabel={catName(lang, group)} /></div>
-      <div className="grid gap-5 px-4 pb-12 sm:px-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-x-7 lg:gap-y-5 md:pb-16">
+    <main id="main" className={cn(FRAME, "relative")}>
+      {/* The Ngọc Lũ drum face from the home page, turning slowly in the corner, cut by the frame. */}
+      <span className="lgx-drum" aria-hidden="true"><svg viewBox="-300 -300 600 600" focusable="false" dangerouslySetInnerHTML={{ __html: DRUM }} /></span>
+      <div className="relative px-4 pt-6 pb-4 sm:px-8"><BackRow tab={tab} tabLabel={tabLabel} cat={catSlug(group)} catLabel={catName(lang, group)} /></div>
+      <div className="relative grid gap-5 px-4 pb-12 sm:px-8 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-x-7 lg:gap-y-5 md:pb-16">
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
             <header className="lgx-rise flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
               <div className="min-w-0">
