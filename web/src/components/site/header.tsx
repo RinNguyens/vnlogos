@@ -84,15 +84,14 @@ export function SiteHeader() {
           <ThemeMenu />
           <AccountButton />
           <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
-            className="hidden h-9 items-center rounded-lg border border-input bg-popover text-[13px] font-medium whitespace-nowrap transition-colors hover:bg-accent lg:inline-flex">
-            <span className="flex items-center gap-2 px-3">
-              <GitHubIcon className="size-4" />
-              <span className="hidden xl:inline">{t("Star", "Gắn sao")}</span>
-            </span>
+            className="group hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:inline-flex">
+            <GitHubIcon className="size-[17px]" />
             {stars !== null && (
-              <span className="flex h-full items-center gap-1 border-l border-input px-2.5 font-mono text-[12.5px] tabular-nums text-muted-foreground">
-                <StarIcon className="size-3.5 fill-gold text-gold" aria-hidden="true" />{starText(stars)}
-              </span>
+              <>
+                {/* The star turns one point (72°) on hover, with a little overshoot; still under reduced motion. */}
+                <StarIcon className="size-3.5 fill-gold text-gold transition-transform duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:rotate-72 group-hover:scale-115 motion-reduce:transition-none motion-reduce:group-hover:transform-none" aria-hidden="true" />
+                <span className="font-mono text-[12.5px] tabular-nums">{starText(stars)}</span>
+              </>
             )}
           </a>
           <Sheet>
