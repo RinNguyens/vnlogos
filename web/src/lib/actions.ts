@@ -85,7 +85,7 @@ export const fileHref = (src: string) => (/^https?:\/\//.test(src) ? src : `/${s
  * For a download link's click. A browser saves a file of the site itself but only opens one from
  * elsewhere (the tech logos come from jsDelivr), so that one is fetched and saved here.
  */
-export function downloadClick(e: { preventDefault(): void; currentTarget: EventTarget }, name: string) {
+export function downloadClick(e: { preventDefault: () => void; currentTarget: EventTarget }, name: string) {
   const href = (e.currentTarget as HTMLAnchorElement).href
   if (!href || new URL(href).origin === location.origin) return
   e.preventDefault()

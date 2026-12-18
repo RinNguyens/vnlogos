@@ -417,7 +417,7 @@ const files = import.meta.glob<Translated>(["./text/*.json", "!./text/en.json"],
 const TEXTS: Partial<Record<Lang, Record<Slug, Text>>> = { en: TEXT_EN, vi: TEXT_VI }
 const COUNTS: Record<string, number> = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: lineCount }
 export async function loadText(lang: Lang) {
-  const file = files[`./text/${lang}.json`]
+  const file = files[`./text/${lang}.json`] as (() => Promise<Translated>) | undefined
   if (TEXTS[lang] || !file) return
   const j = await file()
   const fill = (s: string) => s.replace(/\{\{(\w+)\}\}/g, (m, k: string) => (k in COUNTS ? String(COUNTS[k]) : m))

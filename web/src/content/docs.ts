@@ -41,7 +41,7 @@ export const DOCS: Record<Duo, DocsPage> = { en: load(en, "en"), vi: load(vi, "v
 const files = import.meta.glob<string>(["./docs.*.html", "!./docs.vi.html"], { query: "?raw", import: "default" })
 const MORE: Partial<Record<Lang, DocsPage>> = {}
 export async function loadDocs(lang: Lang) {
-  const file = files[`./docs.${lang}.html`]
+  const file = files[`./docs.${lang}.html`] as (() => Promise<string>) | undefined
   if (lang === "en" || lang === "vi" || MORE[lang] || !file) return
   MORE[lang] = load(await file(), lang)
 }

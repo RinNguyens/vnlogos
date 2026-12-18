@@ -87,14 +87,14 @@ function compile(d: Dict) {
     parts.forEach((p, i) => { if (i % 2) { order.push(+p); re += "([\\s\\S]*?)" } else re += escapeRe(p) })
     // The longest literal part: a cheap includes() before the regular expression.
     const probe = parts.filter((_, i) => i % 2 === 0).sort((a, b) => b.length - a.length)[0]
-    patterns.push({ re: new RegExp(re + "$"), probe, to: v.replace(/\{(\d+)\}/g, (_, n) => `\u0000${order.indexOf(+n)}\u0000`) })
+    patterns.push({ re: new RegExp(re + "$"), probe, to: v.replace(/\{(\d+)\}/g, (_, n) => `\uE000${order.indexOf(+n)}\uE001`) })
   }
   return { exact, patterns }
 }
 
 export async function loadDict(lang: Lang) {
   if (!isDict(lang) || DICTS[lang]) return
-  const load = loaders[`../i18n/${lang}.json`]
+  const load = loaders[`../i18n/${lang}.json`] as (() => Promise<{ default: Dict }>) | undefined
   DICTS[lang] = compile(load ? (await load()).default : {})
 }
 
@@ -102,19 +102,19 @@ export async function loadDict(lang: Lang) {
  * Marks English text kept in a constant for the dictionaries: msg("Personal") is "Personal", and
  * scripts/i18n.mjs takes it as a key. Read it in a language with tr(lang, …).
  */
-export const msg = <S extends string>(en: S) => en
+export const msg = <T extends string>(en: T) => en
 
 /** The English text in a dictionary language, or the English itself when the dictionary lacks it. */
 export function tr(lang: Lang, en: string): string {
   if (!isDict(lang)) return en
   const d = DICTS[lang]
   if (!d) return en
-  const hit = d.exact[en]
+  const hit = d.exact[en] as string | undefined
   if (hit !== undefined) return hit
   for (const p of d.patterns) {
     if (!en.includes(p.probe)) continue
     const m = en.match(p.re)
-    if (m) return p.to.replace(/\u0000(\d+)\u0000/g, (_, i) => m[+i + 1])
+    if (m) return p.to.replace(/\uE000(\d+)\uE001/g, (_, i) => m[+i + 1])
   }
   if (!/^<\d/.test(en)) miss(lang, en)
   return en
@@ -155,8 +155,9 @@ function rebuild(text: string, els: ReactElement[]): ReactNode[] {
   while ((m = re.exec(text))) {
     if (m.index > at) push(text.slice(at, m.index))
     at = re.lastIndex
-    if (m[1] !== undefined) push(els[+m[1]] ? cloneElement(els[+m[1]], { key: `t${m.index}` }) : null)
-    else if (m[2] !== undefined) stack.push({ el: +m[2], kids: [] })
+    const [, self, open] = m as unknown as (string | undefined)[]
+    if (self !== undefined) push(els[+self] ? cloneElement(els[+self], { key: `t${m.index}` }) : null)
+    else if (open !== undefined) stack.push({ el: +open, kids: [] })
     else {
       const top = stack.pop()
       if (top && els[top.el]) push(cloneElement(els[top.el], { key: `t${m.index}` }, ...top.kids))
