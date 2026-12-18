@@ -241,6 +241,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   ]
   const infoRows: [ReactNode, ReactNode][] = [
     [t("Category", "Danh mục"), <Mini to={groupHref}>{catName(lang, group)}</Mini>],
+    [t("License", "Giấy phép"), <SiteLink to="legal/" className="hover:underline hover:underline-offset-3">{t("Trademark", "Nhãn hiệu")}</SiteLink>],
     [t("Variants", "Biến thể"), String(variants.length || 0)],
     [t("Formats", "Định dạng"), [...new Set([...(color ? [color.format.toUpperCase()] : []), ...(svg ? ["SVG"] : []), ...(mono ? [mono.format.toUpperCase()] : [])])].join(" · ") || t("None yet", "Chưa có")],
     ...(brand ? [["File", `${brand.logo.width}×${brand.logo.height} · ${kb(brand.logo.bytes)}`] as [ReactNode, ReactNode]] : []),
@@ -322,22 +323,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
             </div>
           </div>
           <Panel pad={false}><Rows rows={infoRows} /></Panel>
-          <Panel title={t("Colours", "Màu")}>
-            <div className="flex flex-wrap gap-2">
-              {brand ? <>
-                <Swatch label={t("brand colour", "màu thương hiệu")} hex={brand.background} id={e.id} />
-                <Swatch label={t("mark colour", "màu biểu tượng")} hex={brand.foreground} id={e.id} />
-              </> : <>
-                <Swatch label={t("brand colour", "màu thương hiệu")} hex={bank!.color} id={e.id} />
-                <Swatch label={t("accent colour", "màu phụ")} hex={bank!.accent} id={e.id} />
-              </>}
-            </div>
-          </Panel>
-          {brand && brand.aliases.length > 0 && (
-            <Panel title={t("Also known as", "Còn gọi là")}>
-              <div className="flex flex-wrap gap-1.5">{brand.aliases.slice(0, 8).map((a) => <Mini key={a}>{a}</Mini>)}</div>
-            </Panel>
-          )}
           {linkRows.length > 0 && <Panel pad={false}><Rows rows={linkRows} /></Panel>}
           <SideCta title={t("Missing a variant?", "Thiếu một phiên bản?")} text={t("Ask for a file and it goes into the next batch.", "Gửi yêu cầu, mình xếp vào đợt gần nhất.")} link={t("Request it", "Gửi yêu cầu")} to="request/" />
           <ReportLogo id={e.id} name={e.name} />
