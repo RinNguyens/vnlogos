@@ -47,6 +47,7 @@ import { Route as Char123LangChar125IconsIdRouteImport } from './routes/{-$lang}
 import { Route as Char123LangChar125LogoIdRouteImport } from './routes/{-$lang}/logo/$id'
 import { Route as Char123LangChar125LogosIndexRouteImport } from './routes/{-$lang}/logos/index'
 import { Route as Char123LangChar125LogosGlobalRouteImport } from './routes/{-$lang}/logos/global'
+import { Route as Char123LangChar125LogosTechRouteImport } from './routes/{-$lang}/logos/tech'
 import { Route as Char123LangChar125SponsorDoneRouteImport } from './routes/{-$lang}/sponsor_.done'
 import { Route as Char123LangChar125SponsorPayRouteImport } from './routes/{-$lang}/sponsor_.pay'
 import { Route as Char123LangChar125StudioIndexRouteImport } from './routes/{-$lang}/studio/index'
@@ -271,6 +272,12 @@ const Char123LangChar125LogosGlobalRoute =
     path: '/logos/global',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125LogosTechRoute =
+  Char123LangChar125LogosTechRouteImport.update({
+    id: '/logos/tech',
+    path: '/logos/tech',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125SponsorDoneRoute =
   Char123LangChar125SponsorDoneRouteImport.update({
     id: '/sponsor_/done',
@@ -362,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
   '/{-$lang}/logos/global': typeof Char123LangChar125LogosGlobalRoute
+  '/{-$lang}/logos/tech': typeof Char123LangChar125LogosTechRoute
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
@@ -409,6 +417,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
   '/{-$lang}/logos/global': typeof Char123LangChar125LogosGlobalRoute
+  '/{-$lang}/logos/tech': typeof Char123LangChar125LogosTechRoute
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
@@ -459,6 +468,7 @@ export interface FileRoutesById {
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
   '/{-$lang}/logo/$id': typeof Char123LangChar125LogoIdRoute
   '/{-$lang}/logos/global': typeof Char123LangChar125LogosGlobalRoute
+  '/{-$lang}/logos/tech': typeof Char123LangChar125LogosTechRoute
   '/{-$lang}/sponsor_/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor_/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/studio/$id': typeof Char123LangChar125StudioIdRoute
@@ -510,6 +520,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
     | '/{-$lang}/logos/global'
+    | '/{-$lang}/logos/tech'
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/studio/$id'
@@ -557,6 +568,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
     | '/{-$lang}/logos/global'
+    | '/{-$lang}/logos/tech'
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/studio/$id'
@@ -606,6 +618,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/icons/$id'
     | '/{-$lang}/logo/$id'
     | '/{-$lang}/logos/global'
+    | '/{-$lang}/logos/tech'
     | '/{-$lang}/sponsor_/done'
     | '/{-$lang}/sponsor_/pay'
     | '/{-$lang}/studio/$id'
@@ -897,6 +910,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125LogosGlobalRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/logos/tech': {
+      id: '/{-$lang}/logos/tech'
+      path: '/logos/tech'
+      fullPath: '/{-$lang}/logos/tech'
+      preLoaderRoute: typeof Char123LangChar125LogosTechRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/sponsor_/done': {
       id: '/{-$lang}/sponsor_/done'
       path: '/sponsor/done'
@@ -1014,6 +1034,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
   Char123LangChar125LogoIdRoute: typeof Char123LangChar125LogoIdRoute
   Char123LangChar125LogosGlobalRoute: typeof Char123LangChar125LogosGlobalRoute
+  Char123LangChar125LogosTechRoute: typeof Char123LangChar125LogosTechRoute
   Char123LangChar125SponsorDoneRoute: typeof Char123LangChar125SponsorDoneRoute
   Char123LangChar125SponsorPayRoute: typeof Char123LangChar125SponsorPayRoute
   Char123LangChar125TechIdRoute: typeof Char123LangChar125TechIdRoute
@@ -1056,6 +1077,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,
     Char123LangChar125LogoIdRoute: Char123LangChar125LogoIdRoute,
     Char123LangChar125LogosGlobalRoute: Char123LangChar125LogosGlobalRoute,
+    Char123LangChar125LogosTechRoute: Char123LangChar125LogosTechRoute,
     Char123LangChar125SponsorDoneRoute: Char123LangChar125SponsorDoneRoute,
     Char123LangChar125SponsorPayRoute: Char123LangChar125SponsorPayRoute,
     Char123LangChar125TechIdRoute: Char123LangChar125TechIdRoute,

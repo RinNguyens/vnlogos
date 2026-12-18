@@ -402,6 +402,8 @@
   .lgx-col:nth-child(even) { animation-direction: reverse; margin-top: -46px; }
   .lgx-wall:hover .lgx-col { animation-play-state: paused; }
   .lgx-tile { display: grid; place-items: center; width: 78px; height: 78px; flex: none; border-radius: 20px; box-shadow: 0 14px 28px -14px rgb(0 0 0 / .55), inset 0 0 0 1px rgb(255 255 255 / .08); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .lgx-tile.is-mark { background: var(--plate); box-shadow: 0 14px 28px -14px rgb(0 0 0 / .35), inset 0 0 0 1px var(--border); }
+  .lgx-tile.is-mark img { padding: 20px; object-fit: contain; }
   .lgx-tile img { width: 78px; height: 78px; border-radius: 20px; }
   .lgx-tile:hover { transform: translateZ(30px) scale(1.08); }
 

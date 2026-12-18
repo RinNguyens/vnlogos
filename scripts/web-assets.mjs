@@ -121,7 +121,7 @@ for (const [p, n] of [...techCatPages, ...provincePages]) if (n < 3) thin.add(p)
 // ---- Sitemap and robots: every page in English and in Vietnamese.
 const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
-  "vietnam/", "logos/", "logos/global/",
+  "vietnam/", "logos/", "logos/global/", "logos/tech/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
 // Each logo and icon page names its picture (an image sitemap), so Google Images can tie the file to the page.
 const pictures = new Map([

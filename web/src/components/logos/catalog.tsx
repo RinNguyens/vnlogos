@@ -1,5 +1,7 @@
-// The brand catalogue at /logos/ (Vietnamese brands and banks) and /logos/global/ (international
-// brands seen in Vietnam): two tabs, each a page of its own so both are prerendered and indexed.
+// The logo catalogue at /logos/ (Vietnamese brands and banks), /logos/global/ (international brands
+// seen in Vietnam) and /logos/tech/ (Công nghệ: languages, frameworks, cloud, AI and dev tools):
+// three tabs, each a page of its own so all are prerendered and indexed. The tech logos are a big
+// list, so only their route loads them (./tech.ts) and hands them in as the tab's data.
 // A category list on the left (searchable, with counts; a row of chips on small screens), a search,
 // sort and colour/mono over the grid, and cards with Copy SVG and Download under the art.
 // The tab's state (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page
@@ -14,47 +16,56 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { Pager } from "@/components/home/browse"
 import { copySvg } from "@/components/logo/parts"
 import { VerifiedTick } from "@/components/logo/verified"
-import { LogoArt, type Entry } from "@/components/site/logo-card"
+import { LogoArt, entryHref, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { count, fileText } from "@/lib/actions"
-import { REPO, banks, brands, catName, catSlug, fold, site, type Bank, type Brand } from "@/lib/data"
+import { REPO, banks, brands, catName, catSlug, fold, site, techCount, type Bank, type Brand } from "@/lib/data"
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-export type Tab = "vn" | "global"
-export const TAB_PATH: Record<Tab, string> = { vn: "logos/", global: "logos/global/" }
+export type Tab = "vn" | "global" | "tech"
+export const TAB_PATH: Record<Tab, string> = { vn: "logos/", global: "logos/global/", tech: "logos/tech/" }
 
 /** Cards per page: ten rows of six on a wide screen. */
 const PAGE = 60
 
-type Card = { entry: Extract<Entry, { kind: "brand" | "bank" }>; cat: string; hay: string; order: number }
+export type CardEntry = Extract<Entry, { kind: "brand" | "bank" | "tech" }>
+/** A card: its logo, the slugs of its categories (the first is the one on the card), what search matches, and its place "by group". */
+export type Card = { entry: CardEntry; cats: string[]; hay: string; order: number }
+/** What a tab shows: its cards, its categories in order with their counts, and their names. */
+export type TabData = { cards: Card[]; cats: { slug: string; n: number }[]; label: (lang: Lang, slug: string) => string }
+
+/** The categories of a list of cards, in the order they first come, with their counts. */
+export function catsOf(list: Card[]) {
+  const m = new Map<string, number>()
+  for (const c of list) for (const k of c.cats) m.set(k, (m.get(k) ?? 0) + 1)
+  return [...m].map(([slug, n]) => ({ slug, n }))
+}
 
 const vnBrands = brands.filter((b) => !b.global)
 const glBrands = brands.filter((b) => b.global)
-
-function cards(tab: Tab): Card[] {
+/** A brand category's name from its slug. */
+const BRAND_CAT = new Map([...brands.map((b) => b.category), "Banks"].map((c) => [catSlug(c), c]))
+function brandTab(tab: "vn" | "global"): TabData {
   const list: Card[] = []
-  const add = (entry: Card["entry"], cat: string, aliases: string[] = []) =>
-    list.push({ entry, cat, order: list.length, hay: fold([entry.e.id, entry.e.name, ...aliases, catName("en", cat), catName("vi", cat)].join(" ")) })
+  const add = (entry: CardEntry, cat: string, aliases: string[] = []) =>
+    list.push({ entry, cats: [catSlug(cat)], order: list.length, hay: fold([entry.e.id, entry.e.name, ...aliases, catName("en", cat), catName("vi", cat)].join(" ")) })
   for (const b of tab === "vn" ? vnBrands : glBrands) add({ kind: "brand", e: b }, b.category, b.aliases)
   if (tab === "vn") for (const b of banks) add({ kind: "bank", e: b }, "Banks")
-  return list
+  return { cards: list, cats: catsOf(list), label: (lang, slug) => catName(lang, BRAND_CAT.get(slug) ?? slug) }
 }
-/** Both tabs, built once: the route modules share this file. */
-const CARDS: Record<Tab, Card[]> = { vn: cards("vn"), global: cards("global") }
-export const tabCount = (tab: Tab) => CARDS[tab].length
-/** The tab's categories, in the data's order (banks last on the Vietnamese tab), with their counts. */
-function catsOf(tab: Tab) {
-  const m = new Map<string, number>()
-  for (const c of CARDS[tab]) m.set(c.cat, (m.get(c.cat) ?? 0) + 1)
-  return [...m].map(([cat, n]) => ({ cat, slug: catSlug(cat), n }))
-}
-const CATS: Record<Tab, ReturnType<typeof catsOf>> = { vn: catsOf("vn"), global: catsOf("global") }
-export const tabCats = (tab: Tab) => CATS[tab]
+/** The two brand tabs, built once: their route modules share this file. */
+export const BRAND_TABS = { vn: brandTab("vn"), global: brandTab("global") }
+/** How many logos a tab holds, for the tab row (the tech list itself is not loaded for that). */
+export const tabCount = (tab: Tab) => (tab === "tech" ? techCount : BRAND_TABS[tab].cards.length)
 
 const svgOf = (key: string): string | null => (key in site.svg ? site.svg[key] : null)
 /** Where a card's SVG is, when it has one, and the file Download saves. */
-function files(entry: Card["entry"]): { svg: string | null; file: string } {
+function files(entry: CardEntry): { svg: string | null; file: string } {
+  if (entry.kind === "tech") {
+    const svg = `logos/tech/${entry.e.id}.svg`
+    return { svg, file: svg }
+  }
   if (entry.kind === "bank") {
     const b: Bank = entry.e
     const f = b.logos.color ?? b.logos.mono
@@ -86,13 +97,14 @@ const pale = (hex: string) => {
   return hex.length >= 7 && 0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255) > 225
 }
 /** The brand's main colour, for the card's glow on hover: its tile colour, or the ink on a white tile (Puma, Nike). */
-export const tint = (entry: Extract<Entry, { kind: "brand" | "bank" }>) => {
+export const tint = (entry: CardEntry) => {
+  if (entry.kind === "tech") return entry.e.hex ?? "var(--gold)"
   if (entry.kind === "bank") return entry.e.color
   const { background, foreground } = entry.e
   return pale(background) && !pale(foreground) ? foreground : background
 }
 
-function BrandCard({ card, mono, lang, i }: { card: Card; mono: boolean; lang: Lang; i: number }) {
+function BrandCard({ card, mono, lang, i, label }: { card: Card; mono: boolean; lang: Lang; i: number; label: TabData["label"] }) {
   const t = useT()
   const { entry } = card
   const e = entry.e
@@ -102,15 +114,15 @@ function BrandCard({ card, mono, lang, i }: { card: Card; mono: boolean; lang: L
   useEffect(() => { if (copied) { const id = setTimeout(() => setCopied(false), 1600); return () => clearTimeout(id) } }, [copied])
   return (
     <div className="lg-card lgx-card group relative flex flex-col overflow-hidden rounded-[var(--radius)] border bg-card" style={{ "--b": tint(entry), "--i": i } as React.CSSProperties}>
-      <SiteLink to={`logo/${e.id}/`} title={e.name} className="flex flex-col items-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
+      <SiteLink to={entryHref(entry)} title={e.name} className="flex flex-col items-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
         <span className="lc-stage !h-[112px]"><LogoArt entry={entry} mono={mono} /></span>
         <span className="flex w-full flex-col items-center gap-1.5 px-2.5 pt-1 pb-3">
           <span className="line-clamp-1 text-[12.5px] font-semibold">{e.name}</span>
-          <span className="max-w-full truncate rounded-full border px-2 py-px text-[10.5px] text-muted-foreground">{catName(lang, card.cat)}</span>
+          <span className="max-w-full truncate rounded-full border px-2 py-px text-[10.5px] text-muted-foreground">{label(lang, card.cats[0])}</span>
         </span>
       </SiteLink>
       <ArrowUpRightIcon className="pointer-events-none absolute top-2 right-2 size-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
-      {e.verified && <VerifiedTick />}
+      {"verified" in e && e.verified && <VerifiedTick />}
       <div className="mt-auto flex items-center justify-between border-t px-1.5 py-1">
         {svg ? (
           <button
@@ -137,14 +149,17 @@ type Sort = "group" | "az"
 function tabWords(t: ReturnType<typeof useT>, tab: Tab) {
   return tab === "vn"
     ? { label: t("Vietnam", "Việt Nam"), all: t("All Vietnamese brands", "Mọi thương hiệu Việt"), examples: ["highlands", "vinfast", "momo"] }
-    : { label: t("Global", "Quốc tế"), all: t("All international brands", "Mọi thương hiệu quốc tế"), examples: ["nike", "bmw", "oppo"] }
+    : tab === "global"
+      ? { label: t("Global", "Quốc tế"), all: t("All international brands", "Mọi thương hiệu quốc tế"), examples: ["nike", "bmw", "oppo"] }
+      : { label: t("Tech", "Công nghệ"), all: t("All tech logos", "Mọi logo công nghệ"), examples: ["react", "python", "vercel"] }
 }
 
-export function Catalog({ tab }: { tab: Tab }) {
+export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
   const t = useT()
   const lang = useLang()
-  const all = CARDS[tab]
-  const cats = CATS[tab]
+  const all = data.cards
+  const cats = data.cats
+  const label = data.label
   const w = tabWords(t, tab)
   const [q, setQ] = useState("")
   const [cat, setCat] = useState("all") // a category slug, or "all"
@@ -191,7 +206,7 @@ export function Catalog({ tab }: { tab: Tab }) {
 
   const hits = useMemo(() => {
     const terms = fold(q).trim().split(/\s+/).filter(Boolean)
-    const inCat = cat === "all" ? all : all.filter((c) => catSlug(c.cat) === cat)
+    const inCat = cat === "all" ? all : all.filter((c) => c.cats.includes(cat))
     const found = terms.length ? inCat.filter((c) => terms.every((x) => c.hay.includes(x))) : inCat
     if (terms.length) {
       // A name that starts with what was typed comes first, then the data's order.
@@ -210,15 +225,15 @@ export function Catalog({ tab }: { tab: Tab }) {
     setPage(n)
     requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }))
   }
-  const catLabel = cat === "all" ? w.all : catName(lang, cats.find((c) => c.slug === cat)?.cat ?? cat)
-  const shownCats = catQ.trim() ? cats.filter((c) => fold(`${catName("en", c.cat)} ${catName("vi", c.cat)}`).includes(fold(catQ.trim()))) : cats
+  const catLabel = cat === "all" ? w.all : label(lang, cat)
+  const shownCats = catQ.trim() ? cats.filter((c) => fold(`${label("en", c.slug)} ${label("vi", c.slug)}`).includes(fold(catQ.trim()))) : cats
   const ask = q.trim()
-  // Nothing here, but the other tab has it (Nike on the Vietnamese tab): say so, with a link.
+  // Nothing here, but the other brand tab has it (Nike on the Vietnamese tab): say so, with a link.
   const other: Tab = tab === "vn" ? "global" : "vn"
   const elsewhere = useMemo(() => {
     const terms = fold(q).trim().split(/\s+/).filter(Boolean)
-    return terms.length && hits.length === 0 ? CARDS[other].filter((c) => terms.every((x) => c.hay.includes(x))).length : 0
-  }, [q, hits.length, other])
+    return tab !== "tech" && terms.length && hits.length === 0 ? BRAND_TABS[other].cards.filter((c) => terms.every((x) => c.hay.includes(x))).length : 0
+  }, [q, hits.length, other, tab])
 
   const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
   const countText = hits.length === 0 ? t("0 logos", "0 logo")
@@ -265,7 +280,7 @@ export function Catalog({ tab }: { tab: Tab }) {
               {shownCats.map((c) => (
                 <li key={c.slug} className="relative">
                   <button type="button" className={cn(side, "text-muted-foreground hover:bg-accent/50 aria-[current=true]:bg-transparent")} aria-current={cat === c.slug} onClick={() => pick(c.slug)}>
-                    <span className="truncate">{catName(lang, c.cat)}</span><span className="font-mono text-[11px] opacity-70">{c.n}</span>
+                    <span className="truncate">{label(lang, c.slug)}</span><span className="font-mono text-[11px] opacity-70">{c.n}</span>
                   </button>
                 </li>
               ))}
@@ -281,7 +296,7 @@ export function Catalog({ tab }: { tab: Tab }) {
           <button type="button" className={chip} aria-current={cat === "all"} onClick={() => pick("all")}>{t("All", "Tất cả")} <small className="font-mono text-[11px] opacity-65">{all.length}</small></button>
           {cats.map((c) => (
             <button key={c.slug} type="button" className={chip} aria-current={cat === c.slug} onClick={() => pick(c.slug)}>
-              {catName(lang, c.cat)} <small className="font-mono text-[11px] opacity-65">{c.n}</small>
+              {label(lang, c.slug)} <small className="font-mono text-[11px] opacity-65">{c.n}</small>
             </button>
           ))}
         </div>
@@ -318,7 +333,7 @@ export function Catalog({ tab }: { tab: Tab }) {
         </div>
 
         <div key={view} className={grid}>
-          {shown.map((c, i) => <BrandCard key={`${c.entry.kind}:${c.entry.e.id}`} card={c} mono={mono} lang={lang} i={i} />)}
+          {shown.map((c, i) => <BrandCard key={`${c.entry.kind}:${c.entry.e.id}`} card={c} mono={mono} lang={lang} i={i} label={label} />)}
         </div>
         {elsewhere > 0 && (
           <p className="py-14 text-center text-muted-foreground">
@@ -347,7 +362,7 @@ export function Catalog({ tab }: { tab: Tab }) {
 }
 
 /**
- * The two tabs, as links: each is its own page. Going from one to the other is a view transition
+ * The three tabs, as links: each is its own page. Going from one to the other is a view transition
  * where the browser has them: the white pill slides across while the page crossfades under it.
  */
 export function Tabs({ tab }: { tab: Tab }) {
@@ -356,19 +371,20 @@ export function Tabs({ tab }: { tab: Tab }) {
     <SiteLink
       key={k} to={TAB_PATH[k]} role="tab" aria-selected={k === tab} aria-current={k === tab ? "page" : undefined}
       {...({ viewTransition: true } as object)}
-      className="relative inline-flex h-10 flex-1 items-center justify-center rounded-[10px] px-4 whitespace-nowrap sm:flex-none text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:text-foreground"
+      className="relative inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-[10px] px-2.5 whitespace-nowrap sm:flex-none sm:px-4 text-[13.5px] sm:text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:text-foreground"
     >
       {k === tab && <span aria-hidden="true" className="lgx-tab-pill absolute inset-0 rounded-[10px] bg-background shadow-[0_1px_2px_rgb(0_0_0/.12),0_0_0_1px_var(--border)]" />}
       <span data-tab={k} className="lgx-tab-label inline-flex items-center gap-2">
         <span className="sm:hidden">{short}</span><span className="hidden sm:inline">{label}</span>
-        <span className="rounded-full bg-muted px-1.5 py-px font-mono text-[11px] text-muted-foreground">{tabCount(k)}</span>
+        <span className="hidden rounded-full bg-muted px-1.5 py-px font-mono text-[11px] text-muted-foreground min-[480px]:inline">{tabCount(k)}</span>
       </span>
     </SiteLink>
   )
   return (
-    <div role="tablist" aria-label={t("Brands", "Thương hiệu")} className="flex w-full gap-1 rounded-[13px] border bg-panel p-1 sm:inline-flex sm:w-auto">
+    <div role="tablist" aria-label={t("Logos", "Logo")} className="flex w-full gap-1 rounded-[13px] border bg-panel p-1 sm:inline-flex sm:w-auto">
       {item("vn", t("Vietnamese brands", "Thương hiệu Việt Nam"), t("Vietnam", "Việt Nam"))}
       {item("global", t("Global brands", "Thương hiệu quốc tế"), t("Global", "Quốc tế"))}
+      {item("tech", t("Tech", "Công nghệ"), t("Tech", "Công nghệ"))}
     </div>
   )
 }
