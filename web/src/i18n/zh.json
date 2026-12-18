@@ -382,11 +382,7 @@
  "Code": "优惠码",
  "Transfer": "转账",
  "Your card": "你的卡片",
- "Light": "浅色",
  "Dark": "深色",
- "Same as device": "跟随设备",
- "Theme: {0}": "主题：{0}",
- "Theme": "主题",
  "Account": "账号",
  "Name": "户名",
  "Amount": "金额",
@@ -1455,5 +1451,7 @@
  "Three-colour bean dessert": "三色豆甜品",
  "Cylindrical sticky rice cake": "圆柱形糯米粽",
  "Iced coffee with condensed milk": "炼乳冰咖啡",
- "Mixed rice paper salad": "凉拌米纸"
+ "Mixed rice paper salad": "凉拌米纸",
+ "Switch to light theme": "切换到浅色主题",
+ "Switch to dark theme": "切换到深色主题"
 }

@@ -382,11 +382,7 @@
  "Code": "Code",
  "Transfer": "Virement",
  "Your card": "Votre carte",
- "Light": "Clair",
  "Dark": "Sombre",
- "Same as device": "Comme l'appareil",
- "Theme: {0}": "Thème : {0}",
- "Theme": "Thème",
  "Account": "Compte",
  "Name": "Nom",
  "Amount": "Montant",
@@ -1455,5 +1451,7 @@
  "Three-colour bean dessert": "Dessert aux trois haricots",
  "Cylindrical sticky rice cake": "Gâteau de riz gluant cylindrique",
  "Iced coffee with condensed milk": "Café glacé au lait concentré",
- "Mixed rice paper salad": "Salade de galettes de riz mélangée"
+ "Mixed rice paper salad": "Salade de galettes de riz mélangée",
+ "Switch to light theme": "Passer au thème clair",
+ "Switch to dark theme": "Passer au thème sombre"
 }

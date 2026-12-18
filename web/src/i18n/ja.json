@@ -382,11 +382,7 @@
  "Code": "コード",
  "Transfer": "振込",
  "Your card": "あなたのカード",
- "Light": "ライト",
  "Dark": "ダーク",
- "Same as device": "端末の設定に合わせる",
- "Theme: {0}": "テーマ: {0}",
- "Theme": "テーマ",
  "Account": "口座",
  "Name": "名義",
  "Amount": "金額",
@@ -1455,5 +1451,7 @@
  "Three-colour bean dessert": "三色豆のデザート",
  "Cylindrical sticky rice cake": "円筒形のもち米のちまき",
  "Iced coffee with condensed milk": "練乳入りアイスコーヒー",
- "Mixed rice paper salad": "ライスペーパーの和え物"
+ "Mixed rice paper salad": "ライスペーパーの和え物",
+ "Switch to light theme": "ライトテーマに切り替え",
+ "Switch to dark theme": "ダークテーマに切り替え"
 }

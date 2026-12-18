@@ -1,7 +1,7 @@
-// The account in the site's top bar: "Sign in" (a dialog with the providers the Worker has set up), or
-// the signed-in person's initials with a small menu. Nothing shows until /api/me answers, and nothing at
-// all while no provider is set up. Any page can open the dialog with openSignIn().
-import { LibraryIcon, LogInIcon, LogOutIcon } from "lucide-react"
+// The account in the site's top bar: a round sign-in icon, which opens a dialog with the providers the
+// Worker has set up, or the signed-in person's initials with a small menu. Nothing shows until /api/me
+// answers, and nothing at all while no provider is set up. Any page can open the dialog with openSignIn().
+import { LibraryIcon, LogOutIcon, UserRoundIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
@@ -87,10 +87,11 @@ export function AccountButton() {
   if (!me.user) {
     return (
       <>
-        {/* On phones, and between lg and xl where the full nav takes the room, an icon; its name stays for screen readers. */}
-        <button type="button" onClick={() => setOpen(true)} title={t("Sign in", "Đăng nhập")} className="ds-press inline-flex h-9 items-center justify-center rounded-lg border border-input px-3 text-[13px] font-medium whitespace-nowrap hover:border-gold max-sm:w-9 max-sm:px-0 lg:max-xl:w-9 lg:max-xl:px-0">
-          <LogInIcon className="hidden size-4 max-sm:block lg:max-xl:block" aria-hidden="true" />
-          <span className="max-sm:sr-only lg:max-xl:sr-only">{t("Sign in", "Đăng nhập")}</span>
+        {/* A round icon in the slot the initials take once signed in, drawn like the theme button; its name
+            stays for screen readers and as a tooltip. The after: box makes the tap target 44px. */}
+        <button type="button" onClick={() => setOpen(true)} aria-label={t("Sign in", "Đăng nhập")} title={t("Sign in", "Đăng nhập")}
+          className="ds-press relative inline-flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors after:absolute after:-inset-1 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <UserRoundIcon className="size-[18px]" aria-hidden="true" />
         </button>
         <SignInDialog open={open} onOpenChange={setOpen} providers={me.providers} />
       </>

@@ -1,10 +1,11 @@
-// The top bar: brand, sections, language, theme, and the GitHub star count.
+// The top bar: brand, sections (the open one underlined in gold), language, Sponsor, the GitHub star
+// count, cart, theme and account.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { MenuIcon, StarIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-import { ThemeMenu } from "@/components/site/theme-menu"
+import { ThemeToggle } from "@/components/site/theme-toggle"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
@@ -60,14 +61,27 @@ export function SiteHeader() {
     ["skills", "skills/", t("Skills", "Skills")],
     ["docs", "docs/", t("Docs", "Tài liệu")],
     ["request", "request/", t("Request", "Yêu cầu")],
-    ["sponsor", "sponsor/", <span key="sp" className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>],
   ]
-  const link = (s: Section, to: string, label: ReactNode, cls = "") => (
+  const sponsorLabel = <span key="sp" className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>
+  // Between lg and xl the bar has no room for the word in every language (French needs about 90px more),
+  // so the button shows the coin alone there; the word stays for screen readers and as a tooltip.
+  const sponsorButton = <span className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" /><span className="lg:max-xl:sr-only">{t("Sponsor", "Tài trợ")}</span></span>
+  // In the bar a section is as tall as the bar, and the open one has a gold line on the bar's bottom edge.
+  const link = (s: Section, to: string, label: ReactNode) => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className={cn("rounded-lg px-3 py-2 text-sm whitespace-nowrap lg:px-1.5 xl:px-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground", cls)}>
+      className="relative inline-flex h-15 items-center px-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors after:absolute after:inset-x-1.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-gold after:opacity-0 after:transition-opacity hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:after:opacity-100 xl:px-2.5 xl:after:inset-x-2.5">
       {label}
     </SiteLink>
   )
+  const sheetLink = (s: Section, to: string, label: ReactNode) => (
+    <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
+      className="rounded-lg px-3 py-2 text-base whitespace-nowrap text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:text-foreground">
+      {label}
+    </SiteLink>
+  )
+  // The count rolls up to the next one on hover, as if your star were added; only the digits that change
+  // move. When both have different lengths ("999" and "1k"), it stays still.
+  const now = stars === null ? "" : starText(stars), then = stars === null ? "" : starText(stars + 1)
 
   return (
     <header className="sticky top-0 z-50 border-b print:hidden bg-background/80 backdrop-blur-xl backdrop-saturate-150">
@@ -75,25 +89,37 @@ export function SiteHeader() {
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>
-        <nav aria-label={t("Main", "Chính")} className="hidden gap-0.5 lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
+        <nav aria-label={t("Main", "Chính")} className="hidden self-stretch lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
-        {/* Under 360px a cart and "Sign in" fill the row: a little less padding and gap there. */}
-        <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5">
+        {/* Under 360px the cart and the round icons fill the row, and between lg and xl the sections do: a
+            little less padding and gap there. */}
+        <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5 lg:max-xl:gap-1.5">
           <LangMenu className="hidden sm:block" />
-          <CartLink />
-          <ThemeMenu />
-          <AccountButton />
+          <SiteLink to="sponsor/" aria-current={active === "sponsor" ? "page" : undefined}
+            title={t("Sponsor", "Tài trợ")}
+            className="hidden h-9 items-center rounded-lg border border-gold/45 px-3 text-[13.5px] whitespace-nowrap text-gold transition-colors hover:border-gold hover:bg-gold/10 aria-[current=page]:border-gold aria-[current=page]:bg-gold/10 lg:inline-flex lg:max-xl:px-2.5">
+            {sponsorButton}
+          </SiteLink>
           <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
-            className="group hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground lg:inline-flex">
+            className="group hidden h-9 items-center gap-1.5 rounded-lg border px-2.5 text-muted-foreground transition-colors hover:border-gold/60 hover:text-foreground lg:inline-flex">
             <GitHubIcon className="size-[17px]" />
             {stars !== null && (
               <>
-                {/* The star turns one point (72°) on hover, with a little overshoot; still under reduced motion. */}
-                <StarIcon className="size-3.5 fill-gold text-gold transition-transform duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:rotate-72 group-hover:scale-115 motion-reduce:transition-none motion-reduce:group-hover:transform-none" aria-hidden="true" />
-                <span className="font-mono text-[12.5px] tabular-nums">{starText(stars)}</span>
+                {/* A hollow star that fills with gold on hover, with a little overshoot; still under reduced motion. */}
+                <StarIcon className="size-3.5 fill-transparent transition-[fill,color,scale] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:scale-120 group-hover:fill-gold group-hover:text-gold motion-reduce:transition-none motion-reduce:group-hover:scale-100" aria-hidden="true" />
+                <span className="inline-flex h-[13px] overflow-hidden font-mono text-[12.5px] leading-[13px] tabular-nums" aria-hidden="true">
+                  {[...now].map((c, i) => (
+                    <span key={i} className={cn("flex flex-col", now.length === then.length && c !== then[i] && "transition-transform duration-450 ease-[cubic-bezier(.3,1.3,.5,1)] group-hover:-translate-y-[13px] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0")} style={{ transitionDelay: `${i * 40}ms` }}>
+                      <span>{c}</span>{now.length === then.length && <span>{then[i]}</span>}
+                    </span>
+                  ))}
+                </span>
               </>
             )}
           </a>
+          <CartLink />
+          <ThemeToggle />
+          <AccountButton />
           <Sheet>
             {/* Drawn at 36px like the theme button; the after: box (5px past the 1px border) makes the tap target 44px. */}
             <SheetTrigger asChild>
@@ -102,7 +128,7 @@ export function SiteHeader() {
             <SheetContent side="right" className="w-72">
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label={t("Main", "Chính")}>
-                {nav.map(([s, to, l]) => link(s, to, l, "text-base"))}
+                {[...nav, ["sponsor", "sponsor/", sponsorLabel] as [Section, string, ReactNode]].map(([s, to, l]) => sheetLink(s, to, l))}
                 {langLinks.filter(([l]) => l !== lang).map(([l, to]) => (
                   <a key={l} href={to} hrefLang={LANG_TAG[l]} lang={LANG_TAG[l]} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground"><LangFlag lang={l} />{LANG_NAME[l]}</a>
                 ))}
