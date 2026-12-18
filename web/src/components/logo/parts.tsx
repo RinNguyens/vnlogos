@@ -1,6 +1,6 @@
-// Pieces shared by the logo, dish and line icon pages: the page head, the preview ("viewer") with
-// its switches, the facts list, the side call to action, the "Use the X logo" block with its SVG
-// source panel and downloads, and the related logos.
+// Small pieces shared by the logo, tech and line icon pages (laid out by components/logo/detail.tsx)
+// and the group pages: the group page head, the preview canvas with its switches and corner tools,
+// small tags, the side call to action, the SVG source panel and the "Use" block of the icon index.
 import { useEffect, useState, type ReactNode } from "react"
 import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CopyIcon, DownloadIcon, LinkIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
@@ -10,7 +10,6 @@ import { Toggle } from "@/components/ui/toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CodeTabs, PmRun, paint, type Pane } from "@/components/site/code"
 import { DrumMark } from "@/components/site/drum"
-import { LogoGrid } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { CDN, REPO } from "@/lib/data"
 import { copyText, count, fileText, saveFile, type Action } from "@/lib/actions"
@@ -94,18 +93,6 @@ function SiteBadge({ url }: { url: string }) {
       </TooltipTrigger>
       <TooltipContent>{t("Official website, checked by vnlogos", "Website chính thức, vnlogos đã kiểm tra")}</TooltipContent>
     </Tooltip>
-  )
-}
-
-// ---- The show area: viewer on the left, facts and the call to action on the right.
-export function Show({ brand, children, side }: { brand: string; children: ReactNode; side: ReactNode }) {
-  const t = useT()
-  return (
-    <section aria-label={t("Preview and details", "Xem trước và thông tin")} style={{ "--brand": brand } as React.CSSProperties}
-      className="grid gap-3.5 px-4 pb-10 sm:px-8 sm:pb-12 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
-      <div className="flex flex-col overflow-hidden rounded-2xl border bg-card">{children}</div>
-      <div className="flex flex-col gap-3">{side}</div>
-    </section>
   )
 }
 
@@ -206,42 +193,11 @@ export function BgDots({ value, onChange, brandLabel, brand }: { value: Bg; onCh
   )
 }
 
-export function ViewerFoot({ children }: { children: ReactNode }) {
-  return <div className="flex flex-wrap items-center justify-between gap-2.5 border-t p-2.5">{children}</div>
-}
-
-// ---- Facts
-export type Fact = [ReactNode, ReactNode]
-export function Facts({ facts }: { facts: Fact[] }) {
-  return (
-    <dl className="divide-y rounded-2xl border bg-card">
-      {facts.map(([k, v], i) => (
-        <div key={i} className="flex min-h-[50px] items-center justify-between gap-3 px-4 py-3 text-[13.5px]">
-          <dt className="flex-none text-muted-foreground">{k}</dt>
-          <dd className="flex flex-wrap justify-end gap-1.5 text-right">{v}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
 /** A small mono tag; with `to`, a link inside the site. */
 export function Mini({ children, to, lang }: { children: ReactNode; to?: string; lang?: string }) {
   const cls = "h-auto rounded-md bg-secondary px-[7px] py-[5px] font-mono text-[11.5px] leading-none font-normal text-secondary-foreground"
   if (to) return <Badge variant="outline" className={cn(cls, "hover:border-muted-foreground hover:text-foreground")} asChild><SiteLink to={to}>{children}</SiteLink></Badge>
   return <Badge variant="outline" className={cls} lang={lang}>{children}</Badge>
-}
-
-/** A colour that copies its hex. */
-export function Swatch({ label, hex, id }: { label: string; hex: string; id: string }) {
-  const t = useT()
-  return (
-    <Button variant="outline" size="sm" className="h-[30px] gap-[7px] pr-2 pl-[5px] font-mono text-xs font-normal"
-      aria-label={`${t("Copy", "Chép")} ${label} ${hex}`}
-      onClick={() => copyText(hex, `${t("Copied", "Đã chép")} ${hex}`, t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-hex", id])}>
-      <i className="size-[18px] rounded-[4px] shadow-[inset_0_0_0_1px_rgb(255_255_255/.12)]" style={{ background: hex }} />{hex}
-    </Button>
-  )
 }
 
 export function SideCta({ title, text, link, to }: { title: string; text: string; link: string; to: string }) {
@@ -371,29 +327,6 @@ export function UseBlock({ cli, cliNote, panes, source, downloads, id, onDownloa
 
 /** A short HTML note (with <code>) from site.mjs, kept word for word. */
 export const Note = ({ html }: { html: string }) => <span dangerouslySetInnerHTML={{ __html: html }} />
-
-export function UseSection({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
-  return (
-    <section className={SEC} aria-labelledby="use-title">
-      <h2 id="use-title" className="text-[clamp(24px,2.6vw,30px)] font-semibold tracking-[-0.03em]">{title}</h2>
-      <p className="mt-2 mb-[22px] max-w-[36em] text-muted-foreground">{lead}</p>
-      {children}
-    </section>
-  )
-}
-
-export function Related({ title, more, children, tm }: { title: string; more?: ReactNode; children: ReactNode; tm: ReactNode }) {
-  return (
-    <section className={SEC} aria-labelledby="rel-title">
-      <div className="mb-[26px] flex flex-wrap items-end justify-between gap-5">
-        <h2 id="rel-title" className="text-[clamp(24px,2.6vw,30px)] font-semibold tracking-[-0.03em]">{title}</h2>
-        {more}
-      </div>
-      <LogoGrid>{children}</LogoGrid>
-      <p className="tm mt-[26px] rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a:hover]:text-foreground">{tm}</p>
-    </section>
-  )
-}
 
 export type Track = [Action, string]
 /** Saves text as an SVG file. */
