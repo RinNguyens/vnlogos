@@ -65,6 +65,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 - \`matchBrand("POS GS25 HCM")\` returns GS25: it turns a card-statement line into the brand behind it. Over HTTP too, CORS open, no key: ${site}api/match?q=POS%20GS25%20HCM
 - \`vnlogos/vietqr\` writes and reads VietQR bank-transfer codes; \`vnlogos/address\` has Vietnam's ${address.provinces.length} provinces and ${n(address.wards.length)} wards (two levels since 1 July 2025, dated ${address.asOf.wards}), and a province → ward picker.
 - License: MIT for the code, the data, the dishes and the line icons, which vnlogos draws by hand. Bank, brand and tech logos are trademarks of their owners, there to identify them; vnlogos is not affiliated with any of them.
+- The website is in English and, under a path prefix, Vietnamese (/vi/), Korean (/ko/), Japanese (/ja/), Simplified Chinese (/zh/), French (/fr/) and Hindi (/hi/): ${site}ko/logo/vcb/. Tech logo pages are in English and Vietnamese only.
 - The Heritage packs (full-colour illustrations and seals of each province) are paid and are not in the npm package or the repository.
 - Current release: ${version}. Source: https://github.com/RinNguyens/vnlogos. Made by Nguyễn Văn Rin.
 

@@ -14,6 +14,17 @@ export function snippet(text: string, max = 160) {
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[,:;·–-]+$/, "") + "…"
 }
 
+/**
+ * Search results cut a title at about 600 px, some 65 Latin letters; Chinese, Japanese and Korean
+ * letters are about twice as wide. A title past that drops its " · vnlogos" ending, which would only
+ * be cut off, so the words that say what the page is stay whole (brand pages already do this).
+ */
+export function fitTitle(title: string, max = 65) {
+  const SUFFIX = " · vnlogos"
+  const width = [...title].reduce((n, c) => n + (/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uffef]/.test(c) ? 2 : 1), 0)
+  return width > max && title.endsWith(SUFFIX) ? title.slice(0, -SUFFIX.length) : title
+}
+
 /** Share cards are this many pixels square (OG_SIZE in scripts/og-cards.mjs). */
 const OG_SIZE = 600
 
@@ -34,6 +45,7 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
   ld?: Record<string, unknown>
 }) {
   const langs = pageLangs(path)
+  title = fitTitle(title)
   const card = image.endsWith(".svg") ? "assets/drum-og.png" : image
   const meta = [
     { title },
