@@ -5,8 +5,9 @@
 // (drawings from R2), /api/match and /api/address (worker/match.js, worker/address.js), /api/sponsor*,
 // /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js), and in front of every page, to count
 // fetches by AI crawlers (GPTBot, ClaudeBot...) in minkview before handing the page out from the assets.
-// Files under /assets, /logos, /og (share cards), /svg, /thumbs and /r skip it and stay plain static files. Setup for the
-// stats page: worker/README.md.
+// Files under /assets, /logos, /og (share cards), /svg, /thumbs, /r/studio and /r/_ (the registry shards), and
+// /r/registry.json, skip it and stay plain static files; /r/<name>.json is read from its shard by the Worker
+// (worker/registry-shards.js). Setup for the stats page: worker/README.md.
 {
   "name": "vnlogos",
   "main": "worker/index.js",
@@ -16,7 +17,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/*", "!/assets/*", "!/logos/*", "!/og/*", "!/svg/*", "!/thumbs/*", "!/r/*"]
+    "run_worker_first": ["/*", "!/assets/*", "!/logos/*", "!/og/*", "!/svg/*", "!/thumbs/*", "!/r/_/*", "!/r/studio/*", "!/r/registry.json"]
   },
   // minkview (the analytics Worker "minkview" on this account): /mv/s.js is its script and /mv/e its
   // collector, both first party. Its Collector entrypoint gets the visitor's IP and browser string to
