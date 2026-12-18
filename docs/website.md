@@ -22,9 +22,9 @@ Every logo, line icon and tech logo is also a shadcn registry item. The registry
 npx shadcn@latest add RinNguyens/vnlogos/vcb
 ```
 
-Pin a release with `#v0.9.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](address.md), a province → ward field for forms.
+Pin a release with `#v0.10.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](address.md), a province → ward field for forms.
 
-No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.9.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
+No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.10.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
 Raycast (coming to the Raycast Store): the extension in [`raycast/`](../raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
 

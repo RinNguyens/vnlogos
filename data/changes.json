@@ -2,6 +2,17 @@
  "_note": "Written by scripts/changes.mjs from the git history between v* tags. Run it when preparing a release; do not edit by hand.",
  "releases": [
   {
+   "version": "0.10.0",
+   "date": "2026-12-18",
+   "added": {
+    "brand": ["acbs", "accor", "acecook-vietnam", "adidas", "agoda", "agriseco", "airasia", "aliexpress", "amazon", "ana", "anker", "apple-tv", "asics", "audi", "baskin-robbins", "bic", "bmw", "booking-com", "bose", "bridgestone", "bsc", "bumble", "bvsc", "casio", "cathay-pacific", "chanel", "chevrolet", "chubb", "coca-cola", "converse", "costco", "daiso", "decathlon", "deezer", "disney-plus", "dji", "dnse", "ducati", "emirates", "expedia", "fpt-play", "fpts", "fujifilm", "garena", "garmin", "generali-vietnam", "gopro", "h-and-m", "hanwha-life", "hbo", "hilton", "hnx", "honor", "hose", "huawei", "ihg", "ikea", "iqiyi", "japan-airlines", "jbl", "kakaotalk", "kido", "kis-vietnam", "kitkat", "klook", "korean-air", "lexus", "line", "lipton", "mango", "manulife-vietnam", "marriott", "masan-consumer", "mb-life", "mg", "michelin", "minecraft", "miniso", "mitsubishi", "mondelez-kinh-do", "motorola", "nestle", "new-balance", "nike", "nikon", "nintendo", "nissan", "nokia", "oneplus", "oppo", "orion-vietnam", "pandora", "pepsi", "peugeot", "pinetree", "porsche", "prada", "prime-video", "puma", "pvi", "qatar-airways", "razer", "red-bull", "riot-games", "scoot", "sennheiser", "sephora", "shinhan-securities", "shs", "singapore-airlines", "skechers", "subaru", "sun-life-vietnam", "taobao", "temu", "tesla", "th-true-milk", "thai-airways", "tinder", "trip-com", "under-armour", "unilever-vietnam", "vans", "vbse", "vcbs", "vdsc", "vespa", "viber", "vivo", "vix", "vndirect", "volkswagen", "volvo", "vpbanks", "vsdc", "walmart", "wetv", "xbox", "yuanta-vietnam", "zara"],
+    "tech": ["anaconda", "apache-ant", "appimage", "bazel", "bit", "chocolatey", "cloudsmith", "cmake", "conan", "flathub", "flatpak", "jfrog", "jitpack", "jsr", "macports", "mise", "moonrepo", "nimble", "nixos", "packagist", "pdm", "pipx", "rsbuild", "rspack", "snapcraft", "socket-dev", "sonatype", "spack", "unpkg", "verdaccio", "wouter"]
+   },
+   "redrawn": {},
+   "renamed": [],
+   "removed": []
+  },
+  {
    "version": "0.9.0",
    "date": "2026-12-15",
    "added": {
