@@ -1464,5 +1464,6 @@
  "Star on GitHub": "GitHub에서 스타 주기",
  "Tile": "타일",
  "Icon": "아이콘",
- "One line about it, and a direct link": "한 줄 소개와 바로 가는 링크"
+ "One line about it, and a direct link": "한 줄 소개와 바로 가는 링크",
+ "{0} logos: {1} brands (SVG, PNG) · vnlogos": "{0} 로고: 브랜드 {1}개 (SVG, PNG) · vnlogos"
 }
