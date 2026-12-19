@@ -23,7 +23,7 @@ import {
 import { count, fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
+import { breadcrumbLd, fitTitle, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
 import { CLAIM, claimDomains } from "@/content/claim"
@@ -51,6 +51,16 @@ function acronym(e: Brand) {
   const caps = (x?: string) => Boolean(x && /^[A-Z][A-Z0-9&-]{1,11}$/.test(x))
   const a = e.aliases.find(caps) ?? (caps(e.mark) && e.mark!.toLowerCase() === e.id.replace(/-/g, "") ? e.mark : undefined)
   return a && !e.name.includes(a) ? a : null
+}
+/**
+ * A school's name the way it is written short in Vietnamese, for a title with no room for the whole
+ * of it: "Trường Đại học Công nghệ Thông tin và Truyền thông (ĐH Thái Nguyên)" is "ĐH CNTT và Truyền
+ * thông (ĐH Thái Nguyên)". `bare` also drops what follows the name itself, such as "(ĐH Thái Nguyên)".
+ */
+function shortName(name: string, bare = false) {
+  const n = name.replace(/^Trường /, "").replace(/^Học viện /, "HV ").replace(/Đại học Quốc gia/g, "ĐHQG").replace(/Đại học/g, "ĐH")
+    .replace(/Công nghệ Thông tin/g, "CNTT").replace(/Thành phố Hồ Chí Minh/g, "TP.HCM").replace(/Thành phố /g, "TP. ")
+  return bare ? n.replace(/\s*\([^)]*\)$/, "").replace(/, ĐHQG-HCM$/, "") : n
 }
 /** Whether a bank or brand logo comes as a vector: its own file is an SVG, or there is a redrawn SVG beside the PNG. */
 const isVector = (f: Exclude<Found, { kind: "dish" }>) => {
@@ -118,7 +128,11 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     const base = !color ? t(`${lead} logo`, `Logo ${lead}`)
       : vector ? t(`${lead} logo vector (${formats})`, `Logo ${lead} vector (${formats})`)
       : t(`${lead} logo (${formats})`, `Logo ${lead} (${formats})`)
-    const title = `${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`
+    // Search results cut a title past about 70 letters: a long school name is written short, then without its
+    // parent ("(ĐH Thái Nguyên)"), and only then left out (the heading and description still give it whole).
+    const title = [`${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`,
+      ...(short ? [`${base} – ${shortName(f.e.name)}`, `${base} – ${shortName(f.e.name, true)}`, base] : [])]
+      .find((x, i, all) => fitTitle(x).length <= 70 || i === all.length - 1)!
     const image = color ? `logos/${color.file}` : undefined
     // A bank wordmark in SVG shares as its card; brand tiles and PNG wordmarks share as they are.
     const card = f.kind === "bank" && color?.format === "svg" ? ogCard("bank", f.e.id) : image

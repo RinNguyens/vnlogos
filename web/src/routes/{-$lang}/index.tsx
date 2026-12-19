@@ -36,7 +36,7 @@ export const Route = createFileRoute("/{-$lang}/")({
     const description = t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
     return seo({
       lang, path: "", description, ld: siteLd(description),
-      title: t("vnlogos · Vietnamese logos and icons: brands, food, cafés, banks", "vnlogos · Logo và icon Việt Nam: thương hiệu, ẩm thực, cà phê, ngân hàng"),
+      title: t("vnlogos · Vietnamese logos and icons: brands, food, cafés, banks", "vnlogos · Logo, icon Việt Nam: thương hiệu, món ăn, cà phê, ngân hàng"),
     })
   },
   component: Home,

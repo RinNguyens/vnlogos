@@ -36,7 +36,7 @@ export function words(lang: Lang, tab: Tab) {
           `${vn.length} thương hiệu Việt và ${banks.length} ngân hàng, từ Highlands Coffee, VinFast tới MoMo, Vietcombank. Chép SVG, tải file, hoặc mở từng logo để xem màu, kích cỡ và code cho React, Vue, Svelte, Python.`),
       }
     : {
-        title: t(`International brand logos: ${n} brands seen in Vietnam (SVG, PNG) · vnlogos`, `Logo thương hiệu quốc tế: ${n} thương hiệu người Việt hay gặp (SVG, PNG) · vnlogos`),
+        title: t(`International brand logos: ${n} brands seen in Vietnam (SVG, PNG) · vnlogos`, `Logo thương hiệu quốc tế: ${n} thương hiệu quen thuộc (SVG, PNG) · vnlogos`),
         h1: t("Logos of global brands seen in Vietnam", "Logo thương hiệu quốc tế ở Việt Nam"),
         desc: t(
           `Nike shoes, a BMW, an OPPO phone, a can of Coca-Cola, a flight on AirAsia. ${n} international brands people in Vietnam see every day, each a square tile on the brand's main colour, as SVG and PNG, ready for React, Vue, Svelte, Python and the CLI.`,

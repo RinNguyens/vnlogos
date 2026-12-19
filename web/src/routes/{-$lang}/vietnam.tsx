@@ -16,7 +16,7 @@ export const Route = createFileRoute("/{-$lang}/vietnam")({
     const t = tFor(toLang(params.lang))
     return seo({
       lang: toLang(params.lang), path: "vietnam/",
-      title: t("Building for Vietnam: payment logos, VietQR, the đồng, names and addresses · vnlogos", "Làm sản phẩm cho Việt Nam: logo thanh toán, VietQR, tiền đồng, tên và địa chỉ · vnlogos"),
+      title: t("Building for Vietnam: payment logos, VietQR, đồng, names, addresses · vnlogos", "Làm cho Việt Nam: logo thanh toán, VietQR, tiền đồng, tên, địa chỉ · vnlogos"),
       description: t("A short guide for teams launching an app or shop in Vietnam: bank and e-wallet logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the 34 provinces after the 2025 merger, and matching card statements to brands. With code.", "Hướng dẫn ngắn cho đội làm sản phẩm từ nước ngoài vào Việt Nam: logo ngân hàng và ví điện tử, cách dựng mã VietQR, định dạng tiền đồng, tên người, 34 tỉnh thành sau sáp nhập, khớp dòng sao kê với thương hiệu. Có code mẫu."),
     })
   },
