@@ -7,7 +7,7 @@
 
 import offer from "./sponsor-offer.json"
 import own from "./sponsors.json"
-import { longDate, type Lang } from "@/lib/i18n"
+import { duo, longDate, type DictLang, type Lang } from "@/lib/i18n"
 
 export const OFFER = offer
 
@@ -49,10 +49,14 @@ export type Sponsor = {
   logo: string
   /** The logo for the dark theme, when the plain one has dark lines that would vanish there. */
   logoDark?: string
-  tagline: { en: string; vi: string }
+  /** The card's line. Cards set up by hand may carry it in the dictionary languages too; the rest show the English. */
+  tagline: { en: string; vi: string } & Partial<Record<DictLang, string>>
   from: string
   to: string
 }
+
+/** A card's line in a language: its own words there, else the English (or the Vietnamese on /vi/). */
+export const taglineOf = (s: Sponsor, lang: Lang) => (lang !== "en" && lang !== "vi" && s.tagline[lang]) || s.tagline[duo(lang)] || s.tagline.en
 
 export const SPONSOR: Settings = {
   contact: "",

@@ -1042,7 +1042,7 @@
  "e.g. Ca phe": "예: Ca phe",
  "Words": "문구",
  "Language on the card": "카드의 언어",
- "+ English": "+ English",
+ "+ English": "+ 영어",
  "Design": "디자인",
  "Clean": "깔끔",
  "Bank colour": "은행 색상",
@@ -1461,5 +1461,8 @@
  "Open GitHub": "GitHub 열기",
  "Glad it helped": "도움이 되었다니 기뻐요",
  "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos는 무료이고 한 사람이 관리합니다. GitHub 스타는 다른 사람들이 찾는 데 도움이 돼요.",
- "Star on GitHub": "GitHub에서 스타 주기"
+ "Star on GitHub": "GitHub에서 스타 주기",
+ "Tile": "타일",
+ "Icon": "아이콘",
+ "One line about it, and a direct link": "한 줄 소개와 바로 가는 링크"
 }

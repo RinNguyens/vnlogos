@@ -81,7 +81,7 @@ function ProvincePage() {
   const REG = REGION(lang)
   return (
     <main id="main" className={FRAME}>
-      <PageHead back={`icons/#${slug}`} crumbs={[["Icons", "icons/"], [g.name, ""]]} title={w.h1} titleLang="vi" desc={w.desc} />
+      <PageHead back={`icons/#${slug}`} crumbs={[[t("Icons", "Icon"), "icons/"], [g.name, ""]]} title={w.h1} titleLang="vi" desc={w.desc} />
       <section className="px-4 pb-12 sm:px-8 md:pb-16" aria-label={w.h1}>
         <LogoGrid>{own.map((l) => <LogoCard key={l.id} entry={{ kind: "line", e: l }} />)}</LogoGrid>
         <p className="mt-[26px] flex flex-wrap items-center justify-between gap-3 rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground">

@@ -14,7 +14,7 @@
       <a href="#data">डेटा</a>
       <a href="#match">स्टेटमेंट मिलान</a>
       <a href="#files">फ़ाइलें और data URI</a>
-      <a href="#react">React helpers</a>
+      <a href="#react">React हेल्पर</a>
       <a href="#vue-svelte">Vue और Svelte</a>
       <a href="#native">Swift और Android</a>
       <a href="#python">Python</a>
@@ -212,7 +212,7 @@ matchBrand("Corner shop");             // undefined</pre>
 # {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
 #   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
 #   {"q":"Corner shop","brand":null}]}</pre>
-    <h3 id="match-keys">API keys</h3>
+    <h3 id="match-keys">API कुंजियाँ</h3>
     <p>रोज़ स्टेटमेंट भेजने वाले प्रोडक्ट के लिए <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub पर issue</a> खोलकर key माँगें; अभी कोई साइन-अप पेज नहीं है। इसे <code>Authorization: Bearer</code> header में अपने सर्वर से भेजें, ऐसे पेज से नहीं जिसे कोई भी खोल सके।</p>
     <table>
       <tr><th></th><th>बिना key</th><th>key के साथ</th></tr>
@@ -233,7 +233,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
 import tcb from "vnlogos/inline/banks/tcb";</pre>
     <div class="note"><code>vnlogos/inline</code> से <code>import *</code> न करें: इससे हर लोगो फ़ाइल आ जाती है, टेक लोगो समेत, लगभग 24 MB।</div>
 
-    <h2 id="react">React helpers</h2>
+    <h2 id="react">React हेल्पर</h2>
     <p>अगर आप कंपोनेंट कॉपी नहीं करना चाहते, तो पैकेज में दो कंपोनेंट हैं जो किसी फ़ोल्डर से फ़ाइलें लोड करते हैं। फ़ाइलें एक बार कॉपी करें, फिर provider को उस फ़ोल्डर की ओर इंगित करें।</p>
     <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
     <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";

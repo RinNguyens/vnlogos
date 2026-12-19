@@ -845,7 +845,7 @@
  "{0} logo": "{0} लोगो",
  "{0} logo vector ({1})": "{0} लोगो वेक्टर ({1})",
  "{0} logo ({1})": "{0} लोगो ({1})",
- "Mask": "Mask",
+ "Mask": "मास्क",
  "This tile is a picture from edge to edge: there is no background to take out.": "यह टाइल किनारे से किनारे तक एक तस्वीर है: हटाने के लिए कोई पृष्ठभूमि नहीं है।",
  "Couldn't take the background out. The tile is still here to download.": "पृष्ठभूमि हटाई नहीं जा सकी। टाइल डाउनलोड के लिए अब भी यहाँ है।",
  "Transparent": "पारदर्शी",
@@ -1461,5 +1461,8 @@
  "Open GitHub": "GitHub खोलें",
  "Glad it helped": "खुशी है कि यह काम आया",
  "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos मुफ़्त है और एक व्यक्ति इसे संभालता है। GitHub पर एक स्टार दूसरों को इसे ढूँढने में मदद करता है।",
- "Star on GitHub": "GitHub पर स्टार दें"
+ "Star on GitHub": "GitHub पर स्टार दें",
+ "Tile": "टाइल",
+ "Icon": "आइकन",
+ "One line about it, and a direct link": "एक पंक्ति का परिचय और सीधा लिंक"
 }

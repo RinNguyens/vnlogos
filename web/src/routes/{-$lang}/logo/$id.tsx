@@ -63,7 +63,7 @@ function descOf(lang: Lang, f: Found) {
   const t = tFor(lang), VI = lang === "vi"
   if (f.kind === "dish") {
     const e = f.e
-    return t(`${e.name} (${e.english}) is a dish from ${e.place}, in ${REGION_LONG(lang)[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`,
+    return t(`${e.name} (${t(e.english, e.english)}) is a dish from ${e.place}, in ${REGION_LONG(lang)[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`,
       `${e.name} là món ăn của ${e.place}, ${REGION_LONG(lang)[e.region]}. vnlogos vẽ món này thành một icon và một con dấu tròn, đều là SVG, sẵn sàng để tải về hoặc thêm vào app React.`)
   }
   // Each sentence on its own, so a dictionary language translates whole sentences.
@@ -148,7 +148,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const name = componentName(e.id)
   const color = bank ? bank.logos.color : brand!.logo
   const mono = bank ? bank.logos.mono : undefined
-  const files = ([color && [brand ? "Tile" : t("Colour", "Màu"), color], mono && [t("Mask", "Mask"), mono]].filter(Boolean)) as [string, NonNullable<typeof color>][]
+  const files = ([color && [brand ? t("Tile", "Tile") : t("Colour", "Màu"), color], mono && [t("Mask", "Mask"), mono]].filter(Boolean)) as [string, NonNullable<typeof color>][]
   const group = bank ? "Banks" : brand!.category
   const host = bank ? new URL(bank.cardsUrl).host.replace(/^www\./, "") : ""
   const desc = descOf(lang, f)
@@ -183,7 +183,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const copyNow = () => svgNow && copySvg(t, e.name, fileText(`/${svgNow}`), e.id)
   // SVG downloads for the files that only ship as PNG; a shipped SVG is already in `files`.
   const svgDownloads = ([
-    svg && color && color.format !== "svg" && [brand ? "Tile" : t("Colour", "Màu"), svg],
+    svg && color && color.format !== "svg" && [brand ? t("Tile", "Tile") : t("Colour", "Màu"), svg],
     svgMono && mono?.format !== "svg" && [t("Mask", "Mask"), svgMono],
   ].filter(Boolean)) as [string, string][]
 
@@ -368,7 +368,7 @@ function DishPage({ e }: { e: Dish }) {
   const related = dishes.filter((d) => d.region === e.region && d.id !== e.id)
 
   const dishesHref = catHref("Dishes")
-  const variants: [("icon" | "seal"), string][] = [["icon", "Icon"], ["seal", t("Seal", "Con dấu")]]
+  const variants: [("icon" | "seal"), string][] = [["icon", t("Icon", "Icon")], ["seal", t("Seal", "Con dấu")]]
   const infoRows: [ReactNode, ReactNode][] = [
     [t("English", "Tiếng Anh"), <span lang="en">{e.english}</span>],
     [t("Region", "Vùng"), <Mini to={dishesHref}>{REGION(lang)[e.region]}</Mini>],

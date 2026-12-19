@@ -971,7 +971,7 @@
  "Showing the snapshot of {0} UTC.": "{0} UTC 時点のスナップショットを表示しています。",
  "Payment logo strip maker: Vietnamese banks, e-wallets, cards · vnlogos": "決済ロゴストリップメーカー: ベトナムの銀行、電子ウォレット、カード · vnlogos",
  "Pick MoMo, ZaloPay, VNPAY, Visa, Mastercard and {0} Vietnamese banks, lay them out as a “We accept” strip for your checkout, and take it as SVG, PNG, HTML or React.": "MoMo、ZaloPay、VNPAY、Visa、Mastercard と{0}のベトナムの銀行を選んで、チェックアウト用の「We accept」ストリップに並べ、SVG、PNG、HTML、React で書き出せます。",
- "We accept": "We accept",
+ "We accept": "お支払い方法",
  "Copied the SVG": "SVG をコピーしました",
  "Copied the embed code. Paste it in an HTML block.": "埋め込みコードをコピーしました。HTML ブロックに貼り付けてください。",
  "Copied the link to this strip": "このストリップへのリンクをコピーしました",
@@ -1362,7 +1362,7 @@
  "Show the wallets and banks people already use": "人がすでに使っているウォレットと銀行を表示する",
  "Many people here pay with a bank app or an e-wallet rather than a card. A checkout that shows MoMo, Zalopay, VNPAY and the big banks tells them at a glance that their way of paying works. vnlogos has {0} Vietnamese banks and these three wallets, with their colours.": "ここでは多くの人がカードではなく銀行アプリや電子ウォレットで支払います。MoMo、Zalopay、VNPAY と大手銀行を表示するチェックアウトなら、自分の支払い方法が使えることがひと目で伝わります。vnlogos には{0}のベトナムの銀行とこの3つのウォレットが、色の情報付きで入っています。",
  "Wallets are brand tiles (<0>BrandTile</0>), banks are wordmarks at a fixed height (<1>BankLogo</1>), and Visa, Mastercard and JCB are in the tech logos (<2>TechLogo</2>). Bank ids are short codes: <3>vcb</3> is Vietcombank, <4>tcb</4> Techcombank, <5>mbb</5> MB.": "ウォレットはブランドタイル(<0>BrandTile</0>)、銀行は固定の高さのワードマーク(<1>BankLogo</1>)、Visa、Mastercard、JCB はテックロゴ(<2>TechLogo</2>)にあります。銀行の id は短いコードです: <3>vcb</3> は Vietcombank、<4>tcb</4> は Techcombank、<5>mbb</5> は MB。",
- "Need a ready “We accept” row instead? The <0>payment strip maker</0> lays them out and gives you SVG, PNG, HTML or React.": "すぐ使える「We accept」の行が欲しいなら、<0>決済ストリップメーカー</0>が並べて、SVG、PNG、HTML、React で出力します。",
+ "Need a ready “We accept” row instead? The <0>payment strip maker</0> lays them out and gives you SVG, PNG, HTML or React.": "すぐ使える「お支払い方法」の行が欲しいなら、<0>決済ストリップメーカー</0>が並べて、SVG、PNG、HTML、React で出力します。",
  "Bank and brand logos belong to their owners: use them to show how people can pay, not to suggest a partnership. See <0>trademarks</0>.": "銀行とブランドのロゴは各所有者に帰属します: 支払い方法を示すために使い、提携をほのめかさないでください。<0>商標</0>を見てください。",
  "Get paid by bank transfer with a QR code": "QR コードで銀行振込を受け取る",
  "VietQR is the bank-transfer QR standard run by NAPAS, the national payment switch. The customer opens any bank app, scans, checks the name and the amount, and confirms; the money moves over NAPAS's 24/7 transfer service. NAPAS says the format follows the EMVCo QR standard <0>[NAPAS]</0>. The code is plain text, so you can make it yourself.": "VietQR は、国の決済ネットワークである NAPAS が運営する銀行振込用の QR 規格です。お客さんはどの銀行アプリでも開いて読み取り、名前と金額を確認して確定します。お金は NAPAS の24時間365日の振込サービスで動きます。NAPAS によると、形式は EMVCo の QR 規格に準拠しています <0>[NAPAS]</0>。コードはプレーンテキストなので、自分で作れます。",
@@ -1461,5 +1461,8 @@
  "Open GitHub": "GitHub を開く",
  "Glad it helped": "お役に立てて嬉しいです",
  "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos は無料で、一人で運営しています。GitHub のスターがほかの人に見つけてもらう助けになります。",
- "Star on GitHub": "GitHub でスターを付ける"
+ "Star on GitHub": "GitHub でスターを付ける",
+ "Tile": "タイル",
+ "Icon": "アイコン",
+ "One line about it, and a direct link": "ひとことの紹介と直接リンク"
 }
