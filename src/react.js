@@ -1,7 +1,7 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
 import * as React from "react";
 import { banks, getBank, logoUrl } from "./index.js";
-import { drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
+import { drawBank, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -83,7 +83,7 @@ export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...re
 export function BankLogo({ bank, height = 24, width, variant = "color", color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
   const [failed, setFailed] = useState(null);
-  const entry = resolve(bank, getBank);
+  const entry = resolve(bank, drawBank);
   if (!entry) return null;
   if (variant === "mono" && entry.oneColour) {
     const file = entry.logos.mono || entry.logos.color;

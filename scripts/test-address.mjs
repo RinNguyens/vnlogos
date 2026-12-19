@@ -486,6 +486,7 @@ test("bundles that import only a logo leave the ward list and the other collecti
     const wardCode = /["']?code["']?\s*:\s*["']00004["']/; // Phường Ba Đình in data/wards.json
     // Each logo component, a sign of its full entries in dist/index.js and one of its row in dist/draw.js.
     const kinds = [
+      ["BankLogo", /["']?cardsUrl["']?\s*:/, /["']?vcb["']?\s*:\s*\[\s*["']Vietcombank["']/],
       ["BrandTile", /["']?category["']?\s*:\s*["']Convenience["']/, /["']?gs25["']?\s*:\s*\[\s*["']GS25["']/],
       ["DishLogo", /["']?english["']?\s*:\s*["']Beef noodle soup["']/, /["']pho-bo["']\s*:\s*\[\s*["']Ph/],
       ["LineIcon", /["']?oldProvince["']?\s*:/, /["']khue-van-cac["']\s*:\s*["']/],
@@ -498,13 +499,10 @@ test("bundles that import only a logo leave the ward list and the other collecti
       await b.close();
       return output.map((o) => o.code ?? "").join("\n");
     };
-    for (const [entry, logo] of [["vnlogos/svelte", "BankLogo"], ["vnlogos/react", "BankLogo"], ["vnlogos/vue", "BankLogo"]]) {
-      const code = await build(`export { ${logo} } from "${entry}";\n`);
-      assert.ok(code.length > 0);
-      assert.ok(!wardCode.test(code), `${entry} { ${logo} } has no wards`);
-      for (const [name, full, row] of kinds) {
-        assert.ok(!full.test(code) && !row.test(code), `${entry} { ${logo} } has no ${name} data`);
+    for (const entry of ["vnlogos/svelte", "vnlogos/react", "vnlogos/vue"]) {
+      for (const [name, , row] of kinds) {
         const one = await build(`export { ${name} } from "${entry}";\n`);
+        assert.ok(!wardCode.test(one), `${entry} { ${name} } has no wards`);
         assert.ok(row.test(one), `${entry} { ${name} } has its rows in dist/draw.js`);
         for (const [other, otherFull, otherRow] of kinds) {
           assert.ok(!otherFull.test(one), `${entry} { ${name} } leaves the full ${other} entries out`);

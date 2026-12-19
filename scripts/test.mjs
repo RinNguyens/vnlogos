@@ -160,36 +160,40 @@ for (const file of ["dist/index.js"]) {
 }
 console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
 
-// The components draw brands, dishes, line icons and tech logos from dist/draw.js, a fifth to a tenth
-// of the full entries: for every id, the same name, colours and files as getBrand, getDish, getLine and getTech give;
+// The components draw banks, brands, dishes, line icons and tech logos from dist/draw.js, a fifth to a
+// tenth of the full entries: for every id, the same name, colours and files as getBank, getBrand, getDish,
+// getLine and getTech give;
 // nothing for an id that is not in that list.
 {
   const draw = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
   const variants = ["icon", "seal", "mono", "dark", "color", "other"];
+  const fileFields = ["file", "format", "width", "height"];
   const kinds = [
+    ["drawBank", esm.banks, ["name", "color", "oneColour"], true],
     ["drawBrand", esm.brands, ["name", "mark", "background", "foreground"]],
     ["drawDish", esm.dishes, ["name", "background"]],
     ["drawLine", esm.lines, ["name"]],
     ["drawTech", esm.tech, ["name"]],
   ];
-  for (const [fn, list, fields] of kinds) {
+  for (const [fn, list, fields, sized] of kinds) {
     const get = draw[fn];
     for (const e of list) {
       const d = get(e.id);
       for (const k of fields) assert.equal(d[k], e[k], `${fn} ${e.id}: ${k}`);
       if (e.logos) assert.deepEqual(Object.keys(d.logos), Object.keys(e.logos), `${fn} ${e.id}: files`);
+      if (sized) for (const [v, f] of Object.entries(e.logos)) for (const k of fileFields) assert.equal(d.logos[v][k], f[k], `${fn} ${e.id}: ${v} ${k}`);
       for (const v of variants) assert.equal(esm.logoUrl(d, "/x", v), esm.logoUrl(e, "/x", v), `${fn} ${e.id}: ${v}`);
       assert.equal(get(e.id), d, `${fn} ${e.id}: the same object each time`);
     }
     const ids = new Set(list.map((e) => e.id));
-    for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", "python", "khue-van-cac", "gs25", "pho-bo", null, undefined, 1]) {
+    for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", "python", "khue-van-cac", "gs25", "pho-bo", "hsbc", null, undefined, 1]) {
       if (!ids.has(id)) assert.equal(get(id), undefined, `${fn}(${String(id)})`);
     }
   }
   const size = (f) => readFileSync(join(pkgDir, f)).length;
-  const full = JSON.stringify([esm.brands, esm.dishes, esm.lines, esm.tech]).length;
+  const full = JSON.stringify([esm.banks, esm.brands, esm.dishes, esm.lines, esm.tech]).length;
   assert.ok(size("dist/draw.js") * 4 < full, "dist/draw.js stays a fraction of the entries it stands for");
-  console.log(`ok · dist/draw.js: ${esm.brands.length} brands, ${esm.dishes.length} dishes, ${esm.lines.length} line icons, ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
+  console.log(`ok · dist/draw.js: ${esm.banks.length} banks, ${esm.brands.length} brands, ${esm.dishes.length} dishes, ${esm.lines.length} line icons, ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
 }
 
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by

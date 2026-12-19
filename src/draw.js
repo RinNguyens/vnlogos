@@ -1,12 +1,14 @@
 // What the components in vnlogos/react, vnlogos/vue and vnlogos/svelte draw a logo with, by id.
-// scripts/build.mjs injects four tables into dist/draw.js:
+// scripts/build.mjs injects five tables into dist/draw.js:
+//   bankDraw   { id: [name, color, oneColour, colorLogo, monoLogo?] }, a logo [format, width, height]
+//              or 0 for none                                files banks/<id>.<format>, banks/<id>-mono.<format>
 //   brandDraw  { id: [name, mark, background, foreground] }    file brands/<id>.png
 //   dishDraw   { id: [name, background] }                      files dishes/<id>.svg, dishes/<id>-seal.svg
 //   lineDraw   { id: name }                                     file lines/<id>.svg
 //   techDraw   { id: [name, flags] }                            files tech/<id>.svg, and -mono.svg when
 //                                                                flags has "m", -dark.svg when it has "d"
-// The entries `brands`, `dishes`, `lines`, `tech` and `getBrand`… give carry much more (sizes, aliases,
-// places, descriptions, categories, links): five to ten times the bytes, which an app showing one logo should not ship. Each
+// The entries `banks`, `brands`, `dishes`, `lines`, `tech` and `getBank`… give carry much more (BINs,
+// byte sizes, aliases, places, descriptions, categories, links): five to ten times the bytes, which an app showing one logo should not ship. Each
 // table is a plain literal, so a bundler keeps only the ones the app's components use. build.mjs
 // checks that every file is named as the functions below rebuild it.
 
@@ -19,6 +21,17 @@ function lookup(table, id, make) {
   const entry = typeof id === "string" && Object.hasOwn(table, id) ? make(table[id]) : undefined;
   cache.set(id, entry);
   return entry;
+}
+
+/** Like `getBank(id)`, with only what <BankLogo> needs: { id, name, color, oneColour, logos: { color?, mono? } }. */
+export function drawBank(id) {
+  return lookup(bankDraw, id, ([name, color, oneColour, colorLogo, monoLogo]) => {
+    const logo = (suffix, [format, width, height]) => Object.freeze({ file: `banks/${id}${suffix}.${format}`, format, width, height });
+    const logos = {};
+    if (colorLogo) logos.color = logo("", colorLogo);
+    if (monoLogo) logos.mono = logo("-mono", monoLogo);
+    return Object.freeze({ id, name, color, oneColour: oneColour === 1, logos: Object.freeze(logos) });
+  });
 }
 
 /** Like `getBrand(id)`, with only what <BrandTile> needs: { id, name, mark, background, foreground, logo }. */

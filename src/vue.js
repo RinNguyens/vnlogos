@@ -1,6 +1,6 @@
 import { defineComponent, h, inject, nextTick, provide, ref } from "vue";
-import { getBank, logoUrl } from "./index.js";
-import { drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
+import { logoUrl } from "./index.js";
+import { drawBank, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -122,7 +122,7 @@ export const BankLogo = /* @__PURE__ */ defineComponent({
     const base = useBase(props);
     const failed = ref(null);
     return () => {
-      const entry = resolve(props.bank, getBank);
+      const entry = resolve(props.bank, drawBank);
       if (!entry) return null;
       const height = props.height;
       if (props.variant === "mono" && entry.oneColour) {
