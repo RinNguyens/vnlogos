@@ -484,8 +484,12 @@ test("bundles that import only a logo leave the ward list and the other collecti
       },
     };
     const wardCode = /["']?code["']?\s*:\s*["']00004["']/; // Phường Ba Đình in data/wards.json
-    const techEntries = /["']?categories["']?\s*:\s*\[\s*["']languages["']/; // Python's full entry in dist/index.js
-    const techDraw = /["']?python["']?\s*:\s*\[\s*["']Python["']/; // its row in dist/draw.js
+    // Each logo component, a sign of its full entries in dist/index.js and one of its row in dist/draw.js.
+    const kinds = [
+      ["BrandTile", /["']?category["']?\s*:\s*["']Convenience["']/, /["']?gs25["']?\s*:\s*\[\s*["']GS25["']/],
+      ["LineIcon", /["']?oldProvince["']?\s*:/, /["']khue-van-cac["']\s*:\s*["']/],
+      ["TechLogo", /["']?categories["']?\s*:\s*\[\s*["']languages["']/, /["']?python["']?\s*:\s*\[\s*["']Python["']/],
+    ];
     const build = async (source) => {
       writeFileSync(join(dir, "entry.js"), source);
       const b = await bundle({ input: join(dir, "entry.js"), cwd: dir, external: [/^svelte($|\/)/, /^react($|\/)/, /^vue$/], plugins: [svelteStub], logLevel: "silent" });
@@ -497,10 +501,15 @@ test("bundles that import only a logo leave the ward list and the other collecti
       const code = await build(`export { ${logo} } from "${entry}";\n`);
       assert.ok(code.length > 0);
       assert.ok(!wardCode.test(code), `${entry} { ${logo} } has no wards`);
-      assert.ok(!techEntries.test(code) && !techDraw.test(code), `${entry} { ${logo} } has no tech logos`);
-      const withTech = await build(`export { TechLogo } from "${entry}";\n`);
-      assert.ok(techDraw.test(withTech), `${entry} { TechLogo } has its names and files`);
-      assert.ok(!techEntries.test(withTech), `${entry} { TechLogo } leaves the full entries (categories, links, sizes) out`);
+      for (const [name, full, row] of kinds) {
+        assert.ok(!full.test(code) && !row.test(code), `${entry} { ${logo} } has no ${name} data`);
+        const one = await build(`export { ${name} } from "${entry}";\n`);
+        assert.ok(row.test(one), `${entry} { ${name} } has its rows in dist/draw.js`);
+        for (const [other, otherFull, otherRow] of kinds) {
+          assert.ok(!otherFull.test(one), `${entry} { ${name} } leaves the full ${other} entries out`);
+          if (other !== name) assert.ok(!otherRow.test(one), `${entry} { ${name} } leaves the ${other} rows out`);
+        }
+      }
       const withPicker = await build(`export { AddressPicker } from "${entry}";\n`);
       assert.ok(wardCode.test(withPicker), `${entry} { AddressPicker } has them`);
     }

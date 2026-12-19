@@ -334,19 +334,30 @@ writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.rel
 mkdirSync(join(dist, "iconify"), { recursive: true });
 writeFileSync(join(dist, "iconify/vnlogos-lines.json"), JSON.stringify(iconSet(root, lines, pkg.version)));
 writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech };\n");
-// What the components draw a tech logo with (src/draw.js): its name and which files it has, a tenth of
-// the full entries. The paths are rebuilt from the id, so every file must be named that way.
+// What the components draw a logo with (src/draw.js): names, colours and which files there are, a fifth
+// to a tenth of the full entries. The paths are rebuilt from the id, so every file must be named that way.
 {
+  const expect = (what, id, file, want) => {
+    if (file !== want) throw new Error(`${what} ${id}: the file is ${file}, the components expect ${want}`);
+  };
+  const brandDraw = {};
+  for (const b of brands) {
+    expect("brand", b.id, b.logo?.file, `brands/${b.id}.png`);
+    brandDraw[b.id] = [b.name, b.mark, b.background, b.foreground];
+  }
+  const lineDraw = {};
+  for (const l of lines) {
+    expect("line icon", l.id, l.logo?.file, `lines/${l.id}.svg`);
+    lineDraw[l.id] = l.name;
+  }
   const techDraw = {};
   for (const l of tech) {
-    for (const [v, f] of Object.entries(l.logos)) {
-      const want = `tech/${l.id}${v === "icon" ? "" : "-" + v}.svg`;
-      if (f.file !== want) throw new Error(`tech ${l.id}: ${v} is ${f.file}, the components expect ${want}`);
-    }
-    if (!l.logos.icon) throw new Error(`tech ${l.id}: no colour icon`);
+    expect("tech", l.id, l.logos.icon?.file, `tech/${l.id}.svg`);
+    for (const [v, f] of Object.entries(l.logos)) expect("tech", l.id, f.file, `tech/${l.id}${v === "icon" ? "" : "-" + v}.svg`);
     techDraw[l.id] = [l.name, (l.logos.mono ? "m" : "") + (l.logos.dark ? "d" : "")];
   }
-  writeFileSync(join(dist, "draw.js"), banner + `const techDraw = ${JSON.stringify(techDraw)};\n` + readFileSync(join(root, "src/draw.js"), "utf8"));
+  const tables = [["brandDraw", brandDraw], ["lineDraw", lineDraw], ["techDraw", techDraw]].map(([n, t]) => `const ${n} = ${JSON.stringify(t)};\n`).join("");
+  writeFileSync(join(dist, "draw.js"), banner + tables + readFileSync(join(root, "src/draw.js"), "utf8"));
 }
 writeFileSync(
   join(dist, "index.cjs"),

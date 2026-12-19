@@ -160,21 +160,35 @@ for (const file of ["dist/index.js"]) {
 }
 console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
 
-// The components draw tech logos from dist/draw.js, a tenth of the full entries: same name, same
-// files, for every id; nothing for an id that is not a tech logo.
+// The components draw brands, line icons and tech logos from dist/draw.js, a fifth to a tenth of the
+// full entries: for every id, the same name, colours and files as getBrand, getLine and getTech give;
+// nothing for an id that is not in that list.
 {
-  const { drawTech } = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
-  for (const t of esm.tech) {
-    const d = drawTech(t.id);
-    assert.equal(d.name, t.name, `drawTech ${t.id}: name`);
-    assert.deepEqual(Object.keys(d.logos), Object.keys(t.logos), `drawTech ${t.id}: files`);
-    for (const v of ["icon", "mono", "dark", "color", "other"]) assert.equal(esm.logoUrl(d, "/x", v), esm.logoUrl(t, "/x", v), `drawTech ${t.id}: ${v}`);
+  const draw = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
+  const variants = ["icon", "mono", "dark", "color", "other"];
+  const kinds = [
+    ["drawBrand", esm.brands, ["name", "mark", "background", "foreground"]],
+    ["drawLine", esm.lines, ["name"]],
+    ["drawTech", esm.tech, ["name"]],
+  ];
+  for (const [fn, list, fields] of kinds) {
+    const get = draw[fn];
+    for (const e of list) {
+      const d = get(e.id);
+      for (const k of fields) assert.equal(d[k], e[k], `${fn} ${e.id}: ${k}`);
+      if (e.logos) assert.deepEqual(Object.keys(d.logos), Object.keys(e.logos), `${fn} ${e.id}: files`);
+      for (const v of variants) assert.equal(esm.logoUrl(d, "/x", v), esm.logoUrl(e, "/x", v), `${fn} ${e.id}: ${v}`);
+      assert.equal(get(e.id), d, `${fn} ${e.id}: the same object each time`);
+    }
+    const ids = new Set(list.map((e) => e.id));
+    for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", "python", "khue-van-cac", "gs25", null, undefined, 1]) {
+      if (!ids.has(id)) assert.equal(get(id), undefined, `${fn}(${String(id)})`);
+    }
   }
-  for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", null, undefined, 1]) assert.equal(drawTech(id), undefined, `drawTech(${String(id)})`);
-  assert.equal(drawTech("python"), drawTech("python"), "the same object each time");
   const size = (f) => readFileSync(join(pkgDir, f)).length;
-  assert.ok(size("dist/draw.js") * 5 < JSON.stringify(esm.tech).length, "dist/draw.js stays a fraction of the tech entries");
-  console.log(`ok · dist/draw.js: ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
+  const full = JSON.stringify([esm.brands, esm.lines, esm.tech]).length;
+  assert.ok(size("dist/draw.js") * 4 < full, "dist/draw.js stays a fraction of the entries it stands for");
+  console.log(`ok · dist/draw.js: ${esm.brands.length} brands, ${esm.lines.length} line icons, ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
 }
 
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by

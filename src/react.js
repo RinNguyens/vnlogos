@@ -1,7 +1,7 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
 import * as React from "react";
-import { banks, getBank, getBrand, getDish, getLine, logoUrl } from "./index.js";
-import { drawTech } from "./draw.js";
+import { banks, getBank, getDish, logoUrl } from "./index.js";
+import { drawBrand, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -36,7 +36,7 @@ export function LogoProvider({ baseUrl, children }) {
 export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
   const [failed, setFailed] = useState(null);
-  const entry = resolve(brand, getBrand);
+  const entry = resolve(brand, drawBrand);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase);
   const corner = radius ?? Math.round(size * 0.24);
@@ -242,7 +242,7 @@ export function DishLogo({ dish, size = 48, variant = "icon", tile = false, src,
  */
 export function LineIcon({ icon, size = 24, color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const entry = resolve(icon, getLine);
+  const entry = resolve(icon, drawLine);
   if (!entry) return null;
   const mask = `${cssUrl(src || logoUrl(entry, baseUrl || contextBase))} center / contain no-repeat`;
   return createElement("span", {

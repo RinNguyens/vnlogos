@@ -1,6 +1,6 @@
 import { defineComponent, h, inject, nextTick, provide, ref } from "vue";
-import { getBank, getBrand, getDish, getLine, logoUrl } from "./index.js";
-import { drawTech } from "./draw.js";
+import { getBank, getDish, logoUrl } from "./index.js";
+import { drawBrand, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -64,7 +64,7 @@ export const BrandTile = /* @__PURE__ */ defineComponent({
     // The URL that failed to load; a new URL (another brand, another baseUrl) gets a fresh try.
     const failed = ref(null);
     return () => {
-      const entry = resolve(props.brand, getBrand);
+      const entry = resolve(props.brand, drawBrand);
       if (!entry) return null;
       const size = props.size;
       const url = props.src || logoUrl(entry, base());
@@ -201,7 +201,7 @@ export const LineIcon = /* @__PURE__ */ defineComponent({
   setup(props) {
     const base = useBase(props);
     return () => {
-      const entry = resolve(props.icon, getLine);
+      const entry = resolve(props.icon, drawLine);
       if (!entry) return null;
       const mask = `${cssUrl(props.src || logoUrl(entry, base()))} center / contain no-repeat`;
       return h("span", {
