@@ -61,5 +61,5 @@ export function LogoCard({ entry, mono, hidden, className }: { entry: Entry; mon
 }
 
 export function LogoGrid({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-3", className)}>{children}</div>
+  return <div className={cn("grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2 sm:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] sm:gap-3", className)}>{children}</div>
 }

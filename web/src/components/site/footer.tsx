@@ -99,8 +99,8 @@ export function SiteFooter() {
   return (
     <footer className="mx-auto mt-10 max-w-[1180px] border-x border-t print:hidden">
       {heritage ? <MuonLoai key="muon-loai" /> : <NinhBinh key="ninh-binh" />}
-      <div className="grid gap-8 px-6 py-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
-        <div className="max-w-sm">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-6 py-10 max-[359px]:px-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
+        <div className="max-w-sm max-sm:col-span-2">
           <SiteLink to="" className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
             <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
           </SiteLink>

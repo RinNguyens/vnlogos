@@ -27,8 +27,9 @@ ${order}
   .sen-bento-item { grid-column: span var(--sen-bento-cm, 1); }
 }
 @container sen-bento (max-width: 400px) {
-  .sen-bento-grid { grid-template-columns: minmax(0, 1fr); }
-  .sen-bento-item { grid-column: span 1; }
+  /* One column: each tile as tall as what it holds, since a fixed row cuts off a tile whose content wraps. */
+  .sen-bento-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .sen-bento-item { grid-column: span 1; grid-row: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sen-bento-item { transition: none; }

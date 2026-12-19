@@ -138,18 +138,18 @@ function Province({ e }: { e: EditionDetail }) {
       </section>
 
       <Section id="icons" eyebrow={t(`${e.icons.length} illustrated icons`, `${e.icons.length} icon minh hoạ`)} title={t(`Every drawing in the ${e.short} pack`, `Mọi hình trong bộ ${e.short}`)}>
-        <ol className="mt-8 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
           {e.icons.map((i) => {
             const where = [...new Set([i.place, i.oldProvince].filter(Boolean))].join(", ")
             return (
               <li key={i.id} id={i.id} className="scroll-mt-20">
-                <img src={iconSrc(e, i.id)} alt={i.name} lang="vi" width={320} height={320} loading="lazy" decoding="async" className="aspect-square w-full rounded-2xl" />
+                <img src={iconSrc(e, i.id)} alt={i.name} lang="vi" width={320} height={320} loading="lazy" decoding="async" className="aspect-square w-full rounded-xl sm:rounded-2xl" />
                 <div className="mt-3 flex items-baseline gap-2">
                   <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{String(i.no).padStart(2, "0")}</span>
-                  <h3 lang="vi" className="text-[15.5px] leading-snug font-semibold">{i.name}</h3>
+                  <h3 lang="vi" className="text-[14px] leading-snug font-semibold sm:text-[15.5px]">{i.name}</h3>
                 </div>
                 {where && <p lang="vi" className="mt-0.5 text-[12.5px] text-muted-foreground">{where}</p>}
-                {vi && i.fact && <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">{i.fact}</p>}
+                {vi && i.fact && <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">{i.fact}</p>}
               </li>
             )
           })}

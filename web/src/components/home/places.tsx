@@ -48,13 +48,13 @@ export function Places() {
           </button>
         ))}
       </div>
-      <ul key={here.id} className="pl-in mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8" aria-label={t(`Line icons of ${short(here.name)}`, `Line icon của ${short(here.name)}`)}>
+      <ul key={here.id} className="pl-in mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-8" aria-label={t(`Line icons of ${short(here.name)}`, `Line icon của ${short(here.name)}`)}>
         {icons.map((l, i) => (
           <li key={l.id} style={{ animationDelay: `${i * 22}ms` }}>
             <button type="button" aria-pressed={l.id === picked.id} onClick={() => setIcon(l.id)}
-              className="group flex h-full w-full flex-col items-center gap-2.5 rounded-[14px] border bg-card px-2 pt-5 pb-3.5 text-center transition-[border-color,translate] hover:border-gold/60 aria-pressed:-translate-y-0.5 aria-pressed:border-gold motion-reduce:transition-none">
-              <span className="mask-art size-11 text-foreground transition-colors group-hover:text-gold group-aria-pressed:text-gold" style={maskVar(`/logos/${l.logo.file}`)} aria-hidden="true" />
-              <span className="line-clamp-2 text-[12px] leading-snug text-muted-foreground group-hover:text-foreground">{l.name}</span>
+              className="group flex h-full w-full flex-col items-center gap-2.5 rounded-[14px] border bg-card px-1.5 pt-4 pb-3 text-center sm:px-2 sm:pt-5 sm:pb-3.5 transition-[border-color,translate] hover:border-gold/60 aria-pressed:-translate-y-0.5 aria-pressed:border-gold motion-reduce:transition-none">
+              <span className="mask-art size-9 text-foreground sm:size-11 transition-colors group-hover:text-gold group-aria-pressed:text-gold" style={maskVar(`/logos/${l.logo.file}`)} aria-hidden="true" />
+              <span className="line-clamp-2 text-[11.5px] leading-snug text-muted-foreground sm:text-[12px] group-hover:text-foreground">{l.name}</span>
             </button>
           </li>
         ))}
@@ -62,7 +62,7 @@ export function Places() {
       <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] border bg-card px-4 py-3.5" aria-live="polite">
         <span className="mask-art size-11 flex-none text-foreground" style={maskVar(`/logos/${picked.logo.file}`)} aria-hidden="true" />
         <span className="min-w-0 flex-[1_1_220px]">
-          <SiteLink to={`icons/${picked.id}/`} className="block truncate text-[15px] font-semibold hover:underline">{picked.name}</SiteLink>
+          <SiteLink to={`icons/${picked.id}/`} className="-my-1.5 block truncate py-1.5 text-[15px] font-semibold hover:underline">{picked.name}</SiteLink>
           <code className="block truncate font-mono text-[12.5px] text-muted-foreground">{cmd}</code>
         </span>
         <span className="flex flex-wrap items-center gap-2">

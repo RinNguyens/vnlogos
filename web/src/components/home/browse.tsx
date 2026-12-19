@@ -235,7 +235,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
 
       <ToggleGroup
         type="single" spacing={1.5} value={cat} onValueChange={(v) => v && setCat(v)}
-        aria-label={t("Filter by category", "Lọc theo nhóm")} className={cn("w-full flex-wrap", cat === TECH ? "mb-3" : "mb-5.5")}
+        aria-label={t("Filter by category", "Lọc theo nhóm")} className={cn("w-full flex-wrap max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden", cat === TECH ? "mb-3" : "mb-5.5")}
       >
         {chips.map(([k, label, n]) => (
           <ToggleGroupItem
@@ -250,7 +250,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       {cat === TECH && tech && (
         <ToggleGroup
           type="single" spacing={1.5} value={sub} onValueChange={(v) => v && setSub(v)}
-          aria-label={t("Tech category", "Nhóm công nghệ")} className="mb-5.5 w-full flex-wrap border-l-2 border-gold/60 pl-3"
+          aria-label={t("Tech category", "Nhóm công nghệ")} className="mb-5.5 w-full flex-wrap border-l-2 border-gold/60 pl-3 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pb-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
         >
           {[["all", t("All tech", "Mọi công nghệ"), techCount] as const, ...tech.techCats.map((c) => [c.slug, tech.techCatName(lang, c.slug), tech.techCatCount.get(c.slug)!] as const)].map(([k, label, n]) => (
             <ToggleGroupItem
@@ -263,7 +263,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
         </ToggleGroup>
       )}
 
-      <LogoGrid className="grid-cols-2 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
+      <LogoGrid className="grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
         {cat === "all" && random && at === 1 && <SponsorCells />}
         {shown.map((it) => {
           const entry = entryOf(it, tech)
