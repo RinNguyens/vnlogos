@@ -4,12 +4,13 @@
   <BrandTile brand="gs25" size={44} />
 -->
 <script>
-  import { getBrand, logoUrl } from "../index.js";
+  import { logoUrl } from "../index.js";
+  import { drawBrand } from "../draw.js";
   import { css, darkColour, resolve, useBase } from "./shared.js";
 
   let { brand, size = 44, radius, src, baseUrl, style, ...rest } = $props();
   const base = useBase(() => baseUrl);
-  const entry = $derived(resolve(brand, getBrand));
+  const entry = $derived(resolve(brand, drawBrand));
   const url = $derived(entry ? src || logoUrl(entry, base()) : undefined);
   // The URL that failed to load; a new URL gets a fresh try.
   let failed = $state(null);

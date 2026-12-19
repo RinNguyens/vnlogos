@@ -1,6 +1,7 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
 import * as React from "react";
-import { banks, getBank, getBrand, getDish, getLine, getTech, logoUrl } from "./index.js";
+import { logoUrl } from "./index.js";
+import { drawBank, drawBanks, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -35,7 +36,7 @@ export function LogoProvider({ baseUrl, children }) {
 export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
   const [failed, setFailed] = useState(null);
-  const entry = resolve(brand, getBrand);
+  const entry = resolve(brand, drawBrand);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase);
   const corner = radius ?? Math.round(size * 0.24);
@@ -82,7 +83,7 @@ export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...re
 export function BankLogo({ bank, height = 24, width, variant = "color", color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
   const [failed, setFailed] = useState(null);
-  const entry = resolve(bank, getBank);
+  const entry = resolve(bank, drawBank);
   if (!entry) return null;
   if (variant === "mono" && entry.oneColour) {
     const file = entry.logos.mono || entry.logos.color;
@@ -180,7 +181,7 @@ export function BankMarquee({
   banks: only, speed = 40, direction = "left", rows = 1, mono = false, color, height = 28, gap = 56,
   fade = true, pauseOnHover = true, baseUrl, className, style, ...rest
 }) {
-  const list = (only ? only.map((bank) => resolve(bank, getBank)) : banks)
+  const list = (only ? only.map((bank) => resolve(bank, drawBank)) : drawBanks())
     .filter((entry) => entry && entry.logos && entry.logos.color && (!mono || entry.oneColour));
   if (!list.length) return null;
   const count = Math.max(1, Math.min(Math.floor(rows) || 1, list.length));
@@ -213,7 +214,7 @@ export function BankMarquee({
  */
 export function DishLogo({ dish, size = 48, variant = "icon", tile = false, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const entry = resolve(dish, getDish);
+  const entry = resolve(dish, drawDish);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase, variant);
   const onTile = tile && variant !== "seal";
@@ -241,7 +242,7 @@ export function DishLogo({ dish, size = 48, variant = "icon", tile = false, src,
  */
 export function LineIcon({ icon, size = 24, color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const entry = resolve(icon, getLine);
+  const entry = resolve(icon, drawLine);
   if (!entry) return null;
   const mask = `${cssUrl(src || logoUrl(entry, baseUrl || contextBase))} center / contain no-repeat`;
   return createElement("span", {
@@ -261,7 +262,7 @@ export function LineIcon({ icon, size = 24, color, src, baseUrl, style, ...rest 
  */
 export function TechLogo({ tech, size = 48, variant = "icon", color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const entry = resolve(tech, getTech);
+  const entry = resolve(tech, drawTech);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase, variant);
   if (variant === "mono" && (src || entry.logos.mono)) {

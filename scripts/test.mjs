@@ -121,7 +121,8 @@ for (const mod of [esm, cjs]) {
   const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
   const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
   for (const n of names) {
-    assert.ok(vue.includes(`export const ${n} = defineComponent(`), `vue ${n}`);
+    // Marked pure, so a bundler drops the components an app does not import.
+    assert.ok(vue.includes(`export const ${n} = /* @__PURE__ */ defineComponent(`), `vue ${n}`);
     assert.ok(svelte.includes(`as ${n} } from "./${n}.svelte"`) && existsSync(join(pkgDir, `dist/svelte/${n}.svelte`)), `svelte ${n}`);
   }
 }
@@ -140,6 +141,64 @@ assert.equal(meta.dishes.length, esm.dishes.length);
   assert.deepEqual(meta.brands.filter((b) => b.global).map((b) => b.id), global.map((b) => b.id), "meta.json keeps global");
 }
 console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inline exports`);
+
+// dist/index.js runs nothing at load, so a bundler can drop the lists an app does not use: one
+// `<BankLogo>` must not ship the brands, line icons and tech logos. A top-level call such as
+// `new Map(tech.map(...))` is code the bundler has to keep, and with it every list the call reads.
+// Build such things on first use. (test-address.mjs bundles the components for real when it can.)
+for (const file of ["dist/index.js"]) {
+  const lines = readFileSync(join(pkgDir, file), "utf8").split("\n");
+  lines.forEach((line, i) => {
+    const decl = line.match(/^(?:export )?(?:const|let|var) \w+ = (.*)$/);
+    if (decl) {
+      const init = decl[1];
+      const inert = init === "" || /^(?:[[{"`\d]|true;|false;|null;|\w+;$|\([\w\s,]*\) =>)/.test(init);
+      assert.ok(inert, `${file}:${i + 1} runs code at load, so bundlers keep the data it reads: ${line.slice(0, 80)}`);
+    }
+    assert.ok(!/^(?:new |[\w.$]+\()/.test(line), `${file}:${i + 1} runs code at load: ${line.slice(0, 80)}`);
+  });
+}
+console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
+
+// The components draw banks, brands, dishes, line icons and tech logos from dist/draw.js, a fifth to a
+// tenth of the full entries: for every id, the same name, colours and files as getBank, getBrand, getDish,
+// getLine and getTech give;
+// nothing for an id that is not in that list.
+{
+  const draw = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
+  const variants = ["icon", "seal", "mono", "dark", "color", "other"];
+  const fileFields = ["file", "format", "width", "height"];
+  const kinds = [
+    ["drawBank", esm.banks, ["name", "color", "oneColour"], true],
+    ["drawBrand", esm.brands, ["name", "mark", "background", "foreground"]],
+    ["drawDish", esm.dishes, ["name", "background"]],
+    ["drawLine", esm.lines, ["name"]],
+    ["drawTech", esm.tech, ["name"]],
+  ];
+  for (const [fn, list, fields, sized] of kinds) {
+    const get = draw[fn];
+    for (const e of list) {
+      const d = get(e.id);
+      for (const k of fields) assert.equal(d[k], e[k], `${fn} ${e.id}: ${k}`);
+      if (e.logos) assert.deepEqual(Object.keys(d.logos), Object.keys(e.logos), `${fn} ${e.id}: files`);
+      if (sized) for (const [v, f] of Object.entries(e.logos)) for (const k of fileFields) assert.equal(d.logos[v][k], f[k], `${fn} ${e.id}: ${v} ${k}`);
+      for (const v of variants) assert.equal(esm.logoUrl(d, "/x", v), esm.logoUrl(e, "/x", v), `${fn} ${e.id}: ${v}`);
+      assert.equal(get(e.id), d, `${fn} ${e.id}: the same object each time`);
+    }
+    const ids = new Set(list.map((e) => e.id));
+    for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", "python", "khue-van-cac", "gs25", "pho-bo", "hsbc", null, undefined, 1]) {
+      if (!ids.has(id)) assert.equal(get(id), undefined, `${fn}(${String(id)})`);
+    }
+  }
+  // <BankMarquee> shows every bank, in the order of the full list.
+  assert.deepEqual(draw.drawBanks(), esm.banks.map((b) => draw.drawBank(b.id)), "drawBanks: every bank, in order");
+  assert.equal(draw.drawBanks(), draw.drawBanks(), "drawBanks: the same list each time");
+  assert.ok(Object.isFrozen(draw.drawBanks()), "drawBanks: frozen");
+  const size = (f) => readFileSync(join(pkgDir, f)).length;
+  const full = JSON.stringify([esm.banks, esm.brands, esm.dishes, esm.lines, esm.tech]).length;
+  assert.ok(size("dist/draw.js") * 4 < full, "dist/draw.js stays a fraction of the entries it stands for");
+  console.log(`ok · dist/draw.js: ${esm.banks.length} banks, ${esm.brands.length} brands, ${esm.dishes.length} dishes, ${esm.lines.length} line icons, ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
+}
 
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by
 // the build and the Worker (worker/claim-domains.js), then the real build run on a copy of the data.

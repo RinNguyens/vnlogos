@@ -1,5 +1,6 @@
 import { defineComponent, h, inject, nextTick, provide, ref } from "vue";
-import { getBank, getBrand, getDish, getLine, getTech, logoUrl } from "./index.js";
+import { logoUrl } from "./index.js";
+import { drawBank, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -33,7 +34,7 @@ const common = {
 };
 
 /** Where the logo files are served from. Default "/logos" (see `npx vnlogos copy`). */
-export const LogoProvider = defineComponent({
+export const LogoProvider = /* @__PURE__ */ defineComponent({
   name: "LogoProvider",
   props: { baseUrl: { type: String, required: true } },
   setup(props, { slots }) {
@@ -55,7 +56,7 @@ export const vnlogos = {
  * logo or it fails to load.
  * <BrandTile brand="gs25" :size="44" />
  */
-export const BrandTile = defineComponent({
+export const BrandTile = /* @__PURE__ */ defineComponent({
   name: "BrandTile",
   props: { brand: { type: [String, Object], required: true }, size: { type: Number, default: 44 }, radius: Number, ...common },
   setup(props) {
@@ -63,7 +64,7 @@ export const BrandTile = defineComponent({
     // The URL that failed to load; a new URL (another brand, another baseUrl) gets a fresh try.
     const failed = ref(null);
     return () => {
-      const entry = resolve(props.brand, getBrand);
+      const entry = resolve(props.brand, drawBrand);
       if (!entry) return null;
       const size = props.size;
       const url = props.src || logoUrl(entry, base());
@@ -106,7 +107,7 @@ export const BrandTile = defineComponent({
  * colour, or `color`) through the bank's mask file. Banks without a logo file show the name.
  * <BankLogo bank="vcb" :height="24" />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />
  */
-export const BankLogo = defineComponent({
+export const BankLogo = /* @__PURE__ */ defineComponent({
   name: "BankLogo",
   props: {
     bank: { type: [String, Object], required: true },
@@ -121,7 +122,7 @@ export const BankLogo = defineComponent({
     const base = useBase(props);
     const failed = ref(null);
     return () => {
-      const entry = resolve(props.bank, getBank);
+      const entry = resolve(props.bank, drawBank);
       if (!entry) return null;
       const height = props.height;
       if (props.variant === "mono" && entry.oneColour) {
@@ -155,7 +156,7 @@ export const BankLogo = defineComponent({
  * region's colour); `variant="seal"` is the round stamp with the dish's name.
  * <DishLogo dish="pho-bo" :size="48" />  ·  <DishLogo dish="bun-bo-hue" variant="seal" :size="96" />
  */
-export const DishLogo = defineComponent({
+export const DishLogo = /* @__PURE__ */ defineComponent({
   name: "DishLogo",
   props: {
     dish: { type: [String, Object], required: true },
@@ -168,7 +169,7 @@ export const DishLogo = defineComponent({
   setup(props) {
     const base = useBase(props);
     return () => {
-      const entry = resolve(props.dish, getDish);
+      const entry = resolve(props.dish, drawDish);
       if (!entry) return null;
       const size = props.size;
       const onTile = props.tile && props.variant !== "seal";
@@ -194,13 +195,13 @@ export const DishLogo = defineComponent({
  * `color`) through a CSS mask.
  * <LineIcon icon="khue-van-cac" />  ·  <LineIcon icon="cho-noi-cai-rang" :size="32" color="#A8541F" />
  */
-export const LineIcon = defineComponent({
+export const LineIcon = /* @__PURE__ */ defineComponent({
   name: "LineIcon",
   props: { icon: { type: [String, Object], required: true }, size: { type: Number, default: 24 }, color: String, ...common },
   setup(props) {
     const base = useBase(props);
     return () => {
-      const entry = resolve(props.icon, getLine);
+      const entry = resolve(props.icon, drawLine);
       if (!entry) return null;
       const mask = `${cssUrl(props.src || logoUrl(entry, base()))} center / contain no-repeat`;
       return h("span", {
@@ -219,7 +220,7 @@ export const LineIcon = defineComponent({
  * colour icon instead: masking that would fill its whole outline.
  * <TechLogo tech="python" :size="32" />  ·  <TechLogo tech="github" variant="mono" color="#fff" />
  */
-export const TechLogo = defineComponent({
+export const TechLogo = /* @__PURE__ */ defineComponent({
   name: "TechLogo",
   props: {
     tech: { type: [String, Object], required: true },
@@ -232,7 +233,7 @@ export const TechLogo = defineComponent({
   setup(props) {
     const base = useBase(props);
     return () => {
-      const entry = resolve(props.tech, getTech);
+      const entry = resolve(props.tech, drawTech);
       if (!entry) return null;
       const size = px(props.size);
       const url = props.src || logoUrl(entry, base(), props.variant);

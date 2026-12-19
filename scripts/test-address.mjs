@@ -461,7 +461,7 @@ test("Svelte AddressPicker: shared rules, files and wiring", async () => {
 // a side effect, which is what decides what the bundle holds.
 let rolldown = null;
 try { rolldown = createRequire(webRequire.resolve("vite/package.json")).resolve("rolldown"); } catch {}
-test("bundles that import only a logo leave the ward list out", { skip: !rolldown && "no rolldown in web/node_modules" }, async () => {
+test("bundles that import only a logo leave the ward list and the other collections out", { skip: !rolldown && "no rolldown in web/node_modules" }, async () => {
   const { rolldown: bundle } = await import(pathToFileURL(rolldown).href);
   const dir = mkdtempSync(join(tmpdir(), "vnlogos-bundle-"));
   try {
@@ -484,6 +484,14 @@ test("bundles that import only a logo leave the ward list out", { skip: !rolldow
       },
     };
     const wardCode = /["']?code["']?\s*:\s*["']00004["']/; // Phường Ba Đình in data/wards.json
+    // Each logo component, a sign of its full entries in dist/index.js and one of its row in dist/draw.js.
+    const kinds = [
+      ["BankLogo", /["']?cardsUrl["']?\s*:/, /["']?vcb["']?\s*:\s*\[\s*["']Vietcombank["']/],
+      ["BrandTile", /["']?category["']?\s*:\s*["']Convenience["']/, /["']?gs25["']?\s*:\s*\[\s*["']GS25["']/],
+      ["DishLogo", /["']?english["']?\s*:\s*["']Beef noodle soup["']/, /["']pho-bo["']\s*:\s*\[\s*["']Ph/],
+      ["LineIcon", /["']?oldProvince["']?\s*:/, /["']khue-van-cac["']\s*:\s*["']/],
+      ["TechLogo", /["']?categories["']?\s*:\s*\[\s*["']languages["']/, /["']?python["']?\s*:\s*\[\s*["']Python["']/],
+    ];
     const build = async (source) => {
       writeFileSync(join(dir, "entry.js"), source);
       const b = await bundle({ input: join(dir, "entry.js"), cwd: dir, external: [/^svelte($|\/)/, /^react($|\/)/, /^vue$/], plugins: [svelteStub], logLevel: "silent" });
@@ -491,10 +499,21 @@ test("bundles that import only a logo leave the ward list out", { skip: !rolldow
       await b.close();
       return output.map((o) => o.code ?? "").join("\n");
     };
-    for (const [entry, logo] of [["vnlogos/svelte", "BankLogo"], ["vnlogos/react", "BankLogo"], ["vnlogos/vue", "BankLogo"]]) {
-      const code = await build(`export { ${logo} } from "${entry}";\n`);
-      assert.ok(code.length > 0);
-      assert.ok(!wardCode.test(code), `${entry} { ${logo} } has no wards`);
+    for (const entry of ["vnlogos/svelte", "vnlogos/react", "vnlogos/vue"]) {
+      for (const [name, , row] of kinds) {
+        const one = await build(`export { ${name} } from "${entry}";\n`);
+        assert.ok(!wardCode.test(one), `${entry} { ${name} } has no wards`);
+        assert.ok(row.test(one), `${entry} { ${name} } has its rows in dist/draw.js`);
+        for (const [other, otherFull, otherRow] of kinds) {
+          assert.ok(!otherFull.test(one), `${entry} { ${name} } leaves the full ${other} entries out`);
+          if (other !== name) assert.ok(!otherRow.test(one), `${entry} { ${name} } leaves the ${other} rows out`);
+        }
+      }
+      if (entry === "vnlogos/react") {
+        const marquee = await build(`export { BankMarquee } from "${entry}";\n`);
+        const [, bankFull, bankRow] = kinds.find(([name]) => name === "BankLogo");
+        assert.ok(bankRow.test(marquee) && !bankFull.test(marquee), `${entry} { BankMarquee } draws from the bank rows, not the full entries`);
+      }
       const withPicker = await build(`export { AddressPicker } from "${entry}";\n`);
       assert.ok(wardCode.test(withPicker), `${entry} { AddressPicker } has them`);
     }

@@ -334,6 +334,50 @@ writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.rel
 mkdirSync(join(dist, "iconify"), { recursive: true });
 writeFileSync(join(dist, "iconify/vnlogos-lines.json"), JSON.stringify(iconSet(root, lines, pkg.version)));
 writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech };\n");
+// What the components draw a logo with (src/draw.js): names, colours and which files there are, a fifth
+// to a tenth of the full entries. The paths are rebuilt from the id, so every file must be named that way.
+{
+  const expect = (what, id, file, want) => {
+    if (file !== want) throw new Error(`${what} ${id}: the file is ${file}, the components expect ${want}`);
+  };
+  const brandDraw = {};
+  for (const b of brands) {
+    expect("brand", b.id, b.logo?.file, `brands/${b.id}.png`);
+    brandDraw[b.id] = [b.name, b.mark, b.background, b.foreground];
+  }
+  const bankDraw = {};
+  for (const b of banks) {
+    const logo = (v) => {
+      const f = b.logos[v];
+      if (!f) return 0;
+      expect("bank", b.id, f.file, `banks/${b.id}${v === "color" ? "" : "-" + v}.${f.format}`);
+      return [f.format, f.width, f.height];
+    };
+    for (const v of Object.keys(b.logos)) if (v !== "color" && v !== "mono") throw new Error(`bank ${b.id}: the components do not know the ${v} logo`);
+    const row = [b.name, b.color, b.oneColour ? 1 : 0, logo("color")];
+    if (b.logos.mono) row.push(logo("mono"));
+    bankDraw[b.id] = row;
+  }
+  const dishDraw = {};
+  for (const d of dishes) {
+    expect("dish", d.id, d.logos.icon?.file, `dishes/${d.id}.svg`);
+    expect("dish", d.id, d.logos.seal?.file, `dishes/${d.id}-seal.svg`);
+    dishDraw[d.id] = [d.name, d.background];
+  }
+  const lineDraw = {};
+  for (const l of lines) {
+    expect("line icon", l.id, l.logo?.file, `lines/${l.id}.svg`);
+    lineDraw[l.id] = l.name;
+  }
+  const techDraw = {};
+  for (const l of tech) {
+    expect("tech", l.id, l.logos.icon?.file, `tech/${l.id}.svg`);
+    for (const [v, f] of Object.entries(l.logos)) expect("tech", l.id, f.file, `tech/${l.id}${v === "icon" ? "" : "-" + v}.svg`);
+    techDraw[l.id] = [l.name, (l.logos.mono ? "m" : "") + (l.logos.dark ? "d" : "")];
+  }
+  const tables = [["bankDraw", bankDraw], ["brandDraw", brandDraw], ["dishDraw", dishDraw], ["lineDraw", lineDraw], ["techDraw", techDraw]].map(([n, t]) => `const ${n} = ${JSON.stringify(t)};\n`).join("");
+  writeFileSync(join(dist, "draw.js"), banner + tables + readFileSync(join(root, "src/draw.js"), "utf8"));
+}
 writeFileSync(
   join(dist, "index.cjs"),
   banner + '"use strict";\n' + data + core.replace(/^export function /gm, "function ") +

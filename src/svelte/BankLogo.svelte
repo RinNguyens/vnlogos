@@ -4,12 +4,13 @@
   <BankLogo bank="vcb" height={24} />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />
 -->
 <script>
-  import { getBank, logoUrl } from "../index.js";
+  import { logoUrl } from "../index.js";
+  import { drawBank } from "../draw.js";
   import { css, cssUrl, resolve, useBase } from "./shared.js";
 
   let { bank, height = 24, width, variant = "color", color, alt, src, baseUrl, style, ...rest } = $props();
   const base = useBase(() => baseUrl);
-  const entry = $derived(resolve(bank, getBank));
+  const entry = $derived(resolve(bank, drawBank));
   const mono = $derived(variant === "mono" && entry?.oneColour);
   const url = $derived(entry ? src || logoUrl(entry, base(), mono ? "mono" : "color") : undefined);
   let failed = $state(null);

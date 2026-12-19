@@ -4,12 +4,13 @@
   <LineIcon icon="khue-van-cac" />  ·  <LineIcon icon="cho-noi-cai-rang" size={32} color="#A8541F" />
 -->
 <script>
-  import { getLine, logoUrl } from "../index.js";
+  import { logoUrl } from "../index.js";
+  import { drawLine } from "../draw.js";
   import { css, cssUrl, resolve, useBase } from "./shared.js";
 
   let { icon, size = 24, color, src, baseUrl, style, ...rest } = $props();
   const base = useBase(() => baseUrl);
-  const entry = $derived(resolve(icon, getLine));
+  const entry = $derived(resolve(icon, drawLine));
   const mask = $derived(entry ? `${cssUrl(src || logoUrl(entry, base()))} center / contain no-repeat` : "");
 </script>
 
