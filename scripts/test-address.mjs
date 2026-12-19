@@ -484,7 +484,8 @@ test("bundles that import only a logo leave the ward list and the other collecti
       },
     };
     const wardCode = /["']?code["']?\s*:\s*["']00004["']/; // Phường Ba Đình in data/wards.json
-    const techData = /tech\/python\.svg/; // a tech logo's entry in dist/index.js
+    const techEntries = /["']?categories["']?\s*:\s*\[\s*["']languages["']/; // Python's full entry in dist/index.js
+    const techDraw = /["']?python["']?\s*:\s*\[\s*["']Python["']/; // its row in dist/draw.js
     const build = async (source) => {
       writeFileSync(join(dir, "entry.js"), source);
       const b = await bundle({ input: join(dir, "entry.js"), cwd: dir, external: [/^svelte($|\/)/, /^react($|\/)/, /^vue$/], plugins: [svelteStub], logLevel: "silent" });
@@ -496,8 +497,10 @@ test("bundles that import only a logo leave the ward list and the other collecti
       const code = await build(`export { ${logo} } from "${entry}";\n`);
       assert.ok(code.length > 0);
       assert.ok(!wardCode.test(code), `${entry} { ${logo} } has no wards`);
-      assert.ok(!techData.test(code), `${entry} { ${logo} } has no tech logos`);
-      assert.ok(techData.test(await build(`export { TechLogo } from "${entry}";\n`)), `${entry} { TechLogo } has them`);
+      assert.ok(!techEntries.test(code) && !techDraw.test(code), `${entry} { ${logo} } has no tech logos`);
+      const withTech = await build(`export { TechLogo } from "${entry}";\n`);
+      assert.ok(techDraw.test(withTech), `${entry} { TechLogo } has its names and files`);
+      assert.ok(!techEntries.test(withTech), `${entry} { TechLogo } leaves the full entries (categories, links, sizes) out`);
       const withPicker = await build(`export { AddressPicker } from "${entry}";\n`);
       assert.ok(wardCode.test(withPicker), `${entry} { AddressPicker } has them`);
     }

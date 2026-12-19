@@ -334,6 +334,20 @@ writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.rel
 mkdirSync(join(dist, "iconify"), { recursive: true });
 writeFileSync(join(dist, "iconify/vnlogos-lines.json"), JSON.stringify(iconSet(root, lines, pkg.version)));
 writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech };\n");
+// What the components draw a tech logo with (src/draw.js): its name and which files it has, a tenth of
+// the full entries. The paths are rebuilt from the id, so every file must be named that way.
+{
+  const techDraw = {};
+  for (const l of tech) {
+    for (const [v, f] of Object.entries(l.logos)) {
+      const want = `tech/${l.id}${v === "icon" ? "" : "-" + v}.svg`;
+      if (f.file !== want) throw new Error(`tech ${l.id}: ${v} is ${f.file}, the components expect ${want}`);
+    }
+    if (!l.logos.icon) throw new Error(`tech ${l.id}: no colour icon`);
+    techDraw[l.id] = [l.name, (l.logos.mono ? "m" : "") + (l.logos.dark ? "d" : "")];
+  }
+  writeFileSync(join(dist, "draw.js"), banner + `const techDraw = ${JSON.stringify(techDraw)};\n` + readFileSync(join(root, "src/draw.js"), "utf8"));
+}
 writeFileSync(
   join(dist, "index.cjs"),
   banner + '"use strict";\n' + data + core.replace(/^export function /gm, "function ") +

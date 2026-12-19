@@ -6,12 +6,13 @@
   <TechLogo tech="python" size={32} />  ·  <TechLogo tech="github" variant="mono" color="#fff" />
 -->
 <script>
-  import { getTech, logoUrl } from "../index.js";
+  import { logoUrl } from "../index.js";
+  import { drawTech } from "../draw.js";
   import { css, cssUrl, resolve, useBase } from "./shared.js";
 
   let { tech, size = 48, variant = "icon", color, alt, src, baseUrl, style, ...rest } = $props();
   const base = useBase(() => baseUrl);
-  const entry = $derived(resolve(tech, getTech));
+  const entry = $derived(resolve(tech, drawTech));
   const url = $derived(entry ? src || logoUrl(entry, base(), variant) : "");
   const mask = $derived(`${cssUrl(url)} center / contain no-repeat`);
 </script>

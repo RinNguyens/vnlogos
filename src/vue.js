@@ -1,5 +1,6 @@
 import { defineComponent, h, inject, nextTick, provide, ref } from "vue";
-import { getBank, getBrand, getDish, getLine, getTech, logoUrl } from "./index.js";
+import { getBank, getBrand, getDish, getLine, logoUrl } from "./index.js";
+import { drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -232,7 +233,7 @@ export const TechLogo = /* @__PURE__ */ defineComponent({
   setup(props) {
     const base = useBase(props);
     return () => {
-      const entry = resolve(props.tech, getTech);
+      const entry = resolve(props.tech, drawTech);
       if (!entry) return null;
       const size = px(props.size);
       const url = props.src || logoUrl(entry, base(), props.variant);

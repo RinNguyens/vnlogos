@@ -160,6 +160,23 @@ for (const file of ["dist/index.js"]) {
 }
 console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
 
+// The components draw tech logos from dist/draw.js, a tenth of the full entries: same name, same
+// files, for every id; nothing for an id that is not a tech logo.
+{
+  const { drawTech } = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
+  for (const t of esm.tech) {
+    const d = drawTech(t.id);
+    assert.equal(d.name, t.name, `drawTech ${t.id}: name`);
+    assert.deepEqual(Object.keys(d.logos), Object.keys(t.logos), `drawTech ${t.id}: files`);
+    for (const v of ["icon", "mono", "dark", "color", "other"]) assert.equal(esm.logoUrl(d, "/x", v), esm.logoUrl(t, "/x", v), `drawTech ${t.id}: ${v}`);
+  }
+  for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", null, undefined, 1]) assert.equal(drawTech(id), undefined, `drawTech(${String(id)})`);
+  assert.equal(drawTech("python"), drawTech("python"), "the same object each time");
+  const size = (f) => readFileSync(join(pkgDir, f)).length;
+  assert.ok(size("dist/draw.js") * 5 < JSON.stringify(esm.tech).length, "dist/draw.js stays a fraction of the tech entries");
+  console.log(`ok · dist/draw.js: ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
+}
+
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by
 // the build and the Worker (worker/claim-domains.js), then the real build run on a copy of the data.
 {

@@ -1,6 +1,7 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
 import * as React from "react";
-import { banks, getBank, getBrand, getDish, getLine, getTech, logoUrl } from "./index.js";
+import { banks, getBank, getBrand, getDish, getLine, logoUrl } from "./index.js";
+import { drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -261,7 +262,7 @@ export function LineIcon({ icon, size = 24, color, src, baseUrl, style, ...rest 
  */
 export function TechLogo({ tech, size = 48, variant = "icon", color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const entry = resolve(tech, getTech);
+  const entry = resolve(tech, drawTech);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase, variant);
   if (variant === "mono" && (src || entry.logos.mono)) {
