@@ -55,7 +55,7 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
     <DrumField anchor=".hm-drum" className="border-b text-border">
       <section aria-labelledby="hero-title" className="hm-hero text-foreground relative grid items-center gap-6 overflow-hidden px-4 pt-10 pb-8 sm:px-6 sm:pt-12 sm:pb-10 md:min-h-[640px] md:grid-cols-2 md:pt-14 md:pr-10 md:pb-12 md:pl-14">
         <div className="hm-enter relative z-[1] min-w-0">
-          <Badge variant="outline" className="h-auto gap-2 border-input bg-panel py-1.5 pr-3 pl-2.5 font-mono text-xs font-medium text-muted-foreground">
+          <Badge variant="outline" className="h-auto max-w-full gap-2 border-input bg-panel py-1.5 pr-3 pl-2.5 text-left font-mono text-xs leading-snug font-medium whitespace-normal text-muted-foreground">
             <i className="hm-star size-2 bg-vermilion" aria-hidden="true" />
             {t(`Made in Vietnam · ${ALL} Vietnamese logos & icons · MIT`, `Làm tại Việt Nam · ${ALL} logo & icon Việt · MIT`)}
           </Badge>

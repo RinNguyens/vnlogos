@@ -132,7 +132,7 @@ export function KindBadge({ kind, small = false, coin = false }: { kind: Sponsor
   const word = kind === "paid" ? t("Sponsor", "Tài trợ") : t("In kind", "Hiện vật")
   if (coin)
     return (
-      <span className={cn("inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-2 font-mono text-[11px] leading-none font-bold tracking-[.08em] uppercase", kind === "paid" ? COIN : JADE)}>
+      <span className={cn("inline-flex h-5 shrink-0 items-center gap-1 rounded-full px-2 font-mono text-[11px] leading-none font-bold tracking-[.08em] whitespace-nowrap uppercase max-sm:h-[18px] max-sm:gap-0.5 max-sm:px-1.5 max-sm:text-[9.5px] max-sm:tracking-[.04em]", kind === "paid" ? COIN : JADE)}>
         <Icon className="size-2.5" strokeWidth={2.4} aria-hidden="true" />
         {word}
       </span>
@@ -202,7 +202,7 @@ export function SponsorSlot({ className }: { className?: string }) {
     <SiteLink to={BOOK} title={price} className={cn("lc group border-dashed border-input bg-transparent hover:border-gold [&_.lc-stage]:bg-none", className)}>
       <span className="lc-stage content-center gap-2.5">
         <TienDongIcon className="size-6 text-muted-foreground transition-colors group-hover:text-gold" strokeWidth={1.8} aria-hidden="true" />
-        <span className="font-mono text-[11px] whitespace-nowrap text-muted-foreground">{price}</span>
+        <span className="px-1.5 text-center font-mono text-[11px] text-muted-foreground sm:whitespace-nowrap">{price}</span>
       </span>
       <span className="lc-meta"><span>{t("Your brand here", "Thương hiệu của bạn ở đây")}</span></span>
     </SiteLink>

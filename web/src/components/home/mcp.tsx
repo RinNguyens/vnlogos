@@ -77,7 +77,7 @@ export function Mcp() {
   const prompts = useMemo(() => PROMPTS.map((p) => t(p[0], p[1])), [t])
   const typed = useTyping(prompts)
   return (
-    <Sec id="mcp" aria-labelledby="mcp-title">
+    <Sec id="mcp" aria-labelledby="mcp-title" className="max-[1219px]:overflow-x-clip">
       <div className="grid items-center gap-x-10 gap-y-10 lg:grid-cols-2">
         <div className="min-w-0">
           <SecHead

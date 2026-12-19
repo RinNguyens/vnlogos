@@ -116,8 +116,8 @@ function BrandCard({ card, mono, lang, i, label }: { card: Card; mono: boolean; 
   return (
     <div className="lg-card lgx-card group relative flex flex-col overflow-hidden rounded-[var(--radius)] border bg-card" style={{ "--b": tint(entry), "--i": i } as React.CSSProperties}>
       <SiteLink to={entryHref(entry)} title={e.name} className="flex flex-col items-center outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset">
-        <span className="lc-stage !h-[112px]"><LogoArt entry={entry} mono={mono} /></span>
-        <span className="flex w-full flex-col items-center gap-1.5 px-2.5 pt-1 pb-3">
+        <span className="lc-stage !h-[88px] sm:!h-[112px]"><LogoArt entry={entry} mono={mono} /></span>
+        <span className="flex w-full flex-col items-center gap-1.5 px-1.5 pt-1 pb-2.5 sm:px-2.5 sm:pb-3">
           <span className="line-clamp-1 text-[12.5px] font-semibold">{e.name}</span>
           <span className="max-w-full truncate rounded-full border px-2 py-px text-[10.5px] text-muted-foreground">{label(lang, card.cats[0])}</span>
         </span>
@@ -131,7 +131,7 @@ function BrandCard({ card, mono, lang, i, label }: { card: Card; mono: boolean; 
             className="inline-flex h-8 items-center gap-1.5 rounded-md px-2 text-[12px] text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-[14px]"
             aria-label={t(`Copy the ${e.name} SVG`, `Chép SVG ${e.name}`)}
           >
-            {copied ? <><CheckIcon key="ok" className="lgx-pop text-gold" />{t("Copied", "Đã chép")}</> : <><CopyIcon key="copy" />{t("Copy", "Chép")}</>}
+            {copied ? <><CheckIcon key="ok" className="lgx-pop text-gold" /><span className="max-sm:sr-only">{t("Copied", "Đã chép")}</span></> : <><CopyIcon key="copy" /><span className="max-sm:sr-only">{t("Copy", "Chép")}</span></>}
           </button>
         ) : <span className="px-2 font-mono text-[10.5px] text-muted-foreground/70">PNG</span>}
         {file && (
@@ -250,7 +250,7 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
   }, [cat, catQ])
   // A new view replays the cards' entrance.
   const view = `${cat}|${q.trim()}|${sort}|${at}`
-  const grid = "grid grid-cols-2 gap-2.5 min-[480px]:grid-cols-3 sm:grid-cols-4 xl:grid-cols-6"
+  const grid = "grid grid-cols-2 gap-2 min-[340px]:grid-cols-3 sm:grid-cols-4 sm:gap-2.5 xl:grid-cols-6"
 
   const side = "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-[7px] text-left text-[13px] transition-colors hover:bg-accent hover:text-foreground aria-[current=true]:bg-accent aria-[current=true]:font-medium aria-[current=true]:text-foreground"
   const chip = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12.5px] whitespace-nowrap text-secondary-foreground transition-colors aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"
