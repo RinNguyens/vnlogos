@@ -34,6 +34,12 @@ export function drawBank(id) {
   });
 }
 
+let allBanks;
+/** Like the `banks` list, in the same order, with what `drawBank(id)` gives for each: for <BankMarquee>. */
+export function drawBanks() {
+  return (allBanks ??= Object.freeze(Object.keys(bankDraw).map(drawBank)));
+}
+
 /** Like `getBrand(id)`, with only what <BrandTile> needs: { id, name, mark, background, foreground, logo }. */
 export function drawBrand(id) {
   return lookup(brandDraw, id, ([name, mark, background, foreground]) =>

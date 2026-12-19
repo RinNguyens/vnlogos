@@ -509,6 +509,11 @@ test("bundles that import only a logo leave the ward list and the other collecti
           if (other !== name) assert.ok(!otherRow.test(one), `${entry} { ${name} } leaves the ${other} rows out`);
         }
       }
+      if (entry === "vnlogos/react") {
+        const marquee = await build(`export { BankMarquee } from "${entry}";\n`);
+        const [, bankFull, bankRow] = kinds.find(([name]) => name === "BankLogo");
+        assert.ok(bankRow.test(marquee) && !bankFull.test(marquee), `${entry} { BankMarquee } draws from the bank rows, not the full entries`);
+      }
       const withPicker = await build(`export { AddressPicker } from "${entry}";\n`);
       assert.ok(wardCode.test(withPicker), `${entry} { AddressPicker } has them`);
     }

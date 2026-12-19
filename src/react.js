@@ -1,7 +1,7 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
 import * as React from "react";
-import { banks, getBank, logoUrl } from "./index.js";
-import { drawBank, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
+import { logoUrl } from "./index.js";
+import { drawBank, drawBanks, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -181,7 +181,7 @@ export function BankMarquee({
   banks: only, speed = 40, direction = "left", rows = 1, mono = false, color, height = 28, gap = 56,
   fade = true, pauseOnHover = true, baseUrl, className, style, ...rest
 }) {
-  const list = (only ? only.map((bank) => resolve(bank, getBank)) : banks)
+  const list = (only ? only.map((bank) => resolve(bank, drawBank)) : drawBanks())
     .filter((entry) => entry && entry.logos && entry.logos.color && (!mono || entry.oneColour));
   if (!list.length) return null;
   const count = Math.max(1, Math.min(Math.floor(rows) || 1, list.length));

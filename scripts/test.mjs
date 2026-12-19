@@ -190,6 +190,10 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
       if (!ids.has(id)) assert.equal(get(id), undefined, `${fn}(${String(id)})`);
     }
   }
+  // <BankMarquee> shows every bank, in the order of the full list.
+  assert.deepEqual(draw.drawBanks(), esm.banks.map((b) => draw.drawBank(b.id)), "drawBanks: every bank, in order");
+  assert.equal(draw.drawBanks(), draw.drawBanks(), "drawBanks: the same list each time");
+  assert.ok(Object.isFrozen(draw.drawBanks()), "drawBanks: frozen");
   const size = (f) => readFileSync(join(pkgDir, f)).length;
   const full = JSON.stringify([esm.banks, esm.brands, esm.dishes, esm.lines, esm.tech]).length;
   assert.ok(size("dist/draw.js") * 4 < full, "dist/draw.js stays a fraction of the entries it stands for");
