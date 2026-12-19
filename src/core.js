@@ -3,27 +3,27 @@
 
 /** Brand by id: `getBrand("gs25")`. */
 export function getBrand(id) {
-  return brandById.get(id);
+  return (brandById ??= byId(brands)).get(id);
 }
 
 /** Bank by id: `getBank("vcb")`. */
 export function getBank(id) {
-  return bankById.get(id);
+  return (bankById ??= byId(banks)).get(id);
 }
 
 /** Dish by id: `getDish("pho-bo")`. */
 export function getDish(id) {
-  return dishById.get(id);
+  return (dishById ??= byId(dishes)).get(id);
 }
 
 /** Line icon by id: `getLine("khue-van-cac")`. */
 export function getLine(id) {
-  return lineById.get(id);
+  return (lineById ??= byId(lines)).get(id);
 }
 
 /** Tech logo by id: `getTech("python")`. */
 export function getTech(id) {
-  return techById.get(id);
+  return (techById ??= byId(tech)).get(id);
 }
 
 /**
@@ -80,11 +80,14 @@ export function matchBrand(merchant) {
   return best && best.brand;
 }
 
-const brandById = new Map(brands.map((b) => [b.id, b]));
-const bankById = new Map(banks.map((b) => [b.id, b]));
-const dishById = new Map(dishes.map((d) => [d.id, d]));
-const lineById = new Map(lines.map((l) => [l.id, l]));
-const techById = new Map(tech.map((l) => [l.id, l]));
+// Built on the first lookup, not at load: a Map made at the top level is code a bundler must keep, and it
+// would keep every list with it, so an app showing one bank logo would ship all the tech logos too.
+let brandById, bankById, dishById, lineById, techById;
+
+function byId(list) {
+  return new Map(list.map((e) => [e.id, e]));
+}
+
 let cachedIndex;
 
 function brandIndex() {

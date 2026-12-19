@@ -121,7 +121,8 @@ for (const mod of [esm, cjs]) {
   const vue = readFileSync(join(pkgDir, "dist/vue.js"), "utf8");
   const svelte = readFileSync(join(pkgDir, "dist/svelte/index.js"), "utf8");
   for (const n of names) {
-    assert.ok(vue.includes(`export const ${n} = defineComponent(`), `vue ${n}`);
+    // Marked pure, so a bundler drops the components an app does not import.
+    assert.ok(vue.includes(`export const ${n} = /* @__PURE__ */ defineComponent(`), `vue ${n}`);
     assert.ok(svelte.includes(`as ${n} } from "./${n}.svelte"`) && existsSync(join(pkgDir, `dist/svelte/${n}.svelte`)), `svelte ${n}`);
   }
 }
@@ -140,6 +141,24 @@ assert.equal(meta.dishes.length, esm.dishes.length);
   assert.deepEqual(meta.brands.filter((b) => b.global).map((b) => b.id), global.map((b) => b.id), "meta.json keeps global");
 }
 console.log(`ok · ${files.length} logo files, ${Object.keys(inline).length} inline exports`);
+
+// dist/index.js runs nothing at load, so a bundler can drop the lists an app does not use: one
+// `<BankLogo>` must not ship the brands, line icons and tech logos. A top-level call such as
+// `new Map(tech.map(...))` is code the bundler has to keep, and with it every list the call reads.
+// Build such things on first use. (test-address.mjs bundles the components for real when it can.)
+for (const file of ["dist/index.js"]) {
+  const lines = readFileSync(join(pkgDir, file), "utf8").split("\n");
+  lines.forEach((line, i) => {
+    const decl = line.match(/^(?:export )?(?:const|let|var) \w+ = (.*)$/);
+    if (decl) {
+      const init = decl[1];
+      const inert = init === "" || /^(?:[[{"`\d]|true;|false;|null;|\w+;$|\([\w\s,]*\) =>)/.test(init);
+      assert.ok(inert, `${file}:${i + 1} runs code at load, so bundlers keep the data it reads: ${line.slice(0, 80)}`);
+    }
+    assert.ok(!/^(?:new |[\w.$]+\()/.test(line), `${file}:${i + 1} runs code at load: ${line.slice(0, 80)}`);
+  });
+}
+console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
 
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by
 // the build and the Worker (worker/claim-domains.js), then the real build run on a copy of the data.
