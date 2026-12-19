@@ -5,8 +5,8 @@
 //   public/thumbs/brands/ 128 px brand tiles for grids (sips on macOS, else a copy)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), and in svg/tech/
 //                         the tech logos changed since the last release (the rest load from jsDelivr)
-//   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json,
-//                         studio/<id>.json, and the logo items in shards, _/<key>.json (worker/registry-shards.js)
+//   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json
+//                         and the logo items in shards, _/<key>.json (worker/registry-shards.js)
 //   public/meta.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, .nojekyll
 //   public/changes.xml    Atom feed of the logos each release added, redrawn, renamed or removed (data/changes.json)
 //   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
@@ -111,20 +111,6 @@ for (const { name, title, description, content, dependencies, registryDependenci
   items.push({ name, type: "registry:component", title, description, ...deps, files: [file] });
 }
 for (const [key, shard] of shards) writeFileSync(join(pub, "r", "_", `${key}.json`), JSON.stringify(shard));
-// ---- Registry components (web/src/bits/): each is one self-contained file, served as a registry
-// item at vnlogos.com/r/studio/<id>.json, the address it had when the Studio pages showed them. The first comment line of the file is "Name: what it does".
-const bitsDir = join(root, "web/src/bits");
-const bits = existsSync(bitsDir) ? readdirSync(bitsDir).filter((f) => f.endsWith(".tsx")).sort() : [];
-mkdirSync(join(pub, "r", "studio"), { recursive: true });
-for (const f of bits) {
-  const content = readFileSync(join(bitsDir, f), "utf8");
-  const [, title, description] = content.match(/^\/\/ (\w+): (.+)$/m) || [];
-  if (!title) throw new Error(`web/src/bits/${f}: the first line must be "// Name: what it does"`);
-  writeFileSync(join(pub, "r", "studio", f.replace(/\.tsx$/, ".json")), JSON.stringify({
-    $schema: "https://ui.shadcn.com/schema/registry-item.json", name: f.replace(/\.tsx$/, ""), type: "registry:component", title, description,
-    files: [{ path: `vnlogos/${f}`, type: "registry:component", content }],
-  }));
-}
 // Pages that are built but not ready to be found: prerendered, noindex, out of the sitemap.
 // Sao kê Wrapped waits for real exports from each bank (web/src/routes/{-$lang}/wrapped.tsx).
 // Đặt vẽ riêng (/commission/) waits for Rin's prices: hidden until `open` in web/src/content/commission.json.
