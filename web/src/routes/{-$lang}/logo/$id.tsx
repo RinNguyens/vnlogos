@@ -23,7 +23,7 @@ import {
 import { count, fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
+import { breadcrumbLd, fitTitle, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
 import { CLAIM, claimDomains } from "@/content/claim"
@@ -52,6 +52,16 @@ function acronym(e: Brand) {
   const a = e.aliases.find(caps) ?? (caps(e.mark) && e.mark!.toLowerCase() === e.id.replace(/-/g, "") ? e.mark : undefined)
   return a && !e.name.includes(a) ? a : null
 }
+/**
+ * A school's name the way it is written short in Vietnamese, for a title with no room for the whole
+ * of it: "Trường Đại học Công nghệ Thông tin và Truyền thông (ĐH Thái Nguyên)" is "ĐH CNTT và Truyền
+ * thông (ĐH Thái Nguyên)". `bare` also drops what follows the name itself, such as "(ĐH Thái Nguyên)".
+ */
+function shortName(name: string, bare = false) {
+  const n = name.replace(/^Trường /, "").replace(/^Học viện /, "HV ").replace(/Đại học Quốc gia/g, "ĐHQG").replace(/Đại học/g, "ĐH")
+    .replace(/Công nghệ Thông tin/g, "CNTT").replace(/Thành phố Hồ Chí Minh/g, "TP.HCM").replace(/Thành phố /g, "TP. ")
+  return bare ? n.replace(/\s*\([^)]*\)$/, "").replace(/, ĐHQG-HCM$/, "") : n
+}
 /** Whether a bank or brand logo comes as a vector: its own file is an SVG, or there is a redrawn SVG beside the PNG. */
 const isVector = (f: Exclude<Found, { kind: "dish" }>) => {
   const color = f.kind === "bank" ? f.e.logos.color : f.e.logo
@@ -63,7 +73,7 @@ function descOf(lang: Lang, f: Found) {
   const t = tFor(lang), VI = lang === "vi"
   if (f.kind === "dish") {
     const e = f.e
-    return t(`${e.name} (${e.english}) is a dish from ${e.place}, in ${REGION_LONG(lang)[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`,
+    return t(`${e.name} (${t(e.english, e.english)}) is a dish from ${e.place}, in ${REGION_LONG(lang)[e.region]}. vnlogos draws it as an icon and a round seal logo, both SVG, ready to download or add to a React app.`,
       `${e.name} là món ăn của ${e.place}, ${REGION_LONG(lang)[e.region]}. vnlogos vẽ món này thành một icon và một con dấu tròn, đều là SVG, sẵn sàng để tải về hoặc thêm vào app React.`)
   }
   // Each sentence on its own, so a dictionary language translates whole sentences.
@@ -118,7 +128,11 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     const base = !color ? t(`${lead} logo`, `Logo ${lead}`)
       : vector ? t(`${lead} logo vector (${formats})`, `Logo ${lead} vector (${formats})`)
       : t(`${lead} logo (${formats})`, `Logo ${lead} (${formats})`)
-    const title = `${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`
+    // Search results cut a title past about 70 letters: a long school name is written short, then without its
+    // parent ("(ĐH Thái Nguyên)"), and only then left out (the heading and description still give it whole).
+    const title = [`${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`,
+      ...(short ? [`${base} – ${shortName(f.e.name)}`, `${base} – ${shortName(f.e.name, true)}`, base] : [])]
+      .find((x, i, all) => fitTitle(x).length <= 70 || i === all.length - 1)!
     const image = color ? `logos/${color.file}` : undefined
     // A bank wordmark in SVG shares as its card; brand tiles and PNG wordmarks share as they are.
     const card = f.kind === "bank" && color?.format === "svg" ? ogCard("bank", f.e.id) : image
@@ -148,7 +162,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const name = componentName(e.id)
   const color = bank ? bank.logos.color : brand!.logo
   const mono = bank ? bank.logos.mono : undefined
-  const files = ([color && [brand ? "Tile" : t("Colour", "Màu"), color], mono && [t("Mask", "Mask"), mono]].filter(Boolean)) as [string, NonNullable<typeof color>][]
+  const files = ([color && [brand ? t("Tile", "Tile") : t("Colour", "Màu"), color], mono && [t("Mask", "Mask"), mono]].filter(Boolean)) as [string, NonNullable<typeof color>][]
   const group = bank ? "Banks" : brand!.category
   const host = bank ? new URL(bank.cardsUrl).host.replace(/^www\./, "") : ""
   const desc = descOf(lang, f)
@@ -183,7 +197,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const copyNow = () => svgNow && copySvg(t, e.name, fileText(`/${svgNow}`), e.id)
   // SVG downloads for the files that only ship as PNG; a shipped SVG is already in `files`.
   const svgDownloads = ([
-    svg && color && color.format !== "svg" && [brand ? "Tile" : t("Colour", "Màu"), svg],
+    svg && color && color.format !== "svg" && [brand ? t("Tile", "Tile") : t("Colour", "Màu"), svg],
     svgMono && mono?.format !== "svg" && [t("Mask", "Mask"), svgMono],
   ].filter(Boolean)) as [string, string][]
 
@@ -368,7 +382,7 @@ function DishPage({ e }: { e: Dish }) {
   const related = dishes.filter((d) => d.region === e.region && d.id !== e.id)
 
   const dishesHref = catHref("Dishes")
-  const variants: [("icon" | "seal"), string][] = [["icon", "Icon"], ["seal", t("Seal", "Con dấu")]]
+  const variants: [("icon" | "seal"), string][] = [["icon", t("Icon", "Icon")], ["seal", t("Seal", "Con dấu")]]
   const infoRows: [ReactNode, ReactNode][] = [
     [t("English", "Tiếng Anh"), <span lang="en">{e.english}</span>],
     [t("Region", "Vùng"), <Mini to={dishesHref}>{REGION(lang)[e.region]}</Mini>],

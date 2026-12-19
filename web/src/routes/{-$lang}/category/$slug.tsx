@@ -8,7 +8,7 @@ import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, SITE, banks, brands, catBySlug, catHref, catName, catPages, dishes } from "@/lib/data"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, seo, pageUrl } from "@/lib/seo"
+import { breadcrumbLd, fitTitle, seo, pageUrl } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 /** The group's logos: Vietnamese brands first, then the international ones (`global`, also on /logos/global/). */
@@ -22,6 +22,8 @@ const isGlobal = (x: Entry) => x.kind === "brand" && x.e.global === true
 /** Fewer logos than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
 const THIN = 3
 const names = (list: Entry[], n = 6) => list.slice(0, n).map((x) => x.e.name).join(", ")
+/** The first title that fits in 70 letters once seo() has fitted it (search results cut longer ones), else the last. */
+const firstFit = (...titles: string[]) => titles.find((x) => fitTitle(x).length <= 70) ?? titles[titles.length - 1]
 
 /** Title, heading and description, in the page's language. */
 function words(lang: Lang, c: string) {
@@ -44,7 +46,10 @@ function words(lang: Lang, c: string) {
   if (ng) {
     const v = nl ? names(local) : names(g), w = names(g, 4)
     return {
-      title: t(`${name} logos: ${n} Vietnamese and international brands (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()}: ${n} thương hiệu Việt Nam và quốc tế (SVG, PNG) · vnlogos`),
+      // A long group name leaves no room for "Vietnamese and international": the heading and description say it.
+      title: firstFit(
+        t(`${name} logos: ${n} Vietnamese and international brands (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()}: ${n} thương hiệu Việt Nam và quốc tế (SVG, PNG) · vnlogos`),
+        t(`${name} logos: ${n} brands (SVG, PNG) · vnlogos`, `Logo ${name.toLowerCase()}: ${n} thương hiệu (SVG, PNG) · vnlogos`)),
       h1: t(`${name} logos`, `Logo ${name.toLowerCase()}`),
       desc: nl
         ? t(`Logos of ${nl} Vietnamese ${name.toLowerCase()} brands (${v}${nl > 6 ? t(" and more", " và nhiều tên khác") : ""}) and ${ng} international ones sold here (${w}${ng > 4 ? t("…", "…") : ""}). Each logo is a square tile on the brand colour, as SVG and PNG, with its colours, free to download.`,

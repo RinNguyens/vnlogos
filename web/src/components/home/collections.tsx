@@ -66,7 +66,7 @@ export function Collections() {
 
         {/* Line icons of places. */}
         <BentoItem as="a" href={href(lang, "icons/")} colSpan={2} className={tile}>
-          <Head eyebrow="Line icons" title={t(`${lines.length} line icons of places`, `${lines.length} line icon địa danh`)} />
+          <Head eyebrow={t("Line icons", "Line icon")} title={t(`${lines.length} line icons of places`, `${lines.length} line icon địa danh`)} />
           <div className="flex justify-between gap-2" aria-hidden="true">
             {SHOW_LINES.map((l, i) => (
               <span key={l.id} className={cn("mask-art size-10 flex-none text-secondary-foreground transition-colors duration-300 group-hover:text-gold", i > 5 && "max-sm:hidden")} style={{ ...maskVar(`/logos/${l.logo.file}`), transitionDelay: `${i * 40}ms` }} />

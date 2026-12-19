@@ -92,7 +92,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
 
   return (
     <DetailShell
-      back={[["Icons", "icons/"], [prov, provHref]]}
+      back={[[t("Icons", "Icon"), "icons/"], [prov, provHref]]}
       title={l.name} titleLang="vi" desc={descOf(lang, l)}
       meta={<><MetaId>{l.id}</MetaId><MetaChip to={provHref}>{prov}</MetaChip></>}
       actions={<>

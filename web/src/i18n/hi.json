@@ -220,7 +220,7 @@
  "Vietnamese brand logos: {0} brands and banks (SVG, PNG) · vnlogos": "वियतनामी ब्रांड लोगो: {0} ब्रांड और बैंक (SVG, PNG) · vnlogos",
  "Logos of Vietnamese brands": "वियतनामी ब्रांडों के लोगो",
  "{0} Vietnamese brands and {1} banks, from Highlands Coffee and VinFast to MoMo and Vietcombank. Copy the SVG, download the file, or open a logo for its colours, sizes and code for React, Vue, Svelte and Python.": "{0} वियतनामी ब्रांड और {1} बैंक, Highlands Coffee और VinFast से लेकर MoMo और Vietcombank तक। SVG कॉपी करें, फ़ाइल डाउनलोड करें, या किसी लोगो को खोलकर उसके रंग, साइज़ और React, Vue, Svelte व Python के लिए कोड देखें।",
- "International brand logos: {0} brands seen in Vietnam (SVG, PNG) · vnlogos": "अंतरराष्ट्रीय ब्रांड लोगो: वियतनाम में दिखने वाले {0} ब्रांड (SVG, PNG) · vnlogos",
+ "International brand logos: {0} brands seen in Vietnam (SVG, PNG) · vnlogos": "अंतरराष्ट्रीय ब्रांड लोगो: वियतनाम में {0} ब्रांड (SVG, PNG) · vnlogos",
  "Logos of global brands seen in Vietnam": "वियतनाम में दिखने वाले ग्लोबल ब्रांडों के लोगो",
  "Nike shoes, a BMW, an OPPO phone, a can of Coca-Cola, a flight on AirAsia. {0} international brands people in Vietnam see every day, each a square tile on the brand's main colour, as SVG and PNG, ready for React, Vue, Svelte, Python and the CLI.": "Nike के जूते, एक BMW, एक OPPO फ़ोन, Coca-Cola का कैन, AirAsia की उड़ान। {0} अंतरराष्ट्रीय ब्रांड जिन्हें वियतनाम में लोग रोज़ देखते हैं, हर एक ब्रांड के मुख्य रंग पर चौकोर टाइल, SVG और PNG में, React, Vue, Svelte, Python और CLI के लिए तैयार।",
  "With SVG": "SVG के साथ",
@@ -845,7 +845,7 @@
  "{0} logo": "{0} लोगो",
  "{0} logo vector ({1})": "{0} लोगो वेक्टर ({1})",
  "{0} logo ({1})": "{0} लोगो ({1})",
- "Mask": "Mask",
+ "Mask": "मास्क",
  "This tile is a picture from edge to edge: there is no background to take out.": "यह टाइल किनारे से किनारे तक एक तस्वीर है: हटाने के लिए कोई पृष्ठभूमि नहीं है।",
  "Couldn't take the background out. The tile is still here to download.": "पृष्ठभूमि हटाई नहीं जा सकी। टाइल डाउनलोड के लिए अब भी यहाँ है।",
  "Transparent": "पारदर्शी",
@@ -1315,7 +1315,7 @@
  "The Tết pack and the illustrated icons of all 31 provinces, with every pack still to come. For printing on goods you sell, such as gift boxes, see Extended.": "Tết पैक और सभी 31 प्रांतों के चित्रित आइकन, आने वाले हर पैक के साथ। बिक्री वाले सामान पर छपाई के लिए, जैसे गिफ़्ट बॉक्स, विस्तारित देखें।",
  "See every pack": "हर पैक देखें",
  "Pay by card through Polar and download the zip right away. The paid art is not MIT: the zip carries its license, and each pack allows its own range of uses. The cây nêu and the Táo quân offering are customs of worship: use them with respect.": "Polar के ज़रिए कार्ड से भुगतान करें और तुरंत zip डाउनलोड करें। पेड कला MIT नहीं है: zip में उसका लाइसेंस होता है, और हर पैक इस्तेमाल का अपना दायरा देता है। cây nêu और Táo quân की भेंट पूजा की परंपराएँ हैं: इन्हें सम्मान के साथ इस्तेमाल करें।",
- "Building for Vietnam: payment logos, VietQR, the đồng, names and addresses · vnlogos": "वियतनाम के लिए बनाना: पेमेंट लोगो, VietQR, đồng, नाम और पते · vnlogos",
+ "Building for Vietnam: payment logos, VietQR, đồng, names, addresses · vnlogos": "वियतनाम के लिए बनाना: पेमेंट लोगो, VietQR, đồng, नाम, पते · vnlogos",
  "A short guide for teams launching an app or shop in Vietnam: bank and e-wallet logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the 34 provinces after the 2025 merger, and matching card statements to brands. With code.": "वियतनाम में ऐप या दुकान शुरू करने वाली टीमों के लिए एक छोटी गाइड: बैंक और ई-वॉलेट लोगो, VietQR कोड कैसे बनता है, đồng को कैसे लिखें, वियतनामी नाम, 2025 के विलय के बाद के 34 प्रांत, और कार्ड स्टेटमेंट को ब्रांड से मिलाना। कोड के साथ।",
  "Payment logos": "पेमेंट लोगो",
  "VietQR": "VietQR",
@@ -1461,5 +1461,9 @@
  "Open GitHub": "GitHub खोलें",
  "Glad it helped": "खुशी है कि यह काम आया",
  "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos मुफ़्त है और एक व्यक्ति इसे संभालता है। GitHub पर एक स्टार दूसरों को इसे ढूँढने में मदद करता है।",
- "Star on GitHub": "GitHub पर स्टार दें"
+ "Star on GitHub": "GitHub पर स्टार दें",
+ "Tile": "टाइल",
+ "Icon": "आइकन",
+ "One line about it, and a direct link": "एक पंक्ति का परिचय और सीधा लिंक",
+ "{0} logos: {1} brands (SVG, PNG) · vnlogos": "{0} लोगो: {1} ब्रांड (SVG, PNG) · vnlogos"
 }

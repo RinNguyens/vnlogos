@@ -12,9 +12,9 @@ import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { COIN, KindBadge, SponsorLink, SponsorLogo, usePromo, useSponsorList } from "@/components/site/sponsor-card"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
-import { SPONSOR } from "@/content/sponsor"
+import { SPONSOR, taglineOf } from "@/content/sponsor"
 import { REPO } from "@/lib/data"
-import { useLang, useT, duo, LOCALE } from "@/lib/i18n"
+import { useLang, useT, LOCALE } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 const BOOK = "sponsor/#card"
@@ -91,7 +91,7 @@ export function SponsorRail() {
         {list.length > 0 && (
           <div className="relative -mx-1.5 mt-2.5 grid gap-0.5">
             {list.map((s) => (
-              <SponsorLink key={s.id} s={s} title={s.tagline[duo(lang)] || s.tagline.en || s.name}
+              <SponsorLink key={s.id} s={s} title={taglineOf(s, lang) || s.name}
                 className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
                 <SponsorLogo src={s.logo} dark={s.logoDark} className="size-9 shrink-0 rounded-[9px]" />
                 <b className="truncate text-[14px] font-semibold">{s.name}</b>

@@ -6,7 +6,7 @@
 // Japanese, Chinese (simplified), French and Hindi are dictionaries keyed by the English text
 // (src/i18n/<lang>.json, see scripts/i18n.mjs): what a dictionary lacks shows in English.
 //
-// Every page has English and Vietnamese. The dictionary languages have every page but Tech, Studio and
+// Every page has English and Vietnamese. The dictionary languages have every page but Tech and
 // the private ones (src/lib/wide.ts): a link to one of those goes to its English page.
 import { Fragment, cloneElement, createElement, isValidElement, type ReactElement, type ReactNode } from "react"
 import { useParams } from "@tanstack/react-router"

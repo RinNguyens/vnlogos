@@ -4,10 +4,10 @@ import { ArrowUpRightIcon, GiftIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
-import { SPONSOR, promoOn, runningOn, type Sponsor } from "@/content/sponsor"
+import { SPONSOR, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/sponsor"
 import { brandById, dishById, maskVar } from "@/lib/data"
 import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
-import { useLang, useT, duo } from "@/lib/i18n"
+import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 declare const __BUILD_DAY__: string
@@ -174,7 +174,7 @@ function LogoStandIn() {
 export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: boolean }) {
   const lang = useLang()
   const link = useCardLink(s)
-  const line = s.tagline[duo(lang)] || s.tagline.en
+  const line = taglineOf(s, lang)
   const foil = cn("lc lc-foil", s.kind === "kind" && "is-kind")
   const body = (
     <>

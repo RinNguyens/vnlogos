@@ -1315,7 +1315,7 @@
  "The Tết pack and the illustrated icons of all 31 provinces, with every pack still to come. For printing on goods you sell, such as gift boxes, see Extended.": "Tết 图包以及全部 31 个省份的插画图标，包括以后推出的所有图包。如需印制在你售卖的商品上（例如礼盒），请参阅扩展版。",
  "See every pack": "查看所有图包",
  "Pay by card through Polar and download the zip right away. The paid art is not MIT: the zip carries its license, and each pack allows its own range of uses. The cây nêu and the Táo quân offering are customs of worship: use them with respect.": "通过 Polar 用银行卡付款，立即下载 zip。付费插画不采用 MIT 许可：zip 中附有许可证，每个图包允许各自的使用范围。cây nêu（新年竿）和 Táo quân（灶君）供品属于祭拜习俗：请怀着尊重使用。",
- "Building for Vietnam: payment logos, VietQR, the đồng, names and addresses · vnlogos": "为越南开发：支付 Logo、VietQR、越南盾、姓名和地址 · vnlogos",
+ "Building for Vietnam: payment logos, VietQR, đồng, names, addresses · vnlogos": "为越南开发：支付 Logo、VietQR、越南盾、姓名、地址 · vnlogos",
  "A short guide for teams launching an app or shop in Vietnam: bank and e-wallet logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the 34 provinces after the 2025 merger, and matching card statements to brands. With code.": "一份写给在越南上线应用或店铺的团队的简短指南：银行和电子钱包 Logo、VietQR 码的结构、越南盾的格式、越南人的姓名、2025 年合并后的 34 个省级单位，以及把银行卡流水匹配到品牌。附代码。",
  "Payment logos": "支付 Logo",
  "VietQR": "VietQR",
@@ -1461,5 +1461,9 @@
  "Open GitHub": "打开 GitHub",
  "Glad it helped": "很高兴能帮上忙",
  "vnlogos is free and kept up by one person. A star on GitHub helps others find it.": "vnlogos 免费,由一个人维护。在 GitHub 上加星能帮助更多人找到它。",
- "Star on GitHub": "在 GitHub 上加星"
+ "Star on GitHub": "在 GitHub 上加星",
+ "Tile": "图块",
+ "Icon": "图标",
+ "One line about it, and a direct link": "一句话介绍，外加直达链接",
+ "{0} logos: {1} brands (SVG, PNG) · vnlogos": "{0} Logo：{1} 个品牌（SVG、PNG）· vnlogos"
 }

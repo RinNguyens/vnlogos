@@ -24,7 +24,7 @@
 //   /logos/tech/*.svg    older links to the tech logos, which load from jsDelivr now: a 302 there
 //                        (worker/tech-files.js)
 //   /r/<name>.json       a shadcn registry item for older `npx shadcn add` links, read from its shard in
-//                        /r/_/ (worker/registry-shards.js); /r/studio/* and /r/registry.json stay static
+//                        /r/_/ (worker/registry-shards.js); /r/registry.json stays static
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by hand on /stats/orders/ (worker/sponsor.js)
 //   /api/commission/*    hand-drawn sets ordered on /commission/ (worker/commission.js)

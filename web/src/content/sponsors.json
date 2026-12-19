@@ -1,17 +1,38 @@
 [
   {
     "id": "senui", "name": "SenUI", "kind": "paid", "url": "https://senui.app/", "logo": "/logos/brands/senui.png",
-    "tagline": { "en": "Animated React components and creative labs.", "vi": "Component React có chuyển động và lab sáng tạo." },
+    "tagline": {
+      "en": "Animated React components and creative labs.", "vi": "Component React có chuyển động và lab sáng tạo.",
+      "ko": "애니메이션이 있는 React 컴포넌트와 크리에이티브 랩.",
+      "ja": "動きのある React コンポーネントとクリエイティブラボ。",
+      "zh": "带动效的 React 组件和创意实验室。",
+      "fr": "Des composants React animés et des labos créatifs.",
+      "hi": "ऐनिमेटेड React कंपोनेंट और क्रिएटिव लैब।"
+    },
     "from": "2026-12-10", "to": "2027-01-08"
   },
   {
     "id": "winkuri", "name": "Winkuri", "kind": "paid", "url": "https://winkuri.vercel.app/", "logo": "/sponsor/logos/winkuri.svg", "logoDark": "/sponsor/logos/winkuri-dark.svg",
-    "tagline": { "en": "Living SVG faces for people and animals: they follow your cursor, blink and react.", "vi": "Khuôn mặt SVG sống cho người và động vật: nhìn theo con trỏ, chớp mắt và phản ứng theo cảm xúc." },
+    "tagline": {
+      "en": "Living SVG faces for people and animals: they follow your cursor, blink and react.", "vi": "Khuôn mặt SVG sống cho người và động vật: nhìn theo con trỏ, chớp mắt và phản ứng theo cảm xúc.",
+      "ko": "사람과 동물의 살아 있는 SVG 얼굴: 커서를 따라 보고, 눈을 깜빡이고, 반응합니다.",
+      "ja": "人や動物の生きた SVG の顔。カーソルを目で追い、まばたきし、反応します。",
+      "zh": "人和动物的鲜活 SVG 面孔：目光追随光标，会眨眼，会作出反应。",
+      "fr": "Des visages SVG vivants, humains et animaux : ils suivent le curseur, clignent des yeux et réagissent.",
+      "hi": "इंसानों और जानवरों के जीवंत SVG चेहरे: ये कर्सर को देखते हैं, पलक झपकाते हैं और प्रतिक्रिया देते हैं।"
+    },
     "from": "2026-12-15", "to": "2027-01-13"
   },
   {
     "id": "minkview", "name": "minkview", "kind": "paid", "url": "https://minkview-web.rinchan98-py.workers.dev/", "logo": "/sponsor/logos/minkview.svg",
-    "tagline": { "en": "Website analytics that stores nothing in the browser and shows which traffic sources bring revenue.", "vi": "Phân tích website không lưu gì trong trình duyệt và cho thấy nguồn truy cập nào mang lại doanh thu." },
+    "tagline": {
+      "en": "Website analytics that stores nothing in the browser and shows which traffic sources bring revenue.", "vi": "Phân tích website không lưu gì trong trình duyệt và cho thấy nguồn truy cập nào mang lại doanh thu.",
+      "ko": "브라우저에 아무것도 저장하지 않고, 어떤 유입 경로가 매출을 내는지 보여 주는 웹사이트 분석.",
+      "ja": "ブラウザに何も保存せず、どの流入元が売上につながるかを示すウェブ解析。",
+      "zh": "不在浏览器里存储任何数据、能看出哪些流量来源带来收入的网站分析工具。",
+      "fr": "Une analyse d’audience qui ne stocke rien dans le navigateur et montre quelles sources de trafic rapportent du chiffre d’affaires.",
+      "hi": "वेबसाइट एनालिटिक्स जो ब्राउज़र में कुछ भी सेव नहीं करता और दिखाता है कि कौन-से ट्रैफ़िक स्रोत कमाई लाते हैं।"
+    },
     "from": "2026-12-15", "to": "2027-01-13"
   }
 ]

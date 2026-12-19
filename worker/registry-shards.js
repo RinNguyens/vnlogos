@@ -3,7 +3,7 @@
 // ~2,300 static files, too many for the Workers plan's file limit, so scripts/web-assets.mjs writes
 // them into ~256 shards instead, r/_/<key>.json, each { "<name>": <item>, ... }, and the Worker answers
 // /r/<name>.json from the shard: one fetch from the assets and one parse. The body is the item's
-// JSON.stringify, the same bytes the single file had. /r/studio/*, /r/registry.json and the shards
+// JSON.stringify, the same bytes the single file had. /r/registry.json and the shards
 // themselves stay plain static files (run_worker_first in wrangler.jsonc).
 
 export const SHARD_DIR = "/r/_/";

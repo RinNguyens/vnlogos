@@ -2594,7 +2594,6 @@ test("pages that moved to English paths send old links on, with the rest of the 
   assert.equal(movedPage(new URL(`${SITE}/di-sanx/`)), null, "only whole path segments");
   assert.equal(movedPage(new URL(`${SITE}/logo/di-san/`)), null);
   assert.equal(movedPage(new URL(`${SITE}/logos/global/`)), null, "the new address stays");
-  assert.equal(movedPage(new URL(`${SITE}/studio/li-xi/`)), null, "component pages keep their names");
 });
 
 test("the trailing-slash hop of the static assets is a 301", () => {
@@ -2748,7 +2747,7 @@ test("/r/<name>.json: a registry item from its shard, the same bytes as the file
   const shards = {};
   for (const n of names) (shards[`${SHARD_DIR}${shardKey(n)}.json`] ??= {})[n] = item(n);
   const fetched = [];
-  const files = { "/r/registry.json": '{"name":"vnlogos"}', "/r/studio/marquee.json": '{"name":"marquee"}' };
+  const files = { "/r/registry.json": '{"name":"vnlogos"}' };
   const env = fresh({
     ASSETS: {
       fetch: async (req) => {
@@ -2785,10 +2784,6 @@ test("/r/<name>.json: a registry item from its shard, the same bytes as the file
   assert.equal(await missing.text(), "404 page");
   assert.equal((await get("/r/constructor.json")).status, 404, "only the shard's own names");
 
-  fetched.length = 0;
-  const studio = await get("/r/studio/marquee.json");
-  assert.equal(await studio.text(), '{"name":"marquee"}', "studio items are the static files");
-  assert.deepEqual(fetched, ["/r/studio/marquee.json"], "no shard read for them");
   assert.equal(await (await get("/r/registry.json")).text(), '{"name":"vnlogos"}', "registry.json is the static file");
   fetched.length = 0;
   assert.equal((await get("/r/a/b.json")).status, 404);

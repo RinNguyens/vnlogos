@@ -1,6 +1,6 @@
 // Line icons: 513 entries, kept out of lib/data.ts so pages that don't show them (a logo page, the
-// docs) never download them. Imported by the icon pages, the home page, Tết, Di sản, the palette
-// and the Studio. src/generated/lines.json is written by scripts/web-assets.mjs.
+// docs) never download them. Imported by the icon pages, the home page, Tết, Di sản and the
+// palette. src/generated/lines.json is written by scripts/web-assets.mjs.
 import linesJson from "@/generated/lines.json"
 import { fold, shortProvince, type Item, type Line } from "@/lib/data"
 

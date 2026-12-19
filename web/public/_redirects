@@ -20,3 +20,10 @@
 /vi/tech/youtube/ /vi/logo/youtube/ 301
 /logos/tech/youtube.svg /logos/brands/youtube.png 301
 /logos/tech/youtube-dark.svg /logos/brands/youtube.png 301
+
+# The Studio component pages were taken down (Dec 2026). Old links go to the home page. Studio was
+# only in English and Vietnamese. Its registry items (/r/studio/<id>.json) went with it: a 404.
+/studio / 301
+/studio/* / 301
+/vi/studio /vi/ 301
+/vi/studio/* /vi/ 301

@@ -176,7 +176,7 @@ function Sponsor() {
             <LogoGrid className="grid-cols-2 sm:grid-cols-3 [&>*:nth-child(n+5)]:hidden sm:[&>*:nth-child(n+5)]:flex">
               <SponsorTile preview s={{
                 id: "example", name: t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: "",
-                tagline: { en: "One line about it, and a direct link", vi: "Một dòng giới thiệu, kèm link thẳng" }, from: "", to: "",
+                tagline: { en: t("One line about it, and a direct link", "Một dòng giới thiệu, kèm link thẳng"), vi: "Một dòng giới thiệu, kèm link thẳng" }, from: "", to: "",
               }} />
               {sample.map((entry) => <LogoCard key={entry.e.id} entry={entry} />)}
             </LogoGrid>
