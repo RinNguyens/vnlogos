@@ -1,11 +1,12 @@
 // What the components in vnlogos/react, vnlogos/vue and vnlogos/svelte draw a logo with, by id.
-// scripts/build.mjs injects three tables into dist/draw.js:
+// scripts/build.mjs injects four tables into dist/draw.js:
 //   brandDraw  { id: [name, mark, background, foreground] }    file brands/<id>.png
+//   dishDraw   { id: [name, background] }                      files dishes/<id>.svg, dishes/<id>-seal.svg
 //   lineDraw   { id: name }                                     file lines/<id>.svg
 //   techDraw   { id: [name, flags] }                            files tech/<id>.svg, and -mono.svg when
 //                                                                flags has "m", -dark.svg when it has "d"
-// The entries `brands`, `lines`, `tech` and `getBrand`… give carry much more (sizes, aliases, places,
-// categories, links): five to ten times the bytes, which an app showing one logo should not ship. Each
+// The entries `brands`, `dishes`, `lines`, `tech` and `getBrand`… give carry much more (sizes, aliases,
+// places, descriptions, categories, links): five to ten times the bytes, which an app showing one logo should not ship. Each
 // table is a plain literal, so a bundler keeps only the ones the app's components use. build.mjs
 // checks that every file is named as the functions below rebuild it.
 
@@ -24,6 +25,16 @@ function lookup(table, id, make) {
 export function drawBrand(id) {
   return lookup(brandDraw, id, ([name, mark, background, foreground]) =>
     Object.freeze({ id, name, mark, background, foreground, logo: Object.freeze({ file: `brands/${id}.png` }) }),
+  );
+}
+
+/** Like `getDish(id)`, with only what <DishLogo> needs: { id, name, background, logos: { icon, seal } }. */
+export function drawDish(id) {
+  return lookup(dishDraw, id, ([name, background]) =>
+    Object.freeze({
+      id, name, background,
+      logos: Object.freeze({ icon: { file: `dishes/${id}.svg` }, seal: { file: `dishes/${id}-seal.svg` } }),
+    }),
   );
 }
 

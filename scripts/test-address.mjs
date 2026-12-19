@@ -487,6 +487,7 @@ test("bundles that import only a logo leave the ward list and the other collecti
     // Each logo component, a sign of its full entries in dist/index.js and one of its row in dist/draw.js.
     const kinds = [
       ["BrandTile", /["']?category["']?\s*:\s*["']Convenience["']/, /["']?gs25["']?\s*:\s*\[\s*["']GS25["']/],
+      ["DishLogo", /["']?english["']?\s*:\s*["']Beef noodle soup["']/, /["']pho-bo["']\s*:\s*\[\s*["']Ph/],
       ["LineIcon", /["']?oldProvince["']?\s*:/, /["']khue-van-cac["']\s*:\s*["']/],
       ["TechLogo", /["']?categories["']?\s*:\s*\[\s*["']languages["']/, /["']?python["']?\s*:\s*\[\s*["']Python["']/],
     ];

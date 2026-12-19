@@ -345,6 +345,12 @@ writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands,
     expect("brand", b.id, b.logo?.file, `brands/${b.id}.png`);
     brandDraw[b.id] = [b.name, b.mark, b.background, b.foreground];
   }
+  const dishDraw = {};
+  for (const d of dishes) {
+    expect("dish", d.id, d.logos.icon?.file, `dishes/${d.id}.svg`);
+    expect("dish", d.id, d.logos.seal?.file, `dishes/${d.id}-seal.svg`);
+    dishDraw[d.id] = [d.name, d.background];
+  }
   const lineDraw = {};
   for (const l of lines) {
     expect("line icon", l.id, l.logo?.file, `lines/${l.id}.svg`);
@@ -356,7 +362,7 @@ writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands,
     for (const [v, f] of Object.entries(l.logos)) expect("tech", l.id, f.file, `tech/${l.id}${v === "icon" ? "" : "-" + v}.svg`);
     techDraw[l.id] = [l.name, (l.logos.mono ? "m" : "") + (l.logos.dark ? "d" : "")];
   }
-  const tables = [["brandDraw", brandDraw], ["lineDraw", lineDraw], ["techDraw", techDraw]].map(([n, t]) => `const ${n} = ${JSON.stringify(t)};\n`).join("");
+  const tables = [["brandDraw", brandDraw], ["dishDraw", dishDraw], ["lineDraw", lineDraw], ["techDraw", techDraw]].map(([n, t]) => `const ${n} = ${JSON.stringify(t)};\n`).join("");
   writeFileSync(join(dist, "draw.js"), banner + tables + readFileSync(join(root, "src/draw.js"), "utf8"));
 }
 writeFileSync(

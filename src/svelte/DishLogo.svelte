@@ -4,12 +4,13 @@
   <DishLogo dish="pho-bo" size={48} />  ·  <DishLogo dish="bun-bo-hue" variant="seal" size={96} />
 -->
 <script>
-  import { getDish, logoUrl } from "../index.js";
+  import { logoUrl } from "../index.js";
+  import { drawDish } from "../draw.js";
   import { css, resolve, useBase } from "./shared.js";
 
   let { dish, size = 48, variant = "icon", tile = false, alt, src, baseUrl, style, ...rest } = $props();
   const base = useBase(() => baseUrl);
-  const entry = $derived(resolve(dish, getDish));
+  const entry = $derived(resolve(dish, drawDish));
   const onTile = $derived(tile && variant !== "seal");
 </script>
 

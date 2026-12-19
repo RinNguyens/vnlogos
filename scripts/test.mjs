@@ -160,14 +160,15 @@ for (const file of ["dist/index.js"]) {
 }
 console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
 
-// The components draw brands, line icons and tech logos from dist/draw.js, a fifth to a tenth of the
-// full entries: for every id, the same name, colours and files as getBrand, getLine and getTech give;
+// The components draw brands, dishes, line icons and tech logos from dist/draw.js, a fifth to a tenth
+// of the full entries: for every id, the same name, colours and files as getBrand, getDish, getLine and getTech give;
 // nothing for an id that is not in that list.
 {
   const draw = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
-  const variants = ["icon", "mono", "dark", "color", "other"];
+  const variants = ["icon", "seal", "mono", "dark", "color", "other"];
   const kinds = [
     ["drawBrand", esm.brands, ["name", "mark", "background", "foreground"]],
+    ["drawDish", esm.dishes, ["name", "background"]],
     ["drawLine", esm.lines, ["name"]],
     ["drawTech", esm.tech, ["name"]],
   ];
@@ -181,14 +182,14 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
       assert.equal(get(e.id), d, `${fn} ${e.id}: the same object each time`);
     }
     const ids = new Set(list.map((e) => e.id));
-    for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", "python", "khue-van-cac", "gs25", null, undefined, 1]) {
+    for (const id of ["", "nope", "__proto__", "constructor", "toString", "vcb", "python", "khue-van-cac", "gs25", "pho-bo", null, undefined, 1]) {
       if (!ids.has(id)) assert.equal(get(id), undefined, `${fn}(${String(id)})`);
     }
   }
   const size = (f) => readFileSync(join(pkgDir, f)).length;
-  const full = JSON.stringify([esm.brands, esm.lines, esm.tech]).length;
+  const full = JSON.stringify([esm.brands, esm.dishes, esm.lines, esm.tech]).length;
   assert.ok(size("dist/draw.js") * 4 < full, "dist/draw.js stays a fraction of the entries it stands for");
-  console.log(`ok · dist/draw.js: ${esm.brands.length} brands, ${esm.lines.length} line icons, ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
+  console.log(`ok · dist/draw.js: ${esm.brands.length} brands, ${esm.dishes.length} dishes, ${esm.lines.length} line icons, ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
 }
 
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by

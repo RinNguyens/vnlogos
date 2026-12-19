@@ -1,7 +1,7 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
 import * as React from "react";
-import { banks, getBank, getDish, logoUrl } from "./index.js";
-import { drawBrand, drawLine, drawTech } from "./draw.js";
+import { banks, getBank, logoUrl } from "./index.js";
+import { drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -214,7 +214,7 @@ export function BankMarquee({
  */
 export function DishLogo({ dish, size = 48, variant = "icon", tile = false, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
-  const entry = resolve(dish, getDish);
+  const entry = resolve(dish, drawDish);
   if (!entry) return null;
   const url = src || logoUrl(entry, baseUrl || contextBase, variant);
   const onTile = tile && variant !== "seal";

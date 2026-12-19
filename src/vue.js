@@ -1,6 +1,6 @@
 import { defineComponent, h, inject, nextTick, provide, ref } from "vue";
-import { getBank, getDish, logoUrl } from "./index.js";
-import { drawBrand, drawLine, drawTech } from "./draw.js";
+import { getBank, logoUrl } from "./index.js";
+import { drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -169,7 +169,7 @@ export const DishLogo = /* @__PURE__ */ defineComponent({
   setup(props) {
     const base = useBase(props);
     return () => {
-      const entry = resolve(props.dish, getDish);
+      const entry = resolve(props.dish, drawDish);
       if (!entry) return null;
       const size = props.size;
       const onTile = props.tile && props.variant !== "seal";
