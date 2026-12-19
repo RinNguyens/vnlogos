@@ -111,8 +111,8 @@ for (const { name, title, description, content, dependencies, registryDependenci
   items.push({ name, type: "registry:component", title, description, ...deps, files: [file] });
 }
 for (const [key, shard] of shards) writeFileSync(join(pub, "r", "_", `${key}.json`), JSON.stringify(shard));
-// ---- Studio components (web/src/bits/): each is one self-contained file, served as a registry
-// item at vnlogos.com/r/studio/<id>.json. The first comment line of the file is "Name: what it does".
+// ---- Registry components (web/src/bits/): each is one self-contained file, served as a registry
+// item at vnlogos.com/r/studio/<id>.json, the address it had when the Studio pages showed them. The first comment line of the file is "Name: what it does".
 const bitsDir = join(root, "web/src/bits");
 const bits = existsSync(bitsDir) ? readdirSync(bitsDir).filter((f) => f.endsWith(".tsx")).sort() : [];
 mkdirSync(join(pub, "r", "studio"), { recursive: true });
@@ -125,8 +125,6 @@ for (const f of bits) {
     files: [{ path: `vnlogos/${f}`, type: "registry:component", content }],
   }));
 }
-// Studio pages are prerendered but stay out of the sitemap while the section is a preview.
-const studioPages = ["studio/", "studio/installation/", "studio/tools/", ...bits.map((f) => `studio/${f.replace(/\.tsx$/, "")}/`)];
 // Pages that are built but not ready to be found: prerendered, noindex, out of the sitemap.
 // Sao kê Wrapped waits for real exports from each bank (web/src/routes/{-$lang}/wrapped.tsx).
 // Đặt vẽ riêng (/commission/) waits for Rin's prices: hidden until `open` in web/src/content/commission.json.
@@ -158,7 +156,7 @@ const provincePages = [...new Set(lines.filter((l) => l.region !== "ca-nuoc").ma
 for (const [p, n] of [...techCatPages, ...provincePages]) if (n < 3) thin.add(p);
 
 // ---- Sitemap and robots: every page in English and in Vietnamese, and in Korean, Japanese, Chinese,
-// French and Hindi too but for the paths in web/src/i18n/duo-only.json (Tech, Studio, private pages).
+// French and Hindi too but for the paths in web/src/i18n/duo-only.json (Tech, private pages).
 const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"), "utf8"));
 const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
 const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
@@ -281,6 +279,6 @@ ${entries.join("\n")}
 
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
 writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length }));
-writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, studio: studioPages, hidden: hiddenPages }, null, 2));
+writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);

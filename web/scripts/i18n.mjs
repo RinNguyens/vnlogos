@@ -19,10 +19,10 @@ const SRC = join(ROOT, "src")
 const DICT_LANGS = ["ko", "ja", "zh", "fr", "hi"]
 
 /**
- * The files whose strings the dictionary languages show: everything under src/ but Tech, Studio,
- * the private pages (orders, accounts, payment steps; src/i18n/duo-only.json) and generated code.
+ * The files whose strings the dictionary languages show: everything under src/ but Tech, the
+ * registry components in bits/, the private pages (orders, accounts, payment steps; src/i18n/duo-only.json) and generated code.
  */
-const SKIP = /^(bits\/|generated\/|routeTree|components\/studio\/|routes\/stats|routes\/\{-\$lang\}\/(studio|tech)\/|routes\/\{-\$lang\}\/(order|account|wrapped|sponsor_\.done|sponsor_\.pay|commission_\.pay)\.tsx|routes\/\{-\$lang\}\/heritage\/pay\.tsx|routes\/\{-\$lang\}\/logos\/tech\.tsx|components\/logos\/tech\.ts|components\/site\/sponsor-dashboard\.tsx|lib\/(tech|wrapped|wrapped-card)\.ts)/
+const SKIP = /^(bits\/|generated\/|routeTree|routes\/stats|routes\/\{-\$lang\}\/tech\/|routes\/\{-\$lang\}\/(order|account|wrapped|sponsor_\.done|sponsor_\.pay|commission_\.pay)\.tsx|routes\/\{-\$lang\}\/heritage\/pay\.tsx|routes\/\{-\$lang\}\/logos\/tech\.tsx|components\/logos\/tech\.ts|components\/site\/sponsor-dashboard\.tsx|lib\/(tech|wrapped|wrapped-card)\.ts)/
 export const WIDE_FILES = files([""]).filter((f) => !SKIP.test(f))
 
 function files(paths) {

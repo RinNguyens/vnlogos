@@ -41,7 +41,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "icons" | "heritage" | "payments" | "skills" | "studio" | "docs" | "request" | "sponsor" | ""
+export type Section = "logos" | "icons" | "heritage" | "payments" | "skills" | "docs" | "request" | "sponsor" | ""
 
 export function SiteHeader() {
   const t = useT()
@@ -52,7 +52,7 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const langLinks = useLangLinks()
   const rest = stripLang(pathname)
-  const active: Section = rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/studio/") ? "studio" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
     ["logos", "logos/", t("Logos", "Logo")],
     ["icons", "icons/", t("Icons", "Icon")],

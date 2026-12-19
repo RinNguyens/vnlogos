@@ -2594,7 +2594,7 @@ test("pages that moved to English paths send old links on, with the rest of the 
   assert.equal(movedPage(new URL(`${SITE}/di-sanx/`)), null, "only whole path segments");
   assert.equal(movedPage(new URL(`${SITE}/logo/di-san/`)), null);
   assert.equal(movedPage(new URL(`${SITE}/logos/global/`)), null, "the new address stays");
-  assert.equal(movedPage(new URL(`${SITE}/studio/li-xi/`)), null, "component pages keep their names");
+  assert.equal(movedPage(new URL(`${SITE}/r/studio/li-xi.json`)), null, "registry items keep their names");
 });
 
 test("the trailing-slash hop of the static assets is a 301", () => {
