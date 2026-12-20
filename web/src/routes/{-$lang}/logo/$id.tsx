@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { CodeTabs } from "@/components/site/code"
+import { FamilyChip } from "@/components/logo/family"
 import { AboutPanel, DetailShell, FileRow, HowToUse, MetaChip, MetaId, Near, Panel, PngExport, Rows, Stage, VariantPicker, useLine } from "@/components/logo/detail"
 import { TAB_PATH } from "@/components/logos/catalog"
 import {
@@ -17,7 +18,7 @@ import {
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, REGION, REGION_LONG, REPO, SITE, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, maskVar, sameCompany, svgSrc,
+  CDN, REGION, REGION_LONG, REPO, SITE, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { count, fileText, saveFile } from "@/lib/actions"
@@ -242,11 +243,14 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     : `import { getBank } from "vnlogos";\nimport { BankLogo } from "vnlogos/react";\nimport logo from "vnlogos/${color ? color.file : `banks/${e.id}.png`}";\n\ngetBank("${e.id}");\n<BankLogo bank="${e.id}" height={24} />${roundFile ? `\n<BankLogo bank="${e.id}" variant="round" height={40} />` : ""}`
   const html = color ? `<img src="${CDN}/logos/${color.file}"\n     ${brand ? 'width="44" height="44"' : 'height="24"'} alt="${e.name}">` : ""
 
-  // Around it: the same company first (Vinamilk's other brands), then its category; banks, other banks.
-  const sameCo = brand ? brands.filter((b) => b.id !== e.id && sameCompany(brand, b)) : []
+  // Around it: its ecosystem first (Masan's companies and brands, data/groups.json), then the same
+  // company (Vinamilk's other brands), then its category; banks, other banks.
+  const eco = groupsOf(e.id).at(0)
+  const ecoIds = eco ? groupIds(eco).filter((id) => id !== e.id) : []
+  const sameCo = brand ? brands.filter((b) => b.id !== e.id && sameCompany(brand, b) && !ecoIds.includes(b.id)) : []
   const near: Entry[] = bank
     ? banks.filter((b) => b.id !== e.id && b.logos.color).slice(0, 12).map((b) => ({ kind: "bank", e: b }))
-    : brands.filter((b) => b.category === brand!.category && b.id !== e.id && !sameCo.includes(b)).slice(0, 12).map((b) => ({ kind: "brand", e: b }))
+    : brands.filter((b) => b.category === brand!.category && b.id !== e.id && !sameCo.includes(b) && !ecoIds.includes(b.id)).slice(0, 12).map((b) => ({ kind: "brand", e: b }))
   const tab = brand?.global ? TAB_PATH.global : TAB_PATH.vn
   const tabLabel = brand?.global ? t("Global brands", "Thương hiệu quốc tế") : t("Vietnamese brands", "Thương hiệu Việt Nam")
   const groupHref = `${tab}?cat=${catSlug(group)}`
@@ -288,6 +292,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   ]
   const infoRows: [ReactNode, ReactNode][] = [
     [t("Category", "Danh mục"), <Mini to={groupHref}>{catName(lang, group)}</Mini>],
+    ...(eco ? [[t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>] as [ReactNode, ReactNode]] : []),
     [t("License", "Giấy phép"), <SiteLink to="legal/" className="hover:underline hover:underline-offset-3">{t("Trademark", "Nhãn hiệu")}</SiteLink>],
     [t("Variants", "Biến thể"), String(variants.length || 0)],
     ...(bank ? [[t("One colour", "Một màu"), bank.oneColour ? t("Yes, as a CSS mask", "Có, qua CSS mask") : t("No", "Không")] as [ReactNode, ReactNode]] : []),
@@ -300,8 +305,10 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
       back={[[tabLabel, tab], [catName(lang, group), groupHref]]}
       title={e.name} desc={desc} website={e.website}
       meta={<>
-        <MetaId>{e.id}</MetaId>
-        <MetaChip to={groupHref}>{catName(lang, group)}</MetaChip>
+        {eco ? <FamilyChip group={eco} current={e.id} /> : <>
+          <MetaId>{e.id}</MetaId>
+          <MetaChip to={groupHref}>{catName(lang, group)}</MetaChip>
+        </>}
         {e.verified && <VerifiedMark name={e.name} verified={e.verified} />}
       </>}
       actions={color && <>
@@ -385,6 +392,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
           </Panel>
         )}
 
+        {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={ecoIds.slice(0, 12).map(memberOf)} />}
         <Near title={t("From the same company", "Cùng công ty")} more={catName(lang, group)} to={groupHref} list={sameCo.slice(0, 12).map((b): Entry => ({ kind: "brand", e: b }))} />
         <Near title={bank ? t("Other banks", "Ngân hàng khác") : t(`More in ${catName(lang, group)}`, `Thêm trong ${catName(lang, group)}`)} more={t("See all", "Xem tất cả")} to={groupHref} list={near} />
         <AboutPanel title={t(`About the ${e.name} logo`, `Về logo ${e.name}`)} use={useLine(t, e.id)} note={t(

@@ -1,14 +1,14 @@
 // Home, in three movements. Find: hero, rails, numbers and the browsable library. Explore: the
-// collections past brand logos (a SenUI bento) and the line icons province by province. Use and
-// join: the MCP server for AI editors, the line to paste for each way of using it, what builders
-// said on Facebook and X when it launched, and how to contribute.
+// collections past brand logos (a SenUI bento), the line icons province by province and the
+// ecosystems of the big groups. Use and join: the MCP server for AI editors, what builders said on
+// Facebook and X when it launched, and how to contribute.
 // A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
 import { Contribute } from "@/components/home/contribute"
 import { Collections } from "@/components/home/collections"
-import { BuildLine } from "@/components/home/build-line"
+import { Ecosystems } from "@/components/home/ecosystems"
 import { Hero } from "@/components/home/hero"
 import { Mcp } from "@/components/home/mcp"
 import { Places } from "@/components/home/places"
@@ -58,8 +58,8 @@ function Home() {
       <Browse q={q} setQ={setQ} />
       <Collections />
       <Places />
+      <Ecosystems />
       <Mcp />
-      <BuildLine />
       <Shared />
       <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
         <LotusDivider className="w-full max-w-[520px]" height={34} />
