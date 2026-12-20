@@ -701,3 +701,22 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   }
   console.log(`ok · trademark guards (${removed.length} removed, ${sources.length} sourced companies)`);
 }
+
+// vnlogos.com's _headers: the sandbox policy for a logo opened on its own must reach every logo file and
+// no page. A rule on /logos/* once caught /logos/, /logos/global/ and /logos/tech/, which then loaded
+// with no script, style or picture.
+{
+  const rules = [];
+  for (const line of readFileSync(join(pkgDir, "web/public/_headers"), "utf8").split("\n")) {
+    if (line.startsWith("/")) rules.push({ path: line.trim(), headers: [] });
+    else if (/^\s+\S/.test(line) && rules.length) rules.at(-1).headers.push(line.trim());
+  }
+  const glob = (p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/:\w+/g, "[^/]+")}$`);
+  const sandboxed = rules.filter((r) => r.headers.some((h) => /^content-security-policy:.*\bsandbox\b/i.test(h))).map((r) => glob(r.path));
+  const generated = join(pkgDir, "web/src/generated/pages.json");
+  const pages = new Set(["", "logos/", "logos/global/", "logos/tech/", ...(existsSync(generated) ? JSON.parse(readFileSync(generated, "utf8")).pages : [])]);
+  for (const p of pages) assert.ok(!sandboxed.some((re) => re.test(`/${p}`)), `web/public/_headers: the sandbox policy would cover the page /${p}`);
+  const logoFiles = [...esm.banks.flatMap((b) => Object.values(b.logos)), ...esm.brands.map((b) => b.logo), ...esm.dishes.flatMap((d) => Object.values(d.logos)), ...esm.lines.map((l) => l.logo)].filter(Boolean);
+  for (const f of logoFiles) assert.ok(sandboxed.some((re) => re.test(`/logos/${f.file}`)), `web/public/_headers: no sandbox policy for /logos/${f.file}`);
+  console.log(`ok · _headers sandbox: ${logoFiles.length} logo files covered, ${pages.size} pages left alone`);
+}
