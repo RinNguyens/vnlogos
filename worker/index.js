@@ -55,6 +55,7 @@ import { registryItem } from "./registry-shards.js";
 import { techRedirect } from "./tech-files.js";
 import { ordersAdmin } from "./orders-admin.js";
 import { countEmbed, usedbyAdmin, usedbyCron } from "./usedby.js";
+import { publicJson } from "./public-json.js";
 
 const DATASET = "vnlogos_events";
 const PKG = "vnlogos";
@@ -560,12 +561,9 @@ async function zoneTraffic(env, days) {
   }));
 }
 
-// Public numbers. Cached at the edge for 10 minutes.
-const pub = async (u) => {
-  const r = await fetch(u, { cf: { cacheTtl: 600, cacheEverything: true }, headers: { "user-agent": "vnlogos-stats" } });
-  if (!r.ok) throw new Error(`${new URL(u).host} ${r.status}`);
-  return r.json();
-};
+// Public numbers: good answers cached at the edge for 10 minutes, a rate limit retried once, then
+// the last good copy (worker/public-json.js).
+const pub = (u) => publicJson(u);
 async function jsdelivr(days) {
   const period = { 1: "day", 7: "week", 30: "month", 90: "quarter" }[days];
   const base = `https://data.jsdelivr.com/v1/stats/packages/npm/${PKG}`;
@@ -587,15 +585,14 @@ async function jsdelivr(days) {
 // npm counts a UTC day only after it ends, often hours later, and the range API returns 0 for the
 // days it has not counted yet. The last-day point says which day it counted last; later days are dropped.
 async function npm(days) {
-  const opts = { cf: { cacheTtl: 600 } };
   const [r, last] = await Promise.all([
-    fetch(`https://api.npmjs.org/downloads/range/${since(days)}:${new Date().toISOString().slice(0, 10)}/${PKG}`, opts).then((x) => x.json()),
-    fetch(`https://api.npmjs.org/downloads/point/last-day/${PKG}`, opts).then((x) => x.json()).catch(() => ({})),
+    pub(`https://api.npmjs.org/downloads/range/${since(days)}:${new Date().toISOString().slice(0, 10)}/${PKG}`),
+    pub(`https://api.npmjs.org/downloads/point/last-day/${PKG}`).catch(() => ({})),
   ]);
   if (r.error) return { total: 0, daily: [], note: r.error };
   const through = /^\d{4}-\d{2}-\d{2}$/.test(last.end) ? last.end : undefined;
   const daily = (r.downloads || []).filter((x) => !through || x.day <= through).map((x) => ({ d: x.day, n: x.downloads }));
-  return { total: daily.reduce((s, x) => s + x.n, 0), daily, through };
+  return { total: daily.reduce((s, x) => s + x.n, 0), daily, through, ...(r.stale ? { stale: r.stale } : {}) };
 }
 async function github(env) {
   if (!env.GITHUB_TOKEN) return { note: "Set the GITHUB_TOKEN secret (fine-grained, this repository, Administration: read) to see repository traffic" };

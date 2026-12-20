@@ -160,7 +160,7 @@ function Dashboard({ data, days }: { data: Stats; days: number }) {
     { k: "link", label: "Copy link / màu", unit: "lượt", color: C.link, data: link, ok: !evErr, sub: "link CDN, mã màu, đoạn mã", error: evErr },
     { k: "dl", label: "Tải về", unit: "lượt", color: C.dl, data: dl, ok: !evErr, sub: "file SVG / PNG", error: evErr },
     { k: "cdn", label: "jsDelivr", unit: "lượt tải", color: C.cdn, data: cdnDays, ok: !failed(cdn), sub: failed(cdn) ? "lỗi" : upTo(cdn) || "cdn.jsdelivr.net", error: failed(cdn) ? cdn.error : "" },
-    { k: "npm", label: "npm", unit: "lượt tải", color: C.npm, data: npmDays, ok: !failed(npm) && !npm.note, sub: failed(npm) ? "lỗi" : npm.note ? "npm chưa có số" : upTo(npm) || "npmjs.com", error: failed(npm) ? npm.error : "" },
+    { k: "npm", label: "npm", unit: "lượt tải", color: C.npm, data: npmDays, ok: !failed(npm) && !npm.note, sub: failed(npm) ? "lỗi" : npm.note ? "npm chưa có số" : npm.stale ? `${upTo(npm)}, số lưu lúc ${new Date(npm.stale).toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" })}` : upTo(npm) || "npmjs.com", error: failed(npm) ? npm.error : "" },
   ]
   const dates = views.map((d) => d.d)
   const totalOf = (k: string) => sum(metrics.find((m) => m.k === k)!.data)
