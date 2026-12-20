@@ -1,5 +1,5 @@
 // The stats page's last four figures, from the "vnlogos v2" board: where the page views come from
-// (Fig. 10, a choropleth with the 10 first countries and their flags), the most viewed pages
+// (Fig. 10, a choropleth and every country with its flag, in a list that scrolls), the most viewed pages
 // (Fig. 11), the referrers grouped by kind (Fig. 12) and the repository's GitHub traffic (Fig. 13).
 // Page views, referrers and countries are the site's own events (/stats/api); GitHub keeps 14 days.
 import { useEffect, useMemo, useState, type ReactNode } from "react"
@@ -15,6 +15,16 @@ export function cname(k: string) {
   if (SHORT[k]) return SHORT[k]
   try { region ||= new Intl.DisplayNames(["vi"], { type: "region" }) } catch { /* old browser */ }
   return (k && k !== "?" && region?.of(k)) || "Không rõ"
+}
+
+/** A real ISO country: Cloudflare marks unknown as XX and Tor as T1, and an empty country is "?". */
+const known = (k: string) => /^[A-Z]{2}$/.test(k) && k !== "XX" && k !== "T1"
+/** Countries by views, most first (ties by name); every unknown origin merged into one "?" row at the end. */
+export function orderCountries(rows: Row[]): Row[] {
+  const m = new Map<string, number>()
+  for (const r of rows) { const k = known(r.k) ? r.k : "?"; m.set(k, (m.get(k) || 0) + r.n) }
+  const out = [...m].filter(([k]) => k !== "?").map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n || cname(a.k).localeCompare(cname(b.k), "vi"))
+  return m.has("?") ? [...out, { k: "?", n: m.get("?") ?? 0 }] : out
 }
 
 /** A count on a log scale from 1 to the largest, as the map's ramp: pale, coral, vermilion, oxblood. */
@@ -85,7 +95,7 @@ export function Geo({ data }: { data: Stats }) {
         desc={<>Lượt xem trang trên vnlogos.com theo quốc gia, trang và nguồn dẫn tới, {range}. <span className="hidden sm:inline">Rê chuột lên một nước hay một dòng để xem số.</span><span className="sm:hidden">Chạm một nước hay một dòng để xem số.</span></>}>
         <Seg value={gp} onChange={setGp} label="Khoảng ngày của phần này" options={[["7", "7 ngày"], ["all", "Từ ra mắt"]]} />
       </Head>
-      {G.countries.length ? <Countries key={gp} rows={G.countries} views={views} /> : <p className="text-sm text-muted-foreground">Chưa có lượt xem nào trong khoảng này.</p>}
+      {G.countries.length ? <Countries key={gp} rows={orderCountries(G.countries)} views={views} /> : <p className="text-sm text-muted-foreground">Chưa có lượt xem nào trong khoảng này.</p>}
       <div className="grid gap-6 lg:grid-cols-2">
         <Pages key={`p${gp}`} rows={G.pages} views={views} range={range} />
         <Refs key={`r${gp}`} rows={G.refs} views={views} />
@@ -112,7 +122,7 @@ function Countries({ rows, views }: { rows: Row[]; views: number }) {
   const set = (k: string) => () => { if (by.has(k)) setHi(k) }
   const chips: { code?: string; big: string; text: string; red?: boolean }[] = [
     vn ? { code: "VN", big: pct1(vn.n, views), text: "lượt xem từ Việt Nam", red: true } : { code: rows[0].k, big: pct1(rows[0].n, views), text: `lượt xem từ ${cname(rows[0].k)}`, red: true },
-    { big: fmt(rows[0].k === "VN" ? abroad : views - (vn?.n ?? 0)), text: `lượt xem từ ${rows.length - 1} nước khác trong top ${rows.length}` },
+    { big: fmt(rows[0].k === "VN" ? abroad : views - (vn?.n ?? 0)), text: `lượt xem từ ${rows.filter((r) => known(r.k)).length - 1} nước khác` },
     ...(second ? [{ code: second.k, big: cname(second.k), text: `đứng thứ hai, ${fmt(second.n)} lượt (${pct1(second.n, views)})` }] : []),
   ]
   const paths = (inset: boolean) => map.countries.map((c, i) => {
@@ -181,7 +191,7 @@ function Countries({ rows, views }: { rows: Row[]; views: number }) {
           )}
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1.5 pt-3 text-xs" style={{ color: "var(--sv-ink-3)" }}>
             <span className="flex flex-1 items-center gap-2.5 sm:flex-none"><span className="sv-mono">1</span><span className="h-2 flex-1 rounded-full sm:w-44 sm:flex-none" style={{ background: "linear-gradient(90deg, var(--sv-map-lo), var(--sv-map-mid) 45%, var(--sv-red) 80%, var(--sv-heat-hi))" }} /><span className="sv-mono">{fmt(max)}</span><span>lượt xem, thang log</span></span>
-            <span className="hidden items-center gap-2 sm:flex"><span className="size-3 rounded-[3px]" style={{ background: "var(--sv-map-none)" }} />ngoài {rows.length} nước đầu hoặc chưa có lượt xem</span>
+            <span className="hidden items-center gap-2 sm:flex"><span className="size-3 rounded-[3px]" style={{ background: "var(--sv-map-none)" }} />chưa có lượt xem</span>
           </div>
         </div>
         <div className="flex items-center gap-2.5 rounded-xl px-3.5 py-3 md:hidden" style={{ background: "var(--sv-tip)", color: "var(--sv-tip-ink)" }} aria-live="polite">
@@ -191,20 +201,23 @@ function Countries({ rows, views }: { rows: Row[]; views: number }) {
         </div>
       </div>
       <div className="sv-card grid gap-1 p-2 sm:p-4.5">
-        <div className="hidden items-baseline justify-between px-1.5 pb-2.5 sm:flex"><strong className="text-[15px]">{Math.min(10, rows.length)} nước đầu</strong><span className="sv-mono text-[11px] text-muted-foreground">lượt xem · tỉ lệ</span></div>
-        {rows.slice(0, 10).map((r, i) => (
+        <div className="flex items-baseline justify-between px-1.5 pt-1.5 pb-2.5 sm:pt-0"><strong className="text-[15px]">{rows.filter((r) => known(r.k)).length} quốc gia</strong><span className="sv-mono text-[11px] text-muted-foreground">lượt xem · tỉ lệ</span></div>
+        {/* Every country; the list scrolls inside the card, the 10 first in view. */}
+        <div className="sv-scroll -mr-1 grid max-h-[400px] content-start gap-1 overflow-y-auto overscroll-contain pr-1 sm:max-h-[456px]" tabIndex={0} aria-label="Lượt xem theo quốc gia">
+        {rows.map((r, i) => (
           <button key={r.k} type="button" onMouseEnter={set(r.k)} onClick={set(r.k)}
             className="grid grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-x-2.5 gap-y-1 rounded-[10px] px-2 py-2.5 text-left transition-colors sm:py-2"
             style={{ background: r.k === pick ? "var(--sv-sunk)" : "transparent" }}>
-            <span className="sv-mono text-[11px] text-muted-foreground">{i + 1}</span>
+            <span className="sv-mono text-[11px] text-muted-foreground">{known(r.k) ? i + 1 : "–"}</span>
             <span className="flex min-w-0 items-center gap-2.5"><Flag code={r.k} /><span className="truncate text-sm font-medium">{cname(r.k)}</span></span>
             <span className="sv-mono text-right text-xs sm:text-[12.5px]">{fmt(r.n)} <span className="text-muted-foreground">{pct1(r.n, views)}</span></span>
             <span />
             <span className="col-span-2 h-1 overflow-hidden rounded-full" style={{ background: "var(--sv-sunk)" }}>
-              <span className="sv-grow block h-full rounded-full" style={{ width: `${Math.max(1.5, (r.n / max) * 100)}%`, background: heat(r.n, max), animationDelay: `${i * 45}ms` }} />
+              <span className="sv-grow block h-full rounded-full" style={{ width: `${Math.max(1.5, (r.n / max) * 100)}%`, background: heat(r.n, max), animationDelay: `${Math.min(i, 12) * 45}ms` }} />
             </span>
           </button>
         ))}
+        </div>
       </div>
     </div>
   )

@@ -224,7 +224,7 @@ function Board({ data, loading }: { data: Stats; loading: boolean }) {
 
       <section className="grid gap-5 pt-9 text-[13px] leading-relaxed sm:grid-cols-2 sm:gap-7 lg:grid-cols-4" style={{ color: "var(--sv-ink-3)" }}>
         <p><B>Nguồn.</B> Lượt tải gói, băng thông, phiên bản và từng file: data.jsdelivr.com{!failed(cdn) ? `, kỳ ${cdnWindow(cdn).replace(/^trong /, "")}` : ""}. npm: api.npmjs.org. PyPI: pypistats.org, không tính mirror. Ngày phát hành: registry.npmjs.org. Sao, fork và lưu lượng repo (14 ngày): API của GitHub.</p>
-        <p><B>Sự kiện trên site.</B> Lượt xem, copy và tải đếm trên vnlogos.com theo ngày UTC, tới hết hôm qua. Quốc gia, trang và nguồn truy cập là 20 nước, 30 trang và 20 nguồn đầu theo lượt xem. Khách là số IP khác nhau Cloudflare đếm mỗi ngày, kể cả bot, nên cộng lại lớn hơn số người.</p>
+        <p><B>Sự kiện trên site.</B> Lượt xem, copy và tải đếm trên vnlogos.com theo ngày UTC, tới hết hôm qua. Quốc gia là mọi nước có lượt xem; trang và nguồn truy cập là 30 trang và 20 nguồn đầu. Khách là số IP khác nhau Cloudflare đếm mỗi ngày, kể cả bot, nên cộng lại lớn hơn số người.</p>
         <p><B>Cách đếm theo logo.</B> jsDelivr trả 100 file đầu cho mỗi phiên bản. Số theo logo cộng sáu phiên bản được tải nhiều nhất và gộp SVG, PNG, bản một màu của cùng logo, nên nhỏ hơn tổng của cả gói. Những ngày nguồn chưa đếm hiện là “chưa có số”, không phải 0.</p>
         <p><B>Biểu đồ.</B> Toán của bklit UI: curveMonotoneX và curveBumpX của d3-shape, scaleBand và scaleLinear của d3-scale, hiện ra trong 1.100 ms theo cubic-bezier(0.85, 0, 0.15, 1). Bản đồ: world-atlas 110m, Equal Earth của d3-geo. Quốc kỳ: flag-icons. Bật Giảm chuyển động thì mọi hình đứng yên.</p>
       </section>
@@ -238,9 +238,9 @@ const cdnWindow = (cdn: Cdn) => `trong ${({ day: "1 ngày", week: "7 ngày", mon
 function SectionNav() {
   const links = [["tong-quan", "Tổng quan"], ["theo-ngay", "Theo ngày"], ["doc-nhanh", "Đọc nhanh"], ["top-10", "Top 10"], ["phien-ban", "Phiên bản"], ["dinh-dang", "Định dạng"], ["lich", "Lịch"], ["bang-thong", "Băng thông"], ["tren-site", "Trên site"], ["kenh", "Các kênh"], ["ban-do", "Bản đồ"], ["trang-xem", "Trang xem nhiều"], ["nguon-truy-cap", "Nguồn truy cập"], ["github", "GitHub"]]
   return (
-    <nav aria-label="Các phần" className="sticky top-0 z-20 -mx-4 flex gap-1.5 overflow-x-auto border-y px-4 py-2.5 backdrop-blur-md [scrollbar-width:none] sv-rule sm:mx-0 sm:gap-0 sm:px-0 sm:py-2" style={{ background: "color-mix(in srgb, var(--sv-paper) 92%, transparent)" }}>
+    <nav aria-label="Các phần" className="sticky top-0 z-20 -mx-4 flex gap-1.5 overflow-x-auto border-y px-4 py-2.5 backdrop-blur-md [scrollbar-width:none] sv-rule sm:mx-0 sm:gap-0 sm:px-0 sm:py-2 lg:justify-between" style={{ background: "color-mix(in srgb, var(--sv-paper) 92%, transparent)" }}>
       {links.map(([id, l]) => (
-        <a key={id} href={`#${id}`} className="shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-colors sv-rule hover:bg-[color:var(--sv-soft)] sm:rounded-lg sm:border-0 sm:px-2.5 sm:text-[13px] xl:px-3 xl:text-sm" style={{ color: "var(--sv-ink-3)" }}>{l}</a>
+        <a key={id} href={`#${id}`} className="shrink-0 rounded-full border px-3.5 py-1.5 text-[13px] whitespace-nowrap transition-colors sv-rule hover:bg-[color:var(--sv-soft)] sm:rounded-lg sm:border-0 sm:px-2.5 lg:px-[3px] lg:text-[12.5px] xl:px-2 xl:text-sm" style={{ color: "var(--sv-ink-3)" }}>{l}</a>
       ))}
     </nav>
   )
