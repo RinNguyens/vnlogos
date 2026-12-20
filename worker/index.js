@@ -390,10 +390,16 @@ npx wrangler@4 secret put STATS_PASSWORD</pre>
 }
 
 // ---------- Numbers ----------
+// Days since launch, today included: what days=all asks for.
+const sinceLaunch = () => Math.max(1, Math.floor((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 864e5) + 1);
 async function stats(url, env) {
-  const days = [1, 7, 30, 90].includes(+url.searchParams.get("days")) ? +url.searchParams.get("days") : 30;
+  const q = url.searchParams.get("days");
+  const days = q === "all" ? Math.min(365, sinceLaunch()) : [1, 7, 30, 90].includes(+q) ? +q : 30;
   if (env.STATS_DEV === "1" && !env.CF_API_TOKEN) return json(sample(days));
-  const parts = { events: siteEvents(env, days), zone: zoneTraffic(env, days), cdn: jsdelivr(days), npm: npm(days), github: github(env) };
+  const parts = {
+    events: siteEvents(env, days), zone: zoneTraffic(env, days), cdn: jsdelivr(days), npm: npm(days), github: github(env),
+    pypi: pypi(days), releases: releases(),
+  };
   const out = { days, launch: LAUNCH, generated: new Date().toISOString() };
   const done = await Promise.allSettled(Object.values(parts));
   Object.keys(parts).forEach((k, i) => (out[k] = done[i].status === "fulfilled" ? done[i].value : { error: String(done[i].reason?.message || done[i].reason) }));
@@ -528,19 +534,33 @@ async function siteEvents(env, days, dailyOnly = false) {
   const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${hours}' HOUR`;
   const N = "SUM(_sample_interval)";
   if (dailyOnly) return { daily: (await sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n ${W} GROUP BY d, a ORDER BY d`)).map((x) => ({ d: String(x.d).slice(0, 10), a: x.a, n: num(x.n) })) };
-  const [daily, items, pages, refs, countries] = await Promise.all([
+  // Pages, referrers and countries by page view, for the period and for its last 7 days.
+  const where = (w) => [
+    sql(`SELECT blob3 AS p, ${N} AS n ${w} AND blob1 = 'view' GROUP BY p ORDER BY n DESC LIMIT 30`),
+    sql(`SELECT blob4 AS r, ${N} AS n ${w} AND blob1 = 'view' AND blob4 != '' GROUP BY r ORDER BY n DESC LIMIT 20`),
+    sql(`SELECT blob5 AS c, ${N} AS n ${w} AND blob1 = 'view' GROUP BY c ORDER BY n DESC LIMIT 20`),
+    sql(`SELECT ${N} AS n ${w} AND blob1 = 'view'`),
+  ];
+  const W7 = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${Math.min(hours, 7 * 24)}' HOUR`;
+  const [daily, items, ...lists] = await Promise.all([
     sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n ${W} GROUP BY d, a ORDER BY d`),
     sql(`SELECT blob2 AS id, blob1 AS a, ${N} AS n ${W} AND blob2 != '' GROUP BY id, a ORDER BY n DESC LIMIT 3000`),
-    sql(`SELECT blob3 AS p, ${N} AS n ${W} AND blob1 = 'view' GROUP BY p ORDER BY n DESC LIMIT 30`),
-    sql(`SELECT blob4 AS r, ${N} AS n ${W} AND blob1 = 'view' AND blob4 != '' GROUP BY r ORDER BY n DESC LIMIT 20`),
-    sql(`SELECT blob5 AS c, ${N} AS n ${W} AND blob1 = 'view' GROUP BY c ORDER BY n DESC LIMIT 20`),
+    ...where(W), ...(days > 7 ? where(W7) : []),
   ]);
-  return {
-    daily: daily.map((x) => ({ d: String(x.d).slice(0, 10), a: x.a, n: num(x.n) })),
-    items: items.map((x) => ({ id: x.id, a: x.a, n: num(x.n) })),
+  const shape = ([pages, refs, countries, views]) => ({
+    views: num(views[0]?.n),
     pages: pages.map((x) => ({ k: x.p, n: num(x.n) })),
     refs: refs.map((x) => ({ k: x.r, n: num(x.n) })),
     countries: countries.map((x) => ({ k: x.c || "?", n: num(x.n) })),
+  });
+  const all = shape(lists.slice(0, 4));
+  return {
+    daily: daily.map((x) => ({ d: String(x.d).slice(0, 10), a: x.a, n: num(x.n) })),
+    items: items.map((x) => ({ id: x.id, a: x.a, n: num(x.n) })),
+    ...all,
+    // Since when these lists count: the period's first hour, never before launch.
+    from: new Date(Date.now() - hours * 36e5).toISOString(),
+    week: days > 7 ? shape(lists.slice(4)) : all,
   };
 }
 
@@ -550,7 +570,7 @@ async function zoneTraffic(env, days) {
   const auth = { authorization: `Bearer ${env.CF_API_TOKEN}`, "content-type": "application/json" };
   zoneId ||= env.CF_ZONE_ID || (await (await fetch(`https://api.cloudflare.com/client/v4/zones?name=${ZONE}`, { headers: auth })).json()).result?.[0]?.id;
   if (!zoneId) throw new Error("Zone not found: give the token Zone › Zone › Read, or set CF_ZONE_ID");
-  const query = `query($z:String!,$a:Date!,$b:Date!){viewer{zones(filter:{zoneTag:$z}){httpRequests1dGroups(limit:100,filter:{date_geq:$a,date_leq:$b},orderBy:[date_ASC]){dimensions{date}sum{requests pageViews bytes}uniq{uniques}}}}}`;
+  const query = `query($z:String!,$a:Date!,$b:Date!){viewer{zones(filter:{zoneTag:$z}){httpRequests1dGroups(limit:400,filter:{date_geq:$a,date_leq:$b},orderBy:[date_ASC]){dimensions{date}sum{requests pageViews bytes}uniq{uniques}}}}}`;
   const r = await fetch("https://api.cloudflare.com/client/v4/graphql", {
     method: "POST", headers: auth, body: JSON.stringify({ query, variables: { z: zoneId, a: since(days - 1), b: new Date().toISOString().slice(0, 10) } }),
   });
@@ -564,23 +584,45 @@ async function zoneTraffic(env, days) {
 // Public numbers: good answers cached at the edge for 10 minutes, a rate limit retried once, then
 // the last good copy (worker/public-json.js).
 const pub = (u) => publicJson(u);
+// jsDelivr's periods are fixed: the smallest that holds the days asked for. Its totals then count
+// only from the first day asked for (and never before launch), so they match the daily numbers.
 async function jsdelivr(days) {
-  const period = { 1: "day", 7: "week", 30: "month", 90: "quarter" }[days];
+  const period = days <= 1 ? "day" : days <= 7 ? "week" : days <= 30 ? "month" : days <= 90 ? "quarter" : "year";
   const base = `https://data.jsdelivr.com/v1/stats/packages/npm/${PKG}`;
   const [sum, versions] = await Promise.all([pub(`${base}?period=${period}`), pub(`${base}/versions?period=${period}`)]);
-  const top = versions.filter((v) => v.hits?.total > 0).slice(0, 4);
+  const used = versions.filter((v) => v.hits?.total > 0);
+  // Files of the six most used versions: jsDelivr gives the first 100 of each.
   const files = new Map();
-  for (const list of await Promise.all(top.map((v) => pub(`${base}@${v.version}/files?period=${period}&limit=100`))))
+  for (const list of await Promise.all(used.slice(0, 6).map((v) => pub(`${base}@${v.version}/files?period=${period}&limit=100`))))
     for (const f of list) files.set(f.name, (files.get(f.name) || 0) + num(f.hits?.total));
-  const daily = Object.entries(sum.hits?.dates || {}).filter(([d]) => d >= LAUNCH).map(([d, n]) => ({ d, n: num(n) }));
+  const first = since(days - 1);
+  const daysOf = (dates) => Object.entries(dates || {}).filter(([d]) => d >= first).map(([d, n]) => ({ d, n: num(n) }));
+  const daily = daysOf(sum.hits?.dates);
+  const bytes = daysOf(sum.bandwidth?.dates);
   return {
-    total: num(sum.hits?.total),
+    total: daily.reduce((s, x) => s + x.n, 0),
     daily,
     // jsDelivr publishes a day's numbers 48 hours late, so its window ends two days back.
     through: daily.at(-1)?.d,
-    versions: top.map((v) => ({ k: v.version, n: num(v.hits.total) })),
+    // Bytes sent each day, and the package's rank among npm packages on jsDelivr (hits, bytes).
+    bandwidth: { total: bytes.reduce((s, x) => s + x.n, 0), daily: bytes, rank: sum.bandwidth?.typeRank ?? null },
+    rank: sum.hits?.typeRank ?? null,
+    period,
+    versions: used.map((v) => ({ k: v.version, n: num(v.hits.total) })),
     files: [...files].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n),
   };
+}
+// PyPI downloads a day, without mirrors (pypistats.org counts a day once it ends).
+async function pypi(days) {
+  const j = await pub(`https://pypistats.org/api/packages/${PKG}/overall?mirrors=false`);
+  const first = since(days - 1);
+  const daily = (j.data || []).filter((x) => x.category === "without_mirrors" && x.date >= first).map((x) => ({ d: x.date, n: num(x.downloads) })).sort((a, b) => (a.d < b.d ? -1 : 1));
+  return { total: daily.reduce((s, x) => s + x.n, 0), daily, through: daily.at(-1)?.d };
+}
+// When each version went up on npm, for the release marks on the charts. Pre-releases are left out.
+async function releases() {
+  const j = await pub(`https://registry.npmjs.org/${PKG}`);
+  return Object.entries(j.time || {}).filter(([v]) => /^\d+\.\d+\.\d+$/.test(v)).map(([k, at]) => ({ k, at })).sort((a, b) => (a.at < b.at ? -1 : 1));
 }
 // npm counts a UTC day only after it ends, often hours later, and the range API returns 0 for the
 // days it has not counted yet. The last-day point says which day it counted last; later days are dropped.
@@ -596,11 +638,15 @@ async function npm(days) {
 }
 async function github(env) {
   if (!env.GITHUB_TOKEN) return { note: "Set the GITHUB_TOKEN secret (fine-grained, this repository, Administration: read) to see repository traffic" };
-  const gh = (p) => fetch(`https://api.github.com/repos/${REPO}/${p}`, { headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "vnlogos-stats" } })
+  const gh = (p) => fetch(`https://api.github.com/repos/${REPO}${p ? `/${p}` : ""}`, { headers: { authorization: `Bearer ${env.GITHUB_TOKEN}`, accept: "application/vnd.github+json", "user-agent": "vnlogos-stats" } })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`GitHub ${r.status}`))));
-  const [views, clones, paths, refs] = await Promise.all([gh("traffic/views"), gh("traffic/clones"), gh("traffic/popular/paths"), gh("traffic/popular/referrers")]);
+  const [views, clones, paths, refs, repo] = await Promise.all([gh("traffic/views"), gh("traffic/clones"), gh("traffic/popular/paths"), gh("traffic/popular/referrers"), gh("").catch(() => ({}))]);
+  const day = (list) => (list || []).map((x) => ({ d: String(x.timestamp).slice(0, 10), n: num(x.count), people: num(x.uniques) }));
   return {
-    views: views.count, uniques: views.uniques, clones: clones.count,
+    views: views.count, uniques: views.uniques, clones: clones.count, cloners: clones.uniques,
+    // GitHub keeps 14 days: one row a day, with the people (accounts, or for clones, machines) that day.
+    viewsDaily: day(views.views), clonesDaily: day(clones.clones),
+    stars: repo.stargazers_count ?? null, forks: repo.forks_count ?? null,
     paths: paths.map((x) => ({ k: x.path, n: x.count })), refs: refs.map((x) => ({ k: x.referrer, n: x.count })),
   };
 }
@@ -613,13 +659,25 @@ function sample(days) {
   const dates = Array.from({ length: days }, (_, i) => new Date(Date.now() - (days - 1 - i) * 864e5).toISOString().slice(0, 10));
   const daily = dates.flatMap((d, i) => [{ d, a: "view", n: Math.round(80 + i * 3 + rnd() * 60) }, { d, a: "copy-svg", n: Math.round(6 + rnd() * 14) }, { d, a: "download", n: Math.round(3 + rnd() * 8) }, { d, a: "copy-url", n: Math.round(rnd() * 5) }]);
   const items = ids.flatMap((id, i) => [{ id, a: "view", n: Math.round((400 - i * 28) * (0.6 + rnd())) }, { id, a: "copy-svg", n: Math.round((60 - i * 4) * rnd()) }, { id, a: "download", n: Math.round((40 - i * 3) * rnd()) }]);
+  const lists = {
+    views: 3200, pages: [{ k: "/", n: 1800 }, { k: "/logo/vcb/", n: 420 }, { k: "/icons/", n: 380 }, { k: "/vi/", n: 300 }, { k: "/docs/", n: 210 }],
+    refs: [{ k: "github.com", n: 220 }, { k: "www.google.com", n: 160 }, { k: "facebook.com", n: 40 }, { k: "chatgpt.com", n: 30 }],
+    countries: [{ k: "VN", n: 2400 }, { k: "US", n: 210 }, { k: "SG", n: 90 }, { k: "JP", n: 40 }, { k: "FR", n: 20 }],
+  };
+  const cdnDays = dates.slice(0, -2).map((d) => ({ d, n: Math.round(rnd() * 60) }));
   return {
     days, generated: new Date().toISOString(), sample: true,
-    events: { daily, items, pages: [{ k: "/", n: 1800 }, { k: "/logo/vcb/", n: 420 }, { k: "/icons/", n: 380 }, { k: "/vi/", n: 300 }, { k: "/docs/", n: 210 }],
-      refs: [{ k: "github.com", n: 220 }, { k: "www.google.com", n: 160 }, { k: "facebook.com", n: 40 }], countries: [{ k: "VN", n: 2400 }, { k: "US", n: 210 }, { k: "SG", n: 90 }, { k: "JP", n: 40 }] },
+    pypi: { total: 90, daily: dates.slice(0, -1).map((d) => ({ d, n: Math.round(rnd() * 8) })), through: dates.at(-2) },
+    releases: [{ k: "0.1.0", at: `${dates[0]}T10:00:00Z` }, { k: "0.1.1", at: `${dates[Math.floor(days / 2)]}T10:00:00Z` }],
+    events: { daily, items, ...lists, from: new Date(Date.now() - days * 864e5).toISOString(), week: lists },
     zone: dates.map((d, i) => ({ d, requests: 3000 + i * 90, pageViews: 300 + i * 9, bytes: 9e7 + i * 1e6, uniques: Math.round(120 + i * 4 + rnd() * 40) })),
-    cdn: { total: 940, daily: dates.slice(0, -1).map((d) => ({ d, n: Math.round(rnd() * 60) })), through: dates.at(-2), versions: [{ k: "0.1.1", n: 900 }, { k: "0.1.0", n: 40 }], files: [{ k: "/logos/banks/vcb.png", n: 310 }, { k: "/logos/brands/grab.png", n: 190 }, { k: "/logos/lines/trang-an.svg", n: 80 }] },
+    cdn: { total: cdnDays.reduce((s, x) => s + x.n, 0), daily: cdnDays, through: dates.at(-3), rank: 12000, period: "month",
+      bandwidth: { total: cdnDays.reduce((s, x) => s + x.n * 9000, 0), daily: cdnDays.map((x) => ({ d: x.d, n: x.n * 9000 })), rank: 16000 },
+      versions: [{ k: "0.1.1", n: 900 }, { k: "0.1.0", n: 40 }], files: [{ k: "/logos/banks/vcb.png", n: 310 }, { k: "/logos/brands/grab.png", n: 190 }, { k: "/logos/tech/npm.svg", n: 120 }, { k: "/logos/banks/vcb-mono.svg", n: 30 }, { k: "/logos/lines/trang-an.svg", n: 80 }] },
     npm: { total: 132, daily: dates.slice(0, -2).map((d) => ({ d, n: Math.round(rnd() * 9) })), through: dates.at(-3) },
-    github: { views: 512, uniques: 140, clones: 22, paths: [{ k: "/RinNguyens/vnlogos", n: 400 }], refs: [{ k: "news.ycombinator.com", n: 60 }] },
+    github: { views: 512, uniques: 140, clones: 22, cloners: 9, stars: 12, forks: 2,
+      viewsDaily: dates.slice(-14).map((d) => ({ d, n: Math.round(rnd() * 60), people: Math.round(rnd() * 20) })),
+      clonesDaily: dates.slice(-14).map((d) => ({ d, n: Math.round(rnd() * 9), people: Math.round(rnd() * 4) })),
+      paths: [{ k: "/RinNguyens/vnlogos", n: 400 }, { k: "/RinNguyens/vnlogos/issues", n: 40 }], refs: [{ k: "news.ycombinator.com", n: 60 }] },
   };
 }

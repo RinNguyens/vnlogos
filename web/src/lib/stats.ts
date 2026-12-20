@@ -10,18 +10,32 @@ type DayCount = { d: string; n: number }
 export const failed = (x: unknown): x is Failed => Boolean(x && typeof x === "object" && "error" in x)
 
 export type Action = "view" | "copy-svg" | "copy-url" | "copy-hex" | "copy-code" | "download"
-export type Events = {
+/** Page views of a window, by page, referrer and country (the first 30, 20 and 20). */
+export type Lists = { views?: number; pages: Row[]; refs: Row[]; countries: Row[] }
+export type Events = Lists & {
   daily: { d: string; a: Action; n: number }[]
   items: { id: string; a: Action; n: number }[]
-  pages: Row[]
-  refs: Row[]
-  countries: Row[]
+  /** Since when the lists count; `week` is the same lists for the last 7 days. */
+  from?: string
+  week?: Lists
 }
 export type ZoneDay = { d: string; requests: number; pageViews: number; bytes: number; uniques: number }
-export type Cdn = { total: number; daily: DayCount[]; versions: Row[]; files: Row[]; through?: string }
+export type Cdn = {
+  total: number; daily: DayCount[]; versions: Row[]; files: Row[]; through?: string
+  /** Bytes a day; rank is among npm packages on jsDelivr. `period` is the jsDelivr window the versions and files cover. */
+  bandwidth?: { total: number; daily: DayCount[]; rank: number | null }
+  rank?: number | null
+  period?: string
+}
+export type Pypi = { total: number; daily: DayCount[]; through?: string }
+export type Release = { k: string; at: string }
+export type GhDay = { d: string; n: number; people: number }
 /** `stale`: npm was failing, so these are the last good numbers, fetched at that time. */
 export type Npm = { total: number; daily: DayCount[]; note?: string; through?: string; stale?: string }
-export type GitHub = { views: number; uniques: number; clones: number; paths: Row[]; refs: Row[] } | { note: string }
+export type GitHub = {
+  views: number; uniques: number; clones: number; cloners?: number; paths: Row[]; refs: Row[]
+  viewsDaily?: GhDay[]; clonesDaily?: GhDay[]; stars?: number | null; forks?: number | null
+} | { note: string }
 
 export type Stats = {
   days: number
@@ -33,9 +47,11 @@ export type Stats = {
   cdn: Cdn | Failed
   npm: Npm | Failed
   github: GitHub | Failed
+  pypi?: Pypi | Failed
+  releases?: Release[] | Failed
 }
 
-export async function fetchStats(days: number): Promise<Stats> {
+export async function fetchStats(days: number | "all"): Promise<Stats> {
   const r = await fetch(`/stats/api?days=${days}`, { credentials: "same-origin" })
   // The session ran out: back to the sign-in page.
   if (r.status === 401) location.assign("/stats/login/")
