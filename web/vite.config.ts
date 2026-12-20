@@ -74,7 +74,8 @@ export default defineConfig({
         { path: "/stats/login/" },
         { path: "/stats/orders/" },
         { path: "/stats/sites/" },
-        { path: "/404", prerender: { enabled: true, outputPath: "/404.html" } },
+        // The 404 page in each language: Cloudflare serves the nearest 404.html for a missing path.
+        ...["", "vi/", "ko/", "ja/", "zh/", "fr/", "hi/"].map((l) => ({ path: `/${l}404`, prerender: { enabled: true, outputPath: `/${l}404.html` } })),
       ],
     }),
     viteReact(),

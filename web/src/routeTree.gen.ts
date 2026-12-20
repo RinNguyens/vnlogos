@@ -9,13 +9,13 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as R404RouteImport } from './routes/404'
 import { Route as StatsRouteImport } from './routes/stats'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
 import { Route as StatsLoginRouteImport } from './routes/stats_.login'
 import { Route as StatsOrdersRouteImport } from './routes/stats_.orders'
 import { Route as StatsSitesRouteImport } from './routes/stats_.sites'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
+import { Route as Char123LangChar125404RouteImport } from './routes/{-$lang}/404'
 import { Route as Char123LangChar125AccountRouteImport } from './routes/{-$lang}/account'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
 import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/claim'
@@ -53,11 +53,6 @@ import { Route as Char123LangChar125TechIdRouteImport } from './routes/{-$lang}/
 import { Route as Char123LangChar125IconsProvinceSlugRouteImport } from './routes/{-$lang}/icons/province/$slug'
 import { Route as Char123LangChar125TechCategorySlugRouteImport } from './routes/{-$lang}/tech/category/$slug'
 
-const R404Route = R404RouteImport.update({
-  id: '/404',
-  path: '/404',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const StatsRoute = StatsRouteImport.update({
   id: '/stats',
   path: '/stats',
@@ -86,6 +81,11 @@ const StatsSitesRoute = StatsSitesRouteImport.update({
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
+const Char123LangChar125404Route = Char123LangChar125404RouteImport.update({
+  id: '/404',
+  path: '/404',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
 const Char123LangChar125AccountRoute =
@@ -300,11 +300,11 @@ const Char123LangChar125TechCategorySlugRoute =
 
 export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
-  '/404': typeof R404Route
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
   '/stats/orders': typeof StatsOrdersRoute
   '/stats/sites': typeof StatsSitesRoute
+  '/{-$lang}/404': typeof Char123LangChar125404Route
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
@@ -344,11 +344,11 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
 }
 export interface FileRoutesByTo {
-  '/404': typeof R404Route
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
   '/stats/orders': typeof StatsOrdersRoute
   '/stats/sites': typeof StatsSitesRoute
+  '/{-$lang}/404': typeof Char123LangChar125404Route
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
@@ -390,11 +390,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
-  '/404': typeof R404Route
   '/stats': typeof StatsRoute
   '/stats_/login': typeof StatsLoginRoute
   '/stats_/orders': typeof StatsOrdersRoute
   '/stats_/sites': typeof StatsSitesRoute
+  '/{-$lang}/404': typeof Char123LangChar125404Route
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
@@ -437,11 +437,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/{-$lang}'
-    | '/404'
     | '/stats'
     | '/stats/login'
     | '/stats/orders'
     | '/stats/sites'
+    | '/{-$lang}/404'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
@@ -481,11 +481,11 @@ export interface FileRouteTypes {
     | '/{-$lang}/tech/category/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/404'
     | '/stats'
     | '/stats/login'
     | '/stats/orders'
     | '/stats/sites'
+    | '/{-$lang}/404'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
@@ -526,11 +526,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/{-$lang}'
-    | '/404'
     | '/stats'
     | '/stats_/login'
     | '/stats_/orders'
     | '/stats_/sites'
+    | '/{-$lang}/404'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
@@ -572,7 +572,6 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   Char123LangChar125RouteRoute: typeof Char123LangChar125RouteRouteWithChildren
-  R404Route: typeof R404Route
   StatsRoute: typeof StatsRoute
   StatsLoginRoute: typeof StatsLoginRoute
   StatsOrdersRoute: typeof StatsOrdersRoute
@@ -581,13 +580,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/404': {
-      id: '/404'
-      path: '/404'
-      fullPath: '/404'
-      preLoaderRoute: typeof R404RouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/stats': {
       id: '/stats'
       path: '/stats'
@@ -628,6 +620,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/{-$lang}/'
       preLoaderRoute: typeof Char123LangChar125IndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/404': {
+      id: '/{-$lang}/404'
+      path: '/404'
+      fullPath: '/{-$lang}/404'
+      preLoaderRoute: typeof Char123LangChar125404RouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/account': {
@@ -886,6 +885,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface Char123LangChar125RouteRouteChildren {
+  Char123LangChar125404Route: typeof Char123LangChar125404Route
   Char123LangChar125AccountRoute: typeof Char123LangChar125AccountRoute
   Char123LangChar125ChangesRoute: typeof Char123LangChar125ChangesRoute
   Char123LangChar125ClaimRoute: typeof Char123LangChar125ClaimRoute
@@ -927,6 +927,7 @@ interface Char123LangChar125RouteRouteChildren {
 
 const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
   {
+    Char123LangChar125404Route: Char123LangChar125404Route,
     Char123LangChar125AccountRoute: Char123LangChar125AccountRoute,
     Char123LangChar125ChangesRoute: Char123LangChar125ChangesRoute,
     Char123LangChar125ClaimRoute: Char123LangChar125ClaimRoute,
@@ -975,7 +976,6 @@ const Char123LangChar125RouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125RouteRoute: Char123LangChar125RouteRouteWithChildren,
-  R404Route: R404Route,
   StatsRoute: StatsRoute,
   StatsLoginRoute: StatsLoginRoute,
   StatsOrdersRoute: StatsOrdersRoute,
