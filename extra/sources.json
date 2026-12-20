@@ -8673,5 +8673,82 @@
       "tile": "logos/tai-chinh/vsdc-tile.svg"
     },
     "notes": "The SVG logo in vsdc.vn's header (light version), cleaned with SVGO; shapes and colours as in the file."
+  },
+  {
+    "id": "masan-high-tech-materials",
+    "name": "Masan High-Tech Materials",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://masanhightechmaterials.com/wp-content/uploads/2021/12/masan-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/masan-high-tech-materials.svg",
+      "tile": "logos/nang-luong-cong-nghiep/masan-high-tech-materials-tile.svg"
+    },
+    "notes": "The SVG logo in masanhightechmaterials.com's header (2026-12): CSS classes inlined with SVGO, ids prefixed, viewBox fitted to the drawing; shapes, the brown #4B3900 and the silver gradient as in the file."
+  },
+  {
+    "id": "vinacafe",
+    "name": "Vinacafé",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://commons.wikimedia.org/wiki/File:Vinacaf%C3%A9_Logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/vinacafe.svg",
+      "tile": "logos/thuc-pham-do-uong/vinacafe-tile.svg"
+    },
+    "notes": "Vinacafé Biên Hòa (Masan Consumer), not the state Vinacafe corporation at vinacafe.com.vn. Traced with potrace (one layer per colour: #540000, #EE4023, #00AA4E, white) from the 3508 px Commons PNG, which matches the logo masanconsumer.com shows on its brand page (wp-content/uploads/2024/12/Vinacafe_Logo.png, 121 px); 0.4% of logo pixels differ from the PNG."
+  },
+  {
+    "id": "homey",
+    "name": "Homey",
+    "group": "Hàng tiêu dùng",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://masanconsumer.com/wp-content/uploads/2025/12/Homey.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/hang-tieu-dung/homey.svg",
+      "tile": "logos/hang-tieu-dung/homey-tile.svg"
+    },
+    "notes": "The 1772 px logo on masanconsumer.com's brand list (2026-12). Traced with potrace, one layer per colour (#FEF7EC, white, #E6CDB1, #C49A6C, #8AD0BF, #1E2A49); 0.7% of logo pixels differ from the PNG."
+  },
+  {
+    "id": "bot-giat-net",
+    "name": "NET",
+    "group": "Hàng tiêu dùng",
+    "status": "not_found",
+    "notes": "No vector: the wordmark is shaded red with highlights, which a flat redraw would change. The library tile is the official 2560 px PNG on masanconsumer.com's brand list (wp-content/uploads/2025/12/Logo-NET-scaled.png), fitted onto a white tile; netco.com.vn is an unrelated delivery company (NETCO POST)."
+  },
+  {
+    "id": "golden-gate",
+    "name": "Golden Gate",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ggg.com.vn/wp-content/uploads/2024/02/Golden-Gate-Logo-Chuan-5.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/golden-gate.svg",
+      "tile": "logos/tap-doan/golden-gate-tile.svg"
+    },
+    "notes": "The 788 × 946 px logo in ggg.com.vn's header (2026-12), Golden Gate Restaurant Group. Traced with potrace from the PNG upscaled 3×, one layer per colour (gold #D7A633, grey #4C4D4F); 0.34% of logo pixels differ from the PNG."
+  },
+  {
+    "id": "sun-group",
+    "name": "Sun Group",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://sun-ecommerce-cdn.azureedge.net/ecommerce/service-sites/thumbnail/SunGroup/B%C3%A0i%20vi%E1%BA%BFt%202025/1.%20OLD/Logo-%20icon/Logo%20Sun/408/image-thumb__408__1600/Sun%20group.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/sun-group.svg",
+      "tile": "logos/tap-doan/sun-group-tile.svg"
+    },
+    "notes": "The 830 × 265 px logo in sungroup.com.vn's header (2026-12), with its ® mark. Traced with potrace from the PNG upscaled 4×, one colour (#FFC20E, the lettering in the emblem left clear as in the PNG); 0.68% of logo pixels differ from the PNG."
   }
 ]

@@ -73,7 +73,7 @@ const DICTS: Partial<Record<DictLang, { exact: Dict; patterns: Pattern[] }>> = {
  * gets the text already filled in, so the key becomes a pattern: the literal parts must match, and
  * whatever stands in each {n} goes into the same {n} of the translation.
  */
-type Pattern = { re: RegExp; probe: string; to: string }
+type Pattern = { re: RegExp; probe: string; to: string; fixed: number }
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 function compile(d: Dict) {
@@ -87,8 +87,10 @@ function compile(d: Dict) {
     parts.forEach((p, i) => { if (i % 2) { order.push(+p); re += "([\\s\\S]*?)" } else re += escapeRe(p) })
     // The longest literal part: a cheap includes() before the regular expression.
     const probe = parts.filter((_, i) => i % 2 === 0).sort((a, b) => b.length - a.length)[0]
-    patterns.push({ re: new RegExp(re + "$"), probe, to: v.replace(/\{(\d+)\}/g, (_, n) => `\uE000${order.indexOf(+n)}\uE001`) })
+    patterns.push({ re: new RegExp(re + "$"), probe, to: v.replace(/\{(\d+)\}/g, (_, n) => `\uE000${order.indexOf(+n)}\uE001`), fixed: parts.filter((_, i) => i % 2 === 0).join("").length })
   }
+  // The most literal text first: "Request a missing {0} logo" before "{0} logo", which would take it too.
+  patterns.sort((a, b) => b.fixed - a.fixed)
   return { exact, patterns }
 }
 

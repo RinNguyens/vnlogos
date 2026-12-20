@@ -4629,7 +4629,11 @@
     "mark": "VA",
     "background": "#FFFFFF",
     "foreground": "#0066B3",
-    "aliases": [],
+    "aliases": [
+      "viet phoenix air",
+      "hang khong phuong hoang viet",
+      "hàng không phượng hoàng việt"
+    ],
     "category": "Fuel & travel",
     "website": "https://www.vietravelairlines.com/"
   },
@@ -5122,8 +5126,65 @@
     "background": "#FFFFFF",
     "foreground": "#034EA2",
     "aliases": [],
+    "category": "Consumer goods"
+  },
+  {
+    "id": "masan-high-tech-materials",
+    "name": "Masan High-Tech Materials",
+    "mark": "MHT",
+    "background": "#FFFFFF",
+    "foreground": "#4B3900",
+    "aliases": [
+      "msr",
+      "mht",
+      "masan high tech materials",
+      "masan tungsten",
+      "nui phao",
+      "núi pháo"
+    ],
+    "category": "Energy & industry",
+    "website": "https://masanhightechmaterials.com/"
+  },
+  {
+    "id": "vinacafe",
+    "name": "Vinacafé",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#540000",
+    "aliases": [
+      "vinacafe bien hoa",
+      "vinacafé biên hòa",
+      "vinacafe bh"
+    ],
+    "category": "Food & drinks",
+    "website": "https://masanconsumer.com/en/products/brand/vinacafe-en/"
+  },
+  {
+    "id": "bot-giat-net",
+    "name": "NET",
+    "mark": "NET",
+    "background": "#FFFFFF",
+    "foreground": "#ED2226",
+    "aliases": [
+      "bot giat net",
+      "bột giặt net",
+      "net detergent",
+      "netco"
+    ],
     "category": "Consumer goods",
-    "website": "https://masanconsumer.com/"
+    "website": "https://masanconsumer.com/en/products/brand/net-en/"
+  },
+  {
+    "id": "homey",
+    "name": "Homey",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#1E2A49",
+    "aliases": [
+      "nuoc giat homey",
+      "nước giặt homey"
+    ],
+    "category": "Consumer goods"
   },
   {
     "id": "unilever-vietnam",
@@ -7849,5 +7910,38 @@
     "category": "Social & ads",
     "global": true,
     "website": "https://bumble.com/"
+  },
+  {
+    "id": "golden-gate",
+    "name": "Golden Gate",
+    "mark": "GG",
+    "background": "#FFFFFF",
+    "foreground": "#D7A633",
+    "aliases": [
+      "golden gate group",
+      "golden gate restaurant group",
+      "ggg",
+      "tap doan golden gate",
+      "tập đoàn golden gate",
+      "cong vang"
+    ],
+    "category": "Conglomerates",
+    "website": "https://ggg.com.vn/"
+  },
+  {
+    "id": "sun-group",
+    "name": "Sun Group",
+    "mark": "SG",
+    "background": "#FFFFFF",
+    "foreground": "#DDA500",
+    "aliases": [
+      "sungroup",
+      "tap doan mat troi",
+      "tập đoàn mặt trời",
+      "tap doan sun group",
+      "tập đoàn sun group"
+    ],
+    "category": "Conglomerates",
+    "website": "https://sungroup.com.vn/"
   }
 ]

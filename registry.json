@@ -2978,6 +2978,18 @@
       ]
     },
     {
+      "name": "bot-giat-net",
+      "type": "registry:component",
+      "title": "NET logo",
+      "description": "NET shows up on Vietnamese card statements under consumer goods. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bot-giat-net.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bower",
       "type": "registry:component",
       "title": "Bower logo",
@@ -9758,6 +9770,18 @@
       ]
     },
     {
+      "name": "golden-gate",
+      "type": "registry:component",
+      "title": "Golden Gate logo",
+      "description": "Golden Gate shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/golden-gate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "gom-bat-trang-icon",
       "type": "registry:component",
       "title": "Gốm Bát Tràng line icon",
@@ -11673,6 +11697,18 @@
       "files": [
         {
           "path": "registry/homebrew.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "homey",
+      "type": "registry:component",
+      "title": "Homey logo",
+      "description": "Homey shows up on Vietnamese card statements under consumer goods. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/homey.tsx",
           "type": "registry:component"
         }
       ]
@@ -15429,6 +15465,18 @@
       "files": [
         {
           "path": "registry/masan-consumer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "masan-high-tech-materials",
+      "type": "registry:component",
+      "title": "Masan High-Tech Materials logo",
+      "description": "Masan High-Tech Materials shows up on Vietnamese card statements under energy & industry. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/masan-high-tech-materials.tsx",
           "type": "registry:component"
         }
       ]
@@ -22958,6 +23006,18 @@
       ]
     },
     {
+      "name": "sun-group",
+      "type": "registry:component",
+      "title": "Sun Group logo",
+      "description": "Sun Group shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sun-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "sun-life-vietnam",
       "type": "registry:component",
       "title": "Sun Life Việt Nam logo",
@@ -26481,6 +26541,18 @@
       "files": [
         {
           "path": "registry/vina-giay.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vinacafe",
+      "type": "registry:component",
+      "title": "Vinacafé logo",
+      "description": "Vinacafé shows up on Vietnamese card statements under food & drinks. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinacafe.tsx",
           "type": "registry:component"
         }
       ]

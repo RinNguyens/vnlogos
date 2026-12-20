@@ -22,6 +22,7 @@ import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/c
 import { Route as Char123LangChar125CommissionRouteImport } from './routes/{-$lang}/commission'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
+import { Route as Char123LangChar125GroupsRouteImport } from './routes/{-$lang}/groups'
 import { Route as Char123LangChar125LegalRouteImport } from './routes/{-$lang}/legal'
 import { Route as Char123LangChar125LicenseRouteImport } from './routes/{-$lang}/license'
 import { Route as Char123LangChar125LuckyMoneyRouteImport } from './routes/{-$lang}/lucky-money'
@@ -38,6 +39,7 @@ import { Route as Char123LangChar125VietnamRouteImport } from './routes/{-$lang}
 import { Route as Char123LangChar125WrappedRouteImport } from './routes/{-$lang}/wrapped'
 import { Route as Char123LangChar125CategorySlugRouteImport } from './routes/{-$lang}/category/$slug'
 import { Route as Char123LangChar125CommissionPayRouteImport } from './routes/{-$lang}/commission_.pay'
+import { Route as Char123LangChar125GroupIdRouteImport } from './routes/{-$lang}/group/$id'
 import { Route as Char123LangChar125HeritageIndexRouteImport } from './routes/{-$lang}/heritage/index'
 import { Route as Char123LangChar125HeritageIdRouteImport } from './routes/{-$lang}/heritage/$id'
 import { Route as Char123LangChar125HeritagePayRouteImport } from './routes/{-$lang}/heritage/pay'
@@ -122,6 +124,12 @@ const Char123LangChar125DocsRoute = Char123LangChar125DocsRouteImport.update({
   path: '/docs',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
+const Char123LangChar125GroupsRoute =
+  Char123LangChar125GroupsRouteImport.update({
+    id: '/groups',
+    path: '/groups',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125LegalRoute = Char123LangChar125LegalRouteImport.update({
   id: '/legal',
   path: '/legal',
@@ -211,6 +219,12 @@ const Char123LangChar125CommissionPayRoute =
   Char123LangChar125CommissionPayRouteImport.update({
     id: '/commission_/pay',
     path: '/commission/pay',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125GroupIdRoute =
+  Char123LangChar125GroupIdRouteImport.update({
+    id: '/group/$id',
+    path: '/group/$id',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125HeritageIndexRoute =
@@ -311,6 +325,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
+  '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -328,6 +343,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
@@ -355,6 +371,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
+  '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -372,6 +389,7 @@ export interface FileRoutesByTo {
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
@@ -401,6 +419,7 @@ export interface FileRoutesById {
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
+  '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
   '/{-$lang}/legal': typeof Char123LangChar125LegalRoute
   '/{-$lang}/license': typeof Char123LangChar125LicenseRoute
   '/{-$lang}/lucky-money': typeof Char123LangChar125LuckyMoneyRoute
@@ -418,6 +437,7 @@ export interface FileRoutesById {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission_/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
@@ -448,6 +468,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
+    | '/{-$lang}/groups'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -465,6 +486,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission/pay'
+    | '/{-$lang}/group/$id'
     | '/{-$lang}/heritage/$id'
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
@@ -492,6 +514,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
+    | '/{-$lang}/groups'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -509,6 +532,7 @@ export interface FileRouteTypes {
     | '/{-$lang}'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission/pay'
+    | '/{-$lang}/group/$id'
     | '/{-$lang}/heritage/$id'
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
@@ -537,6 +561,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/commission'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
+    | '/{-$lang}/groups'
     | '/{-$lang}/legal'
     | '/{-$lang}/license'
     | '/{-$lang}/lucky-money'
@@ -554,6 +579,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission_/pay'
+    | '/{-$lang}/group/$id'
     | '/{-$lang}/heritage/$id'
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
@@ -671,6 +697,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125DocsRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/groups': {
+      id: '/{-$lang}/groups'
+      path: '/groups'
+      fullPath: '/{-$lang}/groups'
+      preLoaderRoute: typeof Char123LangChar125GroupsRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/legal': {
       id: '/{-$lang}/legal'
       path: '/legal'
@@ -783,6 +816,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125CommissionPayRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/group/$id': {
+      id: '/{-$lang}/group/$id'
+      path: '/group/$id'
+      fullPath: '/{-$lang}/group/$id'
+      preLoaderRoute: typeof Char123LangChar125GroupIdRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/heritage/': {
       id: '/{-$lang}/heritage/'
       path: '/heritage'
@@ -892,6 +932,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125CommissionRoute: typeof Char123LangChar125CommissionRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
+  Char123LangChar125GroupsRoute: typeof Char123LangChar125GroupsRoute
   Char123LangChar125LegalRoute: typeof Char123LangChar125LegalRoute
   Char123LangChar125LicenseRoute: typeof Char123LangChar125LicenseRoute
   Char123LangChar125LuckyMoneyRoute: typeof Char123LangChar125LuckyMoneyRoute
@@ -909,6 +950,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125CategorySlugRoute: typeof Char123LangChar125CategorySlugRoute
   Char123LangChar125CommissionPayRoute: typeof Char123LangChar125CommissionPayRoute
+  Char123LangChar125GroupIdRoute: typeof Char123LangChar125GroupIdRoute
   Char123LangChar125HeritageIdRoute: typeof Char123LangChar125HeritageIdRoute
   Char123LangChar125HeritagePayRoute: typeof Char123LangChar125HeritagePayRoute
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
@@ -934,6 +976,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125CommissionRoute: Char123LangChar125CommissionRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
+    Char123LangChar125GroupsRoute: Char123LangChar125GroupsRoute,
     Char123LangChar125LegalRoute: Char123LangChar125LegalRoute,
     Char123LangChar125LicenseRoute: Char123LangChar125LicenseRoute,
     Char123LangChar125LuckyMoneyRoute: Char123LangChar125LuckyMoneyRoute,
@@ -951,6 +994,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
     Char123LangChar125CategorySlugRoute: Char123LangChar125CategorySlugRoute,
     Char123LangChar125CommissionPayRoute: Char123LangChar125CommissionPayRoute,
+    Char123LangChar125GroupIdRoute: Char123LangChar125GroupIdRoute,
     Char123LangChar125HeritageIdRoute: Char123LangChar125HeritageIdRoute,
     Char123LangChar125HeritagePayRoute: Char123LangChar125HeritagePayRoute,
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,

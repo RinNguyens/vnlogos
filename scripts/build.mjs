@@ -1,5 +1,6 @@
 // Builds dist/ from data/*.json and logos/. No dependencies.
 //   data/brands.json  merchant brands: name, tile colours, aliases, category
+//   data/groups.json  ecosystems: a parent company and the brands under it, in sections
 //   data/banks.json   banks: name, NAPAS BIN (for VietQR), brand colours, credit-card page
 //   data/dishes.json  Vietnamese dishes: name, region, place, tile colours
 //   data/lines.json   line icons of places and culture, grouped by province (34 after 1/7/2025)
@@ -123,6 +124,35 @@ const TECH_VARIANTS = ["icon", "mono", "dark"];
   for (const [kind, list] of [["bank", banksData], ["brand", brandsData], ["dish", dishesData], ["tech", techData.logos ?? []]]) for (const e of list) {
     if (owner.has(e.id) && owner.get(e.id) !== kind) errors.push(`${kind} ${e.id}: id already used by a ${owner.get(e.id)}`);
     owner.set(e.id, kind);
+  }
+}
+// Ecosystems (vnlogos.com/group/<id>/): a parent company and the companies and brands under it, in
+// sections. The group's id is the parent's brand or bank id (masan, mbb), so its page shows the parent's
+// logo; every member is a brand or bank already in the library, listed once in the group.
+const groupsData = read("data/groups.json");
+{
+  const brandIds = new Set(brandsData.map((b) => b.id)), bankIds = new Set(banksData.map((b) => b.id));
+  const seen = new Set();
+  for (const g of groupsData) {
+    const where = `group ${g.id ?? JSON.stringify(g).slice(0, 40)}`;
+    if (!brandIds.has(g.id) && !bankIds.has(g.id)) errors.push(`${where}: id must be the parent company's brand or bank id`);
+    if (seen.has(g.id)) errors.push(`${where}: duplicate id`);
+    seen.add(g.id);
+    for (const k of ["name", "description", "english"]) if (typeof g[k] !== "string" || !g[k].trim()) errors.push(`${where}: missing ${k}`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(g.asOf ?? "")) errors.push(`${where}: asOf must be the day the list was checked, YYYY-MM-DD`);
+    if (!Array.isArray(g.sources) || !g.sources.length || g.sources.some((u) => !/^https:\/\//.test(u))) errors.push(`${where}: sources must be https links`);
+    if (!Array.isArray(g.sections) || !g.sections.length) { errors.push(`${where}: needs sections`); continue; }
+    const members = new Set();
+    for (const s of g.sections) {
+      if (typeof s.name !== "string" || !s.name || typeof s.english !== "string" || !s.english) errors.push(`${where}: each section needs a name and an english name`);
+      if (!Array.isArray(s.members) || !s.members.length) { errors.push(`${where} ${s.english}: no members`); continue; }
+      for (const m of s.members) {
+        if (m === g.id) errors.push(`${where}: the parent is not its own member`);
+        else if (!brandIds.has(m) && !bankIds.has(m)) errors.push(`${where}: member ${m} is not a brand or bank`);
+        if (members.has(m)) errors.push(`${where}: ${m} is listed twice`);
+        members.add(m);
+      }
+    }
   }
 }
 // What search and the logo pages name a bank by: its legal name on the VietQR list, the other spellings, and what it is.
@@ -312,7 +342,7 @@ if (errors.length) {
 
 // ---------- Emit ----------
 
-const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, lines, techCategories, tech, address }, null, 2) + "\n";
+const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, groups: groupsData, lines, techCategories, tech, address }, null, 2) + "\n";
 if (mode === "--metadata") {
   writeFileSync(metadataPath, metadata);
   process.exit(0);

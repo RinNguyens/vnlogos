@@ -255,7 +255,7 @@ export function PngExport({ preview, onSave, round }: { preview: ReactNode; onSa
 }
 
 /** The colour a tile glows in on hover. */
-const glow = (entry: Entry) => entry.kind === "bank" ? entry.e.color : entry.kind === "brand" ? (entry.e.background.toLowerCase() === "#ffffff" ? entry.e.foreground : entry.e.background)
+export const glow = (entry: Entry) => entry.kind === "bank" ? entry.e.color : entry.kind === "brand" ? (entry.e.background.toLowerCase() === "#ffffff" ? entry.e.foreground : entry.e.background)
   : entry.kind === "tech" ? entry.e.hex ?? "var(--gold)" : entry.kind === "dish" ? entry.e.background : "var(--gold)"
 
 /** The files to take away, as small download buttons, and `extra` (one made in the browser). */
