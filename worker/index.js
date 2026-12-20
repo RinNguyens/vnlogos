@@ -538,7 +538,8 @@ async function siteEvents(env, days, dailyOnly = false) {
   const where = (w) => [
     sql(`SELECT blob3 AS p, ${N} AS n ${w} AND blob1 = 'view' GROUP BY p ORDER BY n DESC LIMIT 30`),
     sql(`SELECT blob4 AS r, ${N} AS n ${w} AND blob1 = 'view' AND blob4 != '' GROUP BY r ORDER BY n DESC LIMIT 20`),
-    sql(`SELECT blob5 AS c, ${N} AS n ${w} AND blob1 = 'view' GROUP BY c ORDER BY n DESC LIMIT 20`),
+    // Every country (about 250 at most), so the page can list them all.
+    sql(`SELECT blob5 AS c, ${N} AS n ${w} AND blob1 = 'view' GROUP BY c ORDER BY n DESC LIMIT 300`),
     sql(`SELECT ${N} AS n ${w} AND blob1 = 'view'`),
   ];
   const W7 = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${Math.min(hours, 7 * 24)}' HOUR`;

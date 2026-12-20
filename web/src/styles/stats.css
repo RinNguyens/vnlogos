@@ -150,3 +150,7 @@
 .sv2 .sv-snap { scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding: 0 16px; }
 .sv2 .sv-snap::-webkit-scrollbar { display: none; }
 .sv2 .sv-snap > * { scroll-snap-align: start; }
+
+/* A list that scrolls inside its card: a thin bar in the ink of the page. */
+.sv2 .sv-scroll { scrollbar-width: thin; scrollbar-color: var(--sv-line) transparent; }
+.sv2 .sv-scroll:focus-visible { outline: 2px solid var(--sv-red); outline-offset: 2px; border-radius: 10px; }
