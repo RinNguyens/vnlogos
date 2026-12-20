@@ -1,7 +1,8 @@
 // What the components in vnlogos/react, vnlogos/vue and vnlogos/svelte draw a logo with, by id.
 // scripts/build.mjs injects five tables into dist/draw.js:
-//   bankDraw   { id: [name, color, oneColour, colorLogo, monoLogo?] }, a logo [format, width, height]
-//              or 0 for none                                files banks/<id>.<format>, banks/<id>-mono.<format>
+//   bankDraw   { id: [name, color, oneColour, colorLogo, monoLogo?, roundLogo?] }, a logo [format, width,
+//              height] or 0 for none                        files banks/<id>.<format>, banks/<id>-mono.<format>,
+//                                                           banks/<id>-round.<format>
 //   brandDraw  { id: [name, mark, background, foreground] }    file brands/<id>.png
 //   dishDraw   { id: [name, background] }                      files dishes/<id>.svg, dishes/<id>-seal.svg
 //   lineDraw   { id: name }                                     file lines/<id>.svg
@@ -23,13 +24,14 @@ function lookup(table, id, make) {
   return entry;
 }
 
-/** Like `getBank(id)`, with only what <BankLogo> needs: { id, name, color, oneColour, logos: { color?, mono? } }. */
+/** Like `getBank(id)`, with only what <BankLogo> needs: { id, name, color, oneColour, logos: { color?, mono?, round? } }. */
 export function drawBank(id) {
-  return lookup(bankDraw, id, ([name, color, oneColour, colorLogo, monoLogo]) => {
+  return lookup(bankDraw, id, ([name, color, oneColour, colorLogo, monoLogo, roundLogo]) => {
     const logo = (suffix, [format, width, height]) => Object.freeze({ file: `banks/${id}${suffix}.${format}`, format, width, height });
     const logos = {};
     if (colorLogo) logos.color = logo("", colorLogo);
     if (monoLogo) logos.mono = logo("-mono", monoLogo);
+    if (roundLogo) logos.round = logo("-round", roundLogo);
     return Object.freeze({ id, name, color, oneColour: oneColour === 1, logos: Object.freeze(logos) });
   });
 }

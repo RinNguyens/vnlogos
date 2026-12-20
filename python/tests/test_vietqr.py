@@ -67,7 +67,7 @@ class BuildTests(unittest.TestCase):
 
     def test_a_six_digit_bin_works_in_place_of_an_id(self):
         self.assertEqual(vietqr("970436", "0123456789"), STATIC)
-        self.assertIsNone(parse_vietqr(vietqr("971025", "0912345678"))["bank"])
+        self.assertIsNone(parse_vietqr(vietqr("970499", "0912345678"))["bank"])
         self.assertIsNone(vietqr("97043", "0123456789"))
 
 
@@ -80,7 +80,7 @@ class ReadTests(unittest.TestCase):
         )
 
     def test_wallets_other_codes_and_damage(self):
-        momo = vietqr("vcb", "0912345678").replace("970436", "971025")
+        momo = vietqr("vcb", "0912345678").replace("970436", "970499")
         self.assertIsNone(parse_vietqr(momo)["bank"])
         self.assertFalse(crc_ok(momo))
         self.assertIsNone(parse_vietqr("https://vnlogos.com/"))
@@ -96,7 +96,9 @@ class BankTests(unittest.TestCase):
     def test_bins_come_from_the_catalog(self):
         source = json.loads((ROOT / "data" / "banks.json").read_text(encoding="utf-8"))
         self.assertEqual(bins(), {b["id"]: b["bin"] for b in source})
-        self.assertEqual(len(bank_by_bin()), len(source))
+        self.assertEqual(len(bank_by_bin()), len([b for b in source if "binOf" not in b]))
+        self.assertEqual(bank_by_bin()["971022"], "baokim")
+        self.assertEqual(bank_by_bin()["971025"], "momo-wallet")
         self.assertEqual(vnlogos.get_bank("vcb")["bin"], "970436")
         self.assertEqual([b["id"] for b in vietqr_banks()], [b["id"] for b in source])
 
@@ -108,7 +110,7 @@ class BankTests(unittest.TestCase):
         self.assertEqual(bank_for_vietqr("MBBank")["id"], "mbb")
         self.assertEqual(bank_for_vietqr("Nam A Bank")["id"], "nab")
         self.assertEqual(bank_for_vietqr("Co-opBank")["id"], "coopbank")
-        for key in ("971025", "", "nope", None):
+        for key in ("970499", "", "nope", None):
             self.assertIsNone(bank_for_vietqr(key))
         bank_for_vietqr("vcb")["name"] = "changed"
         self.assertEqual(bank_for_vietqr("vcb")["name"], "Vietcombank")
@@ -117,7 +119,8 @@ class BankTests(unittest.TestCase):
         for bank in vnlogos.banks():
             for key in (bank["id"], bank["bin"], bank["name"]):
                 with self.subTest(key=key):
-                    self.assertEqual(bank_for_vietqr(key)["id"], bank["id"])
+                    want = bank["binOf"] if key == bank["bin"] and "binOf" in bank else bank["id"]
+                    self.assertEqual(bank_for_vietqr(key)["id"], want)
             logo = bank_for_vietqr(bank["id"])["logo"]
             self.assertEqual(logo, bank["logos"]["color"]["file"])
             self.assertEqual(vnlogos.read_logo(bank), (ROOT / "logos" / logo).read_bytes())

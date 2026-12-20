@@ -77,8 +77,8 @@ export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...re
 /**
  * Bank wordmark at a fixed height. `variant="mono"` draws it in one colour (the text
  * colour, or `color`), using the bank's mask file as a CSS mask. Banks without a logo
- * file (NCB) show the name.
- * <BankLogo bank="vcb" height={24} />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />
+ * file (NCB) show the name. `variant="round"` draws the round icon, `height` × `height`.
+ * <BankLogo bank="vcb" height={24} />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />  ·  <BankLogo bank="tcb" variant="round" height={40} />
  */
 export function BankLogo({ bank, height = 24, width, variant = "color", color, src, baseUrl, style, ...rest }) {
   const contextBase = useContext(BaseUrl);
@@ -96,7 +96,8 @@ export function BankLogo({ bank, height = 24, width, variant = "color", color, s
       style: { display: "inline-block", height, width: width ?? Math.round(height * ratio), backgroundColor: color || "currentColor", WebkitMask: mask, mask, ...style },
     });
   }
-  const url = src || logoUrl(entry, baseUrl || contextBase, "color");
+  const round = variant === "round" && Boolean(src || entry.logos.round);
+  const url = src || logoUrl(entry, baseUrl || contextBase, round ? "round" : "color");
   if (!url || failed === url) {
     return createElement(
       "span",
@@ -111,7 +112,7 @@ export function BankLogo({ bank, height = 24, width, variant = "color", color, s
     draggable: false,
     onError: () => setFailed(url),
     ...rest,
-    style: { height, width: width ?? "auto", display: "inline-block", ...style },
+    style: { height, width: width ?? (round ? height : "auto"), display: "inline-block", ...style },
   });
 }
 

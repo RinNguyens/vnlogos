@@ -1,7 +1,8 @@
 <!--
   Bank wordmark at a fixed height. variant="mono" draws it in one colour (the text colour,
   or `color`) through the bank's mask file. Banks without a logo file show the name.
-  <BankLogo bank="vcb" height={24} />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />
+  variant="round" draws the round icon, height × height.
+  <BankLogo bank="vcb" height={24} />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />  ·  <BankLogo bank="tcb" variant="round" height={40} />
 -->
 <script>
   import { logoUrl } from "../index.js";
@@ -12,7 +13,8 @@
   const base = useBase(() => baseUrl);
   const entry = $derived(resolve(bank, drawBank));
   const mono = $derived(variant === "mono" && entry?.oneColour);
-  const url = $derived(entry ? src || logoUrl(entry, base(), mono ? "mono" : "color") : undefined);
+  const round = $derived(variant === "round" && Boolean(src || entry?.logos.round));
+  const url = $derived(entry ? src || logoUrl(entry, base(), mono ? "mono" : round ? "round" : "color") : undefined);
   let failed = $state(null);
 </script>
 
@@ -46,7 +48,7 @@
       draggable="false"
       onerror={() => (failed = url)}
       {...rest}
-      style={css({ height, width: width ?? "auto", display: "inline-block" }, style)}
+      style={css({ height, width: width ?? (round ? height : "auto"), display: "inline-block" }, style)}
     />
   {/if}
 {/if}

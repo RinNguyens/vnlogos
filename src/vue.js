@@ -105,7 +105,8 @@ export const BrandTile = /* @__PURE__ */ defineComponent({
 /**
  * Bank wordmark at a fixed height. `variant="mono"` draws it in one colour (the text
  * colour, or `color`) through the bank's mask file. Banks without a logo file show the name.
- * <BankLogo bank="vcb" :height="24" />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />
+ * `variant="round"` draws the round icon, `height` × `height`.
+ * <BankLogo bank="vcb" :height="24" />  ·  <BankLogo bank="hsbc" variant="mono" color="#fff" />  ·  <BankLogo bank="tcb" variant="round" :height="40" />
  */
 export const BankLogo = /* @__PURE__ */ defineComponent({
   name: "BankLogo",
@@ -135,7 +136,8 @@ export const BankLogo = /* @__PURE__ */ defineComponent({
           style: { display: "inline-block", height: px(height), width: px(props.width ?? Math.round(height * ratio)), backgroundColor: props.color || "currentColor", "-webkit-mask": mask, mask },
         });
       }
-      const url = props.src || logoUrl(entry, base(), "color");
+      const round = props.variant === "round" && Boolean(props.src || entry.logos.round);
+      const url = props.src || logoUrl(entry, base(), round ? "round" : "color");
       if (!url || failed.value === url) {
         return h("span", { style: { fontWeight: 700, fontSize: px(Math.round(height * 0.7)), lineHeight: px(height), color: entry.color } }, entry.name);
       }
@@ -145,7 +147,7 @@ export const BankLogo = /* @__PURE__ */ defineComponent({
         height,
         draggable: "false",
         onError: () => (failed.value = url),
-        style: { height: px(height), width: props.width ? px(props.width) : "auto", display: "inline-block" },
+        style: { height: px(height), width: props.width ? px(props.width) : round ? px(height) : "auto", display: "inline-block" },
       });
     };
   },

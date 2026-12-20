@@ -9,6 +9,7 @@
 //   logos/brands/<id>.png           square tile, 512 px
 //   logos/banks/<id>.(svg|png)      colour wordmark
 //   logos/banks/<id>-mono.(svg|png) one-colour wordmark (optional)
+//   logos/banks/<id>-round.svg      round icon, 512 × 512, the bank's mark in a circle
 //   logos/dishes/<id>.svg           dish icon, 200 × 200, clear ground
 //   logos/dishes/<id>-seal.svg      round stamp logo with the icon inside
 //   logos/lines/<id>.svg            24 × 24 line icon drawn in currentColor
@@ -129,7 +130,9 @@ const TECH_VARIANTS = ["icon", "mono", "dark"];
   const seen = new Map();
   for (const b of banksData) {
     if (!/^\d{6}$/.test(b.bin || "")) errors.push(`bank ${b.id}: bin must be the six-digit NAPAS bank id`);
-    else if (seen.has(b.bin)) errors.push(`bank ${b.id}: bin ${b.bin} already used by ${seen.get(b.bin)}`);
+    // A wallet run by another entry on its BIN (ViCasso on Bảo Kim's) says so with binOf; a lookup by BIN finds the owner.
+    else if (seen.has(b.bin) && b.binOf !== seen.get(b.bin)) errors.push(`bank ${b.id}: bin ${b.bin} already used by ${seen.get(b.bin)}`);
+    else if (!seen.has(b.bin) && b.binOf !== undefined) errors.push(`bank ${b.id}: binOf ${b.binOf} must be an earlier bank with bin ${b.bin}`);
     else seen.set(b.bin, b.id);
   }
 }
@@ -224,15 +227,16 @@ for (const key of brandFiles.keys()) if (!brandsData.some((b) => b.id === key)) 
 
 const banks = banksData.map((b) => {
   const logos = {};
-  for (const [variant, key] of [["color", b.id], ["mono", `${b.id}-mono`]]) {
+  for (const [variant, key] of [["color", b.id], ["mono", `${b.id}-mono`], ["round", `${b.id}-round`]]) {
     const f = bankFiles.get(key);
     if (f) logos[variant] = describe(f);
   }
+  if (logos.round && (logos.round.format !== "svg" || logos.round.width !== logos.round.height)) errors.push(`bank ${b.id}: the round icon is a square SVG`);
   // Drawable in one colour (as a mask) unless the file sits on an opaque box.
   return { ...b, logos, oneColour: Boolean(logos.color) && b.oneColour !== false };
 });
 for (const key of bankFiles.keys()) {
-  if (!banksData.some((b) => b.id === key.replace(/-mono$/, ""))) errors.push(`logos/banks/${key}: not in data/banks.json`);
+  if (!banksData.some((b) => b.id === key.replace(/-(mono|round)$/, ""))) errors.push(`logos/banks/${key}: not in data/banks.json`);
 }
 
 const dishes = dishesData.map((d) => {
@@ -353,9 +357,10 @@ writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands,
       expect("bank", b.id, f.file, `banks/${b.id}${v === "color" ? "" : "-" + v}.${f.format}`);
       return [f.format, f.width, f.height];
     };
-    for (const v of Object.keys(b.logos)) if (v !== "color" && v !== "mono") throw new Error(`bank ${b.id}: the components do not know the ${v} logo`);
+    for (const v of Object.keys(b.logos)) if (!["color", "mono", "round"].includes(v)) throw new Error(`bank ${b.id}: the components do not know the ${v} logo`);
     const row = [b.name, b.color, b.oneColour ? 1 : 0, logo("color")];
-    if (b.logos.mono) row.push(logo("mono"));
+    if (b.logos.mono || b.logos.round) row.push(logo("mono"));
+    if (b.logos.round) row.push(logo("round"));
     bankDraw[b.id] = row;
   }
   const dishDraw = {};
@@ -456,8 +461,11 @@ export interface Bank {
   website?: string;
   /** Set once the bank has claimed its page and proved its domain (vnlogos.com/claim/). */
   verified?: Verified;
-  /** \`color\` as published; \`mono\` is a mask source for one-colour drawing (see oneColour). */
-  logos: { color?: LogoFile; mono?: LogoFile };
+  /** Another bank on the same BIN that runs this one (ViCasso → "baokim"); \`bankByBin\` gives that bank. */
+  binOf?: BankId;
+  /** \`color\` as published; \`mono\` is a mask source for one-colour drawing (see oneColour);
+   * \`round\` the round icon, a square SVG with the bank's mark in a circle. */
+  logos: { color?: LogoFile; mono?: LogoFile; round?: LogoFile };
   /** True when the logo can be drawn in one colour by using \`logos.mono ?? logos.color\` as a mask. */
   oneColour: boolean;
 }
@@ -537,7 +545,7 @@ export declare function getBank(id: BankId | (string & {})): Bank | undefined;
 export declare function getDish(id: DishId | (string & {})): Dish | undefined;
 export declare function getLine(id: LineId | (string & {})): Line | undefined;
 export declare function getTech(id: TechId | (string & {})): Tech | undefined;
-export declare function logoUrl(entry: Brand | Bank | Dish | Line | Tech | undefined, baseUrl?: string, variant?: "color" | "mono" | "icon" | "seal" | "dark"): string | undefined;
+export declare function logoUrl(entry: Brand | Bank | Dish | Line | Tech | undefined, baseUrl?: string, variant?: "color" | "mono" | "round" | "icon" | "seal" | "dark"): string | undefined;
 export declare function tokens(text: string): string[];
 export declare function matchBrand(merchant: string): Brand | undefined;
 `,
@@ -741,7 +749,7 @@ function emitInline(kind, key, logo) {
   inline.push({ name: { brands: "brand", banks: "bank", dishes: "dish", lines: "line", tech: "tech" }[kind] + camel(key), path: `./${kind}/${key}.js` });
 }
 for (const b of brands) if (b.logo) emitInline("brands", b.id, b.logo);
-for (const b of banks) for (const [variant, logo] of Object.entries(b.logos)) emitInline("banks", variant === "mono" ? `${b.id}-mono` : b.id, logo);
+for (const b of banks) for (const [variant, logo] of Object.entries(b.logos)) emitInline("banks", variant === "color" ? b.id : `${b.id}-${variant}`, logo);
 for (const d of dishes) for (const [variant, logo] of Object.entries(d.logos)) emitInline("dishes", variant === "seal" ? `${d.id}-seal` : d.id, logo);
 for (const l of lines) emitInline("lines", l.id, l.logo);
 for (const l of tech) for (const [variant, logo] of Object.entries(l.logos)) emitInline("tech", variant === "icon" ? l.id : `${l.id}-${variant}`, logo);
@@ -794,8 +802,9 @@ export interface BankLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
   bank: BankId | Bank | (string & {});
   /** Height in px. Default 24. */
   height?: number;
-  /** "mono" draws the logo in one colour through a CSS mask (banks with oneColour). */
-  variant?: "color" | "mono";
+  /** "mono" draws the logo in one colour through a CSS mask (banks with oneColour);
+   * "round" the round icon, \`height\` × \`height\` (the wordmark when a bank has none). */
+  variant?: "color" | "mono" | "round";
   /** Colour for variant="mono". Default: currentColor. */
   color?: string;
   src?: string;

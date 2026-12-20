@@ -2,7 +2,7 @@
 
 <!-- GALLERY:START -->
 <details>
-<summary><b>Banks · Ngân hàng (48)</b></summary>
+<summary><b>Banks · Ngân hàng (78)</b></summary>
 
 | | id | Name |
 | --- | --- | --- |
@@ -54,6 +54,36 @@
 | <img src="../logos/banks/vcbneo.svg" height="20" alt="VCBNeo"> | `vcbneo` | VCBNeo |
 | <img src="../logos/banks/hlb.svg" height="20" alt="Hong Leong Bank"> | `hlb` | Hong Leong Bank |
 | <img src="../logos/banks/kbank.svg" height="20" alt="KBank"> | `kbank` | KBank |
+| <img src="../logos/banks/ubank.svg" height="20" alt="Ubank"> | `ubank` | Ubank |
+| <img src="../logos/banks/vtlmoney.svg" height="20" alt="Viettel Money"> | `vtlmoney` | Viettel Money |
+| <img src="../logos/banks/timo.svg" height="20" alt="Timo"> | `timo` | Timo |
+| <img src="../logos/banks/vnptmoney.svg" height="20" alt="VNPT Money"> | `vnptmoney` | VNPT Money |
+| <img src="../logos/banks/pvcbpay.svg" height="20" alt="PVcomBank Pay"> | `pvcbpay` | PVcomBank Pay |
+| <img src="../logos/banks/momo-wallet.svg" height="20" alt="MoMo"> | `momo-wallet` | MoMo |
+| <img src="../logos/banks/kebhana-hn.svg" height="20" alt="KEB Hana Bank Hà Nội"> | `kebhana-hn` | KEB Hana Bank Hà Nội |
+| <img src="../logos/banks/cathay.svg" height="20" alt="Cathay United Bank"> | `cathay` | Cathay United Bank |
+| <img src="../logos/banks/mafc.svg" height="20" alt="Mirae Asset Finance"> | `mafc` | Mirae Asset Finance |
+| <img src="../logos/banks/tnex.svg" height="20" alt="TNEX"> | `tnex` | TNEX |
+| <img src="../logos/banks/zalopay-wallet.svg" height="20" alt="Zalopay"> | `zalopay-wallet` | Zalopay |
+| <img src="../logos/banks/baokim.svg" height="20" alt="Bảo Kim"> | `baokim` | Bảo Kim |
+| <img src="../logos/banks/kebhana-hcm.svg" height="20" alt="KEB Hana Bank TP.HCM"> | `kebhana-hcm` | KEB Hana Bank TP.HCM |
+| <img src="../logos/banks/vbsp.svg" height="20" alt="VBSP"> | `vbsp` | VBSP |
+| <img src="../logos/banks/mvas.svg" height="20" alt="MobiFone Money"> | `mvas` | MobiFone Money |
+| <img src="../logos/banks/icbc.svg" height="20" alt="ICBC"> | `icbc` | ICBC |
+| <img src="../logos/banks/esun.svg" height="20" alt="E.SUN Bank"> | `esun` | E.SUN Bank |
+| <img src="../logos/banks/sinopac.svg" height="20" alt="Bank SinoPac"> | `sinopac` | Bank SinoPac |
+| <img src="../logos/banks/bochk.svg" height="20" alt="Bank of China (Hong Kong)"> | `bochk` | Bank of China (Hong Kong) |
+| <img src="../logos/banks/bnp-hn.svg" height="20" alt="BNP Paribas Hà Nội"> | `bnp-hn` | BNP Paribas Hà Nội |
+| <img src="../logos/banks/bidc.svg" height="20" alt="BIDC"> | `bidc` | BIDC |
+| <img src="../logos/banks/bnp-hcm.svg" height="20" alt="BNP Paribas TP.HCM"> | `bnp-hcm` | BNP Paribas TP.HCM |
+| <img src="../logos/banks/vicasso.svg" height="20" alt="ViCasso"> | `vicasso` | ViCasso |
+| <img src="../logos/banks/dbs.svg" height="20" alt="DBS Bank"> | `dbs` | DBS Bank |
+| <img src="../logos/banks/ibk-hn.svg" height="20" alt="IBK Hà Nội"> | `ibk-hn` | IBK Hà Nội |
+| <img src="../logos/banks/ibk-hcm.svg" height="20" alt="IBK TP.HCM"> | `ibk-hcm` | IBK TP.HCM |
+| <img src="../logos/banks/citi.svg" height="20" alt="Citibank"> | `citi` | Citibank |
+| <img src="../logos/banks/nonghyup.svg" height="20" alt="NongHyup Bank"> | `nonghyup` | NongHyup Bank |
+| <img src="../logos/banks/kookmin-hn.svg" height="20" alt="KB Kookmin Bank Hà Nội"> | `kookmin-hn` | KB Kookmin Bank Hà Nội |
+| <img src="../logos/banks/kookmin-hcm.svg" height="20" alt="KB Kookmin Bank TP.HCM"> | `kookmin-hcm` | KB Kookmin Bank TP.HCM |
 
 </details>
 

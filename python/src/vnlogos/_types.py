@@ -51,15 +51,17 @@ class Brand(_BrandOptional, _BrandGlobal):
 class BankLogos(TypedDict, total=False):
     color: LogoFile
     mono: LogoFile
+    round: LogoFile
 
 
 class _BankOptional(TypedDict, total=False):
     website: str
+    binOf: str
     verified: Verified
 
 
 class Bank(_BankOptional):
-    """A bank. ``logos`` holds ``color`` and, for some banks, a one-colour ``mono`` mask."""
+    """A bank. ``logos`` holds ``color``, the ``round`` icon and, for some banks, a one-colour ``mono`` mask."""
 
     id: str
     name: str

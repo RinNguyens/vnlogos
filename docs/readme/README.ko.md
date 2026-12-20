@@ -80,7 +80,7 @@
 
 <table>
   <tr>
-    <td align="center" width="20%"><strong><!-- n:banks -->48<!-- /n --></strong><br>은행</td>
+    <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>은행</td>
     <td align="center" width="20%"><strong><!-- n:brands -->673<!-- /n --></strong><br>브랜드</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>음식</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>라인 아이콘</td>
@@ -92,7 +92,7 @@
 
 | 컬렉션 | 개수 | 내용 | 라이선스 |
 | --- | ---: | --- | --- |
-| [은행](https://vnlogos.com/ko/category/banks/) | <!-- n:banks -->48<!-- /n --> | 워드마크(은행이 공개한 경우 SVG)와 단색 마스크, VietQR용 NAPAS BIN | 각 은행의 상표 |
+| [은행](https://vnlogos.com/ko/category/banks/) | <!-- n:banks -->78<!-- /n --> | 워드마크(은행이 공개한 경우 SVG)와 단색 마스크, VietQR용 NAPAS BIN | 각 은행의 상표 |
 | [브랜드](https://vnlogos.com/ko/logos/) | <!-- n:brands -->673<!-- /n --> | 브랜드 색상 위의 512 px 정사각형 타일. <!-- n:categories -->46<!-- /n -->개 카테고리, 색상과 명세서 표기 포함. 베트남 브랜드와 [베트남에서 판매되는 해외 브랜드](https://vnlogos.com/ko/logos/global/) | 각 브랜드의 상표 |
 | [음식](https://vnlogos.com/ko/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 아이콘과 음식 이름·고향이 적힌 원형 인장. 지역마다 12개 이상 | MIT, vnlogos를 위해 그림 |
 | [라인 아이콘](https://vnlogos.com/ko/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor`를 쓰는 24 px SVG. 31개 성마다 16개 이상, Tết 세트, 악기 12종. Iconify 세트로도 제공 | MIT, vnlogos를 위해 그림 |

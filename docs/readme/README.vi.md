@@ -80,7 +80,7 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
 
 <table>
   <tr>
-    <td align="center" width="20%"><strong><!-- n:banks -->48<!-- /n --></strong><br>ngân hàng</td>
+    <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>ngân hàng</td>
     <td align="center" width="20%"><strong><!-- n:brands -->673<!-- /n --></strong><br>thương hiệu</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>món ăn</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>line icon</td>
@@ -92,7 +92,7 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
 
 | Bộ sưu tập | Số lượng | Bạn nhận được | Giấy phép |
 | --- | ---: | --- | --- |
-| [Ngân hàng](https://vnlogos.com/vi/category/banks/) | <!-- n:banks -->48<!-- /n --> | Logo chữ, bản SVG nếu ngân hàng có công bố, kèm bản mask một màu; mã BIN NAPAS cho VietQR | Nhãn hiệu của từng ngân hàng |
+| [Ngân hàng](https://vnlogos.com/vi/category/banks/) | <!-- n:banks -->78<!-- /n --> | Logo chữ, bản SVG nếu ngân hàng có công bố, kèm bản mask một màu; mã BIN NAPAS cho VietQR | Nhãn hiệu của từng ngân hàng |
 | [Thương hiệu](https://vnlogos.com/vi/logos/) | <!-- n:brands -->673<!-- /n --> | Logo vuông 512 px trên nền màu thương hiệu, chia thành <!-- n:categories -->46<!-- /n --> nhóm, kèm màu và cách in trên sao kê; gồm thương hiệu Việt và [thương hiệu quốc tế có bán ở Việt Nam](https://vnlogos.com/vi/logos/global/) | Nhãn hiệu của từng thương hiệu |
 | [Món ăn](https://vnlogos.com/vi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icon SVG và con dấu tròn ghi tên món và quê của món, mỗi miền từ 12 món trở lên | MIT, vẽ riêng cho vnlogos |
 | [Line icon](https://vnlogos.com/vi/icons/) | <!-- n:lines -->525<!-- /n --> | SVG 24 px dùng `currentColor`, mỗi tỉnh, thành trong 31 tỉnh, thành có từ 16 icon trở lên, thêm bộ Tết và 12 nhạc cụ; có cả bản Iconify | MIT, vẽ riêng cho vnlogos |

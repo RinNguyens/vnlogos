@@ -431,5 +431,276 @@
     "accent": "#E71618",
     "cardsUrl": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx",
     "website": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx"
+  },
+  {
+    "id": "ubank",
+    "name": "Ubank",
+    "bin": "546035",
+    "color": "#FDB818",
+    "accent": "#EC1E25",
+    "cardsUrl": "https://www.vpbank.com.vn/",
+    "website": "https://www.vpbank.com.vn/"
+  },
+  {
+    "id": "vtlmoney",
+    "name": "Viettel Money",
+    "bin": "971005",
+    "color": "#EE0033",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://viettelmoney.vn/",
+    "website": "https://viettelmoney.vn/"
+  },
+  {
+    "id": "timo",
+    "name": "Timo",
+    "bin": "963388",
+    "color": "#374895",
+    "accent": "#FD9425",
+    "cardsUrl": "https://timo.vn/",
+    "website": "https://timo.vn/"
+  },
+  {
+    "id": "vnptmoney",
+    "name": "VNPT Money",
+    "bin": "971011",
+    "color": "#20409A",
+    "accent": "#FCAF17",
+    "cardsUrl": "https://vnptmoney.vn/",
+    "website": "https://vnptmoney.vn/"
+  },
+  {
+    "id": "pvcbpay",
+    "name": "PVcomBank Pay",
+    "bin": "971133",
+    "color": "#0A9BD8",
+    "accent": "#FEC40D",
+    "cardsUrl": "https://www.pvcombank.com.vn/",
+    "website": "https://www.pvcombank.com.vn/"
+  },
+  {
+    "id": "momo-wallet",
+    "name": "MoMo",
+    "bin": "971025",
+    "color": "#A50064",
+    "accent": "#FFFFFF",
+    "cardsUrl": "https://www.momo.vn/",
+    "website": "https://www.momo.vn/"
+  },
+  {
+    "id": "kebhana-hn",
+    "name": "KEB Hana Bank Hà Nội",
+    "bin": "970467",
+    "color": "#008575",
+    "accent": "#D60A3A",
+    "cardsUrl": "https://www.kebhana.com/",
+    "website": "https://www.kebhana.com/"
+  },
+  {
+    "id": "cathay",
+    "name": "Cathay United Bank",
+    "bin": "168999",
+    "color": "#009143",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://www.cathayholdings.com/",
+    "website": "https://www.cathayholdings.com/"
+  },
+  {
+    "id": "mafc",
+    "name": "Mirae Asset Finance",
+    "bin": "977777",
+    "color": "#134679",
+    "accent": "#F48120",
+    "cardsUrl": "https://mafc.com.vn/",
+    "website": "https://mafc.com.vn/"
+  },
+  {
+    "id": "tnex",
+    "name": "TNEX",
+    "bin": "963326",
+    "color": "#00A4E1",
+    "accent": "#FFFFFF",
+    "cardsUrl": "https://tnex.com.vn/",
+    "website": "https://tnex.com.vn/"
+  },
+  {
+    "id": "zalopay-wallet",
+    "name": "Zalopay",
+    "bin": "971101",
+    "color": "#0033C9",
+    "accent": "#00CF6A",
+    "cardsUrl": "https://zalopay.vn/",
+    "website": "https://zalopay.vn/"
+  },
+  {
+    "id": "baokim",
+    "name": "Bảo Kim",
+    "bin": "971022",
+    "color": "#016D9C",
+    "accent": "#65BB43",
+    "cardsUrl": "https://www.baokim.vn/",
+    "website": "https://www.baokim.vn/"
+  },
+  {
+    "id": "kebhana-hcm",
+    "name": "KEB Hana Bank TP.HCM",
+    "bin": "970466",
+    "color": "#008575",
+    "accent": "#D60A3A",
+    "cardsUrl": "https://www.kebhana.com/",
+    "website": "https://www.kebhana.com/"
+  },
+  {
+    "id": "vbsp",
+    "name": "VBSP",
+    "bin": "999888",
+    "color": "#ED008C",
+    "accent": "#2E7D32",
+    "cardsUrl": "https://vbsp.org.vn/",
+    "website": "https://vbsp.org.vn/"
+  },
+  {
+    "id": "mvas",
+    "name": "MobiFone Money",
+    "bin": "971032",
+    "color": "#2360A9",
+    "accent": "#E92129",
+    "cardsUrl": "https://mobifonemoney.vn/",
+    "website": "https://mobifonemoney.vn/"
+  },
+  {
+    "id": "icbc",
+    "name": "ICBC",
+    "bin": "963669",
+    "color": "#C9000A",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://www.icbc.com.cn/",
+    "website": "https://www.icbc.com.cn/"
+  },
+  {
+    "id": "esun",
+    "name": "E.SUN Bank",
+    "bin": "963686",
+    "color": "#168F76",
+    "accent": "#FA8E17",
+    "cardsUrl": "https://www.esunbank.com/",
+    "website": "https://www.esunbank.com/"
+  },
+  {
+    "id": "sinopac",
+    "name": "Bank SinoPac",
+    "bin": "970465",
+    "color": "#CD0213",
+    "accent": "#030303",
+    "cardsUrl": "https://bank.sinopac.com/",
+    "website": "https://bank.sinopac.com/"
+  },
+  {
+    "id": "bochk",
+    "name": "Bank of China (Hong Kong)",
+    "bin": "963688",
+    "color": "#AE1E36",
+    "accent": "#201F1F",
+    "cardsUrl": "https://www.bochk.com/",
+    "website": "https://www.bochk.com/"
+  },
+  {
+    "id": "bnp-hn",
+    "name": "BNP Paribas Hà Nội",
+    "bin": "963668",
+    "color": "#007D4B",
+    "accent": "#191718",
+    "cardsUrl": "https://group.bnpparibas/",
+    "website": "https://group.bnpparibas/"
+  },
+  {
+    "id": "bidc",
+    "name": "BIDC",
+    "bin": "555666",
+    "color": "#004C98",
+    "accent": "#ED1D25",
+    "cardsUrl": "https://www.bidc.com.kh/",
+    "website": "https://www.bidc.com.kh/"
+  },
+  {
+    "id": "bnp-hcm",
+    "name": "BNP Paribas TP.HCM",
+    "bin": "963666",
+    "color": "#007D4B",
+    "accent": "#191718",
+    "cardsUrl": "https://group.bnpparibas/",
+    "website": "https://group.bnpparibas/"
+  },
+  {
+    "id": "vicasso",
+    "name": "ViCasso",
+    "bin": "971022",
+    "color": "#00A85E",
+    "accent": "#006D9C",
+    "cardsUrl": "https://www.baokim.vn/",
+    "website": "https://www.baokim.vn/",
+    "binOf": "baokim"
+  },
+  {
+    "id": "dbs",
+    "name": "DBS Bank",
+    "bin": "796500",
+    "color": "#FF0101",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://www.dbs.com/vietnam/",
+    "website": "https://www.dbs.com/vietnam/"
+  },
+  {
+    "id": "ibk-hn",
+    "name": "IBK Hà Nội",
+    "bin": "970455",
+    "color": "#104DA0",
+    "accent": "#159ACE",
+    "cardsUrl": "https://www.ibk.co.kr/",
+    "website": "https://www.ibk.co.kr/"
+  },
+  {
+    "id": "ibk-hcm",
+    "name": "IBK TP.HCM",
+    "bin": "970456",
+    "color": "#104DA0",
+    "accent": "#159ACE",
+    "cardsUrl": "https://www.ibk.co.kr/",
+    "website": "https://www.ibk.co.kr/"
+  },
+  {
+    "id": "citi",
+    "name": "Citibank",
+    "bin": "533948",
+    "color": "#265BE0",
+    "accent": "#FA3D29",
+    "cardsUrl": "https://www.citi.com/",
+    "website": "https://www.citi.com/"
+  },
+  {
+    "id": "nonghyup",
+    "name": "NongHyup Bank",
+    "bin": "801011",
+    "color": "#0066B3",
+    "accent": "#FDB813",
+    "cardsUrl": "https://banking.nonghyup.com/",
+    "website": "https://banking.nonghyup.com/"
+  },
+  {
+    "id": "kookmin-hn",
+    "name": "KB Kookmin Bank Hà Nội",
+    "bin": "970462",
+    "color": "#776C61",
+    "accent": "#FCAF17",
+    "cardsUrl": "https://www.kbstar.com/",
+    "website": "https://www.kbstar.com/"
+  },
+  {
+    "id": "kookmin-hcm",
+    "name": "KB Kookmin Bank TP.HCM",
+    "bin": "970463",
+    "color": "#776C61",
+    "accent": "#FCAF17",
+    "cardsUrl": "https://www.kbstar.com/",
+    "website": "https://www.kbstar.com/"
   }
 ]
