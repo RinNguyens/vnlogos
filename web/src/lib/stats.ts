@@ -19,7 +19,8 @@ export type Events = {
 }
 export type ZoneDay = { d: string; requests: number; pageViews: number; bytes: number; uniques: number }
 export type Cdn = { total: number; daily: DayCount[]; versions: Row[]; files: Row[]; through?: string }
-export type Npm = { total: number; daily: DayCount[]; note?: string; through?: string }
+/** `stale`: npm was failing, so these are the last good numbers, fetched at that time. */
+export type Npm = { total: number; daily: DayCount[]; note?: string; through?: string; stale?: string }
 export type GitHub = { views: number; uniques: number; clones: number; paths: Row[]; refs: Row[] } | { note: string }
 
 export type Stats = {
