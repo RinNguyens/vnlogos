@@ -5,6 +5,7 @@
 @import "./styles/logo.css";
 @import "./styles/text.css";
 @import "./styles/heritage.css";
+@import "./styles/stats.css";
 
 @custom-variant dark (&:is(.dark *));
 

@@ -1,0 +1,142 @@
+/* The private stats page (/stats/, components/stats/dashboard.tsx), redrawn as "vnlogos v2":
+   warm off-white paper, ink, one vermilion for the main series, gold and lacquer brown beside it.
+   Everything is scoped to .sv2, so no other page changes. Inside it the shadcn tokens are set to
+   the same palette, so cards, tabs and tables (the leaderboard) sit on it without their own styles,
+   and --chart-1 … --chart-7 name the page's series colours in both themes. */
+.sv2 {
+    --sv-paper: #fafaf8;
+    --sv-surface: #ffffff;
+    --sv-soft: #efede8;
+    --sv-sunk: #f4f2ee;
+    --sv-line: #e6e3dd;
+    --sv-line-2: #ece9e4;
+    --sv-ink: #17140f;
+    --sv-ink-2: #3f3a33;
+    --sv-ink-3: #57524b;
+    --sv-ink-4: #6b655c;
+    --sv-red: #d8402c;
+    --sv-red-text: #b5321c;
+    --sv-gold: #e0a53a;
+    --sv-gold-text: #8a5c0c;
+    --sv-brown: #3c2e24;
+    --sv-mist: #9c8f7e;
+    --sv-green: #2f7d55;
+    --sv-teal: #2f7f91;
+    --sv-heat-hi: #8e2414;
+    --sv-heat-hi-ink: #ffffff;
+    --sv-up-bg: #e5f3ec;
+    --sv-up: #19663f;
+    --sv-down-bg: #fbe7e3;
+    --sv-down: #9a2a17;
+    --sv-tip: #17140f;
+    --sv-tip-ink: #ffffff;
+
+    --background: var(--sv-paper);
+    --foreground: var(--sv-ink);
+    --card: var(--sv-surface);
+    --card-foreground: var(--sv-ink);
+    --popover: var(--sv-surface);
+    --popover-foreground: var(--sv-ink);
+    --muted: var(--sv-sunk);
+    --muted-foreground: var(--sv-ink-4);
+    --accent: var(--sv-soft);
+    --accent-foreground: var(--sv-ink);
+    --secondary: var(--sv-soft);
+    --secondary-foreground: var(--sv-ink);
+    --border: var(--sv-line);
+    --input: #dedad3;
+    --ring: var(--sv-red-text);
+    --chart-1: var(--sv-ink-3);
+    --chart-2: var(--sv-red);
+    --chart-3: var(--sv-gold);
+    --chart-4: var(--sv-brown);
+    --chart-5: var(--sv-teal);
+    --chart-7: var(--sv-green);
+
+    background: var(--sv-paper);
+    color: var(--sv-ink);
+}
+.dark .sv2 {
+    --sv-paper: #0e0c0a;
+    --sv-surface: #15120f;
+    --sv-soft: #221e1a;
+    --sv-sunk: #1b1815;
+    --sv-line: #2b2622;
+    --sv-line-2: #231f1b;
+    --sv-ink: #f3efe8;
+    --sv-ink-2: #d9d2c6;
+    --sv-ink-3: #b9b1a5;
+    --sv-ink-4: #a39a8d;
+    --sv-red: #e8573f;
+    --sv-red-text: #f07a62;
+    --sv-gold: #e7b14c;
+    --sv-gold-text: #e7b14c;
+    --sv-brown: #c9b49a;
+    --sv-mist: #8c8173;
+    --sv-green: #4fb07f;
+    --sv-teal: #5fb3c4;
+    --sv-heat-hi: #ff9b80;
+    --sv-heat-hi-ink: #17140f;
+    --sv-up-bg: #12301f;
+    --sv-up: #7fd3a4;
+    --sv-down-bg: #3a1610;
+    --sv-down: #f39a87;
+    --sv-tip: #f3efe8;
+    --sv-tip-ink: #17140f;
+    --input: #3a342e;
+}
+
+/* A chart takes its column's width: its SVG, drawn at the last measured width, must not hold it open. */
+.sv2 .sv-fit {
+  contain: inline-size;
+  min-width: 0;
+}
+
+.sv2 .sv-mono { font-family: var(--font-mono); }
+.sv2 .sv-fig { font-family: var(--font-mono); font-size: 11px; color: var(--sv-ink-4); }
+.sv2 .sv-card { background: var(--sv-surface); border: 1px solid var(--sv-line); border-radius: 18px; }
+.sv2 .sv-rule { border-color: var(--sv-line); }
+
+/* Segmented controls: a sunk track with the picked option raised. */
+.sv2 .sv-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sv-soft); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.sv2 .sv-seg::-webkit-scrollbar { display: none; }
+.sv2 .sv-seg button { flex: none; height: 34px; padding: 0 13px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--sv-ink-3); white-space: nowrap; transition: background-color .25s, color .25s, box-shadow .25s; }
+.sv2 .sv-seg button:hover { color: var(--sv-ink); }
+.sv2 .sv-seg button[aria-pressed="true"] { background: var(--sv-surface); color: var(--sv-ink); box-shadow: 0 1px 2px rgb(23 20 15 / .14); }
+.sv2 .sv-seg button:focus-visible { outline: 2px solid var(--sv-red-text); outline-offset: 1px; }
+
+.sv2 .sv-chip { font-family: var(--font-mono); font-size: 11px; line-height: 1; padding: 4px 7px; border-radius: 6px; white-space: nowrap; }
+.sv2 .sv-up { background: var(--sv-up-bg); color: var(--sv-up); }
+.sv2 .sv-down { background: var(--sv-down-bg); color: var(--sv-down); }
+.sv2 .sv-flat { background: var(--sv-soft); color: var(--sv-ink-3); }
+
+.sv2 .sv-tile { transition: background-color .3s; }
+.sv2 .sv-tile:hover { background: var(--sv-surface); }
+.sv2 .sv-lift { transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+.sv2 .sv-lift:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -16px rgb(23 20 15 / .35); }
+
+/* The brush: two range inputs over the overview, only their thumbs take the pointer. */
+.sv2 .sv-brush input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; background: none; pointer-events: none; -webkit-appearance: none; appearance: none; }
+.sv2 .sv-brush input::-webkit-slider-thumb { pointer-events: auto; -webkit-appearance: none; width: 14px; height: 52px; border-radius: 6px; background: var(--sv-ink); border: 3px solid var(--sv-surface); box-shadow: 0 1px 4px rgb(0 0 0 / .3); cursor: ew-resize; }
+.sv2 .sv-brush input::-moz-range-thumb { pointer-events: auto; width: 8px; height: 46px; border-radius: 6px; background: var(--sv-ink); border: 3px solid var(--sv-surface); cursor: ew-resize; }
+.sv2 .sv-brush input:focus-visible::-webkit-slider-thumb { outline: 3px solid var(--sv-red-text); }
+@media (pointer: coarse) { .sv2 .sv-brush input::-webkit-slider-thumb { width: 22px; } }
+
+/* Motion: the bklit timings, 1100 ms on cubic-bezier(0.85, 0, 0.15, 1). */
+@keyframes sv-rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+@keyframes sv-reveal { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes sv-grow { from { transform: scaleX(0); } }
+@keyframes sv-grow-y { from { transform: scaleY(0); } }
+@keyframes sv-arc { from { opacity: 0; transform: rotate(-140deg) scale(.92); } }
+@keyframes sv-pop { from { opacity: 0; transform: scale(.6); } }
+@keyframes sv-pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(3.2); opacity: 0; } }
+.sv2 .sv-in { animation: sv-rise .8s cubic-bezier(.2, .8, .2, 1) both; }
+.sv2 .sv-reveal { animation: sv-reveal 1100ms cubic-bezier(.85, 0, .15, 1) both; }
+.sv2 .sv-grow { transform-origin: left; animation: sv-grow 1100ms cubic-bezier(.85, 0, .15, 1) both; }
+.sv2 .sv-grow-y { transform-box: fill-box; transform-origin: bottom; animation: sv-grow-y 900ms cubic-bezier(.85, 0, .15, 1) both; }
+.sv2 .sv-arc { transform-origin: 0 0; animation: sv-arc 1100ms cubic-bezier(.85, 0, .15, 1) both; }
+.sv2 .sv-pop { animation: sv-pop .6s cubic-bezier(.2, .8, .2, 1) both; }
+.sv2 .sv-pulse { transform-box: fill-box; transform-origin: center; animation: sv-pulse 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+    .sv2 *, .sv2 *::before, .sv2 *::after { animation: none !important; transition: none !important; }
+}
