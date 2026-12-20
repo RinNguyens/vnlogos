@@ -13,7 +13,21 @@
 # Open to every origin, like the same files on jsDelivr: the Figma plugin (figma/) and other apps fetch them.
 # An SVG opened on its own is a page on vnlogos.com: the policy lets it draw (inline styles, data:
 # images and fonts) and nothing else, no script, no request, sandboxed. As an <img> it changes nothing.
-/logos/*
+# Only the folders that hold files, never /logos/* : /logos/, /logos/global/ and /logos/tech/ are pages,
+# and that policy would block their scripts, styles and images (scripts/test.mjs checks it).
+/logos/banks/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+  Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; sandbox
+/logos/brands/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+  Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; sandbox
+/logos/dishes/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Access-Control-Allow-Origin: *
+  Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; sandbox
+/logos/lines/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Access-Control-Allow-Origin: *
   Content-Security-Policy: default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; sandbox
