@@ -54,7 +54,7 @@ export function llmsTxt({ site, meta, heritage, thin }) {
 
   const head = `# vnlogos
 
-> vnlogos is an open library of Vietnamese logos and icons for developers: ${banks.length} bank logos, ${brands.length} logos of the merchant brands people see on Vietnamese card statements, ${dishes.length} Vietnamese dishes, ${n(lines.length)} line icons of the landmarks, festivals, crafts and food of ${provinces.size} of Vietnam's ${address.provinces.length} provinces, and ${n(tech.length)} logos of programming languages, frameworks and dev tools. It ships SVG and PNG files, the data as JSON (brand colours, the spellings banks print on statements, NAPAS BINs), React, Vue and Svelte components, a CLI, an MCP server, and Swift, Android and Python packages, with no dependencies.
+> vnlogos is an open library of Vietnamese logos and icons for developers: ${banks.length} bank and e-wallet logos (every entry on the VietQR list, each with a wordmark and a round icon), ${brands.length} logos of the merchant brands people see on Vietnamese card statements, ${dishes.length} Vietnamese dishes, ${n(lines.length)} line icons of the landmarks, festivals, crafts and food of ${provinces.size} of Vietnam's ${address.provinces.length} provinces, and ${n(tech.length)} logos of programming languages, frameworks and dev tools. It ships SVG and PNG files, the data as JSON (brand colours, the spellings banks print on statements, NAPAS BINs), React, Vue and Svelte components, a CLI, an MCP server, and Swift, Android and Python packages, with no dependencies.
 
 Tiếng Việt: vnlogos là thư viện mở logo ngân hàng, thương hiệu, món ăn ba miền, line icon văn hoá các tỉnh, thành Việt Nam và logo công nghệ cho lập trình viên. Mọi trang đều có bản tiếng Việt dưới ${site}vi/.
 
@@ -127,9 +127,9 @@ Worth knowing before answering about vnlogos or writing code with it:
   const sections = [];
   sections.push(`## Banks (${banks.length})
 
-Wordmarks, SVG where the bank publishes one. Page: ${site}logo/<id>/. BIN is the bank's NAPAS code, used in VietQR.
+Every bank and e-wallet on the VietQR list: a wordmark (SVG where the bank publishes one) and a round icon, \`logos/banks/<id>-round.svg\`. Page: ${site}logo/<id>/. BIN is the bank's NAPAS code, used in VietQR; the legal name follows.
 
-${banks.map((b) => `- [${b.name}](${page("logo", b)}): \`${b.id}\`${b.bin ? `, BIN ${b.bin}` : ""}${aka(b)}`).join("\n")}`);
+${banks.map((b) => `- [${b.name}](${page("logo", b)}): \`${b.id}\`${b.bin ? `, BIN ${b.bin}` : ""}${b.type === "wallet" ? ", e-wallet" : ""}${b.fullName ? `, ${b.fullName}` : ""}${aka(b)}`).join("\n")}`);
 
   sections.push(`## Merchant brands (${brands.length})
 

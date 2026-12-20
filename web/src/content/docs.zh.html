@@ -175,9 +175,12 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>名称在收据和流水上的其他写法。</td></tr>
         <tr><td><code>category</code></td><td>商户的类型。</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>银行 Logo 的两种颜色。</td></tr>
+        <tr><td><code>fullName</code><br><code>aliases</code></td><td>VietQR 银行列表中银行的法定名称，以及那里的其他名称（<code>"VCB"</code>、<code>"MBBank"</code>）。</td></tr>
+        <tr><td><code>type</code><br><code>binOf</code></td><td>电子钱包为 <code>"wallet"</code>，金融公司为 <code>"finance"</code>；银行没有此项。<code>binOf</code> 指钱包共用其 BIN 的条目。</td></tr>
         <tr><td><code>bin</code></td><td>银行的六位 NAPAS id，VietQR 转账码用它来指代银行。参见 <a href="#vietqr">VietQR</a>。</td></tr>
         <tr><td><code>logos.color</code></td><td>银行官方发布的 Logo 文件。</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>要以单色绘制银行 Logo，请把 <code>logos.mono ?? logos.color</code> 用作遮罩。只有当彩色文件中有会被填充覆盖的细节时，才存在 <code>mono</code>。当文件位于实心方框上时，<code>oneColour</code> 为 false。</td></tr>
+        <tr><td><code>logos.round</code></td><td>圆形图标：把银行标志放在圆中的 512 × 512 SVG。<code>&lt;BankLogo variant="round"&gt;</code> 可绘制它。</td></tr>
         <tr><td><code>cardsUrl</code></td><td>银行的信用卡页面。</td></tr>
         <tr><td><code>website</code></td><td>品牌或银行的官方主页，经人工核实。无法确认的则没有此字段。</td></tr>
       </tbody>

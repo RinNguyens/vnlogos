@@ -81,7 +81,8 @@ def _bin_of() -> dict[str, str]:
 
 @cache
 def _id_of() -> dict[str, str]:
-    return {b["bin"]: b["id"] for b in _banks()}
+    # a BIN two entries share (Bảo Kim and its ViCasso wallet) gives the first
+    return {b["bin"]: b["id"] for b in reversed(_banks())}
 
 
 def vietqr_banks() -> list[VietqrBank]:

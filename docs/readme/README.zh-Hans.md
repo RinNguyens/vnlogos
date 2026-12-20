@@ -80,7 +80,7 @@
 
 <table>
   <tr>
-    <td align="center" width="20%"><strong><!-- n:banks -->48<!-- /n --></strong><br>银行</td>
+    <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>银行</td>
     <td align="center" width="20%"><strong><!-- n:brands -->673<!-- /n --></strong><br>品牌</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>菜品</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>线性图标</td>
@@ -92,7 +92,7 @@
 
 | 合集 | 数量 | 包含什么 | 许可 |
 | --- | ---: | --- | --- |
-| [银行](https://vnlogos.com/zh/category/banks/) | <!-- n:banks -->48<!-- /n --> | 文字标，银行有官方 SVG 的就提供 SVG，另有单色遮罩；附 VietQR 所需的 NAPAS BIN | 各银行的商标 |
+| [银行](https://vnlogos.com/zh/category/banks/) | <!-- n:banks -->78<!-- /n --> | 文字标，银行有官方 SVG 的就提供 SVG，另有单色遮罩；附 VietQR 所需的 NAPAS BIN | 各银行的商标 |
 | [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->673<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->46<!-- /n --> 个类别，附配色和流水写法；包括越南品牌和[在越南销售的国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
 | [菜品](https://vnlogos.com/zh/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 图标，以及写着菜名和家乡的圆形印章，每个地区 12 道以上 | MIT，为 vnlogos 绘制 |
 | [线性图标](https://vnlogos.com/zh/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG，使用 `currentColor`；31 个省份每省 16 个以上，另有一套 Tết 图标和 12 种乐器；也提供 Iconify 图标集 | MIT，为 vnlogos 绘制 |

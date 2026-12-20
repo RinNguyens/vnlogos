@@ -175,9 +175,12 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>रसीदों और स्टेटमेंट पर नाम के छपने के दूसरे रूप।</td></tr>
         <tr><td><code>category</code></td><td>मर्चेंट का प्रकार।</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>किसी बैंक के लोगो के दो रंग।</td></tr>
+        <tr><td><code>fullName</code><br><code>aliases</code></td><td>VietQR बैंक सूची में दिया बैंक का कानूनी नाम, और वहाँ के दूसरे नाम (<code>"VCB"</code>, <code>"MBBank"</code>)।</td></tr>
+        <tr><td><code>type</code><br><code>binOf</code></td><td>ई-वॉलेट के लिए <code>"wallet"</code>, वित्त कंपनी के लिए <code>"finance"</code>; बैंक के लिए नहीं होता। <code>binOf</code> उस प्रविष्टि का नाम है जिसका BIN वॉलेट साझा करता है।</td></tr>
         <tr><td><code>bin</code></td><td>बैंक का छह अंकों का NAPAS id, जिससे VietQR ट्रांसफ़र कोड उसे पहचानता है। <a href="#vietqr">VietQR</a> देखें।</td></tr>
         <tr><td><code>logos.color</code></td><td>बैंक की लोगो फ़ाइल, जैसी प्रकाशित हुई।</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>बैंक लोगो को एक रंग में बनाने के लिए <code>logos.mono ?? logos.color</code> को mask के रूप में इस्तेमाल करें। <code>mono</code> सिर्फ़ वहीं होता है जहाँ रंगीन फ़ाइल में कोई ऐसा विवरण हो जिसे fill ढक दे। फ़ाइल किसी ठोस box पर हो तो <code>oneColour</code> false होता है।</td></tr>
+        <tr><td><code>logos.round</code></td><td>गोल आइकन: 512 × 512 SVG, जिसमें बैंक का चिह्न एक गोले में है। <code>&lt;BankLogo variant="round"&gt;</code> इसे बनाता है।</td></tr>
         <tr><td><code>cardsUrl</code></td><td>बैंक का क्रेडिट कार्ड पेज।</td></tr>
         <tr><td><code>website</code></td><td>ब्रांड या बैंक का आधिकारिक होमपेज, हाथ से जाँचा गया। जहाँ हम पुष्टि नहीं कर सके वहाँ नहीं है।</td></tr>
       </tbody>

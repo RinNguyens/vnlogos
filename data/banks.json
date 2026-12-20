@@ -2,6 +2,10 @@
   {
     "id": "vcb",
     "name": "Vietcombank",
+    "fullName": "Ngân hàng TMCP Ngoại Thương Việt Nam",
+    "aliases": [
+      "VCB"
+    ],
     "bin": "970436",
     "color": "#00502C",
     "accent": "#68A838",
@@ -11,6 +15,10 @@
   {
     "id": "tcb",
     "name": "Techcombank",
+    "fullName": "Ngân hàng TMCP Kỹ thương Việt Nam",
+    "aliases": [
+      "TCB"
+    ],
     "bin": "970407",
     "color": "#EC1C24",
     "accent": "#061922",
@@ -20,6 +28,10 @@
   {
     "id": "vpb",
     "name": "VPBank",
+    "fullName": "Ngân hàng TMCP Việt Nam Thịnh Vượng",
+    "aliases": [
+      "VPB"
+    ],
     "bin": "970432",
     "color": "#00B74F",
     "accent": "#E10600",
@@ -29,6 +41,8 @@
   {
     "id": "vib",
     "name": "VIB",
+    "fullName": "Ngân hàng TMCP Quốc tế Việt Nam",
+    "aliases": [],
     "bin": "970441",
     "color": "#0066B3",
     "accent": "#F37920",
@@ -38,6 +52,8 @@
   {
     "id": "bidv",
     "name": "BIDV",
+    "fullName": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
+    "aliases": [],
     "bin": "970418",
     "color": "#075652",
     "accent": "#FFB71B",
@@ -47,6 +63,10 @@
   {
     "id": "ctg",
     "name": "VietinBank",
+    "fullName": "Ngân hàng TMCP Công thương Việt Nam",
+    "aliases": [
+      "ICB"
+    ],
     "bin": "970415",
     "color": "#006095",
     "accent": "#D7153A",
@@ -56,6 +76,10 @@
   {
     "id": "mbb",
     "name": "MB Bank",
+    "fullName": "Ngân hàng TMCP Quân đội",
+    "aliases": [
+      "MB"
+    ],
     "bin": "970422",
     "color": "#141ED2",
     "accent": "#ED2645",
@@ -65,6 +89,8 @@
   {
     "id": "acb",
     "name": "ACB",
+    "fullName": "Ngân hàng TMCP Á Châu",
+    "aliases": [],
     "bin": "970416",
     "color": "#0038A8",
     "accent": "#00AFFF",
@@ -74,6 +100,10 @@
   {
     "id": "tpb",
     "name": "TPBank",
+    "fullName": "Ngân hàng TMCP Tiên Phong",
+    "aliases": [
+      "TPB"
+    ],
     "bin": "970423",
     "color": "#573380",
     "accent": "#DB843C",
@@ -83,6 +113,10 @@
   {
     "id": "stb",
     "name": "Sacombank",
+    "fullName": "Ngân hàng TMCP Sài Gòn Tài Lộc",
+    "aliases": [
+      "STB"
+    ],
     "bin": "970403",
     "color": "#0058A0",
     "accent": "#F3B643",
@@ -92,6 +126,10 @@
   {
     "id": "hsbc",
     "name": "HSBC Vietnam",
+    "fullName": "Ngân hàng TNHH MTV HSBC (Việt Nam)",
+    "aliases": [
+      "HSBC"
+    ],
     "bin": "458761",
     "color": "#DB0011",
     "accent": "#1A1A1A",
@@ -101,6 +139,10 @@
   {
     "id": "sc",
     "name": "Standard Chartered",
+    "fullName": "Ngân hàng TNHH MTV Standard Chartered Bank Việt Nam",
+    "aliases": [
+      "SCVN"
+    ],
     "bin": "970410",
     "color": "#0473EA",
     "accent": "#38D200",
@@ -110,6 +152,10 @@
   {
     "id": "agribank",
     "name": "Agribank",
+    "fullName": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
+    "aliases": [
+      "VBA"
+    ],
     "bin": "970405",
     "color": "#AE1C3F",
     "accent": "#00733D",
@@ -119,6 +165,8 @@
   {
     "id": "shb",
     "name": "SHB",
+    "fullName": "Ngân hàng TMCP Sài Gòn – Hà Nội",
+    "aliases": [],
     "bin": "970443",
     "color": "#F7941D",
     "accent": "#1A3C8F",
@@ -128,6 +176,10 @@
   {
     "id": "hdb",
     "name": "HDBank",
+    "fullName": "Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh",
+    "aliases": [
+      "HDB"
+    ],
     "bin": "970437",
     "color": "#BE1128",
     "accent": "#FFDC00",
@@ -137,6 +189,8 @@
   {
     "id": "ocb",
     "name": "OCB",
+    "fullName": "Ngân hàng TMCP Phương Đông",
+    "aliases": [],
     "bin": "970448",
     "color": "#008C44",
     "accent": "#E39717",
@@ -146,6 +200,10 @@
   {
     "id": "seab",
     "name": "SeABank",
+    "fullName": "Ngân hàng TMCP Đông Nam Á",
+    "aliases": [
+      "SEAB"
+    ],
     "bin": "970440",
     "color": "#E31837",
     "accent": "#F7A600",
@@ -155,6 +213,8 @@
   {
     "id": "msb",
     "name": "MSB",
+    "fullName": "Ngân hàng TMCP Hàng Hải",
+    "aliases": [],
     "bin": "970426",
     "color": "#E8312F",
     "accent": "#F7931E",
@@ -164,6 +224,10 @@
   {
     "id": "eib",
     "name": "Eximbank",
+    "fullName": "Ngân hàng TMCP Xuất Nhập khẩu Việt Nam",
+    "aliases": [
+      "EIB"
+    ],
     "bin": "970431",
     "color": "#1E5AA8",
     "accent": "#C9A45C",
@@ -173,6 +237,10 @@
   {
     "id": "lpb",
     "name": "LPBank",
+    "fullName": "Ngân hàng TMCP Lộc Phát Việt Nam",
+    "aliases": [
+      "LPB"
+    ],
     "bin": "970449",
     "color": "#F26F21",
     "accent": "#0B3B8C",
@@ -182,6 +250,10 @@
   {
     "id": "nab",
     "name": "Nam A Bank",
+    "fullName": "Ngân hàng TMCP Nam Á",
+    "aliases": [
+      "NAB"
+    ],
     "bin": "970428",
     "color": "#004B93",
     "accent": "#FDB913",
@@ -191,6 +263,8 @@
   {
     "id": "scb",
     "name": "SCB",
+    "fullName": "Ngân hàng TMCP Sài Gòn",
+    "aliases": [],
     "bin": "970429",
     "color": "#0D3B8E",
     "accent": "#ED1C24",
@@ -200,6 +274,10 @@
   {
     "id": "shinhan",
     "name": "Shinhan Bank",
+    "fullName": "Ngân hàng TNHH MTV Shinhan Việt Nam",
+    "aliases": [
+      "SHBVN"
+    ],
     "bin": "970424",
     "color": "#0046FF",
     "accent": "#00A0E9",
@@ -209,6 +287,10 @@
   {
     "id": "uob",
     "name": "UOB",
+    "fullName": "Ngân hàng United Overseas – Chi nhánh TP. Hồ Chí Minh",
+    "aliases": [
+      "UnitedOverseas"
+    ],
     "bin": "970458",
     "color": "#0B3B8C",
     "accent": "#E21F26",
@@ -218,6 +300,11 @@
   {
     "id": "woori",
     "name": "Woori Bank",
+    "fullName": "Ngân hàng TNHH MTV Woori Việt Nam",
+    "aliases": [
+      "Woori",
+      "WVN"
+    ],
     "bin": "970457",
     "color": "#0067AC",
     "accent": "#00B0F0",
@@ -227,6 +314,10 @@
   {
     "id": "pbvn",
     "name": "Public Bank",
+    "fullName": "Ngân hàng TNHH MTV Public Việt Nam",
+    "aliases": [
+      "PBVN"
+    ],
     "bin": "970439",
     "color": "#E21F26",
     "accent": "#1E3A8A",
@@ -236,6 +327,8 @@
   {
     "id": "cimb",
     "name": "CIMB",
+    "fullName": "Ngân hàng TNHH MTV CIMB Việt Nam",
+    "aliases": [],
     "bin": "422589",
     "color": "#EC1C24",
     "accent": "#7A0019",
@@ -245,6 +338,10 @@
   {
     "id": "ivb",
     "name": "Indovina Bank",
+    "fullName": "Ngân hàng TNHH Indovina",
+    "aliases": [
+      "IVB"
+    ],
     "bin": "970434",
     "color": "#0B3D91",
     "accent": "#E30613",
@@ -254,6 +351,10 @@
   {
     "id": "klb",
     "name": "KienlongBank",
+    "fullName": "Ngân hàng TMCP Kiên Long",
+    "aliases": [
+      "KLB"
+    ],
     "bin": "970452",
     "color": "#2790CF",
     "accent": "#EF4F25",
@@ -263,6 +364,10 @@
   {
     "id": "abb",
     "name": "ABBANK",
+    "fullName": "Ngân hàng TMCP An Bình",
+    "aliases": [
+      "ABB"
+    ],
     "bin": "970425",
     "color": "#00A651",
     "accent": "#0054A6",
@@ -272,6 +377,10 @@
   {
     "id": "bab",
     "name": "Bac A Bank",
+    "fullName": "Ngân hàng TMCP Bắc Á",
+    "aliases": [
+      "BAB"
+    ],
     "bin": "970409",
     "color": "#1F1A17",
     "accent": "#B88629",
@@ -281,6 +390,10 @@
   {
     "id": "pvcb",
     "name": "PVcomBank",
+    "fullName": "Ngân hàng TMCP Đại Chúng Việt Nam",
+    "aliases": [
+      "PVCB"
+    ],
     "bin": "970412",
     "color": "#1C4E9D",
     "accent": "#E3262C",
@@ -290,6 +403,8 @@
   {
     "id": "vbb",
     "name": "VietBank",
+    "fullName": "Ngân hàng TMCP Việt Nam Thương Tín",
+    "aliases": [],
     "bin": "970433",
     "color": "#0C58A4",
     "accent": "#D2252D",
@@ -299,6 +414,10 @@
   {
     "id": "vab",
     "name": "VietABank",
+    "fullName": "Ngân hàng TMCP Việt Á",
+    "aliases": [
+      "VAB"
+    ],
     "bin": "970427",
     "color": "#003C82",
     "accent": "#E5202E",
@@ -308,6 +427,8 @@
   {
     "id": "ncb",
     "name": "NCB",
+    "fullName": "Ngân hàng TMCP Quốc Dân",
+    "aliases": [],
     "bin": "970419",
     "color": "#2A3A8E",
     "accent": "#ED323F",
@@ -318,6 +439,11 @@
   {
     "id": "bvb",
     "name": "BVBank",
+    "fullName": "Ngân hàng TMCP Bản Việt",
+    "aliases": [
+      "VietCapitalBank",
+      "VCCB"
+    ],
     "bin": "970454",
     "color": "#2B3278",
     "accent": "#03C2F3",
@@ -327,6 +453,10 @@
   {
     "id": "bvbh",
     "name": "BaoViet Bank",
+    "fullName": "Ngân hàng TMCP Bảo Việt",
+    "aliases": [
+      "BVB"
+    ],
     "bin": "970438",
     "color": "#005AA9",
     "accent": "#DDA307",
@@ -336,6 +466,10 @@
   {
     "id": "vikki",
     "name": "Vikki Bank",
+    "fullName": "Ngân hàng TNHH Một thành viên số Vikki",
+    "aliases": [
+      "Vikki"
+    ],
     "bin": "970406",
     "color": "#6A2BD9",
     "accent": "#F5A623",
@@ -345,6 +479,8 @@
   {
     "id": "cake",
     "name": "Cake",
+    "fullName": "Ngân hàng TMCP Việt Nam Thịnh Vượng – Ngân hàng số CAKE by VPBank",
+    "aliases": [],
     "bin": "546034",
     "color": "#FF4C97",
     "accent": "#1A1A3A",
@@ -354,6 +490,8 @@
   {
     "id": "coopbank",
     "name": "Co-opBank",
+    "fullName": "Ngân hàng Hợp tác xã Việt Nam",
+    "aliases": [],
     "bin": "970446",
     "color": "#EA1D24",
     "accent": "#004AA1",
@@ -363,6 +501,10 @@
   {
     "id": "gpb",
     "name": "GPBank",
+    "fullName": "Ngân hàng Thương mại TNHH MTV Dầu Khí Toàn Cầu",
+    "aliases": [
+      "GPB"
+    ],
     "bin": "970408",
     "color": "#F47523",
     "accent": "#3A9948",
@@ -372,6 +514,8 @@
   {
     "id": "mbv",
     "name": "MBV",
+    "fullName": "Ngân hàng TNHH MTV Việt Nam Hiện Đại",
+    "aliases": [],
     "bin": "970414",
     "color": "#B61D22",
     "accent": "#FFC83E",
@@ -381,6 +525,8 @@
   {
     "id": "vrb",
     "name": "VRB",
+    "fullName": "Ngân hàng Liên doanh Việt – Nga",
+    "aliases": [],
     "bin": "970421",
     "color": "#0E3193",
     "accent": "#FF0000",
@@ -390,6 +536,10 @@
   {
     "id": "pgb",
     "name": "PGBank",
+    "fullName": "Ngân hàng TMCP Thịnh vượng và Phát triển",
+    "aliases": [
+      "PGB"
+    ],
     "bin": "970430",
     "color": "#293474",
     "accent": "#33BBEC",
@@ -399,6 +549,10 @@
   {
     "id": "sgb",
     "name": "Saigonbank",
+    "fullName": "Ngân hàng TMCP Sài Gòn Công Thương",
+    "aliases": [
+      "SGICB"
+    ],
     "bin": "970400",
     "color": "#0072BB",
     "accent": "#015A9D",
@@ -408,6 +562,11 @@
   {
     "id": "vcbneo",
     "name": "VCBNeo",
+    "fullName": "Ngân hàng Thương mại trách nhiệm hữu hạn một thành viên Ngoại thương Công nghệ số (Vietcombank Neo Limited)",
+    "aliases": [
+      "CBBank",
+      "CBB"
+    ],
     "bin": "970444",
     "color": "#00452A",
     "accent": "#80CC28",
@@ -417,6 +576,11 @@
   {
     "id": "hlb",
     "name": "Hong Leong Bank",
+    "fullName": "Ngân hàng TNHH MTV Hong Leong Việt Nam",
+    "aliases": [
+      "HongLeong",
+      "HLBVN"
+    ],
     "bin": "970442",
     "color": "#001648",
     "accent": "#EE3124",
@@ -426,10 +590,406 @@
   {
     "id": "kbank",
     "name": "KBank",
+    "fullName": "Ngân hàng Đại chúng TNHH Kasikornbank",
+    "aliases": [],
     "bin": "668888",
     "color": "#009B3B",
     "accent": "#E71618",
     "cardsUrl": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx",
     "website": "https://www.kasikornbank.com.vn/VN/Pages/index.aspx"
+  },
+  {
+    "id": "ubank",
+    "name": "Ubank",
+    "fullName": "Ngân hàng TMCP Việt Nam Thịnh Vượng – Ngân hàng số Ubank by VPBank",
+    "aliases": [],
+    "bin": "546035",
+    "color": "#FDB818",
+    "accent": "#EC1E25",
+    "cardsUrl": "https://www.vpbank.com.vn/",
+    "website": "https://www.vpbank.com.vn/"
+  },
+  {
+    "id": "vtlmoney",
+    "name": "Viettel Money",
+    "fullName": "Tổng Công ty Dịch vụ số Viettel – Chi nhánh tập đoàn công nghiệp viễn thông Quân Đội",
+    "aliases": [
+      "VTLMONEY",
+      "Ví Viettel Money",
+      "ViettelPay"
+    ],
+    "type": "wallet",
+    "bin": "971005",
+    "color": "#EE0033",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://viettelmoney.vn/",
+    "website": "https://viettelmoney.vn/",
+    "oneColour": false
+  },
+  {
+    "id": "timo",
+    "name": "Timo",
+    "fullName": "Ngân hàng số Timo by Ban Viet Bank",
+    "aliases": [],
+    "bin": "963388",
+    "color": "#374895",
+    "accent": "#FD9425",
+    "cardsUrl": "https://timo.vn/",
+    "website": "https://timo.vn/"
+  },
+  {
+    "id": "vnptmoney",
+    "name": "VNPT Money",
+    "fullName": "Trung tâm Dịch vụ Tài chính số VNPT – Chi nhánh Tổng công ty Truyền thông (VNPT Fintech)",
+    "aliases": [
+      "VNPT Pay"
+    ],
+    "type": "wallet",
+    "bin": "971011",
+    "color": "#20409A",
+    "accent": "#FCAF17",
+    "cardsUrl": "https://vnptmoney.vn/",
+    "website": "https://vnptmoney.vn/"
+  },
+  {
+    "id": "pvcbpay",
+    "name": "PVcomBank Pay",
+    "fullName": "Ngân hàng số PVcomBank",
+    "aliases": [
+      "PVDB"
+    ],
+    "bin": "971133",
+    "color": "#0A9BD8",
+    "accent": "#FEC40D",
+    "cardsUrl": "https://www.pvcombank.com.vn/",
+    "website": "https://www.pvcombank.com.vn/"
+  },
+  {
+    "id": "momo-wallet",
+    "name": "MoMo",
+    "fullName": "Công ty Cổ phần Dịch vụ Di động Trực tuyến (M_Service)",
+    "aliases": [
+      "Ví MoMo",
+      "M_Service"
+    ],
+    "type": "wallet",
+    "bin": "971025",
+    "color": "#A50064",
+    "accent": "#FFFFFF",
+    "cardsUrl": "https://www.momo.vn/",
+    "website": "https://www.momo.vn/",
+    "oneColour": false
+  },
+  {
+    "id": "kebhana-hn",
+    "name": "KEB Hana Bank Hà Nội",
+    "fullName": "Ngân hàng KEB Hana – Chi nhánh Hà Nội",
+    "aliases": [
+      "KEBHANAHN"
+    ],
+    "bin": "970467",
+    "color": "#008575",
+    "accent": "#D60A3A",
+    "cardsUrl": "https://www.kebhana.com/",
+    "website": "https://www.kebhana.com/"
+  },
+  {
+    "id": "cathay",
+    "name": "Cathay United Bank",
+    "fullName": "Ngân hàng Cathay United Bank – Chi nhánh Hồ Chí Minh",
+    "aliases": [
+      "CUBHCM"
+    ],
+    "bin": "168999",
+    "color": "#009143",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://www.cathayholdings.com/",
+    "website": "https://www.cathayholdings.com/"
+  },
+  {
+    "id": "mafc",
+    "name": "Mirae Asset Finance",
+    "fullName": "Công ty Tài chính TNHH MTV Mirae Asset (Việt Nam)",
+    "aliases": [
+      "MAFC"
+    ],
+    "type": "finance",
+    "bin": "977777",
+    "color": "#134679",
+    "accent": "#F48120",
+    "cardsUrl": "https://mafc.com.vn/",
+    "website": "https://mafc.com.vn/"
+  },
+  {
+    "id": "tnex",
+    "name": "TNEX",
+    "fullName": "TNEX by MSB",
+    "aliases": [],
+    "bin": "963326",
+    "color": "#00A4E1",
+    "accent": "#FFFFFF",
+    "cardsUrl": "https://tnex.com.vn/",
+    "website": "https://tnex.com.vn/",
+    "oneColour": false
+  },
+  {
+    "id": "zalopay-wallet",
+    "name": "Zalopay",
+    "fullName": "Ví điện tử ZaloPay",
+    "aliases": [
+      "Ví ZaloPay"
+    ],
+    "type": "wallet",
+    "bin": "971101",
+    "color": "#0033C9",
+    "accent": "#00CF6A",
+    "cardsUrl": "https://zalopay.vn/",
+    "website": "https://zalopay.vn/"
+  },
+  {
+    "id": "baokim",
+    "name": "Bảo Kim",
+    "fullName": "Công ty Cổ phần Thương mại Điện tử Bảo Kim",
+    "aliases": [
+      "BaoKim"
+    ],
+    "type": "wallet",
+    "bin": "971022",
+    "color": "#016D9C",
+    "accent": "#65BB43",
+    "cardsUrl": "https://www.baokim.vn/",
+    "website": "https://www.baokim.vn/"
+  },
+  {
+    "id": "kebhana-hcm",
+    "name": "KEB Hana Bank TP.HCM",
+    "fullName": "Ngân hàng KEB Hana – Chi nhánh Thành phố Hồ Chí Minh",
+    "aliases": [
+      "KEBHanaHCM"
+    ],
+    "bin": "970466",
+    "color": "#008575",
+    "accent": "#D60A3A",
+    "cardsUrl": "https://www.kebhana.com/",
+    "website": "https://www.kebhana.com/"
+  },
+  {
+    "id": "vbsp",
+    "name": "VBSP",
+    "fullName": "Ngân hàng Chính sách Xã hội",
+    "aliases": [],
+    "bin": "999888",
+    "color": "#ED008C",
+    "accent": "#2E7D32",
+    "cardsUrl": "https://vbsp.org.vn/",
+    "website": "https://vbsp.org.vn/"
+  },
+  {
+    "id": "mvas",
+    "name": "MobiFone Money",
+    "fullName": "Trung tâm Dịch vụ số Mobifone – Chi nhánh Tổng Công ty viễn thông Mobifone",
+    "aliases": [
+      "MVAS"
+    ],
+    "type": "wallet",
+    "bin": "971032",
+    "color": "#2360A9",
+    "accent": "#E92129",
+    "cardsUrl": "https://mobifonemoney.vn/",
+    "website": "https://mobifonemoney.vn/"
+  },
+  {
+    "id": "icbc",
+    "name": "ICBC",
+    "fullName": "Ngân hàng Công thương Trung Quốc – Chi nhánh thành phố Hà Nội",
+    "aliases": [],
+    "bin": "963669",
+    "color": "#C9000A",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://www.icbc.com.cn/",
+    "website": "https://www.icbc.com.cn/"
+  },
+  {
+    "id": "esun",
+    "name": "E.SUN Bank",
+    "fullName": "Ngân hàng Thương mại TNHH E.SUN – Chi nhánh Đồng Nai (ESUNBANK)",
+    "aliases": [
+      "ESUN"
+    ],
+    "bin": "963686",
+    "color": "#168F76",
+    "accent": "#FA8E17",
+    "cardsUrl": "https://www.esunbank.com/",
+    "website": "https://www.esunbank.com/"
+  },
+  {
+    "id": "sinopac",
+    "name": "Bank SinoPac",
+    "fullName": "Ngân hàng SinoPac – Chi nhánh Thành phố Hồ Chí Minh",
+    "aliases": [
+      "BSP"
+    ],
+    "bin": "970465",
+    "color": "#CD0213",
+    "accent": "#030303",
+    "cardsUrl": "https://bank.sinopac.com/",
+    "website": "https://bank.sinopac.com/"
+  },
+  {
+    "id": "bochk",
+    "name": "Bank of China (Hong Kong)",
+    "fullName": "Ngân hàng Bank of China (Hong Kong) Limited – Chi nhánh Hồ Chí Minh",
+    "aliases": [
+      "BOCHK"
+    ],
+    "bin": "963688",
+    "color": "#AE1E36",
+    "accent": "#201F1F",
+    "cardsUrl": "https://www.bochk.com/",
+    "website": "https://www.bochk.com/"
+  },
+  {
+    "id": "bnp-hn",
+    "name": "BNP Paribas Hà Nội",
+    "fullName": "Ngân hàng BNP Paribas – Chi nhánh Hà Nội",
+    "aliases": [
+      "BNP HN"
+    ],
+    "bin": "963668",
+    "color": "#007D4B",
+    "accent": "#191718",
+    "cardsUrl": "https://group.bnpparibas/",
+    "website": "https://group.bnpparibas/"
+  },
+  {
+    "id": "bidc",
+    "name": "BIDC",
+    "fullName": "Ngân hàng Đầu Tư Và Phát Triển Campuchia – Chi nhánh Hà Nội",
+    "aliases": [],
+    "bin": "555666",
+    "color": "#004C98",
+    "accent": "#ED1D25",
+    "cardsUrl": "https://www.bidc.com.kh/",
+    "website": "https://www.bidc.com.kh/"
+  },
+  {
+    "id": "bnp-hcm",
+    "name": "BNP Paribas TP.HCM",
+    "fullName": "Ngân hàng BNP Paribas – Chi nhánh Thành phố Hồ Chí Minh",
+    "aliases": [
+      "BNP HCM"
+    ],
+    "bin": "963666",
+    "color": "#007D4B",
+    "accent": "#191718",
+    "cardsUrl": "https://group.bnpparibas/",
+    "website": "https://group.bnpparibas/"
+  },
+  {
+    "id": "vicasso",
+    "name": "ViCasso",
+    "fullName": "Ví Casso by Bảo Kim",
+    "aliases": [],
+    "type": "wallet",
+    "bin": "971022",
+    "binOf": "baokim",
+    "color": "#00A85E",
+    "accent": "#006D9C",
+    "cardsUrl": "https://www.baokim.vn/",
+    "website": "https://www.baokim.vn/"
+  },
+  {
+    "id": "dbs",
+    "name": "DBS Bank",
+    "fullName": "DBS Bank Ltd – Chi nhánh Thành phố Hồ Chí Minh",
+    "aliases": [
+      "DBS"
+    ],
+    "bin": "796500",
+    "color": "#FF0101",
+    "accent": "#1A1A1A",
+    "cardsUrl": "https://www.dbs.com/vietnam/",
+    "website": "https://www.dbs.com/vietnam/"
+  },
+  {
+    "id": "ibk-hn",
+    "name": "IBK Hà Nội",
+    "fullName": "Ngân hàng Công nghiệp Hàn Quốc – Chi nhánh Hà Nội",
+    "aliases": [
+      "IBKHN"
+    ],
+    "bin": "970455",
+    "color": "#104DA0",
+    "accent": "#159ACE",
+    "cardsUrl": "https://www.ibk.co.kr/",
+    "website": "https://www.ibk.co.kr/",
+    "oneColour": false
+  },
+  {
+    "id": "ibk-hcm",
+    "name": "IBK TP.HCM",
+    "fullName": "Ngân hàng Công nghiệp Hàn Quốc – Chi nhánh TP. Hồ Chí Minh",
+    "aliases": [
+      "IBKHCM"
+    ],
+    "bin": "970456",
+    "color": "#104DA0",
+    "accent": "#159ACE",
+    "cardsUrl": "https://www.ibk.co.kr/",
+    "website": "https://www.ibk.co.kr/",
+    "oneColour": false
+  },
+  {
+    "id": "citi",
+    "name": "Citibank",
+    "fullName": "Ngân hàng Citibank, N.A. – Chi nhánh Hà Nội",
+    "aliases": [],
+    "bin": "533948",
+    "color": "#265BE0",
+    "accent": "#FA3D29",
+    "cardsUrl": "https://www.citi.com/",
+    "website": "https://www.citi.com/"
+  },
+  {
+    "id": "nonghyup",
+    "name": "NongHyup Bank",
+    "fullName": "Ngân hàng Nonghyup – Chi nhánh Hà Nội",
+    "aliases": [
+      "Nonghyup",
+      "NHB HN"
+    ],
+    "bin": "801011",
+    "color": "#0066B3",
+    "accent": "#FDB813",
+    "cardsUrl": "https://banking.nonghyup.com/",
+    "website": "https://banking.nonghyup.com/"
+  },
+  {
+    "id": "kookmin-hn",
+    "name": "KB Kookmin Bank Hà Nội",
+    "fullName": "Ngân hàng Kookmin – Chi nhánh Hà Nội",
+    "aliases": [
+      "KookminHN",
+      "KBHN"
+    ],
+    "bin": "970462",
+    "color": "#776C61",
+    "accent": "#FCAF17",
+    "cardsUrl": "https://www.kbstar.com/",
+    "website": "https://www.kbstar.com/"
+  },
+  {
+    "id": "kookmin-hcm",
+    "name": "KB Kookmin Bank TP.HCM",
+    "fullName": "Ngân hàng Kookmin – Chi nhánh Thành phố Hồ Chí Minh",
+    "aliases": [
+      "KookminHCM",
+      "KBHCM"
+    ],
+    "bin": "970463",
+    "color": "#776C61",
+    "accent": "#FCAF17",
+    "cardsUrl": "https://www.kbstar.com/",
+    "website": "https://www.kbstar.com/"
   }
 ]

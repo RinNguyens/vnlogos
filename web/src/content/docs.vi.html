@@ -175,9 +175,12 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>Những cách khác mà tên được in trên hoá đơn và sao kê.</td></tr>
         <tr><td><code>category</code></td><td>Loại cửa hàng (bằng tiếng Anh).</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>Hai màu logo của một ngân hàng.</td></tr>
+        <tr><td><code>fullName</code><br><code>aliases</code></td><td>Tên pháp lý của ngân hàng theo danh sách VietQR, và các tên gọi khác ở đó (<code>"VCB"</code>, <code>"MBBank"</code>).</td></tr>
+        <tr><td><code>type</code><br><code>binOf</code></td><td><code>"wallet"</code> cho ví điện tử, <code>"finance"</code> cho công ty tài chính; không có nếu là ngân hàng. <code>binOf</code> ghi mục mà ví dùng chung BIN.</td></tr>
         <tr><td><code>bin</code></td><td>Mã NAPAS sáu chữ số của ngân hàng, mã QR chuyển khoản VietQR dùng mã này để chỉ ngân hàng. Xem <a href="#vietqr">VietQR</a>.</td></tr>
         <tr><td><code>logos.color</code></td><td>File logo của ngân hàng như bản gốc.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>Để vẽ logo ngân hàng một màu, dùng <code>logos.mono ?? logos.color</code> làm mask. <code>mono</code> chỉ có khi file màu có chi tiết sẽ bị che nếu tô kín. <code>oneColour</code> là false khi file nằm trên một khối nền đặc.</td></tr>
+        <tr><td><code>logos.round</code></td><td>Logo tròn: SVG 512 × 512, biểu tượng ngân hàng trong hình tròn. <code>&lt;BankLogo variant="round"&gt;</code> vẽ logo này.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>Trang thẻ tín dụng của ngân hàng.</td></tr>
         <tr><td><code>website</code></td><td>Trang chủ chính thức của thương hiệu hay ngân hàng, đã kiểm tra tay. Bỏ trống khi chưa xác nhận được.</td></tr>
       </tbody>

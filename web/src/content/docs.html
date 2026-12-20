@@ -175,9 +175,12 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>Other ways the name is printed on receipts and statements.</td></tr>
         <tr><td><code>category</code></td><td>The kind of merchant.</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>A bank's two logo colours.</td></tr>
+        <tr><td><code>fullName</code><br><code>aliases</code></td><td>A bank's legal name, as the VietQR bank list gives it, and its other names there (<code>"VCB"</code>, <code>"MBBank"</code>).</td></tr>
+        <tr><td><code>type</code><br><code>binOf</code></td><td><code>"wallet"</code> for an e-wallet, <code>"finance"</code> for a finance company; missing for a bank. <code>binOf</code> names the entry whose BIN a wallet runs on.</td></tr>
         <tr><td><code>bin</code></td><td>The bank's six-digit NAPAS id, which a VietQR transfer code names it by. See <a href="#vietqr">VietQR</a>.</td></tr>
         <tr><td><code>logos.color</code></td><td>The bank's logo file as published.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>To draw a bank logo in one colour, use <code>logos.mono ?? logos.color</code> as a mask. <code>mono</code> exists only where the colour file has a detail a fill would cover. <code>oneColour</code> is false when the file sits on a solid box.</td></tr>
+        <tr><td><code>logos.round</code></td><td>The round icon: a 512 × 512 SVG with the bank's mark in a circle. <code>&lt;BankLogo variant="round"&gt;</code> draws it.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>The bank's credit card page.</td></tr>
         <tr><td><code>website</code></td><td>The brand's or bank's official homepage, checked by hand. Missing where we couldn't confirm one.</td></tr>
       </tbody>

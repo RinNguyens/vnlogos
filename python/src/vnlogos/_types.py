@@ -51,18 +51,24 @@ class Brand(_BrandOptional, _BrandGlobal):
 class BankLogos(TypedDict, total=False):
     color: LogoFile
     mono: LogoFile
+    round: LogoFile
 
 
 class _BankOptional(TypedDict, total=False):
     website: str
+    type: str
+    binOf: str
     verified: Verified
 
 
 class Bank(_BankOptional):
-    """A bank. ``logos`` holds ``color`` and, for some banks, a one-colour ``mono`` mask."""
+    """A bank. ``logos`` holds ``color``, the ``round`` icon and, for some banks, a one-colour ``mono`` mask."""
 
     id: str
     name: str
+    fullName: str
+    """Legal name, as the VietQR bank list gives it."""
+    aliases: list[str]
     bin: str
     """NAPAS bank id, six digits: what a VietQR transfer code names the bank by (``vnlogos.vietqr``)."""
     color: str

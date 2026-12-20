@@ -7,8 +7,8 @@
 /** NAPAS bank ids (BIN), by vnlogos bank id: `BIN.vcb` → "970436". */
 export const BIN = Object.fromEntries(vietqrBanks.map((b) => [b.id, b.bin]));
 
-/** vnlogos bank id by NAPAS BIN: `bankByBin["970436"]` → "vcb". */
-export const bankByBin = Object.fromEntries(vietqrBanks.map((b) => [b.bin, b.id]));
+/** vnlogos bank id by NAPAS BIN: `bankByBin["970436"]` → "vcb". A BIN two entries share gives the first (Bảo Kim, not ViCasso). */
+export const bankByBin = Object.fromEntries(vietqrBanks.map((b) => [b.bin, b.id]).reverse());
 
 /** Longest transfer note, in characters, that the code carries. */
 export const NOTE_MAX = 25;

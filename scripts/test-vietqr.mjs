@@ -51,7 +51,9 @@ test("every bank in data/banks.json has a BIN, and BIN is read from there", () =
   const missing = banks.filter((b) => !/^\d{6}$/.test(BIN[b.id] ?? "")).map((b) => b.id)
   assert.deepEqual(missing, [])
   assert.deepEqual(BIN, Object.fromEntries(banks.map((b) => [b.id, b.bin])))
-  assert.equal(Object.keys(bankByBin).length, banks.length, "one bank per BIN")
+  assert.equal(Object.keys(bankByBin).length, banks.filter((b) => !b.binOf).length, "one bank per BIN, but for a wallet on its owner's")
+  assert.equal(bankByBin["971022"], "baokim", "a shared BIN gives the owner, not ViCasso")
+  assert.equal(bankByBin["971025"], "momo-wallet", "wallets on the VietQR list have their BIN")
 })
 
 test("reads a bank app's code back: bank, account, amount, note", () => {
@@ -60,10 +62,10 @@ test("reads a bank app's code back: bank, account, amount, note", () => {
   assert.deepEqual(parseVietqr(s), { bin: "970422", bank: "mbb", account: "9704229912345", amount: 45000, note: "Ca phe sua" })
 })
 
-test("reading: wallets have no bank, other codes and damage are caught", () => {
-  const momo = vietqr({ bank: "vcb", account: "0912345678" }).replace("970436", "971025")
-  assert.equal(parseVietqr(momo).bank, null)
-  assert.equal(crcOk(momo), false, "changed after the CRC")
+test("reading: an unknown BIN has no bank, other codes and damage are caught", () => {
+  const other = vietqr({ bank: "vcb", account: "0912345678" }).replace("970436", "970499")
+  assert.equal(parseVietqr(other).bank, null)
+  assert.equal(crcOk(other), false, "changed after the CRC")
   assert.equal(parseVietqr("https://vnlogos.com/"), null)
   assert.equal(parseVietqr("000201010211"), null)
   assert.equal(parseVietqr("0002010102xx38"), null)
@@ -71,7 +73,8 @@ test("reading: wallets have no bank, other codes and damage are caught", () => {
 
 test("a six-digit BIN works in place of a vnlogos id", () => {
   assert.equal(vietqr({ bank: "970436", account: "0123456789" }), vietqr({ bank: "vcb", account: "0123456789" }))
-  assert.equal(parseVietqr(vietqr({ bank: "971025", account: "0912345678" })).bank, null)
+  assert.equal(parseVietqr(vietqr({ bank: "970499", account: "0912345678" })).bank, null)
+  assert.equal(parseVietqr(vietqr({ bank: "971025", account: "0912345678" })).bank, "momo-wallet")
   assert.equal(vietqr({ bank: "97043", account: "0123456789" }), null)
 })
 
@@ -87,7 +90,8 @@ test("bankForVietqr: by id, BIN or name, with the logo file", () => {
   assert.equal(bankForVietqr("Nam A Bank").id, "nab")
   assert.equal(bankForVietqr("namabank").id, "nab")
   assert.equal(bankForVietqr("Co-opBank").id, "coopbank")
-  assert.equal(bankForVietqr("971025"), null)
+  assert.equal(bankForVietqr("970499"), null)
+  assert.equal(bankForVietqr("971025").id, "momo-wallet")
   assert.equal(bankForVietqr(""), null)
   assert.equal(bankForVietqr("nope"), null)
   bankForVietqr("vcb").name = "changed"
@@ -97,7 +101,7 @@ test("bankForVietqr: by id, BIN or name, with the logo file", () => {
 test("bankForVietqr finds every bank by its id, BIN and name, and each logo is a file", () => {
   assert.deepEqual(vietqrBanks.map((b) => b.id), banks.map((b) => b.id))
   for (const b of banks) {
-    for (const key of [b.id, b.bin, b.name]) assert.equal(bankForVietqr(key)?.id, b.id, `${b.id} by ${key}`)
+    for (const key of [b.id, b.bin, b.name]) assert.equal(bankForVietqr(key)?.id, key === b.bin && b.binOf ? b.binOf : b.id, `${b.id} by ${key}`)
     const { logo } = bankForVietqr(b.id)
     assert.match(logo, new RegExp(`^banks/${b.id}\\.(svg|png)$`))
     readFileSync(new URL(`../logos/${logo}`, import.meta.url))

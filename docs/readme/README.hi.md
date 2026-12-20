@@ -80,7 +80,7 @@
 
 <table>
   <tr>
-    <td align="center" width="20%"><strong><!-- n:banks -->48<!-- /n --></strong><br>बैंक</td>
+    <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>बैंक</td>
     <td align="center" width="20%"><strong><!-- n:brands -->673<!-- /n --></strong><br>ब्रांड</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>व्यंजन</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>लाइन आइकन</td>
@@ -92,7 +92,7 @@
 
 | कलेक्शन | संख्या | आपको क्या मिलता है | लाइसेंस |
 | --- | ---: | --- | --- |
-| [बैंक](https://vnlogos.com/hi/category/banks/) | <!-- n:banks -->48<!-- /n --> | वर्डमार्क, जहाँ बैंक SVG जारी करता है वहाँ SVG, साथ में एक रंग वाला mask; VietQR के लिए NAPAS BIN | हर बैंक का ट्रेडमार्क |
+| [बैंक](https://vnlogos.com/hi/category/banks/) | <!-- n:banks -->78<!-- /n --> | वर्डमार्क, जहाँ बैंक SVG जारी करता है वहाँ SVG, साथ में एक रंग वाला mask; VietQR के लिए NAPAS BIN | हर बैंक का ट्रेडमार्क |
 | [ब्रांड](https://vnlogos.com/hi/logos/) | <!-- n:brands -->673<!-- /n --> | ब्रांड के रंग पर 512 px की चौकोर टाइल, <!-- n:categories -->46<!-- /n --> श्रेणियों में, रंगों और स्टेटमेंट पर लिखे रूपों के साथ; वियतनामी ब्रांड और [यहाँ बिकने वाले अंतरराष्ट्रीय ब्रांड](https://vnlogos.com/hi/logos/global/) | हर ब्रांड का ट्रेडमार्क |
 | [व्यंजन](https://vnlogos.com/hi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG आइकन और गोल मुहर, जिस पर व्यंजन का नाम और मूल स्थान लिखा है; हर क्षेत्र से 12 या ज़्यादा | MIT, vnlogos के लिए बनाए गए |
 | [लाइन आइकन](https://vnlogos.com/hi/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` में 24 px SVG: 31 प्रांतों में से हर एक के 16 या ज़्यादा, एक Tết सेट और 12 वाद्य यंत्र; Iconify सेट के रूप में भी | MIT, vnlogos के लिए बनाए गए |

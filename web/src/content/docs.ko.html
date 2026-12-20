@@ -175,9 +175,12 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>영수증과 명세서에 이름이 인쇄되는 다른 방식.</td></tr>
         <tr><td><code>category</code></td><td>가맹점의 종류.</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>은행 로고의 두 가지 색상.</td></tr>
+        <tr><td><code>fullName</code><br><code>aliases</code></td><td>VietQR 은행 목록에 있는 은행의 법인명과 그 밖의 이름(<code>"VCB"</code>, <code>"MBBank"</code>).</td></tr>
+        <tr><td><code>type</code><br><code>binOf</code></td><td>전자지갑은 <code>"wallet"</code>, 금융 회사는 <code>"finance"</code>; 은행이면 없습니다. <code>binOf</code>는 지갑이 함께 쓰는 BIN의 항목입니다.</td></tr>
         <tr><td><code>bin</code></td><td>VietQR 송금 코드가 은행을 가리킬 때 쓰는, 은행의 6자리 NAPAS id. <a href="#vietqr">VietQR</a>를 보세요.</td></tr>
         <tr><td><code>logos.color</code></td><td>은행이 공개한 그대로의 로고 파일.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>은행 로고를 단색으로 그리려면 <code>logos.mono ?? logos.color</code>를 마스크로 쓰세요. <code>mono</code>는 컬러 파일에 채우기로 덮일 세부가 있는 경우에만 있습니다. 파일이 단색 상자 위에 있으면 <code>oneColour</code>는 false입니다.</td></tr>
+        <tr><td><code>logos.round</code></td><td>원형 아이콘: 은행 마크를 원 안에 넣은 512 × 512 SVG. <code>&lt;BankLogo variant="round"&gt;</code>로 그립니다.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>은행의 신용카드 페이지.</td></tr>
         <tr><td><code>website</code></td><td>직접 확인한 브랜드나 은행의 공식 홈페이지. 확인할 수 없었던 경우에는 없습니다.</td></tr>
       </tbody>

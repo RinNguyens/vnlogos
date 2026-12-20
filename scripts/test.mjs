@@ -16,6 +16,8 @@ assert.ok(esm.brands.length >= 99, "brands");
 assert.ok(esm.banks.length >= 39, "banks");
 assert.ok(esm.brands.every((b) => b.logo), "every brand has a tile");
 assert.ok(esm.banks.every((b) => b.website), "every bank has its official homepage");
+assert.ok(esm.banks.length >= 78, "every bank on the VietQR list");
+assert.ok(esm.banks.every((b) => b.logos.color && b.logos.round), "every bank has a wordmark and a round icon");
 assert.ok(esm.brands.filter((b) => b.website).length >= 170, "most brands have their official homepage");
 assert.ok(esm.dishes.length >= 36, "dishes");
 assert.ok(esm.dishes.every((d) => d.logos.icon && d.logos.seal), "every dish has an icon and a seal");
@@ -88,6 +90,7 @@ for (const mod of [esm, cjs]) {
   for (const [line, id] of statements) assert.equal(mod.matchBrand(line)?.id ?? null, id, `matchBrand(${JSON.stringify(line)})`);
   assert.equal(mod.logoUrl(mod.getBrand("gs25")), "/logos/brands/gs25.png");
   assert.equal(mod.logoUrl(mod.getBank("hsbc"), "https://cdn.example/x/", "mono"), "https://cdn.example/x/banks/hsbc-mono.svg");
+  assert.equal(mod.logoUrl(mod.getBank("tcb"), "/logos", "round"), "/logos/banks/tcb-round.svg");
   assert.equal(mod.logoUrl({ ...mod.getBank("vcb"), logos: {} }), undefined, "an entry without a file has no URL");
   assert.equal(mod.logoUrl(mod.getBank("vcb"), "/logos", "toString"), mod.logoUrl(mod.getBank("vcb")), "a variant that is no file is the colour one");
   assert.equal(mod.getDish("pho-bo")?.name, "Phở bò");
@@ -166,7 +169,7 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
 // nothing for an id that is not in that list.
 {
   const draw = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
-  const variants = ["icon", "seal", "mono", "dark", "color", "other"];
+  const variants = ["icon", "seal", "mono", "round", "dark", "color", "other"];
   const fileFields = ["file", "format", "width", "height"];
   const kinds = [
     ["drawBank", esm.banks, ["name", "color", "oneColour"], true],
