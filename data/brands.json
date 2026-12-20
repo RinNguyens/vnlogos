@@ -7910,5 +7910,38 @@
     "category": "Social & ads",
     "global": true,
     "website": "https://bumble.com/"
+  },
+  {
+    "id": "golden-gate",
+    "name": "Golden Gate",
+    "mark": "GG",
+    "background": "#FFFFFF",
+    "foreground": "#D7A633",
+    "aliases": [
+      "golden gate group",
+      "golden gate restaurant group",
+      "ggg",
+      "tap doan golden gate",
+      "tập đoàn golden gate",
+      "cong vang"
+    ],
+    "category": "Conglomerates",
+    "website": "https://ggg.com.vn/"
+  },
+  {
+    "id": "sun-group",
+    "name": "Sun Group",
+    "mark": "SG",
+    "background": "#FFFFFF",
+    "foreground": "#DDA500",
+    "aliases": [
+      "sungroup",
+      "tap doan mat troi",
+      "tập đoàn mặt trời",
+      "tap doan sun group",
+      "tập đoàn sun group"
+    ],
+    "category": "Conglomerates",
+    "website": "https://sungroup.com.vn/"
   }
 ]

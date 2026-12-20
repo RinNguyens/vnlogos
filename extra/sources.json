@@ -8722,5 +8722,33 @@
     "group": "Hàng tiêu dùng",
     "status": "not_found",
     "notes": "No vector: the wordmark is shaded red with highlights, which a flat redraw would change. The library tile is the official 2560 px PNG on masanconsumer.com's brand list (wp-content/uploads/2025/12/Logo-NET-scaled.png), fitted onto a white tile; netco.com.vn is an unrelated delivery company (NETCO POST)."
+  },
+  {
+    "id": "golden-gate",
+    "name": "Golden Gate",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://ggg.com.vn/wp-content/uploads/2024/02/Golden-Gate-Logo-Chuan-5.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/golden-gate.svg",
+      "tile": "logos/tap-doan/golden-gate-tile.svg"
+    },
+    "notes": "The 788 × 946 px logo in ggg.com.vn's header (2026-12), Golden Gate Restaurant Group. Traced with potrace from the PNG upscaled 3×, one layer per colour (gold #D7A633, grey #4C4D4F); 0.34% of logo pixels differ from the PNG."
+  },
+  {
+    "id": "sun-group",
+    "name": "Sun Group",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://sun-ecommerce-cdn.azureedge.net/ecommerce/service-sites/thumbnail/SunGroup/B%C3%A0i%20vi%E1%BA%BFt%202025/1.%20OLD/Logo-%20icon/Logo%20Sun/408/image-thumb__408__1600/Sun%20group.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/sun-group.svg",
+      "tile": "logos/tap-doan/sun-group-tile.svg"
+    },
+    "notes": "The 830 × 265 px logo in sungroup.com.vn's header (2026-12), with its ® mark. Traced with potrace from the PNG upscaled 4×, one colour (#FFC20E, the lettering in the emblem left clear as in the PNG); 0.68% of logo pixels differ from the PNG."
   }
 ]

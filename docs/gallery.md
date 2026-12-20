@@ -88,7 +88,7 @@
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (677)</b></summary>
+<summary><b>Brands · Thương hiệu (679)</b></summary>
 
 **Convenience**
 
@@ -236,7 +236,7 @@
 
 **Conglomerates**
 
-<img src="../logos/brands/becamex.png" width="36" height="36" alt="Becamex IDC" title="Becamex IDC (becamex)"> <img src="../logos/brands/gelex.png" width="36" height="36" alt="GELEX" title="GELEX (gelex)"> <img src="../logos/brands/geleximco.png" width="36" height="36" alt="Geleximco" title="Geleximco (geleximco)"> <img src="../logos/brands/masan.png" width="36" height="36" alt="Masan Group" title="Masan Group (masan)"> <img src="../logos/brands/ree.png" width="36" height="36" alt="REE Corporation" title="REE Corporation (ree)"> <img src="../logos/brands/thaco.png" width="36" height="36" alt="THACO" title="THACO (thaco)"> <img src="../logos/brands/vingroup.png" width="36" height="36" alt="Vingroup" title="Vingroup (vingroup)">
+<img src="../logos/brands/becamex.png" width="36" height="36" alt="Becamex IDC" title="Becamex IDC (becamex)"> <img src="../logos/brands/gelex.png" width="36" height="36" alt="GELEX" title="GELEX (gelex)"> <img src="../logos/brands/geleximco.png" width="36" height="36" alt="Geleximco" title="Geleximco (geleximco)"> <img src="../logos/brands/masan.png" width="36" height="36" alt="Masan Group" title="Masan Group (masan)"> <img src="../logos/brands/ree.png" width="36" height="36" alt="REE Corporation" title="REE Corporation (ree)"> <img src="../logos/brands/thaco.png" width="36" height="36" alt="THACO" title="THACO (thaco)"> <img src="../logos/brands/vingroup.png" width="36" height="36" alt="Vingroup" title="Vingroup (vingroup)"> <img src="../logos/brands/golden-gate.png" width="36" height="36" alt="Golden Gate" title="Golden Gate (golden-gate)"> <img src="../logos/brands/sun-group.png" width="36" height="36" alt="Sun Group" title="Sun Group (sun-group)">
 
 **Real estate**
 

@@ -9770,6 +9770,18 @@
       ]
     },
     {
+      "name": "golden-gate",
+      "type": "registry:component",
+      "title": "Golden Gate logo",
+      "description": "Golden Gate shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/golden-gate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "gom-bat-trang-icon",
       "type": "registry:component",
       "title": "Gốm Bát Tràng line icon",
@@ -22989,6 +23001,18 @@
       "files": [
         {
           "path": "registry/sumo-bbq.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sun-group",
+      "type": "registry:component",
+      "title": "Sun Group logo",
+      "description": "Sun Group shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sun-group.tsx",
           "type": "registry:component"
         }
       ]

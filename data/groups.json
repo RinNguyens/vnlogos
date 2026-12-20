@@ -39,6 +39,22 @@
     ]
   },
   {
+    "id": "sun-group",
+    "name": "Sun Group",
+    "description": "Tập đoàn du lịch, nghỉ dưỡng và bất động sản: các khu vui chơi và cáp treo Sun World (Fansipan, Bà Nà, Hạ Long, Hòn Thơm, Núi Bà Đen…), khách sạn và khu nghỉ của Sun Hospitality, bất động sản Sun Property và hãng bay Sun PhuQuoc Airways, cất cánh từ tháng 10/2025.",
+    "english": "A tourism, resort and property group: the Sun World parks and cable cars (Fansipan, Bà Nà, Hạ Long, Hòn Thơm, Bà Đen Mountain…), Sun Hospitality hotels and resorts, Sun Property real estate and the Sun PhuQuoc Airways airline, flying since October 2025.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://sungroup.com.vn/en",
+      "https://sungroup.com.vn/en/gioi-thieu",
+      "https://sungroup.com.vn/en/business-field/airlines-8185"
+    ],
+    "sections": [
+      { "name": "Vui chơi giải trí · Sun World", "english": "Parks and cable cars · Sun World", "members": ["sun-world"] },
+      { "name": "Hàng không", "english": "Airline", "members": ["sun-phuquoc-airways"] }
+    ]
+  },
+  {
     "id": "petrovietnam",
     "name": "Petrovietnam",
     "description": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam. Trong các đơn vị thành viên có xăng dầu PVOIL, điện PV Power, khoan dầu khí PV Drilling và ngân hàng PVcomBank (cả ngân hàng số PVcomBank Pay); bảo hiểm PVI là đơn vị liên kết.",
@@ -101,6 +117,24 @@
     ]
   },
   {
+    "id": "golden-gate",
+    "name": "Golden Gate",
+    "description": "Tập đoàn nhà hàng Golden Gate: lẩu Kichi-Kichi, Manwah, Ashima và Hutong, nướng Gogi House và Sumo BBQ, đồ Nhật iSushi, bia Vuvuzela, cùng chuỗi cà phê The Coffee House, mua 99,98% từ Seedcom tháng 1/2025.",
+    "english": "Golden Gate Restaurant Group: Kichi-Kichi, Manwah, Ashima and Hutong hotpot, Gogi House and Sumo BBQ grills, iSushi Japanese food, Vuvuzela beer clubs, and The Coffee House chain, 99.98% bought from Seedcom in January 2025.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://ggg.com.vn/",
+      "https://en.vietstock.vn/2025/04/vietnam8217s-popular-restaurant-chain-operator-golden-gate-acquires-9998-stake-in-the-coffee-house-974-606738.htm"
+    ],
+    "sections": [
+      { "name": "Lẩu", "english": "Hotpot", "members": ["kichi-kichi", "manwah", "ashima", "hutong"] },
+      { "name": "Nướng", "english": "Barbecue", "members": ["gogi", "sumo-bbq"] },
+      { "name": "Đồ Nhật", "english": "Japanese", "members": ["isushi"] },
+      { "name": "Bia", "english": "Beer clubs", "members": ["vuvuzela"] },
+      { "name": "Cà phê", "english": "Coffee", "members": ["the-coffee-house"] }
+    ]
+  },
+  {
     "id": "vng",
     "name": "VNG",
     "description": "Công ty công nghệ: trò chơi trực tuyến VNGGames, ứng dụng nhắn tin Zalo, ví và cổng thanh toán Zalopay, cùng điện toán đám mây AI.",
@@ -152,16 +186,33 @@
   {
     "id": "bidv",
     "name": "BIDV",
-    "description": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam và các công ty con: chứng khoán BSC, bảo hiểm BIC và Ngân hàng Đầu tư và Phát triển Campuchia (BIDC).",
-    "english": "Bank for Investment and Development of Vietnam and its subsidiaries: BSC securities, BIC insurance and the Bank for Investment and Development of Cambodia (BIDC).",
+    "description": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam và các công ty con: chứng khoán BSC, bảo hiểm BIC và Ngân hàng Đầu tư và Phát triển Campuchia (BIDC); cùng Ngân hàng Liên doanh Việt – Nga (VRB), BIDV góp 49,5% vốn.",
+    "english": "Bank for Investment and Development of Vietnam and its subsidiaries: BSC securities, BIC insurance and the Bank for Investment and Development of Cambodia (BIDC); and the Vietnam–Russia Joint Venture Bank (VRB), 49.5% BIDV's.",
     "asOf": "2026-12-20",
     "sources": [
-      "https://mobiv2.fireant.vn/News/NewsAttachedFile/1874289"
+      "https://mobiv2.fireant.vn/News/NewsAttachedFile/1874289",
+      "https://vnba.org.vn/vi/vrb-chinh-thuc-tang-von-dieu-le-len-hon-170-trieu-usd-16314.htm"
     ],
     "sections": [
       { "name": "Chứng khoán", "english": "Securities", "members": ["bsc"] },
       { "name": "Bảo hiểm", "english": "Insurance", "members": ["bic"] },
-      { "name": "Ngân hàng ở Campuchia", "english": "Banking in Cambodia", "members": ["bidc"] }
+      { "name": "Ngân hàng ở Campuchia", "english": "Banking in Cambodia", "members": ["bidc"] },
+      { "name": "Ngân hàng liên doanh", "english": "Joint-venture bank", "members": ["vrb"] }
+    ]
+  },
+  {
+    "id": "ctg",
+    "name": "VietinBank",
+    "description": "Ngân hàng TMCP Công Thương Việt Nam và Ngân hàng TNHH Indovina (IVB), ngân hàng liên doanh VietinBank góp 50% vốn cùng Cathay United Bank của Đài Loan.",
+    "english": "Vietnam Joint Stock Commercial Bank for Industry and Trade and Indovina Bank (IVB), a joint venture VietinBank owns half of with Taiwan's Cathay United Bank.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://vnba.org.vn/vi/vnba/member/ngan-hang-tnhh-indovina-ivb-118.htm",
+      "https://www.indovinabank.com.vn/en/about",
+      "https://investor.vietinbank.vn/en/w/cbtt-thong-qua-hop-dong-giao-dich-voi-cong-ty-lien-ket-indovina-bank"
+    ],
+    "sections": [
+      { "name": "Ngân hàng liên doanh", "english": "Joint-venture bank", "members": ["ivb"] }
     ]
   },
   {
@@ -259,6 +310,20 @@
     ]
   },
   {
+    "id": "mobifone",
+    "name": "MobiFone",
+    "description": "Tổng công ty Viễn thông MobiFone: mạng di động MobiFone và hệ sinh thái tài chính số MobiFone Money (ví MobiFone Pay, Mobile Money), do Trung tâm Dịch vụ số, một chi nhánh của MobiFone, vận hành.",
+    "english": "MobiFone Corporation: the MobiFone mobile network and its MobiFone Money digital-finance services (MobiFone Pay wallet, Mobile Money), run by its Digital Services Centre, a branch of MobiFone.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://baodautu.vn/he-sinh-thai-tai-chinh-so-mat-xich-quan-trong-cua-mobifone-co-gi-dac-biet-d164190.html",
+      "https://api.vietqr.io/v2/banks"
+    ],
+    "sections": [
+      { "name": "Tài chính số · MobiFone Money", "english": "Digital finance · MobiFone Money", "members": ["mvas"] }
+    ]
+  },
+  {
     "id": "petrolimex",
     "name": "Petrolimex",
     "description": "Tập đoàn Xăng dầu Việt Nam: chuỗi cửa hàng xăng dầu Petrolimex và các công ty con về vận tải, hoá dầu, gas; bảo hiểm PJICO là công ty liên kết.",
@@ -283,6 +348,34 @@
     ],
     "sections": [
       { "name": "Vật liệu xây dựng · Hạ tầng GELEX", "english": "Building materials · GELEX Infrastructure", "members": ["viglacera"] }
+    ]
+  },
+  {
+    "id": "geleximco",
+    "name": "Geleximco",
+    "description": "Tập đoàn Geleximco: khai khoáng, năng lượng, xây dựng, bất động sản và khu công nghiệp; là cổ đông lớn thứ hai của Ngân hàng An Bình (ABBANK), 12,8% vốn cuối năm 2025, nơi Chủ tịch sáng lập Vũ Văn Tiền làm Chủ tịch HĐQT.",
+    "english": "Geleximco Group: mining, energy, construction, property and industrial parks; the second-largest shareholder of An Binh Bank (ABBANK), with 12.8% at the end of 2025, chaired by Geleximco's founder Vũ Văn Tiền.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://abbank.vn/uploads/files/2026/01/26/726451/phphhfeee-danh-sach-co-dong-so-huu-tu-01-phan-tram-vdl-va-nguoi-lien-quan-31-12-2025-697730081d731.pdf",
+      "https://vietnamfinance.vn/ong-vu-van-tien-nhuong-ghe-tai-geleximco-cho-em-trai-de-tro-lai-abbank-d135711.html"
+    ],
+    "sections": [
+      { "name": "Ngân hàng, cổ đông lớn", "english": "Bank, major shareholding", "members": ["abb"] }
+    ]
+  },
+  {
+    "id": "coteccons",
+    "name": "Coteccons",
+    "description": "Công ty Cổ phần Xây dựng Coteccons và nhà thầu Unicons, công ty con Coteccons sở hữu 100% vốn từ đợt hoán đổi cổ phần năm 2015.",
+    "english": "Coteccons Construction and the Unicons contractor, a subsidiary Coteccons has owned outright since a share swap in 2015.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://unicons.vn/en/about/unicons/",
+      "https://www.coteccons.vn/"
+    ],
+    "sections": [
+      { "name": "Xây dựng · Unicons", "english": "Construction · Unicons", "members": ["unicons"] }
     ]
   }
 ]
