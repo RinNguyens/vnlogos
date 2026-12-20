@@ -559,7 +559,8 @@ async function siteEvents(env, days, dailyOnly = false) {
     items: items.map((x) => ({ id: x.id, a: x.a, n: num(x.n) })),
     ...all,
     // Since when these lists count: the period's first hour, never before launch.
-    from: new Date(Date.now() - hours * 36e5).toISOString(),
+    // (hours is rounded up to whole hours, so without the max it would start the evening before.)
+    from: new Date(Math.max(Date.parse(`${LAUNCH}T00:00:00Z`), Date.now() - hours * 36e5)).toISOString(),
     week: days > 7 ? shape(lists.slice(4)) : all,
   };
 }
