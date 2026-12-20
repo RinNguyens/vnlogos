@@ -10,6 +10,9 @@ import { SiteLink } from "@/components/site/site-link"
 import { dishes } from "@/lib/data"
 import { useT } from "@/lib/i18n"
 
+/** A <meta> in the 404 pages' <head>, with their language: tells src/router.tsx the document is a 404. */
+export const NOT_FOUND_META = "vnlogos:404"
+
 const pick = dishes.filter((_, i) => i % 6 === 0).slice(0, 6)
 
 export function NotFoundBody() {
