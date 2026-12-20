@@ -149,9 +149,10 @@ const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
   "vietnam/", "logos/", "logos/global/", "logos/tech/",
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
-// Each logo and icon page names its picture (an image sitemap), so Google Images can tie the file to the page.
+// Each logo and icon page names its pictures (an image sitemap), so Google Images can tie the files to the page.
+// A bank's page has two: the wordmark and the round icon.
 const pictures = new Map([
-  ...banks.map((b) => [`logo/${b.id}/`, b.logos.color && (b.logos.color.format === "svg" ? `logos/${b.logos.color.file}` : svgMap[`banks/${b.id}`] ?? `logos/${b.logos.color.file}`)]),
+  ...banks.map((b) => [`logo/${b.id}/`, [b.logos.color && (b.logos.color.format === "svg" ? `logos/${b.logos.color.file}` : svgMap[`banks/${b.id}`] ?? `logos/${b.logos.color.file}`), b.logos.round && `logos/${b.logos.round.file}`].filter(Boolean)]),
   ...brands.map((b) => [`logo/${b.id}/`, svgMap[`brands/${b.id}`] ?? `logos/${b.logo.file}`]),
   ...dishes.map((d) => [`logo/${d.id}/`, `logos/${d.logos.icon.file}`]),
   ...lines.map((l) => [`icons/${l.id}/`, `logos/${l.logo.file}`]),
@@ -171,7 +172,8 @@ for (const r of JSON.parse(readFileSync(join(root, "data/changes.json"), "utf8")
 }
 const urlEntry = (p, u) => {
   const pic = pictures.get(p), day = lastmod.get(p);
-  return `  <url><loc>${SITE}${u}</loc>${day ? `<lastmod>${day}</lastmod>` : ""}${pic ? `<image:image><image:loc>${/^https:/.test(pic) ? pic : SITE + pic}</image:loc></image:image>` : ""}</url>`;
+  const pics = [pic ?? []].flat();
+  return `  <url><loc>${SITE}${u}</loc>${day ? `<lastmod>${day}</lastmod>` : ""}${pics.map((x) => `<image:image><image:loc>${/^https:/.test(x) ? x : SITE + x}</image:loc></image:image>`).join("")}</url>`;
 };
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), ...["vi", ...(wide(p) ? ["ko", "ja", "zh", "fr", "hi"] : [])].map((l) => urlEntry(p, `${l}/${p}`))]).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), robotsTxt(SITE));

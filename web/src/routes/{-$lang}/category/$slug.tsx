@@ -29,10 +29,11 @@ const firstFit = (...titles: string[]) => titles.find((x) => fitTitle(x).length 
 function words(lang: Lang, c: string) {
   const t = tFor(lang), list = entriesOf(c), n = list.length, some = names(list)
   if (c === "Banks") return {
-    title: t(`${n} Vietnamese bank logos, vector (SVG, PNG) · vnlogos`, `Logo ${n} ngân hàng Việt Nam vector (SVG, PNG) · vnlogos`),
+    title: firstFit(t(`${n} Vietnamese bank logos, vector and round icons (SVG, PNG) · vnlogos`, `Logo ${n} ngân hàng Việt Nam vector, logo tròn (SVG, PNG) · vnlogos`),
+      t(`${n} Vietnamese bank logos, vector and round (SVG, PNG)`, `Logo ${n} ngân hàng Việt Nam, logo tròn (SVG, PNG)`)),
     h1: t("Vietnamese bank logos", "Logo ngân hàng Việt Nam"),
-    desc: t(`The logos of ${n} banks that issue cards in Vietnam: ${some} and more. Wordmarks as SVG or PNG with the bank's colours, free to download, or add them to a React, Vue, Svelte, Swift or Android app.`,
-      `Logo của ${n} ngân hàng phát hành thẻ ở Việt Nam: ${some} và các ngân hàng khác. Logo chữ dạng SVG hoặc PNG kèm màu thương hiệu, tải miễn phí, hoặc thêm vào app React, Vue, Svelte, Swift, Android.`),
+    desc: t(`The logos of all ${n} banks and e-wallets on the VietQR list: ${some} and more. Each comes as a wordmark and a round icon, SVG or PNG with the bank's colours, free to download, or add them to a React, Vue, Svelte, Swift or Android app.`,
+      `Logo của đủ ${n} ngân hàng và ví điện tử trong danh sách VietQR: ${some} và các ngân hàng khác. Mỗi ngân hàng có logo ngang và logo tròn, dạng SVG hoặc PNG kèm màu thương hiệu, tải miễn phí, hoặc thêm vào app React, Vue, Svelte, Swift, Android.`),
   }
   if (c === "Dishes") return {
     title: t(`${n} Vietnamese food icons and logos (SVG) · vnlogos`, `${n} icon và logo món ăn Việt Nam (SVG) · vnlogos`),

@@ -175,9 +175,12 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>レシートや明細に印字される、名前のほかの表記。</td></tr>
         <tr><td><code>category</code></td><td>加盟店の種類。</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>銀行のロゴの2色。</td></tr>
+        <tr><td><code>fullName</code><br><code>aliases</code></td><td>VietQR の銀行リストにある銀行の正式名称と、そこでの別名（<code>"VCB"</code>、<code>"MBBank"</code>）。</td></tr>
+        <tr><td><code>type</code><br><code>binOf</code></td><td>電子ウォレットは <code>"wallet"</code>、金融会社は <code>"finance"</code>。銀行にはありません。<code>binOf</code> はウォレットが共有する BIN の項目です。</td></tr>
         <tr><td><code>bin</code></td><td>銀行の6桁の NAPAS id で、VietQR 振込コードはこれで銀行を指定します。<a href="#vietqr">VietQR</a> を参照してください。</td></tr>
         <tr><td><code>logos.color</code></td><td>公開されているとおりの銀行のロゴファイル。</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>銀行のロゴを1色で描くには、<code>logos.mono ?? logos.color</code> をマスクとして使います。<code>mono</code> があるのは、カラーファイルに塗りつぶすと隠れてしまう細部がある場合だけです。ファイルが塗りの箱の上にある場合、<code>oneColour</code> は false です。</td></tr>
+        <tr><td><code>logos.round</code></td><td>丸型アイコン：銀行のマークを円に収めた 512 × 512 の SVG。<code>&lt;BankLogo variant="round"&gt;</code> で描けます。</td></tr>
         <tr><td><code>cardsUrl</code></td><td>銀行のクレジットカードのページ。</td></tr>
         <tr><td><code>website</code></td><td>ブランドや銀行の公式ホームページで、手作業で確認したもの。確認できなかった場合はありません。</td></tr>
       </tbody>

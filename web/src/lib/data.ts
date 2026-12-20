@@ -15,8 +15,9 @@ export type Brand = {
   global?: true
 }
 export type Bank = {
-  id: string; name: string; color: string; accent: string; cardsUrl: string; website?: string; verified?: Verified
-  logos: { color?: LogoFile; mono?: LogoFile }; oneColour?: boolean
+  id: string; name: string; fullName: string; aliases: string[]; type?: "wallet" | "finance"; bin: string
+  color: string; accent: string; cardsUrl: string; website?: string; verified?: Verified
+  logos: { color?: LogoFile; mono?: LogoFile; round?: LogoFile }; oneColour?: boolean
 }
 export type Dish = {
   id: string; name: string; english: string; region: Region; place: string; description?: string
@@ -138,7 +139,7 @@ export type Item = {
   img?: string; line?: string; bg?: string; meta: string; hay: string; url: string
 }
 export const items: Item[] = [
-  ...banks.map((b): Item => ({ kind: "bank", id: b.id, key: b.id, name: b.name, group: "Banks", img: b.logos.color && `/logos/${b.logos.color.file}`, meta: "", hay: fold(`${b.id} ${b.name} bank ngan hang`), url: `logo/${b.id}/` })),
+  ...banks.map((b): Item => ({ kind: "bank", id: b.id, key: b.id, name: b.name, group: "Banks", img: b.logos.color && `/logos/${b.logos.color.file}`, meta: "", hay: fold([b.id, b.name, b.fullName, ...b.aliases, b.type === "wallet" ? "vi dien tu e-wallet" : "bank ngan hang", "logo tron round icon"].join(" ")), url: `logo/${b.id}/` })),
   ...brands.map((b): Item => ({ kind: "brand", id: b.id, key: b.id, name: b.name, group: b.category, img: `/thumbs/brands/${b.id}.png`, bg: b.background, meta: "",
     hay: fold([b.id, b.name, ...b.aliases, b.category, CAT_VI[b.category] || ""].join(" ")), url: `logo/${b.id}/` })),
   ...dishes.map((d): Item => ({ kind: "dish", id: d.id, key: d.id, name: d.name, group: "Dishes", img: `/logos/${d.logos.icon.file}`, bg: d.background, meta: d.place,

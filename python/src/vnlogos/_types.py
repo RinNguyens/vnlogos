@@ -56,6 +56,7 @@ class BankLogos(TypedDict, total=False):
 
 class _BankOptional(TypedDict, total=False):
     website: str
+    type: str
     binOf: str
     verified: Verified
 
@@ -65,6 +66,9 @@ class Bank(_BankOptional):
 
     id: str
     name: str
+    fullName: str
+    """Legal name, as the VietQR bank list gives it."""
+    aliases: list[str]
     bin: str
     """NAPAS bank id, six digits: what a VietQR transfer code names the bank by (``vnlogos.vietqr``)."""
     color: str

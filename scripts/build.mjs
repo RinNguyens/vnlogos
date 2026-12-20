@@ -125,6 +125,12 @@ const TECH_VARIANTS = ["icon", "mono", "dark"];
     owner.set(e.id, kind);
   }
 }
+// What search and the logo pages name a bank by: its legal name on the VietQR list, the other spellings, and what it is.
+for (const b of banksData) {
+  if (typeof b.fullName !== "string" || !b.fullName.trim() || b.fullName !== b.fullName.trim()) errors.push(`bank ${b.id}: fullName is its legal name, as the VietQR list gives it`);
+  if (!Array.isArray(b.aliases) || b.aliases.some((a) => typeof a !== "string" || !a.trim())) errors.push(`bank ${b.id}: aliases must be an array of names`);
+  if (b.type !== undefined && !["wallet", "finance"].includes(b.type)) errors.push(`bank ${b.id}: type is "wallet" or "finance", or left out for a bank`);
+}
 // The NAPAS BIN a VietQR transfer code names the bank by (src/vietqr.js). Six digits, one bank each.
 {
   const seen = new Map();
@@ -451,6 +457,12 @@ export interface Brand {
 export interface Bank {
   id: BankId;
   name: string;
+  /** Legal name, as the VietQR bank list gives it: "Ngân hàng TMCP Ngoại Thương Việt Nam". */
+  fullName: string;
+  /** Other names it goes by on the VietQR list and in apps: "VCB", "MBBank". */
+  aliases: string[];
+  /** "wallet" for an e-wallet, "finance" for a consumer-finance company; left out for a bank. */
+  type?: "wallet" | "finance";
   /** NAPAS bank id, six digits: what a VietQR transfer code names the bank by (vnlogos/vietqr). */
   bin: string;
   color: string;

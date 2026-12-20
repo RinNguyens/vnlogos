@@ -175,9 +175,12 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>aliases</code></td><td>Les autres façons dont le nom est imprimé sur les tickets et les relevés.</td></tr>
         <tr><td><code>category</code></td><td>Le type de commerçant.</td></tr>
         <tr><td><code>color</code><br><code>accent</code></td><td>Les deux couleurs du logo d'une banque.</td></tr>
+        <tr><td><code>fullName</code><br><code>aliases</code></td><td>Le nom légal de la banque, tel que la liste VietQR le donne, et ses autres noms (<code>"VCB"</code>, <code>"MBBank"</code>).</td></tr>
+        <tr><td><code>type</code><br><code>binOf</code></td><td><code>"wallet"</code> pour un portefeuille électronique, <code>"finance"</code> pour une société de financement ; absent pour une banque. <code>binOf</code> nomme l'entrée dont un portefeuille partage le BIN.</td></tr>
         <tr><td><code>bin</code></td><td>L'identifiant NAPAS à six chiffres de la banque, par lequel un code de virement VietQR la désigne. Voir <a href="#vietqr">VietQR</a>.</td></tr>
         <tr><td><code>logos.color</code></td><td>Le fichier du logo de la banque tel que publié.</td></tr>
         <tr><td><code>logos.mono</code><br><code>oneColour</code></td><td>Pour dessiner un logo de banque d'une seule couleur, utilisez <code>logos.mono ?? logos.color</code> comme masque. <code>mono</code> n'existe que là où le fichier en couleur a un détail qu'un remplissage masquerait. <code>oneColour</code> vaut false quand le fichier repose sur un cadre plein.</td></tr>
+        <tr><td><code>logos.round</code></td><td>L'icône ronde : un SVG de 512 × 512 avec la marque de la banque dans un cercle. <code>&lt;BankLogo variant="round"&gt;</code> la dessine.</td></tr>
         <tr><td><code>cardsUrl</code></td><td>La page des cartes de crédit de la banque.</td></tr>
         <tr><td><code>website</code></td><td>La page d'accueil officielle de la marque ou de la banque, vérifiée à la main. Absente là où nous n'avons pas pu en confirmer une.</td></tr>
       </tbody>
