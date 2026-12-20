@@ -40,6 +40,19 @@ Never add back a logo listed in `data/removed.json`: its owner asked for it to b
 
 Only use official sources: the brand's website or press kit, its App Store / Google Play icon, or Wikimedia Commons. Don't submit AI-generated, restyled or promotional (seasonal) versions. Redraw a logo only when the owner publishes no vector: trace the official image exactly, without changing shapes or colours, mark it `"method": "redrawn"` with the source link, and say so in the pull request.
 
+## Add an ecosystem · Thêm hệ sinh thái
+
+An ecosystem is a group and the companies and brands it owns, shown together at vnlogos.com/group/&lt;id&gt;/ (list at /groups/). They live in `data/groups.json`:
+
+- `id`: the parent company's brand or bank id (`masan`, `mbb`), so its page shows the parent's logo.
+- `name`, `description` (Vietnamese) and `english`: what the group does, one or two sentences.
+- `asOf` (`YYYY-MM-DD`) and `sources` (https links): when and where the list was checked, such as the group's website or its latest annual report.
+- `sections`: `{ "name", "english", "members" }`, one per business (consumer goods, retail…). Members are brand or bank ids already in the library, each once; add a member's logo first, as above. A stake that is not control (an associate) goes in its own section.
+
+`npm test` fails on an unknown member, a repeated one or a missing field. Every logo page of a member links to its ecosystem.
+
+Một hệ sinh thái là tập đoàn và các công ty, thương hiệu nó sở hữu, hiện chung ở vnlogos.com/group/&lt;id&gt;/ (danh sách ở /groups/), khai trong `data/groups.json`: `id` là id thương hiệu hoặc ngân hàng của công ty mẹ (`masan`, `mbb`), `name`, `description`, `english`, `asOf` và `sources` (ngày và nguồn đối chiếu), `sections` theo từng mảng với `members` là id logo đã có trong thư viện.
+
 ## Add a tech logo · Thêm logo công nghệ
 
 1. Put the official SVG in `logos/tech/<id>.svg`, from the project's own site, press kit or repository. Add `<id>-mono.svg` (one colour, drawn in `currentColor`) and `<id>-dark.svg` (for dark backgrounds) when the owner publishes them.

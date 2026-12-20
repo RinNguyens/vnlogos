@@ -1,0 +1,288 @@
+[
+  {
+    "id": "masan",
+    "name": "Masan Group",
+    "description": "Tập đoàn tiêu dùng và bán lẻ: hàng tiêu dùng của Masan Consumer (CHIN-SU, Omachi, Vinacafé, Vĩnh Hảo, NET…), chuỗi WinMart, WinMart+ và WiN của WinCommerce, thịt MEATDeli của Masan MEATLife, trà và cà phê Phúc Long, mạng di động Wintel, cùng Masan High-Tech Materials và phần vốn ở Techcombank.",
+    "english": "A consumer and retail group: Masan Consumer's everyday brands (CHIN-SU, Omachi, Vinacafé, Vĩnh Hảo, NET…), WinCommerce's WinMart, WinMart+ and WiN stores, Masan MEATLife's MEATDeli meat, Phúc Long tea and coffee, the Wintel mobile network, Masan High-Tech Materials and a stake in Techcombank.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://www.masangroup.com/our-business/",
+      "https://static2.vietstock.vn/vietstock/2026/4/2/20260402___msn___bao_cao_thuong_nien_2025___signed.pdf",
+      "https://masanconsumer.com/en/products/brand/"
+    ],
+    "sections": [
+      { "name": "Hàng tiêu dùng · Masan Consumer", "english": "Consumer goods · Masan Consumer", "members": ["masan-consumer", "vinacafe", "bot-giat-net", "homey"] },
+      { "name": "Bán lẻ · WinCommerce", "english": "Retail · WinCommerce", "members": ["winmart"] },
+      { "name": "Thịt có thương hiệu · Masan MEATLife", "english": "Branded meat · Masan MEATLife", "members": ["meat-deli"] },
+      { "name": "Trà và cà phê · Phúc Long Heritage", "english": "Tea and coffee · Phúc Long Heritage", "members": ["phuc-long"] },
+      { "name": "Viễn thông", "english": "Telecom", "members": ["wintel"] },
+      { "name": "Vật liệu công nghệ cao", "english": "High-tech materials", "members": ["masan-high-tech-materials"] },
+      { "name": "Công ty liên kết", "english": "Associate", "members": ["tcb"] }
+    ]
+  },
+  {
+    "id": "vingroup",
+    "name": "Vingroup",
+    "description": "Tập đoàn đa ngành: ô tô điện VinFast và trí tuệ nhân tạo VinAI ở mảng công nghiệp – công nghệ; bất động sản Vinhomes, trung tâm thương mại Vincom và du lịch nghỉ dưỡng Vinpearl ở mảng bất động sản – dịch vụ; cùng hệ thống y tế Vinmec và Trường Đại học VinUni, hai đơn vị phi lợi nhuận do Vingroup đầu tư.",
+    "english": "A conglomerate: VinFast electric cars and VinAI artificial intelligence in industry and technology; Vinhomes property, Vincom malls and Vinpearl resorts in real estate and services; and two not-for-profits it funds, the Vinmec hospitals and VinUniversity.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://vingroup.net/en/business/industrials-br-technology",
+      "https://vingroup.net/en/business/real-estate-br-services",
+      "https://vingroup.net/en/business/social-br-enterprises",
+      "https://doanhnghiephoinhap.vn/he-sinh-thai-cong-nghe-cua-vingroup-con-gi-sau-thuong-vu-ban-vinbrain-cho-nvidia-90038.html"
+    ],
+    "sections": [
+      { "name": "Công nghiệp – Công nghệ", "english": "Industry and technology", "members": ["vinfast", "vinai"] },
+      { "name": "Bất động sản – Dịch vụ", "english": "Real estate and services", "members": ["vinhomes", "vincom-retail", "vinpearl"] },
+      { "name": "Doanh nghiệp xã hội", "english": "Social enterprises", "members": ["vinmec", "vinuni"] }
+    ]
+  },
+  {
+    "id": "petrovietnam",
+    "name": "Petrovietnam",
+    "description": "Tập đoàn Công nghiệp – Năng lượng Quốc gia Việt Nam. Trong các đơn vị thành viên có xăng dầu PVOIL, điện PV Power, khoan dầu khí PV Drilling và ngân hàng PVcomBank (cả ngân hàng số PVcomBank Pay); bảo hiểm PVI là đơn vị liên kết.",
+    "english": "Vietnam National Industry and Energy Group. Its member companies include PVOIL fuel, PV Power electricity, PV Drilling and PVcomBank (with its PVcomBank Pay digital bank); PVI insurance is an associate.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://petrovietnam.vn/he-thong-to-chuc/don-vi-thanh-vien"
+    ],
+    "sections": [
+      { "name": "Xăng dầu", "english": "Fuel", "members": ["pvoil"] },
+      { "name": "Điện", "english": "Power", "members": ["pv-power"] },
+      { "name": "Dịch vụ khoan", "english": "Drilling services", "members": ["pv-drilling"] },
+      { "name": "Ngân hàng", "english": "Banking", "members": ["pvcb", "pvcbpay"] },
+      { "name": "Công ty liên kết", "english": "Associate", "members": ["pvi"] }
+    ]
+  },
+  {
+    "id": "viettel",
+    "name": "Viettel",
+    "description": "Tập đoàn Công nghiệp – Viễn thông Quân đội: ngoài nhà mạng Viettel còn có chuyển phát và logistics Viettel Post, nơi Viettel nắm cổ phần chi phối, và Tổng Công ty Dịch vụ Tài chính số Viettel, chủ ứng dụng Viettel Money.",
+    "english": "The military-run industry and telecom group: besides the Viettel network, it controls Viettel Post, for delivery and logistics, and owns Viettel Digital Finance, which runs the Viettel Money app.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://viettel.com.vn/vi/",
+      "https://viettelmoney.vn/",
+      "https://vnbusiness.vn/co-phieu-vtp-giam-gan-46-tu-dinh-viettel-chi-hon-300-ty-dong-giu-ty-le-so-huu-chi-phoi.html"
+    ],
+    "sections": [
+      { "name": "Chuyển phát · Viettel Post", "english": "Delivery · Viettel Post", "members": ["viettel-post"] },
+      { "name": "Tài chính số · Viettel Digital Finance", "english": "Digital finance · Viettel Digital Finance", "members": ["viettel-money"] }
+    ]
+  },
+  {
+    "id": "fpt",
+    "name": "FPT",
+    "description": "Tập đoàn công nghệ: phần mềm, chuyển đổi số, điện toán đám mây và giáo dục do các công ty con đảm nhận. FPT còn có cổ phần ở hai công ty liên kết: FPT Retail, chủ chuỗi FPT Shop và nhà thuốc Long Châu, và FPT Telecom, nhà mạng Internet và truyền hình FPT Play.",
+    "english": "A technology group whose subsidiaries run its software, digital transformation, cloud and education businesses. It also holds stakes in two associates: FPT Retail, which runs FPT Shop and the Long Châu pharmacies, and FPT Telecom, the internet provider behind FPT Play.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://fpt.com/en/business/member-companies",
+      "https://vnbusiness.vn/fpt-se-khong-hop-nhat-toan-bo-bao-cao-tai-chinh-cua-fpt-telecom.html"
+    ],
+    "sections": [
+      { "name": "Bán lẻ · FPT Retail, công ty liên kết", "english": "Retail · FPT Retail, associate", "members": ["fpt-shop", "long-chau"] },
+      { "name": "Viễn thông · FPT Telecom, công ty liên kết", "english": "Telecom · FPT Telecom, associate", "members": ["fpt-telecom", "fpt-play"] }
+    ]
+  },
+  {
+    "id": "the-gioi-di-dong",
+    "name": "Thế Giới Di Động (MWG)",
+    "description": "Tập đoàn bán lẻ Đầu tư Thế Giới Di Động: chuỗi điện thoại Thế Giới Di Động (cả TopZone), điện máy Điện Máy Xanh (cả EraBlue ở Indonesia), bách hoá Bách Hóa Xanh, nhà thuốc An Khang và đồ mẹ và bé AVAKids.",
+    "english": "Mobile World Investment, a retail group: Thế Giới Di Động phone stores (TopZone included), Điện Máy Xanh electronics (EraBlue in Indonesia included), Bách Hóa Xanh groceries, An Khang pharmacies and AVAKids mother-and-baby stores.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://mwg.vn/gioi-thieu"
+    ],
+    "sections": [
+      { "name": "Điện máy", "english": "Electronics", "members": ["dien-may-xanh"] },
+      { "name": "Bách hoá", "english": "Groceries", "members": ["bach-hoa-xanh"] }
+    ]
+  },
+  {
+    "id": "vng",
+    "name": "VNG",
+    "description": "Công ty công nghệ: trò chơi trực tuyến VNGGames, ứng dụng nhắn tin Zalo, ví và cổng thanh toán Zalopay, cùng điện toán đám mây AI.",
+    "english": "A technology company: VNGGames online games, the Zalo messaging app, the Zalopay wallet and payment gateway, and AI cloud.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://vng.com.vn/product.html"
+    ],
+    "sections": [
+      { "name": "Trò chơi", "english": "Games", "members": ["vng-games"] },
+      { "name": "Zalo & AI", "english": "Zalo & AI", "members": ["zalo"] },
+      { "name": "Thanh toán và tài chính", "english": "Payments and finance", "members": ["zalopay"] }
+    ]
+  },
+  {
+    "id": "mbb",
+    "name": "MB",
+    "description": "Ngân hàng TMCP Quân đội và các công ty con: chứng khoán MBS, bảo hiểm nhân thọ MB Ageas Life, ngân hàng MBV (trước là OceanBank, MB nhận chuyển giao bắt buộc năm 2024), cùng tài chính tiêu dùng Mcredit, quản lý quỹ MB Capital và bảo hiểm phi nhân thọ MIC.",
+    "english": "Military Commercial Joint Stock Bank and its subsidiaries: MBS securities, MB Ageas Life insurance, MBV (formerly OceanBank, transferred to MB in 2024), Mcredit consumer finance, MB Capital fund management and MIC general insurance.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://webcdn.mbbank.com.vn/public/media/786b2697-ad56-44c1-be57-496c7a0f2d34.pdf"
+    ],
+    "sections": [
+      { "name": "Chứng khoán", "english": "Securities", "members": ["mbs"] },
+      { "name": "Bảo hiểm nhân thọ", "english": "Life insurance", "members": ["mb-life"] },
+      { "name": "Ngân hàng", "english": "Banking", "members": ["mbv"] }
+    ]
+  },
+  {
+    "id": "vpb",
+    "name": "VPBank",
+    "description": "Ngân hàng TMCP Việt Nam Thịnh Vượng, chủ hai ngân hàng số Cake by VPBank và Ubank by VPBank, cùng các công ty con: chứng khoán VPBankS, tài chính tiêu dùng FE CREDIT (liên doanh với SMBC), bảo hiểm OPES và GPBank, ngân hàng VPBank nhận chuyển giao bắt buộc năm 2025.",
+    "english": "Vietnam Prosperity Bank, behind the Cake by VPBank and Ubank by VPBank digital banks, and its subsidiaries: VPBankS securities, FE CREDIT consumer finance (a joint venture with SMBC), OPES insurance and GPBank, a bank transferred to VPBank in 2025.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-thuong-nien/2025/annual-report-2025.pdf",
+      "https://www.vpbank.com.vn/-/media/vpbank-latest/5nha-dau-tu/bao-cao-tai-chinh/vas/nam-2025/kiem-toan/3-bctc-hop-nhat-ban-tra-cuu.pdf",
+      "https://cake.vn/",
+      "https://www.vpbank.com.vn/tin-tuc/thong-cao-bao-chi/2022/ra-mat-ubank"
+    ],
+    "sections": [
+      { "name": "Chứng khoán", "english": "Securities", "members": ["vpbanks"] },
+      { "name": "Tài chính tiêu dùng", "english": "Consumer finance", "members": ["fe-credit"] },
+      { "name": "Ngân hàng số", "english": "Digital banking", "members": ["cake", "ubank"] },
+      { "name": "Ngân hàng", "english": "Banking", "members": ["gpb"] }
+    ]
+  },
+  {
+    "id": "bidv",
+    "name": "BIDV",
+    "description": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam và các công ty con: chứng khoán BSC, bảo hiểm BIC và Ngân hàng Đầu tư và Phát triển Campuchia (BIDC).",
+    "english": "Bank for Investment and Development of Vietnam and its subsidiaries: BSC securities, BIC insurance and the Bank for Investment and Development of Cambodia (BIDC).",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://mobiv2.fireant.vn/News/NewsAttachedFile/1874289"
+    ],
+    "sections": [
+      { "name": "Chứng khoán", "english": "Securities", "members": ["bsc"] },
+      { "name": "Bảo hiểm", "english": "Insurance", "members": ["bic"] },
+      { "name": "Ngân hàng ở Campuchia", "english": "Banking in Cambodia", "members": ["bidc"] }
+    ]
+  },
+  {
+    "id": "vcb",
+    "name": "Vietcombank",
+    "description": "Ngân hàng TMCP Ngoại thương Việt Nam và các công ty con: chứng khoán VCBS và ngân hàng VCBNeo (trước là CBBank, Vietcombank nhận chuyển giao bắt buộc năm 2024).",
+    "english": "Joint Stock Commercial Bank for Foreign Trade of Vietnam and its subsidiaries: VCBS securities and VCBNeo (formerly CBBank, transferred to Vietcombank in 2024).",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://portal.vietcombank.com.vn/VCBDigital/2025/BCTN/pdf/vi/VN_BCTN_Full.pdf"
+    ],
+    "sections": [
+      { "name": "Chứng khoán", "english": "Securities", "members": ["vcbs"] },
+      { "name": "Ngân hàng", "english": "Banking", "members": ["vcbneo"] }
+    ]
+  },
+  {
+    "id": "hdb",
+    "name": "HDBank",
+    "description": "Ngân hàng TMCP Phát triển TP.HCM và các công ty con: tài chính tiêu dùng HD SAISON và ngân hàng số Vikki Bank, ngân hàng HDBank nhận chuyển giao bắt buộc năm 2025.",
+    "english": "Ho Chi Minh City Development Bank and its subsidiaries: HD SAISON consumer finance and Vikki Bank, a digital bank transferred to HDBank in 2025.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://cdn.hdbank.com.vn/hdbank/bctn/2025/v1/assets/pdf/BCTN-HDBANK-2025.pdf"
+    ],
+    "sections": [
+      { "name": "Tài chính tiêu dùng", "english": "Consumer finance", "members": ["hd-saison"] },
+      { "name": "Ngân hàng số", "english": "Digital banking", "members": ["vikki"] }
+    ]
+  },
+  {
+    "id": "agribank",
+    "name": "Agribank",
+    "description": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam và các công ty con: chứng khoán Agriseco và bảo hiểm ABIC.",
+    "english": "Vietnam Bank for Agriculture and Rural Development and its subsidiaries: Agriseco securities and ABIC insurance.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://static2.vietstock.vn/data/KHAC/2025/BCTN/VN/Agribank_Baocaothuongnien_2025.pdf"
+    ],
+    "sections": [
+      { "name": "Chứng khoán", "english": "Securities", "members": ["agriseco"] }
+    ]
+  },
+  {
+    "id": "tcb",
+    "name": "Techcombank",
+    "description": "Ngân hàng TMCP Kỹ thương Việt Nam và công ty con chứng khoán Techcom Securities (TCBS).",
+    "english": "Vietnam Technological and Commercial Joint Stock Bank and its securities subsidiary, Techcom Securities (TCBS).",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://techcombank.com/content/dam/techcombank/public-site/documents/techcombank-vas-consolidated-financial-statements-ye25-searchable.pdf"
+    ],
+    "sections": [
+      { "name": "Chứng khoán", "english": "Securities", "members": ["tcbs"] }
+    ]
+  },
+  {
+    "id": "acb",
+    "name": "ACB",
+    "description": "Ngân hàng TMCP Á Châu và công ty con chứng khoán ACBS.",
+    "english": "Asia Commercial Bank and its securities subsidiary, ACBS.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://acb.com.vn/acbwebsite/files/ACB-FS2025-Consol-VN_searchable.pdf"
+    ],
+    "sections": [
+      { "name": "Chứng khoán", "english": "Securities", "members": ["acbs"] }
+    ]
+  },
+  {
+    "id": "vietnam-airlines",
+    "name": "Vietnam Airlines",
+    "description": "Tổng công ty Hàng không Việt Nam: ngoài hãng bay quốc gia còn có hãng giá rẻ Pacific Airlines cùng các công ty con về kỹ thuật máy bay (VAECO), xăng dầu hàng không (Skypec), suất ăn và dịch vụ mặt đất.",
+    "english": "Vietnam Airlines Corporation: besides the national carrier, it owns the low-cost Pacific Airlines and subsidiaries for aircraft maintenance (VAECO), jet fuel (Skypec), catering and ground services.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://www.vietnamairlines.com/content/dam/vna/vna-footer/investor-relations/bao-cao-thuong-nien/2026/BCTN2025.TIENGVIET.pdf"
+    ],
+    "sections": [
+      { "name": "Hãng bay giá rẻ", "english": "Low-cost airline", "members": ["pacific-airlines"] }
+    ]
+  },
+  {
+    "id": "vnpt",
+    "name": "VNPT",
+    "description": "Tập đoàn Bưu chính Viễn thông Việt Nam: nhà mạng VinaPhone, Internet và truyền hình, cùng ví điện tử VNPT Money do chính VNPT cung cấp từ ngày 1/10/2025, khi VNPT-Media sáp nhập vào công ty mẹ.",
+    "english": "Vietnam Posts and Telecommunications Group: the VinaPhone network, internet and TV, and the VNPT Money wallet, provided by VNPT itself since 1 October 2025, when VNPT-Media merged into the parent.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://vnptpay.vn/web/tintuc/thaydoichuthe",
+      "https://vnptmedia.vn/tin-tuc/202509/thay-doi-chu-the-cung-cap-dich-vu-vi-dien-tu-mobile-money-1de2a8f/"
+    ],
+    "sections": [
+      { "name": "Ví điện tử", "english": "E-wallet", "members": ["vnpt-money"] }
+    ]
+  },
+  {
+    "id": "petrolimex",
+    "name": "Petrolimex",
+    "description": "Tập đoàn Xăng dầu Việt Nam: chuỗi cửa hàng xăng dầu Petrolimex và các công ty con về vận tải, hoá dầu, gas; bảo hiểm PJICO là công ty liên kết.",
+    "english": "Vietnam National Petroleum Group: the Petrolimex fuel stations and subsidiaries in shipping, petrochemicals and gas; PJICO insurance is an associate.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://cmsv5.fiingroup.vn/medialib/FG/2026/2026-04/2026-04-22/PLX/20260421--PLX--Annual-Report--2025.pdf"
+    ],
+    "sections": [
+      { "name": "Công ty liên kết", "english": "Associate", "members": ["pjico"] }
+    ]
+  },
+  {
+    "id": "gelex",
+    "name": "GELEX",
+    "description": "Tập đoàn GELEX: thiết bị điện (CADIVI, THIBIDI, EMIC), năng lượng và hạ tầng; vật liệu xây dựng Viglacera do GELEX nắm qua công ty con Hạ tầng GELEX.",
+    "english": "GELEX Group: electrical equipment (CADIVI, THIBIDI, EMIC), energy and infrastructure; Viglacera building materials, held through its subsidiary GELEX Infrastructure.",
+    "asOf": "2026-12-20",
+    "sources": [
+      "https://gelex.vn/wp-content/uploads/2026/03/GELEX_Annual_Report_2025.pdf",
+      "https://gelex-infra.vn/wp-content/uploads/2026/04/20260413-Bao-cao-thuong-nien-nam-2025-tieng-anh.pdf"
+    ],
+    "sections": [
+      { "name": "Vật liệu xây dựng · Hạ tầng GELEX", "english": "Building materials · GELEX Infrastructure", "members": ["viglacera"] }
+    ]
+  }
+]

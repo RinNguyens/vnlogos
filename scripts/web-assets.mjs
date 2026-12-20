@@ -147,7 +147,7 @@ const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"
 const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
 const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
-  "vietnam/", "logos/", "logos/global/", "logos/tech/",
+  "vietnam/", "logos/", "logos/global/", "logos/tech/", "groups/", ...rest.groups.map((g) => `group/${g.id}/`),
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
 // Each logo and icon page names its pictures (an image sitemap), so Google Images can tie the files to the page.
 // A bank's page has two: the wordmark and the round icon.
@@ -196,7 +196,7 @@ const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { h
 // it (web/src/lib/lines.ts); site.json carries their count, and the tech logos', for every other page.
 // The province and ward lists (rest.address, ~300 KB) are for the /api/address worker and
 // public/meta.json only: no page reads them, so they stay out of the bundle.
-writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, version: rest.version }));
+writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, groups: rest.groups, version: rest.version }));
 writeFileSync(join(gen, "lines.json"), JSON.stringify(lines));
 writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
