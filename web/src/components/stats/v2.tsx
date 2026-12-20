@@ -57,10 +57,27 @@ const pendingFrom = (values: (number | null)[]) => {
 }
 
 // ---------------------------------------------------------------- area over time
-export function AreaTrend({ data, color, unit, height = 320, id }: { data: Day[]; color: string; unit: string; height?: number; id: string }) {
+export type Mark = { i: number; label: string }
+
+/** Release pills over the chart: each goes in the first of three rows where it does not touch the last pill. */
+function markRows(marks: Mark[], x: (i: number) => number, pill: number) {
+  const end = [-Infinity, -Infinity, -Infinity]
+  return marks.map((m) => {
+    const cx = x(m.i)
+    const row = end.findIndex((e) => cx - pill / 2 > e + 4)
+    if (row >= 0) end[row] = cx + pill / 2
+    return { ...m, x: cx, row }
+  })
+}
+
+export function AreaTrend({ data, color, unit, height = 320, id, marks = [], format = fmt, extra, focus }: {
+  data: Day[]; color: string; unit: string; height?: number; id: string
+  /** Releases on the days of `data`; format writes a value; extra adds a line to the tip; focus is the day shown before any hover. */
+  marks?: Mark[]; format?: (n: number) => string; extra?: (i: number) => string | undefined; focus?: number
+}) {
   const [ref, w] = useWidth<HTMLDivElement>(900)
   const [hi, setHi] = useState<number | null>(null)
-  const h = height, top = 18, bottom = 28, left = 8, right = 8
+  const h = height, top = marks.length ? 64 : 18, bottom = 28, left = 8, right = 8
   const vals = data.map((d) => d.n)
   const max = Math.max(1, ...vals.map((v) => v ?? 0))
   const x = scaleLinear().domain([0, Math.max(1, data.length - 1)]).range([left, w - right])
@@ -71,7 +88,8 @@ export function AreaTrend({ data, color, unit, height = 320, id }: { data: Day[]
   const pend = pendingFrom(vals)
   const step = data.length > 1 ? x(1) - x(0) : w
   const peak = counted.reduce((a, b) => (b.n > a.n ? b : a), counted[0] ?? { i: 0, n: 0 })
-  const at = hi ?? (counted.length ? peak.i : null)
+  const at = hi ?? (focus != null && data[focus]?.n != null ? focus : counted.length ? peak.i : null)
+  const pills = markRows(marks, x, 58)
   const pt = at != null && data[at] ? { x: x(at), y: data[at].n == null ? h - bottom : y(data[at].n) } : null
   const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor(w / 110))))
   const grad = `sv-fill-${id}`
@@ -80,7 +98,7 @@ export function AreaTrend({ data, color, unit, height = 320, id }: { data: Day[]
   return (
     <div ref={ref} className="sv-fit relative outline-none focus-visible:ring-2 focus-visible:ring-ring/50 rounded-lg" tabIndex={0}
       onKeyDown={stepKeys(data.length, at, setHi)} onMouseLeave={() => setHi(null)}
-      role="img" aria-label={`${unit}: cao nhất ${fmt(peak.n)} ngày ${fullDay(data[peak.i].d)}; mũi tên trái phải để xem từng ngày`}>
+      role="img" aria-label={`${unit}: cao nhất ${format(peak.n)} ngày ${fullDay(data[peak.i].d)}; mũi tên trái phải để xem từng ngày`}>
       <svg width={w} height={h} className="block overflow-visible">
         <defs>
           <linearGradient id={grad} x1="0" x2="0" y1="0" y2="1">
@@ -100,6 +118,17 @@ export function AreaTrend({ data, color, unit, height = 320, id }: { data: Day[]
             {w - right - x(pend) > 70 && <text x={(Math.max(left, x(pend) - step / 2) + w - right) / 2} y={top + 16} textAnchor="middle" fontSize={11} fill="var(--sv-ink-4)">chưa có số</text>}
           </g>
         )}
+        {pills.map((m, k) => (
+          <g key={m.label} className="sv-in" style={{ animationDelay: `${300 + k * 80}ms` }}>
+            <line x1={m.x} x2={m.x} y1={m.row >= 0 ? 4 + m.row * 20 + 18 : top} y2={h - bottom} stroke="var(--sv-brown)" strokeOpacity={0.35} strokeDasharray="2,4" />
+            {m.row >= 0 && (
+              <>
+                <rect x={m.x - 29} y={4 + m.row * 20} width={58} height={18} rx={9} fill="var(--sv-surface)" stroke="var(--sv-line)" />
+                <text x={m.x} y={4 + m.row * 20 + 12.5} textAnchor="middle" fontSize={10.5} fill="var(--sv-brown)" className="sv-mono">{m.label}</text>
+              </>
+            )}
+          </g>
+        ))}
         <g key={id + data.length} className="sv-reveal">
           <path d={gen(counted) ?? ""} fill={`url(#${grad})`} />
           <path d={ln(counted) ?? ""} fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" />
@@ -118,8 +147,9 @@ export function AreaTrend({ data, color, unit, height = 320, id }: { data: Day[]
       </svg>
       {pt && at != null && (
         <Tip x={pt.x} y={pt.y} w={w}>
-          <div className="sv-mono text-[10px] opacity-70">{fullDay(data[at].d)}{hi == null && data[at].n != null ? " · cao nhất" : ""}</div>
-          <div className="text-base font-semibold">{data[at].n == null ? "chưa có số" : `${fmt(data[at].n)} ${unit}`}</div>
+          <div className="sv-mono text-[10px] opacity-70">{fullDay(data[at].d)}{hi == null && focus == null && data[at].n != null ? " · cao nhất" : ""}</div>
+          <div className="text-base font-semibold">{data[at].n == null ? "chưa có số" : `${format(data[at].n)} ${unit}`}</div>
+          {extra?.(at) && <div className="sv-mono text-[10px]" style={{ color: "var(--sv-gold)" }}>{extra(at)}</div>}
         </Tip>
       )}
     </div>
@@ -155,7 +185,7 @@ export function Overview({ data, color, from, to, onFrom, onTo }: { data: Day[];
 // ---------------------------------------------------------------- stacked columns
 export type ColumnSeries = { label: string; color: string; values: (number | null)[] }
 
-export function Columns({ days, series, unit, height = 240, mean = false }: { days: string[]; series: ColumnSeries[]; unit: string; height?: number; mean?: boolean }) {
+export function Columns({ days, series, unit, height = 240, mean = false, format = fmt, extra }: { days: string[]; series: ColumnSeries[]; unit: string; height?: number; mean?: boolean; format?: (n: number) => string; extra?: (i: number) => string | undefined }) {
   const [ref, w] = useWidth<HTMLDivElement>(560)
   const [hi, setHi] = useState<number | null>(null)
   const h = height, top = 14, bottom = 26, left = 6, right = 6
@@ -200,7 +230,7 @@ export function Columns({ days, series, unit, height = 240, mean = false }: { da
           <g>
             <line x1={left} x2={w - right} y1={y(avg)} y2={y(avg)} stroke="var(--sv-ink)" strokeWidth={1.1} strokeDasharray="6,4" />
             <rect x={w - right - 112} y={y(avg) - 22} width={112} height={18} rx={9} fill="var(--sv-tip)" />
-            <text x={w - right - 56} y={y(avg) - 10} textAnchor="middle" fontSize={10} fill="var(--sv-tip-ink)" className="sv-mono">TB {fmt(Math.round(avg))}/ngày</text>
+            <text x={w - right - 56} y={y(avg) - 10} textAnchor="middle" fontSize={10} fill="var(--sv-tip-ink)" className="sv-mono">TB {format(avg)}/ngày</text>
           </g>
         )}
         {days.map((d, i) => (i % every === 0 ? <text key={d} x={Math.min(w - 18, Math.max(18, x(i)! + x.bandwidth() / 2))} y={h - 7} textAnchor="middle" fontSize={10.5} fill="var(--sv-ink-4)" className="sv-mono">{dayLabel(d)}</text> : null))}
@@ -215,10 +245,11 @@ export function Columns({ days, series, unit, height = 240, mean = false }: { da
                 <div key={s.label} className="flex items-center gap-2 text-xs">
                   <span className="size-2 rounded-[2px]" style={{ background: s.color }} />
                   <span className="opacity-80">{s.label}</span>
-                  <span className="ml-auto pl-3 tabular-nums">{s.values[at] == null ? "chưa có số" : fmt(s.values[at])}</span>
+                  <span className="ml-auto pl-3 tabular-nums">{s.values[at] == null ? "chưa có số" : format(s.values[at])}</span>
                 </div>
               ))}
-              <div className="text-sm font-semibold">{series.length > 1 ? "Tổng " : ""}{fmt(totals[at])} {unit}</div>
+              <div className="text-sm font-semibold">{series.length > 1 ? "Tổng " : ""}{format(totals[at])} {unit}</div>
+              {extra?.(at) && <div className="sv-mono text-[10px]" style={{ color: "var(--sv-gold)" }}>{extra(at)}</div>}
             </>
           )}
         </Tip>
@@ -308,16 +339,17 @@ export function Funnel({ stages, height = 180 }: { stages: { label: string; n: n
 }
 
 /** One cell per counted day in weeks of Monday to Sunday, darker for more (log scale). */
-export function Heat({ data, unit }: { data: Day[]; unit: string }) {
+export function Heat({ data, unit, marks = {} }: { data: Day[]; unit: string; marks?: Record<string, string> }) {
   const [sel, setSel] = useState<number | null>(null)
   const days = data.filter((d) => d.n != null) as { d: string; n: number }[]
-  if (days.length < 7) return <p className="py-6 text-center text-sm text-muted-foreground">Cần ít nhất 7 ngày có số. Chọn 30 hoặc 90 ngày.</p>
+  if (days.length < 7) return <p className="py-6 text-center text-sm text-muted-foreground">Cần ít nhất 7 ngày có số.</p>
   const wd = (d: string) => (new Date(`${d}T00:00:00Z`).getUTCDay() + 6) % 7
   const max = Math.max(1, ...days.map((d) => d.n))
   const lead = wd(days[0].d)
   const cells: ({ d: string; n: number; i: number } | null)[] = [...Array<null>(lead).fill(null), ...days.map((d, i) => ({ ...d, i }))]
   while (cells.length % 7) cells.push(null)
   const weeks = Array.from({ length: cells.length / 7 }, (_, k) => cells.slice(k * 7, k * 7 + 7))
+  const monday = (k: number) => dayLabel(new Date(Date.parse(`${days[0].d}T00:00:00Z`) + (k * 7 - lead) * 864e5).toISOString().slice(0, 10))
   const pick = sel ?? days.reduce((b, d, i) => (d.n > days[b].n ? i : b), 0)
   const shade = (n: number) => {
     const t = Math.log(n + 1) / Math.log(max + 1)
@@ -327,19 +359,20 @@ export function Heat({ data, unit }: { data: Day[]; unit: string }) {
   }
   return (
     <div className="grid gap-3">
-      <div className="grid grid-cols-[2.6rem_repeat(7,minmax(0,1fr))] gap-1 sm:gap-1.5">
+      <div className="grid grid-cols-[2rem_repeat(7,minmax(0,1fr))] gap-1 sm:grid-cols-[3.5rem_repeat(7,minmax(0,1fr))] sm:gap-1.5">
         <span />
         {["T2", "T3", "T4", "T5", "T6", "T7", "CN"].map((d) => <span key={d} className="sv-mono text-center text-[11px] text-muted-foreground">{d}</span>)}
         {weeks.map((wk, k) => [
-          <span key={`w${k}`} className="sv-mono self-center text-[10.5px] text-muted-foreground">{wk.find(Boolean) ? dayLabel(wk.find(Boolean)!.d) : ""}</span>,
+          <span key={`w${k}`} className="sv-mono self-center text-[10px] text-muted-foreground sm:text-[11px]">{monday(k)}</span>,
           ...wk.map((c, j) => {
             if (!c) return <span key={`${k}-${j}`} className="h-11 rounded-lg border border-dashed border-border sm:h-12" />
             const s = shade(c.n)
+            const rel = marks[c.d]
             return (
-              <button key={c.d} type="button" onClick={() => setSel(c.i)} aria-pressed={pick === c.i} aria-label={`${fullDay(c.d)}: ${fmt(c.n)} ${unit}`}
-                className="sv-pop sv-mono flex h-11 flex-col items-center justify-center rounded-lg text-[10.5px] leading-tight sm:h-12 sm:text-[11px]"
-                style={{ background: s.bg, color: s.fg, animationDelay: `${c.i * 18}ms`, boxShadow: pick === c.i ? "0 0 0 2px var(--sv-paper), 0 0 0 4px var(--sv-ink)" : undefined }}>
-                <span>{compact(c.n)}</span><span className="text-[9px] opacity-75">{c.d.slice(8)}</span>
+              <button key={c.d} type="button" onClick={() => setSel(c.i)} aria-pressed={pick === c.i} aria-label={`${fullDay(c.d)}: ${fmt(c.n)} ${unit}${rel ? `, phát hành ${rel}` : ""}`}
+                className="sv-pop sv-mono flex h-[42px] flex-col items-center justify-center rounded-lg text-[10px] leading-tight sm:h-[54px] sm:rounded-[9px] sm:text-[11px]"
+                style={{ background: s.bg, color: s.fg, animationDelay: `${c.i * 28}ms`, boxShadow: pick === c.i ? "0 0 0 2px var(--sv-paper), 0 0 0 4px var(--sv-ink)" : rel ? "inset 0 0 0 2px var(--sv-ink)" : undefined }}>
+                <span>{c.n >= 1000 ? `${(Math.round(c.n / 100) / 10).toLocaleString("vi-VN")}k` : c.n}</span><span className="text-[9px] opacity-80">{rel || dayLabel(c.d)}</span>
               </button>
             )
           }),
@@ -348,7 +381,7 @@ export function Heat({ data, unit }: { data: Day[]; unit: string }) {
       <div className="flex items-center gap-3 rounded-xl px-4 py-2.5" style={{ background: "var(--sv-tip)", color: "var(--sv-tip-ink)" }} aria-live="polite">
         <span className="sv-mono text-xs opacity-70">{fullDay(days[pick].d)}</span>
         <span className="font-semibold">{fmt(days[pick].n)} {unit}</span>
-        {sel == null && <span className="sv-mono ml-auto text-xs opacity-70">ngày cao nhất</span>}
+        <span className="sv-mono ml-auto text-xs" style={{ color: "var(--sv-gold)" }}>{marks[days[pick].d] ? `phát hành ${marks[days[pick].d]}` : sel == null ? "ngày cao nhất" : ""}</span>
       </div>
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
         <span>0</span><span className="h-2 flex-1 rounded-full sm:max-w-48" style={{ background: "linear-gradient(90deg, color-mix(in srgb, var(--sv-red) 10%, transparent), var(--sv-red), var(--sv-heat-hi))" }} /><span>{fmt(max)}</span>

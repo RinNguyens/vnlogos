@@ -98,7 +98,9 @@
 .sv2 .sv-rule { border-color: var(--sv-line); }
 
 /* Segmented controls: a sunk track with the picked option raised. */
-.sv2 .sv-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--sv-soft); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+/* In a layer, so a utility on the same element (hidden, grid, w-full) wins over it. */
+@layer components { .sv2 .sv-seg { display: inline-flex; } }
+.sv2 .sv-seg { gap: 2px; padding: 3px; border-radius: 12px; background: var(--sv-soft); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 .sv2 .sv-seg::-webkit-scrollbar { display: none; }
 .sv2 .sv-seg button { flex: none; height: 34px; padding: 0 13px; border-radius: 9px; font-size: 13px; font-weight: 500; color: var(--sv-ink-3); white-space: nowrap; transition: background-color .25s, color .25s, box-shadow .25s; }
 .sv2 .sv-seg button:hover { color: var(--sv-ink); }
@@ -140,3 +142,11 @@
 @media (prefers-reduced-motion: reduce) {
     .sv2 *, .sv2 *::before, .sv2 *::after { animation: none !important; transition: none !important; }
 }
+
+/* The world map's ramp (Fig. 10): pale, coral, then --sv-red and --sv-heat-hi; grey for no views. */
+.sv2 { --sv-map-lo: #f6e2d9; --sv-map-mid: #ee9f86; --sv-map-none: #e9e6e0; }
+.dark .sv2 { --sv-map-lo: #3a2620; --sv-map-mid: #8a4535; --sv-map-none: #26221e; }
+/* A row that scrolls sideways on a phone, without a bar. */
+.sv2 .sv-snap { scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding: 0 16px; }
+.sv2 .sv-snap::-webkit-scrollbar { display: none; }
+.sv2 .sv-snap > * { scroll-snap-align: start; }
