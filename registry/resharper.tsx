@@ -1,0 +1,27 @@
+// ReSharper logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHRpdGxlPlJlU2hhcnBlcjwvdGl0bGU+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyZXNoYXJwZXItYSIgeDE9IjQuMzIiIHgyPSI2Mi45MiIgeTE9IjU5LjkzIiB5Mj0iMS4zNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjI5IiBzdG9wLWNvbG9yPSIjZmY0NWVkIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iI2ZmMGE2NyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJyZXNoYXJwZXItYiIgeDE9Ii0uMzkiIHgyPSIyNC4zOSIgeTE9IjcuNjciIHkyPSI2MS4xMyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjMiIHN0b3AtY29sb3I9IiNmZGI2MGQiLz48c3RvcCBvZmZzZXQ9Ii41NCIgc3RvcC1jb2xvcj0iI2ZmNDVlZCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjcmVzaGFycGVyLWEpIiBkPSJNNTkuODcgMEgyNS43NWMtMS42NiAwLTMuMTYgMS0zLjggMi41Mkw2LjE1IDM5Ljk0YTQgNCAwIDAgMC0uMzIgMS42NGwuMTUgMTguMzNBNC4xMyA0LjEzIDAgMCAwIDEwLjEgNjRoMTcuNjdjLjggMCAxLjU5LS4yNCAyLjI2LS42OGwzMi4xMS0yMS4xQTQuMSA0LjEgMCAwIDAgNjQgMzguNzZWNC4xMkE0LjEzIDQuMTMgMCAwIDAgNTkuODcgMCIvPjxwYXRoIGZpbGw9InVybCgjcmVzaGFycGVyLWIpIiBkPSJNMTQuOTkgNkg0LjEyQTQuMTMgNC4xMyAwIDAgMCAwIDEwLjEzdjEyLjU2cTAgLjMuMDQuNkw1LjUgNjAuNDdBNC4xIDQuMSAwIDAgMCA5LjU3IDY0aDE1LjRhNC4xIDQuMSAwIDAgMCA0LjEzLTQuMTN2LTE4LjVxLS4wMS0uNjUtLjItMS4yNUwxOC45MiA4Ljg3QTQuMSA0LjEgMCAwIDAgMTQuOTkgNiIvPjxwYXRoIGZpbGw9IiNmZGI2MGQiIGQ9Ik0xNi40NSA2SDQuMTlhNC4xIDQuMSAwIDAgMC00LjEyIDQuMkwwIDIxYTUgNSAwIDAgMCAxLjY4IDMuM0wzOS44NCA1N2MuNzUuNjUgMS43IDEgMi42OSAxaDExLjM1QTQuMTMgNC4xMyAwIDAgMCA1OCA1My44N3YtMTFjMC0xLjE5LS41MS0yLjMyLTEuNC0zLjFMMTkuMTYgNy4wMkE0IDQgMCAwIDAgMTYuNDUgNiIvPjxwYXRoIGZpbGw9IiMwMDAiIGQ9Ik01MiAxMkgxMnY0MGg0MHoiLz48cGF0aCBmaWxsPSIjZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNy4wMiAxN2g2LjQ0cTEuNTggMCAyLjc4LjU3YTQuMyA0LjMgMCAwIDEgMi41IDQuMDcgNC40IDQuNCAwIDAgMS0yLjUzIDQuMTFxLS4zNS4xNi0uNzEuMjdMMjkuMDYgMzJIMjUuN2wtMy4yMy01LjY3aC0yLjUzVjMyaC0yLjkyem03LjU0IDYuNjJxLjU1LS4yNy44NS0uNzguMy0uNS4zLTEuMTh0LS4zLTEuMTktLjg1LS43Ny0xLjMtLjI3aC0zLjMydjQuNDdoMy4zM3EuNzMgMCAxLjI5LS4yOCIgY2xpcC1ydWxlPSJldmVub2RkIi8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMzIDQ0SDE3djNoMTZ6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNDIuODIgMjguMTd2LTEuOUg0MC42bC43NS0zLjU0aDIuNTNWMjAuOGgtMi4xMWwuODEtMy44aC0yLjEzbC0uODIgMy44LTMuMi4wMS44My0zLjgyaC0yLjE0bC0uODIgMy44M2gtMi42djEuOTNoMi4yMWwtLjc2IDMuNTNoLTIuNTJ2MS45MmgyLjExbC0uODEgMy44aDIuMTNsLjgyLTMuODFoMy4yTDM3LjIzIDMyaDIuMTRsLjgyLTMuODJ6bS03LjU0LTEuOWgzLjJsLjc1LTMuNTNoLTMuMnoiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjwvc3ZnPgo=";
+
+export type ResharperLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** ReSharper. */
+export function ResharperLogo({ size = 48, alt = "ReSharper", style, ...props }: ResharperLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ResharperLogo;

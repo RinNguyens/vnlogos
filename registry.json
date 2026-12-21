@@ -230,6 +230,18 @@
       ]
     },
     {
+      "name": "adobe-acrobat",
+      "type": "registry:component",
+      "title": "Adobe Acrobat logo",
+      "description": "Adobe Acrobat (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-acrobat.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "adobe-after-effects",
       "type": "registry:component",
       "title": "Adobe After Effects logo",
@@ -237,6 +249,66 @@
       "files": [
         {
           "path": "registry/adobe-after-effects.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-animate",
+      "type": "registry:component",
+      "title": "Adobe Animate logo",
+      "description": "Adobe Animate (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-animate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-audition",
+      "type": "registry:component",
+      "title": "Adobe Audition logo",
+      "description": "Adobe Audition (media & music) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-audition.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-dreamweaver",
+      "type": "registry:component",
+      "title": "Adobe Dreamweaver logo",
+      "description": "Adobe Dreamweaver (editors & ides, design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-dreamweaver.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-firefly",
+      "type": "registry:component",
+      "title": "Adobe Firefly logo",
+      "description": "Adobe Firefly (ai, design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-firefly.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-fresco",
+      "type": "registry:component",
+      "title": "Adobe Fresco logo",
+      "description": "Adobe Fresco (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-fresco.tsx",
           "type": "registry:component"
         }
       ]
@@ -278,6 +350,18 @@
       ]
     },
     {
+      "name": "adobe-lightroom-classic",
+      "type": "registry:component",
+      "title": "Adobe Lightroom Classic logo",
+      "description": "Adobe Lightroom Classic (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-lightroom-classic.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "adobe-photoshop",
       "type": "registry:component",
       "title": "Adobe Photoshop logo",
@@ -297,6 +381,78 @@
       "files": [
         {
           "path": "registry/adobe-premiere.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-stock",
+      "type": "registry:component",
+      "title": "Adobe Stock logo",
+      "description": "Adobe Stock (design, media & music) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-stock.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-substance-3d-designer",
+      "type": "registry:component",
+      "title": "Adobe Substance 3D Designer logo",
+      "description": "Adobe Substance 3D Designer (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-substance-3d-designer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-substance-3d-modeler",
+      "type": "registry:component",
+      "title": "Adobe Substance 3D Modeler logo",
+      "description": "Adobe Substance 3D Modeler (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-substance-3d-modeler.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-substance-3d-painter",
+      "type": "registry:component",
+      "title": "Adobe Substance 3D Painter logo",
+      "description": "Adobe Substance 3D Painter (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-substance-3d-painter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-substance-3d-sampler",
+      "type": "registry:component",
+      "title": "Adobe Substance 3D Sampler logo",
+      "description": "Adobe Substance 3D Sampler (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-substance-3d-sampler.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "adobe-substance-3d-stager",
+      "type": "registry:component",
+      "title": "Adobe Substance 3D Stager logo",
+      "description": "Adobe Substance 3D Stager (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/adobe-substance-3d-stager.tsx",
           "type": "registry:component"
         }
       ]
@@ -1389,6 +1545,18 @@
       "files": [
         {
           "path": "registry/audi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "audible",
+      "type": "registry:component",
+      "title": "Audible logo",
+      "description": "Audible (media & music) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/audible.tsx",
           "type": "registry:component"
         }
       ]
@@ -8846,6 +9014,18 @@
       ]
     },
     {
+      "name": "fitbit",
+      "type": "registry:component",
+      "title": "Fitbit logo",
+      "description": "Fitbit (os & hardware) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/fitbit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "flask",
       "type": "registry:component",
       "title": "Flask logo",
@@ -9890,6 +10070,42 @@
       ]
     },
     {
+      "name": "google-admob",
+      "type": "registry:component",
+      "title": "Google AdMob logo",
+      "description": "Google AdMob (analytics) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-admob.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-ads",
+      "type": "registry:component",
+      "title": "Google Ads logo",
+      "description": "Google Ads (analytics) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-ads.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-adsense",
+      "type": "registry:component",
+      "title": "Google AdSense logo",
+      "description": "Google AdSense (analytics) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-adsense.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "google-aistudio",
       "type": "registry:component",
       "title": "Google AI Studio logo",
@@ -9998,6 +10214,18 @@
       ]
     },
     {
+      "name": "google-docs",
+      "type": "registry:component",
+      "title": "Google Docs logo",
+      "description": "Google Docs (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-docs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "google-drive",
       "type": "registry:component",
       "title": "Google Drive logo",
@@ -10005,6 +10233,42 @@
       "files": [
         {
           "path": "registry/google-drive.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-earth",
+      "type": "registry:component",
+      "title": "Google Earth logo",
+      "description": "Google Earth (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-earth.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-fonts",
+      "type": "registry:component",
+      "title": "Google Fonts logo",
+      "description": "Google Fonts (design) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-fonts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-forms",
+      "type": "registry:component",
+      "title": "Google Forms logo",
+      "description": "Google Forms (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-forms.tsx",
           "type": "registry:component"
         }
       ]
@@ -10058,6 +10322,30 @@
       ]
     },
     {
+      "name": "google-messages",
+      "type": "registry:component",
+      "title": "Google Messages logo",
+      "description": "Google Messages (communication) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-messages.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-news",
+      "type": "registry:component",
+      "title": "Google News logo",
+      "description": "Google News (media & music) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-news.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "google-pay",
       "type": "registry:component",
       "title": "Google Pay logo",
@@ -10065,6 +10353,30 @@
       "files": [
         {
           "path": "registry/google-pay.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-photos",
+      "type": "registry:component",
+      "title": "Google Photos logo",
+      "description": "Google Photos (media & music) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-photos.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-play-games",
+      "type": "registry:component",
+      "title": "Google Play Games logo",
+      "description": "Google Play Games (gaming) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-play-games.tsx",
           "type": "registry:component"
         }
       ]
@@ -10082,6 +10394,18 @@
       ]
     },
     {
+      "name": "google-sites",
+      "type": "registry:component",
+      "title": "Google Sites logo",
+      "description": "Google Sites (productivity, cms & e-commerce) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-sites.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "google-tag-manager",
       "type": "registry:component",
       "title": "Google Tag Manager logo",
@@ -10089,6 +10413,42 @@
       "files": [
         {
           "path": "registry/google-tag-manager.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-tasks",
+      "type": "registry:component",
+      "title": "Google Tasks logo",
+      "description": "Google Tasks (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-tasks.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-vids",
+      "type": "registry:component",
+      "title": "Google Vids logo",
+      "description": "Google Vids (productivity, media & music) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-vids.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "google-voice",
+      "type": "registry:component",
+      "title": "Google Voice logo",
+      "description": "Google Voice (communication) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/google-voice.tsx",
           "type": "registry:component"
         }
       ]
@@ -13166,6 +13526,18 @@
       ]
     },
     {
+      "name": "junie",
+      "type": "registry:component",
+      "title": "Junie logo",
+      "description": "Junie (ai, developer tools) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/junie.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "junit",
       "type": "registry:component",
       "title": "JUnit5 logo",
@@ -14013,6 +14385,18 @@
       "files": [
         {
           "path": "registry/koyeb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ktor",
+      "type": "registry:component",
+      "title": "Ktor logo",
+      "description": "Ktor (frameworks) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ktor.tsx",
           "type": "registry:component"
         }
       ]
@@ -16082,6 +16466,18 @@
       ]
     },
     {
+      "name": "microsoft-copilot",
+      "type": "registry:component",
+      "title": "Microsoft Copilot logo",
+      "description": "Microsoft Copilot (ai) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/microsoft-copilot.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "microsoft-edge",
       "type": "registry:component",
       "title": "Microsoft Edge logo",
@@ -16089,6 +16485,18 @@
       "files": [
         {
           "path": "registry/microsoft-edge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "microsoft-excel",
+      "type": "registry:component",
+      "title": "Microsoft Excel logo",
+      "description": "Microsoft Excel (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/microsoft-excel.tsx",
           "type": "registry:component"
         }
       ]
@@ -16106,6 +16514,30 @@
       ]
     },
     {
+      "name": "microsoft-onenote",
+      "type": "registry:component",
+      "title": "Microsoft OneNote logo",
+      "description": "Microsoft OneNote (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/microsoft-onenote.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "microsoft-outlook",
+      "type": "registry:component",
+      "title": "Microsoft Outlook logo",
+      "description": "Microsoft Outlook (communication, productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/microsoft-outlook.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "microsoft-power-bi",
       "type": "registry:component",
       "title": "Microsoft Power BI logo",
@@ -16113,6 +16545,30 @@
       "files": [
         {
           "path": "registry/microsoft-power-bi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "microsoft-powerpoint",
+      "type": "registry:component",
+      "title": "Microsoft PowerPoint logo",
+      "description": "Microsoft PowerPoint (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/microsoft-powerpoint.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "microsoft-sharepoint",
+      "type": "registry:component",
+      "title": "Microsoft SharePoint logo",
+      "description": "Microsoft SharePoint (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/microsoft-sharepoint.tsx",
           "type": "registry:component"
         }
       ]
@@ -16137,6 +16593,18 @@
       "files": [
         {
           "path": "registry/microsoft-windows.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "microsoft-word",
+      "type": "registry:component",
+      "title": "Microsoft Word logo",
+      "description": "Microsoft Word (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/microsoft-word.tsx",
           "type": "registry:component"
         }
       ]
@@ -19886,6 +20354,18 @@
       ]
     },
     {
+      "name": "powershell",
+      "type": "registry:component",
+      "title": "PowerShell logo",
+      "description": "PowerShell (languages, developer tools) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/powershell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "prada",
       "type": "registry:component",
       "title": "Prada logo",
@@ -20978,6 +21458,18 @@
       ]
     },
     {
+      "name": "resharper",
+      "type": "registry:component",
+      "title": "ReSharper logo",
+      "description": "ReSharper (developer tools) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/resharper.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "rethinkdb",
       "type": "registry:component",
       "title": "RethinkDB logo",
@@ -21465,6 +21957,18 @@
       "files": [
         {
           "path": "registry/saladin.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "salesforce",
+      "type": "registry:component",
+      "title": "Salesforce logo",
+      "description": "Salesforce (os & hardware, cloud & hosting) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/salesforce.tsx",
           "type": "registry:component"
         }
       ]
@@ -27465,6 +27969,18 @@
       "files": [
         {
           "path": "registry/watsons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "waze",
+      "type": "registry:component",
+      "title": "Waze logo",
+      "description": "Waze (productivity) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/waze.tsx",
           "type": "registry:component"
         }
       ]

@@ -1,0 +1,27 @@
+// Google Sites logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48dGl0bGU+R29vZ2xlIFNpdGVzPC90aXRsZT48bWFzayBpZD0iZ29vZ2xlLXNpdGVzLWEiIHdpZHRoPSIxNjgiIGhlaWdodD0iMTQwIiB4PSIxMiIgeT0iMjYiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHN0eWxlPSJtYXNrLXR5cGU6YWxwaGEiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMiA2NC41YzAtMTEuNiAwLTE3LjUgMS44LTIyYTI2IDI2IDAgMCAxIDE0LjYtMTQuN0MzMyAyNiAzOSAyNiA1MC40IDI2aDkxLjFjMTEuNiAwIDE3LjUgMCAyMiAxLjhhMjYgMjYgMCAwIDEgMTQuNyAxNC42QzE4MCA0NyAxODAgNTMgMTgwIDY0LjR2NjMuMWMwIDExLjYgMCAxNy41LTEuOCAyMmEyNiAyNiAwIDAgMS0xNC42IDE0LjdjLTQuNiAxLjgtMTAuNSAxLjgtMjIgMS44SDUwLjRjLTExLjYgMC0xNy41IDAtMjItMS44YTI2IDI2IDAgMCAxLTE0LjctMTQuNkMxMiAxNDUgMTIgMTM5IDEyIDEyNy42eiIvPjwvbWFzaz48ZyBtYXNrPSJ1cmwoI2dvb2dsZS1zaXRlcy1hKSI+PHBhdGggZmlsbD0iIzRmYTBmZiIgZD0iTTEyIDI2aDE2OHYxNDBIMTJ6Ii8+PHJlY3Qgd2lkdGg9IjMwIiBoZWlnaHQ9IjI2IiB4PSIxMzIiIHk9IjEyMiIgZmlsbD0iI2ZmZiIgcng9IjEzIi8+PHBhdGggZmlsbD0iIzlkZDJmZiIgZD0iTTYyIDcwSDEydjcxYTI1IDI1IDAgMCAwIDUwIDB6Ii8+PHBhdGggZmlsbD0iIzMxODZmZiIgZD0iTTEyIDI2aDE2OHY0NEgxMnoiLz48L2c+PG1hc2sgaWQ9Imdvb2dsZS1zaXRlcy1iIiB3aWR0aD0iMTY2IiBoZWlnaHQ9IjQ0IiB4PSIxMiIgeT0iMjYiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHN0eWxlPSJtYXNrLXR5cGU6YWxwaGEiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMiA2NC41YzAtMTEuNiAwLTE3LjUgMS44LTIyYTI2IDI2IDAgMCAxIDE0LjYtMTQuN0MzMyAyNiAzOSAyNiA1MC40IDI2aDg5LjFjMTEuNiAwIDE3LjUgMCAyMiAxLjhhMjYgMjYgMCAwIDEgMTQuNyAxNC42QzE3OCA0NyAxNzggNTMgMTc4IDY0LjRWNzBIMTJ6Ii8+PC9tYXNrPjxnIGZpbHRlcj0idXJsKCNnb29nbGUtc2l0ZXMtZCkiIG1hc2s9InVybCgjZ29vZ2xlLXNpdGVzLWIpIj48cGF0aCBmaWxsPSJ1cmwoI2dvb2dsZS1zaXRlcy1jKSIgZD0iTTQgMjZoNTh2MTQwSDR6Ii8+PC9nPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZ29vZ2xlLXNpdGVzLWMiIHgxPSI0MCIgeDI9IjY3LjkiIHkxPSI3MC41IiB5Mj0iMzAuNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNhOWE4ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzMzZlZjMiLz48L2xpbmVhckdyYWRpZW50PjxmaWx0ZXIgaWQ9Imdvb2dsZS1zaXRlcy1kIiB3aWR0aD0iODMuNiIgaGVpZ2h0PSIxNjUuNiIgeD0iLTguOCIgeT0iMTMuMiIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9InNoYXBlIi8+PGZlR2F1c3NpYW5CbHVyIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8zNzMzNV83ODMyIiBzdGREZXZpYXRpb249IjYuNCIvPjwvZmlsdGVyPjwvZGVmcz48L3N2Zz4K";
+
+export type GoogleSitesLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Google Sites, brand colour #4FA0FF. */
+export function GoogleSitesLogo({ size = 48, alt = "Google Sites", style, ...props }: GoogleSitesLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default GoogleSitesLogo;

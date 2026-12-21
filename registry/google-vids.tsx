@@ -1,0 +1,27 @@
+// Google Vids logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48dGl0bGU+R29vZ2xlIFZpZHM8L3RpdGxlPjxwYXRoIGZpbGw9IiNkMGQ5ZmYiIGQ9Ik00NyAxMzVjLTYuNSAwLTkuOCAwLTEyLjQtLjdhMjIgMjIgMCAwIDEtMTYtMTUuOWMtLjYtMi42LS42LTUuOS0uNi0xMi40Vjg2YzAtNi41IDAtOS44LjctMTIuNGEyMiAyMiAwIDAgMSAxNS45LTE2YzIuNi0uNiA1LjktLjYgMTIuNC0uNnM5LjggMCAxMi40LjdhMjIgMjIgMCAwIDEgMTYgMTUuOWMuNiAyLjYuNiA1LjkuNiAxMi40djIwYzAgNi41IDAgOS44LS43IDEyLjRhMjIgMjIgMCAwIDEtMTUuOSAxNmMtMi42LjYtNS45LjYtMTIuNC42Ii8+PHBhdGggZmlsbD0iI2I4YzBmZiIgZD0iTTYwIDE1NmEyNiAyNiAwIDAgMS0yNi0yNlY2MmEyNiAyNiAwIDAgMSAyNi0yNmg0OGEyNiAyNiAwIDAgMSAyNiAyNnY2OGEyNiAyNiAwIDAgMS0yNiAyNnoiLz48cmVjdCB3aWR0aD0iMTUyIiBoZWlnaHQ9IjEwNiIgeD0iNTQiIHk9IjE3MiIgZmlsbD0iIzc0NzNmZSIgcng9IjMyIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgNTQgMTcyKSIvPjxtYXNrIGlkPSJnb29nbGUtdmlkcy1hIiB3aWR0aD0iMTA2IiBoZWlnaHQ9IjE1MiIgeD0iNTQiIHk9IjIwIiBtYXNrVW5pdHM9InVzZXJTcGFjZU9uVXNlIiBzdHlsZT0ibWFzay10eXBlOmFscGhhIj48cmVjdCB3aWR0aD0iMTUyIiBoZWlnaHQ9IjEwNiIgeD0iNTQiIHk9IjE3MiIgZmlsbD0iI2ZmZiIgcng9IjMyIiB0cmFuc2Zvcm09InJvdGF0ZSgtOTAgNTQgMTcyKSIvPjwvbWFzaz48ZyBmaWx0ZXI9InVybCgjZ29vZ2xlLXZpZHMtZCkiIG1hc2s9InVybCgjZ29vZ2xlLXZpZHMtYSkiPjxyZWN0IHdpZHRoPSIxMjQiIGhlaWdodD0iMTAwIiB4PSIzNCIgeT0iMTU4IiBmaWxsPSJ1cmwoI2dvb2dsZS12aWRzLWIpIiByeD0iMjYiIHRyYW5zZm9ybT0icm90YXRlKC05MCAzNCAxNTgpIi8+PC9nPjxnIGNsaXAtcGF0aD0idXJsKCNnb29nbGUtdmlkcy1jKSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyMC42IDg4LjJjNCAyLjIgNiAzLjMgNyA0LjZhNiA2IDAgMCAxIDAgNi40Yy0xIDEuMy0zIDIuNC03IDQuNmwtMTguNSAxMGMtMy43IDIuMS01LjYgMy4xLTcgMy4xYTYgNiAwIDAgMS01LjQtMy4xYy0uNy0xLjQtLjctMy41LS43LTcuN1Y4NS45YzAtNC4yIDAtNi4zLjctNy43YTYgNiAwIDAgMSA1LjMtMy4xYzEuNSAwIDMuNCAxIDcuMSAzeiIvPjwvZz48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Imdvb2dsZS12aWRzLWIiIHgxPSI5NiIgeDI9Ijk2IiB5MT0iMTc5LjgiIHkyPSIyNDguNSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiM2NGFmZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3MzcyZmUiLz48L2xpbmVhckdyYWRpZW50PjxjbGlwUGF0aCBpZD0iZ29vZ2xlLXZpZHMtYyI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTc3IDY2aDYwdjYwSDc3eiIvPjwvY2xpcFBhdGg+PGZpbHRlciBpZD0iZ29vZ2xlLXZpZHMtZCIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxNDgiIHg9IjIyIiB5PSIyMiIgY29sb3ItaW50ZXJwb2xhdGlvbi1maWx0ZXJzPSJzUkdCIiBmaWx0ZXJVbml0cz0idXNlclNwYWNlT25Vc2UiPjxmZUZsb29kIGZsb29kLW9wYWNpdHk9IjAiIHJlc3VsdD0iQmFja2dyb3VuZEltYWdlRml4Ii8+PGZlQmxlbmQgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iQmFja2dyb3VuZEltYWdlRml4IiByZXN1bHQ9InNoYXBlIi8+PGZlR2F1c3NpYW5CbHVyIHJlc3VsdD0iZWZmZWN0MV9mb3JlZ3JvdW5kQmx1cl8zNzQyNV85NzQ2IiBzdGREZXZpYXRpb249IjYiLz48L2ZpbHRlcj48L2RlZnM+PC9zdmc+Cg==";
+
+export type GoogleVidsLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Google Vids, brand colour #7473FE. */
+export function GoogleVidsLogo({ size = 48, alt = "Google Vids", style, ...props }: GoogleVidsLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default GoogleVidsLogo;
