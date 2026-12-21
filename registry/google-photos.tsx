@@ -1,0 +1,27 @@
+// Google Photos logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48dGl0bGU+R29vZ2xlIFBob3RvczwvdGl0bGU+PGRlZnM+PHJhZGlhbEdyYWRpZW50IGlkPSJnb29nbGUtcGhvdG9zLWEiIGN4PSIxMjguNCIgY3k9IjI1MC4zIiByPSIxIiBmeD0iMTI4LjQiIGZ5PSIyNTAuMyIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSgtODYuNCAxNzA4My42IC00NTIwLjQpc2NhbGUoODguMTcgLTg0LjY2KXNrZXdYKC4yKSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjEiIHN0b3AtY29sb3I9IiNmZjk2ZGEiLz48c3RvcCBvZmZzZXQ9Ii4zIiBzdG9wLWNvbG9yPSIjZmY2OWMzIi8+PHN0b3Agb2Zmc2V0PSIuOCIgc3RvcC1jb2xvcj0iI2ZjNDEzZCIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnb29nbGUtcGhvdG9zLWIiIGN4PSIxMzAuNyIgY3k9IjI1OCIgcj0iMSIgZng9IjEzMC43IiBmeT0iMjU4IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC04OCAwIDAgODQuNDggMTE2ODUgLTIxNjQ4LjUpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzMxODZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YThmZiIvPjwvcmFkaWFsR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJnb29nbGUtcGhvdG9zLWMiIGN4PSIxMjguMiIgY3k9IjI1MC42IiByPSIxIiBmeD0iMTI4LjIiIGZ5PSIyNTAuNiIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgwIC04OCAtODQuNDggMCAyMTIxOC41IDExNDY5KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMwMGFmNTciLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3OGM5ZmYiLz48L3JhZGlhbEdyYWRpZW50PjxyYWRpYWxHcmFkaWVudCBpZD0iZ29vZ2xlLXBob3Rvcy1kIiBjeD0iMTM1LjMiIGN5PSIyNDgiIHI9IjEiIGZ4PSIxMzUuMyIgZnk9IjI0OCIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCg4OCAwIDAgLTg0LjQ4IC0xMTg5OSAyMTAwMi41KSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iLjMiIHN0b3AtY29sb3I9IiNmZWM3MDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmU5MjEiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJub25lIiBkPSJNMCAwaDE5MnYxOTJIMHoiLz48cGF0aCBmaWxsPSJ1cmwoI2dvb2dsZS1waG90b3MtYSkiIGQ9Ik05NiA5NlYxMy40YTYgNiAwIDAgMSA1LjQtNS40aDEuM0MxMjUuNiA4IDE0NCAyNy43IDE0NCA1MnMtMTguNSA0NC00MS4yIDQ0eiIvPjxwYXRoIGZpbGw9InVybCgjZ29vZ2xlLXBob3Rvcy1iKSIgZD0iTTk2IDk2aDgxLjZjMy41IDAgNi40IDIuOSA2LjQgNi40di40YzAgMjIuNy0xOS43IDQxLjItNDQgNDEuMnMtNDQtMTguNS00NC00MS4yeiIvPjxwYXRoIGZpbGw9InVybCgjZ29vZ2xlLXBob3Rvcy1jKSIgZD0iTTk2IDk2djgyLjZhNiA2IDAgMCAxLTUuNCA1LjRoLTEuM0M2Ni41IDE4NCA0OCAxNjQuMyA0OCAxNDBzMTguNS00NCA0MS4zLTQ0eiIvPjxwYXRoIGZpbGw9InVybCgjZ29vZ2xlLXBob3Rvcy1kKSIgZD0iTTk2IDk2SDEzLjRBNiA2IDAgMCAxIDggOTAuNnYtMS4zQzggNjYuNSAyNy43IDQ4IDUyIDQ4czQ0IDE4LjUgNDQgNDEuM3oiLz48L3N2Zz4K";
+
+export type GooglePhotosLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Google Photos. */
+export function GooglePhotosLogo({ size = 48, alt = "Google Photos", style, ...props }: GooglePhotosLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default GooglePhotosLogo;

@@ -164,6 +164,22 @@
       }
     },
     {
+      "id": "adobe-acrobat",
+      "name": "Adobe Acrobat",
+      "aliases": [
+        "Acrobat Reader"
+      ],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#B30B00",
+      "website": "https://www.adobe.com/products/acrobat.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-acrobat.svg"
+      }
+    },
+    {
       "id": "adobe-after-effects",
       "name": "Adobe After Effects",
       "aliases": [],
@@ -177,6 +193,78 @@
         "icon": "tech/adobe-after-effects.svg",
         "mono": "tech/adobe-after-effects-mono.svg",
         "dark": "tech/adobe-after-effects-dark.svg"
+      }
+    },
+    {
+      "id": "adobe-animate",
+      "name": "Adobe Animate",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#9999FF",
+      "website": "https://www.adobe.com/products/animate.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-animate.svg"
+      }
+    },
+    {
+      "id": "adobe-audition",
+      "name": "Adobe Audition",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": "#9999FF",
+      "website": "https://www.adobe.com/products/audition.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-audition.svg"
+      }
+    },
+    {
+      "id": "adobe-dreamweaver",
+      "name": "Adobe Dreamweaver",
+      "aliases": [],
+      "categories": [
+        "editors",
+        "design"
+      ],
+      "hex": "#FF61F6",
+      "website": "https://www.adobe.com/products/dreamweaver.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-dreamweaver.svg"
+      }
+    },
+    {
+      "id": "adobe-firefly",
+      "name": "Adobe Firefly",
+      "aliases": [],
+      "categories": [
+        "ai",
+        "design"
+      ],
+      "hex": "#EB1000",
+      "website": "https://www.adobe.com/products/firefly.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-firefly.svg"
+      }
+    },
+    {
+      "id": "adobe-fresco",
+      "name": "Adobe Fresco",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#31A8FF",
+      "website": "https://www.adobe.com/products/fresco.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-fresco.svg"
       }
     },
     {
@@ -228,6 +316,20 @@
       }
     },
     {
+      "id": "adobe-lightroom-classic",
+      "name": "Adobe Lightroom Classic",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#31A8FF",
+      "website": "https://www.adobe.com/products/photoshop-lightroom-classic.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-lightroom-classic.svg"
+      }
+    },
+    {
       "id": "adobe-photoshop",
       "name": "Adobe Photoshop",
       "aliases": [],
@@ -257,6 +359,91 @@
         "icon": "tech/adobe-premiere.svg",
         "mono": "tech/adobe-premiere-mono.svg",
         "dark": "tech/adobe-premiere-dark.svg"
+      }
+    },
+    {
+      "id": "adobe-stock",
+      "name": "Adobe Stock",
+      "aliases": [],
+      "categories": [
+        "design",
+        "media"
+      ],
+      "hex": null,
+      "website": "https://stock.adobe.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-stock.svg"
+      }
+    },
+    {
+      "id": "adobe-substance-3d-designer",
+      "name": "Adobe Substance 3D Designer",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#99E83F",
+      "website": "https://www.adobe.com/products/substance3d/apps/designer.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-substance-3d-designer.svg"
+      }
+    },
+    {
+      "id": "adobe-substance-3d-modeler",
+      "name": "Adobe Substance 3D Modeler",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#99E83F",
+      "website": "https://www.adobe.com/products/substance3d/apps/modeler.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-substance-3d-modeler.svg"
+      }
+    },
+    {
+      "id": "adobe-substance-3d-painter",
+      "name": "Adobe Substance 3D Painter",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#99E83F",
+      "website": "https://www.adobe.com/products/substance3d/apps/painter.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-substance-3d-painter.svg"
+      }
+    },
+    {
+      "id": "adobe-substance-3d-sampler",
+      "name": "Adobe Substance 3D Sampler",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#99E83F",
+      "website": "https://www.adobe.com/products/substance3d/apps/sampler.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-substance-3d-sampler.svg"
+      }
+    },
+    {
+      "id": "adobe-substance-3d-stager",
+      "name": "Adobe Substance 3D Stager",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#99E83F",
+      "website": "https://www.adobe.com/products/substance3d/apps/stager.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/adobe-substance-3d-stager.svg"
       }
     },
     {
@@ -1112,6 +1299,20 @@
       "files": {
         "icon": "tech/atom.svg",
         "mono": "tech/atom-mono.svg"
+      }
+    },
+    {
+      "id": "audible",
+      "name": "Audible",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": "#F7991C",
+      "website": "https://www.audible.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/audible.svg"
       }
     },
     {
@@ -5041,6 +5242,20 @@
       }
     },
     {
+      "id": "fitbit",
+      "name": "Fitbit",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#00B0B9",
+      "website": "https://fitbit.google/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fitbit.svg"
+      }
+    },
+    {
       "id": "flask",
       "name": "Flask",
       "aliases": [],
@@ -5620,6 +5835,48 @@
       }
     },
     {
+      "id": "google-admob",
+      "name": "Google AdMob",
+      "aliases": [],
+      "categories": [
+        "analytics"
+      ],
+      "hex": "#EA4335",
+      "website": "https://admob.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-admob.svg"
+      }
+    },
+    {
+      "id": "google-ads",
+      "name": "Google Ads",
+      "aliases": [],
+      "categories": [
+        "analytics"
+      ],
+      "hex": "#4285F4",
+      "website": "https://ads.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-ads.svg"
+      }
+    },
+    {
+      "id": "google-adsense",
+      "name": "Google AdSense",
+      "aliases": [],
+      "categories": [
+        "analytics"
+      ],
+      "hex": "#FBBC04",
+      "website": "https://adsense.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-adsense.svg"
+      }
+    },
+    {
       "id": "google-aistudio",
       "name": "Google AI Studio",
       "aliases": [],
@@ -5758,6 +6015,20 @@
       }
     },
     {
+      "id": "google-docs",
+      "name": "Google Docs",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#3186FF",
+      "website": "https://workspace.google.com/products/docs/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-docs.svg"
+      }
+    },
+    {
       "id": "google-drive",
       "name": "Google Drive",
       "aliases": [],
@@ -5771,6 +6042,48 @@
         "icon": "tech/google-drive.svg",
         "mono": "tech/google-drive-mono.svg",
         "dark": "tech/google-drive-dark.svg"
+      }
+    },
+    {
+      "id": "google-earth",
+      "name": "Google Earth",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": null,
+      "website": "https://earth.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-earth.svg"
+      }
+    },
+    {
+      "id": "google-fonts",
+      "name": "Google Fonts",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#1A73E8",
+      "website": "https://fonts.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-fonts.svg"
+      }
+    },
+    {
+      "id": "google-forms",
+      "name": "Google Forms",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#7372FE",
+      "website": "https://workspace.google.com/products/forms/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-forms.svg"
       }
     },
     {
@@ -5835,6 +6148,34 @@
       }
     },
     {
+      "id": "google-messages",
+      "name": "Google Messages",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "hex": "#1A73E8",
+      "website": "https://messages.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-messages.svg"
+      }
+    },
+    {
+      "id": "google-news",
+      "name": "Google News",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": null,
+      "website": "https://news.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-news.svg"
+      }
+    },
+    {
       "id": "google-pay",
       "name": "Google Pay",
       "aliases": [],
@@ -5847,6 +6188,34 @@
       "files": {
         "icon": "tech/google-pay.svg",
         "mono": "tech/google-pay-mono.svg"
+      }
+    },
+    {
+      "id": "google-photos",
+      "name": "Google Photos",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": null,
+      "website": "https://www.google.com/photos/about/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-photos.svg"
+      }
+    },
+    {
+      "id": "google-play-games",
+      "name": "Google Play Games",
+      "aliases": [],
+      "categories": [
+        "gaming"
+      ],
+      "hex": "#188038",
+      "website": "https://play.google.com/googleplaygames",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-play-games.svg"
       }
     },
     {
@@ -5866,6 +6235,21 @@
       }
     },
     {
+      "id": "google-sites",
+      "name": "Google Sites",
+      "aliases": [],
+      "categories": [
+        "productivity",
+        "cms"
+      ],
+      "hex": "#4FA0FF",
+      "website": "https://workspace.google.com/products/sites/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-sites.svg"
+      }
+    },
+    {
       "id": "google-tag-manager",
       "name": "Google Tag Manager",
       "aliases": [],
@@ -5878,6 +6262,49 @@
       "files": {
         "icon": "tech/google-tag-manager.svg",
         "mono": "tech/google-tag-manager-mono.svg"
+      }
+    },
+    {
+      "id": "google-tasks",
+      "name": "Google Tasks",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#3186FF",
+      "website": "https://workspace.google.com/products/tasks/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-tasks.svg"
+      }
+    },
+    {
+      "id": "google-vids",
+      "name": "Google Vids",
+      "aliases": [],
+      "categories": [
+        "productivity",
+        "media"
+      ],
+      "hex": "#7473FE",
+      "website": "https://workspace.google.com/products/vids/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-vids.svg"
+      }
+    },
+    {
+      "id": "google-voice",
+      "name": "Google Voice",
+      "aliases": [],
+      "categories": [
+        "communication"
+      ],
+      "hex": "#00AF57",
+      "website": "https://workspace.google.com/products/voice/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-voice.svg"
       }
     },
     {
@@ -7425,6 +7852,21 @@
       }
     },
     {
+      "id": "junie",
+      "name": "Junie",
+      "aliases": [],
+      "categories": [
+        "ai",
+        "devtools"
+      ],
+      "hex": "#48E054",
+      "website": "https://www.jetbrains.com/junie/",
+      "guidelines": "https://www.jetbrains.com/company/brand/",
+      "files": {
+        "icon": "tech/junie.svg"
+      }
+    },
+    {
       "id": "junit",
       "name": "JUnit5",
       "aliases": [],
@@ -7844,6 +8286,20 @@
         "icon": "tech/koyeb.svg",
         "mono": "tech/koyeb-mono.svg",
         "dark": "tech/koyeb-dark.svg"
+      }
+    },
+    {
+      "id": "ktor",
+      "name": "Ktor",
+      "aliases": [],
+      "categories": [
+        "frameworks"
+      ],
+      "hex": null,
+      "website": "https://ktor.io/",
+      "guidelines": "https://www.jetbrains.com/company/brand/",
+      "files": {
+        "icon": "tech/ktor.svg"
       }
     },
     {
@@ -9099,6 +9555,20 @@
       }
     },
     {
+      "id": "microsoft-copilot",
+      "name": "Microsoft Copilot",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": null,
+      "website": "https://copilot.microsoft.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-copilot.svg"
+      }
+    },
+    {
       "id": "microsoft-edge",
       "name": "Microsoft Edge",
       "aliases": [],
@@ -9112,6 +9582,20 @@
         "icon": "tech/microsoft-edge.svg",
         "mono": "tech/microsoft-edge-mono.svg",
         "dark": "tech/microsoft-edge-dark.svg"
+      }
+    },
+    {
+      "id": "microsoft-excel",
+      "name": "Microsoft Excel",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#107C41",
+      "website": "https://www.microsoft.com/microsoft-365/excel",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-excel.svg"
       }
     },
     {
@@ -9130,6 +9614,35 @@
       }
     },
     {
+      "id": "microsoft-onenote",
+      "name": "Microsoft OneNote",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#7719AA",
+      "website": "https://www.microsoft.com/microsoft-365/onenote",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-onenote.svg"
+      }
+    },
+    {
+      "id": "microsoft-outlook",
+      "name": "Microsoft Outlook",
+      "aliases": [],
+      "categories": [
+        "communication",
+        "productivity"
+      ],
+      "hex": "#0078D4",
+      "website": "https://www.microsoft.com/microsoft-365/outlook",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-outlook.svg"
+      }
+    },
+    {
       "id": "microsoft-power-bi",
       "name": "Microsoft Power BI",
       "aliases": [],
@@ -9143,6 +9656,34 @@
         "icon": "tech/microsoft-power-bi.svg",
         "mono": "tech/microsoft-power-bi-mono.svg",
         "dark": "tech/microsoft-power-bi-dark.svg"
+      }
+    },
+    {
+      "id": "microsoft-powerpoint",
+      "name": "Microsoft PowerPoint",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#C43E1C",
+      "website": "https://www.microsoft.com/microsoft-365/powerpoint",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-powerpoint.svg"
+      }
+    },
+    {
+      "id": "microsoft-sharepoint",
+      "name": "Microsoft SharePoint",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#036C70",
+      "website": "https://www.microsoft.com/microsoft-365/sharepoint",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-sharepoint.svg"
       }
     },
     {
@@ -9174,6 +9715,20 @@
       "files": {
         "icon": "tech/microsoft-windows.svg",
         "mono": "tech/microsoft-windows-mono.svg"
+      }
+    },
+    {
+      "id": "microsoft-word",
+      "name": "Microsoft Word",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#185ABD",
+      "website": "https://www.microsoft.com/microsoft-365/word",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-word.svg"
       }
     },
     {
@@ -11366,6 +11921,21 @@
       }
     },
     {
+      "id": "powershell",
+      "name": "PowerShell",
+      "aliases": [],
+      "categories": [
+        "languages",
+        "devtools"
+      ],
+      "hex": "#2C5591",
+      "website": "https://learn.microsoft.com/powershell/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/powershell.svg"
+      }
+    },
+    {
       "id": "preact",
       "name": "Preact",
       "aliases": [],
@@ -12344,6 +12914,20 @@
       }
     },
     {
+      "id": "resharper",
+      "name": "ReSharper",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": null,
+      "website": "https://www.jetbrains.com/resharper/",
+      "guidelines": "https://www.jetbrains.com/company/brand/",
+      "files": {
+        "icon": "tech/resharper.svg"
+      }
+    },
+    {
       "id": "rethinkdb",
       "name": "RethinkDB",
       "aliases": [],
@@ -12697,6 +13281,21 @@
       "files": {
         "icon": "tech/sails.svg",
         "mono": "tech/sails-mono.svg"
+      }
+    },
+    {
+      "id": "salesforce",
+      "name": "Salesforce",
+      "aliases": [],
+      "categories": [
+        "platforms",
+        "cloud"
+      ],
+      "hex": "#00A1E0",
+      "website": "https://www.salesforce.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/salesforce.svg"
       }
     },
     {
@@ -15580,6 +16179,20 @@
       "files": {
         "icon": "tech/warp.svg",
         "mono": "tech/warp-mono.svg"
+      }
+    },
+    {
+      "id": "waze",
+      "name": "Waze",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#33CCFF",
+      "website": "https://www.waze.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/waze.svg"
       }
     },
     {
