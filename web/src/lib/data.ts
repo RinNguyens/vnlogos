@@ -4,6 +4,7 @@ import metaJson from "@/generated/meta.json"
 import siteJson from "@/generated/site.json"
 import { type Lang, tFor, tr } from "@/lib/i18n"
 import { brandMatcher } from "@/lib/match"
+import { techUrl, type Tech } from "@/lib/tech-file"
 
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
 /** An official brand page: the brand proved `domain` by DNS and Rin reviewed its claim on `date` (/claim/). */
@@ -28,11 +29,14 @@ export type Line = {
   oldProvince: string; place?: string; logo: LogoFile
 }
 /**
- * An ecosystem (/group/<id>/): a parent company, whose brand id is the group's id, and the companies
- * and brands under it in sections. Members are brand or bank ids (data/groups.json).
+ * An ecosystem (data/groups.json): a parent company and the companies and brands under it, in sections.
+ * A member is a brand or bank id, or tech:<id> for a tech logo. The parent is the brand or bank whose id
+ * is the group's id, or `parent` (tech:google) for a tech company's group. A Vietnamese group lives at
+ * /group/<id>/; a tech company's ("tech": true: Google, Microsoft…) at /tech/group/<id>/, English and
+ * Vietnamese only like the rest of Tech.
  */
 export type Group = {
-  id: string; name: string; description: string; english: string; asOf: string; sources: string[]
+  id: string; parent?: string; tech?: true; name: string; description: string; english: string; asOf: string; sources: string[]
   sections: { name: string; english: string; members: string[] }[]
 }
 export type Region = "bac" | "trung" | "nam"
@@ -40,7 +44,7 @@ export type Region = "bac" | "trung" | "nam"
 export type LineRegion = Region | "ca-nuoc"
 export type Kind = "brand" | "bank" | "dish" | "line"
 
-const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; groups: Group[] }
+const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; groups: Group[]; groupTech: Tech[] }
 export const { brands, banks, dishes, groups } = meta
 export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; lineCount: number; provinceCount: number; techCount: number }
 /** Line icons are in lib/lines.ts and tech logos in lib/tech.ts, loaded where they are shown; their counts are here for every page. */
@@ -59,27 +63,44 @@ export const bankById = new Map(banks.map((b) => [b.id, b]))
 export const dishById = new Map(dishes.map((d) => [d.id, d]))
 export const categories = [...new Set(brands.map((b) => b.category))]
 export const groupById = new Map(groups.map((g) => [g.id, g]))
-/** Every id a group holds, the parent first. */
-export const groupIds = (g: Group) => [g.id, ...g.sections.flatMap((s) => s.members)]
-/** The groups a brand or bank is the parent or a member of, the one it heads first. */
-export const groupsOf = (id: string) => [...groups.filter((g) => g.id === id), ...groups.filter((g) => g.id !== id && groupIds(g).includes(id))]
-export const groupHref = (g: Group) => `group/${g.id}/`
+/** The Vietnamese groups and banks, then the tech companies (Google, Microsoft…). */
+export const viGroups = groups.filter((g) => !g.tech)
+export const techGroups = groups.filter((g) => g.tech)
+/** The tech logos the groups hold, so their pages draw them without loading the whole Tech list (@/lib/tech). */
+const groupTechById = new Map(meta.groupTech.map((l) => [l.id, l]))
+/** The parent's reference: its brand or bank id, or tech:<id>. */
+export const parentRef = (g: Group) => g.parent ?? g.id
+/** Every reference a group holds, the parent first. */
+export const groupIds = (g: Group) => [parentRef(g), ...g.sections.flatMap((s) => s.members)]
+/** The groups a logo (a brand or bank id, or tech:<id>) is the parent or a member of, the one it heads first. */
+export const groupsOf = (ref: string) => [...groups.filter((g) => parentRef(g) === ref), ...groups.filter((g) => parentRef(g) !== ref && groupIds(g).includes(ref))]
+export const groupHref = (g: Group) => (g.tech ? `tech/group/${g.id}/` : `group/${g.id}/`)
 /** The companies and brands under the parent, without it. */
 export const memberCount = (g: Group) => groupIds(g).length - 1
-/** A member as it is drawn: a brand tile, or a bank's wordmark. */
-export const memberOf = (id: string): { kind: "brand"; e: Brand } | { kind: "bank"; e: Bank } => {
-  const brand = brandById.get(id)
-  return brand ? { kind: "brand", e: brand } : { kind: "bank", e: bankById.get(id)! }
+export type Member = { kind: "brand"; e: Brand } | { kind: "bank"; e: Bank } | { kind: "tech"; e: Tech }
+/** A member as it is drawn: a brand tile, a bank's wordmark, or a tech logo on a white square. */
+export const memberOf = (ref: string): Member => {
+  if (ref.startsWith("tech:")) return { kind: "tech", e: groupTechById.get(ref.slice(5))! }
+  const brand = brandById.get(ref)
+  return brand ? { kind: "brand", e: brand } : { kind: "bank", e: bankById.get(ref)! }
 }
+/** A member's own page: /logo/<id>/, or /tech/<id>/ for a tech logo. */
+export const memberHref = (ref: string) => (ref.startsWith("tech:") ? `tech/${ref.slice(5)}/` : `logo/${ref}/`)
+/** A member's own colour: its tile's background (its ink when the tile is white), a bank's colour, a tech logo's hex. */
+export const memberHex = (m: Member) =>
+  m.kind === "bank" ? m.e.color : m.kind === "tech" ? m.e.hex ?? "#71717a" : m.e.background.toLowerCase() === "#ffffff" ? m.e.foreground : m.e.background
 /**
- * A group's parent company, a brand (Masan) or a bank (MB), as its pages show it: its name and site,
- * a small picture (the brand's tile, or the bank's wordmark) and the colour that tints the page.
+ * A group's parent company, a brand (Masan), a bank (MB) or a tech logo (Google), as its pages show it:
+ * its name and site, a small picture (the brand's tile, the bank's wordmark, the tech logo) and the colour
+ * that tints the page.
  */
 export const parentOf = (g: Group) => {
-  const m = memberOf(g.id)
+  const ref = parentRef(g), m = memberOf(ref), href = memberHref(ref)
   if (m.kind === "brand")
-    return { ...m, name: m.e.name, website: m.e.website, thumb: `/thumbs/brands/${m.e.id}.png`, tile: true, accent: m.e.background.toLowerCase() === "#ffffff" ? m.e.foreground : m.e.background, ink: m.e.foreground }
-  return { ...m, name: m.e.name, website: m.e.website, thumb: m.e.logos.color ? `/logos/${m.e.logos.color.file}` : "", tile: false, accent: m.e.color, ink: m.e.color }
+    return { ...m, href, name: m.e.name, website: m.e.website, thumb: `/thumbs/brands/${m.e.id}.png`, tile: true, accent: memberHex(m), ink: m.e.foreground }
+  if (m.kind === "tech")
+    return { ...m, href, name: m.e.name, website: m.e.website ?? undefined, thumb: techUrl(m.e), tile: false, accent: memberHex(m), ink: memberHex(m) }
+  return { ...m, href, name: m.e.name, website: m.e.website, thumb: m.e.logos.color ? `/logos/${m.e.logos.color.file}` : "", tile: false, accent: m.e.color, ink: m.e.color }
 }
 /** International brands (Nike, BMW, OPPO…), on /logos/global/; the category pages list them after the Vietnamese ones. */
 export const globalBrands = brands.filter((b) => b.global)

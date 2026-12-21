@@ -1501,7 +1501,9 @@
  ". Only logos the library has are shown.": ". 라이브러리에 있는 로고만 표시합니다.",
  "Other ecosystems": "다른 생태계",
  "Vietnamese business ecosystems: the logos of each group's companies and brands · vnlogos": "베트남 기업 생태계: 그룹별 회사와 브랜드 로고 · vnlogos",
- "The companies and brands under each Vietnamese group, with their logos: {0}. Each logo is a square tile in SVG and PNG with its colours.": "베트남 각 그룹에 속한 회사와 브랜드, 그리고 그 로고: {0}. 모든 로고는 색상 코드가 함께 있는 정사각형 타일 SVG, PNG입니다.",
+ "The companies and brands under each Vietnamese group, with their logos: {0}. Then the tech companies, {1} and more, with their products. Each logo in SVG and PNG.": "베트남 각 그룹에 속한 회사와 브랜드, 그리고 그 로고: {0}. 이어서 {1} 등 테크 기업과 그 제품. 모든 로고는 SVG, PNG입니다.",
+ "Tech companies": "테크 기업",
+ "Google, Microsoft, Amazon and the other tech companies whose logos are in the Tech set, with their products and the companies they bought.": "Tech 세트에 로고가 있는 Google, Microsoft, Amazon 등 테크 기업과 그 제품, 그리고 인수한 회사.",
  "A group and the companies and brands it owns, side by side: what is in each ecosystem, with every logo ready to download.": "한 그룹과 그 그룹이 소유한 회사·브랜드를 나란히: 생태계마다 무엇이 있는지 보고, 로고는 모두 내려받을 수 있습니다.",
  "Ecosystem": "생태계"
 }

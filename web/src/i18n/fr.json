@@ -1501,7 +1501,9 @@
  ". Only logos the library has are shown.": ". Seuls les logos présents dans la bibliothèque sont affichés.",
  "Other ecosystems": "Autres écosystèmes",
  "Vietnamese business ecosystems: the logos of each group's companies and brands · vnlogos": "Écosystèmes d’entreprises vietnamiennes : les logos des sociétés et marques de chaque groupe · vnlogos",
- "The companies and brands under each Vietnamese group, with their logos: {0}. Each logo is a square tile in SVG and PNG with its colours.": "Les sociétés et marques de chaque groupe vietnamien, avec leurs logos : {0}. Chaque logo est une tuile carrée SVG et PNG avec ses couleurs.",
+ "The companies and brands under each Vietnamese group, with their logos: {0}. Then the tech companies, {1} and more, with their products. Each logo in SVG and PNG.": "Les sociétés et marques de chaque groupe vietnamien, avec leurs logos : {0}. Puis les entreprises tech, {1} et d'autres, avec leurs produits. Chaque logo en SVG et PNG.",
+ "Tech companies": "Entreprises tech",
+ "Google, Microsoft, Amazon and the other tech companies whose logos are in the Tech set, with their products and the companies they bought.": "Google, Microsoft, Amazon et les autres entreprises tech dont les logos sont dans la collection Tech, avec leurs produits et les sociétés qu'elles ont rachetées.",
  "A group and the companies and brands it owns, side by side: what is in each ecosystem, with every logo ready to download.": "Un groupe et les sociétés et marques qu’il possède, côte à côte : ce que contient chaque écosystème, avec tous les logos à télécharger.",
  "Ecosystem": "Écosystème"
 }

@@ -377,5 +377,317 @@
     "sections": [
       { "name": "Xây dựng · Unicons", "english": "Construction · Unicons", "members": ["unicons"] }
     ]
+  },
+  {
+    "id": "google",
+    "parent": "tech:google",
+    "name": "Google",
+    "tech": true,
+    "description": "Hệ sinh thái của Google (Alphabet): Tìm kiếm, YouTube, Chrome, Maps, Gmail, Android và Google Play; bộ Google Workspace; AI với Gemini, AI Studio, Antigravity, Kaggle, Colab, TensorFlow; Google Cloud cùng BigQuery, Looker, Firebase; công cụ cho lập trình viên Android Studio, Angular, Flutter, Dart, Go; và quảng cáo, phân tích, thanh toán.",
+    "english": "Google's ecosystem (Alphabet): Search, YouTube, Chrome, Maps, Gmail, Android and Google Play; the Google Workspace apps; AI with Gemini, AI Studio, Antigravity, Kaggle, Colab and TensorFlow; Google Cloud with BigQuery, Looker and Firebase; the developer tools Android Studio, Angular, Flutter, Dart and Go; and ads, analytics and payments.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://about.google/products/",
+      "https://abc.xyz/investor/",
+      "https://developers.google.com/"
+    ],
+    "sections": [
+      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["youtube", "tech:chrome", "tech:googlemaps", "tech:google-gmail", "tech:android", "tech:googleplay"] },
+      { "name": "Google Workspace", "english": "Google Workspace", "members": ["tech:google-drive", "tech:google-calendar", "tech:google-meet", "tech:googlechat", "tech:googlesheets", "tech:googleslides", "tech:google-keep", "tech:google-classroom", "tech:google-workspace"] },
+      { "name": "AI", "english": "AI", "members": ["tech:google-gemini", "tech:google-aistudio", "tech:antigravity", "tech:kaggle", "tech:google-colab", "tech:tensorflow", "tech:dialogflow"] },
+      { "name": "Đám mây · Google Cloud", "english": "Cloud · Google Cloud", "members": ["tech:google-cloud", "tech:google-cloud-run", "tech:google-cloud-functions", "tech:google-bigquery", "tech:looker", "tech:firebase"] },
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:android-studio", "tech:angular", "tech:flutter", "tech:dart", "tech:golang"] },
+      { "name": "Quảng cáo và phân tích", "english": "Ads and analytics", "members": ["tech:google-analytics", "tech:google-tag-manager", "tech:google-search-console"] },
+      { "name": "Thanh toán và giải trí", "english": "Payments and media", "members": ["tech:google-pay", "tech:youtubemusic"] }
+    ]
+  },
+  {
+    "id": "microsoft",
+    "parent": "tech:microsoft",
+    "name": "Microsoft",
+    "tech": true,
+    "description": "Hệ sinh thái Microsoft: Windows, đám mây Azure, LinkedIn và GitHub (cùng npm, GitHub Actions, Copilot); Microsoft 365 với Teams và OneDrive, Power BI; công cụ cho lập trình viên Visual Studio, VS Code, .NET, C#, F#, TypeScript, NuGet, Playwright; trình duyệt Edge; game Xbox và Minecraft.",
+    "english": "Microsoft's ecosystem: Windows, the Azure cloud, LinkedIn and GitHub (with npm, GitHub Actions and Copilot); Microsoft 365 with Teams and OneDrive, and Power BI; the developer tools Visual Studio, VS Code, .NET, C#, F#, TypeScript, NuGet and Playwright; the Edge browser; and Xbox and Minecraft games.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.microsoft.com/en-us/investor/annual-reports",
+      "https://news.microsoft.com/facts-about-microsoft/",
+      "https://github.blog/news-insights/company-news/npm-is-joining-github/"
+    ],
+    "sections": [
+      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["tech:microsoft-windows", "tech:microsoft-azure", "tech:linkedin", "tech:microsoft-edge"] },
+      { "name": "Microsoft 365", "english": "Microsoft 365", "members": ["tech:microsoft-teams", "tech:microsoft-onedrive", "tech:microsoft-power-bi"] },
+      { "name": "GitHub", "english": "GitHub", "members": ["tech:github", "tech:github-copilot", "tech:github-actions", "tech:github-sponsors", "tech:npm"] },
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:visual-studio", "tech:vscode", "tech:dotnet", "tech:csharp", "tech:fsharp", "tech:typescript", "tech:nuget", "tech:playwright"] },
+      { "name": "Game · Xbox", "english": "Gaming · Xbox", "members": ["xbox", "minecraft"] }
+    ]
+  },
+  {
+    "id": "meta",
+    "parent": "tech:meta",
+    "name": "Meta",
+    "tech": true,
+    "description": "Hệ sinh thái Meta: Facebook, Instagram, Threads, WhatsApp và Messenger, cùng các dự án mã nguồn mở Meta còn giữ (Docusaurus, Lexical, StyleX, Relay). React, PyTorch và GraphQL khởi đầu ở Meta nhưng nay thuộc các quỹ của Linux Foundation, nên không xếp vào đây.",
+    "english": "Meta's ecosystem: Facebook, Instagram, Threads, WhatsApp and Messenger, and the open-source projects Meta still runs (Docusaurus, Lexical, StyleX, Relay). React, PyTorch and GraphQL started at Meta but now belong to Linux Foundation foundations, so they are not listed.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://about.meta.com/technologies/",
+      "https://opensource.fb.com/projects/",
+      "https://react.dev/blog/2026/02/24/the-react-foundation"
+    ],
+    "sections": [
+      { "name": "Ứng dụng", "english": "Apps", "members": ["facebook", "instagram", "threads", "tech:whatsapp", "tech:messenger"] },
+      { "name": "Mã nguồn mở", "english": "Open source", "members": ["tech:docusaurus", "tech:lexical", "tech:stylex", "tech:relay"] }
+    ]
+  },
+  {
+    "id": "amazon",
+    "name": "Amazon",
+    "tech": true,
+    "description": "Hệ sinh thái Amazon: thương mại điện tử Amazon, Prime Video và Twitch, đám mây Amazon Web Services với các dịch vụ tính toán, lưu trữ, cơ sở dữ liệu, mạng, bảo mật và công cụ lập trình, cùng Kiro, trình soạn mã AI của AWS.",
+    "english": "Amazon's ecosystem: the Amazon store, Prime Video and Twitch, and the Amazon Web Services cloud with its compute, storage, database, networking, security and developer services, plus Kiro, the AWS AI code editor.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.aboutamazon.com/about-us",
+      "https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx",
+      "https://aws.amazon.com/products/"
+    ],
+    "sections": [
+      { "name": "Giải trí", "english": "Media", "members": ["prime-video", "tech:twitch"] },
+      { "name": "Đám mây · AWS", "english": "Cloud · AWS", "members": ["tech:aws", "tech:aws-ec2", "tech:aws-lambda", "tech:aws-ecs", "tech:aws-eks", "tech:aws-fargate", "tech:aws-elastic-beanstalk", "tech:aws-lightsail"] },
+      { "name": "Lưu trữ và dữ liệu · AWS", "english": "Storage and data · AWS", "members": ["tech:aws-s3", "tech:aws-rds", "tech:aws-dynamodb"] },
+      { "name": "Mạng và tích hợp · AWS", "english": "Networking and integration · AWS", "members": ["tech:aws-cloudfront", "tech:aws-route53", "tech:aws-api-gateway", "tech:aws-sqs", "tech:aws-sns"] },
+      { "name": "Bảo mật và vận hành · AWS", "english": "Security and operations · AWS", "members": ["tech:aws-iam", "tech:aws-cognito", "tech:aws-cloudwatch"] },
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:aws-amplify", "tech:kiro"] }
+    ]
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "tech": true,
+    "description": "Hệ sinh thái Apple: hệ điều hành iOS và macOS, App Store, Apple Music, Apple TV, Apple Pay, trình duyệt Safari với nhân WebKit, và công cụ cho lập trình viên Swift, Xcode.",
+    "english": "Apple's ecosystem: the iOS and macOS operating systems, the App Store, Apple Music, Apple TV and Apple Pay, the Safari browser and its WebKit engine, and the developer tools Swift and Xcode.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.apple.com/",
+      "https://developer.apple.com/",
+      "https://investor.apple.com/sec-filings/default.aspx"
+    ],
+    "sections": [
+      { "name": "Hệ điều hành", "english": "Platforms", "members": ["tech:ios", "tech:macos", "tech:appstore"] },
+      { "name": "Dịch vụ", "english": "Services", "members": ["tech:applemusic", "apple-tv", "tech:apple-pay"] },
+      { "name": "Trình duyệt", "english": "Browser", "members": ["tech:safari", "tech:webkit"] },
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:swift", "tech:xcode"] }
+    ]
+  },
+  {
+    "id": "adobe",
+    "parent": "tech:adobe",
+    "name": "Adobe",
+    "tech": true,
+    "description": "Hệ sinh thái Adobe: các ứng dụng Creative Cloud (Photoshop, Illustrator, InDesign, Lightroom, Premiere, After Effects, XD) và mạng sáng tạo Behance, Adobe mua năm 2012.",
+    "english": "Adobe's ecosystem: the Creative Cloud apps (Photoshop, Illustrator, InDesign, Lightroom, Premiere, After Effects, XD) and Behance, the creative network Adobe bought in 2012.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.adobe.com/products/catalog.html",
+      "https://news.adobe.com/news/news-details/2012/adobe-to-acquire-behance"
+    ],
+    "sections": [
+      { "name": "Ảnh và thiết kế · Creative Cloud", "english": "Photo and design · Creative Cloud", "members": ["tech:adobe-photoshop", "tech:adobe-illustrator", "tech:adobe-indesign", "tech:adobe-lightroom", "tech:adobe-xd"] },
+      { "name": "Video · Creative Cloud", "english": "Video · Creative Cloud", "members": ["tech:adobe-premiere", "tech:adobe-after-effects"] },
+      { "name": "Cộng đồng", "english": "Community", "members": ["tech:behance"] }
+    ]
+  },
+  {
+    "id": "atlassian",
+    "parent": "tech:atlassian",
+    "name": "Atlassian",
+    "tech": true,
+    "description": "Hệ sinh thái Atlassian: Jira, Confluence, Trello (mua 2017) và Loom (2023) cho làm việc nhóm; Bitbucket, Bamboo, Sourcetree cho lập trình viên; Statuspage và Opsgenie cho vận hành; trình duyệt Arc của The Browser Company, Atlassian mua xong tháng 10/2025.",
+    "english": "Atlassian's ecosystem: Jira, Confluence, Trello (bought in 2017) and Loom (2023) for teamwork; Bitbucket, Bamboo and Sourcetree for developers; Statuspage and Opsgenie for operations; and the Arc browser of The Browser Company, bought in October 2025.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.atlassian.com/software",
+      "https://www.businesswire.com/news/home/20251021473486/en/Atlassian-Completes-Acquisition-of-The-Browser-Company-of-New-York",
+      "https://www.atlassian.com/blog/announcements/atlassian-acquires-loom"
+    ],
+    "sections": [
+      { "name": "Làm việc nhóm", "english": "Teamwork", "members": ["tech:jira", "tech:confluence", "tech:trello", "tech:loom"] },
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:bitbucket", "tech:bamboo", "tech:sourcetree"] },
+      { "name": "Vận hành", "english": "Operations", "members": ["tech:statuspage", "tech:opsgenie"] },
+      { "name": "Trình duyệt · The Browser Company", "english": "Browser · The Browser Company", "members": ["tech:arc"] }
+    ]
+  },
+  {
+    "id": "jetbrains",
+    "parent": "tech:jetbrains",
+    "name": "JetBrains",
+    "tech": true,
+    "description": "Hệ sinh thái JetBrains: các IDE IntelliJ IDEA, WebStorm, PyCharm, PhpStorm, GoLand, Rider, CLion, RubyMine, DataGrip, DataSpell; ngôn ngữ Kotlin và Compose Multiplatform; máy chủ CI TeamCity.",
+    "english": "JetBrains' ecosystem: the IntelliJ IDEA, WebStorm, PyCharm, PhpStorm, GoLand, Rider, CLion, RubyMine, DataGrip and DataSpell IDEs; the Kotlin language and Compose Multiplatform; and the TeamCity CI server.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.jetbrains.com/products/",
+      "https://kotlinlang.org/"
+    ],
+    "sections": [
+      { "name": "IDE", "english": "IDEs", "members": ["tech:intellij-idea", "tech:webstorm", "tech:pycharm", "tech:phpstorm", "tech:goland", "tech:rider", "tech:clion", "tech:rubymine", "tech:datagrip", "tech:dataspell"] },
+      { "name": "Ngôn ngữ và framework", "english": "Language and frameworks", "members": ["tech:kotlin", "tech:compose-multiplatform"] },
+      { "name": "CI/CD", "english": "CI/CD", "members": ["tech:teamcity"] }
+    ]
+  },
+  {
+    "id": "ibm",
+    "parent": "tech:ibm",
+    "name": "IBM",
+    "tech": true,
+    "description": "Hệ sinh thái IBM: Red Hat (mua 2019) với Ansible, OpenShift, Quarkus và hệ điều hành CentOS Red Hat bảo trợ; HashiCorp (mua xong tháng 2/2025) với Terraform, Vault, Consul, Nomad, Packer, Vagrant.",
+    "english": "IBM's ecosystem: Red Hat (bought in 2019) with Ansible, OpenShift, Quarkus and the CentOS operating system Red Hat sponsors; and HashiCorp (bought in February 2025) with Terraform, Vault, Consul, Nomad, Packer and Vagrant.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://newsroom.ibm.com/2025-02-27-ibm-completes-acquisition-of-hashicorp,-creates-comprehensive,-end-to-end-hybrid-cloud-platform",
+      "https://www.redhat.com/en/technologies/all-products",
+      "https://www.centos.org/about/"
+    ],
+    "sections": [
+      { "name": "Red Hat", "english": "Red Hat", "members": ["tech:redhat", "tech:ansible", "tech:openshift", "tech:quarkus", "tech:centos"] },
+      { "name": "HashiCorp", "english": "HashiCorp", "members": ["tech:hashicorp", "tech:terraform", "tech:vault", "tech:consul", "tech:nomad", "tech:packer", "tech:vagrant"] }
+    ]
+  },
+  {
+    "id": "vercel",
+    "parent": "tech:vercel",
+    "name": "Vercel",
+    "tech": true,
+    "description": "Hệ sinh thái Vercel: v0 và AI SDK; các dự án mã nguồn mở Vercel dẫn dắt: Next.js, Turborepo, Turbopack, SWR, và Nuxt từ khi NuxtLabs về Vercel tháng 7/2025.",
+    "english": "Vercel's ecosystem: v0 and the AI SDK, and the open-source projects Vercel leads: Next.js, Turborepo, Turbopack, SWR, and Nuxt since NuxtLabs joined Vercel in July 2025.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://vercel.com/",
+      "https://vercel.com/blog/nuxtlabs-joins-vercel"
+    ],
+    "sections": [
+      { "name": "AI", "english": "AI", "members": ["tech:v0", "tech:vercel-ai-sdk"] },
+      { "name": "Mã nguồn mở", "english": "Open source", "members": ["tech:nextjs", "tech:turborepo", "tech:turbopack", "tech:swr", "tech:nuxt"] }
+    ]
+  },
+  {
+    "id": "anthropic",
+    "parent": "tech:anthropic",
+    "name": "Anthropic",
+    "tech": true,
+    "description": "Hệ sinh thái Anthropic: mô hình và trợ lý Claude, Claude Code, và Bun, runtime JavaScript Anthropic mua tháng 12/2025 (vẫn mã nguồn mở, giấy phép MIT).",
+    "english": "Anthropic's ecosystem: the Claude models and assistant, Claude Code, and Bun, the JavaScript runtime Anthropic bought in December 2025 (still open source under MIT).",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.anthropic.com/",
+      "https://www.anthropic.com/news/anthropic-acquires-bun-as-claude-code-reaches-usd1b-milestone"
+    ],
+    "sections": [
+      { "name": "Claude", "english": "Claude", "members": ["tech:claude", "tech:claude-code"] },
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:bun"] }
+    ]
+  },
+  {
+    "id": "cloudflare",
+    "parent": "tech:cloudflare",
+    "name": "Cloudflare",
+    "tech": true,
+    "description": "Hệ sinh thái Cloudflare: nền tảng Workers và Pages; framework Astro, từ khi đội ngũ Astro về Cloudflare tháng 1/2026; nền tảng chạy mô hình AI Replicate, Cloudflare mua cuối năm 2025.",
+    "english": "Cloudflare's ecosystem: the Workers and Pages platforms; the Astro framework, since the Astro team joined Cloudflare in January 2026; and Replicate, the AI model platform Cloudflare bought at the end of 2025.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.cloudflare.com/developer-platform/products/",
+      "https://www.cloudflare.com/press/press-releases/2026/cloudflare-acquires-astro-to-accelerate-the-future-of-high-performance-web-development/",
+      "https://www.cloudflare.com/press/press-releases/2025/cloudflare-to-acquire-replicate-to-build-the-most-seamless-ai-cloud-for-developers/"
+    ],
+    "sections": [
+      { "name": "Nền tảng cho lập trình viên", "english": "Developer platform", "members": ["tech:cloudflare-workers", "tech:cloudflare-pages"] },
+      { "name": "Framework", "english": "Framework", "members": ["tech:astro"] },
+      { "name": "AI", "english": "AI", "members": ["tech:replicate"] }
+    ]
+  },
+  {
+    "id": "elastic",
+    "parent": "tech:elastic",
+    "name": "Elastic",
+    "tech": true,
+    "description": "Hệ sinh thái Elastic: bộ Elastic Stack gồm Elasticsearch, Kibana và Logstash.",
+    "english": "Elastic's ecosystem: the Elastic Stack of Elasticsearch, Kibana and Logstash.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.elastic.co/elastic-stack"
+    ],
+    "sections": [
+      { "name": "Elastic Stack", "english": "Elastic Stack", "members": ["tech:elasticsearch", "tech:kibana", "tech:logstash"] }
+    ]
+  },
+  {
+    "id": "cisco",
+    "parent": "tech:cisco",
+    "name": "Cisco",
+    "tech": true,
+    "description": "Hệ sinh thái Cisco ở mảng giám sát: Splunk (mua xong tháng 3/2024) và AppDynamics (mua 2017).",
+    "english": "Cisco's observability brands: Splunk (bought in March 2024) and AppDynamics (bought in 2017).",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://newsroom.cisco.com/c/r/newsroom/en/us/a/y2024/m03/cisco-completes-acquisition-of-splunk.html",
+      "https://www.appdynamics.com/"
+    ],
+    "sections": [
+      { "name": "Giám sát", "english": "Observability", "members": ["tech:splunk", "tech:appdynamics"] }
+    ]
+  },
+  {
+    "id": "twilio",
+    "parent": "tech:twilio",
+    "name": "Twilio",
+    "tech": true,
+    "description": "Hệ sinh thái Twilio: email SendGrid (mua 2019) và dữ liệu khách hàng Segment (mua 2020).",
+    "english": "Twilio's ecosystem: SendGrid for email (bought in 2019) and Segment for customer data (bought in 2020).",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.twilio.com/en-us/products",
+      "https://www.twilio.com/en-us/segment",
+      "https://www.twilio.com/en-us/sendgrid"
+    ],
+    "sections": [
+      { "name": "Email", "english": "Email", "members": ["tech:sendgrid"] },
+      { "name": "Dữ liệu khách hàng", "english": "Customer data", "members": ["tech:segment"] }
+    ]
+  },
+  {
+    "id": "oracle",
+    "parent": "tech:oracle",
+    "name": "Oracle",
+    "tech": true,
+    "description": "Hệ sinh thái Oracle: Java và cơ sở dữ liệu MySQL, về Oracle khi mua Sun Microsystems năm 2010.",
+    "english": "Oracle's ecosystem: Java and the MySQL database, which came to Oracle with Sun Microsystems in 2010.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.oracle.com/java/",
+      "https://www.mysql.com/about/"
+    ],
+    "sections": [
+      { "name": "Ngôn ngữ", "english": "Language", "members": ["tech:java"] },
+      { "name": "Cơ sở dữ liệu", "english": "Database", "members": ["tech:mysql"] }
+    ]
+  },
+  {
+    "id": "xai",
+    "parent": "tech:xai",
+    "name": "xAI",
+    "tech": true,
+    "description": "Hệ sinh thái xAI: trợ lý AI Grok và mạng xã hội X (trước là Twitter), về xAI từ tháng 3/2025. Từ tháng 2/2026 xAI thuộc SpaceX.",
+    "english": "xAI's ecosystem: the Grok AI assistant and the X social network (formerly Twitter), part of xAI since March 2025. Since February 2026 xAI has been part of SpaceX.",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://x.ai/",
+      "https://www.nbcnews.com/business/business-news/elon-musks-spacex-acquires-xai-rcna257121"
+    ],
+    "sections": [
+      { "name": "AI", "english": "AI", "members": ["tech:grok"] },
+      { "name": "Mạng xã hội", "english": "Social network", "members": ["x"] }
+    ]
   }
 ]

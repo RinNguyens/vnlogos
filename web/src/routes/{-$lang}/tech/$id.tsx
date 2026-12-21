@@ -3,6 +3,7 @@
 // one colour, for dark backgrounds) on four grounds, the facts, the code to use it (npx vnlogos add,
 // the package's <TechLogo>, Vue, Svelte, Swift, Kotlin, shadcn, a CDN link), the SVG source, PNG at
 // fixed sizes, and other logos from the same group. Back links go to the Công nghệ tab of /logos/.
+// A logo in a tech company's ecosystem (Gmail in Google's) shows the Family chip that opens it.
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowUpRightIcon, CopyIcon, DownloadIcon } from "lucide-react"
@@ -13,7 +14,8 @@ import { SiteLink } from "@/components/site/site-link"
 import { AboutPanel, DetailShell, FileRow, HowToUse, MetaChip, MetaId, Near, Panel, PngExport, Rows, Stage, VariantPicker, useLine } from "@/components/logo/detail"
 import { CanvasTools, Mini, Note, ReportLogo, SideCta, SvgSource, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
-import { CDN, SHADCN, VERSION, componentName, maskVar } from "@/lib/data"
+import { FamilyChip } from "@/components/logo/family"
+import { CDN, SHADCN, VERSION, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf } from "@/lib/data"
 import { count, fileText } from "@/lib/actions"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
@@ -89,9 +91,12 @@ function TechPage({ l }: { l: Tech }) {
 
   const first = l.categories[0]
   const tab = "logos/tech/"
+  // Its ecosystem, the one it heads first (Google's page is Google's, Gmail's is Google's too).
+  const eco = groupsOf(id).at(0)
   const groupHref = `${tab}?cat=${first}`
   const infoRows: [ReactNode, ReactNode][] = [
     [t("Category", "Danh mục"), <span className="flex flex-wrap justify-end gap-1.5">{l.categories.map((c) => <Mini key={c} to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</Mini>)}</span>],
+    ...(eco ? [[t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>] as [ReactNode, ReactNode]] : []),
     [t("License", "Giấy phép"), <SiteLink to="legal/" className="hover:underline hover:underline-offset-3">{t("Trademark", "Nhãn hiệu")}</SiteLink>],
     [t("Variants", "Biến thể"), String(variants.length)],
   ]
@@ -128,7 +133,7 @@ function TechPage({ l }: { l: Tech }) {
     <DetailShell
       back={[[t("Tech", "Công nghệ"), tab], [techCatName(lang, first), groupHref]]}
       title={l.name} desc={descOf(lang, l, groups)} website={l.website}
-      meta={<><MetaId>{l.id}</MetaId>{l.categories.map((c) => <MetaChip key={c} to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</MetaChip>)}</>}
+      meta={<>{eco && <FamilyChip group={eco} current={id} />}<MetaId>{l.id}</MetaId>{l.categories.map((c) => <MetaChip key={c} to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</MetaChip>)}</>}
       actions={<>
         <Button variant="outline" className="h-10 gap-2 px-3.5" onClick={copyNow}><CopyIcon />{t("Copy SVG", "Chép SVG")}</Button>
         <Button asChild className="h-10 gap-2 px-4">
@@ -162,6 +167,7 @@ function TechPage({ l }: { l: Tech }) {
         <PngExport onSave={savePngAt} preview={<img src={file} alt="" className="size-full object-contain" />} />
         <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
       </Panel>
+      {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={groupIds(eco).filter((x) => x !== id).slice(0, 12).map(memberOf)} />}
       <Near title={t(`More in ${techCatName(lang, first)}`, `Thêm trong ${techCatName(lang, first)}`)} more={t(`All ${techCatCount.get(first)}`, `Cả ${techCatCount.get(first)} logo`)} to={groupHref} list={near} />
       <AboutPanel title={t(`About the ${l.name} logo`, `Về logo ${l.name}`)} use={useLine(t, l.id)} note={t(
         <>{l.name} and its logo are trademarks of their owner. vnlogos is not affiliated with or endorsed by {l.name}; the logo is here to identify the project or company. Follow the owner's brand guidelines.</>,

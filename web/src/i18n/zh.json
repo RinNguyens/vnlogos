@@ -1501,7 +1501,9 @@
  ". Only logos the library has are shown.": "。只显示库中已有的标志。",
  "Other ecosystems": "其他生态系统",
  "Vietnamese business ecosystems: the logos of each group's companies and brands · vnlogos": "越南企业生态系统：各集团旗下公司与品牌的标志 · vnlogos",
- "The companies and brands under each Vietnamese group, with their logos: {0}. Each logo is a square tile in SVG and PNG with its colours.": "越南各集团旗下的公司和品牌及其标志：{0}。每个标志都是附带色值的方形图块 SVG 和 PNG。",
+ "The companies and brands under each Vietnamese group, with their logos: {0}. Then the tech companies, {1} and more, with their products. Each logo in SVG and PNG.": "越南各集团旗下的公司和品牌及其标志：{0}。还有{1}等科技公司及其产品。每个标志都有 SVG 和 PNG。",
+ "Tech companies": "科技公司",
+ "Google, Microsoft, Amazon and the other tech companies whose logos are in the Tech set, with their products and the companies they bought.": "Google、Microsoft、Amazon 等标志收录在 Tech 合集中的科技公司，以及它们的产品和收购的公司。",
  "A group and the companies and brands it owns, side by side: what is in each ecosystem, with every logo ready to download.": "一个集团和它拥有的公司、品牌并排呈现：每个生态系统包含什么，所有标志都可下载。",
  "Ecosystem": "生态系统"
 }
