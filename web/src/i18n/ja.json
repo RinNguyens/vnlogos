@@ -1501,7 +1501,9 @@
  ". Only logos the library has are shown.": "。ライブラリにあるロゴだけを表示しています。",
  "Other ecosystems": "ほかのエコシステム",
  "Vietnamese business ecosystems: the logos of each group's companies and brands · vnlogos": "ベトナム企業のエコシステム：グループごとの会社とブランドのロゴ · vnlogos",
- "The companies and brands under each Vietnamese group, with their logos: {0}. Each logo is a square tile in SVG and PNG with its colours.": "ベトナムの各グループ傘下の会社とブランド、そのロゴ：{0}。ロゴはどれもカラーコード付きの正方形タイル（SVG、PNG）です。",
+ "The companies and brands under each Vietnamese group, with their logos: {0}. Then the tech companies, {1} and more, with their products. Each logo in SVG and PNG.": "ベトナムの各グループ傘下の会社とブランド、そのロゴ：{0}。続いて{1}などのテック企業とその製品。ロゴはどれもSVG、PNGです。",
+ "Tech companies": "テック企業",
+ "Google, Microsoft, Amazon and the other tech companies whose logos are in the Tech set, with their products and the companies they bought.": "Techセットにロゴがある Google、Microsoft、Amazon などのテック企業と、その製品や買収した会社。",
  "A group and the companies and brands it owns, side by side: what is in each ecosystem, with every logo ready to download.": "グループと、その所有する会社・ブランドを並べて：エコシステムごとの中身と、ダウンロードできるすべてのロゴ。",
  "Ecosystem": "エコシステム"
 }
