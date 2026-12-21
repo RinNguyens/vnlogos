@@ -1,20 +1,26 @@
 // An ecosystem (data/groups.json) as it shows on the pages: the Family chip under a logo's name, which
 // opens the group's page, and the map on that page, drawn on a <canvas>: the parent in the middle and
-// its logos on circles round it, each a link to its own page.
+// its logos on circles round it, each a link to its own page. A member is a brand, a bank or a tech
+// logo (tech:<id>), so the same map draws Masan and Google.
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ArrowRightIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
-import { groupHref, groupIds, memberCount, memberOf, type Group } from "@/lib/data"
+import { groupHref, groupIds, memberCount, memberHex, memberHref, memberOf, parentRef, type Group } from "@/lib/data"
+import { techUrl } from "@/lib/tech-file"
 import { tFor, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-/** The picture a member is drawn from: a brand's tile, or a bank's wordmark (drawn on a white tile). */
-type Art = { src: string; thumb: string; tile: boolean; bg: string }
+/**
+ * The picture a member is drawn from and how it fills its square: a brand's tile fills it ("tile"), a
+ * bank's wordmark is a wide plate on white ("plate"), a tech logo a mark in the middle of white ("icon").
+ */
+type Art = { src: string; thumb: string; fit: "tile" | "plate" | "icon"; bg: string }
 const artOf = (id: string): Art => {
   const m = memberOf(id)
-  if (m.kind === "brand") return { src: `/logos/${m.e.logo.file}`, thumb: `/thumbs/brands/${id}.png`, tile: true, bg: m.e.background }
+  if (m.kind === "brand") return { src: `/logos/${m.e.logo.file}`, thumb: `/thumbs/brands/${id}.png`, fit: "tile", bg: m.e.background }
+  if (m.kind === "tech") { const src = techUrl(m.e); return { src, thumb: src, fit: "icon", bg: "#FFFFFF" } }
   const src = m.e.logos.color ? `/logos/${m.e.logos.color.file}` : ""
-  return { src, thumb: src, tile: false, bg: "#FFFFFF" }
+  return { src, thumb: src, fit: "plate", bg: "#FFFFFF" }
 }
 
 /** Under a logo's name: the family it belongs to, a few of its logos stacked, and the way to all of them. */
@@ -29,7 +35,7 @@ export function FamilyChip({ group, current }: { group: Group; current: string }
           const a = artOf(id)
           return (
             <span key={id} className="-ml-2 grid size-6 place-items-center overflow-hidden rounded-[7px] shadow-[0_0_0_2px_var(--card)] transition-[margin] duration-300 first:ml-0 group-hover/fam:-ml-1 group-hover/fam:first:ml-0" style={{ zIndex: ids.length - i, background: a.bg }}>
-              <img src={a.thumb} alt="" width={24} height={24} loading="lazy" className={a.tile ? "size-full" : "max-h-3 max-w-5 object-contain"} />
+              <img src={a.thumb} alt="" width={24} height={24} loading="lazy" className={a.fit === "tile" ? "size-full" : a.fit === "icon" ? "size-4 object-contain" : "max-h-3 max-w-5 object-contain"} />
             </span>
           )
         })}
@@ -75,11 +81,8 @@ function palette(el: HTMLElement): Col {
     dark: lum(card) < 0.2,
   }
 }
-/** A logo's own colour, for its dot in the key: its tile's background, or its ink when the tile is white. */
-const hexOf = (id: string) => {
-  const m = memberOf(id)
-  return m.kind === "bank" ? m.e.color : m.e.background.toLowerCase() === "#ffffff" ? m.e.foreground : m.e.background
-}
+/** A logo's own colour, for its dot in the key. */
+const hexOf = (id: string) => memberHex(memberOf(id))
 
 /** A logo on a circle of radius `r`, at angle `a0` before the circles turn; `dir` is which way and how fast its circle turns. */
 type Node = { id: string; name: string; x: number; y: number; r: number; a0: number; dir: number; size: number; part: number; k: number; art: Art }
@@ -109,18 +112,23 @@ function layout(g: Group, w: number, names: string[]): Layout {
   const sOuter = Math.round(clamp(D * 0.12, 46, 86)), sInner = Math.round(clamp(D * 0.1, 40, 72))
   const node = (id: string, a0: number, r: number, dir: number, size: number, part: number, k: number): Node =>
     ({ id, name: memberOf(id).e.name, x: cx + Math.cos(a0) * r, y: cy + Math.sin(a0) * r, r, a0, dir, size, part, k, art: artOf(id) })
-  const parent = node(g.id, 0, 0, 0, Math.round(clamp(D * 0.19, 66, 136)), -1, 0)
+  const parent = node(parentRef(g), 0, 0, 0, Math.round(clamp(D * 0.19, 66, 136)), -1, 0)
   const parts: Part[] = g.sections.map((s, i) => ({ full: names[i], label: names[i].split(" · ")[0], hex: hexOf(s.members[0]), count: s.members.length }))
   const nodes: Node[] = []
   // Every logo in turn round the circle, a business's logos together with a little room between
   // businesses; from five logos up, every third steps in to the inner circle.
+  // A big family (Google's 38) puts every other logo on the inner circle instead, and the tiles
+  // shrink to the room between neighbours on their circle, so none overlap.
   const order = g.sections.flatMap((s, i) => s.members.map((id, j) => ({ id, part: i, first: j === 0 })))
   const gap = 0.35, unit = (Math.PI * 2) / (order.length + gap * g.sections.length)
+  const step = order.length > 24 ? 2 : 3
+  const fitOuter = Math.round(Math.min(sOuter, unit * outer * (step === 2 ? 2 : 1) * 0.86))
+  const fitInner = Math.round(Math.min(sInner, unit * inner * step * 0.86))
   let a = -Math.PI / 2 + 0.42
   order.forEach((m, i) => {
     if (m.first && i > 0) a += gap * unit
-    const onInner = order.length >= 5 && i % 3 === 1, r = onInner ? inner : outer
-    nodes.push(node(m.id, a, r, onInner ? -1.35 : 1, onInner ? sInner : sOuter, m.part, i))
+    const onInner = order.length >= 5 && i % step === 1, r = onInner ? inner : outer
+    nodes.push(node(m.id, a, r, onInner ? -1.35 : 1, onInner ? fitInner : fitOuter, m.part, i))
     a += unit
   })
   return { w, h, cx, cy, outer, inner, dots, parent, parts, nodes }
@@ -173,9 +181,15 @@ function draw(c: CanvasRenderingContext2D, L: Layout, imgs: Map<string, HTMLImag
     c.restore()
     c.save(); c.beginPath(); c.roundRect(x, y, s, s, r); c.clip()
     const img = imgs.get(n.art.src)
-    if (img?.complete && img.naturalWidth) {
-      if (n.art.tile) c.drawImage(img, x, y, s, s)
-      else {
+    // An SVG with only a viewBox may report no size of its own: it is drawn square then.
+    if (img?.complete && (img.naturalWidth || n.art.fit === "icon")) {
+      if (n.art.fit === "tile") c.drawImage(img, x, y, s, s)
+      else if (n.art.fit === "icon") {
+        // A mark fills 60% of the square; a wordmark (Oracle, IBM) may run to 78% of its width.
+        const ar = img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 1
+        const k = Math.min((s * (ar > 1.3 ? 0.78 : 0.6)) / ar, s * 0.6), iw = k * ar, ih = k
+        c.drawImage(img, n.x - iw / 2, y + s / 2 - ih / 2, iw, ih)
+      } else {
         const k = Math.min((s * 0.74) / img.naturalWidth, (s * 0.46) / img.naturalHeight)
         c.drawImage(img, n.x - (img.naturalWidth * k) / 2, y + s / 2 - (img.naturalHeight * k) / 2, img.naturalWidth * k, img.naturalHeight * k)
       }
@@ -297,6 +311,8 @@ export function EcosystemMap({ group, onReady, className }: { group: Group; onRe
       const { src } = artOf(id)
       if (!src || s.imgs.has(src)) continue
       const img = new Image()
+      // Tech logos come from jsDelivr: asked for with CORS, so the PNG of the map can still be read back.
+      img.crossOrigin = "anonymous"
       img.onload = kick
       img.src = src
       s.imgs.set(src, img)
@@ -353,7 +369,7 @@ export function EcosystemMap({ group, onReady, className }: { group: Group; onRe
         {L && [L.parent, ...L.nodes].map((n) => (
           <span key={n.id} ref={(el) => { if (el) S.current.links.set(n.id, el); else S.current.links.delete(n.id) }}
             className="absolute top-0 left-0" style={{ width: n.size, height: n.size, transform: `translate(${n.x - n.size / 2}px, ${n.y - n.size / 2}px)` }}>
-            <SiteLink to={`logo/${n.id}/`} {...on(n.id)} className="block size-full rounded-[28%] outline-none focus-visible:ring-3 focus-visible:ring-ring/60">
+            <SiteLink to={memberHref(n.id)} {...on(n.id)} className="block size-full rounded-[28%] outline-none focus-visible:ring-3 focus-visible:ring-ring/60">
               <span className="sr-only">{n.name}</span>
             </SiteLink>
           </span>

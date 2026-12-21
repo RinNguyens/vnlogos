@@ -54,6 +54,7 @@ import { Route as Char123LangChar125SponsorPayRouteImport } from './routes/{-$la
 import { Route as Char123LangChar125TechIdRouteImport } from './routes/{-$lang}/tech/$id'
 import { Route as Char123LangChar125IconsProvinceSlugRouteImport } from './routes/{-$lang}/icons/province/$slug'
 import { Route as Char123LangChar125TechCategorySlugRouteImport } from './routes/{-$lang}/tech/category/$slug'
+import { Route as Char123LangChar125TechGroupIdRouteImport } from './routes/{-$lang}/tech/group/$id'
 
 const StatsRoute = StatsRouteImport.update({
   id: '/stats',
@@ -311,6 +312,12 @@ const Char123LangChar125TechCategorySlugRoute =
     path: '/tech/category/$slug',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125TechGroupIdRoute =
+  Char123LangChar125TechGroupIdRouteImport.update({
+    id: '/tech/group/$id',
+    path: '/tech/group/$id',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
@@ -358,6 +365,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/logos/': typeof Char123LangChar125LogosIndexRoute
   '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
   '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
+  '/{-$lang}/tech/group/$id': typeof Char123LangChar125TechGroupIdRoute
 }
 export interface FileRoutesByTo {
   '/stats': typeof StatsRoute
@@ -404,6 +412,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/logos': typeof Char123LangChar125LogosIndexRoute
   '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
   '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
+  '/{-$lang}/tech/group/$id': typeof Char123LangChar125TechGroupIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -452,6 +461,7 @@ export interface FileRoutesById {
   '/{-$lang}/logos/': typeof Char123LangChar125LogosIndexRoute
   '/{-$lang}/icons/province/$slug': typeof Char123LangChar125IconsProvinceSlugRoute
   '/{-$lang}/tech/category/$slug': typeof Char123LangChar125TechCategorySlugRoute
+  '/{-$lang}/tech/group/$id': typeof Char123LangChar125TechGroupIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -501,6 +511,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/logos/'
     | '/{-$lang}/icons/province/$slug'
     | '/{-$lang}/tech/category/$slug'
+    | '/{-$lang}/tech/group/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/stats'
@@ -547,6 +558,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/logos'
     | '/{-$lang}/icons/province/$slug'
     | '/{-$lang}/tech/category/$slug'
+    | '/{-$lang}/tech/group/$id'
   id:
     | '__root__'
     | '/{-$lang}'
@@ -594,6 +606,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/logos/'
     | '/{-$lang}/icons/province/$slug'
     | '/{-$lang}/tech/category/$slug'
+    | '/{-$lang}/tech/group/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -921,6 +934,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125TechCategorySlugRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/tech/group/$id': {
+      id: '/{-$lang}/tech/group/$id'
+      path: '/tech/group/$id'
+      fullPath: '/{-$lang}/tech/group/$id'
+      preLoaderRoute: typeof Char123LangChar125TechGroupIdRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
   }
 }
 
@@ -965,6 +985,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125LogosIndexRoute: typeof Char123LangChar125LogosIndexRoute
   Char123LangChar125IconsProvinceSlugRoute: typeof Char123LangChar125IconsProvinceSlugRoute
   Char123LangChar125TechCategorySlugRoute: typeof Char123LangChar125TechCategorySlugRoute
+  Char123LangChar125TechGroupIdRoute: typeof Char123LangChar125TechGroupIdRoute
 }
 
 const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
@@ -1011,6 +1032,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
       Char123LangChar125IconsProvinceSlugRoute,
     Char123LangChar125TechCategorySlugRoute:
       Char123LangChar125TechCategorySlugRoute,
+    Char123LangChar125TechGroupIdRoute: Char123LangChar125TechGroupIdRoute,
   }
 
 const Char123LangChar125RouteRouteWithChildren =

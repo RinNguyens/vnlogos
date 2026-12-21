@@ -126,16 +126,23 @@ const TECH_VARIANTS = ["icon", "mono", "dark"];
     owner.set(e.id, kind);
   }
 }
-// Ecosystems (vnlogos.com/group/<id>/): a parent company and the companies and brands under it, in
+// Ecosystems (vnlogos.com/group/<id>/, a tech company's at /tech/group/<id>/): a parent company and the companies and brands under it, in
 // sections. The group's id is the parent's brand or bank id (masan, mbb), so its page shows the parent's
-// logo; every member is a brand or bank already in the library, listed once in the group.
+// logo; every member is a logo already in the library, listed once in the group: a brand or bank id, or
+// tech:<id> for a tech logo. A tech company's group ("tech": true, Google, Microsoft…) may name its
+// parent apart from its id, as "parent": "tech:google", when the parent is a tech logo.
 const groupsData = read("data/groups.json");
 {
-  const brandIds = new Set(brandsData.map((b) => b.id)), bankIds = new Set(banksData.map((b) => b.id));
+  const brandIds = new Set(brandsData.map((b) => b.id)), bankIds = new Set(banksData.map((b) => b.id)), techIds = new Set((techData.logos ?? []).map((l) => l.id));
+  const isLogo = (ref) => (typeof ref === "string" && ref.startsWith("tech:") ? techIds.has(ref.slice(5)) : brandIds.has(ref) || bankIds.has(ref));
   const seen = new Set();
   for (const g of groupsData) {
     const where = `group ${g.id ?? JSON.stringify(g).slice(0, 40)}`;
-    if (!brandIds.has(g.id) && !bankIds.has(g.id)) errors.push(`${where}: id must be the parent company's brand or bank id`);
+    if (g.tech !== undefined && g.tech !== true) errors.push(`${where}: tech is true for a tech company's group, or left out`);
+    if (g.parent !== undefined && !(g.tech && /^tech:/.test(g.parent))) errors.push(`${where}: parent is only for a tech group whose parent is a tech logo, as tech:<id>`);
+    if (!ID.test(g.id || "")) errors.push(`${where}: id must be kebab-case`);
+    const parent = g.parent ?? g.id;
+    if (g.parent !== undefined ? !isLogo(parent) : !brandIds.has(g.id) && !bankIds.has(g.id)) errors.push(`${where}: id must be the parent company's brand or bank id (or parent its tech:<id>)`);
     if (seen.has(g.id)) errors.push(`${where}: duplicate id`);
     seen.add(g.id);
     for (const k of ["name", "description", "english"]) if (typeof g[k] !== "string" || !g[k].trim()) errors.push(`${where}: missing ${k}`);
@@ -147,8 +154,8 @@ const groupsData = read("data/groups.json");
       if (typeof s.name !== "string" || !s.name || typeof s.english !== "string" || !s.english) errors.push(`${where}: each section needs a name and an english name`);
       if (!Array.isArray(s.members) || !s.members.length) { errors.push(`${where} ${s.english}: no members`); continue; }
       for (const m of s.members) {
-        if (m === g.id) errors.push(`${where}: the parent is not its own member`);
-        else if (!brandIds.has(m) && !bankIds.has(m)) errors.push(`${where}: member ${m} is not a brand or bank`);
+        if (m === parent) errors.push(`${where}: the parent is not its own member`);
+        else if (!isLogo(m)) errors.push(`${where}: member ${m} is not a brand, a bank or tech:<id> of a tech logo`);
         if (members.has(m)) errors.push(`${where}: ${m} is listed twice`);
         members.add(m);
       }

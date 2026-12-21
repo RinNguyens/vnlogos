@@ -147,7 +147,7 @@ const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"
 const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
 const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
-  "vietnam/", "logos/", "logos/global/", "logos/tech/", "groups/", ...rest.groups.map((g) => `group/${g.id}/`),
+  "vietnam/", "logos/", "logos/global/", "logos/tech/", "groups/", ...rest.groups.map((g) => (g.tech ? `tech/group/${g.id}/` : `group/${g.id}/`)),
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
 // Each logo and icon page names its pictures (an image sitemap), so Google Images can tie the files to the page.
 // A bank's page has two: the wordmark and the round icon.
@@ -196,11 +196,16 @@ const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { h
 // it (web/src/lib/lines.ts); site.json carries their count, and the tech logos', for every other page.
 // The province and ward lists (rest.address, ~300 KB) are for the /api/address worker and
 // public/meta.json only: no page reads them, so they stay out of the bundle.
-writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, groups: rest.groups, version: rest.version }));
+// The tech logos an ecosystem holds (tech:<id> in data/groups.json: Google, Microsoft…) go with it, so the
+// group pages and the Family chips draw them without loading tech.json.
+const techEntry = ({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) });
+const groupTechIds = new Set(rest.groups.flatMap((g) => [g.parent ?? g.id, ...g.sections.flatMap((s) => s.members)]).filter((r) => r.startsWith("tech:")).map((r) => r.slice(5)));
+const groupTech = techLogos.filter((l) => groupTechIds.has(l.id)).map(techEntry);
+writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, groups: rest.groups, groupTech, version: rest.version }));
 writeFileSync(join(gen, "lines.json"), JSON.stringify(lines));
 writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
-  logos: techLogos.map(({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) })),
+  logos: techLogos.map(techEntry),
 }));
 // The Di sản packs go to every page too (the header's cart, the home page), so they go light: the
 // tiers (without their old Polar checkout links), and each province with only the id and name of its drawings and seals. The place and fact

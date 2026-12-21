@@ -1,4 +1,5 @@
-// Ecosystems (#ecosystems): the groups in data/groups.json. Pick a parent company on the left and its
+// Ecosystems (#ecosystems): the Vietnamese groups in data/groups.json (the tech companies are on
+// /groups/#tech). Pick a parent company on the left and its
 // map turns on the right, the same map as on its page (/group/<id>/), with the way to that page and to
 // every group (/groups/).
 import { useState } from "react"
@@ -6,7 +7,7 @@ import { ArrowRightIcon } from "lucide-react"
 import { EcosystemMap } from "@/components/logo/family"
 import { LogoArt } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { groupHref, groups, memberCount, parentOf } from "@/lib/data"
+import { groupHref, groups, memberCount, parentOf, viGroups } from "@/lib/data"
 import { useT } from "@/lib/i18n"
 import { Sec, SecHead } from "./section"
 
@@ -14,8 +15,8 @@ const stage = "lc-stage !h-10 !w-10 shrink-0 rounded-lg [&_.lc-plate]:h-7 [&_.lc
 
 export function Ecosystems() {
   const t = useT()
-  const [id, setId] = useState(groups[0].id)
-  const g = groups.find((x) => x.id === id) ?? groups[0]
+  const [id, setId] = useState(viGroups[0].id)
+  const g = viGroups.find((x) => x.id === id) ?? viGroups[0]
   const parent = parentOf(g)
   return (
     <Sec id="ecosystems" aria-labelledby="eco-title">
@@ -28,7 +29,7 @@ export function Ecosystems() {
         {/* On wide screens the list scrolls inside the map's height; on narrow ones it is a row that scrolls sideways. */}
         <div className="relative min-w-0 bg-panel" role="group" aria-label={t("Pick a group", "Chọn một nhóm")}>
           <div className="flex gap-1.5 overflow-x-auto p-3 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto">
-            {groups.map((x) => {
+            {viGroups.map((x) => {
               const p = parentOf(x)
               return (
                 <button key={x.id} type="button" aria-pressed={x.id === g.id} onClick={() => setId(x.id)}
