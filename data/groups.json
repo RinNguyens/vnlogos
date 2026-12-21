@@ -383,22 +383,25 @@
     "parent": "tech:google",
     "name": "Google",
     "tech": true,
-    "description": "Hệ sinh thái của Google (Alphabet): Tìm kiếm, YouTube, Chrome, Maps, Gmail, Android và Google Play; bộ Google Workspace; AI với Gemini, AI Studio, Antigravity, Kaggle, Colab, TensorFlow; Google Cloud cùng BigQuery, Looker, Firebase; công cụ cho lập trình viên Android Studio, Angular, Flutter, Dart, Go; và quảng cáo, phân tích, thanh toán.",
-    "english": "Google's ecosystem (Alphabet): Search, YouTube, Chrome, Maps, Gmail, Android and Google Play; the Google Workspace apps; AI with Gemini, AI Studio, Antigravity, Kaggle, Colab and TensorFlow; Google Cloud with BigQuery, Looker and Firebase; the developer tools Android Studio, Angular, Flutter, Dart and Go; and ads, analytics and payments.",
+    "description": "Hệ sinh thái của Google (Alphabet): Tìm kiếm, YouTube, Chrome, Maps, Gmail, Android và Google Play; bộ Google Workspace; AI với Gemini, AI Studio, Antigravity, Kaggle, Colab, TensorFlow; Google Cloud cùng BigQuery, Looker, Firebase; công cụ cho lập trình viên Android Studio, Angular, Flutter, Dart, Go; quảng cáo, phân tích, thanh toán; Google Earth, ứng dụng dẫn đường Waze (Google mua năm 2013) và đồng hồ Fitbit (về Google từ tháng 1/2021).",
+    "english": "Google's ecosystem (Alphabet): Search, YouTube, Chrome, Maps, Gmail, Android and Google Play; the Google Workspace apps; AI with Gemini, AI Studio, Antigravity, Kaggle, Colab and TensorFlow; Google Cloud with BigQuery, Looker and Firebase; the developer tools Android Studio, Angular, Flutter, Dart and Go; ads, analytics and payments; and Google Earth, the Waze navigation app (bought in 2013) and Fitbit (part of Google since January 2021).",
     "asOf": "2026-12-21",
     "sources": [
       "https://about.google/products/",
       "https://abc.xyz/investor/",
-      "https://developers.google.com/"
+      "https://developers.google.com/",
+      "https://blog.google/products/maps/google-maps-and-waze-outsmarting/",
+      "https://blog.google/products/devices-services/fitbit-acquisition/"
     ],
     "sections": [
-      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["youtube", "tech:chrome", "tech:googlemaps", "tech:google-gmail", "tech:android", "tech:googleplay"] },
-      { "name": "Google Workspace", "english": "Google Workspace", "members": ["tech:google-drive", "tech:google-calendar", "tech:google-meet", "tech:googlechat", "tech:googlesheets", "tech:googleslides", "tech:google-keep", "tech:google-classroom", "tech:google-workspace"] },
+      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["youtube", "tech:chrome", "tech:googlemaps", "tech:google-gmail", "tech:android", "tech:googleplay", "tech:google-photos", "tech:google-messages"] },
+      { "name": "Google Workspace", "english": "Google Workspace", "members": ["tech:google-drive", "tech:google-docs", "tech:googlesheets", "tech:googleslides", "tech:google-forms", "tech:google-calendar", "tech:google-meet", "tech:googlechat", "tech:google-keep", "tech:google-tasks", "tech:google-sites", "tech:google-vids", "tech:google-voice", "tech:google-classroom", "tech:google-workspace"] },
       { "name": "AI", "english": "AI", "members": ["tech:google-gemini", "tech:google-aistudio", "tech:antigravity", "tech:kaggle", "tech:google-colab", "tech:tensorflow", "tech:dialogflow"] },
       { "name": "Đám mây · Google Cloud", "english": "Cloud · Google Cloud", "members": ["tech:google-cloud", "tech:google-cloud-run", "tech:google-cloud-functions", "tech:google-bigquery", "tech:looker", "tech:firebase"] },
-      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:android-studio", "tech:angular", "tech:flutter", "tech:dart", "tech:golang"] },
-      { "name": "Quảng cáo và phân tích", "english": "Ads and analytics", "members": ["tech:google-analytics", "tech:google-tag-manager", "tech:google-search-console"] },
-      { "name": "Thanh toán và giải trí", "english": "Payments and media", "members": ["tech:google-pay", "tech:youtubemusic"] }
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:android-studio", "tech:angular", "tech:flutter", "tech:dart", "tech:golang", "tech:google-fonts"] },
+      { "name": "Quảng cáo và phân tích", "english": "Ads and analytics", "members": ["tech:google-ads", "tech:google-adsense", "tech:google-admob", "tech:google-analytics", "tech:google-tag-manager", "tech:google-search-console"] },
+      { "name": "Thanh toán và giải trí", "english": "Payments and media", "members": ["tech:google-pay", "tech:youtubemusic", "tech:google-news", "tech:google-play-games"] },
+      { "name": "Bản đồ và thiết bị", "english": "Maps and devices", "members": ["tech:google-earth", "tech:waze", "tech:fitbit"] }
     ]
   },
   {
@@ -406,8 +409,8 @@
     "parent": "tech:microsoft",
     "name": "Microsoft",
     "tech": true,
-    "description": "Hệ sinh thái Microsoft: Windows, đám mây Azure, LinkedIn và GitHub (cùng npm, GitHub Actions, Copilot); Microsoft 365 với Teams và OneDrive, Power BI; công cụ cho lập trình viên Visual Studio, VS Code, .NET, C#, F#, TypeScript, NuGet, Playwright; trình duyệt Edge; game Xbox và Minecraft.",
-    "english": "Microsoft's ecosystem: Windows, the Azure cloud, LinkedIn and GitHub (with npm, GitHub Actions and Copilot); Microsoft 365 with Teams and OneDrive, and Power BI; the developer tools Visual Studio, VS Code, .NET, C#, F#, TypeScript, NuGet and Playwright; the Edge browser; and Xbox and Minecraft games.",
+    "description": "Hệ sinh thái Microsoft: Windows, trợ lý AI Copilot, đám mây Azure, LinkedIn và GitHub (cùng npm, GitHub Actions, Copilot); Microsoft 365 với Word, Excel, PowerPoint, Outlook, OneNote, Teams, OneDrive, SharePoint, Power BI; công cụ cho lập trình viên Visual Studio, VS Code, .NET, C#, F#, TypeScript, PowerShell, NuGet, Playwright; trình duyệt Edge; game Xbox và Minecraft.",
+    "english": "Microsoft's ecosystem: Windows, the Copilot AI assistant, the Azure cloud, LinkedIn and GitHub (with npm, GitHub Actions and Copilot); Microsoft 365 with Word, Excel, PowerPoint, Outlook, OneNote, Teams, OneDrive, SharePoint and Power BI; the developer tools Visual Studio, VS Code, .NET, C#, F#, TypeScript, PowerShell, NuGet and Playwright; the Edge browser; and Xbox and Minecraft games.",
     "asOf": "2026-12-21",
     "sources": [
       "https://www.microsoft.com/en-us/investor/annual-reports",
@@ -415,10 +418,10 @@
       "https://github.blog/news-insights/company-news/npm-is-joining-github/"
     ],
     "sections": [
-      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["tech:microsoft-windows", "tech:microsoft-azure", "tech:linkedin", "tech:microsoft-edge"] },
-      { "name": "Microsoft 365", "english": "Microsoft 365", "members": ["tech:microsoft-teams", "tech:microsoft-onedrive", "tech:microsoft-power-bi"] },
+      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["tech:microsoft-windows", "tech:microsoft-copilot", "tech:microsoft-azure", "tech:linkedin", "tech:microsoft-edge"] },
+      { "name": "Microsoft 365", "english": "Microsoft 365", "members": ["tech:microsoft-word", "tech:microsoft-excel", "tech:microsoft-powerpoint", "tech:microsoft-outlook", "tech:microsoft-onenote", "tech:microsoft-teams", "tech:microsoft-onedrive", "tech:microsoft-sharepoint", "tech:microsoft-power-bi"] },
       { "name": "GitHub", "english": "GitHub", "members": ["tech:github", "tech:github-copilot", "tech:github-actions", "tech:github-sponsors", "tech:npm"] },
-      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:visual-studio", "tech:vscode", "tech:dotnet", "tech:csharp", "tech:fsharp", "tech:typescript", "tech:nuget", "tech:playwright"] },
+      { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:visual-studio", "tech:vscode", "tech:dotnet", "tech:csharp", "tech:fsharp", "tech:typescript", "tech:powershell", "tech:nuget", "tech:playwright"] },
       { "name": "Game · Xbox", "english": "Gaming · Xbox", "members": ["xbox", "minecraft"] }
     ]
   },
@@ -444,16 +447,17 @@
     "id": "amazon",
     "name": "Amazon",
     "tech": true,
-    "description": "Hệ sinh thái Amazon: thương mại điện tử Amazon, Prime Video và Twitch, đám mây Amazon Web Services với các dịch vụ tính toán, lưu trữ, cơ sở dữ liệu, mạng, bảo mật và công cụ lập trình, cùng Kiro, trình soạn mã AI của AWS.",
-    "english": "Amazon's ecosystem: the Amazon store, Prime Video and Twitch, and the Amazon Web Services cloud with its compute, storage, database, networking, security and developer services, plus Kiro, the AWS AI code editor.",
+    "description": "Hệ sinh thái Amazon: thương mại điện tử Amazon, Prime Video, Twitch và sách nói Audible (Amazon mua năm 2008), đám mây Amazon Web Services với các dịch vụ tính toán, lưu trữ, cơ sở dữ liệu, mạng, bảo mật và công cụ lập trình, cùng Kiro, trình soạn mã AI của AWS.",
+    "english": "Amazon's ecosystem: the Amazon store, Prime Video, Twitch and the Audible audiobook service (bought in 2008), and the Amazon Web Services cloud with its compute, storage, database, networking, security and developer services, plus Kiro, the AWS AI code editor.",
     "asOf": "2026-12-21",
     "sources": [
       "https://www.aboutamazon.com/about-us",
       "https://ir.aboutamazon.com/annual-reports-proxies-and-shareholder-letters/default.aspx",
-      "https://aws.amazon.com/products/"
+      "https://aws.amazon.com/products/",
+      "https://press.aboutamazon.com/2008/3/amazon-com-completes-acquisition-of-audible"
     ],
     "sections": [
-      { "name": "Giải trí", "english": "Media", "members": ["prime-video", "tech:twitch"] },
+      { "name": "Giải trí", "english": "Media", "members": ["prime-video", "tech:twitch", "tech:audible"] },
       { "name": "Đám mây · AWS", "english": "Cloud · AWS", "members": ["tech:aws", "tech:aws-ec2", "tech:aws-lambda", "tech:aws-ecs", "tech:aws-eks", "tech:aws-fargate", "tech:aws-elastic-beanstalk", "tech:aws-lightsail"] },
       { "name": "Lưu trữ và dữ liệu · AWS", "english": "Storage and data · AWS", "members": ["tech:aws-s3", "tech:aws-rds", "tech:aws-dynamodb"] },
       { "name": "Mạng và tích hợp · AWS", "english": "Networking and integration · AWS", "members": ["tech:aws-cloudfront", "tech:aws-route53", "tech:aws-api-gateway", "tech:aws-sqs", "tech:aws-sns"] },
@@ -485,16 +489,19 @@
     "parent": "tech:adobe",
     "name": "Adobe",
     "tech": true,
-    "description": "Hệ sinh thái Adobe: các ứng dụng Creative Cloud (Photoshop, Illustrator, InDesign, Lightroom, Premiere, After Effects, XD) và mạng sáng tạo Behance, Adobe mua năm 2012.",
-    "english": "Adobe's ecosystem: the Creative Cloud apps (Photoshop, Illustrator, InDesign, Lightroom, Premiere, After Effects, XD) and Behance, the creative network Adobe bought in 2012.",
+    "description": "Hệ sinh thái Adobe: các ứng dụng Creative Cloud (Photoshop, Illustrator, InDesign, Lightroom, Fresco, Animate, Dreamweaver, XD, Premiere, After Effects, Audition), kho ảnh Adobe Stock, bộ 3D Substance, AI tạo ảnh Firefly, Acrobat cho tài liệu PDF, và mạng sáng tạo Behance, Adobe mua năm 2012.",
+    "english": "Adobe's ecosystem: the Creative Cloud apps (Photoshop, Illustrator, InDesign, Lightroom, Fresco, Animate, Dreamweaver, XD, Premiere, After Effects, Audition), Adobe Stock, the Substance 3D apps, the Firefly generative AI, Acrobat for PDF documents, and Behance, the creative network Adobe bought in 2012.",
     "asOf": "2026-12-21",
     "sources": [
       "https://www.adobe.com/products/catalog.html",
       "https://news.adobe.com/news/news-details/2012/adobe-to-acquire-behance"
     ],
     "sections": [
-      { "name": "Ảnh và thiết kế · Creative Cloud", "english": "Photo and design · Creative Cloud", "members": ["tech:adobe-photoshop", "tech:adobe-illustrator", "tech:adobe-indesign", "tech:adobe-lightroom", "tech:adobe-xd"] },
-      { "name": "Video · Creative Cloud", "english": "Video · Creative Cloud", "members": ["tech:adobe-premiere", "tech:adobe-after-effects"] },
+      { "name": "Ảnh và thiết kế · Creative Cloud", "english": "Photo and design · Creative Cloud", "members": ["tech:adobe-photoshop", "tech:adobe-illustrator", "tech:adobe-indesign", "tech:adobe-lightroom", "tech:adobe-lightroom-classic", "tech:adobe-fresco", "tech:adobe-animate", "tech:adobe-dreamweaver", "tech:adobe-xd", "tech:adobe-stock"] },
+      { "name": "Video và âm thanh · Creative Cloud", "english": "Video and audio · Creative Cloud", "members": ["tech:adobe-premiere", "tech:adobe-after-effects", "tech:adobe-audition"] },
+      { "name": "3D · Substance", "english": "3D · Substance", "members": ["tech:adobe-substance-3d-painter", "tech:adobe-substance-3d-designer", "tech:adobe-substance-3d-sampler", "tech:adobe-substance-3d-stager", "tech:adobe-substance-3d-modeler"] },
+      { "name": "AI", "english": "AI", "members": ["tech:adobe-firefly"] },
+      { "name": "Tài liệu · Document Cloud", "english": "Documents · Document Cloud", "members": ["tech:adobe-acrobat"] },
       { "name": "Cộng đồng", "english": "Community", "members": ["tech:behance"] }
     ]
   },
@@ -523,16 +530,18 @@
     "parent": "tech:jetbrains",
     "name": "JetBrains",
     "tech": true,
-    "description": "Hệ sinh thái JetBrains: các IDE IntelliJ IDEA, WebStorm, PyCharm, PhpStorm, GoLand, Rider, CLion, RubyMine, DataGrip, DataSpell; ngôn ngữ Kotlin và Compose Multiplatform; máy chủ CI TeamCity.",
-    "english": "JetBrains' ecosystem: the IntelliJ IDEA, WebStorm, PyCharm, PhpStorm, GoLand, Rider, CLion, RubyMine, DataGrip and DataSpell IDEs; the Kotlin language and Compose Multiplatform; and the TeamCity CI server.",
+    "description": "Hệ sinh thái JetBrains: các IDE IntelliJ IDEA, WebStorm, PyCharm, PhpStorm, GoLand, Rider, CLion, RubyMine, DataGrip, DataSpell; ngôn ngữ Kotlin, Compose Multiplatform và framework Ktor; tác tử lập trình AI Junie, tiện ích ReSharper cho Visual Studio; máy chủ CI TeamCity.",
+    "english": "JetBrains' ecosystem: the IntelliJ IDEA, WebStorm, PyCharm, PhpStorm, GoLand, Rider, CLion, RubyMine, DataGrip and DataSpell IDEs; the Kotlin language, Compose Multiplatform and the Ktor framework; the Junie AI coding agent and the ReSharper extension for Visual Studio; and the TeamCity CI server.",
     "asOf": "2026-12-21",
     "sources": [
       "https://www.jetbrains.com/products/",
-      "https://kotlinlang.org/"
+      "https://kotlinlang.org/",
+      "https://ktor.io/"
     ],
     "sections": [
       { "name": "IDE", "english": "IDEs", "members": ["tech:intellij-idea", "tech:webstorm", "tech:pycharm", "tech:phpstorm", "tech:goland", "tech:rider", "tech:clion", "tech:rubymine", "tech:datagrip", "tech:dataspell"] },
-      { "name": "Ngôn ngữ và framework", "english": "Language and frameworks", "members": ["tech:kotlin", "tech:compose-multiplatform"] },
+      { "name": "Ngôn ngữ và framework", "english": "Language and frameworks", "members": ["tech:kotlin", "tech:compose-multiplatform", "tech:ktor"] },
+      { "name": "AI và tiện ích mở rộng", "english": "AI and extensions", "members": ["tech:junie", "tech:resharper"] },
       { "name": "CI/CD", "english": "CI/CD", "members": ["tech:teamcity"] }
     ]
   },
@@ -688,6 +697,26 @@
     "sections": [
       { "name": "AI", "english": "AI", "members": ["tech:grok"] },
       { "name": "Mạng xã hội", "english": "Social network", "members": ["x"] }
+    ]
+  },
+  {
+    "id": "salesforce",
+    "parent": "tech:salesforce",
+    "name": "Salesforce",
+    "tech": true,
+    "description": "Hệ sinh thái Salesforce: nền tảng quản lý khách hàng (CRM) Salesforce; Slack để làm việc nhóm (Salesforce mua xong tháng 7/2021); Tableau để phân tích dữ liệu (tháng 8/2019); và nền tảng đám mây Heroku (tháng 1/2011).",
+    "english": "Salesforce's ecosystem: the Salesforce CRM platform; Slack for teamwork (bought in July 2021); Tableau for analytics (August 2019); and the Heroku cloud platform (January 2011).",
+    "asOf": "2026-12-21",
+    "sources": [
+      "https://www.salesforce.com/",
+      "https://investor.salesforce.com/news/news-details/2021/Salesforce-Completes-Acquisition-of-Slack/default.aspx",
+      "https://investor.salesforce.com/news/news-details/2019/Salesforce-Completes-Acquisition-of-Tableau/default.aspx",
+      "https://salesforce.com/news/press-releases/2011/01/03/salesforce-com-completes-acquisition-of-heroku/"
+    ],
+    "sections": [
+      { "name": "Làm việc nhóm", "english": "Teamwork", "members": ["tech:slack"] },
+      { "name": "Phân tích", "english": "Analytics", "members": ["tech:tableau"] },
+      { "name": "Đám mây", "english": "Cloud", "members": ["tech:heroku"] }
     ]
   }
 ]
