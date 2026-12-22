@@ -1586,6 +1586,28 @@ test("/api/open.json: 30 days of totals, downloads and stars, open to anyone, no
   assert.ok(stub.calls.some((u) => /analytics_engine/.test(u)));
 });
 
+test("/api/countries: shades since launch, never a count, and D1 keeps what Analytics Engine forgets", async () => {
+  const { storeCountries } = await import("../worker/index.js");
+  const env = live();
+  const ae = (rows) => { const asked = []; return { asked, fetch: async (u, init) => { asked.push(init.body); return Response.json({ data: rows }); } }; };
+  // Nothing stored yet: read from Analytics Engine.
+  const direct = await withFetch(ae([{ c: "VN", n: 13643 }, { c: "US", n: 4132 }, { c: "XX", n: 50 }, { c: "T1", n: 5 }, { c: "", n: 7 }, { c: "PE", n: 1 }]), () => api(env, "/api/countries"));
+  const text = await direct.text();
+  assert.deepEqual(JSON.parse(text).countries, [{ k: "VN", s: 10 }, { k: "US", s: 9 }, { k: "PE", s: 1 }]);
+  for (const leak of ["13643", "4132"]) assert.ok(!text.includes(leak));
+  // The first run asks for every day, the next ones for three; a day half forgotten never shrinks.
+  const all = ae([{ d: "2026-11-29 00:00:00", c: "VN", n: 900 }, { d: "2026-11-29 00:00:00", c: "LA", n: 30 }]);
+  assert.equal(await withFetch(all, () => storeCountries(env)), 2);
+  assert.match(all.asked[0], /INTERVAL '2160' HOUR/);
+  const later = ae([{ d: "2026-11-29 00:00:00", c: "VN", n: 4 }]);
+  await withFetch(later, () => storeCountries(env));
+  assert.match(later.asked[0], /INTERVAL '72' HOUR/);
+  assert.deepEqual((await env.DB.prepare("SELECT country, n FROM view_country ORDER BY n DESC").all()).results.map((r) => [r.country, r.n]), [["VN", 900], ["LA", 30]]);
+  const env2 = live({ DB: env.DB });
+  const stored = await withFetch({ fetch: async () => { throw new Error("must read D1"); } }, () => api(env2, "/api/countries"));
+  assert.deepEqual((await stored.json()).countries.map((c) => c.k), ["VN", "LA"]);
+});
+
 test("/api/open.json: built once, then served from the edge cache", async () => {
   const env = live();
   const stub = sources();

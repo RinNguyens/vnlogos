@@ -7,6 +7,8 @@
 //   POST /stats/logout   signs out
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
 //   /api/pulse           the public part of them for the home page: daily totals since launch, nothing else
+//   /api/countries       the countries vnlogos.com is opened from, for the home page's map: codes with
+//                        a shade from 1 to 10, no counts; kept since launch in D1 (view_country)
 //   /api/open.json       the numbers of the public /open/ page: daily totals for the last 30 days, npm,
 //                        jsDelivr and PyPI downloads, GitHub stars. Totals only, nothing per page or person
 //   /api/match           the brand behind a card-statement line ("POS GS25 HCM" → GS25), with its logo: the
@@ -75,6 +77,7 @@ export default {
     if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
+    if (url.pathname === "/api/countries") return countryList(env, ctx, url);
     if (url.pathname === "/api/open.json") return openNumbers(req, env, ctx, url);
     if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
     if (url.pathname === "/api/address" || url.pathname.startsWith("/api/address/")) return addressRoutes(req, env, ctx, url);
@@ -105,6 +108,7 @@ export default {
   // Hourly (wrangler.jsonc triggers): who uses vnlogos, a little at a time (worker/usedby.js).
   async scheduled(event, env, ctx) {
     ctx.waitUntil(usedbyCron(env).then((log) => console.log("usedby", log.join("; "))));
+    ctx.waitUntil(storeCountries(env).then((n) => console.log("countries", n), (e) => console.error("countries", e)));
   },
 };
 
@@ -443,6 +447,48 @@ async function pulse(env, ctx, url) {
   return res;
 }
 
+// The home page's map: the countries page views have come from since LAUNCH, each with a shade from 1
+// to 10 (the log of its views against the largest). The counts, shares and ranks stay here. Analytics
+// Engine forgets after about three months, so the hourly cron keeps each day's totals in D1
+// (view_country); until that table has rows, the list is read from Analytics Engine itself.
+export function shades(rows) {
+  const m = new Map();
+  // Cloudflare marks an unknown country XX and Tor T1.
+  for (const r of rows) if (/^[A-Z]{2}$/.test(r.k) && r.k !== "XX" && r.n > 0) m.set(r.k, (m.get(r.k) || 0) + r.n);
+  const top = Math.log(Math.max(2, ...m.values()));
+  return [...m].map(([k, n]) => ({ k, s: Math.max(1, Math.round((Math.log(n) / top) * 10)) })).sort((a, b) => b.s - a.s || (a.k < b.k ? -1 : 1));
+}
+const launchDays = () => Math.min(90, Math.ceil((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 864e5) + 1);
+/** Cron: the last three days' views per country into D1, or every day still known on the first run. A
+ *  day only ever grows, so one that Analytics Engine has half forgotten never lowers what is stored. */
+export async function storeCountries(env) {
+  if (!env.DB || !env.CF_API_TOKEN) return 0;
+  const some = await env.DB.prepare("SELECT 1 AS x FROM view_country LIMIT 1").first();
+  const rows = await siteEvents(env, some ? 3 : launchDays(), "countryDays");
+  const st = rows.map((r) => env.DB.prepare("INSERT INTO view_country (day, country, n) VALUES (?, ?, ?) ON CONFLICT(day, country) DO UPDATE SET n = MAX(n, excluded.n)").bind(r.d, r.k, r.n));
+  for (let i = 0; i < st.length; i += 90) await env.DB.batch(st.slice(i, i + 90));
+  return st.length;
+}
+async function countryList(env, ctx, url) {
+  const cache = caches.default, key = new Request(`${url.origin}/api/countries`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  const dev = env.STATS_DEV === "1" && !env.CF_API_TOKEN;
+  let rows;
+  try {
+    if (dev) rows = sample(launchDays()).events.countries;
+    else {
+      rows = await env.DB.prepare("SELECT country AS k, SUM(n) AS n FROM view_country GROUP BY country").all().then((r) => r.results, () => []);
+      if (!rows.length) rows = await siteEvents(env, launchDays(), "countries");
+    }
+  } catch { return new Response(JSON.stringify({ error: "unavailable" }), { status: 503, headers: { "content-type": "application/json", "cache-control": "no-store" } }); }
+  const res = new Response(JSON.stringify({ sample: dev || undefined, since: LAUNCH, countries: shades(rows) }), {
+    headers: { "content-type": "application/json", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" },
+  });
+  if (!dev) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 // ---------- Open numbers (/open/) ----------
 // The public /open/ page's numbers: the last OPEN_DAYS full days (UTC, yesterday last, never before
 // LAUNCH) of page views, copies and downloads counted here, Cloudflare's unique IPs per day, jsDelivr
@@ -533,6 +579,12 @@ async function siteEvents(env, days, dailyOnly = false) {
   const hours = Math.min(days * 24, Math.ceil((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 36e5));
   const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${hours}' HOUR`;
   const N = "SUM(_sample_interval)";
+  const byCountry = dailyOnly === "countries" || dailyOnly === "countryDays";
+  if (byCountry) {
+    const day = dailyOnly === "countryDays" ? "toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, " : "";
+    const rows = await sql(`SELECT ${day}blob5 AS c, ${N} AS n ${W} AND blob1 = 'view' GROUP BY ${day ? "d, " : ""}c ORDER BY n DESC LIMIT ${day ? 10000 : 300}`);
+    return rows.filter((x) => x.c).map((x) => ({ d: day ? String(x.d).slice(0, 10) : undefined, k: x.c, n: num(x.n) }));
+  }
   if (dailyOnly) return { daily: (await sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n ${W} GROUP BY d, a ORDER BY d`)).map((x) => ({ d: String(x.d).slice(0, 10), a: x.a, n: num(x.n) })) };
   // Pages, referrers and countries by page view, for the period and for its last 7 days.
   const where = (w) => [
@@ -664,7 +716,7 @@ function sample(days) {
   const lists = {
     views: 3200, pages: [{ k: "/", n: 1800 }, { k: "/logo/vcb/", n: 420 }, { k: "/icons/", n: 380 }, { k: "/vi/", n: 300 }, { k: "/docs/", n: 210 }],
     refs: [{ k: "github.com", n: 220 }, { k: "www.google.com", n: 160 }, { k: "facebook.com", n: 40 }, { k: "chatgpt.com", n: 30 }],
-    countries: [{ k: "VN", n: 2400 }, { k: "US", n: 210 }, { k: "SG", n: 90 }, { k: "JP", n: 40 }, { k: "FR", n: 20 }],
+    countries: [{ k: "VN", n: 2400 }, { k: "US", n: 710 }, { k: "CN", n: 90 }, { k: "SG", n: 90 }, { k: "HK", n: 60 }, { k: "JP", n: 40 }, { k: "FR", n: 34 }, { k: "KR", n: 28 }, { k: "DE", n: 25 }, { k: "IN", n: 24 }, { k: "TH", n: 22 }, { k: "MY", n: 20 }, { k: "AU", n: 18 }, { k: "GB", n: 16 }, { k: "CA", n: 15 }, { k: "TW", n: 14 }, { k: "BR", n: 12 }, { k: "ID", n: 11 }, { k: "PH", n: 9 }, { k: "NL", n: 9 }, { k: "UA", n: 8 }, { k: "PL", n: 7 }, { k: "MX", n: 6 }, { k: "IT", n: 5 }, { k: "RU", n: 4 }, { k: "KH", n: 4 }, { k: "CO", n: 3 }, { k: "AR", n: 3 }, { k: "ZA", n: 3 }, { k: "SA", n: 3 }, { k: "ES", n: 2 }, { k: "FI", n: 2 }, { k: "EG", n: 2 }, { k: "NZ", n: 2 }, { k: "TR", n: 1 }, { k: "SE", n: 1 }, { k: "NG", n: 1 }, { k: "PE", n: 1 }, { k: "MM", n: 1 }],
   };
   const cdnDays = dates.slice(0, -2).map((d) => ({ d, n: Math.round(rnd() * 60) }));
   return {
