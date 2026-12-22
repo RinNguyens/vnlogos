@@ -41,7 +41,7 @@ A monorepo can check each app on its own; each folder keeps its own comment:
           fail-on-outdated: "false"
 ```
 
-To pin the vnlogos version your project uses, set `version` (`"0.10.0"`, or a range such as `"0"`); `latest` checks against the newest logos.
+To pin the vnlogos version your project uses, set `version` (`"0.11.0"`, or a range such as `"0"`); `latest` checks against the newest logos.
 
 ## The comment
 
@@ -49,7 +49,7 @@ For example, on a project with an old Vietcombank component and a copied Highlan
 
 > ### vnlogos: 2 logos out of date
 >
-> These files use logos that a newer vnlogos release changed or removed. vnlogos 0.10.0 has the current ones.
+> These files use logos that a newer vnlogos release changed or removed. vnlogos 0.11.0 has the current ones.
 >
 > | File | Logo | Changed in | What to do |
 > | --- | --- | --- | --- |
@@ -59,11 +59,11 @@ For example, on a project with an old Vietcombank component and a copied Highlan
 > Update with:
 >
 > ```sh
-> npx vnlogos@0.10.0 add vcb --dir src/components/logos --overwrite
-> npx vnlogos@0.10.0 copy public/logos --brands --overwrite
+> npx vnlogos@0.11.0 add vcb --dir src/components/logos --overwrite
+> npx vnlogos@0.11.0 copy public/logos --brands --overwrite
 > ```
 >
-> <sub>2 files up to date · checked with vnlogos 0.10.0 · [what changed](https://vnlogos.com/changes/) · [vnlogos check](https://github.com/RinNguyens/vnlogos/tree/main/action)</sub>
+> <sub>2 files up to date · checked with vnlogos 0.11.0 · [what changed](https://vnlogos.com/changes/) · [vnlogos check](https://github.com/RinNguyens/vnlogos/tree/main/action)</sub>
 
 "Changed in" links to that release on [vnlogos.com/changes](https://vnlogos.com/changes/). A logo vnlogos removed says "delete this file", and files changed by hand are listed in a closed "not checked" section. The job summary has the same table on every run, pull request or not.
 
