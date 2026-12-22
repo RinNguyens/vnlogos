@@ -84,7 +84,7 @@
     <td align="center" width="20%"><strong><!-- n:brands -->679<!-- /n --></strong><br>ब्रांड</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>व्यंजन</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>लाइन आइकन</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,039<!-- /n --></strong><br>टेक लोगो</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1,169<!-- /n --></strong><br>टेक लोगो</td>
   </tr>
 </table>
 
@@ -96,7 +96,7 @@
 | [ब्रांड](https://vnlogos.com/hi/logos/) | <!-- n:brands -->679<!-- /n --> | ब्रांड के रंग पर 512 px की चौकोर टाइल, <!-- n:categories -->46<!-- /n --> श्रेणियों में, रंगों और स्टेटमेंट पर लिखे रूपों के साथ; वियतनामी ब्रांड और [यहाँ बिकने वाले अंतरराष्ट्रीय ब्रांड](https://vnlogos.com/hi/logos/global/) | हर ब्रांड का ट्रेडमार्क |
 | [व्यंजन](https://vnlogos.com/hi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG आइकन और गोल मुहर, जिस पर व्यंजन का नाम और मूल स्थान लिखा है; हर क्षेत्र से 12 या ज़्यादा | MIT, vnlogos के लिए बनाए गए |
 | [लाइन आइकन](https://vnlogos.com/hi/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` में 24 px SVG: 31 प्रांतों में से हर एक के 16 या ज़्यादा, एक Tết सेट और 12 वाद्य यंत्र; Iconify सेट के रूप में भी | MIT, vnlogos के लिए बनाए गए |
-| [टेक लोगो](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,039<!-- /n --> | रंगीन SVG, ज़्यादातर एक रंग में भी, कुछ डार्क पृष्ठभूमि के लिए; 29 समूहों में | हर कंपनी या प्रोजेक्ट का ट्रेडमार्क |
+| [टेक लोगो](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,169<!-- /n --> | रंगीन SVG, ज़्यादातर एक रंग में भी, कुछ डार्क पृष्ठभूमि के लिए; 29 समूहों में | हर कंपनी या प्रोजेक्ट का ट्रेडमार्क |
 | [विरासत](https://vnlogos.com/hi/heritage/) | 31 पैक | हर प्रांत के पूरे रंगों वाले चित्रित आइकन और मुहरें; यह पेड कलेक्शन है और इस रिपॉज़िटरी में नहीं है | व्यावसायिक लाइसेंस |
 
 हर कलेक्शन, उसके सभी लोगो के साथ: [docs/gallery.md](../gallery.md)। हर कलेक्शन कैसे बनता है और कैसे इस्तेमाल होता है: [docs/collections.md](../collections.md)।

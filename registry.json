@@ -88,6 +88,18 @@
       ]
     },
     {
+      "name": "aave",
+      "type": "registry:component",
+      "title": "Aave logo",
+      "description": "Aave (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/aave.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "abb",
       "type": "registry:component",
       "title": "ABBANK logo",
@@ -1334,6 +1346,18 @@
       ]
     },
     {
+      "name": "arbitrum",
+      "type": "registry:component",
+      "title": "Arbitrum logo",
+      "description": "Arbitrum (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/arbitrum.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "arc",
       "type": "registry:component",
       "title": "Arc logo",
@@ -1490,6 +1514,18 @@
       ]
     },
     {
+      "name": "aster",
+      "type": "registry:component",
+      "title": "Aster logo",
+      "description": "Aster (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/aster.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "astro",
       "type": "registry:component",
       "title": "Astro logo",
@@ -1617,6 +1653,18 @@
       "files": [
         {
           "path": "registry/ava.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "avalanche",
+      "type": "registry:component",
+      "title": "Avalanche logo",
+      "description": "Avalanche (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/avalanche.tsx",
           "type": "registry:component"
         }
       ]
@@ -2702,6 +2750,18 @@
       ]
     },
     {
+      "name": "beldex",
+      "type": "registry:component",
+      "title": "Beldex logo",
+      "description": "Beldex (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/beldex.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ben-nha-rong-icon",
       "type": "registry:component",
       "title": "Bến Nhà Rồng line icon",
@@ -2745,6 +2805,18 @@
       "files": [
         {
           "path": "registry/better-stack.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bfusd",
+      "type": "registry:component",
+      "title": "BFUSD logo",
+      "description": "BFUSD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bfusd.tsx",
           "type": "registry:component"
         }
       ]
@@ -2954,6 +3026,30 @@
       ]
     },
     {
+      "name": "bitcoin-cash",
+      "type": "registry:component",
+      "title": "Bitcoin Cash logo",
+      "description": "Bitcoin Cash (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bitcoin-cash.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bitget",
+      "type": "registry:component",
+      "title": "Bitget Token logo",
+      "description": "Bitget Token (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bitget.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bitis",
       "type": "registry:component",
       "title": "Biti's logo",
@@ -2978,6 +3074,30 @@
       ]
     },
     {
+      "name": "bittensor",
+      "type": "registry:component",
+      "title": "Bittensor logo",
+      "description": "Bittensor (web3) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bittensor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bittorrent",
+      "type": "registry:component",
+      "title": "BitTorrent logo",
+      "description": "BitTorrent (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bittorrent.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bitwarden",
       "type": "registry:component",
       "title": "Bitwarden logo",
@@ -2985,6 +3105,18 @@
       "files": [
         {
           "path": "registry/bitwarden.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bitway",
+      "type": "registry:component",
+      "title": "Bitway logo",
+      "description": "Bitway (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bitway.tsx",
           "type": "registry:component"
         }
       ]
@@ -3057,6 +3189,18 @@
       "files": [
         {
           "path": "registry/bmw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "bnb",
+      "type": "registry:component",
+      "title": "BNB logo",
+      "description": "BNB (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bnb.tsx",
           "type": "registry:component"
         }
       ]
@@ -3945,6 +4089,18 @@
       "files": [
         {
           "path": "registry/canon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "canton",
+      "type": "registry:component",
+      "title": "Canton logo",
+      "description": "Canton (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/canton.tsx",
           "type": "registry:component"
         }
       ]
@@ -5906,6 +6062,18 @@
       ]
     },
     {
+      "name": "cosmos",
+      "type": "registry:component",
+      "title": "Cosmos Hub logo",
+      "description": "Cosmos Hub (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/cosmos.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "costco",
       "type": "registry:component",
       "title": "Costco logo",
@@ -6081,6 +6249,18 @@
       "files": [
         {
           "path": "registry/crescent-mall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cronos",
+      "type": "registry:component",
+      "title": "Cronos logo",
+      "description": "Cronos (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/cronos.tsx",
           "type": "registry:component"
         }
       ]
@@ -6333,6 +6513,18 @@
       "files": [
         {
           "path": "registry/dac-khu-con-co-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dai",
+      "type": "registry:component",
+      "title": "Dai logo",
+      "description": "Dai (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/dai.tsx",
           "type": "registry:component"
         }
       ]
@@ -6633,6 +6825,18 @@
       "files": [
         {
           "path": "registry/dart.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dash",
+      "type": "registry:component",
+      "title": "Dash logo",
+      "description": "Dash (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/dash.tsx",
           "type": "registry:component"
         }
       ]
@@ -8666,6 +8870,30 @@
       ]
     },
     {
+      "name": "ethena",
+      "type": "registry:component",
+      "title": "Ethena logo",
+      "description": "Ethena (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ethena.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ether-fi",
+      "type": "registry:component",
+      "title": "ether.fi logo",
+      "description": "ether.fi (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ether-fi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ethereum",
       "type": "registry:component",
       "title": "Ethereum logo",
@@ -8678,6 +8906,18 @@
       ]
     },
     {
+      "name": "ethereum-classic",
+      "type": "registry:component",
+      "title": "Ethereum Classic logo",
+      "description": "Ethereum Classic (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ethereum-classic.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "ethers",
       "type": "registry:component",
       "title": "Ethers logo",
@@ -8685,6 +8925,30 @@
       "files": [
         {
           "path": "registry/ethers.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "eurc",
+      "type": "registry:component",
+      "title": "EURC logo",
+      "description": "EURC (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/eurc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "eurcv",
+      "type": "registry:component",
+      "title": "EUR CoinVertible logo",
+      "description": "EUR CoinVertible (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/eurcv.tsx",
           "type": "registry:component"
         }
       ]
@@ -8829,6 +9093,18 @@
       "files": [
         {
           "path": "registry/faker.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "falcon-usd",
+      "type": "registry:component",
+      "title": "Falcon USD logo",
+      "description": "Falcon USD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/falcon-usd.tsx",
           "type": "registry:component"
         }
       ]
@@ -8990,6 +9266,18 @@
       ]
     },
     {
+      "name": "filecoin",
+      "type": "registry:component",
+      "title": "Filecoin logo",
+      "description": "Filecoin (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/filecoin.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "firebase",
       "type": "registry:component",
       "title": "Firebase logo",
@@ -9021,6 +9309,18 @@
       "files": [
         {
           "path": "registry/fitbit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flare",
+      "type": "registry:component",
+      "title": "Flare logo",
+      "description": "Flare (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/flare.tsx",
           "type": "registry:component"
         }
       ]
@@ -9494,6 +9794,18 @@
       ]
     },
     {
+      "name": "gate",
+      "type": "registry:component",
+      "title": "Gate logo",
+      "description": "Gate (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/gate.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "gatsby",
       "type": "registry:component",
       "title": "Gatsby logo",
@@ -9609,6 +9921,18 @@
       "files": [
         {
           "path": "registry/ghn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "gho",
+      "type": "registry:component",
+      "title": "GHO logo",
+      "description": "GHO (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/gho.tsx",
           "type": "registry:component"
         }
       ]
@@ -10610,6 +10934,18 @@
       ]
     },
     {
+      "name": "gram",
+      "type": "registry:component",
+      "title": "Gram logo",
+      "description": "Gram (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/gram.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "graphql",
       "type": "registry:component",
       "title": "GraphQL logo",
@@ -11445,6 +11781,18 @@
       "files": [
         {
           "path": "registry/heap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "hedera",
+      "type": "registry:component",
+      "title": "Hedera logo",
+      "description": "Hedera (web3) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/hedera.tsx",
           "type": "registry:component"
         }
       ]
@@ -12386,6 +12734,18 @@
       ]
     },
     {
+      "name": "htx-dao",
+      "type": "registry:component",
+      "title": "HTX DAO logo",
+      "description": "HTX DAO (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/htx-dao.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "hu-tieu-nam-vang",
       "type": "registry:component",
       "title": "Hủ tiếu Nam Vang icon",
@@ -12734,6 +13094,18 @@
       ]
     },
     {
+      "name": "hyperliquid",
+      "type": "registry:component",
+      "title": "Hyperliquid logo",
+      "description": "Hyperliquid (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/hyperliquid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "hyundai",
       "type": "registry:component",
       "title": "Hyundai logo",
@@ -12957,6 +13329,18 @@
       "files": [
         {
           "path": "registry/influxdb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "injective",
+      "type": "registry:component",
+      "title": "Injective logo",
+      "description": "Injective (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/injective.tsx",
           "type": "registry:component"
         }
       ]
@@ -13562,6 +13946,18 @@
       ]
     },
     {
+      "name": "jupiter",
+      "type": "registry:component",
+      "title": "Jupiter logo",
+      "description": "Jupiter (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/jupiter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "jupyter",
       "type": "registry:component",
       "title": "Jupyter logo",
@@ -13569,6 +13965,18 @@
       "files": [
         {
           "path": "registry/jupyter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "just-token",
+      "type": "registry:component",
+      "title": "JUST logo",
+      "description": "JUST (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/just-token.tsx",
           "type": "registry:component"
         }
       ]
@@ -13701,6 +14109,18 @@
       "files": [
         {
           "path": "registry/karofi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "kaspa",
+      "type": "registry:component",
+      "title": "Kaspa logo",
+      "description": "Kaspa (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/kaspa.tsx",
           "type": "registry:component"
         }
       ]
@@ -14414,6 +14834,18 @@
       ]
     },
     {
+      "name": "kucoin",
+      "type": "registry:component",
+      "title": "KuCoin logo",
+      "description": "KuCoin (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/kucoin.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "la-hu-pa-u-icon",
       "type": "registry:component",
       "title": "Khăn tua La Hủ line icon",
@@ -14702,6 +15134,18 @@
       ]
     },
     {
+      "name": "layerzero",
+      "type": "registry:component",
+      "title": "LayerZero logo",
+      "description": "LayerZero (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/layerzero.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "lazada",
       "type": "registry:component",
       "title": "Lazada logo",
@@ -14841,6 +15285,18 @@
       "files": [
         {
           "path": "registry/lenovo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "leo-token",
+      "type": "registry:component",
+      "title": "LEO Token logo",
+      "description": "LEO Token (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/leo-token.tsx",
           "type": "registry:component"
         }
       ]
@@ -14997,6 +15453,18 @@
       "files": [
         {
           "path": "registry/lider.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "lighter",
+      "type": "registry:component",
+      "title": "Lighter logo",
+      "description": "Lighter (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/lighter.tsx",
           "type": "registry:component"
         }
       ]
@@ -15710,6 +16178,18 @@
       ]
     },
     {
+      "name": "mantle",
+      "type": "registry:component",
+      "title": "Mantle logo",
+      "description": "Mantle (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/mantle.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "manulife-vietnam",
       "type": "registry:component",
       "title": "Manulife Việt Nam logo",
@@ -16238,6 +16718,18 @@
       ]
     },
     {
+      "name": "memecore",
+      "type": "registry:component",
+      "title": "MemeCore logo",
+      "description": "MemeCore (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/memecore.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "memgraph",
       "type": "registry:component",
       "title": "Memgraph logo",
@@ -16617,6 +17109,18 @@
       "files": [
         {
           "path": "registry/midjourney.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "midnight",
+      "type": "registry:component",
+      "title": "Midnight logo",
+      "description": "Midnight (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/midnight.tsx",
           "type": "registry:component"
         }
       ]
@@ -17138,6 +17642,18 @@
       ]
     },
     {
+      "name": "morpho",
+      "type": "registry:component",
+      "title": "Morpho logo",
+      "description": "Morpho (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/morpho.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "motorola",
       "type": "registry:component",
       "title": "Motorola logo",
@@ -17534,6 +18050,18 @@
       ]
     },
     {
+      "name": "near",
+      "type": "registry:component",
+      "title": "NEAR Protocol logo",
+      "description": "NEAR Protocol (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/near.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "nem",
       "type": "registry:component",
       "title": "NEM logo",
@@ -17733,6 +18261,18 @@
       "files": [
         {
           "path": "registry/newtecons.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "nexo",
+      "type": "registry:component",
+      "title": "NEXO logo",
+      "description": "NEXO (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/nexo.tsx",
           "type": "registry:component"
         }
       ]
@@ -18782,6 +19322,18 @@
       ]
     },
     {
+      "name": "okb",
+      "type": "registry:component",
+      "title": "OKB logo",
+      "description": "OKB (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/okb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "okta",
       "type": "registry:component",
       "title": "Okta logo",
@@ -18801,6 +19353,18 @@
       "files": [
         {
           "path": "registry/ollama.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "ondo",
+      "type": "registry:component",
+      "title": "Ondo logo",
+      "description": "Ondo (web3) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/ondo.tsx",
           "type": "registry:component"
         }
       ]
@@ -18861,6 +19425,18 @@
       "files": [
         {
           "path": "registry/ong-do-cau-doi-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "open-usd",
+      "type": "registry:component",
+      "title": "Open USD logo",
+      "description": "Open USD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/open-usd.tsx",
           "type": "registry:component"
         }
       ]
@@ -19298,6 +19874,18 @@
       ]
     },
     {
+      "name": "pancakeswap",
+      "type": "registry:component",
+      "title": "PancakeSwap logo",
+      "description": "PancakeSwap (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pancakeswap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "pandacss",
       "type": "registry:component",
       "title": "Panda logo",
@@ -19430,6 +20018,18 @@
       ]
     },
     {
+      "name": "pax-gold",
+      "type": "registry:component",
+      "title": "PAX Gold logo",
+      "description": "PAX Gold (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pax-gold.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "payload",
       "type": "registry:component",
       "title": "Payload logo",
@@ -19502,6 +20102,18 @@
       ]
     },
     {
+      "name": "pearl",
+      "type": "registry:component",
+      "title": "Pearl logo",
+      "description": "Pearl (web3) logo as SVG, in colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pearl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "peerlist",
       "type": "registry:component",
       "title": "Peerlist logo",
@@ -19521,6 +20133,18 @@
       "files": [
         {
           "path": "registry/penpot.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pepe",
+      "type": "registry:component",
+      "title": "Pepe logo",
+      "description": "Pepe (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pepe.tsx",
           "type": "registry:component"
         }
       ]
@@ -19874,6 +20498,18 @@
       ]
     },
     {
+      "name": "pi-network",
+      "type": "registry:component",
+      "title": "Pi Network logo",
+      "description": "Pi Network (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pi-network.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "piaggio",
       "type": "registry:component",
       "title": "Piaggio logo",
@@ -19905,6 +20541,18 @@
       "files": [
         {
           "path": "registry/pico-css.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pieverse",
+      "type": "registry:component",
+      "title": "Pieverse logo",
+      "description": "Pieverse (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pieverse.tsx",
           "type": "registry:component"
         }
       ]
@@ -20234,6 +20882,18 @@
       ]
     },
     {
+      "name": "polkadot",
+      "type": "registry:component",
+      "title": "Polkadot logo",
+      "description": "Polkadot (web3) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/polkadot.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "polygon",
       "type": "registry:component",
       "title": "Polygon logo",
@@ -20534,6 +21194,18 @@
       ]
     },
     {
+      "name": "provenance",
+      "type": "registry:component",
+      "title": "Provenance Blockchain logo",
+      "description": "Provenance Blockchain (web3) logo as SVG, in colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/provenance.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "prudential-vietnam",
       "type": "registry:component",
       "title": "Prudential Việt Nam logo",
@@ -20601,6 +21273,18 @@
       "files": [
         {
           "path": "registry/puma.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "pump-fun",
+      "type": "registry:component",
+      "title": "Pump.fun logo",
+      "description": "Pump.fun (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pump-fun.tsx",
           "type": "registry:component"
         }
       ]
@@ -20846,6 +21530,18 @@
       ]
     },
     {
+      "name": "pyusd",
+      "type": "registry:component",
+      "title": "PayPal USD logo",
+      "description": "PayPal USD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/pyusd.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "qatar-airways",
       "type": "registry:component",
       "title": "Qatar Airways logo",
@@ -20925,6 +21621,18 @@
       "files": [
         {
           "path": "registry/quang-binh-quan-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quant",
+      "type": "registry:component",
+      "title": "Quant logo",
+      "description": "Quant (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/quant.tsx",
           "type": "registry:component"
         }
       ]
@@ -21057,6 +21765,18 @@
       "files": [
         {
           "path": "registry/railway.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rain-token",
+      "type": "registry:component",
+      "title": "Rain logo",
+      "description": "Rain (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/rain-token.tsx",
           "type": "registry:component"
         }
       ]
@@ -21398,6 +22118,18 @@
       ]
     },
     {
+      "name": "render-network",
+      "type": "registry:component",
+      "title": "Render Network logo",
+      "description": "Render Network (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/render-network.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "renovatebot",
       "type": "registry:component",
       "title": "Renovate logo",
@@ -21585,6 +22317,18 @@
       "files": [
         {
           "path": "registry/riu-tay-roc-tung-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "rlusd",
+      "type": "registry:component",
+      "title": "Ripple USD logo",
+      "description": "Ripple USD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/rlusd.tsx",
           "type": "registry:component"
         }
       ]
@@ -22454,6 +23198,18 @@
       ]
     },
     {
+      "name": "shiba-inu",
+      "type": "registry:component",
+      "title": "Shiba Inu logo",
+      "description": "Shiba Inu (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/shiba-inu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "shinhan",
       "type": "registry:component",
       "title": "Shinhan Bank logo",
@@ -22682,6 +23438,18 @@
       ]
     },
     {
+      "name": "sky-protocol",
+      "type": "registry:component",
+      "title": "Sky Protocol logo",
+      "description": "Sky Protocol (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sky-protocol.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "skype",
       "type": "registry:component",
       "title": "Skype logo",
@@ -22809,6 +23577,18 @@
       "files": [
         {
           "path": "registry/socket-io.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sofiusd",
+      "type": "registry:component",
+      "title": "SoFiUSD logo",
+      "description": "SoFiUSD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sofiusd.tsx",
           "type": "registry:component"
         }
       ]
@@ -23198,6 +23978,18 @@
       ]
     },
     {
+      "name": "starknet",
+      "type": "registry:component",
+      "title": "Starknet logo",
+      "description": "Starknet (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/starknet.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "statuspage",
       "type": "registry:component",
       "title": "Statuspage logo",
@@ -23241,6 +24033,18 @@
       "files": [
         {
           "path": "registry/steam-deck.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "stellar",
+      "type": "registry:component",
+      "title": "Stellar logo",
+      "description": "Stellar (web3) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/stellar.tsx",
           "type": "registry:component"
         }
       ]
@@ -23493,6 +24297,18 @@
       "files": [
         {
           "path": "registry/subway.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "sui",
+      "type": "registry:component",
+      "title": "Sui logo",
+      "description": "Sui (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sui.tsx",
           "type": "registry:component"
         }
       ]
@@ -24249,6 +25065,18 @@
       "files": [
         {
           "path": "registry/tether.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tether-gold",
+      "type": "registry:component",
+      "title": "Tether Gold logo",
+      "description": "Tether Gold (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/tether-gold.tsx",
           "type": "registry:component"
         }
       ]
@@ -25562,6 +26390,18 @@
       ]
     },
     {
+      "name": "tron",
+      "type": "registry:component",
+      "title": "TRON logo",
+      "description": "TRON (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/tron.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "trong-binh-an-tan-tru-icon",
       "type": "registry:component",
       "title": "Trống Bình An line icon",
@@ -25869,6 +26709,18 @@
       "files": [
         {
           "path": "registry/turso.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tusd",
+      "type": "registry:component",
+      "title": "TrueUSD logo",
+      "description": "TrueUSD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/tusd.tsx",
           "type": "registry:component"
         }
       ]
@@ -26198,6 +27050,30 @@
       ]
     },
     {
+      "name": "uniswap",
+      "type": "registry:component",
+      "title": "Uniswap logo",
+      "description": "Uniswap (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/uniswap.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "united-stables",
+      "type": "registry:component",
+      "title": "United Stables logo",
+      "description": "United Stables (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/united-stables.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "unity",
       "type": "registry:component",
       "title": "Unity logo",
@@ -26301,6 +27177,102 @@
       "files": [
         {
           "path": "registry/uptime-kuma.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usd0",
+      "type": "registry:component",
+      "title": "Usual USD logo",
+      "description": "Usual USD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usd0.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usd1",
+      "type": "registry:component",
+      "title": "USD1 logo",
+      "description": "USD1 (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usd1.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usdc",
+      "type": "registry:component",
+      "title": "USDC logo",
+      "description": "USDC (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usdc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usdd",
+      "type": "registry:component",
+      "title": "USDD logo",
+      "description": "USDD (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usdd.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usde",
+      "type": "registry:component",
+      "title": "Ethena USDe logo",
+      "description": "Ethena USDe (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usde.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usdg",
+      "type": "registry:component",
+      "title": "Global Dollar logo",
+      "description": "Global Dollar (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usdg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usdgo",
+      "type": "registry:component",
+      "title": "USDGO logo",
+      "description": "USDGO (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usdgo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usds",
+      "type": "registry:component",
+      "title": "USDS logo",
+      "description": "USDS (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/usds.tsx",
           "type": "registry:component"
         }
       ]
@@ -26637,6 +27609,30 @@
       "files": [
         {
           "path": "registry/vdsc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vechain",
+      "type": "registry:component",
+      "title": "VeChain logo",
+      "description": "VeChain (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vechain.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "venice",
+      "type": "registry:component",
+      "title": "Venice Token logo",
+      "description": "Venice Token (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/venice.tsx",
           "type": "registry:component"
         }
       ]
@@ -28166,6 +29162,18 @@
       ]
     },
     {
+      "name": "whitebit",
+      "type": "registry:component",
+      "title": "WhiteBIT Coin logo",
+      "description": "WhiteBIT Coin (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/whitebit.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "windi-css",
       "type": "registry:component",
       "title": "Windi CSS logo",
@@ -28281,6 +29289,18 @@
       "files": [
         {
           "path": "registry/workos.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "worldcoin",
+      "type": "registry:component",
+      "title": "Worldcoin logo",
+      "description": "Worldcoin (web3) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/worldcoin.tsx",
           "type": "registry:component"
         }
       ]
@@ -28430,6 +29450,18 @@
       ]
     },
     {
+      "name": "xdc",
+      "type": "registry:component",
+      "title": "XDC Network logo",
+      "description": "XDC Network (web3) logo as SVG, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/xdc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "xiaomi",
       "type": "registry:component",
       "title": "Xiaomi logo",
@@ -28469,7 +29501,7 @@
       "name": "xrp",
       "type": "registry:component",
       "title": "XRP logo",
-      "description": "XRP (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "XRP (web3) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/xrp.tsx",
@@ -28713,6 +29745,18 @@
       "files": [
         {
           "path": "registry/zara.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zcash",
+      "type": "registry:component",
+      "title": "Zcash logo",
+      "description": "Zcash (web3) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/zcash.tsx",
           "type": "registry:component"
         }
       ]

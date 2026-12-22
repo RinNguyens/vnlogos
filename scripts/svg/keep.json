@@ -31,6 +31,10 @@
     "hash": "7bd4b98899f20a15",
     "why": "AppKit draws it differently after SVGO"
   },
+  "logos/tech/morpho.svg": {
+    "hash": "3a1c2dc7e74770a3",
+    "why": "AppKit draws it differently after SVGO"
+  },
   "logos/tech/wouter-mono.svg": {
     "hash": "9413b94e7d666426",
     "why": "AppKit draws it differently after SVGO"
