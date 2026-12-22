@@ -95,7 +95,9 @@ async function checkout(req, env, url) {
     }),
   });
   const data = await res.json().catch(() => null);
-  if (!res.ok || !/^https:\/\//.test(data?.url || "")) {
+  // The stand-in of scripts/polar-dev.mjs is plain http; POLAR_API is only ever set in development.
+  const web = env.POLAR_API ? /^https?:\/\// : /^https:\/\//;
+  if (!res.ok || !web.test(data?.url || "")) {
     console.error("polar checkout", res.status, JSON.stringify(data)?.slice(0, 500));
     return fail(502, "polar");
   }

@@ -424,6 +424,11 @@ npx wrangler@4 secret put POLAR_WEBHOOK_SECRET     # whsec_…
 npx wrangler@4 secret put POLAR_PRODUCT_HERITAGE   # the product's id
 ```
 
+To try it on this machine with no Polar account, copy the values listed at the top of
+`scripts/polar-dev.mjs` into `.dev.vars` and run `npm run polar:dev` next to `wrangler dev` and `pnpm dev`:
+a stand-in for Polar with a page to pay, fail or walk away, and the signed webhook. Both kinds can be
+opened there; the rule about `POLAR_PRODUCT_SPONSOR` is for the real site.
+
 To try it on Polar's sandbox, put the sandbox's values in `.dev.vars` with
 `POLAR_API=https://sandbox-api.polar.sh`, and run `wrangler dev --var AUTH_ORIGIN:http://localhost:3000`, so
 Polar sends the buyer back to the dev server.
