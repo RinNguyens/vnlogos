@@ -4,6 +4,7 @@
 // /api/match with its keys, batches, limits, usage, scrubbed misses and the owner's /stats/match/ view,
 // /api/address with its search, lists, ward, check, strict input, CORS, limits, use per key and edge
 // cache, /api/open.json, the public numbers of /open/ (shape, caching, and that nothing private comes out),
+// orders paid on Polar (worker/polar.js: the checkout, its webhook, and the way back to the order page),
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
 // every parameter, escaping and caching; and /r/<name>.json, shadcn registry items read from their shard
 // (worker/registry-shards.js).
@@ -1029,6 +1030,127 @@ test("/api/order: a launch offer shows until when it holds, then the plain card 
   const off = (await get()).sponsor;
   assert.deepEqual([off.promo, off.days, off.lapsed, off.promoUntil], [null, offer.card.days, true, null]);
 });
+
+// ---------- Polar: the same orders paid by card (worker/polar.js) ----------
+
+const POLAR = { POLAR_TOKEN: "polar-test", POLAR_PRODUCT_HERITAGE: "prod-heritage", POLAR_WEBHOOK_SECRET: `whsec_${Buffer.from("a webhook key").toString("base64")}` };
+const CHECKOUT = "11111111-2222-3333-4444-555555555555";
+
+/** Runs `fn` with fetch answered by a stand-in for Polar: `calls` is what it was asked, `checkouts` what it knows by id. */
+async function withPolar(fn) {
+  const real = globalThis.fetch, calls = [], checkouts = {};
+  globalThis.fetch = async (u, init = {}) => {
+    const url = new URL(u);
+    calls.push({ url, init, body: init.body ? JSON.parse(init.body) : null });
+    assert.equal(url.origin, "https://api.polar.sh");
+    if (init.method === "POST") return Response.json({ id: CHECKOUT, url: "https://polar.sh/checkout/x", status: "open" }, { status: 201 });
+    const c = checkouts[url.pathname.split("/").pop()];
+    return c ? Response.json(c) : Response.json({}, { status: 404 });
+  };
+  try { return await fn({ calls, checkouts }); } finally { globalThis.fetch = real; }
+}
+/** One request to the whole Worker, waiting for what it left for after the reply. */
+async function full(env, path, init) {
+  const later = [];
+  const res = await worker.fetch(new Request(SITE + path, init), env, { waitUntil: (p) => later.push(p) });
+  await Promise.all(later);
+  return res;
+}
+const jsonPost = (body, origin = SITE) => ({ method: "POST", headers: { origin, "content-type": "application/json" }, body: JSON.stringify(body) });
+const packOrder = async (env, body = { tier: "commercial" }) => (await full(env, "/api/heritage/order", jsonPost({ lang: "vi", ...BUYER, ...body }))).json();
+function hook(env, data, { type = "order.paid", at = Math.floor(Date.now() / 1000), key = "a webhook key" } = {}) {
+  const body = JSON.stringify({ type, data });
+  const mac = createHmac("sha256", key).update(`evt_1.${at}.${body}`).digest("base64");
+  return full(env, "/hooks/polar", { method: "POST", headers: { "webhook-id": "evt_1", "webhook-timestamp": String(at), "webhook-signature": `v1,${mac}` }, body });
+}
+const paidOnPolar = (order, over = {}) => ({ checkout_id: CHECKOUT, product_id: "prod-heritage", currency: "vnd", total_amount: order.amount, metadata: { code: order.code }, ...over });
+const viewOf = async (env, o, more = "") => (await full(env, `/api/order?code=${o.code}&t=${o.token}${more}`)).json();
+
+test("polar: closed until its token and the kind's product are set", async () => {
+  const off = fresh();
+  assert.deepEqual((await (await full(off, "/api/order/methods")).json()).polar, { heritage: false, sponsor: false });
+  const env = fresh(POLAR);
+  assert.deepEqual((await (await full(env, "/api/order/methods")).json()).polar, { heritage: true, sponsor: false });
+  const { order } = await newOrder(env);
+  assert.equal((await viewOf(env, order)).polar, false);
+  await withPolar(async ({ calls }) => {
+    const res = await full(env, "/api/order/polar", jsonPost({ code: order.code, t: order.token }));
+    assert.deepEqual([res.status, (await res.json()).error], [409, "unavailable"]);
+    assert.equal(calls.length, 0, "Polar is never asked to sell a sponsor card");
+  });
+});
+
+test("polar: a checkout priced by the server, for the holder of the order's token", () => withPolar(async ({ calls }) => {
+  const env = fresh(POLAR);
+  const [a, b] = pro.editions.map((e) => e.id);
+  const o = await packOrder(env, { items: [{ tier: "personal", edition: a }, { tier: "personal", edition: b }] });
+  const res = await full(env, "/api/order/polar", jsonPost({ code: o.code, t: o.token, amount: 1 }));
+  assert.deepEqual([res.status, await res.json()], [200, { url: "https://polar.sh/checkout/x" }]);
+  const { body, init } = calls[0];
+  assert.equal(init.headers.authorization, "Bearer polar-test");
+  assert.equal(init.headers["polar-version"], "2026-10");
+  assert.deepEqual(body.prices["prod-heritage"].map((p) => [p.price_currency, p.price_amount]), [["vnd", o.amount], ["usd", 600]]);
+  assert.deepEqual(body.metadata, { code: o.code });
+  assert.equal(body.allow_discount_codes, false);
+  assert.ok(body.success_url.startsWith(`${SITE}/vi/order/?code=${o.code}&t=${o.token}`) && body.success_url.endsWith("checkout_id={CHECKOUT_ID}"));
+
+  assert.equal((await full(env, "/api/order/polar", jsonPost({ code: o.code, t: "0".repeat(32) }))).status, 404);
+  assert.equal((await full(env, "/api/order/polar", jsonPost({ code: o.code, t: o.token }, "https://evil.example"))).status, 403);
+  await pay(env, o);
+  assert.equal((await full(env, "/api/order/polar", jsonPost({ code: o.code, t: o.token }))).status, 409, "paid already");
+  assert.equal(calls.length, 1);
+}));
+
+test("polar: the webhook pays the order once; a second payment is mailed to the owner", async () => {
+  const env = fresh({ ...POLAR, STATS_DEV: "1" });
+  const o = await packOrder(env);
+  assert.equal((await hook(env, paidOnPolar(o))).status, 200);
+  assert.deepEqual([row(env, "orders", o.code).status, row(env, "orders", o.code).polar], ["paid", CHECKOUT]);
+  assert.equal((await viewOf(env, o)).via, "polar");
+  assert.equal((await (await full(env, "/stats/orders/api")).json()).orders[0].via, "polar");
+  assert.deepEqual(env.revenue.map((r) => [r.provider, r.eventId]), [["polar", `polar-${o.code}`]]);
+  const mails = env.mails.length;
+  assert.equal((await hook(env, paidOnPolar(o))).status, 200, "Polar tells it again");
+  assert.equal(env.mails.length, mails);
+  await hook(env, paidOnPolar(o, { checkout_id: "another" }));
+  assert.match(env.mails.at(-1).subject, /trả hai lần/);
+  assert.equal(env.revenue.length, 1);
+});
+
+test("polar: a webhook that is forged, old, short or for something else pays nothing", async () => {
+  const env = fresh(POLAR);
+  const o = await packOrder(env);
+  const pending = () => assert.equal(row(env, "orders", o.code).status, "pending");
+  assert.equal((await hook(env, paidOnPolar(o), { key: "wrong" })).status, 403);
+  assert.equal((await hook(env, paidOnPolar(o), { at: Math.floor(Date.now() / 1000) - 600 })).status, 403);
+  assert.equal((await hook(env, paidOnPolar(o), { type: "order.created" })).status, 200);
+  pending();
+  for (const bad of [{ total_amount: o.amount - 1 }, { total_amount: undefined }, { currency: "eur" }, { product_id: "other" }]) {
+    assert.equal((await hook(env, paidOnPolar(o, bad))).status, 200);
+    pending();
+    assert.match(env.mails.at(-1).subject, /thu sai/);
+  }
+  const mails = env.mails.length;
+  await hook(env, paidOnPolar(o, { metadata: {} }));
+  assert.equal(env.mails.length, mails, "an old checkout link, not an order from here");
+  assert.equal((await hook(env, paidOnPolar(o, { currency: "usd", total_amount: 1540 }))).status, 200);
+  assert.equal(row(env, "orders", o.code).status, "paid", "in dollars, with tax on top");
+});
+
+test("polar: back on the order page, a succeeded checkout pays its own order only", () => withPolar(async ({ checkouts }) => {
+  const env = fresh(POLAR);
+  const o = await packOrder(env), other = await packOrder(env);
+  const back = (order) => viewOf(env, order, `&checkout=${CHECKOUT}`);
+  assert.equal((await back(o)).checkout, "missing");
+  checkouts[CHECKOUT] = { id: CHECKOUT, status: "confirmed", ...paidOnPolar(o) };
+  assert.deepEqual([(await back(o)).status, (await back(o)).checkout], ["pending", "confirmed"]);
+  checkouts[CHECKOUT].status = "succeeded";
+  assert.deepEqual([(await back(other)).status, (await back(other)).checkout], ["pending", "missing"], "someone else's checkout");
+  assert.deepEqual([(await back(o)).status, (await back(o)).via], ["paid", "polar"]);
+  const mails = env.mails.length;
+  await hook(env, paidOnPolar(o));
+  assert.equal(env.mails.length, mails, "the webhook that follows changes nothing");
+}));
 
 // ---------- worker/index.js: the counter and the stats sign-in ----------
 

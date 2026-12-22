@@ -148,6 +148,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node scripts/build.mjs && node scripts/test.mjs && node --test scripts/test-address.mjs scripts/test-public-json.mjs action/test/report.test.mjs",
+    "polar:dev": "node scripts/polar-dev.mjs",
     "test:worker": "node scripts/build.mjs && node --test scripts/test-worker.mjs",
     "test:qr": "node scripts/build.mjs && node --test scripts/test-vietqr.mjs",
     "test:address": "node scripts/build.mjs && node --test scripts/test-address.mjs",

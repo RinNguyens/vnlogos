@@ -1,7 +1,8 @@
-// /heritage/pay/: the Di sản cart, paid by VietQR. Lists what is in the cart (Personal provinces, or one
+// /heritage/pay/: the Di sản cart, paid by VietQR or on Polar. Lists what is in the cart (Personal provinces, or one
 // tier that opens every province; @/lib/heritage-cart), asks the buyer's name and email, makes one order
 // for all of it (one payment code and QR) and sends the buyer to the order page (/order/), which shows
-// the QR and waits for the owner to confirm the transfer on /stats/orders/. Once paid, this page lists
+// the QR and waits for the owner to confirm the transfer on /stats/orders/; with Polar picked, the buyer
+// goes straight to its checkout and comes back to the order page. Once paid, this page lists
 // the zips to download.
 //   ?tier=personal&e=<id>[,<id>…], ?tier=commercial   links from before the cart, and "start over" on the
 //                                              order page: put that in the cart, then show it
@@ -13,6 +14,7 @@ import { ArrowLeftIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, DownloadIco
 import { useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
+import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { CartFlow } from "@/components/site/heritage-motion"
 import { openSignIn } from "@/components/site/account"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
@@ -22,6 +24,7 @@ import {
 } from "@/lib/heritage-api"
 import { owns, refreshLibrary, useLibrary, useMe } from "@/lib/account"
 import { cart, count, linesOf, total, useCart } from "@/lib/heritage-cart"
+import { goToPolar } from "@/lib/order-api"
 import { href, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -32,7 +35,7 @@ export const Route = createFileRoute("/{-$lang}/heritage/pay")({
     return seo({
       lang: vi ? "vi" : "en", path: "heritage/pay/", noindex: true,
       title: vi ? "Giỏ Di sản và thanh toán · vnlogos" : "Heritage cart and payment · vnlogos",
-      description: vi ? "Quét VietQR một lần cho cả giỏ bộ icon Di sản, tải về khi khoản chuyển được xác nhận." : "Scan one VietQR code for the whole cart of Heritage packs, and download them once the transfer is confirmed.",
+      description: vi ? "Thanh toán một lần cho cả giỏ bộ icon Di sản, bằng VietQR hoặc Polar." : "Pay once for the whole cart of Heritage packs, by VietQR or on Polar.",
     })
   },
   component: Pay,
@@ -42,7 +45,7 @@ type Key = { code: string; token: string }
 
 function Steps({ at }: { at: 1 | 2 | 3 }) {
   const t = useT()
-  const steps = [t("Cart", "Giỏ hàng"), t("Transfer", "Chuyển khoản"), t("Download", "Tải về")]
+  const steps = [t("Cart", "Giỏ hàng"), t("Payment", "Thanh toán"), t("Download", "Tải về")]
   return (
     <ol className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
       {steps.map((s, i) => (
@@ -94,9 +97,11 @@ function Pay() {
     setDropped((d) => [...new Set([...d, ...have])])
   }, [lib, c.editions])
   const buyerMessage = useBuyerMessage()
+  const polar = usePolar("heritage")
+  const [method, setMethod] = useState<PayMethod>("qr")
   const navigate = useNavigate()
   // An unpaid order is paid on the order page: the QR, the bank details and the wait live there.
-  const toOrder = (k: Key) => navigate({ to: href(lang, "order/") as never, search: { code: k.code, t: k.token } as never, replace: true })
+  const toOrder = (k: Key, pay?: PayMethod) => navigate({ to: href(lang, "order/") as never, search: { code: k.code, t: k.token, ...(pay === "polar" ? { pay } : {}) } as never, replace: true })
 
   useEffect(() => {
     const q = new URLSearchParams(location.search)
@@ -143,7 +148,9 @@ function Pay() {
       const { token, ...o } = await createHeritageOrder(lines.map((l) => ({ tier: l.tier.id, edition: l.edition })), lang, who)
       saveHeritage(o.code, token)
       cart.clear()
-      toOrder({ code: o.code, token })
+      // Without a checkout to go to, the order page has the button to try again, and the QR.
+      if (method === "polar") await goToPolar(o.code, token).catch(() => toOrder({ code: o.code, token }, method))
+      else toOrder({ code: o.code, token })
     } catch (err) {
       const code = err instanceof ApiError ? err.code : "server"
       if (code === "name" || code === "email") setBadField(code)
@@ -253,7 +260,7 @@ function Pay() {
             <ul className="grid gap-1.5 text-[13.5px]">
               {[t("SVG and transparent PNG, with React components", "SVG, PNG nền trong suốt, kèm component React"),
                 t("The license is in every zip", "Giấy phép nằm trong mỗi file zip"),
-                t("One transfer for the whole cart", "Chuyển khoản một lần cho cả giỏ")].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
+                t("One payment for the whole cart", "Thanh toán một lần cho cả giỏ")].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
             </ul>
             {me?.user ? (
               <p className="flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px] text-muted-foreground">
@@ -268,14 +275,12 @@ function Pay() {
               </p>
             ) : null}
             <BuyerFields id="ds" value={who} onChange={(b) => { setWho(b); setBadField(null); setError("") }} invalid={badField} />
-            <p className="text-[13px] leading-relaxed text-muted-foreground">
-              {t("You get a VietQR code with the amount and a payment code filled in. Scan it with any Vietnamese bank app. Rin confirms by hand, usually within a few hours (8am–10pm, Vietnam time); the downloads then show up by themselves.",
-                "Bạn nhận một mã VietQR đã điền sẵn số tiền và mã thanh toán. Quét bằng app ngân hàng nào cũng được. Rin xác nhận bằng tay, thường trong vài giờ (8h–22h); xác nhận xong là nút tải tự hiện.")}
-            </p>
+            <PayMethodPicker value={method} onChange={(m) => { setMethod(m); setError("") }} polar={polar} />
+            <PayMethodNote method={method} />
             {error && <p id="ds-err" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">{error}</p>}
             <button disabled={busy || !lines.length} className="ds-press ds-shine flex h-11 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-50">
               {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : null}
-              {t("Get the payment code", "Lấy mã thanh toán")} <ArrowRightIcon className="size-4" aria-hidden="true" />
+              {method === "polar" ? t("Continue to Polar", "Tiếp tục với Polar") : t("Show the QR code", "Hiện mã QR")} <ArrowRightIcon className="size-4" aria-hidden="true" />
             </button>
             <p className="text-[12.5px] text-muted-foreground">
               {t(<>Not MIT: each pack allows its own range of uses. See the <SiteLink to="license/" className="underline underline-offset-2">license</SiteLink>.</>,

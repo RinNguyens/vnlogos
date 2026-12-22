@@ -2,8 +2,8 @@
 // and the audience numbers. Change them here; the page reads nothing else.
 //
 // Polar's acceptable use policy forbids donations, sponsorship and advertising, so the sponsor card
-// and gifts are paid by bank transfer (VietQR), never through Polar. The Di sản packs are paid the
-// same way since December 2026 (worker/heritage.js).
+// and gifts are paid by bank transfer (VietQR). /sponsor/pay/ has the Polar option too, closed until the
+// Worker has a product for it (POLAR_PRODUCT_SPONSOR, worker/polar.js).
 
 import offer from "./sponsor-offer.json"
 import own from "./sponsors.json"

@@ -4,6 +4,7 @@
 // the way on to what was bought (the card form, the downloads, Rin's reply to the brief).
 //
 //   GET /api/order?code=…&t=…   the order, for the holder of its token, polled while it is unpaid
+//       &checkout=<id>          back from Polar: asks Polar whether that checkout went through (worker/polar.js)
 //
 // The token is the only key, as on each kind's own page (worker/sponsor.js, commission.js,
 // heritage.js). A renewal shares its card's token, so it opens the same way. The buyer's email comes
@@ -16,6 +17,7 @@ import offer from "../web/src/content/sponsor-offer.json";
 import heritagePay from "../web/src/content/heritage-pay.json";
 import { currentUser } from "./auth.js";
 import { EDITIONS, linesOf } from "./heritage.js";
+import { polarOn, settle } from "./polar.js";
 import { BANK, fail, json, qrUrl, same } from "./orders.js";
 import { sponsorTerms } from "./sponsor.js";
 
@@ -26,9 +28,17 @@ export async function receiptRoutes(req, env, ctx, url) {
   if (!env.DB) return fail(503, "Orders are not set up on this server yet.");
   if (req.method !== "GET" && req.method !== "HEAD") return fail(405, "GET only");
   try {
-    const o = await byToken(env, url.searchParams.get("code"), url.searchParams.get("t"));
+    const key = [url.searchParams.get("code"), url.searchParams.get("t")];
+    let o = await byToken(env, ...key);
     if (!o) return fail(404, "No such order");
+    let checkout = null;
+    if (o.status === "pending" && url.searchParams.has("checkout")) {
+      checkout = await settle(req, env, ctx, o.code, url.searchParams.get("checkout"));
+      if (checkout === "succeeded") o = await byToken(env, ...key);
+    }
     const out = view(o, o.kind === "heritage" ? await linesOf(env, o) : []);
+    out.checkout = checkout;
+    out.polar = polarOn(env, out.kind);
     const u = await currentUser(req, env);
     out.account = !u ? null : o.user_id === u.id ? "mine" : o.user_id ? "other" : "none";
     return json(out);
@@ -63,6 +73,8 @@ function view(o, lines) {
   const out = {
     code: o.code, kind, status: o.status, amount: o.amount, paid: o.paid, lang: o.lang,
     created: o.created, paidAt: o.paid_at || null,
+    // How it was paid, once it is.
+    via: o.status !== "paid" ? null : o.polar ? "polar" : "vietqr",
     buyer: { name: o.name || "", email: maskEmail(o.email) },
     // The transfer: what the QR fills in. Kept on the receipt too, as where the money went.
     qr: qrUrl(o.code, o.amount), bank: BANK, content: o.code,

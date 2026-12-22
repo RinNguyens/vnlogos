@@ -20,6 +20,7 @@
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
+| `/api/order/methods`, `POST /api/order/polar`, `POST /hooks/polar` | The same orders paid on Polar (`polar.js`); see below. |
 | `/api/commission/*` | Hand-drawn sets ordered on `/commission/`, paid by VietQR through the same webhook (`commission.js`); see below. |
 
 ## Drawings kept off GitHub and npm
@@ -184,7 +185,7 @@ backlink is the wrapping link).
 
 ## Sponsor cards
 
-`sponsor.js` sells the sponsor card on `/sponsor/` without Polar (its policy forbids sponsorship).
+`sponsor.js` sells the sponsor card on `/sponsor/` by VietQR (Polar's policy forbids sponsorship; see "Polar").
 
 1. `/sponsor/pay/` asks the buyer's name and email and posts them to `POST /api/sponsor/order`: back
    come a payment code `VNL` + 6 digits, a secret token, and a VietQR image (VietQR's Quick Link,
@@ -223,7 +224,7 @@ and `npx wrangler@4 d1 execute vnlogos-sponsors --local --file worker/schema.sql
 
 Every order sold by VietQR (sponsor cards `VNL…`, hand-drawn sets `VNV…`, Di sản packs `VNH…`) asks
 the buyer's name and email before it shows the QR, keeps them on the order (`orders.name`,
-`orders.email`) and mails the owner. There is no payment provider and no webhook: the VietQR image
+`orders.email`) and mails the owner. A transfer has no payment provider and no webhook (orders paid on Polar do, below): the VietQR image
 is VietQR's free Quick Link (`img.vietqr.io`), straight to the account in `sponsor-offer.json`.
 
 `/stats/orders/`, behind the `/stats/` sign-in, is a prerendered page (`web/src/routes/stats_.orders.tsx`,
@@ -392,6 +393,45 @@ npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
 
 Locally, put the same five in `.dev.vars` and run `wrangler dev --var AUTH_ORIGIN:http://localhost:3000`,
 so the callback comes back through Vite, which proxies `/auth` too.
+
+## Polar
+
+`/heritage/pay/`, `/sponsor/pay/` and the order page `/order/` let the buyer pick VietQR or Polar
+(`web/src/components/site/pay-method.tsx`). With Polar, `polar.js` makes a checkout for the order, priced
+from the order in VND and USD, and the buyer goes to it. The order is marked paid by itself, by the
+webhook (`order.paid`) or by the order page the buyer comes back to, whichever is first. A payment that
+does not add up (wrong amount, unknown order, paid twice) is mailed to the owner and confirms nothing.
+Refunds are made on Polar by hand.
+
+Each kind opens on its own, once `POLAR_TOKEN` and its product id are set; until then its Polar option
+shows as "Chưa mở". **Leave `POLAR_PRODUCT_SPONSOR` unset**: Polar's
+[acceptable use policy](https://polar.sh/docs/merchant-of-record/acceptable-use) (read 22/12/2026) forbids
+donations, advertising and sponsorship, and human services such as the hand-drawn sets.
+
+Setup, once:
+
+1. On the database, before deploying:
+   `npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-polar.sql`
+2. On Polar, make one product "vnlogos Di sản", one-time, private, priced in USD and VND, with **no
+   benefits** (the zips come from the order page) and no checkout link. Its own price is never charged.
+3. Make an access token with `checkouts:write` and `checkouts:read`, and a webhook to
+   `https://vnlogos.com/hooks/polar`, format Raw, API version 2026-10, event `order.paid`.
+4. The secrets:
+
+```bash
+npx wrangler@4 secret put POLAR_TOKEN
+npx wrangler@4 secret put POLAR_WEBHOOK_SECRET     # whsec_…
+npx wrangler@4 secret put POLAR_PRODUCT_HERITAGE   # the product's id
+```
+
+To try it on this machine with no Polar account, copy the values listed at the top of
+`scripts/polar-dev.mjs` into `.dev.vars` and run `npm run polar:dev` next to `wrangler dev` and `pnpm dev`:
+a stand-in for Polar with a page to pay, fail or walk away, and the signed webhook. Both kinds can be
+opened there; the rule about `POLAR_PRODUCT_SPONSOR` is for the real site.
+
+To try it on Polar's sandbox, put the sandbox's values in `.dev.vars` with
+`POLAR_API=https://sandbox-api.polar.sh`, and run `wrangler dev --var AUTH_ORIGIN:http://localhost:3000`, so
+Polar sends the buyer back to the dev server.
 
 ## Official brand pages (claims)
 

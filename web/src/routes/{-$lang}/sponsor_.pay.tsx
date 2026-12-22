@@ -1,4 +1,5 @@
-// /sponsor/pay/: pay for a sponsor card by VietQR. Asks the buyer's name and email, makes an order (a
+// /sponsor/pay/: pay for a sponsor card by VietQR, or on Polar where the Worker has it
+// switched on (worker/polar.js). Asks the buyer's name and email, makes an order (a
 // payment code and its QR), then sends the buyer to the order page (/order/), which shows the QR, checks
 // every few seconds until the owner confirms the transfer on /stats/orders/, and leads on to
 // /sponsor/done/ to set the card up. An order this browser made before opens its order page, or its
@@ -9,12 +10,14 @@ import { useEffect, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { Steps } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
+import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { usePromo } from "@/components/site/sponsor-card"
 import { Input } from "@/components/ui/input"
 import { SPONSOR, promoDate } from "@/content/sponsor"
 import { vnd } from "@/content/heritage"
 import { REPO } from "@/lib/data"
 import { href, useLang, useT } from "@/lib/i18n"
+import { goToPolar } from "@/lib/order-api"
 import { seo } from "@/lib/seo"
 import { ApiError, createOrder, forgetOrder, orderStatus, saveOrder, savedOrder } from "@/lib/sponsor-api"
 
@@ -24,7 +27,7 @@ export const Route = createFileRoute("/{-$lang}/sponsor_/pay")({
     return seo({
       lang: vi ? "vi" : "en", path: "sponsor/pay/", noindex: true,
       title: vi ? "Thanh toán thẻ tài trợ · vnlogos" : "Pay for a sponsor card · vnlogos",
-      description: vi ? "Quét VietQR để thanh toán thẻ tài trợ vnlogos." : "Scan the VietQR code to pay for a vnlogos sponsor card.",
+      description: vi ? "Chọn cách thanh toán thẻ tài trợ vnlogos." : "Choose how to pay for a vnlogos sponsor card.",
     })
   },
   component: Pay,
@@ -42,12 +45,14 @@ function Pay() {
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const buyerMessage = useBuyerMessage()
+  const polar = usePolar("sponsor")
+  const [method, setMethod] = useState<PayMethod>("qr")
 
   const done = (o: { code: string; token: string }) =>
     navigate({ to: href(lang, "sponsor/done/") as never, search: { code: o.code, t: o.token } as never })
   // The QR, the bank details and the wait for Rin's confirmation live on the order page.
-  const toOrder = (o: { code: string; token: string }) =>
-    navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token } as never, replace: true })
+  const toOrder = (o: { code: string; token: string }, pay?: PayMethod) =>
+    navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token, ...(pay === "polar" ? { pay } : {}) } as never, replace: true })
 
   // Pick up an order from an earlier visit, and the code from ?promo= or the running offer.
   useEffect(() => {
@@ -73,7 +78,9 @@ function Pay() {
     try {
       const o = await createOrder(code.trim(), lang, who)
       saveOrder(o.code, o.token)
-      toOrder(o)
+      // Without a checkout to go to, the order page has the button to try again, and the QR.
+      if (method === "polar") await goToPolar(o.code, o.token).catch(() => toOrder(o, method))
+      else toOrder(o)
     } catch (err) {
       const c = err instanceof ApiError ? err.code : "server"
       if (c === "name" || c === "email") setBadField(c)
@@ -116,14 +123,12 @@ function Pay() {
             )}
           </label>
           <BuyerFields id="sp" value={who} onChange={(b) => { setWho(b); setBadField(null); setError("") }} invalid={badField} />
-          <p className="text-[13.5px] leading-relaxed text-muted-foreground">
-            {t("You get a VietQR code with the amount and a payment code filled in. Scan it with any Vietnamese bank app. Rin checks the account and confirms by hand, usually within a few hours (8am–10pm, Vietnam time); this page moves on by itself once it's confirmed.",
-              "Bạn nhận một mã VietQR đã điền sẵn số tiền và mã thanh toán. Quét bằng app ngân hàng nào cũng được. Rin kiểm tra tài khoản và xác nhận bằng tay, thường trong vài giờ (8h–22h); trang tự chuyển tiếp khi xác nhận xong.")}
-          </p>
+          <PayMethodPicker value={method} onChange={(m) => { setMethod(m); setError("") }} polar={polar} />
+          <PayMethodNote method={method} />
           {error && <p id="sp-err" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">{error}{error.includes("GitHub") && <> <a className="underline" href={`${REPO}/issues/new?title=${encodeURIComponent("Sponsor card waitlist")}`}>GitHub</a></>}</p>}
           <button disabled={busy} className="flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 disabled:opacity-60">
             {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : null}
-            {t("Get the payment code", "Lấy mã thanh toán")} <ArrowRightIcon className="size-4" aria-hidden="true" />
+            {method === "polar" ? t("Continue to Polar", "Tiếp tục với Polar") : t("Show the QR code", "Hiện mã QR")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </button>
         </form>
     </main>

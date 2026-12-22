@@ -12,7 +12,7 @@
 -- sản pack from /heritage/pay/, code VNH + 6 digits; `days` is 0). A database made
 -- before December 2026 gets the column from worker/migrations/2026-12-commission.sql, run once, and
 -- `name` and `email` from worker/migrations/2026-12-buyer.sql, run once, and `user_id` from
--- worker/migrations/2026-12-accounts.sql.
+-- worker/migrations/2026-12-accounts.sql, and `polar` from worker/migrations/2026-12-polar.sql.
 CREATE TABLE IF NOT EXISTS orders (
   code     TEXT PRIMARY KEY,
   token    TEXT NOT NULL,
@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS orders (
   renews   TEXT, -- a renewal: the code of the card's first order, whose card it adds `days` to
   name     TEXT NOT NULL DEFAULT '',
   email    TEXT NOT NULL DEFAULT '',
-  user_id  TEXT -- the account it was made from or claimed into (worker/auth.js), NULL for a guest order
+  user_id  TEXT, -- the account it was made from or claimed into (worker/auth.js), NULL for a guest order
+  polar    TEXT -- the Polar checkout that paid it (worker/polar.js), NULL for a bank transfer
 );
 CREATE INDEX IF NOT EXISTS orders_by_status ON orders (status, created);
 CREATE INDEX IF NOT EXISTS orders_user ON orders (user_id);
