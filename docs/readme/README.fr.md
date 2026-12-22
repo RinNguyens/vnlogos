@@ -84,7 +84,7 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
     <td align="center" width="20%"><strong><!-- n:brands -->679<!-- /n --></strong><br>marques</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>plats</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>icônes au trait</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1 039<!-- /n --></strong><br>logos tech</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1 169<!-- /n --></strong><br>logos tech</td>
   </tr>
 </table>
 
@@ -96,7 +96,7 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
 | [Marques](https://vnlogos.com/fr/logos/) | <!-- n:brands -->679<!-- /n --> | Tuile carrée de 512 px sur la couleur de la marque, dans <!-- n:categories -->46<!-- /n --> catégories, avec les couleurs et les graphies des relevés ; marques vietnamiennes et [marques internationales vendues au Vietnam](https://vnlogos.com/fr/logos/global/) | Marque déposée de son propriétaire |
 | [Plats](https://vnlogos.com/fr/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icône SVG et sceau rond avec le nom du plat et sa ville d'origine, au moins 12 par région | MIT, dessinés pour vnlogos |
 | [Icônes au trait](https://vnlogos.com/fr/icons/) | <!-- n:lines -->525<!-- /n --> | SVG de 24 px en `currentColor`, au moins 16 pour chacune des 31 provinces, une série Tết et 12 instruments ; aussi en jeu Iconify | MIT, dessinées pour vnlogos |
-| [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 039<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, certains pour fond sombre, répartis en 29 groupes | Marque déposée de chaque entreprise ou projet |
+| [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 169<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, certains pour fond sombre, répartis en 29 groupes | Marque déposée de chaque entreprise ou projet |
 | [Patrimoine](https://vnlogos.com/fr/heritage/) | 31 packs | Icônes illustrées et sceaux en couleur de chaque province, une collection payante, absente de ce dépôt | Licence commerciale |
 
 Chaque collection, avec tous ses logos : [docs/gallery.md](../gallery.md). Comment chacune est dessinée et utilisée : [docs/collections.md](../collections.md).
