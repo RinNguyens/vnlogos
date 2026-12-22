@@ -3,7 +3,7 @@
 // ecosystems of the big groups. Use and join: the MCP server for AI editors, the countries
 // vnlogos is used in, what builders said on Facebook and X when it launched, and how to contribute.
 // A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
-import { useCallback, useState } from "react"
+import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
 import { Countries } from "@/components/home/countries"
@@ -14,7 +14,6 @@ import { Hero } from "@/components/home/hero"
 import { Mcp } from "@/components/home/mcp"
 import { Places } from "@/components/home/places"
 import { Shared } from "@/components/home/shared"
-import { reducedMotion } from "@/components/home/section"
 import { Stats, Strip } from "@/components/home/strip"
 import { MarginNotes, type MarginNote } from "@/components/site/margin-note"
 import { LotusDivider } from "@/components/sen/lotus-divider"
@@ -26,7 +25,6 @@ import { seo, siteLd } from "@/lib/seo"
 // Hand-written hints in the margin, beside the parts of the page that do something when touched.
 // i18n
 const NOTES: MarginNote[] = [
-  { at: "#hero-find", side: "left", arrow: "down", dy: -66, en: "try a café, a dish or a bank", vi: "gõ thử tên quán, món hay ngân hàng" },
   { at: ".hm-drum", side: "right", arrow: "up", dy: 150, en: "tap the drum to sound it", vi: "gõ lên mặt trống xem" },
 ]
 
@@ -45,15 +43,10 @@ export const Route = createFileRoute("/{-$lang}/")({
 
 function Home() {
   const [q, setQ] = useState("")
-  // The hero search fills the catalog search and jumps to it.
-  const heroSearch = useCallback((v: string) => {
-    setQ(v)
-    document.getElementById("logos")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" })
-  }, [])
   return (
     <main id="main" className="relative frame mx-auto max-w-frame min-[561px]:border-x">
       <ReadingProgress color="linear-gradient(90deg, var(--vermilion), var(--gold))" thickness={2} style={{ zIndex: 60 }} />
-      <Hero onSearch={heroSearch} />
+      <Hero />
       <div className="hm-cross relative border-t"><Strip /></div>
       <Stats />
       <Browse q={q} setQ={setQ} />

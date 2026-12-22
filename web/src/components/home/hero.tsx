@@ -1,13 +1,9 @@
-// Hero: the copy and search on the left, the face of the Ngọc Lũ drum on the right (drum-face.ts).
+// Hero: the copy and the install command on the left, the face of the Ngọc Lũ drum on the right (drum-face.ts).
 // Brand tiles turn in two of its picture bands: the inner ones where the drum shows people, the
 // outer ones among the flying chim Lạc. Behind it all, dots stand in rings round the drum and carry
 // its beat outward (drum-field.tsx). SenUI motion: the headline rotates through the apps the logos
 // go into (Rotating Words) and the tagline's diacritics drop onto their letters (Accent Drop).
-import { useState, type FormEvent } from "react"
-import { SearchIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { PmInstall } from "@/components/site/code"
 import { BeNon } from "@/components/home/be-non"
 import { drumFace, lac } from "@/components/home/drum-face"
@@ -46,10 +42,8 @@ function Orbit({ list, r, outer }: { list: Brand[]; r: number; outer?: boolean }
   )
 }
 
-export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
+export function Hero() {
   const t = useT()
-  const [q, setQ] = useState("")
-  const submit = (e: FormEvent) => { e.preventDefault(); onSearch(q) }
   return (
     // The field wraps the whole hero, so the pointer lifts the dots wherever it is over it.
     <DrumField anchor=".hm-drum" className="text-border">
@@ -72,17 +66,6 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
             {t(`${brands.length} brands, from street stalls and cafés to shops, airlines and apps, plus ${banks.length} banks, ${dishes.length} hand-drawn dishes and ${lines.length} line icons of places across the country. Download a file or add a React component with one command.`,
               `${brands.length} thương hiệu, từ xe đồ ăn đường phố, quán cà phê đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về hoặc thêm component React bằng một lệnh.`)}
           </p>
-          <form role="search" action="#logos" id="hero-find" onSubmit={submit} className="w-full max-w-[460px] 2xl:max-w-[560px]">
-            <label className="sr-only" htmlFor="hero-q">{t("Search logos", "Tìm logo")}</label>
-            <InputGroup className="h-12 rounded-[11px] bg-panel pr-1 dark:bg-panel has-[[data-slot=input-group-control]:focus-visible]:border-gold has-[[data-slot=input-group-control]:focus-visible]:ring-gold/15">
-              <InputGroupAddon><SearchIcon className="size-[17px]" /></InputGroupAddon>
-              <InputGroupInput
-                id="hero-q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
-                placeholder={t("highlands, phở, vietcombank…", "highlands, phở, vietcombank…")} autoComplete="off" spellCheck={false} className="text-[14.5px]"
-              />
-              <Button type="submit" className="h-9 rounded-lg bg-vermilion-deep px-3.5 text-[13.5px] font-semibold text-white hover:bg-vermilion-deep hover:brightness-110">{t("Search", "Tìm")}</Button>
-            </InputGroup>
-          </form>
           <div className="mt-20 flex w-full max-w-[460px] 2xl:max-w-[560px] flex-col gap-2">
             <span className="eyebrow self-start" id="install-label">{t("Install vnlogos", "Cài vnlogos")}</span>
             <BeNon step="install-label"><div role="group" aria-labelledby="install-label"><PmInstall className="rounded-[14px]" /></div></BeNon>
