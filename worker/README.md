@@ -415,7 +415,7 @@ Setup, once:
 2. On Polar, make one product "vnlogos Di sản", one-time, private, priced in USD and VND, with **no
    benefits** (the zips come from the order page) and no checkout link. Its own price is never charged.
 3. Make an access token with `checkouts:write` and `checkouts:read`, and a webhook to
-   `https://vnlogos.com/hooks/polar`, format Raw, event `order.paid`.
+   `https://vnlogos.com/hooks/polar`, format Raw, API version 2026-10, event `order.paid`.
 4. The secrets:
 
 ```bash

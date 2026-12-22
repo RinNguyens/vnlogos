@@ -1088,6 +1088,7 @@ test("polar: a checkout priced by the server, for the holder of the order's toke
   assert.deepEqual([res.status, await res.json()], [200, { url: "https://polar.sh/checkout/x" }]);
   const { body, init } = calls[0];
   assert.equal(init.headers.authorization, "Bearer polar-test");
+  assert.equal(init.headers["polar-version"], "2026-10");
   assert.deepEqual(body.prices["prod-heritage"].map((p) => [p.price_currency, p.price_amount]), [["vnd", o.amount], ["usd", 600]]);
   assert.deepEqual(body.metadata, { code: o.code });
   assert.equal(body.allow_discount_codes, false);

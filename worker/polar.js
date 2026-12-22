@@ -23,6 +23,8 @@ import { SITE, enc, fail, json, mail, same, sameSite, vnd } from "./orders.js";
 import { confirmPaid } from "./sponsor.js";
 
 const API = "https://api.polar.sh";
+/** The version this file was written against; the webhook on Polar is set to the same one. */
+const VERSION = "2026-10";
 const CODE = /^[A-Z]{2,5}\d{6}$/;
 const TOKEN = /^[0-9a-f]{32}$/;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -53,7 +55,7 @@ export async function polarRoutes(req, env, ctx, url) {
 const polar = (env, path, init = {}) =>
   fetch(`${env.POLAR_API || API}${path}`, {
     ...init, signal: AbortSignal.timeout(10_000),
-    headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "content-type": "application/json", accept: "application/json" },
+    headers: { authorization: `Bearer ${env.POLAR_TOKEN}`, "polar-version": VERSION, "content-type": "application/json", accept: "application/json" },
   });
 
 /** The order's price in both currencies, in each one's smallest unit (the đồng has none smaller). */
