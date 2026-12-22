@@ -16,7 +16,8 @@
 // uploaded logos go to the private R2 bucket under sponsor-uploads/, never served. Mail goes out
 // through Email Sending (binding EMAIL) to NOTIFY_EMAIL only (the plan sends only to verified
 // addresses, so the buyer gets no receipt: the page tells them to keep its link); without the binding the
-// rest still works. Polar is not used: its policy forbids selling sponsorship.
+// rest still works. Orders can also be paid on Polar where it is switched on (worker/polar.js); its policy
+// forbids selling sponsorship, so for sponsor cards it is off.
 //
 // Everything after payment hangs on the order's code and token, the manage link /sponsor/done/ keeps:
 // the card, its counts, renewals (orders with `renews` set to the first code, sharing its token, which
@@ -199,23 +200,24 @@ async function stats(env, id) {
  * price). Returns null when there is no such order or it was paid already; else the order and `notes`,
  * the things the owner must act on (orders-admin.js words them): "lapsed" (the offer's days were
  * dropped), "over" (paid when every slot or this month's places were taken), "renew-dead" (a renewal
- * for a card that no longer runs).
+ * for a card that no longer runs). `polar` is the id of the Polar checkout that paid it, when one did
+ * (worker/polar.js) and nobody pressed anything.
  */
-export async function confirmPaid(req, env, ctx, code) {
+export async function confirmPaid(req, env, ctx, code, polar = null) {
   const before = await env.DB.prepare("SELECT * FROM orders WHERE code = ?").bind(code).first();
   if (!before || before.status !== "pending") return null;
   const at = now(), cutoff = promoCutoff();
   // One statement, so two presses at once pay it once: only the one that finds it pending gets a row.
-  const o = await env.DB.prepare(`UPDATE orders SET status = 'paid', paid = amount, paid_at = ?,
+  const o = await env.DB.prepare(`UPDATE orders SET status = 'paid', paid = amount, paid_at = ?, polar = ?,
       days = CASE WHEN promo IS NOT NULL AND created < ? THEN ? ELSE days END, promo = CASE WHEN created < ? THEN NULL ELSE promo END
-    WHERE code = ? AND status = 'pending' RETURNING *`).bind(at, cutoff, offer.card.days, cutoff, code).first();
+    WHERE code = ? AND status = 'pending' RETURNING *`).bind(at, polar, cutoff, offer.card.days, cutoff, code).first();
   if (!o) return null;
   const notes = [];
   if (before.promo && !o.promo) notes.push("lapsed");
   const kind = o.kind || "sponsor";
   // minkview: revenue by source, once per order, in VND, for the order's code.
   if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.payment({
-    site: "vnlogos.com", eventId: `vietqr-${o.code}`, provider: "vietqr", customer: o.code, amount: o.amount, currency: "VND",
+    site: "vnlogos.com", eventId: `${polar ? "polar" : "vietqr"}-${o.code}`, provider: polar ? "polar" : "vietqr", customer: o.code, amount: o.amount, currency: "VND",
     meta: kind === "sponsor" ? { months: Math.round(o.days / 30) || 1, promo: o.promo || null } : { product: kind },
   }).catch((e) => console.error("minkview", e)));
   // A Di sản order needs nothing more: the buyer's page, asking every few seconds, shows the downloads.

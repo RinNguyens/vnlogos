@@ -1,4 +1,5 @@
 {
-  "_note": "Di sản packs paid by VietQR (/heritage/pay/), read by both the website and the Worker (worker/heritage.js). Prices and tiers stay in extra/pro/pro.json; this only says how the transfer is recognised. `prefix` + 6 digits is the transfer note, told apart from VNL and VNV on /stats/orders/.",
+  "_note": "Di sản packs paid by VietQR (/heritage/pay/), read by both the website and the Worker (worker/heritage.js). Prices and tiers stay in extra/pro/pro.json; this says how the transfer is recognised, and what each tier costs in US dollars (shown on the English pages, and charged by Polar to buyers who pay in dollars). `prefix` + 6 digits is the transfer note, told apart from VNL and VNV on /stats/orders/.",
+  "usd": { "personal": 3, "commercial": 14, "extended": 35 },
   "prefix": "VNH"
 }

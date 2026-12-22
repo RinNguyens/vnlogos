@@ -1,11 +1,12 @@
-// The Di sản packs as the site sells them: tiers and prices, paid by VietQR on /heritage/pay/
+// The Di sản packs as the site sells them: tiers and prices, paid by VietQR or on Polar on /heritage/pay/
 // (worker/heritage.js). Data: extra/pro/pro.json (written by premium/heritage/tools/publish_pro.py;
-// edit tiers there; its Polar checkout links are no longer used). Previews are served from the
+// edit tiers there; its Polar checkout links are no longer used: worker/polar.js makes a checkout per order). Previews are served from the
 // private R2 bucket at /art/pro/.
 // The header's cart puts this module on every page, so it reads src/generated/heritage.json, which
 // scripts/web-assets.mjs writes from pro.json without each drawing's place and fact. The pages
 // that show those take them from @/content/heritage-detail.
 import pro from "@/generated/heritage.json"
+import settings from "./heritage-pay.json"
 import { type Lang, msg, tr } from "@/lib/i18n"
 
 export type Tier = { id: string; name: string; price: number }
@@ -22,7 +23,7 @@ export const editionById = new Map(EDITIONS.map((e) => [e.id, e]))
 export const ICON_COUNT = EDITIONS.reduce((n, e) => n + e.icons.length, 0)
 export const SEAL_COUNT = EDITIONS.reduce((n, e) => n + e.seals.length, 0)
 
-export const USD: Partial<Record<string, number>> = { personal: 3, commercial: 14, extended: 35 }
+export const USD: Partial<Record<string, number>> = settings.usd
 export const TIER_EN: Partial<Record<string, [name: string, use: string]>> = {
   personal: [msg("Personal"), msg("One province. Blogs, portfolios, school work, projects that sell nothing.")],
   commercial: [msg("Commercial"), msg("Every province, and those still to come. Apps, websites, ads, hotels, travel. The whole team.")],

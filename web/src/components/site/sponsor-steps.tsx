@@ -3,7 +3,7 @@ import { useT } from "@/lib/i18n"
 
 export function Steps({ at }: { at: 1 | 2 | 3 }) {
   const t = useT()
-  const steps = [t("Code", "Lấy mã"), t("Transfer", "Chuyển khoản"), t("Your card", "Thông tin thẻ")]
+  const steps = [t("Order", "Đặt đơn"), t("Payment", "Thanh toán"), t("Your card", "Thông tin thẻ")]
   return (
     <ol className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
       {steps.map((s, i) => (

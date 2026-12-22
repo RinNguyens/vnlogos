@@ -4,7 +4,8 @@
 // SenUI's Smart Table) filled from the JSON below. Nothing watches the bank account: when a transfer
 // with an order's code shows up in the bank app, the owner presses "Đã nhận tiền" (one order, or the
 // ones selected), and confirmPaid() in sponsor.js does what a payment does for that kind of order. The
-// buyer's page, asking every few seconds, moves on.
+// buyer's page, asking every few seconds, moves on. Orders paid on Polar are marked paid by themselves
+// (worker/polar.js).
 //
 //   GET  /stats/orders/api              every order (up to 2,000, newest first) and the bank account
 //   POST /stats/orders/api              {"action":"paid","codes":[…]}: mark up to 50 orders paid in full
@@ -36,7 +37,7 @@ const out = (data, status = 200) => new Response(JSON.stringify(data), { status,
 /** One order as the page shows it. */
 const publicRow = (o) => ({
   code: o.code, kind: o.kind || "sponsor", what: what(o), amount: o.amount, status: o.status, lang: o.lang,
-  name: o.name || "", email: o.email || "", created: o.created, paid_at: o.paid_at || null,
+  name: o.name || "", email: o.email || "", created: o.created, paid_at: o.paid_at || null, via: o.status !== "paid" ? null : o.polar ? "polar" : "vietqr",
   card: o.card ? { name: o.card, url: o.card_url, status: o.card_status } : null,
   brief: o.brief || null, refs: o.refs || null, downloads: o.kind === "heritage" ? o.downloads || 0 : null,
   link: buyerLink(o),
@@ -63,7 +64,7 @@ async function post(req, env, ctx, url) {
 
 /** The orders, newest first, with what was bought and the buyer. Orders from before the name and email were asked fall back to the email the card or brief has. */
 async function list(env) {
-  const { results } = await env.DB.prepare(`SELECT o.code, o.kind, o.amount, o.days, o.promo, o.lang, o.status, o.paid, o.created, o.paid_at, o.renews, o.token,
+  const { results } = await env.DB.prepare(`SELECT o.code, o.kind, o.amount, o.days, o.promo, o.lang, o.status, o.paid, o.created, o.paid_at, o.polar, o.renews, o.token,
       o.name, COALESCE(NULLIF(o.email, ''), c.email, sp.email, '') AS email,
       c.package, c.brief, c.refs, h.tier, h.edition, h.downloads,
       (SELECT GROUP_CONCAT(i.edition) FROM heritage_items i WHERE i.code = o.code) AS editions, sp.name AS card, sp.url AS card_url, sp.status AS card_status
@@ -96,7 +97,7 @@ function csv(rows) {
     const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
     return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
-  const head = ["code", "kind", "what", "amount", "status", "name", "email", "lang", "created", "paid_at", "card", "card_url", "brief", "refs"];
-  const lines = rows.map((o) => [o.code, o.kind, what(o), o.amount, o.status, o.name, o.email, o.lang, o.created, o.paid_at, o.card, o.card_url, o.brief, o.refs].map(cell).join(","));
+  const head = ["code", "kind", "what", "amount", "status", "name", "email", "lang", "created", "paid_at", "via", "card", "card_url", "brief", "refs"];
+  const lines = rows.map((o) => [o.code, o.kind, what(o), o.amount, o.status, o.name, o.email, o.lang, o.created, o.paid_at, o.status !== "paid" ? "" : o.polar ? "polar" : "vietqr", o.card, o.card_url, o.brief, o.refs].map(cell).join(","));
   return `\ufeff${[head.join(","), ...lines].join("\r\n")}\r\n`;
 }

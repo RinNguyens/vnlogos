@@ -1,13 +1,13 @@
 // /order/?code=…&t=…: the order page of everything sold by VietQR (sponsor card VNL, hand-drawn set VNV,
-// Di sản pack VNH). While unpaid it is the checkout: what is bought and for how much, the buyer, the
-// VietQR code and the bank details, the steps and what to do if something goes wrong; it asks every
+// Di sản pack VNH). While unpaid it is the checkout: what is bought and for how much, the buyer, the choice
+// of VietQR or Polar (?pay=polar opens on Polar; ?checkout_id=… is a buyer coming back from it), the QR code and the bank details, the steps and what to do if something goes wrong; it asks every
 // few seconds whether Rin has confirmed the transfer on /stats/orders/. Once paid it is the receipt
 // (printable) with the way on to what was bought. Each kind's pay page sends the buyer here as soon as
 // the order is made. The link is the only key; nothing is sent by email. Prerendered empty and noindex;
 // everything happens in the browser. Server: worker/receipt.js.
 import { createFileRoute } from "@tanstack/react-router"
 import {
-  ArrowLeftIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, ChevronDownIcon, CircleIcon, ClockIcon, CopyIcon,
+  AlertCircleIcon, ArrowLeftIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, ChevronDownIcon, CircleIcon, ClockIcon, CopyIcon,
   LoaderIcon, PrinterIcon, RotateCcwIcon,
 } from "lucide-react"
 import { useEffect, useState, type ReactNode } from "react"
@@ -15,6 +15,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { openSignIn } from "@/components/site/account"
 import { claimOrder, useMe } from "@/lib/account"
+import { PayMethodPicker, type PayMethod } from "@/components/site/pay-method"
 import { VietQrBox } from "@/components/site/vietqr-box"
 import { COMMISSION } from "@/content/commission"
 import { TIERS, USD, coverSrc, editionById, tierName, tierUse, vnd } from "@/content/heritage"
@@ -22,7 +23,7 @@ import { SPONSOR } from "@/content/sponsor"
 import { copyText } from "@/lib/actions"
 import { REPO } from "@/lib/data"
 import { href, useLang, useT, type Lang, type T, duo } from "@/lib/i18n"
-import { forgetSaved, orderView, type OrderView } from "@/lib/order-api"
+import { forgetSaved, goToPolar, orderView, type OrderView } from "@/lib/order-api"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -53,32 +54,47 @@ function OrderPage() {
   const [o, setO] = useState<OrderView | null>(null)
   const [state, setState] = useState<"loading" | "missing" | "error" | "ready">("loading")
   const [justPaid, setJustPaid] = useState(false)
+  const [method, setMethod] = useState<PayMethod>("qr")
+  // Back from Polar: its checkout, asked about until Polar says how it went; `failed` when it didn't go through.
+  const [checkout, setCheckout] = useState<string | null>(null)
+  const [failed, setFailed] = useState(false)
+
+  /** What Polar said about the checkout: money on its way or in keeps the page asking; anything else ends it. */
+  function heard(v: OrderView) {
+    if (!v.checkout || v.checkout === "confirmed" || v.checkout === "succeeded") return
+    setCheckout(null)
+    setFailed(true)
+  }
 
   useEffect(() => {
     const q = new URLSearchParams(location.search)
     const code = q.get("code"), token = q.get("t")
     if (!code || !token) return setState("missing")
     const k = { code: code.toUpperCase(), token }
-    orderView(k.code, k.token).then(
-      (v) => { setKey(k); setO(v); setState("ready") },
+    const from = q.get("checkout_id")
+    if (q.get("pay") === "polar" || from) setMethod("polar")
+    setCheckout(from)
+    orderView(k.code, k.token, from).then(
+      (v) => { setKey(k); setO(v); heard(v); setState("ready") },
       (e) => setState(e?.status === 404 ? "missing" : "error"),
     )
   }, [])
 
-  // While unpaid, ask every 4 seconds (and whenever the tab comes back) whether Rin confirmed the transfer.
+  // While unpaid, ask every 4 seconds (and whenever the tab comes back) whether Rin confirmed the transfer, or Polar the payment.
   useEffect(() => {
     if (!key || !o || o.status === "paid") return
     const check = async () => {
-      const v = await orderView(key.code, key.token).catch(() => null)
+      const v = await orderView(key.code, key.token, checkout).catch(() => null)
       if (!v) return
       if (v.status === "paid") setJustPaid(true)
+      else heard(v)
       if (v.status !== o.status || v.paid !== o.paid || v.sponsor?.promo !== o.sponsor?.promo) setO(v)
     }
     const id = setInterval(check, 4000)
     const back = () => { if (document.visibilityState === "visible") check() }
     document.addEventListener("visibilitychange", back)
     return () => { clearInterval(id); document.removeEventListener("visibilitychange", back) }
-  }, [key, o])
+  }, [key, o, checkout])
 
   return (
     <main id="main" className="relative isolate frame mx-auto max-w-frame overflow-x-clip border-x px-5 py-12 sm:px-8 lg:px-12 print:max-w-none print:border-0 print:p-0">
@@ -91,7 +107,7 @@ function OrderPage() {
           <button type="button" onClick={() => location.reload()} className="justify-self-start rounded-lg border px-3.5 py-2 text-sm font-medium hover:border-gold">{t("Reload", "Tải lại")}</button>
         </div>
       )}
-      {state === "ready" && o && key && <Order o={o} k={key} justPaid={justPaid} />}
+      {state === "ready" && o && key && <Order o={o} k={key} justPaid={justPaid} method={o.polar ? method : "qr"} setMethod={setMethod} settling={Boolean(checkout)} failed={failed} />}
     </main>
   )
 }
@@ -229,7 +245,9 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
 
 // ---------- The page ----------
 
-function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) {
+function Order({ o, k, justPaid, method, setMethod, settling, failed }: {
+  o: OrderView; k: Key; justPaid: boolean; method: PayMethod; setMethod: (m: PayMethod) => void; settling: boolean; failed: boolean
+}) {
   const t = useT()
   const lang = useLang()
   const it = describe(o, k, t, lang)
@@ -254,7 +272,7 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
             {paid ? t("Receipt", "Biên nhận") : t("Order", "Đơn hàng")} <CodeChip code={o.code} />
           </p>
           <h1 className="mt-2 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">
-            {paid ? t("Payment received", "Đã nhận thanh toán") : t("Waiting for your transfer", "Chờ chuyển khoản")}
+            {paid ? t("Payment received", "Đã nhận thanh toán") : t("Waiting for your payment", "Chờ thanh toán")}
           </h1>
           <p className="mt-1.5 text-[13.5px] text-muted-foreground">
             {t("Placed", "Đặt lúc")} {when(o.created, lang)}
@@ -271,7 +289,7 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
         </div>
       </header>
 
-      <Progress o={o} last={it.last} />
+      <Progress o={o} last={it.last} polar={(paid ? o.via : method) === "polar"} />
 
       <div className="mt-10 grid items-start gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] print:block">
         <section aria-labelledby="pay-h" className="min-w-0 print:hidden">
@@ -294,12 +312,13 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
             </div>
           ) : (
             <>
-              <h2 id="pay-h" className="text-[19px] font-semibold tracking-tight">{t("Pay by bank transfer", "Thanh toán bằng chuyển khoản")}</h2>
-              <ol className="mt-3 grid gap-1.5 text-[14px] text-muted-foreground">
+              <h2 id="pay-h" className="text-[19px] font-semibold tracking-tight">{t("Payment", "Thanh toán")}</h2>
+              {o.kind !== "commission" && !settling && <PayMethodPicker value={method} onChange={setMethod} polar={o.polar} className="mt-4 max-w-[34em]" />}
+              {method === "qr" && <ol className="mt-5 grid gap-1.5 text-[14px] text-muted-foreground">
                 <li><span className="mr-2 font-mono text-foreground">1</span>{t("Open your bank app and scan the code (or type the details below).", "Mở app ngân hàng, quét mã (hoặc nhập tay thông tin bên dưới).")}</li>
                 <li><span className="mr-2 font-mono text-foreground">2</span>{t(`Check the amount, ${vnd(o.amount)}, and the note, ${o.content}, then send.`, `Kiểm tra số tiền ${vnd(o.amount)} và nội dung ${o.content}, rồi chuyển.`)}</li>
                 <li><span className="mr-2 font-mono text-foreground">3</span>{t("Keep this page open, or come back with the link below. It moves on by itself once Rin confirms.", "Để trang mở, hoặc quay lại bằng link bên dưới. Rin xác nhận xong là trang tự chuyển.")}</li>
-              </ol>
+              </ol>}
               {o.sponsor?.promoUntil && (
                 <p className="mt-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[13.5px]">
                   <ClockIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
@@ -314,7 +333,7 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
                     `Ưu đãi của đơn này đã hết sau 72 giờ chưa thanh toán: đơn giờ là thẻ ${SPONSOR.card.days} ngày, cùng giá.`)}
                 </p>
               )}
-              <VietQrBox o={o} notes={it.notes}>
+              <PayBox o={o} k={k} notes={it.notes} method={method} settling={settling} failed={failed}>
                 <InAccount o={o} k={k} />
                 <KeepLink code={k.code} token={k.token} path="order/"
                   note={t("Save this link: it brings you back to this order, on this or any other device, if you close the page. No email is sent with it.",
@@ -322,15 +341,68 @@ function Order({ o, k, justPaid }: { o: OrderView; k: Key; justPaid: boolean }) 
                 <button type="button" onClick={startOver} className="inline-flex items-center gap-1.5 justify-self-start text-[13px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
                   <RotateCcwIcon className="size-3.5" aria-hidden="true" /> {t("Start over with a new code", "Làm lại với mã mới")}
                 </button>
-              </VietQrBox>
+              </PayBox>
             </>
           )}
-          <Faq o={o} extra={it.faq} />
+          {method === "qr" && o.via !== "polar" && <Faq o={o} extra={it.faq} />}
         </section>
 
-        <Summary o={o} it={it} left={left} />
+        <Summary o={o} it={it} left={left} polar={(paid ? o.via : method) === "polar"} />
       </div>
     </>
+  )
+}
+
+/** The picked method itself: the QR and bank details, or the way to Polar's checkout. `children` go last in both. */
+function PayBox({ o, k, notes, method, settling, failed, children }: {
+  o: OrderView; k: Key; notes: ReactNode[]; method: PayMethod; settling: boolean; failed: boolean; children: ReactNode
+}) {
+  const t = useT()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState(false)
+  // The browser's Back button from Polar can bring this page back as it was left, still busy.
+  useEffect(() => {
+    const back = (e: PageTransitionEvent) => { if (e.persisted) setBusy(false) }
+    window.addEventListener("pageshow", back)
+    return () => window.removeEventListener("pageshow", back)
+  }, [])
+  if (method === "qr") return <VietQrBox o={o} notes={notes}>{children}</VietQrBox>
+
+  async function go() {
+    setBusy(true)
+    setError(false)
+    // On success the browser is on its way to Polar: the button stays busy.
+    await goToPolar(k.code, k.token).catch(() => { setBusy(false); setError(true) })
+  }
+  return (
+    <div className="ds-fade mt-6 grid max-w-[34em] gap-5">
+      {settling ? (
+        <p role="status" className="flex items-start gap-2.5 rounded-xl border border-gold/60 bg-gold/[.06] px-4 py-3.5 text-[14.5px] leading-relaxed">
+          <LoaderIcon className="mt-0.5 size-5 shrink-0 animate-spin text-gold" aria-hidden="true" />
+          {t("Polar is confirming your payment. This page moves on by itself; don't pay again.", "Polar đang xác nhận khoản thanh toán. Trang tự chuyển tiếp khi xong, bạn đừng trả lại lần nữa.")}
+        </p>
+      ) : (
+        <div className="grid gap-4 rounded-2xl border bg-card p-5">
+          <p className="text-[14px] leading-relaxed text-muted-foreground">
+            {t(`Pay ${vnd(o.amount)}, or the same in your currency, on Polar's payment page. Tax may be added there, depending on your country. You come back here once it's done, and the order is confirmed right away.`,
+              `Trả ${vnd(o.amount)}, hoặc số tiền tương đương theo tiền của bạn, trên trang thanh toán của Polar. Tuỳ quốc gia, Polar có thể cộng thêm thuế. Trả xong bạn được đưa về trang này và đơn được xác nhận ngay.`)}
+          </p>
+          {(error || failed) && (
+            <p role="alert" className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">
+              <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              {error ? t("Couldn't open Polar. Try again in a minute, or pay by QR.", "Chưa mở được Polar. Thử lại sau một phút, hoặc trả bằng mã QR.")
+                : t("The payment on Polar wasn't completed. Try again, or pay by QR.", "Thanh toán trên Polar chưa hoàn tất. Thử lại, hoặc trả bằng mã QR.")}
+            </p>
+          )}
+          <button type="button" onClick={go} disabled={busy}
+            className="ds-press flex h-11 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-60">
+            {busy && <LoaderIcon className="size-4 animate-spin" aria-hidden="true" />}
+            {t("Pay on Polar", "Thanh toán trên Polar")} <ArrowRightIcon className="size-4" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      {children}
+    </div>
   )
 }
 
@@ -395,15 +467,15 @@ function StatusBadge({ paid }: { paid: boolean }) {
   )
 }
 
-/** Placed → transfer → confirmed → what the order opens. */
-function Progress({ o, last }: { o: OrderView; last: Item["last"] }) {
+/** Placed → paid → confirmed (by Rin, or by Polar) → what the order opens. */
+function Progress({ o, last, polar }: { o: OrderView; last: Item["last"]; polar: boolean }) {
   const t = useT()
   const lang = useLang()
   const paid = o.status === "paid"
   const steps: { label: ReactNode; detail?: ReactNode; done: boolean; now: boolean }[] = [
     { label: t("Order placed", "Đặt đơn"), detail: when(o.created, lang), done: true, now: false },
-    { label: t("You transfer", "Bạn chuyển khoản"), detail: paid ? t("received", "đã nhận") : t("waiting", "đang chờ"), done: paid, now: !paid },
-    { label: t("Rin confirms", "Rin xác nhận"), detail: o.paidAt ? when(o.paidAt, lang) : t("usually within a few hours, 8am–10pm", "thường trong vài giờ, 8h–22h"), done: paid, now: false },
+    { label: polar ? t("You pay", "Bạn thanh toán") : t("You transfer", "Bạn chuyển khoản"), detail: paid ? t("received", "đã nhận") : t("waiting", "đang chờ"), done: paid, now: !paid },
+    { label: polar ? t("Polar confirms", "Polar xác nhận") : t("Rin confirms", "Rin xác nhận"), detail: o.paidAt ? when(o.paidAt, lang) : polar ? t("right away", "ngay sau khi trả") : t("usually within a few hours, 8am–10pm", "thường trong vài giờ, 8h–22h"), done: paid, now: false },
     { label: last[0], detail: last[2], done: last[1], now: paid && !last[1] },
   ]
   return (
@@ -423,7 +495,7 @@ function Progress({ o, last }: { o: OrderView; last: Item["last"] }) {
   )
 }
 
-function Summary({ o, it, left }: { o: OrderView; it: Item; left: number }) {
+function Summary({ o, it, left, polar }: { o: OrderView; it: Item; left: number; polar: boolean }) {
   const t = useT()
   const lang = useLang()
   const paid = o.status === "paid"
@@ -461,7 +533,7 @@ function Summary({ o, it, left }: { o: OrderView; it: Item; left: number }) {
         {row(t("Total", "Tổng cộng"), vnd(o.amount), true)}
         {lang === "en" && it.usd ? <p className="-mt-1 text-right font-mono text-[11.5px] text-muted-foreground">≈ US${it.usd}</p> : null}
         {row(paid ? t("Paid", "Đã thanh toán") : t("Paid so far", "Đã nhận"), vnd(o.paid))}
-        {!paid && row(t("To pay", "Cần chuyển"), <span className="text-gold">{vnd(left)}</span>)}
+        {!paid && row(t("To pay", "Cần trả"), <span className="text-gold">{vnd(left)}</span>)}
       </dl>
 
       <dl className="grid gap-2.5 bg-card p-5 text-[13.5px]">
@@ -471,12 +543,13 @@ function Summary({ o, it, left }: { o: OrderView; it: Item; left: number }) {
         </div>
         <div className="grid grid-cols-[7.5em_minmax(0,1fr)] gap-3">
           <dt className="text-muted-foreground">{t("Payment", "Thanh toán")}</dt>
-          <dd className="min-w-0 font-medium">{t("Bank transfer, VietQR", "Chuyển khoản VietQR")}<span className="block font-normal text-muted-foreground">{o.bank.name} · {o.bank.account} · {o.bank.holder}</span></dd>
+          {polar ? <dd className="min-w-0 font-medium">Polar</dd>
+            : <dd className="min-w-0 font-medium">{t("Bank transfer, VietQR", "Chuyển khoản VietQR")}<span className="block font-normal text-muted-foreground">{o.bank.name} · {o.bank.account} · {o.bank.holder}</span></dd>}
         </div>
-        <div className="grid grid-cols-[7.5em_minmax(0,1fr)] gap-3">
+        {!polar && <div className="grid grid-cols-[7.5em_minmax(0,1fr)] gap-3">
           <dt className="text-muted-foreground">{t("Transfer note", "Nội dung CK")}</dt>
           <dd className="font-mono font-semibold">{o.content}</dd>
-        </div>
+        </div>}
         <div className="grid grid-cols-[7.5em_minmax(0,1fr)] gap-3">
           <dt className="text-muted-foreground">{t("Seller", "Bên bán")}</dt>
           <dd className="font-medium">vnlogos · Rin</dd>

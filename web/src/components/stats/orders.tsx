@@ -17,7 +17,7 @@ import { setTheme, useTheme } from "@/lib/theme"
 
 type Order = {
   code: string; kind: "sponsor" | "commission" | "heritage"; what: string; amount: number; status: "pending" | "paid"; lang: string
-  name: string; email: string; created: string; paid_at: string | null
+  name: string; email: string; created: string; paid_at: string | null; via: "vietqr" | "polar" | null
   card: { name: string; url: string; status: string } | null; brief: string | null; refs: string | null; downloads: number | null; link: string
 }
 type Data = { bank: { name: string; account: string; holder: string }; orders: Order[] }
@@ -216,7 +216,7 @@ function Table({ orders, onPay }: { orders: Order[]; onPay: (o: Order[]) => void
     { key: "created", label: "Tạo lúc", type: "date", width: 112, render: (r) => <span className="text-[13px] tabular-nums text-muted-foreground">{time(r.created)}</span> },
     { key: "act", label: "", sortable: false, width: 128, align: "right", render: (r) => r.o.status === "pending"
       ? <Button size="sm" onClick={() => onPay([r.o])}>Đã nhận tiền</Button>
-      : <span className="inline-grid text-right text-[12px] leading-tight tabular-nums text-muted-foreground"><span className="font-medium text-[#2b8a3e] dark:text-[#69db7c]">✓ Đã trả</span>{time(r.o.paid_at)}</span> },
+      : <span className="inline-grid text-right text-[12px] leading-tight tabular-nums text-muted-foreground"><span className="font-medium text-[#2b8a3e] dark:text-[#69db7c]">✓ Đã trả{r.o.via === "polar" && " · Polar"}</span>{time(r.o.paid_at)}</span> },
   ]
 
   return (
@@ -258,8 +258,8 @@ function download(list: Order[]) {
     const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
     return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
   }
-  const head = ["code", "kind", "what", "amount", "status", "name", "email", "lang", "created", "paid_at"]
-  const lines = list.map((o) => [o.code, o.kind, o.what, o.amount, o.status, o.name, o.email, o.lang, o.created, o.paid_at].map(cell).join(","))
+  const head = ["code", "kind", "what", "amount", "status", "name", "email", "lang", "created", "paid_at", "via"]
+  const lines = list.map((o) => [o.code, o.kind, o.what, o.amount, o.status, o.name, o.email, o.lang, o.created, o.paid_at, o.via].map(cell).join(","))
   const url = URL.createObjectURL(new Blob([`\ufeff${[head.join(","), ...lines].join("\r\n")}\r\n`], { type: "text/csv;charset=utf-8" }))
   const a = Object.assign(document.createElement("a"), { href: url, download: "vnlogos-orders-selected.csv" })
   a.click()

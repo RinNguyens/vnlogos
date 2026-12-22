@@ -33,6 +33,7 @@
 //   /api/heritage/*      Di sản packs bought by VietQR on /heritage/pay/ (worker/heritage.js)
 //   /api/order           any of those orders for its token holder: the checkout and receipt of the
 //                        order page /order/ (worker/receipt.js)
+//   /api/order/*, /hooks/polar  the same orders paid by card on Polar (worker/polar.js)
 //   /auth/*, /api/me     signing in with Google or GitHub, and who is signed in (worker/auth.js)
 //   /api/account/*       what a signed-in buyer owns and their orders, for /account/ (worker/account.js)
 //   /api/claim/*         official brand pages: a DNS TXT token, its check, and the claim mailed to the
@@ -46,6 +47,7 @@
 import { sponsorRoutes, visitorMeta } from "./sponsor.js";
 import { commissionRoutes } from "./commission.js";
 import { heritageRoutes } from "./heritage.js";
+import { polarRoutes } from "./polar.js";
 import { receiptRoutes } from "./receipt.js";
 import { claimRoutes } from "./claim.js";
 import { authRoutes } from "./auth.js";
@@ -90,6 +92,7 @@ export default {
       const item = await registryItem(req, env, url);
       if (item) return item;
     }
+    if (url.pathname === "/hooks/polar" || url.pathname.startsWith("/api/order/")) return polarRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/commission/")) return commissionRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/heritage/")) return heritageRoutes(req, env, ctx, url);
