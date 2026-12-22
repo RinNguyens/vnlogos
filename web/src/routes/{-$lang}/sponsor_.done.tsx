@@ -243,7 +243,7 @@ function Done() {
 function Shell({ children, manage = false }: { children: React.ReactNode; manage?: boolean }) {
   const t = useT()
   return (
-    <main id="main" className="mx-auto min-h-[60vh] max-w-[1180px] border-x px-5 py-12 sm:px-8 lg:px-12">
+    <main id="main" className="frame mx-auto min-h-[60vh] max-w-frame border-x px-5 py-12 sm:px-8 lg:px-12">
       <h1 className="text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{manage ? t("Manage your sponsor card", "Quản lý thẻ tài trợ") : t("Your sponsor card", "Thẻ tài trợ của bạn")}</h1>
       {!manage && <Steps at={3} />}
       {children}

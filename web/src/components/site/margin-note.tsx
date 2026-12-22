@@ -1,7 +1,7 @@
 // Margin notes: a line in pen and a hand-drawn arrow in the empty margin beside the page frame,
 // pointing at the part of a section worth a try ("drag to scrub", "click a logo"). They are
 // pinned to their target by a CSS selector and re-measured when the page reflows, so they need a
-// `relative` <main>. They only show where the margin is wide enough (1440px and up), write
+// `relative` <main>. They only show where the margin is wide enough (1860px and up), write
 // themselves in once when they scroll into view, and are hidden from screen readers: each one
 // repeats something the control already says.
 import { useEffect, useRef, useState } from "react"
@@ -46,7 +46,7 @@ export function MarginNotes({ notes }: { notes: MarginNote[] }) {
   }, [notes])
 
   return (
-    <div ref={box} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden w-full select-none min-[1440px]:block">
+    <div ref={box} aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 hidden w-full select-none min-[1860px]:block">
       {notes.map((n, i) => tops[i] != null && <Note key={n.at} note={n} top={tops[i]} />)}
     </div>
   )
@@ -68,9 +68,9 @@ function Note({ note, top }: { note: MarginNote; top: number }) {
   return (
     <div
       ref={el} data-shown={shown || undefined} data-side={note.side}
-      // As wide as the margin allows, up to 122px: at 1440px the margin is 130px, 12px of it the gap,
+      // As wide as the margin allows, up to 122px: at 1860px the margin is 130px, 12px of it the gap,
       // and a scrollbar or the tilt would push a full-width note past the window.
-      className={cn("mn absolute flex w-[min(122px,calc((100vw-1180px)/2-24px))] flex-col", left ? "right-[calc(100%+12px)] items-end text-right" : "left-[calc(100%+12px)] items-start text-left", arrow === "up" && "flex-col-reverse")}
+      className={cn("mn absolute flex w-[min(122px,calc((100vw-1600px)/2-24px))] flex-col", left ? "right-[calc(100%+12px)] items-end text-right" : "left-[calc(100%+12px)] items-start text-left", arrow === "up" && "flex-col-reverse")}
       style={{ top }}
     >
       <p className={cn("mn-words m-0 text-[14px] leading-[1.8]", left ? "-rotate-[4deg]" : "rotate-[3deg]")}>{t(note.en, note.vi)}</p>

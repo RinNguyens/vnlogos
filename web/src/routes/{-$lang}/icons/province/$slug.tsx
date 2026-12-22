@@ -82,7 +82,7 @@ function ProvincePage() {
   return (
     <main id="main" className={FRAME}>
       <PageHead back={`icons/#${slug}`} crumbs={[[t("Icons", "Icon"), "icons/"], [g.name, ""]]} title={w.h1} titleLang="vi" desc={w.desc} />
-      <section className="px-4 pb-12 sm:px-8 md:pb-16" aria-label={w.h1}>
+      <section className="px-4 pb-12 sm:px-8 2xl:px-12 md:pb-16" aria-label={w.h1}>
         <LogoGrid>{own.map((l) => <LogoCard key={l.id} entry={{ kind: "line", e: l }} />)}</LogoGrid>
         <p className="mt-[26px] flex flex-wrap items-center justify-between gap-3 rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground">
           <span>{t("Original drawings made for vnlogos, MIT licensed with the code. Each icon's page has its SVG and the code to use it.", "Nét vẽ riêng cho vnlogos, theo giấy phép MIT cùng mã nguồn. Trang của từng icon có file SVG và đoạn code để dùng.")}</span>

@@ -55,8 +55,8 @@ export function Collections() {
               <div key={k} className="flex items-center gap-3">
                 <span className="w-20 flex-none font-mono text-[11px] text-muted-foreground">{label}</span>
                 <div className="flex min-w-0 gap-1.5 overflow-hidden">
-                  {dishes.filter((d) => d.region === k).slice(0, 7).map((d) => (
-                    <img key={d.id} src={`/logos/${d.logos.seal.file}`} alt="" width={44} height={44} loading="lazy" className="size-11 flex-none rounded-full transition-transform duration-300 group-hover:rotate-[-8deg]" />
+                  {dishes.filter((d) => d.region === k).slice(0, 12).map((d, i) => (
+                    <img key={d.id} src={`/logos/${d.logos.seal.file}`} alt="" width={44} height={44} loading="lazy" className={cn("size-11 flex-none rounded-full transition-transform duration-300 group-hover:rotate-[-8deg]", i > 6 && "max-2xl:hidden")} />
                   ))}
                 </div>
               </div>

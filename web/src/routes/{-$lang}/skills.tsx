@@ -308,7 +308,7 @@ function Skills() {
   ])
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x">
+    <main id="main" className="frame mx-auto max-w-frame border-x">
       <section aria-labelledby="h-skills" className="px-5 pt-14 pb-12 sm:px-8 lg:px-12">
         <span className="eyebrow">{t("Agent Skills · open source · MIT", "Agent Skills · mã nguồn mở · MIT")}</span>
         <h1 id="h-skills" className="mt-3 max-w-[15em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">

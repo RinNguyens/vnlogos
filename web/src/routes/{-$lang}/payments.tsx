@@ -135,7 +135,7 @@ function Payments() {
         </p>
       </section>
 
-      <section aria-label={t("Strip maker", "Trình tạo dải")} className="grid gap-3.5 border-t px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <section aria-label={t("Strip maker", "Trình tạo dải")} className="grid gap-3.5 border-t px-4 py-8 sm:px-8 2xl:px-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         {/* Preview and downloads */}
         <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card lg:sticky lg:top-[76px] lg:self-start">
           <div className="lg-canvas relative flex min-h-[260px] flex-1 items-center justify-center p-6 pt-14 sm:min-h-[380px] sm:p-10 sm:pt-14" data-bg={o.bg === "dark" ? "dark" : "grid"}>

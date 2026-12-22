@@ -65,7 +65,7 @@ function GroupCard({ g }: { g: Group }) {
   )
 }
 
-const grid = "grid gap-3 px-4 sm:grid-cols-2 sm:px-8"
+const grid = "grid gap-3 px-4 sm:grid-cols-2 sm:px-8 2xl:px-12 2xl:grid-cols-3"
 
 function GroupsPage() {
   const t = useT()
@@ -79,7 +79,7 @@ function GroupsPage() {
       </section>
       {techGroups.length > 0 && (
         <section id="tech" className="scroll-mt-20 pt-14 pb-12 md:pb-16" aria-labelledby="h-tech">
-          <div className="mb-5 px-4 sm:px-8">
+          <div className="mb-5 px-4 sm:px-8 2xl:px-12">
             <h2 id="h-tech" className="text-[clamp(22px,2.4vw,28px)] font-semibold tracking-[-0.03em]">
               {t("Tech companies", "Hãng công nghệ")} <span className="ml-1 text-[14px] font-normal tracking-normal text-muted-foreground">{techGroups.length}</span>
             </h2>

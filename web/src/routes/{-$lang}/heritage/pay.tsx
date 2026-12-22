@@ -165,7 +165,7 @@ function Pay() {
   const pace = Math.max(2, 7 - n * 0.8)
 
   return (
-    <main id="main" className="relative isolate mx-auto max-w-[1180px] overflow-clip border-x px-5 py-12 sm:px-8 lg:px-12">
+    <main id="main" className="relative isolate frame mx-auto max-w-frame overflow-clip border-x px-5 py-12 sm:px-8 lg:px-12">
       {!paid && <CartFlow pace={pace} />}
       <SiteLink to={one ? `heritage/${one.id}/` : "heritage/#provinces"} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" aria-hidden="true" /> {one ? <span lang="vi">{one.short}</span> : t("Heritage", "Di sản")}

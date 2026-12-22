@@ -93,7 +93,7 @@ function Pay() {
   const length = withCode && promo ? t(`${promo.months} months`, `${promo.months} tháng`) : t(`${card.days} days`, `${card.days} ngày`)
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x px-5 py-12 sm:px-8 lg:px-12">
+    <main id="main" className="frame mx-auto max-w-frame border-x px-5 py-12 sm:px-8 lg:px-12">
       <SiteLink to="sponsor/#card" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeftIcon className="size-4" aria-hidden="true" /> {t("Sponsor card", "Thẻ tài trợ")}
       </SiteLink>

@@ -82,7 +82,7 @@ function Shop() {
   ])
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x">
+    <main id="main" className="frame mx-auto max-w-frame border-x">
       <section aria-labelledby="h-ds" className="relative isolate overflow-hidden px-5 pt-14 pb-12 sm:px-8 lg:px-12">
         <DrumFace size={820} pulse={inCart} className="top-1/2 -right-[300px] -translate-y-1/2 max-sm:-right-[520px]" />
         <span className="eyebrow ds-rise">{t("Heritage · drawn by hand", "Di sản · vẽ tay")}</span>
@@ -150,7 +150,7 @@ function Shop() {
               <h3 className="font-mono text-[12px] tracking-wider text-muted-foreground uppercase">
                 {areaName(lang, a)} <span className="text-muted-foreground">· {list.length}</span>
               </h3>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
                 {list.map((e) => <Card key={e.id} e={e} hits={words.length && !byName(e, words) ? matches(e, words) : []} />)}
               </ul>
             </div>

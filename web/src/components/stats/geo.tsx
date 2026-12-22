@@ -4,7 +4,7 @@
 // Page views, referrers and countries are the site's own events (/stats/api); GitHub keeps 14 days.
 import { useEffect, useMemo, useState, type ReactNode } from "react"
 import { flagOf } from "@/components/stats/flags"
-import { MAP_H, MAP_W, SEA, worldMap } from "@/components/stats/world"
+import { heatAt, MAP_H, MAP_W, SEA, worldMap } from "@/components/stats/world"
 import { compact, fullDay } from "@/components/stats/v2"
 import { dayLabel, failed, fmt, LAUNCH, type GhDay, type Lists, type Row, type Stats } from "@/lib/stats"
 
@@ -27,13 +27,8 @@ export function orderCountries(rows: Row[]): Row[] {
   return m.has("?") ? [...out, { k: "?", n: m.get("?") ?? 0 }] : out
 }
 
-/** A count on a log scale from 1 to the largest, as the map's ramp: pale, coral, vermilion, oxblood. */
-function heat(n: number, max: number) {
-  const t = Math.max(0, Math.min(1, Math.log(Math.max(1, n)) / Math.log(Math.max(2, max))))
-  if (t < 0.45) return `color-mix(in srgb, var(--sv-map-mid) ${Math.round((t / 0.45) * 100)}%, var(--sv-map-lo))`
-  if (t < 0.8) return `color-mix(in srgb, var(--sv-red) ${Math.round(((t - 0.45) / 0.35) * 100)}%, var(--sv-map-mid))`
-  return `color-mix(in srgb, var(--sv-heat-hi) ${Math.round(((t - 0.8) / 0.2) * 100)}%, var(--sv-red))`
-}
+/** A count on a log scale from 1 to the largest, as the map's ramp. */
+const heat = (n: number, max: number) => heatAt(Math.log(Math.max(1, n)) / Math.log(Math.max(2, max)))
 
 function Flag({ code, size = 22 }: { code: string; size?: number }) {
   const src = flagOf(code)

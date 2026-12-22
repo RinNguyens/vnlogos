@@ -250,7 +250,7 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
   }, [cat, catQ])
   // A new view replays the cards' entrance.
   const view = `${cat}|${q.trim()}|${sort}|${at}`
-  const grid = "grid grid-cols-2 gap-2 min-[340px]:grid-cols-3 sm:grid-cols-4 sm:gap-2.5 xl:grid-cols-6"
+  const grid = "grid grid-cols-2 gap-2 min-[340px]:grid-cols-3 sm:grid-cols-4 sm:gap-2.5 xl:grid-cols-6 2xl:grid-cols-8"
 
   const side = "flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-[7px] text-left text-[13px] transition-colors hover:bg-accent hover:text-foreground aria-[current=true]:bg-accent aria-[current=true]:font-medium aria-[current=true]:text-foreground"
   const chip = "inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[12.5px] whitespace-nowrap text-secondary-foreground transition-colors aria-[current=true]:border-foreground aria-[current=true]:bg-foreground aria-[current=true]:text-background"

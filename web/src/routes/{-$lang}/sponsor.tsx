@@ -132,7 +132,7 @@ function Sponsor() {
   const fan = [PREVIEWS[0], PREVIEWS[3], PREVIEWS[5]]
 
   return (
-    <main id="main" className="sp mx-auto max-w-[1180px] border-x">
+    <main id="main" className="sp frame mx-auto max-w-frame border-x">
       {/* Hero: the pitch, and the card where it would sit. */}
       <section aria-labelledby="h-sp" className="grid items-center gap-12 px-5 pt-14 pb-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12 lg:pt-20 lg:pb-20">
         <div>

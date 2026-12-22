@@ -7,7 +7,7 @@
   background: var(--gold); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); opacity: .7; transform: scale(.7);
 }
 .hm-cross::before { left: -6px; } .hm-cross::after { right: -6px; }
-/* The diamonds hang 6px past main's side borders. Below about 1180px plus a scrollbar main meets the
+/* The diamonds hang 6px past main's side borders. Below 1220px main meets the
    window's edges, so they would run off it and scroll the page sideways: they show only with room. */
 @media (max-width: 1219px) { .hm-cross::before, .hm-cross::after { display: none; } }
 
@@ -58,3 +58,27 @@
 .mcp-caret { animation: mcp-blink 1s steps(2) infinite; }
 @keyframes mcp-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mcp-ring, .mcp-ring .mcp-tile, .mcp-beat, .mcp-caret { animation: none; } .mcp-beat { opacity: 0; } }
+/* Ecosystems: a group's card on the rails; --b is the parent company's colour. */
+.eco-card { display: flex; flex: none; flex-direction: column; justify-content: space-between; gap: 14px; min-width: 232px; height: 132px; padding: 14px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); white-space: nowrap; transition: border-color .2s, background-color .2s; }
+.eco-card:hover { border-color: color-mix(in srgb, var(--b) 55%, var(--border)); background: color-mix(in srgb, var(--b) 6%, var(--card)); }
+.eco-card:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.eco-top { display: flex; align-items: center; gap: 12px; }
+.eco-top b { display: block; font-size: 16px; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; }
+.eco-top small { display: block; font-size: 12.5px; color: var(--muted-foreground); }
+.eco-row { display: flex; align-items: center; gap: 6px; }
+.eco-art { display: grid; flex: none; place-items: center; width: 36px; height: 36px; }
+.eco-parent { width: 48px; height: 48px; }
+.eco-art .lc-sq, .eco-art .lc-plate { width: 100%; height: 100%; padding: 0; border-radius: 26%; box-shadow: 0 0 0 1px var(--border); }
+.eco-art .lc-plate { padding: 0 3px; }
+.eco-art .lc-plate img { max-width: 100%; max-height: 60%; }
+.eco-art .lc-tech img { width: 62%; height: 62%; }
+.eco-more { padding: 0 6px; font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
+@media (prefers-reduced-motion: reduce) {
+  .eco-card { transition: none; }
+  .eco-rails .sen-mq { overflow-x: auto; }
+  .eco-rails .sen-mq .sen-mq-row { display: flex; }
+  .eco-rails .sen-mq .sen-mq-list { flex-wrap: nowrap; justify-content: flex-start; padding: 0 16px; }
+  .eco-rails .sen-mq .sen-mq-list[aria-hidden] { display: none; }
+}
+/* A narrower fade on phones, where the marquee's own would cover a third of a card. */
+@media (max-width: 640px) { .eco-rails .sen-mq { --sen-mq-mask: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent) !important; } }

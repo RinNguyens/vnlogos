@@ -263,7 +263,7 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
         </ToggleGroup>
       )}
 
-      <LogoGrid className="grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7">
+      <LogoGrid className="grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 2xl:grid-cols-8 2xl:gap-3.5">
         {cat === "all" && random && at === 1 && <SponsorCells />}
         {shown.map((it) => {
           const entry = entryOf(it, tech)

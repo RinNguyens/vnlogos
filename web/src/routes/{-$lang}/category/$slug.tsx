@@ -110,7 +110,7 @@ function CategoryPage() {
   return (
     <main id="main" className={FRAME}>
       <PageHead back="#logos" crumbs={[[t("Logos", "Logo"), "#logos"], [catName(lang, c), ""]]} title={w.h1} desc={w.desc} />
-      <section className="px-4 pb-12 sm:px-8 md:pb-16" aria-label={w.h1}>
+      <section className="px-4 pb-12 sm:px-8 2xl:px-12 md:pb-16" aria-label={w.h1}>
         {local.length > 0 && <LogoGrid>{local.map((x) => <LogoCard key={x.e.id} entry={x} />)}</LogoGrid>}
         {global.length > 0 && (
           <>

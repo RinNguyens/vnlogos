@@ -97,7 +97,7 @@ function Account() {
 
 function Shell({ children }: { children: ReactNode }) {
   return (
-    <main id="main" className="relative isolate mx-auto min-h-[70vh] max-w-[1180px] overflow-x-clip border-x px-5 pt-6 pb-16 sm:px-8 lg:px-12">
+    <main id="main" className="relative isolate frame mx-auto min-h-[70vh] max-w-frame overflow-x-clip border-x px-5 pt-6 pb-16 sm:px-8 lg:px-12">
       <WaveBand />
       {children}
     </main>

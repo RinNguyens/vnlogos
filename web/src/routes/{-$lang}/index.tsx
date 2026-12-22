@@ -1,11 +1,12 @@
 // Home, in three movements. Find: hero, rails, numbers and the browsable library. Explore: the
 // collections past brand logos (a SenUI bento), the line icons province by province and the
-// ecosystems of the big groups. Use and join: the MCP server for AI editors, what builders said on
-// Facebook and X when it launched, and how to contribute.
+// ecosystems of the big groups. Use and join: the MCP server for AI editors, the countries
+// vnlogos is used in, what builders said on Facebook and X when it launched, and how to contribute.
 // A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
 import { useCallback, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
+import { Countries } from "@/components/home/countries"
 import { Contribute } from "@/components/home/contribute"
 import { Collections } from "@/components/home/collections"
 import { Ecosystems } from "@/components/home/ecosystems"
@@ -50,16 +51,17 @@ function Home() {
     document.getElementById("logos")?.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" })
   }, [])
   return (
-    <main id="main" className="relative mx-auto max-w-[1180px] min-[561px]:border-x">
+    <main id="main" className="relative frame mx-auto max-w-frame min-[561px]:border-x">
       <ReadingProgress color="linear-gradient(90deg, var(--vermilion), var(--gold))" thickness={2} style={{ zIndex: 60 }} />
       <Hero onSearch={heroSearch} />
-      <Strip />
+      <div className="hm-cross relative border-t"><Strip /></div>
       <Stats />
       <Browse q={q} setQ={setQ} />
       <Collections />
       <Places />
       <Ecosystems />
       <Mcp />
+      <Countries />
       <Shared />
       <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
         <LotusDivider className="w-full max-w-[520px]" height={34} />

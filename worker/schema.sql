@@ -243,3 +243,11 @@ CREATE TABLE IF NOT EXISTS usedby_runs (
   note TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS usedby_daily_day ON usedby_daily (day);
+-- Page views of vnlogos.com per UTC day and country, for the home page's map (worker/index.js,
+-- storeCountries). Analytics Engine forgets after about three months; these totals do not.
+CREATE TABLE IF NOT EXISTS view_country (
+  day     TEXT NOT NULL,
+  country TEXT NOT NULL,
+  n       INTEGER NOT NULL,
+  PRIMARY KEY (day, country)
+);

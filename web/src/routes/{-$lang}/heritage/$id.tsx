@@ -71,7 +71,7 @@ function Province({ e }: { e: EditionDetail }) {
   const inCart = count(useCart())
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x">
+    <main id="main" className="frame mx-auto max-w-frame border-x">
       <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="px-5 pt-6 font-mono text-[12px] text-muted-foreground sm:px-8 lg:px-12">
         <SiteLink to="heritage/" className="hover:text-foreground">{t("Heritage", "Di sản")}</SiteLink>
         <span className="mx-2 opacity-50">/</span>
