@@ -17,9 +17,9 @@ import { cutFile, svgPng, type CutFile, type CutOptions } from "@/lib/cutout"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-export const FRAME = "mx-auto max-w-[1180px] border-x"
+export const FRAME = "frame mx-auto max-w-frame border-x"
 /** A section under a rule, like the old ".cross.sec". */
-export const SEC = "border-t px-4 py-12 sm:px-8 md:py-16"
+export const SEC = "border-t px-4 py-12 sm:px-8 2xl:px-12 md:py-16"
 
 // ---- Page head
 export function PageHead({ back, crumbs, title, titleLang, desc, website, mark }: {
@@ -30,7 +30,7 @@ export function PageHead({ back, crumbs, title, titleLang, desc, website, mark }
   const t = useT()
   const last = crumbs.length - 1
   return (
-    <div className="px-4 pt-8 pb-6 sm:px-8">
+    <div className="px-4 pt-8 pb-6 sm:px-8 2xl:px-12">
       <Breadcrumb aria-label={t("Breadcrumb", "Đường dẫn")}>
         <BreadcrumbList className="gap-2.5 text-[13px]">
           <BreadcrumbItem>

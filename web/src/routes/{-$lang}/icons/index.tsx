@@ -53,7 +53,7 @@ function IconsPage() {
   const sampleFile = componentFile(sample.id, "line")
   return (
     <main id="main" className={FRAME}>
-      <section className="px-4 py-12 sm:px-8 md:py-16" aria-labelledby="h-icons">
+      <section className="px-4 py-12 sm:px-8 2xl:px-12 md:py-16" aria-labelledby="h-icons">
         <span className="eyebrow">{t("Free · MIT", "Miễn phí · MIT")}</span>
         <h1 id="h-icons" className="mt-3 mb-3.5 text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-[-0.03em] text-balance">{t("Line icons of every province", "Line icon của mọi tỉnh, thành")}</h1>
         <p className="max-w-[38em] text-muted-foreground [&_code]:font-mono [&_code]:text-[.9em] [&_code]:text-foreground/80">

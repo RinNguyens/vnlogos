@@ -22,7 +22,7 @@ function NinhBinh() {
     <div className="nb" ref={ref}>
       <canvas role="img" aria-label={t("Ninh Bình drawn in dots: the limestone towers of Tràng An, boats on the river at Tam Cốc, the stairs and stone dragon of Hang Múa, and the pagoda tower of Bái Đính.", "Ninh Bình vẽ bằng chấm: núi đá vôi Tràng An, thuyền trên sông Tam Cốc, bậc đá và rồng đá Hang Múa, tháp chùa Bái Đính.")} />
       <div className="nb-tags" aria-hidden="true"><span>Tràng An</span><span>Tam Cốc</span><span>Hang Múa</span><span>Bái Đính</span></div>
-      <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px]">
+      <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px] 2xl:left-12">
         <span className="eyebrow mb-1.5">Ninh Bình</span>
         <p className="text-xs text-muted-foreground sm:text-[13px] [&_b]:font-semibold [&_b]:text-secondary-foreground [&_b]:tabular-nums">
           {t(<>Tràng An, Tam Cốc, Hang Múa and Bái Đính, drawn in <b className="nb-n">thousands of</b> dots. Drag to look around.</>,
@@ -70,7 +70,7 @@ export function MuonLoai() {
     <div className="nb" ref={ref}>
       <canvas role="img" aria-label={t(`Animals of Vietnam drawn in dots, from forest to sea: ${names.join(", ")}.`, `Muôn loài Việt Nam vẽ bằng chấm, từ rừng ra biển: ${names.join(", ")}.`)} />
       <div className="nb-tags" aria-hidden="true">{ANIMALS.map((id, i) => <span key={id} data-tag={id}>{names[i]}</span>)}</div>
-      <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px]">
+      <div className="pointer-events-none absolute top-4 left-4 max-w-[230px] sm:top-7 sm:left-8 sm:max-w-[300px] 2xl:left-12">
         <span className="eyebrow mb-1.5">{t("Animals of Vietnam", "Muôn loài")}</span>
         <p className="text-xs text-muted-foreground sm:text-[13px] [&_b]:font-semibold [&_b]:text-secondary-foreground [&_b]:tabular-nums">
           {t(<>Twenty-two animals from forest to sea and sky, drawn in {n} dots. Drag to look around.</>, <>Hai mươi hai loài từ rừng ra biển, lên trời, vẽ bằng {n} chấm. Kéo để xoay xem.</>)}
@@ -87,7 +87,7 @@ export function SiteFooter() {
   // (/tech/category/…, /icons/province/…) and the icon index keep them.
   const catalogue = useRouterState({ select: (s) => /^\/(?:logos(?:\/|$)|logo\/[^/]+|tech\/(?!category\/)[^/]+|icons\/(?!province\/)[^/]+)/.test(stripLang(s.location.pathname)) })
   const cols: [string, [string, string][]][] = [
-    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["logos/", t("Vietnamese brands", "Thương hiệu Việt Nam")], ["logos/global/", t("Global brands", "Thương hiệu quốc tế")], ["groups/", t("Ecosystems", "Hệ sinh thái")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["logos/tech/", t("Tech logos", "Logo công nghệ")], ["heritage/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["qr/", t("Shop QR stand maker", "Tạo bảng QR cho quán")], ["lucky-money/", t("Lì xì QR card", "Thiệp lì xì QR")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#wall", t("What people say", "Người dùng nói gì")], ["open/", t("Open numbers", "Số liệu mở")]]],
+    [t("Library", "Thư viện"), [["#logos", t("All logos", "Mọi logo")], ["logos/", t("Vietnamese brands", "Thương hiệu Việt Nam")], ["logos/global/", t("Global brands", "Thương hiệu quốc tế")], ["groups/", t("Ecosystems", "Hệ sinh thái")], ["#dishes", t("Dishes", "Món ăn")], ["icons/", t("Line icons", "Line icon")], ["logos/tech/", t("Tech logos", "Logo công nghệ")], ["heritage/", t("Heritage packs", "Bộ Di sản")], ["payments/", t("Payment strip maker", "Tạo dải thanh toán")], ["qr/", t("Shop QR stand maker", "Tạo bảng QR cho quán")], ["lucky-money/", t("Lì xì QR card", "Thiệp lì xì QR")], ["#inside", t("Logos in dots", "Logo bằng chấm")], ["#countries", t("Where vnlogos is used", "Người dùng đến từ đâu")], ["#shared", t("What people say", "Người dùng nói gì")], ["open/", t("Open numbers", "Số liệu mở")]]],
     [t("Developers", "Lập trình"), [["docs/", t("Docs", "Tài liệu")], ["docs/#cli", "CLI"], ["docs/#components", t("React components", "Component React")], [NPM, t("npm package", "Gói npm")], ["docs/#shadcn", "shadcn registry"], ["skills/", t("Agent Skills", "Agent Skills")], ["vietnam/", t("Building for Vietnam", "Làm sản phẩm cho người Việt")], ["docs/#cdn", t("CDN and JSON", "CDN và JSON")], ["changes/", t("Logo changes", "Logo đã đổi")]]],
     [t("Project", "Dự án"), [[REPO, "GitHub"], ["request/", t("Request a logo or icon", "Yêu cầu logo, icon")], ...(COMMISSION.open ? [["commission/", t("Commission a drawing", "Đặt vẽ riêng")] as [string, string]] : []), ...(CLAIM.open ? [["claim/", t("Claim your brand's page", "Nhận trang chính chủ")] as [string, string]] : []), ["contributing/", t("Contributing", "Đóng góp")], ["sponsor/", t("Support vnlogos", "Ủng hộ vnlogos")], [`${REPO}/issues/new`, t("Report a problem", "Báo lỗi")]]],
     [t("Legal", "Pháp lý"), [["legal/", t("Legal notice", "Thông tin pháp lý")], ["legal/#trademarks", t("Trademarks", "Nhãn hiệu")], ["license/", t("MIT license", "Giấy phép MIT")], ["privacy/", t("Privacy", "Quyền riêng tư")], ["legal/#removal", t("Request removal", "Yêu cầu gỡ logo")]]],
@@ -97,9 +97,9 @@ export function SiteFooter() {
     : <SiteLink key={to} to={to} className="py-1 text-sm text-muted-foreground transition-colors hover:text-foreground">{label}</SiteLink>
   if (catalogue) return null
   return (
-    <footer className="mx-auto mt-10 max-w-[1180px] border-x border-t print:hidden">
-      {heritage ? <MuonLoai key="muon-loai" /> : <NinhBinh key="ninh-binh" />}
-      <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-6 py-10 max-[359px]:px-4 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
+    <footer className="frame mx-auto mt-10 max-w-frame min-[1220px]:mt-0 border-x print:hidden">
+      <div className="border-t">{heritage ? <MuonLoai key="muon-loai" /> : <NinhBinh key="ninh-binh" />}</div>
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-6 py-10 max-[359px]:px-4 2xl:px-12 lg:grid-cols-[1.6fr_repeat(4,1fr)]">
         <div className="max-w-sm max-sm:col-span-2">
           <SiteLink to="" className="inline-flex items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
             <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
@@ -118,7 +118,7 @@ export function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="space-y-2 border-t px-6 py-6 text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-foreground">
+      <div className="space-y-2 border-t px-6 py-6 text-xs 2xl:px-12 text-muted-foreground [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-foreground">
         <p className="max-w-[56ch]">{t(<>Bank and brand names and logos belong to their owners. They are shown here only to identify the bank or shop, and their use does not imply endorsement. Owners can ask for a change or removal with a <SiteLink to="legal/#removal">removal request</SiteLink>. The dish drawings and line icons are original and <SiteLink to="license/">MIT licensed</SiteLink>.</>,
           <>Tên và logo ngân hàng, thương hiệu thuộc về chủ sở hữu. Chúng chỉ có ở đây để nhận ra ngân hàng hay cửa hàng, và việc dùng chúng không có nghĩa là được chủ sở hữu bảo trợ. Chủ sở hữu có thể gửi <SiteLink to="legal/#removal">yêu cầu sửa hoặc gỡ</SiteLink>. Hình món ăn và line icon là tranh vẽ riêng, theo <SiteLink to="license/">giấy phép MIT</SiteLink>.</>)}</p>
         <p>{t(<>Code and data open source on <a href={REPO}>GitHub</a> · Made in Vietnam by <a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> · v{VERSION}</>,

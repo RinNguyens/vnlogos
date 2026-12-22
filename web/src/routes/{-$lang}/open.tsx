@@ -170,7 +170,7 @@ function OpenNumbers() {
       <section aria-labelledby="h-how" className="border-t px-5 py-10 sm:px-8 lg:px-12">
         <h2 id="h-how" className="text-xl font-semibold tracking-tight">{t("What is counted, and what is not", "Đếm gì, và không đếm gì")}</h2>
         <ul className="mt-4 max-w-[48em] list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-gold">
-          <li>{t("Only totals per day are published: no pages, logos, referrers, countries or IP addresses.", "Chỉ công bố tổng theo ngày: không có trang, logo, trang giới thiệu, quốc gia hay địa chỉ IP.")}</li>
+          <li>{t("Only totals per day are published, and the countries with a rough shade from fewer to more visits, without their numbers: no pages, logos, referrers or IP addresses.", "Chỉ công bố tổng theo ngày, và các quốc gia với độ đậm nhạt ước chừng theo lượt xem, không kèm con số: không có trang, logo, trang giới thiệu hay địa chỉ IP.")}</li>
           <li>{t("Page views, copies and downloads come from the site's own counter, which keeps no cookie and no IP address.", "Lượt xem, lượt copy và lượt tải đến từ bộ đếm riêng của website, không dùng cookie và không giữ địa chỉ IP.")}{" "}
             <SiteLink to="privacy/#counting" className="underline underline-offset-2 hover:text-foreground">{t("What the counter records", "Bộ đếm ghi những gì")}</SiteLink></li>
           <li>{t("npm and jsDelivr count a day only after it ends, jsDelivr about two days late, so the last days of their charts can be empty.", "npm và jsDelivr chỉ đếm xong một ngày khi ngày đó đã qua, jsDelivr trễ khoảng hai ngày, nên vài ngày cuối trên biểu đồ của chúng có thể trống.")}</li>

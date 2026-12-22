@@ -115,7 +115,7 @@ function LixiCard() {
         </p>
       </section>
 
-      <section aria-label={t("Card maker", "Trình tạo thiệp")} className="grid gap-3.5 border-t px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <section aria-label={t("Card maker", "Trình tạo thiệp")} className="grid gap-3.5 border-t px-4 py-8 sm:px-8 2xl:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         {/* Preview and downloads */}
         <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card lg:sticky lg:top-[76px] lg:self-start">
           <div className="flex flex-wrap items-center gap-2 border-b px-4 py-3">

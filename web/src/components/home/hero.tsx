@@ -52,14 +52,14 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
   const submit = (e: FormEvent) => { e.preventDefault(); onSearch(q) }
   return (
     // The field wraps the whole hero, so the pointer lifts the dots wherever it is over it.
-    <DrumField anchor=".hm-drum" className="border-b text-border">
-      <section aria-labelledby="hero-title" className="hm-hero text-foreground relative grid items-center gap-6 overflow-hidden px-4 pt-10 pb-8 sm:px-6 sm:pt-12 sm:pb-10 md:min-h-[640px] md:grid-cols-2 md:pt-14 md:pr-10 md:pb-12 md:pl-14">
+    <DrumField anchor=".hm-drum" className="text-border">
+      <section aria-labelledby="hero-title" className="hm-hero text-foreground relative grid items-center gap-6 overflow-hidden px-4 pt-10 pb-8 sm:px-6 sm:pt-12 sm:pb-10 md:min-h-[640px] md:grid-cols-2 md:pt-14 md:pr-10 md:pb-12 md:pl-14 2xl:min-h-[760px] 2xl:px-12">
         <div className="hm-enter relative z-[1] min-w-0">
           <Badge variant="outline" className="h-auto max-w-full gap-2 border-input bg-panel py-1.5 pr-3 pl-2.5 text-left font-mono text-xs leading-snug font-medium whitespace-normal text-muted-foreground">
             <i className="hm-star size-2 bg-vermilion" aria-hidden="true" />
             {t(`Made in Vietnam · ${ALL} Vietnamese logos & icons · MIT`, `Làm tại Việt Nam · ${ALL} logo & icon Việt · MIT`)}
           </Badge>
-          <h1 id="hero-title" className="mt-5.5 mb-2.5 text-[36px] leading-[1.02] font-bold tracking-[-0.04em] text-balance sm:text-[clamp(38px,4.9vw,62px)]">
+          <h1 id="hero-title" className="mt-5.5 mb-2.5 text-[36px] leading-[1.02] font-bold tracking-[-0.04em] text-balance sm:text-[clamp(38px,4.9vw,62px)] 2xl:text-[80px]">
             {t("Vietnamese logos and icons, ready for ", "Logo và icon Việt Nam, sẵn sàng cho ")}
             <br />
             <RotatingWords className="text-gold" interval={2600}
@@ -72,7 +72,7 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
             {t(`${brands.length} brands, from street stalls and cafés to shops, airlines and apps, plus ${banks.length} banks, ${dishes.length} hand-drawn dishes and ${lines.length} line icons of places across the country. Download a file or add a React component with one command.`,
               `${brands.length} thương hiệu, từ xe đồ ăn đường phố, quán cà phê đến cửa hàng, hãng bay và ứng dụng, cùng ${banks.length} ngân hàng, ${dishes.length} món ăn vẽ tay và ${lines.length} line icon địa danh khắp cả nước. Tải file về hoặc thêm component React bằng một lệnh.`)}
           </p>
-          <form role="search" action="#logos" id="hero-find" onSubmit={submit} className="w-full max-w-[460px]">
+          <form role="search" action="#logos" id="hero-find" onSubmit={submit} className="w-full max-w-[460px] 2xl:max-w-[560px]">
             <label className="sr-only" htmlFor="hero-q">{t("Search logos", "Tìm logo")}</label>
             <InputGroup className="h-12 rounded-[11px] bg-panel pr-1 dark:bg-panel has-[[data-slot=input-group-control]:focus-visible]:border-gold has-[[data-slot=input-group-control]:focus-visible]:ring-gold/15">
               <InputGroupAddon><SearchIcon className="size-[17px]" /></InputGroupAddon>
@@ -83,13 +83,13 @@ export function Hero({ onSearch }: { onSearch: (q: string) => void }) {
               <Button type="submit" className="h-9 rounded-lg bg-vermilion-deep px-3.5 text-[13.5px] font-semibold text-white hover:bg-vermilion-deep hover:brightness-110">{t("Search", "Tìm")}</Button>
             </InputGroup>
           </form>
-          <div className="mt-20 flex w-full max-w-[460px] flex-col gap-2">
+          <div className="mt-20 flex w-full max-w-[460px] 2xl:max-w-[560px] flex-col gap-2">
             <span className="eyebrow self-start" id="install-label">{t("Install vnlogos", "Cài vnlogos")}</span>
             <BeNon step="install-label"><div role="group" aria-labelledby="install-label"><PmInstall className="rounded-[14px]" /></div></BeNon>
           </div>
         </div>
         {/* A tap lands on the drum: the face gives a little, and the field behind carries the beat out. */}
-        <div className="hm-drum relative aspect-square w-full max-w-[420px] justify-self-center text-gold md:max-w-[560px]" aria-hidden="true"
+        <div className="hm-drum relative aspect-square w-full max-w-[420px] justify-self-center text-gold md:max-w-[560px] 2xl:max-w-[660px]" aria-hidden="true"
           onPointerDown={(e) => { if (!reducedMotion()) e.currentTarget.animate([{ scale: 1 }, { scale: 0.982 }, { scale: 1 }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" }) }}>
           <svg className="hm-drum-svg" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false" dangerouslySetInnerHTML={{ __html: DRUM }} />
           <Orbit list={INNER} r={153} />

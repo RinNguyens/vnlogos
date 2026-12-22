@@ -101,7 +101,7 @@ function TechCategoryPage() {
   return (
     <main id="main" className={FRAME}>
       <PageHead back={cats(slug)} crumbs={[[`Logo${t("s", "")}`, "#logos"], [t("Tech", "Công nghệ"), cats()], [name, ""]]} title={w.h1} desc={w.desc} />
-      <section className="px-4 pb-12 sm:px-8 md:pb-16" aria-label={w.h1}>
+      <section className="px-4 pb-12 sm:px-8 2xl:px-12 md:pb-16" aria-label={w.h1}>
         <LogoGrid>{list.map((l) => <LogoCard key={l.id} entry={{ kind: "tech", e: l }} />)}</LogoGrid>
         <p className="mt-[26px] rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3">
           {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. Missing one? <SiteLink to="request/">Ask for it</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,

@@ -120,7 +120,7 @@ function Commission() {
   ]
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x">
+    <main id="main" className="frame mx-auto max-w-frame border-x">
       {/* Hero: the offer on the left, the style on the right (free files from the library). */}
       <section aria-labelledby="h-dv" className="grid items-center gap-10 px-5 pt-14 pb-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12">
         <div>

@@ -1,63 +1,80 @@
-// Ecosystems (#ecosystems): the Vietnamese groups in data/groups.json (the tech companies are on
-// /groups/#tech). Pick a parent company on the left and its
-// map turns on the right, the same map as on its page (/group/<id>/), with the way to that page and to
-// every group (/groups/).
-import { useState } from "react"
+// Ecosystems (#ecosystems): every group in data/groups.json as a card on a moving rail (SenUI Logo
+// Marquee), two rails of Vietnamese groups and two of tech companies, neighbours running opposite ways.
+// A card is the parent company, how much is under it and the first few logos, and opens the group's page
+// (/group/<id>/, /tech/group/<id>/). A rail stops under the pointer or focus; under reduced motion it
+// stands still and scrolls sideways (styles/home.css).
+import type { CSSProperties } from "react"
 import { ArrowRightIcon } from "lucide-react"
-import { EcosystemMap } from "@/components/logo/family"
+import { LogoMarquee } from "@/components/sen/logo-marquee"
 import { LogoArt } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { groupHref, groups, memberCount, parentOf, viGroups } from "@/lib/data"
+import { groupHref, groupIds, groups, memberCount, memberOf, parentOf, techGroups, viGroups, type Group } from "@/lib/data"
 import { useT } from "@/lib/i18n"
 import { Sec, SecHead } from "./section"
 
-const stage = "lc-stage !h-10 !w-10 shrink-0 rounded-lg [&_.lc-plate]:h-7 [&_.lc-plate]:w-9 [&_.lc-plate]:rounded-md [&_.lc-plate]:px-0.5 [&_.lc-sq]:size-8 [&_.lc-sq]:rounded-lg"
+const SHOWN = 6
+
+function GroupTag({ g }: { g: Group }) {
+  const t = useT()
+  const parent = parentOf(g), n = memberCount(g)
+  // One left over would take the room of its own "+1": show it instead.
+  const some = groupIds(g).slice(1, n === SHOWN + 1 ? n + 1 : SHOWN + 1)
+  return (
+    <SiteLink to={groupHref(g)} className="eco-card" style={{ "--b": parent.accent } as CSSProperties}>
+      <span className="eco-top">
+        <span className="eco-art eco-parent" aria-hidden="true"><LogoArt entry={parent} /></span>
+        <span>
+          <b>{parent.name}</b>
+          <small>{g.tech ? t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`) : t(`${n} companies and brands`, `${n} công ty và thương hiệu`)}</small>
+        </span>
+      </span>
+      <span className="eco-row" aria-hidden="true">
+        {some.map((id) => <span key={id} className="eco-art"><LogoArt entry={memberOf(id)} /></span>)}
+        {n > some.length && <span className="eco-more">+{n - some.length}</span>}
+      </span>
+    </SiteLink>
+  )
+}
+
+/** Dealt out in turn, so both rails open with big groups. */
+const deal = (list: Group[]) => [list.filter((_, i) => i % 2 === 0), list.filter((_, i) => i % 2 === 1)]
+const VN = deal(viGroups), TECH = deal(techGroups)
+
+function Rails({ rows, label, to }: { rows: Group[][]; label: string; to: string }) {
+  return (
+    <div>
+      <h3 className="px-4 text-[15px] font-semibold tracking-[-0.02em] sm:px-5 lg:px-8 2xl:px-12">
+        <SiteLink to={to} className="group inline-flex min-h-11 items-center gap-2 outline-none hover:text-gold focus-visible:underline">
+          {label}<span className="font-mono text-[12px] font-normal tracking-normal text-muted-foreground">{rows.flat().length}</span>
+          <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        </SiteLink>
+      </h3>
+      <div className="grid gap-1">
+        {rows.map((list, i) => (
+          <LogoMarquee key={i} direction={i ? "right" : "left"} speed={0.8} gap={12} fade={72} dim={1} label={label} className="min-w-0 py-1">
+            {list.map((g) => <GroupTag key={g.id} g={g} />)}
+          </LogoMarquee>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 export function Ecosystems() {
   const t = useT()
-  const [id, setId] = useState(viGroups[0].id)
-  const g = viGroups.find((x) => x.id === id) ?? viGroups[0]
-  const parent = parentOf(g)
   return (
     <Sec id="ecosystems" aria-labelledby="eco-title">
       <SecHead
         id="eco-title" eyebrow={t("Ecosystems", "Hệ sinh thái")}
         title={t("One group, every logo under it", "Một tập đoàn, mọi logo bên dưới")}
-        lead={t("The big Vietnamese groups and banks with the companies and brands they own. Pick one to see its map; every logo on it opens its own page.", "Các tập đoàn và ngân hàng lớn của Việt Nam cùng những công ty, thương hiệu họ sở hữu. Chọn một nhóm để xem sơ đồ; logo nào trên đó cũng mở ra trang riêng.")}
+        lead={t("The big Vietnamese groups and banks, and tech companies from Google to xAI, with the companies, brands and products they own. Pick one to see everything under it.", "Các tập đoàn, ngân hàng lớn của Việt Nam và các hãng công nghệ từ Google đến xAI, cùng những công ty, thương hiệu và sản phẩm của họ. Chọn một nhóm để xem mọi thứ bên trong.")}
       />
-      <div className="grid gap-px overflow-hidden rounded-[18px] border bg-border lg:grid-cols-[280px_minmax(0,1fr)]">
-        {/* On wide screens the list scrolls inside the map's height; on narrow ones it is a row that scrolls sideways. */}
-        <div className="relative min-w-0 bg-panel" role="group" aria-label={t("Pick a group", "Chọn một nhóm")}>
-          <div className="flex gap-1.5 overflow-x-auto p-3 lg:absolute lg:inset-0 lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto">
-            {viGroups.map((x) => {
-              const p = parentOf(x)
-              return (
-                <button key={x.id} type="button" aria-pressed={x.id === g.id} onClick={() => setId(x.id)}
-                  className="flex min-h-11 flex-none items-center gap-3 rounded-xl border border-transparent py-1.5 pr-3 pl-1.5 text-left transition-colors hover:bg-card aria-pressed:border-gold aria-pressed:bg-gold/10">
-                  <span className={stage} aria-hidden="true"><LogoArt entry={p} /></span>
-                  <span className="min-w-0">
-                    <span className="block truncate text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap">{p.name}</span>
-                    <span className="block font-mono text-[11px] whitespace-nowrap text-muted-foreground">{t(`${memberCount(x)} logos`, `${memberCount(x)} logo`)}</span>
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-        <div className="flex min-w-0 flex-col bg-card">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4">
-            <div className="min-w-0">
-              <p className="text-[18px] font-semibold tracking-[-0.02em]">{parent.name}</p>
-              <p className="text-[13px] text-muted-foreground">{t(`${memberCount(g)} companies and brands`, `${memberCount(g)} công ty và thương hiệu`)}</p>
-            </div>
-            <SiteLink to={groupHref(g)} className="group inline-flex min-h-11 items-center gap-2 rounded-full border px-4 text-[13px] font-medium transition-colors outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
-              {t("See the ecosystem", "Xem hệ sinh thái")}<ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-            </SiteLink>
-          </div>
-          <EcosystemMap key={g.id} group={g} />
-        </div>
+      {/* The rails run to the frame's sides, past the section's padding. */}
+      <div className="eco-rails -mx-4 grid gap-6 overflow-hidden sm:-mx-5 lg:-mx-8 2xl:-mx-12">
+        <Rails rows={VN} label={t("Vietnamese groups", "Tập đoàn Việt Nam")} to="groups/" />
+        <Rails rows={TECH} label={t("Tech companies", "Hãng công nghệ")} to="groups/#tech" />
       </div>
-      <p className="mt-4">
+      <p className="mt-5">
         <SiteLink to="groups/" className="group inline-flex min-h-11 items-center gap-2 text-[14px] font-medium text-muted-foreground transition-colors hover:text-foreground">
           {t(`All ${groups.length} ecosystems`, `Cả ${groups.length} hệ sinh thái`)}<ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </SiteLink>

@@ -72,7 +72,7 @@ function Tet() {
   )
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x">
+    <main id="main" className="frame mx-auto max-w-frame border-x">
       <section aria-labelledby="h-tet" className="px-5 pt-14 pb-12 sm:px-8 lg:px-12">
         <span className="eyebrow">{t("Tết Đinh Mùi 2027 · a special Heritage pack", "Tết Đinh Mùi 2027 · bộ Di sản đặc biệt")}</span>
         <h1 id="h-tet" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">

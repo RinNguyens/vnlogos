@@ -62,3 +62,11 @@ export function worldMap(): MapData {
 
 /** Where the Southeast Asia inset (and the mobile "Đông Nam Á" view) looks: x, y, width, height. */
 export const SEA = { x: 673, y: 156, w: 170, h: 81.5 }
+
+/** The map's ramp from 0 to 1: pale, coral, vermilion, oxblood (inside .sv2, styles/stats.css). */
+export function heatAt(v: number) {
+  const t = Math.max(0, Math.min(1, v))
+  if (t < 0.45) return `color-mix(in srgb, var(--sv-map-mid) ${Math.round((t / 0.45) * 100)}%, var(--sv-map-lo))`
+  if (t < 0.8) return `color-mix(in srgb, var(--sv-red) ${Math.round(((t - 0.45) / 0.35) * 100)}%, var(--sv-map-mid))`
+  return `color-mix(in srgb, var(--sv-heat-hi) ${Math.round(((t - 0.8) / 0.2) * 100)}%, var(--sv-red))`
+}

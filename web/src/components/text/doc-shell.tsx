@@ -51,7 +51,7 @@ export function DocShell({ sideLabel, toggle, groups, crumbs, title, intro, upda
   }
 
   return (
-    <div className="mx-auto grid max-w-[1180px] border-x md:grid-cols-[210px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)_190px]">
+    <div className="mx-auto grid max-w-frame border-x md:grid-cols-[210px_minmax(0,1fr)] lg:grid-cols-[220px_minmax(0,1fr)_190px]">
       <aside id="side" aria-label={sideLabel}
         className="sticky top-15 z-30 self-start border-b bg-background/90 backdrop-blur md:max-h-[calc(100vh-60px)] md:overflow-y-auto md:border-r md:border-b-0 md:bg-transparent md:backdrop-blur-none">
         <Collapsible open={open} onOpenChange={setOpen}>

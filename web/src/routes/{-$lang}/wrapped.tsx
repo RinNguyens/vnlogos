@@ -135,7 +135,7 @@ function Wrapped() {
       </section>
 
       {!file && (
-        <section aria-label={t("Your statement", "File sao kê")} className="border-t px-4 py-8 sm:px-8">
+        <section aria-label={t("Your statement", "File sao kê")} className="border-t px-4 py-8 sm:px-8 2xl:px-12">
           <div
             onDragOver={(e) => { e.preventDefault(); setOver(true) }}
             onDragLeave={() => setOver(false)}
@@ -196,7 +196,7 @@ function ColumnsPanel({ t, file, cols, setCols, read, confirmed, vi, onConfirm, 
     : { ...cols, debit: -1, credit: -1, amount: cols.amount >= 0 ? cols.amount : cols.debit })
   const none = read.txns.length === 0
   return (
-    <section aria-labelledby="h-cols" className="border-t px-4 py-8 sm:px-8">
+    <section aria-labelledby="h-cols" className="border-t px-4 py-8 sm:px-8 2xl:px-12">
       <details open={!confirmed || none} className="group rounded-2xl border bg-card">
         <summary className="flex cursor-pointer flex-wrap items-center gap-3 px-5 py-4">
           {bank?.logos.color

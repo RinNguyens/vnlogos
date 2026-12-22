@@ -5,7 +5,7 @@
 // assistants turning round it, and an example request types itself out below the setup.
 import { useEffect, useMemo, useState } from "react"
 import { DrumMark } from "@/components/site/drum"
-import { useT } from "@/lib/i18n"
+import { tFor, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { LineBox } from "./line-box"
 import { Sec, SecHead, reducedMotion } from "./section"
@@ -74,7 +74,9 @@ export function Mcp() {
   const t = useT()
   const [pick, setPick] = useState("claude")
   const tool = TOOLS.find((x) => x.id === pick)!
-  const prompts = useMemo(() => PROMPTS.map((p) => t(p[0], p[1])), [t])
+  // By language, not by t: useT() makes a new t on every render, which would restart the typing forever.
+  const lang = useLang()
+  const prompts = useMemo(() => { const say = tFor(lang); return PROMPTS.map((p) => say(p[0], p[1])) }, [lang])
   const typed = useTyping(prompts)
   return (
     <Sec id="mcp" aria-labelledby="mcp-title" className="max-[1219px]:overflow-x-clip">
@@ -103,7 +105,7 @@ export function Mcp() {
             &gt; “{typed}<span className="mcp-caret ml-px inline-block h-3.5 w-[7px] translate-y-0.5 bg-gold" />”
           </p>
         </div>
-        <div className="relative mx-auto aspect-square w-full max-w-[440px]" aria-hidden="true">
+        <div className="relative mx-auto aspect-square w-full max-w-[440px] 2xl:max-w-[540px]" aria-hidden="true">
           <span className="absolute inset-[7%] rounded-full border" />
           <span className="absolute inset-[25%] rounded-full border border-dashed" />
           <span className="mcp-beat absolute top-1/2 left-1/2 size-24 -translate-1/2 rounded-full border-2 border-dotted border-gold" />

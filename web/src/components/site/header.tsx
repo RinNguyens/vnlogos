@@ -41,7 +41,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "icons" | "heritage" | "payments" | "skills" | "docs" | "request" | "sponsor" | ""
+export type Section = "logos" | "groups" | "icons" | "heritage" | "payments" | "skills" | "docs" | "request" | "sponsor" | ""
 
 export function SiteHeader() {
   const t = useT()
@@ -52,9 +52,10 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const langLinks = useLangLinks()
   const rest = stripLang(pathname)
-  const active: Section = rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest.startsWith("/groups/") || rest.startsWith("/group/") || rest.startsWith("/tech/group/") ? "groups" : rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   const nav: [Section, string, ReactNode][] = [
     ["logos", "logos/", t("Logos", "Logo")],
+    ["groups", "groups/", t("Ecosystems", "Hệ sinh thái")],
     ["icons", "icons/", t("Icons", "Icon")],
     ["heritage", "heritage/", t("Heritage", "Di sản")],
     ["payments", "payments/", t("Payments", "Thanh toán")],
@@ -69,7 +70,7 @@ export function SiteHeader() {
   // In the bar a section is as tall as the bar, and the open one has a gold line on the bar's bottom edge.
   const link = (s: Section, to: string, label: ReactNode) => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className="relative inline-flex h-15 items-center px-1.5 text-sm whitespace-nowrap text-muted-foreground transition-colors after:absolute after:inset-x-1.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-gold after:opacity-0 after:transition-opacity hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:after:opacity-100 xl:px-2.5 xl:after:inset-x-2.5">
+      className="relative inline-flex h-15 items-center px-1.5 max-[1099px]:px-1 text-sm whitespace-nowrap text-muted-foreground transition-colors after:absolute after:inset-x-1.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-gold after:opacity-0 after:transition-opacity hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:after:opacity-100 xl:px-2.5 xl:after:inset-x-2.5">
       {label}
     </SiteLink>
   )
@@ -85,7 +86,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b print:hidden bg-background/80 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex h-15 max-w-[1180px] items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 xl:gap-5">
+      <div className="mx-auto flex h-15 max-w-frame items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 xl:gap-5 2xl:px-12">
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>

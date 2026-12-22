@@ -107,7 +107,7 @@ export function LogosPage({ tab, data }: { tab: Tab; data: TabData }) {
   return (
     <main id="main" className={FRAME}>
       <div className="lgx-hero lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-        <div className="lgx-rise relative px-4 pt-10 pb-8 sm:px-8 lg:pt-12">
+        <div className="lgx-rise relative px-4 pt-10 pb-8 sm:px-8 2xl:px-12 lg:pt-12">
           <span className="eyebrow">{tab === "tech" ? t("Tech logos", "Logo công nghệ") : t("Brand logos", "Logo thương hiệu")}</span>
           <h1 className="mt-3 mb-3 max-w-[14em] text-[clamp(32px,4.4vw,52px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">{w.h1}</h1>
           <p className="max-w-[36em] text-[15.5px] text-muted-foreground">{w.desc}</p>

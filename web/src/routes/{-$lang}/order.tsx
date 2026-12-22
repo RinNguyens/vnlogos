@@ -81,7 +81,7 @@ function OrderPage() {
   }, [key, o])
 
   return (
-    <main id="main" className="relative isolate mx-auto max-w-[1180px] overflow-x-clip border-x px-5 py-12 sm:px-8 lg:px-12 print:max-w-none print:border-0 print:p-0">
+    <main id="main" className="relative isolate frame mx-auto max-w-frame overflow-x-clip border-x px-5 py-12 sm:px-8 lg:px-12 print:max-w-none print:border-0 print:p-0">
       {state === "loading" && <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading your order…", "Đang tải đơn hàng…")}</p>}
       {state === "missing" && <Missing />}
       {state === "error" && (

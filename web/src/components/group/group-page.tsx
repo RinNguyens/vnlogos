@@ -120,10 +120,10 @@ export function GroupPage({ g }: { g: Group }) {
 
   return (
     <main id="main" className={FRAME} style={{ "--b": accent } as React.CSSProperties}>
-      <div className="px-4 pt-6 pb-4 sm:px-8"><BackRow links={g.tech ? [[t("Tech", "Công nghệ"), "logos/tech/"], [t("Ecosystems", "Hệ sinh thái"), "groups/#tech"]] : [[t("Ecosystems", "Hệ sinh thái"), "groups/"]]} /></div>
+      <div className="px-4 pt-6 pb-4 sm:px-8 2xl:px-12"><BackRow links={g.tech ? [[t("Tech", "Công nghệ"), "logos/tech/"], [t("Ecosystems", "Hệ sinh thái"), "groups/#tech"]] : [[t("Ecosystems", "Hệ sinh thái"), "groups/"]]} /></div>
 
       {/* The family at a glance: what it is, how big, and its best-known logos. */}
-      <section className="px-4 sm:px-8" aria-labelledby="h-family">
+      <section className="px-4 sm:px-8 2xl:px-12" aria-labelledby="h-family">
         <div className="lgx-rise relative overflow-hidden rounded-3xl border bg-card">
           <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_0%_0%,color-mix(in_srgb,var(--b)_20%,transparent),transparent_70%),radial-gradient(45%_80%_at_100%_100%,color-mix(in_srgb,var(--gold)_14%,transparent),transparent_70%)]" aria-hidden="true" />
           <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,430px)] lg:items-center">
@@ -185,7 +185,7 @@ export function GroupPage({ g }: { g: Group }) {
       </section>
 
       {/* The full set, a part at a time or all together. */}
-      <section id="full-set" className="scroll-mt-20 px-4 pt-14 sm:px-8" aria-labelledby="h-set">
+      <section id="full-set" className="scroll-mt-20 px-4 pt-14 sm:px-8 2xl:px-12" aria-labelledby="h-set">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="h-set" className="text-[clamp(22px,2.4vw,28px)] font-semibold tracking-[-0.03em]">
             {t("The full set", "Trọn bộ")} <span className="ml-1 text-[14px] font-normal tracking-normal text-muted-foreground">{n} logo</span>
@@ -218,7 +218,7 @@ export function GroupPage({ g }: { g: Group }) {
       </section>
 
       {/* The map, drawn on a canvas. */}
-      <section className="px-4 pt-14 sm:px-8" aria-labelledby="h-map">
+      <section className="px-4 pt-14 sm:px-8 2xl:px-12" aria-labelledby="h-map">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <h2 id="h-map" className="text-[clamp(22px,2.4vw,28px)] font-semibold tracking-[-0.03em]">{t("Ecosystem map", "Sơ đồ hệ sinh thái")}</h2>
           <span className="font-mono text-[11px] text-muted-foreground">{t("Point at a logo for its name · click to open", "Rê chuột để xem tên · bấm để mở")}</span>
@@ -226,7 +226,7 @@ export function GroupPage({ g }: { g: Group }) {
         <div className="overflow-hidden rounded-2xl border bg-card"><EcosystemMap group={g} onReady={onReady} /></div>
       </section>
 
-      <section className="px-4 pt-10 pb-12 sm:px-8 md:pb-16">
+      <section className="px-4 pt-10 pb-12 sm:px-8 2xl:px-12 md:pb-16">
         <p className="text-[13px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a:hover]:text-foreground">
           {t(`Checked on ${longDate(g.asOf, lang)} against `, `Đối chiếu ngày ${longDate(g.asOf, lang)} với `)}
           {g.sources.map((u, i) => <span key={u}>{i > 0 && ", "}<a href={u} rel="noopener" target="_blank">{host(u)}</a></span>)}

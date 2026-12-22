@@ -89,7 +89,7 @@ export function Stats() {
   ]
   const [ref, on] = useRollIn<HTMLDListElement>()
   return (
-    <section className="border-t" aria-label={t("vnlogos in numbers", "vnlogos qua con số")}>
+    <section className="hm-cross relative border-t" aria-label={t("vnlogos in numbers", "vnlogos qua con số")}>
       <dl ref={ref} className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4 lg:grid-cols-7">
         {stats.map(([n, label, note], i) => (
           <div key={i} className={cn("flex flex-col-reverse justify-end gap-1.5 bg-background px-4 py-5 sm:px-5.5 sm:pt-6.5 sm:pb-6", i === stats.length - 1 && "col-span-2 lg:col-span-1")}>

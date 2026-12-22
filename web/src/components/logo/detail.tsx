@@ -32,8 +32,8 @@ export function DetailShell({ back, title, titleLang, meta, website, actions, de
     <main id="main" className={cn(FRAME, "relative")}>
       {/* The Ngọc Lũ drum face from the home page, turning slowly in the corner, cut by the frame. */}
       <span className="lgx-drum" aria-hidden="true"><svg viewBox="-300 -300 600 600" focusable="false" dangerouslySetInnerHTML={{ __html: DRUM }} /></span>
-      <div className="relative px-4 pt-6 pb-4 sm:px-8"><BackRow links={back} /></div>
-      <div className="relative grid gap-5 px-4 pb-12 sm:px-8 md:pb-16 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-x-7 lg:gap-y-5">
+      <div className="relative px-4 pt-6 pb-4 sm:px-8 2xl:px-12"><BackRow links={back} /></div>
+      <div className="relative grid gap-5 px-4 pb-12 sm:px-8 2xl:px-12 md:pb-16 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)] lg:gap-x-7 lg:gap-y-5">
         <div className="flex min-w-0 flex-col gap-4 lg:col-start-2">
           <header className="lgx-rise flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
             <div className="min-w-0">
@@ -293,7 +293,7 @@ export function Near({ title, more, to, list }: { title: string; more: string; t
   return (
     <section className="lgx-reveal">
       <NearHead title={title} more={more} to={to} />
-      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6">{list.map((x, i) => <NearTile key={`${x.kind}:${x.e.id}`} entry={x} i={i} />)}</div>
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6 2xl:grid-cols-8">{list.map((x, i) => <NearTile key={`${x.kind}:${x.e.id}`} entry={x} i={i} />)}</div>
     </section>
   )
 }

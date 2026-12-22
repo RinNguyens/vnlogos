@@ -49,7 +49,7 @@ function Request() {
   const code = "rounded-md border bg-muted px-1.5 py-0.5 font-mono text-[0.86em]"
 
   return (
-    <main id="main" className="mx-auto max-w-[1180px] border-x">
+    <main id="main" className="frame mx-auto max-w-frame border-x">
       <section aria-labelledby="h-rq" className="px-5 pt-14 pb-10 sm:px-8 lg:px-12">
         <span className="eyebrow">{t("For startups and anyone building an app", "Cho startup và người đang làm app")}</span>
         <h1 id="h-rq" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">

@@ -18,7 +18,7 @@ const pick = dishes.filter((_, i) => i % 6 === 0).slice(0, 6)
 export function NotFoundBody() {
   const t = useT()
   return (
-    <main id="main" className="mx-auto grid min-h-[62vh] max-w-[1180px] place-items-center border-x px-6 py-18 text-center">
+    <main id="main" className="frame mx-auto grid min-h-[62vh] max-w-frame place-items-center border-x px-6 py-18 text-center">
       <div className="grid max-w-[620px] justify-items-center">
         <span className="eyebrow">{t("404 · page not found", "404 · không tìm thấy trang")}</span>
         <h1 className="mt-3 text-[clamp(32px,5vw,52px)] leading-[1.05] font-semibold tracking-tight text-balance">
