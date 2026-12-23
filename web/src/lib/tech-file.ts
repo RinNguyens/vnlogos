@@ -5,7 +5,7 @@
 import site from "@/generated/site.json"
 
 export type Tech = { id: string; name: string; aliases: string[]; categories: string[]; hex: string | null; website: string | null; guidelines: string | null; mono: boolean; dark: boolean }
-export type TechVariant = "icon" | "mono" | "dark"
+export type TechVariant = "icon" | "mono" | "dark" | "round"
 /** The chip in the Logos browser that holds them all. */
 export const TECH = "Tech"
 /** The file's path in the package, /logos/tech/<id>.svg: for CDN links and code shown on the pages. */

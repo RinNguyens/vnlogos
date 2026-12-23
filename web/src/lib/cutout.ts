@@ -433,8 +433,11 @@ export function cutFile(src: string, options: CutOptions = {}): Promise<CutFile>
   return made
 }
 
+/** A picture's ground, scale and shift (in its own widths) that seat its mark in a circle: content/brand-round.json. */
+export type RoundFit = [ground: string, scale: number, x: number, y: number]
+
 /** An SVG (its text, or where it is) drawn as a PNG `size` pixels wide, on a clear ground. */
-export async function svgPng(svg: { text: string } | { src: string }, size: number, round = false): Promise<Blob> {
+export async function svgPng(svg: { text: string } | { src: string }, size: number, round: boolean | RoundFit = false): Promise<Blob> {
   const url = "src" in svg ? svg.src : URL.createObjectURL(new Blob([svg.text], { type: "image/svg+xml" }))
   try {
     const img = new Image()
@@ -446,7 +449,11 @@ export async function svgPng(svg: { text: string } | { src: string }, size: numb
     const ctx = c.getContext("2d")!
     // A round icon: everything outside the circle stays clear.
     if (round) { ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, Math.min(c.width, c.height) / 2, 0, Math.PI * 2); ctx.clip() }
-    ctx.drawImage(img, 0, 0, c.width, c.height)
+    if (Array.isArray(round)) {
+      const [ground, s, x, y] = round
+      ctx.fillStyle = ground; ctx.fillRect(0, 0, c.width, c.height)
+      ctx.drawImage(img, c.width * (0.5 + x - s / 2), c.height * (0.5 + y - s / 2), c.width * s, c.height * s)
+    } else ctx.drawImage(img, 0, 0, c.width, c.height)
     return await new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no PNG"))), "image/png"))
   } finally {
     if (!("src" in svg)) URL.revokeObjectURL(url)
