@@ -4,14 +4,14 @@
     "name": "Masan Group",
     "description": "Tập đoàn tiêu dùng và bán lẻ: hàng tiêu dùng của Masan Consumer (CHIN-SU, Omachi, Vinacafé, Vĩnh Hảo, NET…), chuỗi WinMart, WinMart+ và WiN của WinCommerce, thịt MEATDeli của Masan MEATLife, trà và cà phê Phúc Long, mạng di động Wintel, cùng Masan High-Tech Materials và phần vốn ở Techcombank.",
     "english": "A consumer and retail group: Masan Consumer's everyday brands (CHIN-SU, Omachi, Vinacafé, Vĩnh Hảo, NET…), WinCommerce's WinMart, WinMart+ and WiN stores, Masan MEATLife's MEATDeli meat, Phúc Long tea and coffee, the Wintel mobile network, Masan High-Tech Materials and a stake in Techcombank.",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-23",
     "sources": [
       "https://www.masangroup.com/our-business/",
       "https://static2.vietstock.vn/vietstock/2026/4/2/20260402___msn___bao_cao_thuong_nien_2025___signed.pdf",
       "https://masanconsumer.com/en/products/brand/"
     ],
     "sections": [
-      { "name": "Hàng tiêu dùng · Masan Consumer", "english": "Consumer goods · Masan Consumer", "members": ["masan-consumer", "vinacafe", "bot-giat-net", "homey"] },
+      { "name": "Hàng tiêu dùng · Masan Consumer", "english": "Consumer goods · Masan Consumer", "members": ["masan-consumer", "vinacafe", "bot-giat-net", "homey", "chin-su"] },
       { "name": "Bán lẻ · WinCommerce", "english": "Retail · WinCommerce", "members": ["winmart"] },
       { "name": "Thịt có thương hiệu · Masan MEATLife", "english": "Branded meat · Masan MEATLife", "members": ["meat-deli"] },
       { "name": "Trà và cà phê · Phúc Long Heritage", "english": "Tea and coffee · Phúc Long Heritage", "members": ["phuc-long"] },
@@ -23,19 +23,20 @@
   {
     "id": "vingroup",
     "name": "Vingroup",
-    "description": "Tập đoàn đa ngành: ô tô điện VinFast và trí tuệ nhân tạo VinAI ở mảng công nghiệp – công nghệ; bất động sản Vinhomes, trung tâm thương mại Vincom và du lịch nghỉ dưỡng Vinpearl ở mảng bất động sản – dịch vụ; cùng hệ thống y tế Vinmec và Trường Đại học VinUni, hai đơn vị phi lợi nhuận do Vingroup đầu tư.",
-    "english": "A conglomerate: VinFast electric cars and VinAI artificial intelligence in industry and technology; Vinhomes property, Vincom malls and Vinpearl resorts in real estate and services; and two not-for-profits it funds, the Vinmec hospitals and VinUniversity.",
-    "asOf": "2026-12-20",
+    "description": "Tập đoàn đa ngành: ô tô điện VinFast, robot VinRobotics và VinMotion, trí tuệ nhân tạo VinAI ở mảng công nghiệp – công nghệ; bất động sản Vinhomes, trung tâm thương mại Vincom, du lịch nghỉ dưỡng Vinpearl và công viên VinWonders ở mảng bất động sản – dịch vụ; cùng các doanh nghiệp xã hội: y tế Vinmec, giáo dục Vinschool và VinUni, xe buýt điện VinBus và giải thưởng khoa học VinFuture.",
+    "english": "A conglomerate: VinFast electric cars, VinRobotics and VinMotion robots and VinAI artificial intelligence in industry and technology; Vinhomes property, Vincom malls, Vinpearl resorts and VinWonders parks in real estate and services; and its social enterprises, the Vinmec hospitals, Vinschool and VinUniversity in education, VinBus electric buses and the VinFuture science prize.",
+    "asOf": "2026-12-23",
     "sources": [
       "https://vingroup.net/en/business/industrials-br-technology",
       "https://vingroup.net/en/business/real-estate-br-services",
       "https://vingroup.net/en/business/social-br-enterprises",
-      "https://doanhnghiephoinhap.vn/he-sinh-thai-cong-nghe-cua-vingroup-con-gi-sau-thuong-vu-ban-vinbrain-cho-nvidia-90038.html"
+      "https://doanhnghiephoinhap.vn/he-sinh-thai-cong-nghe-cua-vingroup-con-gi-sau-thuong-vu-ban-vinbrain-cho-nvidia-90038.html",
+      "https://e.vnexpress.net/news/tech/enterprises/vingroup-to-establish-robotics-subsidiary-4838026.html"
     ],
     "sections": [
-      { "name": "Công nghiệp – Công nghệ", "english": "Industry and technology", "members": ["vinfast", "vinai"] },
-      { "name": "Bất động sản – Dịch vụ", "english": "Real estate and services", "members": ["vinhomes", "vincom-retail", "vinpearl"] },
-      { "name": "Doanh nghiệp xã hội", "english": "Social enterprises", "members": ["vinmec", "vinuni"] }
+      { "name": "Công nghiệp – Công nghệ", "english": "Industry and technology", "members": ["vinfast", "vinai", "vinrobotics", "vinmotion"] },
+      { "name": "Bất động sản – Dịch vụ", "english": "Real estate and services", "members": ["vinhomes", "vincom-retail", "vinpearl", "vinwonders"] },
+      { "name": "Doanh nghiệp xã hội", "english": "Social enterprises", "members": ["vinmec", "vinuni", "vinschool", "vinbus", "vinfuture"] }
     ]
   },
   {
@@ -74,30 +75,38 @@
   {
     "id": "viettel",
     "name": "Viettel",
-    "description": "Tập đoàn Công nghiệp – Viễn thông Quân đội: ngoài nhà mạng Viettel còn có chuyển phát và logistics Viettel Post, nơi Viettel nắm cổ phần chi phối, và Tổng Công ty Dịch vụ Tài chính số Viettel, chủ ứng dụng Viettel Money.",
-    "english": "The military-run industry and telecom group: besides the Viettel network, it controls Viettel Post, for delivery and logistics, and owns Viettel Digital Finance, which runs the Viettel Money app.",
-    "asOf": "2026-12-20",
+    "description": "Tập đoàn Công nghiệp – Viễn thông Quân đội: ngoài nhà mạng Viettel còn có truyền hình TV360, chuyển phát và logistics Viettel Post, nơi Viettel nắm cổ phần chi phối, và Tổng Công ty Dịch vụ Tài chính số Viettel, chủ ứng dụng Viettel Money. Qua Viettel Global, tập đoàn vận hành các mạng di động ở nước ngoài như Metfone ở Campuchia, Telemor ở Timor-Leste, Bitel ở Peru và Halotel ở Tanzania.",
+    "english": "The military-run industry and telecom group: besides the Viettel network, it has the TV360 streaming service, controls Viettel Post, for delivery and logistics, and owns Viettel Digital Finance, which runs the Viettel Money app. Through Viettel Global it runs mobile networks abroad, such as Metfone in Cambodia, Telemor in Timor-Leste, Bitel in Peru and Halotel in Tanzania.",
+    "asOf": "2026-12-23",
     "sources": [
       "https://viettel.com.vn/vi/",
       "https://viettelmoney.vn/",
-      "https://vnbusiness.vn/co-phieu-vtp-giam-gan-46-tu-dinh-viettel-chi-hon-300-ty-dong-giu-ty-le-so-huu-chi-phoi.html"
+      "https://vnbusiness.vn/co-phieu-vtp-giam-gan-46-tu-dinh-viettel-chi-hon-300-ty-dong-giu-ty-le-so-huu-chi-phoi.html",
+      "https://resources.telegeography.com/viettel-global-eyes-new-market-dominican-republic",
+      "https://vietnamnews.vn/economy/1766146/viettel-leads-in-seven-of-its-10-overseas-markets.html"
     ],
     "sections": [
       { "name": "Chuyển phát · Viettel Post", "english": "Delivery · Viettel Post", "members": ["viettel-post"] },
-      { "name": "Tài chính số · Viettel Digital Finance", "english": "Digital finance · Viettel Digital Finance", "members": ["viettel-money"] }
+      { "name": "Tài chính số · Viettel Digital Finance", "english": "Digital finance · Viettel Digital Finance", "members": ["viettel-money"] },
+      { "name": "Truyền hình", "english": "Television", "members": ["tv360"] },
+      { "name": "Mạng ở nước ngoài · Viettel Global", "english": "Networks abroad · Viettel Global", "members": ["metfone", "telemor", "bitel", "halotel"] },
+      { "name": "Mạng ở nước ngoài, liên kết", "english": "Networks abroad, associates", "members": ["unitel", "mytel"] }
     ]
   },
   {
     "id": "fpt",
     "name": "FPT",
-    "description": "Tập đoàn công nghệ: phần mềm, chuyển đổi số, điện toán đám mây và giáo dục do các công ty con đảm nhận. FPT còn có cổ phần ở hai công ty liên kết: FPT Retail, chủ chuỗi FPT Shop và nhà thuốc Long Châu, và FPT Telecom, nhà mạng Internet và truyền hình FPT Play.",
-    "english": "A technology group whose subsidiaries run its software, digital transformation, cloud and education businesses. It also holds stakes in two associates: FPT Retail, which runs FPT Shop and the Long Châu pharmacies, and FPT Telecom, the internet provider behind FPT Play.",
-    "asOf": "2026-12-20",
+    "description": "Tập đoàn công nghệ: phần mềm, chuyển đổi số với FPT IS, điện toán đám mây, giáo dục với FPT Polytechnic, và báo điện tử VnExpress do FPT Online vận hành. FPT còn có cổ phần ở hai công ty liên kết: FPT Retail, chủ chuỗi FPT Shop và nhà thuốc Long Châu, và FPT Telecom, nhà mạng Internet và truyền hình FPT Play.",
+    "english": "A technology group: software, digital transformation with FPT IS, cloud, education with FPT Polytechnic, and the VnExpress news site run by FPT Online. It also holds stakes in two associates: FPT Retail, which runs FPT Shop and the Long Châu pharmacies, and FPT Telecom, the internet provider behind FPT Play.",
+    "asOf": "2026-12-23",
     "sources": [
       "https://fpt.com/en/business/member-companies",
       "https://vnbusiness.vn/fpt-se-khong-hop-nhat-toan-bo-bao-cao-tai-chinh-cua-fpt-telecom.html"
     ],
     "sections": [
+      { "name": "Công nghệ · FPT IS", "english": "Technology · FPT IS", "members": ["fpt-is"] },
+      { "name": "Giáo dục · FPT Education", "english": "Education · FPT Education", "members": ["fpt-polytechnic"] },
+      { "name": "Báo chí · FPT Online", "english": "News · FPT Online", "members": ["vnexpress"] },
       { "name": "Bán lẻ · FPT Retail, công ty liên kết", "english": "Retail · FPT Retail, associate", "members": ["fpt-shop", "long-chau"] },
       { "name": "Viễn thông · FPT Telecom, công ty liên kết", "english": "Telecom · FPT Telecom, associate", "members": ["fpt-telecom", "fpt-play"] }
     ]
@@ -107,13 +116,17 @@
     "name": "Thế Giới Di Động (MWG)",
     "description": "Tập đoàn bán lẻ Đầu tư Thế Giới Di Động: chuỗi điện thoại Thế Giới Di Động (cả TopZone), điện máy Điện Máy Xanh (cả EraBlue ở Indonesia), bách hoá Bách Hóa Xanh, nhà thuốc An Khang và đồ mẹ và bé AVAKids.",
     "english": "Mobile World Investment, a retail group: Thế Giới Di Động phone stores (TopZone included), Điện Máy Xanh electronics (EraBlue in Indonesia included), Bách Hóa Xanh groceries, An Khang pharmacies and AVAKids mother-and-baby stores.",
-    "asOf": "2026-12-20",
+    "asOf": "2026-12-23",
     "sources": [
-      "https://mwg.vn/gioi-thieu"
+      "https://mwg.vn/gioi-thieu",
+      "https://mwg.vn/eng/company/introduction"
     ],
     "sections": [
       { "name": "Điện máy", "english": "Electronics", "members": ["dien-may-xanh"] },
-      { "name": "Bách hoá", "english": "Groceries", "members": ["bach-hoa-xanh"] }
+      { "name": "Bách hoá", "english": "Groceries", "members": ["bach-hoa-xanh"] },
+      { "name": "Điện thoại và Apple", "english": "Phones and Apple", "members": ["topzone"] },
+      { "name": "Nhà thuốc", "english": "Pharmacies", "members": ["an-khang"] },
+      { "name": "Mẹ và bé", "english": "Mother and baby", "members": ["avakids"] }
     ]
   },
   {
@@ -137,16 +150,19 @@
   {
     "id": "vng",
     "name": "VNG",
-    "description": "Công ty công nghệ: trò chơi trực tuyến VNGGames, ứng dụng nhắn tin Zalo, ví và cổng thanh toán Zalopay, cùng điện toán đám mây AI.",
-    "english": "A technology company: VNGGames online games, the Zalo messaging app, the Zalopay wallet and payment gateway, and AI cloud.",
-    "asOf": "2026-12-20",
+    "description": "Công ty công nghệ: trò chơi trực tuyến VNGGames, ứng dụng nhắn tin Zalo, nghe nhạc Zing MP3, ví và cổng thanh toán Zalopay, cùng điện toán đám mây AI GreenNode.",
+    "english": "A technology company: VNGGames online games, the Zalo messaging app, Zing MP3 music, the Zalopay wallet and payment gateway, and the GreenNode AI cloud.",
+    "asOf": "2026-12-23",
     "sources": [
-      "https://vng.com.vn/product.html"
+      "https://vng.com.vn/product.html",
+      "https://en.vietstock.vn/2026/06/vng-unveils-ai-era-strategy-as-digital-ecosystem-expands-974-635039.htm"
     ],
     "sections": [
       { "name": "Trò chơi", "english": "Games", "members": ["vng-games"] },
       { "name": "Zalo & AI", "english": "Zalo & AI", "members": ["zalo"] },
-      { "name": "Thanh toán và tài chính", "english": "Payments and finance", "members": ["zalopay"] }
+      { "name": "Thanh toán và tài chính", "english": "Payments and finance", "members": ["zalopay"] },
+      { "name": "Âm nhạc", "english": "Music", "members": ["zing-mp3"] },
+      { "name": "Đám mây AI", "english": "AI cloud", "members": ["greennode"] }
     ]
   },
   {
@@ -298,15 +314,17 @@
   {
     "id": "vnpt",
     "name": "VNPT",
-    "description": "Tập đoàn Bưu chính Viễn thông Việt Nam: nhà mạng VinaPhone, Internet và truyền hình, cùng ví điện tử VNPT Money do chính VNPT cung cấp từ ngày 1/10/2025, khi VNPT-Media sáp nhập vào công ty mẹ.",
-    "english": "Vietnam Posts and Telecommunications Group: the VinaPhone network, internet and TV, and the VNPT Money wallet, provided by VNPT itself since 1 October 2025, when VNPT-Media merged into the parent.",
-    "asOf": "2026-12-20",
+    "description": "Tập đoàn Bưu chính Viễn thông Việt Nam: nhà mạng VinaPhone, Internet, truyền hình MyTV, cùng ví điện tử VNPT Money do chính VNPT cung cấp từ ngày 1/10/2025, khi VNPT-Media sáp nhập vào công ty mẹ.",
+    "english": "Vietnam Posts and Telecommunications Group: the VinaPhone network, internet, MyTV television, and the VNPT Money wallet, provided by VNPT itself since 1 October 2025, when VNPT-Media merged into the parent.",
+    "asOf": "2026-12-23",
     "sources": [
       "https://vnptpay.vn/web/tintuc/thaydoichuthe",
       "https://vnptmedia.vn/tin-tuc/202509/thay-doi-chu-the-cung-cap-dich-vu-vi-dien-tu-mobile-money-1de2a8f/"
     ],
     "sections": [
-      { "name": "Ví điện tử", "english": "E-wallet", "members": ["vnpt-money"] }
+      { "name": "Ví điện tử", "english": "E-wallet", "members": ["vnpt-money"] },
+      { "name": "Di động", "english": "Mobile network", "members": ["vinaphone"] },
+      { "name": "Truyền hình", "english": "Television", "members": ["mytv"] }
     ]
   },
   {
@@ -717,6 +735,211 @@
       { "name": "Làm việc nhóm", "english": "Teamwork", "members": ["tech:slack"] },
       { "name": "Phân tích", "english": "Analytics", "members": ["tech:tableau"] },
       { "name": "Đám mây", "english": "Cloud", "members": ["tech:heroku"] }
+    ]
+  },
+  {
+    "id": "vinamilk",
+    "name": "Vinamilk",
+    "description": "Công ty sữa lớn nhất Việt Nam. Vinamilk nắm quyền kiểm soát Mộc Châu Milk qua công ty con Vilico.",
+    "english": "Vietnam's largest dairy company. It controls Mộc Châu Milk through its subsidiary Vilico.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://static2.vietstock.vn/vietstock/2026/4/6/20260406___mcm___bao_cao_thuong_nien_2025_signed.pdf",
+      "https://theinvestor.vn/vietnams-oldest-dairy-firm-moc-chau-okayed-to-list-shares-on-main-bourse-d10334.html"
+    ],
+    "sections": [
+      { "name": "Sữa · Vilico", "english": "Dairy · Vilico", "members": ["moc-chau-milk"] }
+    ]
+  },
+  {
+    "id": "central-retail",
+    "name": "Central Retail Việt Nam",
+    "description": "Nhánh Việt Nam của tập đoàn bán lẻ Thái Lan Central Retail: đại siêu thị và trung tâm thương mại GO!, siêu thị Tops Market, mini go! và LanChi Mart. Chuỗi điện máy Nguyễn Kim đã được bán cho Pico.",
+    "english": "The Vietnamese arm of Thailand's Central Retail: GO! hypermarkets and malls, Tops Market supermarkets, mini go! and LanChi Mart. It has sold the Nguyễn Kim electronics chain to Pico.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://insideretail.asia/2026/03/06/central-retail-bets-big-on-vietnam-with-30-new-stores-by-2029/",
+      "https://vir.com.vn/central-retail-books-208m-loss-after-nguyen-kim-sale-147898.html"
+    ],
+    "sections": [
+      { "name": "Siêu thị", "english": "Supermarkets", "members": ["go", "tops-market"] }
+    ]
+  },
+  {
+    "id": "pico",
+    "name": "Pico",
+    "description": "Chuỗi điện máy từ Hà Nội, mua lại hệ thống Nguyễn Kim từ Central Retail.",
+    "english": "An electronics retailer from Hanoi that bought the Nguyễn Kim chain from Central Retail.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://vir.com.vn/central-retail-books-208m-loss-after-nguyen-kim-sale-147898.html"
+    ],
+    "sections": [
+      { "name": "Điện máy", "english": "Electronics", "members": ["nguyen-kim"] }
+    ]
+  },
+  {
+    "id": "lotte",
+    "name": "Lotte",
+    "description": "Tập đoàn Hàn Quốc và Nhật Bản, có mặt ở Việt Nam với siêu thị Lotte Mart, đồ ăn nhanh Lotteria và rạp phim Lotte Cinema.",
+    "english": "A Korean and Japanese group, in Vietnam with Lotte Mart supermarkets, Lotteria fast food and Lotte Cinema.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://en.sedaily.com/finance/2026/07/12/lotte-mart-expands-into-vietnams-smaller-cities-with-16th"
+    ],
+    "sections": [
+      { "name": "Siêu thị", "english": "Supermarkets", "members": ["lotte-mart"] },
+      { "name": "Đồ ăn nhanh", "english": "Fast food", "members": ["lotteria"] },
+      { "name": "Rạp phim", "english": "Cinemas", "members": ["lotte-cinema"] }
+    ]
+  },
+  {
+    "id": "sea-group",
+    "name": "Sea",
+    "description": "Tập đoàn Internet ở Singapore: sàn thương mại điện tử Shopee, giao hàng SPX Express và nhà phát hành trò chơi Garena.",
+    "english": "A Singapore internet group: the Shopee marketplace, SPX Express delivery and the games publisher Garena.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://www.sea.com/"
+    ],
+    "sections": [
+      { "name": "Thương mại điện tử", "english": "E-commerce", "members": ["shopee"] },
+      { "name": "Giao hàng", "english": "Delivery", "members": ["spx-express"] },
+      { "name": "Trò chơi", "english": "Games", "members": ["garena"] }
+    ]
+  },
+  {
+    "id": "alibaba",
+    "tech": true,
+    "name": "Alibaba",
+    "description": "Tập đoàn công nghệ Trung Quốc: các sàn Taobao, AliExpress và Lazada, logistics Cainiao, đám mây Alibaba Cloud và mô hình AI Qwen.",
+    "english": "A Chinese technology group: the Taobao, AliExpress and Lazada marketplaces, Cainiao logistics, Alibaba Cloud and the Qwen AI models.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0618/2026061800844.pdf"
+    ],
+    "sections": [
+      { "name": "Thương mại điện tử", "english": "E-commerce", "members": ["taobao", "aliexpress", "lazada"] },
+      { "name": "Logistics", "english": "Logistics", "members": ["cainiao"] },
+      { "name": "Đám mây và AI", "english": "Cloud and AI", "members": ["tech:alibaba-cloud", "tech:qwen"] }
+    ]
+  },
+  {
+    "id": "bytedance",
+    "tech": true,
+    "name": "ByteDance",
+    "description": "Công ty công nghệ Trung Quốc: mạng video TikTok và TikTok Shop, trình dựng video CapCut và bộ công cụ làm việc Lark. Từ tháng 1/2026, TikTok ở Mỹ thuộc một liên doanh mà ByteDance giữ 19,9%.",
+    "english": "A Chinese technology company: the TikTok video app and TikTok Shop, the CapCut video editor and the Lark work suite. Since January 2026 TikTok in the US has belonged to a joint venture in which ByteDance holds 19.9%.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://newsroom.tiktok.com/announcement-from-the-new-tiktok-usds-joint-venture-llc?lang=en",
+      "https://www.slashgear.com/2249007/brands-that-are-owned-by-bytedance/"
+    ],
+    "sections": [
+      { "name": "Video và mua sắm", "english": "Video and shopping", "members": ["tiktok", "tiktok-shop"] },
+      { "name": "Dựng video", "english": "Video editing", "members": ["capcut"] },
+      { "name": "Làm việc nhóm", "english": "Teamwork", "members": ["lark"] }
+    ]
+  },
+  {
+    "id": "tencent",
+    "tech": true,
+    "name": "Tencent",
+    "description": "Tập đoàn công nghệ Trung Quốc: ứng dụng nhắn tin WeChat, xem phim WeTV và các hãng trò chơi Riot Games (sở hữu toàn bộ) và Supercell (sở hữu đa số).",
+    "english": "A Chinese technology group: the WeChat messaging app, WeTV streaming and the game studios Riot Games (wholly owned) and Supercell (majority owned).",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://www.slashgear.com/2252980/tech-video-game-brands-owned-by-tencent/",
+      "https://www.advanced-television.com/2026/09/03/wetv-now-available-on-whale-tv/"
+    ],
+    "sections": [
+      { "name": "Nhắn tin", "english": "Messaging", "members": ["tech:wechat"] },
+      { "name": "Phim", "english": "Streaming", "members": ["wetv"] },
+      { "name": "Trò chơi", "english": "Games", "members": ["riot-games", "supercell"] }
+    ]
+  },
+  {
+    "id": "disney",
+    "name": "Disney",
+    "description": "The Walt Disney Company: xem phim trực tuyến Disney+ và Hulu, thể thao ESPN, truyện tranh và phim Marvel.",
+    "english": "The Walt Disney Company: Disney+ and Hulu streaming, ESPN sports, and Marvel comics and films.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://deadline.com/2025/06/hulu-disney-sole-ownership-comcast-bob-iger-streaming-1236428619",
+      "https://thewaltdisneycompany.com/about/"
+    ],
+    "sections": [
+      { "name": "Xem trực tuyến", "english": "Streaming", "members": ["disney-plus", "hulu"] },
+      { "name": "Thể thao", "english": "Sports", "members": ["espn"] },
+      { "name": "Phim và truyện tranh", "english": "Films and comics", "members": ["marvel-entertainment"] }
+    ]
+  },
+  {
+    "id": "sony",
+    "name": "Sony",
+    "description": "Tập đoàn điện tử và giải trí Nhật Bản: máy chơi game PlayStation và nền tảng anime Crunchyroll.",
+    "english": "A Japanese electronics and entertainment group: PlayStation consoles and the Crunchyroll anime service.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://www.hollywoodreporter.com/movies/movie-news/crunchyroll-launch-taiwan-south-korea-1236623182/"
+    ],
+    "sections": [
+      { "name": "Trò chơi", "english": "Games", "members": ["tech:playstation"] },
+      { "name": "Anime", "english": "Anime", "members": ["crunchyroll"] }
+    ]
+  },
+  {
+    "id": "volkswagen",
+    "name": "Volkswagen",
+    "description": "Tập đoàn ô tô Đức: ngoài xe Volkswagen còn có Audi, Porsche và mô tô Ducati.",
+    "english": "A German car group: besides Volkswagen cars, it has Audi, Porsche and Ducati motorcycles.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://www.volkswagen-group.com/en/brands-and-brand-groups-15811",
+      "https://www.motor1.com/news/800395/vw-group-responds-rumors-selling-brands/"
+    ],
+    "sections": [
+      { "name": "Ô tô", "english": "Cars", "members": ["audi", "porsche"] },
+      { "name": "Mô tô", "english": "Motorcycles", "members": ["ducati"] }
+    ]
+  },
+  {
+    "id": "toyota",
+    "name": "Toyota",
+    "description": "Hãng ô tô Nhật Bản, chủ thương hiệu xe sang Lexus.",
+    "english": "The Japanese carmaker, owner of the Lexus luxury brand.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://global.toyota/en/newsroom/lexus/"
+    ],
+    "sections": [
+      { "name": "Xe sang", "english": "Luxury cars", "members": ["lexus"] }
+    ]
+  },
+  {
+    "id": "nike",
+    "name": "Nike",
+    "description": "Hãng thể thao Mỹ, chủ thương hiệu giày Converse.",
+    "english": "The American sportswear company, owner of the Converse shoe brand.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://about.nike.com/en/company"
+    ],
+    "sections": [
+      { "name": "Giày", "english": "Shoes", "members": ["converse"] }
+    ]
+  },
+  {
+    "id": "booking-holdings",
+    "name": "Booking Holdings",
+    "description": "Tập đoàn du lịch trực tuyến: đặt phòng Booking.com và Agoda.",
+    "english": "An online travel group: the Booking.com and Agoda booking sites.",
+    "asOf": "2026-12-23",
+    "sources": [
+      "https://www.bookingholdings.com/about/"
+    ],
+    "sections": [
+      { "name": "Đặt phòng và vé", "english": "Travel booking", "members": ["booking-com", "agoda"] }
     ]
   }
 ]

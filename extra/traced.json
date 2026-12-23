@@ -29,19 +29,6 @@
       }
     },
     {
-      "id": "familymart",
-      "name": "FamilyMart",
-      "group": "Convenience",
-      "mccs": [
-        "5499"
-      ],
-      "tile_background": "#FFFFFF",
-      "from": "logos/brands/familymart.png",
-      "files": {
-        "tile": "logos/tien-loi/familymart-tile.svg"
-      }
-    },
-    {
       "id": "7-eleven",
       "name": "7-Eleven",
       "group": "Convenience",
@@ -110,20 +97,6 @@
       }
     },
     {
-      "id": "aeon",
-      "name": "AEON",
-      "group": "Supermarkets",
-      "mccs": [
-        "5411",
-        "5300"
-      ],
-      "tile_background": "#B01E8C",
-      "from": "logos/brands/aeon.png",
-      "files": {
-        "tile": "logos/sieu-thi/aeon-tile.svg"
-      }
-    },
-    {
       "id": "lotte-mart",
       "name": "Lotte Mart",
       "group": "Supermarkets",
@@ -135,34 +108,6 @@
       "from": "logos/brands/lotte-mart.png",
       "files": {
         "tile": "logos/sieu-thi/lotte-mart-tile.svg"
-      }
-    },
-    {
-      "id": "go",
-      "name": "GO!",
-      "group": "Supermarkets",
-      "mccs": [
-        "5411",
-        "5300"
-      ],
-      "tile_background": "#FFFFFF",
-      "from": "logos/brands/go.png",
-      "files": {
-        "tile": "logos/sieu-thi/go-tile.svg"
-      }
-    },
-    {
-      "id": "mm-mega-market",
-      "name": "MM Mega Market",
-      "group": "Supermarkets",
-      "mccs": [
-        "5411",
-        "5300"
-      ],
-      "tile_background": "#FFFFFF",
-      "from": "logos/brands/mm-mega-market.png",
-      "files": {
-        "tile": "logos/sieu-thi/mm-mega-market-tile.svg"
       }
     },
     {
@@ -250,20 +195,6 @@
       }
     },
     {
-      "id": "mcdonalds",
-      "name": "McDonald's",
-      "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
-      "tile_background": "#FFFFFF",
-      "from": "logos/brands/mcdonalds.png",
-      "files": {
-        "tile": "logos/ca-phe-do-an-nhanh/mcdonalds-tile.svg"
-      }
-    },
-    {
       "id": "pizza-4ps",
       "name": "Pizza 4P's",
       "group": "Coffee & fast food",
@@ -278,19 +209,6 @@
       }
     },
     {
-      "id": "katinat",
-      "name": "Katinat",
-      "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
-      "tile_background": "#ECC8FF",
-      "from": "logos/brands/katinat.png",
-      "files": {
-        "tile": "logos/ca-phe-tra/katinat-tile.svg"
-      }
-    },
-    {
       "id": "the-coffee-house",
       "name": "The Coffee House",
       "group": "Coffee & tea",
@@ -301,19 +219,6 @@
       "from": "logos/brands/the-coffee-house.png",
       "files": {
         "tile": "logos/ca-phe-tra/the-coffee-house-tile.svg"
-      }
-    },
-    {
-      "id": "trung-nguyen-legend",
-      "name": "Trung Nguyên Legend",
-      "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
-      "tile_background": "#ECECEC",
-      "from": "logos/brands/trung-nguyen-legend.png",
-      "files": {
-        "tile": "logos/ca-phe-tra/trung-nguyen-legend-tile.svg"
       }
     },
     {
@@ -353,19 +258,6 @@
       "from": "logos/brands/mixue.png",
       "files": {
         "tile": "logos/ca-phe-tra/mixue-tile.svg"
-      }
-    },
-    {
-      "id": "phe-la",
-      "name": "Phê La",
-      "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
-      "tile_background": "#FC7E4E",
-      "from": "logos/brands/phe-la.png",
-      "files": {
-        "tile": "logos/ca-phe-tra/phe-la-tile.svg"
       }
     },
     {
@@ -854,20 +746,6 @@
       }
     },
     {
-      "id": "abc-bakery",
-      "name": "ABC Bakery",
-      "group": "Bakeries",
-      "mccs": [
-        "5462",
-        "5814"
-      ],
-      "tile_background": "#C62125",
-      "from": "logos/brands/abc-bakery.png",
-      "files": {
-        "tile": "logos/tiem-banh/abc-bakery-tile.svg"
-      }
-    },
-    {
       "id": "banh-mi-nhu-lan",
       "name": "Bánh mì Như Lan",
       "group": "Bakeries",
@@ -961,19 +839,6 @@
       "from": "logos/brands/be.png",
       "files": {
         "tile": "logos/goi-xe/be-tile.svg"
-      }
-    },
-    {
-      "id": "xanh-sm",
-      "name": "Xanh SM",
-      "group": "Ride-hailing",
-      "mccs": [
-        "4121"
-      ],
-      "tile_background": "#83F2F6",
-      "from": "logos/brands/xanh-sm.png",
-      "files": {
-        "tile": "logos/goi-xe/xanh-sm-tile.svg"
       }
     },
     {
@@ -1078,36 +943,6 @@
       }
     },
     {
-      "id": "cellphones",
-      "name": "CellphoneS",
-      "group": "Electronics & retail",
-      "mccs": [
-        "5732",
-        "5651",
-        "5942"
-      ],
-      "tile_background": "#E32D4C",
-      "from": "logos/brands/cellphones.png",
-      "files": {
-        "tile": "logos/ban-le/cellphones-tile.svg"
-      }
-    },
-    {
-      "id": "uniqlo",
-      "name": "Uniqlo",
-      "group": "Electronics & retail",
-      "mccs": [
-        "5732",
-        "5651",
-        "5942"
-      ],
-      "tile_background": "#FF0000",
-      "from": "logos/brands/uniqlo.png",
-      "files": {
-        "tile": "logos/ban-le/uniqlo-tile.svg"
-      }
-    },
-    {
       "id": "fahasa",
       "name": "Fahasa",
       "group": "Electronics & retail",
@@ -1120,20 +955,6 @@
       "from": "logos/brands/fahasa.png",
       "files": {
         "tile": "logos/ban-le/fahasa-tile.svg"
-      }
-    },
-    {
-      "id": "pharmacity",
-      "name": "Pharmacity",
-      "group": "Pharmacy & beauty",
-      "mccs": [
-        "5912",
-        "5977"
-      ],
-      "tile_background": "#FFFFFF",
-      "from": "logos/brands/pharmacity.png",
-      "files": {
-        "tile": "logos/nha-thuoc-lam-dep/pharmacity-tile.svg"
       }
     },
     {
@@ -1235,34 +1056,6 @@
       }
     },
     {
-      "id": "netflix",
-      "name": "Netflix",
-      "group": "Entertainment",
-      "mccs": [
-        "7832",
-        "5968"
-      ],
-      "tile_background": "#0B0B0B",
-      "from": "logos/brands/netflix.png",
-      "files": {
-        "tile": "logos/giai-tri/netflix-tile.svg"
-      }
-    },
-    {
-      "id": "spotify",
-      "name": "Spotify",
-      "group": "Entertainment",
-      "mccs": [
-        "7832",
-        "5968"
-      ],
-      "tile_background": "#000000",
-      "from": "logos/brands/spotify.png",
-      "files": {
-        "tile": "logos/giai-tri/spotify-tile.svg"
-      }
-    },
-    {
       "id": "petrolimex",
       "name": "Petrolimex",
       "group": "Fuel & travel",
@@ -1335,21 +1128,6 @@
       "from": "logos/brands/bamboo-airways.png",
       "files": {
         "tile": "logos/xang-dau-du-lich/bamboo-airways-tile.svg"
-      }
-    },
-    {
-      "id": "traveloka",
-      "name": "Traveloka",
-      "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
-      "tile_background": "#1BA0E2",
-      "from": "logos/brands/traveloka.png",
-      "files": {
-        "tile": "logos/xang-dau-du-lich/traveloka-tile.svg"
       }
     },
     {
@@ -1613,21 +1391,6 @@
   ],
   "monograms": [
     {
-      "id": "hoa-binh",
-      "name": "Hòa Bình",
-      "group": "Construction",
-      "mccs": [
-        "1520",
-        "1771"
-      ],
-      "mark": "HB",
-      "tile_background": "#0B4EA2",
-      "from": "logos/brands/hoa-binh.png",
-      "files": {
-        "tile": "logos/xay-dung/hoa-binh-tile.svg"
-      }
-    },
-    {
       "id": "song-da",
       "name": "Sông Đà",
       "group": "Construction",
@@ -1658,21 +1421,6 @@
       }
     },
     {
-      "id": "dong-tam",
-      "name": "Đồng Tâm",
-      "group": "Building materials",
-      "mccs": [
-        "5211",
-        "5039"
-      ],
-      "mark": "ĐT",
-      "tile_background": "#C8102E",
-      "from": "logos/brands/dong-tam.png",
-      "files": {
-        "tile": "logos/vat-lieu/dong-tam-tile.svg"
-      }
-    },
-    {
       "id": "prime",
       "name": "Prime",
       "group": "Building materials",
@@ -1688,48 +1436,6 @@
       }
     },
     {
-      "id": "a21studio",
-      "name": "a21studio",
-      "group": "Architecture",
-      "mccs": [
-        "8911"
-      ],
-      "mark": "a21",
-      "tile_background": "#9C4A2F",
-      "from": "logos/brands/a21studio.png",
-      "files": {
-        "tile": "logos/kien-truc/a21studio-tile.svg"
-      }
-    },
-    {
-      "id": "kientruc-o",
-      "name": "Kientruc O",
-      "group": "Architecture",
-      "mccs": [
-        "8911"
-      ],
-      "mark": "O",
-      "tile_background": "#ECECEC",
-      "from": "logos/brands/kientruc-o.png",
-      "files": {
-        "tile": "logos/kien-truc/kientruc-o-tile.svg"
-      }
-    },
-    {
-      "id": "t3-architecture",
-      "name": "T3 Architecture",
-      "group": "Architecture",
-      "mccs": [
-        "8911"
-      ],
-      "mark": "T3",
-      "tile_background": "#1E1E1E",
-      "from": "logos/brands/t3-architecture.png",
-      "files": {
-        "tile": "logos/kien-truc/t3-architecture-tile.svg"
-      }
-    },
-    {
       "id": "1-1-2-architects",
       "name": "1+1>2 Architects",
       "group": "Architecture",
@@ -1741,20 +1447,6 @@
       "from": "logos/brands/1-1-2-architects.png",
       "files": {
         "tile": "logos/kien-truc/1-1-2-architects-tile.svg"
-      }
-    },
-    {
-      "id": "tropical-space",
-      "name": "Tropical Space",
-      "group": "Architecture",
-      "mccs": [
-        "8911"
-      ],
-      "mark": "TS",
-      "tile_background": "#A0522D",
-      "from": "logos/brands/tropical-space.png",
-      "files": {
-        "tile": "logos/kien-truc/tropical-space-tile.svg"
       }
     },
     {
@@ -1783,95 +1475,6 @@
       "from": "logos/brands/sanuki-daisuke.png",
       "files": {
         "tile": "logos/kien-truc/sanuki-daisuke-tile.svg"
-      }
-    },
-    {
-      "id": "nha-xinh",
-      "name": "Nhà Xinh",
-      "group": "Furniture",
-      "mccs": [
-        "5712",
-        "5719"
-      ],
-      "mark": "NX",
-      "tile_background": "#1D1D1B",
-      "from": "logos/brands/nha-xinh.png",
-      "files": {
-        "tile": "logos/noi-that/nha-xinh-tile.svg"
-      }
-    },
-    {
-      "id": "baya",
-      "name": "BAYA",
-      "group": "Furniture",
-      "mccs": [
-        "5712",
-        "5719"
-      ],
-      "mark": "BAYA",
-      "tile_background": "#E95D2C",
-      "from": "logos/brands/baya.png",
-      "files": {
-        "tile": "logos/noi-that/baya-tile.svg"
-      }
-    },
-    {
-      "id": "sunhouse",
-      "name": "Sunhouse",
-      "group": "Electronics & appliances",
-      "mccs": [
-        "5722",
-        "5732"
-      ],
-      "mark": "SUN",
-      "tile_background": "#F7931E",
-      "from": "logos/brands/sunhouse.png",
-      "files": {
-        "tile": "logos/dien-tu/sunhouse-tile.svg"
-      }
-    },
-    {
-      "id": "kangaroo",
-      "name": "Kangaroo",
-      "group": "Electronics & appliances",
-      "mccs": [
-        "5722",
-        "5732"
-      ],
-      "mark": "K",
-      "tile_background": "#0072BC",
-      "from": "logos/brands/kangaroo.png",
-      "files": {
-        "tile": "logos/dien-tu/kangaroo-tile.svg"
-      }
-    },
-    {
-      "id": "rang-dong",
-      "name": "Rạng Đông",
-      "group": "Electronics & appliances",
-      "mccs": [
-        "5722",
-        "5732"
-      ],
-      "mark": "RĐ",
-      "tile_background": "#E31E24",
-      "from": "logos/brands/rang-dong.png",
-      "files": {
-        "tile": "logos/dien-tu/rang-dong-tile.svg"
-      }
-    },
-    {
-      "id": "mediamart",
-      "name": "MediaMart",
-      "group": "Electronics chains",
-      "mccs": [
-        "5732"
-      ],
-      "mark": "MM",
-      "tile_background": "#E30613",
-      "from": "logos/brands/mediamart.png",
-      "files": {
-        "tile": "logos/chuoi-dien-may/mediamart-tile.svg"
       }
     }
   ]

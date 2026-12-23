@@ -869,7 +869,7 @@
       "name": "al-frescos",
       "type": "registry:component",
       "title": "Al Fresco's logo",
-      "description": "Al Fresco's shows up on Vietnamese card statements under restaurants. Its logo is a 256 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Al Fresco's shows up on Vietnamese card statements under restaurants. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/al-frescos.tsx",
@@ -933,6 +933,18 @@
       "files": [
         {
           "path": "registry/algorand.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "alibaba",
+      "type": "registry:component",
+      "title": "Alibaba logo",
+      "description": "Alibaba shows up on Vietnamese card statements under e-commerce. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/alibaba.tsx",
           "type": "registry:component"
         }
       ]
@@ -1113,6 +1125,18 @@
       "files": [
         {
           "path": "registry/an-cuong.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "an-khang",
+      "type": "registry:component",
+      "title": "Nhà thuốc An Khang logo",
+      "description": "Nhà thuốc An Khang shows up on Vietnamese card statements under pharmacy & beauty. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/an-khang.tsx",
           "type": "registry:component"
         }
       ]
@@ -2121,6 +2145,18 @@
       "files": [
         {
           "path": "registry/ava-travala.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "avakids",
+      "type": "registry:component",
+      "title": "AVAKids logo",
+      "description": "AVAKids shows up on Vietnamese card statements under mom & baby. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/avakids.tsx",
           "type": "registry:component"
         }
       ]
@@ -3770,6 +3806,18 @@
       ]
     },
     {
+      "name": "bitel",
+      "type": "registry:component",
+      "title": "Bitel (Peru) logo",
+      "description": "Bitel (Peru) shows up on Vietnamese card statements under telecom. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bitel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bitget",
       "type": "registry:component",
       "title": "Bitget Token logo",
@@ -4113,6 +4161,18 @@
       "files": [
         {
           "path": "registry/booking-com.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "booking-holdings",
+      "type": "registry:component",
+      "title": "Booking Holdings logo",
+      "description": "Booking Holdings shows up on Vietnamese card statements under fuel & travel. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/booking-holdings.tsx",
           "type": "registry:component"
         }
       ]
@@ -4730,6 +4790,18 @@
       ]
     },
     {
+      "name": "bytedance",
+      "type": "registry:component",
+      "title": "ByteDance logo",
+      "description": "ByteDance shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bytedance.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "c",
       "type": "registry:component",
       "title": "C logo",
@@ -4917,6 +4989,18 @@
       "files": [
         {
           "path": "registry/caddy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cainiao",
+      "type": "registry:component",
+      "title": "Cainiao logo",
+      "description": "Cainiao shows up on Vietnamese card statements under delivery & logistics. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/cainiao.tsx",
           "type": "registry:component"
         }
       ]
@@ -5145,6 +5229,18 @@
       "files": [
         {
           "path": "registry/capacitorjs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "capcut",
+      "type": "registry:component",
+      "title": "CapCut logo",
+      "description": "CapCut shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/capcut.tsx",
           "type": "registry:component"
         }
       ]
@@ -5630,6 +5726,18 @@
       ]
     },
     {
+      "name": "central-retail",
+      "type": "registry:component",
+      "title": "Central Retail logo",
+      "description": "Central Retail shows up on Vietnamese card statements under supermarkets. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/central-retail.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "centrifuge",
       "type": "registry:component",
       "title": "Centrifuge logo",
@@ -6081,6 +6189,18 @@
       "files": [
         {
           "path": "registry/chill-sky-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "chin-su",
+      "type": "registry:component",
+      "title": "CHIN-SU logo",
+      "description": "CHIN-SU shows up on Vietnamese card statements under food & drinks. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/chin-su.tsx",
           "type": "registry:component"
         }
       ]
@@ -7670,6 +7790,18 @@
       ]
     },
     {
+      "name": "crunchyroll",
+      "type": "registry:component",
+      "title": "Crunchyroll logo",
+      "description": "Crunchyroll shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/crunchyroll.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "crystal",
       "type": "registry:component",
       "title": "Crystal logo",
@@ -9218,6 +9350,18 @@
       ]
     },
     {
+      "name": "disney",
+      "type": "registry:component",
+      "title": "Disney logo",
+      "description": "Disney shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/disney.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "disney-plus",
       "type": "registry:component",
       "title": "Disney+ logo",
@@ -10550,6 +10694,18 @@
       ]
     },
     {
+      "name": "espn",
+      "type": "registry:component",
+      "title": "ESPN logo",
+      "description": "ESPN shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/espn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "espresso",
       "type": "registry:component",
       "title": "Espresso logo",
@@ -11426,6 +11582,18 @@
       ]
     },
     {
+      "name": "fpt-is",
+      "type": "registry:component",
+      "title": "FPT IS logo",
+      "description": "FPT IS shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/fpt-is.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "fpt-play",
       "type": "registry:component",
       "title": "FPT Play logo",
@@ -11433,6 +11601,18 @@
       "files": [
         {
           "path": "registry/fpt-play.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "fpt-polytechnic",
+      "type": "registry:component",
+      "title": "FPT Polytechnic logo",
+      "description": "FPT Polytechnic shows up on Vietnamese card statements under education. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/fpt-polytechnic.tsx",
           "type": "registry:component"
         }
       ]
@@ -13082,6 +13262,18 @@
       ]
     },
     {
+      "name": "greennode",
+      "type": "registry:component",
+      "title": "GreenNode logo",
+      "description": "GreenNode shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/greennode.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "gridsome",
       "type": "registry:component",
       "title": "Gridsome logo",
@@ -13485,6 +13677,18 @@
       "files": [
         {
           "path": "registry/hajimi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "halotel",
+      "type": "registry:component",
+      "title": "Halotel logo",
+      "description": "Halotel shows up on Vietnamese card statements under telecom. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/halotel.tsx",
           "type": "registry:component"
         }
       ]
@@ -15254,6 +15458,18 @@
       ]
     },
     {
+      "name": "hulu",
+      "type": "registry:component",
+      "title": "Hulu logo",
+      "description": "Hulu shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/hulu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "huma-finance",
       "type": "registry:component",
       "title": "Huma Finance logo",
@@ -16781,7 +16997,7 @@
       "name": "katinat",
       "type": "registry:component",
       "title": "Katinat logo",
-      "description": "Katinat shows up on Vietnamese card statements under coffee & tea. Its logo is a 256 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Katinat shows up on Vietnamese card statements under coffee & tea. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/katinat.tsx",
@@ -17846,6 +18062,18 @@
       ]
     },
     {
+      "name": "lark",
+      "type": "registry:component",
+      "title": "Lark logo",
+      "description": "Lark shows up on Vietnamese card statements under software & apps. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/lark.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "lastpass",
       "type": "registry:component",
       "title": "LastPass logo",
@@ -18698,6 +18926,18 @@
       ]
     },
     {
+      "name": "lotte",
+      "type": "registry:component",
+      "title": "Lotte logo",
+      "description": "Lotte shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/lotte.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "lotte-cinema",
       "type": "registry:component",
       "title": "Lotte Cinema logo",
@@ -19257,6 +19497,18 @@
       "files": [
         {
           "path": "registry/marvel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "marvel-entertainment",
+      "type": "registry:component",
+      "title": "Marvel logo",
+      "description": "Marvel shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/marvel-entertainment.tsx",
           "type": "registry:component"
         }
       ]
@@ -19905,6 +20157,18 @@
       "files": [
         {
           "path": "registry/meteora.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "metfone",
+      "type": "registry:component",
+      "title": "Metfone logo",
+      "description": "Metfone shows up on Vietnamese card statements under telecom. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/metfone.tsx",
           "type": "registry:component"
         }
       ]
@@ -20594,6 +20858,18 @@
       ]
     },
     {
+      "name": "moc-chau-milk",
+      "type": "registry:component",
+      "title": "Mộc Châu Milk logo",
+      "description": "Mộc Châu Milk shows up on Vietnamese card statements under food & drinks. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/moc-chau-milk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "moca-network",
       "type": "registry:component",
       "title": "Moca Network logo",
@@ -21098,6 +21374,18 @@
       ]
     },
     {
+      "name": "mytel",
+      "type": "registry:component",
+      "title": "Mytel logo",
+      "description": "Mytel shows up on Vietnamese card statements under telecom. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/mytel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "mytour",
       "type": "registry:component",
       "title": "Mytour logo",
@@ -21105,6 +21393,18 @@
       "files": [
         {
           "path": "registry/mytour.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mytv",
+      "type": "registry:component",
+      "title": "MyTV logo",
+      "description": "MyTV shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/mytv.tsx",
           "type": "registry:component"
         }
       ]
@@ -24041,7 +24341,7 @@
       "name": "phe-la",
       "type": "registry:component",
       "title": "Phê La logo",
-      "description": "Phê La shows up on Vietnamese card statements under coffee & tea. Its logo is a 256 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Phê La shows up on Vietnamese card statements under coffee & tea. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/phe-la.tsx",
@@ -27158,6 +27458,18 @@
       ]
     },
     {
+      "name": "sea-group",
+      "type": "registry:component",
+      "title": "Sea logo",
+      "description": "Sea shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/sea-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "seab",
       "type": "registry:component",
       "title": "SeABank logo",
@@ -29066,6 +29378,18 @@
       ]
     },
     {
+      "name": "supercell",
+      "type": "registry:component",
+      "title": "Supercell logo",
+      "description": "Supercell shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/supercell.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "superrare",
       "type": "registry:component",
       "title": "SuperRare logo",
@@ -29714,6 +30038,18 @@
       ]
     },
     {
+      "name": "telemor",
+      "type": "registry:component",
+      "title": "Telemor logo",
+      "description": "Telemor shows up on Vietnamese card statements under telecom. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/telemor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tellor-tributes",
       "type": "registry:component",
       "title": "Tellor Tributes logo",
@@ -29745,6 +30081,18 @@
       "files": [
         {
           "path": "registry/temu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tencent",
+      "type": "registry:component",
+      "title": "Tencent logo",
+      "description": "Tencent shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/tencent.tsx",
           "type": "registry:component"
         }
       ]
@@ -31058,6 +31406,18 @@
       ]
     },
     {
+      "name": "topzone",
+      "type": "registry:component",
+      "title": "TopZone logo",
+      "description": "TopZone shows up on Vietnamese card statements under electronics chains. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/topzone.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "tor",
       "type": "registry:component",
       "title": "Tor logo",
@@ -31802,6 +32162,18 @@
       ]
     },
     {
+      "name": "tv360",
+      "type": "registry:component",
+      "title": "TV360 logo",
+      "description": "TV360 shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/tv360.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "twilio",
       "type": "registry:component",
       "title": "Twilio logo",
@@ -32193,6 +32565,18 @@
       "files": [
         {
           "path": "registry/united-stables.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "unitel",
+      "type": "registry:component",
+      "title": "Unitel (Lào) logo",
+      "description": "Unitel (Lào) shows up on Vietnamese card statements under telecom. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/unitel.tsx",
           "type": "registry:component"
         }
       ]
@@ -33338,6 +33722,30 @@
       ]
     },
     {
+      "name": "vinaphone",
+      "type": "registry:component",
+      "title": "VinaPhone logo",
+      "description": "VinaPhone shows up on Vietnamese card statements under telecom. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinaphone.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vinbus",
+      "type": "registry:component",
+      "title": "VinBus logo",
+      "description": "VinBus shows up on Vietnamese card statements under fuel & travel. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinbus.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "vincom-retail",
       "type": "registry:component",
       "title": "Vincom Retail logo",
@@ -33357,6 +33765,18 @@
       "files": [
         {
           "path": "registry/vinfast.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vinfuture",
+      "type": "registry:component",
+      "title": "VinFuture logo",
+      "description": "VinFuture shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinfuture.tsx",
           "type": "registry:component"
         }
       ]
@@ -33410,6 +33830,18 @@
       ]
     },
     {
+      "name": "vinmotion",
+      "type": "registry:component",
+      "title": "VinMotion logo",
+      "description": "VinMotion shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinmotion.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "vinpearl",
       "type": "registry:component",
       "title": "Vinpearl logo",
@@ -33422,6 +33854,30 @@
       ]
     },
     {
+      "name": "vinrobotics",
+      "type": "registry:component",
+      "title": "VinRobotics logo",
+      "description": "VinRobotics shows up on Vietnamese card statements under conglomerates. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinrobotics.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vinschool",
+      "type": "registry:component",
+      "title": "Vinschool logo",
+      "description": "Vinschool shows up on Vietnamese card statements under education. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinschool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "vinuni",
       "type": "registry:component",
       "title": "Trường Đại học VinUni logo",
@@ -33429,6 +33885,18 @@
       "files": [
         {
           "path": "registry/vinuni.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "vinwonders",
+      "type": "registry:component",
+      "title": "VinWonders logo",
+      "description": "VinWonders shows up on Vietnamese card statements under fuel & travel. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/vinwonders.tsx",
           "type": "registry:component"
         }
       ]
@@ -35325,6 +35793,18 @@
       "files": [
         {
           "path": "registry/zilliqa.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zing-mp3",
+      "type": "registry:component",
+      "title": "Zing MP3 logo",
+      "description": "Zing MP3 shows up on Vietnamese card statements under entertainment. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/zing-mp3.tsx",
           "type": "registry:component"
         }
       ]

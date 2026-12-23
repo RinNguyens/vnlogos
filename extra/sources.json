@@ -25,8 +25,15 @@
       "1520",
       "1771"
     ],
-    "status": "not_found",
-    "notes": "Only raster found: hbcg.vn/img/logo1.png (563x563, logo on navy with drop shadow). Annual-report PDFs (2024-2026) are raster scans. No Commons SVG (File:Hbc_logo.svg is an unrelated Japanese broadcaster). The HB monogram is custom and cannot be faithfully redrawn by hand."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://hbcg.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/xay-dung/hoa-binh.svg",
+      "tile": "logos/xay-dung/hoa-binh-tile.svg"
+    },
+    "notes": "Traced with potrace from the 563 px logo picture on hbcg.vn (its navy ground and long shadow left out), one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "ricons",
@@ -346,8 +353,15 @@
       "5211",
       "5039"
     ],
-    "status": "not_found",
-    "notes": "Only PNG/JPG logos on dongtam.com.vn and dongtamshop.com; the logo in the official e-catalogue PDF is raster. The striped mark and the italic 'Dongtam GROUP' wordmark are too complex to redraw faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://dongtam.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vat-lieu/dong-tam.svg",
+      "tile": "logos/vat-lieu/dong-tam-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1200 px Dongtam Group PNG on dongtam.com.vn, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "prime",
@@ -437,8 +451,15 @@
     "mccs": [
       "8911"
     ],
-    "status": "not_found",
-    "notes": "Only a 168x46 PNG wordmark 'a21studĩo' (custom typeface, red 'dĩ'); no vector source; lettering too specific to redraw faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://a21studio.com.vn/wp-content/uploads/2019/10/logo-e1571086172355.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/a21studio.svg",
+      "tile": "logos/kien-truc/a21studio-tile.svg"
+    },
+    "notes": "Traced with potrace from the header PNG, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "kientruc-o",
@@ -447,8 +468,15 @@
     "mccs": [
       "8911"
     ],
-    "status": "not_found",
-    "notes": "Only an 80x85 white PNG: hand-drawn circle over 'KIENTRUC O'. Cannot be redrawn faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://kientruco.com/upload/hinhanh/logokientrucoduan.png",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/kien-truc/kientruc-o.svg",
+      "tile": "logos/kien-truc/kientruc-o-tile.svg"
+    },
+    "notes": "Traced with potrace from the white header PNG, on black as published, one flat layer per colour; checked side by side with it. Tile: the logo on #000000. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "t3-architecture",
@@ -457,8 +485,15 @@
     "mccs": [
       "8911"
     ],
-    "status": "not_found",
-    "notes": "Firm site is t3architects.com (t3architecture.com does not resolve). Only small PNGs (179x170) of a bold 'T3' + 'ARCHITECTS'; the curved '3' cannot be redrawn faithfully at this resolution."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.t3architects.com/wp-content/uploads/2018/02/t3logo_architects.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/t3-architecture.svg",
+      "tile": "logos/kien-truc/t3-architecture-tile.svg"
+    },
+    "notes": "Traced with potrace from the T3 Architects PNG, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "1-1-2-architects",
@@ -494,8 +529,15 @@
     "mccs": [
       "8911"
     ],
-    "status": "not_found",
-    "notes": "tropicalspace.vn is a blank stub; the firm site (tropicalspaceil.com per Archilovers) has only a 263x70 JPG 'TROPICAL SPACE' + tagline in a sans typeface. No vector."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://tropicalspaceil.com/upload/hinhanh/logo-1702.jpg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/kien-truc/tropical-space.svg",
+      "tile": "logos/kien-truc/tropical-space-tile.svg"
+    },
+    "notes": "Traced with potrace from the header picture, its small tagline left out, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "g8a-architecture",
@@ -559,8 +601,15 @@
       "5712",
       "5719"
     ],
-    "status": "not_found",
-    "notes": "Only PNGs on nhaxinh.com (the 2025 logo is a 'nhà xinh' wordmark in a box outline). The lettering is a specific typeface and cannot be redrawn faithfully by hand."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://nhaxinh.com/wp-content/uploads/2025/07/logo-NX-web.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/noi-that/nha-xinh.svg",
+      "tile": "logos/noi-that/nha-xinh-tile.svg"
+    },
+    "notes": "Traced with potrace from the 2025 header PNG, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "jysk",
@@ -624,8 +673,15 @@
       "5712",
       "5719"
     ],
-    "status": "not_found",
-    "notes": "Only a PNG on baya.vn; no SVG in the HTML or CSS. The custom rounded 'baya' lettering is not something that can be redrawn faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://baya.vn/wp-content/uploads/2026/04/logo-2-1024x724.png",
+    "tile_background": "#C31224",
+    "files": {
+      "logo": "logos/noi-that/baya.svg",
+      "tile": "logos/noi-that/baya-tile.svg"
+    },
+    "notes": "Traced with potrace from the white 1024 px PNG (its web address left out), on the red of the site icon, one flat layer per colour; checked side by side with it. Tile: the logo on #C31224. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "kohler",
@@ -905,8 +961,15 @@
       "5722",
       "5732"
     ],
-    "status": "not_found",
-    "notes": "Only PNG on the official site (also /themes/1000000/assets/css/images/logoText.png). Nothing on Commons or worldvectorlogo. Custom wordmark in a red oval on a teal shield, which can't be redrawn faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://sunhouse.com.vn/pic/banner/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/sunhouse.svg",
+      "tile": "logos/dien-tu/sunhouse-tile.svg"
+    },
+    "notes": "Traced with potrace from the header PNG, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "kangaroo",
@@ -916,8 +979,15 @@
       "5722",
       "5732"
     ],
-    "status": "not_found",
-    "notes": "Only a 316x60 PNG on kangaroo.vn. The worldvectorlogo kangaroo SVGs belong to other brands. Custom italic orange \"1K\" + green lettering, which can't be redrawn faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://kangaroo.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/kangaroo.svg",
+      "tile": "logos/dien-tu/kangaroo-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1000 px header picture, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "dien-quang",
@@ -945,8 +1015,15 @@
       "5722",
       "5732"
     ],
-    "status": "not_found",
-    "notes": "Only PNG on rangdong.com.vn (logonew.png 424x134, logo.png). Red sun emblem + script wordmark, which can't be redrawn faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://rangdong.com.vn/themes/rangdong/images/logonew.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/rang-dong.svg",
+      "tile": "logos/dien-tu/rang-dong-tile.svg"
+    },
+    "notes": "Traced with potrace from the header PNG, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "dell",
@@ -1116,8 +1193,15 @@
     "mccs": [
       "5732"
     ],
-    "status": "not_found",
-    "notes": "Only a raster logo exists: a 259x39 white PNG set as a CSS background. favicon.svg just wraps a PNG. There is nothing on Commons or vi.wikipedia, and worldvectorlogo has nothing either. The italic script wordmark with its swirl symbol cannot be redrawn faithfully."
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://mediamart.vn/css/images/logo.png",
+    "tile_background": "#FF0000",
+    "files": {
+      "logo": "logos/chuoi-dien-may/mediamart.svg",
+      "tile": "logos/chuoi-dien-may/mediamart-tile.svg"
+    },
+    "notes": "Traced with potrace from the white header PNG, on the red of the header, one flat layer per colour; checked side by side with it. Tile: the logo on #FF0000. Replaces the letter tile or the blurred trace the library had before 12/2026."
   },
   {
     "id": "pico",
@@ -8750,5 +8834,823 @@
       "tile": "logos/tap-doan/sun-group-tile.svg"
     },
     "notes": "The 830 × 265 px logo in sungroup.com.vn's header (2026-12), with its ® mark. Traced with potrace from the PNG upscaled 4×, one colour (#FFC20E, the lettering in the emblem left clear as in the PNG); 0.68% of logo pixels differ from the PNG."
+  },
+  {
+    "id": "familymart",
+    "name": "FamilyMart",
+    "group": "Convenience",
+    "mccs": [
+      "5499"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:FamilyMart_Logo_(2016-).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tien-loi/familymart.svg",
+      "tile": "logos/tien-loi/familymart-tile.svg"
+    },
+    "notes": "Vector shapes from the bars and wordmark of the Commons file, stacked as on the official app icon; shapes and colours as in the file. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "mcdonalds",
+    "name": "McDonald's",
+    "group": "Coffee & fast food",
+    "mccs": [
+      "5812",
+      "5814"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:McDonald's_with_slogan_2020.svg",
+    "tile_background": "#DB0007",
+    "files": {
+      "logo": "logos/ca-phe-do-an-nhanh/mcdonalds.svg",
+      "tile": "logos/ca-phe-do-an-nhanh/mcdonalds-tile.svg"
+    },
+    "notes": "Vector shapes from the arches and red of the Commons file, without the slogan; shapes and colours as in the file. Tile: the logo on #DB0007. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "netflix",
+    "name": "Netflix",
+    "group": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Netflix_2015_N_logo.svg",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/giai-tri/netflix.svg",
+      "tile": "logos/giai-tri/netflix-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #000000. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "spotify",
+    "name": "Spotify",
+    "group": "Entertainment",
+    "mccs": [
+      "7832",
+      "5968"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Spotify_icon.svg",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/giai-tri/spotify.svg",
+      "tile": "logos/giai-tri/spotify-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #000000. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "uniqlo",
+    "name": "Uniqlo",
+    "group": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:UNIQLO_logo.svg",
+    "tile_background": "#ED1D24",
+    "files": {
+      "logo": "logos/ban-le/uniqlo.svg",
+      "tile": "logos/ban-le/uniqlo-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #ED1D24. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "aeon",
+    "name": "AEON",
+    "group": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:AEON_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/aeon.svg",
+      "tile": "logos/sieu-thi/aeon-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "pharmacity",
+    "name": "Pharmacity",
+    "group": "Pharmacy & beauty",
+    "mccs": [
+      "5912",
+      "5977"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.pharmacity.vn/",
+    "tile_background": "#1B51A2",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/pharmacity.svg",
+      "tile": "logos/nha-thuoc-lam-dep/pharmacity-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG of pharmacity.vn, on the blue of its app icon; shapes and colours as in the file. Tile: the logo on #1B51A2. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "xanh-sm",
+    "name": "Xanh SM",
+    "group": "Ride-hailing",
+    "mccs": [
+      "4121"
+    ],
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.xanhsm.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/goi-xe/xanh-sm.svg",
+      "tile": "logos/goi-xe/xanh-sm-tile.svg"
+    },
+    "notes": "Vector shapes from the bird of the header SVG on xanhsm.com; shapes and colours as in the file. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "abc-bakery",
+    "name": "ABC Bakery",
+    "group": "Bakeries",
+    "mccs": [
+      "5462",
+      "5814"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://abcbakery.co/wp-content/uploads/2024/12/LOGO-ABC-BAKERY-TRANG-TACH-NEN.png",
+    "tile_background": "#C52026",
+    "files": {
+      "logo": "logos/tiem-banh/abc-bakery.svg",
+      "tile": "logos/tiem-banh/abc-bakery-tile.svg"
+    },
+    "notes": "Traced with potrace from the 7808 px white PNG, on the red of the shop signs, one flat layer per colour; checked side by side with it. Tile: the logo on #C52026. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "katinat",
+    "name": "Katinat",
+    "group": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://katinat.vn/wp-content/uploads/2024/01/cropped-Kat-Logo-fa-rgb-05.png",
+    "tile_background": "#0F4257",
+    "files": {
+      "logo": "logos/ca-phe-tra/katinat.svg",
+      "tile": "logos/ca-phe-tra/katinat-tile.svg"
+    },
+    "notes": "Traced with potrace from the 512 px site icon, one flat layer per colour; checked side by side with it. Tile: the logo on #0F4257. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "phe-la",
+    "name": "Phê La",
+    "group": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://phela.vn/",
+    "tile_background": "#BE7352",
+    "files": {
+      "logo": "logos/ca-phe-tra/phe-la.svg",
+      "tile": "logos/ca-phe-tra/phe-la-tile.svg"
+    },
+    "notes": "Traced with potrace from the 512 px wordmark on phela.vn, on the brown of the site, one flat layer per colour; checked side by side with it. Tile: the logo on #BE7352. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "trung-nguyen-legend",
+    "name": "Trung Nguyên Legend",
+    "group": "Coffee & tea",
+    "mccs": [
+      "5814"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apps.apple.com/vn/app/trung-nguy%C3%AAn-legend-cafe/id1467857005",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/ca-phe-tra/trung-nguyen-legend.svg",
+      "tile": "logos/ca-phe-tra/trung-nguyen-legend-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1024 px App Store icon, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "cellphones",
+    "name": "CellphoneS",
+    "group": "Electronics & retail",
+    "mccs": [
+      "5732",
+      "5651",
+      "5942"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apps.apple.com/vn/app/cellphones/id6502395577",
+    "tile_background": "#DE062D",
+    "files": {
+      "logo": "logos/ban-le/cellphones.svg",
+      "tile": "logos/ban-le/cellphones-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1024 px App Store icon, one flat layer per colour; checked side by side with it. Tile: the logo on #DE062D. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "mm-mega-market",
+    "name": "MM Mega Market",
+    "group": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apps.apple.com/vn/app/mcard-by-mm-mega-market/id1492800470",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/mm-mega-market.svg",
+      "tile": "logos/sieu-thi/mm-mega-market-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1024 px App Store icon, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "go",
+    "name": "GO!",
+    "group": "Supermarkets",
+    "mccs": [
+      "5411",
+      "5300"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apps.apple.com/vn/app/go/id1444544611",
+    "tile_background": "#FF0915",
+    "files": {
+      "logo": "logos/sieu-thi/go.svg",
+      "tile": "logos/sieu-thi/go-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1024 px App Store icon, without its rounded white corners, one flat layer per colour; checked side by side with it. Tile: the logo on #FF0915. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "traveloka",
+    "name": "Traveloka",
+    "group": "Fuel & travel",
+    "mccs": [
+      "5541",
+      "4511",
+      "4722"
+    ],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.traveloka.com/",
+    "tile_background": "#1BA0E2",
+    "files": {
+      "logo": "logos/xang-dau-du-lich/traveloka.svg",
+      "tile": "logos/xang-dau-du-lich/traveloka-tile.svg"
+    },
+    "notes": "Traced with potrace from the bird of the app icon, without the glass edge iOS draws round it, one flat layer per colour; checked side by side with it. Tile: the logo on #1BA0E2. Replaces the letter tile or the blurred trace the library had before 12/2026."
+  },
+  {
+    "id": "vinschool",
+    "name": "Vinschool",
+    "group": "Giáo dục",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apps.apple.com/vn/app/vinschoolone/id1535741506",
+    "tile_background": "#164B90",
+    "files": {
+      "logo": "logos/giao-duc/vinschool.svg",
+      "tile": "logos/giao-duc/vinschool-tile.svg"
+    },
+    "notes": "Traced with potrace from the emblem on the 1024 px App Store icon (its gold ribbon left out), one flat layer per colour; checked side by side with it. Tile: the logo on #164B90."
+  },
+  {
+    "id": "vinfuture",
+    "name": "VinFuture",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://vinfutureprize.org/",
+    "tile_background": "#004FD9",
+    "files": {
+      "logo": "logos/tap-doan/vinfuture.svg",
+      "tile": "logos/tap-doan/vinfuture-tile.svg"
+    },
+    "notes": "Vector shapes from the footer SVG on vinfutureprize.org, on the blue of its site icon; shapes and colours as in the file. Tile: the logo on #004FD9."
+  },
+  {
+    "id": "vinrobotics",
+    "name": "VinRobotics",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://d3ua5x8wkveuo2.cloudfront.net/logo_with_text_2ca8be46af.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/vinrobotics.svg",
+      "tile": "logos/tap-doan/vinrobotics-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "vinmotion",
+    "name": "VinMotion",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://vinmotion.net/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/vinmotion.svg",
+      "tile": "logos/tap-doan/vinmotion-tile.svg"
+    },
+    "notes": "Traced with potrace from the 256 px mark on vinmotion.net, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "fpt-is",
+    "name": "FPT IS",
+    "group": "Phần mềm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://fpt-is.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/fpt-is.svg",
+      "tile": "logos/phan-mem/fpt-is-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "fpt-polytechnic",
+    "name": "FPT Polytechnic",
+    "group": "Giáo dục",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://caodang.fpt.edu.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-duc/fpt-polytechnic.svg",
+      "tile": "logos/giao-duc/fpt-polytechnic-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "tv360",
+    "name": "TV360",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://img-evg15.tv360.vn/tv360-static/static/web/app-download/20250109/logo-tv360-090125.svg",
+    "tile_background": "#E3242E",
+    "files": {
+      "logo": "logos/giai-tri/tv360.svg",
+      "tile": "logos/giai-tri/tv360-tile.svg"
+    },
+    "notes": "Vector shapes from the app icon SVG on tv360.vn; shapes and colours as in the file. Tile: the logo on #E3242E."
+  },
+  {
+    "id": "metfone",
+    "name": "Metfone",
+    "group": "Viễn thông",
+    "status": "not_found",
+    "notes": "No vector: shaded artwork a flat redraw would change. The library tile is made from the header PNG (https://metfone.com.kh/image/logo-red.png)."
+  },
+  {
+    "id": "unitel",
+    "name": "Unitel (Lào)",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://unitel.com.la/images/header/Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/unitel.svg",
+      "tile": "logos/vien-thong/unitel-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "bitel",
+    "name": "Bitel (Peru)",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://bitel.com.pe/upload/2005922/20250524/whiteLogo2.png",
+    "tile_background": "#00548A",
+    "files": {
+      "logo": "logos/vien-thong/bitel.svg",
+      "tile": "logos/vien-thong/bitel-tile.svg"
+    },
+    "notes": "Traced with potrace from the white logo PNG, on the blue of the header logo, one flat layer per colour; checked side by side with it. Tile: the logo on #00548A."
+  },
+  {
+    "id": "halotel",
+    "name": "Halotel",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://halotel.co.tz/wp-content/themes/myhalotel/assets/images/footer/logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/halotel.svg",
+      "tile": "logos/vien-thong/halotel-tile.svg"
+    },
+    "notes": "Traced with potrace from the footer PNG, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "telemor",
+    "name": "Telemor",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.telemor.tl/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/telemor.svg",
+      "tile": "logos/vien-thong/telemor-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "mytel",
+    "name": "Mytel",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Mytel_Logo.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/mytel.svg",
+      "tile": "logos/vien-thong/mytel-tile.svg"
+    },
+    "notes": "Traced with potrace from the 650 px Commons file, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "vinaphone",
+    "name": "VinaPhone",
+    "group": "Viễn thông",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Vinaphone.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/vien-thong/vinaphone.svg",
+      "tile": "logos/vien-thong/vinaphone-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "mytv",
+    "name": "MyTV",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://mytv.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/mytv.svg",
+      "tile": "logos/giai-tri/mytv-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "an-khang",
+    "name": "Nhà thuốc An Khang",
+    "group": "Nhà thuốc, làm đẹp",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.nhathuocankhang.com/",
+    "tile_background": "#39B44B",
+    "files": {
+      "logo": "logos/nha-thuoc-lam-dep/an-khang.svg",
+      "tile": "logos/nha-thuoc-lam-dep/an-khang-tile.svg"
+    },
+    "notes": "Traced with potrace from the runner on the 1024 px App Store icon, placed as on the site icon, without the holiday artwork, one flat layer per colour; checked side by side with it. Tile: the logo on #39B44B."
+  },
+  {
+    "id": "avakids",
+    "name": "AVAKids",
+    "group": "Mẹ và bé",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://www.avakids.com/",
+    "tile_background": "#EA0F63",
+    "files": {
+      "logo": "logos/me-va-be/avakids.svg",
+      "tile": "logos/me-va-be/avakids-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1028 px header PNG, on the pink of the header, one flat layer per colour; checked side by side with it. Tile: the logo on #EA0F63."
+  },
+  {
+    "id": "topzone",
+    "name": "TopZone",
+    "group": "Chuỗi điện máy",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://cdnv2.tgdd.vn/webmwg/2024/tz/images/logo-video.png",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/chuoi-dien-may/topzone.svg",
+      "tile": "logos/chuoi-dien-may/topzone-tile.svg"
+    },
+    "notes": "Traced with potrace from the 714 px PNG, without the line naming its parent, one flat layer per colour; checked side by side with it. Tile: the logo on #000000."
+  },
+  {
+    "id": "zing-mp3",
+    "name": "Zing MP3",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://apps.apple.com/vn/app/zing-mp3-%C4%91%E1%BB%89nh-cao-%C3%A2m-nh%E1%BA%A1c/id992357547",
+    "tile_background": "#7209E4",
+    "files": {
+      "logo": "logos/giai-tri/zing-mp3.svg",
+      "tile": "logos/giai-tri/zing-mp3-tile.svg"
+    },
+    "notes": "Traced with potrace from the 1024 px App Store icon, one flat layer per colour; checked side by side with it. Tile: the logo on #7209E4."
+  },
+  {
+    "id": "greennode",
+    "name": "GreenNode",
+    "group": "Phần mềm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://greennode.ai/",
+    "tile_background": "#111111",
+    "files": {
+      "logo": "logos/phan-mem/greennode.svg",
+      "tile": "logos/phan-mem/greennode-tile.svg"
+    },
+    "notes": "Vector shapes from the header SVG; shapes and colours as in the file. Tile: the logo on #111111."
+  },
+  {
+    "id": "chin-su",
+    "name": "CHIN-SU",
+    "group": "Thực phẩm, đồ uống",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://chinsu.com/",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/chin-su.svg",
+      "tile": "logos/thuc-pham-do-uong/chin-su-tile.svg"
+    },
+    "notes": "Traced with potrace from the header PNG, one flat layer per colour; checked side by side with it. Tile: the logo on #000000."
+  },
+  {
+    "id": "moc-chau-milk",
+    "name": "Mộc Châu Milk",
+    "group": "Thực phẩm, đồ uống",
+    "status": "not_found",
+    "notes": "No vector: shaded artwork a flat redraw would change. The library tile is made from the 681 px logo PNG (https://mcmilk.com.vn/)."
+  },
+  {
+    "id": "vinwonders",
+    "name": "VinWonders",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector: shaded artwork a flat redraw would change. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/vn/app/vinwonders-theme-parks/id1590471592)."
+  },
+  {
+    "id": "vinbus",
+    "name": "VinBus",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector: shaded artwork a flat redraw would change. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/vn/app/vinbus-t%C3%ACm-bu%C3%BDt-d%E1%BB%85-d%C3%A0ng/id1672895333)."
+  },
+  {
+    "id": "central-retail",
+    "name": "Central Retail",
+    "group": "Siêu thị",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://centralretail.com.vn/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/central-retail.svg",
+      "tile": "logos/sieu-thi/central-retail-tile.svg"
+    },
+    "notes": "Traced with potrace from the site icon, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "lotte",
+    "name": "Lotte",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lotte_%22Value_Line%22_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/lotte.svg",
+      "tile": "logos/tap-doan/lotte-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "sea-group",
+    "name": "Sea",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sea_Group_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/sea-group.svg",
+      "tile": "logos/tap-doan/sea-group-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "alibaba",
+    "name": "Alibaba",
+    "group": "Thương mại điện tử",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Alibaba_en_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuong-mai-dien-tu/alibaba.svg",
+      "tile": "logos/thuong-mai-dien-tu/alibaba-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "cainiao",
+    "name": "Cainiao",
+    "group": "Giao hàng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:CainiaoLogo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/cainiao.svg",
+      "tile": "logos/giao-hang/cainiao-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "bytedance",
+    "name": "ByteDance",
+    "group": "Phần mềm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:ByteDance_logo_English.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/bytedance.svg",
+      "tile": "logos/phan-mem/bytedance-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "capcut",
+    "name": "CapCut",
+    "group": "Phần mềm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Capcut-icon.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/capcut.svg",
+      "tile": "logos/phan-mem/capcut-tile.svg"
+    },
+    "notes": "Vector shapes from the mark of the Commons file, without the box round it; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "lark",
+    "name": "Lark",
+    "group": "Phần mềm",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://commons.wikimedia.org/wiki/File:Lark_Suite_logo_2022.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/phan-mem/lark.svg",
+      "tile": "logos/phan-mem/lark-tile.svg"
+    },
+    "notes": "Traced with potrace from the 792 px Commons file, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "tencent",
+    "name": "Tencent",
+    "group": "Tập đoàn",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tencent_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tap-doan/tencent.svg",
+      "tile": "logos/tap-doan/tencent-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "supercell",
+    "name": "Supercell",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Supercell-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/supercell.svg",
+      "tile": "logos/giai-tri/supercell-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "disney",
+    "name": "Disney",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Walt_Disney_company_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/disney.svg",
+      "tile": "logos/giai-tri/disney-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "espn",
+    "name": "ESPN",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:ESPN_wordmark.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/espn.svg",
+      "tile": "logos/giai-tri/espn-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "hulu",
+    "name": "Hulu",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hulu_logo_(2018).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/hulu.svg",
+      "tile": "logos/giai-tri/hulu-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "marvel-entertainment",
+    "name": "Marvel",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Marvel_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/marvel-entertainment.svg",
+      "tile": "logos/giai-tri/marvel-entertainment-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "crunchyroll",
+    "name": "Crunchyroll",
+    "group": "Giải trí",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Crunchyroll_2024.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/crunchyroll.svg",
+      "tile": "logos/giai-tri/crunchyroll-tile.svg"
+    },
+    "notes": "Vector shapes from the Commons file; shapes and colours as in the file. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "booking-holdings",
+    "name": "Booking Holdings",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_of_Booking_Holdings_Inc,(lock_up,_stacked_with_Brands,_full_color).PNG",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/booking-holdings.svg",
+      "tile": "logos/di-lai/booking-holdings-tile.svg"
+    },
+    "notes": "Traced with potrace from the 920 px Commons file, without the row of its brands, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF."
   }
 ]
