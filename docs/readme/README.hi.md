@@ -148,7 +148,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- या CDN से एक फ़ाइल, बिना इंस्टॉल के -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id छोटे अक्षरों में और बिना accents के होते हैं (`phuc-long`, `bun-bo-hue`); बैंकों का id उनका छोटा कोड है (`vcb`, `tcb`, `mbb`)। कोई भी id [vnlogos.com](https://vnlogos.com/hi/) पर या `npx vnlogos list` से ढूँढें। CLI, हर import और दूसरे प्लेटफ़ॉर्म: [docs/usage.md](../usage.md)।
@@ -181,7 +181,7 @@ id छोटे अक्षरों में और बिना accents क�
 ## CDN और API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 हर फ़ाइल jsDelivr पर है, किसी एक वर्ज़न पर पिन की हुई, और सारा डेटा `…/dist/meta.json` में है। vnlogos.com के HTTP API किसी भी origin के लिए खुले हैं और इन्हें key नहीं चाहिए:
