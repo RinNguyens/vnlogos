@@ -1510,5 +1510,6 @@
  "no visits yet": "まだ訪問なし",
  "The big Vietnamese groups and banks, and tech companies from Google to xAI, with the companies, brands and products they own. Pick one to see everything under it.": "ベトナムの大手グループと銀行、そして Google から xAI までのテック企業と、その傘下の会社、ブランド、製品です。選ぶと傘下のすべてが見られます。",
  "Vietnamese groups": "ベトナムのグループ",
- "{0} products and brands": "{0} の製品とブランド"
+ "{0} products and brands": "{0} の製品とブランド",
+ "Couldn't make the round SVG. The tile is still here to download.": "丸型SVGを作成できませんでした。タイルは引き続きここからダウンロードできます。"
 }

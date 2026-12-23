@@ -264,11 +264,11 @@ export const savePng = (svg: { text: string } | { src: string }, name: string, s
   svgPng(svg, size, round).then((b) => saveFile(b, name, ["download", id])).catch(() => { /* the SVG link is still there */ })
 
 /** The SVG source panel: file name, copy and download, and the file with its code coloured. */
-export function SvgSource({ id, src, text, onCopy, onDownload }: {
-  id: string; src: string; text: string | null; onCopy: () => void; onDownload?: (e: React.MouseEvent) => void
+export function SvgSource({ id, src, name, text, onCopy, onDownload }: {
+  id: string; src: string; name?: string; text: string | null; onCopy: () => void; onDownload?: (e: React.MouseEvent) => void
 }) {
   const t = useT()
-  const file = src.split("/").pop()!
+  const file = name ?? src.split("/").pop()!
   return (
     <div className="flex min-h-[280px] min-w-0 flex-col overflow-hidden rounded-xl border bg-code md:h-0 md:min-h-full">
       <div className="flex min-h-10 flex-none items-center gap-2 border-b py-1 pr-1.5 pl-3.5">

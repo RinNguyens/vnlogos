@@ -21,7 +21,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
 
      `pnpm --dir scripts/svg check` (run in CI) fails if a file still has something to optimise, or if a line icon's strokes run into the edge of its 24 × 24 frame.
 3. **Add the data.**
-   - After adding or changing a brand tile, run `node scripts/brand-round.mjs`: it finds the tiles whose mark would be cut by the circle of the Round version.
+   - After adding or changing a brand tile, run `node scripts/brand-round.mjs`: it seats every mark in the circle of the Round version, large and centred. When a small emblem stands beside a long name, add the id to `EMBLEM` there so the circle shows the emblem alone. Look at the Round tab on the logo's page.
    - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`.
    - Bank, in `data/banks.json`: `id`, `name`, `bin` (the six-digit NAPAS id VietQR codes use, from the bank list at api.vietqr.io/v2/banks), `color`, `accent`, `cardsUrl`.
 4. **Run the checks.**
