@@ -170,6 +170,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       ["<code>vnlogos:heritage-cart</code>", "Các bộ Di sản bạn bỏ vào giỏ, tới khi đặt đơn"],
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
       ["<code>vn-star-asked</code>", "Website đã mời bạn star trên GitHub một lần (sau lần Copy hay Tải đầu tiên), để không hỏi lại"],
+      ["<code>vnlogos:ads-consent</code>", "Bạn có cho phép banner Google AdSense hay không (có hoặc không), để không hỏi lại"],
     ])}
     <p>Số sao GitHub được giữ trong session storage dưới khoá <code>vn-stars</code> để không phải hỏi lại trên mỗi trang. Nó mất khi bạn đóng tab.</p>
     <p>Xoá dữ liệu trang web trong trình duyệt để xoá chúng.</p>
@@ -351,6 +352,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       ["<code>vnlogos:heritage-cart</code>", "The Heritage packs in your cart, until you order them"],
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
       ["<code>vn-star-asked</code>", "That the site has asked you once for a GitHub star (after your first copy or download), so it doesn't ask again"],
+      ["<code>vnlogos:ads-consent</code>", "Whether you allowed Google AdSense banners (yes or no), so it doesn't ask again"],
     ])}
     <p>The GitHub star count is kept in session storage under <code>vn-stars</code>, so it is not asked for again on every page. It goes when you close the tab.</p>
     <p>Clear your site data in the browser to remove them.</p>

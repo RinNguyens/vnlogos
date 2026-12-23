@@ -4,6 +4,7 @@
 // the settings empty nothing from Google is ever requested. Hidden when printing.
 import { useEffect, useRef, useState } from "react"
 import ads from "@/content/ads.json"
+import { useAdConsent } from "@/components/site/ad-consent"
 import { SiteLink } from "@/components/site/site-link"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -31,7 +32,8 @@ export function AdSlot({ place, className }: { place: Place; className?: string 
   const [day, setDay] = useState<string | null>(null)
   const { client, slots } = ads.adsense
   const unit = (slots as Record<string, string>)[place]
-  const useAdsense = Boolean(client && unit)
+  const { consent } = useAdConsent()
+  const useAdsense = Boolean(client && unit && consent === "yes")
   useEffect(() => setDay(today()), [])
   const direct = day ? (ads.direct as Direct[]).find((b) => b.places.includes(place) && b.from <= day && day <= b.to) : undefined
 

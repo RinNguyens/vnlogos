@@ -4,6 +4,7 @@
 import { Outlet, createFileRoute, notFound, useRouterState } from "@tanstack/react-router"
 import { SiteFooter } from "@/components/site/footer"
 import { SiteHeader } from "@/components/site/header"
+import { AdConsent } from "@/components/site/ad-consent"
 import { OfferFloat, SponsorRail } from "@/components/site/sponsor-rail"
 import { hasPage, stripLang, toLang } from "@/lib/i18n"
 import { loadLangContent } from "@/lib/lang-content"
@@ -29,6 +30,7 @@ function Layout() {
       <SiteHeader />
       <Outlet />
       <SiteFooter />
+      <AdConsent />
       {rail && <div className="contents print:hidden"><SponsorRail /><OfferFloat /></div>}
     </>
   )
