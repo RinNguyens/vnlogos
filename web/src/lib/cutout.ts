@@ -433,8 +433,23 @@ export function cutFile(src: string, options: CutOptions = {}): Promise<CutFile>
   return made
 }
 
-/** A picture's ground, scale and shift (in its own widths) that seat its mark in a circle: content/brand-round.json. */
-export type RoundFit = [ground: string, scale: number, x: number, y: number]
+/** A picture's ground, scale and shift (in its own widths) that seat its mark in a circle, and the part of it that
+ *  shows, [left, top, right, bottom], when not all of it does: content/brand-round.json. */
+export type RoundFit = [ground: string, scale: number, x: number, y: number, clip?: [number, number, number, number]]
+
+/** A brand's round icon as an SVG: its 512 × 512 tile, whole and unchanged, seated in a circle. */
+export function roundSvg(tile: string, id: string, fit?: RoundFit): string {
+  const n = (v: number) => +v.toFixed(2), c = `vnl-${id}-circle`, svg = tile.trim()
+  const [open, attrs] = /^<svg([^>]*)>/.exec(svg)!
+  const [vx, vy, w] = (/viewBox="([^"]+)"/.exec(attrs)?.[1] ?? "0 0 512 512").split(/[\s,]+/).map(Number)
+  const own = attrs.replace(/\s(?:xmlns|width|height|viewBox)="[^"]*"/g, "")
+  // The tile stays where it is and the view moves to the circle: no transform, nothing to go wrong in other viewers.
+  const [ground, s, x, y, clip] = fit ?? ["", 1, 0, 0]
+  const d = w / s, left = vx + w * (0.5 - (0.5 + x) / s), top = vy + w * (0.5 - (0.5 + y) / s)
+  const part = clip && `<clipPath id="${c}-part"><path d="M${n(vx + clip[0] * w)} ${n(vy + clip[1] * w)}H${n(vx + clip[2] * w)}V${n(vy + clip[3] * w)}H${n(vx + clip[0] * w)}z"/></clipPath>`
+  const art = `<g${own}${part ? ` clip-path="url(#${c}-part)"` : ""}>${svg.slice(open.length, -"</svg>".length)}</g>`
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="${n(left)} ${n(top)} ${n(d)} ${n(d)}"><defs><clipPath id="${c}"><circle cx="${n(left + d / 2)}" cy="${n(top + d / 2)}" r="${n(d / 2)}"/></clipPath>${part ?? ""}</defs><g clip-path="url(#${c})">${ground && `<path fill="${ground}" d="M${n(left)} ${n(top)}h${n(d)}v${n(d)}h${n(-d)}z"/>`}${art}</g></svg>`
+}
 
 /** An SVG (its text, or where it is) drawn as a PNG `size` pixels wide, on a clear ground. */
 export async function svgPng(svg: { text: string } | { src: string }, size: number, round: boolean | RoundFit = false): Promise<Blob> {
@@ -450,9 +465,11 @@ export async function svgPng(svg: { text: string } | { src: string }, size: numb
     // A round icon: everything outside the circle stays clear.
     if (round) { ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, Math.min(c.width, c.height) / 2, 0, Math.PI * 2); ctx.clip() }
     if (Array.isArray(round)) {
-      const [ground, s, x, y] = round
+      const [ground, s, x, y, clip] = round
+      const left = c.width * (0.5 + x - s / 2), top = c.height * (0.5 + y - s / 2), w = c.width * s, h = c.height * s
       ctx.fillStyle = ground; ctx.fillRect(0, 0, c.width, c.height)
-      ctx.drawImage(img, c.width * (0.5 + x - s / 2), c.height * (0.5 + y - s / 2), c.width * s, c.height * s)
+      if (clip) { ctx.beginPath(); ctx.rect(left + clip[0] * w, top + clip[1] * h, (clip[2] - clip[0]) * w, (clip[3] - clip[1]) * h); ctx.clip() }
+      ctx.drawImage(img, left, top, w, h)
     } else ctx.drawImage(img, 0, 0, c.width, c.height)
     return await new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no PNG"))), "image/png"))
   } finally {

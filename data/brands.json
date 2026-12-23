@@ -27,8 +27,8 @@
     "id": "familymart",
     "name": "FamilyMart",
     "mark": "FM",
-    "background": "#0068B7",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#008CD6",
     "aliases": [
       "family mart"
     ],
@@ -111,8 +111,8 @@
     "id": "aeon",
     "name": "AEON",
     "mark": "AE",
-    "background": "#B5007A",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#B0157B",
     "aliases": [
       "aeon mall",
       "aeon citimart"
@@ -136,7 +136,7 @@
     "id": "go",
     "name": "GO!",
     "mark": "GO!",
-    "background": "#00813E",
+    "background": "#FF0915",
     "foreground": "#FFFFFF",
     "aliases": [
       "big c",
@@ -150,8 +150,8 @@
     "id": "mm-mega-market",
     "name": "MM Mega Market",
     "mark": "MM",
-    "background": "#00428E",
-    "foreground": "#FFD200",
+    "background": "#FFFFFF",
+    "foreground": "#0672BA",
     "aliases": [
       "mega market",
       "megamarket",
@@ -231,8 +231,8 @@
     "id": "mcdonalds",
     "name": "McDonald's",
     "mark": "M",
-    "background": "#DA291C",
-    "foreground": "#FFC72C",
+    "background": "#DB0007",
+    "foreground": "#FFBC0D",
     "aliases": [
       "mcdonald",
       "mcdonalds"
@@ -258,8 +258,8 @@
     "id": "katinat",
     "name": "Katinat",
     "mark": "K",
-    "background": "#D5CFEB",
-    "foreground": "#111111",
+    "background": "#0F4257",
+    "foreground": "#BD9069",
     "aliases": [
       "katinat saigon kafe"
     ],
@@ -330,7 +330,7 @@
     "id": "phe-la",
     "name": "Phê La",
     "mark": "PL",
-    "background": "#E96736",
+    "background": "#BE7352",
     "foreground": "#FFFFFF",
     "aliases": [
       "phe la"
@@ -551,7 +551,7 @@
     "id": "al-frescos",
     "name": "Al Fresco's",
     "mark": "AF",
-    "background": "#0E0C0F",
+    "background": "#F15A22",
     "foreground": "#FFFFFF",
     "aliases": [
       "al frescos",
@@ -779,7 +779,7 @@
     "id": "abc-bakery",
     "name": "ABC Bakery",
     "mark": "ABC",
-    "background": "#C62125",
+    "background": "#C52026",
     "foreground": "#FFFFFF",
     "aliases": [],
     "category": "Bakeries",
@@ -878,8 +878,8 @@
     "id": "xanh-sm",
     "name": "Xanh SM",
     "mark": "SM",
-    "background": "#00A5B5",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#0E9BA3",
     "aliases": [
       "xanhsm",
       "gsm xanh sm"
@@ -1140,7 +1140,7 @@
     "id": "fpt-shop",
     "name": "FPT Shop",
     "mark": "FPT",
-    "background": "#CB1C22",
+    "background": "#ED3616",
     "foreground": "#FFFFFF",
     "aliases": [
       "fptshop"
@@ -1166,7 +1166,7 @@
     "id": "cellphones",
     "name": "CellphoneS",
     "mark": "CPS",
-    "background": "#D70018",
+    "background": "#DE062D",
     "foreground": "#FFFFFF",
     "aliases": [
       "cellphone s"
@@ -1178,7 +1178,7 @@
     "id": "uniqlo",
     "name": "Uniqlo",
     "mark": "UQ",
-    "background": "#E60012",
+    "background": "#ED1D24",
     "foreground": "#FFFFFF",
     "aliases": [],
     "category": "Electronics & retail",
@@ -1217,7 +1217,7 @@
     "id": "pharmacity",
     "name": "Pharmacity",
     "mark": "P",
-    "background": "#00A859",
+    "background": "#1B51A2",
     "foreground": "#FFFFFF",
     "aliases": [],
     "category": "Pharmacy & beauty",
@@ -1328,7 +1328,7 @@
     "name": "Spotify",
     "mark": "S",
     "background": "#000000",
-    "foreground": "#1DB954",
+    "foreground": "#1ED760",
     "aliases": [],
     "category": "Entertainment",
     "website": "https://www.spotify.com/vn-vi/"
@@ -1433,8 +1433,8 @@
     "id": "hoa-binh",
     "name": "Hòa Bình",
     "mark": "HB",
-    "background": "#0B4EA2",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#009FE1",
     "aliases": [
       "hoabinh"
     ],
@@ -1641,8 +1641,8 @@
     "id": "dong-tam",
     "name": "Đồng Tâm",
     "mark": "ĐT",
-    "background": "#C8102E",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#E10612",
     "aliases": [
       "dongtam"
     ],
@@ -1713,8 +1713,8 @@
     "id": "a21studio",
     "name": "a21studio",
     "mark": "a21",
-    "background": "#9C4A2F",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#FF0033",
     "aliases": [],
     "category": "Architecture",
     "website": "https://a21studio.com.vn/"
@@ -1723,8 +1723,8 @@
     "id": "kientruc-o",
     "name": "Kientruc O",
     "mark": "O",
-    "background": "#ECECEC",
-    "foreground": "#111111",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
     "aliases": [
       "kientruco"
     ],
@@ -1735,8 +1735,8 @@
     "id": "t3-architecture",
     "name": "T3 Architecture",
     "mark": "T3",
-    "background": "#1E1E1E",
-    "foreground": "#E8E2D6",
+    "background": "#FFFFFF",
+    "foreground": "#212121",
     "aliases": [
       "t3architecture"
     ],
@@ -1770,8 +1770,8 @@
     "id": "tropical-space",
     "name": "Tropical Space",
     "mark": "TS",
-    "background": "#A0522D",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#333333",
     "aliases": [
       "tropicalspace"
     ],
@@ -1827,8 +1827,8 @@
     "id": "nha-xinh",
     "name": "Nhà Xinh",
     "mark": "NX",
-    "background": "#1D1D1B",
-    "foreground": "#C9A86A",
+    "background": "#FFFFFF",
+    "foreground": "#6C7B66",
     "aliases": [
       "nhaxinh"
     ],
@@ -1873,7 +1873,7 @@
     "id": "baya",
     "name": "BAYA",
     "mark": "BAYA",
-    "background": "#E95D2C",
+    "background": "#C31224",
     "foreground": "#FFFFFF",
     "aliases": [],
     "category": "Furniture",
@@ -2036,8 +2036,8 @@
     "id": "sunhouse",
     "name": "Sunhouse",
     "mark": "SUN",
-    "background": "#F7931E",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#DB2127",
     "aliases": [],
     "category": "Electronics & appliances",
     "website": "https://sunhouse.com.vn/"
@@ -2046,8 +2046,8 @@
     "id": "kangaroo",
     "name": "Kangaroo",
     "mark": "K",
-    "background": "#0072BC",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#60BA45",
     "aliases": [],
     "category": "Electronics & appliances",
     "website": "https://kangaroo.vn/"
@@ -2068,8 +2068,8 @@
     "id": "rang-dong",
     "name": "Rạng Đông",
     "mark": "RĐ",
-    "background": "#E31E24",
-    "foreground": "#FFFFFF",
+    "background": "#FFFFFF",
+    "foreground": "#EA2127",
     "aliases": [
       "rangdong"
     ],
@@ -2176,7 +2176,7 @@
     "id": "mediamart",
     "name": "MediaMart",
     "mark": "MM",
-    "background": "#E30613",
+    "background": "#FF0000",
     "foreground": "#FFFFFF",
     "aliases": [],
     "category": "Electronics chains",
@@ -7943,5 +7943,517 @@
     ],
     "category": "Conglomerates",
     "website": "https://sungroup.com.vn/"
+  },
+  {
+    "id": "vinschool",
+    "name": "Vinschool",
+    "mark": "VS",
+    "background": "#164B90",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "vin school"
+    ],
+    "category": "Education",
+    "website": "https://vinschool.edu.vn/"
+  },
+  {
+    "id": "vinfuture",
+    "name": "VinFuture",
+    "mark": "VF",
+    "background": "#004FD9",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "vinfuture prize",
+      "giai thuong vinfuture"
+    ],
+    "category": "Conglomerates",
+    "website": "https://vinfutureprize.org/"
+  },
+  {
+    "id": "vinrobotics",
+    "name": "VinRobotics",
+    "mark": "VR",
+    "background": "#FFFFFF",
+    "foreground": "#E4002B",
+    "aliases": [
+      "vin robotics"
+    ],
+    "category": "Conglomerates",
+    "website": "https://vinrobotics.net/"
+  },
+  {
+    "id": "vinmotion",
+    "name": "VinMotion",
+    "mark": "VM",
+    "background": "#FFFFFF",
+    "foreground": "#334E7E",
+    "aliases": [
+      "vin motion"
+    ],
+    "category": "Conglomerates",
+    "website": "https://vinmotion.net/"
+  },
+  {
+    "id": "fpt-is",
+    "name": "FPT IS",
+    "mark": "FIS",
+    "background": "#FFFFFF",
+    "foreground": "#0066B3",
+    "aliases": [
+      "fpt information system",
+      "he thong thong tin fpt"
+    ],
+    "category": "Software & apps",
+    "website": "https://fpt-is.com/"
+  },
+  {
+    "id": "fpt-polytechnic",
+    "name": "FPT Polytechnic",
+    "mark": "FPL",
+    "background": "#FFFFFF",
+    "foreground": "#F37021",
+    "aliases": [
+      "cao dang fpt",
+      "cao đẳng fpt polytechnic"
+    ],
+    "category": "Education",
+    "website": "https://caodang.fpt.edu.vn/"
+  },
+  {
+    "id": "tv360",
+    "name": "TV360",
+    "mark": "TV",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "tv 360"
+    ],
+    "category": "Entertainment",
+    "website": "https://tv360.vn/"
+  },
+  {
+    "id": "metfone",
+    "name": "Metfone",
+    "mark": "MF",
+    "background": "#FFFFFF",
+    "foreground": "#DB1821",
+    "aliases": [
+      "viettel cambodia"
+    ],
+    "category": "Telecom",
+    "website": "https://www.metfone.com.kh/"
+  },
+  {
+    "id": "unitel",
+    "name": "Unitel (Lào)",
+    "mark": "U",
+    "background": "#FFFFFF",
+    "foreground": "#F26522",
+    "aliases": [
+      "unitel laos",
+      "star telecom"
+    ],
+    "category": "Telecom",
+    "website": "https://unitel.com.la/"
+  },
+  {
+    "id": "bitel",
+    "name": "Bitel (Peru)",
+    "mark": "B",
+    "background": "#00548A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "bitel peru",
+      "viettel peru"
+    ],
+    "category": "Telecom",
+    "website": "https://bitel.com.pe/"
+  },
+  {
+    "id": "halotel",
+    "name": "Halotel",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#F05421",
+    "aliases": [
+      "halotel tanzania",
+      "viettel tanzania"
+    ],
+    "category": "Telecom",
+    "website": "https://halotel.co.tz/"
+  },
+  {
+    "id": "telemor",
+    "name": "Telemor",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#FF6600",
+    "aliases": [
+      "viettel timor leste"
+    ],
+    "category": "Telecom",
+    "website": "https://www.telemor.tl/"
+  },
+  {
+    "id": "mytel",
+    "name": "Mytel",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#F36F21",
+    "aliases": [
+      "mytel myanmar"
+    ],
+    "category": "Telecom",
+    "website": "https://www.mytel.com.mm/"
+  },
+  {
+    "id": "vinaphone",
+    "name": "VinaPhone",
+    "mark": "VNP",
+    "background": "#FFFFFF",
+    "foreground": "#00A0E3",
+    "aliases": [
+      "vina phone",
+      "vnpt vinaphone"
+    ],
+    "category": "Telecom",
+    "website": "https://vinaphone.com.vn/"
+  },
+  {
+    "id": "mytv",
+    "name": "MyTV",
+    "mark": "MTV",
+    "background": "#FFFFFF",
+    "foreground": "#F7931E",
+    "aliases": [
+      "my tv",
+      "mytv vnpt"
+    ],
+    "category": "Entertainment",
+    "website": "https://mytv.com.vn/"
+  },
+  {
+    "id": "an-khang",
+    "name": "Nhà thuốc An Khang",
+    "mark": "AK",
+    "background": "#39B44B",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "an khang",
+      "nha thuoc an khang"
+    ],
+    "category": "Pharmacy & beauty",
+    "website": "https://www.nhathuocankhang.com/"
+  },
+  {
+    "id": "avakids",
+    "name": "AVAKids",
+    "mark": "AVA",
+    "background": "#EA0F63",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "ava kids"
+    ],
+    "category": "Mom & baby",
+    "website": "https://www.avakids.com/"
+  },
+  {
+    "id": "topzone",
+    "name": "TopZone",
+    "mark": "TZ",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "top zone"
+    ],
+    "category": "Electronics chains",
+    "website": "https://www.topzone.vn/"
+  },
+  {
+    "id": "zing-mp3",
+    "name": "Zing MP3",
+    "mark": "Z",
+    "background": "#7209E4",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "zingmp3",
+      "zing"
+    ],
+    "category": "Entertainment",
+    "website": "https://zingmp3.vn/"
+  },
+  {
+    "id": "greennode",
+    "name": "GreenNode",
+    "mark": "GN",
+    "background": "#111111",
+    "foreground": "#0DB14B",
+    "aliases": [
+      "green node",
+      "vng cloud"
+    ],
+    "category": "Software & apps",
+    "website": "https://greennode.ai/"
+  },
+  {
+    "id": "chin-su",
+    "name": "CHIN-SU",
+    "mark": "CS",
+    "background": "#000000",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "chinsu",
+      "chin su"
+    ],
+    "category": "Food & drinks",
+    "website": "https://chinsu.com/"
+  },
+  {
+    "id": "moc-chau-milk",
+    "name": "Mộc Châu Milk",
+    "mark": "MC",
+    "background": "#FFFFFF",
+    "foreground": "#092D72",
+    "aliases": [
+      "sua moc chau",
+      "sữa mộc châu",
+      "mcm"
+    ],
+    "category": "Food & drinks",
+    "website": "https://mcmilk.com.vn/"
+  },
+  {
+    "id": "vinwonders",
+    "name": "VinWonders",
+    "mark": "VW",
+    "background": "#F26A21",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "vin wonders",
+      "vinpearl land"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://vinwonders.com/"
+  },
+  {
+    "id": "vinbus",
+    "name": "VinBus",
+    "mark": "VB",
+    "background": "#D5D9DC",
+    "foreground": "#0B4A6F",
+    "aliases": [
+      "vin bus"
+    ],
+    "category": "Fuel & travel",
+    "website": "https://vinbus.vn/"
+  },
+  {
+    "id": "central-retail",
+    "name": "Central Retail",
+    "mark": "CR",
+    "background": "#FFFFFF",
+    "foreground": "#ED3024",
+    "aliases": [
+      "central retail vietnam",
+      "centralretail"
+    ],
+    "category": "Supermarkets",
+    "website": "https://centralretail.com.vn/"
+  },
+  {
+    "id": "lotte",
+    "name": "Lotte",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [
+      "lotte group",
+      "lotte corporation"
+    ],
+    "category": "Conglomerates",
+    "global": true,
+    "website": "https://www.lotte.co.kr/"
+  },
+  {
+    "id": "sea-group",
+    "name": "Sea",
+    "mark": "SEA",
+    "background": "#FFFFFF",
+    "foreground": "#000084",
+    "aliases": [
+      "sea limited",
+      "sea ltd",
+      "sea group"
+    ],
+    "category": "Conglomerates",
+    "global": true,
+    "website": "https://www.sea.com/"
+  },
+  {
+    "id": "alibaba",
+    "name": "Alibaba",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#FF6A00",
+    "aliases": [
+      "alibaba group",
+      "alibaba.com"
+    ],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.alibabagroup.com/"
+  },
+  {
+    "id": "cainiao",
+    "name": "Cainiao",
+    "mark": "CN",
+    "background": "#FFFFFF",
+    "foreground": "#0070FF",
+    "aliases": [
+      "cai niao"
+    ],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.cainiao.com/"
+  },
+  {
+    "id": "bytedance",
+    "name": "ByteDance",
+    "mark": "BD",
+    "background": "#FFFFFF",
+    "foreground": "#325AB4",
+    "aliases": [
+      "byte dance"
+    ],
+    "category": "Software & apps",
+    "global": true,
+    "website": "https://www.bytedance.com/"
+  },
+  {
+    "id": "capcut",
+    "name": "CapCut",
+    "mark": "CC",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "cap cut"
+    ],
+    "category": "Software & apps",
+    "global": true,
+    "website": "https://www.capcut.com/"
+  },
+  {
+    "id": "lark",
+    "name": "Lark",
+    "mark": "LK",
+    "background": "#FFFFFF",
+    "foreground": "#4B6FF9",
+    "aliases": [
+      "lark suite",
+      "larksuite",
+      "feishu"
+    ],
+    "category": "Software & apps",
+    "global": true,
+    "website": "https://www.larksuite.com/"
+  },
+  {
+    "id": "tencent",
+    "name": "Tencent",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#0052D9",
+    "aliases": [
+      "tencent holdings"
+    ],
+    "category": "Conglomerates",
+    "global": true,
+    "website": "https://www.tencent.com/"
+  },
+  {
+    "id": "supercell",
+    "name": "Supercell",
+    "mark": "SC",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "clash of clans",
+      "brawl stars"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://supercell.com/"
+  },
+  {
+    "id": "disney",
+    "name": "Disney",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [
+      "walt disney",
+      "the walt disney company"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://thewaltdisneycompany.com/"
+  },
+  {
+    "id": "espn",
+    "name": "ESPN",
+    "mark": "ESPN",
+    "background": "#FFFFFF",
+    "foreground": "#E4202E",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.espn.com/"
+  },
+  {
+    "id": "hulu",
+    "name": "Hulu",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#0A8F54",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.hulu.com/"
+  },
+  {
+    "id": "marvel-entertainment",
+    "name": "Marvel",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#ED1D24",
+    "aliases": [
+      "marvel studios",
+      "marvel entertainment"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.marvel.com/"
+  },
+  {
+    "id": "crunchyroll",
+    "name": "Crunchyroll",
+    "mark": "CR",
+    "background": "#FFFFFF",
+    "foreground": "#FF5E00",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.crunchyroll.com/"
+  },
+  {
+    "id": "booking-holdings",
+    "name": "Booking Holdings",
+    "mark": "BH",
+    "background": "#FFFFFF",
+    "foreground": "#111111",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.bookingholdings.com/"
   }
 ]

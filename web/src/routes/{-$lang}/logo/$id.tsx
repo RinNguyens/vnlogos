@@ -23,7 +23,7 @@ import {
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { count, fileText, saveFile } from "@/lib/actions"
-import { TILES, cutFile, type CutMode, type CutOptions, type RoundFit } from "@/lib/cutout"
+import { TILES, cutFile, roundSvg, type CutMode, type CutOptions, type RoundFit } from "@/lib/cutout"
 import brandRound from "@/content/brand-round.json"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, fitTitle, imageLd, ogCard, pageUrl, seo } from "@/lib/seo"
@@ -178,14 +178,17 @@ function LogoPage() {
 /** What the page shows: the file as it comes, its round icon (banks), the cut-out, or one colour. */
 type V = "color" | "round" | "cut" | "mono"
 
-/** A brand tile in a circle, like the banks' round icons: most only lose their corners; one whose mark would
- *  be cut, or is small, is scaled and centred on its own ground (scripts/brand-round.mjs). */
+/** A brand tile in a circle, like the banks' round icons: the mark is scaled and centred on its own ground,
+ *  or the emblem alone where the name beside it would be tiny (scripts/brand-round.mjs). */
 const FITS = brandRound as unknown as Record<string, RoundFit | undefined>
 function RoundTile({ id, src, alt, className }: { id: string; src: string; alt: string; className?: string }) {
   const fit = FITS[id]
   return (
     <span className={cn("block overflow-hidden rounded-full", className)} style={fit && { background: fit[0] }}>
-      <img src={src} alt={alt} className="block size-full" style={fit && { transform: `translate(${fit[2] * 100}%, ${fit[3] * 100}%) scale(${fit[1]})` }} />
+      <img src={src} alt={alt} className="block size-full" style={fit && {
+        transform: `translate(${fit[2] * 100}%, ${fit[3] * 100}%) scale(${fit[1]})`,
+        clipPath: fit[4] && `inset(${fit[4][1] * 100}% ${(1 - fit[4][2]) * 100}% ${(1 - fit[4][3]) * 100}% ${fit[4][0] * 100}%)`,
+      }} />
     </span>
   )
 }
@@ -231,8 +234,22 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const svgMono = bank && color ? svgSrc("bank", bank, "mono") : null
   const svgNow = variant === "round" && roundFile ? `logos/${roundFile.file}` : variant === "mono" ? svgMono || svg : svg
   const fileNow = variant === "round" && roundFile ? roundFile : color
-  const text = useFileText(svgNow)
-  const copyNow = () => svgNow && copySvg(t, e.name, fileText(`/${svgNow}`), e.id)
+  // An emblem much enlarged for its circle comes from the vector; the rest from the tile itself.
+  const enlarged = brand ? (FITS[e.id]?.[1] ?? 1) > 1.5 : false
+  const roundFrom = `/${enlarged && svg ? svg : `logos/${color?.file}`}`
+  // A brand's round SVG is made here from its tile, so what is copied and saved is the circle on show.
+  const circle = Boolean(brand && svg && variant === "round")
+  const shape = (s: string) => (circle ? roundSvg(s, e.id, FITS[e.id]) : s)
+  const svgText = () => fileText(`/${svgNow}`).then(shape)
+  const svgName = svgNow && (circle ? `${e.id}-round.svg` : svgNow.split("/").pop()!)
+  const saveCircle = circle ? (ev: React.MouseEvent) => {
+    ev.preventDefault()
+    svgText().then((s) => saveFile(new Blob([s], { type: "image/svg+xml" }), `${e.id}-round.svg`, ["download", e.id]))
+      .catch(() => toast.error(t("Couldn't make the round SVG. The tile is still here to download.", "Không tạo được SVG tròn. Bạn vẫn tải được tile.")))
+  } : undefined
+  const fileSource = useFileText(svgNow)
+  const text = fileSource && shape(fileSource)
+  const copyNow = () => svgNow && copySvg(t, e.name, svgText(), e.id)
   // SVG downloads for the files that only ship as PNG; a shipped SVG is already in `files`.
   const svgDownloads = ([
     svg && color && color.format !== "svg" && [brand ? t("Tile", "Tile") : t("Colour", "Màu"), svg],
@@ -274,7 +291,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : ""}-${n}.png`, n, e.id, variant === "round" && !roundFile && (FITS[e.id] ?? true))
 
   const thumb = (v: V) => !color ? null : v === "round" && brand
-    ? <RoundTile id={e.id} src={`/thumbs/brands/${e.id}.png`} alt="" className="size-[46px]" />
+    ? <RoundTile id={e.id} src={enlarged ? roundFrom : `/thumbs/brands/${e.id}.png`} alt="" className="size-[46px]" />
     : v === "round" && roundFile
     ? <img src={`/logos/${roundFile.file}`} alt="" width={46} height={46} className="size-[46px] rounded-full" />
     : brand
@@ -291,7 +308,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const art = !color
     ? <span className="lg-none">{e.name}</span>
     : variant === "round" && brand
-      ? <RoundTile key="round" id={e.id} src={`/logos/${color.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} className="lg-sq lg-round lgx-in" />
+      ? <RoundTile key="round" id={e.id} src={roundFrom} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} className="lg-sq lg-round lgx-in" />
     : variant === "round" && roundFile
       ? <img key="round" className="lg-sq lg-round lgx-in" src={`/logos/${roundFile.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} width={190} height={190} />
     : brand
@@ -337,7 +354,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
           <Button className="h-10 gap-2 px-4" onClick={saveCut}><DownloadIcon />{t("Download PNG", "Tải PNG")}</Button>
         ) : (
           <Button asChild className="h-10 gap-2 px-4">
-            <a href={`/${svgNow ?? `logos/${color.file}`}`} download={(svgNow ?? color.file).split("/").pop()} onClick={() => count("download", e.id)}>
+            <a href={`/${svgNow ?? `logos/${color.file}`}`} download={svgName ?? color.file.split("/").pop()} onClick={saveCircle ?? (() => count("download", e.id))}>
               <DownloadIcon />{t(`Download ${svgNow ? "SVG" : color.format.toUpperCase()}`, `Tải ${svgNow ? "SVG" : color.format.toUpperCase()}`)}
             </a>
           </Button>
@@ -346,8 +363,8 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
       stage={
         <Stage id={e.id} brand={brandBg} hex={brandBg} bg={bg} setBg={setBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")}
           className={cn(bank && variant === "mono" && "is-mono")}
-          tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? () => fileText(`/${svgNow}`) : null} cdnFile={fileNow!.file}
-            download={showCut ? showCut.url : `/logos/${fileNow!.file}`} downloadName={showCut ? cutName : undefined} />}>
+          tools={color && <CanvasTools name={e.name} id={e.id} svg={svg && !showCut ? svgText : null} cdnFile={fileNow!.file}
+            download={showCut ? showCut.url : `/logos/${fileNow!.file}`} downloadName={showCut ? cutName : undefined} onDownload={saveCircle} />}>
           {art}
         </Stage>
       }
@@ -390,13 +407,13 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
               { tab: t("Package", "Gói npm"), code: pkgUse },
               { tab: "HTML", code: html },
             ]} />
-            {svgNow ? <SvgSource id={e.id} src={svgNow} text={text} onCopy={copyNow} /> : null}
+            {svgNow ? <SvgSource id={e.id} src={svgNow} name={svgName ?? undefined} text={text} onCopy={copyNow} onDownload={saveCircle} /> : null}
           </div>
 
           <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Transparent", "Trong suốt") : variants.find(([k]) => k === variant)?.[1]}</span>}>
             <PngExport round={(Boolean(brand) || variant === "round") && !showCut} onSave={savePngAt}
               preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : variant === "round" && brand
-                ? <RoundTile id={e.id} src={`/logos/${color.file}`} alt="" className="size-full" />
+                ? <RoundTile id={e.id} src={roundFrom} alt="" className="size-full" />
                 : variant === "round" && roundFile
                 ? <img src={`/logos/${roundFile.file}`} alt="" className="size-full rounded-full" />
                 : brand

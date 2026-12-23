@@ -18,19 +18,19 @@ Every file is plain vector: no scripts, no `<style>`, no embedded images, no liv
 - `redrawn`: the company only publishes PNG, so the logo was redrawn as vector from the official image (Delta, Central, FECON, Licogi, Hưng Thịnh, CC1, An Phong, VTN, MIA, H&P, Điện Máy HC, Điện Quang).
 - `logos/ngan-hang/ncb.svg` (`source-svg`): NCB's emblem and white wordmark from the back cover of its 2025 annual report, for a dark ground. The library's `logos/banks/ncb.svg` is the same drawing with the wordmark in NCB's dark blue (#2A3A8E).
 
-18 companies have `"status": "not_found"` and no file: Hòa Bình, Sông Đà, Viglacera, Đồng Tâm, Prime, Nhà Xinh, BAYA, Sunhouse, Kangaroo, Rạng Đông, MediaMart and 7 architecture studios. They only publish small or complex PNGs, or their sites could not be reached, and no logo was invented for them.
+6 companies have `"status": "not_found"` and no file: Sông Đà, Viglacera, Prime and the architecture studios 1+1>2, Hồ Khuê and Sanuki Daisuke. They only publish small or complex PNGs, or their sites could not be reached, and no logo was invented for them.
 
 Each logo is a trademark of its owner; see [TRADEMARKS.md](../TRADEMARKS.md).
 
 ## Traced from the library PNGs · Vector hoá từ PNG của thư viện
 
-The other 102 brand tiles and 19 bank wordmarks in the library only existed as PNG. Their SVGs were vectorised from those PNGs with [vtracer](https://github.com/visioncortex/vtracer) (colour, stacked, spline; the PNG upscaled first), then minified (relative path commands, whole-number coordinates, same-colour neighbours merged: about half the size, at most 0.5% of pixels differ), and are listed in `traced.json`, not `sources.json`, because they follow the PNG rather than an official vector.
+The other 93 brand tiles and 19 bank wordmarks in the library only existed as PNG. Their SVGs were vectorised from those PNGs with [vtracer](https://github.com/visioncortex/vtracer) (colour, stacked, spline; the PNG upscaled first), then minified (relative path commands, whole-number coordinates, same-colour neighbours merged: about half the size, at most 0.5% of pixels differ), and are listed in `traced.json`, not `sources.json`, because they follow the PNG rather than an official vector.
 
-102 ô thương hiệu và 19 logo ngân hàng còn lại trong thư viện trước chỉ có PNG. Bản SVG của chúng được vector hoá từ chính các PNG đó bằng vtracer (màu, xếp lớp, đường cong; phóng to PNG trước khi trace), rồi nén path (lệnh tương đối, toạ độ số nguyên, gộp path liền nhau cùng màu: nhẹ khoảng một nửa, lệch tối đa 0,5% điểm ảnh) và được liệt kê trong `traced.json`, không phải `sources.json`, vì chúng bám theo PNG chứ không phải file vector chính thức.
+93 ô thương hiệu và 19 logo ngân hàng còn lại trong thư viện trước chỉ có PNG. Bản SVG của chúng được vector hoá từ chính các PNG đó bằng vtracer (màu, xếp lớp, đường cong; phóng to PNG trước khi trace), rồi nén path (lệnh tương đối, toạ độ số nguyên, gộp path liền nhau cùng màu: nhẹ khoảng một nửa, lệch tối đa 0,5% điểm ảnh) và được liệt kê trong `traced.json`, không phải `sources.json`, vì chúng bám theo PNG chứ không phải file vector chính thức.
 
 - `logos/<group>/<id>-tile.svg`: brand tiles (shops, food, ride-hailing, e-commerce, entertainment, fuel and travel); only the tile, since the library has no full logo for them.
 - `logos/ngan-hang/<id>.svg` and `<id>-mono.svg`: bank wordmarks with a clear ground, the same size as the PNG.
-- The 18 `not_found` companies above now have `logos/<group>/<id>-tile.svg` too, listed under `monograms` in `traced.json`: it is the library's letter tile (e.g. "HB"), a placeholder, not the company's logo. Their entries in `sources.json` stay `not_found`.
+- The 6 `not_found` companies above have `logos/<group>/<id>-tile.svg` too, listed under `monograms` in `traced.json`: it is the library's letter tile (e.g. "HB"), a placeholder, not the company's logo. Their entries in `sources.json` stay `not_found`.
 
 ## Universities, fashion labels and shop chains · Đại học, thời trang, chuỗi cửa hàng (12/2026)
 
@@ -61,3 +61,13 @@ Thêm 46 logo: 19 hãng bay, trang du lịch và tập đoàn khách sạn, 12 t
 7 more of the logos the first round had no source for. Unilever, Generali, Sun Life and VSDC are `"method": "source-svg"`: the SVG on the brand's own site, cleaned with SVGO. Manulife is `source-svg` too: manulife.com.vn draws its logo from its icon font, so the logo is the wordmark glyph and the tile the M glyph on Manulife green, as the site's navigation shows it. KIDO and Kinh Đô are `"redrawn"`: traced with potrace from the large PNGs on kdc.vn and mondelezinternational.com, under 1% of pixels off. Still waiting: MIC and KBSV (shapes traced, but the colours on a light ground come from an app icon), and Bảo Việt, Suntory PepsiCo, Vinacafé Biên Hòa and Vissan, which have nothing larger than 120–300 px, not even in their annual reports.
 
 Thêm 7 logo mà vòng đầu chưa có nguồn. Unilever, Generali, Sun Life, VSDC và Manulife là `source-svg` lấy từ website chính hãng (Manulife lấy đúng glyph trong icon font của manulife.com.vn). KIDO và Kinh Đô là `redrawn`, dò từ PNG lớn trên kdc.vn và mondelezinternational.com, lệch dưới 1% điểm ảnh. Còn chờ: MIC, KBSV (màu trên nền sáng lấy từ icon app) và Bảo Việt, Suntory PepsiCo, Vinacafé Biên Hòa, Vissan (chỉ có ảnh 120–300 px, cả trong báo cáo thường niên).
+
+## Ecosystems and better drawings · Hệ sinh thái và logo vẽ lại cho nét (12/2026)
+
+40 more logos, the companies missing from the ecosystems at vnlogos.com/groups/: the Vingroup, FPT, Viettel (with its networks abroad), VNPT, Thế Giới Di Động and VNG families, CHIN-SU, Mộc Châu Milk, and the parents or siblings of international brands already here (Lotte, Central Retail, Sea, Alibaba, ByteDance, Tencent, Disney, Booking Holdings). Marvel is `marvel-entertainment`, since `marvel` is the design tool.
+
+31 tiles the library already had were redone from an official source. 12 of them were letter tiles, now the real logo: Hòa Bình, Đồng Tâm, a21studĩo, KIENTRUC O, T3, Tropical Space, Nhà Xinh, BAYA, Sunhouse, Kangaroo, Rạng Đông and MediaMart. The others were blurred or small. Vectors are `"source-svg"` (Commons or the brand's own site) or `"redrawn"` (traced with potrace from a large official image, one flat layer per colour). Metfone, Mộc Châu Milk, VinWonders, VinBus, VinFast, Al Fresco's and FPT Shop have shading or detail that flat colours can't match, so they stay PNG, from the App Store icon or the brand's site.
+
+Thêm 40 logo còn thiếu của các hệ sinh thái và làm lại 31 ô cũ từ nguồn chính thức, trong đó 12 ô trước chỉ là chữ cái nay có logo thật. File vector là `source-svg` hoặc `redrawn` (dò bằng potrace từ ảnh chính thức cỡ lớn). Bảy logo có đổ bóng hoặc chi tiết mà màu phẳng không vẽ đúng được thì giữ PNG.
+
+Still waiting: Sông Đà (only a 64 px image), Viglacera (its site only shows the 50th-anniversary logo), Prime, 1+1>2, Hồ Khuê and Sanuki Daisuke (no site to take it from).
