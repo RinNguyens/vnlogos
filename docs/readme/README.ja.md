@@ -148,7 +148,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- または CDN のファイルを使う。インストール不要 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行は短いコードを使います(`vcb`、`tcb`、`mbb`)。id は [vnlogos.com](https://vnlogos.com/ja/) か `npx vnlogos list` で調べられます。CLI、すべての import、ほかのプラットフォームについては [docs/usage.md](../usage.md) を見てください。
@@ -181,7 +181,7 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 ## CDN と API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/banks/vcb.svg" height="20" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="20" alt="Vietcombank">
 ```
 
 すべてのファイルはバージョンを固定して jsDelivr から使え、データは `…/dist/meta.json` にまとまっています。vnlogos.com の HTTP API はどのオリジンからでも呼べて、キーも要りません。

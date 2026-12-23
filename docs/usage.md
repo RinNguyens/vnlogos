@@ -112,7 +112,7 @@ VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
 
 ```kotlin
 // settings.gradle.kts: maven("https://jitpack.io")
-// implementation("com.github.RinNguyens:vnlogos:v0.12.0")
+// implementation("com.github.RinNguyens:vnlogos:v0.13.0")
 import com.vnlogos.*
 
 BrandTile("gs25")

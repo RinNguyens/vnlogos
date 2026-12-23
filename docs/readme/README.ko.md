@@ -148,7 +148,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- 또는 설치 없이 CDN의 파일을 씁니다 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행은 약칭 코드를 씁니다(`vcb`, `tcb`, `mbb`). id는 [vnlogos.com](https://vnlogos.com/ko/)이나 `npx vnlogos list`로 찾을 수 있습니다. CLI, 모든 import 경로, 다른 플랫폼은 [docs/usage.md](../usage.md)를 보세요.
@@ -181,7 +181,7 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 ## CDN과 API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 모든 파일은 버전을 고정해 jsDelivr에서 받을 수 있고, 전체 데이터는 `…/dist/meta.json`에 있습니다. vnlogos.com의 HTTP API는 모든 origin에 열려 있으며 키가 필요 없습니다.
