@@ -341,7 +341,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         {CLAIM.open && !e.verified && claimDomains(e).length > 0 && (
           <p className="px-1 text-[13px] text-muted-foreground">
             {t(`Is this your ${bank ? "bank" : "brand"}?`, `Đây là ${bank ? "ngân hàng" : "thương hiệu"} của bạn?`)}{" "}
-            <a href={href(lang, `claim/?brand=${e.id}`)} className="text-foreground underline underline-offset-3 hover:text-gold">{t("Claim this page", "Nhận trang này")}</a>
+            <a href={href(lang, `claim/#brand=${e.id}`)} className="text-foreground underline underline-offset-3 hover:text-gold">{t("Claim this page", "Nhận trang này")}</a>
           </p>
         )}
       </>}>
