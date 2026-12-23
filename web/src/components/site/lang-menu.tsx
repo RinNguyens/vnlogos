@@ -8,14 +8,15 @@ import { LangFlag } from "@/components/site/lang-flag"
 import { LANG_NAME, LANG_TAG, langPath, pageLangs, stripLang, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-/** The same page in each language this page is in, with the query (?code=&t= on an order's page). */
+/** The same page in each language this page is in, with the query (?code=&t= on an order's page) and the hash (#brand= on /claim/). */
 export function useLangLinks(): [Lang, string][] {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   // Added after the first render: prerendered pages have none, and the hydrated link must match them.
   const searchStr = useRouterState({ select: (s) => s.location.searchStr })
-  const [query, setQuery] = useState("")
-  useEffect(() => setQuery(searchStr), [searchStr])
-  return pageLangs(stripLang(pathname)).map((l) => [l, langPath(l, pathname) + query])
+  const hash = useRouterState({ select: (s) => s.location.hash })
+  const [tail, setTail] = useState("")
+  useEffect(() => setTail(searchStr + (hash && `#${hash}`)), [searchStr, hash])
+  return pageLangs(stripLang(pathname)).map((l) => [l, langPath(l, pathname) + tail])
 }
 
 export function LangMenu({ className }: { className?: string }) {

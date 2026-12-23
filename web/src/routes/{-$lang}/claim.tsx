@@ -1,7 +1,8 @@
 // /claim/ and /vi/claim/: official brand pages. A brand or bank claims its vnlogos page: it proves it
 // owns the domain on its page with a DNS TXT record, sends its official files and colours, and once Rin
 // has read the claim, its page shows a verified mark. What claiming gives, what it doesn't, the steps,
-// the claim itself and a FAQ. Free to claim. `?brand=<id>` picks the brand (the link on each logo page).
+// the claim itself and a FAQ. Free to claim. `#brand=<id>` picks the brand (the link on each logo page):
+// after a #, so crawlers see one /claim/ and not one address per brand. Older `?brand=<id>` links still work.
 // Settings: web/src/content/claim.ts (values in claim.json). While `open` is false the page is noindex and
 // unlinked, and the claim form is replaced by an "Opening soon" note. Server: worker/claim.js.
 import { createFileRoute } from "@tanstack/react-router"
@@ -267,9 +268,9 @@ function ClaimFlow() {
   const [err, setErr] = useState<string | null>(null)
   const [done, setDone] = useState<ClaimDone | null>(null)
 
-  // ?brand=<id>, from "Claim this page" on a logo page.
+  // #brand=<id>, from "Claim this page" on a logo page; ?brand=<id> on links from before.
   useEffect(() => {
-    const b = new URLSearchParams(location.search).get("brand")
+    const b = new URLSearchParams(location.hash.slice(1)).get("brand") ?? new URLSearchParams(location.search).get("brand")
     if (b && CLAIMABLE.some((c) => c.e.id === b)) choose(b)
   }, [])
 
