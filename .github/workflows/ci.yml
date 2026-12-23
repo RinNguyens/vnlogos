@@ -116,6 +116,8 @@ jobs:
           cache-dependency-path: web/pnpm-lock.yaml
       - run: pnpm --dir web install --frozen-lockfile
       - run: npm run web:assets
+      # The share cards, drawn on the same system as pages.yml deploys from.
+      - run: node scripts/og-cards.mjs
       - run: npm run test:lixi
       - run: pnpm --dir web typecheck
       - run: pnpm --dir web lint
