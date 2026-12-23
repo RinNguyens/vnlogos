@@ -23,7 +23,8 @@ import {
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { count, fileText, saveFile } from "@/lib/actions"
-import { TILES, cutFile, type CutMode, type CutOptions } from "@/lib/cutout"
+import { TILES, cutFile, type CutMode, type CutOptions, type RoundFit } from "@/lib/cutout"
+import brandRound from "@/content/brand-round.json"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, fitTitle, imageLd, ogCard, pageUrl, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -176,6 +177,18 @@ function LogoPage() {
 // ---------- Banks and brands ----------
 /** What the page shows: the file as it comes, its round icon (banks), the cut-out, or one colour. */
 type V = "color" | "round" | "cut" | "mono"
+
+/** A brand tile in a circle, like the banks' round icons: most only lose their corners; one whose mark would
+ *  be cut, or is small, is scaled and centred on its own ground (scripts/brand-round.mjs). */
+const FITS = brandRound as unknown as Record<string, RoundFit | undefined>
+function RoundTile({ id, src, alt, className }: { id: string; src: string; alt: string; className?: string }) {
+  const fit = FITS[id]
+  return (
+    <span className={cn("block overflow-hidden rounded-full", className)} style={fit && { background: fit[0] }}>
+      <img src={src} alt={alt} className="block size-full" style={fit && { transform: `translate(${fit[2] * 100}%, ${fit[3] * 100}%) scale(${fit[1]})` }} />
+    </span>
+  )
+}
 function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const t = useT()
   const lang = useLang()
@@ -258,10 +271,12 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   // A PNG at a fixed size: from the cut-out when that is shown, else the SVG, else the file.
   const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? `/logos/${color.file}` : null
-  const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : ""}-${n}.png`, n, e.id, variant === "round" && !roundFile)
+  const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : ""}-${n}.png`, n, e.id, variant === "round" && !roundFile && (FITS[e.id] ?? true))
 
-  const thumb = (v: V) => !color ? null : v === "round" && (roundFile || brand)
-    ? <img src={roundFile ? `/logos/${roundFile.file}` : `/thumbs/brands/${e.id}.png`} alt="" width={46} height={46} className="size-[46px] rounded-full" />
+  const thumb = (v: V) => !color ? null : v === "round" && brand
+    ? <RoundTile id={e.id} src={`/thumbs/brands/${e.id}.png`} alt="" className="size-[46px]" />
+    : v === "round" && roundFile
+    ? <img src={`/logos/${roundFile.file}`} alt="" width={46} height={46} className="size-[46px] rounded-full" />
     : brand
     ? <img src={`/thumbs/brands/${e.id}.png`} alt="" width={46} height={46} className={cn("size-[46px] rounded-[11px]", v === "mono" && "grayscale")} />
     : v === "mono" && bank!.oneColour
@@ -275,8 +290,10 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   const art = !color
     ? <span className="lg-none">{e.name}</span>
-    : variant === "round" && (roundFile || brand)
-      ? <img key="round" className="lg-sq lg-round lgx-in rounded-full" src={roundFile ? `/logos/${roundFile.file}` : `/logos/${color.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} width={190} height={190} />
+    : variant === "round" && brand
+      ? <RoundTile key="round" id={e.id} src={`/logos/${color.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} className="lg-sq lg-round lgx-in" />
+    : variant === "round" && roundFile
+      ? <img key="round" className="lg-sq lg-round lgx-in" src={`/logos/${roundFile.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} width={190} height={190} />
     : brand
       ? showCut
         ? <img key="cut" className="lg-cut lgx-in" src={showCut.url} alt={t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`)} width={230} height={230} />
@@ -378,8 +395,10 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
           <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Transparent", "Trong suốt") : variants.find(([k]) => k === variant)?.[1]}</span>}>
             <PngExport round={(Boolean(brand) || variant === "round") && !showCut} onSave={savePngAt}
-              preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : variant === "round" && (roundFile || brand)
-                ? <img src={roundFile ? `/logos/${roundFile.file}` : `/logos/${color.file}`} alt="" className="size-full rounded-full" />
+              preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : variant === "round" && brand
+                ? <RoundTile id={e.id} src={`/logos/${color.file}`} alt="" className="size-full" />
+                : variant === "round" && roundFile
+                ? <img src={`/logos/${roundFile.file}`} alt="" className="size-full rounded-full" />
                 : brand
                 ? <img src={`/thumbs/brands/${e.id}.png`} alt="" className={cn("size-full", variant === "mono" && "grayscale")} />
                 : <img src={`/logos/${color.file}`} alt="" className="size-full object-contain" />} />

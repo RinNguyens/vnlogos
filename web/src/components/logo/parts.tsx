@@ -13,7 +13,7 @@ import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { CDN, REPO } from "@/lib/data"
 import { copyText, count, downloadClick, fileHref, fileText, saveFile, type Action } from "@/lib/actions"
-import { cutFile, svgPng, type CutFile, type CutOptions } from "@/lib/cutout"
+import { cutFile, svgPng, type CutFile, type CutOptions, type RoundFit } from "@/lib/cutout"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -260,7 +260,7 @@ export function useCut(src: string | null, options: CutOptions, on: boolean): Cu
 export const isLight = ([r, g, b]: [number, number, number]) => 0.2126 * r + 0.7152 * g + 0.0722 * b > 178
 
 /** Saves an SVG (its text, or where it is) as a PNG on a clear ground, `size` pixels wide. */
-export const savePng = (svg: { text: string } | { src: string }, name: string, size: number, id: string, round = false) =>
+export const savePng = (svg: { text: string } | { src: string }, name: string, size: number, id: string, round: boolean | RoundFit = false) =>
   svgPng(svg, size, round).then((b) => saveFile(b, name, ["download", id])).catch(() => { /* the SVG link is still there */ })
 
 /** The SVG source panel: file name, copy and download, and the file with its code coloured. */
