@@ -151,8 +151,8 @@ function Sponsor() {
           </h1>
           <p style={{ "--i": 2 } as React.CSSProperties} className="sp-up mt-5 max-w-[34em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
             {t(
-              "vnlogos is free, has no ads and sets no cookies. One sponsor card, a paid icon pack and gifts keep it that way, and pay for the next province to be drawn.",
-              "vnlogos miễn phí, không quảng cáo, không cookie. Một thẻ tài trợ, một bộ icon trả phí và những phần ủng hộ giữ nó như vậy, và trả cho tỉnh tiếp theo được vẽ.",
+              "vnlogos is free and sets no cookies of its own. A few banner ads, one sponsor card, a paid icon pack and gifts keep it that way, and pay for the next province to be drawn.",
+              "vnlogos miễn phí và không tự đặt cookie. Vài banner quảng cáo, một thẻ tài trợ, một bộ icon trả phí và những phần ủng hộ giữ nó như vậy, và trả cho tỉnh tiếp theo được vẽ.",
             )}
           </p>
           <div style={{ "--i": 3 } as React.CSSProperties} className="sp-up mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">

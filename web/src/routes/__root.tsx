@@ -52,6 +52,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* minkview: page views, visits and page-load speed, first party, nothing stored in the browser (see /privacy/) */}
         <script defer src="/mv/s.js" data-api="/mv/e" data-vitals="" />
+        {/* AdSense: proves the site is ours without loading anything from Google; the ad script itself loads only after the visitor agrees (components/site/ad-consent.tsx) */}
+        <meta name="google-adsense-account" content="ca-pub-2552944839642873" />
         <HeadContent />
       </head>
       <body className="min-h-dvh bg-background text-foreground antialiased">

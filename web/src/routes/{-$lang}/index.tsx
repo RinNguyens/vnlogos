@@ -3,6 +3,7 @@
 // ecosystems of the big groups. Use and join: the MCP server for AI editors, the countries
 // vnlogos is used in, what builders said on Facebook and X when it launched, and how to contribute.
 // A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
+import { AdSlot } from "@/components/site/ad-slot"
 import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
@@ -50,6 +51,7 @@ function Home() {
       <div className="hm-cross relative border-t"><Strip /></div>
       <Stats />
       <Browse q={q} setQ={setQ} />
+      <AdSlot place="home" />
       <Collections />
       <Places />
       <Ecosystems />
