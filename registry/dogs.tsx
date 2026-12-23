@@ -1,0 +1,27 @@
+// Dogs logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48cGF0aCBkPSJNMCAwaDI1MHYyNTBIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTg1LjUgNDMuNmE0OSA0OSAwIDAgMC0xMyA0Yy0xIC4zLTEzLjcgNi43LTE2LjMgOC4zLTQuMiAyLjQtMTEuNSA1LjgtMTQuNiA2LjlhMTUgMTUgMCAwIDEtOS43LjQgNDQgNDQgMCAwIDAtMjIuOS4zbC0zLjYuOGMtNSAxLjItOSAxLjMtMTAuNS4zbC03LjQtNi41YTU2IDU2IDAgMCAwLTE1LjEtMTAuNmMtNi4zLTIuNi0xNC42LTMuMy0xOC42LTEuNS0zLjYgMS41LTUgMy02LjUgNy4zYTE4IDE4IDAgMCAwIDIgMTggNTAgNTAgMCAwIDAgMTEuOCAxMWMzLjYgMi45IDYuNSA1LjcgNy4zIDcgLjggMS40IDEuMiAzIDMuNSAxMi4zbDIuNSA5LjggMS4yIDUuMWEzMzUgMzM1IDAgMCAxIDQuNCAyM2wuNSA1LjMgMSAxMi42YzEgMTYuNSAxIDE2LjIgMyAyMy4zYTEyNCAxMjQgMCAwIDAgNi40IDE1LjQgMzggMzggMCAwIDAgMTkuNCAxNi42YzMgLjYgOC4yLjEgMTIuNS0xLjIgMTIuNy00IDIxLjgtMTIuOCAzMC4zLTI5LjJhNzggNzggMCAwIDAgMy44LTguN2MyLjEtNS4yIDQuNS0xMi40IDUuOC0xNy41bC43LTIuNWExNjkgMTY5IDAgMCAwIDQuMS0xOC4zbDEuMS02YTU2IDU2IDAgMCAxIDEuNC03LjYgNjQgNjQgMCAwIDEgMS4zLTcuMSA5NyA5NyAwIDAgMSA0LjktMTkuOWwxLTEuNCA1LjYtMi44YzMtMS41IDYtMyA2LjQtMy40bDMtMS43cTExLjItNS45IDE2LTE2YzIuMi00LjQgMi45LTcgMi45LTEwLjcgMC00LS41LTUtNC4zLTguN2EyMyAyMyAwIDAgMC0yMS4zLTYuNG0tMjAuNyAyMC41Yy41LjcuNS43IDAgMS43LS4zLjgtLjMgMS4xLS4xIDEuOS40IDEuMS4xIDEuNS0xLjQgMi4zLTEuNy45LTIuMyAyLjItMi41IDUuNy0uMiAyLjgtLjQgMy4zLTEuNCA0LjItMS4yIDEuMS0xLjggMS0zLjEtLjRhOSA5IDAgMCAwLTIuNi0xLjhjLTMtMS4zLTIuOS0yLjkgMC0zLjZxNS4zLTEuMiAxLjItNS0xLTEtMS4yLTEuNmMwLS44IDEuMi0xLjUgMi42LTEuNSAyLjMgMCAzLjctLjQgNS0xLjVxMi0xLjkgMy40LS40TTE0OCAxMDAuOGMzLjcgMS40IDguMiA4LjEgOC4yIDEyLjQgMCAuNS4yIDEuOC41IDIuN3ExLjcgNS4yLTEuNyAxMi4zYy0yLjUgNS4yLTYuNSA2LjctMTMuNSA1bC0zLS43Yy0uNyAwLTMuOC0xLjctNS0yLjctNC4xLTMuOS00LjQtMTEuNi0uNi0xOS4yIDIuOC01LjQgNS44LTguNSA5LjktMTAgMi0uNyAyLjgtLjcgNS4yLjJNOTcuNSAxMDVxNCAuOCA2LjIgNC4yYzMuOSA1LjcgMi41IDE0LjItMi43IDE3LjUtNS42IDMuNi0xMi4yIDEuMi0xNC40LTUuM2EyMCAyMCAwIDAgMSAuMy0xMGMxLjctNC43IDYtNy4zIDEwLjYtNi40bTI1LjEgNjUuOGMxNyA2IDE3LjcgMjUuMyAxLjMgMzMuNWEyNCAyNCAwIDAgMS0xNS42IDIuNGMtNy43LTItMTAuNy03LjQtOS43LTE3LjUuNi02LjMgMi4xLTEwIDUuMy0xMy4zcTMuOC00IDktNS41YTIxIDIxIDAgMCAxIDkuNy40Ii8+PC9zdmc+Cg==";
+
+export type DogsLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Dogs, brand colour #000000. */
+export function DogsLogo({ size = 48, alt = "Dogs", style, ...props }: DogsLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default DogsLogo;

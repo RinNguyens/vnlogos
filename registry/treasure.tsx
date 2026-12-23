@@ -1,0 +1,27 @@
+// Treasure logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48ZGVmcz48Y2xpcFBhdGggaWQ9InRyZWFzdXJlLWMiPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjEyNSIgcj0iMTI1Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGNpcmNsZSBjeD0iMTI1IiBjeT0iMTI1IiByPSIxMjUiIGZpbGw9IiNkYzI2MjYiLz48ZyBjbGlwLXBhdGg9InVybCgjdHJlYXN1cmUtYykiPjxwYXRoIGZpbGw9IiNmZmZkZjciIGQ9Ik0xNDcuNiA0OC41cS0xLjcuOC0yLjYgNi44bC0uNiAzLjEtLjYgMi44YTEwMSAxMDEgMCAwIDEtMiA5LjVjLTEgNS42LTEuOCA5LTIuMyAxMS41bC0xLjMgNi41LS43IDMuNGMtMiAxMC45LTUgMTYtMTIgMjAuNmExNTggMTU4IDAgMCAxLTIyLjYgOC4zYy01IDEuNy01LjUgMi02IDMuMS0uNC43LS40IDEtLjIgMS43LjcgMS41LjUgMS40IDE5LjQgNy44IDcuNyAyLjUgMTAuMyAzLjkgMTMuNSA3IDQgNCA1LjkgNy42IDcuMyAxNGwyLjUgMTIuNS42IDNhMTQ1IDE0NSAwIDAgMCAyLjUgMTIgMTgyIDE4MiAwIDAgMCAyLjUgMTIuNiAxOCAxOCAwIDAgMCAyIDYuNGMuOC44IDIuMy43IDMuMi0uMi44LS44IDEtMS41IDItN2wxLTQuMiAxLjItNi4zLjYtMy4yYy4yLTEgLjQtMi40LjctM2wuNi0zLjJjLjEtMSAuMy0yLjIuNS0yLjdsLjctMy40IDEtNSAxLTUuMmMyLTkuNCAzLjQtMTIuNyA3LjktMTcgMy41LTMuNCA2LTQuNiAxNC43LTcuNiAxNS40LTUuMSAxNi44LTUuNiAxNy41LTYuNCAxLTEgMS0yLjQuMi0zLjNhMTcgMTcgMCAwIDAtNS0yLjJsLTEuOS0uNS05LTMuMmE1MiA1MiAwIDAgMS0xMy01LjJxLTktNi4yLTExLjEtMTguN2wtLjctMy41LTEtNC44LTEuMS01LjUtMS41LTcuNmExODYgMTg2IDAgMCAxLTIuNS0xMi40bC0uOS00LjNjLTEuMi01LjktMS4yLTYtMi40LTYuNy0uOS0uNi0xLjMtLjYtMi4xLS4zbS01MS44IDQuNGMtLjQuNC0xLjIgNC0yIDlsLS43IDIuOS0uNSAyLjRDOTEuOCA3MiA5MCA3NC4zIDg1IDc2Yy01LjcgMS45LTYuMiAyLjEtNi4yIDMgMCAuNyAxIDEuMiA0LjggMi41bDQuNiAxLjhxMy42IDIuMyA0LjQgN2wuNyAzLjhjMSA0LjIgMS42IDcuNSAxLjggOC45cS40IDIuNCAxLjUgMi41LjUgMCAuOC0uNmMuMy0uOCAyLTguNiAyLjctMTMgMS4yLTYuNSAyLjUtOCA5LjEtMTAuMyA0LjQtMS41IDUuMi0xLjkgNS4yLTIuNnMtMS42LTEuNS01LjctMi43Yy01LTEuNS03LjItMy44LTguMi04LjNsLTEuNy04LjVjLS4yLTEuNS0xLjEtNS41LTEuNS02LjUtLjItLjYtMS0uNy0xLjUtLjFtLTIzLjQgNzMuN2MtLjQuNi0xIDMtMS4zIDUuMnEtLjEgMS4yLS40IDJMNzAgMTM3YTY3IDY3IDAgMCAxLTMuNiAxNC44Yy0yLjEgMy4zLTQgNC41LTExLjMgNy00LjUgMS41LTYuMSAyLjMtNi4xIDNzMi40IDEuOSA5LjkgNC4zcTUuMiAxLjcgNy42IDUuOWEzNCAzNCAwIDAgMSAyLjMgOC41IDQwIDQwIDAgMCAwIDEuMiA2bC42IDMuMyAxIDQuOHEuNiAzLjEgMS44IDMuMmMuNSAwIDEuMy0xLjMgMS41LTIuNXEwLTEuMi42LTMuMmwxLjQtNi45LjQtMi4xYzEuMS02LjUgMi05LjggMy41LTEyIDItMyAzLjQtMy44IDEwLjUtNi4yIDUuNC0xLjggNS45LTIgNi4xLTIuNy4zLTEuMS0uOC0xLjctNy44LTRhMjAgMjAgMCAwIDEtNi4zLTMgMTIgMTIgMCAwIDEtNC41LTcuN2wtLjUtMi40Yy0uMi0uNC0uNS0yLS44LTMuNUExNjIgMTYyIDAgMCAwIDc1IDEyOWMwLTIuMi0xLjctMy43LTIuNi0yLjMiLz48L2c+PC9zdmc+Cg==";
+
+export type TreasureLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Treasure, brand colour #DC2626. */
+export function TreasureLogo({ size = 48, alt = "Treasure", style, ...props }: TreasureLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default TreasureLogo;

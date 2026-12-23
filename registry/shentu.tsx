@@ -1,0 +1,27 @@
+// Shentu logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDI1MHYyNTBIMHoiLz48cGF0aCBmaWxsPSIjZTFhYjRiIiBkPSJtMTIxLjMgNTctMyAxLjctNC44IDMuMS04LjUgNS4zLTMuNCAyLjJjLTEgLjUtMi42IDEuNi0zLjcgMi4zTDk1IDczLjRsLTcuMiA0LjVMNzQgODYuNmMtNC4xIDIuNS01LjIgNS00LjUgMTFsLjUgNi45LjUgOS42Yy4xIDIuOC4zIDUuMy40IDUuNS4xLjEuMyAyLjUuNCA1LjMuMiA2LjcuNiAxMy44LjkgMTVsLjggMTUuM2MwIDIuNy4zIDUuMi40IDUuMy4xLjIuMyAyLjYuNCA1LjMuNSAxMy43LjggMTYuMyAxLjcgMTguMmExMSAxMSAwIDAgMCAzLjggMy42bDEgLjVoODkuMWwxLjItLjZhOCA4IDAgMCAwIDQuNS01LjQgMjYyIDI2MiAwIDAgMCAxLjUtMjIuNWMuMS0uMi4zLTIuOC40LTUuOGwuOC0xNC44Yy4yLS43LjYtNy45IDEtMTUuNGE2NDQgNjQ0IDAgMCAwIDEuNy0yOC40Yy4xLTUtLjgtNi41LTUuOC05LjRMMTYzIDc4LjVsLTEyLjQtNy43LTExLjctNy40LTYuNy00LjJjLTUtMy4yLTcuNi0zLjgtMTEtMi4xbTUuOSAxMi40IDMuNSAyLjFjMSAuOCAzIDIgNC4zIDIuOGw2LjYgNCA2LjkgNC40IDMuNSAyLjIgMTQuNSA5YzIuMiAxLjQgMyAyLjYgMi41IDQuNGwtLjIgNC40YTI3MCAyNzAgMCAwIDAtMS4yIDIxLjdsLS41IDUuM2MtLjIuNi0uNiA4LjEtLjggMTVsLS40IDVjLS4yLjMtLjMgMi43LS41IDUuNGEzMjkgMzI5IDAgMCAxLTEuMiAxOS42cTAgLjYtLjcgMS4zbC0uNy44SDEyNWMtMzcuNSAwLTM3LjcgMC0zOC4zLS42cS0uNi0uNC0uOC0uOWE1NyA1NyAwIDAgMS0uOS05bC0uMi00LjdhMjQ4IDI0OCAwIDAgMS0xLTE1LjggMjYyIDI2MiAwIDAgMC0xLjMtMjAuNGwtLjItNWEzNDMgMzQzIDAgMCAxLTEuNC0yMS45Yy0uMi0yLjIuMi0zIDEuOC00bDE2LjItMTAuMiA1LjQtMy41TDEwOSA3OGw0LTIuNSA3LjgtNC45YzMuNi0yLjQgNC4yLTIuNSA2LjUtMS4yTTEyMyA4NS4yYTY3IDY3IDAgMCAxLTYuOSA0LjFsLTMgMi01LjQgMy40LTEwIDYuMmMtLjcuNC0xLjcgMS0yIDEuNGwtLjguNy4yIDQuMmEyMTkgMjE5IDAgMCAwIDEuMSAyMGMuMyA1LjUuNSA2LjkgMS4zIDcuMmwyMCAuMWMxOS4yIDAgMTkuNyAwIDIwLjEuNXMuNS44LjMgNGMtLjUgOS4zLS41IDkuMy0uOSA5LjUtLjcuNC0yMy43LjMtMjQtLjFxLS40LS4yLS43LTQuN2MtLjItMy4zLS40LTQuNC0uNy00LjctLjQtLjQtMS0uNS03LjItLjUtOCAwLTcuNi0uMi03LjMgMi43cy43IDEwLjUuOSAxNi4yYy4xIDQuOC4yIDUuMS43IDUuN2wuNi41IDI1LjMuMWgyNS44YzEuMy0uNCAxLjMtLjYgMi0xNy42bC41LTUuNS44LTE1LjJjLjItNCAuMi00LjgtLjEtNS4yLS4zLS4zLTMtLjMtMjEuMi0uM3MtMjEgMC0yMS4yLS40cS0uNC0uMi0uNy00LjRjLS4yLTQuNi0uNC00LjIgMi4zLTZBNTggNTggMCAwIDEgMTI1IDEwMmMuMyAwIDEuNy43IDMgMS41IDEyLjggOCAxMS41IDYuOCAxMS41IDkuOHEwIDIuMy4zIDIuN2MuNS41IDEzLjguNCAxNC4yLS4yLjctLjcgMS4zLTEyLjQuNy0xMy4xbC0yLjMtMS43LTQuMy0yLjctNC41LTIuOC03LjItNC41LTguNy01LjRjLTIuNS0xLjYtMy0xLjYtNC43LS40Ii8+PC9zdmc+Cg==";
+
+export type ShentuLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Shentu, brand colour #E1AB4B. */
+export function ShentuLogo({ size = 48, alt = "Shentu", style, ...props }: ShentuLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ShentuLogo;

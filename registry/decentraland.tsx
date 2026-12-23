@@ -1,0 +1,27 @@
+// Decentraland logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5MCA5MCI+PGcgZmlsbD0ibm9uZSI+PHBhdGggZmlsbD0idXJsKCNkZWNlbnRyYWxhbmQtZGNsMCkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQ1IDkwYTQ1IDQ1IDAgMSAwIDAtOTAgNDUgNDUgMCAwIDAgMCA5MCIgY2xpcC1ydWxlPSJldmVub2RkIi8+PHBhdGggZmlsbD0iI2ZmMmQ1NSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTggODFjNy41MiA1LjY1IDE2Ljg4IDkgMjcgOWE0NC44IDQ0LjggMCAwIDAgMjctOXoiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjxwYXRoIGZpbGw9IiNmZmEyNWEiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTkgNzJhNDYgNDYgMCAwIDAgOSA5aDU0YzMuNC0yLjU2IDYuNDQtNS42IDktOXoiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjxwYXRoIGZpbGw9IiNmZmM5NWIiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTYwLjM3IDYzSDMuNzZBNDUgNDUgMCAwIDAgOSA3Mmg1MS4zOXYtOXoiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjxwYXRoIGZpbGw9InVybCgjZGVjZW50cmFsYW5kLWRjbDEpIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zMS44OCAyOS4yNVY2M2gyOC4xM3oiIGNsaXAtcnVsZT0iZXZlbm9kZCIvPjxwYXRoIGZpbGw9IiNmZmYiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTMuNzYgNjNoMjguMTJWMjkuMjV6IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48cGF0aCBmaWxsPSJ1cmwoI2RlY2VudHJhbGFuZC1kY2wyKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNjAuMzcgNDcuMjVWNzJIODF6IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48cGF0aCBmaWxsPSIjZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zOS43NiA3MmgyMC42VjQ3LjI1eiIgY2xpcC1ydWxlPSJldmVub2RkIi8+PHBhdGggZmlsbD0iI2ZmYzk1YiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNjAuMzcgNDAuNWExMS4yNSAxMS4yNSAwIDEgMCAwLTIyLjUgMTEuMjUgMTEuMjUgMCAwIDAgMCAyMi41bS0yOC40OS0xOGE1LjYzIDUuNjMgMCAxIDAgMC0xMS4yNSA1LjYzIDUuNjMgMCAwIDAgMCAxMS4yNSIgY2xpcC1ydWxlPSJldmVub2RkIi8+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJkZWNlbnRyYWxhbmQtZGNsMCIgeDE9IjQ1IiB4Mj0iLTE4LjY0IiB5MT0iLTE4LjY0IiB5Mj0iNDUiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZiYzViIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImRlY2VudHJhbGFuZC1kY2wxIiB4MT0iMzEuODciIHgyPSIzMS44NyIgeTE9IjI5LjI1IiB5Mj0iNjMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjYTUyNGIzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImRlY2VudHJhbGFuZC1kY2wyIiB4MT0iNjAuMzYiIHgyPSI2MC4zNiIgeTE9IjQ3LjI1IiB5Mj0iNzIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjYTUyNGIzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmYyZDU1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PC9nPjwvc3ZnPgo=";
+
+export type DecentralandLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Decentraland, brand colour #FFC95B. */
+export function DecentralandLogo({ size = 48, alt = "Decentraland", style, ...props }: DecentralandLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default DecentralandLogo;

@@ -1,0 +1,27 @@
+// INFINIT logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDI1MHYyNTBIMHoiLz48cGF0aCBkPSJNMTQwLjIgNzkuOWMtLjcuMS0xLjcuNi0yLjIgMS0xLjIuOC0xLjcgMS42LTkuNyAxNS4zLTIuNyA0LjYtMi44IDQuOC0zLjUgNC42cS0xLjUtLjIuNyAzLjIgMyA0LjYgMy4xIDIuMSAwLTEuOCAxLjYtMi44Yy45LS42IDE3LS42IDE4LjYtLjEgMS44LjYgMy4yIDIgNS4yIDUuMmw3LjYgMTEuOCA0LjggNy40IDQuNyA3LjQgMyA0LjZjMSAxLjcgMi4zIDMuNSAyLjcgNHExLjMgMi4yLjcgMi44LS43LjIuNSAxLjFsLjguNSAxLjMtLjhxMS42LS43IDItMmwxLjQtMi4zIDMtNC43IDMuNy02YzIuNi00IDIuOC00LjYgMi44LTYuMiAwLTIgLjYtMS05LTE2LjdsLTEwLTE2LjVjLTcuNS0xMi41LTcuMS0xMi0xMC4yLTEzLTEuNy0uNC0yMS44LS40LTIzLjYgMG0tNzAuNSAyMy4zYTMgMyAwIDAgMC0xLjcgMS42cS0uNCAxLTEgMS44Yy0uOC45LTguNyAxMy41LTkuNSAxNXEtLjUgMS4xLS41IDIuN2MwIDIgMCAyLjEgNS40IDEwLjhsMTUuOCAyNi4yYzQgNi42IDQuOSA3LjggNi42IDguNmwxLjMuNmgyMy40bDEuMi0uNmMyLjEtMSAyLjMtMS4zIDguOC0xMi43IDQuOS04LjUgNC44LTguMiA1LjQtOC4xIDEgLjMuOC0xLS41LTMuMXEtMi4xLTMuNy0zLjItM2MtLjQuMy0uNS40LS40IDEuMnEuNCAxLjctMS40IDIuN2MtMSAuNi0xIC42LTkuMy41YTU3IDU3IDAgMCAxLTkuMi0uNGMtMS40LS40LTMuNS0yLjctNS42LTZsLTQuNy03LjItNi05LjYtNS43LTguN2MtNy4yLTExLjEtNi43LTEwLjItNi41LTExLjNxLjEtMS0uNS0xLjNjLS43LS41LS44LS41LTIuMi4zIi8+PHBhdGggZmlsbD0iIzZjNGFkZCIgZD0iTTg1LjggNzkuOGE3IDcgMCAwIDAtNC40IDIuNkw3Ni44IDkwbC00LjUgNy44LTIuNCAzLjhjLTIuNSAzLjktMi41IDQtLjYgM3MyLTEgMi41LS41cS41LjYuNi0uMWMuMy0xLjIgMS4yLTEuMiAxMS0xLjIgMTAgMCAxMC44IDAgMTIuNSAxLjUgMSAuOSAxLjMgMS4zIDEwLjYgMTUuOGwxMyAyMC4ycTEgMS42IDEuMiAyLjggMCAxLjQuNyAxYy41IDAgLjcuMiAxLjcgMS44cTEgMS44IDEuMiAyLjUgMCAuNS41LjdjLjMuMiAxLjQgMS42IDIuNSAzLjIgMTEuMSAxNy40IDEwLjggMTcgMTMuMSAxNy44IDEuMi41IDIgLjUgMTIuNy41IDE1LjMgMCAxMy41IDEgMTkuNy05LjdsOC0xMy41cTIuNS00IC45LTIuNWMtMS4zIDEuMi0yLjkgMS45LTMuNCAxLjUtLjUtLjItLjYtLjItMS4yLjRsLS42LjdIMTY3Yy0xMC41IDAtMTEgMC0xMi43LTEuNS0xLS44LTItMi4zLTctMTAuMi0xLjctMi42LTQtNi01LTcuOGwtMTQtMjJhMTUgMTUgMCAwIDEtMi43LTQuNHEwLS41LS41LS43YTEyIDEyIDAgMCAxLTEuOS0yLjVsLTMuNS01LjQtNC4zLTYuN2MtMy4xLTQuOS0zLjktNS42LTYuMS02LjMtMS0uMy0yMS41LS41LTIzLjQtLjIiLz48L3N2Zz4K";
+
+export type InfinitLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** INFINIT, brand colour #6C4ADD. */
+export function InfinitLogo({ size = 48, alt = "INFINIT", style, ...props }: InfinitLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default InfinitLogo;

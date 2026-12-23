@@ -1,0 +1,27 @@
+// Humanity logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48cGF0aCBmaWxsPSIjYmE1NDAwIiBkPSJNMCAwaDI1MHYyNTBIMHoiLz48cGF0aCBmaWxsPSIjZDllYWQ3IiBkPSJNOTEuMyA1NS42Yy0yIC41LTQgMS41LTcuNyAzLjktNy4zIDQuNy0xMC4zIDguMi0xMS4xIDEyLjYtLjMgMS41IDAgMjMuOS40IDI1LjMuMS43IDEuNCAxLjQgMiAxLjJxMS4zLS4zIDIuMi0zLjJjMS40LTQgNS4xLTEwLjYgNi41LTExLjUgMS4yLS44IDIuNC0uOCA1IC4xIDQgMS4zIDUuNCAxLjIgOS0xLjMgNC0yLjcgNC43LTQgNC44LTguNCAwLTMuMy4yLTMuOCAxLjYtNC44czcuMi0yLjIgMTIuMy0yLjRjMy45LS4yIDQuNy0uNSA0LjctMiAwLTEuMi0uNi0xLjUtMTItNS40LTEzLjUtNC43LTE0LjEtNC45LTE3LjctNG02My0uMWMtMSAuMi0yLjIuNi0xNCA0LjgtOS4xIDMuMi05LjggMy42LTkuOCA0LjcgMCAxLjYuNiAxLjggNC43IDIgNiAuMyAxMSAxLjUgMTIuNCAzbC44LjguMSAzLjRjLjIgNC43LjUgNS4zIDQgOCAzLjcgMi44IDUuNCAzLjEgOS40IDEuOCAyLjYtLjkgMy41LTEgNC42LS4yIDEuNyAxLjIgNSA2LjggNi41IDExLjUgMSAyLjcgMS40IDMuMyAyLjUgMy4zIDEuOCAwIDEuOS0uNCAyLjItMTYuNS4yLTEwLjIgMC0xMC44LTEuMy0xMy42QTM5IDM5IDAgMCAwIDE2MC43IDU2Yy0xLjctLjYtNC44LS44LTYuMy0uNW0tODQuNSA1Mi44Yy0uNy40LTE0LjEgMTguNC0xNS4xIDIwLjMtMS43IDMuMy0xLjggNi4zLS4zIDEyIDIuMyA4LjkgNC44IDEzLjQgOC44IDE1LjVhMjY4IDI2OCAwIDAgMCAyMy43IDcuNHExLjYgMCAxLjYtMS44YzAtLjgtLjQtMS4zLTIuNS0yLjhhNDUgNDUgMCAwIDEtNy4xLTcuMmMtMS41LTItMS41LTIuMS0xLjUtMy40IDAtMS40IDAtMS42IDEuNi0zLjkgMi41LTMuNiAyLjctNC42IDEuMy04LjktMS4zLTQuNS0yLjItNS41LTYtNi43cS0zLjctMS4zLTQuMy0zLjJhMzggMzggMCAwIDEgMS42LTEzYy44LTIuMy44LTMuMS4yLTMuOHEtMS0xLTItLjVtMTA4LjkuMmMtLjkuNy0uOSAxLjMgMCA0LjFxMS4yIDQuNSAxLjUgOS4yYy4zIDQuNS0uMiA1LjUtMy41IDYuNi00LjQgMS40LTUuMiAyLjMtNi42IDYuNC0xLjYgNC43LTEuNSA2IC44IDkuNCAxLjkgMi44IDIuMiAzLjUgMS45IDQuOC0uNCAxLjgtNC4zIDYuMi04LjUgOS43LTIuOCAyLjMtMy4yIDMtMi40IDRxLjUuNiAxLjMuOGMxIDAgMjEuOC02LjMgMjMuNy03LjMgMy40LTEuOCA1LjQtNSA3LjYtMTEuNCAyLjctOCAyLjktMTIuNS44LTE2LjQtLjYtMS0xMy42LTE5LTE0LjQtMTkuOHEtMS0uOS0yLjItLjFtLTgxLjUgNTkuN3EtLjggMS4yLjEgMi44bDYuNiA5LjhjNi40IDkuNCA3LjYgMTEgMTAuMiAxMi4yIDIuNiAxLjMgNC42IDEuNiAxMC43IDEuNiA4IDAgMTEtLjcgMTQtMy42YTIyOSAyMjkgMCAwIDAgMTQuNi0yMS4zYy4yLTEtLjctMi0xLjYtMnEtLjguMS0yLjggMS41YTMzIDMzIDAgMCAxLTExLjggNS42Yy0xLjUgMC0yLjItLjctNC0zLTIuNS0zLjctMy43LTQuMi05LTQtNC4zLjEtNSAuNS03LjYgNC4zLTIgMi44LTMuMiAzLjItNi41IDEuOS0zLTEuMi01LjMtMi40LTguMi00LjQtMy0yLTQtMi4yLTQuNy0xLjQiLz48L3N2Zz4K";
+
+export type HumanityLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Humanity, brand colour #BA5400. */
+export function HumanityLogo({ size = 48, alt = "Humanity", style, ...props }: HumanityLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default HumanityLogo;
