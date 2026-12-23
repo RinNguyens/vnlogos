@@ -434,7 +434,7 @@ export function cutFile(src: string, options: CutOptions = {}): Promise<CutFile>
 }
 
 /** An SVG (its text, or where it is) drawn as a PNG `size` pixels wide, on a clear ground. */
-export async function svgPng(svg: { text: string } | { src: string }, size: number): Promise<Blob> {
+export async function svgPng(svg: { text: string } | { src: string }, size: number, round = false): Promise<Blob> {
   const url = "src" in svg ? svg.src : URL.createObjectURL(new Blob([svg.text], { type: "image/svg+xml" }))
   try {
     const img = new Image()
@@ -443,7 +443,10 @@ export async function svgPng(svg: { text: string } | { src: string }, size: numb
     const ratio = img.naturalWidth && img.naturalHeight ? img.naturalHeight / img.naturalWidth : 1
     const c = document.createElement("canvas")
     c.width = size; c.height = Math.round(size * ratio)
-    c.getContext("2d")!.drawImage(img, 0, 0, c.width, c.height)
+    const ctx = c.getContext("2d")!
+    // A round icon: everything outside the circle stays clear.
+    if (round) { ctx.beginPath(); ctx.arc(c.width / 2, c.height / 2, Math.min(c.width, c.height) / 2, 0, Math.PI * 2); ctx.clip() }
+    ctx.drawImage(img, 0, 0, c.width, c.height)
     return await new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no PNG"))), "image/png"))
   } finally {
     if (!("src" in svg)) URL.revokeObjectURL(url)

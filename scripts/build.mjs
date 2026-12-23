@@ -14,7 +14,7 @@
 //   logos/dishes/<id>.svg           dish icon, 200 × 200, clear ground
 //   logos/dishes/<id>-seal.svg      round stamp logo with the icon inside
 //   logos/lines/<id>.svg            24 × 24 line icon drawn in currentColor
-//   logos/tech/<id>.svg             tech logo in colour; <id>-mono.svg one colour, <id>-dark.svg for dark grounds
+//   logos/tech/<id>.svg             tech logo in colour; <id>-mono.svg one colour, <id>-dark.svg for dark grounds, <id>-round.svg on a white disc
 //   data/changes.json  what each release changed (scripts/changes.mjs), copied for `vnlogos check`
 // Also writes the line icons as an Iconify icon set, dist/iconify/vnlogos-lines.json (scripts/iconify.mjs).
 // Fails on bad data, so CI catches a broken contribution before it ships.
@@ -87,7 +87,7 @@ const linesData = read("data/lines.json");
 // Tech logos share the id space of banks, brands and dishes (the CLI adds any of them by id), so the Go
 // language is "golang": "go" is GO! the supermarket.
 const techData = read("data/tech.json");
-const TECH_VARIANTS = ["icon", "mono", "dark"];
+const TECH_VARIANTS = ["icon", "mono", "dark", "round"];
 {
   const seen = new Set();
   const slugs = new Set();
@@ -421,7 +421,7 @@ writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands,
   for (const l of tech) {
     expect("tech", l.id, l.logos.icon?.file, `tech/${l.id}.svg`);
     for (const [v, f] of Object.entries(l.logos)) expect("tech", l.id, f.file, `tech/${l.id}${v === "icon" ? "" : "-" + v}.svg`);
-    techDraw[l.id] = [l.name, (l.logos.mono ? "m" : "") + (l.logos.dark ? "d" : "")];
+    techDraw[l.id] = [l.name, (l.logos.mono ? "m" : "") + (l.logos.dark ? "d" : "") + (l.logos.round ? "r" : "")];
   }
   const tables = [["bankDraw", bankDraw], ["brandDraw", brandDraw], ["dishDraw", dishDraw], ["lineDraw", lineDraw], ["techDraw", techDraw]].map(([n, t]) => `const ${n} = ${JSON.stringify(t)};\n`).join("");
   writeFileSync(join(dist, "draw.js"), banner + tables + readFileSync(join(root, "src/draw.js"), "utf8"));
@@ -580,7 +580,7 @@ export interface Tech {
   /** The owner's brand or logo guidelines. */
   guidelines: string | null;
   /** SVG files: \`icon\` in colour, \`mono\` in one colour (use it as a mask), \`dark\` for dark backgrounds. */
-  logos: { icon: LogoFile; mono?: LogoFile; dark?: LogoFile };
+  logos: { icon: LogoFile; mono?: LogoFile; dark?: LogoFile; round?: LogoFile };
 }
 
 export declare const brands: Brand[];
@@ -916,7 +916,7 @@ export interface TechLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
   /** Side in px. Default 48. */
   size?: number;
   /** "icon" (default) in colour, "dark" for dark backgrounds, "mono" in one colour through a CSS mask. */
-  variant?: "icon" | "mono" | "dark";
+  variant?: "icon" | "mono" | "dark" | "round";
   /** Colour for variant="mono". Default: currentColor. */
   color?: string;
   src?: string;
@@ -1008,7 +1008,7 @@ export interface TechLogoProps {
   /** Side in px. Default 48. */
   size?: number;
   /** "icon" (default) in colour, "dark" for dark backgrounds, "mono" in one colour through a CSS mask. */
-  variant?: "icon" | "mono" | "dark";
+  variant?: "icon" | "mono" | "dark" | "round";
   /** Colour for variant="mono". Default: currentColor. */
   color?: string;
   alt?: string;

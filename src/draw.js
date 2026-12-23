@@ -7,7 +7,7 @@
 //   dishDraw   { id: [name, background] }                      files dishes/<id>.svg, dishes/<id>-seal.svg
 //   lineDraw   { id: name }                                     file lines/<id>.svg
 //   techDraw   { id: [name, flags] }                            files tech/<id>.svg, and -mono.svg when
-//                                                                flags has "m", -dark.svg when it has "d"
+//                                                                flags has "m", -dark.svg when it has "d", -round.svg when it has "r"
 // The entries `banks`, `brands`, `dishes`, `lines`, `tech` and `getBank`… give carry much more (BINs,
 // byte sizes, aliases, places, descriptions, categories, links): five to ten times the bytes, which an app showing one logo should not ship. Each
 // table is a plain literal, so a bundler keeps only the ones the app's components use. build.mjs
@@ -70,6 +70,7 @@ export function drawTech(id) {
     const logos = { icon: { file: `tech/${id}.svg` } };
     if (flags.includes("m")) logos.mono = { file: `tech/${id}-mono.svg` };
     if (flags.includes("d")) logos.dark = { file: `tech/${id}-dark.svg` };
+    if (flags.includes("r")) logos.round = { file: `tech/${id}-round.svg` };
     return Object.freeze({ id, name, logos: Object.freeze(logos) });
   });
 }

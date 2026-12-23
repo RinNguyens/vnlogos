@@ -260,8 +260,8 @@ export function useCut(src: string | null, options: CutOptions, on: boolean): Cu
 export const isLight = ([r, g, b]: [number, number, number]) => 0.2126 * r + 0.7152 * g + 0.0722 * b > 178
 
 /** Saves an SVG (its text, or where it is) as a PNG on a clear ground, `size` pixels wide. */
-export const savePng = (svg: { text: string } | { src: string }, name: string, size: number, id: string) =>
-  svgPng(svg, size).then((b) => saveFile(b, name, ["download", id])).catch(() => { /* the SVG link is still there */ })
+export const savePng = (svg: { text: string } | { src: string }, name: string, size: number, id: string, round = false) =>
+  svgPng(svg, size, round).then((b) => saveFile(b, name, ["download", id])).catch(() => { /* the SVG link is still there */ })
 
 /** The SVG source panel: file name, copy and download, and the file with its code coloured. */
 export function SvgSource({ id, src, text, onCopy, onDownload }: {

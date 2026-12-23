@@ -30,5 +30,5 @@ export const techCatCount = new Map(techCats.map((c) => [c.slug, techs.filter((l
 /** As search items, keyed tech:<id> (ids can match a brand's: "go" is also GO! the supermarket). */
 export const techItems: Item[] = techs.map((l) => ({
   kind: "tech", id: l.id, key: `tech:${l.id}`, name: l.name, group: TECH, img: techUrl(l), meta: "", url: "",
-  hay: fold([l.id, l.name, ...l.aliases, ...l.categories, ...l.categories.map((c) => CAT_VI[c] || ""), "tech cong nghe"].join(" ")),
+  hay: fold([l.id, l.name, ...l.aliases, ...l.categories, ...l.categories.map((c) => CAT_VI[c] || ""), "tech cong nghe", l.categories.includes("web3") ? "coin crypto tien so tien ao" : ""].join(" ")),
 }))
