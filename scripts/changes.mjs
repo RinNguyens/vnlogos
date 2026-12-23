@@ -30,7 +30,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "data/changes.json");
 const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
 const KINDS = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech" };
-const SUFFIX = { bank: ["-mono", "-round"], dish: ["-seal"], tech: ["-mono", "-dark"] };
+const SUFFIX = { bank: ["-mono", "-round"], dish: ["-seal"], tech: ["-mono", "-dark", "-round"] };
 const { _note, ...REENCODED } = (() => { try { return JSON.parse(readFileSync(join(root, "data/reencoded.json"), "utf8")); } catch { return {}; } })();
 /** Where a file ends up after every re-encoding, by its 12-digit hash. */
 const follow = (h, seen = new Set()) => { while (REENCODED[h] && !seen.has(h)) { seen.add(h); h = REENCODED[h]; } return h; };
@@ -87,8 +87,8 @@ function idOf(kind, base, ids, file) {
   return base;
 }
 
-// A round icon added beside a bank's logo is not a new drawing of the logo.
-const same = (a, b) => [...b.keys()].every((f) => a.has(f) || /^banks\/.+-round\.svg$/.test(f)) && [...a].every(([f, h]) => b.get(f) === h || (b.has(f) && follow(h.slice(0, 12)) === b.get(f).slice(0, 12)));
+// A round icon added beside a bank or tech logo is not a new drawing of the logo.
+const same = (a, b) => [...b.keys()].every((f) => a.has(f) || /^(banks|tech)\/.+-round\.svg$/.test(f)) && [...a].every(([f, h]) => b.get(f) === h || (b.has(f) && follow(h.slice(0, 12)) === b.get(f).slice(0, 12)));
 const byKind = (list) => {
   const o = {};
   for (const { kind, id } of list.sort((a, b) => a.kind.localeCompare(b.kind) || a.id.localeCompare(b.id))) (o[kind] ||= []).push(id);

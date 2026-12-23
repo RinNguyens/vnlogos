@@ -148,7 +148,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- Or a file from the CDN, no install -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.11.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their short code (`vcb`, `tcb`, `mbb`). Find any id on [vnlogos.com](https://vnlogos.com/) or with `npx vnlogos list`. The CLI, every import and the other platforms: [docs/usage.md](docs/usage.md).
@@ -181,7 +181,7 @@ Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their 
 ## CDN and API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.11.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 Every file is on jsDelivr, pinned to a version, and all the data is at `…/dist/meta.json`. The HTTP APIs on vnlogos.com are open to any origin and need no key:
