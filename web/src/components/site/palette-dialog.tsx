@@ -6,9 +6,11 @@ import { SiteLink } from "@/components/site/site-link"
 import { ItemIcon } from "@/components/site/palette"
 import { catName, items as logoItems, search } from "@/lib/data"
 import { lineItems } from "@/lib/lines"
+import { techItems } from "@/lib/tech"
 import { href, useLang, useT } from "@/lib/i18n"
 
-const items = [...logoItems, ...lineItems]
+// Banks, brands, dishes, line icons and every tech logo (languages, tools, coins…); a tech item has no url of its own.
+const items = [...logoItems, ...lineItems, ...techItems.map((it) => ({ ...it, url: `tech/${it.id}/` }))]
 
 export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: boolean; initial: string; setOpen: (v: boolean) => void }) {
   const t = useT()
@@ -17,7 +19,7 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
   const [q, setQ] = useState("")
   useEffect(() => { if (isOpen) setQ(initial) }, [isOpen, initial])
   const results = useMemo(() => search(q, items).slice(0, 40), [q])
-  const nLogos = items.filter((it) => it.kind !== "line").length, nIcons = items.length - nLogos
+  const nIcons = items.filter((it) => it.kind === "line").length, nLogos = items.length - nIcons
 
   return (
     <CommandDialog open={isOpen} onOpenChange={setOpen} title={t("Search logos", "Tìm logo")} description={t("Search every logo and icon", "Tìm mọi logo và icon")} >

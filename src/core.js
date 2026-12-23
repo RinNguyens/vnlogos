@@ -28,7 +28,7 @@ export function getTech(id) {
 
 /**
  * Path or URL of a logo file. `entry` is a brand, a bank or a dish; `variant` picks a
- * bank's "color" or "mono" file, a dish's "icon" or "seal", or a tech logo's "icon", "mono" or "dark".
+ * bank's "color" or "mono" file, a dish's "icon" or "seal", or a tech logo's "icon", "mono", "dark" or "round".
  * `logoUrl(getBrand("gs25"), "/logos")` → "/logos/brands/gs25.png".
  * `logoUrl(getDish("pho-bo"), "/logos", "seal")` → "/logos/dishes/pho-bo-seal.svg".
  * `logoUrl(getTech("python"), "/logos", "mono")` → "/logos/tech/python-mono.svg".

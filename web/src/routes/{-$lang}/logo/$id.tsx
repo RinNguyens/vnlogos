@@ -226,9 +226,9 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   ].filter(Boolean)) as [string, string][]
 
   const cutTab: ["cut", string][] = canCut ? [["cut", t("Transparent", "Trong suốt")]] : []
-  const roundTab: ["round", string][] = roundFile ? [["round", t("Round", "Tròn")]] : []
+  const roundTab: ["round", string][] = roundFile || brand ? [["round", t("Round", "Tròn")]] : []
   const variants: [V, string][] = brand
-    ? [["color", t("Default", "Mặc định")], ...cutTab, ["mono", t("Mono", "Một màu")]]
+    ? [["color", t("Default", "Mặc định")], ...roundTab, ...cutTab, ["mono", t("Mono", "Một màu")]]
     : color ? [["color", t("Default", "Mặc định")], ...roundTab, ...cutTab, ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
 
   const siteLink = (url: string) => <a href={url} rel="noopener" target="_blank" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{siteLabel(url)} <ArrowUpRightIcon className="size-[13px]" /></a>
@@ -257,10 +257,10 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   // A PNG at a fixed size: from the cut-out when that is shown, else the SVG, else the file.
   const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? `/logos/${color.file}` : null
-  const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : ""}-${n}.png`, n, e.id)
+  const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : ""}-${n}.png`, n, e.id, variant === "round" && !roundFile)
 
-  const thumb = (v: V) => !color ? null : v === "round" && roundFile
-    ? <img src={`/logos/${roundFile.file}`} alt="" width={46} height={46} className="size-[46px] rounded-full" />
+  const thumb = (v: V) => !color ? null : v === "round" && (roundFile || brand)
+    ? <img src={roundFile ? `/logos/${roundFile.file}` : `/thumbs/brands/${e.id}.png`} alt="" width={46} height={46} className="size-[46px] rounded-full" />
     : brand
     ? <img src={`/thumbs/brands/${e.id}.png`} alt="" width={46} height={46} className={cn("size-[46px] rounded-[11px]", v === "mono" && "grayscale")} />
     : v === "mono" && bank!.oneColour
@@ -274,8 +274,8 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   const art = !color
     ? <span className="lg-none">{e.name}</span>
-    : variant === "round" && roundFile
-      ? <img key="round" className="lg-sq lg-round lgx-in" src={`/logos/${roundFile.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} width={190} height={190} />
+    : variant === "round" && (roundFile || brand)
+      ? <img key="round" className="lg-sq lg-round lgx-in rounded-full" src={roundFile ? `/logos/${roundFile.file}` : `/logos/${color.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} width={190} height={190} />
     : brand
       ? showCut
         ? <img key="cut" className="lg-cut lgx-in" src={showCut.url} alt={t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`)} width={230} height={230} />
@@ -377,8 +377,8 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
           <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{showCut ? t("Transparent", "Trong suốt") : variants.find(([k]) => k === variant)?.[1]}</span>}>
             <PngExport round={(Boolean(brand) || variant === "round") && !showCut} onSave={savePngAt}
-              preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : variant === "round" && roundFile
-                ? <img src={`/logos/${roundFile.file}`} alt="" className="size-full rounded-full" />
+              preview={showCut ? <img src={showCut.url} alt="" className="size-full object-contain" /> : variant === "round" && (roundFile || brand)
+                ? <img src={roundFile ? `/logos/${roundFile.file}` : `/logos/${color.file}`} alt="" className="size-full rounded-full" />
                 : brand
                 ? <img src={`/thumbs/brands/${e.id}.png`} alt="" className={cn("size-full", variant === "mono" && "grayscale")} />
                 : <img src={`/logos/${color.file}`} alt="" className="size-full object-contain" />} />

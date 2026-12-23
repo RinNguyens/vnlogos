@@ -2,7 +2,7 @@
 // count, cart, theme and account.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
-import { MenuIcon, StarIcon } from "lucide-react"
+import { MenuIcon, SearchIcon, StarIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { ThemeToggle } from "@/components/site/theme-toggle"
@@ -15,6 +15,7 @@ import { LangMenu, useLangLinks } from "@/components/site/lang-menu"
 import { LangFlag } from "@/components/site/lang-flag"
 import { CartLink } from "@/components/site/heritage-cart"
 import { AccountButton } from "@/components/site/account"
+import { openPalette } from "@/components/site/palette"
 import { cn } from "@/lib/utils"
 
 export const GitHubIcon = ({ className }: { className?: string }) => (
@@ -95,6 +96,13 @@ export function SiteHeader() {
         {/* Under 360px the cart and the round icons fill the row, and between lg and xl the sections do: a
             little less padding and gap there. */}
         <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5 lg:max-xl:gap-1.5">
+          {/* Opens the same search as ⌘K; the key hint shows where there is room. */}
+          <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")} title={t("Search logos (⌘K)", "Tìm logo (⌘K)")}
+            className="relative inline-flex h-9 items-center gap-2 rounded-lg border px-2.5 text-[13.5px] text-muted-foreground transition-colors outline-none after:absolute after:-inset-[5px] hover:border-gold/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 xl:min-w-40">
+            <SearchIcon className="size-4" aria-hidden="true" />
+            <span className="hidden xl:inline">{t("Search…", "Tìm kiếm…")}</span>
+            <kbd className="ml-auto hidden font-mono text-[11px] xl:inline" aria-hidden="true">⌘K</kbd>
+          </button>
           <LangMenu className="hidden sm:block" />
           <SiteLink to="sponsor/" aria-current={active === "sponsor" ? "page" : undefined}
             title={t("Sponsor", "Tài trợ")}

@@ -17,6 +17,7 @@ export function ItemIcon({ it, size = 32 }: { it: Item; size?: number }) {
   if (it.kind === "line") return <span className="grid shrink-0 place-items-center rounded-md bg-muted" style={box}><span className="mask-art size-[60%] text-foreground" style={maskVar(it.line!)} /></span>
   if (it.kind === "bank")
     return <span className="grid shrink-0 place-items-center rounded-md bg-white px-1" style={{ ...box, width: size * 1.6 }}>{it.img ? <img src={it.img} alt="" className="max-h-[55%] w-auto max-w-full" /> : <b className="text-[9px] text-[#111]">{it.id.toUpperCase()}</b>}</span>
+  if (it.kind === "tech") return <span className="grid shrink-0 place-items-center rounded-md bg-white" style={box}><img src={it.img} alt="" className="size-[72%] object-contain" /></span>
   return <img src={it.img} alt="" className="shrink-0 rounded-md" style={{ ...box, background: it.bg }} />
 }
 

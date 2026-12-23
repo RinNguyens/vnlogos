@@ -68,3 +68,4 @@
 .lg-prov:target h3 { color: var(--gold); }
 
 @media (prefers-reduced-motion: reduce) { .lg-line svg, .lg-sw, .lg-canvas { transition: none; } }
+.lg-canvas .lg-tech-round { width: min(220px, 60%); aspect-ratio: 1; }

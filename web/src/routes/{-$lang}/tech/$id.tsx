@@ -12,7 +12,7 @@ import { CodeTabs } from "@/components/site/code"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { AboutPanel, DetailShell, FileRow, HowToUse, MetaChip, MetaId, Near, Panel, PngExport, Rows, Stage, VariantPicker, useLine } from "@/components/logo/detail"
-import { CanvasTools, Mini, Note, ReportLogo, SideCta, SvgSource, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
+import { CanvasTools, Mini, Note, ReportLogo, SideCta, SvgSource, copySvg, saveSvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { FamilyChip } from "@/components/logo/family"
 import { CDN, SHADCN, VERSION, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf } from "@/lib/data"
@@ -74,20 +74,28 @@ function TechPage({ l }: { l: Tech }) {
   const hex = l.hex?.toUpperCase() ?? null
   const brand = hex ?? "#18181b"
 
-  const variants: [TechVariant, string][] = [["icon", t("Default", "Mặc định")]]
+  type V = TechVariant | "round"
+  const variants: [V, string][] = [["icon", t("Default", "Mặc định")], ["round", t("Round", "Tròn")]]
   if (l.mono) variants.push(["mono", t("Mono", "Một màu")])
   if (l.dark) variants.push(["dark", t("Dark", "Nền tối")])
-  const [v, setV] = useState<TechVariant>("icon")
+  const [v, setV] = useState<V>("icon")
   const [bg, setGround] = useState<Bg>("light")
   // Until a ground is picked by hand, the dark version sits on black and the others on white.
   const picked = useRef(false)
   const setBg = (b: Bg) => { picked.current = true; setGround(b) }
   useEffect(() => { if (!picked.current) setGround(v === "dark" ? "dark" : "light") }, [v])
 
-  const file = techUrl(l, v)
+  const round = v === "round"
+  const file = techUrl(l, round ? "icon" : v)
   const src = file.replace(/^\//, "")
   const text = useFileText(src)
-  const copyNow = () => copySvg(t, l.name, fileText(file), id)
+  // The round icon: the colour logo on a white disc, 512 × 512, made here from the logo's own file.
+  const roundSvg = async () => {
+    const inner = btoa(unescape(encodeURIComponent(await fileText(file))))
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><circle cx="256" cy="256" r="256" fill="#fff"/><image x="108" y="108" width="296" height="296" href="data:image/svg+xml;base64,${inner}"/></svg>`
+  }
+  const svgNow = async () => (round ? roundSvg() : fileText(file))
+  const copyNow = () => copySvg(t, l.name, svgNow(), id)
 
   const first = l.categories[0]
   const tab = "logos/tech/"
@@ -121,10 +129,12 @@ function TechPage({ l }: { l: Tech }) {
     { tab: "HTML", code: html },
     { tab: "Markdown", code: `![${l.name}](${CDN}/logos/tech/${l.id}.svg)` },
   ]
-  const savePngAt = (n: number) => savePng({ src: file }, `${l.id}${v === "icon" ? "" : `-${v}`}-${n}.png`, n, id)
+  const savePngAt = (n: number) => (round ? roundSvg().then((svg) => savePng({ text: svg }, `${l.id}-round-${n}.png`, n, id)) : savePng({ src: file }, `${l.id}${v === "icon" ? "" : `-${v}`}-${n}.png`, n, id))
 
   // The art of a version: the colour file, the one-colour one as a mask in ink, the dark one on black.
-  const artOf = (k: TechVariant, small?: boolean) => k === "mono"
+  const artOf = (k: V, small?: boolean) => k === "round"
+    ? <span className={cn("grid place-items-center rounded-full bg-white", small ? "size-[40px]" : "lg-tech-round")}><img className="size-[58%] object-contain" src={techUrl(l)} alt={small ? "" : t(`${l.name} round logo`, `Logo tròn ${l.name}`)} /></span>
+    : k === "mono"
     ? <i className={cn("mask-art block", small ? "size-[40px] text-foreground" : "lg-tech lg-tech-mask")} style={maskVar(techUrl(l, "mono"))} role={small ? undefined : "img"} aria-label={small ? undefined : t(`${l.name} logo in one colour`, `Logo ${l.name} một màu`)} />
     : <img className={small ? "size-[40px] object-contain" : "lg-tech"} src={techUrl(l, k)} alt={small ? "" : t(`${l.name} logo`, `Logo ${l.name}`)} width={small ? 40 : 200} height={small ? 40 : 200} />
   const near: Entry[] = techs.filter((x) => x.id !== l.id && x.categories.includes(first)).slice(0, 12).map((x) => ({ kind: "tech", e: x }))
@@ -137,12 +147,14 @@ function TechPage({ l }: { l: Tech }) {
       actions={<>
         <Button variant="outline" className="h-10 gap-2 px-3.5" onClick={copyNow}><CopyIcon />{t("Copy SVG", "Chép SVG")}</Button>
         <Button asChild className="h-10 gap-2 px-4">
-          <a href={file} download={file.split("/").pop()} onClick={() => count("download", id)}><DownloadIcon />{t("Download SVG", "Tải SVG")}</a>
+          {round
+            ? <button type="button" onClick={() => roundSvg().then((x) => saveSvg(x, `${l.id}-round.svg`, id))}><DownloadIcon />{t("Download SVG", "Tải SVG")}</button>
+            : <a href={file} download={file.split("/").pop()} onClick={() => count("download", id)}><DownloadIcon />{t("Download SVG", "Tải SVG")}</a>}
         </Button>
       </>}
       stage={
         <Stage id={id} brand={brand} hex={hex} bg={bg} setBg={setBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")}
-          tools={<CanvasTools name={l.name} id={id} svg={() => fileText(file)} cdnFile={src.replace(/^logos\//, "")} download={file} />}>
+          tools={<CanvasTools name={l.name} id={id} svg={svgNow} cdnFile={src.replace(/^logos\//, "")} download={file} />}>
           <span key={v} className="lgx-in grid size-full place-items-center">{artOf(v)}</span>
         </Stage>
       }
@@ -164,8 +176,8 @@ function TechPage({ l }: { l: Tech }) {
         <SvgSource id={id} src={src} text={text} onCopy={copyNow} />
       </div>
       <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{variants.find(([k]) => k === v)?.[1]}</span>}>
-        <PngExport onSave={savePngAt} preview={<img src={file} alt="" className="size-full object-contain" />} />
-        <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
+        <PngExport onSave={savePngAt} preview={round ? <span className="grid size-full place-items-center rounded-full bg-white"><img src={file} alt="" className="size-[58%] object-contain" /></span> : <img src={file} alt="" className="size-full object-contain" />} />
+        <FileRow id={id} files={variants.filter(([k]) => k !== "round").map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k as TechVariant).replace(/^\//, "") }))} />
       </Panel>
       {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={groupIds(eco).filter((x) => x !== id).slice(0, 12).map(memberOf)} />}
       <Near title={t(`More in ${techCatName(lang, first)}`, `Thêm trong ${techCatName(lang, first)}`)} more={t(`All ${techCatCount.get(first)}`, `Cả ${techCatCount.get(first)} logo`)} to={groupHref} list={near} />
