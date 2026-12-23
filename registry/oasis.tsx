@@ -1,0 +1,27 @@
+// Oasis logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48ZGVmcz48Y2xpcFBhdGggaWQ9Im9hc2lzLWMiPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjEyNSIgcj0iMTI1Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGNpcmNsZSBjeD0iMTI1IiBjeT0iMTI1IiByPSIxMjUiIGZpbGw9IiMwNTAwZTIiLz48ZyBjbGlwLXBhdGg9InVybCgjb2FzaXMtYykiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMTYuNSAzNy41YTc3IDc3IDAgMCAwLTE1IDIuNiAxMzUgMTM1IDAgMCAwLTEzLjggNSA5MCA5MCAwIDAgMC00NS4xIDQ1LjFjLTMuMSA3LTUuNyAxNS43LTYuNSAyMmwtLjYgNC43YTk0IDk0IDAgMCAwIC43IDIxLjYgODkuNSA4OS41IDAgMCAwIDcxLjcgNzIuOGM3LjkgMS4zIDcuMiAxLjMgMTcuMiAxLjMgMTAuMyAwIDEyLjgtLjIgMjAtMmwzLjMtLjdhMTMzIDEzMyAwIDAgMCAxNC01IDkwIDkwIDAgMCAwIDM4LjMtMzIuNWwxLjctMi44YTg4IDg4IDAgMCAwIDEyLTUzLjJsLS42LTQuOWE5MCA5MCAwIDAgMC05Ny4zLTc0bTMyLjkgMTYuM2E2NCA2NCAwIDAgMSA0OSAzOC4zbDEuMyAzYTg4IDg4IDAgMCAxIDQuNiAxNC45IDkxIDkxIDAgMCAxIC44IDIzLjMgNzQgNzQgMCAwIDEtMTggNDEuNGMtLjcuOC0xLjggMi0yLjQgMi45YTkyIDkyIDAgMCAxLTE0LjQgMTIgMjEgMjEgMCAwIDEtNS41IDMuMXEtMS40LS4zIDEtMi41YTkxIDkxIDAgMCAwIDI2LjctNjUuMmMwLTYgMC02LjctLjctMTAuOC0zLjktMjIuNy0xNy41LTQwLjctMzUuNi00Ny4yYTQ2IDQ2IDAgMCAwLTMwLjcgMCA1MyA1MyAwIDAgMC0yNC4zIDE4LjcgNjQgNjQgMCAwIDAtNy41IDEzLjUgNjkgNjkgMCAwIDAgNi43IDYzLjRjMy4yIDQuNyAzIDUuMi0xLjcgMy4yLTQuNS0yLTkuNC02LTEyLjgtMTAuM2E1MCA1MCAwIDAgMS05LjctMjMuNSA3NiA3NiAwIDAgMSAxNC41LTUyLjYgNjQgNjQgMCAwIDEgNDIuMi0yNS44IDExMSAxMTEgMCAwIDEgMTYuNS4xbS02Mi4yIDMuNXEtLjEuNS0yLjYgMy4xYy05IDktMTYuOCAyMi0yMS4xIDM1LjFhODEgODEgMCAwIDAgLjIgNTQuOCA3MiA3MiAwIDAgMCAxMC4xIDE2LjkgNDkgNDkgMCAwIDAgMjcuOCAxNyA1OSA1OSAwIDAgMCAyMC4xLS40YzIuOCAwIDEyLjEtNC43IDE3LjgtOC45YTYzIDYzIDAgMCAwIDIwLjQtMzEuMmwuOC0zIC43LTMuMmE5MCA5MCAwIDAgMC0uMS0yNi4xbC0uNy0yLjljLTIuNS05LjUtNS4xLTE1LTExLjctMjQuNi0uNC0uNi4yLTEuMyAxLTEuMi40IDAgMS44LjUgMyAxLjEgMTQgNyAyMi42IDIyLjQgMjIuNyA0MC44YTY5IDY5IDAgMCAxLTEuNyAxNi4yIDcyIDcyIDAgMCAxLTYuMiAxNy44IDY2IDY2IDAgMCAxLTQ2LjIgMzYuOGMtNC43IDEtMTYgMS0yMC45LjJhNjQgNjQgMCAwIDEtMzMuOC0xOC4zIDc2IDc2IDAgMCAxLTE5LjQtNjggNzkgNzkgMCAwIDEgMzEuNy00OHE3LjktNS42IDguMS00bTQzIDIyYzQuNCAzIDcuNCA1LjcgMTAuNSA5LjRhNTYgNTYgMCAwIDEgMTEuOSAyOGMyLjYgMjEuMi01LjQgNDEuNi0yMC4zIDUyLTYgNC4zLTcuMyA0LjMtMTIuOS4zYTU2IDU2IDAgMCAxLTIwLjctNTIuNUE1MiA1MiAwIDAgMSAxMjMgNzguM2MxLjMtLjcgMS42LS44IDMuMS0uNyAxLjcgMCAxLjguMSA0LjMgMS44Ii8+PC9nPjwvc3ZnPgo=";
+
+export type OasisLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Oasis, brand colour #0500E2. */
+export function OasisLogo({ size = 48, alt = "Oasis", style, ...props }: OasisLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default OasisLogo;

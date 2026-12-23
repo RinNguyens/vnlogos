@@ -8,6 +8,7 @@ import { ArrowUpRightIcon, CopyIcon, DownloadIcon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import type { Entry } from "@/components/site/logo-card"
+import { AdSlot } from "@/components/site/ad-slot"
 import { SiteLink } from "@/components/site/site-link"
 import { CodeTabs } from "@/components/site/code"
 import { FamilyChip } from "@/components/logo/family"
@@ -412,6 +413,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         )}
 
         {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={ecoIds.slice(0, 12).map(memberOf)} />}
+        <AdSlot place="logo" />
         <Near title={t("From the same company", "Cùng công ty")} more={catName(lang, group)} to={groupHref} list={sameCo.slice(0, 12).map((b): Entry => ({ kind: "brand", e: b }))} />
         <Near title={bank ? t("Other banks", "Ngân hàng khác") : t(`More in ${catName(lang, group)}`, `Thêm trong ${catName(lang, group)}`)} more={t("See all", "Xem tất cả")} to={groupHref} list={near} />
         <AboutPanel title={t(`About the ${e.name} logo`, `Về logo ${e.name}`)} use={useLine(t, e.id)} note={t(
@@ -493,6 +495,7 @@ function DishPage({ e }: { e: Dish }) {
         <PngExport onSave={savePngAt} preview={<img src={`/${src}`} alt="" className="size-full object-contain" />} />
         <FileRow id={e.id} files={[{ label: t("Icon SVG", "Icon SVG"), src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
       </Panel>
+      <AdSlot place="logo" />
       <Near title={t(`More dishes from ${REGION_LONG(lang)[e.region]}`, `Thêm món ${REGION_LONG(lang)[e.region]}`)} more={t("All dishes", "Mọi món")} to={dishesHref} list={near} />
       <AboutPanel title={t(`About the ${e.name} icon`, `Về icon ${e.name}`)} use={useLine(t, e.id)}
         note={t("The dish drawings are original artwork made for vnlogos and are MIT licensed with the code.", "Hình món ăn là tranh vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.")} />

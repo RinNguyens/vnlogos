@@ -27,6 +27,14 @@
     "hash": "27ca362149bccdd5",
     "why": "AppKit draws it differently after SVGO"
   },
+  "logos/tech/based-one-round.svg": {
+    "hash": "905c9969f3947d39",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/tech/based-one.svg": {
+    "hash": "4cf873f5101c0f61",
+    "why": "AppKit draws it differently after SVGO"
+  },
   "logos/tech/lighthouse-dark.svg": {
     "hash": "804f6f7fc412ffe1",
     "why": "AppKit draws it differently after SVGO"

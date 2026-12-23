@@ -1,0 +1,27 @@
+// Synapse logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InN5bmFwc2UtZzAiIHgxPSI1MC4yIiB4Mj0iMTk4LjIiIHkxPSIwIiB5Mj0iMCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Q0NGJmZiIvPjxzdG9wIG9mZnNldD0iLjIiIHN0b3AtY29sb3I9IiNiYTc5ZmYiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjZDM0Y2ZmIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2JhNzhmZiIvPjxzdG9wIG9mZnNldD0iLjgiIHN0b3AtY29sb3I9IiNkMDUxZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiNzdkZmYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBkPSJNMCAwaDI1MHYyNTBIMHoiLz48cGF0aCBmaWxsPSJ1cmwoI3N5bmFwc2UtZzApIiBkPSJNMTIyLjEgNTQuMWMtOSAyLTE1IDkuMi0xNS41IDE4LjRxLS4zIDQuNCAxLjEgOCAuNSAxLjIuMiAxLjdjLS43IDEuNiA3LjYgMTAuNCA5IDkuMy4zLS4yLjYtLjIgMiAuNCAxMC40IDQuMSAyMi0xLjUgMjUuNy0xMi40YTE5LjcgMTkuNyAwIDAgMC0xMy4yLTI1Yy0yLjMtLjctNy0uOS05LjMtLjRtLTU4LjQgNTEuN2MtMTIgMi0xOS4yIDE1LjctMTQuMyAyNy4zIDYuMyAxNSAyNi40IDE2IDM0LjEgMS43cS43LTEuMSAxLjItMS4yYzItLjMgMy4yLTEyLjggMS4zLTEyLjgtLjcgMC0uOS0uNy0uNC0xLjMuNC0uNC40LS41IDAtMS41LTEuMi0zLjUtNi05LjUtNy4zLTkuMnEtLjUuMy0yLS43YTE5IDE5IDAgMCAwLTEyLjYtMi4zbTExMy42IDBhMjAgMjAgMCAwIDAtMTUuMyAxMy44cS0uMiAxLjMtLjggMS4yYy0xLjQuMi0xLjMgNi43LjEgMTEgLjQgMS40LjYgMS43IDEgMS43LjcgMCAyLjggMy4zIDIuNiA0LS4yLjYgMy43IDQuMyA1LjggNS42IDIuNSAxLjUgNC44IDIuMyA1LjMgMS44cy43LS40IDIuMi0uMWM5LjggMS43IDE5LjgtNSAyMi41LTE1IC41LTIgLjYtOC4xLjItOXEtLjQtLjUtLjctMS44Yy0yLTYtNy41LTExLjItMTQtMTIuOGEyNyAyNyAwIDAgMC05LS40bS01NSA1MS4zYy0xNCAzLTIwLjMgMTguOC0xMi4yIDMwLjggNS44IDguNyAxOC4yIDExIDI3IDQuOGEyMSAyMSAwIDAgMCA2LjctOCAxOSAxOSAwIDAgMCAxLjYtOC4zcTAtMy43LjMtNGMuNi0uNy0uOC00LjQtMi43LTcuMi0xLjctMi40LTMuNS00LjItNC00cS0uNC4zLTEuNS0uNmMtMy44LTMtMTAuNC00LjUtMTUuMi0zLjUiLz48cGF0aCBmaWxsPSIjNjMzMTgwIiBkPSJNMTA4IDgyYzAgLjItMjcgMjQuNi0yOS4zIDI2LjVsLS43LjYgMS4yIDFhMjEgMjEgMCAwIDEgNS41IDhsLjcgMS41Yy41LS4yIDMxLjUtMjguMSAzMS41LTI4LjRsLTEuNi0xLjJhMjEgMjEgMCAwIDEtNS44LTZxLTEuNi0yLjktMS41LTJtLTIyLjQgMzkuM2MuOCAzIC4yIDguMy0xLjIgMTEuOC0uMi40IDEuOC40IDM5IC40IDI1LjUgMCAzOS4zIDAgMzkuMy0uMmwtLjMtMS4yYTIzIDIzIDAgMCAxLTEtMTAuNGwuMy0xSDg1LjV6bTc5LjMgMTZjMCAuMy0xOS44IDE4LjUtMjUuMSAyMy4zbC0xIC45IDEuMSAxLjJxMy4zIDMuMyA0LjYgNy44bC44IDJjMCAuMiAxLjUtMSAzLjItMi42bDE1LjQtMTQgMTIuMi0xMS4zLTIuMS0xcS00LjItMS42LTcuMy00LjgtMS42LTEuOC0xLjgtMS40Ii8+PC9zdmc+Cg==";
+
+export type SynapseLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Synapse, brand colour #000000. */
+export function SynapseLogo({ size = 48, alt = "Synapse", style, ...props }: SynapseLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default SynapseLogo;

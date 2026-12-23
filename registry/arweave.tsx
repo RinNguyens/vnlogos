@@ -1,0 +1,27 @@
+// Arweave logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjE1LjMgMTYgMjE5LjggMjE5LjgiPjxkZWZzPjxjbGlwUGF0aCBpZD0iYXJ3ZWF2ZS1jIj48Y2lyY2xlIGN4PSIxMjUuMSIgY3k9IjEyNS45IiByPSIxMDkuOSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxjaXJjbGUgY3g9IjEyNS4xIiBjeT0iMTI1LjkiIHI9IjEwOS45IiBmaWxsPSIjMjIyMzI3Ii8+PGcgY2xpcC1wYXRoPSJ1cmwoI2Fyd2VhdmUtYykiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMTcuNCAzMi41YTc4IDc4IDAgMCAwLTEzLjQgMiA5MiA5MiAwIDAgMC0zNi41IDE3LjQgOTQgOTQgMCAwIDAtMzMuMiA1MC43bC0uNyAyLjhhNTEgNTEgMCAwIDAtMS41IDguNyAxMTMgMTEzIDAgMCAwIC40IDI1LjggNDkgNDkgMCAwIDAgMS4xIDYuM2wuNiAyLjcuNSAxLjguNiAyLjJBOTUgOTUgMCAwIDAgNzguNiAyMDdhOTAgOTAgMCAwIDAgMzUuNSAxMS42bDMuNy41YTEwNCAxMDQgMCAwIDAgMTguNC0uNSA1MyA1MyAwIDAgMCAxMS41LTJsMi4yLS42YzgtMi4xIDE3LjYtNi4zIDI0LjQtMTAuNyAzLjEtMS45IDMuMi0yIDYtNGE2OSA2OSAwIDAgMCA5LjItNy42IDk0IDk0IDAgMCAwIDI2LjMtNDQuOGwuNy0yLjVhNTMgNTMgMCAwIDAgMS41LTguNSAxMTQgMTE0IDAgMCAwLS40LTI2LjZjLS41LTMuOC0uOS01LjctMS41LTcuOWwtLjYtMi4xYy0uMi0xLTIuNy04LjgtMy41LTEwLjlhMTA2IDEwNiAwIDAgMC0xNi0yNS45IDExNiAxMTYgMCAwIDAtMTYuOC0xNS4yQTk0IDk0IDAgMCAwIDE0NiAzNC40YTEwMCAxMDAgMCAwIDAtMjguNS0ybTE2IDQ5LjVjMyAuNCA3IDEuNSA5LjggMi43IDQgMS43IDkuMSA1LjIgMTAuOCA3LjRsMS41IDJhMzIgMzIgMCAwIDEgNC4zIDkuOHEuMy41LjUgMjMuNmMuMiAyOC4zLjMgMjkgMyAzNS40LjYgMS42LjggMS42LTEwIDEuNi01LjYgMC0xMC0uMS0xMC42LS4ycS0xLjUtLjQtMi4yLTMuOGMtLjctMy4zLS45LTMuNC0zLjMtMS4yLTQgMy41LTcuNSA1LjEtMTMuNyA2LjQtMS43LjQtMTEgLjMtMTMtLjFhMjYgMjYgMCAwIDEtMjAtMTUuM2wtLjctMi4zYTI5IDI5IDAgMCAxIC41LTE1YzEtMy41IDQuMi04LjIgNy0xMC4zYTMxIDMxIDAgMCAxIDE2LjgtNi45bDEuOS0uNGE5MiA5MiAwIDAgMSAxNC44LS44YzYtLjEgNy43LS4yIDgtLjUuMy0uNC4xLTYuNS0uMi03LjktLjgtMi44LTMtNS43LTUuMy03YTIwIDIwIDAgMCAwLTE2LS45Yy0yLjQgMS01LjMgNC44LTUuMyA3LjNxMCAxLS4zIDEuNGMtLjUuNC0yMCAuNC0yMC40IDBzMC0zLjUuNC01LjRjMi04LjcgMTEuNC0xNi43IDIyLjItMTguOGwxLjgtLjUgMi0uMyAxLjUtLjJjLjUtLjQgMTEuNy0uMiAxNC4yLjJtLTcuNCA0NS4zLTIuNy41Yy0zLjMuMy00LjUuNi02LjQgMS41LTMuMiAxLjYtNC4xIDIuNS01LjUgNS4zbC0xLjIgMi40djIuN2MwIDMuNC41IDUgMi40IDYuOSAxLjMgMS4zIDMuNiAyLjcgNC43IDIuN2wxLjcuM3ExLjIuNCAzLjQuNHQzLjMtLjRsMS40LS4zYzEuOSAwIDctMi43IDkuMy00LjggMi43LTIuNiAyLjYtMi40IDIuNi0xMC4xIDAtNS43IDAtNi43LS40LTctLjQtLjUtMTEtLjYtMTIuNi0uMSIvPjwvZz48L3N2Zz4K";
+
+export type ArweaveLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Arweave, brand colour #222327. */
+export function ArweaveLogo({ size = 48, alt = "Arweave", style, ...props }: ArweaveLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ArweaveLogo;

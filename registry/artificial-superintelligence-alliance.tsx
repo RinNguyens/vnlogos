@@ -1,0 +1,27 @@
+// Artificial Superintelligence Alliance logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDI1MHYyNTBIMHoiLz48cGF0aCBkPSJNODMuMTIgNTEuNGMtOC4zNyAxLjItMTUuODkgNy4xNS0xOS4xNCAxNS4xMi0xLjE1IDIuOC0xLjQ1IDQuMzYtMS44NiA5LjI1LS42NCA4LjAzLTIuMjkgMTIuMDMtNi45NyAxNi45My00LjYyIDQuODMtOS43NyA3LjA1LTE3LjUzIDcuNTgtNC44NS4zMi03LjMyLjg5LTEwLjc3IDIuNi0xNy4wMiA4LjI5LTE4LjUyIDMxLjg5LTIuNjcgNDIuNDQgMy42MiAyLjQgNy4zIDMuNTggMTIuMzIgMy45MyA0LjQ1LjMyIDUuMjguNDMgNy41IDEuMDJhMjQuNCAyNC40IDAgMCAxIDE3LjEgMTYuNzhjLjYzIDIuMjUuNzggMy4xNyAxLjE1IDcuOTUgMS4wOCAxMy43OCAxMS4yIDIzLjQgMjQuNjMgMjMuMzUgMjEuNS0uMDUgMzIuMzItMjUuOSAxNy40LTQxLjQ1LTQuNy00Ljg4LTkuMjMtNi44My0xNy41My03LjUyLTUuMjctLjQ1LTcuNTctMS0xMC44Ny0yLjYzYTI1IDI1IDAgMCAxLTEyLjkzLTE1LjYzYy0uOC0yLjg1LS44My05LjUyIDAtMTIuNDJhMjUgMjUgMCAwIDEgMTQuOC0xNi43M2MyLjQtLjk3IDQuNy0xLjQgOS4xNS0xLjcyIDguMjUtLjU4IDEzLjkzLTMuMjUgMTguNS04LjczIDExLjQ4LTEzLjcgNS4xOC0zNC4zLTEyLjA3LTM5LjQyLTIuMTUtLjY1LTcuODgtMS4wMy0xMC4yMS0uN203Mi44OC4wMmEyNC44IDI0LjggMCAwIDAtMTUuMDUgOC4yNUEyNC41NSAyNC41NSAwIDAgMCAxNTIuMiA5OS4xYzIgLjYyIDMuNDUuODUgOS41NSAxLjRhMjQuMyAyNC4zIDAgMCAxIDIxLjU1IDE4LjQyYy43MyAyLjg2LjggOC43My4xMyAxMS40M2EyNSAyNSAwIDAgMS02LjI1IDExLjMzYy00LjgzIDUuMDItOS40OCA3LjA0LTE3LjggNy43LTUuMjguNDItNy4yNi44OS0xMC43NiAyLjYyLTE2LjMyIDguMDUtMTguNCAzMC43LTMuNzcgNDEuNTVhMjQuNDYgMjQuNDYgMCAwIDAgMzUuOC03LjNjMi4xOC0zLjcgMy4wMy02LjcgMy4zNS0xMi4xMy41OC05LjI3IDQuMTItMTUuOTQgMTAuOS0yMC41IDQuMDgtMi43NCA3LjItMy42OSAxMy43Mi00LjI0IDUuMjgtLjQ1IDcuMzEtLjk1IDEwLjgxLTIuNjMgMTYuNzUtOC4xNSAxOC40LTMxLjc4IDIuOTUtNDIuMTgtNC4xNS0yLjc5LTcuNjUtMy45LTEzLjg1LTQuMzItNi43My0uNDUtMTAuNS0xLjc4LTE0Ljk1LTUuMTUtNS45LTQuNS05LjA4LTExLTkuNTgtMTkuNi0uMjctNC42Mi0uODItNi45OC0yLjQtMTAuMjNhMjQuNyAyNC43IDAgMCAwLTE4LjEyLTEzLjc3Yy0xLjUzLS4yMy02LjE1LS4zLTcuNDgtLjA4bS0zNS4xMiA0OS4zOGMtOS44LjktMTggNy45Mi0yMC42NSAxNy43LS44OCAzLjI1LS44MyA5LjIyLjEgMTIuMjcgMi42MiA4LjYxIDguNCAxNC4yOCAxNy4wNSAxNi43OCAyLjkyLjgzIDkuMS44MyAxMi0uMDMgMTAuNzItMy4xMiAxNy42Ny0xMi4xMiAxNy43LTIyLjkuMDItMTQuNDItMTEuNzgtMjUuMTUtMjYuMi0yMy44MiIvPjwvc3ZnPgo=";
+
+export type ArtificialSuperintelligenceAllianceLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Artificial Superintelligence Alliance, brand colour #000000. */
+export function ArtificialSuperintelligenceAllianceLogo({ size = 48, alt = "Artificial Superintelligence Alliance", style, ...props }: ArtificialSuperintelligenceAllianceLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ArtificialSuperintelligenceAllianceLogo;

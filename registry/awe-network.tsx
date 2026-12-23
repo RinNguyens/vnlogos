@@ -1,0 +1,27 @@
+// AWE Network logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImF3ZS1uZXR3b3JrLWcwIiBjeD0iMS4yIiBjeT0iMTAwLjIiIHI9IjI3OCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBlMjEyOCIvPjxzdG9wIG9mZnNldD0iLjIiIHN0b3AtY29sb3I9IiMxMDIyMjgiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjMTUyYTMyIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iIzFiMzYzZCIvPjxzdG9wIG9mZnNldD0iLjgiIHN0b3AtY29sb3I9IiMyNjNkNDMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNzQ0NGMiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2F3ZS1uZXR3b3JrLWcwKSIgZD0iTTAgMGgyNTB2MjUwSDB6Ii8+PHBhdGggZmlsbD0iI2UwZTBlMCIgZD0iTTM2LjQgNzguOHEtLjkuNi0xLjYgMS41bC0uNyAxdjg2LjlsLjcgMWMxLjQgMiAxLjMgMiAxMC4zIDIgNi41IDAgOCAwIDguOC0uMyAyLjMtMSAyLjgtMi4xIDMuMS02LjguNC01LjMuOC02LjcgMi43LTguNCAyLjYtMi40IDkuNy0zIDEzLjUtMSAyLjggMS40IDMuNyAzLjMgNCA5LjIuMyA1IC44IDYgMy4xIDcgMS42LjYgMzEuMS41IDMyLjQtLjEgMi44LTEuNSAyLjktMS45IDMuNS0xMy43LjktMTQuNiAxLjMtMTggMi41LTIwLjUgMi42LTUuNyAxMS00LjggMTIuOCAxLjQuNyAyLjMgMS40IDkuMyAyIDE5LjMuNyAxMS4yIDEgMTIuMSAzLjYgMTMuNS44LjQgMiAuNCAzNy42LjRoMzYuN2wxLjEtLjVxMy4zLTEuOCAyLjktMTBjLS4yLTQuMy0uOC01LjgtMi45LTctMS4xLS41LTEuMy0uNi03LjUtLjctNy0uMi04LS4zLTEwLjUtMi02LjItNC03LjItMTEtMi4zLTE2IDMuMi0zLjEgNS4zLTMuNyAxMi45LTMuNyA3LjIgMCA4LS4zIDkuMy0yLjUgMS4zLTIuNSAxLjItNy40LS4yLTkuMi0xLjEtMS40LTIuMS0xLjctNy42LTEuOS03LjMtLjMtOS4xLS41LTExLjItMS42LTIuMy0xLTQuNC0zLjItNS41LTUuNi0yLjMtNSAuOC0xMS4xIDYuNy0xMy4zIDEuNC0uNSAyLjItLjUgOC4yLS43cTYuMy0uMiA3LjMtLjVjMi40LTEgMy40LTMuNSAzLjQtOC45IDAtNS0uNy03LTMtOC4ybC0xLjMtLjdIMTgyYy0zMS44IDAtMzAgMC0zMS43IDEuNS0xIDEtMS4xIDEuNy0xLjIgMTFhMTQ0IDE0NCAwIDAgMS0uOSAyMC4xcS0xIDMuOC03LjIgMy44Yy00LjUgMC02LjItMS42LTYuOC02LjQtLjMtMi0uNC0zLjctMS0xOC43LS42LTEwLjgtLjgtMTEuMi04LjYtMTEuMi03LjYgMC04IC40LTguNSAxMC4zLTEgMjItMSAyMi44LTMgMjQuNS0xLjIgMS4xLTIuNSAxLjUtNS42IDEuNS0zLjcgMC01LjQtMS02LjQtMy41LS41LTEuNC0uNS0yLS43LTE1LjEtLjMtMTQuMi0uMy0xNS0xLjQtMTYuMy0xLjMtMS41LjUtMS41LTMyLTEuNS0yOS4xIDAtMjkuNyAwLTMwLjcuNk02OC44IDExNGM0LjIgMSA2IDMuNyA2IDkgMCAyLjQgMCAyLjgtLjYgNC4yLTMgNi4zLTEyLjQgNS44LTE0LjYtLjgtLjctMi0uNi02LjEuMS03LjcgMS43LTMuOSA1LTUuNSA5LjEtNC43Ii8+PC9zdmc+Cg==";
+
+export type AweNetworkLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** AWE Network, brand colour #E0E0E0. */
+export function AweNetworkLogo({ size = 48, alt = "AWE Network", style, ...props }: AweNetworkLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default AweNetworkLogo;

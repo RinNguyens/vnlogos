@@ -1,0 +1,27 @@
+// Somnia logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48ZGVmcz48Y2xpcFBhdGggaWQ9InNvbW5pYS1jIj48Y2lyY2xlIGN4PSIxMjUiIGN5PSIxMjUiIHI9IjEyNSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjEyNSIgcj0iMTI1Ii8+PGcgY2xpcC1wYXRoPSJ1cmwoI3NvbW5pYS1jKSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTYyLjggNDRjLTE0LjQgMS0yMiA3LjEtMjQuMiAxOS40LS40IDEuOS0uNSA1LjItLjYgMjIuMi0uMSAxOS43LS4yIDIwLS43IDIycS0yLjMgOC4xLTggMTAuNGMtMS4yLjUtMiAuNi02LjUuN2wtNS4yLjJ2MTEuOGg1LjFsNS4yLjIgMS42LjhxNS41IDIuNSA3LjcgMTAuM2wuNiAyLjEuMiAxOS45Yy4xIDE3LjIuMiAyMC4yLjYgMjIuMiAyIDExLjEgOC41IDE3IDIwLjcgMTkgMy45LjUgMjIuNy44IDIzLjIuMy4yLS4zLjMtMS44LjItNi4ydi01LjdsLTEwLS4xYy0xMC42LS4yLTExLjYtLjMtMTQuMi0xLjctMi43LTEuMy00LjItMy4zLTUuMy02LjgtLjUtMS44LS42LTIuMi0uNy0yMC4yLS4yLTE4LjQtLjMtMjAuNS0xLjItMjQuNC0xLjMtNi01LTExLjctOS4yLTE0LjUtMS45LTEuMi0xLjktMS4yLS42LTEuOSA0LTIgOC4xLTcuNiA5LjUtMTIuOSAxLjItNC42IDEuMy02LjYgMS41LTI2LjIuMS0xOCAuMi0xOC42LjctMjAuNSAxLTMuNyAyLjUtNS42IDUuNC02LjkgMi44LTEuMiAzLjYtMS40IDE0LjItMS41bDkuOC0uMXYtMTJINzR6bTEwMyAwdjEybDEwIC4xYzEwLjUuMiAxMS4xLjIgMTQuMSAxLjZxMy45IDEuNyA1LjQgNy4zYy41IDIgLjUgMi41LjcgMjAuNi4yIDIwIC4zIDIwLjggMS42IDI1LjZhMjQgMjQgMCAwIDAgMTAuNCAxMy41bC0yIDEuNXEtNi4yIDQuNC04LjMgMTEuOGMtMS40IDQuNy0xLjUgNS43LTEuNyAyNi0uMiAxOC4yLS4yIDE4LjgtLjcgMjAuNy0xLjMgNC43LTMuNSA3LTggOC4zLTEuMi4zLTMgLjQtMTEuNC42bC0xMCAuMXYxMmw3IC4xYzE4LjQuMiAyNS0xLjMgMzEtNy4zIDMtMyA0LjQtNS41IDUuNC05LjggMS4yLTQuOCAxLjMtNS4zIDEuNC0yNiAuMi0yMiAuMS0yMC41IDItMjQuNXEyLjItNC4zIDYtNi4zbDEuOS0xaDUuMWw1LjItLjJ2LTExLjhoLTUuMmMtNS43LS4yLTYuNi0uNC05LTIuM3EtMy42LTIuNi01LjItOGMtLjYtMS44LS42LTIuMi0uNy0yMS42LS4yLTIxLS4yLTIxLjYtMS42LTI2LjVxLTMuOC0xNS0yMy44LTE2LjRjLTUuMy0uNC0xOS40LS4zLTE5LjYgMG0tNDUuNCA0Mi41QzEwNiA4OCA5Ni41IDk0LjIgOTMuOCAxMDRjLS42IDIuMy0uNiA3LjggMCA5LjhxMy43IDEyLjUgMjYuNiAxNy43YzE3LjkgNC4xIDIxLjIgNS41IDIyLjkgOS4zIDIgNC44LTEuNiA5LjgtOC40IDExLjRhNjUgNjUgMCAwIDEtMTQuNSAwIDU4IDU4IDAgMCAxLTIyLjEtNy45Yy0xLjUtMS0xLjktMS0yLjItLjhsLTMuOCA1LjZjLTIuOSA0LjItMy41IDUuMi0zLjMgNS41YTY1IDY1IDAgMCAwIDQ5IDEwLjZjMTQuNC0yLjUgMjMuOC0xMS42IDIzLjgtMjIuNy0uMS0xMi4yLTcuOC0xOC41LTI4LjQtMjMuNC0xNi43LTMuOC0yMC01LjEtMjEuNy04LjQtMS4yLTIuNC0uNC02IDEuOS03LjkgNi01LjIgMjMuNy0zLjUgMzUgMy40bDEuOCAxczItMi40IDQuMi01LjRsNC01LjMtLjYtLjVhNzAgNzAgMCAwIDAtMTguMi04LjEgNjMgNjMgMCAwIDAtMTkuNC0xLjQiLz48L2c+PC9zdmc+Cg==";
+
+export type SomniaLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Somnia, brand colour #000000. */
+export function SomniaLogo({ size = 48, alt = "Somnia", style, ...props }: SomniaLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default SomniaLogo;

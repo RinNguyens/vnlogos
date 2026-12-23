@@ -1,0 +1,27 @@
+// Dymension logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48cGF0aCBmaWxsPSIjMjQyMDFmIiBkPSJNMCAwaDI1MHYyNTBIMHoiLz48cGF0aCBmaWxsPSIjZjJlMWQ0IiBkPSJNMTIwLjUgNDdhMjUgMjUgMCAwIDAtMTMuNCA3LjQgMjcgMjcgMCAwIDAtNC45IDMyLjVjMS40IDIuOCAyLjQgNCA4IDkuOHE0LjggNSA0LjggNS42IDAgLjQtNC44IDUuNGMtNi43IDctNi45IDctNy41IDdhMzMgMzMgMCAwIDEtNi01LjQgMzQgMzQgMCAwIDAtMTAuOC04LjUgMjcuMiAyNy4yIDAgMCAwLTM3LjkgMjhBMjcgMjcgMCAwIDAgODAgMTUzYzYuOC0xLjMgMTAuOS00IDE4LTExLjQgMy40LTMuNyA0LjYtNC42IDUuMy00LjJzMTEuNyAxMS44IDExLjcgMTIuMnEwIC45LTQuOSA1LjdjLTYuOCA2LjYtOS4zIDEwLjctMTAuNiAxNy4zYTI3LjQgMjcuNCAwIDAgMCAyNi4zIDMyLjljMTkuNiAwIDMyLjQtMTkuNCAyNS4xLTM4LjMtMS4yLTMuNC0zLjItNi04LjctMTEuNi0zLjgtNC01LTUuMi01LTUuN3EwLS42IDEuOC0yLjZjMy0zLjMgOS45LTEwIDEwLjMtMTAgLjMgMCAzIDIuMyA2IDUuNCA3LjMgNy4yIDEwIDguOSAxNi41IDEwLjJhMjcgMjcgMCAwIDAgMzEuMy0xOS41IDI3IDI3IDAgMCAwLTExLTMwLjMgMjcgMjcgMCAwIDAtMjguNS0xIDM1IDM1IDAgMCAwLTggN2MtMy4zIDMuMi02IDUuNy02LjIgNS43LS42IDAtMTEuNS0xMC44LTEyLTExLjhsLS40LTFhNjYgNjYgMCAwIDEgNS01LjVjMy0zIDUuNy02IDYuNC03IDUtNy40IDYtMTggMi40LTI2LjQtNS0xMS45LTE4LTE4LjctMzAuMy0xNi4xbTguNCAxNC45YTEyLjUgMTIuNSAwIDAgMSA3LjUgMTguNyA3MCA3MCAwIDAgMS0xMC4xIDEwLjNjLS41LjEtMS4yLS40LTUuMi00LjQtNS01LTUuOC02LTYuNy04LjctMy4xLTkuMSA1LjMtMTguMyAxNC41LTE2TTEzMiAxMTljNS41IDUuNCA2LjIgNi4yIDYuMiA3IDAgLjUtMTEuMSAxMi0xMS44IDEyLjNsLTEtLjJjLS44LS40LTExLjctMTEuNi0xMS43LTEyIDAtLjcgMS0yIDYuMy03LjIgMy4zLTMuMiA1LjgtNS41IDYtNS41czIuOCAyLjMgNiA1LjVtLTUyLTQuNGEyOSAyOSAwIDAgMSA2LjYgNS42YzUuMSA1LjEgNS4zIDUuNCA0LjcgNi40LS44IDEuMS04LjcgOS05LjkgOS44LTYuMiA0LTE0LjQgMS42LTE3LjYtNS4xczAtMTQuNSA2LjctMTdjMi41LTEgNy4yLS44IDkuNS4zbTEwMS42LS4zYTE2IDE2IDAgMCAxIDYgNS4zYy44IDEuNCAxLjggNC44IDEuOCA2LjIgMCA1LTQgMTAuNC04LjggMTEuOWExNSAxNSAwIDAgMS0xNC0yLjVjLTIuNS0yLTguNy04LjctOC43LTkuNHEwLS40IDQuOC01LjNjNC4zLTQuMyA1LTUgNi44LTUuOWwyLTFoNC4yYzQgMCA0LjMgMCA1LjkuN20tNTEgNTAuOGM2LjIgNi4yIDcuMiA3LjggNy42IDEyLjMuNiA3LjQtNS44IDEzLjgtMTMuMiAxMy4yYTEwIDEwIDAgMCAxLTYtMi4zYy01LjctNC03LTExLjgtMi45LTE3LjNhOTggOTggMCAwIDEgMTAtOS44Yy4zIDAgMi4yIDEuNyA0LjUgNCIvPjwvc3ZnPgo=";
+
+export type DymensionLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Dymension, brand colour #24201F. */
+export function DymensionLogo({ size = 48, alt = "Dymension", style, ...props }: DymensionLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default DymensionLogo;

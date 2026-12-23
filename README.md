@@ -84,7 +84,7 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
     <td align="center" width="20%"><strong><!-- n:brands -->679<!-- /n --></strong><br>brands</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>dishes</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>line icons</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,169<!-- /n --></strong><br>tech logos</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1,629<!-- /n --></strong><br>tech logos</td>
   </tr>
 </table>
 
@@ -96,7 +96,7 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
 | [Brands](https://vnlogos.com/logos/) | <!-- n:brands -->679<!-- /n --> | 512 px square tile on the brand colour, in <!-- n:categories -->46<!-- /n --> categories, with colours and statement spellings; Vietnamese brands and the [international ones sold here](https://vnlogos.com/logos/global/) | Trademark of each brand |
 | [Dishes](https://vnlogos.com/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG icon and round seal with the dish's name and hometown, 12 or more per region | MIT, drawn for vnlogos |
 | [Line icons](https://vnlogos.com/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG in `currentColor`, 16 or more for each of 31 provinces, a Tết set and 12 instruments; also an Iconify set | MIT, drawn for vnlogos |
-| [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,169<!-- /n --> | SVG in colour, most also in one colour, some for dark backgrounds, in 29 groups | Trademark of each company or project |
+| [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | SVG in colour, most also in one colour, some for dark backgrounds, in 29 groups | Trademark of each company or project |
 | [Heritage](https://vnlogos.com/heritage/) | 31 packs | Full-colour illustrated icons and seals of each province, a paid collection, not in this repository | Commercial licence |
 
 Every collection, with all its logos: [docs/gallery.md](docs/gallery.md). How each one is drawn and used: [docs/collections.md](docs/collections.md).

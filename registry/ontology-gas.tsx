@@ -1,0 +1,42 @@
+// Ontology Gas logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQyLjUgNDIuNSAxNjUgMTY1Ij48cGF0aCBmaWxsPSIjNDhhM2ZmIiBkPSJNNjQuMiA0Mi44NWE0LjggNC44IDAgMCAwLTIuMzUgMi4zN2MtLjQ1IDEuMDgtLjUyIDYzLjk1LS4wNyA2Ny41LjggNi41MyAxLjI1IDguNjggMi45NyAxNC4wM2EzNSAzNSAwIDAgMCAxLjQ4IDQuMDVjLjM3IDEgMy40NyA3LjI3IDQuMTUgOC40YTYzLjYgNjMuNiAwIDAgMCA0Mi41IDMwLjAyYzE4LjIgMy41IDM3LjQtMS4yOSA1MS40Ny0xMi45MmwxLjk4LTEuNjIgNy41MiA3LjYyYzYuNTMgNi42MyA3LjY4IDcuNjcgOC41OCA3LjkyYTQuNDUgNC40NSAwIDAgMCA1LjA3LTIuMjJjLjUtLjk1LjUtMS42LjUtMzMuNDggMC0yMC43Mi0uMS0zMy4yLS4yNS0zNC40NS0xLjIyLTkuMjUtMi44Mi0xNC44Ny02LjE3LTIxLjgyLTguMjgtMTctMjQuMzgtMzAtNDIuMTMtMzMuOTgtLjY3LS4xNS0xLjY3LS4zNy0yLjI1LS41Mi03LjMtMS42NS0xNy41LTEuNjMtMjUuMDguMDUtMTAuOTIgMi40Mi0xOC40MiA2LTI3LjUgMTMuMTdsLTEuMzkgMS4xLTcuNTYtNy41Yy00LjE0LTQuMTItNy44Ny03LjYyLTguMjUtNy43N2E0LjYgNC42IDAgMCAwLTMuMjIuMDVtNjcuNTIgOC45MmM0LjkuNzggNi4zNiAxLjEzIDEwLjUzIDIuNSAxOC4xNSA2IDMyLjczIDIyLjkzIDM2IDQxLjg1bC41NSAyLjg4Yy40MyAxLjgyLjU4IDU1LjgyLjE1IDU1LjctLjE3LS4wOC0yMC4zNy0yMC4zNS00NC44Ny00NS4xTDg5LjUzIDY0LjYybDEuMTItMS4wNWMzLjItMi45NyAxMS41LTcuNjUgMTYuNi05LjNhNTMgNTMgMCAwIDEgMTAuMjUtMi40N2MxLjk1LS4zMyAxMi4yNS0uMzUgMTQuMjItLjAzbS0xOC45NyA0OC44NWMyMy4xMyAyMy4zOCA0My4yIDQzLjY4IDQ0LjY1IDQ1LjEzbDIuNjUgMi42My0xLjEuOTRjLTIuMDcgMS44My03LjM3IDUuMjMtMTAuMzMgNi42NS0xMS4wNyA1LjMzLTIyLjE5IDYuOC0zNC4zNyA0LjUtMS40NS0uMjctMi45LS41OS0zLjI1LS43LS4zNS0uMTItMS4xMi0uMzQtMS43NS0uNTItOS42Ny0yLjY1LTIwLjA3LTkuNjgtMjYuOC0xOC4xNS0yLjkyLTMuNjctNi44NS0xMC4zMy04LjIyLTEzLjk4LTEtMi42Ny0xLjU2LTQuNDItMi4xOC02Ljg3YTg2IDg2IDAgMCAxLTEuMzItNi4yNWMtLjQzLTIuMTgtLjY1LTU2LjEtLjI1LTU1Ljk4LjE0LjA1IDE5LjE3IDE5LjIzIDQyLjI3IDQyLjZtLTQ5LjI3IDUzLjk1Yy0uNDUuMzEtMS4xIDEtMS40IDEuNTUtLjU4IDEtLjU4IDEtLjU4IDEzLjM1IDAgMTIuMyAwIDEyLjMzLjU1IDEzLjMzYTQuNDQgNC40NCAwIDAgMCA2LjA3IDEuNThjMi4xMy0xLjIzIDItLjM2IDItMTQuOTF2LTEyLjlsLS43LS44OWMtMS4zNC0xLjc4LTQuMTctMi4zLTUuOTQtMS4xMU0xODIuMiAxNzVjLS41LjI3LTEuMjUuOS0xLjYyIDEuNDNsLS43Ljg5djkuMTVjMCA5LjA2IDAgOS4xNS41NSA5LjkzLjk3IDEuMzUgMS43NSAxLjcyIDMuNjkgMS43MiAyLjA4IDAgMi44My0uNCAzLjc2LTJsLjYyLTEuMDV2LTguNmMtLjAyLTkuNzItLjAyLTkuNzItMS45Mi0xMS4wNGE0LjIgNC4yIDAgMCAwLTQuMzgtLjQzbS01OC41MiAxLjQzYy0uOTguMTQtMi41IDEuNzUtMi44OCAyLjk3LS4yMi43NS0uMyA0LjItLjMgMTIuNyAwIDExLjQgMCAxMS42OC41NSAxMi44YTQuMzYgNC4zNiAwIDAgMCA3LjkyLS4wMmMuNTMtMS4xMy41Ni0xLjI4LjQ4LTEzLjItLjA3LTEzLjQxLS4wNS0xMy4yMy0xLjgtMTQuNTYtLjgtLjYtMi42Mi0uOTItMy45Ny0uNjkiLz48L3N2Zz4K";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQyLjUgNDIuNSAxNjUgMTY1Ij48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik02NC4yIDQyLjlxLTEuNi44LTIuNCAyLjNjLS40IDEuMS0uNSA2NCAwIDY3LjVhNjAgNjAgMCAwIDAgOC42IDI2LjUgNjIuOCA2Mi44IDAgMCAwIDk0IDE3LjFsMi0xLjYgNy40IDcuNmM2LjYgNi42IDcuNyA3LjcgOC42IDggMiAuNSA0LjItLjUgNS4xLTIuMy41LTEgLjUtMS42LjUtMzMuNSAwLTIwLjctLjEtMzMuMi0uMi0zNC40YTY0IDY0IDAgMCAwLTQ4LjMtNTUuOGwtMi4zLS41QTY0IDY0IDAgMCAwIDg0LjYgNTdsLTEuNCAxLTcuNS03LjRjLTQuMi00LjEtNy45LTcuNi04LjMtNy44YTUgNSAwIDAgMC0zLjIgMG02Ny41IDguOWE1NSA1NSAwIDAgMSA0NyA0Ny4yYy41IDEuOC43IDU1LjguMiA1NS43bC00NC44LTQ1LjEtNDQuNi00NSAxLjItMWE1OCA1OCAwIDAgMSAyNi44LTExLjhjMi0uMyAxMi4zLS4zIDE0LjIgMG0tMTkgNDguOCA0NC43IDQ1LjIgMi43IDIuNi0xLjIgMWE1MyA1MyAwIDAgMS00OCAxMC41bC0xLjYtLjdBNTUgNTUgMCAwIDEgNzAuNyAxMTRjLS40LTIuMi0uNi01Ni4xLS4yLTU2em0tNDkuMiA1NHEtLjkuNi0xLjQgMS41Yy0uNiAxLS42IDEtLjYgMTMuNHMwIDEyLjMuNSAxMy4zYzEuMyAyLjEgNCAyLjggNi4xIDEuNiAyLjItMS4yIDItLjQgMi0xNXYtMTIuOGwtLjctMWE1IDUgMCAwIDAtNi0xTTE4Mi4yIDE3NXEtLjkuNi0xLjYgMS40bC0uNyAxdjljMCA5LjEgMCA5LjIuNSAxMCAxIDEuMyAxLjggMS43IDMuNyAxLjcgMi4xIDAgMi44LS40IDMuOC0ybC42LTF2LTguNmMwLTkuNyAwLTkuNy0yLTExcS0yLjItMS41LTQuMy0uNW0tNTguNSAxLjRjLTEgLjItMi41IDEuOC0yLjkgMy0uMi44LS4zIDQuMi0uMyAxMi43IDAgMTEuNCAwIDExLjcuNSAxMi44YTQuNCA0LjQgMCAwIDAgOCAwYy41LTEuMi41LTEuMy40LTEzLjIgMC0xMy40IDAtMTMuMi0xLjctMTQuNmE2IDYgMCAwIDAtNC0uNyIvPjwvc3ZnPgo=\") center / contain no-repeat";
+
+export type OntologyGasLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
+};
+
+/** Ontology Gas, brand colour #48A3FF. */
+export function OntologyGasLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Ontology Gas", style, ...props }: OntologyGasLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default OntologyGasLogo;
