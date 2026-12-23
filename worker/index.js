@@ -27,6 +27,7 @@
 //                        (worker/tech-files.js)
 //   /r/<name>.json       a shadcn registry item for older `npx shadcn add` links, read from its shard in
 //                        /r/_/ (worker/registry-shards.js); /r/registry.json stays static
+//   /og/<kind>/<id>.png  a share card, read from its pack in /og/_/ (worker/og-packs.js)
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by hand on /stats/orders/ (worker/sponsor.js)
 //   /api/commission/*    hand-drawn sets ordered on /commission/ (worker/commission.js)
@@ -57,6 +58,7 @@ import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
 import { registryItem } from "./registry-shards.js";
 import { techRedirect } from "./tech-files.js";
+import { ogCard } from "./og-packs.js";
 import { ordersAdmin } from "./orders-admin.js";
 import { countEmbed, usedbyAdmin, usedbyCron } from "./usedby.js";
 import { publicJson } from "./public-json.js";
@@ -87,6 +89,10 @@ export default {
     if (url.pathname.startsWith("/logos/tech/")) {
       const res = await techRedirect(req, env, url);
       if (res) return res;
+    }
+    if (url.pathname.startsWith("/og/")) {
+      const card = await ogCard(req, env, url);
+      if (card) return card;
     }
     if (url.pathname.startsWith("/r/")) {
       const item = await registryItem(req, env, url);

@@ -21,8 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    # macOS has `sips`, which makes the 128 px grid thumbnails.
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     # The Cloudflare token is given to the deploy step only, never to the install and build steps,
     # which run third-party code from npm.
     steps:

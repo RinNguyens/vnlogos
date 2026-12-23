@@ -7,7 +7,7 @@
 // orders paid on Polar (worker/polar.js: the checkout, its webhook, and the way back to the order page),
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
 // every parameter, escaping and caching; and /r/<name>.json, shadcn registry items read from their shard
-// (worker/registry-shards.js).
+// (worker/registry-shards.js); and /og/<kind>/<id>.png, share cards read from their pack (worker/og-packs.js).
 // Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
 // web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
@@ -37,6 +37,7 @@ const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
 const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
 const { default: worker, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
+const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
 
 const SITE = "https://vnlogos.com";
 const SECRET = "test-order-secret";
@@ -2978,4 +2979,40 @@ test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", 
     assert.equal(res.status, 200);
     assert.deepEqual(asked, [`${TECH_CDN}visa.svg`]);
   } finally { globalThis.fetch = real; }
+});
+
+test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the file it replaced", async () => {
+  // 600 cards in at most 256 packs, so most packs hold more than one; ids with dots and digits too.
+  const cards = Array.from({ length: 600 }, (_, i) => [`${["bank", "dish", "icon", "tech"][i % 4]}/logo-${i}`, new Uint8Array(20 + (i % 37)).fill(i % 251)]);
+  cards.push(["tech/0x-protocol", new Uint8Array([1, 2, 3])], ["tech/node.js", new Uint8Array([4, 5])]);
+  const packs = packCards(cards);
+  assert.ok(packs.size <= 256);
+  const asked = [];
+  const env = {
+    ASSETS: {
+      fetch: async (req) => {
+        const path = new URL(req.url).pathname;
+        asked.push(path);
+        const pack = path.startsWith(PACK_DIR) && packs.get(path.slice(PACK_DIR.length, -4));
+        return pack
+          ? new Response(pack, { headers: { "content-type": "application/octet-stream", "content-length": String(pack.length), etag: '"pack"', "cache-control": "public, max-age=3600" } })
+          : new Response("none", { status: 404 });
+      },
+    },
+  };
+  const get = (path, init) => worker.fetch(new Request(SITE + path, init), env, { waitUntil() {} });
+  for (const [name, png] of cards) {
+    const res = await get(`/og/${name}.png`);
+    assert.equal(res.status, 200, name);
+    assert.deepEqual(new Uint8Array(await res.arrayBuffer()), png, name);
+    assert.equal(res.headers.get("content-type"), "image/png");
+    assert.equal(res.headers.get("content-length"), String(png.length));
+    assert.equal(res.headers.get("cache-control"), "public, max-age=3600");
+    assert.equal(res.headers.get("etag"), null, "the pack's etag is not the card's");
+  }
+  const head = await get("/og/tech/node.js.png", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+  for (const path of ["/og/tech/nope.png", "/og/tech/constructor.png", "/og/tech/", "/og/x"]) assert.equal((await get(path)).status, 404, path);
+  assert.equal(asked.at(-1), "/og/x", "a path that is no card goes to the assets as it is");
 });

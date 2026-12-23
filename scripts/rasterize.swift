@@ -1,5 +1,5 @@
 // Rasterises SVG files to PNG with AppKit, for the native packages (scripts/native.mjs) and the
-// website's share cards (scripts/og-cards.mjs).
+// check in scripts/svg/svg.mjs.
 // Reads jobs from stdin, one per line: "<svg path>\t<png path>\t<width>\t<height>", which stretches
 // the SVG over the whole PNG, or "<svg path>\t<png path>\t<width>\t<height>\t<grounds>\t<margin>",
 // which centres the SVG at its own aspect ratio, `margin` (a fraction of the side, 0.2) clear on

@@ -2,7 +2,7 @@
 //   npm run web:assets   (after `npm run build`)
 // Writes into web/ (all git-ignored):
 //   public/logos/         the logo files, as in the package
-//   public/thumbs/brands/ 128 px brand tiles for grids (sips on macOS, else a copy)
+//   public/thumbs/brands/ 128 px brand tiles for grids (drawn with sharp, from web/'s dev dependencies)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), and in svg/tech/
 //                         the tech logos changed since the last release (the rest load from jsDelivr)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json
@@ -12,8 +12,9 @@
 //   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
 //                         heritage.json (the Di sản packs, without each drawing's place and fact), changes.json (the /changes/ page),
 //                         pages.json (the pages to prerender: read by vite.config.ts only, never by the browser)
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItems } from "./registry.mjs";
@@ -23,6 +24,7 @@ import { llmsTxt, robotsTxt } from "./llms.mjs";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
 const pub = join(web, "public");
+const sharp = createRequire(join(web, "package.json"))("sharp");
 const gen = join(web, "src/generated");
 const SITE = "https://vnlogos.com/";
 const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
@@ -67,13 +69,9 @@ const techUrl = (file) => (techLocal.includes(file) ? `${SITE}svg/tech/${file}` 
 
 writeFileSync(join(pub, ".nojekyll"), "");
 
-let sips = true;
-try { execFileSync("sips", ["--help"], { stdio: "ignore" }); } catch { sips = false; }
 mkdirSync(join(pub, "thumbs/brands"), { recursive: true });
-for (const b of brands) {
-  const src = join(root, "logos", b.logo.file), dest = join(pub, "thumbs/brands", `${b.id}.png`);
-  sips ? execFileSync("sips", ["-Z", "128", src, "--out", dest], { stdio: "ignore" }) : cpSync(src, dest);
-}
+await Promise.all(brands.map((b) => sharp(join(root, "logos", b.logo.file))
+  .resize(128, 128, { fit: "inside" }).png({ compressionLevel: 9 }).toFile(join(pub, "thumbs/brands", `${b.id}.png`))));
 
 
 // SVGs for Copy SVG: brand tiles ship as PNG, and some bank wordmarks too; their SVG comes from
@@ -274,4 +272,4 @@ const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) 
 writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, hidden: hiddenPages }, null, 2));
 
-console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages${existsSync(join(pub, "thumbs")) && sips ? "" : " · thumbnails copied (no sips)"}`);
+console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages`);
