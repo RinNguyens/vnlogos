@@ -21,6 +21,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
 
      `pnpm --dir scripts/svg check` (run in CI) fails if a file still has something to optimise, or if a line icon's strokes run into the edge of its 24 × 24 frame.
 3. **Add the data.**
+   - After adding or changing a brand tile, run `node scripts/brand-round.mjs`: it finds the tiles whose mark would be cut by the circle of the Round version.
    - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`.
    - Bank, in `data/banks.json`: `id`, `name`, `bin` (the six-digit NAPAS id VietQR codes use, from the bank list at api.vietqr.io/v2/banks), `color`, `accent`, `cardsUrl`.
 4. **Run the checks.**
@@ -55,7 +56,7 @@ Một hệ sinh thái là tập đoàn và các công ty, thương hiệu nó s�
 
 ## Add a tech logo · Thêm logo công nghệ
 
-1. Put the official SVG in `logos/tech/<id>.svg`, from the project's own site, press kit or repository. Add `<id>-mono.svg` (one colour, drawn in `currentColor`) and `<id>-dark.svg` (for dark backgrounds) when the owner publishes them.
+1. Put the official SVG in `logos/tech/<id>.svg`, from the project's own site, press kit or repository. Add `<id>-mono.svg` (one colour, drawn in `currentColor`) and `<id>-dark.svg` (for dark backgrounds) when the owner publishes them. The round icon `<id>-round.svg`, in the style of the banks' (the brand's colour fills the circle, the mark is white and large; a mark in several colours sits on white), is made by `node scripts/tech-round.mjs <id>`: look at it, and add the id to `FORCE` there if it reads the logo wrong.
 2. Add the entry to `logos` in `data/tech.json`: `id`, `name`, `aliases`, `categories` (slugs from `categories` at the top, the main one first), `hex` (`#RRGGBB` upper-case, or `null`), `website` and `guidelines` (https, or `null`) and `files` (`{ "icon": "tech/<id>.svg", "mono": …, "dark": … }`).
 3. The id must not be taken by a bank, brand or dish: the Go language is `golang` because `go` is GO! the supermarket. `npm test` checks the ids, the files and the groups.
 
