@@ -148,7 +148,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- Hoặc lấy file từ CDN, không cần cài -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.11.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng mã viết tắt (`vcb`, `tcb`, `mbb`). Tìm id trên [vnlogos.com](https://vnlogos.com/vi/) hoặc bằng `npx vnlogos list`. CLI, mọi kiểu import và các nền tảng khác: [docs/usage.md](../usage.md).
@@ -181,7 +181,7 @@ Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng
 ## CDN và API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.11.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.12.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 Mọi file đều có trên jsDelivr, ghim theo phiên bản, và toàn bộ dữ liệu nằm ở `…/dist/meta.json`. HTTP API trên vnlogos.com mở cho mọi origin và không cần key:
