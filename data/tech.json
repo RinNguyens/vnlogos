@@ -927,6 +927,21 @@
       }
     },
     {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#363FF9",
+      "website": "https://www.alchemy.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/alchemy.svg",
+        "round": "tech/alchemy-round.svg"
+      }
+    },
+    {
       "id": "alchemy-pay",
       "name": "Alchemy Pay",
       "aliases": [
@@ -3029,6 +3044,23 @@
       "files": {
         "icon": "tech/band.svg",
         "round": "tech/band-round.svg"
+      }
+    },
+    {
+      "id": "base-chain",
+      "name": "Base",
+      "aliases": [
+        "base l2"
+      ],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#0000FF",
+      "website": "https://www.base.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/base-chain.svg",
+        "round": "tech/base-chain-round.svg"
       }
     },
     {
@@ -5173,6 +5205,21 @@
       }
     },
     {
+      "id": "circle",
+      "name": "Circle",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#68D7FA",
+      "website": "https://www.circle.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/circle.svg",
+        "round": "tech/circle-round.svg"
+      }
+    },
+    {
       "id": "circleci",
       "name": "CircleCI",
       "aliases": [],
@@ -5879,6 +5926,21 @@
         "icon": "tech/coinbase.svg",
         "mono": "tech/coinbase-mono.svg",
         "round": "tech/coinbase-round.svg"
+      }
+    },
+    {
+      "id": "coinmarketcap",
+      "name": "CoinMarketCap",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#000000",
+      "website": "https://coinmarketcap.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/coinmarketcap.svg",
+        "round": "tech/coinmarketcap-round.svg"
       }
     },
     {
@@ -12771,6 +12833,21 @@
       }
     },
     {
+      "id": "infura",
+      "name": "Infura",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#FF6B4A",
+      "website": "https://www.infura.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/infura.svg",
+        "round": "tech/infura-round.svg"
+      }
+    },
+    {
       "id": "initia",
       "name": "Initia",
       "aliases": [
@@ -14360,6 +14437,21 @@
       }
     },
     {
+      "id": "kraken",
+      "name": "Kraken",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#7132F5",
+      "website": "https://www.kraken.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kraken.svg",
+        "round": "tech/kraken-round.svg"
+      }
+    },
+    {
       "id": "ktor",
       "name": "Ktor",
       "aliases": [],
@@ -14616,6 +14708,21 @@
         "icon": "tech/leaflet.svg",
         "mono": "tech/leaflet-mono.svg",
         "round": "tech/leaflet-round.svg"
+      }
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#000000",
+      "website": "https://www.ledger.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ledger.svg",
+        "round": "tech/ledger-round.svg"
       }
     },
     {
@@ -19805,6 +19912,23 @@
       }
     },
     {
+      "id": "phantom",
+      "name": "Phantom",
+      "aliases": [
+        "phantom wallet"
+      ],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#AB9FF2",
+      "website": "https://phantom.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/phantom.svg",
+        "round": "tech/phantom-round.svg"
+      }
+    },
+    {
       "id": "pharos",
       "name": "Pharos",
       "aliases": [
@@ -22290,6 +22414,21 @@
         "icon": "tech/riotjs.svg",
         "mono": "tech/riotjs-mono.svg",
         "round": "tech/riotjs-round.svg"
+      }
+    },
+    {
+      "id": "ripple",
+      "name": "Ripple",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#006AFF",
+      "website": "https://ripple.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ripple.svg",
+        "round": "tech/ripple-round.svg"
       }
     },
     {
@@ -26311,6 +26450,21 @@
         "icon": "tech/trello.svg",
         "mono": "tech/trello-mono.svg",
         "round": "tech/trello-round.svg"
+      }
+    },
+    {
+      "id": "trezor",
+      "name": "Trezor",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#000000",
+      "website": "https://trezor.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/trezor.svg",
+        "round": "tech/trezor-round.svg"
       }
     },
     {
