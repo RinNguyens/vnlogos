@@ -10478,5 +10478,201 @@
     "group": "Năng lượng & công nghiệp",
     "status": "not_found",
     "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Caterpillar_logo.svg"
+  },
+  {
+    "id": "metlife",
+    "name": "MetLife",
+    "group": "Bảo hiểm",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:MetLife_logo.svg"
+  },
+  {
+    "id": "allianz",
+    "name": "Allianz",
+    "group": "Bảo hiểm",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Allianz.svg"
+  },
+  {
+    "id": "axa",
+    "name": "AXA",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.axa.com/",
+    "tile_background": "#00008F",
+    "files": {
+      "logo": "logos/tai-chinh/axa.svg",
+      "tile": "logos/tai-chinh/axa-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on its own ground colour."
+  },
+  {
+    "id": "aviva",
+    "name": "Aviva",
+    "group": "Bảo hiểm",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://static.aviva.io/assets/logo/aviva-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/aviva.svg",
+      "tile": "logos/tai-chinh/aviva-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "maybank",
+    "name": "Maybank",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.maybank.com/iwov-resources/images/icons/maybank_logo.svg",
+    "tile_background": "#FFC70A",
+    "files": {
+      "logo": "logos/tai-chinh/maybank.svg",
+      "tile": "logos/tai-chinh/maybank-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on its own ground colour."
+  },
+  {
+    "id": "bank-of-america",
+    "name": "Bank of America",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Bank_of_America_logo.svg"
+  },
+  {
+    "id": "chase",
+    "name": "Chase",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.chase.com/content/dam/unified-assets/logo/chase/chase-logo/additional-file-formats/logo_chase_headerfooter.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/chase.svg",
+      "tile": "logos/tai-chinh/chase-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "wells-fargo",
+    "name": "Wells Fargo",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wells_Fargo_Logo_(2020).svg"
+  },
+  {
+    "id": "barclays",
+    "name": "Barclays",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://home.barclays/content/dam/home-barclays/images/generic/barclays-wordmark.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/barclays.svg",
+      "tile": "logos/tai-chinh/barclays-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "santander",
+    "name": "Santander",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Banco_Santander_Logotipo.svg"
+  },
+  {
+    "id": "ing",
+    "name": "ING",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://ing.com/webfiles/1796242409331/images/ing-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/ing.svg",
+      "tile": "logos/tai-chinh/ing-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "goldman-sachs",
+    "name": "Goldman Sachs",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Goldman_Sachs_logo.svg"
+  },
+  {
+    "id": "morgan-stanley",
+    "name": "Morgan Stanley",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.morganstanley.com/etc.clientlibs/msdotcomr5/clientlibs/components/site/resources/svg/logo/logo-dark.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/morgan-stanley.svg",
+      "tile": "logos/tai-chinh/morgan-stanley-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "western-union",
+    "name": "Western Union",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.westernunion.com/content/dam/wu/logo/logo.wu.big.svg",
+    "tile_background": "#000000",
+    "files": {
+      "logo": "logos/tai-chinh/western-union.svg",
+      "tile": "logos/tai-chinh/western-union-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on black, as on the site."
+  },
+  {
+    "id": "moneygram",
+    "name": "MoneyGram",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:MoneyGram_Logo.svg"
+  },
+  {
+    "id": "payoneer",
+    "name": "Payoneer",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Payoneer_logo.svg"
+  },
+  {
+    "id": "skrill",
+    "name": "Skrill",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Skrill_logo_2025.svg"
+  },
+  {
+    "id": "tradingview",
+    "name": "TradingView",
+    "group": "Tài chính & đầu tư",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.tradingview.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/tradingview.svg",
+      "tile": "logos/tai-chinh/tradingview-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "nasdaq",
+    "name": "Nasdaq",
+    "group": "Tài chính & đầu tư",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:NASDAQ_Logo.svg"
   }
 ]
