@@ -9963,5 +9963,297 @@
     "category": "Health",
     "global": true,
     "website": "https://www.who.int/"
+  },
+  {
+    "id": "tp-link",
+    "name": "TP-Link",
+    "mark": "TL",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "tplink"
+    ],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.tp-link.com/"
+  },
+  {
+    "id": "msi",
+    "name": "MSI",
+    "mark": "MSI",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.msi.com/"
+  },
+  {
+    "id": "kingston",
+    "name": "Kingston",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "kingston technology"
+    ],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.kingston.com/"
+  },
+  {
+    "id": "sandisk",
+    "name": "SanDisk",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#E10600",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.sandisk.com/"
+  },
+  {
+    "id": "western-digital",
+    "name": "Western Digital",
+    "mark": "WD",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "wd"
+    ],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.westerndigital.com/"
+  },
+  {
+    "id": "seagate",
+    "name": "Seagate",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#70BF4E",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.seagate.com/"
+  },
+  {
+    "id": "corsair",
+    "name": "Corsair",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.corsair.com/"
+  },
+  {
+    "id": "cooler-master",
+    "name": "Cooler Master",
+    "mark": "CM",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.coolermaster.com/"
+  },
+  {
+    "id": "hyperx",
+    "name": "HyperX",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#C8202F",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://hyperx.com/"
+  },
+  {
+    "id": "steelseries",
+    "name": "SteelSeries",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.steelseries.com/"
+  },
+  {
+    "id": "nzxt",
+    "name": "NZXT",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.nzxt.com/"
+  },
+  {
+    "id": "synology",
+    "name": "Synology",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#A7A5A6",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.synology.com/"
+  },
+  {
+    "id": "qnap",
+    "name": "QNAP",
+    "mark": "Q",
+    "background": "#FFFFFF",
+    "foreground": "#212529",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.qnap.com/"
+  },
+  {
+    "id": "ubiquiti",
+    "name": "Ubiquiti",
+    "mark": "U",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.ui.com/"
+  },
+  {
+    "id": "mikrotik",
+    "name": "MikroTik",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://mikrotik.com/"
+  },
+  {
+    "id": "wacom",
+    "name": "Wacom",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.wacom.com/"
+  },
+  {
+    "id": "htc",
+    "name": "HTC",
+    "mark": "HTC",
+    "background": "#FFFFFF",
+    "foreground": "#8CC751",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.htc.com/"
+  },
+  {
+    "id": "zte",
+    "name": "ZTE",
+    "mark": "ZTE",
+    "background": "#FFFFFF",
+    "foreground": "#00BFFE",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.zte.com.cn/"
+  },
+  {
+    "id": "tecno",
+    "name": "TECNO",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#0064FE",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.tecno.com/"
+  },
+  {
+    "id": "meizu",
+    "name": "Meizu",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#FF4132",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.meizu.com/"
+  },
+  {
+    "id": "epson",
+    "name": "Epson",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#003F98",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://corporate.epson/"
+  },
+  {
+    "id": "fujitsu",
+    "name": "Fujitsu",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#EA0000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://global.fujitsu/"
+  },
+  {
+    "id": "insta360",
+    "name": "Insta360",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.insta360.com/"
+  },
+  {
+    "id": "leica",
+    "name": "Leica",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.leica-camera.com/"
+  },
+  {
+    "id": "kodak",
+    "name": "Kodak",
+    "mark": "K",
+    "background": "#FAB617",
+    "foreground": "#E30613",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.kodak.com/"
+  },
+  {
+    "id": "sonos",
+    "name": "Sonos",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.sonos.com/"
   }
 ]

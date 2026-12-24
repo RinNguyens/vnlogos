@@ -10758,5 +10758,229 @@
       "tile": "logos/y-te/who-tile.svg"
     },
     "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "tp-link",
+    "name": "TP-Link",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:TPLINK_Logo_2.svg"
+  },
+  {
+    "id": "msi",
+    "name": "MSI",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Micro-Star_International_logo2020.svg"
+  },
+  {
+    "id": "kingston",
+    "name": "Kingston",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:ตัวอย่าง_Kingston_WhiteHead_Black.png"
+  },
+  {
+    "id": "sandisk",
+    "name": "SanDisk",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:SanDisk_2024_logo.svg"
+  },
+  {
+    "id": "western-digital",
+    "name": "Western Digital",
+    "group": "Máy tính & thiết bị",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.westerndigital.com/content/dam/store/en-us/assets/home-page/brand-logos/header-main-logo-mobile.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/western-digital.svg",
+      "tile": "logos/may-tinh/western-digital-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "seagate",
+    "name": "Seagate",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Seagate_logo.svg"
+  },
+  {
+    "id": "corsair",
+    "name": "Corsair",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Corsair_2020_logo.svg"
+  },
+  {
+    "id": "cooler-master",
+    "name": "Cooler Master",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Cooler_Master_black_logo.svg"
+  },
+  {
+    "id": "hyperx",
+    "name": "HyperX",
+    "group": "Máy tính & thiết bị",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://hyperx.com/cdn/shop/files/hyperxlogo_150x.svg?v=1751120088",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/hyperx.svg",
+      "tile": "logos/may-tinh/hyperx-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "steelseries",
+    "name": "SteelSeries",
+    "group": "Máy tính & thiết bị",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://steelseries.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/steelseries.svg",
+      "tile": "logos/may-tinh/steelseries-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "nzxt",
+    "name": "NZXT",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Logo_NZXT.svg"
+  },
+  {
+    "id": "synology",
+    "name": "Synology",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Synology_Logo.svg"
+  },
+  {
+    "id": "qnap",
+    "name": "QNAP",
+    "group": "Máy tính & thiết bị",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.qnap.com/assets/img/header/2025/qnap-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/qnap.svg",
+      "tile": "logos/may-tinh/qnap-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "ubiquiti",
+    "name": "Ubiquiti",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ubiquiti_Logo_2023.svg"
+  },
+  {
+    "id": "mikrotik",
+    "name": "MikroTik",
+    "group": "Máy tính & thiết bị",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://mikrotik.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/mikrotik.svg",
+      "tile": "logos/may-tinh/mikrotik-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "wacom",
+    "name": "Wacom",
+    "group": "Máy tính & thiết bị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wacom_logo.svg"
+  },
+  {
+    "id": "htc",
+    "name": "HTC",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:HTC.svg"
+  },
+  {
+    "id": "zte",
+    "name": "ZTE",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:ZTE-logo.svg"
+  },
+  {
+    "id": "tecno",
+    "name": "TECNO",
+    "group": "Điện tử & gia dụng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://d13pvy8xd75yde.cloudfront.net/global/x_new/logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/tecno.svg",
+      "tile": "logos/dien-tu/tecno-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "meizu",
+    "name": "Meizu",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Meizu.svg"
+  },
+  {
+    "id": "epson",
+    "name": "Epson",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Epson_logo.svg"
+  },
+  {
+    "id": "fujitsu",
+    "name": "Fujitsu",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Fujitsu-Logo.svg"
+  },
+  {
+    "id": "insta360",
+    "name": "Insta360",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Insta360_logo_(transparent).svg"
+  },
+  {
+    "id": "leica",
+    "name": "Leica",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Leica_Camera.svg"
+  },
+  {
+    "id": "kodak",
+    "name": "Kodak",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Eastman_Kodak_Company_logo_(2016).svg"
+  },
+  {
+    "id": "sonos",
+    "name": "Sonos",
+    "group": "Điện tử & gia dụng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Sonos_2015-Logo.png"
   }
 ]

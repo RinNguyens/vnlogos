@@ -8868,6 +8868,21 @@
       }
     },
     {
+      "id": "fortinet",
+      "name": "Fortinet",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://www.fortinet.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fortinet.svg",
+        "round": "tech/fortinet-round.svg"
+      }
+    },
+    {
       "id": "fortran",
       "name": "Fortran",
       "aliases": [],
@@ -13035,6 +13050,21 @@
       }
     },
     {
+      "id": "kaspersky",
+      "name": "Kaspersky",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#00A88E",
+      "website": "https://www.kaspersky.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kaspersky.svg",
+        "round": "tech/kaspersky-round.svg"
+      }
+    },
+    {
       "id": "katalon",
       "name": "Katalon",
       "aliases": [],
@@ -15011,6 +15041,21 @@
       "files": {
         "icon": "tech/mediafire.svg",
         "round": "tech/mediafire-round.svg"
+      }
+    },
+    {
+      "id": "mediatek",
+      "name": "MediaTek",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#EC9430",
+      "website": "https://www.mediatek.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/mediatek.svg",
+        "round": "tech/mediatek-round.svg"
       }
     },
     {
