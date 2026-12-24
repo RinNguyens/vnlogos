@@ -195,6 +195,7 @@
       "files": {
         "icon": "tech/1password.svg",
         "mono": "tech/1password-mono.svg",
+        "dark": "tech/1password-dark.svg",
         "round": "tech/1password-round.svg"
       }
     },
@@ -595,6 +596,7 @@
       "files": {
         "icon": "tech/adonisjs.svg",
         "mono": "tech/adonisjs-mono.svg",
+        "dark": "tech/adonisjs-dark.svg",
         "round": "tech/adonisjs-round.svg"
       }
     },
@@ -1112,6 +1114,7 @@
       "files": {
         "icon": "tech/amp.svg",
         "mono": "tech/amp-mono.svg",
+        "dark": "tech/amp-dark.svg",
         "round": "tech/amp-round.svg"
       }
     },
@@ -3662,6 +3665,7 @@
       "files": {
         "icon": "tech/bootstrap.svg",
         "mono": "tech/bootstrap-mono.svg",
+        "dark": "tech/bootstrap-dark.svg",
         "round": "tech/bootstrap-round.svg"
       }
     },
@@ -3977,6 +3981,7 @@
       "files": {
         "icon": "tech/builder-io.svg",
         "mono": "tech/builder-io-mono.svg",
+        "dark": "tech/builder-io-dark.svg",
         "round": "tech/builder-io-round.svg"
       }
     },
@@ -4357,6 +4362,7 @@
       "files": {
         "icon": "tech/cartesia.svg",
         "mono": "tech/cartesia-mono.svg",
+        "dark": "tech/cartesia-dark.svg",
         "round": "tech/cartesia-round.svg"
       }
     },
@@ -4942,6 +4948,7 @@
       "files": {
         "icon": "tech/clerk.svg",
         "mono": "tech/clerk-mono.svg",
+        "dark": "tech/clerk-dark.svg",
         "round": "tech/clerk-round.svg"
       }
     },
@@ -5237,6 +5244,7 @@
       "files": {
         "icon": "tech/codeberg.svg",
         "mono": "tech/codeberg-mono.svg",
+        "dark": "tech/codeberg-dark.svg",
         "round": "tech/codeberg-round.svg"
       }
     },
@@ -5352,6 +5360,7 @@
       "files": {
         "icon": "tech/coderabbit.svg",
         "mono": "tech/coderabbit-mono.svg",
+        "dark": "tech/coderabbit-dark.svg",
         "round": "tech/coderabbit-round.svg"
       }
     },
@@ -5642,6 +5651,7 @@
       "files": {
         "icon": "tech/concourse.svg",
         "mono": "tech/concourse-mono.svg",
+        "dark": "tech/concourse-dark.svg",
         "round": "tech/concourse-round.svg"
       }
     },
@@ -8656,6 +8666,7 @@
       "files": {
         "icon": "tech/flowable.svg",
         "mono": "tech/flowable-mono.svg",
+        "dark": "tech/flowable-dark.svg",
         "round": "tech/flowable-round.svg"
       }
     },
@@ -10295,6 +10306,7 @@
       "files": {
         "icon": "tech/gridsome.svg",
         "mono": "tech/gridsome-mono.svg",
+        "dark": "tech/gridsome-dark.svg",
         "round": "tech/gridsome-round.svg"
       }
     },
@@ -10878,6 +10890,7 @@
       "files": {
         "icon": "tech/helpscout.svg",
         "mono": "tech/helpscout-mono.svg",
+        "dark": "tech/helpscout-dark.svg",
         "round": "tech/helpscout-round.svg"
       }
     },
@@ -12304,6 +12317,7 @@
       "files": {
         "icon": "tech/joomla.svg",
         "mono": "tech/joomla-mono.svg",
+        "dark": "tech/joomla-dark.svg",
         "round": "tech/joomla-round.svg"
       }
     },
@@ -12885,6 +12899,7 @@
       "files": {
         "icon": "tech/keystonejs.svg",
         "mono": "tech/keystonejs-mono.svg",
+        "dark": "tech/keystonejs-dark.svg",
         "round": "tech/keystonejs-round.svg"
       }
     },
@@ -14002,6 +14017,7 @@
       "files": {
         "icon": "tech/loopback.svg",
         "mono": "tech/loopback-mono.svg",
+        "dark": "tech/loopback-dark.svg",
         "round": "tech/loopback-round.svg"
       }
     },
@@ -14117,6 +14133,7 @@
       "files": {
         "icon": "tech/lucide.svg",
         "mono": "tech/lucide-mono.svg",
+        "dark": "tech/lucide-dark.svg",
         "round": "tech/lucide-round.svg"
       }
     },
@@ -14613,6 +14630,7 @@
       "files": {
         "icon": "tech/mattermost.svg",
         "mono": "tech/mattermost-mono.svg",
+        "dark": "tech/mattermost-dark.svg",
         "round": "tech/mattermost-round.svg"
       }
     },
@@ -15555,6 +15573,7 @@
       "files": {
         "icon": "tech/mixpanel.svg",
         "mono": "tech/mixpanel-mono.svg",
+        "dark": "tech/mixpanel-dark.svg",
         "round": "tech/mixpanel-round.svg"
       }
     },
@@ -19943,6 +19962,7 @@
       "files": {
         "icon": "tech/react.svg",
         "mono": "tech/react-mono.svg",
+        "dark": "tech/react-dark.svg",
         "round": "tech/react-round.svg"
       }
     },
@@ -21253,6 +21273,7 @@
       "files": {
         "icon": "tech/selenium.svg",
         "mono": "tech/selenium-mono.svg",
+        "dark": "tech/selenium-dark.svg",
         "round": "tech/selenium-round.svg"
       }
     },
@@ -21503,6 +21524,7 @@
       "files": {
         "icon": "tech/signal.svg",
         "mono": "tech/signal-mono.svg",
+        "dark": "tech/signal-dark.svg",
         "round": "tech/signal-round.svg"
       }
     },
@@ -22142,6 +22164,7 @@
       "files": {
         "icon": "tech/sourcegraph.svg",
         "mono": "tech/sourcegraph-mono.svg",
+        "dark": "tech/sourcegraph-dark.svg",
         "round": "tech/sourcegraph-round.svg"
       }
     },
@@ -24729,6 +24752,7 @@
       "files": {
         "icon": "tech/uikit.svg",
         "mono": "tech/uikit-mono.svg",
+        "dark": "tech/uikit-dark.svg",
         "round": "tech/uikit-round.svg"
       }
     },
@@ -24983,6 +25007,7 @@
       "files": {
         "icon": "tech/upstash.svg",
         "mono": "tech/upstash-mono.svg",
+        "dark": "tech/upstash-dark.svg",
         "round": "tech/upstash-round.svg"
       }
     },
@@ -26151,6 +26176,7 @@
       "files": {
         "icon": "tech/wechat.svg",
         "mono": "tech/wechat-mono.svg",
+        "dark": "tech/wechat-dark.svg",
         "round": "tech/wechat-round.svg"
       }
     },
@@ -26330,6 +26356,7 @@
       "files": {
         "icon": "tech/workos.svg",
         "mono": "tech/workos-mono.svg",
+        "dark": "tech/workos-dark.svg",
         "round": "tech/workos-round.svg"
       }
     },
@@ -26416,6 +26443,7 @@
       "files": {
         "icon": "tech/wpengine.svg",
         "mono": "tech/wpengine-mono.svg",
+        "dark": "tech/wpengine-dark.svg",
         "round": "tech/wpengine-round.svg"
       }
     },
