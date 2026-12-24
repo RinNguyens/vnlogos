@@ -39,7 +39,7 @@ const EMBLEM = Object.fromEntries([
   ...Object.entries({ walmart: 0.676, tcbs: 0.731, "pacific-airlines": 0.762, "vietravel-airlines": 0.716, "singapore-airlines": 0.654, vdsc: 0.661, "bank-of-america": 0.738 }).map(([id, x]) => [id, ["right", x]]),
 ]);
 // Marks whose box is the logo itself, not a ground for it.
-const KEEP_BOX = new Set(["youtube"]);
+const KEEP_BOX = new Set(["youtube", "colgate", "rockstar-games"]);
 
 const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 const median = (list) => [0, 1, 2].map((k) => list.map((c) => c[k]).sort((p, q) => p - q)[list.length >> 1]);
