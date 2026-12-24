@@ -9853,8 +9853,15 @@
     "id": "jaguar",
     "name": "Jaguar",
     "group": "Ô tô & xe máy",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Jaguar_2024.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jaguar_2024.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/jaguar.svg",
+      "tile": "logos/o-to-xe-may/jaguar-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "jeep",
@@ -9874,8 +9881,15 @@
     "id": "ram-trucks",
     "name": "Ram Trucks",
     "group": "Ô tô & xe máy",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ram_Trucks_2025_wordmark.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ram_Trucks_2025_wordmark.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/ram-trucks.svg",
+      "tile": "logos/o-to-xe-may/ram-trucks-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "mini",
@@ -9895,8 +9909,15 @@
     "id": "renault",
     "name": "Renault",
     "group": "Ô tô & xe máy",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Renault_2021.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Renault_2021.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/renault.svg",
+      "tile": "logos/o-to-xe-may/renault-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "citroen",
@@ -9965,8 +9986,15 @@
     "id": "chrysler",
     "name": "Chrysler",
     "group": "Ô tô & xe máy",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Chrysler_brand_logo_2026.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chrysler_brand_logo_2026.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/o-to-xe-may/chrysler.svg",
+      "tile": "logos/o-to-xe-may/chrysler-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "infiniti",
@@ -10203,8 +10231,15 @@
     "id": "china-southern",
     "name": "China Southern Airlines",
     "group": "Hàng không, xe khách, du lịch",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:China_Southern_Airlines_wordmark_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:China_Southern_Airlines_wordmark_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/china-southern.svg",
+      "tile": "logos/di-lai/china-southern-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "asiana-airlines",
@@ -10455,29 +10490,57 @@
     "id": "m-and-ms",
     "name": "M&M's",
     "group": "Thực phẩm & đồ uống",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:M&M's_2022.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:M&M%27s_2022.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/m-and-ms.svg",
+      "tile": "logos/thuc-pham-do-uong/m-and-ms-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "kelloggs",
     "name": "Kellogg's",
     "group": "Thực phẩm & đồ uống",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Kellogg's-Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kellogg%27s-Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/kelloggs.svg",
+      "tile": "logos/thuc-pham-do-uong/kelloggs-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "ben-and-jerrys",
     "name": "Ben & Jerry's",
     "group": "Thực phẩm & đồ uống",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ben_&_Jerry's.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ben_&_Jerry%27s.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/ben-and-jerrys.svg",
+      "tile": "logos/thuc-pham-do-uong/ben-and-jerrys-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "chupa-chups",
     "name": "Chupa Chups",
     "group": "Thực phẩm & đồ uống",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Chupa_Chups_logo_(NO_R).svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chupa_Chups_logo_(NO_R).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/chupa-chups.svg",
+      "tile": "logos/thuc-pham-do-uong/chupa-chups-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "carlsberg",
@@ -10490,8 +10553,15 @@
     "id": "lego",
     "name": "LEGO",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:LEGO_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:LEGO_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/lego.svg",
+      "tile": "logos/giai-tri/lego-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "taco-bell",
@@ -10511,8 +10581,15 @@
     "id": "wendys",
     "name": "Wendy's",
     "group": "Coffee & fast food",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wendy's_logo_2012.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wendy%27s_logo_2012.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/ca-phe-do-an-nhanh/wendys.svg",
+      "tile": "logos/ca-phe-do-an-nhanh/wendys-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "five-guys",
@@ -10539,43 +10616,85 @@
     "id": "tesco",
     "name": "Tesco",
     "group": "Siêu thị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Tesco_2026_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tesco_2026_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/sieu-thi/tesco.svg",
+      "tile": "logos/sieu-thi/tesco-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "etsy",
     "name": "Etsy",
     "group": "Thương mại điện tử",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Etsy_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Etsy_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuong-mai-dien-tu/etsy.svg",
+      "tile": "logos/thuong-mai-dien-tu/etsy-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "best-buy",
     "name": "Best Buy",
     "group": "Chuỗi điện máy",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Best_Buy_logo_2018.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Best_Buy_logo_2018.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/chuoi-dien-may/best-buy.svg",
+      "tile": "logos/chuoi-dien-may/best-buy-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "the-north-face",
     "name": "The North Face",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:TheNorthFace_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:TheNorthFace_logo.svg",
+    "tile_background": "#DA2427",
+    "files": {
+      "logo": "logos/thoi-trang/the-north-face.svg",
+      "tile": "logos/thoi-trang/the-north-face-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on its own ground colour."
   },
   {
     "id": "reebok",
     "name": "Reebok",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Reebok_red_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Reebok_red_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/reebok.svg",
+      "tile": "logos/thoi-trang/reebok-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "fila",
     "name": "FILA",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Fila_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fila_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/fila.svg",
+      "tile": "logos/thoi-trang/fila-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "jordan",
@@ -10595,64 +10714,127 @@
     "id": "li-ning",
     "name": "Li-Ning",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Li-Ning_logo_red.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Li-Ning_logo_red.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/li-ning.svg",
+      "tile": "logos/thoi-trang/li-ning-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "anta",
     "name": "ANTA",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Anta_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Anta_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/anta.svg",
+      "tile": "logos/thoi-trang/anta-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "dior",
     "name": "Dior",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Dior_Logo_2022.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dior_Logo_2022.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/dior.svg",
+      "tile": "logos/thoi-trang/dior-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "ralph-lauren",
     "name": "Ralph Lauren",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ralph_Lauren_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ralph_Lauren_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/ralph-lauren.svg",
+      "tile": "logos/thoi-trang/ralph-lauren-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "omega",
     "name": "OMEGA",
     "group": "Vàng bạc, trang sức",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Omega_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Omega_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/trang-suc/omega.svg",
+      "tile": "logos/trang-suc/omega-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "bata",
     "name": "Bata",
     "group": "Thời trang",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Bata.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bata.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/bata.svg",
+      "tile": "logos/thoi-trang/bata-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "dhl",
     "name": "DHL",
     "group": "Giao hàng & vận chuyển",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:DHL_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:DHL_Logo.svg",
+    "tile_background": "#FECC00",
+    "files": {
+      "logo": "logos/giao-hang/dhl.svg",
+      "tile": "logos/giao-hang/dhl-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on its own ground colour."
   },
   {
     "id": "fedex",
     "name": "FedEx",
     "group": "Giao hàng & vận chuyển",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:FedEx_Express.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:FedEx_Express.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/fedex.svg",
+      "tile": "logos/giao-hang/fedex-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "ups",
     "name": "UPS",
     "group": "Giao hàng & vận chuyển",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:United_Parcel_Service_logo_2014.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:United_Parcel_Service_logo_2014.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/ups.svg",
+      "tile": "logos/giao-hang/ups-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "dpd",
@@ -10672,8 +10854,15 @@
     "id": "maersk",
     "name": "Maersk",
     "group": "Giao hàng & vận chuyển",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Maersk_Group_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Maersk_Group_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/maersk.svg",
+      "tile": "logos/giao-hang/maersk-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "shell",
@@ -10693,15 +10882,29 @@
     "id": "totalenergies",
     "name": "TotalEnergies",
     "group": "Năng lượng & công nghiệp",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:TotalEnergies_wordmark_(2021-present).svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:TotalEnergies_wordmark_(2021-present).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/totalenergies.svg",
+      "tile": "logos/nang-luong-cong-nghiep/totalenergies-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "chevron",
     "name": "Chevron",
     "group": "Năng lượng & công nghiệp",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Chevron_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chevron_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/chevron.svg",
+      "tile": "logos/nang-luong-cong-nghiep/chevron-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "bosch",
@@ -10721,22 +10924,43 @@
     "id": "siemens",
     "name": "Siemens",
     "group": "Năng lượng & công nghiệp",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Siemens_AG_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Siemens_AG_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/siemens.svg",
+      "tile": "logos/nang-luong-cong-nghiep/siemens-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "schneider-electric",
     "name": "Schneider Electric",
     "group": "Năng lượng & công nghiệp",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Schneider_Electric_2007.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Schneider_Electric_2007.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/schneider-electric.svg",
+      "tile": "logos/nang-luong-cong-nghiep/schneider-electric-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "abb-group",
     "name": "ABB Group",
     "group": "Năng lượng & công nghiệp",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:ABB_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:ABB_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/abb-group.svg",
+      "tile": "logos/nang-luong-cong-nghiep/abb-group-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "honeywell",
@@ -10756,8 +10980,15 @@
     "id": "3m",
     "name": "3M",
     "group": "Năng lượng & công nghiệp",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:3M_wordmark.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:3M_wordmark.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/3m.svg",
+      "tile": "logos/nang-luong-cong-nghiep/3m-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "general-electric",
@@ -10777,22 +11008,43 @@
     "id": "caterpillar",
     "name": "Caterpillar",
     "group": "Năng lượng & công nghiệp",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Caterpillar_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Caterpillar_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/caterpillar.svg",
+      "tile": "logos/nang-luong-cong-nghiep/caterpillar-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "metlife",
     "name": "MetLife",
     "group": "Bảo hiểm",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:MetLife_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:MetLife_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/metlife.svg",
+      "tile": "logos/tai-chinh/metlife-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "allianz",
     "name": "Allianz",
     "group": "Bảo hiểm",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Allianz.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Allianz.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/allianz.svg",
+      "tile": "logos/tai-chinh/allianz-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "axa",
@@ -10840,8 +11092,15 @@
     "id": "bank-of-america",
     "name": "Bank of America",
     "group": "Tài chính & đầu tư",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Bank_of_America_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bank_of_America_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/bank-of-america.svg",
+      "tile": "logos/tai-chinh/bank-of-america-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "chase",
@@ -10861,8 +11120,15 @@
     "id": "wells-fargo",
     "name": "Wells Fargo",
     "group": "Tài chính & đầu tư",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wells_Fargo_Logo_(2020).svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Logo_(2020).svg",
+    "tile_background": "#DD1E25",
+    "files": {
+      "logo": "logos/tai-chinh/wells-fargo.svg",
+      "tile": "logos/tai-chinh/wells-fargo-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on its own ground colour."
   },
   {
     "id": "barclays",
@@ -10882,8 +11148,15 @@
     "id": "santander",
     "name": "Santander",
     "group": "Tài chính & đầu tư",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Banco_Santander_Logotipo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banco_Santander_Logotipo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/santander.svg",
+      "tile": "logos/tai-chinh/santander-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "ing",
@@ -10903,8 +11176,15 @@
     "id": "goldman-sachs",
     "name": "Goldman Sachs",
     "group": "Tài chính & đầu tư",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Goldman_Sachs_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Goldman_Sachs_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/goldman-sachs.svg",
+      "tile": "logos/tai-chinh/goldman-sachs-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "morgan-stanley",
@@ -10938,22 +11218,36 @@
     "id": "moneygram",
     "name": "MoneyGram",
     "group": "Tài chính & đầu tư",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:MoneyGram_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:MoneyGram_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/moneygram.svg",
+      "tile": "logos/tai-chinh/moneygram-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "payoneer",
     "name": "Payoneer",
     "group": "Tài chính & đầu tư",
     "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Payoneer_logo.svg"
+    "notes": "No vector kept here: the Commons SVG holds its ring as a bitmap. The library tile is made from the 960 px thumbnail of https://commons.wikimedia.org/wiki/File:Payoneer_logo.svg"
   },
   {
     "id": "skrill",
     "name": "Skrill",
     "group": "Tài chính & đầu tư",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Skrill_logo_2025.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Skrill_logo_2025.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/skrill.svg",
+      "tile": "logos/tai-chinh/skrill-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "tradingview",
@@ -10973,36 +11267,71 @@
     "id": "nasdaq",
     "name": "Nasdaq",
     "group": "Tài chính & đầu tư",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:NASDAQ_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:NASDAQ_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/tai-chinh/nasdaq.svg",
+      "tile": "logos/tai-chinh/nasdaq-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "pfizer",
     "name": "Pfizer",
     "group": "Y tế & dược",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Pfizer_(2021).svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pfizer_(2021).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/pfizer.svg",
+      "tile": "logos/y-te/pfizer-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "astrazeneca",
     "name": "AstraZeneca",
     "group": "Y tế & dược",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Astrazeneca_text_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Astrazeneca_text_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/astrazeneca.svg",
+      "tile": "logos/y-te/astrazeneca-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "bayer",
     "name": "Bayer",
     "group": "Y tế & dược",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Logo_Bayer.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_Bayer.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/bayer.svg",
+      "tile": "logos/y-te/bayer-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "novartis",
     "name": "Novartis",
     "group": "Y tế & dược",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Novartis-Logo-2023.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Novartis-Logo-2023.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/novartis.svg",
+      "tile": "logos/y-te/novartis-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "gsk",
@@ -11036,15 +11365,29 @@
     "id": "johnson-and-johnson",
     "name": "Johnson & Johnson",
     "group": "Y tế & dược",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:JNJ_Logo_New.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:JNJ_Logo_New.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/johnson-and-johnson.svg",
+      "tile": "logos/y-te/johnson-and-johnson-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "abbott",
     "name": "Abbott",
     "group": "Y tế & dược",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Abbott_Laboratories_2025_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Abbott_Laboratories_2025_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/abbott.svg",
+      "tile": "logos/y-te/abbott-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "who",
@@ -11064,15 +11407,29 @@
     "id": "tp-link",
     "name": "TP-Link",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:TPLINK_Logo_2.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:TPLINK_Logo_2.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/tp-link.svg",
+      "tile": "logos/may-tinh/tp-link-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "msi",
     "name": "MSI",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Micro-Star_International_logo2020.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Micro-Star_International_logo2020.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/msi.svg",
+      "tile": "logos/may-tinh/msi-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "kingston",
@@ -11085,8 +11442,15 @@
     "id": "sandisk",
     "name": "SanDisk",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:SanDisk_2024_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:SanDisk_2024_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/sandisk.svg",
+      "tile": "logos/may-tinh/sandisk-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "western-digital",
@@ -11106,22 +11470,43 @@
     "id": "seagate",
     "name": "Seagate",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Seagate_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Seagate_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/seagate.svg",
+      "tile": "logos/may-tinh/seagate-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "corsair",
     "name": "Corsair",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Corsair_2020_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Corsair_2020_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/corsair.svg",
+      "tile": "logos/may-tinh/corsair-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "cooler-master",
     "name": "Cooler Master",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Cooler_Master_black_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cooler_Master_black_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/cooler-master.svg",
+      "tile": "logos/may-tinh/cooler-master-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "hyperx",
@@ -11155,15 +11540,29 @@
     "id": "nzxt",
     "name": "NZXT",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Logo_NZXT.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Logo_NZXT.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/nzxt.svg",
+      "tile": "logos/may-tinh/nzxt-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "synology",
     "name": "Synology",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Synology_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Synology_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/synology.svg",
+      "tile": "logos/may-tinh/synology-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "qnap",
@@ -11183,8 +11582,15 @@
     "id": "ubiquiti",
     "name": "Ubiquiti",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ubiquiti_Logo_2023.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ubiquiti_Logo_2023.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/ubiquiti.svg",
+      "tile": "logos/may-tinh/ubiquiti-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "mikrotik",
@@ -11204,22 +11610,43 @@
     "id": "wacom",
     "name": "Wacom",
     "group": "Máy tính & thiết bị",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wacom_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wacom_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/may-tinh/wacom.svg",
+      "tile": "logos/may-tinh/wacom-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "htc",
     "name": "HTC",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:HTC.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:HTC.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/htc.svg",
+      "tile": "logos/dien-tu/htc-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "zte",
     "name": "ZTE",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:ZTE-logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:ZTE-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/zte.svg",
+      "tile": "logos/dien-tu/zte-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "tecno",
@@ -11239,50 +11666,99 @@
     "id": "meizu",
     "name": "Meizu",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Meizu.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Meizu.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/meizu.svg",
+      "tile": "logos/dien-tu/meizu-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "epson",
     "name": "Epson",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Epson_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Epson_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/epson.svg",
+      "tile": "logos/dien-tu/epson-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "fujitsu",
     "name": "Fujitsu",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Fujitsu-Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fujitsu-Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/fujitsu.svg",
+      "tile": "logos/dien-tu/fujitsu-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "insta360",
     "name": "Insta360",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Insta360_logo_(transparent).svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Insta360_logo_(transparent).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/insta360.svg",
+      "tile": "logos/dien-tu/insta360-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "leica",
     "name": "Leica",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Leica_Camera.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Leica_Camera.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/leica.svg",
+      "tile": "logos/dien-tu/leica-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "kodak",
     "name": "Kodak",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Eastman_Kodak_Company_logo_(2016).svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Eastman_Kodak_Company_logo_(2016).svg",
+    "tile_background": "#FAB617",
+    "files": {
+      "logo": "logos/dien-tu/kodak.svg",
+      "tile": "logos/dien-tu/kodak-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on its own ground colour."
   },
   {
     "id": "sonos",
     "name": "Sonos",
     "group": "Điện tử & gia dụng",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Sonos_2015-Logo.png"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sonos_(Unternehmen)_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/sonos.svg",
+      "tile": "logos/dien-tu/sonos-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "bilibili",
@@ -11316,15 +11792,29 @@
     "id": "zhihu",
     "name": "Zhihu",
     "group": "Mạng xã hội & quảng cáo",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Zhihu_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zhihu_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/mang-xa-hoi/zhihu.svg",
+      "tile": "logos/mang-xa-hoi/zhihu-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "onlyfans",
     "name": "OnlyFans",
     "group": "Mạng xã hội & quảng cáo",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:OnlyFans_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:OnlyFans_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/mang-xa-hoi/onlyfans.svg",
+      "tile": "logos/mang-xa-hoi/onlyfans-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "webtoon",
@@ -11344,127 +11834,246 @@
     "id": "wattpad",
     "name": "Wattpad",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wattpad-logo-vector.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Wattpad-logo-vector.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/wattpad.svg",
+      "tile": "logos/giai-tri/wattpad-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "rockstar-games",
     "name": "Rockstar Games",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/rockstar-games.svg",
+      "tile": "logos/giai-tri/rockstar-games-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "ubisoft",
     "name": "Ubisoft",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ubisoft_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ubisoft_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/ubisoft.svg",
+      "tile": "logos/giai-tri/ubisoft-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "electronic-arts",
     "name": "Electronic Arts",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Electronic_Arts_2020.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Electronic_Arts_2020.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/electronic-arts.svg",
+      "tile": "logos/giai-tri/electronic-arts-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "valorant",
     "name": "VALORANT",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Valorant_logo_-_pink_color_version.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Valorant_logo_-_pink_color_version.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/valorant.svg",
+      "tile": "logos/giai-tri/valorant-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "league-of-legends",
     "name": "League of Legends",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:League_of_Legends_2019_vector.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:League_of_Legends_2019_vector.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/league-of-legends.svg",
+      "tile": "logos/giai-tri/league-of-legends-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "fortnite",
     "name": "Fortnite",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:FortniteLogo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:FortniteLogo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/fortnite.svg",
+      "tile": "logos/giai-tri/fortnite-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "fifa",
     "name": "FIFA",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:FIFA_logo_without_slogan.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:FIFA_logo_without_slogan.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/fifa.svg",
+      "tile": "logos/giai-tri/fifa-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "premier-league",
     "name": "Premier League",
     "group": "Giải trí",
     "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Pl-logo-light.svg"
+    "notes": "No vector kept here: Commons answers 404 for the original file (12/2026). The library tile is made from the 960 px thumbnail of https://commons.wikimedia.org/wiki/File:Pl-logo-light.svg"
   },
   {
     "id": "nba",
     "name": "NBA",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:National_Basketball_Association_logo_2017-present.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:National_Basketball_Association_logo_2017-present.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/nba.svg",
+      "tile": "logos/giai-tri/nba-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "ufc",
     "name": "UFC",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:UFC_Logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:UFC_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/ufc.svg",
+      "tile": "logos/giai-tri/ufc-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "pixar",
     "name": "Pixar",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Pixar_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pixar_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/pixar.svg",
+      "tile": "logos/giai-tri/pixar-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "warner-bros",
     "name": "Warner Bros.",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Warner_Bros_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Warner_Bros_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/warner-bros.svg",
+      "tile": "logos/giai-tri/warner-bros-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "nickelodeon",
     "name": "Nickelodeon",
     "group": "Giải trí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Nickelodeon_2023_logo_(alternative).svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nickelodeon_2023_logo_(alternative).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giai-tri/nickelodeon.svg",
+      "tile": "logos/giai-tri/nickelodeon-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "bbc",
     "name": "BBC",
     "group": "Báo chí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:BBC_Logo_2021.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:BBC_Logo_2021.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/bbc.svg",
+      "tile": "logos/bao-chi/bbc-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "cnn",
     "name": "CNN",
     "group": "Báo chí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:CNN.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:CNN.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/cnn.svg",
+      "tile": "logos/bao-chi/cnn-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "reuters",
     "name": "Reuters",
     "group": "Báo chí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Reuters_logo_2024.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Reuters_logo_2024.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/reuters.svg",
+      "tile": "logos/bao-chi/reuters-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "forbes",
     "name": "Forbes",
     "group": "Báo chí",
-    "status": "not_found",
-    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Forbes_logo.svg"
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Forbes_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/bao-chi/forbes.svg",
+      "tile": "logos/bao-chi/forbes-tile.svg"
+    },
+    "notes": "The Commons file, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted); shapes and colours as in the file. Tile: the logo on white."
   },
   {
     "id": "pubg-mobile",

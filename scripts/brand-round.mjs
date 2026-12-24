@@ -36,7 +36,7 @@ const EMBLEM = Object.fromEntries([
     honeywell western-union western-digital steelseries`).map((id) => [id, ["left"]]),
   ...words("masan masan-high-tech-materials allianz chase wattpad").map((id) => [id, ["right"]]),
   ...Object.entries({ gearvn: 0.33, elise: 0.343, "phu-quy": 0.255, vimc: 0.209, imexpharm: 0.37, lalamove: 0.3, vinrobotics: 0.302, vinai: 0.428, "delta-air-lines": 0.294 }).map(([id, x]) => [id, ["left", x]]),
-  ...Object.entries({ walmart: 0.676, tcbs: 0.731, "pacific-airlines": 0.762, "vietravel-airlines": 0.716, "singapore-airlines": 0.654, vdsc: 0.661, "bank-of-america": 0.738 }).map(([id, x]) => [id, ["right", x]]),
+  ...Object.entries({ walmart: 0.676, tcbs: 0.731, "pacific-airlines": 0.762, "vietravel-airlines": 0.716, "singapore-airlines": 0.654, vdsc: 0.661, "bank-of-america": 0.72 }).map(([id, x]) => [id, ["right", x]]),
 ]);
 // Marks whose box is the logo itself, not a ground for it.
 const KEEP_BOX = new Set(["youtube", "colgate", "rockstar-games"]);
