@@ -731,6 +731,21 @@
       }
     },
     {
+      "id": "affinity",
+      "name": "Affinity",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#211D1D",
+      "website": "https://www.affinity.studio/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/affinity.svg",
+        "round": "tech/affinity-round.svg"
+      }
+    },
+    {
       "id": "ai-rig-complex",
       "name": "AI Rig Complex",
       "aliases": [
@@ -2719,6 +2734,21 @@
         "mono": "tech/aws-sqs-mono.svg",
         "dark": "tech/aws-sqs-dark.svg",
         "round": "tech/aws-sqs-round.svg"
+      }
+    },
+    {
+      "id": "awwwards",
+      "name": "Awwwards",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://www.awwwards.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/awwwards.svg",
+        "round": "tech/awwwards-round.svg"
       }
     },
     {
@@ -5125,6 +5155,21 @@
       "files": {
         "icon": "tech/cilium.svg",
         "round": "tech/cilium-round.svg"
+      }
+    },
+    {
+      "id": "cinema-4d",
+      "name": "Cinema 4D",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#2B2CA3",
+      "website": "https://www.maxon.net/en/cinema-4d",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cinema-4d.svg",
+        "round": "tech/cinema-4d-round.svg"
       }
     },
     {
@@ -9805,6 +9850,21 @@
       }
     },
     {
+      "id": "gimp",
+      "name": "GIMP",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#8C8073",
+      "website": "https://gimp.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/gimp.svg",
+        "round": "tech/gimp-round.svg"
+      }
+    },
+    {
       "id": "gin",
       "name": "Gin",
       "aliases": [],
@@ -12746,6 +12806,21 @@
       }
     },
     {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://inkscape.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/inkscape.svg",
+        "round": "tech/inkscape-round.svg"
+      }
+    },
+    {
       "id": "insomnia",
       "name": "Insomnia",
       "aliases": [],
@@ -15456,6 +15531,23 @@
       }
     },
     {
+      "id": "magnific",
+      "name": "Magnific",
+      "aliases": [
+        "Freepik"
+      ],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://www.magnific.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/magnific.svg",
+        "round": "tech/magnific-round.svg"
+      }
+    },
+    {
       "id": "mailchimp",
       "name": "Mailchimp",
       "aliases": [],
@@ -15780,6 +15872,21 @@
         "icon": "tech/mastodon.svg",
         "mono": "tech/mastodon-mono.svg",
         "round": "tech/mastodon-round.svg"
+      }
+    },
+    {
+      "id": "material-design",
+      "name": "Material Design",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#00639B",
+      "website": "https://m3.material.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/material-design.svg",
+        "round": "tech/material-design-round.svg"
       }
     },
     {
@@ -19731,6 +19838,21 @@
       }
     },
     {
+      "id": "phosphor-icons",
+      "name": "Phosphor Icons",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://phosphoricons.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/phosphor-icons.svg",
+        "round": "tech/phosphor-icons-round.svg"
+      }
+    },
+    {
       "id": "photopea",
       "name": "Photopea",
       "aliases": [],
@@ -22187,6 +22309,21 @@
       }
     },
     {
+      "id": "rive",
+      "name": "Rive",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://rive.app/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/rive.svg",
+        "round": "tech/rive-round.svg"
+      }
+    },
+    {
       "id": "river",
       "name": "River",
       "aliases": [],
@@ -23388,6 +23525,21 @@
         "icon": "tech/sketch.svg",
         "mono": "tech/sketch-mono.svg",
         "round": "tech/sketch-round.svg"
+      }
+    },
+    {
+      "id": "sketchup",
+      "name": "SketchUp",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#0063A3",
+      "website": "https://sketchup.trimble.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/sketchup.svg",
+        "round": "tech/sketchup-round.svg"
       }
     },
     {
