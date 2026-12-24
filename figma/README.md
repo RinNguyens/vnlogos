@@ -25,6 +25,6 @@ is inserted there).
 ## Publish (the owner, once)
 
 Plugins → Development → vnlogos → Publish. Figma fills in `"id"` in `manifest.json`: commit it.
-Name "vnlogos", tagline "Vietnamese logos and icons: banks, brands, dishes, places", the drum as the
+Name "vnlogos", tagline "Logos from Vietnam and the world: banks, brands, tech, dishes, places", the drum as the
 icon, a cover from the site's share image, and the trademark note from `/legal/` in the description.
 Network access is limited to vnlogos.com, which the review asks about.

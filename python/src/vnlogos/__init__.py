@@ -1,4 +1,4 @@
-"""Vietnamese logos, dishes, line icons, tech logos and merchant statement matching."""
+"""Vietnamese and international logos, dishes, line icons, tech logos and merchant statement matching."""
 
 import base64
 import json

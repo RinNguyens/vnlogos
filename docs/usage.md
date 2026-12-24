@@ -75,7 +75,7 @@ Brand components draw a square tile (`size`, `radius`); bank components draw the
 | `vnlogos/{brands,banks,dishes,lines,tech}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |
 | `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI, one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac`, `techPython`, `techPythonMono` |
 | `vnlogos/vietqr` | VietQR transfer codes: `vietqr`, `parseVietqr`, `bankForVietqr`, `BIN`, `crc16`; see [VietQR](vietqr.md) |
-| `vnlogos/meta.json` | All the data as JSON |
+| `vnlogos/meta.json` | All the data as JSON, with the [ecosystems](collections.md#ecosystems--hệ-sinh-thái) in `groups` |
 | `vnlogos/iconify` | The line icons as an Iconify icon set, prefix `vnlogos-lines` (also at `vnlogos/iconify/vnlogos-lines.json`) |
 
 ESM, CommonJS and TypeScript types, Node 18+. React, Vue and Svelte are optional peers; the Svelte components ship as `.svelte` files your app compiles. Import single modules from `vnlogos/inline`: all of it together is about 23 MB.

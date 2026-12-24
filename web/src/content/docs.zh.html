@@ -415,7 +415,7 @@ lines.filter((l) =&gt; l.province === "ha-noi").length;
     <p>在 Web 上，<code>LineIcon</code> 通过 CSS 遮罩绘制文件：<code>size</code> 默认为 24，<code>color</code> 默认为文字颜色。要修改描边宽度，请内联 SVG（Python 中用 <code>inline_svg()</code>）并设置 <code>stroke-width</code>。在 Swift 和 Compose 中，图标是路径，所以 <code>LineIcon</code> 接受 <code>strokeWidth</code>。少数 id 同时也是菜品（<code>bun-bo-hue</code>、<code>mi-quang</code>）：除非你加上 <code>--lines</code>，否则 CLI 给出的是菜品，shadcn 项则以 <code>-icon</code> 结尾。这些图标为 vnlogos 绘制，采用 MIT 许可。</p>
 
     <h2 id="tech">技术 Logo</h2>
-    <p>1,000 多个编程语言、框架、数据库、云服务、开发工具和软件公司的 Logo，自成一套，与越南品牌分开。每个都有彩色版本（<code>tech/&lt;id&gt;.svg</code>），很多还有单色版本（<code>-mono</code>）或用于深色背景的版本（<code>-dark</code>）。</p>
+    <p>{{TECH}} 个编程语言、框架、数据库、云服务、开发工具、软件公司和 Web3 项目的 Logo，自成一套，与品牌分开。每个都有彩色版本（<code>tech/&lt;id&gt;.svg</code>），很多还有单色版本（<code>-mono</code>）或用于深色背景的版本（<code>-dark</code>）。</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
 npx vnlogos list --tech docker</pre>
     <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>分组 slug，例如 <code>languages</code> 或 <code>databases</code>；<code>techCategories</code> 列出它们及其名称。</td></tr>
         <tr><td><code>hex</code></td><td>品牌色，或 <code>null</code>。</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>官方网站和品牌规范（如果有）。</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG 文件；只有 <code>icon</code> 一定存在。缺少的版本会退回到彩色版本。</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG 文件；<code>icon</code> 和 <code>round</code>（白色圆底上的标志，512 × 512）一定存在。缺少的版本会退回到彩色版本。</td></tr>
       </tbody>
     </table>
     <p>技术 Logo 的 id 与银行和品牌共用同一个 id 空间，所以 Go 语言是 <code>golang</code>（<code>go</code> 是 GO! 超市）。在内联导入中，它们以 <code>tech</code> 开头：<code>techPython</code>、<code>techGithubMono</code>。Swift 有 <code>TechLogo("swift")</code>，Kotlin 有 <code>TechLogo("kotlin")</code>；Python 有 <code>get_tech()</code> 和 <code>tech()</code>。这些 Logo 是其所有者的商标，不附带任何许可；请遵守各所有者的规范。</p>
@@ -449,7 +449,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <p>没有构建步骤？从 jsDelivr 链接文件，并固定到某个版本：</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
-    <p>所有数据合为一个 JSON 文件：<code>{{CDN}}/dist/meta.json</code>。</p>
+    <p>所有数据合为一个 JSON 文件：<code>{{CDN}}/dist/meta.json</code>。<a href="../groups/">vnlogos.com/groups</a> 上的生态系统在 <code>groups</code> 里：母公司及其成员的 id。</p>
 
     <h2 id="strip">支付 Logo 条图片</h2>
     <p>适用于 Haravan、Sapo、WordPress 或 Shopify 上能粘贴 HTML 但不能安装包的店铺：一个图片地址就能画出一条“我们接受”的银行、电子钱包和银行卡 Logo 条，所有 Logo 都在 SVG 内部。在<a href="../payments/">支付 Logo 条生成器</a>上制作一条，它会帮你写好代码。</p>

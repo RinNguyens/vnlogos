@@ -42,7 +42,8 @@ const n = (x) => x.toLocaleString("en-US");
 const catSlug = (c) => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function llmsTxt({ site, meta, heritage, thin }) {
-  const { banks, brands, dishes, lines, tech, techCategories, version, address } = meta;
+  const { banks, brands, dishes, lines, tech, techCategories, groups: ecosystems, version, address } = meta;
+  const web3 = tech.filter((l) => l.categories.includes("web3")).length;
   const tet = lines.filter((l) => l.province === "tet-dinh-mui").length;
   const provinces = new Map(lines.filter((l) => l.region !== "ca-nuoc").map((l) => [l.province, l.provinceName]));
   const cats = [...new Set(brands.map((b) => b.category))];
@@ -54,9 +55,9 @@ export function llmsTxt({ site, meta, heritage, thin }) {
 
   const head = `# vnlogos
 
-> vnlogos is an open library of Vietnamese logos and icons for developers: ${banks.length} bank and e-wallet logos (every entry on the VietQR list, each with a wordmark and a round icon), ${brands.length} logos of the merchant brands people see on Vietnamese card statements, ${dishes.length} Vietnamese dishes, ${n(lines.length)} line icons of the landmarks, festivals, crafts and food of ${provinces.size} of Vietnam's ${address.provinces.length} provinces, and ${n(tech.length)} logos of programming languages, frameworks and dev tools. It ships SVG and PNG files, the data as JSON (brand colours, the spellings banks print on statements, NAPAS BINs), React, Vue and Svelte components, a CLI, an MCP server, and Swift, Android and Python packages, with no dependencies.
+> vnlogos is an open library of logos and icons for developers, from Vietnam and the world: ${banks.length} bank and e-wallet logos (every entry on the VietQR list, each with a wordmark and a round icon), ${brands.length} logos of the merchant brands people see on Vietnamese card statements (${brands.filter((b) => !b.global).length} Vietnamese, ${brands.filter((b) => b.global).length} international), ${dishes.length} Vietnamese dishes, ${n(lines.length)} line icons of the landmarks, festivals, crafts and food of ${provinces.size} of Vietnam's ${address.provinces.length} provinces, and ${n(tech.length)} logos of programming languages, frameworks, dev tools and Web3 (${web3} of them). It ships SVG and PNG files, the data as JSON (brand colours, the spellings banks print on statements, NAPAS BINs), React, Vue and Svelte components, a CLI, an MCP server, and Swift, Android and Python packages, with no dependencies.
 
-Tiếng Việt: vnlogos là thư viện mở logo ngân hàng, thương hiệu, món ăn ba miền, line icon văn hoá các tỉnh, thành Việt Nam và logo công nghệ cho lập trình viên. Mọi trang đều có bản tiếng Việt dưới ${site}vi/.
+Tiếng Việt: vnlogos là thư viện mở logo ngân hàng, thương hiệu Việt và quốc tế, món ăn ba miền, line icon văn hoá các tỉnh, thành Việt Nam, logo công nghệ và Web3 cho lập trình viên. Mọi trang đều có bản tiếng Việt dưới ${site}vi/.
 
 Worth knowing before answering about vnlogos or writing code with it:
 
@@ -100,6 +101,8 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [All logos](${site}): search every bank, brand, dish, line icon and tech logo, accents optional
 - [Line icons](${site}icons/): ${n(lines.length)} icons by province, ${site}icons/province/<province>/ for each province (e.g. ${site}icons/province/ninh-binh/), ${site}icons/<id>/ for each icon
 - [Tech logos](${site}#logos?cat=Tech): ${n(tech.length)} logos in ${techCategories.length} groups, ${site}tech/category/<group>/ for each group (e.g. ${site}tech/category/frameworks/), ${site}tech/<id>/ for each logo
+- [Web3 logos](${site}tech/category/web3/): ${web3} coins, chains, wallets, exchanges and tools
+- [Ecosystems](${site}groups/): ${ecosystems.length} groups with the companies and brands under them, ${site}group/<id>/ for a Vietnamese group (e.g. ${site}group/masan/), ${site}tech/group/<id>/ for a tech company (e.g. ${site}tech/group/google/); in meta.json as \`groups\`
 - A page per bank, brand and dish: ${site}logo/<id>/, with its colours, files, SVG and code to copy
 - By group: ${catLinks.join(", ")}
 
@@ -118,7 +121,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [Open numbers](${site}open/): page views, downloads and GitHub stars, updated daily
 - [License](${site}license/) and [trademarks](https://github.com/RinNguyens/vnlogos/blob/main/TRADEMARKS.md): what the MIT license covers and what it does not
 - [Contributing](${site}contributing/): how to add a logo, official sources only
-- [Privacy](${site}privacy/): no cookies or ads; what is counted
+- [Privacy](${site}privacy/): what is counted, without cookies, and what the banner ads load
 `;
 
   // ---- The catalogue, for llms-full.txt

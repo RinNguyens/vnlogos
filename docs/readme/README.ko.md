@@ -9,9 +9,9 @@
 
 <h1 align="center">vnlogos</h1>
 
-<h3 align="center">앱에 바로 쓰는 베트남 로고와 아이콘</h3>
+<h3 align="center">앱에 바로 쓰는 베트남과 세계의 로고</h3>
 
-<p align="center">은행·브랜드 로고, 음식, 모든 성의 라인 아이콘, 기술 로고를 React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI, MCP로 제공합니다. 무료 오픈 소스입니다.</p>
+<p align="center">베트남과 글로벌 브랜드, 은행, 음식, 모든 성의 라인 아이콘, 기술 및 Web3 로고를 React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI, MCP로 제공합니다. 무료 오픈 소스입니다.</p>
 
 <p align="center"><sub><a href="https://vnlogos.com/ko/"><b>로고 둘러보기</b></a> · <a href="https://vnlogos.com/ko/icons/">라인 아이콘</a> · <a href="https://vnlogos.com/ko/heritage/">헤리티지</a> · <a href="https://vnlogos.com/ko/docs/">문서</a> · <a href="#빠른-시작">빠른 시작</a> · <a href="#패키지">패키지</a> · <a href="#확장">확장</a> · <a href="#cdn과-api">CDN과 API</a> · <a href="#기여하기">기여하기</a> · <a href="#후원">후원</a></sub></p>
 
@@ -76,7 +76,7 @@
 
 ## 왜 vnlogos인가
 
-베트남 로고는 앱에서 바로 쓸 수 있는 형태로 구하기 어렵습니다. 은행 워드마크는 연차 보고서에, 브랜드 타일은 보도 자료 키트에 흩어져 있고, phở나 Khuê Văn Các을 24 px 아이콘으로 그려 둔 사람은 없습니다. **vnlogos**는 이것들을 하나의 오픈 라이브러리에 모았습니다. 베트남 카드 명세서에 찍히는 로고와 그에 딸린 데이터(브랜드 색상, 은행이 찍는 표기, `POS GS25 HCM`을 GS25로 바꿔 주는 매칭기), 그리고 이 라이브러리를 위해 손으로 그린 음식과 라인 아이콘이 들어 있습니다.
+베트남 로고는 앱에서 바로 쓸 수 있는 형태로 구하기 어렵습니다. 은행 워드마크는 연차 보고서에, 브랜드 타일은 보도 자료 키트에 흩어져 있고, phở나 Khuê Văn Các을 24 px 아이콘으로 그려 둔 사람은 없습니다. **vnlogos**는 이것들을 하나의 오픈 라이브러리에 모았습니다. 베트남 카드 명세서에 찍히는 로고와 그에 딸린 데이터(브랜드 색상, 은행이 찍는 표기, `POS GS25 HCM`을 GS25로 바꿔 주는 매칭기), 그리고 이 라이브러리를 위해 손으로 그린 음식과 라인 아이콘이 들어 있습니다. 베트남에서 흔히 보는 글로벌 브랜드와 개발자가 자주 찾는 로고(언어, 프레임워크, 클라우드, AI, Web3)도 함께 있습니다.
 
 <table>
   <tr>
@@ -93,10 +93,11 @@
 | 컬렉션 | 개수 | 내용 | 라이선스 |
 | --- | ---: | --- | --- |
 | [은행](https://vnlogos.com/ko/category/banks/) | <!-- n:banks -->78<!-- /n --> | 워드마크(은행이 공개한 경우 SVG)와 단색 마스크, VietQR용 NAPAS BIN | 각 은행의 상표 |
-| [브랜드](https://vnlogos.com/ko/logos/) | <!-- n:brands -->719<!-- /n --> | 브랜드 색상 위의 512 px 정사각형 타일. <!-- n:categories -->46<!-- /n -->개 카테고리, 색상과 명세서 표기 포함. 베트남 브랜드와 [베트남에서 판매되는 해외 브랜드](https://vnlogos.com/ko/logos/global/) | 각 브랜드의 상표 |
+| [브랜드](https://vnlogos.com/ko/logos/) | <!-- n:brands -->719<!-- /n --> | 브랜드 색상 위의 512 px 정사각형 타일. <!-- n:categories -->46<!-- /n -->개 카테고리, 색상과 명세서 표기 포함. 베트남 브랜드 <!-- n:vn -->600<!-- /n -->개와 [베트남에서 판매되는 해외 브랜드](https://vnlogos.com/ko/logos/global/) <!-- n:global -->119<!-- /n -->개 | 각 브랜드의 상표 |
 | [음식](https://vnlogos.com/ko/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 아이콘과 음식 이름·고향이 적힌 원형 인장. 지역마다 12개 이상 | MIT, vnlogos를 위해 그림 |
 | [라인 아이콘](https://vnlogos.com/ko/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor`를 쓰는 24 px SVG. 31개 성마다 16개 이상, Tết 세트, 악기 12종. Iconify 세트로도 제공 | MIT, vnlogos를 위해 그림 |
-| [기술 로고](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | 컬러 SVG. 대부분은 단색 버전도, 일부는 어두운 배경용 버전도 있음. 29개 그룹 | 각 회사나 프로젝트의 상표 |
+| [기술 로고](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | 컬러 SVG. 대부분은 단색 버전도, 일부는 어두운 배경용 버전도 있음. 29개 그룹, 그중 [Web3](https://vnlogos.com/tech/category/web3/) <!-- n:web3 -->572<!-- /n -->개 | 각 회사나 프로젝트의 상표 |
+| [생태계](https://vnlogos.com/ko/groups/) | <!-- n:groups -->57<!-- /n --> | 한 그룹과 그 아래의 회사 및 브랜드: 베트남 그룹과 은행, 그리고 Google부터 xAI까지의 기술 기업 | 위의 각 로고와 같음 |
 | [헤리티지](https://vnlogos.com/ko/heritage/) | 31개 팩 | 성별 풀컬러 일러스트 아이콘과 인장. 유료 컬렉션이며 이 저장소에는 없음 | 상업용 라이선스 |
 
 컬렉션별 전체 로고는 [docs/gallery.md](../gallery.md)에, 각 컬렉션을 그리는 방식과 쓰는 법은 [docs/collections.md](../collections.md)에 있습니다.
@@ -203,7 +204,7 @@ HTML을 붙여 넣는 쇼핑몰이라면 결제 스트립을 이미지 하나로
 
 ## 후원
 
-vnlogos는 무료이며 광고가 없습니다. 라인 아이콘과 음식은 모두 손으로 그립니다. 후원금은 더 많은 그림과 로고, 그리고 데이터를 정확하게 유지하는 시간에 쓰입니다. 후원 방법과 무료로 돕는 방법(스타, 공유, 로고 요청)은 [vnlogos.com/sponsor](https://vnlogos.com/ko/sponsor/)에 있습니다.
+vnlogos는 무료입니다. 패키지에는 광고도 추적도 없으며, 웹사이트에는 후원 카드가 있고 가끔 배너 광고가 표시됩니다. 라인 아이콘과 음식은 모두 손으로 그립니다. 후원금은 더 많은 그림과 로고, 그리고 데이터를 정확하게 유지하는 시간에 쓰입니다. 후원 방법과 무료로 돕는 방법(스타, 공유, 로고 요청)은 [vnlogos.com/sponsor](https://vnlogos.com/ko/sponsor/)에 있습니다.
 
 <a href="https://vnlogos.com/ko/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos 후원사"></a>
 
@@ -224,7 +225,7 @@ vnlogos는 무료이며 광고가 없습니다. 라인 아이콘과 음식은 �
 
 ---
 
-<p align="center"><b>앱에 바로 쓰는 베트남 로고와 아이콘</b><br><sub>베트남에서, 로고 하나씩 만들어 갑니다.</sub></p>
+<p align="center"><b>앱에 바로 쓰는 베트남과 세계의 로고</b><br><sub>베트남에서, 로고 하나씩 만들어 갑니다.</sub></p>
 
 <p align="center">
   <a href="https://vnlogos.com/ko/">vnlogos.com</a> &nbsp;&bull;&nbsp;

@@ -1,7 +1,7 @@
 {
   "name": "vnlogos",
   "displayName": "vnlogos — Vietnamese Logos",
-  "description": "Completion and previews for vnlogos ids: Vietnamese bank, brand and dish logos, line icons of every province and tech logos, in React, Vue, Svelte and HTML.",
+  "description": "Completion and previews for vnlogos ids: bank, brand and dish logos from Vietnam and the world, line icons of every province, and tech and Web3 logos, in React, Vue, Svelte and HTML.",
   "version": "0.1.0",
   "publisher": "rinnguyens",
   "license": "MIT",

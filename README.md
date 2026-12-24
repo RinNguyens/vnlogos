@@ -9,9 +9,9 @@
 
 <h1 align="center">vnlogos</h1>
 
-<h3 align="center">Vietnamese logos and icons, ready for your app</h3>
+<h3 align="center">Logos from Vietnam and the world, ready for your app</h3>
 
-<p align="center">Bank and brand logos, dishes and line icons of every province, plus tech logos. As React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI or MCP. Free and open source.</p>
+<p align="center">Vietnamese and global brands, banks, dishes and line icons of every province, plus tech and Web3 logos. As React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI or MCP. Free and open source.</p>
 
 <p align="center"><sub><a href="https://vnlogos.com/"><b>Browse logos</b></a> · <a href="https://vnlogos.com/icons/">Line icons</a> · <a href="https://vnlogos.com/heritage/">Heritage</a> · <a href="https://vnlogos.com/docs/">Docs</a> · <a href="#quick-start">Quick start</a> · <a href="#packages">Packages</a> · <a href="#extensions">Extensions</a> · <a href="#cdn-and-api">CDN and API</a> · <a href="#contributing">Contribute</a> · <a href="#support">Support</a></sub></p>
 
@@ -76,7 +76,7 @@
 
 ## Why vnlogos
 
-Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit in annual reports, brand tiles in press kits, and nobody draws phở or Khuê Văn Các as a 24 px icon. **vnlogos** puts them in one open library: the logos people see on Vietnamese card statements, with the data around them (brand colours, the spellings banks print, a matcher that turns `POS GS25 HCM` into GS25), and dishes and line icons drawn for it by hand.
+Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit in annual reports, brand tiles in press kits, and nobody draws phở or Khuê Văn Các as a 24 px icon. **vnlogos** puts them in one open library: the logos people see on Vietnamese card statements, with the data around them (brand colours, the spellings banks print, a matcher that turns `POS GS25 HCM` into GS25), and dishes and line icons drawn for it by hand. Beside them stand the global brands people meet in Vietnam, and the logos developers reach for: languages, frameworks, cloud, AI and Web3.
 
 <table>
   <tr>
@@ -93,10 +93,11 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
 | Collection | Count | What you get | License |
 | --- | ---: | --- | --- |
 | [Banks](https://vnlogos.com/category/banks/) | <!-- n:banks -->78<!-- /n --> | Wordmark, SVG where the bank publishes one, plus a one-colour mask; NAPAS BIN for VietQR | Trademark of each bank |
-| [Brands](https://vnlogos.com/logos/) | <!-- n:brands -->719<!-- /n --> | 512 px square tile on the brand colour, in <!-- n:categories -->46<!-- /n --> categories, with colours and statement spellings; Vietnamese brands and the [international ones sold here](https://vnlogos.com/logos/global/) | Trademark of each brand |
+| [Brands](https://vnlogos.com/logos/) | <!-- n:brands -->719<!-- /n --> | 512 px square tile on the brand colour, in <!-- n:categories -->46<!-- /n --> categories, with colours and statement spellings; <!-- n:vn -->600<!-- /n --> Vietnamese brands and <!-- n:global -->119<!-- /n --> [international ones sold here](https://vnlogos.com/logos/global/) | Trademark of each brand |
 | [Dishes](https://vnlogos.com/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG icon and round seal with the dish's name and hometown, 12 or more per region | MIT, drawn for vnlogos |
 | [Line icons](https://vnlogos.com/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG in `currentColor`, 16 or more for each of 31 provinces, a Tết set and 12 instruments; also an Iconify set | MIT, drawn for vnlogos |
-| [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | SVG in colour, most also in one colour, some for dark backgrounds, in 29 groups | Trademark of each company or project |
+| [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | SVG in colour, most also in one colour, some for dark backgrounds, in 29 groups, <!-- n:web3 -->572<!-- /n --> of them [Web3](https://vnlogos.com/tech/category/web3/) | Trademark of each company or project |
+| [Ecosystems](https://vnlogos.com/groups/) | <!-- n:groups -->57<!-- /n --> | A group and the companies and brands under it: Vietnamese groups and banks, and tech companies from Google to xAI | As each logo above |
 | [Heritage](https://vnlogos.com/heritage/) | 31 packs | Full-colour illustrated icons and seals of each province, a paid collection, not in this repository | Commercial licence |
 
 Every collection, with all its logos: [docs/gallery.md](docs/gallery.md). How each one is drawn and used: [docs/collections.md](docs/collections.md).
@@ -203,7 +204,7 @@ New banks, brands and better files are welcome. Add the file and its entry in `d
 
 ## Support
 
-vnlogos is free and has no ads. Every line icon and dish is drawn by hand; support pays for more of them, more logos and the time to keep the data right. The ways to give, and the free ways to help (a star, a share, a logo request), are on [vnlogos.com/sponsor](https://vnlogos.com/sponsor/).
+vnlogos is free. The package has no ads and no tracking; the website carries sponsor cards and, at times, a banner ad. Every line icon and dish is drawn by hand; support pays for more of them, more logos and the time to keep the data right. The ways to give, and the free ways to help (a star, a share, a logo request), are on [vnlogos.com/sponsor](https://vnlogos.com/sponsor/).
 
 <a href="https://vnlogos.com/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos sponsors"></a>
 
@@ -224,7 +225,7 @@ Every bank, brand and tech logo is a trademark of its owner, shown only to ident
 
 ---
 
-<p align="center"><b>Vietnamese logos and icons, ready for your app</b><br><sub>Made in Vietnam, one logo at a time.</sub></p>
+<p align="center"><b>Logos from Vietnam and the world, ready for your app</b><br><sub>Made in Vietnam, one logo at a time.</sub></p>
 
 <p align="center">
   <a href="https://vnlogos.com/">vnlogos.com</a> &nbsp;&bull;&nbsp;

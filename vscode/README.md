@@ -1,6 +1,6 @@
 # vnlogos for VS Code and Cursor
 
-Ids for [vnlogos](https://vnlogos.com) where you write them: logos of Vietnamese banks, everyday brands and famous dishes, line icons of places and culture in every province, and logos of programming languages, frameworks and dev tools.
+Ids for [vnlogos](https://vnlogos.com) where you write them: logos of Vietnamese banks, Vietnamese and international brands and famous dishes, line icons of places and culture in every province, and tech and Web3 logos.
 
 <!-- GIF: a short screen recording goes here before the first release (completion in <BankLogo bank="…">, a hover, Insert Logo…). Put it at https://vnlogos.com/… or in the repository and link it with an absolute https URL; the Marketplace does not take relative or SVG images. -->
 

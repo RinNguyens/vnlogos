@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vnlogos"
 dynamic = ["version"]
-description = "Vietnamese bank and merchant logos, dishes, line icons and statement matching"
+description = "Logos from Vietnam and the world: banks, brands, dishes, line icons, tech and Web3, with statement matching"
 readme = "python/README.md"
 requires-python = ">=3.10"
 license = "MIT"

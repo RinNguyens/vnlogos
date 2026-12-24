@@ -53,7 +53,7 @@ publishing {
       afterEvaluate { from(components["release"]) }
       pom {
         name.set("vnlogos")
-        description.set("Logos of Vietnamese banks and brands, dishes and line icons of every province, for Jetpack Compose.")
+        description.set("Logos from Vietnam and the world: banks, brands, dishes, line icons of every province, tech and Web3, for Jetpack Compose.")
         url.set("https://vnlogos.com")
         licenses { license { name.set("MIT (code, data, dishes, line icons); bank and brand logos are trademarks of their owners") } }
       }

@@ -9,9 +9,9 @@
 
 <h1 align="center">vnlogos</h1>
 
-<h3 align="center">Logo và icon Việt Nam, sẵn sàng cho app của bạn</h3>
+<h3 align="center">Logo Việt Nam và thế giới, sẵn sàng cho app của bạn</h3>
 
-<p align="center">Logo ngân hàng và thương hiệu, món ăn và line icon của mọi tỉnh, thành, cùng logo công nghệ. Dùng qua React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI hoặc MCP. Miễn phí và mã nguồn mở.</p>
+<p align="center">Logo thương hiệu Việt và quốc tế, ngân hàng, món ăn và line icon của mọi tỉnh, thành, cùng logo công nghệ và Web3. Dùng qua React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI hoặc MCP. Miễn phí và mã nguồn mở.</p>
 
 <p align="center"><sub><a href="https://vnlogos.com/vi/"><b>Xem logo</b></a> · <a href="https://vnlogos.com/vi/icons/">Line icon</a> · <a href="https://vnlogos.com/vi/heritage/">Di sản</a> · <a href="https://vnlogos.com/vi/docs/">Tài liệu</a> · <a href="#bắt-đầu-nhanh">Bắt đầu nhanh</a> · <a href="#các-gói">Các gói</a> · <a href="#tiện-ích-mở-rộng">Tiện ích mở rộng</a> · <a href="#cdn-và-api">CDN và API</a> · <a href="#đóng-góp">Đóng góp</a> · <a href="#ủng-hộ">Ủng hộ</a></sub></p>
 
@@ -76,7 +76,7 @@
 
 ## Vì sao có vnlogos
 
-Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, bộ khớp biến `POS GS25 HCM` thành GS25), cùng món ăn và line icon vẽ tay riêng cho thư viện.
+Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, bộ khớp biến `POS GS25 HCM` thành GS25), cùng món ăn và line icon vẽ tay riêng cho thư viện. Bên cạnh đó là các thương hiệu quốc tế quen thuộc ở Việt Nam, và những logo dân lập trình hay dùng: ngôn ngữ, framework, cloud, AI và Web3.
 
 <table>
   <tr>
@@ -93,10 +93,11 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
 | Bộ sưu tập | Số lượng | Bạn nhận được | Giấy phép |
 | --- | ---: | --- | --- |
 | [Ngân hàng](https://vnlogos.com/vi/category/banks/) | <!-- n:banks -->78<!-- /n --> | Logo chữ, bản SVG nếu ngân hàng có công bố, kèm bản mask một màu; mã BIN NAPAS cho VietQR | Nhãn hiệu của từng ngân hàng |
-| [Thương hiệu](https://vnlogos.com/vi/logos/) | <!-- n:brands -->719<!-- /n --> | Logo vuông 512 px trên nền màu thương hiệu, chia thành <!-- n:categories -->46<!-- /n --> nhóm, kèm màu và cách in trên sao kê; gồm thương hiệu Việt và [thương hiệu quốc tế có bán ở Việt Nam](https://vnlogos.com/vi/logos/global/) | Nhãn hiệu của từng thương hiệu |
+| [Thương hiệu](https://vnlogos.com/vi/logos/) | <!-- n:brands -->719<!-- /n --> | Logo vuông 512 px trên nền màu thương hiệu, chia thành <!-- n:categories -->46<!-- /n --> nhóm, kèm màu và cách in trên sao kê; gồm <!-- n:vn -->600<!-- /n --> thương hiệu Việt và <!-- n:global -->119<!-- /n --> [thương hiệu quốc tế có bán ở Việt Nam](https://vnlogos.com/vi/logos/global/) | Nhãn hiệu của từng thương hiệu |
 | [Món ăn](https://vnlogos.com/vi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icon SVG và con dấu tròn ghi tên món và quê của món, mỗi miền từ 12 món trở lên | MIT, vẽ riêng cho vnlogos |
 | [Line icon](https://vnlogos.com/vi/icons/) | <!-- n:lines -->525<!-- /n --> | SVG 24 px dùng `currentColor`, mỗi tỉnh, thành trong 31 tỉnh, thành có từ 16 icon trở lên, thêm bộ Tết và 12 nhạc cụ; có cả bản Iconify | MIT, vẽ riêng cho vnlogos |
-| [Logo công nghệ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1.629<!-- /n --> | SVG màu, phần lớn có bản một màu, một số có bản cho nền tối, chia thành 29 nhóm | Nhãn hiệu của từng công ty hoặc dự án |
+| [Logo công nghệ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1.629<!-- /n --> | SVG màu, phần lớn có bản một màu, một số có bản cho nền tối, chia thành 29 nhóm, trong đó có <!-- n:web3 -->572<!-- /n --> logo [Web3](https://vnlogos.com/vi/tech/category/web3/) | Nhãn hiệu của từng công ty hoặc dự án |
+| [Hệ sinh thái](https://vnlogos.com/vi/groups/) | <!-- n:groups -->57<!-- /n --> | Một tập đoàn cùng các công ty, thương hiệu bên dưới: tập đoàn và ngân hàng Việt Nam, và các hãng công nghệ từ Google đến xAI | Theo từng logo ở trên |
 | [Di sản](https://vnlogos.com/vi/heritage/) | 31 bộ | Icon minh hoạ và con dấu đủ màu của từng tỉnh, là bộ trả phí, không nằm trong repo này | Giấy phép thương mại |
 
 Mọi bộ sưu tập kèm đầy đủ logo: [docs/gallery.md](../gallery.md). Cách vẽ và cách dùng từng bộ: [docs/collections.md](../collections.md).
@@ -203,7 +204,7 @@ Rất hoan nghênh bạn thêm ngân hàng, thương hiệu mới hoặc gửi f
 
 ## Ủng hộ
 
-vnlogos miễn phí và không có quảng cáo. Mọi line icon và món ăn đều được vẽ tay; tiền ủng hộ dùng để vẽ thêm hình, thêm logo và có thời gian giữ dữ liệu luôn đúng. Các cách ủng hộ, và cả những cách giúp không tốn tiền (thả sao, chia sẻ, gửi yêu cầu logo), đều có ở [vnlogos.com/sponsor](https://vnlogos.com/vi/sponsor/).
+vnlogos miễn phí. Gói cài đặt không có quảng cáo hay theo dõi; website có thẻ tài trợ và đôi khi có một banner quảng cáo. Mọi line icon và món ăn đều được vẽ tay; tiền ủng hộ dùng để vẽ thêm hình, thêm logo và có thời gian giữ dữ liệu luôn đúng. Các cách ủng hộ, và cả những cách giúp không tốn tiền (thả sao, chia sẻ, gửi yêu cầu logo), đều có ở [vnlogos.com/sponsor](https://vnlogos.com/vi/sponsor/).
 
 <a href="https://vnlogos.com/vi/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Nhà tài trợ vnlogos"></a>
 
@@ -224,7 +225,7 @@ Mọi logo ngân hàng, thương hiệu và công nghệ là nhãn hiệu của 
 
 ---
 
-<p align="center"><b>Logo và icon Việt Nam, sẵn sàng cho app của bạn</b><br><sub>Làm ở Việt Nam, từng logo một.</sub></p>
+<p align="center"><b>Logo Việt Nam và thế giới, sẵn sàng cho app của bạn</b><br><sub>Làm ở Việt Nam, từng logo một.</sub></p>
 
 <p align="center">
   <a href="https://vnlogos.com/vi/">vnlogos.com</a> &nbsp;&bull;&nbsp;

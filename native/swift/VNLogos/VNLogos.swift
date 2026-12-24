@@ -1,6 +1,6 @@
 import Foundation
 
-/// Logos of Vietnamese banks and brands, dishes and line icons, and tech logos, from vnlogos.
+/// Logos of banks and brands, Vietnamese and international, dishes, line icons and tech logos, from vnlogos.
 ///
 ///     VNLogos.brand("gs25")?.background        // "#0A8FD1"
 ///     VNLogos.matchBrand("POS GS25 HCM")?.id    // "gs25"

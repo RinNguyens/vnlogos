@@ -6,8 +6,10 @@ What [vnlogos.com](https://vnlogos.com/) has, and the paid Heritage packs.
 
 **[vnlogos.com](https://vnlogos.com/)** is the home of the library, in English, [Vietnamese](https://vnlogos.com/vi/), [Korean](https://vnlogos.com/ko/), [Japanese](https://vnlogos.com/ja/), [Chinese](https://vnlogos.com/zh/), [French](https://vnlogos.com/fr/) and [Hindi](https://vnlogos.com/hi/) (the tech logos in English and Vietnamese):
 
-- a home page with search and the install command for npm, pnpm, yarn or bun, one click to copy;
-- every logo, dish and line icon in one searchable grid, with the tech logos under their own Tech chip, of equal cards, seven to a row and split into pages, with accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>);
+- a home page that opens on the Ngọc Lũ drum with the install command for npm, pnpm, yarn or bun, one click to copy, then the library, the collections, the line icons by province, the ecosystems, the MCP setup, and who uses vnlogos: a world map and what people said;
+- a search over every bank, brand, dish and tech logo, accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>). The home page shows the first rows and opens the whole list, split into pages, on "Show all"; the biggest groups have a chip, and "+n" brings out the rest;
+- the full lists on pages of their own: [Vietnamese brands](https://vnlogos.com/logos/), [international brands](https://vnlogos.com/logos/global/) and [tech logos](https://vnlogos.com/logos/tech/);
+- the [ecosystems](https://vnlogos.com/groups/): a group and every company and brand under it, and the [Web3](https://vnlogos.com/tech/category/web3/) logos;
 - a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package, Vue, Svelte, Swift, Kotlin or plain HTML, and one per tech logo with its versions;
 - the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
 - the industries of the library drawn in dots, one card per group;
@@ -32,7 +34,7 @@ Framer (not yet on the Framer Marketplace): the plugin in [`framer/`](../framer/
 
 VS Code and Cursor (not yet on the Marketplace or Open VSX): the extension in [`vscode/`](../vscode/) completes ids in `<BankLogo bank="…">`, `getBank("…")` and the other components and lookups with a logo preview, shows the logo on hover, and inserts any logo as a React, Vue or Svelte component, an HTML `<img>` or the id.
 
-The site has no accounts, cookies or ads. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
+Browsing, copying and downloading need no account. The site carries sponsor cards and, at times, a banner ad; Google AdSense loads only after a visitor agrees to it, and vnlogos sets no cookie to count. It counts page views, copies and downloads per logo, without knowing who made them; the [privacy page](https://vnlogos.com/privacy/) lists every field.
 
 ## vnlogos Pro
 

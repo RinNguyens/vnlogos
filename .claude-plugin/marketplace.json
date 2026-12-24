@@ -5,12 +5,12 @@
     "name": "Nguyễn Văn Rin"
   },
   "metadata": {
-    "description": "Vietnamese bank and brand logos, dish icons and line icons of every province, and skills to draw Vietnamese icons, logos and animated icons, for coding agents."
+    "description": "Bank and brand logos from Vietnam and the world, tech and Web3 logos, dish icons and line icons of every province, and skills to draw Vietnamese icons, logos and animated icons, for coding agents."
   },
   "plugins": [
     {
       "name": "vnlogos",
-      "description": "Find Vietnamese bank and brand logos, dish icons and province line icons with the vnlogos CLI, and add them to React, Vue, Svelte, Python, Swift or Android projects.",
+      "description": "Find bank and brand logos from Vietnam and the world, tech and Web3 logos, dish icons and province line icons with the vnlogos CLI, and add them to React, Vue, Svelte, Python, Swift or Android projects.",
       "author": {
         "name": "Nguyễn Văn Rin"
       },

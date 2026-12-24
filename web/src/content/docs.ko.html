@@ -415,7 +415,7 @@ lines.filter((l) =&gt; l.province === "ha-noi").length;
     <p>웹에서 <code>LineIcon</code>은 CSS 마스크로 파일을 칠합니다. <code>size</code>의 기본값은 24, <code>color</code>는 텍스트 색상입니다. 선 두께를 바꾸려면 SVG를 인라인으로 넣고(Python에서는 <code>inline_svg()</code>) <code>stroke-width</code>를 설정하세요. Swift와 Compose에서는 아이콘이 패스이므로 <code>LineIcon</code>이 <code>strokeWidth</code>를 받습니다. 몇몇 id는 음식이기도 합니다(<code>bun-bo-hue</code>, <code>mi-quang</code>). CLI는 <code>--lines</code>를 주지 않으면 음식을 주고, shadcn 항목은 <code>-icon</code>으로 끝납니다. 아이콘은 vnlogos를 위해 그렸으며 MIT 라이선스입니다.</p>
 
     <h2 id="tech">기술 로고</h2>
-    <p>프로그래밍 언어, 프레임워크, 데이터베이스, 클라우드 서비스, 개발 도구, 소프트웨어 회사의 로고 1,000개 이상을 베트남 브랜드와 따로 모은 세트입니다. 모두 컬러 버전(<code>tech/&lt;id&gt;.svg</code>)이 있고, 많은 로고에 단색 버전(<code>-mono</code>)이나 어두운 배경용 버전(<code>-dark</code>)이 있습니다.</p>
+    <p>프로그래밍 언어, 프레임워크, 데이터베이스, 클라우드 서비스, 개발 도구, 소프트웨어 회사, Web3 프로젝트의 로고 {{TECH}}개를 브랜드와 따로 모은 세트입니다. 모두 컬러 버전(<code>tech/&lt;id&gt;.svg</code>)이 있고, 많은 로고에 단색 버전(<code>-mono</code>)이나 어두운 배경용 버전(<code>-dark</code>)이 있습니다.</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
 npx vnlogos list --tech docker</pre>
     <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td><code>languages</code>나 <code>databases</code> 같은 그룹 slug. <code>techCategories</code>가 이름과 함께 나열합니다.</td></tr>
         <tr><td><code>hex</code></td><td>브랜드 색상, 또는 <code>null</code>.</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>공식 사이트와 브랜드 가이드라인(있는 경우).</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG 파일. 항상 있는 것은 <code>icon</code>뿐입니다. 없는 버전은 컬러 버전으로 대체됩니다.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG 파일. <code>icon</code>과 <code>round</code>(흰 원 위의 로고, 512 × 512)는 항상 있습니다. 없는 버전은 컬러 버전으로 대체됩니다.</td></tr>
       </tbody>
     </table>
     <p>기술 로고 id는 은행, 브랜드와 같은 id 공간을 쓰므로 Go 언어는 <code>golang</code>입니다(<code>go</code>는 GO! 슈퍼마켓). 인라인 import에서는 <code>tech</code>로 시작합니다: <code>techPython</code>, <code>techGithubMono</code>. Swift에는 <code>TechLogo("swift")</code>, Kotlin에는 <code>TechLogo("kotlin")</code>, Python에는 <code>get_tech()</code>와 <code>tech()</code>가 있습니다. 로고는 각 소유자의 상표이며 라이선스가 따라오지 않습니다. 각 소유자의 가이드라인을 따르세요.</p>
@@ -449,7 +449,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <p>빌드 단계가 없나요? 버전에 고정된 jsDelivr 파일을 링크하세요:</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
-    <p>전체 데이터를 JSON 파일 하나로: <code>{{CDN}}/dist/meta.json</code>.</p>
+    <p>전체 데이터를 JSON 파일 하나로: <code>{{CDN}}/dist/meta.json</code>. <a href="../groups/">vnlogos.com/groups</a>의 생태계는 <code>groups</code>에 있습니다. 모회사와 소속 로고의 id입니다.</p>
 
     <h2 id="strip">결제 스트립 이미지</h2>
     <p>HTML은 붙여 넣을 수 있지만 패키지는 설치할 수 없는 Haravan, Sapo, WordPress, Shopify 쇼핑몰을 위해: 이미지 주소 하나가 은행, 전자지갑, 카드 로고로 된 “결제 수단” 스트립을 그리며, 모든 로고가 SVG 안에 들어 있습니다. 코드를 대신 작성해 주는 <a href="../payments/">결제 스트립 만들기</a>에서 만드세요.</p>

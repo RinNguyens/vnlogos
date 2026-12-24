@@ -9,9 +9,9 @@
 
 <h1 align="center">vnlogos</h1>
 
-<h3 align="center">越南 Logo 和图标，可直接用于你的应用</h3>
+<h3 align="center">越南与全球 Logo，可直接用于你的应用</h3>
 
-<p align="center">银行和品牌 Logo、菜品、每个省份的线性图标，还有技术 Logo。可通过 React、Vue、Svelte、Swift、Kotlin、Python、CDN、CLI 或 MCP 使用。免费开源。</p>
+<p align="center">越南与国际品牌、银行、菜品、每个省份的线性图标，还有技术和 Web3 Logo。可通过 React、Vue、Svelte、Swift、Kotlin、Python、CDN、CLI 或 MCP 使用。免费开源。</p>
 
 <p align="center"><sub><a href="https://vnlogos.com/zh/"><b>浏览 Logo</b></a> · <a href="https://vnlogos.com/zh/icons/">线性图标</a> · <a href="https://vnlogos.com/zh/heritage/">遗产</a> · <a href="https://vnlogos.com/zh/docs/">文档</a> · <a href="#快速开始">快速开始</a> · <a href="#软件包">软件包</a> · <a href="#扩展">扩展</a> · <a href="#cdn-和-api">CDN 和 API</a> · <a href="#参与贡献">参与贡献</a> · <a href="#支持-vnlogos">支持</a></sub></p>
 
@@ -76,7 +76,7 @@
 
 ## 为什么做 vnlogos
 
-越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、一个能把 `POS GS25 HCM` 识别成 GS25 的匹配器），还有专门手绘的菜品和线性图标。
+越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、一个能把 `POS GS25 HCM` 识别成 GS25 的匹配器），还有专门手绘的菜品和线性图标。此外还有在越南常见的国际品牌，以及开发者常用的 Logo：编程语言、框架、云服务、AI 和 Web3。
 
 <table>
   <tr>
@@ -93,10 +93,11 @@
 | 合集 | 数量 | 包含什么 | 许可 |
 | --- | ---: | --- | --- |
 | [银行](https://vnlogos.com/zh/category/banks/) | <!-- n:banks -->78<!-- /n --> | 文字标，银行有官方 SVG 的就提供 SVG，另有单色遮罩；附 VietQR 所需的 NAPAS BIN | 各银行的商标 |
-| [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->719<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->46<!-- /n --> 个类别，附配色和流水写法；包括越南品牌和[在越南销售的国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
+| [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->719<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->46<!-- /n --> 个类别，附配色和流水写法；包括 <!-- n:vn -->600<!-- /n --> 个越南品牌和 <!-- n:global -->119<!-- /n --> 个[在越南销售的国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
 | [菜品](https://vnlogos.com/zh/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 图标，以及写着菜名和家乡的圆形印章，每个地区 12 道以上 | MIT，为 vnlogos 绘制 |
 | [线性图标](https://vnlogos.com/zh/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG，使用 `currentColor`；31 个省份每省 16 个以上，另有一套 Tết 图标和 12 种乐器；也提供 Iconify 图标集 | MIT，为 vnlogos 绘制 |
-| [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | 彩色 SVG，大多也有单色版，部分有深色背景版，分为 29 组 | 各公司或项目的商标 |
+| [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | 彩色 SVG，大多也有单色版，部分有深色背景版，分为 29 组，其中 <!-- n:web3 -->572<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
+| [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->57<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
 | [遗产](https://vnlogos.com/zh/heritage/) | 31 个图包 | 各省份的全彩插画图标和印章，属于付费合集，不在本仓库中 | 商业许可 |
 
 所有合集及其全部 Logo：[docs/gallery.md](../gallery.md)。每个合集怎么画、怎么用：[docs/collections.md](../collections.md)。
@@ -203,7 +204,7 @@ curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # 按名称查
 
 ## 支持 vnlogos
 
-vnlogos 免费，没有广告。每个线性图标和菜品都是手绘的；你的支持会用来画更多图标、收录更多 Logo，以及花时间保证数据准确。赞助方式，以及不花钱的帮忙方式（点星、分享、请求 Logo），都在 [vnlogos.com/sponsor](https://vnlogos.com/zh/sponsor/) 上。
+vnlogos 免费。软件包没有广告，也没有跟踪；网站上有赞助卡片，有时会显示横幅广告。每个线性图标和菜品都是手绘的；你的支持会用来画更多图标、收录更多 Logo，以及花时间保证数据准确。赞助方式，以及不花钱的帮忙方式（点星、分享、请求 Logo），都在 [vnlogos.com/sponsor](https://vnlogos.com/zh/sponsor/) 上。
 
 <a href="https://vnlogos.com/zh/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos 赞助者"></a>
 
@@ -224,7 +225,7 @@ vnlogos 免费，没有广告。每个线性图标和菜品都是手绘的；你
 
 ---
 
-<p align="center"><b>越南 Logo 和图标，可直接用于你的应用</b><br><sub>越南制造，一次一个 Logo。</sub></p>
+<p align="center"><b>越南与全球 Logo，可直接用于你的应用</b><br><sub>越南制造，一次一个 Logo。</sub></p>
 
 <p align="center">
   <a href="https://vnlogos.com/zh/">vnlogos.com</a> &nbsp;&bull;&nbsp;

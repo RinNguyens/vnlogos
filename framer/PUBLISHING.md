@@ -55,7 +55,7 @@ vnlogos
 
 ### Byline
 
-Vietnamese logos and icons: banks, brands, tech, dishes, places
+Logos from Vietnam and the world: banks, brands, tech, dishes, places
 
 ### Description
 

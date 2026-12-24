@@ -415,7 +415,7 @@ lines.filter((l) =&gt; l.province === "ha-noi").length;
     <p>Trên web, <code>LineIcon</code> tô file qua CSS mask: <code>size</code> mặc định 24, <code>color</code> mặc định là màu chữ. Muốn đổi độ dày nét thì nhúng thẳng SVG (trong Python là <code>inline_svg()</code>) rồi đặt <code>stroke-width</code>. Trên Swift và Compose, icon là đường vector nên <code>LineIcon</code> nhận <code>strokeWidth</code>. Vài id trùng với món ăn (<code>bun-bo-hue</code>, <code>mi-quang</code>): CLI trả về món ăn trừ khi thêm <code>--lines</code>, còn mục shadcn có đuôi <code>-icon</code>. Bộ icon do vnlogos tự vẽ, theo giấy phép MIT.</p>
 
     <h2 id="tech">Logo công nghệ</h2>
-    <p>Hơn 1.000 logo ngôn ngữ lập trình, framework, cơ sở dữ liệu, dịch vụ cloud, công cụ lập trình và công ty phần mềm, thành một bộ riêng, tách khỏi thương hiệu Việt Nam. Logo nào cũng có bản màu (<code>tech/&lt;id&gt;.svg</code>), nhiều logo có thêm bản một màu (<code>-mono</code>) hoặc bản cho nền tối (<code>-dark</code>).</p>
+    <p>{{TECH}} logo ngôn ngữ lập trình, framework, cơ sở dữ liệu, dịch vụ cloud, công cụ lập trình, công ty phần mềm và dự án Web3, thành một bộ riêng, tách khỏi các thương hiệu. Logo nào cũng có bản màu (<code>tech/&lt;id&gt;.svg</code>), nhiều logo có thêm bản một màu (<code>-mono</code>) hoặc bản cho nền tối (<code>-dark</code>).</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
 npx vnlogos list --tech docker</pre>
     <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>Slug nhóm như <code>languages</code> hay <code>databases</code>; <code>techCategories</code> liệt kê các nhóm kèm tên.</td></tr>
         <tr><td><code>hex</code></td><td>Màu thương hiệu, hoặc <code>null</code>.</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>Trang chính thức và hướng dẫn thương hiệu, nếu có.</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Các file SVG; chỉ <code>icon</code> là luôn có. Thiếu phiên bản nào thì dùng bản màu.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Các file SVG; <code>icon</code> và <code>round</code> (logo trên nền tròn trắng, 512 × 512) luôn có. Thiếu phiên bản nào thì dùng bản màu.</td></tr>
       </tbody>
     </table>
     <p>Id công nghệ dùng chung không gian id với ngân hàng và thương hiệu, nên ngôn ngữ Go là <code>golang</code> (<code>go</code> là siêu thị GO!). Trong import inline, tên bắt đầu bằng <code>tech</code>: <code>techPython</code>, <code>techGithubMono</code>. Swift có <code>TechLogo("swift")</code>, Kotlin có <code>TechLogo("kotlin")</code>; Python có <code>get_tech()</code> và <code>tech()</code>. Các logo là nhãn hiệu của chủ sở hữu và không kèm giấy phép nào; hãy theo hướng dẫn thương hiệu của từng bên.</p>
@@ -449,7 +449,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <p>Không có bước build? Dẫn file từ jsDelivr, ghim theo phiên bản:</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
-    <p>Toàn bộ dữ liệu trong một file JSON: <code>{{CDN}}/dist/meta.json</code>.</p>
+    <p>Toàn bộ dữ liệu trong một file JSON: <code>{{CDN}}/dist/meta.json</code>. Các hệ sinh thái ở <a href="../groups/">vnlogos.com/groups</a> nằm trong <code>groups</code>: công ty mẹ và id của các thành viên.</p>
 
     <h2 id="strip">Ảnh dải thanh toán</h2>
     <p>Cho shop trên Haravan, Sapo, WordPress hay Shopify dán được HTML nhưng không cài được gói: một địa chỉ ảnh vẽ dải "Chấp nhận thanh toán" gồm logo ngân hàng, ví điện tử và thẻ, logo nằm sẵn trong file SVG. Tạo dải ở <a href="../payments/">trang tạo dải logo thanh toán</a>, trang sẽ viết code cho bạn.</p>

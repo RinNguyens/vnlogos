@@ -1,4 +1,4 @@
-# Dishes, line icons and tech logos
+# Dishes, line icons, tech logos and ecosystems
 
 What is in each collection and how to use it.
 
@@ -91,10 +91,11 @@ addCollection(lines);
 
 ## Tech logos · Công nghệ
 
-1,008 logos of programming languages, frameworks, libraries, databases, cloud, AI and dev tools, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI… Every one is an SVG in colour; most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
+<!-- n:tech -->1,629<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark on a white circle); most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
 
 ```bash
 npx vnlogos list --tech database          # the database logos
+npx vnlogos list --tech web3              # coins, chains, wallets and exchanges
 npx vnlogos add python react golang       # writes python.tsx: <PythonLogo />
 ```
 
@@ -102,11 +103,31 @@ npx vnlogos add python react golang       # writes python.tsx: <PythonLogo />
 <TechLogo tech="python" size={32} />
 <TechLogo tech="github" variant="mono" color="#fff" />   // one colour, through a CSS mask
 <TechLogo tech="adobe-photoshop" variant="dark" />        // made for dark backgrounds
+logoUrl(getTech("bitcoin"), "/logos", "round");           // "/logos/tech/bitcoin-round.svg"
 
 getTech("nextjs")?.categories;                 // ["frameworks"]
 tech.filter((l) => l.categories.includes("languages"));
 ```
 
 Each entry has its groups (`techCategories` names them), aliases, the brand colour when there is one, the homepage and the owner's brand guidelines. Tech ids share the id space of the other logos, so the Go language is `golang`: `go` is the GO! supermarket. These logos are trademarks of their owners, like the bank and brand logos.
+
+### Web3
+
+<!-- n:web3 -->572<!-- /n --> of the tech logos are Web3: coins, chains, wallets, exchanges and developer tools, all at [vnlogos.com/tech/category/web3](https://vnlogos.com/tech/category/web3/). Where each coin's picture comes from, and which ones were redrawn, is in [coins.md](coins.md).
+
+## Ecosystems · Hệ sinh thái
+
+An ecosystem is a group with the companies and brands it owns: <!-- n:groups -->57<!-- /n --> of them, Vietnamese groups and banks (Vingroup, Masan, Viettel…) and tech companies (Google, Microsoft, xAI…). Browse them at [vnlogos.com/groups](https://vnlogos.com/groups/); a logo's page links to the ecosystem it belongs to.
+
+In the package they are the `groups` of `vnlogos/meta.json`. A member is a brand or bank id, or `tech:<id>` for a tech logo:
+
+```ts
+import meta from "vnlogos/meta.json" with { type: "json" };
+
+const google = meta.groups.find((g) => g.id === "google");
+google.sections.flatMap((s) => s.members);     // ["youtube", "tech:chrome", …]
+```
+
+To add one, see [CONTRIBUTING.md](../CONTRIBUTING.md#add-an-ecosystem--thêm-hệ-sinh-thái).
 
 Back to the [README](../README.md).

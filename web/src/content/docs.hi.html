@@ -415,7 +415,7 @@ lines.filter((l) =&gt; l.province === "ha-noi").length;
     <p>वेब पर <code>LineIcon</code> फ़ाइल को CSS mask से रंगता है: <code>size</code> डिफ़ॉल्ट रूप से 24 और <code>color</code> टेक्स्ट का रंग। stroke width बदलने के लिए SVG को inline करें (Python में <code>inline_svg()</code>) और <code>stroke-width</code> सेट करें। Swift और Compose में आइकन path हैं, इसलिए <code>LineIcon</code> <code>strokeWidth</code> लेता है। कुछ id व्यंजन भी हैं (<code>bun-bo-hue</code>, <code>mi-quang</code>): जब तक आप <code>--lines</code> न जोड़ें, CLI व्यंजन देता है, और shadcn item <code>-icon</code> पर ख़त्म होता है। आइकन vnlogos के लिए बनाए गए हैं और MIT लाइसेंस के तहत हैं।</p>
 
     <h2 id="tech">टेक लोगो</h2>
-    <p>प्रोग्रामिंग भाषाओं, फ़्रेमवर्क, डेटाबेस, क्लाउड सेवाओं, डेवलपर टूल और सॉफ़्टवेयर कंपनियों के 1,000 से ज़्यादा लोगो, वियतनामी ब्रांडों से अलग अपने सेट में। हर एक का रंगीन संस्करण (<code>tech/&lt;id&gt;.svg</code>) है, और कई का एक रंग वाला संस्करण (<code>-mono</code>) या गहरी पृष्ठभूमि वाला (<code>-dark</code>)।</p>
+    <p>प्रोग्रामिंग भाषाओं, फ़्रेमवर्क, डेटाबेस, क्लाउड सेवाओं, डेवलपर टूल, सॉफ़्टवेयर कंपनियों और Web3 प्रोजेक्ट के {{TECH}} लोगो, ब्रांडों से अलग अपने सेट में। हर एक का रंगीन संस्करण (<code>tech/&lt;id&gt;.svg</code>) है, और कई का एक रंग वाला संस्करण (<code>-mono</code>) या गहरी पृष्ठभूमि वाला (<code>-dark</code>)।</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
 npx vnlogos list --tech docker</pre>
     <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>समूह slug जैसे <code>languages</code> या <code>databases</code>; <code>techCategories</code> उन्हें उनके नामों के साथ सूचीबद्ध करता है।</td></tr>
         <tr><td><code>hex</code></td><td>ब्रांड रंग, या <code>null</code>।</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>आधिकारिक साइट और ब्रांड गाइडलाइन, जब हों।</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG फ़ाइलें; सिर्फ़ <code>icon</code> हमेशा होता है। जो संस्करण न हो, उसकी जगह रंगीन वाला आता है।</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG फ़ाइलें; <code>icon</code> और <code>round</code> (सफ़ेद गोले पर लोगो, 512 × 512) हमेशा होते हैं। जो संस्करण न हो, उसकी जगह रंगीन वाला आता है।</td></tr>
       </tbody>
     </table>
     <p>टेक id बैंकों और ब्रांडों के साथ एक ही id space साझा करते हैं, इसलिए Go भाषा <code>golang</code> है (<code>go</code> GO! सुपरमार्केट है)। inline imports में ये <code>tech</code> से शुरू होते हैं: <code>techPython</code>, <code>techGithubMono</code>। Swift में <code>TechLogo("swift")</code> और Kotlin में <code>TechLogo("kotlin")</code> है; Python में <code>get_tech()</code> और <code>tech()</code>। लोगो अपने मालिकों के ट्रेडमार्क हैं और किसी लाइसेंस के साथ नहीं आते; हर मालिक की गाइडलाइन का पालन करें।</p>
@@ -449,7 +449,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <p>कोई build step नहीं? jsDelivr से किसी संस्करण पर pin की गई फ़ाइल लिंक करें:</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
-    <p>पूरा डेटा एक JSON फ़ाइल में: <code>{{CDN}}/dist/meta.json</code>।</p>
+    <p>पूरा डेटा एक JSON फ़ाइल में: <code>{{CDN}}/dist/meta.json</code>। <a href="../groups/">vnlogos.com/groups</a> के इकोसिस्टम <code>groups</code> में हैं: मूल कंपनी और उसके सदस्यों की id।</p>
 
     <h2 id="strip">पेमेंट स्ट्रिप इमेज</h2>
     <p>Haravan, Sapo, WordPress या Shopify पर ऐसी दुकान के लिए जो HTML पेस्ट कर सकती है पर पैकेज इंस्टॉल नहीं कर सकती: एक इमेज पता बैंक, ई-वॉलेट और कार्ड लोगो की “We accept” स्ट्रिप बनाता है, हर लोगो SVG के अंदर। इसे <a href="../payments/">पेमेंट स्ट्रिप मेकर</a> पर बनाएँ, जो आपके लिए कोड लिख देता है।</p>

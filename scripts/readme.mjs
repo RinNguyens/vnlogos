@@ -1,13 +1,13 @@
 // Rewrites the gallery in docs/gallery.md between the GALLERY markers, draws the line icon
-// sheet it shows (.github/readme/readme-lines-{light,dark}.svg), and sets the counts in README.md
-// and its translations (docs/readme/README.<lang>.md), the numbers between <!-- n:<what> -->
+// sheet it shows (.github/readme/readme-lines-{light,dark}.svg), and sets the counts in README.md,
+// its translations (docs/readme/README.<lang>.md) and docs/collections.md, the numbers between <!-- n:<what> -->
 // and <!-- /n -->. Run after build.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const { brands, banks, dishes, lines: icons, tech, techCategories } = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
+const { brands, banks, dishes, lines: icons, tech, techCategories, groups: ecosystems } = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const esc = (s) => s.replace(/[|<>]/g, (c) => ({ "|": "\\|", "<": "&lt;", ">": "&gt;" })[c]);
 const fold = (title, body) => [`<details>`, `<summary><b>${title}</b></summary>`, "", ...body, "</details>", ""];
 
@@ -93,8 +93,9 @@ if (i < 0 || j < 0) throw new Error("docs/gallery.md has no GALLERY markers");
 writeFileSync(galleryFile, gallery.slice(0, i + start.length) + "\n" + out.join("\n") + "\n" + gallery.slice(j));
 
 // ---- Counts in the README and its translations, written the way each language writes numbers
-const counts = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: icons.length, tech: tech.length, categories: new Set(brands.map((b) => b.category)).size };
-const readmes = [["README.md", "en-US"], ...readdirSync(join(root, "docs/readme")).filter((f) => /^README\..+\.md$/.test(f))
+const counts = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: icons.length, tech: tech.length, categories: new Set(brands.map((b) => b.category)).size,
+  vn: brands.filter((b) => !b.global).length, global: brands.filter((b) => b.global).length, web3: tech.filter((l) => l.categories.includes("web3")).length, groups: ecosystems.length };
+const readmes = [["README.md", "en-US"], ["docs/collections.md", "en-US"], ...readdirSync(join(root, "docs/readme")).filter((f) => /^README\..+\.md$/.test(f))
   .map((f) => [`docs/readme/${f}`, { vi: "vi-VN", fr: "fr-FR", "zh-Hans": "zh-CN" }[f.slice(7, -3)] ?? f.slice(7, -3)])];
 for (const [file, locale] of readmes) {
   const text = readFileSync(join(root, file), "utf8");
@@ -104,4 +105,4 @@ for (const [file, locale] of readmes) {
   });
   if (next !== text) writeFileSync(join(root, file), next);
 }
-console.log(`docs/gallery.md and ${readmes.length} READMEs: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);
+console.log(`docs/gallery.md and ${readmes.length - 1} READMEs: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);

@@ -415,7 +415,7 @@ lines.filter((l) =&gt; l.province === "ha-noi").length;
     <p>Sur le web, <code>LineIcon</code> peint le fichier via un masque CSS : <code>size</code> vaut 24 par défaut et <code>color</code> la couleur du texte. Pour changer l'épaisseur du trait, intégrez le SVG en ligne (<code>inline_svg()</code> en Python) et réglez <code>stroke-width</code>. En Swift et Compose, les icônes sont des tracés : <code>LineIcon</code> accepte donc <code>strokeWidth</code>. Quelques id sont aussi des plats (<code>bun-bo-hue</code>, <code>mi-quang</code>) : la CLI donne le plat sauf si vous ajoutez <code>--lines</code>, et l'élément shadcn se termine par <code>-icon</code>. Les icônes sont dessinées pour vnlogos et sous licence MIT.</p>
 
     <h2 id="tech">Logos tech</h2>
-    <p>Plus de 1 000 logos de langages de programmation, frameworks, bases de données, services cloud, outils de dev et éditeurs de logiciels, dans leur propre série, à part des marques vietnamiennes. Chacun a une version en couleur (<code>tech/&lt;id&gt;.svg</code>), et beaucoup une version monochrome (<code>-mono</code>) ou une pour fonds sombres (<code>-dark</code>).</p>
+    <p>{{TECH}} logos de langages de programmation, frameworks, bases de données, services cloud, outils de dev, éditeurs de logiciels et projets Web3, dans leur propre série, à part des marques. Chacun a une version en couleur (<code>tech/&lt;id&gt;.svg</code>), et beaucoup une version monochrome (<code>-mono</code>) ou une pour fonds sombres (<code>-dark</code>).</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
 npx vnlogos list --tech docker</pre>
     <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>Des slugs de groupes comme <code>languages</code> ou <code>databases</code> ; <code>techCategories</code> les liste avec leurs noms.</td></tr>
         <tr><td><code>hex</code></td><td>La couleur de la marque, ou <code>null</code>.</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>Le site officiel et la charte graphique, quand il y en a.</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Les fichiers SVG ; seul <code>icon</code> est toujours présent. Une version manquante se rabat sur celle en couleur.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Les fichiers SVG ; <code>icon</code> et <code>round</code> (le logo sur un disque blanc, 512 × 512) sont toujours présents. Une version manquante se rabat sur celle en couleur.</td></tr>
       </tbody>
     </table>
     <p>Les id tech partagent l'espace des id avec les banques et les marques : le langage Go est donc <code>golang</code> (<code>go</code> est le supermarché GO!). Dans les imports inline, ils commencent par <code>tech</code> : <code>techPython</code>, <code>techGithubMono</code>. Swift a <code>TechLogo("swift")</code> et Kotlin <code>TechLogo("kotlin")</code> ; Python a <code>get_tech()</code> et <code>tech()</code>. Les logos sont des marques de leurs propriétaires et ne viennent avec aucune licence ; suivez la charte de chaque propriétaire.</p>
@@ -449,7 +449,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <p>Pas d'étape de build ? Liez un fichier depuis jsDelivr, épinglé sur une version :</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
-    <p>Toutes les données dans un seul fichier JSON : <code>{{CDN}}/dist/meta.json</code>.</p>
+    <p>Toutes les données dans un seul fichier JSON : <code>{{CDN}}/dist/meta.json</code>. Les écosystèmes de <a href="../groups/">vnlogos.com/groups</a> y sont dans <code>groups</code> : une société mère et les id de ses membres.</p>
 
     <h2 id="strip">Image de bandeau de paiement</h2>
     <p>Pour une boutique sur Haravan, Sapo, WordPress ou Shopify qui peut coller du HTML mais pas installer de paquet : une seule adresse d'image dessine un bandeau « Nous acceptons » de logos de banques, de portefeuilles électroniques et de cartes, avec chaque logo dans le SVG. Créez-en un avec le <a href="../payments/">créateur de bandeau de paiement</a>, qui écrit le code pour vous.</p>

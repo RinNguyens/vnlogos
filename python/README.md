@@ -1,7 +1,7 @@
 # vnlogos for Python
 
-Look up Vietnamese bank and merchant logos, dishes, line icons and tech logos, and match the merchant names
-on card statements to brands. The package includes the same catalog and PNG/SVG files as the
+Look up bank and merchant logos, Vietnamese and international, dishes, line icons, and tech and Web3
+logos, and match the merchant names on card statements to brands. The package includes the same catalog and PNG/SVG files as the
 JavaScript package, works offline and has no dependencies.
 
 ## Install

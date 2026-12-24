@@ -415,7 +415,7 @@ lines.filter((l) =&gt; l.province === "ha-noi").length;
     <p>On the web, <code>LineIcon</code> paints the file through a CSS mask: <code>size</code> defaults to 24 and <code>color</code> to the text colour. To change the stroke width, inline the SVG (<code>inline_svg()</code> in Python) and set <code>stroke-width</code>. In Swift and Compose the icons are paths, so <code>LineIcon</code> takes <code>strokeWidth</code>. A few ids are also dishes (<code>bun-bo-hue</code>, <code>mi-quang</code>): the CLI gives the dish unless you add <code>--lines</code>, and the shadcn item ends in <code>-icon</code>. The icons are drawn for vnlogos and MIT licensed.</p>
 
     <h2 id="tech">Tech logos</h2>
-    <p>Over 1,000 logos of programming languages, frameworks, databases, cloud services, dev tools and software companies, in their own set apart from the Vietnamese brands. Each has a colour version (<code>tech/&lt;id&gt;.svg</code>), and many a one-colour version (<code>-mono</code>) or one for dark backgrounds (<code>-dark</code>).</p>
+    <p>{{TECH}} logos of programming languages, frameworks, databases, cloud services, dev tools, software companies and Web3 projects, in their own set apart from the brands. Each has a colour version (<code>tech/&lt;id&gt;.svg</code>), and many a one-colour version (<code>-mono</code>) or one for dark backgrounds (<code>-dark</code>).</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
 npx vnlogos list --tech docker</pre>
     <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>Group slugs such as <code>languages</code> or <code>databases</code>; <code>techCategories</code> lists them with their names.</td></tr>
         <tr><td><code>hex</code></td><td>The brand colour, or <code>null</code>.</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>The official site and brand guidelines, when there are any.</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>The SVG files; only <code>icon</code> is always there. A missing version falls back to the colour one.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>The SVG files; <code>icon</code> and <code>round</code> (the mark on a white circle, 512 × 512) are always there. A missing version falls back to the colour one.</td></tr>
       </tbody>
     </table>
     <p>Tech ids share the id space with banks and brands, so the Go language is <code>golang</code> (<code>go</code> is the GO! supermarket). In inline imports they start with <code>tech</code>: <code>techPython</code>, <code>techGithubMono</code>. Swift has <code>TechLogo("swift")</code> and Kotlin <code>TechLogo("kotlin")</code>; Python has <code>get_tech()</code> and <code>tech()</code>. The logos are trademarks of their owners and come with no licence; follow each owner's guidelines.</p>
@@ -449,7 +449,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <p>No build step? Link a file from jsDelivr, pinned to a version:</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
-    <p>All the data as one JSON file: <code>{{CDN}}/dist/meta.json</code>.</p>
+    <p>All the data as one JSON file: <code>{{CDN}}/dist/meta.json</code>. The ecosystems on <a href="../groups/">vnlogos.com/groups</a> are its <code>groups</code>: a parent company and the ids of its members.</p>
 
     <h2 id="strip">Payment strip image</h2>
     <p>For a shop on Haravan, Sapo, WordPress or Shopify that can paste HTML but can't install a package: one image address draws a "We accept" strip of bank, e-wallet and card logos, with every logo inside the SVG. Make one on the <a href="../payments/">payment strip maker</a>, which writes the code for you.</p>
