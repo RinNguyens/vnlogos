@@ -2204,7 +2204,7 @@ test("claim submit: checks DNS again, mails Rin everything with a reply-to, answ
   assert.match(m.subject, /GS25/);
   assert.ok(m.subject.includes(GS25) && m.subject.includes(data.ref));
   for (const s of ["https://vnlogos.com/vi/logo/gs25/", RECORD, "Nguyễn Thị Lan", "https://gs25.com.vn/press/gs25-logo.svg", "https://cdn.gs25.com.vn/brand/tile.PNG",
-    "https://gs25.com.vn/press/", "#0A8FD1, #00A0E9", "nền #0A8FD1, chữ #FFFFFF", "Logo mới từ tháng 6/2026.\n\nMàu xanh đậm hơn.", "data/brands.json"])
+    "https://gs25.com.vn/press/", "#0A8FD1, #00A0E9", "nền #FFFFFF, chữ #0A8FD1", "Logo mới từ tháng 6/2026.\n\nMàu xanh đậm hơn.", "data/brands.json"])
     assert.ok(m.text.includes(s), `the mail has ${s}`);
   assert.ok(m.text.includes(`"verified": {\n  "domain": "${GS25}",\n  "date": "2030-03-10",\n  "guidelines": "https://gs25.com.vn/press/"\n}`), "ready to paste");
 

@@ -35,6 +35,14 @@
     "hash": "4cf873f5101c0f61",
     "why": "AppKit draws it differently after SVGO"
   },
+  "logos/tech/librechat-round.svg": {
+    "hash": "86f92b25c097b967",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/tech/librechat.svg": {
+    "hash": "7f60c4d7d057c882",
+    "why": "AppKit draws it differently after SVGO"
+  },
   "logos/tech/lighthouse-dark.svg": {
     "hash": "804f6f7fc412ffe1",
     "why": "AppKit draws it differently after SVGO"

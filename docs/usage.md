@@ -37,7 +37,7 @@ import { getBrand, matchBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
 matchBrand("POS GS25 HCM")?.id;     // "gs25"
-getBrand("phuc-long").background;   // "#0F5132"
+getBrand("phuc-long").background;   // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // takes the text colour

@@ -1,0 +1,27 @@
+// Cinema 4D logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9Ii0yLjI1IC0yLjI1IDEwMi43NiAxMTUuNSI+PHRpdGxlPkNpbmVtYSA0RDwvdGl0bGU+PHBhdGggZmlsbD0iIzJiMmNhMyIgZD0iTTQ1LjMgMS4wMiAzLjgzIDI0Ljk1QTcuNiA3LjYgMCAwIDAgMCAzMS41N3Y0Ny44NmE3LjcgNy43IDAgMCAwIDMuODIgNi42Mmw0MS40OSAyMy45M2E3LjcgNy43IDAgMCAwIDcuNjQgMGw0MS40OS0yMy45M2E3LjYgNy42IDAgMCAwIDMuODItNi42MlYzMS41N2E3LjcgNy43IDAgMCAwLTMuODItNi42Mkw1Mi45NSAxLjAyYTcuNyA3LjcgMCAwIDAtNy42NCAwIi8+PHBhdGggZmlsbD0idXJsKCNjaW5lbWEtNGQtYSkiIGQ9Ik04NC4yIDU1LjYyYzAtMi40NS0uMDEtNC43OS0uNS03LjItLjI0LTEuMjMtLjU0LTMuNC0xLjI5LTQuOWEzLjMgMy4zIDAgMCAwLTEuMTctMS40MmMtMy42NS0yLjItNi4xMyA0Ljk2LTYuNSA3LjQyLTIuMzMgMTUuNDQtNi41OSAyMi4wOC0xMS4xNyAyNi45NmwtLjAyLjAzLS44NS44OGMtMi4wNyAyLTcuNyA2LjU4LTE1LjkgNi43QTI2IDI2IDAgMCAxIDIxLjEyIDU4LjRjLjEyLTguMTkgNC43LTEzLjgyIDYuNy0xNS44OGwuODgtLjg1LjAyLS4wMmM0LjktNC41OSAxMS41NC04Ljg0IDI2Ljk5LTExLjE3IDIuNDYtLjM3IDkuNjItMi44NCA3LjQzLTYuNS0uMjktLjQ4LS44LS44Ni0xLjQyLTEuMTctMS41LS43NC0zLjY4LTEuMDQtNC45LTEuMjhhMzYgMzYgMCAwIDAtNy4yLS41IDM0LjcyIDM0LjcyIDAgMCAwLTI0LjcgNTkuMTdIMjV2LjA3YTM0LjUgMzQuNSAwIDAgMCAyNC40NyAxMC4wNSAzNC43MyAzNC43MyAwIDAgMCAzNC43My0zNC43Ii8+PHBhdGggZmlsbD0idXJsKCNjaW5lbWEtNGQtYikiIGQ9Im02Mi4yIDY4LjA2LjE3LS4xNWExOCAxOCAwIDAgMCAzLjc4LTQuOSA1MSA1MSAwIDAgMCAzLjcyLTEzLjM4YzAtLjA2IDEuMDUtNi4wNiA0LjQ0LTcuNjVsLjM5LS4xNWEyMSAyMSAwIDAgMC00LjI4LTYuMWwtLjQtLjQtLjM5LS40YTIxIDIxIDAgMCAwLTYuMTEtNC4yN2wtLjE1LjM5Yy0xLjYgMy4zOC03LjYgNC40My03LjY1IDQuNDRhNTEgNTEgMCAwIDAtMTMuNCAzLjcxYy0uNTYuMjgtMi40NSAxLjMtNC4zMiAzLjE3bC0uMDcuMDYtLjExLjEyLS4zLjMyYy02LjI3IDYuNzEtNS45NiAxNy40LjggMjQuMTUgNi41NyA2LjU2IDE2Ljg3IDcuMDIgMjMuNjIgMS4yN3oiLz48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9ImNpbmVtYS00ZC1iIiBjeD0iMCIgY3k9IjAiIHI9IjEiIGdyYWRpZW50VHJhbnNmb3JtPSJyb3RhdGUoMTM1LjAyIDI3LjA3IDMxLjQ3KXNjYWxlKDQ1LjEyMjEgNDQuOTE3NykiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNzFkMGZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTI0Y2Y2Ii8+PC9yYWRpYWxHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImNpbmVtYS00ZC1hIiB4MT0iNzAuOTYiIHgyPSI0LjM3IiB5MT0iMjEuMDUiIHkyPSIxMDcuNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiM3MWQwZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyZDEyZDMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48L3N2Zz4K";
+
+export type Cinema4dLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Cinema 4D, brand colour #2B2CA3. */
+export function Cinema4dLogo({ size = 48, alt = "Cinema 4D", style, ...props }: Cinema4dLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default Cinema4dLogo;

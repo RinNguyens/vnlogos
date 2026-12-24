@@ -1,0 +1,27 @@
+// Apache Pulsar logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii00LjUzIC00LjU1IDIzMi40OSA1Mi4xOCI+PHRpdGxlPkFwYWNoZSBQdWxzYXI8L3RpdGxlPjxwYXRoIGQ9Ik02MSAxMy43M0g0Ni4wOUM0Mi4wNiA2IDM3LjggMCAzMiAwYy03LjU1IDAtMTEuMSA2LjU5LTE0LjUzIDEzbC0uMy41NkgwdjMuODFoMTBjMy41MyAwIDQuMjUgMS4xOSA0LjI1IDEuMTktMi43NyA0LjMtNi4xIDguNTUtMTEuNjUgOC41NUgwdjRoMi42MmMxMC43NiAwIDE1LjQ2LTguNzMgMTkuMjMtMTUuNzRDMjUuMzEgOC45MSAyNy43MiA1IDMyIDVjNC40NCAwIDkuMTEgOS42NiAxMy4yMiAxOC4xOS42IDEuMjQgMS4yMSAyLjUxIDEuODMgMy43Ny0xNS43Ni41LTIzLjI3IDQuMTktMjkuMzggNy4yLTQuNDcgMi4yLTggNC45My0xMy44MSA0LjkzSDB2NGgzLjgzYzcgMCAxMS4zNi0yLjE2IDE2LTQuNDUgNi40My0zLjE2IDEzLjcyLTYuNzQgMzAuOS02Ljc0aDkuOTN2LTRoLTUuNjFhMyAzIDAgMDEtMi40Ny0xQzUxLjYgMjUgNTAuNjQgMjMgNDkuNyAyMWwtMS4zLTIuNjZzLjkzLTEgMy41MS0xSDYxeiIgZmlsbD0iIzE4OGZmZiIvPjxwYXRoIGQ9Ik03OS44MyAxMy43SDY5LjQ0djMuNzRINzkuNmM0LjIgMCA2LjYxIDEuOTEgNi42MSA1LjMzIDAgMy4yNC0yLjY2IDUuMzMtNi43NyA1LjMzaC0xMHYxM2g0di05LjNoNS45M2M1LjQyIDAgMTAuODgtMi44MyAxMC44OC05LjIyLS4wMy01LjQtNC4xMS04Ljg4LTEwLjQyLTguODh6bTMzLjQ4IDE1Ljg3YzAgNS4zMS0yLjY2IDguMjQtNy40OCA4LjI0cy03LjYtMy4wNy03LjYtOC40M1YxMy43aC00djE1Ljg3YzAgNy4zOSA0LjQgMTIgMTEuNDkgMTJzMTEuNTYtNC41NyAxMS41Ni0xMi4yM1YxMy43aC00em0xNC4wMi0xNS44N2gtMy45N3YyNy40NGgxOC44NnYtMy43NWgtMTQuODlWMTMuN3ptMjkuMzYgMTEuOGMtNS43NC0xLjIzLTYuNzktMi41My02Ljc5LTQuNzRTMTUyIDE3IDE1NSAxN2ExMS4xMiAxMS4xMiAwIDAxNy4zMiAyLjc2bC40LjMyIDIuMzYtMy4wOC0uMzctLjNhMTQuMjIgMTQuMjIgMCAwMC05LjYxLTMuMzZjLTUuMzIgMC05LjE4IDMuMjQtOS4xOCA3Ljc5IDAgNS4wNiAzLjcxIDYuOTEgOS4yNyA4LjEyczYuNDkgMi40NCA2LjQ5IDQuNjJjMCAyLjM2LTIuMjIgNC01LjQxIDQtMy4zNyAwLTUuOS0xLTguNzQtMy42MmwtLjM4LS4zNC0yLjQ5IDIuOTUuMzYuMzJhMTUuOTEgMTUuOTEgMCAwMDExLjE0IDQuMzZjNS42MSAwIDkuNTItMy4yOCA5LjUyLTggLjAxLTQuMjgtMi42OC02LjY3LTguOTktOC4wNHptMjMuNS0xMS45OWwtMTIuNSAyNy42M2g0LjE0bDMuMTQtN2gxMy43NmwzLjEgN2g0LjI5bC0xMi41LTI3LjYzem0tMy42MSAxN2w1LjI5LTExLjggNS4yNiAxMS44em0zOC42LS4zNmM0LjI5LTEgNi44Mi00IDYuODItOC4xMWE3Ljc3IDcuNzcgMCAwMC0yLjE4LTUuNTYgMTEgMTEgMCAwMC03Ljg3LTIuNzloLTExLjg3djI3LjQ1aDRWMzAuODVoNi44Mmw3LjY3IDEwLjI4aDQuOXptLTExLjE0LTN2LTkuNzFoNy42N2M0IDAgNi4yOCAxLjcyIDYuMjggNC44cy0yLjQ4IDUtNi4zMSA1eiIgZmlsbD0iIzQ2NGU1NiIvPjwvc3ZnPg==";
+
+export type ApachePulsarLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Apache Pulsar, brand colour #464E56. */
+export function ApachePulsarLogo({ size = 48, alt = "Apache Pulsar", style, ...props }: ApachePulsarLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ApachePulsarLogo;
