@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowUpRightIcon, CopyIcon, DownloadIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AdSlot } from "@/components/site/ad-slot"
 import { CodeTabs } from "@/components/site/code"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -164,6 +165,7 @@ function TechPage({ l }: { l: Tech }) {
         </Panel>
       )}
       <HowToUse add={`add ${l.id}`} cdn={`${CDN}/logos/tech/${l.id}.svg`} />
+      <AdSlot key={l.id} place="logo" className="my-4 px-0" />
       <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
         <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={panes} />
         <SvgSource id={id} src={src} text={text} onCopy={copyNow} />

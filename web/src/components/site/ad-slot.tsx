@@ -2,6 +2,9 @@
 // AdSense unit when `adsense.client` and this placement's slot id are set, else nothing:
 // an empty slot takes no room. AdSense is loaded only then, only in the browser, and only once a slot is on screen, so with
 // the settings empty nothing from Google is ever requested. Hidden when printing.
+// Google's placement rules (support.google.com/adsense/answer/1346295): keep a slot away from download
+// buttons and menus, and label it "Advertisements" (or "Sponsored links"), no other wording. The unit
+// has a fixed height, so an ad that arrives late does not push a button under the visitor's finger.
 import { useEffect, useRef, useState } from "react"
 import ads from "@/content/ads.json"
 import { useAdConsent } from "@/components/site/ad-consent"
@@ -51,20 +54,20 @@ export function AdSlot({ place, className }: { place: Place; className?: string 
   const wrap = cn("print:hidden mx-auto w-full max-w-[970px] px-4 py-3", className)
   if (direct) {
     return (
-      <aside className={wrap} aria-label={t("Advertisement", "Quảng cáo")}>
+      <aside className={wrap} aria-label={t("Advertisements", "Quảng cáo")}>
+        <p className="mb-1.5 text-center font-mono text-[10px] text-muted-foreground">{t("Advertisements", "Quảng cáo")}</p>
         <a href={direct.url} target="_blank" rel="sponsored noopener" className="block overflow-hidden rounded-lg border">
           <img src={direct.image} alt={direct.alt ?? direct.name} loading="lazy" className="h-auto w-full" />
         </a>
-        <p className="mt-1 text-right font-mono text-[10px] text-muted-foreground">{t("Ad", "Quảng cáo")}</p>
       </aside>
     )
   }
   if (useAdsense) {
     return (
       // Google marks a unit it has no ad for with data-ad-status="unfilled": give the room back.
-      <aside className={cn(wrap, "has-[[data-ad-status=unfilled]]:hidden")} aria-label={t("Advertisement", "Quảng cáo")} ref={box}>
-        <ins className="adsbygoogle block" style={{ display: "block", minHeight: 90 }} data-ad-client={client} data-ad-slot={unit} data-ad-format="auto" data-full-width-responsive="true" />
-        <p className="mt-1 text-right font-mono text-[10px] text-muted-foreground">{t("Ad", "Quảng cáo")}</p>
+      <aside className={cn(wrap, "has-[[data-ad-status=unfilled]]:hidden")} aria-label={t("Advertisements", "Quảng cáo")} ref={box}>
+        <p className="mb-1.5 text-center font-mono text-[10px] text-muted-foreground">{t("Advertisements", "Quảng cáo")}</p>
+        <ins className="adsbygoogle" style={{ display: "block", width: "100%", maxWidth: "100%", overflow: "hidden", height: 250 }} data-ad-client={client} data-ad-slot={unit} />
       </aside>
     )
   }

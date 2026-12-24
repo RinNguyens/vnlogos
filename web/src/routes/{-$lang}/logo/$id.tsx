@@ -398,6 +398,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
         {color ? <>
           <HowToUse add={`add ${e.id}`} cdn={`${CDN}/logos/${color.file}`} />
+          <AdSlot key={e.id} place="logo" className="my-4 px-0" />
           <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
             <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
               { tab: "React", code: usage },
@@ -434,7 +435,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         )}
 
         {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={ecoIds.slice(0, 12).map(memberOf)} />}
-        <AdSlot place="logo" />
         <Near title={t("From the same company", "Cùng công ty")} more={catName(lang, group)} to={groupHref} list={sameCo.slice(0, 12).map((b): Entry => ({ kind: "brand", e: b }))} />
         <Near title={bank ? t("Other banks", "Ngân hàng khác") : t(`More in ${catName(lang, group)}`, `Thêm trong ${catName(lang, group)}`)} more={t("See all", "Xem tất cả")} to={groupHref} list={near} />
         <AboutPanel title={t(`About the ${e.name} logo`, `Về logo ${e.name}`)} use={useLine(t, e.id)} note={t(
@@ -501,6 +501,7 @@ function DishPage({ e }: { e: Dish }) {
           variants={variants.map(([k, label]) => ({ key: k, label, art: <span className="grid size-full place-items-center bg-white"><img src={`/logos/${k === "seal" ? seal.file : ic.file}`} alt="" className="size-[46px]" /></span> }))} />
       </Panel>
       <HowToUse add={`add ${e.id}`} cdn={`${CDN}/logos/${ic.file}`} />
+      <AdSlot key={e.id} place="logo" className="my-4 px-0" />
       <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
         <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
           { tab: "React", code: usage },
@@ -516,7 +517,6 @@ function DishPage({ e }: { e: Dish }) {
         <PngExport onSave={savePngAt} preview={<img src={`/${src}`} alt="" className="size-full object-contain" />} />
         <FileRow id={e.id} files={[{ label: t("Icon SVG", "Icon SVG"), src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
       </Panel>
-      <AdSlot place="logo" />
       <Near title={t(`More dishes from ${REGION_LONG(lang)[e.region]}`, `Thêm món ${REGION_LONG(lang)[e.region]}`)} more={t("All dishes", "Mọi món")} to={dishesHref} list={near} />
       <AboutPanel title={t(`About the ${e.name} icon`, `Về icon ${e.name}`)} use={useLine(t, e.id)}
         note={t("The dish drawings are original artwork made for vnlogos and are MIT licensed with the code.", "Hình món ăn là tranh vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.")} />

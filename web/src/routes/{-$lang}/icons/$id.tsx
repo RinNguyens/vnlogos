@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { CopyIcon, DownloadIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AdSlot } from "@/components/site/ad-slot"
 import { CodeTabs } from "@/components/site/code"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -119,6 +120,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
         <SideCta title={t("Missing a place?", "Thiếu địa danh?")} text={t("Ask for an icon and we will draw it.", "Yêu cầu một icon, chúng tôi sẽ vẽ.")} link={t("Request an icon", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>
       <HowToUse add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} />
+      <AdSlot key={l.id} place="logo" className="my-4 px-0" />
       <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
         <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
           { tab: "React", code: tuneJsx(`import { ${name} } from "@/components/logos/${file}";\n\n<${name} />\n<${name} size={32} color="#A8541F" />`, T) },
