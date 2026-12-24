@@ -11,10 +11,10 @@ import { LOCALE, type Lang, type Duo } from "@/lib/i18n"
 export type Slug = "legal" | "license" | "privacy" | "contributing"
 type Text = { slug: Slug; title: string; description: string; intro: string; body: string }
 
-export const UPDATED: Record<Duo, string> = { en: "23 December 2026", vi: "23/12/2026" }
+export const UPDATED: Record<Duo, string> = { en: "24 December 2026", vi: "24/12/2026" }
 /** The same day, for the dictionary languages. */
 export const updatedIn = (lang: Lang) =>
-  lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 10, 29)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
+  lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 11, 24)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
 // i18n
 export const PAGES: [Slug, Record<Duo, string>][] = [
   ["legal", { en: "Legal notice", vi: "Thông tin pháp lý" }],
@@ -126,11 +126,11 @@ const TEXT_VI: Record<Slug, Text> = {
   },
   privacy: {
     slug: "privacy", title: "Quyền riêng tư",
-    description: "vnlogos không có tài khoản. Bộ đếm của nó không dùng cookie; quảng cáo Google AdSense có thể dùng. Website đếm gì (lượt xem, Copy, Tải, không gì về bạn), lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
-    intro: "Website này không có tài khoản, không có form, và bộ đếm của nó không dùng cookie. Trang có vài banner quảng cáo, một số do Google AdSense phục vụ (xem Bên thứ ba). Nó đếm lượt xem trang và lượt Copy, Tải cho từng logo, mà không biết ai đã làm. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
+    description: "Dùng vnlogos không cần tài khoản, đăng nhập là tuỳ chọn. Bộ đếm của nó không dùng cookie; quảng cáo Google AdSense có thể dùng. Website đếm gì (lượt xem, Copy, Tải, không gì về bạn), lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
+    intro: "Bạn dùng website này không cần tài khoản, và bộ đếm của nó không dùng cookie. Đăng nhập (xem mục Tài khoản) là tuỳ chọn, còn các trang đặt mua thì hỏi tên và email của bạn. Trang có vài banner quảng cáo, một số do Google AdSense phục vụ (xem Bên thứ ba). Nó đếm lượt xem trang và lượt Copy, Tải cho từng logo, mà không biết ai đã làm. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
     body: `
     <h2 id="collect">Website thu thập gì</h2>
-    <p>Không gì về bạn từ chính vnlogos. Không đăng nhập và không có gì để bạn gửi đi. Tìm kiếm và lọc chạy trong trình duyệt của bạn. Ngoại lệ là quảng cáo do Google AdSense phục vụ, xem mục Bên thứ ba.</p>
+    <p>Khi xem, copy và tải logo, bạn không phải đưa vnlogos thông tin gì về mình. Tìm kiếm và lọc chạy trong trình duyệt của bạn. vnlogos chỉ giữ thông tin bạn cung cấp khi bạn đăng nhập, đặt mua hay gửi yêu cầu, như mô tả bên dưới. Quảng cáo do Google AdSense phục vụ, nếu bạn cho phép, nằm ở mục Bên thứ ba.</p>
 
     <h2 id="counting">Website đếm gì</h2>
     <p>Từ ngày 29/11/2026, để biết logo và icon nào được dùng nhiều, vnlogos.com gửi một dòng ngắn về máy chủ của chính nó (<code>vnlogos.com/e</code>) khi bạn mở một trang, và khi bạn bấm Copy hay Tải. Mỗi dòng gồm:</p>
@@ -179,10 +179,11 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <ul>
       <li><b>Cloudflare</b> lưu trữ website ở vnlogos.com. Như mọi máy chủ web, nó nhận địa chỉ IP và thông tin trình duyệt khi trang tải; xem <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>. Địa chỉ cũ rinnguyens.github.io/vnlogos chỉ còn là trang chuyển hướng trên <b>GitHub Pages</b>, đưa bạn sang vnlogos.com; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách quyền riêng tư của GitHub</a>.</li>
       <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi. Trang <a href="../request/">Yêu cầu</a> cũng hỏi API này để lấy các yêu cầu công khai đang mở, tối đa một lần mỗi 10 phút. Form trên trang đó không gửi gì: nó chỉ mở GitHub với nội dung bạn điền, và bạn tự quyết có đăng hay không.</li>
-      <li><b>Google AdSense</b> phục vụ một số banner quảng cáo. Khi trang tải, trình duyệt của bạn kết nối tới Google, nơi có thể đặt cookie hoặc mã định danh tương tự để chọn và đo quảng cáo, và nhận địa chỉ IP cùng thông tin trình duyệt của bạn. Để hạn chế, dùng <a href="https://myadcenter.google.com/">cài đặt quảng cáo của Google</a> hoặc chặn quảng cáo trong trình duyệt; phần còn lại của site chạy như cũ. Xem <a href="https://policies.google.com/technologies/ads">cách Google dùng dữ liệu từ các site dùng dịch vụ của họ</a>. Banner bán trực tiếp trên vnlogos nằm trên vnlogos.com và không đặt gì.</li>
+      <li><b>Google AdSense</b> phục vụ một số banner quảng cáo, và chỉ khi bạn cho phép. Khi bạn chưa bấm Cho phép, không có gì của AdSense được tải. Sau khi bạn cho phép, ở trang có banner này trình duyệt của bạn kết nối tới Google, nơi có thể đặt cookie hoặc mã định danh tương tự để chọn và đo quảng cáo, và nhận địa chỉ IP cùng thông tin trình duyệt của bạn. Bạn đổi lựa chọn lúc nào cũng được, <a href="#ad-choice">ngay dưới danh sách này</a>. Để hạn chế thêm, dùng <a href="https://myadcenter.google.com/">cài đặt quảng cáo của Google</a> hoặc chặn quảng cáo trong trình duyệt; phần còn lại của site chạy như cũ. Xem <a href="https://policies.google.com/technologies/ads">cách Google dùng dữ liệu từ các site dùng dịch vụ của họ</a>. Banner bán trực tiếp trên vnlogos nằm trên vnlogos.com và không đặt gì.</li>
       <li><b>Google Fonts</b> cung cấp phông Be Vietnam Pro và JetBrains Mono, nên trình duyệt của bạn kết nối tới máy chủ phông của Google; xem <a href="https://developers.google.com/fonts/faq/privacy">hỏi đáp quyền riêng tư của Google Fonts</a>.</li>
       <li><b>GitHub, npm và jsDelivr</b> chỉ được kết nối khi bạn bấm link tới đó, hoặc khi app của bạn tải logo từ CDN jsDelivr.</li>
     </ul>
+    <div class="x-ads"></div>
 
     <h2 id="match-api">API khớp dòng sao kê</h2>
     <p><code>vnlogos.com/api/match</code> trả về thương hiệu đứng sau một dòng sao kê thẻ. Mỗi lượt gọi, nó đếm theo từng API key (hoặc "không có key") và từng ngày: bao nhiêu dòng gửi tới và bao nhiêu dòng khớp. Dòng không khớp thương hiệu nào được giữ lại để bổ sung thương hiệu: viết thường, bỏ dấu, mọi dãy từ bốn chữ số trở lên (số thẻ, số tài khoản, số điện thoại) thay bằng <code>#</code>, kèm số lần gặp, ngày đầu và ngày cuối. Dòng trông như chuyển khoản giữa người với người, hoặc có địa chỉ email, thì không giữ. Không ghi gì về người gửi: không ghi key, địa chỉ IP hay giờ gửi. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
@@ -308,11 +309,11 @@ export const TEXT_EN: Record<Slug, Text> = {
 
   privacy: {
   slug: "privacy", title: "Privacy",
-  description: "vnlogos has no accounts. Its own counter sets no cookie; the ads from Google AdSense may. What the website counts (views, copies and downloads, nothing about you), what it stores in your browser, which third parties it loads, and what the npm package does on your machine.",
-  intro: "This website has no accounts, no forms, and its own counter sets no cookie. The pages carry a few banner ads, some served by Google AdSense (see Third parties). It counts page views, and copies and downloads of each logo, without knowing who did them. The npm package and the CLI make no network requests of their own.",
+  description: "vnlogos works without an account; signing in is optional. Its own counter sets no cookie; the ads from Google AdSense may. What the website counts (views, copies and downloads, nothing about you), what it stores in your browser, which third parties it loads, and what the npm package does on your machine.",
+  intro: "You can use this website without an account, and its own counter sets no cookie. Signing in (see Accounts) is optional, and the pages where you order ask for your name and email. The pages carry a few banner ads, some served by Google AdSense (see Third parties). It counts page views, and copies and downloads of each logo, without knowing who did them. The npm package and the CLI make no network requests of their own.",
   body: `
     <h2 id="collect">What this site collects</h2>
-    <p>Nothing about you from vnlogos itself. There is no sign-in and nothing you can submit. Searching and filtering happen in your browser. The exception is the ads served by Google AdSense, see Third parties.</p>
+    <p>To browse, copy and download, you give vnlogos nothing about yourself. Searching and filtering happen in your browser. vnlogos keeps details you give it only when you sign in, order or send a request, as described below. Ads served by Google AdSense, if you allow them, are covered under Third parties.</p>
 
     <h2 id="counting">What this site counts</h2>
     <p>Since 29 November 2026, to learn which logos and icons are used most, vnlogos.com sends a short line to its own server (<code>vnlogos.com/e</code>) when you open a page, and when you press Copy or Download. Each line holds:</p>
@@ -361,10 +362,11 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <ul>
       <li><b>Cloudflare</b> hosts the site at vnlogos.com. Like any web server it receives your IP address and browser details when a page loads; see <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. The old address, rinnguyens.github.io/vnlogos, is now only a redirect on <b>GitHub Pages</b> that sends you to vnlogos.com; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
       <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries. The <a href="../request/">Request</a> page also asks it for the public open requests, at most once every 10 minutes. The form on that page sends nothing: it only opens GitHub with what you typed, and you decide there whether to post it.</li>
-      <li><b>Google AdSense</b> serves some of the banner ads. When a page loads, your browser contacts Google, which may set cookies or similar identifiers and use them to choose and measure ads. It also receives your IP address and browser details. To limit this, use <a href="https://myadcenter.google.com/">Google's ad settings</a> or block ads in your browser; the rest of the site works the same. See <a href="https://policies.google.com/technologies/ads">how Google uses data from sites that use its services</a>. Banners sold directly on vnlogos come from vnlogos.com and set nothing.</li>
+      <li><b>Google AdSense</b> serves some of the banner ads, and only if you allow it. Until you press Allow, nothing from AdSense loads. After that, when a page has one of these banners, your browser contacts Google, which may set cookies or similar identifiers and use them to choose and measure ads. It also receives your IP address and browser details. You can change your choice <a href="#ad-choice">below this list</a> at any time. To limit this further, use <a href="https://myadcenter.google.com/">Google's ad settings</a> or block ads in your browser; the rest of the site works the same. See <a href="https://policies.google.com/technologies/ads">how Google uses data from sites that use its services</a>. Banners sold directly on vnlogos come from vnlogos.com and set nothing.</li>
       <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
       <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
     </ul>
+    <div class="x-ads"></div>
 
     <h2 id="match-api">The statement-matching API</h2>
     <p><code>vnlogos.com/api/match</code> answers with the brand behind a card-statement line. For each call it counts, per API key (or "no key") and per day, how many lines came and how many matched. A line that matches no brand is kept so the brand can be added: in lower case, without accents, with every run of four digits or more (card, account and phone numbers) replaced by <code>#</code>, with how many times it came and the first and last day. Lines that look like a transfer between people, or that hold an email address, are not kept. Nothing about who sent a line is written: not the key, the IP address or the time. The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>

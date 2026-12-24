@@ -1499,5 +1499,16 @@
  "Made in Vietnam · {0} logos & icons · MIT": "Fait au Vietnam · {0} logos et icônes · MIT",
  "Show less": "Réduire",
  "More categories": "Plus de catégories",
- "Web3 ecosystem": "Écosystème Web3"
+ "Web3 ecosystem": "Écosystème Web3",
+ "Ads and cookies": "Publicités et cookies",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "Certaines bannières viennent de Google AdSense, qui peut poser des cookies et utiliser votre adresse IP. Les autoriser ? Sans votre accord, aucune publicité Google ne se charge.",
+ "Details": "Détails",
+ "No, thanks": "Non merci",
+ "Allow": "Autoriser",
+ "Advertisement": "Publicité",
+ "Ad": "Pub",
+ "You have allowed Google AdSense banners in this browser.": "Vous avez autorisé les bannières Google AdSense dans ce navigateur.",
+ "You have turned off Google AdSense banners in this browser.": "Vous avez désactivé les bannières Google AdSense dans ce navigateur.",
+ "You have not chosen yet, so no Google AdSense banners load.": "Vous n'avez pas encore choisi : aucune bannière Google AdSense ne se charge.",
+ "Don't allow": "Ne pas autoriser"
 }

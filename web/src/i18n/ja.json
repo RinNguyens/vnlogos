@@ -1499,5 +1499,16 @@
  "Made in Vietnam · {0} logos & icons · MIT": "ベトナム製 · ロゴとアイコン{0}点 · MIT",
  "Show less": "折りたたむ",
  "More categories": "ほかのカテゴリ",
- "Web3 ecosystem": "Web3 エコシステム"
+ "Web3 ecosystem": "Web3 エコシステム",
+ "Ads and cookies": "広告と Cookie",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "一部のバナーは Google AdSense が配信し、Cookie を設定したり IP アドレスを使用したりすることがあります。許可しますか？許可しない場合、Google の広告は読み込みません。",
+ "Details": "詳細",
+ "No, thanks": "許可しない",
+ "Allow": "許可する",
+ "Advertisement": "広告",
+ "Ad": "広告",
+ "You have allowed Google AdSense banners in this browser.": "このブラウザでは Google AdSense のバナーを許可しています。",
+ "You have turned off Google AdSense banners in this browser.": "このブラウザでは Google AdSense のバナーをオフにしています。",
+ "You have not chosen yet, so no Google AdSense banners load.": "まだ選択していないため、Google AdSense のバナーは読み込みません。",
+ "Don't allow": "許可しない"
 }
