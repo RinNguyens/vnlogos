@@ -781,6 +781,21 @@
       }
     },
     {
+      "id": "airbyte",
+      "name": "Airbyte",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#5D51D5",
+      "website": "https://airbyte.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/airbyte.svg",
+        "round": "tech/airbyte-round.svg"
+      }
+    },
+    {
       "id": "airtable",
       "name": "Airtable",
       "aliases": [],
@@ -1014,6 +1029,21 @@
       "files": {
         "icon": "tech/allora.svg",
         "round": "tech/allora-round.svg"
+      }
+    },
+    {
+      "id": "almalinux",
+      "name": "AlmaLinux",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#0069DA",
+      "website": "https://almalinux.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/almalinux.svg",
+        "round": "tech/almalinux-round.svg"
       }
     },
     {
@@ -1399,6 +1429,23 @@
       }
     },
     {
+      "id": "apache-airflow",
+      "name": "Apache Airflow",
+      "aliases": [
+        "airflow"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#00C7D4",
+      "website": "https://airflow.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-airflow.svg",
+        "round": "tech/apache-airflow-round.svg"
+      }
+    },
+    {
       "id": "apache-ant",
       "name": "Apache Ant",
       "aliases": [
@@ -1417,6 +1464,40 @@
       }
     },
     {
+      "id": "apache-flink",
+      "name": "Apache Flink",
+      "aliases": [
+        "flink"
+      ],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#E65270",
+      "website": "https://flink.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-flink.svg",
+        "round": "tech/apache-flink-round.svg"
+      }
+    },
+    {
+      "id": "apache-hadoop",
+      "name": "Apache Hadoop",
+      "aliases": [
+        "hadoop"
+      ],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#66CCFF",
+      "website": "https://hadoop.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-hadoop.svg",
+        "round": "tech/apache-hadoop-round.svg"
+      }
+    },
+    {
       "id": "apache-http",
       "name": "Apache HTTP Server",
       "aliases": [],
@@ -1431,6 +1512,23 @@
         "mono": "tech/apache-http-mono.svg",
         "dark": "tech/apache-http-dark.svg",
         "round": "tech/apache-http-round.svg"
+      }
+    },
+    {
+      "id": "apache-pulsar",
+      "name": "Apache Pulsar",
+      "aliases": [
+        "pulsar"
+      ],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#464E56",
+      "website": "https://pulsar.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-pulsar.svg",
+        "round": "tech/apache-pulsar-round.svg"
       }
     },
     {
@@ -2806,6 +2904,21 @@
       }
     },
     {
+      "id": "backstage",
+      "name": "Backstage",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#7DF3E1",
+      "website": "https://backstage.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/backstage.svg",
+        "round": "tech/backstage-round.svg"
+      }
+    },
+    {
       "id": "bamboo",
       "name": "Bamboo",
       "aliases": [],
@@ -4172,6 +4285,21 @@
       }
     },
     {
+      "id": "burp-suite",
+      "name": "Burp Suite",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000023",
+      "website": "https://portswigger.net/burp",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/burp-suite.svg",
+        "round": "tech/burp-suite-round.svg"
+      }
+    },
+    {
       "id": "buy-me-a-coffee",
       "name": "Buy Me A Coffee",
       "aliases": [],
@@ -4970,6 +5098,36 @@
       }
     },
     {
+      "id": "chromium",
+      "name": "Chromium",
+      "aliases": [],
+      "categories": [
+        "browsers"
+      ],
+      "hex": "#AECBFA",
+      "website": "https://www.chromium.org/Home",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/chromium.svg",
+        "round": "tech/chromium-round.svg"
+      }
+    },
+    {
+      "id": "cilium",
+      "name": "Cilium",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#373737",
+      "website": "https://cilium.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cilium.svg",
+        "round": "tech/cilium-round.svg"
+      }
+    },
+    {
       "id": "circleci",
       "name": "CircleCI",
       "aliases": [],
@@ -5312,6 +5470,23 @@
         "icon": "tech/cmake.svg",
         "mono": "tech/cmake-mono.svg",
         "round": "tech/cmake-round.svg"
+      }
+    },
+    {
+      "id": "cncf",
+      "name": "CNCF",
+      "aliases": [
+        "cloud native computing foundation"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#0086FF",
+      "website": "https://www.cncf.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cncf.svg",
+        "round": "tech/cncf-round.svg"
       }
     },
     {
@@ -5881,6 +6056,21 @@
       }
     },
     {
+      "id": "confluent",
+      "name": "Confluent",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#173361",
+      "website": "https://www.confluent.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/confluent.svg",
+        "round": "tech/confluent-round.svg"
+      }
+    },
+    {
       "id": "conflux",
       "name": "Conflux",
       "aliases": [
@@ -5945,6 +6135,21 @@
         "icon": "tech/contabo.svg",
         "mono": "tech/contabo-mono.svg",
         "round": "tech/contabo-round.svg"
+      }
+    },
+    {
+      "id": "containerd",
+      "name": "containerd",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#000000",
+      "website": "https://containerd.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/containerd.svg",
+        "round": "tech/containerd-round.svg"
       }
     },
     {
@@ -6304,6 +6509,21 @@
         "mono": "tech/crossplane-mono.svg",
         "dark": "tech/crossplane-dark.svg",
         "round": "tech/crossplane-round.svg"
+      }
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://www.crowdstrike.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/crowdstrike.svg",
+        "round": "tech/crowdstrike-round.svg"
       }
     },
     {
@@ -7218,6 +7438,21 @@
         "mono": "tech/docusaurus-mono.svg",
         "dark": "tech/docusaurus-dark.svg",
         "round": "tech/docusaurus-round.svg"
+      }
+    },
+    {
+      "id": "docusign",
+      "name": "Docusign",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#000000",
+      "website": "https://www.docusign.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/docusign.svg",
+        "round": "tech/docusign-round.svg"
       }
     },
     {
@@ -8871,6 +9106,21 @@
       }
     },
     {
+      "id": "fivetran",
+      "name": "Fivetran",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#306BEA",
+      "website": "https://www.fivetran.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fivetran.svg",
+        "round": "tech/fivetran-round.svg"
+      }
+    },
+    {
       "id": "flare",
       "name": "Flare",
       "aliases": [
@@ -9293,6 +9543,21 @@
       }
     },
     {
+      "id": "freecodecamp",
+      "name": "freeCodeCamp",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#0A0A23",
+      "website": "https://www.freecodecamp.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/freecodecamp.svg",
+        "round": "tech/freecodecamp-round.svg"
+      }
+    },
+    {
       "id": "fresh",
       "name": "Fresh",
       "aliases": [],
@@ -9406,6 +9671,21 @@
         "icon": "tech/gatsby.svg",
         "mono": "tech/gatsby-mono.svg",
         "round": "tech/gatsby-round.svg"
+      }
+    },
+    {
+      "id": "geeksforgeeks",
+      "name": "GeeksforGeeks",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#2F8D46",
+      "website": "https://www.geeksforgeeks.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/geeksforgeeks.svg",
+        "round": "tech/geeksforgeeks-round.svg"
       }
     },
     {
@@ -9555,6 +9835,21 @@
         "icon": "tech/git.svg",
         "mono": "tech/git-mono.svg",
         "round": "tech/git-round.svg"
+      }
+    },
+    {
+      "id": "gitbook",
+      "name": "GitBook",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#181C1F",
+      "website": "https://www.gitbook.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/gitbook.svg",
+        "round": "tech/gitbook-round.svg"
       }
     },
     {
@@ -11070,6 +11365,38 @@
       }
     },
     {
+      "id": "hackernoon",
+      "name": "HackerNoon",
+      "aliases": [
+        "hacker noon"
+      ],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#000000",
+      "website": "https://hackernoon.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/hackernoon.svg",
+        "round": "tech/hackernoon-round.svg"
+      }
+    },
+    {
+      "id": "hackerone",
+      "name": "HackerOne",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://hackerone.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/hackerone.svg",
+        "round": "tech/hackerone-round.svg"
+      }
+    },
+    {
       "id": "hackerrank",
       "name": "HackerRank",
       "aliases": [],
@@ -11185,6 +11512,23 @@
       }
     },
     {
+      "id": "handlebars",
+      "name": "Handlebars",
+      "aliases": [
+        "handlebars.js"
+      ],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#322214",
+      "website": "https://mustache.github.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/handlebars.svg",
+        "round": "tech/handlebars-round.svg"
+      }
+    },
+    {
       "id": "hapi",
       "name": "hapi",
       "aliases": [],
@@ -11199,6 +11543,38 @@
         "mono": "tech/hapi-mono.svg",
         "dark": "tech/hapi-dark.svg",
         "round": "tech/hapi-round.svg"
+      }
+    },
+    {
+      "id": "haproxy",
+      "name": "HAProxy",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#3D6DA5",
+      "website": "https://www.haproxy.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/haproxy.svg",
+        "round": "tech/haproxy-round.svg"
+      }
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "aliases": [
+        "goharbor"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#696566",
+      "website": "https://goharbor.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/harbor.svg",
+        "round": "tech/harbor-round.svg"
       }
     },
     {
@@ -12032,6 +12408,21 @@
         "icon": "tech/hyperliquid.svg",
         "mono": "tech/hyperliquid-mono.svg",
         "round": "tech/hyperliquid-round.svg"
+      }
+    },
+    {
+      "id": "i18next",
+      "name": "i18next",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#009688",
+      "website": "https://www.i18next.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/i18next.svg",
+        "round": "tech/i18next-round.svg"
       }
     },
     {
@@ -13353,6 +13744,21 @@
       }
     },
     {
+      "id": "kali-linux",
+      "name": "Kali Linux",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#000000",
+      "website": "https://kali.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kali-linux.svg",
+        "round": "tech/kali-linux-round.svg"
+      }
+    },
+    {
       "id": "kamino",
       "name": "Kamino",
       "aliases": [
@@ -13532,6 +13938,21 @@
         "mono": "tech/keycdn-mono.svg",
         "dark": "tech/keycdn-dark.svg",
         "round": "tech/keycdn-round.svg"
+      }
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#00B8E3",
+      "website": "https://keycloak.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/keycloak.svg",
+        "round": "tech/keycloak-round.svg"
       }
     },
     {
@@ -14011,6 +14432,21 @@
       }
     },
     {
+      "id": "laragon",
+      "name": "Laragon",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#39AFFF",
+      "website": "https://laragon.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/laragon.svg",
+        "round": "tech/laragon-round.svg"
+      }
+    },
+    {
       "id": "laravel",
       "name": "Laravel",
       "aliases": [],
@@ -14040,6 +14476,21 @@
         "icon": "tech/lastpass.svg",
         "mono": "tech/lastpass-mono.svg",
         "round": "tech/lastpass-round.svg"
+      }
+    },
+    {
+      "id": "latex",
+      "name": "LaTeX",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "hex": "#008080",
+      "website": "https://www.latex-project.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/latex.svg",
+        "round": "tech/latex-round.svg"
       }
     },
     {
@@ -14577,6 +15028,21 @@
       }
     },
     {
+      "id": "livewire",
+      "name": "Livewire",
+      "aliases": [],
+      "categories": [
+        "frameworks"
+      ],
+      "hex": "#FF4D92",
+      "website": "https://livewire.laravel.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/livewire.svg",
+        "round": "tech/livewire-round.svg"
+      }
+    },
+    {
       "id": "llamaindex",
       "name": "LlamaIndex",
       "aliases": [],
@@ -14694,6 +15160,21 @@
       "files": {
         "icon": "tech/lombard.svg",
         "round": "tech/lombard-round.svg"
+      }
+    },
+    {
+      "id": "longhorn",
+      "name": "Longhorn",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#5F224A",
+      "website": "https://longhorn.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/longhorn.svg",
+        "round": "tech/longhorn-round.svg"
       }
     },
     {
@@ -14922,6 +15403,22 @@
         "icon": "tech/macports.svg",
         "mono": "tech/macports-mono.svg",
         "round": "tech/macports-round.svg"
+      }
+    },
+    {
+      "id": "magento",
+      "name": "Magento",
+      "aliases": [],
+      "categories": [
+        "cms",
+        "commerce"
+      ],
+      "hex": "#E85D22",
+      "website": "https://business.adobe.com/products/magento/magento-commerce.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/magento.svg",
+        "round": "tech/magento-round.svg"
       }
     },
     {
@@ -16297,6 +16794,21 @@
       }
     },
     {
+      "id": "minio",
+      "name": "MinIO",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#C72C48",
+      "website": "https://www.min.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/minio.svg",
+        "round": "tech/minio-round.svg"
+      }
+    },
+    {
       "id": "mintlify",
       "name": "Mintlify",
       "aliases": [],
@@ -17311,6 +17823,21 @@
       }
     },
     {
+      "id": "ngrx",
+      "name": "NgRx",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": null,
+      "website": "https://ngrx.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ngrx.svg",
+        "round": "tech/ngrx-round.svg"
+      }
+    },
+    {
       "id": "nhost",
       "name": "Nhost",
       "aliases": [],
@@ -17510,6 +18037,23 @@
       "files": {
         "icon": "tech/notcoin.svg",
         "round": "tech/notcoin-round.svg"
+      }
+    },
+    {
+      "id": "notepad-plus-plus",
+      "name": "Notepad++",
+      "aliases": [
+        "notepadplusplus"
+      ],
+      "categories": [
+        "editors"
+      ],
+      "hex": "#A9F37E",
+      "website": "https://notepad-plus-plus.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/notepad-plus-plus.svg",
+        "round": "tech/notepad-plus-plus-round.svg"
       }
     },
     {
@@ -17880,6 +18424,21 @@
         "mono": "tech/okta-mono.svg",
         "dark": "tech/okta-dark.svg",
         "round": "tech/okta-round.svg"
+      }
+    },
+    {
+      "id": "okteto",
+      "name": "Okteto",
+      "aliases": [],
+      "categories": [
+        "cloud"
+      ],
+      "hex": "#00D1CA",
+      "website": "https://www.okteto.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/okteto.svg",
+        "round": "tech/okteto-round.svg"
       }
     },
     {
@@ -18334,6 +18893,21 @@
       }
     },
     {
+      "id": "opensuse",
+      "name": "openSUSE",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#000000",
+      "website": "https://www.opensuse.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/opensuse.svg",
+        "round": "tech/opensuse-round.svg"
+      }
+    },
+    {
       "id": "opentelemetry",
       "name": "OpenTelemetry",
       "aliases": [],
@@ -18366,6 +18940,21 @@
         "icon": "tech/opentofu.svg",
         "mono": "tech/opentofu-mono.svg",
         "round": "tech/opentofu-round.svg"
+      }
+    },
+    {
+      "id": "openvpn",
+      "name": "OpenVPN",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#ED7F22",
+      "website": "https://openvpn.net/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/openvpn.svg",
+        "round": "tech/openvpn-round.svg"
       }
     },
     {
@@ -18711,6 +19300,21 @@
         "icon": "tech/pagerduty.svg",
         "mono": "tech/pagerduty-mono.svg",
         "round": "tech/pagerduty-round.svg"
+      }
+    },
+    {
+      "id": "palo-alto-networks",
+      "name": "Palo Alto Networks",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#FA582D",
+      "website": "https://www.paloaltonetworks.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/palo-alto-networks.svg",
+        "round": "tech/palo-alto-networks-round.svg"
       }
     },
     {
@@ -19156,6 +19760,21 @@
         "icon": "tech/php.svg",
         "dark": "tech/php-dark.svg",
         "round": "tech/php-round.svg"
+      }
+    },
+    {
+      "id": "phpmyadmin",
+      "name": "phpMyAdmin",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#F89C0E",
+      "website": "https://www.phpmyadmin.net/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/phpmyadmin.svg",
+        "round": "tech/phpmyadmin-round.svg"
       }
     },
     {
@@ -20151,6 +20770,21 @@
       }
     },
     {
+      "id": "proxmox",
+      "name": "Proxmox",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#E57000",
+      "website": "https://www.proxmox.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/proxmox.svg",
+        "round": "tech/proxmox-round.svg"
+      }
+    },
+    {
       "id": "pudgy-penguins",
       "name": "Pudgy Penguins",
       "aliases": [
@@ -20449,6 +21083,21 @@
         "mono": "tech/qdrant-mono.svg",
         "dark": "tech/qdrant-dark.svg",
         "round": "tech/qdrant-round.svg"
+      }
+    },
+    {
+      "id": "qemu",
+      "name": "QEMU",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#FF6600",
+      "website": "https://www.qemu.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/qemu.svg",
+        "round": "tech/qemu-round.svg"
       }
     },
     {
@@ -20913,6 +21562,21 @@
       }
     },
     {
+      "id": "react-hook-form",
+      "name": "React Hook Form",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#EC5990",
+      "website": "https://react-hook-form.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/react-hook-form.svg",
+        "round": "tech/react-hook-form-round.svg"
+      }
+    },
+    {
       "id": "react-query",
       "name": "React Query",
       "aliases": [],
@@ -20977,6 +21641,23 @@
         "mono": "tech/reactivex-mono.svg",
         "dark": "tech/reactivex-dark.svg",
         "round": "tech/reactivex-round.svg"
+      }
+    },
+    {
+      "id": "readme",
+      "name": "ReadMe",
+      "aliases": [
+        "readme.com"
+      ],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#000000",
+      "website": "https://readme.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/readme.svg",
+        "round": "tech/readme-round.svg"
       }
     },
     {
@@ -21850,6 +22531,21 @@
       }
     },
     {
+      "id": "rxjs",
+      "name": "RxJS",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#DF1D85",
+      "website": "https://rxjs.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/rxjs.svg",
+        "round": "tech/rxjs-round.svg"
+      }
+    },
+    {
       "id": "safari",
       "name": "Safari",
       "aliases": [],
@@ -21996,6 +22692,21 @@
       }
     },
     {
+      "id": "sap",
+      "name": "SAP",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#006CB8",
+      "website": "https://www.sap.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/sap.svg",
+        "round": "tech/sap-round.svg"
+      }
+    },
+    {
       "id": "sapien",
       "name": "Sapien",
       "aliases": [],
@@ -22123,6 +22834,36 @@
       }
     },
     {
+      "id": "scipy",
+      "name": "SciPy",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#0054A6",
+      "website": "https://scipy.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/scipy.svg",
+        "round": "tech/scipy-round.svg"
+      }
+    },
+    {
+      "id": "scratch",
+      "name": "Scratch",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "hex": "#F9A83A",
+      "website": "https://scratch.mit.edu/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/scratch.svg",
+        "round": "tech/scratch-round.svg"
+      }
+    },
+    {
       "id": "scrimba",
       "name": "Scrimba",
       "aliases": [],
@@ -22154,6 +22895,21 @@
       "files": {
         "icon": "tech/scroll.svg",
         "round": "tech/scroll-round.svg"
+      }
+    },
+    {
+      "id": "scylladb",
+      "name": "ScyllaDB",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#57D1E5",
+      "website": "https://scylladb.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/scylladb.svg",
+        "round": "tech/scylladb-round.svg"
       }
     },
     {
@@ -22471,6 +23227,21 @@
         "icon": "tech/shopify.svg",
         "mono": "tech/shopify-mono.svg",
         "round": "tech/shopify-round.svg"
+      }
+    },
+    {
+      "id": "shopware",
+      "name": "Shopware",
+      "aliases": [],
+      "categories": [
+        "cms"
+      ],
+      "hex": "#0870FF",
+      "website": "https://www.shopware.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/shopware.svg",
+        "round": "tech/shopware-round.svg"
       }
     },
     {
@@ -23224,6 +23995,21 @@
       "files": {
         "icon": "tech/spack.svg",
         "round": "tech/spack-round.svg"
+      }
+    },
+    {
+      "id": "spacy",
+      "name": "spaCy",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#09A3D5",
+      "website": "https://spacy.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/spacy.svg",
+        "round": "tech/spacy-round.svg"
       }
     },
     {
@@ -24298,6 +25084,21 @@
       }
     },
     {
+      "id": "swiper",
+      "name": "Swiper",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": null,
+      "website": "https://swiperjs.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/swiper.svg",
+        "round": "tech/swiper-round.svg"
+      }
+    },
+    {
       "id": "swr",
       "name": "SWR",
       "aliases": [],
@@ -24462,6 +25263,21 @@
       "files": {
         "icon": "tech/taiko.svg",
         "round": "tech/taiko-round.svg"
+      }
+    },
+    {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#1F1E1E",
+      "website": "https://tailscale.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/tailscale.svg",
+        "round": "tech/tailscale-round.svg"
       }
     },
     {
@@ -25020,6 +25836,21 @@
         "mono": "tech/tidal-mono.svg",
         "dark": "tech/tidal-dark.svg",
         "round": "tech/tidal-round.svg"
+      }
+    },
+    {
+      "id": "tidb",
+      "name": "TiDB",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#DC150B",
+      "website": "https://www.pingcap.com/tidb/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/tidb.svg",
+        "round": "tech/tidb-round.svg"
       }
     },
     {
@@ -26635,6 +27466,21 @@
       }
     },
     {
+      "id": "virtualbox",
+      "name": "VirtualBox",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#00758A",
+      "website": "https://www.virtualbox.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/virtualbox.svg",
+        "round": "tech/virtualbox-round.svg"
+      }
+    },
+    {
       "id": "virtuals-protocol",
       "name": "Virtuals Protocol",
       "aliases": [
@@ -27426,6 +28272,36 @@
       }
     },
     {
+      "id": "wireguard",
+      "name": "WireGuard",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#88171A",
+      "website": "https://www.wireguard.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wireguard.svg",
+        "round": "tech/wireguard-round.svg"
+      }
+    },
+    {
+      "id": "wireshark",
+      "name": "Wireshark",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://www.wireshark.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wireshark.svg",
+        "round": "tech/wireshark-round.svg"
+      }
+    },
+    {
       "id": "wise",
       "name": "Wise",
       "aliases": [],
@@ -27503,6 +28379,21 @@
         "mono": "tech/wordpress-mono.svg",
         "dark": "tech/wordpress-dark.svg",
         "round": "tech/wordpress-round.svg"
+      }
+    },
+    {
+      "id": "workday",
+      "name": "Workday",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#0F2E66",
+      "website": "https://www.workday.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/workday.svg",
+        "round": "tech/workday-round.svg"
       }
     },
     {
@@ -27653,6 +28544,21 @@
         "icon": "tech/xamarin.svg",
         "mono": "tech/xamarin-mono.svg",
         "round": "tech/xamarin-round.svg"
+      }
+    },
+    {
+      "id": "xampp",
+      "name": "XAMPP",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#FB7A24",
+      "website": "https://www.apachefriends.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/xampp.svg",
+        "round": "tech/xampp-round.svg"
       }
     },
     {
@@ -28066,6 +28972,21 @@
         "icon": "tech/zcash.svg",
         "mono": "tech/zcash-mono.svg",
         "round": "tech/zcash-round.svg"
+      }
+    },
+    {
+      "id": "zeabur",
+      "name": "Zeabur",
+      "aliases": [],
+      "categories": [
+        "cloud"
+      ],
+      "hex": "#6300FF",
+      "website": "https://zeabur.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/zeabur.svg",
+        "round": "tech/zeabur-round.svg"
       }
     },
     {
