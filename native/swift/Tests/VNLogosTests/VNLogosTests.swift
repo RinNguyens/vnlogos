@@ -39,6 +39,7 @@ final class VNLogosTests: XCTestCase {
     XCTAssertGreaterThanOrEqual(VNLogos.dishes.count, 38)
     XCTAssertGreaterThanOrEqual(VNLogos.lines.count, 497)
     XCTAssertEqual(VNLogos.brand("phuc-long")?.background, "#FFFFFF")
+    XCTAssertEqual(VNLogos.brand("phuc-long")?.foreground, "#0F5132")
     XCTAssertEqual(VNLogos.bank("vcb")?.name, "Vietcombank")
     XCTAssertEqual(VNLogos.dish("pho-bo")?.name, "Phở bò")
     XCTAssertEqual(VNLogos.line("khue-van-cac")?.province, "ha-noi")

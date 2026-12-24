@@ -67,7 +67,7 @@
       "name": "1password",
       "type": "registry:component",
       "title": "1Password logo",
-      "description": "1Password (auth & security) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "1Password (auth & security) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/1password.tsx",
@@ -605,7 +605,7 @@
       "name": "adonisjs",
       "type": "registry:component",
       "title": "AdonisJS logo",
-      "description": "AdonisJS (frameworks) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "AdonisJS (frameworks) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/adonisjs.tsx",
@@ -1289,7 +1289,7 @@
       "name": "amp",
       "type": "registry:component",
       "title": "AMP logo",
-      "description": "AMP (frameworks) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "AMP (frameworks) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/amp.tsx",
@@ -4709,7 +4709,7 @@
       "name": "bootstrap",
       "type": "registry:component",
       "title": "Bootstrap logo",
-      "description": "Bootstrap (ui & css) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Bootstrap (ui & css) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bootstrap.tsx",
@@ -5045,7 +5045,7 @@
       "name": "builder-io",
       "type": "registry:component",
       "title": "Builder logo",
-      "description": "Builder (cms & e-commerce) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Builder (cms & e-commerce) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/builder-io.tsx",
@@ -5933,7 +5933,7 @@
       "name": "cartesia",
       "type": "registry:component",
       "title": "Cartesia logo",
-      "description": "Cartesia (ai) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Cartesia (ai) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/cartesia.tsx",
@@ -7397,7 +7397,7 @@
       "name": "clerk",
       "type": "registry:component",
       "title": "Clerk logo",
-      "description": "Clerk (auth & security) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Clerk (auth & security) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/clerk.tsx",
@@ -7709,7 +7709,7 @@
       "name": "codeberg",
       "type": "registry:component",
       "title": "Codeberg logo",
-      "description": "Codeberg (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Codeberg (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/codeberg.tsx",
@@ -7805,7 +7805,7 @@
       "name": "coderabbit",
       "type": "registry:component",
       "title": "CodeRabbit logo",
-      "description": "CodeRabbit (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "CodeRabbit (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/coderabbit.tsx",
@@ -8153,7 +8153,7 @@
       "name": "concourse",
       "type": "registry:component",
       "title": "Concourse logo",
-      "description": "Concourse (devops) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Concourse (devops) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/concourse.tsx",
@@ -12701,7 +12701,7 @@
       "name": "flowable",
       "type": "registry:component",
       "title": "Flowable logo",
-      "description": "Flowable (productivity) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Flowable (productivity) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/flowable.tsx",
@@ -14861,7 +14861,7 @@
       "name": "gridsome",
       "type": "registry:component",
       "title": "Gridsome logo",
-      "description": "Gridsome (frameworks) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Gridsome (frameworks) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/gridsome.tsx",
@@ -15941,7 +15941,7 @@
       "name": "helpscout",
       "type": "registry:component",
       "title": "Help Scout logo",
-      "description": "Help Scout (communication) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Help Scout (communication) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/helpscout.tsx",
@@ -18485,7 +18485,7 @@
       "name": "joomla",
       "type": "registry:component",
       "title": "Joomla logo",
-      "description": "Joomla (cms & e-commerce) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Joomla (cms & e-commerce) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/joomla.tsx",
@@ -19145,7 +19145,7 @@
       "name": "keystonejs",
       "type": "registry:component",
       "title": "KeystoneJS logo",
-      "description": "KeystoneJS (cms & e-commerce) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "KeystoneJS (cms & e-commerce) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/keystonejs.tsx",
@@ -21125,7 +21125,7 @@
       "name": "loopback",
       "type": "registry:component",
       "title": "LoopBack logo",
-      "description": "LoopBack (frameworks) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "LoopBack (frameworks) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/loopback.tsx",
@@ -21269,7 +21269,7 @@
       "name": "lucide",
       "type": "registry:component",
       "title": "Lucide logo",
-      "description": "Lucide (libraries) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Lucide (libraries) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/lucide.tsx",
@@ -22037,7 +22037,7 @@
       "name": "mattermost",
       "type": "registry:component",
       "title": "Mattermost logo",
-      "description": "Mattermost (communication) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Mattermost (communication) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/mattermost.tsx",
@@ -23225,7 +23225,7 @@
       "name": "mixpanel",
       "type": "registry:component",
       "title": "Mixpanel logo",
-      "description": "Mixpanel (analytics) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Mixpanel (analytics) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/mixpanel.tsx",
@@ -29213,7 +29213,7 @@
       "name": "react",
       "type": "registry:component",
       "title": "React logo",
-      "description": "React (frameworks) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "React (frameworks) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/react.tsx",
@@ -30845,7 +30845,7 @@
       "name": "selenium",
       "type": "registry:component",
       "title": "Selenium logo",
-      "description": "Selenium (testing) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Selenium (testing) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/selenium.tsx",
@@ -31217,7 +31217,7 @@
       "name": "signal",
       "type": "registry:component",
       "title": "Signal logo",
-      "description": "Signal (communication) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Signal (communication) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/signal.tsx",
@@ -31901,7 +31901,7 @@
       "name": "sourcegraph",
       "type": "registry:component",
       "title": "Sourcegraph logo",
-      "description": "Sourcegraph (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Sourcegraph (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/sourcegraph.tsx",
@@ -36065,7 +36065,7 @@
       "name": "uikit",
       "type": "registry:component",
       "title": "UIkit logo",
-      "description": "UIkit (ui & css) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "UIkit (ui & css) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/uikit.tsx",
@@ -36389,7 +36389,7 @@
       "name": "upstash",
       "type": "registry:component",
       "title": "Upstash logo",
-      "description": "Upstash (databases) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Upstash (databases) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/upstash.tsx",
@@ -38729,7 +38729,7 @@
       "name": "wechat",
       "type": "registry:component",
       "title": "WeChat logo",
-      "description": "WeChat (payments) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "WeChat (payments) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/wechat.tsx",
@@ -39041,7 +39041,7 @@
       "name": "workos",
       "type": "registry:component",
       "title": "WorkOS logo",
-      "description": "WorkOS (auth & security) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "WorkOS (auth & security) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/workos.tsx",
@@ -39101,7 +39101,7 @@
       "name": "wpengine",
       "type": "registry:component",
       "title": "WP Engine logo",
-      "description": "WP Engine (cloud & hosting) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "WP Engine (cloud & hosting) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/wpengine.tsx",

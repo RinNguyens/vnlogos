@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>La même correspondance, pour un serveur ou une app qui n'est pas en JavaScript : <code>GET https://vnlogos.com/api/match?q=…</code>. Donnez jusqu'à 50 <code>q</code> ; un seul répond avec son résultat, plusieurs avec <code>{ results }</code> dans le même ordre. Ouvert à tous les sites (CORS), sans clé : chaque adresse a droit à 30 appels par minute, puis <code>429</code> avec <code>Retry-After: 60</code>.</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">Un relevé entier d'un coup</h3>
     <p>Envoyez en <code>POST</code> un tableau JSON de lignes à la même adresse. La réponse est toujours <code>{ results }</code>, une par ligne dans le même ordre, avec <code>brand</code> à <code>null</code> là où rien n'a correspondu. Les lignes de plus de 200 caractères sont coupées.</p>

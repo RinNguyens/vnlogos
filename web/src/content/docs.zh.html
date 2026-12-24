@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>同样的匹配，供不使用 JavaScript 的服务器或应用使用：<code>GET https://vnlogos.com/api/match?q=…</code>。最多可传 50 个 <code>q</code>；一个时直接返回其结果，多个时按相同顺序返回 <code>{ results }</code>。对所有网站开放（CORS），无需密钥：每个地址每分钟可调用 30 次，超出后返回 <code>429</code> 和 <code>Retry-After: 60</code>。</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">一次处理整份流水</h3>
     <p>向同一地址 <code>POST</code> 一个由各行组成的 JSON 数组。返回的始终是 <code>{ results }</code>，每行一个，顺序相同，没有匹配的行 <code>brand</code> 为 <code>null</code>。超过 200 个字符的行会被截断。</p>

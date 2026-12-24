@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key: mỗi địa chỉ được 30 lượt gọi một phút, quá thì nhận <code>429</code> kèm <code>Retry-After: 60</code>.</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">Cả bản sao kê một lần</h3>
     <p><code>POST</code> một mảng JSON các dòng tới cùng địa chỉ. Kết quả luôn là <code>{ results }</code>, mỗi dòng một kết quả theo đúng thứ tự, <code>brand</code> là <code>null</code> ở dòng không khớp. Dòng dài hơn 200 ký tự bị cắt bớt.</p>

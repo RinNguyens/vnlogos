@@ -22,6 +22,7 @@ class CatalogTest {
     assertTrue(catalog.dishes.size >= 38)
     assertTrue(catalog.lines.size >= 497)
     assertEquals("#FFFFFF", catalog.brand("phuc-long")?.background)
+    assertEquals("#0F5132", catalog.brand("phuc-long")?.foreground)
     assertEquals("Vietcombank", catalog.bank("vcb")?.name)
     assertEquals("Phở bò", catalog.dish("pho-bo")?.name)
     assertEquals(Region.Bac, catalog.line("khue-van-cac")?.region)
