@@ -6,9 +6,10 @@
 // sort and colour/mono over the grid, and cards with Copy SVG and Download under the art.
 // The tab's state (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page
 // has loaded, so a filtered view can be shared; the prerendered page always starts on everything.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon, SearchIcon, XIcon } from "lucide-react"
+import { AdSlot } from "@/components/site/ad-slot"
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
@@ -334,7 +335,13 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
         </div>
 
         <div key={view} className={grid}>
-          {shown.map((c, i) => <BrandCard key={`${c.entry.kind}:${c.entry.e.id}`} card={c} mono={mono} lang={lang} i={i} label={label} />)}
+          {shown.map((c, i) => (
+            <Fragment key={`${c.entry.kind}:${c.entry.e.id}`}>
+              {/* After 24 cards: full rows at every column count (2, 3, 4, 6, 8). Only on the first page of the whole list. */}
+              {i === 24 && cat === "all" && !q && at === 1 && <AdSlot place="list" className="col-span-full my-8" />}
+              <BrandCard card={c} mono={mono} lang={lang} i={i} label={label} />
+            </Fragment>
+          ))}
         </div>
         {elsewhere > 0 && (
           <p className="py-14 text-center text-muted-foreground">
@@ -359,6 +366,7 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
           {t(<>These names and logos are trademarks of their owners, shown to identify the brands; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
             <>Các tên và logo này là nhãn hiệu của chủ sở hữu, đăng ở đây để nhận diện thương hiệu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
         </p>
+        <AdSlot place="bottom" className="mt-10" />
       </section>
     </div>
   )

@@ -11,7 +11,7 @@ import { useAdConsent } from "@/components/site/ad-consent"
 import { useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
-type Place = "logo" | "home"
+type Place = "logo" | "bottom" | "list" | "home"
 type Direct = { id: string; name: string; url: string; image: string; alt?: string; from: string; to: string; places: Place[] }
 
 const today = () => new Date().toLocaleDateString("sv-SE")
@@ -51,14 +51,18 @@ export function AdSlot({ place, className }: { place: Place; className?: string 
     return () => io.disconnect()
   }, [direct, useAdsense, client])
 
-  const wrap = cn("print:hidden mx-auto w-full max-w-[970px] px-4 py-3", className)
+  const wrap = cn("print:hidden w-full", className)
+  const frame = "rounded-2xl border bg-card px-3 pt-2 pb-3"
+  const label = <p className="mb-2 text-center font-mono text-[10px] tracking-[.06em] text-muted-foreground">{t("Advertisements", "Quảng cáo")}</p>
   if (direct) {
     return (
       <aside className={wrap} aria-label={t("Advertisements", "Quảng cáo")}>
-        <p className="mb-1.5 text-center font-mono text-[10px] text-muted-foreground">{t("Advertisements", "Quảng cáo")}</p>
-        <a href={direct.url} target="_blank" rel="sponsored noopener" className="block overflow-hidden rounded-lg border">
-          <img src={direct.image} alt={direct.alt ?? direct.name} loading="lazy" className="h-auto w-full" />
-        </a>
+        <div className={frame}>
+          {label}
+          <a href={direct.url} target="_blank" rel="sponsored noopener" className="mx-auto block max-w-[970px] overflow-hidden rounded-lg">
+            <img src={direct.image} alt={direct.alt ?? direct.name} loading="lazy" className="h-auto w-full" />
+          </a>
+        </div>
       </aside>
     )
   }
@@ -66,8 +70,13 @@ export function AdSlot({ place, className }: { place: Place; className?: string 
     return (
       // Google marks a unit it has no ad for with data-ad-status="unfilled": give the room back.
       <aside className={cn(wrap, "has-[[data-ad-status=unfilled]]:hidden")} aria-label={t("Advertisements", "Quảng cáo")} ref={box}>
-        <p className="mb-1.5 text-center font-mono text-[10px] text-muted-foreground">{t("Advertisements", "Quảng cáo")}</p>
-        <ins className="adsbygoogle" style={{ display: "block", width: "100%", maxWidth: "100%", overflow: "hidden", height: 250 }} data-ad-client={client} data-ad-slot={unit} />
+        <div className={frame}>
+          {label}
+          <div className="mx-auto max-w-[970px]">
+            {/* colorScheme: a light ad frame on a dark page gets a white backing unless the two match. */}
+            <ins className="adsbygoogle" style={{ display: "block", width: "100%", maxWidth: "100%", overflow: "hidden", height: 250, colorScheme: "light" }} data-ad-client={client} data-ad-slot={unit} />
+          </div>
+        </div>
       </aside>
     )
   }

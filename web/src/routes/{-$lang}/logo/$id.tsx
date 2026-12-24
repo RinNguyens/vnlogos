@@ -398,7 +398,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
         {color ? <>
           <HowToUse add={`add ${e.id}`} cdn={`${CDN}/logos/${color.file}`} />
-          <AdSlot key={e.id} place="logo" className="my-4 px-0" />
+          <AdSlot key={e.id} place="logo" className="my-4" />
           <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
             <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
               { tab: "React", code: usage },
@@ -437,6 +437,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={ecoIds.slice(0, 12).map(memberOf)} />}
         <Near title={t("From the same company", "Cùng công ty")} more={catName(lang, group)} to={groupHref} list={sameCo.slice(0, 12).map((b): Entry => ({ kind: "brand", e: b }))} />
         <Near title={bank ? t("Other banks", "Ngân hàng khác") : t(`More in ${catName(lang, group)}`, `Thêm trong ${catName(lang, group)}`)} more={t("See all", "Xem tất cả")} to={groupHref} list={near} />
+        <AdSlot key={`${e.id}-bottom`} place="bottom" className="my-4" />
         <AboutPanel title={t(`About the ${e.name} logo`, `Về logo ${e.name}`)} use={useLine(t, e.id)} note={t(
           <>{e.name} and its logo are trademarks of their owner. vnlogos is not affiliated with or endorsed by {e.name}; the logo is here to identify {bank ? "the bank" : "the brand"}. Follow the owner's brand guidelines. Own this brand and want it changed or removed? <a href={`${REPO}/issues/new?template=removal.yml`}>Tell us</a>.</>,
           <>{e.name} và logo của nó là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được {e.name} bảo trợ; logo ở đây để nhận ra {bank ? "ngân hàng" : "thương hiệu"}. Hãy theo hướng dẫn thương hiệu của chủ sở hữu. Bạn là chủ thương hiệu và muốn sửa hoặc gỡ? <a href={`${REPO}/issues/new?template=removal.yml`}>Báo cho chúng tôi</a>.</>,
@@ -501,7 +502,7 @@ function DishPage({ e }: { e: Dish }) {
           variants={variants.map(([k, label]) => ({ key: k, label, art: <span className="grid size-full place-items-center bg-white"><img src={`/logos/${k === "seal" ? seal.file : ic.file}`} alt="" className="size-[46px]" /></span> }))} />
       </Panel>
       <HowToUse add={`add ${e.id}`} cdn={`${CDN}/logos/${ic.file}`} />
-      <AdSlot key={e.id} place="logo" className="my-4 px-0" />
+      <AdSlot key={e.id} place="logo" className="my-4" />
       <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
         <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
           { tab: "React", code: usage },
@@ -518,6 +519,7 @@ function DishPage({ e }: { e: Dish }) {
         <FileRow id={e.id} files={[{ label: t("Icon SVG", "Icon SVG"), src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
       </Panel>
       <Near title={t(`More dishes from ${REGION_LONG(lang)[e.region]}`, `Thêm món ${REGION_LONG(lang)[e.region]}`)} more={t("All dishes", "Mọi món")} to={dishesHref} list={near} />
+      <AdSlot key={`${e.id}-bottom`} place="bottom" className="my-4" />
       <AboutPanel title={t(`About the ${e.name} icon`, `Về icon ${e.name}`)} use={useLine(t, e.id)}
         note={t("The dish drawings are original artwork made for vnlogos and are MIT licensed with the code.", "Hình món ăn là tranh vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.")} />
     </DetailShell>

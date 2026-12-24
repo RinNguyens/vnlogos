@@ -120,7 +120,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
         <SideCta title={t("Missing a place?", "Thiếu địa danh?")} text={t("Ask for an icon and we will draw it.", "Yêu cầu một icon, chúng tôi sẽ vẽ.")} link={t("Request an icon", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>
       <HowToUse add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} />
-      <AdSlot key={l.id} place="logo" className="my-4 px-0" />
+      <AdSlot key={l.id} place="logo" className="my-4" />
       <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
         <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
           { tab: "React", code: tuneJsx(`import { ${name} } from "@/components/logos/${file}";\n\n<${name} />\n<${name} size={32} color="#A8541F" />`, T) },
@@ -143,6 +143,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
         </div>
       </Panel>
       <Near title={t(`More from ${prov}`, `Thêm icon ${prov}`)} more={l.region === "ca-nuoc" ? t("All icons", "Tất cả icon") : t(`All of ${prov}`, `Cả bộ ${prov}`)} to={provHref} list={related} />
+      <AdSlot key={`${l.id}-bottom`} place="bottom" className="my-4" />
       <AboutPanel title={t(`About the ${l.name} icon`, `Về icon ${l.name}`)}
         use={t(`It draws in the text colour. Use it in React, Vue, Svelte, plain HTML or a native app through the npm package, the CLI or the CDN: npx vnlogos add ${l.id}${clash}.`, `Icon tự lấy màu chữ. Dùng trong React, Vue, Svelte, HTML thuần hay app native qua gói npm, CLI hoặc CDN: npx vnlogos add ${l.id}${clash}.`)}
         note={t("The line icons are original drawings made for vnlogos and are MIT licensed with the code.", "Các line icon là nét vẽ riêng cho vnlogos và theo giấy phép MIT cùng mã nguồn.")} />

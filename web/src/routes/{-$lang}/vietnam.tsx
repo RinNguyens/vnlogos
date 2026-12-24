@@ -4,6 +4,7 @@
 import type { ReactNode } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
+import { AdSlot } from "@/components/site/ad-slot"
 import { CodeBlock } from "@/components/site/code"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, bankById, banks, brandById, dishById, maskVar, provinceCount } from "@/lib/data"
@@ -373,6 +374,7 @@ function Vietnam() {
         />
       </Section>
 
+      <AdSlot place="list" className="border-t px-5 py-10 sm:px-8 lg:px-12" />
       <Section id="money" eyebrow={t("Money", "Tiền")} title={t("The đồng has no cents", "Tiền đồng không có số lẻ")}
         lead={t(<>ISO 4217 lists the Vietnamese đồng as <Code>VND</Code>, number 704, with <b className="font-semibold text-foreground">0</b> minor units <Ext to={SRC.iso4217}>[ISO 4217]</Ext>. Prices are whole numbers, and large ones: keep them as integers, and check that your payment provider treats VND as a zero-decimal currency rather than dividing by 100.</>,
           <>ISO 4217 ghi đồng Việt Nam là <Code>VND</Code>, mã số 704, với <b className="font-semibold text-foreground">0</b> chữ số lẻ <Ext to={SRC.iso4217}>[ISO 4217]</Ext>. Giá luôn là số nguyên, và số lớn: lưu bằng số nguyên, và kiểm tra cổng thanh toán coi VND là tiền không có số lẻ, không tự chia cho 100.</>)}>
@@ -440,6 +442,7 @@ function Vietnam() {
         />
       </Section>
 
+      <AdSlot place="bottom" className="border-t px-5 py-10 sm:px-8 lg:px-12" />
       <Section id="statements" eyebrow={t("Statements", "Sao kê")} title={t("From “POS GS25 HCM” to a logo", "Từ “POS GS25 HCM” tới logo")}
         lead={t("Card and bank statements print the merchant the way the terminal names it: short, in capitals, with a city code. If you build a banking, budgeting or expense app, matchBrand turns that line into a brand with its colours and logo.",
           "Sao kê thẻ và tài khoản in tên người bán theo cách máy POS đặt: ngắn, viết hoa, kèm mã thành phố. Nếu bạn làm app ngân hàng, quản lý chi tiêu hay báo cáo chi phí, matchBrand đổi dòng đó thành thương hiệu kèm màu và logo.")}>

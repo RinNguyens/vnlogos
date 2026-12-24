@@ -68,8 +68,8 @@ export function AdConsent() {
   return (
     <div role="dialog" aria-label={t("Ads and cookies", "Quảng cáo và cookie")} className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-[560px] rounded-xl border bg-background p-4 text-[13px] shadow-lg print:hidden">
       <p className="text-muted-foreground">
-        {t("Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.",
-          "Một số banner do Google AdSense phục vụ, có thể đặt cookie và dùng địa chỉ IP của bạn. Cho phép không? Nếu bạn không đồng ý, không có quảng cáo nào của Google được tải.")}{" "}
+        {t("vnlogos is free, and ads help pay for it. Some come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.",
+          "vnlogos miễn phí, và quảng cáo giúp trả chi phí. Một số quảng cáo do Google AdSense phục vụ, có thể đặt cookie và dùng địa chỉ IP của bạn. Cho phép không? Nếu bạn không đồng ý, không có quảng cáo nào của Google được tải.")}{" "}
         <SiteLink to="privacy/#third-parties" className="text-foreground underline underline-offset-3">{t("Details", "Chi tiết")}</SiteLink>
       </p>
       <div className="mt-3 flex gap-2">

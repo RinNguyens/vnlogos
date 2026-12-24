@@ -47,11 +47,12 @@ function Home() {
     <main id="main" className="relative frame mx-auto max-w-frame min-[561px]:border-x">
       <Hero />
       <Browse q={q} setQ={setQ} />
-      <AdSlot place="home" />
+      <AdSlot place="home" className="px-4 sm:px-8 2xl:px-12 pt-4 pb-10" />
       <Collections />
       <Places />
       <Ecosystems />
       <Mcp />
+      <AdSlot place="bottom" className="px-4 sm:px-8 2xl:px-12 py-10" />
       <Community />
       <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
         <LotusDivider className="w-full max-w-[520px]" height={34} />
