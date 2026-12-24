@@ -10086,5 +10086,250 @@
     "group": "Năng lượng & công nghiệp",
     "status": "not_found",
     "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Boeing_full_logo.svg"
+  },
+  {
+    "id": "procter-gamble",
+    "name": "Procter & Gamble",
+    "group": "Hàng tiêu dùng",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://images.ctfassets.net/oggad6svuzkv/7znyJc3Y7SecEoKSYKWoaQ/4a24e9015c360799cfb072adcd92cc5e/P_G_Logo_RGB.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/hang-tieu-dung/procter-gamble.svg",
+      "tile": "logos/hang-tieu-dung/procter-gamble-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "colgate",
+    "name": "Colgate",
+    "group": "Hàng tiêu dùng",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Colgate_logo_red.svg"
+  },
+  {
+    "id": "pepsico",
+    "name": "PepsiCo",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:PepsiCo_(2025,_wordmark).svg"
+  },
+  {
+    "id": "fanta",
+    "name": "Fanta",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Fanta_2023.svg"
+  },
+  {
+    "id": "mountain-dew",
+    "name": "Mountain Dew",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Mountain_Dew_2025_logo.svg"
+  },
+  {
+    "id": "heinz",
+    "name": "Heinz",
+    "group": "Thực phẩm & đồ uống",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.heinz.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuc-pham-do-uong/heinz.svg",
+      "tile": "logos/thuc-pham-do-uong/heinz-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "hersheys",
+    "name": "Hershey's",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:HersheyCo.svg"
+  },
+  {
+    "id": "m-and-ms",
+    "name": "M&M's",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:M&M's_2022.svg"
+  },
+  {
+    "id": "kelloggs",
+    "name": "Kellogg's",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Kellogg's-Logo.svg"
+  },
+  {
+    "id": "ben-and-jerrys",
+    "name": "Ben & Jerry's",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ben_&_Jerry's.svg"
+  },
+  {
+    "id": "chupa-chups",
+    "name": "Chupa Chups",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Chupa_Chups_logo_(NO_R).svg"
+  },
+  {
+    "id": "carlsberg",
+    "name": "Carlsberg",
+    "group": "Thực phẩm & đồ uống",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Carlsberg_Group.png"
+  },
+  {
+    "id": "lego",
+    "name": "LEGO",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:LEGO_logo.svg"
+  },
+  {
+    "id": "taco-bell",
+    "name": "Taco Bell",
+    "group": "Coffee & fast food",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.yum.com/wps/portal/yumbrands/Yumbrands/company/our-brands/taco-bell",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/ca-phe-do-an-nhanh/taco-bell.svg",
+      "tile": "logos/ca-phe-do-an-nhanh/taco-bell-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "wendys",
+    "name": "Wendy's",
+    "group": "Coffee & fast food",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wendy's_logo_2012.svg"
+  },
+  {
+    "id": "five-guys",
+    "name": "Five Guys",
+    "group": "Coffee & fast food",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.fiveguys.com/wp-content/uploads/2024/11/logo-five-guys-square.svg",
+    "tile_background": "#D21033",
+    "files": {
+      "logo": "logos/ca-phe-do-an-nhanh/five-guys.svg",
+      "tile": "logos/ca-phe-do-an-nhanh/five-guys-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on its own ground colour."
+  },
+  {
+    "id": "carrefour",
+    "name": "Carrefour",
+    "group": "Siêu thị",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id378305156)."
+  },
+  {
+    "id": "tesco",
+    "name": "Tesco",
+    "group": "Siêu thị",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Tesco_2026_logo.svg"
+  },
+  {
+    "id": "etsy",
+    "name": "Etsy",
+    "group": "Thương mại điện tử",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Etsy_logo.svg"
+  },
+  {
+    "id": "best-buy",
+    "name": "Best Buy",
+    "group": "Chuỗi điện máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Best_Buy_logo_2018.svg"
+  },
+  {
+    "id": "the-north-face",
+    "name": "The North Face",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:TheNorthFace_logo.svg"
+  },
+  {
+    "id": "reebok",
+    "name": "Reebok",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Reebok_red_logo.svg"
+  },
+  {
+    "id": "fila",
+    "name": "FILA",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Fila_logo.svg"
+  },
+  {
+    "id": "jordan",
+    "name": "Jordan",
+    "group": "Thời trang",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.nike.com/jordan",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thoi-trang/jordan.svg",
+      "tile": "logos/thoi-trang/jordan-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "li-ning",
+    "name": "Li-Ning",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Li-Ning_logo_red.svg"
+  },
+  {
+    "id": "anta",
+    "name": "ANTA",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Anta_logo.svg"
+  },
+  {
+    "id": "dior",
+    "name": "Dior",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Dior_Logo_2022.svg"
+  },
+  {
+    "id": "ralph-lauren",
+    "name": "Ralph Lauren",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ralph_Lauren_logo.svg"
+  },
+  {
+    "id": "omega",
+    "name": "OMEGA",
+    "group": "Vàng bạc, trang sức",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Omega_Logo.svg"
+  },
+  {
+    "id": "bata",
+    "name": "Bata",
+    "group": "Thời trang",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Bata.svg"
   }
 ]

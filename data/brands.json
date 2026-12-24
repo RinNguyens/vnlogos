@@ -9109,5 +9109,355 @@
     "category": "Energy & industry",
     "global": true,
     "website": "https://boeing.com/"
+  },
+  {
+    "id": "procter-gamble",
+    "name": "Procter & Gamble",
+    "mark": "PG",
+    "background": "#FFFFFF",
+    "foreground": "#043799",
+    "aliases": [
+      "p&g"
+    ],
+    "category": "Consumer goods",
+    "global": true,
+    "website": "https://www.pg.com/"
+  },
+  {
+    "id": "colgate",
+    "name": "Colgate",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#ED192E",
+    "aliases": [],
+    "category": "Consumer goods",
+    "global": true,
+    "website": "https://www.colgate.com/"
+  },
+  {
+    "id": "pepsico",
+    "name": "PepsiCo",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#03345A",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.pepsico.com/"
+  },
+  {
+    "id": "fanta",
+    "name": "Fanta",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#193BC0",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://fanta.com/"
+  },
+  {
+    "id": "mountain-dew",
+    "name": "Mountain Dew",
+    "mark": "MD",
+    "background": "#FFFFFF",
+    "foreground": "#064724",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.mountaindew.com/"
+  },
+  {
+    "id": "heinz",
+    "name": "Heinz",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.heinz.com/"
+  },
+  {
+    "id": "hersheys",
+    "name": "Hershey's",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#3E000F",
+    "aliases": [
+      "hershey"
+    ],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.hersheyland.com/"
+  },
+  {
+    "id": "m-and-ms",
+    "name": "M&M's",
+    "mark": "M&M",
+    "background": "#FFFFFF",
+    "foreground": "#592411",
+    "aliases": [
+      "m&m"
+    ],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.mms.com/"
+  },
+  {
+    "id": "kelloggs",
+    "name": "Kellogg's",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#D31245",
+    "aliases": [
+      "kellogg"
+    ],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.kelloggs.com/"
+  },
+  {
+    "id": "ben-and-jerrys",
+    "name": "Ben & Jerry's",
+    "mark": "BJ",
+    "background": "#FFFFFF",
+    "foreground": "#231F20",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.benjerry.com/"
+  },
+  {
+    "id": "chupa-chups",
+    "name": "Chupa Chups",
+    "mark": "CC",
+    "background": "#FFFFFF",
+    "foreground": "#CF103E",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.chupachups.com/"
+  },
+  {
+    "id": "carlsberg",
+    "name": "Carlsberg",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#00321E",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.carlsberggroup.com/"
+  },
+  {
+    "id": "lego",
+    "name": "LEGO",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#E3000B",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.lego.com/"
+  },
+  {
+    "id": "taco-bell",
+    "name": "Taco Bell",
+    "mark": "TB",
+    "background": "#FFFFFF",
+    "foreground": "#5B2994",
+    "aliases": [],
+    "category": "Fast food",
+    "global": true,
+    "website": "https://www.tacobell.com/"
+  },
+  {
+    "id": "wendys",
+    "name": "Wendy's",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#E7001C",
+    "aliases": [],
+    "category": "Fast food",
+    "global": true,
+    "website": "https://www.wendys.com/"
+  },
+  {
+    "id": "five-guys",
+    "name": "Five Guys",
+    "mark": "FG",
+    "background": "#D21033",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Fast food",
+    "global": true,
+    "website": "https://www.fiveguys.com/"
+  },
+  {
+    "id": "carrefour",
+    "name": "Carrefour",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#095BA5",
+    "aliases": [],
+    "category": "Supermarkets",
+    "global": true,
+    "website": "https://www.carrefour.com/"
+  },
+  {
+    "id": "tesco",
+    "name": "Tesco",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#E71C2C",
+    "aliases": [],
+    "category": "Supermarkets",
+    "global": true,
+    "website": "https://www.tesco.com/"
+  },
+  {
+    "id": "etsy",
+    "name": "Etsy",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#F45800",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.etsy.com/"
+  },
+  {
+    "id": "best-buy",
+    "name": "Best Buy",
+    "mark": "BB",
+    "background": "#FFFFFF",
+    "foreground": "#1C252C",
+    "aliases": [],
+    "category": "Electronics chains",
+    "global": true,
+    "website": "https://www.bestbuy.com/"
+  },
+  {
+    "id": "the-north-face",
+    "name": "The North Face",
+    "mark": "TN",
+    "background": "#DA2427",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "north face"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.thenorthface.com/"
+  },
+  {
+    "id": "reebok",
+    "name": "Reebok",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#E41D1B",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.reebok.com/"
+  },
+  {
+    "id": "fila",
+    "name": "FILA",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#3D3D6A",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.fila.com/"
+  },
+  {
+    "id": "jordan",
+    "name": "Jordan",
+    "mark": "J",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "air jordan"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.nike.com/jordan"
+  },
+  {
+    "id": "li-ning",
+    "name": "Li-Ning",
+    "mark": "LN",
+    "background": "#FFFFFF",
+    "foreground": "#E83928",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.lining.com/"
+  },
+  {
+    "id": "anta",
+    "name": "ANTA",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#E72515",
+    "aliases": [
+      "anta sports"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://anta.com/"
+  },
+  {
+    "id": "dior",
+    "name": "Dior",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.dior.com/"
+  },
+  {
+    "id": "ralph-lauren",
+    "name": "Ralph Lauren",
+    "mark": "RL",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "polo ralph lauren"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.ralphlauren.com/"
+  },
+  {
+    "id": "omega",
+    "name": "OMEGA",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#C50124",
+    "aliases": [],
+    "category": "Jewelry",
+    "global": true,
+    "website": "https://www.omegawatches.com/",
+    "notWith": [
+      "omega 3",
+      "dau ca"
+    ]
+  },
+  {
+    "id": "bata",
+    "name": "Bata",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#E2001A",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.bata.com/"
   }
 ]
