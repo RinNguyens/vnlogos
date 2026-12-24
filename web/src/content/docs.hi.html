@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>वही मिलान, ऐसे सर्वर या ऐप के लिए जो JavaScript में नहीं है: <code>GET https://vnlogos.com/api/match?q=…</code>। 50 तक <code>q</code> दें; एक देने पर उसका नतीजा मिलता है, कई देने पर उसी क्रम में <code>{ results }</code>। हर साइट के लिए खुला (CORS), कोई key नहीं: हर पते को एक मिनट में 30 कॉल मिलती हैं, फिर <code>Retry-After: 60</code> के साथ <code>429</code>।</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">पूरा स्टेटमेंट एक बार में</h3>
     <p>उसी पते पर लाइनों का JSON array <code>POST</code> करें। जवाब हमेशा <code>{ results }</code> होता है, उसी क्रम में हर लाइन के लिए एक, और जहाँ कुछ मेल नहीं खाया वहाँ <code>brand</code> <code>null</code> होता है। 200 अक्षरों से लंबी लाइनें काट दी जाती हैं।</p>

@@ -239,7 +239,7 @@ matchBrand("Corner shop")               // undefined`
 
 const MATCH_HTTP = `curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25",
-#  "category":"Convenience","background":"#0A8FD1","foreground":"#FFFFFF",
+#  "category":"Convenience","background":"#FFFFFF","foreground":"#0A8FD1",
 #  "logo":"https://vnlogos.com/logos/brands/gs25.png",
 #  "page":"https://vnlogos.com/logo/gs25/"}}`
 

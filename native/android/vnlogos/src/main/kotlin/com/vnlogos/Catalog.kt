@@ -10,7 +10,7 @@ import org.json.JSONObject
  * Everything in vnlogos: brands, banks, dishes, line icons and tech logos, with brand matching.
  *
  *     val logos = VNLogos.catalog(context)
- *     logos.brand("gs25")?.background        // "#0A8FD1"
+ *     logos.brand("gs25")?.background        // "#FFFFFF"
  *     logos.matchBrand("POS GS25 HCM")?.id    // "gs25"
  */
 class Catalog internal constructor(

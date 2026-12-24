@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>JavaScript 以外のサーバーやアプリ向けの同じ照合です: <code>GET https://vnlogos.com/api/match?q=…</code>。<code>q</code> は最大 50 個まで渡せます。1つならその結果を、複数なら同じ順番の <code>{ results }</code> を返します。すべてのサイトに開放(CORS)、キー不要: アドレスごとに1分間に 30 回まで、超えると <code>Retry-After: 60</code> 付きの <code>429</code> を返します。</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">明細全体を一度に</h3>
     <p>同じアドレスに、行の JSON 配列を <code>POST</code> してください。返答は常に <code>{ results }</code> で、行ごとに1つ、同じ順番で、何も一致しなかった行は <code>brand</code> が <code>null</code> になります。200 文字を超える行は切り詰めます。</p>
