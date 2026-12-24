@@ -61,7 +61,8 @@ export function AdSlot({ place, className }: { place: Place; className?: string 
   }
   if (useAdsense) {
     return (
-      <aside className={wrap} aria-label={t("Advertisement", "Quảng cáo")} ref={box}>
+      // Google marks a unit it has no ad for with data-ad-status="unfilled": give the room back.
+      <aside className={cn(wrap, "has-[[data-ad-status=unfilled]]:hidden")} aria-label={t("Advertisement", "Quảng cáo")} ref={box}>
         <ins className="adsbygoogle block" style={{ display: "block", minHeight: 90 }} data-ad-client={client} data-ad-slot={unit} data-ad-format="auto" data-full-width-responsive="true" />
         <p className="mt-1 text-right font-mono text-[10px] text-muted-foreground">{t("Ad", "Quảng cáo")}</p>
       </aside>
