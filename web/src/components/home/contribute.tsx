@@ -7,7 +7,7 @@ import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO } from "@/lib/data"
 import { useT, type T } from "@/lib/i18n"
-import { Sec } from "./section"
+import { Sec, rv } from "./section"
 
 const C = ({ children }: { children: ReactNode }) => <code className="rounded-md border bg-muted px-1.25 py-px font-mono text-[0.86em] text-secondary-foreground">{children}</code>
 const A = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} className="text-secondary-foreground underline underline-offset-3 hover:text-foreground">{children}</a>
@@ -42,9 +42,8 @@ export function Contribute() {
   return (
     <Sec id="contribute" aria-labelledby="help-title">
       <div className="grid gap-9 md:grid-cols-2 md:gap-12">
-        <div className="min-w-0">
-          <span className="eyebrow mb-3">{t("Contribute", "Đóng góp")}</span>
-          <h2 id="help-title" className="mb-2 text-[clamp(26px,3.2vw,36px)] leading-[1.1] font-[650] tracking-[-0.035em] text-balance">{t("Missing a logo? Bring it in", "Thiếu logo? Thêm vào nhé")}</h2>
+        <div className="rv min-w-0">
+          <h2 id="help-title" className="mb-2.5 text-[clamp(26px,3.2vw,36px)] leading-[1.1] font-[650] tracking-[-0.035em] text-balance 2xl:text-[42px]">{t("Missing a logo? Bring it in", "Thiếu logo? Thêm vào nhé")}</h2>
           <p className="max-w-[36em] text-muted-foreground">{t("The library grows one issue at a time. If you saw it on a shop sign, a menu or a statement and it is not here, it should be.", "Thư viện lớn dần theo từng issue. Bạn thấy nó trên biển hiệu, thực đơn hay sao kê mà ở đây chưa có, thì nó nên có.")}</p>
           <ol className="my-5.5 grid gap-2.5">
             {steps.map(([b, s], i) => (
@@ -64,8 +63,8 @@ export function Contribute() {
             </Button>
           </div>
         </div>
-        <div className="min-w-0">
-          <span className="eyebrow mb-3">{t("FAQ", "Hỏi đáp")}</span>
+        <div className="rv min-w-0" style={rv(2)}>
+          <h3 className="mb-3 text-[15px] font-semibold tracking-[-0.02em]">{t("FAQ", "Hỏi đáp")}</h3>
           <Accordion type="multiple" defaultValue={["faq-0"]} className="hm-faq overflow-hidden rounded-[14px] border bg-panel">
             {faq(t).map(([q, a], i) => (
               <AccordionItem key={i} value={`faq-${i}`} className="border-border">

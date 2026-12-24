@@ -2,13 +2,16 @@
 // logo as a component and match statement lines on their own, on the user's machine and offline.
 // Pick an assistant and get its setup; chat apps that run no local server (ChatGPT, Grok) get a
 // prompt that points them at llms.txt instead. The drum mark sits in the middle with the
-// assistants turning round it, and an example request types itself out below the setup.
+// assistants turning round it, and an example request types itself out below the setup (only while
+// the section is on screen). Under it, the way to the Agent Skills, the other thing made for agents.
 import { useEffect, useMemo, useState } from "react"
+import { ArrowRightIcon } from "lucide-react"
+import { SiteLink } from "@/components/site/site-link"
 import { DrumMark } from "@/components/site/drum"
 import { tFor, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { LineBox } from "./line-box"
-import { Sec, SecHead, reducedMotion } from "./section"
+import { Sec, SecHead, reducedMotion, rv, useLive } from "./section"
 import { siteFile } from "@/lib/tech-file"
 
 type Tool = { id: string; name: string; logo: string; code: string; where: [string, string]; prompt?: boolean; plain?: boolean }
@@ -36,20 +39,19 @@ const PROMPTS: [string, string][] = [
 ]
 
 /** The example request, typed out letter by letter, held, then the next one. */
-function useTyping(list: string[]) {
+function useTyping(list: string[], on: boolean) {
   const [at, setAt] = useState({ i: 0, n: list[0].length })
+  useEffect(() => { setAt({ i: 0, n: list[0].length }) }, [list])
   useEffect(() => {
-    if (reducedMotion()) return
-    let i = 0, n = 0, hold = 0
-    setAt({ i: 0, n: 0 })
-    const id = setInterval(() => {
-      if (n < list[i].length) n++
-      else if (hold++ > 34) { i = (i + 1) % list.length; n = 0; hold = 0 }
-      setAt({ i, n })
-    }, 55)
+    if (!on || reducedMotion()) return
+    const id = setInterval(() => setAt(({ i, n }) => {
+      const len = list[i % list.length].length
+      // Past the end it holds for a while (n keeps counting), then the next request starts.
+      return n < len + 34 ? { i, n: n + 1 } : { i: (i + 1) % list.length, n: 0 }
+    }), 55)
     return () => clearInterval(id)
-  }, [list])
-  return list[at.i].slice(0, at.n)
+  }, [list, on])
+  return list[at.i % list.length].slice(0, at.n)
 }
 
 function Ring({ tools, r, size, pick, reverse }: { tools: Tool[]; r: number; size: number; pick: string; reverse?: boolean }) {
@@ -71,25 +73,33 @@ function Ring({ tools, r, size, pick, reverse }: { tools: Tool[]; r: number; siz
 }
 
 export function Mcp() {
+  return (
+    <Sec id="mcp" aria-labelledby="mcp-title" className="max-[1219px]:overflow-x-clip">
+      <McpBody />
+    </Sec>
+  )
+}
+
+function McpBody() {
   const t = useT()
   const [pick, setPick] = useState("claude")
   const tool = TOOLS.find((x) => x.id === pick)!
   // By language, not by t: useT() makes a new t on every render, which would restart the typing forever.
   const lang = useLang()
   const prompts = useMemo(() => { const say = tFor(lang); return PROMPTS.map((p) => say(p[0], p[1])) }, [lang])
-  const typed = useTyping(prompts)
+  const typed = useTyping(prompts, useLive())
   return (
-    <Sec id="mcp" aria-labelledby="mcp-title" className="max-[1219px]:overflow-x-clip">
-      <div className="grid items-center gap-x-10 gap-y-10 lg:grid-cols-2">
-        <div className="min-w-0">
-          <SecHead
-            id="mcp-title" eyebrow={t("MCP server and llms.txt", "MCP server và llms.txt")}
-            title={t("Your AI editor already knows these logos", "AI editor của bạn đã biết sẵn những logo này")}
-            lead={t(
-              "vnlogos is also an MCP server. Claude Code, Cursor, Copilot, Codex and Windsurf search the library, add a logo as a component and match statement lines on their own, on your machine and offline. Chat apps like ChatGPT and Grok do not run a local server, so they read the index at vnlogos.com/llms.txt instead.",
-              "vnlogos cũng là một MCP server. Claude Code, Cursor, Copilot, Codex và Windsurf tự tìm trong thư viện, thêm logo thành component và khớp dòng sao kê, ngay trên máy bạn và không cần mạng. Các app chat như ChatGPT, Grok không chạy server cục bộ, nên đọc bản mục lục ở vnlogos.com/llms.txt.",
-            )}
-          />
+    <div className="grid items-center gap-x-10 gap-y-10 lg:grid-cols-2">
+      <div className="min-w-0">
+        <SecHead
+          id="mcp-title"
+          title={t("Your AI editor already knows these logos", "AI editor của bạn đã biết sẵn những logo này")}
+          lead={t(
+            "vnlogos is also an MCP server. Claude Code, Cursor, Copilot, Codex and Windsurf search the library, add a logo as a component and match statement lines on their own, on your machine and offline. Chat apps like ChatGPT and Grok do not run a local server, so they read the index at vnlogos.com/llms.txt instead.",
+            "vnlogos cũng là một MCP server. Claude Code, Cursor, Copilot, Codex và Windsurf tự tìm trong thư viện, thêm logo thành component và khớp dòng sao kê, ngay trên máy bạn và không cần mạng. Các app chat như ChatGPT, Grok không chạy server cục bộ, nên đọc bản mục lục ở vnlogos.com/llms.txt.",
+          )}
+        />
+        <div className="rv" style={rv(1)}>
           <p className="mb-2 text-[13px] font-medium">{t("Assistant", "Trợ lý")}</p>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("Assistant", "Trợ lý")}>
             {TOOLS.map((x) => (
@@ -104,18 +114,22 @@ export function Mcp() {
           <p className="mt-5 min-h-11 font-mono text-[13px] text-secondary-foreground" aria-hidden="true">
             &gt; “{typed}<span className="mcp-caret ml-px inline-block h-3.5 w-[7px] translate-y-0.5 bg-gold" />”
           </p>
-        </div>
-        <div className="relative mx-auto aspect-square w-full max-w-[440px] 2xl:max-w-[540px]" aria-hidden="true">
-          <span className="absolute inset-[7%] rounded-full border" />
-          <span className="absolute inset-[25%] rounded-full border border-dashed" />
-          <span className="mcp-beat absolute top-1/2 left-1/2 size-24 -translate-1/2 rounded-full border-2 border-dotted border-gold" />
-          <span className="absolute top-1/2 left-1/2 grid size-24 -translate-1/2 place-items-center rounded-[26px] border bg-card text-foreground shadow-[0_24px_50px_-24px_rgb(0_0_0/.4)]">
-            <DrumMark size={56} />
-          </span>
-          <Ring tools={OUTER} r={43} size={64} pick={pick} />
-          <Ring tools={INNER} r={25} size={52} pick={pick} reverse />
+          <SiteLink to="skills/" className="group mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-4 text-[14px] font-medium">
+            <span className="inline-flex items-center gap-1.5 group-hover:text-gold">{t("Agent Skills that draw Vietnam right", "Agent Skills vẽ Việt Nam cho đúng")}<ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-gold" aria-hidden="true" /></span>
+            <code className="font-mono text-[12px] font-normal text-muted-foreground">npx skills add RinNguyens/vnlogos</code>
+          </SiteLink>
         </div>
       </div>
-    </Sec>
+      <div className="rv relative mx-auto aspect-square w-full max-w-[440px] 2xl:max-w-[540px]" style={rv(2)} aria-hidden="true">
+        <span className="absolute inset-[7%] rounded-full border" />
+        <span className="absolute inset-[25%] rounded-full border border-dashed" />
+        <span className="mcp-beat absolute top-1/2 left-1/2 size-24 -translate-1/2 rounded-full border-2 border-dotted border-gold" />
+        <span className="absolute top-1/2 left-1/2 grid size-24 -translate-1/2 place-items-center rounded-[26px] border bg-card text-foreground shadow-[0_24px_50px_-24px_rgb(0_0_0/.4)]">
+          <DrumMark size={56} />
+        </span>
+        <Ring tools={OUTER} r={43} size={64} pick={pick} />
+        <Ring tools={INNER} r={25} size={52} pick={pick} reverse />
+      </div>
+    </div>
   )
 }
