@@ -9925,5 +9925,166 @@
     "group": "Ô tô & xe máy",
     "status": "not_found",
     "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:MAN_Truck_&_Bus_-_Logo_2.svg"
+  },
+  {
+    "id": "air-france",
+    "name": "Air France",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Air_France_Logo.svg"
+  },
+  {
+    "id": "klm",
+    "name": "KLM",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:KLM_logo.svg"
+  },
+  {
+    "id": "lufthansa",
+    "name": "Lufthansa",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Lufthansa_Logo_2018.svg"
+  },
+  {
+    "id": "turkish-airlines",
+    "name": "Turkish Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Turkish_Airlines_logo_2019_compact.svg"
+  },
+  {
+    "id": "etihad-airways",
+    "name": "Etihad Airways",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Etihad-airways-logo.svg"
+  },
+  {
+    "id": "qantas",
+    "name": "Qantas",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Qantas_wordmark_2016.svg"
+  },
+  {
+    "id": "british-airways",
+    "name": "British Airways",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Logo_wordmark_British_Airways.png"
+  },
+  {
+    "id": "finnair",
+    "name": "Finnair",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Finnair_Logo.svg"
+  },
+  {
+    "id": "air-china",
+    "name": "Air China",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Air_China_wordmark.svg"
+  },
+  {
+    "id": "china-eastern",
+    "name": "China Eastern Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id419275564)."
+  },
+  {
+    "id": "china-southern",
+    "name": "China Southern Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:China_Southern_Airlines_wordmark_logo.svg"
+  },
+  {
+    "id": "asiana-airlines",
+    "name": "Asiana Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Asiana_Airlines.svg"
+  },
+  {
+    "id": "air-india",
+    "name": "Air India",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Air_India_2023.svg"
+  },
+  {
+    "id": "indigo",
+    "name": "IndiGo",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:IndiGo_Airlines_logo.svg"
+  },
+  {
+    "id": "lion-air",
+    "name": "Lion Air",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id931907072)."
+  },
+  {
+    "id": "united-airlines",
+    "name": "United Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:United_Airlines_wordmark.svg"
+  },
+  {
+    "id": "american-airlines",
+    "name": "American Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:American_Airlines_wordmark_(2013).svg"
+  },
+  {
+    "id": "delta-air-lines",
+    "name": "Delta Air Lines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Delta_logo.svg"
+  },
+  {
+    "id": "air-canada",
+    "name": "Air Canada",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.aircanada.com/content/dam/aircanada/generic/ac_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/air-canada.svg",
+      "tile": "logos/di-lai/air-canada-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "ethiopian-airlines",
+    "name": "Ethiopian Airlines",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ethiopian_Airlines_Logo.svg"
+  },
+  {
+    "id": "airbus",
+    "name": "Airbus",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Airbus_Logo_2017.svg"
+  },
+  {
+    "id": "boeing",
+    "name": "Boeing",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Boeing_full_logo.svg"
   }
 ]

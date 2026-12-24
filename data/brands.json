@@ -8863,5 +8863,251 @@
     "category": "Cars & motorbikes",
     "global": true,
     "website": "https://www.mantruckandbus.com/"
+  },
+  {
+    "id": "air-france",
+    "name": "Air France",
+    "mark": "AF",
+    "background": "#FFFFFF",
+    "foreground": "#051039",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.airfrance.com/"
+  },
+  {
+    "id": "klm",
+    "name": "KLM",
+    "mark": "KLM",
+    "background": "#FFFFFF",
+    "foreground": "#00A1E4",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.klm.com/"
+  },
+  {
+    "id": "lufthansa",
+    "name": "Lufthansa",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#0A1D3D",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://lufthansa.com/"
+  },
+  {
+    "id": "turkish-airlines",
+    "name": "Turkish Airlines",
+    "mark": "TA",
+    "background": "#FFFFFF",
+    "foreground": "#C70A0C",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.turkishairlines.com/"
+  },
+  {
+    "id": "etihad-airways",
+    "name": "Etihad Airways",
+    "mark": "EA",
+    "background": "#FFFFFF",
+    "foreground": "#BD8B13",
+    "aliases": [
+      "etihad"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.etihad.com/"
+  },
+  {
+    "id": "qantas",
+    "name": "Qantas",
+    "mark": "Q",
+    "background": "#FFFFFF",
+    "foreground": "#323232",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.qantas.com/"
+  },
+  {
+    "id": "british-airways",
+    "name": "British Airways",
+    "mark": "BA",
+    "background": "#FFFFFF",
+    "foreground": "#2252A5",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://britishairways.com/"
+  },
+  {
+    "id": "finnair",
+    "name": "Finnair",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#0B1560",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.finnair.com/"
+  },
+  {
+    "id": "air-china",
+    "name": "Air China",
+    "mark": "AC",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.airchina.com/"
+  },
+  {
+    "id": "china-eastern",
+    "name": "China Eastern Airlines",
+    "mark": "CE",
+    "background": "#FFFFFF",
+    "foreground": "#E60012",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://global.ceair.com/"
+  },
+  {
+    "id": "china-southern",
+    "name": "China Southern Airlines",
+    "mark": "CS",
+    "background": "#FFFFFF",
+    "foreground": "#02204F",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.csair.com/"
+  },
+  {
+    "id": "asiana-airlines",
+    "name": "Asiana Airlines",
+    "mark": "AA",
+    "background": "#FFFFFF",
+    "foreground": "#E60013",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.flyasiana.com/"
+  },
+  {
+    "id": "air-india",
+    "name": "Air India",
+    "mark": "AI",
+    "background": "#FFFFFF",
+    "foreground": "#DA0E29",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.airindia.com/"
+  },
+  {
+    "id": "indigo",
+    "name": "IndiGo",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#001B94",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.goindigo.in/"
+  },
+  {
+    "id": "lion-air",
+    "name": "Lion Air",
+    "mark": "LA",
+    "background": "#D6131D",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.lionair.co.id/"
+  },
+  {
+    "id": "united-airlines",
+    "name": "United Airlines",
+    "mark": "UA",
+    "background": "#FFFFFF",
+    "foreground": "#1414D2",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.united.com/"
+  },
+  {
+    "id": "american-airlines",
+    "name": "American Airlines",
+    "mark": "AA",
+    "background": "#FFFFFF",
+    "foreground": "#334357",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.aa.com/"
+  },
+  {
+    "id": "delta-air-lines",
+    "name": "Delta Air Lines",
+    "mark": "DA",
+    "background": "#FFFFFF",
+    "foreground": "#003D79",
+    "aliases": [
+      "delta airlines"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.delta.com/"
+  },
+  {
+    "id": "air-canada",
+    "name": "Air Canada",
+    "mark": "AC",
+    "background": "#FFFFFF",
+    "foreground": "#F01428",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.aircanada.com/"
+  },
+  {
+    "id": "ethiopian-airlines",
+    "name": "Ethiopian Airlines",
+    "mark": "EA",
+    "background": "#FFFFFF",
+    "foreground": "#C52528",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.ethiopianairlines.com/"
+  },
+  {
+    "id": "airbus",
+    "name": "Airbus",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#00205B",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://airbus.com/"
+  },
+  {
+    "id": "boeing",
+    "name": "Boeing",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#0033A1",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://boeing.com/"
   }
 ]
