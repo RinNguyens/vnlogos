@@ -9743,5 +9743,187 @@
       "tile": "logos/thuong-mai-dien-tu/bukalapak-tile.svg"
     },
     "notes": "Commons file Bukalapak (2020).svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "ferrari",
+    "name": "Ferrari",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ferrari_wordmark.svg"
+  },
+  {
+    "id": "lamborghini",
+    "name": "Lamborghini",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Lamborghini_-_logo_wordmark+payoff_(Italy,_1963-).svg"
+  },
+  {
+    "id": "maserati",
+    "name": "Maserati",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Maserati_logo_2.svg"
+  },
+  {
+    "id": "bentley",
+    "name": "Bentley",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id1008052243)."
+  },
+  {
+    "id": "rolls-royce",
+    "name": "Rolls-Royce",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Rolls-Royce_Motor_Cars_logo.svg"
+  },
+  {
+    "id": "aston-martin",
+    "name": "Aston Martin",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Aston_Martin_wordmark.svg"
+  },
+  {
+    "id": "mclaren",
+    "name": "McLaren",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:McLaren_logo_(2026).svg"
+  },
+  {
+    "id": "bugatti",
+    "name": "Bugatti",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:2022_Bugatti_wordmark.svg"
+  },
+  {
+    "id": "jaguar",
+    "name": "Jaguar",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Jaguar_2024.svg"
+  },
+  {
+    "id": "jeep",
+    "name": "Jeep",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Jeep_wordmark.svg"
+  },
+  {
+    "id": "ram-trucks",
+    "name": "Ram Trucks",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ram_Trucks_2025_wordmark.svg"
+  },
+  {
+    "id": "mini",
+    "name": "MINI",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:MINI_logo.svg"
+  },
+  {
+    "id": "renault",
+    "name": "Renault",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Renault_2021.svg"
+  },
+  {
+    "id": "citroen",
+    "name": "Citroën",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Citroen_2022.svg"
+  },
+  {
+    "id": "skoda",
+    "name": "Škoda",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Škoda_nieuw.png"
+  },
+  {
+    "id": "opel",
+    "name": "Opel",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Opel_logo_2023.svg"
+  },
+  {
+    "id": "fiat",
+    "name": "Fiat",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:FIAT_logo_coloured.svg"
+  },
+  {
+    "id": "cadillac",
+    "name": "Cadillac",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Cadillac_Wordmark_2021.svg"
+  },
+  {
+    "id": "chrysler",
+    "name": "Chrysler",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Chrysler_brand_logo_2026.svg"
+  },
+  {
+    "id": "infiniti",
+    "name": "INFINITI",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Infiniti_logo_2023.svg"
+  },
+  {
+    "id": "acura",
+    "name": "Acura",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Acura_logo.svg"
+  },
+  {
+    "id": "polestar",
+    "name": "Polestar",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Polestar_logo_2020.svg"
+  },
+  {
+    "id": "rivian",
+    "name": "Rivian",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Rivian_logo_and_wordmark.svg"
+  },
+  {
+    "id": "ktm",
+    "name": "KTM",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:KTM-Logo.svg"
+  },
+  {
+    "id": "scania",
+    "name": "Scania",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Scandia_wordmark.svg"
+  },
+  {
+    "id": "man-truck",
+    "name": "MAN Truck & Bus",
+    "group": "Ô tô & xe máy",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:MAN_Truck_&_Bus_-_Logo_2.svg"
   }
 ]

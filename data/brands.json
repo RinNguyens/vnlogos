@@ -8541,5 +8541,327 @@
     "category": "E-commerce",
     "global": true,
     "website": "https://www.bukalapak.com/"
+  },
+  {
+    "id": "ferrari",
+    "name": "Ferrari",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.ferrari.com/"
+  },
+  {
+    "id": "lamborghini",
+    "name": "Lamborghini",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.lamborghini.com/"
+  },
+  {
+    "id": "maserati",
+    "name": "Maserati",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.maserati.com/"
+  },
+  {
+    "id": "bentley",
+    "name": "Bentley",
+    "mark": "B",
+    "background": "#173318",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.bentleymotors.com/"
+  },
+  {
+    "id": "rolls-royce",
+    "name": "Rolls-Royce",
+    "mark": "RR",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.rolls-roycemotorcars.com/"
+  },
+  {
+    "id": "aston-martin",
+    "name": "Aston Martin",
+    "mark": "AM",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.astonmartin.com/"
+  },
+  {
+    "id": "mclaren",
+    "name": "McLaren",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://cars.mclaren.com/"
+  },
+  {
+    "id": "bugatti",
+    "name": "Bugatti",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.bugatti.com/"
+  },
+  {
+    "id": "jaguar",
+    "name": "Jaguar",
+    "mark": "J",
+    "background": "#FFFFFF",
+    "foreground": "#4C4A4D",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.jaguar.com/"
+  },
+  {
+    "id": "jeep",
+    "name": "Jeep",
+    "mark": "J",
+    "background": "#FFFFFF",
+    "foreground": "#424D07",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.jeep.com/"
+  },
+  {
+    "id": "ram-trucks",
+    "name": "Ram Trucks",
+    "mark": "RT",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "dodge ram"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.ramtrucks.com/"
+  },
+  {
+    "id": "mini",
+    "name": "MINI",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "mini cooper"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.mini.com/",
+    "notWith": [
+      "mart",
+      "market",
+      "store",
+      "shop",
+      "sieu thi",
+      "tap hoa",
+      "cua hang",
+      "can ho",
+      "chung cu",
+      "khach san",
+      "nha nghi",
+      "hotel",
+      "homestay",
+      "game",
+      "gym",
+      "cafe",
+      "ca phe",
+      "spa",
+      "bar",
+      "bida",
+      "karaoke",
+      "quan",
+      "tiem",
+      "san bong"
+    ]
+  },
+  {
+    "id": "renault",
+    "name": "Renault",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#231F20",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.renault.com/"
+  },
+  {
+    "id": "citroen",
+    "name": "Citroën",
+    "mark": "CN",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "citroen"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://citroen.com/"
+  },
+  {
+    "id": "skoda",
+    "name": "Škoda",
+    "mark": "Š",
+    "background": "#FFFFFF",
+    "foreground": "#0D392E",
+    "aliases": [
+      "skoda"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.skoda-auto.com/"
+  },
+  {
+    "id": "opel",
+    "name": "Opel",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.opel.com/"
+  },
+  {
+    "id": "fiat",
+    "name": "Fiat",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#EA587C",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.fiat.com/"
+  },
+  {
+    "id": "cadillac",
+    "name": "Cadillac",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.cadillac.com/"
+  },
+  {
+    "id": "chrysler",
+    "name": "Chrysler",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.chrysler.com/"
+  },
+  {
+    "id": "infiniti",
+    "name": "INFINITI",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.infiniti.com/"
+  },
+  {
+    "id": "acura",
+    "name": "Acura",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.acura.com/"
+  },
+  {
+    "id": "polestar",
+    "name": "Polestar",
+    "mark": "P",
+    "background": "#081822",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.polestar.com/"
+  },
+  {
+    "id": "rivian",
+    "name": "Rivian",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://rivian.com/"
+  },
+  {
+    "id": "ktm",
+    "name": "KTM",
+    "mark": "KTM",
+    "background": "#F27620",
+    "foreground": "#221F1F",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.ktm.com/"
+  },
+  {
+    "id": "scania",
+    "name": "Scania",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#00275D",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.scania.com/"
+  },
+  {
+    "id": "man-truck",
+    "name": "MAN Truck & Bus",
+    "mark": "MT",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "man truck"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.mantruckandbus.com/"
   }
 ]
