@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowUpRightIcon, CopyIcon, DownloadIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { AdSlot } from "@/components/site/ad-slot"
 import { CodeTabs } from "@/components/site/code"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -164,6 +165,7 @@ function TechPage({ l }: { l: Tech }) {
         </Panel>
       )}
       <HowToUse add={`add ${l.id}`} cdn={`${CDN}/logos/tech/${l.id}.svg`} />
+      <AdSlot key={l.id} place="logo" className="my-4" />
       <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
         <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={panes} />
         <SvgSource id={id} src={src} text={text} onCopy={copyNow} />
@@ -174,6 +176,7 @@ function TechPage({ l }: { l: Tech }) {
       </Panel>
       {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={groupIds(eco).filter((x) => x !== id).slice(0, 12).map(memberOf)} />}
       <Near title={t(`More in ${techCatName(lang, first)}`, `Thêm trong ${techCatName(lang, first)}`)} more={t(`All ${techCatCount.get(first)}`, `Cả ${techCatCount.get(first)} logo`)} to={groupHref} list={near} />
+      <AdSlot key={`${l.id}-bottom`} place="bottom" className="my-4" />
       <AboutPanel title={t(`About the ${l.name} logo`, `Về logo ${l.name}`)} use={useLine(t, l.id)} note={t(
         <>{l.name} and its logo are trademarks of their owner. vnlogos is not affiliated with or endorsed by {l.name}; the logo is here to identify the project or company. Follow the owner's brand guidelines.</>,
         <>{l.name} và logo của nó là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được {l.name} bảo trợ; logo ở đây để nhận ra dự án hay công ty đó. Hãy theo hướng dẫn thương hiệu của chủ sở hữu.</>,

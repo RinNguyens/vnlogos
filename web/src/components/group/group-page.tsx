@@ -4,6 +4,7 @@
 // the logo pages link back here ("Ecosystem"). The list of every group is /groups/.
 import { useCallback, useRef, useState } from "react"
 import { ArrowDownIcon, ArrowUpRightIcon, DownloadIcon, GlobeIcon, LayoutGridIcon, PlusIcon } from "lucide-react"
+import { AdSlot } from "@/components/site/ad-slot"
 import { BackRow, glow } from "@/components/logo/detail"
 import { EcosystemMap } from "@/components/logo/family"
 import { FRAME } from "@/components/logo/parts"
@@ -226,6 +227,8 @@ export function GroupPage({ g }: { g: Group }) {
           ))}
         </div>
       </section>
+
+      <AdSlot place="list" className="px-4 sm:px-8 2xl:px-12 pt-14" />
 
       {/* The map, drawn on a canvas. */}
       <section className="px-4 pt-14 sm:px-8 2xl:px-12" aria-labelledby="h-map">

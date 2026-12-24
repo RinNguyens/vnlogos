@@ -1499,5 +1499,15 @@
  "Made in Vietnam · {0} logos & icons · MIT": "越南制造 · {0} 个 Logo 和图标 · MIT",
  "Show less": "收起",
  "More categories": "更多分类",
- "Web3 ecosystem": "Web3 生态"
+ "Web3 ecosystem": "Web3 生态",
+ "Ads and cookies": "广告与 cookie",
+ "vnlogos is free, and ads help pay for it. Some come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "vnlogos 免费使用，广告帮助支付运营费用。部分广告由 Google AdSense 提供，可能设置 cookie 并使用你的 IP 地址。是否允许？如果你不同意，就不会加载 Google 的广告。",
+ "Details": "详情",
+ "No, thanks": "不用了",
+ "Allow": "允许",
+ "Advertisements": "广告",
+ "You have allowed Google AdSense banners in this browser.": "你已在此浏览器中允许 Google AdSense 横幅。",
+ "You have turned off Google AdSense banners in this browser.": "你已在此浏览器中关闭 Google AdSense 横幅。",
+ "You have not chosen yet, so no Google AdSense banners load.": "你尚未选择，因此不会加载 Google AdSense 横幅。",
+ "Don't allow": "不允许"
 }

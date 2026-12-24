@@ -3,6 +3,7 @@
 // a real parent in its breadcrumb. The home Logos browser (#logos?cat=Tech&sub=…) filters the same
 // groups in place.
 import { createFileRoute, notFound } from "@tanstack/react-router"
+import { AdSlot } from "@/components/site/ad-slot"
 import { FRAME, PageHead, SEC } from "@/components/logo/parts"
 import { LogoCard, LogoGrid } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -108,6 +109,7 @@ function TechCategoryPage() {
             <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Thiếu logo nào? <SiteLink to="request/">Gửi yêu cầu</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
         </p>
       </section>
+      <AdSlot key={slug} place="list" className="border-t px-4 sm:px-8 2xl:px-12 py-10" />
       <section className={SEC} aria-labelledby="h-cats">
         <h2 id="h-cats" className="mb-5 text-[clamp(24px,2.6vw,30px)] font-semibold tracking-[-0.03em]">{t("Other tech groups", "Nhóm công nghệ khác")}</h2>
         <ul className="flex flex-wrap gap-2">

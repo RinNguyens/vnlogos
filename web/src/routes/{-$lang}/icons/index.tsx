@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { CopyIcon, SearchIcon } from "lucide-react"
+import { AdSlot } from "@/components/site/ad-slot"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Toggle } from "@/components/ui/toggle"
 import { SiteLink } from "@/components/site/site-link"
@@ -101,6 +102,7 @@ function IconsPage() {
         />
       </section>
 
+      <AdSlot place="list" className="border-t px-4 sm:px-8 2xl:px-12 py-10" />
       {(Object.entries(REG) as [LineRegion, string][]).map(([k, label]) => {
         const provs = provinces.filter((p) => p.region === k)
         const visible = provs.filter((p) => lines.some((l) => l.province === p.id && on.has(l.id)))

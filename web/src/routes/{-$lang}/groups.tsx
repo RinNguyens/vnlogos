@@ -3,6 +3,7 @@
 // Google, Microsoft… (#tech, /tech/group/<id>/).
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
+import { AdSlot } from "@/components/site/ad-slot"
 import { FRAME, PageHead } from "@/components/logo/parts"
 import { LogoArt } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -77,6 +78,7 @@ function GroupsPage() {
       <section className={grid} aria-label={t("Vietnamese groups", "Tập đoàn Việt Nam")}>
         {viGroups.map((g) => <GroupCard key={g.id} g={g} />)}
       </section>
+      <AdSlot place="list" className="px-4 sm:px-8 2xl:px-12 pt-14" />
       {techGroups.length > 0 && (
         <section id="tech" className="scroll-mt-20 pt-14 pb-12 md:pb-16" aria-labelledby="h-tech">
           <div className="mb-5 px-4 sm:px-8 2xl:px-12">

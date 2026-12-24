@@ -4,6 +4,7 @@
 // no page here: setPage() in lib/data.ts.
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
+import { AdSlot } from "@/components/site/ad-slot"
 import { FRAME, PageHead, SEC } from "@/components/logo/parts"
 import { LogoCard, LogoGrid } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -89,6 +90,7 @@ function ProvincePage() {
           <SiteLink to="icons/" className="inline-flex items-center gap-1.5 text-secondary-foreground hover:text-foreground">{t("All line icons", "Tất cả line icon")} <ArrowRightIcon className="size-[15px]" /></SiteLink>
         </p>
       </section>
+      <AdSlot key={slug} place="list" className="border-t px-4 sm:px-8 2xl:px-12 py-10" />
       {(Object.keys(REG) as LineRegion[]).filter((k) => k !== "ca-nuoc").map((k) => (
         <section key={k} className={SEC} aria-labelledby={`h-${k}`}>
           <h2 id={`h-${k}`} className="mb-5 text-[clamp(20px,2.2vw,24px)] font-semibold tracking-[-0.03em]">{k === g.region ? t(`Other provinces in ${REGION_LONG(lang)[k]}`, `Tỉnh, thành khác ở ${REGION_LONG(lang)[k]}`) : REG[k]}</h2>

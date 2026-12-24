@@ -4,8 +4,9 @@
 // at /changes.xml.
 import { createFileRoute } from "@tanstack/react-router"
 import { RssIcon } from "lucide-react"
-import type { ReactNode } from "react"
+import { Fragment, type ReactNode } from "react"
 import releasesJson from "@/generated/changes.json"
+import { AdSlot } from "@/components/site/ad-slot"
 import { PmTabs, RUN } from "@/components/site/code"
 import { SiteLink } from "@/components/site/site-link"
 import { FRAME } from "@/components/logo/parts"
@@ -177,7 +178,12 @@ function Changes() {
           </p>
         </div>
       </section>
-      {releases.map((r, i) => <ReleaseSection key={r.version} r={r} first={i === 0} />)}
+      {releases.map((r, i) => (
+        <Fragment key={r.version}>
+          {i === 1 && <AdSlot place="list" className="border-t px-5 py-10 sm:px-8 lg:px-12" />}
+          <ReleaseSection r={r} first={i === 0} />
+        </Fragment>
+      ))}
     </main>
   )
 }
