@@ -36,7 +36,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="面包屑导航"><a href="../">vnlogos</a>/<b>文档</b></nav>
     <h1>文档</h1>
-    <p class="intro">{{COUNT}} 个 Logo，包括 {{BANKS}} 家越南银行和 {{BRANDS}} 个商户品牌，另有 {{DISHES}} 道越南菜品、{{LINES}} 个线性图标和 1,000 多个技术 Logo，适用于 Web、iOS、Android 和 Python。选择适合你的方式即可。</p>
+    <p class="intro">{{COUNT}} 个 Logo，包括 {{BANKS}} 家越南银行和 {{BRANDS}} 个越南及国际品牌，另有 {{DISHES}} 道越南菜品、{{LINES}} 个线性图标和 {{TECH}} 个技术 Logo，适用于 Web、iOS、Android 和 Python。选择适合你的方式即可。</p>
 
     <h2 id="getting-started">快速开始</h2>
     <p>最快的方式：把 Logo 作为组件添加到你的 React 项目中。</p>
@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>用于邮件、canvas 或 PDF 时，请改为导入 <code>data:</code> URI。每个 Logo 都是独立的模块，所以打包工具只保留你导入的内容。</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">不要从 <code>vnlogos/inline</code> 中 <code>import *</code>：那会引入所有 Logo 文件，包括技术 Logo，大约 24 MB。</div>
+    <div class="note">不要从 <code>vnlogos/inline</code> 中 <code>import *</code>：那会引入所有 Logo 文件，包括技术 Logo，大约 63 MB。</div>
 
     <h2 id="react">React 辅助组件</h2>
     <p>如果你不想复制组件，包里有两个从文件夹加载文件的组件。先把文件复制一次，再把 provider 指向那个文件夹。</p>
@@ -251,7 +251,7 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
 
 &lt;BankMarquee /&gt;
-&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mbb"]} speed={50} /&gt;
 &lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
 
     <h2 id="vue-svelte">Vue 和 Svelte</h2>
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>分组 slug，例如 <code>languages</code> 或 <code>databases</code>；<code>techCategories</code> 列出它们及其名称。</td></tr>
         <tr><td><code>hex</code></td><td>品牌色，或 <code>null</code>。</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>官方网站和品牌规范（如果有）。</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG 文件；<code>icon</code> 和 <code>round</code>（白色圆底上的标志，512 × 512）一定存在。缺少的版本会退回到彩色版本。</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG 文件；<code>icon</code> 和 <code>round</code>（品牌色圆底上的标志，多色标志用白色圆底，512 × 512）一定存在。缺少的版本会退回到彩色版本。</td></tr>
       </tbody>
     </table>
     <p>技术 Logo 的 id 与银行和品牌共用同一个 id 空间，所以 Go 语言是 <code>golang</code>（<code>go</code> 是 GO! 超市）。在内联导入中，它们以 <code>tech</code> 开头：<code>techPython</code>、<code>techGithubMono</code>。Swift 有 <code>TechLogo("swift")</code>，Kotlin 有 <code>TechLogo("kotlin")</code>；Python 有 <code>get_tech()</code> 和 <code>tech()</code>。这些 Logo 是其所有者的商标，不附带任何许可；请遵守各所有者的规范。</p>

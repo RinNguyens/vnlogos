@@ -1,7 +1,7 @@
 # vnlogos for Swift and Android
 
 The same logos, dishes, line icons and tech logos as the npm package, for SwiftUI and Jetpack Compose. Bank
-and brand logos, dishes and tech logos are PNG; the 513 line icons are vector paths, so they take any colour
+and brand logos, dishes and tech logos are PNG; the <!-- n:lines -->525<!-- /n --> line icons are vector paths, so they take any colour
 and stroke width.
 
 ## Swift (iOS, macOS, tvOS, watchOS, visionOS)

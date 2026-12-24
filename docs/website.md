@@ -14,6 +14,9 @@ What [vnlogos.com](https://vnlogos.com/) has, and the paid Heritage packs.
 - the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
 - the industries of the library drawn in dots, one card per group;
 - [Heritage](https://vnlogos.com/heritage/), every province's illustrated icons and seals to browse and buy (see [vnlogos Pro](#vnlogos-pro)), and the [Tết Đinh Mùi 2027](https://vnlogos.com/tet/) page;
+- free tools that run in the page: a [payment logo strip](https://vnlogos.com/payments/) for a checkout, a printable [VietQR stand](https://vnlogos.com/qr/) for a shop and a [lì xì card](https://vnlogos.com/lucky-money/) with a transfer QR;
+- [Building for Vietnam](https://vnlogos.com/vietnam/), a short guide to payment logos, VietQR, the đồng, names and addresses;
+- the [changes](https://vnlogos.com/changes/) of each release and the [open numbers](https://vnlogos.com/open/): views, downloads and stars, updated daily;
 - the [docs](https://vnlogos.com/docs/), a [request page](https://vnlogos.com/request/) for the logo your app is missing, and a [sponsor page](https://vnlogos.com/sponsor/).
 
 Copy buttons still copy where the browser or an embedded view denies the Clipboard API.
