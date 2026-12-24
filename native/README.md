@@ -28,7 +28,7 @@ TechLogo("python", size: 32)
 TechLogo("github", variant: .mono, color: .white)        // also .dark for dark backgrounds
 
 VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
-VNLogos.brand("phuc-long")?.background   // "#0F5132"
+VNLogos.brand("phuc-long")?.background   // "#FFFFFF"
 VNLogos.bank("vcb")?.image               // UIImage / NSImage
 VNLogos.techLogo("golang")?.categories   // ["languages"]
 ```
