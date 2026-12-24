@@ -10982,5 +10982,187 @@
     "group": "Điện tử & gia dụng",
     "status": "not_found",
     "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Sonos_2015-Logo.png"
+  },
+  {
+    "id": "bilibili",
+    "name": "bilibili",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id1517062289)."
+  },
+  {
+    "id": "xiaohongshu",
+    "name": "Xiaohongshu",
+    "group": "Mạng xã hội & quảng cáo",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id741292507)."
+  },
+  {
+    "id": "qq",
+    "name": "QQ",
+    "group": "Mạng xã hội & quảng cáo",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id444934666)."
+  },
+  {
+    "id": "sina-weibo",
+    "name": "Weibo",
+    "group": "Mạng xã hội & quảng cáo",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id350962117)."
+  },
+  {
+    "id": "zhihu",
+    "name": "Zhihu",
+    "group": "Mạng xã hội & quảng cáo",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Zhihu_logo.svg"
+  },
+  {
+    "id": "onlyfans",
+    "name": "OnlyFans",
+    "group": "Mạng xã hội & quảng cáo",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:OnlyFans_logo.svg"
+  },
+  {
+    "id": "webtoon",
+    "name": "WEBTOON",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Naver_Line_Webtoon_logo.png"
+  },
+  {
+    "id": "wattpad",
+    "name": "Wattpad",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Wattpad-logo-vector.svg"
+  },
+  {
+    "id": "rockstar-games",
+    "name": "Rockstar Games",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Rockstar_Games_Logo.svg"
+  },
+  {
+    "id": "ubisoft",
+    "name": "Ubisoft",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Ubisoft_logo.svg"
+  },
+  {
+    "id": "electronic-arts",
+    "name": "Electronic Arts",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Electronic_Arts_2020.svg"
+  },
+  {
+    "id": "valorant",
+    "name": "VALORANT",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Valorant_logo_-_pink_color_version.svg"
+  },
+  {
+    "id": "league-of-legends",
+    "name": "League of Legends",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:League_of_Legends_2019_vector.svg"
+  },
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:FortniteLogo.svg"
+  },
+  {
+    "id": "fifa",
+    "name": "FIFA",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:FIFA_logo_without_slogan.svg"
+  },
+  {
+    "id": "premier-league",
+    "name": "Premier League",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Pl-logo-light.svg"
+  },
+  {
+    "id": "nba",
+    "name": "NBA",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:National_Basketball_Association_logo_2017-present.svg"
+  },
+  {
+    "id": "ufc",
+    "name": "UFC",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:UFC_Logo.svg"
+  },
+  {
+    "id": "pixar",
+    "name": "Pixar",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Pixar_logo.svg"
+  },
+  {
+    "id": "warner-bros",
+    "name": "Warner Bros.",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Warner_Bros_logo.svg"
+  },
+  {
+    "id": "nickelodeon",
+    "name": "Nickelodeon",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Nickelodeon_2023_logo_(alternative).svg"
+  },
+  {
+    "id": "bbc",
+    "name": "BBC",
+    "group": "Báo chí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:BBC_Logo_2021.svg"
+  },
+  {
+    "id": "cnn",
+    "name": "CNN",
+    "group": "Báo chí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:CNN.svg"
+  },
+  {
+    "id": "reuters",
+    "name": "Reuters",
+    "group": "Báo chí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Reuters_logo_2024.svg"
+  },
+  {
+    "id": "forbes",
+    "name": "Forbes",
+    "group": "Báo chí",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Forbes_logo.svg"
+  },
+  {
+    "id": "pubg-mobile",
+    "name": "PUBG Mobile",
+    "group": "Giải trí",
+    "status": "not_found",
+    "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id1330123889)."
   }
 ]

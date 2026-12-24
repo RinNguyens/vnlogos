@@ -6374,6 +6374,21 @@
       }
     },
     {
+      "id": "dailymotion",
+      "name": "Dailymotion",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": "#232323",
+      "website": "https://www.dailymotion.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/dailymotion.svg",
+        "round": "tech/dailymotion-round.svg"
+      }
+    },
+    {
       "id": "daisyui",
       "name": "daisyUI",
       "aliases": [],
@@ -8658,6 +8673,21 @@
         "icon": "tech/flatpak.svg",
         "mono": "tech/flatpak-mono.svg",
         "round": "tech/flatpak-round.svg"
+      }
+    },
+    {
+      "id": "flickr",
+      "name": "Flickr",
+      "aliases": [],
+      "categories": [
+        "social"
+      ],
+      "hex": "#FF0084",
+      "website": "https://www.flickr.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/flickr.svg",
+        "round": "tech/flickr-round.svg"
       }
     },
     {
@@ -26722,6 +26752,21 @@
       "files": {
         "icon": "tech/whitebit.svg",
         "round": "tech/whitebit-round.svg"
+      }
+    },
+    {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#000222",
+      "website": "https://wikipedia.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wikipedia.svg",
+        "round": "tech/wikipedia-round.svg"
       }
     },
     {

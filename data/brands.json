@@ -10255,5 +10255,311 @@
     "category": "Electronics & appliances",
     "global": true,
     "website": "https://www.sonos.com/"
+  },
+  {
+    "id": "bilibili",
+    "name": "bilibili",
+    "mark": "B",
+    "background": "#FF508A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "bstation"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.bilibili.com/"
+  },
+  {
+    "id": "xiaohongshu",
+    "name": "Xiaohongshu",
+    "mark": "X",
+    "background": "#FF2442",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "rednote",
+      "red note",
+      "tieu hong thu"
+    ],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://xiaohongshu.com/"
+  },
+  {
+    "id": "qq",
+    "name": "QQ",
+    "mark": "QQ",
+    "background": "#FDFEFE",
+    "foreground": "#F00F2A",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://im.qq.com/"
+  },
+  {
+    "id": "sina-weibo",
+    "name": "Weibo",
+    "mark": "W",
+    "background": "#FFE17B",
+    "foreground": "#F0131B",
+    "aliases": [
+      "sina weibo"
+    ],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://weibo.com/"
+  },
+  {
+    "id": "zhihu",
+    "name": "Zhihu",
+    "mark": "Z",
+    "background": "#FFFFFF",
+    "foreground": "#0F88EB",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://www.zhihu.com/"
+  },
+  {
+    "id": "onlyfans",
+    "name": "OnlyFans",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#00AEEF",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://onlyfans.com/"
+  },
+  {
+    "id": "webtoon",
+    "name": "WEBTOON",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#12CC6E",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.webtoons.com/"
+  },
+  {
+    "id": "wattpad",
+    "name": "Wattpad",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#FF6122",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.wattpad.com/"
+  },
+  {
+    "id": "rockstar-games",
+    "name": "Rockstar Games",
+    "mark": "RG",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.rockstargames.com/"
+  },
+  {
+    "id": "ubisoft",
+    "name": "Ubisoft",
+    "mark": "U",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.ubisoft.com/"
+  },
+  {
+    "id": "electronic-arts",
+    "name": "Electronic Arts",
+    "mark": "EA",
+    "background": "#FFFFFF",
+    "foreground": "#FF4747",
+    "aliases": [
+      "ea",
+      "ea games"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.ea.com/"
+  },
+  {
+    "id": "valorant",
+    "name": "VALORANT",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#FF4655",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://playvalorant.com/"
+  },
+  {
+    "id": "league-of-legends",
+    "name": "League of Legends",
+    "mark": "LO",
+    "background": "#FFFFFF",
+    "foreground": "#C79B3B",
+    "aliases": [
+      "lien minh huyen thoai"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.leagueoflegends.com/"
+  },
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://fortnite.com/"
+  },
+  {
+    "id": "fifa",
+    "name": "FIFA",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#326295",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.fifa.com/"
+  },
+  {
+    "id": "premier-league",
+    "name": "Premier League",
+    "mark": "PL",
+    "background": "#FFFFFF",
+    "foreground": "#37003C",
+    "aliases": [
+      "ngoai hang anh"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.premierleague.com/"
+  },
+  {
+    "id": "nba",
+    "name": "NBA",
+    "mark": "NBA",
+    "background": "#FFFFFF",
+    "foreground": "#17408B",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.nba.com/"
+  },
+  {
+    "id": "ufc",
+    "name": "UFC",
+    "mark": "UFC",
+    "background": "#FFFFFF",
+    "foreground": "#D20A0A",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://ufc.com/"
+  },
+  {
+    "id": "pixar",
+    "name": "Pixar",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.pixar.com/"
+  },
+  {
+    "id": "warner-bros",
+    "name": "Warner Bros.",
+    "mark": "WB",
+    "background": "#FFFFFF",
+    "foreground": "#007AC2",
+    "aliases": [
+      "warner bros"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.warnerbros.com/"
+  },
+  {
+    "id": "nickelodeon",
+    "name": "Nickelodeon",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#FF6700",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.nick.com/"
+  },
+  {
+    "id": "bbc",
+    "name": "BBC",
+    "mark": "BBC",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://bbc.co.uk/"
+  },
+  {
+    "id": "cnn",
+    "name": "CNN",
+    "mark": "CNN",
+    "background": "#FFFFFF",
+    "foreground": "#EC1C2E",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://cnn.com/"
+  },
+  {
+    "id": "reuters",
+    "name": "Reuters",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#D64000",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://www.reuters.com/"
+  },
+  {
+    "id": "forbes",
+    "name": "Forbes",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#33629A",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://www.forbes.com/"
+  },
+  {
+    "id": "pubg-mobile",
+    "name": "PUBG Mobile",
+    "mark": "PM",
+    "background": "#449FE8",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "pubg",
+      "pubg battlegrounds"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.pubgmobile.com/"
   }
 ]
