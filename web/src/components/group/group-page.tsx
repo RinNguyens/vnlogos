@@ -13,11 +13,10 @@ import { count } from "@/lib/actions"
 import { REPO, SITE, catName, groupHref, groupIds, memberCount, memberHref, memberOf, parentOf, techGroups, viGroups, type Group } from "@/lib/data"
 import { longDate, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-import { breadcrumbLd, fitTitle, pageUrl, seo } from "@/lib/seo"
+import { breadcrumbLd, firstFit as firstFitTitle, pageUrl, seo } from "@/lib/seo"
 
 const memberEntry = (id: string): Entry => memberOf(id)
 /** The first title that fits in 70 letters once seo() has fitted it, else the last. */
-const firstFitTitle = (...titles: string[]) => titles.find((x) => fitTitle(x).length <= 70) ?? titles[titles.length - 1]
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "")
 
 function words(lang: Lang, g: Group) {
@@ -33,6 +32,17 @@ function words(lang: Lang, g: Group) {
       lead: t(g.english, g.description),
       desc: t(`Logos of ${g.name} and the ${n} products and brands in its ecosystem: ${some} and more. Each as SVG and PNG, free to download.`,
         `Logo ${g.name} và ${n} sản phẩm, thương hiệu trong hệ sinh thái: ${some} và nhiều tên khác. Mỗi logo có SVG và PNG, tải về miễn phí.`),
+    }
+  // One member: it is named, not counted ("its 1 companies and brands").
+  if (n === 1)
+    return {
+      title: firstFitTitle(
+        t(`${g.name} ecosystem: ${g.name} and ${some} logos (SVG, PNG) · vnlogos`, `Hệ sinh thái ${g.name}: logo ${g.name} và ${some} (SVG, PNG) · vnlogos`),
+        t(`${g.name} and ${some} logos (SVG, PNG) · vnlogos`, `Logo ${g.name} và ${some} (SVG, PNG) · vnlogos`)),
+      h1: t(`${g.name} ecosystem`, `Hệ sinh thái ${g.name}`),
+      lead: t(g.english, g.description),
+      desc: t(`Logos of ${g.name} and ${some}, which belongs to its ecosystem. Each as a square tile in SVG and PNG with its colours, free to download.`,
+        `Logo ${g.name} và ${some}, thành viên trong hệ sinh thái của ${g.name}. Mỗi logo là tile vuông SVG và PNG kèm mã màu, tải về miễn phí.`),
     }
   return {
     title: firstFitTitle(

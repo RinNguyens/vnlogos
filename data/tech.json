@@ -11534,8 +11534,10 @@
     },
     {
       "id": "immutable",
-      "name": "Immutable",
-      "aliases": [],
+      "name": "Immutable.js",
+      "aliases": [
+        "Immutable"
+      ],
       "categories": [
         "libraries"
       ],

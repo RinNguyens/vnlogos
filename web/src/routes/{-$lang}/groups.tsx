@@ -13,7 +13,7 @@ import { breadcrumbLd, pageUrl, seo } from "@/lib/seo"
 function words(lang: Lang) {
   const t = tFor(lang), names = viGroups.map((g) => g.name).join(", ")
   return {
-    title: t("Vietnamese business ecosystems: the logos of each group's companies and brands · vnlogos", "Hệ sinh thái doanh nghiệp Việt Nam: logo công ty và thương hiệu của từng tập đoàn · vnlogos"),
+    title: t("Vietnamese business ecosystems: group and brand logos · vnlogos", "Hệ sinh thái doanh nghiệp Việt Nam: logo tập đoàn, thương hiệu · vnlogos"),
     h1: t("Ecosystems", "Hệ sinh thái"),
     desc: t(`The companies and brands under each Vietnamese group, with their logos: ${names}. Then the tech companies, ${techGroups.slice(0, 4).map((g) => g.name).join(", ")} and more, with their products. Each logo in SVG and PNG.`,
       `Các công ty và thương hiệu thuộc từng tập đoàn Việt Nam, kèm logo: ${names}. Rồi các hãng công nghệ ${techGroups.slice(0, 4).map((g) => g.name).join(", ")} và nhiều hãng khác cùng sản phẩm của họ. Logo nào cũng có SVG và PNG.`),

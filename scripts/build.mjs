@@ -7,7 +7,7 @@
 //   data/tech.json    tech logos: programming languages, frameworks, cloud, AI and dev tools, in groups
 //   data/provinces.json  the 34 provinces since 1/7/2025: code, name, type, merged provinces, line icon
 //   data/wards.json      their phường, xã and đặc khu (scripts/address-import.mjs); empty until imported
-//   logos/brands/<id>.png           square tile, 512 px
+//   logos/brands/<id>.png           square tile, 512 px, corners rounded by 30% (scripts/brand-tile.mjs)
 //   logos/banks/<id>.(svg|png)      colour wordmark
 //   logos/banks/<id>-mono.(svg|png) one-colour wordmark (optional)
 //   logos/banks/<id>-round.svg      round icon, 512 × 512, the bank's mark in a circle

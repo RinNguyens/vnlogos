@@ -19,11 +19,17 @@ export function snippet(text: string, max = 160) {
  * letters are about twice as wide. A title past that drops its " · vnlogos" ending, which would only
  * be cut off, so the words that say what the page is stay whole (brand pages already do this).
  */
-export function fitTitle(title: string, max = 65) {
+const TITLE_MAX = 65
+export function fitTitle(title: string, max = TITLE_MAX) {
   const SUFFIX = " · vnlogos"
-  const width = [...title].reduce((n, c) => n + (/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uffef]/.test(c) ? 2 : 1), 0)
-  return width > max && title.endsWith(SUFFIX) ? title.slice(0, -SUFFIX.length) : title
+  return titleWidth(title) > max && title.endsWith(SUFFIX) ? title.slice(0, -SUFFIX.length) : title
 }
+
+/** How wide a title is, in Latin letters: a Chinese, Japanese or Korean letter counts as two. */
+export const titleWidth = (title: string) => [...title].reduce((n, c) => n + (/[\u1100-\u115f\u2e80-\ua4cf\uac00-\ud7a3\uf900-\ufaff\uff00-\uffef]/.test(c) ? 2 : 1), 0)
+
+/** The first of these titles that search results show whole once seo() has fitted it, else the last (the shortest). */
+export const firstFit = (...titles: string[]) => titles.find((x) => titleWidth(fitTitle(x)) <= TITLE_MAX) ?? titles[titles.length - 1]
 
 /** Share cards are this many pixels square (OG_SIZE in scripts/og-cards.mjs). */
 const OG_SIZE = 600
@@ -60,7 +66,9 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
     ...(card.startsWith("og/") ? [{ property: "og:image:width", content: String(OG_SIZE) }, { property: "og:image:height", content: String(OG_SIZE) }] : []),
     { property: "og:image:alt", content: title },
     { property: "og:locale", content: OG_LOCALE[lang] },
-    ...langs.filter((l) => l !== lang).map((l) => ({ property: "og:locale:alternate", content: OG_LOCALE[l] })),
+    // The router keeps one <meta> per name or property, and a page has one of these for each other language:
+    // a name of its own keeps them all. Facebook reads the property.
+    ...langs.filter((l) => l !== lang).map((l) => ({ name: `og:locale:alternate:${OG_LOCALE[l]}`, property: "og:locale:alternate", content: OG_LOCALE[l] })),
     { name: "twitter:card", content: "summary" },
     ...(ld && !noindex ? [{ "script:ld+json": { "@context": "https://schema.org", ...ld } }] : []),
   ]

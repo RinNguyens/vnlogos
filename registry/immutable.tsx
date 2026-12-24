@@ -1,4 +1,4 @@
-// Immutable logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Immutable.js logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
 import type { ImgHTMLAttributes } from "react";
 
@@ -15,8 +15,8 @@ export type ImmutableLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src"
   color?: string;
 };
 
-/** Immutable, brand colour #FC4349. */
-export function ImmutableLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Immutable", style, ...props }: ImmutableLogoProps) {
+/** Immutable.js, brand colour #FC4349. */
+export function ImmutableLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Immutable.js", style, ...props }: ImmutableLogoProps) {
   if (variant === "mono") {
     return (
       <span

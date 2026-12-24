@@ -6,7 +6,8 @@
   "scripts": {
     "optimize": "node svg.mjs",
     "check": "node svg.mjs --check",
-    "iconify": "node iconify.mjs"
+    "iconify": "node iconify.mjs",
+    "tiles": "node ../brand-tile.mjs --check"
   },
   "devDependencies": {
     "@iconify/utils": "^3.1.8",

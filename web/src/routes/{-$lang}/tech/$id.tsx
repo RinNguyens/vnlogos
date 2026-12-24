@@ -15,7 +15,7 @@ import { AboutPanel, DetailShell, FileRow, HowToUse, MetaChip, MetaId, Near, Pan
 import { CanvasTools, Mini, Note, ReportLogo, SideCta, SvgSource, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { FamilyChip } from "@/components/logo/family"
-import { CDN, SHADCN, VERSION, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf } from "@/lib/data"
+import { CDN, SHADCN, VERSION, banks, brands, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf } from "@/lib/data"
 import { count, fileText } from "@/lib/actions"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
@@ -54,7 +54,10 @@ export const Route = createFileRoute("/{-$lang}/tech/$id")({
     if (!l) return {}
     const t = tFor(lang)
     const path = `tech/${l.id}/`, description = descOf(lang, l, loaderData.groups), image = techUrl(l)
-    return seo({ lang, path, title: t(`${l.name} logo vector (SVG, PNG) · vnlogos`, `Logo ${l.name} vector (SVG, PNG) · vnlogos`), description, image: ogCard("tech", l.id),
+    // A brand or bank of the same name (AEON the shops, Marvel the films) has this title already: the group tells them apart.
+    const taken = loaderData.first && [...brands, ...banks].some((b) => b.name.toLowerCase() === l.name.toLowerCase())
+    const name = taken ? `${l.name} (${loaderData.first!.name})` : l.name
+    return seo({ lang, path, title: t(`${name} logo vector (SVG, PNG) · vnlogos`, `Logo ${name} vector (SVG, PNG) · vnlogos`), description, image: ogCard("tech", l.id),
       ld: { "@graph": [imageLd({ lang, path, name: t(`${l.name} logo`, `Logo ${l.name}`), description, image }), breadcrumbLd(lang, [...(loaderData.first ? [[loaderData.first.name, techCatHref(loaderData.first.slug)] as [string, string]] : []), [t(`${l.name} logo`, `Logo ${l.name}`), path]])] } })
   },
   component: TechRoute,

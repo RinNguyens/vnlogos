@@ -3029,7 +3029,7 @@
       "name": "banh-mi-nhu-lan",
       "type": "registry:component",
       "title": "Bánh mì Như Lan logo",
-      "description": "Bánh mì Như Lan shows up on Vietnamese card statements under bakeries. Its logo is a 256 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Bánh mì Như Lan shows up on Vietnamese card statements under bakeries. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/banh-mi-nhu-lan.tsx",
@@ -15868,8 +15868,8 @@
     {
       "name": "immutable",
       "type": "registry:component",
-      "title": "Immutable logo",
-      "description": "Immutable (libraries) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
+      "title": "Immutable.js logo",
+      "description": "Immutable.js (libraries) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/immutable.tsx",
