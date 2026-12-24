@@ -845,15 +845,15 @@
     "id": "tencent",
     "tech": true,
     "name": "Tencent",
-    "description": "Tập đoàn công nghệ Trung Quốc: ứng dụng nhắn tin WeChat, xem phim WeTV và các hãng trò chơi Riot Games (sở hữu toàn bộ) và Supercell (sở hữu đa số).",
-    "english": "A Chinese technology group: the WeChat messaging app, WeTV streaming and the game studios Riot Games (wholly owned) and Supercell (majority owned).",
+    "description": "Tập đoàn công nghệ Trung Quốc: ứng dụng nhắn tin WeChat và QQ, xem phim WeTV và các hãng trò chơi Riot Games (sở hữu toàn bộ) và Supercell (sở hữu đa số).",
+    "english": "A Chinese technology group: the WeChat and QQ messaging apps, WeTV streaming and the game studios Riot Games (wholly owned) and Supercell (majority owned).",
     "asOf": "2026-12-23",
     "sources": [
       "https://www.slashgear.com/2252980/tech-video-game-brands-owned-by-tencent/",
       "https://www.advanced-television.com/2026/09/03/wetv-now-available-on-whale-tv/"
     ],
     "sections": [
-      { "name": "Nhắn tin", "english": "Messaging", "members": ["tech:wechat"] },
+      { "name": "Nhắn tin", "english": "Messaging", "members": ["tech:wechat", "qq"] },
       { "name": "Phim", "english": "Streaming", "members": ["wetv"] },
       { "name": "Trò chơi", "english": "Games", "members": ["riot-games", "supercell"] }
     ]
@@ -891,15 +891,16 @@
   {
     "id": "volkswagen",
     "name": "Volkswagen",
-    "description": "Tập đoàn ô tô Đức: ngoài xe Volkswagen còn có Audi, Porsche và mô tô Ducati.",
-    "english": "A German car group: besides Volkswagen cars, it has Audi, Porsche and Ducati motorcycles.",
+    "description": "Tập đoàn ô tô Đức: ngoài xe Volkswagen còn có Audi, Porsche, Bentley, Lamborghini, Škoda, xe tải Scania, MAN và mô tô Ducati.",
+    "english": "A German car group: besides Volkswagen cars, it has Audi, Porsche, Bentley, Lamborghini, Škoda, Scania and MAN trucks and Ducati motorcycles.",
     "asOf": "2026-12-23",
     "sources": [
       "https://www.volkswagen-group.com/en/brands-and-brand-groups-15811",
       "https://www.motor1.com/news/800395/vw-group-responds-rumors-selling-brands/"
     ],
     "sections": [
-      { "name": "Ô tô", "english": "Cars", "members": ["audi", "porsche"] },
+      { "name": "Ô tô", "english": "Cars", "members": ["audi", "porsche", "bentley", "lamborghini", "skoda"] },
+      { "name": "Xe tải", "english": "Trucks", "members": ["scania", "man-truck"] },
       { "name": "Mô tô", "english": "Motorcycles", "members": ["ducati"] }
     ]
   },
@@ -919,14 +920,14 @@
   {
     "id": "nike",
     "name": "Nike",
-    "description": "Hãng thể thao Mỹ, chủ thương hiệu giày Converse.",
-    "english": "The American sportswear company, owner of the Converse shoe brand.",
+    "description": "Hãng thể thao Mỹ, chủ thương hiệu giày Converse và Jordan.",
+    "english": "The American sportswear company, owner of the Converse and Jordan shoe brands.",
     "asOf": "2026-12-23",
     "sources": [
       "https://about.nike.com/en/company"
     ],
     "sections": [
-      { "name": "Giày", "english": "Shoes", "members": ["converse"] }
+      { "name": "Giày", "english": "Shoes", "members": ["converse", "jordan"] }
     ]
   },
   {
