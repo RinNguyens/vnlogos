@@ -19,14 +19,14 @@ import {
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, REGION, REGION_LONG, REPO, SITE, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, sameCompany, svgSrc,
+  CDN, REGION, REGION_LONG, REPO, SITE, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { count, fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, roundSvg, type CutMode, type CutOptions, type RoundFit } from "@/lib/cutout"
 import brandRound from "@/content/brand-round.json"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, fitTitle, imageLd, ogCard, pageUrl, seo } from "@/lib/seo"
+import { breadcrumbLd, firstFit, imageLd, ogCard, pageUrl, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
 import { CLAIM, claimDomains } from "@/content/claim"
@@ -98,6 +98,10 @@ function descOf(lang: Lang, f: Found) {
   const e = f.e, short = acronym(e), vector = isVector(f)
   const name = short ? `${short} (${e.name})` : e.name
   const cat = catName(lang, e.category).toLowerCase()
+  // A letter tile is not the company's logo, and the page does not call it one.
+  if (monograms.has(e.id)) return VI
+    ? `${e.name}, nhóm ${cat}: ô chữ viết tắt trên màu thương hiệu. vnlogos chưa tìm được logo của công ty này ở dạng có thể vẽ lại.`
+    : tr(lang, `${e.name}, under ${cat}: a letter tile, its initials on its colour. vnlogos has not yet found this company's logo in a form it can redraw.`)
   const tile = VI ? "" : short
     ? tr(lang, `The ${short} logo (${e.name}), under ${cat}`)
     : tr(lang, `The ${e.name} logo, under ${cat}`)
@@ -135,15 +139,15 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     const short = f.kind === "brand" ? acronym(f.e) : null
     const lead = short ?? f.e.name, tail = short ? ` – ${f.e.name}` : ""
     const round = f.kind === "bank" && f.e.logos.round
-    const base = !color ? t(`${lead} logo`, `Logo ${lead}`)
+    const base = f.kind === "brand" && monograms.has(f.e.id) ? t(`${lead} letter tile (${formats})`, `Ô chữ ${lead} (${formats})`)
+      : !color ? t(`${lead} logo`, `Logo ${lead}`)
       : round ? t(`${lead} logo vector, round icon (${formats})`, `Logo ${lead} vector, logo tròn (${formats})`)
       : vector ? t(`${lead} logo vector (${formats})`, `Logo ${lead} vector (${formats})`)
       : t(`${lead} logo (${formats})`, `Logo ${lead} (${formats})`)
-    // Search results cut a title past about 70 letters: a long school name is written short, then without its
+    // Search results cut a title past about 65 letters: a long school name is written short, then without its
     // parent ("(ĐH Thái Nguyên)"), and only then left out (the heading and description still give it whole).
-    const title = [`${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`,
-      ...(short ? [`${base} – ${shortName(f.e.name)}`, `${base} – ${shortName(f.e.name, true)}`, base] : [])]
-      .find((x, i, all) => fitTitle(x).length <= 70 || i === all.length - 1)!
+    const title = firstFit(`${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`,
+      ...(short ? [`${base} – ${shortName(f.e.name)}`, `${base} – ${shortName(f.e.name, true)}`, base] : []))
     const image = color ? `logos/${color.file}` : undefined
     // A bank wordmark in SVG shares as its card; brand tiles and PNG wordmarks share as they are.
     const card = f.kind === "bank" && color?.format === "svg" ? ogCard("bank", f.e.id) : image

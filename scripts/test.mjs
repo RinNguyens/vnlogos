@@ -285,6 +285,15 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   } else console.log("ok · Iconify set (pnpm --dir scripts/svg install to check it with @iconify/utils too)");
 }
 
+// Brand tiles are one shape: 512 px, corners rounded by 30% and clear, on the ground data/brands.json calls
+// `background` (scripts/brand-tile.mjs). It reads PNGs with pngjs from scripts/svg, so it runs when that is installed.
+{
+  if (existsSync(join(pkgDir, "scripts/svg/node_modules/pngjs"))) {
+    const { execFileSync } = await import("node:child_process");
+    process.stdout.write(execFileSync("node", [join(pkgDir, "scripts/brand-tile.mjs"), "--check"]).toString());
+  } else console.log("ok · brand tiles not checked (pnpm --dir scripts/svg install to check their corners and ground)");
+}
+
 // CLI: `add` writes components, refuses unknown ids and logos without a file.
 {
   const { execFileSync, spawnSync } = await import("node:child_process");

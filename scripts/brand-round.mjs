@@ -23,8 +23,8 @@ const words = (s) => s.trim().split(/\s+/);
 const EMBLEM = Object.fromEntries([
   ...words(`
     hutong nha-hang-ngon delta-group central-cons hung-thinh-incons insee malloca cc1 hoang-ha-mobile
-    ftu vnu vnu-uet vnu-ump vnu-vju haui viu tlu hunre ptit dav hnmu cmcu tdu vui nute thanhdong tump vku dtu pyu muce hcmue iuh
-    huit uth stu gdu dhv hiu eiu bvu taydo hub
+    vnu vnu-vju haui tlu dav cmcu tdu thanhdong dtu iuh
+    uth stu gdu dhv hiu eiu bvu taydo hub
     bad-rabbit lamer pnj doji hung-vuong-plaza takashimaya kids-plaza vietnix sun-phuquoc-airways phat-dat batdongsan evn drc
     nam-kim heineken-vietnam sabeco hagl minh-phu asanzo hoan-my vnvc f88 dai-ichi-life pjico saladin pvi hanwha-life mbs vpbanks
     shinhan-securities vsdc viettel-money vnpt-money base-vn elsa haravan kiotviet ahamove ghtk ninja-van hoang-long dat-bike
@@ -32,7 +32,7 @@ const EMBLEM = Object.fromEntries([
     cathay-pacific japan-airlines thai-airways klook expedia wetv xbox garena deezer viber halotel mytel bitel bytedance crunchyroll
     avakids`).map((id) => [id, ["left"]]),
   ...words("masan masan-high-tech-materials").map((id) => [id, ["right"]]),
-  ...Object.entries({ gearvn: 0.33, elise: 0.343, "phu-quy": 0.255, vimc: 0.209, imexpharm: 0.37, lalamove: 0.3, vinrobotics: 0.302, vinai: 0.428, umt: 0.378 }).map(([id, x]) => [id, ["left", x]]),
+  ...Object.entries({ gearvn: 0.33, elise: 0.343, "phu-quy": 0.255, vimc: 0.209, imexpharm: 0.37, lalamove: 0.3, vinrobotics: 0.302, vinai: 0.428 }).map(([id, x]) => [id, ["left", x]]),
   ...Object.entries({ walmart: 0.676, tcbs: 0.731, "pacific-airlines": 0.762, "vietravel-airlines": 0.716, "singapore-airlines": 0.654, vdsc: 0.661 }).map(([id, x]) => [id, ["right", x]]),
 ]);
 // Marks whose box is the logo itself, not a ground for it.

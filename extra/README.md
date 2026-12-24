@@ -24,11 +24,12 @@ Each logo is a trademark of its owner; see [TRADEMARKS.md](../TRADEMARKS.md).
 
 ## Traced from the library PNGs · Vector hoá từ PNG của thư viện
 
-The other 93 brand tiles and 19 bank wordmarks in the library only existed as PNG. Their SVGs were vectorised from those PNGs with [vtracer](https://github.com/visioncortex/vtracer) (colour, stacked, spline; the PNG upscaled first), then minified (relative path commands, whole-number coordinates, same-colour neighbours merged: about half the size, at most 0.5% of pixels differ), and are listed in `traced.json`, not `sources.json`, because they follow the PNG rather than an official vector.
+The other 101 brand tiles and 19 bank wordmarks in the library only existed as PNG. Their SVGs were vectorised from those PNGs with [vtracer](https://github.com/visioncortex/vtracer) (colour, stacked, spline; the PNG upscaled first), then minified (relative path commands, whole-number coordinates, same-colour neighbours merged: about half the size, at most 0.5% of pixels differ), and are listed in `traced.json`, not `sources.json`, because they follow the PNG rather than an official vector.
 
-93 ô thương hiệu và 19 logo ngân hàng còn lại trong thư viện trước chỉ có PNG. Bản SVG của chúng được vector hoá từ chính các PNG đó bằng vtracer (màu, xếp lớp, đường cong; phóng to PNG trước khi trace), rồi nén path (lệnh tương đối, toạ độ số nguyên, gộp path liền nhau cùng màu: nhẹ khoảng một nửa, lệch tối đa 0,5% điểm ảnh) và được liệt kê trong `traced.json`, không phải `sources.json`, vì chúng bám theo PNG chứ không phải file vector chính thức.
+101 ô thương hiệu và 19 logo ngân hàng còn lại trong thư viện trước chỉ có PNG. Bản SVG của chúng được vector hoá từ chính các PNG đó bằng vtracer (màu, xếp lớp, đường cong; phóng to PNG trước khi trace), rồi nén path (lệnh tương đối, toạ độ số nguyên, gộp path liền nhau cùng màu: nhẹ khoảng một nửa, lệch tối đa 0,5% điểm ảnh) và được liệt kê trong `traced.json`, không phải `sources.json`, vì chúng bám theo PNG chứ không phải file vector chính thức.
 
 - `logos/<group>/<id>-tile.svg`: brand tiles (shops, food, ride-hailing, e-commerce, entertainment, fuel and travel); only the tile, since the library has no full logo for them.
+- 8 of them were added in 12/2026, traced the same way from tiles that had no SVG yet: Metfone, Mộc Châu Milk, CONINCO, NET, Got It, VinBus, VinWonders and Vietfuel API.
 - `logos/ngan-hang/<id>.svg` and `<id>-mono.svg`: bank wordmarks with a clear ground, the same size as the PNG.
 - The 6 `not_found` companies above have `logos/<group>/<id>-tile.svg` too, listed under `monograms` in `traced.json`: it is the library's letter tile (e.g. "HB"), a placeholder, not the company's logo. Their entries in `sources.json` stay `not_found`.
 
@@ -37,6 +38,10 @@ The other 93 brand tiles and 19 bank wordmarks in the library only existed as PN
 174 more logos, listed in `sources.json` with `"method": "redrawn"`: 111 universities and academies (`logos/dai-hoc/`), 41 Vietnamese fashion and shoe labels (`logos/thoi-trang/`) and 22 shop chains, malls and jewellers (in their shop groups). Each was redrawn by hand as vector from the logo image on the school's or brand's own website or its Wikipedia infobox, checked side by side with that image, with lettering turned into paths. Only exact redraws are here: logos that had to be simplified, seasonal or anniversary versions, logos whose colours had to be guessed from a white-only source, and emblems built on the national emblem or army or police insignia were left out.
 
 Thêm 174 logo vẽ lại (`"method": "redrawn"`): 111 trường đại học, học viện, 41 nhãn thời trang và giày Việt, 22 chuỗi cửa hàng, trung tâm thương mại, trang sức. Mỗi logo được vẽ tay thành vector từ ảnh logo trên website chính thức hoặc infobox Wikipedia, so cạnh nhau với ảnh gốc, chữ đổi thành path. Chỉ những bản vẽ đúng nguyên mẫu được đưa vào; bản phải giản lược, logo kỷ niệm, logo phải đoán màu vì nguồn chỉ có bản trắng, và huy hiệu có quốc huy, quân hiệu, công an hiệu thì không đưa vào.
+
+For 16 universities whose logo is a seal beside a long name (FTU, VNU-UET, VNU-UMP, PTIT, HCMUE, VKU…), the tile shows the seal alone since 12/2026: the name was unreadable at tile size. The full logo file keeps the whole lockup.
+
+16 trường có logo là con dấu đứng cạnh tên dài (FTU, VNU-UET, VNU-UMP, PTIT, HCMUE, VKU…) thì ô vuông chỉ còn con dấu từ 12/2026, vì dòng tên quá nhỏ ở cỡ ô; file logo đầy đủ vẫn giữ nguyên cả tên.
 
 ## Vietnamese companies · Doanh nghiệp Việt Nam (12/2026)
 

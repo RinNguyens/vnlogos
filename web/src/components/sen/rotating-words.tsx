@@ -1,5 +1,7 @@
 // Rotating Words: one word in a sentence changes on a timer, letter by letter, and the space it sits in grows or shrinks to fit the next one.
 // From SenUI (https://senui.app/components/rotating-words/). MIT.
+// Changed here: the moving letters are drawn by CSS (::before, from data-l), so the text of the page holds each
+// word once, in the hidden span screen readers read, and a search engine does not read "your appyour app".
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react"
 
 // Letters as a reader sees them, so "ữ" and "👋🏽" come in as one piece.
@@ -16,6 +18,7 @@ const css = `
 .sen-rw-w { display: inline-block; }
 .sen-rw-out { position: absolute; left: 0; top: 0; }
 .sen-rw-l { display: inline-block; white-space: pre; }
+.sen-rw-l::before { content: attr(data-l); }
 .sen-rw-in .sen-rw-l { animation: sen-rw-in var(--sen-rw-t) cubic-bezier(.2, .7, .2, 1) calc(var(--sen-rw-i) * var(--sen-rw-s)) both; }
 .sen-rw-out .sen-rw-l { animation: sen-rw-out calc(var(--sen-rw-t) * .6) cubic-bezier(.5, 0, .75, .3) calc(var(--sen-rw-i) * var(--sen-rw-s) * .5) both; }
 @keyframes sen-rw-in { from { opacity: 0; transform: translateY(.5em); filter: blur(4px); } }
@@ -86,7 +89,7 @@ export function RotatingWords({ words, interval = 2400, before, after, stagger =
 
   const word = (k: number, kind: string) => (
     <span key={k} ref={kind === "out" ? undefined : cur} className={`sen-rw-w sen-rw-${kind}`}>
-      {(letters[k] ?? []).map((g, j) => <span key={j} className="sen-rw-l" style={{ "--sen-rw-i": j } as CSSProperties}>{g}</span>)}
+      {(letters[k] ?? []).map((g, j) => <span key={j} className="sen-rw-l" data-l={g} style={{ "--sen-rw-i": j } as CSSProperties} />)}
     </span>
   )
   return (

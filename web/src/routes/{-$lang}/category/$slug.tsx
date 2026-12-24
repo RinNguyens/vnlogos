@@ -8,7 +8,7 @@ import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, SITE, banks, brands, catBySlug, catHref, catName, catPages, dishes } from "@/lib/data"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
-import { breadcrumbLd, fitTitle, seo, pageUrl } from "@/lib/seo"
+import { breadcrumbLd, firstFit, seo, pageUrl } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
 /** The group's logos: Vietnamese brands first, then the international ones (`global`, also on /logos/global/). */
@@ -22,8 +22,6 @@ const isGlobal = (x: Entry) => x.kind === "brand" && x.e.global === true
 /** Fewer logos than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
 const THIN = 3
 const names = (list: Entry[], n = 6) => list.slice(0, n).map((x) => x.e.name).join(", ")
-/** The first title that fits in 70 letters once seo() has fitted it (search results cut longer ones), else the last. */
-const firstFit = (...titles: string[]) => titles.find((x) => fitTitle(x).length <= 70) ?? titles[titles.length - 1]
 
 /** Title, heading and description, in the page's language. */
 function words(lang: Lang, c: string) {

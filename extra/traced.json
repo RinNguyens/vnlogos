@@ -1264,6 +1264,108 @@
       "files": {
         "tile": "logos/giao-hang/ghn-tile.svg"
       }
+    },
+    {
+      "id": "metfone",
+      "name": "Metfone",
+      "group": "Telecom",
+      "mccs": [
+        "4814",
+        "4899"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/metfone.png",
+      "files": {
+        "tile": "logos/vien-thong/metfone-tile.svg"
+      }
+    },
+    {
+      "id": "moc-chau-milk",
+      "name": "Mộc Châu Milk",
+      "group": "Food & drinks",
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/moc-chau-milk.png",
+      "files": {
+        "tile": "logos/thuc-pham-do-uong/moc-chau-milk-tile.svg"
+      }
+    },
+    {
+      "id": "coninco",
+      "name": "CONINCO",
+      "group": "Construction",
+      "mccs": [
+        "1520",
+        "1771"
+      ],
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/coninco.png",
+      "files": {
+        "tile": "logos/xay-dung/coninco-tile.svg"
+      }
+    },
+    {
+      "id": "bot-giat-net",
+      "name": "NET",
+      "group": "Consumer goods",
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/bot-giat-net.png",
+      "files": {
+        "tile": "logos/hang-tieu-dung/bot-giat-net-tile.svg"
+      }
+    },
+    {
+      "id": "got-it",
+      "name": "Got It",
+      "group": "E-commerce",
+      "mccs": [
+        "5969",
+        "5399"
+      ],
+      "tile_background": "#F64540",
+      "from": "logos/brands/got-it.png",
+      "files": {
+        "tile": "logos/thuong-mai-dien-tu/got-it-tile.svg"
+      }
+    },
+    {
+      "id": "vinbus",
+      "name": "VinBus",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#D5D9DC",
+      "from": "logos/brands/vinbus.png",
+      "files": {
+        "tile": "logos/di-lai/vinbus-tile.svg"
+      }
+    },
+    {
+      "id": "vinwonders",
+      "name": "VinWonders",
+      "group": "Fuel & travel",
+      "mccs": [
+        "5541",
+        "4511",
+        "4722"
+      ],
+      "tile_background": "#EF5C1E",
+      "from": "logos/brands/vinwonders.png",
+      "files": {
+        "tile": "logos/di-lai/vinwonders-tile.svg"
+      }
+    },
+    {
+      "id": "vietfuel-api",
+      "name": "Vietfuel API",
+      "group": "Software & apps",
+      "tile_background": "#FFFFFF",
+      "from": "logos/brands/vietfuel-api.png",
+      "files": {
+        "tile": "logos/phan-mem/vietfuel-api-tile.svg"
+      }
     }
   ],
   "banks": [

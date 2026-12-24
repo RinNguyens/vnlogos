@@ -75,6 +75,8 @@ jobs:
           cache-dependency-path: scripts/svg/pnpm-lock.yaml
       - run: pnpm --dir scripts/svg install --frozen-lockfile
       - run: pnpm --dir scripts/svg check
+      # Brand tiles: 512 px, the same rounded corners, on the ground data/brands.json says.
+      - run: pnpm --dir scripts/svg tiles
       - run: npm run build
       - run: pnpm --dir scripts/svg iconify
 

@@ -6,7 +6,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
 
 1. **Pick an id.** Lower-case kebab-case, no diacritics: `phuc-long`, `bach-hoa-xanh`. Banks use their short code: `vcb`, `tcb`.
 2. **Add the file.**
-   - Merchant brand: `logos/brands/<id>.png`, square, at least 512 px. Use the brand's official app icon or its logo on a square in its own colour.
+   - Merchant brand: `logos/brands/<id>.png`, a 512 px square. Use the brand's official app icon or its logo on a square in its own colour. Every tile has the same corners, rounded by 30% of the side and clear outside, like the tile SVGs in `extra/logos/`: draw the square whole and run `node scripts/brand-tile.mjs`, which rounds it. A logo that is a seal or emblem beside a long name goes in as the emblem alone: the name can't be read at tile size.
    - Bank: `logos/banks/<id>.svg` (preferred) or `.png` at most 240 px high. If a one-colour fill would paint over a detail (HSBC's white square), add a mask version without it as `logos/banks/<id>-mono.svg`. If the logo sits on a solid box and can't be drawn in one colour, set `"oneColour": false`.
    - SVGs must not contain scripts or event handlers.
    - Optimise SVGs before you commit. SVGO runs with the repository's settings (it keeps `viewBox`, `width`, `height`, `<title>`, `role` and `aria-*`), rounds each file to 1, 2 or 3 decimals, the fewest that keep its picture, and resvg draws every file before and after at 256 and 2048 px: a file is only rewritten if the picture is identical. `scripts/svg/digits.json` remembers each file's rounding, so commit it with the SVGs.
@@ -22,7 +22,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
      `pnpm --dir scripts/svg check` (run in CI) fails if a file still has something to optimise, or if a line icon's strokes run into the edge of its 24 × 24 frame.
 3. **Add the data.**
    - After adding or changing a brand tile, run `node scripts/brand-round.mjs`: it seats every mark in the circle of the Round version, large and centred. When a small emblem stands beside a long name, add the id to `EMBLEM` there so the circle shows the emblem alone. Look at the Round tab on the logo's page.
-   - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` should match the edge of the tile), `aliases` (other spellings seen on receipts and statements), `category`.
+   - Brand, in `data/brands.json`: `id`, `name`, `mark` (1-4 characters shown when the logo fails), `background` and `foreground` (`#RRGGBB`, upper-case; `background` is the tile's own ground: a page that rounds the tile less than its 30% corners fills the gap with it, and `node scripts/brand-tile.mjs --check`, run by `npm test`, fails when the two differ), `aliases` (other spellings seen on receipts and statements), `category`.
    - Bank, in `data/banks.json`: `id`, `name`, `bin` (the six-digit NAPAS id VietQR codes use, from the bank list at api.vietqr.io/v2/banks), `color`, `accent`, `cardsUrl`.
 4. **Run the checks.**
 
