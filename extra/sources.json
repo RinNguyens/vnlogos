@@ -10331,5 +10331,152 @@
     "group": "Thời trang",
     "status": "not_found",
     "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Bata.svg"
+  },
+  {
+    "id": "dhl",
+    "name": "DHL",
+    "group": "Giao hàng & vận chuyển",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:DHL_Logo.svg"
+  },
+  {
+    "id": "fedex",
+    "name": "FedEx",
+    "group": "Giao hàng & vận chuyển",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:FedEx_Corporation_-_2016_Logo.svg"
+  },
+  {
+    "id": "ups",
+    "name": "UPS",
+    "group": "Giao hàng & vận chuyển",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:United_Parcel_Service_logo_2014.svg"
+  },
+  {
+    "id": "dpd",
+    "name": "DPD",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.dpd.com/wp-content/themes/DPD_NoLogin/images/DPD_logo_redgrad_rgb_responsive.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/dpd.svg",
+      "tile": "logos/giao-hang/dpd-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "maersk",
+    "name": "Maersk",
+    "group": "Giao hàng & vận chuyển",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Maersk_Group_Logo.svg"
+  },
+  {
+    "id": "shell",
+    "name": "Shell",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.shell.com/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/favicon.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/shell.svg",
+      "tile": "logos/nang-luong-cong-nghiep/shell-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "totalenergies",
+    "name": "TotalEnergies",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:TotalEnergies_wordmark_(2021-present).svg"
+  },
+  {
+    "id": "chevron",
+    "name": "Chevron",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Chevron_Logo.svg"
+  },
+  {
+    "id": "bosch",
+    "name": "Bosch",
+    "group": "Điện tử & gia dụng",
+    "status": "ok",
+    "method": "site-inline-svg",
+    "source": "https://www.bosch.com/",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/dien-tu/bosch.svg",
+      "tile": "logos/dien-tu/bosch-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "siemens",
+    "name": "Siemens",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Siemens_AG_logo.svg"
+  },
+  {
+    "id": "schneider-electric",
+    "name": "Schneider Electric",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Schneider_Electric_2007.svg"
+  },
+  {
+    "id": "abb-group",
+    "name": "ABB Group",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:ABB_logo.svg"
+  },
+  {
+    "id": "honeywell",
+    "name": "Honeywell Technologies",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.honeywell.com/content/dam/honcorp/us-en/common-assets/logos/hon-honeywell-technologies-logo-full-horizontal.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/honeywell.svg",
+      "tile": "logos/nang-luong-cong-nghiep/honeywell-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "3m",
+    "name": "3M",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:3M_wordmark.svg"
+  },
+  {
+    "id": "general-electric",
+    "name": "General Electric",
+    "group": "Năng lượng & công nghiệp",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.ge.com/themes/custom/ge_com_unified/assets/icons/safari-pinned-tab.svg?v=zX70X9A8R5",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/nang-luong-cong-nghiep/general-electric.svg",
+      "tile": "logos/nang-luong-cong-nghiep/general-electric-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "caterpillar",
+    "name": "Caterpillar",
+    "group": "Năng lượng & công nghiệp",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Caterpillar_logo.svg"
   }
 ]

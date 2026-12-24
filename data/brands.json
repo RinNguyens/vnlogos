@@ -9459,5 +9459,195 @@
     "category": "Fashion",
     "global": true,
     "website": "https://www.bata.com/"
+  },
+  {
+    "id": "dhl",
+    "name": "DHL",
+    "mark": "DHL",
+    "background": "#FECC00",
+    "foreground": "#D50029",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.dhl.com/"
+  },
+  {
+    "id": "fedex",
+    "name": "FedEx",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#652C8F",
+    "aliases": [
+      "fedex express"
+    ],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.fedex.com/"
+  },
+  {
+    "id": "ups",
+    "name": "UPS",
+    "mark": "UPS",
+    "background": "#FFFFFF",
+    "foreground": "#301506",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.ups.com/",
+    "notWith": [
+      "bo luu dien",
+      "luu dien"
+    ]
+  },
+  {
+    "id": "dpd",
+    "name": "DPD",
+    "mark": "DPD",
+    "background": "#FFFFFF",
+    "foreground": "#DC0032",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.dpd.com/"
+  },
+  {
+    "id": "maersk",
+    "name": "Maersk",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#42B0D5",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.maersk.com/"
+  },
+  {
+    "id": "shell",
+    "name": "Shell",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#DD1D21",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.shell.com/"
+  },
+  {
+    "id": "totalenergies",
+    "name": "TotalEnergies",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [
+      "total energies"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.totalenergies.com/"
+  },
+  {
+    "id": "chevron",
+    "name": "Chevron",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#2FA1D3",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.chevron.com/"
+  },
+  {
+    "id": "bosch",
+    "name": "Bosch",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#ED0007",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.bosch.com/"
+  },
+  {
+    "id": "siemens",
+    "name": "Siemens",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#009999",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.siemens.com/"
+  },
+  {
+    "id": "schneider-electric",
+    "name": "Schneider Electric",
+    "mark": "SE",
+    "background": "#FFFFFF",
+    "foreground": "#009E4D",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.se.com/"
+  },
+  {
+    "id": "abb-group",
+    "name": "ABB Group",
+    "mark": "AG",
+    "background": "#FFFFFF",
+    "foreground": "#FF000F",
+    "aliases": [
+      "asea brown boveri"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://global.abb/"
+  },
+  {
+    "id": "honeywell",
+    "name": "Honeywell Technologies",
+    "mark": "HT",
+    "background": "#FFFFFF",
+    "foreground": "#E20100",
+    "aliases": [
+      "honeywell"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.honeywell.com/"
+  },
+  {
+    "id": "3m",
+    "name": "3M",
+    "mark": "3M",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.3m.com/"
+  },
+  {
+    "id": "general-electric",
+    "name": "General Electric",
+    "mark": "GE",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "ge"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.ge.com/"
+  },
+  {
+    "id": "caterpillar",
+    "name": "Caterpillar",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.caterpillar.com/"
   }
 ]
