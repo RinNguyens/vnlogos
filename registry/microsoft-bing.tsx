@@ -1,0 +1,27 @@
+// Microsoft Bing logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIGZpbGw9Im5vbmUiIHZpZXdCb3g9Ii0yMC45NSAtMjAuNzUgNzE3LjU5IDEwNjUuNDkiPjx0aXRsZT5NaWNyb3NvZnQgQmluZzwvdGl0bGU+PHBhdGggZmlsbD0idXJsKCNtaWNyb3NvZnQtYmluZy1hKSIgZD0iTTAgNzc4LjNjMTQuNiAxMjMuOCAyMjMuOCAxNDMgMjM2LjggNzkuOS0uMy0uNC0uNS02NzguMS0uNS02NzguMS0zLjYtNDYtMjYuMi03Mi02MS42LTk2LjUtMzMtMjIuNy03NC40LTUwLjQtOTYuOS02Ni40QzE0LjItMjggLjEgMzEuNCAwIDMzLjJjMCAwIC4zIDc0Ni40IDAgNzQ1LjF6Ii8+PHBhdGggZmlsbD0idXJsKCNtaWNyb3NvZnQtYmluZy1iKSIgZD0iTTIzNi44IDgzMi44Yy05Ni4yIDcyLjUtMjE3IDQyLjctMjM0LjQtNDQtLjgtNC4yLTIuNC0xMC40LTIuNC0xMC40cy45IDguNSAyIDE2LjZjMS4yIDguNSAzLjcgMjAuOCA2LjMgMzEuMyAzMCAxMTcuOCAxMzIuMSAxODYgMjMwLjQgMTk2LjZDMzczLjMgMTAzNC44IDQ5Ny40IDkzMSA1OTkgODU1LjhjNi4zLTYuMiAxNS40LTE2LjIgMTguMS0yMC4xIDY2LjItOTUtMTMuNi0xOTctNzIuNS0xOTNhNTkxNTQgNTkxNTQgMCAwIDAtMzA3LjcgMTkwLjFaIi8+PHBhdGggZmlsbD0idXJsKCNtaWNyb3NvZnQtYmluZy1jKSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzEyLjggMzgxYzcuNCA0NyAzNC42IDEwOC43IDU5LjYgMTcyLjYgMjAuMiA0MS4zIDYyIDUzLjQgMTAzIDY1LjUgNDIuNCAxMi42IDY1LjYgMjEgODUuNiAzMC45IDEzOC41IDY4LjcgMzguNSAyMDcuNyA1OS42IDE4MS40IDg5LTExMC43IDc5LjctMzI1LjQtOTAtNDE4LjEtNTcuNi0yOC43LTExNS40LTY2LjYtMTU2LjUtODMuNi00MS0xNy02OC43IDQuMy02MS4zIDUxLjN6IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48ZGVmcz48cmFkaWFsR3JhZGllbnQgaWQ9Im1pY3Jvc29mdC1iaW5nLWMiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgtMzQ3IC0zOTkuMyAyODcuMyAtMjQ5LjggNjU1IDcyMikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMDBDQUNDIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDQ4RkNFIi8+PC9yYWRpYWxHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9Im1pY3Jvc29mdC1iaW5nLWIiIGN4PSIwIiBjeT0iMCIgcj0iMSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCg1MjYgLTIyNS40IDM3NS42IDg3Ni42IDg4LjggOTE1LjEpIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwQkJFQyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI3NTZBOSIvPjwvcmFkaWFsR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJtaWNyb3NvZnQtYmluZy1hIiB4MT0iMTE4LjQiIHgyPSIxMTguNCIgeTE9IjAiIHkyPSI4ODQuNCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiMwMEJCRUMiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyNzU2QTkiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48L3N2Zz4=";
+
+export type MicrosoftBingLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Microsoft Bing. */
+export function MicrosoftBingLogo({ size = 48, alt = "Microsoft Bing", style, ...props }: MicrosoftBingLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default MicrosoftBingLogo;

@@ -7,6 +7,9 @@ name: Website
 #   - Cloudflare: add a repository secret CLOUDFLARE_API_TOKEN (Cloudflare dashboard → My Profile →
 #     API Tokens → template "Edit Cloudflare Workers"). Without it vnlogos.com is not updated.
 #   - GitHub Pages: Settings → Pages → Source: GitHub Actions.
+# The pages load tech logos from jsDelivr at the version in package.json. Between merging a release
+# and npm serving it, that version is not there yet, so a push in that window builds nothing and
+# release.yml starts this workflow once the CDN has the new version.
 on:
   push:
     branches: [main]
@@ -20,7 +23,35 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  released:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      cdn: ${{ steps.cdn.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: package.json
+          sparse-checkout-cone-mode: false
+      # Only a 404 means "not released yet". Any other answer fails the run, so an outage at the
+      # CDN is not taken for a release in progress.
+      - id: cdn
+        name: Is this version on jsDelivr?
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 --retry 5 "https://cdn.jsdelivr.net/npm/vnlogos@$version/package.json")
+          case "$code" in
+            200) echo "ready=true" >> "$GITHUB_OUTPUT" ;;
+            404)
+              echo "ready=false" >> "$GITHUB_OUTPUT"
+              echo "::notice::vnlogos $version is not on jsDelivr yet, so nothing is deployed. Pushing the tag v$version publishes it, and release.yml then deploys the website."
+              ;;
+            *) echo "::error::jsDelivr answered $code for vnlogos $version"; exit 1 ;;
+          esac
   build:
+    needs: released
+    if: needs.released.outputs.cdn == 'true'
     runs-on: ubuntu-latest
     # The Cloudflare token is given to the deploy step only, never to the install and build steps,
     # which run third-party code from npm.

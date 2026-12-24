@@ -1,0 +1,27 @@
+// Kaspersky logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbDpzcGFjZT0icHJlc2VydmUiIHZpZXdCb3g9IjM2LjYgMzYuNCAyOTAuNiA2NC43Ij48dGl0bGU+S2FzcGVyc2t5PC90aXRsZT48cGF0aCBmaWxsPSIjMDBhODhlIiBkPSJNMTY4LjEgNjguN2MwIDEwLjYtNi41IDE1LjYtMTQuNSAxNS42aC00LjlWNzhoNC42YzQuOSAwIDguMS0yLjYgOC4xLTkuMnMtMy4xLTkuOC04LjMtOS44Yy01IDAtOC42IDMuMS04LjYgOS43djI2LjZoLTYuN1Y1My40aDYuN1Y1N2gxYTExIDExIDAgMCAxIDktNC40YzcuNCAwIDEzLjYgNS40IDEzLjYgMTYuMU0xMjMuOCA2NmwtNC41LS40cS01LjMtLjQtNS40LTMuM2MwLTIuNCAyLjQtMy44IDUuOC0zLjggMy41IDAgNS44IDEuNyA2IDRoNi41Yy0uMy02LTQuOS05LjctMTIuNC05LjdzLTEyLjYgNC0xMi42IDkuOHEtLjIgNy41IDEwLjEgOC43bDQuNi40YzIuOC4zIDQuNi44IDQuNiAzLjUgMCAyLjQtMS43IDQuMS02LjMgNC4xLTQuMiAwLTYuMy0xLjktNy00LjVoLTdjLjcgNS44IDUuNiAxMC40IDE0IDEwLjQgNy45IDAgMTMtNC4yIDEzLTEwLjMgMC01LjYtMy42LTguMy05LjQtOC45bTcwLjQgOC43QTggOCAwIDAgMSAxODcgNzljLTQuOSAwLTguNi0zLjItOC42LTEwLjEgMC02LjYgMy40LTEwLjMgOC43LTEwLjMgNC43IDAgNy40IDIuOCA3LjYgNy4xaC0xMi4xdjQuOWgxOC43di0zLjJjMC04LjktNS45LTE0LjctMTQuMy0xNC43LTcuOCAwLTE1LjMgNS4zLTE1LjMgMTYuMnM3LjUgMTYuMiAxNS4zIDE2LjJjNy4yIDAgMTIuMy00LjQgMTMuOC0xMC40ek04OCA1Mi42Yy03LjQgMC0xMi45IDMuOC0xMy41IDkuN2g3LjJjLjUtMi4yIDIuNS0zLjggNi4zLTMuOCA0LjkgMCA2LjUgMi42IDYuNSA1Ljd2MTAuNnEtNC4zIDQuNi05LjIgNC42Yy0zLjMgMC01LjYtMS42LTUuNi00LjVxMC00LjMgNS4zLTQuNWg1LjR2LTQuOWgtNS42Yy03LjcgMC0xMiAzLjgtMTIgOS43IDAgNS41IDQuMiA5LjcgMTEgOS43IDMuOCAwIDcuMi0xLjUgOS43LTMuNGgxdjIuNmg2LjdWNjMuN2MwLTcuNy01LjItMTEuMS0xMy4yLTExLjFNNDIuMyA4NC4zSDQ5VjQyaC02Ljd6bTI4LjMtMzAuOWgtOC4ybC05LjggMTIuOXY0bDEwLjEgMTRINzFsLTExLjgtMTZ6bTI0My40IDAtNS41IDEyLjJjLTEuMyAzLTIuNiA1LjgtMyA3LjhoLTFxLS44LTMtMy4xLTcuN0wyOTYgNTMuNGgtNy40bDEzIDI3LjgtNi40IDE0aDcuMmwxOS4yLTQxLjh6bS0yNyAwaC04LjJMMjY5IDY2LjN2NGwxMC4xIDE0aDguM2wtMTEuOC0xNnpNMjQ0LjkgNjZsLTQuNS0uNHEtNS4zLS40LTUuNC0zLjNjMC0yLjQgMi40LTMuOCA1LjgtMy44IDMuNSAwIDUuOCAxLjcgNiA0aDYuNWMtLjMtNi00LjktOS43LTEyLjQtOS43cy0xMi42IDQtMTIuNiA5LjhjMCA0LjkgMy4xIDggMTAuMSA4LjdsNC42LjRjMi44LjMgNC42LjggNC42IDMuNSAwIDIuNC0xLjcgNC4xLTYuMyA0LjEtNC4yIDAtNi4zLTEuOS03LTQuNWgtN2MuNyA1LjggNS42IDEwLjQgMTQgMTAuNCA3LjkgMCAxMy00LjIgMTMtMTAuMy0uMS01LjYtMy43LTguMy05LjQtOC45bTEzLjggMTguM2g2LjdWNDJoLTYuN3pNMjE0LjMgNTdoLTF2LTMuNmgtNi43djMwLjloNi43VjY4LjJjMC01LjUgMi41LTguNyA3LjYtOC43aDQuM3YtNi44aC0yLjVhOSA5IDAgMCAwLTguNCA0LjMiLz48L3N2Zz4K";
+
+export type KasperskyLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Kaspersky, brand colour #00A88E. */
+export function KasperskyLogo({ size = 48, alt = "Kaspersky", style, ...props }: KasperskyLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default KasperskyLogo;
