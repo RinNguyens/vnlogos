@@ -412,14 +412,14 @@
       "https://blog.google/products/devices-services/fitbit-acquisition/"
     ],
     "sections": [
-      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["youtube", "tech:chrome", "tech:googlemaps", "tech:google-gmail", "tech:android", "tech:googleplay", "tech:google-photos", "tech:google-messages"] },
+      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["youtube", "tech:chrome", "tech:googlemaps", "tech:google-gmail", "tech:android", "tech:googleplay", "tech:google-photos", "tech:google-messages", "tech:google-translate", "tech:google-lens", "tech:google-one", "tech:google-authenticator", "tech:google-scholar"] },
       { "name": "Google Workspace", "english": "Google Workspace", "members": ["tech:google-drive", "tech:google-docs", "tech:googlesheets", "tech:googleslides", "tech:google-forms", "tech:google-calendar", "tech:google-meet", "tech:googlechat", "tech:google-keep", "tech:google-tasks", "tech:google-sites", "tech:google-vids", "tech:google-voice", "tech:google-classroom", "tech:google-workspace"] },
-      { "name": "AI", "english": "AI", "members": ["tech:google-gemini", "tech:google-aistudio", "tech:antigravity", "tech:kaggle", "tech:google-colab", "tech:tensorflow", "tech:dialogflow"] },
+      { "name": "AI", "english": "AI", "members": ["tech:google-gemini", "tech:gemini-notebook", "tech:google-assistant", "tech:google-aistudio", "tech:antigravity", "tech:kaggle", "tech:google-colab", "tech:tensorflow", "tech:dialogflow"] },
       { "name": "Đám mây · Google Cloud", "english": "Cloud · Google Cloud", "members": ["tech:google-cloud", "tech:google-cloud-run", "tech:google-cloud-functions", "tech:google-bigquery", "tech:looker", "tech:firebase"] },
       { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:android-studio", "tech:angular", "tech:flutter", "tech:dart", "tech:golang", "tech:google-fonts"] },
       { "name": "Quảng cáo và phân tích", "english": "Ads and analytics", "members": ["tech:google-ads", "tech:google-adsense", "tech:google-admob", "tech:google-analytics", "tech:google-tag-manager", "tech:google-search-console"] },
-      { "name": "Thanh toán và giải trí", "english": "Payments and media", "members": ["tech:google-pay", "tech:youtubemusic", "tech:google-news", "tech:google-play-games"] },
-      { "name": "Bản đồ và thiết bị", "english": "Maps and devices", "members": ["tech:google-earth", "tech:waze", "tech:fitbit"] }
+      { "name": "Thanh toán và giải trí", "english": "Payments and media", "members": ["tech:google-pay", "tech:youtubemusic", "tech:google-news", "tech:google-play-games", "tech:google-tv"] },
+      { "name": "Bản đồ và thiết bị", "english": "Maps and devices", "members": ["tech:google-earth", "tech:waze", "tech:fitbit", "tech:google-home"] }
     ]
   },
   {
@@ -436,8 +436,8 @@
       "https://github.blog/news-insights/company-news/npm-is-joining-github/"
     ],
     "sections": [
-      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["tech:microsoft-windows", "tech:microsoft-copilot", "tech:microsoft-azure", "tech:linkedin", "tech:microsoft-edge"] },
-      { "name": "Microsoft 365", "english": "Microsoft 365", "members": ["tech:microsoft-word", "tech:microsoft-excel", "tech:microsoft-powerpoint", "tech:microsoft-outlook", "tech:microsoft-onenote", "tech:microsoft-teams", "tech:microsoft-onedrive", "tech:microsoft-sharepoint", "tech:microsoft-power-bi"] },
+      { "name": "Sản phẩm chính", "english": "Flagship products", "members": ["tech:microsoft-windows", "tech:microsoft-copilot", "tech:microsoft-azure", "tech:linkedin", "tech:microsoft-edge", "tech:microsoft-bing"] },
+      { "name": "Microsoft 365", "english": "Microsoft 365", "members": ["tech:microsoft-word", "tech:microsoft-excel", "tech:microsoft-powerpoint", "tech:microsoft-outlook", "tech:microsoft-onenote", "tech:microsoft-teams", "tech:microsoft-onedrive", "tech:microsoft-sharepoint", "tech:microsoft-power-bi", "tech:microsoft-365"] },
       { "name": "GitHub", "english": "GitHub", "members": ["tech:github", "tech:github-copilot", "tech:github-actions", "tech:github-sponsors", "tech:npm"] },
       { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:visual-studio", "tech:vscode", "tech:dotnet", "tech:csharp", "tech:fsharp", "tech:typescript", "tech:powershell", "tech:nuget", "tech:playwright"] },
       { "name": "Game · Xbox", "english": "Gaming · Xbox", "members": ["xbox", "minecraft"] }
@@ -497,7 +497,7 @@
     ],
     "sections": [
       { "name": "Hệ điều hành", "english": "Platforms", "members": ["tech:ios", "tech:macos", "tech:appstore"] },
-      { "name": "Dịch vụ", "english": "Services", "members": ["tech:applemusic", "apple-tv", "tech:apple-pay"] },
+      { "name": "Dịch vụ", "english": "Services", "members": ["tech:applemusic", "apple-tv", "tech:apple-pay", "tech:icloud", "tech:itunes"] },
       { "name": "Trình duyệt", "english": "Browser", "members": ["tech:safari", "tech:webkit"] },
       { "name": "Cho lập trình viên", "english": "Developers", "members": ["tech:swift", "tech:xcode"] }
     ]

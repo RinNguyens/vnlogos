@@ -91,7 +91,7 @@ addCollection(lines);
 
 ## Tech logos · Công nghệ
 
-<!-- n:tech -->1,629<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark on a white circle); most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
+<!-- n:tech -->1,660<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark on a white circle); most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
 
 ```bash
 npx vnlogos list --tech database          # the database logos

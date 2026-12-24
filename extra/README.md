@@ -75,4 +75,10 @@ Thêm 7 logo mà vòng đầu chưa có nguồn. Unilever, Generali, Sun Life, V
 
 Thêm 40 logo còn thiếu của các hệ sinh thái và làm lại 31 ô cũ từ nguồn chính thức, trong đó 12 ô trước chỉ là chữ cái nay có logo thật. File vector là `source-svg` hoặc `redrawn` (dò bằng potrace từ ảnh chính thức cỡ lớn). Bảy logo có đổ bóng hoặc chi tiết mà màu phẳng không vẽ đúng được thì giữ PNG.
 
+## Everyday apps · Ứng dụng quen thuộc (12/2026)
+
+7 more brands and 31 tech logos, picked by comparing the library with thesvg.org's list; no file was taken from there. The brands are travel, delivery and shopping apps: Tripadvisor, trivago, Uber Eats, Gojek, Tokopedia and Bukalapak are `"source-svg"` from Commons, and foodpanda is the App Store icon, since its site refuses automated visits. Of the tech logos (`logos/tech/`), most are the Commons file the brand's Wikidata entry names; Canva, Google TV, Gemini Notebook (NotebookLM until 2026), Indeed, MediaFire, WeTransfer and µTorrent come from the brand's own site, and Microsoft 365 (Office until 2022) from Microsoft's icon CDN. AnyDesk, Grammarly, MediaFire, MEGA and TeamViewer are the symbol of the logo without the name beside it, which can't be read at icon size. iMessage stays out: only a bitmap of Apple's current icon was found.
+
+Thêm 7 thương hiệu và 31 logo công nghệ, chọn từ việc so thư viện với danh sách của thesvg.org, không lấy file nào từ đó. Tripadvisor, trivago, Uber Eats, Gojek, Tokopedia, Bukalapak là `source-svg` từ Commons; foodpanda lấy icon App Store. Logo công nghệ phần lớn là file Commons mà mục Wikidata của hãng trỏ tới; Canva, Google TV, Gemini Notebook (tên cũ NotebookLM), Indeed, MediaFire, WeTransfer, µTorrent lấy từ website chính hãng, Microsoft 365 (tên cũ Office) từ CDN biểu tượng của Microsoft. AnyDesk, Grammarly, MediaFire, MEGA, TeamViewer chỉ giữ biểu tượng, bỏ dòng tên vì không đọc được ở cỡ icon. iMessage chưa đưa vào vì chỉ tìm được ảnh bitmap của icon hiện tại.
+
 Still waiting: Sông Đà (only a 64 px image), Viglacera (its site only shows the 50th-anniversary logo), Prime, 1+1>2, Hồ Khuê and Sanuki Daisuke (no site to take it from).

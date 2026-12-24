@@ -9652,5 +9652,96 @@
       "tile": "logos/di-lai/booking-holdings-tile.svg"
     },
     "notes": "Traced with potrace from the 920 px Commons file, without the row of its brands, one flat layer per colour; checked side by side with it. Tile: the logo on #FFFFFF."
+  },
+  {
+    "id": "tripadvisor",
+    "name": "Tripadvisor",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tripadvisor_2025_Logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/tripadvisor.svg",
+      "tile": "logos/di-lai/tripadvisor-tile.svg"
+    },
+    "notes": "Commons file Tripadvisor 2025 Logo.svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "trivago",
+    "name": "trivago",
+    "group": "Hàng không, xe khách, du lịch",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Trivago_logo_2023.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/di-lai/trivago.svg",
+      "tile": "logos/di-lai/trivago-tile.svg"
+    },
+    "notes": "Commons file Trivago logo 2023.svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "uber-eats",
+    "name": "Uber Eats",
+    "group": "Giao hàng & vận chuyển",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Uber_Eats_2020_logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/giao-hang/uber-eats.svg",
+      "tile": "logos/giao-hang/uber-eats-tile.svg"
+    },
+    "notes": "Commons file Uber Eats 2020 logo.svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "foodpanda",
+    "name": "foodpanda",
+    "group": "Giao hàng & vận chuyển",
+    "status": "not_found",
+    "notes": "No vector: foodpanda.com refuses automated visits. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/sg/app/id758103884)."
+  },
+  {
+    "id": "gojek",
+    "name": "Gojek",
+    "group": "Ride-hailing",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gojek_logo_2022.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/goi-xe/gojek.svg",
+      "tile": "logos/goi-xe/gojek-tile.svg"
+    },
+    "notes": "Commons file Gojek logo 2022.svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "tokopedia",
+    "name": "Tokopedia",
+    "group": "Thương mại điện tử",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tokopedia.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuong-mai-dien-tu/tokopedia.svg",
+      "tile": "logos/thuong-mai-dien-tu/tokopedia-tile.svg"
+    },
+    "notes": "Commons file Tokopedia.svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "bukalapak",
+    "name": "Bukalapak",
+    "group": "Thương mại điện tử",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bukalapak_(2020).svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/thuong-mai-dien-tu/bukalapak.svg",
+      "tile": "logos/thuong-mai-dien-tu/bukalapak-tile.svg"
+    },
+    "notes": "Commons file Bukalapak (2020).svg, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
   }
 ]

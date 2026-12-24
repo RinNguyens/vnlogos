@@ -8455,5 +8455,91 @@
     "category": "Fuel & travel",
     "global": true,
     "website": "https://www.bookingholdings.com/"
+  },
+  {
+    "id": "tripadvisor",
+    "name": "Tripadvisor",
+    "mark": "TA",
+    "background": "#FFFFFF",
+    "foreground": "#0E2C19",
+    "aliases": [
+      "trip advisor"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.tripadvisor.com/"
+  },
+  {
+    "id": "trivago",
+    "name": "trivago",
+    "mark": "t",
+    "background": "#FFFFFF",
+    "foreground": "#E32851",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.trivago.com/"
+  },
+  {
+    "id": "uber-eats",
+    "name": "Uber Eats",
+    "mark": "UE",
+    "background": "#FFFFFF",
+    "foreground": "#06C167",
+    "aliases": [
+      "ubereats"
+    ],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.ubereats.com/"
+  },
+  {
+    "id": "foodpanda",
+    "name": "foodpanda",
+    "mark": "FP",
+    "background": "#FF3A8A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "food panda"
+    ],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.foodpanda.com/"
+  },
+  {
+    "id": "gojek",
+    "name": "Gojek",
+    "mark": "GJ",
+    "background": "#FFFFFF",
+    "foreground": "#00AA13",
+    "aliases": [
+      "go-jek",
+      "go jek"
+    ],
+    "category": "Ride-hailing",
+    "global": true,
+    "website": "https://www.gojek.com/"
+  },
+  {
+    "id": "tokopedia",
+    "name": "Tokopedia",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#42B549",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.tokopedia.com/"
+  },
+  {
+    "id": "bukalapak",
+    "name": "Bukalapak",
+    "mark": "BL",
+    "background": "#FFFFFF",
+    "foreground": "#E31E52",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.bukalapak.com/"
   }
 ]
