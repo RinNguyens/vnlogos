@@ -1,7 +1,7 @@
 // Địa danh (#places): the line icons, province by province. Pick a region, then a province, and its
 // icons lay themselves out. Pick an icon and the bar under them gives the command that adds it and
-// the way to its own page and its province's. The Tết and instrument sets are not provinces, so
-// they stay on /icons/.
+// the way to its own page, its province's and the whole set (/icons/, where the Tết and instrument
+// sets live too, not being provinces).
 import { useState } from "react"
 import { ArrowRightIcon } from "lucide-react"
 import { Seg } from "@/components/logo/parts"
@@ -11,7 +11,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { REGION, maskVar, provinceHref, type Region } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { lines, provinces } from "@/lib/lines"
-import { Sec, SecHead } from "./section"
+import { Sec, SecHead, rv } from "./section"
 
 const REGIONS: Region[] = ["bac", "trung", "nam"]
 const PLACES = provinces.filter((p) => p.region !== "ca-nuoc")
@@ -32,15 +32,13 @@ export function Places() {
   const go = (id: string) => { setProvince(id); setIcon(iconsOf(id)[0]?.id ?? "") }
   return (
     <Sec id="places" aria-labelledby="places-title">
-      <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <SecHead
-          id="places-title" className="mb-0" eyebrow={t("Places", "Địa danh")}
-          title={t(`${PLACES.length} provinces in line icons`, `${PLACES.length} tỉnh thành qua line icon`)}
-          lead={t("Temples, bridges, markets and crafts, each drawn from a real place. Pick a province to see its set.", "Đền chùa, cây cầu, khu chợ, làng nghề, mỗi icon vẽ từ một nơi có thật. Chọn một tỉnh để xem bộ icon của tỉnh đó.")}
-        />
-        <Seg label={t("Region", "Miền")} value={region} onChange={(r) => { setRegion(r); go(PLACES.find((p) => p.region === r)!.id) }} options={REGIONS.map((r) => [r, REGION(lang)[r]])} />
-      </div>
-      <div className="mt-6 flex flex-wrap gap-1.5" role="group" aria-label={t("Province", "Tỉnh thành")}>
+      <SecHead
+        id="places-title"
+        title={t(`${PLACES.length} provinces in line icons`, `${PLACES.length} tỉnh thành qua line icon`)}
+        lead={t("Temples, bridges, markets and crafts, each drawn from a real place. Pick a province to see its set.", "Đền chùa, cây cầu, khu chợ, làng nghề, mỗi icon vẽ từ một nơi có thật. Chọn một tỉnh để xem bộ icon của tỉnh đó.")}
+        action={<Seg label={t("Region", "Miền")} value={region} onChange={(r) => { setRegion(r); go(PLACES.find((p) => p.region === r)!.id) }} options={REGIONS.map((r) => [r, REGION(lang)[r]])} />}
+      />
+      <div className="rv flex flex-wrap gap-1.5" style={rv(1)} role="group" aria-label={t("Province", "Tỉnh thành")}>
         {PLACES.filter((p) => p.region === region).map((p) => (
           <button key={p.id} type="button" aria-pressed={p.id === here.id} onClick={() => go(p.id)}
             className="min-h-9 rounded-full border px-3.5 text-[13px] font-medium text-muted-foreground transition-colors hover:border-foreground/40 hover:text-foreground aria-pressed:border-gold aria-pressed:bg-gold/10 aria-pressed:text-foreground">
@@ -48,7 +46,7 @@ export function Places() {
           </button>
         ))}
       </div>
-      <ul key={here.id} className="pl-in mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-8" aria-label={t(`Line icons of ${short(here.name)}`, `Line icon của ${short(here.name)}`)}>
+      <ul key={here.id} className="pl-in rv mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-8" style={rv(2)} aria-label={t(`Line icons of ${short(here.name)}`, `Line icon của ${short(here.name)}`)}>
         {icons.map((l, i) => (
           <li key={l.id} style={{ animationDelay: `${i * 22}ms` }}>
             <button type="button" aria-pressed={l.id === picked.id} onClick={() => setIcon(l.id)}
@@ -59,7 +57,7 @@ export function Places() {
           </li>
         ))}
       </ul>
-      <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] border bg-card px-4 py-3.5" aria-live="polite">
+      <div className="rv mt-5 flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[14px] border bg-card px-4 py-3.5" style={rv(3)} aria-live="polite">
         <span className="mask-art size-11 flex-none text-foreground" style={maskVar(`/logos/${picked.logo.file}`)} aria-hidden="true" />
         <span className="min-w-0 flex-[1_1_220px]">
           <SiteLink to={`icons/${picked.id}/`} className="-my-1.5 block truncate py-1.5 text-[15px] font-semibold hover:underline">{picked.name}</SiteLink>
@@ -69,6 +67,9 @@ export function Places() {
           <CopyButton text={cmd} label={t("Copy the command", "Chép lệnh")} track={["copy-code", picked.id]} className="size-10 border" />
           <Button asChild variant="outline" size="lg" className="h-10 px-3.5">
             <SiteLink to={provinceHref(here.id)}>{t(`All about ${short(here.name)}`, `Xem trang ${short(here.name)}`)} <ArrowRightIcon /></SiteLink>
+          </Button>
+          <Button asChild variant="ghost" size="lg" className="h-10 px-3.5 text-muted-foreground">
+            <SiteLink to="icons/">{t(`${lines.length} line icons of places`, `${lines.length} line icon địa danh`)} <ArrowRightIcon /></SiteLink>
           </Button>
         </span>
       </div>

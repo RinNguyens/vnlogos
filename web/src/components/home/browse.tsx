@@ -1,14 +1,18 @@
-// Browse (#logos): search the whole library, filter by category, colour or mono, PAGE cards at a
-// time. With nothing typed the library comes in a random order (a fixed seed until Shuffle, so the
-// server and the first paint in the browser agree); a search lists its hits in rank order.
+// Browse (#logos): a quick look at the library. Search it, filter by category, colour or mono, and
+// the first rows of what matches show (QUICK cards, cut to whole rows by .hm-quick in
+// styles/home.css). "Show all" opens the list in place, PAGE cards at a time with a pager; a link
+// that asks for a category or a search (#logos?cat=…) arrives with it open. The chips start with the
+// biggest groups and a "+n" that brings out the rest. With nothing typed the library comes in a
+// random order (a fixed seed until Shuffle, so the server and the first paint in the browser agree);
+// a search lists its hits in rank order.
 // Tech logos (lib/tech.ts) stay out of "All", which is Vietnam only: they show under their own
 // "Tech" chip, with a row of sub-categories, in name order; each opens its page at /tech/<id>/.
-// Their 1,008 entries load only when wanted: the Tech chip, or anything typed in the search (and a
+// Their entries load only when wanted: the Tech chip, or anything typed in the search (and a
 // moment sooner, on focusing the search or pointing at the chip). Until then the counts come from
 // techCount in lib/data.ts.
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, useLocation } from "@tanstack/react-router"
-import { ChevronLeftIcon, ChevronRightIcon, SearchIcon, ShuffleIcon } from "lucide-react"
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon, SearchIcon, ShuffleIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Kbd } from "@/components/ui/kbd"
@@ -20,10 +24,14 @@ import { TECH } from "@/lib/tech-file"
 import type * as TechModule from "@/lib/tech"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
-import { Sec, SecHead } from "./section"
+import { Sec, SecHead, rv } from "./section"
 
-/** Cards per page: eight rows of seven on a wide screen. */
+/** Cards per page once the list is opened: eight rows of seven on a wide screen. */
 export const PAGE = 56
+/** Cards in the quick look: two rows of eight at the widest; narrower screens draw fewer. */
+const QUICK = 16
+/** Chips shown before "+n": all, tech, banks, dishes and the biggest brand categories. */
+const CHIPS = 10
 /**
  * The logos but tech, which joins once it has loaded (useTech). Line icons have their own page
  * (/icons/) and stay out of here, in the list and in search.
@@ -132,6 +140,11 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   const [mono, setMono] = useState(false)
   const [rank, setRank] = useState<Rank>(SEEDED)
   const [page, setPage] = useState(1)
+  const [open, setOpen] = useState(false) // the whole list, paged, instead of the quick look
+  const [allChips, setAllChips] = useState(false)
+  // Goes up with every pick, shuffle, page or opening: the cards are dealt in again (not while typing).
+  const [deal, setDeal] = useState(0)
+  const dealt = () => setDeal((n) => n + 1)
   // A new search, category or shuffle starts again from the first page.
   useEffect(() => setPage(1), [q, cat, sub, rank])
   // A new chip starts on all its sub-categories, unless the link asked for one (#logos?cat=Tech&sub=…).
@@ -147,9 +160,12 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
     ["all", t("All", "Tất cả"), LOGOS],
     [TECH, catName(lang, TECH), techCount],
     ["Banks", catName(lang, "Banks"), banks.length],
-    ...categories.map((c): [string, string, number] => [c, catName(lang, c), counts.get(c)!]),
     ["Dishes", catName(lang, "Dishes"), dishes.length],
+    ...categories.map((c): [string, string, number] => [c, catName(lang, c), counts.get(c)!]),
   ]
+  // Before "+n": the four kinds, the biggest categories, and the picked one wherever it stands.
+  const lead = new Set([...chips.slice(0, 4), ...chips.slice(4).sort((a, b) => b[2] - a[2]).slice(0, CHIPS - 4)].map(([k]) => k))
+  const shownChips = allChips ? chips : chips.filter(([k]) => lead.has(k) || k === cat)
 
   const { hits, random } = useMemo(() => {
     const items = tech ? [...base, ...tech.techItems] : base
@@ -163,16 +179,16 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
   }, [q, cat, sub, rank, tech])
 
   const pages = Math.max(1, Math.ceil(hits.length / PAGE))
-  const at = Math.min(page, pages)
-  const shown = hits.slice((at - 1) * PAGE, at * PAGE)
-  const goTo = (n: number) => {
-    setPage(n)
-    requestAnimationFrame(() => document.getElementById("logos")?.scrollIntoView({ behavior: "smooth" }))
-  }
+  const at = open ? Math.min(page, pages) : 1
+  const shown = open ? hits.slice((at - 1) * PAGE, at * PAGE) : hits.slice(0, QUICK)
+  const toTop = () => requestAnimationFrame(() => document.getElementById("logos")?.scrollIntoView({ behavior: "smooth" }))
+  const goTo = (n: number) => { setPage(n); dealt(); toTop() }
 
   const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
   const countText = pending ? t("Loading…", "Đang tải…")
     : hits.length === 0 ? fill(t("{n} logos", "{n} logo"), { n: 0 })
+    : hits.length === 1 ? "1 logo"
+    : !open ? fill(t("{n} logos", "{n} logo"), { n: hits.length })
     : random ? fill(t("{a}–{b} of {m}, in random order", "{a}–{b} / {m}, thứ tự ngẫu nhiên"), { a: from, b: to, m: hits.length })
     : hits.length === 1 ? "1 logo"
     : pages > 1 ? fill(t("{a}–{b} of {m} logos", "{a}–{b} / {m} logo"), { a: from, b: to, m: hits.length })
@@ -193,27 +209,26 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
       setSub(s)
     }
     if (wantQ !== null) setQ(wantQ)
+    // Someone who asked for a list by link gets the list, not its first two rows.
+    if (want || wantQ) setOpen(true)
     if (want || wantQ !== null) requestAnimationFrame(() => document.getElementById("logos")?.scrollIntoView())
   }, [hash])
 
   const ask = q.trim()
+  const chip = "h-9 rounded-full border border-input px-2.75 text-[12.5px] font-normal text-secondary-foreground hover:border-muted-foreground hover:bg-transparent active:scale-[.97] sm:h-7.5"
   return (
     <Sec id="logos" aria-labelledby="logos-title">
-      <SecHead
-        eyebrow={t("Browse", "Duyệt")} id="logos-title"
-        title={t(`Search ${TOTAL} logos`, `Tìm trong ${TOTAL} logo`)}
-        lead={t(`The whole library, ${PAGE} to a page in random order. Search by name or place, or shuffle for a new order.`, `Cả thư viện, ${PAGE} logo mỗi trang theo thứ tự ngẫu nhiên. Tìm theo tên hay địa danh, hoặc xáo để đổi thứ tự.`)}
-      />
-      <div className="mb-4 flex flex-wrap items-center gap-2.5">
+      <SecHead id="logos-title" title={t(`Search ${TOTAL} logos`, `Tìm trong ${TOTAL} logo`)} />
+      <div className="rv mb-4 flex flex-wrap items-center gap-2.5" style={rv(1)}>
         <label className="contents">
           <span className="sr-only">{t("Search logos", "Tìm logo")}</span>
-          <InputGroup className="h-[42px] min-w-0 flex-[1_1_320px] rounded-[11px] bg-panel dark:bg-panel has-[[data-slot=input-group-control]:focus-visible]:border-gold has-[[data-slot=input-group-control]:focus-visible]:ring-gold/15">
+          <InputGroup className="h-[46px] min-w-0 flex-[1_1_320px] rounded-[12px] bg-panel dark:bg-panel has-[[data-slot=input-group-control]:focus-visible]:border-gold has-[[data-slot=input-group-control]:focus-visible]:ring-gold/15">
             <InputGroupAddon><SearchIcon className="size-[17px]" /></InputGroupAddon>
             <InputGroupInput
               id="q" type="search" value={q} onChange={(e) => setQ(e.target.value)}
               onKeyDown={(e) => { if (e.key === "Escape") setQ("") }} onFocus={() => void loadTech()}
               placeholder={t(`Search ${TOTAL} logos…`, `Tìm trong ${TOTAL} logo…`)}
-              autoComplete="off" spellCheck={false} className="text-[14.5px]"
+              autoComplete="off" spellCheck={false} className="text-[15px]"
             />
             <InputGroupAddon align="inline-end"><Kbd>/</Kbd></InputGroupAddon>
           </InputGroup>
@@ -226,31 +241,39 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
           <ToggleGroupItem value="mono" className="h-9 px-3 text-[13px] data-[state=on]:bg-accent data-[state=on]:text-foreground">{t("Mono", "Một màu")}</ToggleGroupItem>
         </ToggleGroup>
         {random && (
-          <Button variant="outline" id="shuffle" className="h-9 px-3 text-[13px]" onClick={() => setRank(makeRank(false))}>
-            <ShuffleIcon data-icon="inline-start" />{t("Shuffle", "Xáo")}
+          <Button variant="outline" id="shuffle" className="group/sh h-9 px-3 text-[13px]" onClick={() => { setRank(makeRank(false)); dealt() }}>
+            <ShuffleIcon data-icon="inline-start" className="transition-transform duration-300 ease-out group-active/sh:rotate-180 motion-reduce:transition-none" />{t("Shuffle", "Xáo")}
           </Button>
         )}
-        <span id="count" aria-live="polite" className="font-mono text-[12.5px] whitespace-nowrap text-muted-foreground sm:ml-auto">{countText}</span>
+        <span id="count" aria-live="polite" className="font-mono text-[12.5px] whitespace-nowrap text-muted-foreground tabular-nums sm:ml-auto">{countText}</span>
       </div>
 
-      <ToggleGroup
-        type="single" spacing={1.5} value={cat} onValueChange={(v) => v && setCat(v)}
-        aria-label={t("Filter by category", "Lọc theo nhóm")} className={cn("w-full flex-wrap max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden", cat === TECH ? "mb-3" : "mb-5.5")}
-      >
-        {chips.map(([k, label, n]) => (
-          <ToggleGroupItem
-            key={k} value={k} onPointerEnter={k === TECH ? () => void loadTech() : undefined}
-            className="h-9 rounded-full border border-input px-2.75 text-[12.5px] font-normal text-secondary-foreground hover:border-muted-foreground hover:bg-transparent active:scale-[.97] sm:h-7.5 data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background"
-          >
-            {label} <small className="font-mono text-[11px] opacity-65">{n}</small>
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
+      <div className={cn("rv flex w-full flex-wrap items-center gap-1.5 max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4 max-sm:pb-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden", cat === TECH ? "mb-3" : "mb-5.5")} style={rv(2)}>
+        <ToggleGroup
+          type="single" spacing={1.5} value={cat} onValueChange={(v) => { if (v) { setCat(v); dealt() } }}
+          aria-label={t("Filter by category", "Lọc theo nhóm")} className="contents"
+        >
+          {shownChips.map(([k, label, n]) => (
+            <ToggleGroupItem
+              key={k} value={k} onPointerEnter={k === TECH ? () => void loadTech() : undefined}
+              className={cn(chip, "flex-none data-[state=on]:border-foreground data-[state=on]:bg-foreground data-[state=on]:text-background")}
+            >
+              {label} <small className="font-mono text-[11px] opacity-65">{n}</small>
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
+        {chips.length > shownChips.length || allChips ? (
+          <button type="button" aria-expanded={allChips} onClick={() => setAllChips(!allChips)} className={cn(chip, "inline-flex flex-none items-center gap-1 border-dashed font-mono text-[11.5px] text-muted-foreground hover:text-foreground")}>
+            {allChips ? <ChevronUpIcon className="size-3.5" aria-hidden="true" /> : <span aria-hidden="true">+{chips.length - shownChips.length}</span>}
+            <span className="sr-only">{t("More categories", "Thêm nhóm")}</span>
+          </button>
+        ) : null}
+      </div>
 
       {cat === TECH && tech && (
         <ToggleGroup
-          type="single" spacing={1.5} value={sub} onValueChange={(v) => v && setSub(v)}
-          aria-label={t("Tech category", "Nhóm công nghệ")} className="mb-5.5 w-full flex-wrap border-l-2 border-gold/60 pl-3 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pb-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
+          type="single" spacing={1.5} value={sub} onValueChange={(v) => { if (v) { setSub(v); dealt() } }}
+          aria-label={t("Tech category", "Nhóm công nghệ")} className="mb-5.5 w-full flex-wrap border-l border-gold/60 pl-3 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:pb-1 max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
         >
           {[["all", t("All tech", "Mọi công nghệ"), techCount] as const, ...tech.techCats.map((c) => [c.slug, tech.techCatName(lang, c.slug), tech.techCatCount.get(c.slug)!] as const)].map(([k, label, n]) => (
             <ToggleGroupItem
@@ -263,20 +286,29 @@ export function Browse({ q, setQ }: { q: string; setQ: (q: string) => void }) {
         </ToggleGroup>
       )}
 
-      <LogoGrid className="grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 2xl:grid-cols-8 2xl:gap-3.5">
-        {cat === "all" && random && at === 1 && <SponsorCells />}
-        {shown.map((it) => {
-          const entry = entryOf(it, tech)
-          return <LogoCard key={it.key} entry={entry} mono={mono} />
-        })}
-        {shown.length === 0 && !pending && (
-          <p id="empty" className="col-span-full py-14 text-center text-muted-foreground">
-            {t("No logo matches that yet.", "Chưa có logo nào khớp.")}{" "}
-            <Link id="empty-ask" to={href(lang, "request/") as never} search={(ask ? { name: ask } : {}) as never} className="text-foreground underline underline-offset-3">{t("Request it", "Gửi yêu cầu")}</Link>.
+      <div className="rv" style={rv(3)}>
+        <LogoGrid key={deal} className={cn("grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 2xl:grid-cols-8 2xl:gap-3.5", !open && "hm-quick", deal > 0 && "hm-deal")}>
+          {cat === "all" && random && at === 1 && <SponsorCells />}
+          {shown.map((it) => {
+            const entry = entryOf(it, tech)
+            return <LogoCard key={it.key} entry={entry} mono={mono} />
+          })}
+          {shown.length === 0 && !pending && (
+            <p id="empty" className="col-span-full py-14 text-center text-muted-foreground">
+              {t("No logo matches that yet.", "Chưa có logo nào khớp.")}{" "}
+              <Link id="empty-ask" to={href(lang, "request/") as never} search={(ask ? { name: ask } : {}) as never} className="text-foreground underline underline-offset-3">{t("Request it", "Gửi yêu cầu")}</Link>.
+            </p>
+          )}
+        </LogoGrid>
+        {open && <Pager page={at} pages={pages} onPage={goTo} />}
+        {(open || hits.length > 12) && (
+          <p className="mt-6 flex justify-center">
+            <Button variant="outline" size="lg" aria-expanded={open} aria-controls="logos" className="h-10 px-4" onClick={() => { setOpen(!open); dealt(); if (open) toTop() }}>
+              {open ? <>{t("Show less", "Thu gọn")}<ChevronUpIcon data-icon="inline-end" /></> : <>{t(`Show all ${hits.length}`, `Xem cả ${hits.length}`)}<ChevronDownIcon data-icon="inline-end" /></>}
+            </Button>
           </p>
         )}
-      </LogoGrid>
-      <Pager page={at} pages={pages} onPage={goTo} />
+      </div>
     </Sec>
   )
 }

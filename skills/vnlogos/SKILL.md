@@ -1,11 +1,11 @@
 ---
 name: vnlogos
-description: Find and add Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, and tech logos (programming languages, frameworks, cloud, dev tools) from vnlogos to an app. Use when the user wants the logo of a Vietnamese bank (Vietcombank, Techcombank, MB…), a shop, café or brand (Highlands, GS25, Phúc Long…), an icon of a Vietnamese dish (phở, bún bò Huế, cơm tấm…) or of a place, landmark, festival or craft in a province (Khuê Văn Các, chợ nổi Cái Răng…); the logo of a language, framework or dev tool (Python, React, PostgreSQL, Docker…) for a tech stack section; when they need brand colours or to match a card-statement merchant name to a brand; or when they say "logo ngân hàng", "logo thương hiệu Việt", "icon món ăn", "icon tỉnh", "line icon di sản", "vnlogos".
+description: Find and add Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, international brand logos, and tech and Web3 logos (programming languages, frameworks, cloud, dev tools, coins) from vnlogos to an app. Use when the user wants the logo of a Vietnamese bank (Vietcombank, Techcombank, MB…), a shop, café or brand (Highlands, GS25, Phúc Long…), an icon of a Vietnamese dish (phở, bún bò Huế, cơm tấm…) or of a place, landmark, festival or craft in a province (Khuê Văn Các, chợ nổi Cái Răng…); the logo of a language, framework or dev tool (Python, React, PostgreSQL, Docker…) for a tech stack section, or of a coin, chain or wallet (Bitcoin, Ethereum, MetaMask…); when they need brand colours or to match a card-statement merchant name to a brand; or when they say "logo ngân hàng", "logo thương hiệu Việt", "icon món ăn", "icon tỉnh", "line icon di sản", "vnlogos".
 ---
 
 # vnlogos
 
-vnlogos is an open library of 40 Vietnamese banks, about 370 merchant brands, 38 dishes and 513 line icons (16 or more per province, after the merger of 1 July 2025), plus about 1,000 tech logos (languages, frameworks, databases, cloud, AI, dev tools). Everything is reachable through the `vnlogos` CLI, which runs with `npx` and needs no install. Numbers grow with each release: trust what the CLI prints, not this file.
+vnlogos is an open library of 78 Vietnamese banks and e-wallets, about 700 merchant brands (Vietnamese ones and the international ones sold in Vietnam), 38 dishes and 525 line icons (16 or more per province, after the merger of 1 July 2025), plus about 1,600 tech logos (languages, frameworks, databases, cloud, AI, dev tools, Web3). Everything is reachable through the `vnlogos` CLI, which runs with `npx` and needs no install. Numbers grow with each release: trust what the CLI prints, not this file.
 
 ## Find the id first
 
@@ -15,7 +15,7 @@ Ids are lower case with no accents (`phuc-long`, `bun-bo-hue`); banks use their 
 npx vnlogos list <query> --json          # search names, aliases, categories and provinces
 npx vnlogos list --banks --json          # narrow by kind: --banks, --brands, --dishes, --lines, --tech
 npx vnlogos list --lines "ha noi" --json # line icons of one province
-npx vnlogos list --tech database --json  # tech logos of a group: languages, databases, cloud, ai…
+npx vnlogos list --tech database --json  # tech logos of a group: languages, databases, cloud, ai, web3…
 npx vnlogos info <id...> --json          # everything about one or more ids
 ```
 

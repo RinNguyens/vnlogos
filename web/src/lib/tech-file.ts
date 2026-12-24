@@ -1,4 +1,4 @@
-// The shape of a tech logo and where its files are, without the 1,008 logos themselves: for code
+// The shape of a tech logo and where its files are, without the logos themselves: for code
 // that only draws one it was handed (the logo card, a route's head, the home page before the list
 // loads). The list is in @/lib/tech; its count is techCount in @/lib/data.
 

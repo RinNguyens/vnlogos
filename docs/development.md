@@ -5,7 +5,7 @@ How the repository is laid out and the commands that build it.
 ## Development
 
 ```
-data/      brands.json, banks.json, dishes.json, lines.json, tech.json
+data/      brands.json, banks.json, dishes.json, lines.json, tech.json, groups.json (ecosystems)
 logos/     brands/, banks/, dishes/, lines/, tech/
 src/       core.js (lookups, matchBrand), react.js (components)
 bin/       the CLI, the MCP server (mcp.js) and the component writer
@@ -25,7 +25,8 @@ python/    the Python SDK and its tests
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `pnpm --dir scripts/svg iconify` | After `npm run build`: checks the Iconify set with `@iconify/utils` and draws every icon from it to compare with its SVG (`npm test` runs it too once `pnpm --dir scripts/svg install` is done). |
 | `npm run stickers` | Draws the Telegram stickers (the Tết line icons and a few more, in red on a white halo with a gold edge) into `dist/stickers/telegram/`, with a contact sheet. Needs `pnpm --dir scripts/svg install` once. |
-| `npm run readme` | Rebuilds [the gallery](gallery.md) and the counts in the README and its translations. |
+| `npm run readme` | Rebuilds [the gallery](gallery.md) and the counts in the README, its translations and [collections.md](collections.md): the numbers between `<!-- n:… -->` and `<!-- /n -->`. |
+| `node web/scripts/i18n.mjs` | Counts the website texts each language still lacks; `missing ko` lists them, `check ko` finds stale keys and broken placeholders. |
 | `npm run changes` | Writes `data/changes.json`, what each release added, redrew, renamed or removed, from the git history between `v*` tags. Run it after bumping the version for a release and commit it: it feeds the [changes page](https://vnlogos.com/changes/), its feed and `vnlogos check`. Needs the tags (`git fetch --tags`). |
 | `npm run native` | Writes `native/assets/` for Swift and Android (on a Mac: SVGs are drawn to PNG with AppKit). Commit it after changing a logo. |
 | `npm run registry` | Writes `registry.json` and `registry/`, the shadcn GitHub registry. Commit it after changing a logo. |

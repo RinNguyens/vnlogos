@@ -9,9 +9,9 @@
 
 <h1 align="center">vnlogos</h1>
 
-<h3 align="center">アプリにそのまま使える、ベトナムのロゴとアイコン</h3>
+<h3 align="center">アプリにそのまま使える、ベトナムと世界のロゴ</h3>
 
-<p align="center">銀行とブランドのロゴ、料理と全省のラインアイコン、さらにテックロゴ。React、Vue、Svelte、Swift、Kotlin、Python、CDN、CLI、MCP で使えます。無料のオープンソースです。</p>
+<p align="center">ベトナムと世界のブランド、銀行、料理、全省のラインアイコン、さらにテックと Web3 のロゴ。React、Vue、Svelte、Swift、Kotlin、Python、CDN、CLI、MCP で使えます。無料のオープンソースです。</p>
 
 <p align="center"><sub><a href="https://vnlogos.com/ja/"><b>ロゴを見る</b></a> · <a href="https://vnlogos.com/ja/icons/">ラインアイコン</a> · <a href="https://vnlogos.com/ja/heritage/">ヘリテージ</a> · <a href="https://vnlogos.com/ja/docs/">ドキュメント</a> · <a href="#クイックスタート">クイックスタート</a> · <a href="#パッケージ">パッケージ</a> · <a href="#拡張機能">拡張機能</a> · <a href="#cdn-と-api">CDN と API</a> · <a href="#貢献する">貢献する</a> · <a href="#支援">支援</a></sub></p>
 
@@ -76,7 +76,7 @@
 
 ## なぜ vnlogos なのか
 
-ベトナムのロゴを、アプリでそのまま使える形で見つけるのは大変です。銀行のワードマークは年次報告書の中に、ブランドのタイルはプレスキットの中にあり、phở や Khuê Văn Các を 24 px のアイコンとして描く人もいません。**vnlogos** はそれらを1つのオープンなライブラリにまとめました。ベトナムのカード明細に出てくるロゴと、それにまつわるデータ(ブランドカラー、銀行が印字する表記、`POS GS25 HCM` を GS25 に変換するマッチャー)、そしてこのライブラリのために手で描いた料理とラインアイコンです。
+ベトナムのロゴを、アプリでそのまま使える形で見つけるのは大変です。銀行のワードマークは年次報告書の中に、ブランドのタイルはプレスキットの中にあり、phở や Khuê Văn Các を 24 px のアイコンとして描く人もいません。**vnlogos** はそれらを1つのオープンなライブラリにまとめました。ベトナムのカード明細に出てくるロゴと、それにまつわるデータ(ブランドカラー、銀行が印字する表記、`POS GS25 HCM` を GS25 に変換するマッチャー)、そしてこのライブラリのために手で描いた料理とラインアイコンです。ベトナムでよく見かける世界のブランドと、開発者がよく使うロゴ(言語、フレームワーク、クラウド、AI、Web3)も揃っています。
 
 <table>
   <tr>
@@ -93,10 +93,11 @@
 | コレクション | 数 | 内容 | ライセンス |
 | --- | ---: | --- | --- |
 | [銀行](https://vnlogos.com/ja/category/banks/) | <!-- n:banks -->78<!-- /n --> | ワードマーク(銀行が公開していれば SVG)と単色マスク、VietQR 用の NAPAS BIN | 各銀行の商標 |
-| [ブランド](https://vnlogos.com/ja/logos/) | <!-- n:brands -->719<!-- /n --> | ブランドカラーの 512 px 正方形タイル。<!-- n:categories -->46<!-- /n -->のカテゴリに分け、色と明細での表記付き。ベトナムのブランドと、[ベトナムで販売されている海外ブランド](https://vnlogos.com/ja/logos/global/) | 各ブランドの商標 |
+| [ブランド](https://vnlogos.com/ja/logos/) | <!-- n:brands -->719<!-- /n --> | ブランドカラーの 512 px 正方形タイル。<!-- n:categories -->46<!-- /n -->のカテゴリに分け、色と明細での表記付き。ベトナムのブランド<!-- n:vn -->600<!-- /n -->件と、[ベトナムで販売されている海外ブランド](https://vnlogos.com/ja/logos/global/)<!-- n:global -->119<!-- /n -->件 | 各ブランドの商標 |
 | [料理](https://vnlogos.com/ja/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG アイコンと、料理名と発祥の地を入れた丸い印。各地方12品以上 | MIT、vnlogos のために描いたもの |
 | [ラインアイコン](https://vnlogos.com/ja/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` の 24 px SVG。31省それぞれに16点以上、Tết のセット、楽器12点。Iconify セットもあります | MIT、vnlogos のために描いたもの |
-| [テックロゴ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | カラーの SVG。多くは単色版、一部はダーク背景用もあります。29グループ | 各企業・プロジェクトの商標 |
+| [テックロゴ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | カラーの SVG。多くは単色版、一部はダーク背景用もあります。29グループ、うち [Web3](https://vnlogos.com/tech/category/web3/) が<!-- n:web3 -->572<!-- /n -->件 | 各企業・プロジェクトの商標 |
+| [エコシステム](https://vnlogos.com/ja/groups/) | <!-- n:groups -->57<!-- /n --> | 1つのグループと、その傘下の企業やブランド。ベトナムの企業グループと銀行、Google から xAI までのテック企業 | 上の各ロゴに準じる |
 | [ヘリテージ](https://vnlogos.com/ja/heritage/) | 31パック | 各省のフルカラーのイラストアイコンと印。有料コレクションで、このリポジトリには含まれません | 商用ライセンス |
 
 全コレクションとそのロゴの一覧は [docs/gallery.md](../gallery.md)、それぞれの描き方と使い方は [docs/collections.md](../collections.md) にあります。
@@ -203,7 +204,7 @@ HTML を貼り付けて使うお店向けに、決済ロゴを並べたストリ
 
 ## 支援
 
-vnlogos は無料で、広告もありません。ラインアイコンと料理はすべて手描きです。支援は、さらに多くのイラストとロゴ、そしてデータを正しく保つための時間に使われます。寄付の方法と、お金をかけずに手伝う方法(スター、シェア、ロゴのリクエスト)は [vnlogos.com/sponsor](https://vnlogos.com/ja/sponsor/) にあります。
+vnlogos は無料です。パッケージに広告やトラッキングはありません。ウェブサイトにはスポンサーカードがあり、ときどきバナー広告が表示されます。ラインアイコンと料理はすべて手描きです。支援は、さらに多くのイラストとロゴ、そしてデータを正しく保つための時間に使われます。寄付の方法と、お金をかけずに手伝う方法(スター、シェア、ロゴのリクエスト)は [vnlogos.com/sponsor](https://vnlogos.com/ja/sponsor/) にあります。
 
 <a href="https://vnlogos.com/ja/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos のスポンサー"></a>
 
@@ -224,7 +225,7 @@ vnlogos は無料で、広告もありません。ラインアイコンと料理
 
 ---
 
-<p align="center"><b>アプリにそのまま使える、ベトナムのロゴとアイコン</b><br><sub>ベトナムで、ロゴを1つずつ作っています。</sub></p>
+<p align="center"><b>アプリにそのまま使える、ベトナムと世界のロゴ</b><br><sub>ベトナムで、ロゴを1つずつ作っています。</sub></p>
 
 <p align="center">
   <a href="https://vnlogos.com/ja/">vnlogos.com</a> &nbsp;&bull;&nbsp;

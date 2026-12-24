@@ -9,9 +9,9 @@
 
 <h1 align="center">vnlogos</h1>
 
-<h3 align="center">Logos et icônes vietnamiens, prêts pour votre app</h3>
+<h3 align="center">Logos du Vietnam et du monde, prêts pour votre app</h3>
 
-<p align="center">Logos de banques et de marques, plats et icônes au trait de chaque province, et logos tech. En React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI ou MCP. Gratuit et open source.</p>
+<p align="center">Marques vietnamiennes et internationales, banques, plats et icônes au trait de chaque province, et logos tech et Web3. En React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI ou MCP. Gratuit et open source.</p>
 
 <p align="center"><sub><a href="https://vnlogos.com/fr/"><b>Parcourir les logos</b></a> · <a href="https://vnlogos.com/fr/icons/">Icônes au trait</a> · <a href="https://vnlogos.com/fr/heritage/">Patrimoine</a> · <a href="https://vnlogos.com/fr/docs/">Docs</a> · <a href="#démarrage-rapide">Démarrage rapide</a> · <a href="#paquets">Paquets</a> · <a href="#extensions">Extensions</a> · <a href="#cdn-et-api">CDN et API</a> · <a href="#contribuer">Contribuer</a> · <a href="#soutenir-vnlogos">Soutenir</a></sub></p>
 
@@ -76,7 +76,7 @@
 
 ## Pourquoi vnlogos
 
-Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, un matcher qui transforme `POS GS25 HCM` en GS25), plus des plats et des icônes au trait dessinés à la main exprès pour elle.
+Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, un matcher qui transforme `POS GS25 HCM` en GS25), plus des plats et des icônes au trait dessinés à la main exprès pour elle. S'y ajoutent les marques internationales présentes au Vietnam et les logos dont les développeurs ont besoin : langages, frameworks, cloud, IA et Web3.
 
 <table>
   <tr>
@@ -93,10 +93,11 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
 | Collection | Nombre | Ce que vous obtenez | Licence |
 | --- | ---: | --- | --- |
 | [Banques](https://vnlogos.com/fr/category/banks/) | <!-- n:banks -->78<!-- /n --> | Logotype, en SVG quand la banque en publie un, et un masque monochrome ; BIN NAPAS pour VietQR | Marque déposée de chaque banque |
-| [Marques](https://vnlogos.com/fr/logos/) | <!-- n:brands -->719<!-- /n --> | Tuile carrée de 512 px sur la couleur de la marque, dans <!-- n:categories -->46<!-- /n --> catégories, avec les couleurs et les graphies des relevés ; marques vietnamiennes et [marques internationales vendues au Vietnam](https://vnlogos.com/fr/logos/global/) | Marque déposée de son propriétaire |
+| [Marques](https://vnlogos.com/fr/logos/) | <!-- n:brands -->719<!-- /n --> | Tuile carrée de 512 px sur la couleur de la marque, dans <!-- n:categories -->46<!-- /n --> catégories, avec les couleurs et les graphies des relevés ; <!-- n:vn -->600<!-- /n --> marques vietnamiennes et <!-- n:global -->119<!-- /n --> [marques internationales vendues au Vietnam](https://vnlogos.com/fr/logos/global/) | Marque déposée de son propriétaire |
 | [Plats](https://vnlogos.com/fr/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icône SVG et sceau rond avec le nom du plat et sa ville d'origine, au moins 12 par région | MIT, dessinés pour vnlogos |
 | [Icônes au trait](https://vnlogos.com/fr/icons/) | <!-- n:lines -->525<!-- /n --> | SVG de 24 px en `currentColor`, au moins 16 pour chacune des 31 provinces, une série Tết et 12 instruments ; aussi en jeu Iconify | MIT, dessinées pour vnlogos |
-| [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 629<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, certains pour fond sombre, répartis en 29 groupes | Marque déposée de chaque entreprise ou projet |
+| [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 629<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, certains pour fond sombre, répartis en 29 groupes, dont <!-- n:web3 -->572<!-- /n --> logos [Web3](https://vnlogos.com/tech/category/web3/) | Marque déposée de chaque entreprise ou projet |
+| [Écosystèmes](https://vnlogos.com/fr/groups/) | <!-- n:groups -->57<!-- /n --> | Un groupe et les entreprises et marques qu'il détient : groupes et banques du Vietnam, et entreprises tech de Google à xAI | Comme chaque logo ci-dessus |
 | [Patrimoine](https://vnlogos.com/fr/heritage/) | 31 packs | Icônes illustrées et sceaux en couleur de chaque province, une collection payante, absente de ce dépôt | Licence commerciale |
 
 Chaque collection, avec tous ses logos : [docs/gallery.md](../gallery.md). Comment chacune est dessinée et utilisée : [docs/collections.md](../collections.md).
@@ -203,7 +204,7 @@ Nouvelles banques, nouvelles marques et meilleurs fichiers sont les bienvenus. A
 
 ## Soutenir vnlogos
 
-vnlogos est gratuit et sans publicité. Chaque icône au trait et chaque plat est dessiné à la main ; votre soutien finance de nouveaux dessins, de nouveaux logos et le temps de garder les données exactes. Les façons de donner, et les façons gratuites d'aider (une étoile, un partage, une demande de logo), sont sur [vnlogos.com/sponsor](https://vnlogos.com/fr/sponsor/).
+vnlogos est gratuit. Le paquet ne contient ni publicité ni pistage ; le site affiche des cartes de sponsors et, parfois, une bannière. Chaque icône au trait et chaque plat est dessiné à la main ; votre soutien finance de nouveaux dessins, de nouveaux logos et le temps de garder les données exactes. Les façons de donner, et les façons gratuites d'aider (une étoile, un partage, une demande de logo), sont sur [vnlogos.com/sponsor](https://vnlogos.com/fr/sponsor/).
 
 <a href="https://vnlogos.com/fr/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Sponsors de vnlogos"></a>
 
@@ -224,7 +225,7 @@ Chaque logo de banque, de marque ou tech est une marque déposée de son propri�
 
 ---
 
-<p align="center"><b>Logos et icônes vietnamiens, prêts pour votre app</b><br><sub>Fait au Vietnam, un logo à la fois.</sub></p>
+<p align="center"><b>Logos du Vietnam et du monde, prêts pour votre app</b><br><sub>Fait au Vietnam, un logo à la fois.</sub></p>
 
 <p align="center">
   <a href="https://vnlogos.com/fr/">vnlogos.com</a> &nbsp;&bull;&nbsp;

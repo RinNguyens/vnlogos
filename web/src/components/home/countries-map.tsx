@@ -1,5 +1,6 @@
 // The stats page's choropleth (Fig. 10, components/stats/geo.tsx) for the home page: the same map, ramp,
-// Southeast Asia inset, tooltip and list, in the page's language and with no numbers. Its colours are
+// Southeast Asia inset, tooltip and list (the home page leaves the list out), in the page's language
+// and with no numbers. Its colours are
 // the stats page's (.sv2, styles/stats.css).
 import { useEffect, useMemo, useState } from "react"
 import { flagOf } from "@/components/stats/flags"
@@ -27,7 +28,7 @@ function useWide() {
   return wide
 }
 
-export default function CountriesMap({ rows }: { rows: Shade[] }) {
+export default function CountriesMap({ rows, list: withList = true }: { rows: Shade[]; /** The list of every country beside the map. Off, the map stands alone and names a country when pointed at. */ list?: boolean }) {
   const t = useT()
   const lang = useLang()
   const map = useMemo(worldMap, [])
@@ -64,7 +65,7 @@ export default function CountriesMap({ rows }: { rows: Shade[] }) {
   const S = 2.2, IW = 214, IH = 156, IX = 14, IY = MAP_H - IH - 18
 
   return (
-    <div className="sv2 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-6" style={{ background: "none" }}>
+    <div className={withList ? "sv2 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-6" : "sv2"} style={{ background: "none" }}>
       <div className="grid min-w-0 content-start gap-3.5">
         <div className="sv-seg flex w-full md:hidden" role="group" aria-label={t("Map area", "Vùng bản đồ")}>
           {([["world", t("World", "Thế giới")], ["sea", t("Southeast Asia", "Đông Nam Á")]] as const).map(([k, l]) => (
@@ -114,7 +115,7 @@ export default function CountriesMap({ rows }: { rows: Shade[] }) {
         </div>
       </div>
       {/* Every country; from lg up the list is as tall as the map and scrolls inside its card. */}
-      <div className="sv-card relative max-lg:h-[320px]">
+      {withList && <div className="sv-card relative max-lg:h-[320px]">
         <div className="sv-scroll absolute inset-2 grid content-start gap-0.5 overflow-y-auto overscroll-contain pr-1 sm:inset-3" tabIndex={0} role="group" aria-label={t("Where vnlogos is used", "Người dùng vnlogos đến từ đâu")}>
           {list.map((r) => (
             <button key={r.k} type="button" onMouseEnter={set(r.k)} onClick={set(r.k)}
@@ -124,7 +125,7 @@ export default function CountriesMap({ rows }: { rows: Shade[] }) {
             </button>
           ))}
         </div>
-      </div>
+      </div>}
     </div>
   )
 }

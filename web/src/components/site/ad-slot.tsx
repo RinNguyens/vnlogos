@@ -1,12 +1,11 @@
 // A banner slot. In order: a direct banner sold on the site (src/content/ads.json `direct`), else an
-// AdSense unit when `adsense.client` and this placement's slot id are set, else a card that sells the
-// slot. AdSense is loaded only then, only in the browser, and only once a slot is on screen, so with
+// AdSense unit when `adsense.client` and this placement's slot id are set, else nothing:
+// an empty slot takes no room. AdSense is loaded only then, only in the browser, and only once a slot is on screen, so with
 // the settings empty nothing from Google is ever requested. Hidden when printing.
 import { useEffect, useRef, useState } from "react"
 import ads from "@/content/ads.json"
 import { useAdConsent } from "@/components/site/ad-consent"
-import { SiteLink } from "@/components/site/site-link"
-import { useLang, useT } from "@/lib/i18n"
+import { useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 type Place = "logo" | "home"
@@ -27,7 +26,6 @@ function loadAdsense(client: string) {
 
 export function AdSlot({ place, className }: { place: Place; className?: string }) {
   const t = useT()
-  const lang = useLang()
   const box = useRef<HTMLDivElement>(null)
   const [day, setDay] = useState<string | null>(null)
   const { client, slots } = ads.adsense
@@ -69,11 +67,5 @@ export function AdSlot({ place, className }: { place: Place; className?: string 
       </aside>
     )
   }
-  return (
-    <aside className={wrap} aria-label={t("Advertisement", "Quảng cáo")}>
-      <SiteLink to="sponsor/#card" className="grid h-[90px] place-items-center rounded-lg border border-dashed border-input text-center text-[13px] text-muted-foreground transition-colors hover:border-gold hover:text-foreground">
-        <span>{lang === "vi" ? "Banner của bạn ở đây, hiện trên mọi trang logo" : "Your banner here, shown on every logo page"}</span>
-      </SiteLink>
-    </aside>
-  )
+  return null
 }

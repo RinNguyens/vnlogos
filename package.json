@@ -2,7 +2,7 @@
   "name": "vnlogos",
   "version": "0.13.0",
   "mcpName": "io.github.RinNguyens/vnlogos",
-  "description": "Logos of Vietnamese banks, everyday merchant brands and famous dishes, line icons of places and culture in every province, and logos of programming languages, frameworks and dev tools. PNG/SVG files, data URIs and React, Vue and Svelte components.",
+  "description": "Logos from Vietnam and the world: banks, Vietnamese and international brands, famous dishes, line icons of places and culture in every province, and tech and Web3 logos. PNG/SVG files, data URIs and React, Vue and Svelte components.",
   "keywords": [
     "vietnam",
     "logos",
@@ -26,6 +26,8 @@
     "android",
     "jetpack-compose",
     "tech-logos",
+    "crypto-logos",
+    "web3",
     "programming-languages",
     "dev-icons",
     "iconify",

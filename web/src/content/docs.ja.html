@@ -415,7 +415,7 @@ lines.filter((l) =&gt; l.province === "ha-noi").length;
     <p>Web では、<code>LineIcon</code> が CSS マスクでファイルを塗ります: <code>size</code> のデフォルトは 24、<code>color</code> はテキストの色です。線の太さを変えるには、SVG をインラインにして(Python では <code>inline_svg()</code>)<code>stroke-width</code> を設定してください。Swift と Compose ではアイコンはパスなので、<code>LineIcon</code> が <code>strokeWidth</code> を受け付けます。いくつかの id は料理でもあります(<code>bun-bo-hue</code>、<code>mi-quang</code>): CLI は <code>--lines</code> を付けない限り料理を返し、shadcn のアイテムは <code>-icon</code> で終わります。アイコンは vnlogos のために描いたもので、MIT ライセンスです。</p>
 
     <h2 id="tech">テックロゴ</h2>
-    <p>プログラミング言語、フレームワーク、データベース、クラウドサービス、開発ツール、ソフトウェア企業のロゴ 1,000 件以上を、ベトナムのブランドとは別のセットにしています。それぞれカラー版(<code>tech/&lt;id&gt;.svg</code>)があり、多くは単色版(<code>-mono</code>)や暗い背景用(<code>-dark</code>)もあります。</p>
+    <p>プログラミング言語、フレームワーク、データベース、クラウドサービス、開発ツール、ソフトウェア企業、Web3 プロジェクトのロゴ {{TECH}} 件を、ブランドとは別のセットにしています。それぞれカラー版(<code>tech/&lt;id&gt;.svg</code>)があり、多くは単色版(<code>-mono</code>)や暗い背景用(<code>-dark</code>)もあります。</p>
     <pre class="x" data-title="Terminal">npx vnlogos add python react golang
 npx vnlogos list --tech docker</pre>
     <pre class="x" data-title="stack.tsx" data-lang="js">import { getTech, logoUrl, techCategories } from "vnlogos";
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td><code>languages</code> や <code>databases</code> のようなグループの slug。<code>techCategories</code> は名前付きで一覧にします。</td></tr>
         <tr><td><code>hex</code></td><td>ブランドカラー、または <code>null</code>。</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>公式サイトとブランドガイドライン(あれば)。</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG ファイル。必ずあるのは <code>icon</code> だけです。ない版はカラー版で代用されます。</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG ファイル。<code>icon</code> と <code>round</code>(白い円の上のロゴ、512 × 512)は必ずあります。ない版はカラー版で代用されます。</td></tr>
       </tbody>
     </table>
     <p>テックの id は銀行やブランドと同じ id 空間を共有しているので、Go 言語は <code>golang</code> です(<code>go</code> は GO! スーパーマーケット)。インラインの import では <code>tech</code> で始まります: <code>techPython</code>、<code>techGithubMono</code>。Swift には <code>TechLogo("swift")</code>、Kotlin には <code>TechLogo("kotlin")</code>、Python には <code>get_tech()</code> と <code>tech()</code> があります。ロゴは各所有者の商標で、ライセンスは付きません。それぞれの所有者のガイドラインに従ってください。</p>
@@ -449,7 +449,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
     <p>ビルドなしで使いたいですか? バージョンを固定して jsDelivr のファイルにリンクしてください:</p>
     <pre class="x" data-title="index.html" data-lang="js">&lt;img src="{{CDN}}/logos/brands/gs25.png" width="44" alt="GS25"&gt;
 &lt;img src="{{CDN}}/logos/banks/vcb.svg" height="24" alt="Vietcombank"&gt;</pre>
-    <p>全データを1つの JSON ファイルで: <code>{{CDN}}/dist/meta.json</code>。</p>
+    <p>全データを1つの JSON ファイルで: <code>{{CDN}}/dist/meta.json</code>。<a href="../groups/">vnlogos.com/groups</a> のエコシステムは <code>groups</code> にあります。親会社と、所属するロゴの id です。</p>
 
     <h2 id="strip">決済ストリップ画像</h2>
     <p>HTML は貼り付けられてもパッケージはインストールできない、Haravan、Sapo、WordPress、Shopify のお店向けです: 画像のアドレス1つで、銀行、電子ウォレット、カードのロゴを並べた「We accept」のストリップが描かれ、すべてのロゴが SVG の中に入ります。コードを書いてくれる<a href="../payments/">決済ストリップメーカー</a>で作ってください。</p>

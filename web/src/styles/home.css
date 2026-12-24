@@ -11,16 +11,13 @@
    window's edges, so they would run off it and scroll the page sideways: they show only with room. */
 @media (max-width: 1219px) { .hm-cross::before, .hm-cross::after { display: none; } }
 
-/* Hero: a warm glow behind the drum, the copy rising in, the pill's red star. */
+/* Hero: a warm glow behind the drum, and the pill's red star. */
 .hm-hero { background: radial-gradient(60% 70% at 78% 50%, color-mix(in srgb, var(--gold) 9%, transparent), transparent 70%); }
-.hm-enter > * { animation: hm-enter .7s cubic-bezier(.2, .8, .2, 1) both; }
-.hm-enter > :nth-child(2) { animation-delay: .05s; } .hm-enter > :nth-child(3) { animation-delay: .1s; }
-.hm-enter > :nth-child(4) { animation-delay: .15s; } .hm-enter > :nth-child(5) { animation-delay: .2s; } .hm-enter > :nth-child(6) { animation-delay: .25s; }
-@keyframes hm-enter { from { opacity: 0; transform: translateY(10px); } }
 .hm-star { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
 
 /* The drum turns slowly and the two bands of tiles turn faster, all anticlockwise like the figures
    cast on the bronze; the tiles turn back the other way to stay upright. */
+.hm-drum { container-type: inline-size; }
 .hm-drum-svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: hm-spin 520s linear infinite reverse; }
 .hm-orbit { position: absolute; inset: 0; --spin: 140s; animation: hm-spin var(--spin) linear infinite reverse; }
 .hm-orbit.hm-o2 { --spin: 210s; }
@@ -31,10 +28,63 @@
 .hm-drum:hover .hm-orbit, .hm-drum:hover .hm-t img, .hm-drum:hover .hm-drum-svg { animation-play-state: paused; }
 @keyframes hm-spin { to { rotate: 360deg; } }
 
+/* Mở trống: the page opens the way the drum is read, from the star outward. The face is uncovered
+   from its centre, the tiles leave the star for their bands (--x, --y: where a tile stands, in % of
+   the drum; --i: its turn), the field's dots come up behind, and the headline is inked in from the
+   left while the rest of the copy settles under it. Everything is visible without it: the hidden
+   states live only in the keyframes, so a page that runs no animation shows the finished hero. */
+@property --hm-ink { syntax: "<percentage>"; inherits: false; initial-value: 140%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-drum-svg { animation: hm-spin 520s linear infinite reverse, hm-open 1.3s cubic-bezier(.16, 1, .3, 1) both; }
+  .hm-t { animation: hm-fly 1s cubic-bezier(.16, 1, .3, 1) calc(.3s + var(--i) * 50ms) both; }
+  .hm-o2 .hm-t { animation-delay: calc(.52s + var(--i) * 34ms); }
+  .hm-o2 > svg { animation: hm-fade .9s ease-out .8s both; }
+  .hm-field { animation: hm-fade 1.6s ease-out .15s both; }
+  /* The mask reads --hm-ink from the rule, not the keyframes (a var() inside keyframes sees the value
+     from before the animation). At rest it is 140%: all ink, and no-clip so it cuts nothing off. */
+  .hm-copy > h1 { --hm-ink: 140%; -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--hm-ink) - 40%), transparent var(--hm-ink)); mask-image: linear-gradient(100deg, #000 calc(var(--hm-ink) - 40%), transparent var(--hm-ink)); -webkit-mask-clip: no-clip; mask-clip: no-clip; animation: hm-ink 1.15s cubic-bezier(.3, .55, .2, 1) backwards; }
+  .hm-copy > :not(h1) { animation: hm-rise .9s cubic-bezier(.16, 1, .3, 1) both; }
+  .hm-copy > :nth-child(2) { animation-delay: .24s; } .hm-copy > :nth-child(3) { animation-delay: .34s; }
+  .hm-copy > :nth-child(4) { animation-delay: .46s; } .hm-copy > :nth-child(5) { animation-delay: .58s; }
+  .hm-rail { animation: hm-fade 1s ease-out .75s both; }
+  /* A drum that starts below the fold (a phone) holds its opening until it is scrolled to. */
+  .hm-drum[data-rv="wait"] :is(.hm-drum-svg, .hm-t, .hm-o2 > svg) { animation-play-state: paused; }
+}
+@keyframes hm-open { from { clip-path: circle(0%); scale: .9; } to { clip-path: circle(72%); scale: 1; } }
+@keyframes hm-fly { from { opacity: 0; scale: .2; translate: calc((50 - var(--x)) * .72cqw) calc((50 - var(--y)) * .72cqw); } }
+@keyframes hm-fade { from { opacity: 0; } }
+@keyframes hm-rise { from { opacity: 0; translate: 0 14px; filter: blur(6px); } }
+@keyframes hm-ink { from { --hm-ink: 0%; translate: -10px 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .hm-enter > *, .hm-drum-svg, .hm-orbit, .hm-t img { animation: none; }
+  .hm-drum-svg, .hm-orbit, .hm-t img { animation: none; }
   .hm-t img { transition: none; }
 }
+
+/* Sections come in once, as they are scrolled to: the heading, then what is under it (.rv, in the
+   order of --rv), and the two diamonds on the rule turn into place. A section waits only when a
+   script says so (data-rv="wait", components/home/section.tsx), never in print. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hm-sec .rv { transition: opacity .8s cubic-bezier(.16, 1, .3, 1), translate .8s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--rv, 0) * 90ms); }
+  .hm-sec[data-rv="wait"] .rv { opacity: 0; translate: 0 20px; transition: none; }
+  .hm-sec.hm-cross::before, .hm-sec.hm-cross::after { transition: transform .8s cubic-bezier(.16, 1, .3, 1) .12s; }
+  .hm-sec.hm-cross[data-rv="wait"]::before, .hm-sec.hm-cross[data-rv="wait"]::after { transform: scale(0) rotate(-135deg); transition: none; }
+}
+/* Nothing loops where nobody is looking: a section off screen (data-live="off") holds its loops. */
+[data-live="off"] :is(.hm-drum-svg, .hm-orbit, .hm-t img, .mcp-ring, .mcp-tile, .mcp-beat, .mcp-caret, .wall-col) { animation-play-state: paused; }
+
+/* The quick look at the library (#logos): two rows on a wide screen, three or four on a narrow one,
+   whatever the columns. Cards past them are not drawn until the list is opened. */
+@media (width < 48rem) { .hm-quick > :nth-child(n+13) { display: none; } }
+@media (48rem <= width < 64rem) { .hm-quick > :nth-child(n+16) { display: none; } }
+@media (64rem <= width < 96rem) { .hm-quick > :nth-child(n+15) { display: none; } }
+@media (width >= 96rem) { .hm-quick > :nth-child(n+17) { display: none; } }
+/* A new pick, shuffle or page deals the cards in, the first twenty one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .hm-deal > * { animation: hm-deal .5s cubic-bezier(.16, 1, .3, 1) both; }
+  .hm-deal > :nth-child(-n+20) { animation-delay: calc(var(--n, 0) * 16ms); }
+}
+.hm-deal > :nth-child(1) { --n: 1; } .hm-deal > :nth-child(2) { --n: 2; } .hm-deal > :nth-child(3) { --n: 3; } .hm-deal > :nth-child(4) { --n: 4; } .hm-deal > :nth-child(5) { --n: 5; } .hm-deal > :nth-child(6) { --n: 6; } .hm-deal > :nth-child(7) { --n: 7; } .hm-deal > :nth-child(8) { --n: 8; } .hm-deal > :nth-child(9) { --n: 9; } .hm-deal > :nth-child(10) { --n: 10; } .hm-deal > :nth-child(11) { --n: 11; } .hm-deal > :nth-child(12) { --n: 12; } .hm-deal > :nth-child(13) { --n: 13; } .hm-deal > :nth-child(14) { --n: 14; } .hm-deal > :nth-child(15) { --n: 15; } .hm-deal > :nth-child(16) { --n: 16; } .hm-deal > :nth-child(17) { --n: 17; } .hm-deal > :nth-child(18) { --n: 18; } .hm-deal > :nth-child(19) { --n: 19; } .hm-deal > :nth-child(20) { --n: 20; }
+@keyframes hm-deal { from { opacity: 0; translate: 0 10px; scale: .96; } }
 /* FAQ answers stay in the page (forceMount) for search engines; closed ones are not shown. */
 .hm-faq [data-slot="accordion-content"][data-state="closed"] { display: none; }
 /* Rail tags (a class, not utilities: the rails repeat them a few hundred times). */
@@ -46,7 +96,7 @@
 .hm-tag .hm-plate img { height: 15px; width: auto; max-width: 80px; }
 @media (prefers-reduced-motion: reduce) { .hm-tag { transition: none; } }
 /* Places: a province's icons rise in one after another when it is picked. */
-.pl-in > li { animation: hm-enter .45s cubic-bezier(.2, .8, .2, 1) both; }
+.pl-in > li { animation: hm-deal .45s cubic-bezier(.16, 1, .3, 1) both; }
 @media (prefers-reduced-motion: reduce) { .pl-in > li { animation: none; } }
 /* MCP: the assistants turn round the drum mark, each tile turning back so it stays upright. */
 .mcp-ring { animation: hm-spin 56s linear infinite; }

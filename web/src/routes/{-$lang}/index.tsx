@@ -1,25 +1,23 @@
-// Home, in three movements. Find: hero, rails, numbers and the browsable library. Explore: the
-// collections past brand logos (a SenUI bento), the line icons province by province and the
-// ecosystems of the big groups. Use and join: the MCP server for AI editors, the countries
-// vnlogos is used in, what builders said on Facebook and X when it launched, and how to contribute.
-// A SenUI Reading Progress bar runs along the top, and a lotus divider opens the last part.
+// Home, top to bottom. The hero (the drum, the install box and one rail of logos) opens the page;
+// a quick look at the library with its search; what the library holds past brand logos, the line
+// icons province by province and the ecosystems of the big groups; the MCP server and Agent Skills
+// for AI editors; where vnlogos is used and what builders said when it launched; and, after a lotus
+// divider, how to contribute, with the FAQ. Sections come in once as they are scrolled to and rest
+// their loops while off screen (components/home/section.tsx).
 import { AdSlot } from "@/components/site/ad-slot"
 import { useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Browse } from "@/components/home/browse"
-import { Countries } from "@/components/home/countries"
+import { Community } from "@/components/home/community"
 import { Contribute } from "@/components/home/contribute"
 import { Collections } from "@/components/home/collections"
 import { Ecosystems } from "@/components/home/ecosystems"
 import { Hero } from "@/components/home/hero"
 import { Mcp } from "@/components/home/mcp"
 import { Places } from "@/components/home/places"
-import { Shared } from "@/components/home/shared"
-import { Stats, Strip } from "@/components/home/strip"
 import { MarginNotes, type MarginNote } from "@/components/site/margin-note"
 import { LotusDivider } from "@/components/sen/lotus-divider"
-import { ReadingProgress } from "@/components/sen/reading-progress"
-import { ALL, banks, brands, dishes, lineCount } from "@/lib/data"
+import { ALL, banks, brands, dishes, lineCount, techCount } from "@/lib/data"
 import { toLang, tFor } from "@/lib/i18n"
 import { seo, siteLd } from "@/lib/seo"
 
@@ -33,10 +31,11 @@ export const Route = createFileRoute("/{-$lang}/")({
   head: ({ params }) => {
     const lang = toLang(params.lang)
     const t = tFor(lang)
-    const description = t(`${ALL} Vietnamese logos and icons: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL} logo và icon Việt Nam: ${brands.length} thương hiệu, ${banks.length} ngân hàng, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
+    const global = brands.filter((b) => b.global).length
+    const description = t(`${ALL + techCount} logos and icons: ${brands.length - global} Vietnamese and ${global} international brands, ${banks.length} banks, ${techCount} tech and Web3 logos, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL + techCount} logo và icon: ${brands.length - global} thương hiệu Việt và ${global} thương hiệu quốc tế, ${banks.length} ngân hàng, ${techCount} logo công nghệ và Web3, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
     return seo({
       lang, path: "", description, ld: siteLd(description),
-      title: t("vnlogos · Vietnamese logos and icons: brands, food, cafés, banks", "vnlogos · Logo, icon Việt Nam: thương hiệu, món ăn, cà phê, ngân hàng"),
+      title: t("vnlogos · Vietnamese and global logos: brands, banks, tech, food", "vnlogos · Logo Việt Nam và thế giới: thương hiệu, ngân hàng, công nghệ, món ăn"),
     })
   },
   component: Home,
@@ -46,18 +45,14 @@ function Home() {
   const [q, setQ] = useState("")
   return (
     <main id="main" className="relative frame mx-auto max-w-frame min-[561px]:border-x">
-      <ReadingProgress color="linear-gradient(90deg, var(--vermilion), var(--gold))" thickness={2} style={{ zIndex: 60 }} />
       <Hero />
-      <div className="hm-cross relative border-t"><Strip /></div>
-      <Stats />
       <Browse q={q} setQ={setQ} />
       <AdSlot place="home" />
       <Collections />
       <Places />
       <Ecosystems />
       <Mcp />
-      <Countries />
-      <Shared />
+      <Community />
       <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
         <LotusDivider className="w-full max-w-[520px]" height={34} />
       </div>

@@ -1,5 +1,5 @@
 {
-  "_note": "Banner ads. `adsense.client` is the publisher id (ca-pub-XXXXXXXXXXXXXXXX); empty keeps AdSense off and loads nothing from Google. `adsense.slots` are the ad unit ids made in AdSense, one per placement (empty = that placement shows no AdSense). `direct` are banners sold on the site: image under web/public/, shown from `from` to `to` (YYYY-MM-DD) in the placements listed (logo, home). AdSense loads only after the visitor allows it (components/site/ad-consent.tsx). A placement with no live direct banner falls back to AdSense, then to the 'Your banner here' card.",
+  "_note": "Banner ads. `adsense.client` is the publisher id (ca-pub-XXXXXXXXXXXXXXXX); empty keeps AdSense off and loads nothing from Google. `adsense.slots` are the ad unit ids made in AdSense, one per placement (empty = that placement shows no AdSense). `direct` are banners sold on the site: image under web/public/, shown from `from` to `to` (YYYY-MM-DD) in the placements listed (logo, home). AdSense loads only after the visitor allows it (components/site/ad-consent.tsx). A placement with no live direct banner falls back to AdSense, then to nothing: the empty slot is not shown.",
   "adsense": { "client": "ca-pub-2552944839642873", "slots": { "logo": "", "home": "" } },
   "direct": []
 }

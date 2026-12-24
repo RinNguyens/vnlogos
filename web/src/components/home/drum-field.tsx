@@ -93,7 +93,8 @@ export function DrumField({ anchor, className, children }: { /** Selector of the
     const mo = new MutationObserver(() => go())
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme", "style"] })
     if (!calm) timer = window.setInterval(idle, EVERY)
-    const first = window.setTimeout(idle, 900)
+    // The opening strike, as the face finishes uncovering (mở trống, styles/home.css): tùng, cắc.
+    const first = window.setTimeout(() => { if (seen && !document.hidden) { beat(1.05); setTimeout(() => beat(0.3), 420) } }, 760)
     el.addEventListener("pointermove", move); el.addEventListener("pointerdown", down); el.addEventListener("pointerleave", leave)
     return () => {
       cancelAnimationFrame(raf); clearInterval(timer); clearTimeout(first); ro.disconnect(); io.disconnect(); mo.disconnect()
@@ -102,7 +103,7 @@ export function DrumField({ anchor, className, children }: { /** Selector of the
   }, [anchor])
   return (
     <div ref={box} className={className} style={{ position: "relative", overflow: "hidden" }}>
-      <canvas ref={ref} aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
+      <canvas ref={ref} className="hm-field" aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
       <div style={{ position: "relative" }}>{children}</div>
     </div>
   )

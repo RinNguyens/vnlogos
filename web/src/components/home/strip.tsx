@@ -1,15 +1,9 @@
-// Under the hero: two rails of logos running opposite ways (SenUI Logo Marquee), then the library
-// in numbers, which roll up digit by digit when they come into view (SenUI Number Flow).
-// The rails stop under the pointer or focus; under reduced motion they stand still.
-import { useEffect, useRef, useState } from "react"
+// Under the hero: one rail of logos gliding past (SenUI Logo Marquee), brands of every category
+// with a bank now and then. It stops under the pointer or focus; under reduced motion it stands still.
 import { LogoMarquee } from "@/components/sen/logo-marquee"
-import { NumberFlow } from "@/components/sen/number-flow"
 import { SiteLink } from "@/components/site/site-link"
-import { banks, brands, dishes, type Bank, type Brand } from "@/lib/data"
-import { lines } from "@/lib/lines"
+import { banks, brands, type Bank, type Brand } from "@/lib/data"
 import { useT } from "@/lib/i18n"
-import { cn } from "@/lib/utils"
-import { reducedMotion } from "./section"
 
 type Tag = { kind: "brand"; e: Brand } | { kind: "bank"; e: Bank }
 
@@ -29,80 +23,18 @@ function TagLink({ tag }: { tag: Tag }) {
   )
 }
 
-// One rail of brands across every category; the other mixes banks in with more brands.
-const BRAND_RAIL: Tag[] = brands.filter((_, i) => i % 4 === 0).map((e) => ({ kind: "brand", e }))
+// Every fourth brand, so the rail crosses every category, and a bank after every fifth of them.
 const WITH_BANKS = banks.filter((b) => b.logos.color).slice(0, 18)
-const MIX_RAIL: Tag[] = brands.filter((_, i) => i % 4 === 2).flatMap((e, i): Tag[] => (WITH_BANKS[i] ? [{ kind: "brand", e }, { kind: "bank", e: WITH_BANKS[i] }] : [{ kind: "brand", e }]))
-
-function Rail({ list, rev, label }: { list: Tag[]; rev?: boolean; label: string }) {
-  return (
-    <LogoMarquee direction={rev ? "right" : "left"} speed={1} gap={10} fade={96} dim={1} label={label} className="min-w-0 py-[3px]">
-      {list.map((tag) => <TagLink key={`${tag.kind}:${tag.e.id}`} tag={tag} />)}
-    </LogoMarquee>
-  )
-}
+const RAIL: Tag[] = brands.filter((_, i) => i % 4 === 0).flatMap((e, i): Tag[] => (i % 5 === 4 && WITH_BANKS[(i - 4) / 5] ? [{ kind: "brand", e }, { kind: "bank", e: WITH_BANKS[(i - 4) / 5] }] : [{ kind: "brand", e }]))
 
 export function Strip() {
   const t = useT()
   return (
-    <section className="overflow-hidden pt-11 pb-10 text-center" aria-label={t("Logos in the library", "Logo trong thư viện")}>
-      <p className="mb-5.5 px-4 text-[13.5px] text-muted-foreground">{t("From the phở stall and the corner café to supermarkets, airlines and banks", "Từ quán phở, quán cà phê đầu ngõ đến siêu thị, hãng bay và ngân hàng")}</p>
-      <div id="strip-rails" className="grid gap-2.5">
-        <Rail list={BRAND_RAIL} label={t("Brands", "Thương hiệu")} />
-        <Rail list={MIX_RAIL} rev label={t("Brands and banks", "Thương hiệu và ngân hàng")} />
-      </div>
-    </section>
-  )
-}
-
-// ---- Con số: the library in numbers.
-const CATEGORIES = new Set(brands.map((b) => b.category)).size
-const ALIASES = brands.reduce((n, b) => n + b.aliases.length, 0)
-
-/** The numbers stay put for the prerendered page and under reduced motion; otherwise they start at
- * 0 and roll to their value once the row is in view. */
-function useRollIn<T extends HTMLElement>() {
-  const ref = useRef<T>(null)
-  const [on, setOn] = useState(true)
-  useEffect(() => {
-    const el = ref.current
-    if (!el || reducedMotion() || !("IntersectionObserver" in window)) return
-    if (el.getBoundingClientRect().top < innerHeight * 0.85) return
-    setOn(false)
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); io.disconnect() } }, { threshold: 0.5 })
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-  return [ref, on] as const
-}
-
-export function Stats() {
-  const t = useT()
-  const stats: [number, string, string][] = [
-    [brands.length, t("Brands", "Thương hiệu"), t("food, cafés, shops and apps", "ăn uống, cà phê, cửa hàng, ứng dụng")],
-    [dishes.length, t("Dishes", "Món ăn"), t("drawn for vnlogos", "vẽ riêng cho vnlogos")],
-    [lines.length, t("Line icons", "Line icon"), t("places and culture, 31 provinces", "địa danh và văn hoá, 31 tỉnh")],
-    [banks.length, t("Banks", "Ngân hàng"), t("logos and wordmarks", "logo và logo chữ")],
-    [CATEGORIES, t("Categories", "Nhóm"), t("kinds of shops and services", "loại cửa hàng và dịch vụ")],
-    [ALIASES, t("Statement spellings", "Cách in trên sao kê"), t("aliases the matcher knows", "bí danh bộ so khớp nhận ra")],
-    [0, t("Dependencies", "Thư viện phụ thuộc"), t("in the package", "trong gói")],
-  ]
-  const [ref, on] = useRollIn<HTMLDListElement>()
-  return (
-    <section className="hm-cross relative border-t" aria-label={t("vnlogos in numbers", "vnlogos qua con số")}>
-      <dl ref={ref} className="grid grid-cols-2 gap-px bg-border sm:grid-cols-4 lg:grid-cols-7">
-        {stats.map(([n, label, note], i) => (
-          <div key={i} className={cn("flex flex-col-reverse justify-end gap-1.5 bg-background px-4 py-5 sm:px-5.5 sm:pt-6.5 sm:pb-6", i === stats.length - 1 && "col-span-2 lg:col-span-1")}>
-            <dt className="text-[13px] font-[550] text-secondary-foreground">
-              <span>{label}</span>
-              <small className="block font-mono text-xs leading-snug font-normal text-muted-foreground">{note}</small>
-            </dt>
-            <dd className={cn("text-[clamp(28px,3.2vw,40px)] leading-none font-bold tracking-[-0.04em] tabular-nums", i % 2 === 0 && "text-gold")}>
-              <NumberFlow value={on ? n : 0} format={{ useGrouping: false }} duration={1100 + i * 90} />
-            </dd>
-          </div>
-        ))}
-      </dl>
+    <section className="hm-rail relative overflow-hidden pt-2 pb-9 text-foreground sm:pb-11" aria-label={t("Logos in the library", "Logo trong thư viện")}>
+      <p className="mb-4 px-4 text-center text-[13.5px] text-muted-foreground">{t("From the phở stall and the corner café to supermarkets, airlines and banks", "Từ quán phở, quán cà phê đầu ngõ đến siêu thị, hãng bay và ngân hàng")}</p>
+      <LogoMarquee speed={1} gap={10} fade={96} dim={1} label={t("Brands and banks", "Thương hiệu và ngân hàng")} className="min-w-0 py-[3px]">
+        {RAIL.map((tag) => <TagLink key={`${tag.kind}:${tag.e.id}`} tag={tag} />)}
+      </LogoMarquee>
     </section>
   )
 }

@@ -1,6 +1,6 @@
 # vnlogos for Raycast
 
-Search the [vnlogos](https://vnlogos.com) catalog from Raycast: logos of Vietnamese banks, everyday brands and famous dishes, line icons of places and culture in every province, and logos of programming languages, frameworks and dev tools.
+Search the [vnlogos](https://vnlogos.com) catalog from Raycast: logos of Vietnamese banks, Vietnamese and international brands and famous dishes, line icons of places and culture in every province, and tech and Web3 logos.
 
 ## Search Logos
 
