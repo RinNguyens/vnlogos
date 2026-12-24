@@ -36,7 +36,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="ब्रेडक्रंब"><a href="../">vnlogos</a>/<b>डॉक्स</b></nav>
     <h1>डॉक्स</h1>
-    <p class="intro">{{BANKS}} वियतनामी बैंकों और {{BRANDS}} मर्चेंट ब्रांडों के {{COUNT}} लोगो, साथ में {{DISHES}} वियतनामी व्यंजन, {{LINES}} लाइन आइकन और 1,000 से ज़्यादा टेक लोगो, वेब, iOS, Android और Python के लिए। जो तरीका ठीक लगे वह चुनें।</p>
+    <p class="intro">{{BANKS}} वियतनामी बैंकों और {{BRANDS}} वियतनामी और अंतरराष्ट्रीय ब्रांडों के {{COUNT}} लोगो, साथ में {{DISHES}} वियतनामी व्यंजन, {{LINES}} लाइन आइकन और {{TECH}} टेक लोगो, वेब, iOS, Android और Python के लिए। जो तरीका ठीक लगे वह चुनें।</p>
 
     <h2 id="getting-started">शुरू करें</h2>
     <p>सबसे तेज़ तरीका: अपने React प्रोजेक्ट में किसी लोगो को कंपोनेंट के रूप में जोड़ें।</p>
@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>ईमेल, canvas या PDF के काम के लिए इसके बजाय <code>data:</code> URI import करें। हर लोगो अपना अलग module है, इसलिए bundler सिर्फ़ वही रखता है जो आप import करते हैं।</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note"><code>vnlogos/inline</code> से <code>import *</code> न करें: इससे हर लोगो फ़ाइल आ जाती है, टेक लोगो समेत, लगभग 24 MB।</div>
+    <div class="note"><code>vnlogos/inline</code> से <code>import *</code> न करें: इससे हर लोगो फ़ाइल आ जाती है, टेक लोगो समेत, लगभग 63 MB।</div>
 
     <h2 id="react">React हेल्पर</h2>
     <p>अगर आप कंपोनेंट कॉपी नहीं करना चाहते, तो पैकेज में दो कंपोनेंट हैं जो किसी फ़ोल्डर से फ़ाइलें लोड करते हैं। फ़ाइलें एक बार कॉपी करें, फिर provider को उस फ़ोल्डर की ओर इंगित करें।</p>
@@ -251,7 +251,7 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
 
 &lt;BankMarquee /&gt;
-&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mbb"]} speed={50} /&gt;
 &lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
 
     <h2 id="vue-svelte">Vue और Svelte</h2>
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>समूह slug जैसे <code>languages</code> या <code>databases</code>; <code>techCategories</code> उन्हें उनके नामों के साथ सूचीबद्ध करता है।</td></tr>
         <tr><td><code>hex</code></td><td>ब्रांड रंग, या <code>null</code>।</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>आधिकारिक साइट और ब्रांड गाइडलाइन, जब हों।</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG फ़ाइलें; <code>icon</code> और <code>round</code> (सफ़ेद गोले पर लोगो, 512 × 512) हमेशा होते हैं। जो संस्करण न हो, उसकी जगह रंगीन वाला आता है।</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG फ़ाइलें; <code>icon</code> और <code>round</code> (ब्रांड के रंग के गोले में लोगो, कई रंगों वाले लोगो के लिए सफ़ेद गोला, 512 × 512) हमेशा होते हैं। जो संस्करण न हो, उसकी जगह रंगीन वाला आता है।</td></tr>
       </tbody>
     </table>
     <p>टेक id बैंकों और ब्रांडों के साथ एक ही id space साझा करते हैं, इसलिए Go भाषा <code>golang</code> है (<code>go</code> GO! सुपरमार्केट है)। inline imports में ये <code>tech</code> से शुरू होते हैं: <code>techPython</code>, <code>techGithubMono</code>। Swift में <code>TechLogo("swift")</code> और Kotlin में <code>TechLogo("kotlin")</code> है; Python में <code>get_tech()</code> और <code>tech()</code>। लोगो अपने मालिकों के ट्रेडमार्क हैं और किसी लाइसेंस के साथ नहीं आते; हर मालिक की गाइडलाइन का पालन करें।</p>

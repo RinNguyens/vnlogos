@@ -1,24 +1,24 @@
 # Extra logos · Logo bổ sung
 
-Vector sources for 63 logos of construction, building-material, architecture, furniture, electronics, computer, electronics-retail and telecom companies in Việt Nam, and of the VNPAY e-wallet. The library itself uses the 512 px PNG tiles rendered from these files (`logos/brands/<id>.png`, listed in `data/brands.json`); this folder keeps the full logo and the tile as SVG.
+Vector sources of the brand tiles in `logos/brands/`, of some bank wordmarks and of the tech logos added with them. The library itself uses the 512 px PNG tiles rendered from these files (`logos/brands/<id>.png`, listed in `data/brands.json`); this folder keeps the full logo and the tile as SVG. The sections below follow the order the logos were added in.
 
-Bản vector gốc của 63 logo công ty xây dựng, vật liệu, kiến trúc, nội thất, điện tử, máy tính, chuỗi điện máy, viễn thông và ví điện tử VNPAY. Thư viện dùng ô PNG 512 px render từ các file này (`logos/brands/<id>.png`, có trong `data/brands.json`); thư mục này giữ logo đầy đủ và ô vuông dạng SVG.
+Bản vector gốc của các ô thương hiệu trong `logos/brands/`, một số logo chữ của ngân hàng và các logo công nghệ thêm cùng đợt. Thư viện dùng ô PNG 512 px render từ các file này (`logos/brands/<id>.png`, có trong `data/brands.json`); thư mục này giữ logo đầy đủ và ô vuông dạng SVG. Các phần bên dưới xếp theo thứ tự logo được thêm vào.
 
 ## Files · Tệp
 
 - `logos/<group>/<id>.svg`: the full logo, pure vector, tight viewBox.
 - `logos/<group>/<id>-tile.svg`: a 512×512 tile with 30% rounded corners, like the brand tiles.
-- `sources.json`: every company (81), its MCCs, where the logo came from, and how it was made.
+- `sources.json`: each logo that was drawn or collected for this folder, its MCCs, where the logo came from, and how it was made.
 
 Every file is plain vector: no scripts, no `<style>`, no embedded images, no live text.
 
 ## How they were made · Nguồn
 
 - `source-svg` / `site-inline-svg`: the company's own vector, from Wikimedia Commons, its website or the cover of its official PDF report.
-- `redrawn`: the company only publishes PNG, so the logo was redrawn as vector from the official image (Delta, Central, FECON, Licogi, Hưng Thịnh, CC1, An Phong, VTN, MIA, H&P, Điện Máy HC, Điện Quang).
+- `redrawn`: the company only publishes PNG, so the logo was redrawn as vector from the official image (in the first batch: Delta, Central, FECON, Licogi, Hưng Thịnh, CC1, An Phong, VTN, MIA, H&P, Điện Máy HC, Điện Quang).
 - `logos/ngan-hang/ncb.svg` (`source-svg`): NCB's emblem and white wordmark from the back cover of its 2025 annual report, for a dark ground. The library's `logos/banks/ncb.svg` is the same drawing with the wordmark in NCB's dark blue (#2A3A8E).
 
-6 companies have `"status": "not_found"` and no file: Sông Đà, Viglacera, Prime and the architecture studios 1+1>2, Hồ Khuê and Sanuki Daisuke. They only publish small or complex PNGs, or their sites could not be reached, and no logo was invented for them.
+Entries with `"status": "not_found"` have no official vector. Most keep a PNG tile from the App Store icon or the brand's site, as their notes say. Six show only a letter tile: Sông Đà, Viglacera, Prime and the architecture studios 1+1>2, Hồ Khuê and Sanuki Daisuke. They only publish small or complex PNGs, or their sites could not be reached, and no logo was invented for them.
 
 Each logo is a trademark of its owner; see [TRADEMARKS.md](../TRADEMARKS.md).
 

@@ -176,7 +176,7 @@ function MarqueeRow({ list, speed, reverse, height, gap, mono, color, baseUrl })
  * It stops while the pointer is over it, and stands still under prefers-reduced-motion.
  * `speed` is px per second. `mono` draws the logos in one colour (currentColor, or `color`)
  * and leaves out the banks whose logo cannot be drawn that way.
- * <BankMarquee />  ·  <BankMarquee banks={["vcb", "tcb", "mb"]} rows={2} mono />
+ * <BankMarquee />  ·  <BankMarquee banks={["vcb", "tcb", "mbb"]} rows={2} mono />
  */
 export function BankMarquee({
   banks: only, speed = 40, direction = "left", rows = 1, mono = false, color, height = 28, gap = 56,

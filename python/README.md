@@ -61,9 +61,9 @@ df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"
 
 Dictionary keys match the shared catalog, including `notWith` and `provinceName`. The package is
 typed: `Brand`, `Bank`, `Dish`, `Line`, `Tech`, `TechCategory` and `LogoFile` are `TypedDict`s, so editors and type checkers
-know the keys. Bank variants are `color` and `mono`, with `color` as the fallback. Dish variants are
-`icon` and `seal`, with `icon` as the fallback. Tech variants are `icon`, `mono` and `dark`, with `icon`
-as the fallback. Brands and line icons have one file each.
+know the keys. Bank variants are `color`, `mono` and `round`, with `color` as the fallback. Dish variants are
+`icon` and `seal`, with `icon` as the fallback. Tech variants are `icon`, `mono`, `dark` and
+`round`, with `icon` as the fallback. Brands and line icons have one file each.
 
 Merchant matching ignores case and Vietnamese accents. It checks whole words, picks the earliest match,
 and breaks ties with the longest alias. It also accepts compact spellings that span the full input.
