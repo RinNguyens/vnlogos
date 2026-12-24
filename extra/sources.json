@@ -10674,5 +10674,89 @@
     "group": "Tài chính & đầu tư",
     "status": "not_found",
     "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:NASDAQ_Logo.svg"
+  },
+  {
+    "id": "pfizer",
+    "name": "Pfizer",
+    "group": "Y tế & dược",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Pfizer_(2021).svg"
+  },
+  {
+    "id": "astrazeneca",
+    "name": "AstraZeneca",
+    "group": "Y tế & dược",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Astrazeneca_text_logo.svg"
+  },
+  {
+    "id": "bayer",
+    "name": "Bayer",
+    "group": "Y tế & dược",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Logo_Bayer.svg"
+  },
+  {
+    "id": "novartis",
+    "name": "Novartis",
+    "group": "Y tế & dược",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Novartis-Logo-2023.svg"
+  },
+  {
+    "id": "gsk",
+    "name": "GSK",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.gsk.com/nuxtassets/icons/gsk-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/gsk.svg",
+      "tile": "logos/y-te/gsk-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "merck",
+    "name": "Merck & Co.",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.merck.com/wp-content/uploads/sites/124/2025/08/site-logo.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/merck.svg",
+      "tile": "logos/y-te/merck-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
+  },
+  {
+    "id": "johnson-and-johnson",
+    "name": "Johnson & Johnson",
+    "group": "Y tế & dược",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:JNJ_Logo_New.svg"
+  },
+  {
+    "id": "abbott",
+    "name": "Abbott",
+    "group": "Y tế & dược",
+    "status": "not_found",
+    "notes": "No vector kept here. The library tile is made from the 960 px thumbnail of the Commons file https://commons.wikimedia.org/wiki/File:Abbott_Laboratories_2025_logo.svg"
+  },
+  {
+    "id": "who",
+    "name": "World Health Organization",
+    "group": "Y tế & dược",
+    "status": "ok",
+    "method": "source-svg",
+    "source": "https://www.who.int/ResourcePackages/WHO/assets/dist/images/logos/en/h-logo-blue.svg",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/y-te/who.svg",
+      "tile": "logos/y-te/who-tile.svg"
+    },
+    "notes": "The SVG on the brand's own site, cleaned (SVGO, ids prefixed with the id, styles as attributes, viewBox fitted with a 4% margin); shapes and colours as in the file. Tile: the logo on white."
   }
 ]

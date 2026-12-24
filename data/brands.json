@@ -9858,5 +9858,110 @@
     "category": "Finance & investing",
     "global": true,
     "website": "https://www.nasdaq.com/"
+  },
+  {
+    "id": "pfizer",
+    "name": "Pfizer",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#2B01BE",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.pfizer.com/"
+  },
+  {
+    "id": "astrazeneca",
+    "name": "AstraZeneca",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#8A0051",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.astrazeneca.com/"
+  },
+  {
+    "id": "bayer",
+    "name": "Bayer",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#10384F",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://bayer.com/"
+  },
+  {
+    "id": "novartis",
+    "name": "Novartis",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#0460A9",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.novartis.com/"
+  },
+  {
+    "id": "gsk",
+    "name": "GSK",
+    "mark": "GSK",
+    "background": "#FFFFFF",
+    "foreground": "#F36633",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.gsk.com/"
+  },
+  {
+    "id": "merck",
+    "name": "Merck & Co.",
+    "mark": "MC",
+    "background": "#FFFFFF",
+    "foreground": "#007A73",
+    "aliases": [
+      "msd"
+    ],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.merck.com/"
+  },
+  {
+    "id": "johnson-and-johnson",
+    "name": "Johnson & Johnson",
+    "mark": "JJ",
+    "background": "#FFFFFF",
+    "foreground": "#EB1700",
+    "aliases": [
+      "j&j"
+    ],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.jnj.com/"
+  },
+  {
+    "id": "abbott",
+    "name": "Abbott",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#000075",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://abbott.com/"
+  },
+  {
+    "id": "who",
+    "name": "World Health Organization",
+    "mark": "WH",
+    "background": "#FFFFFF",
+    "foreground": "#0093D5",
+    "aliases": [
+      "to chuc y te the gioi"
+    ],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.who.int/"
   }
 ]
