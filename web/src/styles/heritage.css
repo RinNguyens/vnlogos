@@ -77,3 +77,30 @@ html:not(.dark) .ds-faint { opacity: .34; }
   [class*="ds-"], [class*="ds-"] *, [class*="ds-"]::after { animation: none !important; transition: none !important; }
   .ds-draw { stroke-dashoffset: 0; }
 }
+
+/* The explorer and the packs of /heritage/ (web/src/components/heritage/). A tray, its tiles and the
+   picture in the viewer come in each time something else is picked; React gives each a new key, so
+   one keyframe does. --d staggers the tiles. */
+.hx-in { animation: hx-in .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
+.hx-show { animation: hx-in .38s cubic-bezier(.2, .8, .2, 1) both; }
+.hx-stamp { animation: hx-stamp .38s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hx-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+@keyframes hx-stamp { from { opacity: 0; transform: scale(1.25) rotate(-9deg); } }
+
+.hx-list { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; overscroll-behavior: contain; }
+/* A drawing or a seal as a button: the picked one wears an ink outline. */
+.hx-tile { display: block; transition: transform .28s cubic-bezier(.34, 1.56, .64, 1); outline: 2px solid transparent; outline-offset: 3px; }
+.hx-tile[aria-pressed="true"] { outline-color: var(--foreground); }
+.hx-pack { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+@media (hover: hover) {
+  .hx-tile:hover { transform: translateY(-4px) rotate(-2deg); }
+  .hx-seal:hover { transform: rotate(-8deg) scale(1.06); }
+  .hx-pack:hover { transform: translateY(-4px); }
+}
+/* Squared paper under the picture in the viewer. */
+.hx-stage { background-color: var(--background); background-image: linear-gradient(var(--muted) 1px, transparent 1px), linear-gradient(90deg, var(--muted) 1px, transparent 1px); background-size: 20px 20px; background-position: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="hx-"] { animation: none !important; transition: none !important; }
+  .hx-tile:hover, .hx-pack:hover { transform: none; }
+}

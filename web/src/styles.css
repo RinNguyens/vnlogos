@@ -94,10 +94,10 @@
     --secondary-foreground: #33302b;
     --muted: #e9e6df;
     --muted-foreground: #625e57;
-    --accent: #e5e2da;
+    --accent: #dfdbd2;
     --accent-foreground: #171717;
     --destructive: #c0321f;
-    --border: #dfdbd2;
+    --border: #dcd7cd;
     --input: #cfc9be;
     --ring: #171717;
     --chart-1: #2a78d6;
@@ -113,7 +113,7 @@
     --sidebar-primary-foreground: #ffffff;
     --sidebar-accent: #e9e6df;
     --sidebar-accent-foreground: #171717;
-    --sidebar-border: #dfdbd2;
+    --sidebar-border: #dcd7cd;
     --sidebar-ring: #171717;
     /* vnlogos extras */
     --gold: #57534a;

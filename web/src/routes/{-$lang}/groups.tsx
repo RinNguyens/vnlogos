@@ -1,10 +1,12 @@
 // /groups/: every ecosystem in data/groups.json, a parent company with a few of the logos under it,
-// each opening its own page: the Vietnamese groups and banks (/group/<id>/), then the tech companies,
-// Google, Microsoft… (#tech, /tech/group/<id>/).
+// each opening its own page: the Vietnamese groups and banks (/group/<id>/), the tech companies,
+// Google, Microsoft… (#tech, /tech/group/<id>/), then the international groups (#global). Each set is
+// a tray, each ecosystem a card on it.
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
+import { groupSets, kindName, shortName, type GroupKind } from "@/components/group/kinds"
+import { Mark } from "@/components/group/mark"
 import { FRAME, PageHead } from "@/components/logo/parts"
-import { LogoArt } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { SITE, groupHref, groupIds, groups, memberCount, memberOf, parentOf, techGroups, viGroups, type Group } from "@/lib/data"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
@@ -44,28 +46,46 @@ export const Route = createFileRoute("/{-$lang}/groups")({
 /** One group: its parent, how many logos it holds and the first few of them. */
 function GroupCard({ g }: { g: Group }) {
   const t = useT()
-  const parent = parentOf(g)
-  const some = groupIds(g).slice(1, 9)
+  const n = memberCount(g)
+  const some = groupIds(g).slice(1, 7)
   return (
-    <SiteLink to={groupHref(g)} className="group flex flex-col gap-4 rounded-2xl border bg-card p-5 outline-none hover:border-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+    <SiteLink to={groupHref(g)}
+      className="group tray-card flex min-w-0 flex-col gap-3.5 p-3.5 transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] outline-none hover:-translate-y-[3px] focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <span className="flex items-center gap-3">
-        <span className="lc-stage !h-14 !w-14 shrink-0 rounded-xl [&_.lc-plate]:h-10 [&_.lc-plate]:w-12 [&_.lc-plate]:rounded-lg [&_.lc-plate]:px-1 [&_.lc-sq]:size-12 [&_.lc-sq]:rounded-xl"><LogoArt entry={parent} /></span>
+        <Mark entry={parentOf(g)} className="!size-12 shadow-[0_0_0_1px_var(--border)]" />
         <span className="min-w-0 flex-1">
-          <span className="block text-[18px] font-semibold tracking-[-0.02em]">{parent.name}</span>
-          <span className="block text-[13px] text-muted-foreground">{g.tech ? t(`${memberCount(g)} products and brands`, `${memberCount(g)} sản phẩm và thương hiệu`) : t(`${memberCount(g)} companies and brands`, `${memberCount(g)} công ty và thương hiệu`)}</span>
+          <span className="block truncate text-[15px] leading-[21px] font-bold">{shortName(g)}</span>
+          <span className="block truncate text-[13px] leading-[18px] font-medium text-muted-foreground">{g.tech ? t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`) : t(`${n} companies and brands`, `${n} công ty và thương hiệu`)}</span>
         </span>
-        <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true" />
+        <ArrowRightIcon className="size-4 flex-none text-muted-foreground transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-foreground" aria-hidden="true" />
       </span>
-      <span className="flex flex-wrap gap-2" aria-hidden="true">
-        {some.map((id) => (
-          <span key={id} className="lc-stage !h-11 !w-11 rounded-lg [&_.lc-plate]:h-8 [&_.lc-plate]:w-10 [&_.lc-plate]:rounded-md [&_.lc-plate]:px-1 [&_.lc-sq]:size-9 [&_.lc-sq]:rounded-lg"><LogoArt entry={memberOf(id)} /></span>
-        ))}
+      <span className="flex items-center gap-1" aria-hidden="true">
+        {some.map((id) => <Mark key={id} entry={memberOf(id)} className="!size-7 shadow-[0_0_0_1px_var(--border)]" />)}
+        {n > some.length && <span className="ml-1 text-[13px] font-semibold text-muted-foreground tabular-nums">+{n - some.length}</span>}
       </span>
     </SiteLink>
   )
 }
 
-const grid = "grid gap-3 px-4 sm:grid-cols-2 sm:px-8 2xl:px-12 2xl:grid-cols-3"
+/** One set of ecosystems: its name and how many, a line about it, and its cards on a tray. */
+function GroupSet({ kind, list }: { kind: GroupKind; list: Group[] }) {
+  const t = useT()
+  const about = kind === "tech"
+    ? t("Google, Microsoft, Amazon and the other tech companies whose logos are in the Tech set, with their products and the companies they bought.", "Google, Microsoft, Amazon và các hãng công nghệ khác có logo trong bộ Công nghệ, cùng sản phẩm và những công ty họ đã mua.")
+    : kind === "global" ? t("International groups whose brands are sold in Vietnam, with the brands they own.", "Các tập đoàn quốc tế có thương hiệu bán ở Việt Nam, cùng những thương hiệu họ sở hữu.")
+    : null
+  return (
+    <section id={kind === "vn" ? undefined : kind} className="scroll-mt-20 px-4 pt-10 first-of-type:pt-0 sm:px-8 2xl:px-12" aria-labelledby={`h-${kind}`}>
+      <div className="mb-3.5 px-1">
+        <h2 id={`h-${kind}`} className="text-[20px] leading-[26px] font-bold tracking-[-.3px]">
+          {kindName(t, kind)} <span className="ml-1 text-[13px] font-medium tracking-normal text-muted-foreground tabular-nums">{list.length}</span>
+        </h2>
+        {about && <p className="mt-1.5 max-w-[44em] text-[14px] leading-[21px] text-muted-foreground text-pretty">{about}</p>}
+      </div>
+      <div className="tray grid grid-cols-[repeat(auto-fill,minmax(min(280px,100%),1fr))] gap-2">{list.map((g) => <GroupCard key={g.id} g={g} />)}</div>
+    </section>
+  )
+}
 
 function GroupsPage() {
   const t = useT()
@@ -74,23 +94,8 @@ function GroupsPage() {
     <main id="main" className={FRAME}>
       <PageHead back="#logos" crumbs={[[t("Logos", "Logo"), "#logos"], [w.h1, ""]]} title={w.h1}
         desc={t("A group and the companies and brands it owns, side by side: what is in each ecosystem, with every logo ready to download.", "Một tập đoàn và các công ty, thương hiệu nó sở hữu, đặt cạnh nhau: hệ sinh thái gồm những gì, logo nào cũng tải về được.")} />
-      <section className={grid} aria-label={t("Vietnamese groups", "Tập đoàn Việt Nam")}>
-        {viGroups.map((g) => <GroupCard key={g.id} g={g} />)}
-      </section>
-      {techGroups.length > 0 && (
-        <section id="tech" className="scroll-mt-20 pt-14 pb-12 md:pb-16" aria-labelledby="h-tech">
-          <div className="mb-5 px-4 sm:px-8 2xl:px-12">
-            <h2 id="h-tech" className="text-[clamp(22px,2.4vw,28px)] font-semibold tracking-[-0.03em]">
-              {t("Tech companies", "Hãng công nghệ")} <span className="ml-1 text-[14px] font-normal tracking-normal text-muted-foreground">{techGroups.length}</span>
-            </h2>
-            <p className="mt-1.5 max-w-[44em] text-[14px] text-muted-foreground">
-              {t("Google, Microsoft, Amazon and the other tech companies whose logos are in the Tech set, with their products and the companies they bought.", "Google, Microsoft, Amazon và các hãng công nghệ khác có logo trong bộ Công nghệ, cùng sản phẩm và những công ty họ đã mua.")}
-            </p>
-          </div>
-          <div className={grid}>{techGroups.map((g) => <GroupCard key={g.id} g={g} />)}</div>
-        </section>
-      )}
-      {techGroups.length === 0 && <div className="pb-12 md:pb-16" />}
+      {groupSets.map((s) => <GroupSet key={s.kind} kind={s.kind} list={s.groups} />)}
+      <div className="pb-12 md:pb-16" />
     </main>
   )
 }

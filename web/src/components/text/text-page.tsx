@@ -1,10 +1,12 @@
-// Legal, license, privacy and contributing: one layout, as textPage() in the old site.mjs.
+// Legal, privacy and contributing: one layout, the text in the shell Docs uses. The license has its
+// own page (license-page.tsx) and takes its head() from here.
 import { DocShell } from "@/components/text/doc-shell"
 import { Prose } from "@/components/text/prose"
 import { PAGES, textPage, updatedIn, type Slug } from "@/content/text-pages"
 import { REPO } from "@/lib/data"
-import { href, toLang, tFor, useLang, type Lang } from "@/lib/i18n"
+import { href, toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
+import { cn } from "@/lib/utils"
 
 /** head() for a text page route. */
 export function textHead(slug: Slug) {
@@ -15,24 +17,33 @@ export function textHead(slug: Slug) {
   }
 }
 
+/** On a page in a dictionary language: the English version is the one that applies. */
+export function TranslationNote({ slug, className }: { slug: Slug; className?: string }) {
+  const t = useT()
+  return (
+    <p className={cn("max-w-[74ch] rounded-[20px] bg-card px-[18px] py-3.5 text-[14.5px] leading-[23px] text-muted-foreground", className)}>
+      {t(<>This page is a translation. Where it differs from the <a href={href("en", `${slug}/`)} lang="en" className="underline underline-offset-2">English version</a>, the English version applies.</>,
+        <>Trang này là bản dịch. Chỗ nào khác với <a href={href("en", `${slug}/`)} lang="en" className="underline underline-offset-2">bản tiếng Anh</a> thì theo bản tiếng Anh.</>)}
+    </p>
+  )
+}
+
 export function TextPage({ slug }: { slug: Slug }) {
   const lang = useLang()
   const t = tFor(lang)
   const p = textPage(lang, slug)
   return (
     <DocShell
-      sideLabel={t("Pages", "Các trang")} toggle={p.title} crumbs={t("Breadcrumb", "Đường dẫn")} tocLabel={t("On this page", "Trong trang này")}
+      sideLabel={t("Pages", "Các trang")} crumbs={t("Breadcrumb", "Đường dẫn")}
       groups={[
         { title: t("Legal and project", "Pháp lý và dự án"), links: PAGES.map(([s, name]) => ({ text: t(name.en, name.vi), to: `${s}/`, current: s === slug })) },
+        { title: t("On this page", "Trong trang này"), wide: true, links: p.heads.map((h) => ({ text: h.text, hash: h.id })) },
         { title: t("Elsewhere", "Nơi khác"), links: [{ text: t("Docs", "Tài liệu"), to: "docs/" }, { text: "GitHub", ext: REPO }] },
       ]}
-      title={p.title} intro={p.intro} updated={`${t("Last updated", "Cập nhật lần cuối")} ${updatedIn(lang)}`} heads={p.heads}
+      title={p.title} intro={p.intro} updated={`${t("Last updated", "Cập nhật lần cuối")} ${updatedIn(lang)}`}
     >
       {lang !== "en" && lang !== "vi" && slug !== "contributing" && (
-        <p className="mb-8 rounded-lg border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
-          {t(<>This page is a translation. Where it differs from the <a href={href("en", `${slug}/`)} lang="en" className="underline underline-offset-2">English version</a>, the English version applies.</>,
-            <>Trang này là bản dịch. Chỗ nào khác với <a href={href("en", `${slug}/`)} lang="en" className="underline underline-offset-2">bản tiếng Anh</a> thì theo bản tiếng Anh.</>)}
-        </p>
+        <TranslationNote slug={slug} className="mb-8" />
       )}
       <Prose parts={p.parts} />
     </DocShell>

@@ -1,27 +1,27 @@
 // A page per tech logo: /tech/<id>/ for every language, framework and dev tool in the Công nghệ set,
-// in the layout every logo page shares (components/logo/detail.tsx). Preview each version (colour,
-// one colour, for dark backgrounds) on four grounds, the facts, the code to use it (npx vnlogos add,
-// the package's <TechLogo>, Vue, Svelte, Swift, Kotlin, shadcn, a CDN link), the SVG source, PNG at
-// fixed sizes, and other logos from the same group. Back links go to the Công nghệ tab of /logos/.
+// in the layout every logo page shares (components/logo/detail.tsx). On the stage each version
+// (as it is or round; in colour, one colour, or for dark backgrounds) on four grounds; beside it the
+// facts, the code to use it (npx vnlogos add, the package's <TechLogo>, Vue, Svelte, Swift, Kotlin,
+// shadcn, a CDN link), PNG at fixed sizes and the SVG source; under both, other logos from the same
+// group. Back links go to the Công nghệ tab of /logos/.
 // A logo in a tech company's ecosystem (Gmail in Google's) shows the Family chip that opens it.
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { ArrowUpRightIcon, CopyIcon, DownloadIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { CodeTabs } from "@/components/site/code"
+import { ArrowUpRightIcon, DownloadIcon, InfoIcon } from "lucide-react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { AboutPanel, DetailShell, FileRow, HowToUse, MetaChip, MetaId, Near, Panel, PngExport, Rows, Stage, VariantPicker, useLine } from "@/components/logo/detail"
-import { CanvasTools, Mini, Note, ReportLogo, SideCta, SvgSource, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
+import { CopyLabel, DOTTED, HexCopy, TRAY_BUTTON } from "@/components/logo/controls"
+import { AboutPanel, DetailShell, FileRow, HowToUse, Near, Panel, PngExport, Rows, Stage, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
+import { Mini, Note, ReportLogo, Seg, SideCta, SvgSource, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { FamilyChip } from "@/components/logo/family"
 import { CDN, SHADCN, VERSION, banks, brands, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf } from "@/lib/data"
-import { count, fileText } from "@/lib/actions"
+import { count, downloadClick, fileText } from "@/lib/actions"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 import { techById, techCatCount, techCatName, techs } from "@/lib/tech"
-import { techCatHref, techUrl, type Tech, type TechVariant } from "@/lib/tech-file"
+import { techCatHref, techFile, techUrl, type Tech, type TechVariant } from "@/lib/tech-file"
 
 /** `groups`: its groups' names, from the loader (the head can't reach @/lib/tech, see below). */
 function descOf(lang: Lang, l: Tech, groups: string) {
@@ -97,15 +97,23 @@ function TechPage({ l }: { l: Tech }) {
   // Its ecosystem, the one it heads first (Google's page is Google's, Gmail's is Google's too).
   const eco = groupsOf(id).at(0)
   const groupHref = `${tab}?cat=${first}`
-  const infoRows: [ReactNode, ReactNode][] = [
-    [t("Category", "Danh mục"), <span className="flex flex-wrap justify-end gap-1.5">{l.categories.map((c) => <Mini key={c} to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</Mini>)}</span>],
-    ...(eco ? [[t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>] as [ReactNode, ReactNode]] : []),
-    [t("License", "Giấy phép"), <SiteLink to="legal/" className="hover:underline hover:underline-offset-3">{t("Trademark", "Nhãn hiệu")}</SiteLink>],
+  const outLink = (url: string) => <a href={url} rel="noopener" target="_blank" className={cn(DOTTED, "inline-flex items-center gap-1")}>{siteLabel(url)} <ArrowUpRightIcon className="size-[13px] flex-none" aria-hidden="true" /></a>
+  const infoRows = ([
+    ["ID", <code className="font-mono text-[13px] font-medium">{l.id}</code>],
+    [t("Category", "Danh mục"), <>{l.categories.map((c, i) => <span key={c}><Mini to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</Mini>{i < l.categories.length - 1 && ","}</span>)}</>],
+    eco && [t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>],
+    hex && [t("Colour", "Màu"), <HexCopy hex={hex} id={id} />],
+    l.aliases.length > 0 && [t("Other names", "Tên khác"), l.aliases.join(", ")],
+    l.website && [t("Website", "Trang chủ"), outLink(l.website)],
+    l.guidelines && [t("Brand guidelines", "Hướng dẫn thương hiệu"), outLink(l.guidelines)],
+    [t("Formats", "Định dạng"), "SVG, PNG"],
+    [t("License", "Giấy phép"), <SiteLink to="legal/" className={DOTTED}>{t("Trademark", "Nhãn hiệu")}</SiteLink>],
     [t("Variants", "Biến thể"), String(variants.length)],
-  ]
-  const linkRows: [ReactNode, ReactNode][] = l.guidelines
-    ? [[t("Brand guidelines", "Hướng dẫn thương hiệu"), <a href={l.guidelines} rel="noopener" target="_blank" className="inline-flex items-center gap-[5px] hover:underline hover:underline-offset-3">{siteLabel(l.guidelines)} <ArrowUpRightIcon className="size-[13px]" /></a>]]
-    : []
+  ].filter(Boolean)) as [ReactNode, ReactNode][]
+  // The switch on the stage picks the shape; the one under it, the version's colours (always the default shape).
+  const shape: TechVariant = v === "round" ? "round" : "icon"
+  const shapes = variants.filter(([k]) => k === "icon" || k === "round")
+  const inks: [TechVariant, string][] = [["icon", t("Colour", "Màu gốc")], ...variants.filter(([k]) => k === "mono" || k === "dark")]
 
   const name = componentName(l.id)
   const ink = "#ffffff"
@@ -115,63 +123,51 @@ function TechPage({ l }: { l: Tech }) {
   const usage = `import { ${name} } from "@/components/logos/${l.id}";\n\n${own.map((u) => `<${[name, ...u.map(([k, x]) => (typeof x === "number" ? `${k}={${x}}` : `${k}="${x}"`))].join(" ")} />`).join("\n")}`
   const pkgUse = `import { getTech } from "vnlogos";\nimport { TechLogo } from "vnlogos/react";\nimport logo from "vnlogos/tech/${l.id}.svg";\n\ngetTech("${l.id}");\n<TechLogo tech="${l.id}" size={48} />${l.mono ? `\n<TechLogo tech="${l.id}" variant="mono" color="${ink}" />` : ""}`
   const html = `<img src="${CDN}/logos/tech/${l.id}.svg"\n     width="48" height="48" alt="${l.name}">`
-  const panes = [
+  const panes: UsePane[] = [
     { tab: "React", code: usage },
     ...frameworkPanes(t, { add: l.id, name, own, pkg: ["TechLogo", [[["tech", l.id], ["size", 48]]]] }),
     ...nativePanes(t, { view: "TechLogo", id: l.id, version: VERSION, uses: [[["size", "dp", 48]], ...(l.mono ? [[["variant", "variant", "TechLogoVariant.Mono"], ["color", "color", ink]] as NativeArg[]] : [])] }),
     { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${l.id}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${l.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${l.id}</code>.`)} /> },
-    { tab: t("Package", "Gói npm"), code: pkgUse },
+    { tab: t("Package", "Gói npm"), code: pkgUse, mark: "npm", install: true },
     { tab: "HTML", code: html },
     { tab: "Markdown", code: `![${l.name}](${CDN}/logos/tech/${l.id}.svg)` },
   ]
   const savePngAt = (n: number) => savePng({ src: file }, `${l.id}${v === "icon" ? "" : `-${v}`}-${n}.png`, n, id)
 
   // The art of a version: the colour file, the one-colour one as a mask in ink, the dark one on black.
-  const artOf = (k: TechVariant, small?: boolean) => k === "round"
-    ? <img className={small ? "size-[46px]" : "lg-tech lg-tech-round"} src={techUrl(l, "round")} alt={small ? "" : t(`${l.name} round logo`, `Logo tròn ${l.name}`)} width={small ? 46 : 200} height={small ? 46 : 200} />
-    : k === "mono"
-    ? <i className={cn("mask-art block", small ? "size-[40px] text-foreground" : "lg-tech lg-tech-mask")} style={maskVar(techUrl(l, "mono"))} role={small ? undefined : "img"} aria-label={small ? undefined : t(`${l.name} logo in one colour`, `Logo ${l.name} một màu`)} />
-    : <img className={small ? "size-[40px] object-contain" : "lg-tech"} src={techUrl(l, k)} alt={small ? "" : t(`${l.name} logo`, `Logo ${l.name}`)} width={small ? 40 : 200} height={small ? 40 : 200} />
+  const art = v === "round"
+    ? <img className="lg-tech lg-tech-round" src={techUrl(l, "round")} alt={t(`${l.name} round logo`, `Logo tròn ${l.name}`)} width={200} height={200} />
+    : v === "mono"
+    ? <i className="mask-art lg-tech lg-tech-mask block" style={maskVar(techUrl(l, "mono"))} role="img" aria-label={t(`${l.name} logo in one colour`, `Logo ${l.name} một màu`)} />
+    : <img className="lg-tech" src={techUrl(l, v)} alt={t(`${l.name} logo`, `Logo ${l.name}`)} width={200} height={200} />
   const near: Entry[] = techs.filter((x) => x.id !== l.id && x.categories.includes(first)).slice(0, 12).map((x) => ({ kind: "tech", e: x }))
 
   return (
     <DetailShell
       back={[[t("Tech", "Công nghệ"), tab], [techCatName(lang, first), groupHref]]}
-      title={l.name} desc={descOf(lang, l, groups)} website={l.website}
-      meta={<>{eco && <FamilyChip group={eco} current={id} />}<MetaId>{l.id}</MetaId>{l.categories.map((c) => <MetaChip key={c} to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</MetaChip>)}</>}
-      actions={<>
-        <Button variant="outline" className="h-10 gap-2 px-3.5" onClick={copyNow}><CopyIcon />{t("Copy SVG", "Chép SVG")}</Button>
-        <Button asChild className="h-10 gap-2 px-4">
-          <a href={file} download={file.split("/").pop()} onClick={() => count("download", id)}><DownloadIcon />{t("Download SVG", "Tải SVG")}</a>
-        </Button>
-      </>}
+      title={l.name} desc={descOf(lang, l, groups)}
+      meta={eco && <FamilyChip group={eco} current={id} />}
       stage={
-        <Stage id={id} brand={brand} hex={hex} bg={bg} setBg={setBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")}
-          tools={<CanvasTools name={l.name} id={id} svg={() => fileText(file)} cdnFile={src.replace(/^logos\//, "")} download={file} />}>
-          <span key={v} className="lgx-in grid size-full place-items-center">{artOf(v)}</span>
+        <Stage brand={brand} bg={bg} setBg={setBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")} note="SVG"
+          switcher={<VariantPicker label={t("Variant", "Phiên bản")} value={shape} onChange={setV} variants={shapes.map(([key, label]) => ({ key, label }))} />}
+          aside={inks.length > 1 && <Seg bare size="lg" label={t("Colour", "Màu")} value={v === "mono" || v === "dark" ? v : "icon"} onChange={(k) => setV(k === "icon" ? shape : k)} options={inks} />}>
+          <span key={v} className="lgx-in grid size-full place-items-center">{art}</span>
         </Stage>
       }
       side={<>
-        <Panel pad={false}><Rows rows={infoRows} /></Panel>
-        {linkRows.length > 0 && <Panel pad={false}><Rows rows={linkRows} /></Panel>}
+        <Panel pad={false} title={t("Information", "Thông tin")} icon={<InfoIcon aria-hidden="true" />}><Rows rows={infoRows} /></Panel>
+        <HowToUse id={id} add={`add ${l.id}`} cdn={`${CDN}${techFile(l, v)}`} panes={panes} />
+        <section aria-label={t("Download", "Tải về")} className="rounded-[26px] bg-muted p-2">
+          <PngExport onSave={savePngAt} variant={v === "icon" ? undefined : variants.find(([k]) => k === v)?.[1]}>
+            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className="flex-[1_1_auto]" />
+            <a className={cn(TRAY_BUTTON, "flex-[1_1_auto]")} href={file} download={file.split("/").pop()} onClick={(e) => { downloadClick(e, file.split("/").pop()!); count("download", id) }}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
+          </PngExport>
+          <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
+        </section>
+        <SvgSource className="h-[300px] min-h-0 md:h-[320px] md:min-h-0" id={id} src={src} text={text} onCopy={() => { void copyNow() }} />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a language, framework or tool and we will add it.", "Yêu cầu một ngôn ngữ, framework hay công cụ, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
         <ReportLogo id={`tech/${l.id}`} name={l.name} />
       </>}>
-      {variants.length > 1 && (
-        <Panel className="lgx-reveal" title={t("Variants", "Biến thể")}>
-          <VariantPicker label={t("Variant", "Phiên bản")} value={v} onChange={setV}
-            variants={variants.map(([k, label]) => ({ key: k, label, art: <span className={cn("grid size-full place-items-center", k === "dark" ? "bg-[#0c0c0e]" : "bg-white", k === "mono" && "text-[#111]")}>{artOf(k, true)}</span> }))} />
-        </Panel>
-      )}
-      <HowToUse add={`add ${l.id}`} cdn={`${CDN}/logos/tech/${l.id}.svg`} />
-      <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
-        <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={panes} />
-        <SvgSource id={id} src={src} text={text} onCopy={copyNow} />
-      </div>
-      <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={<span className="text-[12px] text-muted-foreground">{variants.find(([k]) => k === v)?.[1]}</span>}>
-        <PngExport onSave={savePngAt} preview={<img src={file} alt="" className="size-full object-contain" />} />
-        <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
-      </Panel>
       {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={groupIds(eco).filter((x) => x !== id).slice(0, 12).map(memberOf)} />}
       <Near title={t(`More in ${techCatName(lang, first)}`, `Thêm trong ${techCatName(lang, first)}`)} more={t(`All ${techCatCount.get(first)}`, `Cả ${techCatCount.get(first)} logo`)} to={groupHref} list={near} />
       <AboutPanel title={t(`About the ${l.name} logo`, `Về logo ${l.name}`)} use={useLine(t, l.id)} note={t(

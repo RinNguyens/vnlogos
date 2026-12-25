@@ -1,12 +1,12 @@
-// The page around the catalogue: head (title, description, structured data), title, numbers,
-// a wall of drifting tiles and the three tabs. No breadcrumb: the tabs say where you are.
+// The page around the catalogue: head (title, description, structured data), then a short top with
+// the title, a line about the tab, the three tabs in a tray and its numbers. No breadcrumb: the tabs
+// say where you are.
 // /logos/, /logos/global/ and /logos/tech/ are this page with a different tab and its data.
 import { FRAME } from "@/components/logo/parts"
 import { entryHref } from "@/components/site/logo-card"
 import { SITE, banks, brands, site } from "@/lib/data"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo, pageUrl } from "@/lib/seo"
-import { techUrl } from "@/lib/tech-file"
 import { Catalog, TAB_PATH, Tabs, tabCount, type Tab, type TabData } from "./catalog"
 
 const vn = brands.filter((b) => !b.global)
@@ -66,39 +66,6 @@ export function logosHead(lang: Lang, tab: Tab, data: TabData) {
   })
 }
 
-/** Tiles for the hero wall: every logo of the tab has a turn, spread over the columns. */
-const COLS = 6, PER = 8
-type Tile = { src: string; bg?: string }
-function wallOf(data: TabData): Tile[][] {
-  const list = data.cards.flatMap((c): Tile[] => c.entry.kind === "brand" ? (c.entry.e.background ? [{ src: `/thumbs/brands/${c.entry.e.id}.png`, bg: c.entry.e.background }] : [])
-    : c.entry.kind === "tech" && !c.entry.e.dark ? [{ src: techUrl(c.entry.e) }] : [])
-  const step = Math.max(1, Math.floor(list.length / (COLS * PER)))
-  const picked = list.filter((_, i) => i % step === 0).slice(0, COLS * PER)
-  return Array.from({ length: COLS }, (_, c) => picked.filter((__, i) => i % COLS === c))
-}
-const WALLS = new WeakMap<TabData, Tile[][]>()
-
-/** A tilted wall of the tab's tiles, its columns drifting up and down. Decoration only: every logo is in the grid below. */
-function LogoWall({ data }: { data: TabData }) {
-  let wall = WALLS.get(data)
-  if (!wall) WALLS.set(data, (wall = wallOf(data)))
-  return (
-    <div className="lgx-wall" aria-hidden="true">
-      <div className="lgx-wall-in">
-        {wall.map((col, c) => (
-          <div key={c} className="lgx-col" style={{ "--s": `${52 + ((c * 7) % 5) * 6}s` } as React.CSSProperties}>
-            {[...col, ...col].map((b, i) => (
-              <span key={i} className={b.bg ? "lgx-tile" : "lgx-tile is-mark"} style={b.bg ? { background: b.bg } : undefined}>
-                <img src={b.src} alt="" width={78} height={78} decoding="async" draggable={false} />
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 export function LogosPage({ tab, data }: { tab: Tab; data: TabData }) {
   const t = useT()
   const lang = useLang()
@@ -106,23 +73,21 @@ export function LogosPage({ tab, data }: { tab: Tab; data: TabData }) {
   const nums: [number, string][] = [[data.cards.length, t("Logos", "Logo")], [data.cats.length, t("Categories", "Danh mục")], [withSvg(tab, data), t("With SVG", "Có SVG")]]
   return (
     <main id="main" className={FRAME}>
-      <div className="lgx-hero lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
-        <div className="lgx-rise relative px-4 pt-10 pb-8 sm:px-8 2xl:px-12 lg:pt-12">
-          <span className="eyebrow">{tab === "tech" ? t("Tech logos", "Logo công nghệ") : t("Brand logos", "Logo thương hiệu")}</span>
-          <h1 className="mt-3 mb-3 max-w-[14em] text-[clamp(32px,4.4vw,52px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">{w.h1}</h1>
-          <p className="max-w-[36em] text-[15.5px] text-muted-foreground">{w.desc}</p>
-          <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+      <header className="lgx-rise px-4 pt-8 pb-7 sm:px-8 2xl:px-12 lg:pt-10">
+        <h1 className="max-w-[22em] text-[clamp(28px,3.4vw,40px)] leading-[1.1] font-bold tracking-[-0.03em] text-balance">{w.h1}</h1>
+        <p className="mt-2.5 max-w-[46em] text-[15px] text-muted-foreground">{w.desc}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Tabs tab={tab} />
+          <dl className="flex flex-wrap gap-x-5 gap-y-1 px-1 text-[13px] font-medium text-muted-foreground">
             {nums.map(([n, label]) => (
-              <div key={label} className="flex flex-col-reverse">
-                <dt className="text-[12px] text-muted-foreground">{label}</dt>
-                <dd className="text-[28px] leading-tight font-semibold tracking-tight tabular-nums">{n}</dd>
+              <div key={label} className="flex flex-row-reverse items-baseline gap-1.5">
+                <dt>{label}</dt>
+                <dd className="font-semibold text-foreground tabular-nums">{n}</dd>
               </div>
             ))}
           </dl>
-          <div className="mt-7"><Tabs tab={tab} /></div>
         </div>
-        <div className="-mt-4 h-[190px] lg:mt-0 lg:h-auto"><LogoWall data={data} /></div>
-      </div>
+      </header>
       <Catalog key={tab} tab={tab} data={data} />
     </main>
   )

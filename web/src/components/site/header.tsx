@@ -68,10 +68,11 @@ export function SiteHeader() {
   // Between lg and xl the bar has no room for the word in every language (French needs about 90px more),
   // so the button shows the coin alone there; the word stays for screen readers and as a tooltip.
   const sponsorButton = <span className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" /><span className="lg:max-xl:sr-only">{t("Sponsor", "Tài trợ")}</span></span>
-  // In the bar the sections sit in a tray, and the open one is a white pill on it.
+  // In the bar the sections sit in a tray, and the open one is a white pill on it. The tray needs
+  // about 1100px beside the buttons in the longest language (French); under that the menu button has them.
   const link = (s: Section, to: string, label: ReactNode) => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className="inline-flex h-9 items-center rounded-full px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,scale] duration-200 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-[current=page]:bg-card aria-[current=page]:text-foreground max-[1199px]:px-2 2xl:px-3.5">
+      className="inline-flex h-9 items-center rounded-full px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,scale] duration-200 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-[current=page]:bg-card aria-[current=page]:text-foreground max-[1439px]:px-1.5 max-[1439px]:text-[13px] 2xl:px-3.5">
       {label}
     </SiteLink>
   )
@@ -91,7 +92,7 @@ export function SiteHeader() {
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>
-        <nav aria-label={t("Main", "Chính")} className="hidden h-11 items-center rounded-full bg-muted p-1 lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
+        <nav aria-label={t("Main", "Chính")} className="hidden h-11 items-center rounded-full bg-muted p-1 min-[1100px]:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
         {/* Under 360px the cart and the round icons fill the row, and between lg and xl the sections do: a
             little less padding and gap there. */}
@@ -101,7 +102,7 @@ export function SiteHeader() {
             className="relative inline-flex h-9 items-center gap-2 rounded-full bg-muted px-3 text-[13.5px] font-medium text-muted-foreground transition-colors outline-none after:absolute after:-inset-[5px] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 2xl:min-w-40">
             <SearchIcon className="size-4" aria-hidden="true" />
             <span className="hidden 2xl:inline">{t("Search…", "Tìm kiếm…")}</span>
-            <kbd className="ml-auto hidden h-6 items-center rounded-full bg-card px-2 font-mono text-[11px] text-foreground xl:inline-flex" aria-hidden="true">⌘K</kbd>
+            <kbd className="ml-auto hidden h-6 items-center rounded-full bg-card px-2 font-mono text-[11px] text-foreground min-[1440px]:inline-flex" aria-hidden="true">⌘K</kbd>
           </button>
           <LangMenu className="hidden sm:block" />
           <SiteLink to="sponsor/" aria-current={active === "sponsor" ? "page" : undefined}
@@ -132,7 +133,7 @@ export function SiteHeader() {
           <Sheet>
             {/* Drawn at 36px like the theme button; the after: box (5px past the 1px border) makes the tap target 44px. */}
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="relative size-9 after:absolute after:-inset-[5px] lg:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
+              <Button variant="outline" size="icon" className="relative size-9 after:absolute after:-inset-[5px] min-[1100px]:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
