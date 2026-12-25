@@ -81,10 +81,10 @@
 <table>
   <tr>
     <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>银行</td>
-    <td align="center" width="20%"><strong><!-- n:brands -->719<!-- /n --></strong><br>品牌</td>
+    <td align="center" width="20%"><strong><!-- n:brands -->900<!-- /n --></strong><br>品牌</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>菜品</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>线性图标</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,629<!-- /n --></strong><br>技术 Logo</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1,787<!-- /n --></strong><br>技术 Logo</td>
   </tr>
 </table>
 
@@ -93,10 +93,10 @@
 | 合集 | 数量 | 包含什么 | 许可 |
 | --- | ---: | --- | --- |
 | [银行](https://vnlogos.com/zh/category/banks/) | <!-- n:banks -->78<!-- /n --> | 文字标，银行有官方 SVG 的就提供 SVG，另有单色遮罩；附 VietQR 所需的 NAPAS BIN | 各银行的商标 |
-| [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->719<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->46<!-- /n --> 个类别，附配色和流水写法；包括 <!-- n:vn -->600<!-- /n --> 个越南品牌和 <!-- n:global -->119<!-- /n --> 个[在越南销售的国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
+| [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->900<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->46<!-- /n --> 个类别，附配色和流水写法；包括 <!-- n:vn -->600<!-- /n --> 个越南品牌和 <!-- n:global -->300<!-- /n --> 个[国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
 | [菜品](https://vnlogos.com/zh/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 图标，以及写着菜名和家乡的圆形印章，每个地区 12 道以上 | MIT，为 vnlogos 绘制 |
 | [线性图标](https://vnlogos.com/zh/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG，使用 `currentColor`；31 个省份每省 16 个以上，另有一套 Tết 图标和 12 种乐器；也提供 Iconify 图标集 | MIT，为 vnlogos 绘制 |
-| [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | 彩色 SVG，大多也有单色版，部分有深色背景版，分为 29 组，其中 <!-- n:web3 -->572<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
+| [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,787<!-- /n --> | 彩色 SVG，大多也有单色版，<!-- n:dark -->538<!-- /n --> 个有深色背景版，分为 <!-- n:techGroups -->29<!-- /n --> 组，其中 <!-- n:web3 -->582<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
 | [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->57<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
 | [遗产](https://vnlogos.com/zh/heritage/) | 31 个图包 | 各省份的全彩插画图标和印章，属于付费合集，不在本仓库中 | 商业许可 |
 

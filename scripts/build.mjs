@@ -971,8 +971,8 @@ export interface BankLogoProps {
   height?: number;
   /** Width in px. Default: follows the logo. */
   width?: number;
-  /** "mono" draws the logo in one colour through a CSS mask (banks with oneColour). */
-  variant?: "color" | "mono";
+  /** "mono" draws the logo in one colour through a CSS mask (banks with oneColour). "round" draws the round icon, \`height\` × \`height\`. */
+  variant?: "color" | "mono" | "round";
   /** Colour for variant="mono". Default: currentColor. */
   color?: string;
   alt?: string;

@@ -36,7 +36,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="パンくずリスト"><a href="../">vnlogos</a>/<b>ドキュメント</b></nav>
     <h1>ドキュメント</h1>
-    <p class="intro">ベトナムの {{BANKS}} の銀行と {{BRANDS}} の加盟店ブランドのロゴ {{COUNT}} 件に加え、ベトナム料理 {{DISHES}} 品、ラインアイコン {{LINES}} 点、1,000 件を超えるテックロゴを、Web、iOS、Android、Python 向けに用意しています。合う方法を選んでください。</p>
+    <p class="intro">ベトナムの {{BANKS}} の銀行と {{BRANDS}} のベトナム・海外ブランドのロゴ {{COUNT}} 件に加え、ベトナム料理 {{DISHES}} 品、ラインアイコン {{LINES}} 点、テックロゴ {{TECH}} 件を、Web、iOS、Android、Python 向けに用意しています。合う方法を選んでください。</p>
 
     <h2 id="getting-started">はじめに</h2>
     <p>いちばん手早い方法: React プロジェクトにロゴをコンポーネントとして追加します。</p>
@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>JavaScript 以外のサーバーやアプリ向けの同じ照合です: <code>GET https://vnlogos.com/api/match?q=…</code>。<code>q</code> は最大 50 個まで渡せます。1つならその結果を、複数なら同じ順番の <code>{ results }</code> を返します。すべてのサイトに開放(CORS)、キー不要: アドレスごとに1分間に 30 回まで、超えると <code>Retry-After: 60</code> 付きの <code>429</code> を返します。</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">明細全体を一度に</h3>
     <p>同じアドレスに、行の JSON 配列を <code>POST</code> してください。返答は常に <code>{ results }</code> で、行ごとに1つ、同じ順番で、何も一致しなかった行は <code>brand</code> が <code>null</code> になります。200 文字を超える行は切り詰めます。</p>
@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>メール、canvas、PDF 向けには、代わりに <code>data:</code> URI を import してください。ロゴはそれぞれ独立したモジュールなので、バンドラーは import したものだけを残します。</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note"><code>vnlogos/inline</code> から <code>import *</code> しないでください: テックロゴを含むすべてのロゴファイル、約 24 MB が読み込まれます。</div>
+    <div class="note"><code>vnlogos/inline</code> から <code>import *</code> しないでください: テックロゴを含むすべてのロゴファイル、約 63 MB が読み込まれます。</div>
 
     <h2 id="react">React ヘルパー</h2>
     <p>コンポーネントをコピーしたくない場合のために、パッケージにはフォルダからファイルを読み込むコンポーネントが2つあります。ファイルを一度コピーし、プロバイダーにそのフォルダを指定してください。</p>
@@ -251,7 +251,7 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
 
 &lt;BankMarquee /&gt;
-&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mbb"]} speed={50} /&gt;
 &lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
 
     <h2 id="vue-svelte">Vue と Svelte</h2>
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td><code>languages</code> や <code>databases</code> のようなグループの slug。<code>techCategories</code> は名前付きで一覧にします。</td></tr>
         <tr><td><code>hex</code></td><td>ブランドカラー、または <code>null</code>。</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>公式サイトとブランドガイドライン(あれば)。</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG ファイル。<code>icon</code> と <code>round</code>(白い円の上のロゴ、512 × 512)は必ずあります。ない版はカラー版で代用されます。</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>SVG ファイル。<code>icon</code> と <code>round</code>(ブランドカラーの円に収めたロゴ、多色のロゴは白い円、512 × 512)は必ずあります。ない版はカラー版で代用されます。</td></tr>
       </tbody>
     </table>
     <p>テックの id は銀行やブランドと同じ id 空間を共有しているので、Go 言語は <code>golang</code> です(<code>go</code> は GO! スーパーマーケット)。インラインの import では <code>tech</code> で始まります: <code>techPython</code>、<code>techGithubMono</code>。Swift には <code>TechLogo("swift")</code>、Kotlin には <code>TechLogo("kotlin")</code>、Python には <code>get_tech()</code> と <code>tech()</code> があります。ロゴは各所有者の商標で、ライセンスは付きません。それぞれの所有者のガイドラインに従ってください。</p>

@@ -7,6 +7,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, TicketPercentIcon } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
+import { CARD, FOCUS, NOTE, PAGE, PILL, PILL_INK, PageTop, SectionTop, TRAY, WELL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
 import { IconCoin, KindBadge, SponsorSlot, SponsorTile, usePromo, useSponsors } from "@/components/site/sponsor-card"
 import { PREVIEWS, SAMPLES, SPONSOR, promoDate, sponsorUrl } from "@/content/sponsor"
@@ -30,18 +31,17 @@ export const Route = createFileRoute("/{-$lang}/sponsor")({
 })
 
 const PAGES = ALL // one page per bank, brand, dish and line icon
-const H2 = "sp-rv text-[clamp(26px,3.2vw,36px)] leading-[1.1] font-semibold tracking-tight text-balance"
-const H3 = "text-[15px] font-semibold"
-const PRIMARY = "group inline-flex h-11 items-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85"
+const H3 = "text-[17px] font-bold tracking-[-.3px]"
+const PRIMARY = cn(PILL_INK, "group")
 const ARROW = "size-4 transition-transform duration-300 group-hover:translate-x-1"
-const LINK = "text-foreground underline decoration-gold/50 underline-offset-3 transition-colors hover:decoration-gold"
+const LINK = "text-foreground underline decoration-muted-foreground/50 underline-offset-3 transition-colors hover:decoration-foreground"
 
 function Ticks({ items }: { items: ReactNode[] }) {
   return (
     <ul className="grid gap-2.5">
       {items.map((x, i) => (
         <li key={i} className="grid grid-cols-[18px_minmax(0,1fr)] gap-2 text-[14px] leading-snug">
-          <CheckIcon className="mt-0.5 size-4 text-gold" aria-hidden="true" />
+          <CheckIcon className="mt-0.5 size-4 text-foreground" aria-hidden="true" />
           <span className="text-muted-foreground">{x}</span>
         </li>
       ))}
@@ -82,12 +82,12 @@ function CountUp({ to, fmt }: { to: number; fmt: (n: number) => string }) {
 
 function Question({ id, q, children }: { id?: string; q: ReactNode; children: ReactNode }) {
   return (
-    <details id={id} className="sp-q group scroll-mt-24">
-      <summary className="flex cursor-pointer items-center justify-between gap-6 py-4.5 text-[15.5px] font-medium transition-colors hover:text-gold">
+    <details id={id} className="sp-q group scroll-mt-24 rounded-[18px] bg-muted">
+      <summary className="flex min-h-[50px] cursor-pointer items-center justify-between gap-3 rounded-[18px] py-2 pr-2.5 pl-[18px] text-[15px] font-semibold">
         {q}
-        <PlusIcon className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-open:rotate-45 group-hover:text-gold" aria-hidden="true" />
+        <span aria-hidden="true" className="grid size-[30px] flex-none place-items-center rounded-[10px] bg-card transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"><PlusIcon className="size-4" /></span>
       </summary>
-      <div className="sp-q-a max-w-[62ch] pb-6 text-[14.5px] leading-relaxed text-muted-foreground">{children}</div>
+      <div className="sp-q-a max-w-[46em] pr-14 pb-[18px] pl-[18px] text-[15px] leading-6 max-sm:pr-[18px] text-muted-foreground">{children}</div>
     </details>
   )
 }
@@ -132,96 +132,85 @@ function Sponsor() {
   const fan = [PREVIEWS[0], PREVIEWS[3], PREVIEWS[5]]
 
   return (
-    <main id="main" className="sp frame mx-auto max-w-frame border-x">
+    <main id="main" className={cn(PAGE, "sp")}>
       {/* Hero: the pitch, and the card where it would sit. */}
-      <section aria-labelledby="h-sp" className="grid items-center gap-12 px-5 pt-14 pb-14 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:px-12 lg:pt-20 lg:pb-20">
-        <div>
-          {promo && (
-            <a href="#offer" style={{ "--i": 0 } as React.CSSProperties}
-              className="sp-up group mb-6 inline-flex max-w-full items-center gap-2 rounded-full border border-gold/60 bg-card py-1.5 pr-3.5 pl-1.5 text-[13px] leading-snug transition-colors hover:border-gold">
-              <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold/15 text-gold"><TicketPercentIcon className="size-3.5 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
-              <span>
-                {t(<><b className="font-semibold">Launch offer</b>: pay for one month, stay up {promo.months}. Until {until}.</>,
-                  <><b className="font-semibold">Ưu đãi ra mắt</b>: trả 1 tháng, thẻ ở {promo.months} tháng. Đến hết {until}.</>)}
-              </span>
-            </a>
-          )}
-          <h1 id="h-sp" style={{ "--i": 1 } as React.CSSProperties} className="sp-up max-w-[13em] text-[clamp(34px,5vw,56px)] leading-[1.04] font-bold tracking-[-0.03em] text-balance">
-            {t("Sponsor the logo library Vietnamese developers open every day", "Tài trợ thư viện logo mà dev Việt mở mỗi ngày")}
-          </h1>
-          <p style={{ "--i": 2 } as React.CSSProperties} className="sp-up mt-5 max-w-[34em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
-            {t(
-              "vnlogos is free and sets no cookies of its own. A few banner ads, one sponsor card, a paid icon pack and gifts keep it that way, and pay for the next province to be drawn.",
-              "vnlogos miễn phí và không tự đặt cookie. Vài banner quảng cáo, một thẻ tài trợ, một bộ icon trả phí và những phần ủng hộ giữ nó như vậy, và trả cho tỉnh tiếp theo được vẽ.",
-            )}
-          </p>
-          <div style={{ "--i": 3 } as React.CSSProperties} className="sp-up mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <SiteLink to={pay} className={PRIMARY}>
-              {t("Book a sponsor card", "Đặt thẻ tài trợ")} <ArrowRightIcon className={ARROW} aria-hidden="true" />
-            </SiteLink>
-            <a href="#support" className="text-sm font-medium underline decoration-border underline-offset-4 transition-colors hover:decoration-gold">
-              {t("Or give any amount", "Hoặc ủng hộ tuỳ tâm")}
-            </a>
-          </div>
-        </div>
-        <figure style={{ "--i": 2 } as React.CSSProperties} className="sp-up overflow-hidden rounded-2xl border bg-muted/40">
-          <div aria-hidden="true" className="flex items-center gap-2.5 border-b bg-background/60 px-4 py-2.5 sm:px-5">
-            <span className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border bg-panel px-3 py-1.5 text-[12.5px] text-muted-foreground">
-              <SearchIcon className="size-3.5 shrink-0" />
-              <span className="truncate">{t(`Search ${ALL} logos and icons…`, `Tìm trong ${ALL} logo và icon…`)}</span>
+      <PageTop id="h-sp" className="items-start"
+        label={promo && (
+          <a href="#offer" style={{ "--i": 0 } as React.CSSProperties}
+            className={cn("sp-up group mb-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-muted py-1.5 pr-4 pl-1.5 leading-snug text-foreground transition-colors hover:bg-accent", FOCUS)}>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-card"><TicketPercentIcon className="size-4 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
+            <span>
+              {t(<><b className="font-bold">Launch offer</b>: pay for one month, stay up {promo.months}. Until {until}.</>,
+                <><b className="font-bold">Ưu đãi ra mắt</b>: trả 1 tháng, thẻ ở {promo.months} tháng. Đến hết {until}.</>)}
             </span>
-            <span className="rounded-full bg-foreground px-2.5 py-1 text-[11.5px] font-medium text-background">{t("All", "Tất cả")}</span>
-          </div>
-          <div className="sp-demo p-4 sm:p-5">
-            <LogoGrid className="grid-cols-2 sm:grid-cols-3 [&>*:nth-child(n+5)]:hidden sm:[&>*:nth-child(n+5)]:flex">
-              <SponsorTile preview s={{
-                id: "example", name: t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: "",
-                tagline: { en: t("One line about it, and a direct link", "Một dòng giới thiệu, kèm link thẳng"), vi: "Một dòng giới thiệu, kèm link thẳng" }, from: "", to: "",
-              }} />
-              {sample.map((entry) => <LogoCard key={entry.e.id} entry={entry} />)}
-            </LogoGrid>
-            <figcaption className="mt-4 flex items-start gap-2 text-[12.5px] leading-snug text-muted-foreground">
-              <span aria-hidden="true" className="mt-1 size-2 shrink-0 rounded-full bg-gold" />
-              {t("Your card comes first in the grid, the same size as every logo, with its label always on.", "Thẻ của bạn đứng đầu lưới, cùng cỡ với mọi logo, và luôn có nhãn đi kèm.")}
-            </figcaption>
-          </div>
-        </figure>
-      </section>
+          </a>
+        )}
+        title={<span style={{ "--i": 1 } as React.CSSProperties} className="sp-up block">{t("Sponsor the logo library Vietnamese developers open every day", "Tài trợ thư viện logo mà dev Việt mở mỗi ngày")}</span>}
+        lead={<p style={{ "--i": 2 } as React.CSSProperties} className="sp-up">
+          {t(
+            "vnlogos is free and sets no cookies of its own. A few banner ads, one sponsor card, a paid icon pack and gifts keep it that way, and pay for the next province to be drawn.",
+            "vnlogos miễn phí và không tự đặt cookie. Vài banner quảng cáo, một thẻ tài trợ, một bộ icon trả phí và những phần ủng hộ giữ nó như vậy, và trả cho tỉnh tiếp theo được vẽ.",
+          )}
+        </p>}
+        actions={<div style={{ "--i": 3 } as React.CSSProperties} className="sp-up flex flex-wrap gap-2">
+          <SiteLink to={pay} className={PRIMARY}>
+            {t("Book a sponsor card", "Đặt thẻ tài trợ")} <ArrowRightIcon className={ARROW} aria-hidden="true" />
+          </SiteLink>
+          <a href="#support" className={PILL}>{t("Or give any amount", "Hoặc ủng hộ tuỳ tâm")}</a>
+        </div>}
+        aside={(
+          <figure style={{ "--i": 2 } as React.CSSProperties} className={cn("sp-up", TRAY)}>
+            <div aria-hidden="true" className="flex h-11 items-center gap-2 rounded-[27px] bg-card pr-1.5 pl-4">
+              <span className="flex min-w-0 flex-1 items-center gap-2 text-[13px] text-muted-foreground">
+                <SearchIcon className="size-3.5 shrink-0" />
+                <span className="truncate">{t(`Search ${ALL} logos and icons…`, `Tìm trong ${ALL} logo và icon…`)}</span>
+              </span>
+              <span className="rounded-full bg-primary px-3 py-1.5 text-[12.5px] font-semibold text-primary-foreground">{t("All", "Tất cả")}</span>
+            </div>
+            <div className="sp-demo pt-2">
+              <LogoGrid className="grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-2 max-sm:[&>*:nth-child(n+5)]:hidden">
+                <SponsorTile preview s={{
+                  id: "example", name: t("Your product", "Sản phẩm của bạn"), kind: "paid", url: "", logo: "",
+                  tagline: { en: t("One line about it, and a direct link", "Một dòng giới thiệu, kèm link thẳng"), vi: "Một dòng giới thiệu, kèm link thẳng" }, from: "", to: "",
+                }} />
+                {sample.map((entry) => <LogoCard key={entry.e.id} entry={entry} className="bg-card hover:bg-card/60" />)}
+              </LogoGrid>
+              <figcaption className="flex items-start gap-2 px-3 pt-3 pb-2 text-[13px] leading-snug text-muted-foreground">
+                <span aria-hidden="true" className="mt-1 size-2 shrink-0 rounded-full bg-foreground" />
+                {t("Your card comes first in the grid, the same size as every logo, with its label always on.", "Thẻ của bạn đứng đầu lưới, cùng cỡ với mọi logo, và luôn có nhãn đi kèm.")}
+              </figcaption>
+            </div>
+          </figure>
+        )} />
 
       {/* Who sees it: real numbers, dated. */}
-      <section id="audience" aria-labelledby="h-audience" className="grid scroll-mt-20 border-t lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-        <div className="px-5 py-8 sm:px-8 lg:px-12 lg:py-10">
-          <h2 id="h-audience" className="text-[17px] font-semibold tracking-tight">{t("Developers in Vietnam, while they build", "Dev ở Việt Nam, đúng lúc họ đang làm sản phẩm")}</h2>
-          <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-            {t(
-              "People come for a bank logo for a payment screen, a brand tile for a delivery app, or a place icon for a travel site. Most arrive from Facebook groups, GitHub and search, and many copy or download something before they leave.",
-              "Người ta đến để lấy logo ngân hàng cho màn hình thanh toán, tile thương hiệu cho app giao hàng, hay icon địa danh cho web du lịch. Phần lớn đến từ các nhóm Facebook, GitHub và Google, và nhiều người copy hoặc tải file trước khi đi.",
-            )}
-          </p>
-        </div>
-        <div className="flex flex-col border-t lg:border-t-0 lg:border-l">
-          <dl className="grid flex-1 grid-cols-2 sm:grid-cols-4">
-            {stats.map(([n, label], i) => (
-              <div key={label} className={cn("flex flex-col px-5 py-7 sm:px-6", i % 2 === 1 && "border-l", i > 1 && "border-t sm:border-t-0", i === 2 && "sm:border-l")}>
-                <dt className="sr-only">{label}</dt>
-                <dd className="text-[clamp(28px,3vw,36px)] leading-none font-bold tracking-tight">{n}</dd>
-                <dd className="mt-2 text-[12.5px] leading-snug text-muted-foreground">{label}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="border-t px-5 py-2.5 font-mono text-xs text-muted-foreground sm:px-6">
-            {t(<>Counted without cookies, {audience.en}. What is counted: <SiteLink to="privacy/" className="underline underline-offset-2">privacy</SiteLink>.</>,
-              <>Đếm không cookie, {audience.vi}. Đếm những gì: xem <SiteLink to="privacy/" className="underline underline-offset-2">quyền riêng tư</SiteLink>.</>)}
-          </p>
-        </div>
+      <section id="audience" aria-labelledby="h-audience" className="scroll-mt-4">
+        <SectionTop id="h-audience" title={t("Developers in Vietnam, while they build", "Dev ở Việt Nam, đúng lúc họ đang làm sản phẩm")}
+          lead={t(
+            "People come for a bank logo for a payment screen, a brand tile for a delivery app, or a place icon for a travel site. Most arrive from Facebook groups, GitHub and search, and many copy or download something before they leave.",
+            "Người ta đến để lấy logo ngân hàng cho màn hình thanh toán, tile thương hiệu cho app giao hàng, hay icon địa danh cho web du lịch. Phần lớn đến từ các nhóm Facebook, GitHub và Google, và nhiều người copy hoặc tải file trước khi đi.",
+          )} />
+        <dl className={cn(TRAY, "grid grid-cols-2 gap-2 lg:grid-cols-4")}>
+          {stats.map(([n, label]) => (
+            <div key={label} className={cn(CARD, "flex flex-col px-5 py-6 sm:px-6")}>
+              <dt className="sr-only">{label}</dt>
+              <dd className="text-[clamp(28px,3vw,36px)] leading-none font-bold tracking-tight">{n}</dd>
+              <dd className="mt-2 text-[13.5px] leading-snug text-muted-foreground">{label}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className={cn(NOTE, "mt-3.5 px-3")}>
+          {t(<>Counted without cookies, {audience.en}. What is counted: <SiteLink to="privacy/">privacy</SiteLink>.</>,
+            <>Đếm không cookie, {audience.vi}. Đếm những gì: xem <SiteLink to="privacy/">quyền riêng tư</SiteLink>.</>)}
+        </p>
       </section>
 
       {/* The sponsor card: where, how to book, the price; then who is on now. */}
-      <section id="card" aria-labelledby="h-card" className="scroll-mt-20 border-t px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
-          <div>
-            <h2 id="h-card" className={H2}>{t("One card, two places people already look", "Một thẻ, ở hai nơi người ta đang nhìn")}</h2>
-            <div className="sp-rv mt-10">
+      <section id="card" aria-labelledby="h-card" className="scroll-mt-4">
+        <SectionTop id="h-card" title={t("One card, two places people already look", "Một thẻ, ở hai nơi người ta đang nhìn")} />
+        <div className={cn(TRAY, "grid gap-2 lg:grid-cols-[minmax(0,1fr)_420px]")}>
+          <div className="grid gap-2 lg:grid-rows-[auto_1fr]">
+            <div className={cn(CARD, "sp-rv p-6 sm:p-7")}>
               <h3 className={H3}>{t("Where it shows", "Hiện ở đâu")}</h3>
               <div className="mt-3.5">
                 <Ticks items={[
@@ -232,17 +221,17 @@ function Sponsor() {
                 ]} />
               </div>
             </div>
-            <div className="sp-rv mt-10">
+            <div className={cn(CARD, "sp-rv p-6 sm:p-7")}>
               <h3 className={H3}>{t("How to book", "Cách đặt")}</h3>
               <ol className="relative mt-4 grid gap-6">
-                <span aria-hidden="true" className="sp-line absolute top-4 bottom-4 left-[15px] w-px bg-gold/45" />
+                <span aria-hidden="true" className="sp-line absolute top-4 bottom-4 left-[15px] w-px bg-input" />
                 {[
                   [t("Scan and pay", "Quét mã, thanh toán"), t("A VietQR code with the amount and a payment code filled in. Any Vietnamese bank app works.", "Mã VietQR đã điền sẵn số tiền và mã thanh toán. App ngân hàng nào cũng quét được.")],
                   [t("Fill in your card", "Điền thông tin thẻ"), t("Once Rin confirms the transfer, the page moves on by itself: name, link, one line, and your logo.", "Rin xác nhận khoản chuyển là trang tự chuyển tiếp: tên, link, một dòng giới thiệu và logo.")],
                   [t("Go live", "Lên sóng"), t(`Logo already in the library? Pick it and the card is up at once, for ${card.days} full days. If not, upload it: vnlogos redraws it, and your days start when it goes up.`, `Logo đã có trong thư viện? Chọn là thẻ lên ngay, đủ ${card.days} ngày. Chưa có thì tải lên: vnlogos vẽ lại, và ngày của bạn tính từ lúc thẻ lên.`)],
                 ].map(([b, s], i) => (
                   <li key={b} className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-4 gap-y-1">
-                    <span aria-hidden="true" className="row-span-2 grid size-8 place-items-center rounded-full border border-gold bg-background font-mono text-[13px] text-gold">{i + 1}</span>
+                    <span aria-hidden="true" className="row-span-2 relative grid size-8 place-items-center rounded-full bg-muted text-[13.5px] font-bold tabular-nums">{i + 1}</span>
                     <b className="pt-1 text-[14.5px] font-semibold">{b}</b>
                     <span className="text-[14px] leading-relaxed text-muted-foreground">{s}</span>
                   </li>
@@ -251,58 +240,60 @@ function Sponsor() {
             </div>
           </div>
 
-          <div className="sp-price sp-rv h-fit rounded-2xl p-6 sm:p-7 lg:sticky lg:top-20">
+          <div className={cn(CARD, "flex flex-col p-6 sm:p-7")}>
             <div className="flex items-baseline gap-2">
               <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(card.vnd)}</span>
               <span className="text-sm text-muted-foreground">/ {card.days} {t("days", "ngày")}</span>
             </div>
-            <p className="mt-2 font-mono text-[11.5px] text-muted-foreground">
+            <p className="mt-2 text-[13px] text-muted-foreground">
               {t(`about US$${card.usd} · ${card.slots} cards at a time · VietQR`, `khoảng US$${card.usd} · ${card.slots} thẻ cùng lúc · VietQR`)}
             </p>
             {promo && (
-              <div id="offer" className="mt-5 scroll-mt-24 rounded-xl border border-dashed border-gold/70 bg-gold/[.06] p-4">
+              <div id="offer" className="mt-5 scroll-mt-24 rounded-[19px] bg-well p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><TicketPercentIcon className="size-4 text-gold" aria-hidden="true" />{t("Launch offer", "Ưu đãi ra mắt")}</span>
-                  <code className="rounded-md border border-gold/60 bg-card px-2 py-0.5 font-mono text-[13px] font-bold tracking-wider select-all">{promo.code}</code>
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><TicketPercentIcon className="size-4" aria-hidden="true" />{t("Launch offer", "Ưu đãi ra mắt")}</span>
+                  <code className="rounded-full bg-card px-3 py-1 font-mono text-[13px] font-bold tracking-wider select-all">{promo.code}</code>
                 </div>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
                   {t(<>Book by <b className="text-foreground">{until}</b> with the code (it is filled in for you): pay US${card.usd} ({vnd(card.vnd)}) once, and the card stays up <b className="text-foreground">{promo.months} months</b> instead of {card.days} days.</>,
                     <>Đặt chỗ trước hết ngày <b className="text-foreground">{until}</b> với mã này (đã điền sẵn): chuyển {vnd(card.vnd)} một lần, thẻ ở <b className="text-foreground">{promo.months} tháng</b> thay vì {card.days} ngày.</>)}
                 </p>
-                <p className="mt-1.5 font-mono text-xs text-muted-foreground">{t(`Only for vnlogos's launch · while the ${card.slots} slots last`, `Chỉ trong dịp vnlogos ra mắt · đến khi hết ${card.slots} chỗ`)}</p>
+                <p className="mt-1.5 text-[13px] text-muted-foreground">{t(`Only for vnlogos's launch · while the ${card.slots} slots last`, `Chỉ trong dịp vnlogos ra mắt · đến khi hết ${card.slots} chỗ`)}</p>
               </div>
             )}
             <div className="mt-6">
               <Ticks items={[
-                t(<>Your logo, one line and a direct link to your site<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px text-gold" aria-hidden="true" /></>, <>Logo, một dòng giới thiệu và link thẳng tới trang của bạn<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px text-gold" aria-hidden="true" /></>),
+                t(<>Your logo, one line and a direct link to your site<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px" aria-hidden="true" /></>, <>Logo, một dòng giới thiệu và link thẳng tới trang của bạn<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px" aria-hidden="true" /></>),
                 t("Labelled “Sponsor” or “In kind”, the same size as a logo card", "Ghi rõ “Tài trợ” hoặc “Hiện vật”, cùng cỡ với một thẻ logo"),
                 t(`${card.days} full days from the day it goes live`, `${card.days} ngày tính từ ngày thẻ lên`),
                 t(<><b className="font-semibold text-foreground">{card.packs} Di sản packs</b> of your choice to keep: hand-drawn illustrations and seals, Personal licence</>, <><b className="font-semibold text-foreground">{card.packs} bộ Di sản</b> tự chọn, giữ luôn: minh hoạ và con dấu vẽ tay, giấy phép Cá nhân</>),
                 t("A manage page: views and clicks per day, renew in one tap, edit or take the card down any time", "Trang quản lý: lượt xem và lượt bấm từng ngày, gia hạn một chạm, sửa hoặc gỡ thẻ bất cứ lúc nào"),
                 t("A “Sponsor of vnlogos” badge for your site or README, and your logo in the vnlogos README on GitHub", "Huy hiệu “Nhà tài trợ vnlogos” cho web hoặc README của bạn, và logo của bạn trong README vnlogos trên GitHub"),
-                t(<>Your logo in <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-gold">Getting started</SiteLink> on the Docs, the first command developers copy: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add your-brand</code></>,
-                  <>Logo của bạn trong <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-gold">Bắt đầu nhanh</SiteLink> ở trang Tài liệu, lệnh đầu tiên dev chép về: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add thuong-hieu-cua-ban</code></>),
+                t(<>Your logo in <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-foreground">Getting started</SiteLink> on the Docs, the first command developers copy: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add your-brand</code></>,
+                  <>Logo của bạn trong <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-foreground">Bắt đầu nhanh</SiteLink> ở trang Tài liệu, lệnh đầu tiên dev chép về: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add thuong-hieu-cua-ban</code></>),
               ]} />
             </div>
-            <SiteLink to={pay} className={cn(PRIMARY, "mt-7 w-full justify-center")}>
+            <div className="mt-auto pt-7">
+            <SiteLink to={pay} className={cn(PRIMARY, "w-full")}>
               {t("Book and pay by VietQR", "Đặt và thanh toán bằng VietQR")} <ArrowRightIcon className={ARROW} aria-hidden="true" />
             </SiteLink>
-            <p className="mt-3 text-center text-[12px] text-muted-foreground">
+            <p className="mt-3 text-center text-[13px] text-muted-foreground">
               {t(<>Questions first, or paying from abroad? <a href={book} target={SPONSOR.contact ? undefined : "_blank"} rel="noopener" className="underline underline-offset-2">{SPONSOR.contact ? "Email" : "GitHub"}</a></>,
                 <>Muốn hỏi trước, hoặc trả từ nước ngoài? <a href={book} target={SPONSOR.contact ? undefined : "_blank"} rel="noopener" className="underline underline-offset-2">{SPONSOR.contact ? "Email" : "GitHub"}</a></>)}
             </p>
+            </div>
           </div>
         </div>
 
         {running.length > 0 && (
-          <div id="sponsors-now" className="sp-rv mt-16 scroll-mt-20 border-t pt-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <div id="sponsors-now" className="sp-rv scroll-mt-20 pt-14">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-3">
               <h3 className={H3}>{t("On now: the companies keeping vnlogos free", "Đang tài trợ: những đơn vị giữ vnlogos miễn phí")}</h3>
-              <span className="font-mono text-[11.5px] text-muted-foreground">
+              <span className="text-[13.5px] font-semibold text-muted-foreground">
                 {free > 0 ? t(`${free} of ${card.slots} slots open`, `còn ${free}/${card.slots} chỗ`) : t("All slots taken", "Đã hết chỗ")}
               </span>
             </div>
-            <LogoGrid className="mt-5 grid-cols-2 sm:grid-cols-4 lg:grid-cols-6">
+            <LogoGrid className={cn(TRAY, "mt-4 grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2 lg:grid-cols-6")}>
               {running.map((s) => <SponsorTile key={s.id} s={s} />)}
               {free > 0 && <SponsorSlot />}
             </LogoGrid>
@@ -311,44 +302,44 @@ function Sponsor() {
       </section>
 
       {/* The other two ways: a Di sản pack, or any amount by VietQR. */}
-      <section id="support" aria-labelledby="h-support" className="scroll-mt-20 border-t">
-        <h2 id="h-support" className={cn(H2, "px-5 pt-16 sm:px-8 lg:px-12 lg:pt-20")}>{t("Two other ways to keep it going", "Thêm hai cách để giữ dự án chạy")}</h2>
-        <div className="mt-10 grid grid-cols-1 border-t md:grid-cols-2">
-          <div id="heritage" className="sp-pack sp-rv flex scroll-mt-20 flex-col px-5 py-10 sm:px-8 lg:px-12">
-            <div aria-hidden="true" className="sp-fan">
+      <section id="support" aria-labelledby="h-support" className="scroll-mt-4">
+        <SectionTop id="h-support" title={t("Two other ways to keep it going", "Thêm hai cách để giữ dự án chạy")} />
+        <div className={cn(TRAY, "sp-rv grid grid-cols-1 gap-2 md:grid-cols-2")}>
+          <div id="heritage" className={cn(CARD, "sp-pack flex scroll-mt-20 flex-col p-6 sm:p-7")}>
+            <div aria-hidden="true" className={cn(WELL, "grid justify-items-center overflow-hidden pt-7 pb-5")}><div className="sp-fan">
               {fan.map(([file]) => <img key={file} src={`/art/pro/${file}.png`} alt="" width={320} height={320} loading="lazy" />)}
-            </div>
-            <h3 className="mt-8 text-[20px] font-semibold tracking-tight">{t("Heritage packs", "Bộ Di sản")}</h3>
+            </div></div>
+            <h3 className="mt-6 text-[22px] font-bold tracking-[-.5px]">{t("Heritage packs", "Bộ Di sản")}</h3>
             <p className="mt-1 text-[15px] font-semibold">{t("from", "từ")} {vnd(fromPrice)}</p>
             <p className="mt-3 max-w-[40ch] flex-1 text-[14.5px] leading-relaxed text-muted-foreground">
               {t("Full-colour icons and seals of 31 provinces, drawn by hand. You get files you can use, and the project gets paid. The free line icons are line versions of the same drawings.",
                 "Icon minh hoạ màu và con dấu của 31 tỉnh, thành, vẽ tay. Bạn có file để dùng, dự án có tiền để vẽ tiếp. Bộ line icon miễn phí là bản nét của chính các hình này.")}
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <div className="mt-6 flex flex-wrap gap-2">
               <SiteLink to="heritage/" className={PRIMARY}>{t("See the packs", "Xem các gói")} <ArrowRightIcon className={ARROW} aria-hidden="true" /></SiteLink>
-              <SiteLink to="tet/" className="text-sm font-medium underline decoration-gold/50 underline-offset-4 transition-colors hover:decoration-gold">{t("New: Tết Đinh Mùi 2027", "Mới: bộ Tết Đinh Mùi 2027")}</SiteLink>
+              <SiteLink to="tet/" className={PILL}>{t("New: Tết Đinh Mùi 2027", "Mới: bộ Tết Đinh Mùi 2027")}</SiteLink>
             </div>
           </div>
 
-          <div id="vietqr" className="sp-give sp-rv grid scroll-mt-20 content-start gap-6 border-t px-5 py-10 sm:grid-cols-[150px_minmax(0,1fr)] sm:px-8 md:border-t-0 md:border-l lg:px-12">
+          <div id="vietqr" className={cn(CARD, "sp-give grid scroll-mt-20 content-start gap-6 p-6 sm:grid-cols-[174px_minmax(0,1fr)] sm:p-7 md:max-lg:grid-cols-1")}>
             {qr && (
-              <figure className="w-[150px]">
-                <div className="sp-qr rounded-2xl border bg-white">
-                  <img src={qr.src} width={150} height={Math.round((qr.height / qr.width) * 150)} alt={t("VietQR code to give to vnlogos", "Mã VietQR để ủng hộ vnlogos")} loading="lazy" className="w-full rounded-2xl" />
+              <figure className="w-[174px]">
+                <div className="sp-qr rounded-[19px] bg-well p-3">
+                  <img src={qr.src} width={150} height={Math.round((qr.height / qr.width) * 150)} alt={t("VietQR code to give to vnlogos", "Mã VietQR để ủng hộ vnlogos")} loading="lazy" className="w-full rounded-[10px] bg-white" />
                 </div>
-                <figcaption className="mt-2 font-mono text-[11px] text-muted-foreground">{qr.bank} · Napas 247</figcaption>
+                <figcaption className="mt-2 text-center text-[12.5px] text-muted-foreground">{qr.bank} · Napas 247</figcaption>
               </figure>
             )}
             <div>
-              <h3 className="text-[20px] font-semibold tracking-tight">{t("Any amount", "Ủng hộ tuỳ tâm")}</h3>
+              <h3 className="text-[22px] font-bold tracking-[-.5px]">{t("Any amount", "Ủng hộ tuỳ tâm")}</h3>
               <p className="mt-1 text-[15px] font-semibold">VietQR</p>
               <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
                 {t("Scan with any Vietnamese bank or wallet app and pick the amount. Add “vnlogos” to the message if you like.", "Quét bằng app ngân hàng hay ví nào cũng được, số tiền tuỳ bạn. Ghi “vnlogos” vào nội dung nếu muốn.")}
               </p>
               {qr && (
-                <ul aria-label={t("Suggested amounts", "Gợi ý số tiền")} className="mt-4 grid gap-1.5">
+                <ul aria-label={t("Suggested amounts", "Gợi ý số tiền")} className="mt-4 grid rounded-[19px] bg-well px-4 py-2">
                   {qr.amounts.map((a) => (
-                    <li key={a.vnd} className="flex items-baseline justify-between gap-4 border-b border-dashed pb-1.5 text-[13.5px]">
+                    <li key={a.vnd} className="flex items-baseline justify-between gap-4 py-1.5 text-[13.5px]">
                       <span className="text-muted-foreground">{t(a.en, a.vi)}</span>
                       <span className="font-semibold tabular-nums">{vnd(a.vnd)}</span>
                     </li>
@@ -367,15 +358,14 @@ function Sponsor() {
       </section>
 
       {/* The details, folded. */}
-      <section id="faq" aria-labelledby="h-faq" className="grid scroll-mt-20 gap-8 border-t px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16 lg:px-12 lg:py-20">
-        <div className="h-fit lg:sticky lg:top-24">
-          <h2 id="h-faq" className={H2}>{t("Questions", "Hỏi đáp")}</h2>
-          <p className="mt-3 max-w-[30ch] text-[14px] leading-relaxed text-muted-foreground">
+      <section id="faq" aria-labelledby="h-faq" className="grid scroll-mt-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-11">
+        <div className="h-fit lg:sticky lg:top-4">
+          <SectionTop id="h-faq" title={t("Questions", "Hỏi đáp")} lead={<>
             {t(<>Something else? <a href={book} target={SPONSOR.contact ? undefined : "_blank"} rel="noopener" className={LINK}>Ask on {SPONSOR.contact ? "email" : "GitHub"}</a>.</>,
               <>Còn điều gì khác? <a href={book} target={SPONSOR.contact ? undefined : "_blank"} rel="noopener" className={LINK}>Hỏi qua {SPONSOR.contact ? "email" : "GitHub"}</a>.</>)}
-          </p>
+          </>} />
         </div>
-        <div className="divide-y border-y">
+        <div className="grid content-start gap-2 lg:pt-[88px]">
           <Question id="card-types" q={t("What is the difference between “Sponsor” and “In kind”?", "Thẻ “Tài trợ” và “Hiện vật” khác nhau thế nào?")}>
             <p>{t("Every card says which kind it is, so a visitor always knows who is on the page and why.", "Thẻ nào cũng ghi rõ mình thuộc loại nào, để người xem luôn biết ai đang có mặt trên trang và vì sao.")}</p>
             <dl className="mt-4 grid gap-4">

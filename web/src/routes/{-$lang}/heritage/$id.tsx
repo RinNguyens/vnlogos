@@ -1,14 +1,15 @@
 // /heritage/<id>/: one Di sản province. Every drawing with where it is and one fact, the four seals,
 // a buy box (this province, or every province), its free line icons, and the other provinces of
 // the same area. Data: @/content/heritage, the places, facts and seal lines from
-// @/content/heritage-detail; previews from /art/pro/<id>/.
+// @/content/heritage-detail; previews from /art/pro/<id>/. Set like the shop (/heritage/): the same
+// 1216px column (main.her, see heritage.css), medium weight, white cards on grey trays.
 import type { ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
-import { AddButton, CartBar } from "@/components/site/heritage-cart"
-import { DrumFace } from "@/components/site/heritage-motion"
-import { count, useCart } from "@/lib/heritage-cart"
+import { BuyButton } from "@/components/heritage/buy"
+import { NOTE_LINK, placeLine } from "@/components/heritage/province"
+import { CartBar } from "@/components/site/heritage-cart"
 import {
   EDITIONS, allTiers, batchName, USD, areaName, editionById, iconSrc, payPath, personalTier,
   sealSrc, tierName, tierUse, vnd, type Edition,
@@ -50,86 +51,94 @@ export const Route = createFileRoute("/{-$lang}/heritage/$id")({
 
 function Section({ id, eyebrow, title, children, className }: { id: string; eyebrow: string; title: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section id={id} aria-labelledby={`h-${id}`} className={cn("scroll-mt-20 border-t px-5 py-14 sm:px-8 lg:px-12", className)}>
-      <span className="eyebrow">{eyebrow}</span>
-      <h2 id={`h-${id}`} className="mt-3 max-w-[22em] text-[clamp(22px,2.6vw,28px)] leading-tight font-semibold tracking-tight text-balance">{title}</h2>
+    <section id={id} aria-labelledby={`h-${id}`} className={cn("scroll-mt-20 pt-16 sm:pt-22", className)}>
+      <p className="text-[13.5px] leading-5 font-semibold text-muted-foreground">{eyebrow}</p>
+      <h2 id={`h-${id}`} className="mt-1 text-[clamp(26px,3.2vw,34px)] leading-[1.15] font-bold tracking-[-.9px] text-balance">{title}</h2>
       {children}
     </section>
   )
 }
 
+/** The soft pill of a link to another province or page. */
+const PILL = "inline-flex min-h-11 items-center gap-2 rounded-full bg-muted px-4 text-[14.5px] font-semibold outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+/** A grey tray and the white card in it, as on the shop. */
+const TRAY = "rounded-[34px] bg-muted p-2"
+const CARD = "rounded-[27px] bg-card"
+
 function Province({ e }: { e: EditionDetail }) {
   const t = useT()
   const lang = useLang()
   const vi = lang === "vi"
-  const at = EDITIONS.indexOf(e)
+  // By id: EDITIONS holds the short records, e is the detailed one of the same province.
+  const at = EDITIONS.findIndex((x) => x.id === e.id)
   const prev = at > 0 ? EDITIONS[at - 1] : undefined
   const next = at < EDITIONS.length - 1 ? EDITIONS[at + 1] : undefined
   const near = EDITIONS.filter((x) => x.area === e.area && x.id !== e.id)
   const free = lines.filter((l) => l.province === e.id)
   const bigger = allTiers
-  const inCart = count(useCart())
 
   return (
-    <main id="main" className="frame mx-auto max-w-frame border-x">
-      <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="px-5 pt-6 font-mono text-[12px] text-muted-foreground sm:px-8 lg:px-12">
+    <main id="main" className="her frame mx-auto max-w-frame px-4 pb-18 font-medium max-[359px]:px-3 sm:px-6 2xl:px-12">
+      <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="pt-6 text-[13px] leading-5 text-muted-foreground">
         <SiteLink to="heritage/" className="hover:text-foreground">{t("Heritage", "Di sản")}</SiteLink>
         <span className="mx-2 opacity-50">/</span>
-        <SiteLink to="heritage/#provinces" className="hover:text-foreground">{areaName(lang, e.area)}</SiteLink>
+        {/* Back to the shop's explorer, open on this province. */}
+        <SiteLink to={`heritage/?p=${e.id}#provinces`} className="hover:text-foreground">{areaName(lang, e.area)}</SiteLink>
         <span className="mx-2 opacity-50">/</span>
         <span aria-current="page" lang="vi" className="text-foreground">{e.short}</span>
       </nav>
 
-      <section aria-labelledby="h-prov" className="relative isolate grid gap-10 overflow-clip px-5 pt-8 pb-12 sm:px-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:px-12">
-        <DrumFace size={760} pulse={inCart} className="-top-[260px] -left-[300px]" />
-        <div>
-          <span className="eyebrow ds-rise">{batchName(lang, e)} · {areaName(lang, e.area)} · v{e.version}</span>
-          <h1 id="h-prov" lang="vi" className="ds-rise mt-3 text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">{e.name}</h1>
-          <p lang="vi" className="mt-4 max-w-[40em] text-[16px] leading-relaxed text-pretty text-muted-foreground">{e.lead}</p>
-          <ul className="mt-8 grid grid-cols-4 gap-2 sm:grid-cols-8">
+      <section aria-labelledby="h-prov" className="grid items-start gap-x-9 gap-y-8 pt-7 lg:grid-cols-[minmax(0,1fr)_356px]">
+        <div className="min-w-0">
+          <p className="ds-rise text-[13.5px] leading-5 font-semibold text-muted-foreground">{batchName(lang, e)} · {areaName(lang, e.area)} · v{e.version}</p>
+          <h1 id="h-prov" lang="vi" className="ds-rise mt-1.5 text-[34px] leading-[1.08] font-bold tracking-[-1.4px] text-balance min-[861px]:text-[46px]">{e.name}</h1>
+          <p lang="vi" className="mt-4 max-w-[62ch] text-[17px] leading-7 text-pretty text-muted-foreground">{e.lead}</p>
+          <ul className="mt-7 grid grid-cols-4 gap-2 rounded-[28px] bg-muted p-2 sm:grid-cols-8">
             {e.icons.map((i, k) => (
               <li key={i.id} className="ds-rise" style={{ "--i": k } as React.CSSProperties}>
-                <a href={`#${i.id}`} title={i.name} className="block rounded-xl transition-transform hover:-translate-y-0.5">
-                  <img src={iconSrc(e, i.id)} alt="" width={320} height={320} className="aspect-square w-full rounded-xl" />
+                <a href={`#${i.id}`} title={i.name} className="block rounded-[22%] outline-none transition-transform hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none">
+                  <img src={iconSrc(e, i.id)} alt="" width={320} height={320} className="aspect-square w-full rounded-[22%]" />
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-2 font-mono text-xs text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
+          <p className="mx-1.5 mt-3 text-[13px] leading-[19px] text-muted-foreground">{t("Previews carry a watermark; the files you buy do not.", "Ảnh xem trước có đóng dấu; file mua về thì không.")}</p>
         </div>
 
         {/* The buy box: this province, or every province. Stays in view while scrolling on wide screens. */}
-        <aside aria-label={t("Buy", "Mua")} className="ds-ring self-start rounded-2xl border bg-card p-5 lg:sticky lg:top-20">
-          <span className="text-[13px] text-muted-foreground">{personalTier ? tierName(lang, personalTier) : ""} · <span lang="vi">{e.short}</span></span>
-          <div className="mt-2 flex items-baseline gap-2">
-            <span className="text-[30px] leading-none font-bold tracking-tight">{vnd(personalTier?.price ?? 0)}</span>
-            {!vi && personalTier && USD[personalTier.id] && <span className="font-mono text-[12px] text-muted-foreground">US${USD[personalTier.id]}</span>}
+        <aside aria-label={t("Buy", "Mua")} className={cn(TRAY, "flex flex-col gap-2 lg:sticky lg:top-[76px]")}>
+          <div className={cn(CARD, "px-6 pt-6 pb-[22px]")}>
+            <p className="text-base leading-6 font-bold">{personalTier ? tierName(lang, personalTier) : ""} · <span lang="vi">{e.short}</span></p>
+            <p className="mt-3 flex items-baseline gap-2">
+              <span className="text-[36px] leading-10 font-bold tracking-[-1px] tabular-nums">{vnd(personalTier?.price ?? 0)}</span>
+              {!vi && personalTier && USD[personalTier.id] && <span className="font-mono text-[12.5px] text-muted-foreground">US${USD[personalTier.id]}</span>}
+            </p>
+            <p className="mt-3 text-[14.5px] leading-[23px] text-muted-foreground">{personalTier ? tierUse(lang, personalTier) : ""}</p>
+            <ul className="mt-2.5 text-sm leading-[21px]">
+              {[
+                t(`${e.icons.length} icons, SVG and PNG`, `${e.icons.length} icon, SVG và PNG`),
+                t(`${e.seals.length} seals in 3 styles`, `${e.seals.length} con dấu, 3 kiểu`),
+                t("React components", "Component React"),
+              ].map((x) => <li key={x} className="mt-2 flex gap-[9px]"><CheckIcon className="size-4 shrink-0" aria-hidden="true" />{x}</li>)}
+            </ul>
+            <BuyButton id={e.id} className="mt-5 flex h-[46px] w-full rounded-[17px]" />
+            <p className="mt-3 text-center text-[13px] leading-[19px] text-muted-foreground">{t("Bank transfer by VietQR. Download once Rin confirms it.", "Chuyển khoản VietQR, Rin xác nhận là tải được.")}</p>
           </div>
-          <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">{personalTier ? tierUse(lang, personalTier) : ""}</p>
-          <ul className="mt-4 grid gap-1.5 text-[13.5px]">
-            {[
-              t(`${e.icons.length} icons, SVG and PNG`, `${e.icons.length} icon, SVG và PNG`),
-              t(`${e.seals.length} seals in 3 styles`, `${e.seals.length} con dấu, 3 kiểu`),
-              t("React components", "Component React"),
-            ].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
-          </ul>
-          <AddButton id={e.id} className="mt-5 flex h-10 w-full" />
-          <p className="mt-2 text-center text-xs text-muted-foreground">{t("Bank transfer by VietQR. Download once Rin confirms it.", "Chuyển khoản VietQR, Rin xác nhận là tải được.")}</p>
 
           {bigger.length > 0 && (
-            <div className="mt-5 border-t pt-4">
-              <span className="text-[12.5px] font-medium">{t("For work, or every province", "Làm thương mại, hoặc cần mọi tỉnh")}</span>
-              <ul className="mt-2 grid gap-1.5">
+            <div className={cn(CARD, "px-6 pt-5 pb-[22px]")}>
+              <p className="text-base leading-6 font-bold">{t("For work, or every province", "Làm thương mại, hoặc cần mọi tỉnh")}</p>
+              <ul className="mt-3 grid gap-1.5">
                 {bigger.map((x) => (
                   <li key={x.id}>
-                    <SiteLink to={payPath(x)} className="flex items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2 text-[13px] transition-colors hover:border-gold">
+                    <SiteLink to={payPath(x)} className="flex min-h-11 items-center justify-between gap-2 rounded-[17px] bg-muted px-4 text-[14.5px] font-semibold outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
                       <span>{tierName(lang, x)}</span>
-                      <b className="font-semibold tabular-nums">{vnd(x.price)}</b>
+                      <b className="font-bold tabular-nums">{vnd(x.price)}</b>
                     </SiteLink>
                   </li>
                 ))}
               </ul>
-              <SiteLink to="heritage/#packs" className="mt-2.5 inline-block text-[12.5px] text-muted-foreground underline underline-offset-2 hover:text-foreground">
+              <SiteLink to="heritage/#packs" className={cn(NOTE_LINK, "mt-3 inline-block text-[13px] leading-5 text-muted-foreground")}>
                 {t("What each pack allows", "Mỗi gói dùng được vào đâu")}
               </SiteLink>
             </div>
@@ -138,18 +147,18 @@ function Province({ e }: { e: EditionDetail }) {
       </section>
 
       <Section id="icons" eyebrow={t(`${e.icons.length} illustrated icons`, `${e.icons.length} icon minh hoạ`)} title={t(`Every drawing in the ${e.short} pack`, `Mọi hình trong bộ ${e.short}`)}>
-        <ol className="mt-8 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
+        <ol className={cn(TRAY, "mt-[26px] grid grid-cols-2 gap-2 lg:grid-cols-4")}>
           {e.icons.map((i) => {
-            const where = [...new Set([i.place, i.oldProvince].filter(Boolean))].join(", ")
+            const where = placeLine(e, i, vi)
             return (
-              <li key={i.id} id={i.id} className="scroll-mt-20">
-                <img src={iconSrc(e, i.id)} alt={i.name} lang="vi" width={320} height={320} loading="lazy" decoding="async" className="aspect-square w-full rounded-xl sm:rounded-2xl" />
-                <div className="mt-3 flex items-baseline gap-2">
-                  <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{String(i.no).padStart(2, "0")}</span>
-                  <h3 lang="vi" className="text-[14px] leading-snug font-semibold sm:text-[15.5px]">{i.name}</h3>
+              <li key={i.id} id={i.id} className={cn(CARD, "scroll-mt-20 p-3 pb-4 sm:p-4 sm:pb-5")}>
+                <img src={iconSrc(e, i.id)} alt={i.name} lang="vi" width={320} height={320} loading="lazy" decoding="async" className="aspect-square w-full rounded-[22%]" />
+                <div className="mx-0.5 mt-3 flex items-baseline gap-2">
+                  <span className="font-mono text-[11.5px] text-muted-foreground tabular-nums">{String(i.no).padStart(2, "0")}</span>
+                  <h3 lang="vi" className="text-[14.5px] leading-snug font-bold sm:text-[16px]">{i.name}</h3>
                 </div>
-                {where && <p lang="vi" className="mt-0.5 text-[12.5px] text-muted-foreground">{where}</p>}
-                {vi && i.fact && <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">{i.fact}</p>}
+                {where && <p lang="vi" className="mx-0.5 mt-0.5 text-[13px] font-semibold text-muted-foreground">{where}</p>}
+                {vi && i.fact && <p className="mx-0.5 mt-1.5 text-[13px] leading-relaxed text-pretty text-muted-foreground sm:text-[13.5px]">{i.fact}</p>}
               </li>
             )
           })}
@@ -157,16 +166,16 @@ function Province({ e }: { e: EditionDetail }) {
       </Section>
 
       <Section id="seals" eyebrow={t(`${e.seals.length} seals`, `${e.seals.length} con dấu`)} title={t("Seals in Vietnamese script", "Con dấu chữ Quốc ngữ")}>
-        <ul className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
+        <ul className={cn(TRAY, "mt-[26px] grid grid-cols-2 gap-2 sm:grid-cols-4")}>
           {e.seals.map((s) => (
-            <li key={s.id} className="text-center">
+            <li key={s.id} className={cn(CARD, "px-3 py-5 text-center sm:px-5 sm:py-6")}>
               <img src={sealSrc(e, s.id)} alt={s.name} lang="vi" width={320} height={320} loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[200px]" />
-              <span lang="vi" className="mt-2 block text-[14px] font-medium">{s.name}</span>
-              <span lang="vi" className="mt-0.5 block font-mono text-[11px] leading-snug text-muted-foreground">{s.top} · {s.bottom}</span>
+              <span lang="vi" className="mt-3 block text-[14.5px] font-bold">{s.name}</span>
+              <span lang="vi" className="mt-0.5 block font-mono text-[11.5px] leading-snug text-muted-foreground">{s.top} · {s.bottom}</span>
             </li>
           ))}
         </ul>
-        <p className="mt-6 max-w-[39em] text-[14.5px] leading-relaxed text-muted-foreground">
+        <p className="mx-1.5 mt-5 max-w-[62ch] text-[15px] leading-6 text-pretty text-muted-foreground">
           {t("Every seal also comes in one-colour vermilion with the letters cut out, for stamping over photos, and in ink, for print in one colour. The letters are drawn as paths, so they look the same without the font.",
             "Mỗi con dấu có thêm bản một màu son khoét chữ, để đóng lên ảnh, và bản mực, để in một màu. Chữ trên dấu đã chuyển thành nét vẽ, nên máy không có font vẫn hiện đúng.")}
         </p>
@@ -174,40 +183,42 @@ function Province({ e }: { e: EditionDetail }) {
 
       {free.length > 0 && (
         <Section id="line-icons" eyebrow={t("Free · MIT", "Miễn phí · MIT")} title={t(`The ${e.short} line icons are free`, `Line icon ${e.short} thì miễn phí`)}>
-          <p className="mt-4 max-w-[39em] text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-3 max-w-[62ch] text-[15px] leading-6 text-pretty text-muted-foreground">
             {t("Line versions of the same drawings, 24 × 24 in currentColor, in the vnlogos npm package. Open one to copy its SVG.",
               "Bản nét của chính các hình trên, 24 × 24 bằng currentColor, có sẵn trong gói npm vnlogos. Mở từng icon để chép SVG.")}
           </p>
-          <div className="mt-8 grid grid-cols-3 gap-2 sm:grid-cols-[repeat(auto-fill,minmax(112px,1fr))]">
+          {/* White tiles on a grey tray: on the white page a white tile of its own would not show. */}
+          <ul className="mt-[26px] grid grid-cols-3 gap-2 rounded-[28px] bg-muted p-2 sm:grid-cols-[repeat(auto-fill,minmax(112px,1fr))]">
             {free.map((l) => (
-              <div key={l.id} className="lg-tile">
-                <SiteLink to={`icons/${l.id}/`} title={l.name}>
-                  <i className="mask-art" style={maskVar(`/logos/${l.logo.file}`)} aria-hidden="true" />
-                  <span lang="vi">{l.name}</span>
+              <li key={l.id}>
+                <SiteLink to={`icons/${l.id}/`} title={l.name}
+                  className="flex h-full min-h-24 flex-col items-center gap-2 rounded-[20px] bg-card px-2 pt-3.5 pb-2.5 outline-none transition-colors hover:bg-well focus-visible:ring-3 focus-visible:ring-ring/50">
+                  <i className="mask-art size-8 flex-none" style={maskVar(`/logos/${l.logo.file}`)} aria-hidden="true" />
+                  <span lang="vi" className="text-center text-xs leading-[1.3] font-semibold wrap-anywhere text-muted-foreground">{l.name}</span>
                 </SiteLink>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
       )}
 
-      <section aria-labelledby="h-near" className="border-t px-5 py-12 sm:px-8 lg:px-12">
-        <h2 id="h-near" className="text-[15px] font-semibold">{t(`More of the ${areaName(lang, e.area).toLowerCase()}`, `Các tỉnh khác ở ${e.area.toLowerCase()}`)}</h2>
+      <section aria-labelledby="h-near" className="pt-14">
+        <h2 id="h-near" className="text-xl leading-[26px] font-bold tracking-[-.3px]">{t(`More of the ${areaName(lang, e.area).toLowerCase()}`, `Các tỉnh khác ở ${e.area.toLowerCase()}`)}</h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {near.map((x) => (
-            <SiteLink key={x.id} to={`heritage/${x.id}/`} lang={lang} className="rounded-full border bg-background px-3 py-1.5 text-[13px] transition-colors hover:border-gold">
+            <SiteLink key={x.id} to={`heritage/${x.id}/`} lang={lang} className={PILL}>
               <span lang="vi">{x.short}</span>
             </SiteLink>
           ))}
         </div>
         <div className="mt-10 flex flex-wrap justify-between gap-3">
           {prev ? (
-            <SiteLink to={`heritage/${prev.id}/`} className="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-[14px] transition-colors hover:bg-muted">
+            <SiteLink to={`heritage/${prev.id}/`} className={PILL}>
               <ArrowLeftIcon className="size-4" aria-hidden="true" /><span lang="vi">{prev.short}</span>
             </SiteLink>
           ) : <span />}
           {next && (
-            <SiteLink to={`heritage/${next.id}/`} className="inline-flex items-center gap-2 rounded-lg border bg-background px-4 py-2.5 text-[14px] transition-colors hover:bg-muted">
+            <SiteLink to={`heritage/${next.id}/`} className={PILL}>
               <span lang="vi">{next.short}</span><ArrowRightIcon className="size-4" aria-hidden="true" />
             </SiteLink>
           )}

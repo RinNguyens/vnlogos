@@ -2,8 +2,9 @@
 // GitHub issue (.github/ISSUE_TEMPLATE/request.yml), and the open requests, most 👍 first.
 import { createFileRoute } from "@tanstack/react-router"
 import type { ReactNode } from "react"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
+import { PAGE, PageTop } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
+import { Faq, Section, SideSection, Steps } from "@/components/text/offer"
 import { RequestBoard, RequestForm } from "@/components/text/request"
 import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -46,54 +47,30 @@ function Request() {
     ["Bình chọn", "Ai cần cùng logo thì thả 👍. Danh sách trên trang này xếp theo số 👍."],
     ["Phát hành", <>Logo có trong bản npm kế tiếp, kèm màu và bí danh, và issue được đóng kèm id, để <code>npx vnlogos add &lt;id&gt;</code> chạy được.</>],
   ])
-  const code = "rounded-md border bg-muted px-1.5 py-0.5 font-mono text-[0.86em]"
+  const code = "rounded-[9px] bg-muted px-2 py-0.5 font-mono text-[0.8em] tracking-normal"
 
   return (
-    <main id="main" className="frame mx-auto max-w-frame border-x">
-      <section aria-labelledby="h-rq" className="px-5 pt-14 pb-10 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("For startups and anyone building an app", "Cho startup và người đang làm app")}</span>
-        <h1 id="h-rq" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
-          {t("Ask for the logo your app is missing", "App còn thiếu logo nào? Cứ yêu cầu")}
-        </h1>
-        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
-          {t("Building a payment flow, a food delivery MVP or a weekend vibe-coded app, and can’t find the Vietnamese brand, bank, dish or place you need? Ask here. Every request is public on GitHub, and the ones with the most 👍 get made first.", "Đang làm luồng thanh toán, MVP giao đồ ăn hay app vibe code cuối tuần mà không tìm thấy thương hiệu, ngân hàng, món ăn hay địa danh Việt Nam bạn cần? Gửi yêu cầu ở đây. Mọi yêu cầu đều công khai trên GitHub, cái nào nhiều 👍 nhất được làm trước.")}
-        </p>
-      </section>
+    <main id="main" className={PAGE}>
+      <PageTop
+        id="h-rq" label={t("For startups and anyone building an app", "Cho startup và người đang làm app")}
+        title={t("Ask for the logo your app is missing", "App còn thiếu logo nào? Cứ yêu cầu")}
+        lead={t("Building a payment flow, a food delivery MVP or a weekend vibe-coded app, and can’t find the Vietnamese brand, bank, dish or place you need? Ask here. Every request is public on GitHub, and the ones with the most 👍 get made first.", "Đang làm luồng thanh toán, MVP giao đồ ăn hay app vibe code cuối tuần mà không tìm thấy thương hiệu, ngân hàng, món ăn hay địa danh Việt Nam bạn cần? Gửi yêu cầu ở đây. Mọi yêu cầu đều công khai trên GitHub, cái nào nhiều 👍 nhất được làm trước.")}
+      />
 
       <section aria-label={t("Request form and open requests", "Form yêu cầu và các yêu cầu đang mở")}
-        className="grid items-start gap-10 border-t px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:px-12">
+        className="mt-9 grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <RequestForm />
         <RequestBoard />
       </section>
 
-      <section aria-labelledby="h-how" className="grid gap-12 border-t px-5 py-14 sm:px-8 md:grid-cols-2 lg:px-12">
-        <div>
-          <span className="eyebrow">{t("How it works", "Cách hoạt động")}</span>
-          <h2 id="h-how" className="mt-3 text-2xl font-semibold tracking-tight">
-            {t(<>From request to <code className={code}>npx vnlogos add</code></>, <>Từ yêu cầu tới <code className={code}>npx vnlogos add</code></>)}
-          </h2>
-          <ol className="mt-6 grid gap-4">
-            {steps.map(([b, s], i) => (
-              <li key={b} className="grid grid-cols-[34px_minmax(0,1fr)] gap-x-3 gap-y-0.5">
-                <span aria-hidden="true" className="row-span-2 grid size-[30px] place-items-center rounded-full border border-gold font-mono text-[13px] text-gold">{i + 1}</span>
-                <b className="text-[14.5px] font-semibold">{b}</b>
-                <span className="text-[13.5px] text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em] [&_code]:text-foreground/85">{s}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div>
-          <span className="eyebrow">{t("FAQ", "Hỏi đáp")}</span>
-          <Accordion type="multiple" defaultValue={["q0"]} className="mt-3 rounded-xl border bg-card">
-            {faq.map(([q, a], i) => (
-              <AccordionItem key={i} value={`q${i}`} className="px-4">
-                <AccordionTrigger className="py-3.5 text-[14.5px] hover:no-underline">{q}</AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground">{a}</AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
+      <Section id="how" label={t("How it works", "Cách hoạt động")}
+        title={t(<>From request to <code className={code}>npx vnlogos add</code></>, <>Từ yêu cầu tới <code className={code}>npx vnlogos add</code></>)}>
+        <Steps items={steps} className="md:grid-cols-3" />
+      </Section>
+
+      <SideSection id="faq" title={t("FAQ", "Hỏi đáp")}>
+        <Faq items={faq} />
+      </SideSection>
     </main>
   )
 }

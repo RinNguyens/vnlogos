@@ -9,12 +9,13 @@
 export const SHARD_DIR = "/r/_/";
 
 // The shard of a name: FNV-1a (32-bit) over the name's UTF-16 code units, its low 8 bits as two hex
-// digits, "00" to "ff". Deterministic and the same in Node and in the Worker; changing it moves every
-// item, so web-assets.mjs and the Worker must always use this one function.
-export function shardKey(name) {
+// digits, "00" to "ff"; fewer `bits` give fewer, larger shards (og-packs.js, svg-packs.js). Deterministic
+// and the same in Node and in the Worker; changing it moves every item, so the scripts that write the
+// shards and the Worker must always use this one function.
+export function shardKey(name, bits = 8) {
   let h = 0x811c9dc5;
   for (let i = 0; i < name.length; i++) h = Math.imul(h ^ name.charCodeAt(i), 0x01000193);
-  return (h & 0xff).toString(16).padStart(2, "0");
+  return (h & ((1 << bits) - 1)).toString(16).padStart(2, "0");
 }
 
 const ITEM = /^\/r\/([a-z0-9][a-z0-9-]*)\.json$/;

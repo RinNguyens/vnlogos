@@ -8,7 +8,7 @@
 //   icon/  the line icon
 //   tech/  the colour logo
 // One file per card came to ~2,300 static files, too many for the Workers plan's file limit, so they are
-// written (git-ignored) as ~256 packs, web/public/og/_/<key>.bin, and the Worker answers
+// written (git-ignored) as 64 packs, web/public/og/_/<key>.bin, and the Worker answers
 // /og/<kind>/<id>.png from its pack (worker/og-packs.js, which also describes the format).
 // The routes point og:image at these paths (web/src/lib/seo.ts, ogCard), so a kind added here
 // needs its route changed too. Drawn with sharp, from web/'s dev dependencies, on any system.

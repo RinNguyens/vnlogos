@@ -195,7 +195,25 @@
       "files": {
         "icon": "tech/1password.svg",
         "mono": "tech/1password-mono.svg",
+        "dark": "tech/1password-dark.svg",
         "round": "tech/1password-round.svg"
+      }
+    },
+    {
+      "id": "7-zip",
+      "name": "7-Zip",
+      "aliases": [
+        "7zip"
+      ],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#000000",
+      "website": "https://www.7-zip.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/7-zip.svg",
+        "round": "tech/7-zip-round.svg"
       }
     },
     {
@@ -595,6 +613,7 @@
       "files": {
         "icon": "tech/adonisjs.svg",
         "mono": "tech/adonisjs-mono.svg",
+        "dark": "tech/adonisjs-dark.svg",
         "round": "tech/adonisjs-round.svg"
       }
     },
@@ -714,6 +733,21 @@
       }
     },
     {
+      "id": "affinity",
+      "name": "Affinity",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#211D1D",
+      "website": "https://www.affinity.studio/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/affinity.svg",
+        "round": "tech/affinity-round.svg"
+      }
+    },
+    {
       "id": "ai-rig-complex",
       "name": "AI Rig Complex",
       "aliases": [
@@ -761,6 +795,21 @@
         "mono": "tech/airbrake-mono.svg",
         "dark": "tech/airbrake-dark.svg",
         "round": "tech/airbrake-round.svg"
+      }
+    },
+    {
+      "id": "airbyte",
+      "name": "Airbyte",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#5D51D5",
+      "website": "https://airbyte.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/airbyte.svg",
+        "round": "tech/airbyte-round.svg"
       }
     },
     {
@@ -877,6 +926,21 @@
       "files": {
         "icon": "tech/alchemist-ai.svg",
         "round": "tech/alchemist-ai-round.svg"
+      }
+    },
+    {
+      "id": "alchemy",
+      "name": "Alchemy",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#363FF9",
+      "website": "https://www.alchemy.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/alchemy.svg",
+        "round": "tech/alchemy-round.svg"
       }
     },
     {
@@ -1000,6 +1064,21 @@
       }
     },
     {
+      "id": "almalinux",
+      "name": "AlmaLinux",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#0069DA",
+      "website": "https://almalinux.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/almalinux.svg",
+        "round": "tech/almalinux-round.svg"
+      }
+    },
+    {
       "id": "alpine-f1-team-fan-token",
       "name": "Alpine F1 Team Fan Token",
       "aliases": [
@@ -1112,6 +1191,7 @@
       "files": {
         "icon": "tech/amp.svg",
         "mono": "tech/amp-mono.svg",
+        "dark": "tech/amp-dark.svg",
         "round": "tech/amp-round.svg"
       }
     },
@@ -1336,6 +1416,36 @@
       }
     },
     {
+      "id": "anydesk",
+      "name": "AnyDesk",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#EF443B",
+      "website": "https://anydesk.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/anydesk.svg",
+        "round": "tech/anydesk-round.svg"
+      }
+    },
+    {
+      "id": "anythingllm",
+      "name": "AnythingLLM",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#0F172A",
+      "website": "https://anythingllm.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/anythingllm.svg",
+        "round": "tech/anythingllm-round.svg"
+      }
+    },
+    {
       "id": "anytype",
       "name": "Anytype",
       "aliases": [],
@@ -1349,6 +1459,23 @@
         "icon": "tech/anytype.svg",
         "mono": "tech/anytype-mono.svg",
         "round": "tech/anytype-round.svg"
+      }
+    },
+    {
+      "id": "apache-airflow",
+      "name": "Apache Airflow",
+      "aliases": [
+        "airflow"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#00C7D4",
+      "website": "https://airflow.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-airflow.svg",
+        "round": "tech/apache-airflow-round.svg"
       }
     },
     {
@@ -1370,6 +1497,40 @@
       }
     },
     {
+      "id": "apache-flink",
+      "name": "Apache Flink",
+      "aliases": [
+        "flink"
+      ],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#E65270",
+      "website": "https://flink.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-flink.svg",
+        "round": "tech/apache-flink-round.svg"
+      }
+    },
+    {
+      "id": "apache-hadoop",
+      "name": "Apache Hadoop",
+      "aliases": [
+        "hadoop"
+      ],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#66CCFF",
+      "website": "https://hadoop.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-hadoop.svg",
+        "round": "tech/apache-hadoop-round.svg"
+      }
+    },
+    {
       "id": "apache-http",
       "name": "Apache HTTP Server",
       "aliases": [],
@@ -1384,6 +1545,23 @@
         "mono": "tech/apache-http-mono.svg",
         "dark": "tech/apache-http-dark.svg",
         "round": "tech/apache-http-round.svg"
+      }
+    },
+    {
+      "id": "apache-pulsar",
+      "name": "Apache Pulsar",
+      "aliases": [
+        "pulsar"
+      ],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#464E56",
+      "website": "https://pulsar.apache.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/apache-pulsar.svg",
+        "round": "tech/apache-pulsar-round.svg"
       }
     },
     {
@@ -1946,6 +2124,21 @@
         "icon": "tech/asana.svg",
         "mono": "tech/asana-mono.svg",
         "round": "tech/asana-round.svg"
+      }
+    },
+    {
+      "id": "assemblyai",
+      "name": "AssemblyAI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#777673",
+      "website": "https://www.assemblyai.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/assemblyai.svg",
+        "round": "tech/assemblyai-round.svg"
       }
     },
     {
@@ -2562,6 +2755,21 @@
       }
     },
     {
+      "id": "awwwards",
+      "name": "Awwwards",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://www.awwwards.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/awwwards.svg",
+        "round": "tech/awwwards-round.svg"
+      }
+    },
+    {
       "id": "axelar",
       "name": "Axelar",
       "aliases": [
@@ -2744,6 +2952,21 @@
       }
     },
     {
+      "id": "backstage",
+      "name": "Backstage",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#7DF3E1",
+      "website": "https://backstage.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/backstage.svg",
+        "round": "tech/backstage-round.svg"
+      }
+    },
+    {
       "id": "bamboo",
       "name": "Bamboo",
       "aliases": [],
@@ -2827,6 +3050,23 @@
       }
     },
     {
+      "id": "base-chain",
+      "name": "Base",
+      "aliases": [
+        "base l2"
+      ],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#0000FF",
+      "website": "https://www.base.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/base-chain.svg",
+        "round": "tech/base-chain-round.svg"
+      }
+    },
+    {
       "id": "base-ui",
       "name": "Base UI",
       "aliases": [],
@@ -2873,6 +3113,21 @@
       "files": {
         "icon": "tech/based-one.svg",
         "round": "tech/based-one-round.svg"
+      }
+    },
+    {
+      "id": "baseten",
+      "name": "Baseten",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://www.baseten.co/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/baseten.svg",
+        "round": "tech/baseten-round.svg"
       }
     },
     {
@@ -3435,6 +3690,23 @@
       }
     },
     {
+      "id": "black-forest-labs",
+      "name": "Black Forest Labs",
+      "aliases": [
+        "bfl"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#07130E",
+      "website": "https://bfl.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/black-forest-labs.svg",
+        "round": "tech/black-forest-labs-round.svg"
+      }
+    },
+    {
       "id": "blender",
       "name": "Blender",
       "aliases": [],
@@ -3662,6 +3934,7 @@
       "files": {
         "icon": "tech/bootstrap.svg",
         "mono": "tech/bootstrap-mono.svg",
+        "dark": "tech/bootstrap-dark.svg",
         "round": "tech/bootstrap-round.svg"
       }
     },
@@ -3977,6 +4250,7 @@
       "files": {
         "icon": "tech/builder-io.svg",
         "mono": "tech/builder-io-mono.svg",
+        "dark": "tech/builder-io-dark.svg",
         "round": "tech/builder-io-round.svg"
       }
     },
@@ -4075,6 +4349,21 @@
         "icon": "tech/bunny-net.svg",
         "mono": "tech/bunny-net-mono.svg",
         "round": "tech/bunny-net-round.svg"
+      }
+    },
+    {
+      "id": "burp-suite",
+      "name": "Burp Suite",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000023",
+      "website": "https://portswigger.net/burp",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/burp-suite.svg",
+        "round": "tech/burp-suite-round.svg"
       }
     },
     {
@@ -4244,6 +4533,21 @@
       }
     },
     {
+      "id": "canva",
+      "name": "Canva",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#7D2AE7",
+      "website": "https://www.canva.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/canva.svg",
+        "round": "tech/canva-round.svg"
+      }
+    },
+    {
       "id": "cap",
       "name": "Cap",
       "aliases": [],
@@ -4357,6 +4661,7 @@
       "files": {
         "icon": "tech/cartesia.svg",
         "mono": "tech/cartesia-mono.svg",
+        "dark": "tech/cartesia-dark.svg",
         "round": "tech/cartesia-round.svg"
       }
     },
@@ -4539,6 +4844,21 @@
       "files": {
         "icon": "tech/centrifuge.svg",
         "round": "tech/centrifuge-round.svg"
+      }
+    },
+    {
+      "id": "cerebras",
+      "name": "Cerebras",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#F15A29",
+      "website": "https://www.cerebras.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cerebras.svg",
+        "round": "tech/cerebras-round.svg"
       }
     },
     {
@@ -4779,6 +5099,22 @@
       }
     },
     {
+      "id": "chroma",
+      "name": "Chroma",
+      "aliases": [],
+      "categories": [
+        "databases",
+        "ai"
+      ],
+      "hex": "#FFDE2D",
+      "website": "https://www.trychroma.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/chroma.svg",
+        "round": "tech/chroma-round.svg"
+      }
+    },
+    {
       "id": "chromatic",
       "name": "Chromatic",
       "aliases": [],
@@ -4827,6 +5163,66 @@
       "files": {
         "icon": "tech/chromia.svg",
         "round": "tech/chromia-round.svg"
+      }
+    },
+    {
+      "id": "chromium",
+      "name": "Chromium",
+      "aliases": [],
+      "categories": [
+        "browsers"
+      ],
+      "hex": "#AECBFA",
+      "website": "https://www.chromium.org/Home",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/chromium.svg",
+        "round": "tech/chromium-round.svg"
+      }
+    },
+    {
+      "id": "cilium",
+      "name": "Cilium",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#373737",
+      "website": "https://cilium.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cilium.svg",
+        "round": "tech/cilium-round.svg"
+      }
+    },
+    {
+      "id": "cinema-4d",
+      "name": "Cinema 4D",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#2B2CA3",
+      "website": "https://www.maxon.net/en/cinema-4d",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cinema-4d.svg",
+        "round": "tech/cinema-4d-round.svg"
+      }
+    },
+    {
+      "id": "circle",
+      "name": "Circle",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#68D7FA",
+      "website": "https://www.circle.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/circle.svg",
+        "round": "tech/circle-round.svg"
       }
     },
     {
@@ -4898,6 +5294,21 @@
       }
     },
     {
+      "id": "civitai",
+      "name": "Civitai",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#C21A1A",
+      "website": "https://civitai.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/civitai.svg",
+        "round": "tech/civitai-round.svg"
+      }
+    },
+    {
       "id": "claude",
       "name": "Claude",
       "aliases": [],
@@ -4942,6 +5353,7 @@
       "files": {
         "icon": "tech/clerk.svg",
         "mono": "tech/clerk-mono.svg",
+        "dark": "tech/clerk-dark.svg",
         "round": "tech/clerk-round.svg"
       }
     },
@@ -5160,6 +5572,23 @@
       }
     },
     {
+      "id": "cncf",
+      "name": "CNCF",
+      "aliases": [
+        "cloud native computing foundation"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#0086FF",
+      "website": "https://www.cncf.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cncf.svg",
+        "round": "tech/cncf-round.svg"
+      }
+    },
+    {
       "id": "cockroachdb",
       "name": "Cockroach Labs",
       "aliases": [],
@@ -5237,6 +5666,7 @@
       "files": {
         "icon": "tech/codeberg.svg",
         "mono": "tech/codeberg-mono.svg",
+        "dark": "tech/codeberg-dark.svg",
         "round": "tech/codeberg-round.svg"
       }
     },
@@ -5352,6 +5782,7 @@
       "files": {
         "icon": "tech/coderabbit.svg",
         "mono": "tech/coderabbit-mono.svg",
+        "dark": "tech/coderabbit-dark.svg",
         "round": "tech/coderabbit-round.svg"
       }
     },
@@ -5459,6 +5890,21 @@
       }
     },
     {
+      "id": "cohere",
+      "name": "Cohere",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#355146",
+      "website": "https://cohere.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/cohere.svg",
+        "round": "tech/cohere-round.svg"
+      }
+    },
+    {
       "id": "coin98",
       "name": "Coin98",
       "aliases": [
@@ -5489,6 +5935,21 @@
         "icon": "tech/coinbase.svg",
         "mono": "tech/coinbase-mono.svg",
         "round": "tech/coinbase-round.svg"
+      }
+    },
+    {
+      "id": "coinmarketcap",
+      "name": "CoinMarketCap",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#000000",
+      "website": "https://coinmarketcap.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/coinmarketcap.svg",
+        "round": "tech/coinmarketcap-round.svg"
       }
     },
     {
@@ -5543,6 +6004,21 @@
       "files": {
         "icon": "tech/comedian.svg",
         "round": "tech/comedian-round.svg"
+      }
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#211927",
+      "website": "https://www.comfy.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/comfyui.svg",
+        "round": "tech/comfyui-round.svg"
       }
     },
     {
@@ -5642,6 +6118,7 @@
       "files": {
         "icon": "tech/concourse.svg",
         "mono": "tech/concourse-mono.svg",
+        "dark": "tech/concourse-dark.svg",
         "round": "tech/concourse-round.svg"
       }
     },
@@ -5693,6 +6170,21 @@
         "mono": "tech/confluence-mono.svg",
         "dark": "tech/confluence-dark.svg",
         "round": "tech/confluence-round.svg"
+      }
+    },
+    {
+      "id": "confluent",
+      "name": "Confluent",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#173361",
+      "website": "https://www.confluent.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/confluent.svg",
+        "round": "tech/confluent-round.svg"
       }
     },
     {
@@ -5763,6 +6255,21 @@
       }
     },
     {
+      "id": "containerd",
+      "name": "containerd",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#000000",
+      "website": "https://containerd.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/containerd.svg",
+        "round": "tech/containerd-round.svg"
+      }
+    },
+    {
       "id": "contentful",
       "name": "Contentful",
       "aliases": [],
@@ -5776,6 +6283,23 @@
         "icon": "tech/contentful.svg",
         "mono": "tech/contentful-mono.svg",
         "round": "tech/contentful-round.svg"
+      }
+    },
+    {
+      "id": "continue-dev",
+      "name": "Continue",
+      "aliases": [
+        "continue.dev"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#33333B",
+      "website": "https://www.continue.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/continue-dev.svg",
+        "round": "tech/continue-dev-round.svg"
       }
     },
     {
@@ -5992,6 +6516,21 @@
       }
     },
     {
+      "id": "coze",
+      "name": "Coze",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#4D53E8",
+      "website": "https://www.coze.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/coze.svg",
+        "round": "tech/coze-round.svg"
+      }
+    },
+    {
       "id": "cpanel",
       "name": "cPanel",
       "aliases": [],
@@ -6041,6 +6580,21 @@
       }
     },
     {
+      "id": "crewai",
+      "name": "CrewAI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://www.crewai.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/crewai.svg",
+        "round": "tech/crewai-round.svg"
+      }
+    },
+    {
       "id": "cronos",
       "name": "Cronos",
       "aliases": [
@@ -6072,6 +6626,21 @@
         "mono": "tech/crossplane-mono.svg",
         "dark": "tech/crossplane-dark.svg",
         "round": "tech/crossplane-round.svg"
+      }
+    },
+    {
+      "id": "crowdstrike",
+      "name": "CrowdStrike",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://www.crowdstrike.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/crowdstrike.svg",
+        "round": "tech/crowdstrike-round.svg"
       }
     },
     {
@@ -6324,6 +6893,21 @@
         "mono": "tech/dailydev-mono.svg",
         "dark": "tech/dailydev-dark.svg",
         "round": "tech/dailydev-round.svg"
+      }
+    },
+    {
+      "id": "dailymotion",
+      "name": "Dailymotion",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": "#232323",
+      "website": "https://www.dailymotion.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/dailymotion.svg",
+        "round": "tech/dailymotion-round.svg"
       }
     },
     {
@@ -6807,6 +7391,21 @@
       }
     },
     {
+      "id": "dify",
+      "name": "Dify",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#0033FF",
+      "website": "https://dify.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/dify.svg",
+        "round": "tech/dify-round.svg"
+      }
+    },
+    {
       "id": "digitalocean",
       "name": "DigitalOcean",
       "aliases": [],
@@ -6956,6 +7555,21 @@
         "mono": "tech/docusaurus-mono.svg",
         "dark": "tech/docusaurus-dark.svg",
         "round": "tech/docusaurus-round.svg"
+      }
+    },
+    {
+      "id": "docusign",
+      "name": "Docusign",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#000000",
+      "website": "https://www.docusign.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/docusign.svg",
+        "round": "tech/docusign-round.svg"
       }
     },
     {
@@ -8152,6 +8766,21 @@
       }
     },
     {
+      "id": "exa",
+      "name": "Exa",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#1018EB",
+      "website": "https://exa.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/exa.svg",
+        "round": "tech/exa-round.svg"
+      }
+    },
+    {
       "id": "excalidraw",
       "name": "Excalidraw",
       "aliases": [],
@@ -8250,6 +8879,23 @@
         "mono": "tech/faker-mono.svg",
         "dark": "tech/faker-dark.svg",
         "round": "tech/faker-round.svg"
+      }
+    },
+    {
+      "id": "fal",
+      "name": "fal",
+      "aliases": [
+        "fal.ai"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://fal.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fal.svg",
+        "round": "tech/fal-round.svg"
       }
     },
     {
@@ -8500,6 +9146,21 @@
       }
     },
     {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://www.firecrawl.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/firecrawl.svg",
+        "round": "tech/firecrawl-round.svg"
+      }
+    },
+    {
       "id": "firefox",
       "name": "Firefox",
       "aliases": [],
@@ -8517,6 +9178,21 @@
       }
     },
     {
+      "id": "fireworks-ai",
+      "name": "Fireworks AI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#280016",
+      "website": "https://fireworks.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fireworks-ai.svg",
+        "round": "tech/fireworks-ai-round.svg"
+      }
+    },
+    {
       "id": "fitbit",
       "name": "Fitbit",
       "aliases": [],
@@ -8529,6 +9205,36 @@
       "files": {
         "icon": "tech/fitbit.svg",
         "round": "tech/fitbit-round.svg"
+      }
+    },
+    {
+      "id": "fiverr",
+      "name": "Fiverr",
+      "aliases": [],
+      "categories": [
+        "commerce"
+      ],
+      "hex": "#1DBF73",
+      "website": "https://www.fiverr.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fiverr.svg",
+        "round": "tech/fiverr-round.svg"
+      }
+    },
+    {
+      "id": "fivetran",
+      "name": "Fivetran",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#306BEA",
+      "website": "https://www.fivetran.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fivetran.svg",
+        "round": "tech/fivetran-round.svg"
       }
     },
     {
@@ -8599,6 +9305,21 @@
       }
     },
     {
+      "id": "flickr",
+      "name": "Flickr",
+      "aliases": [],
+      "categories": [
+        "social"
+      ],
+      "hex": "#FF0084",
+      "website": "https://www.flickr.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/flickr.svg",
+        "round": "tech/flickr-round.svg"
+      }
+    },
+    {
       "id": "flock",
       "name": "FLOCK",
       "aliases": [],
@@ -8656,6 +9377,7 @@
       "files": {
         "icon": "tech/flowable.svg",
         "mono": "tech/flowable-mono.svg",
+        "dark": "tech/flowable-dark.svg",
         "round": "tech/flowable-round.svg"
       }
     },
@@ -8806,6 +9528,21 @@
       }
     },
     {
+      "id": "fortinet",
+      "name": "Fortinet",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://www.fortinet.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/fortinet.svg",
+        "round": "tech/fortinet-round.svg"
+      }
+    },
+    {
       "id": "fortran",
       "name": "Fortran",
       "aliases": [],
@@ -8921,6 +9658,21 @@
         "mono": "tech/freebsd-mono.svg",
         "dark": "tech/freebsd-dark.svg",
         "round": "tech/freebsd-round.svg"
+      }
+    },
+    {
+      "id": "freecodecamp",
+      "name": "freeCodeCamp",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#0A0A23",
+      "website": "https://www.freecodecamp.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/freecodecamp.svg",
+        "round": "tech/freecodecamp-round.svg"
       }
     },
     {
@@ -9040,6 +9792,40 @@
       }
     },
     {
+      "id": "geeksforgeeks",
+      "name": "GeeksforGeeks",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#2F8D46",
+      "website": "https://www.geeksforgeeks.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/geeksforgeeks.svg",
+        "round": "tech/geeksforgeeks-round.svg"
+      }
+    },
+    {
+      "id": "gemini-notebook",
+      "name": "Gemini Notebook",
+      "aliases": [
+        "NotebookLM",
+        "Google NotebookLM"
+      ],
+      "categories": [
+        "ai",
+        "productivity"
+      ],
+      "hex": "#3186FF",
+      "website": "https://notebook.google/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/gemini-notebook.svg",
+        "round": "tech/gemini-notebook-round.svg"
+      }
+    },
+    {
       "id": "genius",
       "name": "Genius",
       "aliases": [],
@@ -9137,6 +9923,21 @@
       }
     },
     {
+      "id": "gimp",
+      "name": "GIMP",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#8C8073",
+      "website": "https://gimp.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/gimp.svg",
+        "round": "tech/gimp-round.svg"
+      }
+    },
+    {
       "id": "gin",
       "name": "Gin",
       "aliases": [],
@@ -9167,6 +9968,21 @@
         "icon": "tech/git.svg",
         "mono": "tech/git-mono.svg",
         "round": "tech/git-round.svg"
+      }
+    },
+    {
+      "id": "gitbook",
+      "name": "GitBook",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#181C1F",
+      "website": "https://www.gitbook.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/gitbook.svg",
+        "round": "tech/gitbook-round.svg"
       }
     },
     {
@@ -9299,6 +10115,21 @@
         "icon": "tech/gitlab.svg",
         "mono": "tech/gitlab-mono.svg",
         "round": "tech/gitlab-round.svg"
+      }
+    },
+    {
+      "id": "glassdoor",
+      "name": "Glassdoor",
+      "aliases": [],
+      "categories": [
+        "social"
+      ],
+      "hex": "#00A264",
+      "website": "https://www.glassdoor.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/glassdoor.svg",
+        "round": "tech/glassdoor-round.svg"
       }
     },
     {
@@ -9611,6 +10442,36 @@
       }
     },
     {
+      "id": "google-assistant",
+      "name": "Google Assistant",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#4285F4",
+      "website": "https://assistant.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-assistant.svg",
+        "round": "tech/google-assistant-round.svg"
+      }
+    },
+    {
+      "id": "google-authenticator",
+      "name": "Google Authenticator",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#1A73E8",
+      "website": null,
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-authenticator.svg",
+        "round": "tech/google-authenticator-round.svg"
+      }
+    },
+    {
       "id": "google-bigquery",
       "name": "Google BigQuery",
       "aliases": [],
@@ -9835,6 +10696,21 @@
       }
     },
     {
+      "id": "google-home",
+      "name": "Google Home",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": null,
+      "website": "https://home.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-home.svg",
+        "round": "tech/google-home-round.svg"
+      }
+    },
+    {
       "id": "google-keep",
       "name": "Google Keep",
       "aliases": [],
@@ -9848,6 +10724,21 @@
         "icon": "tech/google-keep.svg",
         "mono": "tech/google-keep-mono.svg",
         "round": "tech/google-keep-round.svg"
+      }
+    },
+    {
+      "id": "google-lens",
+      "name": "Google Lens",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#4285F4",
+      "website": "https://lens.google/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-lens.svg",
+        "round": "tech/google-lens-round.svg"
       }
     },
     {
@@ -9897,6 +10788,21 @@
       }
     },
     {
+      "id": "google-one",
+      "name": "Google One",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#4285F4",
+      "website": "https://one.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-one.svg",
+        "round": "tech/google-one-round.svg"
+      }
+    },
+    {
       "id": "google-pay",
       "name": "Google Pay",
       "aliases": [],
@@ -9940,6 +10846,21 @@
       "files": {
         "icon": "tech/google-play-games.svg",
         "round": "tech/google-play-games-round.svg"
+      }
+    },
+    {
+      "id": "google-scholar",
+      "name": "Google Scholar",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#4285F4",
+      "website": "https://scholar.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-scholar.svg",
+        "round": "tech/google-scholar-round.svg"
       }
     },
     {
@@ -10004,6 +10925,38 @@
       "files": {
         "icon": "tech/google-tasks.svg",
         "round": "tech/google-tasks-round.svg"
+      }
+    },
+    {
+      "id": "google-translate",
+      "name": "Google Translate",
+      "aliases": [
+        "Google Dịch"
+      ],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#3186FF",
+      "website": "https://translate.google.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-translate.svg",
+        "round": "tech/google-translate-round.svg"
+      }
+    },
+    {
+      "id": "google-tv",
+      "name": "Google TV",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": "#4285F4",
+      "website": "https://tv.google/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/google-tv.svg",
+        "round": "tech/google-tv-round.svg"
       }
     },
     {
@@ -10218,6 +11171,21 @@
       }
     },
     {
+      "id": "grammarly",
+      "name": "Grammarly",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#027E6F",
+      "website": "https://www.grammarly.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/grammarly.svg",
+        "round": "tech/grammarly-round.svg"
+      }
+    },
+    {
       "id": "graphql",
       "name": "GraphQL",
       "aliases": [],
@@ -10295,6 +11263,7 @@
       "files": {
         "icon": "tech/gridsome.svg",
         "mono": "tech/gridsome-mono.svg",
+        "dark": "tech/gridsome-dark.svg",
         "round": "tech/gridsome-round.svg"
       }
     },
@@ -10344,6 +11313,21 @@
         "icon": "tech/grommet.svg",
         "mono": "tech/grommet-mono.svg",
         "round": "tech/grommet-round.svg"
+      }
+    },
+    {
+      "id": "groq",
+      "name": "Groq",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#F43E01",
+      "website": "https://groq.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/groq.svg",
+        "round": "tech/groq-round.svg"
       }
     },
     {
@@ -10515,6 +11499,38 @@
       }
     },
     {
+      "id": "hackernoon",
+      "name": "HackerNoon",
+      "aliases": [
+        "hacker noon"
+      ],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#000000",
+      "website": "https://hackernoon.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/hackernoon.svg",
+        "round": "tech/hackernoon-round.svg"
+      }
+    },
+    {
+      "id": "hackerone",
+      "name": "HackerOne",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://hackerone.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/hackerone.svg",
+        "round": "tech/hackerone-round.svg"
+      }
+    },
+    {
       "id": "hackerrank",
       "name": "HackerRank",
       "aliases": [],
@@ -10545,6 +11561,21 @@
       "files": {
         "icon": "tech/haedal-protocol.svg",
         "round": "tech/haedal-protocol-round.svg"
+      }
+    },
+    {
+      "id": "hailuo-ai",
+      "name": "Hailuo AI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#7264F4",
+      "website": "https://hailuoai.video/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/hailuo-ai.svg",
+        "round": "tech/hailuo-ai-round.svg"
       }
     },
     {
@@ -10615,6 +11646,23 @@
       }
     },
     {
+      "id": "handlebars",
+      "name": "Handlebars",
+      "aliases": [
+        "handlebars.js"
+      ],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#322214",
+      "website": "https://mustache.github.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/handlebars.svg",
+        "round": "tech/handlebars-round.svg"
+      }
+    },
+    {
       "id": "hapi",
       "name": "hapi",
       "aliases": [],
@@ -10629,6 +11677,38 @@
         "mono": "tech/hapi-mono.svg",
         "dark": "tech/hapi-dark.svg",
         "round": "tech/hapi-round.svg"
+      }
+    },
+    {
+      "id": "haproxy",
+      "name": "HAProxy",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#3D6DA5",
+      "website": "https://www.haproxy.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/haproxy.svg",
+        "round": "tech/haproxy-round.svg"
+      }
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "aliases": [
+        "goharbor"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#696566",
+      "website": "https://goharbor.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/harbor.svg",
+        "round": "tech/harbor-round.svg"
       }
     },
     {
@@ -10878,6 +11958,7 @@
       "files": {
         "icon": "tech/helpscout.svg",
         "mono": "tech/helpscout-mono.svg",
+        "dark": "tech/helpscout-dark.svg",
         "round": "tech/helpscout-round.svg"
       }
     },
@@ -11396,6 +12477,23 @@
       }
     },
     {
+      "id": "hunyuan",
+      "name": "Hunyuan",
+      "aliases": [
+        "tencent hunyuan"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#0053E0",
+      "website": "https://hunyuan.tencent.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/hunyuan.svg",
+        "round": "tech/hunyuan-round.svg"
+      }
+    },
+    {
       "id": "hyperapp",
       "name": "Hyperapp",
       "aliases": [],
@@ -11448,6 +12546,21 @@
       }
     },
     {
+      "id": "i18next",
+      "name": "i18next",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#009688",
+      "website": "https://www.i18next.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/i18next.svg",
+        "round": "tech/i18next-round.svg"
+      }
+    },
+    {
       "id": "ibm",
       "name": "IBM",
       "aliases": [],
@@ -11463,6 +12576,36 @@
         "mono": "tech/ibm-mono.svg",
         "dark": "tech/ibm-dark.svg",
         "round": "tech/ibm-round.svg"
+      }
+    },
+    {
+      "id": "icloud",
+      "name": "iCloud",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#3E82F4",
+      "website": "https://www.icloud.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/icloud.svg",
+        "round": "tech/icloud-round.svg"
+      }
+    },
+    {
+      "id": "ideogram",
+      "name": "Ideogram",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#232425",
+      "website": "https://ideogram.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ideogram.svg",
+        "round": "tech/ideogram-round.svg"
       }
     },
     {
@@ -11603,6 +12746,21 @@
       }
     },
     {
+      "id": "indeed",
+      "name": "Indeed",
+      "aliases": [],
+      "categories": [
+        "social"
+      ],
+      "hex": "#003A9B",
+      "website": "https://www.indeed.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/indeed.svg",
+        "round": "tech/indeed-round.svg"
+      }
+    },
+    {
       "id": "inferno",
       "name": "Inferno",
       "aliases": [],
@@ -11688,6 +12846,21 @@
       }
     },
     {
+      "id": "infura",
+      "name": "Infura",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#FF6B4A",
+      "website": "https://www.infura.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/infura.svg",
+        "round": "tech/infura-round.svg"
+      }
+    },
+    {
       "id": "initia",
       "name": "Initia",
       "aliases": [
@@ -11720,6 +12893,21 @@
         "icon": "tech/injective.svg",
         "mono": "tech/injective-mono.svg",
         "round": "tech/injective-round.svg"
+      }
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://inkscape.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/inkscape.svg",
+        "round": "tech/inkscape-round.svg"
       }
     },
     {
@@ -12001,6 +13189,21 @@
         "mono": "tech/iterm2-mono.svg",
         "dark": "tech/iterm2-dark.svg",
         "round": "tech/iterm2-round.svg"
+      }
+    },
+    {
+      "id": "itunes",
+      "name": "iTunes",
+      "aliases": [],
+      "categories": [
+        "media"
+      ],
+      "hex": null,
+      "website": "https://www.apple.com/itunes/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/itunes.svg",
+        "round": "tech/itunes-round.svg"
       }
     },
     {
@@ -12304,6 +13507,7 @@
       "files": {
         "icon": "tech/joomla.svg",
         "mono": "tech/joomla-mono.svg",
+        "dark": "tech/joomla-dark.svg",
         "round": "tech/joomla-round.svg"
       }
     },
@@ -12659,6 +13863,23 @@
       }
     },
     {
+      "id": "kahoot",
+      "name": "Kahoot!",
+      "aliases": [
+        "kahoot"
+      ],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#46178F",
+      "website": "https://kahoot.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kahoot.svg",
+        "round": "tech/kahoot-round.svg"
+      }
+    },
+    {
       "id": "kaia",
       "name": "Kaia",
       "aliases": [],
@@ -12686,6 +13907,21 @@
       "files": {
         "icon": "tech/kaito.svg",
         "round": "tech/kaito-round.svg"
+      }
+    },
+    {
+      "id": "kali-linux",
+      "name": "Kali Linux",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#000000",
+      "website": "https://kali.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kali-linux.svg",
+        "round": "tech/kali-linux-round.svg"
       }
     },
     {
@@ -12737,6 +13973,21 @@
         "icon": "tech/kaspa.svg",
         "mono": "tech/kaspa-mono.svg",
         "round": "tech/kaspa-round.svg"
+      }
+    },
+    {
+      "id": "kaspersky",
+      "name": "Kaspersky",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#00A88E",
+      "website": "https://www.kaspersky.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kaspersky.svg",
+        "round": "tech/kaspersky-round.svg"
       }
     },
     {
@@ -12856,6 +14107,21 @@
       }
     },
     {
+      "id": "keycloak",
+      "name": "Keycloak",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#00B8E3",
+      "website": "https://keycloak.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/keycloak.svg",
+        "round": "tech/keycloak-round.svg"
+      }
+    },
+    {
       "id": "keydb",
       "name": "KeyDB",
       "aliases": [],
@@ -12885,6 +14151,7 @@
       "files": {
         "icon": "tech/keystonejs.svg",
         "mono": "tech/keystonejs-mono.svg",
+        "dark": "tech/keystonejs-dark.svg",
         "round": "tech/keystonejs-round.svg"
       }
     },
@@ -13070,6 +14337,21 @@
       }
     },
     {
+      "id": "kling",
+      "name": "Kling AI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://kling.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kling.svg",
+        "round": "tech/kling-round.svg"
+      }
+    },
+    {
       "id": "knex",
       "name": "Knex.js",
       "aliases": [],
@@ -13167,6 +14449,21 @@
         "mono": "tech/koyeb-mono.svg",
         "dark": "tech/koyeb-dark.svg",
         "round": "tech/koyeb-round.svg"
+      }
+    },
+    {
+      "id": "kraken",
+      "name": "Kraken",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#7132F5",
+      "website": "https://www.kraken.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/kraken.svg",
+        "round": "tech/kraken-round.svg"
       }
     },
     {
@@ -13302,6 +14599,36 @@
       }
     },
     {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#FF5D5F",
+      "website": "https://langfuse.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/langfuse.svg",
+        "round": "tech/langfuse-round.svg"
+      }
+    },
+    {
+      "id": "laragon",
+      "name": "Laragon",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#39AFFF",
+      "website": "https://laragon.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/laragon.svg",
+        "round": "tech/laragon-round.svg"
+      }
+    },
+    {
       "id": "laravel",
       "name": "Laravel",
       "aliases": [],
@@ -13331,6 +14658,21 @@
         "icon": "tech/lastpass.svg",
         "mono": "tech/lastpass-mono.svg",
         "round": "tech/lastpass-round.svg"
+      }
+    },
+    {
+      "id": "latex",
+      "name": "LaTeX",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "hex": "#008080",
+      "website": "https://www.latex-project.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/latex.svg",
+        "round": "tech/latex-round.svg"
       }
     },
     {
@@ -13381,6 +14723,21 @@
         "icon": "tech/leaflet.svg",
         "mono": "tech/leaflet-mono.svg",
         "round": "tech/leaflet-round.svg"
+      }
+    },
+    {
+      "id": "ledger",
+      "name": "Ledger",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#000000",
+      "website": "https://www.ledger.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ledger.svg",
+        "round": "tech/ledger-round.svg"
       }
     },
     {
@@ -13514,6 +14871,21 @@
         "mono": "tech/lexical-mono.svg",
         "dark": "tech/lexical-dark.svg",
         "round": "tech/lexical-round.svg"
+      }
+    },
+    {
+      "id": "librechat",
+      "name": "LibreChat",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": null,
+      "website": "https://www.librechat.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/librechat.svg",
+        "round": "tech/librechat-round.svg"
       }
     },
     {
@@ -13853,6 +15225,36 @@
       }
     },
     {
+      "id": "livewire",
+      "name": "Livewire",
+      "aliases": [],
+      "categories": [
+        "frameworks"
+      ],
+      "hex": "#FF4D92",
+      "website": "https://livewire.laravel.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/livewire.svg",
+        "round": "tech/livewire-round.svg"
+      }
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://www.llamaindex.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/llamaindex.svg",
+        "round": "tech/llamaindex-round.svg"
+      }
+    },
+    {
       "id": "lm-studio",
       "name": "LM Studio",
       "aliases": [
@@ -13958,6 +15360,21 @@
       }
     },
     {
+      "id": "longhorn",
+      "name": "Longhorn",
+      "aliases": [],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#5F224A",
+      "website": "https://longhorn.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/longhorn.svg",
+        "round": "tech/longhorn-round.svg"
+      }
+    },
+    {
       "id": "looker",
       "name": "Looker",
       "aliases": [],
@@ -14002,6 +15419,7 @@
       "files": {
         "icon": "tech/loopback.svg",
         "mono": "tech/loopback-mono.svg",
+        "dark": "tech/loopback-dark.svg",
         "round": "tech/loopback-round.svg"
       }
     },
@@ -14117,7 +15535,25 @@
       "files": {
         "icon": "tech/lucide.svg",
         "mono": "tech/lucide-mono.svg",
+        "dark": "tech/lucide-dark.svg",
         "round": "tech/lucide-round.svg"
+      }
+    },
+    {
+      "id": "luma-ai",
+      "name": "Luma AI",
+      "aliases": [
+        "dream machine"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://lumalabs.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/luma-ai.svg",
+        "round": "tech/luma-ai-round.svg"
       }
     },
     {
@@ -14169,6 +15605,22 @@
       }
     },
     {
+      "id": "magento",
+      "name": "Magento",
+      "aliases": [],
+      "categories": [
+        "cms",
+        "commerce"
+      ],
+      "hex": "#E85D22",
+      "website": "https://business.adobe.com/products/magento/magento-commerce.html",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/magento.svg",
+        "round": "tech/magento-round.svg"
+      }
+    },
+    {
       "id": "magic-eden",
       "name": "Magic Eden",
       "aliases": [
@@ -14200,6 +15652,23 @@
       "files": {
         "icon": "tech/magma-finance.svg",
         "round": "tech/magma-finance-round.svg"
+      }
+    },
+    {
+      "id": "magnific",
+      "name": "Magnific",
+      "aliases": [
+        "Freepik"
+      ],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://www.magnific.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/magnific.svg",
+        "round": "tech/magnific-round.svg"
       }
     },
     {
@@ -14347,6 +15816,21 @@
       "files": {
         "icon": "tech/mantra.svg",
         "round": "tech/mantra-round.svg"
+      }
+    },
+    {
+      "id": "manus",
+      "name": "Manus",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#34322D",
+      "website": "https://manus.im/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/manus.svg",
+        "round": "tech/manus-round.svg"
       }
     },
     {
@@ -14515,6 +15999,21 @@
       }
     },
     {
+      "id": "material-design",
+      "name": "Material Design",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#00639B",
+      "website": "https://m3.material.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/material-design.svg",
+        "round": "tech/material-design-round.svg"
+      }
+    },
+    {
       "id": "material-ui",
       "name": "Material UI",
       "aliases": [
@@ -14613,6 +16112,7 @@
       "files": {
         "icon": "tech/mattermost.svg",
         "mono": "tech/mattermost-mono.svg",
+        "dark": "tech/mattermost-dark.svg",
         "round": "tech/mattermost-round.svg"
       }
     },
@@ -14704,6 +16204,36 @@
       }
     },
     {
+      "id": "mediafire",
+      "name": "MediaFire",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#0077FF",
+      "website": "https://www.mediafire.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/mediafire.svg",
+        "round": "tech/mediafire-round.svg"
+      }
+    },
+    {
+      "id": "mediatek",
+      "name": "MediaTek",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#EC9430",
+      "website": "https://www.mediatek.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/mediatek.svg",
+        "round": "tech/mediatek-round.svg"
+      }
+    },
+    {
       "id": "medium",
       "name": "Medium",
       "aliases": [],
@@ -14752,6 +16282,24 @@
       "files": {
         "icon": "tech/meet48.svg",
         "round": "tech/meet48-round.svg"
+      }
+    },
+    {
+      "id": "mega-nz",
+      "name": "MEGA",
+      "aliases": [
+        "mega.nz",
+        "mega.io"
+      ],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#D9272E",
+      "website": "https://mega.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/mega-nz.svg",
+        "round": "tech/mega-nz-round.svg"
       }
     },
     {
@@ -15102,6 +16650,25 @@
       }
     },
     {
+      "id": "microsoft-365",
+      "name": "Microsoft 365",
+      "aliases": [
+        "Microsoft Office",
+        "Office 365",
+        "MS Office"
+      ],
+      "categories": [
+        "productivity"
+      ],
+      "hex": null,
+      "website": "https://www.microsoft.com/microsoft-365",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-365.svg",
+        "round": "tech/microsoft-365-round.svg"
+      }
+    },
+    {
       "id": "microsoft-azure",
       "name": "Microsoft Azure",
       "aliases": [],
@@ -15116,6 +16683,23 @@
         "mono": "tech/microsoft-azure-mono.svg",
         "dark": "tech/microsoft-azure-dark.svg",
         "round": "tech/microsoft-azure-round.svg"
+      }
+    },
+    {
+      "id": "microsoft-bing",
+      "name": "Microsoft Bing",
+      "aliases": [
+        "Bing"
+      ],
+      "categories": [
+        "platforms"
+      ],
+      "hex": null,
+      "website": "https://www.bing.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/microsoft-bing.svg",
+        "round": "tech/microsoft-bing-round.svg"
       }
     },
     {
@@ -15442,6 +17026,21 @@
       }
     },
     {
+      "id": "minio",
+      "name": "MinIO",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#C72C48",
+      "website": "https://www.min.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/minio.svg",
+        "round": "tech/minio-round.svg"
+      }
+    },
+    {
       "id": "mintlify",
       "name": "Mintlify",
       "aliases": [],
@@ -15555,7 +17154,23 @@
       "files": {
         "icon": "tech/mixpanel.svg",
         "mono": "tech/mixpanel-mono.svg",
+        "dark": "tech/mixpanel-dark.svg",
         "round": "tech/mixpanel-round.svg"
+      }
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#0194E2",
+      "website": "https://mlflow.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/mlflow.svg",
+        "round": "tech/mlflow-round.svg"
       }
     },
     {
@@ -15605,6 +17220,23 @@
         "icon": "tech/mocha.svg",
         "mono": "tech/mocha-mono.svg",
         "round": "tech/mocha-round.svg"
+      }
+    },
+    {
+      "id": "modal",
+      "name": "Modal",
+      "aliases": [
+        "modal labs"
+      ],
+      "categories": [
+        "cloud"
+      ],
+      "hex": "#09AF58",
+      "website": "https://modal.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/modal.svg",
+        "round": "tech/modal-round.svg"
       }
     },
     {
@@ -15841,6 +17473,23 @@
       "files": {
         "icon": "tech/movement.svg",
         "round": "tech/movement-round.svg"
+      }
+    },
+    {
+      "id": "mozilla",
+      "name": "Mozilla",
+      "aliases": [
+        "Mozilla Foundation"
+      ],
+      "categories": [
+        "browsers"
+      ],
+      "hex": "#000000",
+      "website": "https://www.mozilla.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/mozilla.svg",
+        "round": "tech/mozilla-round.svg"
       }
     },
     {
@@ -16407,6 +18056,21 @@
       }
     },
     {
+      "id": "ngrx",
+      "name": "NgRx",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": null,
+      "website": "https://ngrx.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ngrx.svg",
+        "round": "tech/ngrx-round.svg"
+      }
+    },
+    {
       "id": "nhost",
       "name": "Nhost",
       "aliases": [],
@@ -16606,6 +18270,23 @@
       "files": {
         "icon": "tech/notcoin.svg",
         "round": "tech/notcoin-round.svg"
+      }
+    },
+    {
+      "id": "notepad-plus-plus",
+      "name": "Notepad++",
+      "aliases": [
+        "notepadplusplus"
+      ],
+      "categories": [
+        "editors"
+      ],
+      "hex": "#A9F37E",
+      "website": "https://notepad-plus-plus.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/notepad-plus-plus.svg",
+        "round": "tech/notepad-plus-plus-round.svg"
       }
     },
     {
@@ -16979,6 +18660,21 @@
       }
     },
     {
+      "id": "okteto",
+      "name": "Okteto",
+      "aliases": [],
+      "categories": [
+        "cloud"
+      ],
+      "hex": "#00D1CA",
+      "website": "https://www.okteto.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/okteto.svg",
+        "round": "tech/okteto-round.svg"
+      }
+    },
+    {
       "id": "okzoo",
       "name": "OKZOO",
       "aliases": [
@@ -17077,6 +18773,21 @@
         "icon": "tech/onesignal.svg",
         "mono": "tech/onesignal-mono.svg",
         "round": "tech/onesignal-round.svg"
+      }
+    },
+    {
+      "id": "onnx",
+      "name": "ONNX",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#333333",
+      "website": "https://onnx.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/onnx.svg",
+        "round": "tech/onnx-round.svg"
       }
     },
     {
@@ -17283,6 +18994,21 @@
       }
     },
     {
+      "id": "openhands",
+      "name": "OpenHands",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://openhands.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/openhands.svg",
+        "round": "tech/openhands-round.svg"
+      }
+    },
+    {
       "id": "openledger",
       "name": "OpenLedger",
       "aliases": [
@@ -17400,6 +19126,21 @@
       }
     },
     {
+      "id": "opensuse",
+      "name": "openSUSE",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#000000",
+      "website": "https://www.opensuse.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/opensuse.svg",
+        "round": "tech/opensuse-round.svg"
+      }
+    },
+    {
       "id": "opentelemetry",
       "name": "OpenTelemetry",
       "aliases": [],
@@ -17432,6 +19173,21 @@
         "icon": "tech/opentofu.svg",
         "mono": "tech/opentofu-mono.svg",
         "round": "tech/opentofu-round.svg"
+      }
+    },
+    {
+      "id": "openvpn",
+      "name": "OpenVPN",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#ED7F22",
+      "website": "https://openvpn.net/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/openvpn.svg",
+        "round": "tech/openvpn-round.svg"
       }
     },
     {
@@ -17777,6 +19533,21 @@
         "icon": "tech/pagerduty.svg",
         "mono": "tech/pagerduty-mono.svg",
         "round": "tech/pagerduty-round.svg"
+      }
+    },
+    {
+      "id": "palo-alto-networks",
+      "name": "Palo Alto Networks",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#FA582D",
+      "website": "https://www.paloaltonetworks.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/palo-alto-networks.svg",
+        "round": "tech/palo-alto-networks-round.svg"
       }
     },
     {
@@ -18160,6 +19931,23 @@
       }
     },
     {
+      "id": "phantom",
+      "name": "Phantom",
+      "aliases": [
+        "phantom wallet"
+      ],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#AB9FF2",
+      "website": "https://phantom.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/phantom.svg",
+        "round": "tech/phantom-round.svg"
+      }
+    },
+    {
       "id": "pharos",
       "name": "Pharos",
       "aliases": [
@@ -18193,6 +19981,21 @@
       }
     },
     {
+      "id": "phosphor-icons",
+      "name": "Phosphor Icons",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://phosphoricons.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/phosphor-icons.svg",
+        "round": "tech/phosphor-icons-round.svg"
+      }
+    },
+    {
       "id": "photopea",
       "name": "Photopea",
       "aliases": [],
@@ -18222,6 +20025,21 @@
         "icon": "tech/php.svg",
         "dark": "tech/php-dark.svg",
         "round": "tech/php-round.svg"
+      }
+    },
+    {
+      "id": "phpmyadmin",
+      "name": "phpMyAdmin",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#F89C0E",
+      "website": "https://www.phpmyadmin.net/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/phpmyadmin.svg",
+        "round": "tech/phpmyadmin-round.svg"
       }
     },
     {
@@ -18289,6 +20107,23 @@
         "icon": "tech/pieverse.svg",
         "mono": "tech/pieverse-mono.svg",
         "round": "tech/pieverse-round.svg"
+      }
+    },
+    {
+      "id": "pika",
+      "name": "Pika",
+      "aliases": [
+        "pika labs"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://pika.art/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/pika.svg",
+        "round": "tech/pika-round.svg"
       }
     },
     {
@@ -19200,6 +21035,21 @@
       }
     },
     {
+      "id": "proxmox",
+      "name": "Proxmox",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#E57000",
+      "website": "https://www.proxmox.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/proxmox.svg",
+        "round": "tech/proxmox-round.svg"
+      }
+    },
+    {
       "id": "pudgy-penguins",
       "name": "Pudgy Penguins",
       "aliases": [
@@ -19501,6 +21351,21 @@
       }
     },
     {
+      "id": "qemu",
+      "name": "QEMU",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#FF6600",
+      "website": "https://www.qemu.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/qemu.svg",
+        "round": "tech/qemu-round.svg"
+      }
+    },
+    {
       "id": "qt",
       "name": "Qt",
       "aliases": [],
@@ -19599,6 +21464,21 @@
         "mono": "tech/quarkus-mono.svg",
         "dark": "tech/quarkus-dark.svg",
         "round": "tech/quarkus-round.svg"
+      }
+    },
+    {
+      "id": "quizlet",
+      "name": "Quizlet",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#4255FF",
+      "website": "https://quizlet.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/quizlet.svg",
+        "round": "tech/quizlet-round.svg"
       }
     },
     {
@@ -19943,7 +21823,23 @@
       "files": {
         "icon": "tech/react.svg",
         "mono": "tech/react-mono.svg",
+        "dark": "tech/react-dark.svg",
         "round": "tech/react-round.svg"
+      }
+    },
+    {
+      "id": "react-hook-form",
+      "name": "React Hook Form",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#EC5990",
+      "website": "https://react-hook-form.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/react-hook-form.svg",
+        "round": "tech/react-hook-form-round.svg"
       }
     },
     {
@@ -20011,6 +21907,23 @@
         "mono": "tech/reactivex-mono.svg",
         "dark": "tech/reactivex-dark.svg",
         "round": "tech/reactivex-round.svg"
+      }
+    },
+    {
+      "id": "readme",
+      "name": "ReadMe",
+      "aliases": [
+        "readme.com"
+      ],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#000000",
+      "website": "https://readme.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/readme.svg",
+        "round": "tech/readme-round.svg"
       }
     },
     {
@@ -20524,6 +22437,21 @@
       }
     },
     {
+      "id": "ripple",
+      "name": "Ripple",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#006AFF",
+      "website": "https://ripple.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ripple.svg",
+        "round": "tech/ripple-round.svg"
+      }
+    },
+    {
       "id": "risingwave",
       "name": "RisingWave",
       "aliases": [],
@@ -20537,6 +22465,21 @@
         "icon": "tech/risingwave.svg",
         "mono": "tech/risingwave-mono.svg",
         "round": "tech/risingwave-round.svg"
+      }
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#000000",
+      "website": "https://rive.app/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/rive.svg",
+        "round": "tech/rive-round.svg"
       }
     },
     {
@@ -20719,6 +22662,23 @@
       }
     },
     {
+      "id": "roo-code",
+      "name": "Roo Code",
+      "aliases": [
+        "roocode"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://github.com/RooCodeInc/Roo-Code",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/roo-code.svg",
+        "round": "tech/roo-code-round.svg"
+      }
+    },
+    {
       "id": "rootstock-infrastructure-framework",
       "name": "Rootstock Infrastructure Framework",
       "aliases": [
@@ -20864,6 +22824,21 @@
         "mono": "tech/rust-mono.svg",
         "dark": "tech/rust-dark.svg",
         "round": "tech/rust-round.svg"
+      }
+    },
+    {
+      "id": "rxjs",
+      "name": "RxJS",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#DF1D85",
+      "website": "https://rxjs.dev/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/rxjs.svg",
+        "round": "tech/rxjs-round.svg"
       }
     },
     {
@@ -21013,6 +22988,21 @@
       }
     },
     {
+      "id": "sap",
+      "name": "SAP",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#006CB8",
+      "website": "https://www.sap.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/sap.svg",
+        "round": "tech/sap-round.svg"
+      }
+    },
+    {
       "id": "sapien",
       "name": "Sapien",
       "aliases": [],
@@ -21092,6 +23082,21 @@
       }
     },
     {
+      "id": "scale-ai",
+      "name": "Scale AI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#000000",
+      "website": "https://scale.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/scale-ai.svg",
+        "round": "tech/scale-ai-round.svg"
+      }
+    },
+    {
       "id": "scaleway",
       "name": "Scaleway",
       "aliases": [],
@@ -21122,6 +23127,36 @@
         "icon": "tech/scikit-learn.svg",
         "mono": "tech/scikit-learn-mono.svg",
         "round": "tech/scikit-learn-round.svg"
+      }
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#0054A6",
+      "website": "https://scipy.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/scipy.svg",
+        "round": "tech/scipy-round.svg"
+      }
+    },
+    {
+      "id": "scratch",
+      "name": "Scratch",
+      "aliases": [],
+      "categories": [
+        "languages"
+      ],
+      "hex": "#F9A83A",
+      "website": "https://scratch.mit.edu/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/scratch.svg",
+        "round": "tech/scratch-round.svg"
       }
     },
     {
@@ -21156,6 +23191,21 @@
       "files": {
         "icon": "tech/scroll.svg",
         "round": "tech/scroll-round.svg"
+      }
+    },
+    {
+      "id": "scylladb",
+      "name": "ScyllaDB",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#57D1E5",
+      "website": "https://scylladb.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/scylladb.svg",
+        "round": "tech/scylladb-round.svg"
       }
     },
     {
@@ -21253,6 +23303,7 @@
       "files": {
         "icon": "tech/selenium.svg",
         "mono": "tech/selenium-mono.svg",
+        "dark": "tech/selenium-dark.svg",
         "round": "tech/selenium-round.svg"
       }
     },
@@ -21476,6 +23527,21 @@
       }
     },
     {
+      "id": "shopware",
+      "name": "Shopware",
+      "aliases": [],
+      "categories": [
+        "cms"
+      ],
+      "hex": "#0870FF",
+      "website": "https://www.shopware.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/shopware.svg",
+        "round": "tech/shopware-round.svg"
+      }
+    },
+    {
       "id": "sign-protocol",
       "name": "Sign",
       "aliases": [],
@@ -21503,6 +23569,7 @@
       "files": {
         "icon": "tech/signal.svg",
         "mono": "tech/signal-mono.svg",
+        "dark": "tech/signal-dark.svg",
         "round": "tech/signal-round.svg"
       }
     },
@@ -21619,6 +23686,21 @@
         "icon": "tech/sketch.svg",
         "mono": "tech/sketch-mono.svg",
         "round": "tech/sketch-round.svg"
+      }
+    },
+    {
+      "id": "sketchup",
+      "name": "SketchUp",
+      "aliases": [],
+      "categories": [
+        "design"
+      ],
+      "hex": "#0063A3",
+      "website": "https://sketchup.trimble.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/sketchup.svg",
+        "round": "tech/sketchup-round.svg"
       }
     },
     {
@@ -22142,6 +24224,7 @@
       "files": {
         "icon": "tech/sourcegraph.svg",
         "mono": "tech/sourcegraph-mono.svg",
+        "dark": "tech/sourcegraph-dark.svg",
         "round": "tech/sourcegraph-round.svg"
       }
     },
@@ -22226,6 +24309,21 @@
       "files": {
         "icon": "tech/spack.svg",
         "round": "tech/spack-round.svg"
+      }
+    },
+    {
+      "id": "spacy",
+      "name": "spaCy",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": "#09A3D5",
+      "website": "https://spacy.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/spacy.svg",
+        "round": "tech/spacy-round.svg"
       }
     },
     {
@@ -23300,6 +25398,21 @@
       }
     },
     {
+      "id": "swiper",
+      "name": "Swiper",
+      "aliases": [],
+      "categories": [
+        "libraries"
+      ],
+      "hex": null,
+      "website": "https://swiperjs.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/swiper.svg",
+        "round": "tech/swiper-round.svg"
+      }
+    },
+    {
       "id": "swr",
       "name": "SWR",
       "aliases": [],
@@ -23467,6 +25580,21 @@
       }
     },
     {
+      "id": "tailscale",
+      "name": "Tailscale",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#1F1E1E",
+      "website": "https://tailscale.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/tailscale.svg",
+        "round": "tech/tailscale-round.svg"
+      }
+    },
+    {
       "id": "tailwindcss",
       "name": "Tailwind CSS",
       "aliases": [],
@@ -23553,6 +25681,21 @@
       }
     },
     {
+      "id": "tavily",
+      "name": "Tavily",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#1F1E1E",
+      "website": "https://www.tavily.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/tavily.svg",
+        "round": "tech/tavily-round.svg"
+      }
+    },
+    {
       "id": "teamcity",
       "name": "TeamCity",
       "aliases": [],
@@ -23567,6 +25710,21 @@
         "mono": "tech/teamcity-mono.svg",
         "dark": "tech/teamcity-dark.svg",
         "round": "tech/teamcity-round.svg"
+      }
+    },
+    {
+      "id": "teamviewer",
+      "name": "TeamViewer",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#050A52",
+      "website": "https://www.teamviewer.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/teamviewer.svg",
+        "round": "tech/teamviewer-round.svg"
       }
     },
     {
@@ -23995,6 +26153,21 @@
       }
     },
     {
+      "id": "tidb",
+      "name": "TiDB",
+      "aliases": [],
+      "categories": [
+        "databases"
+      ],
+      "hex": "#DC150B",
+      "website": "https://www.pingcap.com/tidb/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/tidb.svg",
+        "round": "tech/tidb-round.svg"
+      }
+    },
+    {
       "id": "timescale",
       "name": "Timescale",
       "aliases": [],
@@ -24073,6 +26246,21 @@
         "icon": "tech/todoist.svg",
         "mono": "tech/todoist-mono.svg",
         "round": "tech/todoist-round.svg"
+      }
+    },
+    {
+      "id": "together-ai",
+      "name": "Together AI",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#CAAEF5",
+      "website": "https://www.together.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/together-ai.svg",
+        "round": "tech/together-ai-round.svg"
       }
     },
     {
@@ -24285,6 +26473,21 @@
         "icon": "tech/trello.svg",
         "mono": "tech/trello-mono.svg",
         "round": "tech/trello-round.svg"
+      }
+    },
+    {
+      "id": "trezor",
+      "name": "Trezor",
+      "aliases": [],
+      "categories": [
+        "web3"
+      ],
+      "hex": "#000000",
+      "website": "https://trezor.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/trezor.svg",
+        "round": "tech/trezor-round.svg"
       }
     },
     {
@@ -24729,7 +26932,25 @@
       "files": {
         "icon": "tech/uikit.svg",
         "mono": "tech/uikit-mono.svg",
+        "dark": "tech/uikit-dark.svg",
         "round": "tech/uikit-round.svg"
+      }
+    },
+    {
+      "id": "ultralytics",
+      "name": "Ultralytics",
+      "aliases": [
+        "yolo"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#0B23A9",
+      "website": "https://www.ultralytics.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/ultralytics.svg",
+        "round": "tech/ultralytics-round.svg"
       }
     },
     {
@@ -24983,6 +27204,7 @@
       "files": {
         "icon": "tech/upstash.svg",
         "mono": "tech/upstash-mono.svg",
+        "dark": "tech/upstash-dark.svg",
         "round": "tech/upstash-round.svg"
       }
     },
@@ -25000,6 +27222,21 @@
         "icon": "tech/uptime-kuma.svg",
         "mono": "tech/uptime-kuma-mono.svg",
         "round": "tech/uptime-kuma-round.svg"
+      }
+    },
+    {
+      "id": "upwork",
+      "name": "Upwork",
+      "aliases": [],
+      "categories": [
+        "commerce"
+      ],
+      "hex": "#000000",
+      "website": "https://www.upwork.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/upwork.svg",
+        "round": "tech/upwork-round.svg"
       }
     },
     {
@@ -25176,6 +27413,23 @@
       "files": {
         "icon": "tech/usual.svg",
         "round": "tech/usual-round.svg"
+      }
+    },
+    {
+      "id": "utorrent",
+      "name": "µTorrent",
+      "aliases": [
+        "uTorrent"
+      ],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#76B83F",
+      "website": "https://www.utorrent.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/utorrent.svg",
+        "round": "tech/utorrent-round.svg"
       }
     },
     {
@@ -25543,6 +27797,21 @@
       }
     },
     {
+      "id": "virtualbox",
+      "name": "VirtualBox",
+      "aliases": [],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#00758A",
+      "website": "https://www.virtualbox.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/virtualbox.svg",
+        "round": "tech/virtualbox-round.svg"
+      }
+    },
+    {
       "id": "virtuals-protocol",
       "name": "Virtuals Protocol",
       "aliases": [
@@ -25689,6 +27958,39 @@
         "icon": "tech/vk.svg",
         "mono": "tech/vk-mono.svg",
         "round": "tech/vk-round.svg"
+      }
+    },
+    {
+      "id": "vlc",
+      "name": "VLC media player",
+      "aliases": [
+        "VLC",
+        "VideoLAN"
+      ],
+      "categories": [
+        "media"
+      ],
+      "hex": null,
+      "website": "https://www.videolan.org/vlc/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/vlc.svg",
+        "round": "tech/vlc-round.svg"
+      }
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "aliases": [],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#30A2FF",
+      "website": "https://vllm.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/vllm.svg",
+        "round": "tech/vllm-round.svg"
       }
     },
     {
@@ -25956,6 +28258,22 @@
       }
     },
     {
+      "id": "weaviate",
+      "name": "Weaviate",
+      "aliases": [],
+      "categories": [
+        "databases",
+        "ai"
+      ],
+      "hex": null,
+      "website": "https://weaviate.io/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/weaviate.svg",
+        "round": "tech/weaviate-round.svg"
+      }
+    },
+    {
       "id": "web3js",
       "name": "Web3.js",
       "aliases": [],
@@ -26151,7 +28469,40 @@
       "files": {
         "icon": "tech/wechat.svg",
         "mono": "tech/wechat-mono.svg",
+        "dark": "tech/wechat-dark.svg",
         "round": "tech/wechat-round.svg"
+      }
+    },
+    {
+      "id": "weights-and-biases",
+      "name": "Weights & Biases",
+      "aliases": [
+        "wandb"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#1C99FF",
+      "website": "https://wandb.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/weights-and-biases.svg",
+        "round": "tech/weights-and-biases-round.svg"
+      }
+    },
+    {
+      "id": "wetransfer",
+      "name": "WeTransfer",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#000000",
+      "website": "https://wetransfer.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wetransfer.svg",
+        "round": "tech/wetransfer-round.svg"
       }
     },
     {
@@ -26204,6 +28555,21 @@
       }
     },
     {
+      "id": "wikipedia",
+      "name": "Wikipedia",
+      "aliases": [],
+      "categories": [
+        "learning"
+      ],
+      "hex": "#000222",
+      "website": "https://wikipedia.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wikipedia.svg",
+        "round": "tech/wikipedia-round.svg"
+      }
+    },
+    {
       "id": "windi-css",
       "name": "Windi CSS",
       "aliases": [],
@@ -26235,6 +28601,36 @@
         "mono": "tech/windsurf-mono.svg",
         "dark": "tech/windsurf-dark.svg",
         "round": "tech/windsurf-round.svg"
+      }
+    },
+    {
+      "id": "wireguard",
+      "name": "WireGuard",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#88171A",
+      "website": "https://www.wireguard.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wireguard.svg",
+        "round": "tech/wireguard-round.svg"
+      }
+    },
+    {
+      "id": "wireshark",
+      "name": "Wireshark",
+      "aliases": [],
+      "categories": [
+        "auth"
+      ],
+      "hex": "#000000",
+      "website": "https://www.wireshark.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/wireshark.svg",
+        "round": "tech/wireshark-round.svg"
       }
     },
     {
@@ -26318,6 +28714,21 @@
       }
     },
     {
+      "id": "workday",
+      "name": "Workday",
+      "aliases": [],
+      "categories": [
+        "productivity"
+      ],
+      "hex": "#0F2E66",
+      "website": "https://www.workday.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/workday.svg",
+        "round": "tech/workday-round.svg"
+      }
+    },
+    {
       "id": "workos",
       "name": "WorkOS",
       "aliases": [],
@@ -26330,6 +28741,7 @@
       "files": {
         "icon": "tech/workos.svg",
         "mono": "tech/workos-mono.svg",
+        "dark": "tech/workos-dark.svg",
         "round": "tech/workos-round.svg"
       }
     },
@@ -26416,6 +28828,7 @@
       "files": {
         "icon": "tech/wpengine.svg",
         "mono": "tech/wpengine-mono.svg",
+        "dark": "tech/wpengine-dark.svg",
         "round": "tech/wpengine-round.svg"
       }
     },
@@ -26465,6 +28878,21 @@
         "icon": "tech/xamarin.svg",
         "mono": "tech/xamarin-mono.svg",
         "round": "tech/xamarin-round.svg"
+      }
+    },
+    {
+      "id": "xampp",
+      "name": "XAMPP",
+      "aliases": [],
+      "categories": [
+        "devtools"
+      ],
+      "hex": "#FB7A24",
+      "website": "https://www.apachefriends.org/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/xampp.svg",
+        "round": "tech/xampp-round.svg"
       }
     },
     {
@@ -26598,6 +29026,23 @@
         "mono": "tech/xstate-mono.svg",
         "dark": "tech/xstate-dark.svg",
         "round": "tech/xstate-round.svg"
+      }
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo",
+      "aliases": [
+        "Yahoo!"
+      ],
+      "categories": [
+        "platforms"
+      ],
+      "hex": "#7D2EFF",
+      "website": "https://www.yahoo.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/yahoo.svg",
+        "round": "tech/yahoo-round.svg"
       }
     },
     {
@@ -26781,6 +29226,24 @@
       }
     },
     {
+      "id": "z-ai",
+      "name": "Z.ai",
+      "aliases": [
+        "zhipu",
+        "glm"
+      ],
+      "categories": [
+        "ai"
+      ],
+      "hex": "#2D2D2D",
+      "website": "https://z.ai/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/z-ai.svg",
+        "round": "tech/z-ai-round.svg"
+      }
+    },
+    {
       "id": "zabbix",
       "name": "Zabbix",
       "aliases": [],
@@ -26843,6 +29306,21 @@
         "icon": "tech/zcash.svg",
         "mono": "tech/zcash-mono.svg",
         "round": "tech/zcash-round.svg"
+      }
+    },
+    {
+      "id": "zeabur",
+      "name": "Zeabur",
+      "aliases": [],
+      "categories": [
+        "cloud"
+      ],
+      "hex": "#6300FF",
+      "website": "https://zeabur.com/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/zeabur.svg",
+        "round": "tech/zeabur-round.svg"
       }
     },
     {

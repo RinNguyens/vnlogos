@@ -1,5 +1,6 @@
 name: Release
-# Push a tag such as v0.13.0 (matching package.json) to publish to npm and PyPI.
+# Push a tag such as v0.13.0 (matching package.json) to publish to npm and PyPI,
+# then deploy the website.
 # Publishes through Trusted Publishing (OIDC): no npm or PyPI token is stored.
 # npm trusts RinNguyens/vnlogos, workflow release.yml, in the vnlogos
 # package settings; PyPI trusts the same repository and workflow with the
@@ -57,3 +58,25 @@ jobs:
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/python
+
+  # The website loads tech logos from jsDelivr at this version, so it is deployed once the CDN has
+  # it: npm can take about ten minutes to serve a new version. pages.yml skips the deploy until then.
+  website:
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      actions: write
+    steps:
+      # npm first: jsDelivr is asked only once it has something to fetch.
+      - name: Wait for npm and jsDelivr to serve this version
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          for url in "https://registry.npmjs.org/vnlogos/$version" "https://cdn.jsdelivr.net/npm/vnlogos@$version/package.json"; do
+            until curl -fsS -o /dev/null --max-time 30 "$url"; do sleep 20; done
+            echo "$url is up"
+          done
+      - run: gh workflow run pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

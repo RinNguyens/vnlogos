@@ -36,7 +36,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="Đường dẫn"><a href="../">vnlogos</a>/<b>Tài liệu</b></nav>
     <h1>Tài liệu</h1>
-    <p class="intro">{{COUNT}} logo của {{BANKS}} ngân hàng và {{BRANDS}} thương hiệu Việt Nam, cùng {{DISHES}} món ăn Việt, {{LINES}} line icon và hơn 1.000 logo công nghệ, dùng được trên web, iOS, Android và Python. Chọn cách nào hợp với bạn.</p>
+    <p class="intro">{{COUNT}} logo của {{BANKS}} ngân hàng và {{BRANDS}} thương hiệu Việt Nam và quốc tế, cùng {{DISHES}} món ăn Việt, {{LINES}} line icon và {{TECH}} logo công nghệ, dùng được trên web, iOS, Android và Python. Chọn cách nào hợp với bạn.</p>
 
     <h2 id="getting-started">Bắt đầu nhanh</h2>
     <p>Cách nhanh nhất: thêm logo vào dự án React dưới dạng component.</p>
@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key: mỗi địa chỉ được 30 lượt gọi một phút, quá thì nhận <code>429</code> kèm <code>Retry-After: 60</code>.</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">Cả bản sao kê một lần</h3>
     <p><code>POST</code> một mảng JSON các dòng tới cùng địa chỉ. Kết quả luôn là <code>{ results }</code>, mỗi dòng một kết quả theo đúng thứ tự, <code>brand</code> là <code>null</code> ở dòng không khớp. Dòng dài hơn 200 ký tự bị cắt bớt.</p>
@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>Khi làm email, canvas hay PDF, hãy import một <code>data:</code> URI. Mỗi logo là một module riêng, nên bundler chỉ giữ những gì bạn import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">Đừng <code>import *</code> từ <code>vnlogos/inline</code>: làm vậy sẽ kéo vào mọi file logo, kể cả logo công nghệ, khoảng 24 MB.</div>
+    <div class="note">Đừng <code>import *</code> từ <code>vnlogos/inline</code>: làm vậy sẽ kéo vào mọi file logo, kể cả logo công nghệ, khoảng 63 MB.</div>
 
     <h2 id="react">Helper React</h2>
     <p>Nếu không muốn chép component, gói có sẵn hai component tải file từ một thư mục. Chép file một lần, rồi trỏ provider tới đó.</p>
@@ -251,7 +251,7 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
 
 &lt;BankMarquee /&gt;
-&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mbb"]} speed={50} /&gt;
 &lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
 
     <h2 id="vue-svelte">Vue và Svelte</h2>
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>Slug nhóm như <code>languages</code> hay <code>databases</code>; <code>techCategories</code> liệt kê các nhóm kèm tên.</td></tr>
         <tr><td><code>hex</code></td><td>Màu thương hiệu, hoặc <code>null</code>.</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>Trang chính thức và hướng dẫn thương hiệu, nếu có.</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Các file SVG; <code>icon</code> và <code>round</code> (logo trên nền tròn trắng, 512 × 512) luôn có. Thiếu phiên bản nào thì dùng bản màu.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>Các file SVG; <code>icon</code> và <code>round</code> (logo trong hình tròn màu thương hiệu, hoặc trắng khi logo nhiều màu, 512 × 512) luôn có. Thiếu phiên bản nào thì dùng bản màu.</td></tr>
       </tbody>
     </table>
     <p>Id công nghệ dùng chung không gian id với ngân hàng và thương hiệu, nên ngôn ngữ Go là <code>golang</code> (<code>go</code> là siêu thị GO!). Trong import inline, tên bắt đầu bằng <code>tech</code>: <code>techPython</code>, <code>techGithubMono</code>. Swift có <code>TechLogo("swift")</code>, Kotlin có <code>TechLogo("kotlin")</code>; Python có <code>get_tech()</code> và <code>tech()</code>. Các logo là nhãn hiệu của chủ sở hữu và không kèm giấy phép nào; hãy theo hướng dẫn thương hiệu của từng bên.</p>

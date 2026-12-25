@@ -35,44 +35,11 @@ export function DrumFace({ size, pulse, className, style }: { size: number; puls
   )
 }
 
-const ROWS = [[8, 1, 1], [15, .5, 1.4], [23, .8, .8], [31, .4, 1.7], [40, 1, 1.1], [52, .6, .9], [63, .9, 1.3], [75, .45, 1.6], [88, .7, 1]] as const
-
-/** `pace` is seconds for one step of the slowest row: smaller is faster. */
-export function CartFlow({ pace }: { pace: number }) {
-  const mask = "linear-gradient(90deg, transparent 5%, #000 60%, #000 78%, transparent 98%)"
-  return (
-    <div aria-hidden="true" className="ds-bg ds-faint inset-0 overflow-hidden" style={{ maskImage: mask, WebkitMaskImage: mask }}>
-      {ROWS.map(([top, o, k]) => (
-        <span key={top} className="ds-flow" style={{ top: `${top}%`, opacity: o, "--d": `${(pace * k).toFixed(2)}s` } as CSSProperties} />
-      ))}
-    </div>
-  )
-}
-
 /** Rings from a point, given from the top right of the parent. */
 export function Ripples({ right, top }: { right: number | string; top: number | string }) {
   return (
     <div aria-hidden="true" className="ds-bg size-0" style={{ right, top }}>
       {[0, 1.8, 3.6, 5.4].map((d) => <span key={d} className="ds-rip" style={{ animationDelay: `${d}s` }} />)}
-    </div>
-  )
-}
-
-// Rows of half circles, every other row shifted half a scale; 1280 px is a whole number of scales, so the loop has no seam.
-const WAVES = (() => {
-  const p = 40, w = 2560, h = 210, d: string[] = []
-  for (let r = 0; r * (p / 2) < h + p; r++) {
-    const y = r * (p / 2)
-    for (let x = -p + (r % 2) * (p / 2); x < w + p; x += p) d.push(`M${x},${y}a${p / 2},${p / 2} 0 0 1 ${p},0`)
-  }
-  return d.join("")
-})()
-
-export function WaveBand({ height = 210 }: { height?: number }) {
-  const mask = "linear-gradient(180deg, #000 10%, transparent 95%)"
-  return (
-    <div aria-hidden="true" className="ds-bg ds-faint inset-x-0 top-0 overflow-hidden" style={{ height, maskImage: mask, WebkitMaskImage: mask }}>
-      <svg className="ds-waves block" width="2560" height="210" viewBox="0 0 2560 210" fill="none" stroke="var(--gold)" strokeWidth="1.1"><path d={WAVES} /></svg>
     </div>
   )
 }

@@ -1,24 +1,24 @@
 # Extra logos · Logo bổ sung
 
-Vector sources for 63 logos of construction, building-material, architecture, furniture, electronics, computer, electronics-retail and telecom companies in Việt Nam, and of the VNPAY e-wallet. The library itself uses the 512 px PNG tiles rendered from these files (`logos/brands/<id>.png`, listed in `data/brands.json`); this folder keeps the full logo and the tile as SVG.
+Vector sources of the brand tiles in `logos/brands/`, of some bank wordmarks and of the tech logos added with them. The library itself uses the 512 px PNG tiles rendered from these files (`logos/brands/<id>.png`, listed in `data/brands.json`); this folder keeps the full logo and the tile as SVG. The sections below follow the order the logos were added in.
 
-Bản vector gốc của 63 logo công ty xây dựng, vật liệu, kiến trúc, nội thất, điện tử, máy tính, chuỗi điện máy, viễn thông và ví điện tử VNPAY. Thư viện dùng ô PNG 512 px render từ các file này (`logos/brands/<id>.png`, có trong `data/brands.json`); thư mục này giữ logo đầy đủ và ô vuông dạng SVG.
+Bản vector gốc của các ô thương hiệu trong `logos/brands/`, một số logo chữ của ngân hàng và các logo công nghệ thêm cùng đợt. Thư viện dùng ô PNG 512 px render từ các file này (`logos/brands/<id>.png`, có trong `data/brands.json`); thư mục này giữ logo đầy đủ và ô vuông dạng SVG. Các phần bên dưới xếp theo thứ tự logo được thêm vào.
 
 ## Files · Tệp
 
 - `logos/<group>/<id>.svg`: the full logo, pure vector, tight viewBox.
 - `logos/<group>/<id>-tile.svg`: a 512×512 tile with 30% rounded corners, like the brand tiles.
-- `sources.json`: every company (81), its MCCs, where the logo came from, and how it was made.
+- `sources.json`: each logo that was drawn or collected for this folder, its MCCs, where the logo came from, and how it was made.
 
 Every file is plain vector: no scripts, no `<style>`, no embedded images, no live text.
 
 ## How they were made · Nguồn
 
 - `source-svg` / `site-inline-svg`: the company's own vector, from Wikimedia Commons, its website or the cover of its official PDF report.
-- `redrawn`: the company only publishes PNG, so the logo was redrawn as vector from the official image (Delta, Central, FECON, Licogi, Hưng Thịnh, CC1, An Phong, VTN, MIA, H&P, Điện Máy HC, Điện Quang).
+- `redrawn`: the company only publishes PNG, so the logo was redrawn as vector from the official image (in the first batch: Delta, Central, FECON, Licogi, Hưng Thịnh, CC1, An Phong, VTN, MIA, H&P, Điện Máy HC, Điện Quang).
 - `logos/ngan-hang/ncb.svg` (`source-svg`): NCB's emblem and white wordmark from the back cover of its 2025 annual report, for a dark ground. The library's `logos/banks/ncb.svg` is the same drawing with the wordmark in NCB's dark blue (#2A3A8E).
 
-6 companies have `"status": "not_found"` and no file: Sông Đà, Viglacera, Prime and the architecture studios 1+1>2, Hồ Khuê and Sanuki Daisuke. They only publish small or complex PNGs, or their sites could not be reached, and no logo was invented for them.
+Entries with `"status": "not_found"` have no official vector. Most keep a PNG tile from the App Store icon or the brand's site, as their notes say. Six show only a letter tile: Sông Đà, Viglacera, Prime and the architecture studios 1+1>2, Hồ Khuê and Sanuki Daisuke. They only publish small or complex PNGs, or their sites could not be reached, and no logo was invented for them.
 
 Each logo is a trademark of its owner; see [TRADEMARKS.md](../TRADEMARKS.md).
 
@@ -74,5 +74,19 @@ Thêm 7 logo mà vòng đầu chưa có nguồn. Unilever, Generali, Sun Life, V
 31 tiles the library already had were redone from an official source. 12 of them were letter tiles, now the real logo: Hòa Bình, Đồng Tâm, a21studĩo, KIENTRUC O, T3, Tropical Space, Nhà Xinh, BAYA, Sunhouse, Kangaroo, Rạng Đông and MediaMart. The others were blurred or small. Vectors are `"source-svg"` (Commons or the brand's own site) or `"redrawn"` (traced with potrace from a large official image, one flat layer per colour). Metfone, Mộc Châu Milk, VinWonders, VinBus, VinFast, Al Fresco's and FPT Shop have shading or detail that flat colours can't match, so they stay PNG, from the App Store icon or the brand's site.
 
 Thêm 40 logo còn thiếu của các hệ sinh thái và làm lại 31 ô cũ từ nguồn chính thức, trong đó 12 ô trước chỉ là chữ cái nay có logo thật. File vector là `source-svg` hoặc `redrawn` (dò bằng potrace từ ảnh chính thức cỡ lớn). Bảy logo có đổ bóng hoặc chi tiết mà màu phẳng không vẽ đúng được thì giữ PNG.
+
+## Everyday apps · Ứng dụng quen thuộc (12/2026)
+
+7 more brands and 31 tech logos, picked by comparing the library with thesvg.org's list; no file was taken from there. The brands are travel, delivery and shopping apps: Tripadvisor, trivago, Uber Eats, Gojek, Tokopedia and Bukalapak are `"source-svg"` from Commons, and foodpanda is the App Store icon, since its site refuses automated visits. Of the tech logos (`logos/tech/`), most are the Commons file the brand's Wikidata entry names; Canva, Google TV, Gemini Notebook (NotebookLM until 2026), Indeed, MediaFire, WeTransfer and µTorrent come from the brand's own site, and Microsoft 365 (Office until 2022) from Microsoft's icon CDN. AnyDesk, Grammarly, MediaFire, MEGA and TeamViewer are the symbol of the logo without the name beside it, which can't be read at icon size. iMessage stays out: only a bitmap of Apple's current icon was found.
+
+Thêm 7 thương hiệu và 31 logo công nghệ, chọn từ việc so thư viện với danh sách của thesvg.org, không lấy file nào từ đó. Tripadvisor, trivago, Uber Eats, Gojek, Tokopedia, Bukalapak là `source-svg` từ Commons; foodpanda lấy icon App Store. Logo công nghệ phần lớn là file Commons mà mục Wikidata của hãng trỏ tới; Canva, Google TV, Gemini Notebook (tên cũ NotebookLM), Indeed, MediaFire, WeTransfer, µTorrent lấy từ website chính hãng, Microsoft 365 (tên cũ Office) từ CDN biểu tượng của Microsoft. AnyDesk, Grammarly, MediaFire, MEGA, TeamViewer chỉ giữ biểu tượng, bỏ dòng tên vì không đọc được ở cỡ icon. iMessage chưa đưa vào vì chỉ tìm được ảnh bitmap của icon hiện tại.
+
+## World brands and tools · Thương hiệu và công cụ thế giới (12/2026)
+
+174 more brands and 127 tech logos, the rest of the list picked by comparing the library with thesvg.org's; again no file was taken from there. 160 brands have their vector: 130 are `"source-svg"` from the brand's Commons file, and 30 are `"source-svg"` or `"site-inline-svg"` from the brand's own site. Five stay PNG tiles (`not_found`, with the Commons page in the notes): Škoda, Carlsberg and Kingston are only PNG on Commons, Payoneer's SVG holds a bitmap, and Commons answers 404 for Premier League's original. Nine are App Store icons (Bentley, bilibili, Xiaohongshu, QQ, Sina Weibo, PUBG Mobile, Lion Air, China Eastern, Carrefour). The tech logos come from the product's own site or its official GitHub repository. Honeywell is Honeywell Technologies and Freepik is Magnific since 2026.
+
+Left out, with no vector fit to use from an official place: Open WebUI and dbdiagram (a bitmap inside the SVG), Micron and MQTT (white versions only), and Giphy, Bybit, OKX, MEXC, Upbit, Bitstamp, Blockchain.com, Runway, RunPod, Krea, Trae, Doubao, Baidu, Character.AI, PaddlePaddle, LLVM, XGBoost, Plotly, SQLAlchemy, Celery, SQL Server, DBeaver, pgAdmin, Auth.js, PuTTY, FileZilla, ServiceNow, Autodesk, AutoCAD, Krita, CorelDRAW, DaVinci Resolve, Icons8, ArtStation, Picsart, Filmora, Sketchfab, Internet Explorer, Tumblr, Quora, Imgur, IMDb, Shazam, Snapdragon, Broadcom, SK hynix, LINE Pay and Samsung Pay. Many of these have an SVG on Commons that can be downloaded by hand.
+
+Thêm 174 thương hiệu và 127 logo công nghệ, phần còn lại của danh sách chọn từ việc so thư viện với thesvg.org, vẫn không lấy file nào từ đó. 160 thương hiệu có bản vector: 130 lấy từ file Commons, 30 lấy từ website chính hãng. Năm thương hiệu chỉ có ô PNG (ghi `not_found` kèm trang Commons): Škoda, Carlsberg, Kingston chỉ có PNG trên Commons, SVG của Payoneer chứa ảnh bitmap bên trong, còn file gốc của Premier League thì Commons báo 404. 9 thương hiệu dùng icon App Store. Logo công nghệ lấy từ website sản phẩm hoặc repo GitHub chính thức. Honeywell nay là Honeywell Technologies, Freepik nay là Magnific (từ 2026). Các logo chưa đưa vào nằm trong danh sách tiếng Anh ở trên.
 
 Still waiting: Sông Đà (only a 64 px image), Viglacera (its site only shows the 50th-anniversary logo), Prime, 1+1>2, Hồ Khuê and Sanuki Daisuke (no site to take it from).

@@ -1,16 +1,31 @@
 // ⌘K: search every logo and icon from any page. Accents and đ are folded, so "pho" finds Phở.
 // The dialog (cmdk, the list) is its own chunk, fetched on the first open: most visits never press ⌘K.
+// The logo dialog lives here too (components/logos/logo-modal.tsx): this is mounted once for the
+// whole site, so a tile on any page and a pick in the palette open the same one.
 import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from "react"
+import { closeLogo, loadModal, openedLogo, useOpened } from "@/components/logos/modal-store"
 import { maskVar, type Item } from "@/lib/data"
 
 const PaletteDialog = lazy(() => import("@/components/site/palette-dialog"))
+const LogoModal = lazy(loadModal)
 
 let open = false
 let initial = ""
+/** What had focus when the palette opened: where focus goes back to, also after a logo dialog opened from it. */
+let back: HTMLElement | null = null
 const subs = new Set<() => void>()
 const store = { get: () => open, sub: (f: () => void) => { subs.add(f); return () => subs.delete(f) } }
-export function openPalette(q = "") { initial = q; open = true; subs.forEach((f) => f()) }
+export function openPalette(q = "") {
+  if (!open && typeof document !== "undefined") {
+    // Over a logo dialog, the palette takes its place, and focus later returns to the tile behind both.
+    const logo = openedLogo()
+    back = logo ? logo.from ?? null : document.activeElement as HTMLElement | null
+    closeLogo()
+  }
+  initial = q; open = true; subs.forEach((f) => f())
+}
 function setOpen(v: boolean) { open = v; subs.forEach((f) => f()) }
+export const paletteBack = () => back
 
 export function ItemIcon({ it, size = 32 }: { it: Item; size?: number }) {
   const box = { width: size, height: size }
@@ -41,6 +56,16 @@ export function Palette() {
     return () => removeEventListener("keydown", onKey)
   }, [])
 
-  if (!used && !isOpen) return null
-  return <Suspense fallback={null}><PaletteDialog isOpen={isOpen} initial={initial} setOpen={setOpen} /></Suspense>
+  // The logo dialog, likewise mounted from its first open on.
+  const logo = useOpened()
+  const [shown, setShown] = useState(false)
+  useEffect(() => { if (logo) setShown(true) }, [logo])
+
+  // Each waits for its own chunk, so one loading never hides the other.
+  return (
+    <>
+      {(used || isOpen) && <Suspense fallback={null}><PaletteDialog isOpen={isOpen} initial={initial} setOpen={setOpen} /></Suspense>}
+      {(shown || logo) && <Suspense fallback={null}><LogoModal /></Suspense>}
+    </>
+  )
 }

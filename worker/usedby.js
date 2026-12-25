@@ -72,8 +72,9 @@ const REFS = "vnlogos_refs";
 // The day the /_ref/ counter went live: nothing to read before it.
 export const REF_START = "2026-12-14";
 
-/** /_ref/<file>: count it if the Referer is another site, then serve <file> as if asked for directly. */
-export function countEmbed(req, env, url) {
+/** /_ref/<file>: count it if the Referer is another site, then serve <file> as if asked for directly:
+ *  from `packed` (index.js packedFile) when it is not a static file of its own, else from the assets. */
+export async function countEmbed(req, env, url, packed) {
   const file = url.pathname.slice(5);
   if (!FILES.test(file)) return new Response("Not found", { status: 404 });
   const ref = (() => { try { return new URL(req.headers.get("referer") || ""); } catch { return null; } })();
@@ -86,7 +87,8 @@ export function countEmbed(req, env, url) {
   }
   const to = new URL(url);
   to.pathname = file;
-  return env.ASSETS.fetch(new Request(to, req));
+  const asked = new Request(to, req);
+  return (await packed(asked, env, to)) ?? env.ASSETS.fetch(asked);
 }
 
 /** One UTC day of /_ref/ counts from Analytics Engine: rows of { host, page, file, cc, n }. */

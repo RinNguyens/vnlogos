@@ -46,11 +46,11 @@ export type Kind = "brand" | "bank" | "dish" | "line"
 
 const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; groups: Group[]; groupTech: Tech[] }
 export const { brands, banks, dishes, groups } = meta
-export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number }
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number; web3Count: number }
 /** Brands whose tile is their initials on their colour, until their logo is found (extra/traced.json, `monograms`). */
 export const monograms = new Set(site.monograms)
 /** Line icons are in lib/lines.ts and tech logos in lib/tech.ts, loaded where they are shown; their counts are here for every page. */
-export const { lineCount, provinceCount, techCount } = site
+export const { lineCount, provinceCount, techCount, web3Count } = site
 
 export const SITE = "https://vnlogos.com/"
 export const REPO = "https://github.com/RinNguyens/vnlogos"
@@ -145,6 +145,11 @@ export const REGION_LONG = (lang: Lang): Record<LineRegion, string> => {
 export const shortProvince = (l: Line) => l.provinceName.replace(/ mới$/, "")
 
 // ---- Helpers
+/** A to Z by a name as the page's language shows and orders it (in Vietnamese, đ after d), for lists of categories. */
+export const byLabel = <T,>(lang: Lang, list: T[], label: (x: T) => string) => {
+  const { compare } = new Intl.Collator(lang)
+  return [...list].sort((a, b) => compare(label(a), label(b)))
+}
 export const fold = (s: string) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d")
 export const kb = (n: number) => (n < 1024 ? `${n} B` : `${Math.round(n / 1024)} KB`)
 export const starText = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n))

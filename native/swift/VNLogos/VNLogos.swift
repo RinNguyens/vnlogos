@@ -2,7 +2,7 @@ import Foundation
 
 /// Logos of banks and brands, Vietnamese and international, dishes, line icons and tech logos, from vnlogos.
 ///
-///     VNLogos.brand("gs25")?.background        // "#0A8FD1"
+///     VNLogos.brand("gs25")?.background        // "#FFFFFF"
 ///     VNLogos.matchBrand("POS GS25 HCM")?.id    // "gs25"
 public enum VNLogos {
   static let catalog: Catalog = {

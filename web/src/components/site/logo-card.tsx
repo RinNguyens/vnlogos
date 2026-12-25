@@ -1,4 +1,5 @@
 // A card in a logo grid: the art on a stage and the name under it, every card the same size.
+// (The logo library and the group pages draw tiles with no name instead: components/logos/tiles.tsx.)
 import { ArrowUpRightIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { VerifiedTick } from "@/components/logo/verified"
@@ -40,15 +41,16 @@ export const entryKey = (entry: Entry) => (entry.kind === "line" || entry.kind =
 export const entryGroup = (entry: Entry) =>
   entry.kind === "bank" ? "Banks" : entry.kind === "dish" ? "Dishes" : entry.kind === "line" ? "Line icons" : entry.kind === "tech" ? "Tech" : entry.e.category
 
-/** A card opens the logo's page. */
+/** A card opens the logo's page: a soft tray tile with the art and, under it, the name. */
 export function LogoCard({ entry, mono, hidden, className }: { entry: Entry; mono?: boolean; hidden?: boolean; className?: string }) {
   const { kind, e } = entry
   return (
     <SiteLink
       to={entryHref(entry)} hidden={hidden} data-kind={kind} title={e.name}
-      className={cn("lc", className)}
+      // The tray look is set here, over the old bordered card of .lc (styles.css): no rule, no shadow, no lift.
+      className={cn("lc rounded-[20px] border-0 bg-muted shadow-none outline-none transition-[background-color,scale] duration-150 hover:[transform:none] hover:bg-accent hover:shadow-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.98] motion-reduce:active:scale-100 [&_.lc-dish]:shadow-none [&_.lc-sq]:shadow-none", className)}
     >
-      <span className="lc-stage">
+      <span className="lc-stage bg-none">
         <LogoArt entry={entry} mono={mono} />
       </span>
       <ArrowUpRightIcon className="lc-go" aria-hidden="true" />

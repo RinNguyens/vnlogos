@@ -4,7 +4,7 @@ What is in each collection and how to use it.
 
 ## Dishes · Món ăn
 
-38 dishes, 12 or more from each region: phở bò, bún chả, bún bò Huế, mì Quảng, cơm tấm, cà phê sữa đá… Each is an SVG icon in three-quarter view and a round seal with its name and hometown, 200 × 200.
+<!-- n:dishes -->38<!-- /n --> dishes, 12 or more from each region: phở bò, bún chả, bún bò Huế, mì Quảng, cơm tấm, cà phê sữa đá… Each is an SVG icon in three-quarter view and a round seal with its name and hometown, 200 × 200.
 
 ```tsx
 <DishLogo dish="pho-bo" size={48} tile />              // on its region's colour
@@ -15,7 +15,7 @@ What is in each collection and how to use it.
 
 ## Line icons · Di sản
 
-525 line icons of landmarks, festivals, crafts and food, 16 or more for each of 31 provinces as they stand after the merger of 1 July 2025, plus 16 for Tết Đinh Mùi 2027 and 12 Vietnamese instruments (đàn bầu, đàn tranh, đàn nguyệt, sáo trúc, trống cơm…): Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://vnlogos.com/icons/).
+<!-- n:lines -->525<!-- /n --> line icons of landmarks, festivals, crafts and food, 16 or more for each of 31 provinces as they stand after the merger of 1 July 2025, plus 16 for Tết Đinh Mùi 2027 and 12 Vietnamese instruments (đàn bầu, đàn tranh, đàn nguyệt, sáo trúc, trống cơm…): Khuê Văn Các, Chùa Một Cột, Cầu Long Biên, Thánh địa Mỹ Sơn, chợ nổi Cái Răng… Stroke 1.75 on the Lucide 24 px grid, drawn in `currentColor`. Browse, filter and copy them on the [icons page](https://vnlogos.com/icons/).
 
 ```bash
 npx vnlogos list --lines "ha noi"         # the 16 icons of Hà Nội
@@ -34,7 +34,7 @@ Each entry has the province after the merger, the province before it and the pla
 
 ### Iconify
 
-`vnlogos/iconify` is all 525 line icons as one [Iconify](https://iconify.design/) icon set (IconifyJSON), prefix `vnlogos-lines`, grouped by province. The icons stay in `currentColor`, so they take the text colour. Icon names are the line icon ids.
+`vnlogos/iconify` is all <!-- n:lines -->525<!-- /n --> line icons as one [Iconify](https://iconify.design/) icon set (IconifyJSON), prefix `vnlogos-lines`, grouped by province. The icons stay in `currentColor`, so they take the text colour. Icon names are the line icon ids.
 
 UnoCSS, with `presetIcons`:
 
@@ -91,7 +91,7 @@ addCollection(lines);
 
 ## Tech logos · Công nghệ
 
-<!-- n:tech -->1,629<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in 29 groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark on a white circle); most also come in one colour (to draw in any tint), and some have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
+<!-- n:tech -->1,787<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in <!-- n:techGroups -->29<!-- /n --> groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark in a circle of the brand's colour, or white when it has several); most also come in one colour (to draw in any tint), and <!-- n:dark -->538<!-- /n --> have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
 
 ```bash
 npx vnlogos list --tech database          # the database logos
@@ -113,7 +113,7 @@ Each entry has its groups (`techCategories` names them), aliases, the brand colo
 
 ### Web3
 
-<!-- n:web3 -->572<!-- /n --> of the tech logos are Web3: coins, chains, wallets, exchanges and developer tools, all at [vnlogos.com/tech/category/web3](https://vnlogos.com/tech/category/web3/). Where each coin's picture comes from, and which ones were redrawn, is in [coins.md](coins.md).
+<!-- n:web3 -->582<!-- /n --> of the tech logos are Web3: coins, chains, wallets, exchanges and developer tools, all at [vnlogos.com/tech/category/web3](https://vnlogos.com/tech/category/web3/). Where each coin's picture comes from, and which ones were redrawn, is in [coins.md](coins.md).
 
 ## Ecosystems · Hệ sinh thái
 

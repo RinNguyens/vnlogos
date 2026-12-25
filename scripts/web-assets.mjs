@@ -3,7 +3,8 @@
 // Writes into web/ (all git-ignored):
 //   public/logos/         the logo files, as in the package
 //   public/thumbs/brands/ 128 px brand tiles for grids (drawn with sharp, from web/'s dev dependencies)
-//   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), and in svg/tech/
+//   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), in packs,
+//                         _/<key>.bin (worker/svg-packs.js), and in svg/tech/
 //                         the tech logos changed since the last release (the rest load from jsDelivr)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json
 //                         and the logo items in shards, _/<key>.json (worker/registry-shards.js)
@@ -19,6 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { registryItems } from "./registry.mjs";
 import { shardKey } from "../worker/registry-shards.js";
+import { packSvgs } from "../worker/svg-packs.js";
 import { llmsTxt, robotsTxt } from "./llms.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -75,19 +77,22 @@ await Promise.all(brands.map((b) => sharp(join(root, "logos", b.logo.file))
 
 
 // SVGs for Copy SVG: brand tiles ship as PNG, and some bank wordmarks too; their SVG comes from
-// extra/logos/ (the tile, or the bank wordmark in ngan-hang/).
+// extra/logos/ (the tile, or the bank wordmark in ngan-hang/). ~900 files, so they go into packs,
+// svg/_/<key>.bin, and the Worker answers /svg/<key>.svg from its pack (worker/svg-packs.js).
 const svgMap = {};
+const svgFiles = [];
 for (const g of readdirSync(join(root, "extra/logos"))) {
   for (const f of readdirSync(join(root, "extra/logos", g))) {
     if (!f.endsWith(".svg")) continue;
     const id = f.slice(0, -4);
     const key = g === "ngan-hang" ? `banks/${id}` : id.endsWith("-tile") ? `brands/${id.slice(0, -5)}` : null;
     if (!key) continue;
-    mkdirSync(dirname(join(pub, "svg", `${key}.svg`)), { recursive: true });
-    cpSync(join(root, "extra/logos", g, f), join(pub, "svg", `${key}.svg`));
+    svgFiles.push([key, readFileSync(join(root, "extra/logos", g, f))]);
     svgMap[key] = `svg/${key}.svg`;
   }
 }
+mkdirSync(join(pub, "svg/_"), { recursive: true });
+for (const [key, pack] of packSvgs(svgFiles)) writeFileSync(join(pub, "svg/_", `${key}.bin`), pack);
 
 // ---- shadcn registry, hosted copies: the source is registry.json and registry/ in the repo
 // (installed as RinNguyens/vnlogos/<name>); these keep older vnlogos.com/r/<name>.json commands working.
@@ -271,7 +276,7 @@ ${entries.join("\n")}
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
 // The letter tiles that stand in for a logo not found yet (extra/traced.json): their pages say so.
 const monograms = JSON.parse(readFileSync(join(root, "extra/traced.json"), "utf8")).monograms.map((m) => m.id);
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length }));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages`);

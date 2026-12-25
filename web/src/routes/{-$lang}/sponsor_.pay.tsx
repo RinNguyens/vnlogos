@@ -5,10 +5,10 @@
 // /sponsor/done/ to set the card up. An order this browser made before opens its order page, or its
 // card once paid. Prerendered empty; everything happens in the browser. Server: worker/sponsor.js.
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { ArrowLeftIcon, ArrowRightIcon, LoaderIcon, SparklesIcon } from "lucide-react"
+import { ArrowRightIcon, LoaderIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
-import { SiteLink } from "@/components/site/site-link"
-import { Steps } from "@/components/site/sponsor-steps"
+import { CARD, PAGE, PILL_INK, PageTop, TRAY } from "@/components/site/page-kit"
+import { ALERT, BackPill, Steps } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
 import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { usePromo } from "@/components/site/sponsor-card"
@@ -19,6 +19,7 @@ import { REPO } from "@/lib/data"
 import { href, useLang, useT } from "@/lib/i18n"
 import { goToPolar } from "@/lib/order-api"
 import { seo } from "@/lib/seo"
+import { cn } from "@/lib/utils"
 import { ApiError, createOrder, forgetOrder, orderStatus, saveOrder, savedOrder } from "@/lib/sponsor-api"
 
 export const Route = createFileRoute("/{-$lang}/sponsor_/pay")({
@@ -100,37 +101,39 @@ function Pay() {
   const length = withCode && promo ? t(`${promo.months} months`, `${promo.months} tháng`) : t(`${card.days} days`, `${card.days} ngày`)
 
   return (
-    <main id="main" className="frame mx-auto max-w-frame border-x px-5 py-12 sm:px-8 lg:px-12">
-      <SiteLink to="sponsor/#card" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeftIcon className="size-4" aria-hidden="true" /> {t("Sponsor card", "Thẻ tài trợ")}
-      </SiteLink>
-      <h1 className="mt-4 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{t("Pay for a sponsor card", "Thanh toán thẻ tài trợ")}</h1>
+    <main id="main" className={cn(PAGE, "min-h-[70vh]")}>
+      <BackPill to="sponsor/#card">{t("Sponsor card", "Thẻ tài trợ")}</BackPill>
+      <PageTop className="pt-5" title={t("Pay for a sponsor card", "Thanh toán thẻ tài trợ")} />
       <Steps at={1} />
 
-      <form onSubmit={start} className="mt-8 grid max-w-[34em] gap-5 rounded-2xl border bg-card p-6">
+      <form onSubmit={start} className={cn(TRAY, "mt-[26px] grid gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]")}>
+        <div className={cn(CARD, "grid content-start gap-6 p-6 sm:p-7")}>
           <div className="flex items-baseline gap-2">
-            <span className="text-[34px] leading-none font-bold tracking-tight">{vnd(card.vnd)}</span>
+            <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(card.vnd)}</span>
             <span className="text-sm text-muted-foreground">/ {length}</span>
           </div>
           <label className="grid gap-1.5">
-            <span className="text-[13.5px] font-medium">{t("Offer code (optional)", "Mã ưu đãi (nếu có)")}</span>
-            <Input value={code} placeholder={t("Type it here if you have one", "Nhập mã nếu bạn có")} onChange={(e) => setCode(e.target.value.toUpperCase())} autoCapitalize="characters" spellCheck={false} className="h-10 font-mono tracking-wider" />
+            <span className="text-[13.5px] font-semibold">{t("Offer code (optional)", "Mã ưu đãi (nếu có)")}</span>
+            <Input value={code} placeholder={t("Type it here if you have one", "Nhập mã nếu bạn có")} onChange={(e) => setCode(e.target.value.toUpperCase())} autoCapitalize="characters" spellCheck={false} className="h-11 font-mono tracking-wider" />
             {withCode && promo && (
-              <span className="inline-flex items-center gap-1.5 text-[12.5px] text-gold">
-                <SparklesIcon className="size-3.5" aria-hidden="true" />
+              <span className="mt-1 inline-flex items-start gap-1.5 text-[13.5px] leading-5">
+                <SparklesIcon className="mt-[3px] size-3.5 shrink-0" aria-hidden="true" />
                 {t(`Launch offer: ${promo.months} months for one payment, until ${promoDate(promo.to, false)}.`, `Ưu đãi ra mắt: trả một lần, thẻ ở ${promo.months} tháng, đến hết ${promoDate(promo.to, true)}.`)}
               </span>
             )}
           </label>
+        </div>
+        <div className={cn(CARD, "grid content-start gap-5 p-6 sm:p-7")}>
           <BuyerFields id="sp" value={who} onChange={(b) => { setWho(b); setBadField(null); setError("") }} invalid={badField} />
           <PayMethodPicker value={method} onChange={(m) => { setMethod(m); setError("") }} polar={polar} />
           <PayMethodNote method={method} />
-          {error && <p id="sp-err" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">{error}{error.includes("GitHub") && <> <a className="underline" href={`${REPO}/issues/new?title=${encodeURIComponent("Sponsor card waitlist")}`}>GitHub</a></>}</p>}
-          <button disabled={busy} className="flex h-10 items-center justify-center gap-2 rounded-lg bg-primary text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 disabled:opacity-60">
+          {error && <p id="sp-err" role="alert" className={ALERT}>{error}{error.includes("GitHub") && <> <a className="underline" href={`${REPO}/issues/new?title=${encodeURIComponent("Sponsor card waitlist")}`}>GitHub</a></>}</p>}
+          <button disabled={busy} className={PILL_INK}>
             {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : null}
             {method === "polar" ? t("Continue to Polar", "Tiếp tục với Polar") : t("Show the QR code", "Hiện mã QR")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </button>
-        </form>
+        </div>
+      </form>
     </main>
   )
 }

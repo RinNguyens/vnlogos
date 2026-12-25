@@ -30,13 +30,16 @@ const EMBLEM = Object.fromEntries([
     shinhan-securities vsdc viettel-money vnpt-money base-vn elsa haravan kiotviet ahamove ghtk ninja-van hoang-long dat-bike
     piaggio toyota vexere apollo-english prep fpt-play asics decathlon lexus subaru motorola sennheiser oneplus korean-air
     cathay-pacific japan-airlines thai-airways klook expedia wetv xbox garena deezer viber halotel mytel bitel bytedance crunchyroll
-    avakids`).map((id) => [id, ["left"]]),
-  ...words("masan masan-high-tech-materials").map((id) => [id, ["right"]]),
-  ...Object.entries({ gearvn: 0.33, elise: 0.343, "phu-quy": 0.255, vimc: 0.209, imexpharm: 0.37, lalamove: 0.3, vinrobotics: 0.302, vinai: 0.428 }).map(([id, x]) => [id, ["left", x]]),
-  ...Object.entries({ walmart: 0.676, tcbs: 0.731, "pacific-airlines": 0.762, "vietravel-airlines": 0.716, "singapore-airlines": 0.654, vdsc: 0.661 }).map(([id, x]) => [id, ["right", x]]),
+    avakids tripadvisor gojek bukalapak
+    lufthansa turkish-airlines air-canada maersk metlife santander moneygram payoneer skrill nasdaq pfizer novartis
+    merck abbott who tp-link corsair seagate meizu insta360 reuters rivian premier-league electronic-arts dpd bosch mikrotik
+    honeywell western-union western-digital steelseries`).map((id) => [id, ["left"]]),
+  ...words("masan masan-high-tech-materials allianz chase wattpad").map((id) => [id, ["right"]]),
+  ...Object.entries({ gearvn: 0.33, elise: 0.343, "phu-quy": 0.255, vimc: 0.209, imexpharm: 0.37, lalamove: 0.3, vinrobotics: 0.302, vinai: 0.428, "delta-air-lines": 0.294 }).map(([id, x]) => [id, ["left", x]]),
+  ...Object.entries({ walmart: 0.676, tcbs: 0.731, "pacific-airlines": 0.762, "vietravel-airlines": 0.716, "singapore-airlines": 0.654, vdsc: 0.661, "bank-of-america": 0.72 }).map(([id, x]) => [id, ["right", x]]),
 ]);
 // Marks whose box is the logo itself, not a ground for it.
-const KEEP_BOX = new Set(["youtube"]);
+const KEEP_BOX = new Set(["youtube", "colgate", "rockstar-games"]);
 
 const far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
 const median = (list) => [0, 1, 2].map((k) => list.map((c) => c[k]).sort((p, q) => p - q)[list.length >> 1]);

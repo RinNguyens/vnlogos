@@ -81,10 +81,10 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
 <table>
   <tr>
     <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>banks</td>
-    <td align="center" width="20%"><strong><!-- n:brands -->719<!-- /n --></strong><br>brands</td>
+    <td align="center" width="20%"><strong><!-- n:brands -->900<!-- /n --></strong><br>brands</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>dishes</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>line icons</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,629<!-- /n --></strong><br>tech logos</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1,787<!-- /n --></strong><br>tech logos</td>
   </tr>
 </table>
 
@@ -93,10 +93,10 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
 | Collection | Count | What you get | License |
 | --- | ---: | --- | --- |
 | [Banks](https://vnlogos.com/category/banks/) | <!-- n:banks -->78<!-- /n --> | Wordmark, SVG where the bank publishes one, plus a one-colour mask; NAPAS BIN for VietQR | Trademark of each bank |
-| [Brands](https://vnlogos.com/logos/) | <!-- n:brands -->719<!-- /n --> | 512 px square tile on the brand colour, in <!-- n:categories -->46<!-- /n --> categories, with colours and statement spellings; <!-- n:vn -->600<!-- /n --> Vietnamese brands and <!-- n:global -->119<!-- /n --> [international ones sold here](https://vnlogos.com/logos/global/) | Trademark of each brand |
+| [Brands](https://vnlogos.com/logos/) | <!-- n:brands -->900<!-- /n --> | 512 px square tile on the brand colour, in <!-- n:categories -->46<!-- /n --> categories, with colours and statement spellings; <!-- n:vn -->600<!-- /n --> Vietnamese brands and <!-- n:global -->300<!-- /n --> [international ones](https://vnlogos.com/logos/global/) | Trademark of each brand |
 | [Dishes](https://vnlogos.com/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG icon and round seal with the dish's name and hometown, 12 or more per region | MIT, drawn for vnlogos |
 | [Line icons](https://vnlogos.com/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG in `currentColor`, 16 or more for each of 31 provinces, a Tết set and 12 instruments; also an Iconify set | MIT, drawn for vnlogos |
-| [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,629<!-- /n --> | SVG in colour, most also in one colour, some for dark backgrounds, in 29 groups, <!-- n:web3 -->572<!-- /n --> of them [Web3](https://vnlogos.com/tech/category/web3/) | Trademark of each company or project |
+| [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,787<!-- /n --> | SVG in colour, most also in one colour, <!-- n:dark -->538<!-- /n --> for dark backgrounds, in <!-- n:techGroups -->29<!-- /n --> groups, <!-- n:web3 -->582<!-- /n --> of them [Web3](https://vnlogos.com/tech/category/web3/) | Trademark of each company or project |
 | [Ecosystems](https://vnlogos.com/groups/) | <!-- n:groups -->57<!-- /n --> | A group and the companies and brands under it: Vietnamese groups and banks, and tech companies from Google to xAI | As each logo above |
 | [Heritage](https://vnlogos.com/heritage/) | 31 packs | Full-colour illustrated icons and seals of each province, a paid collection, not in this repository | Commercial licence |
 

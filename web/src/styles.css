@@ -15,11 +15,13 @@
     --font-sans: 'Be Vietnam Pro', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
     --color-gold: var(--gold);
+    --color-coin: var(--coin);
     --color-vermilion: var(--vermilion);
     --color-vermilion-deep: var(--vermilion-deep);
     --color-plate: var(--plate);
     --color-code: var(--code);
     --color-panel: var(--panel);
+    --color-well: var(--well);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -68,101 +70,125 @@
 :root { --frame: 100%; }
 @media (min-width: 1220px) {
   :root { --frame: min(1600px, calc(100% - 48px)); }
-  .frame > .border-t { border-image: linear-gradient(var(--border) 0 0) 1 / 1px 0 0 / 0 100vw; }
 }
+/* Pages set in a narrower column (the home page, the docs and the text pages) bring the header and
+   the footer in to the same width, so the brand and the buttons line up with the page's edges. */
+@media (min-width: 1220px) {
+  :root:has(main.hp), :root:has(main.lgp), :root:has(main.lic) { --frame: min(1152px, calc(100% - 48px)); }
+  :root:has(main.lib), :root:has(main.eco) { --frame: min(1600px, calc(100% - 56px)); }
+  :root:has(main.doc), :root:has(main.pg) { --frame: min(1264px, calc(100% - 48px)); }
+}
+@media (min-width: 1536px) {
+  :root:has(main.hp), :root:has(main.lgp), :root:has(main.lic) { --frame: min(1200px, calc(100% - 48px)); }
+  :root:has(main.doc), :root:has(main.pg) { --frame: min(1312px, calc(100% - 48px)); }
+}
+/* No ruled frame: sections are set apart by space and by trays, not by lines. */
+.frame { border-inline-width: 0; }
+.frame > .border-t { border-top-width: 0; }
 
-/* vnlogos: black and white. Dark is the default (html.dark): pure black, white ink, gold leaf,
-   vermilion. Light is pure white with neutral-grey lines and the same gold and vermilion.
+/* A tray is a soft ground that holds white cards; the pair is the site's one container shape. */
+@utility tray { border-radius: 1.75rem; background: var(--muted); padding: 0.5rem; }
+@utility tray-card { border-radius: 1.3rem; background: var(--card); }
+
+/* vnlogos: black and white. Light is a white ground with white cards on pale grey trays
+   (--muted) and black ink for every primary action; dark is the same in near-black. Every grey is
+   neutral, with no tint. No accent colour: --gold is kept as a quiet grey for the places that
+   used it, vermilion for warnings.
    Chart series use the validated categorical pair (blue, orange) in each mode. */
 :root {
     --background: #ffffff;
-    --foreground: #000000;
+    --foreground: #171717;
     --card: #ffffff;
-    --card-foreground: #000000;
+    --card-foreground: #171717;
     --popover: #ffffff;
-    --popover-foreground: #000000;
-    --primary: #b04a17;
+    --popover-foreground: #171717;
+    --primary: #171717;
     --primary-foreground: #ffffff;
-    --secondary: #f5f5f5;
-    --secondary-foreground: #262626;
-    --muted: #f5f5f5;
-    --muted-foreground: #737373;
-    --accent: #f5f5f5;
-    --accent-foreground: #000000;
+    --secondary: #f1f1f1;
+    --secondary-foreground: #333333;
+    --muted: #e7e7e7;
+    --muted-foreground: #626262;
+    --accent: #dedede;
+    --accent-foreground: #171717;
     --destructive: #c0321f;
-    --border: #e5e5e5;
-    --input: #d4d4d4;
-    --ring: #b04a17;
+    --border: #e3e3e3;
+    --input: #d2d2d2;
+    --ring: #171717;
     --chart-1: #2a78d6;
     --chart-2: #eb6834;
     --chart-3: #1baf7a;
     --chart-4: #eda100;
     --chart-5: #e87ba4;
     --chart-7: #6250d6;
-    --radius: 0.75rem;
+    --radius: 1rem;
     --sidebar: #ffffff;
-    --sidebar-foreground: #000000;
-    --sidebar-primary: #b04a17;
+    --sidebar-foreground: #171717;
+    --sidebar-primary: #171717;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #f5f5f5;
-    --sidebar-accent-foreground: #000000;
-    --sidebar-border: #e5e5e5;
-    --sidebar-ring: #b04a17;
+    --sidebar-accent: #e7e7e7;
+    --sidebar-accent-foreground: #171717;
+    --sidebar-border: #e3e3e3;
+    --sidebar-ring: #171717;
     /* vnlogos extras */
-    --gold: #93650f;
+    --gold: #555555;
+    --coin: #8a5f10; /* the sponsor tag, which is sold as gold: 5:1 on its own tint */
     --vermilion: #c0321f;
     /* Vermilion under white text, the same in both themes: 5.65:1 with white. Dark's brighter
        --vermilion (4.48:1 under white) stays for vermilion drawn on the dark page. */
     --vermilion-deep: #c0321f;
     --plate: #ffffff;
-    --pen: #000000;
-    --panel: #f5f5f5;
-    --code: #f5f5f5;
-    --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #696969; /* comments 5.0:1 on --code */
-    --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91; --nb-red: #c0321f; --nb-cream: #737373;
+    --pen: #171717;
+    /* A well: a quiet ground inside a white card (a preview stage, a note, a code chip). */
+    --well: #f1f1f1;
+    --panel: #e7e7e7;
+    --code: #f1f1f1;
+    --tok-c: #626262; /* comments 5.3:1 on --code */
+    --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91;
 }
 
 .dark {
-    --background: #000000;
-    --foreground: #ffffff;
-    --card: #0a0a0a;
-    --card-foreground: #ffffff;
-    --popover: #171717;
-    --popover-foreground: #ffffff;
-    --primary: #e7b14c;
-    --primary-foreground: #000000;
-    --secondary: #171717;
-    --secondary-foreground: #d4d4d4;
-    --muted: #0a0a0a;
-    --muted-foreground: #a3a3a3;
-    --accent: #262626;
-    --accent-foreground: #ffffff;
+    --background: #0d0d0d;
+    --foreground: #f5f5f5;
+    --card: #2a2a2a;
+    --card-foreground: #f5f5f5;
+    --popover: #2a2a2a;
+    --popover-foreground: #f5f5f5;
+    --primary: #f5f5f5;
+    --primary-foreground: #111111;
+    --secondary: #2a2a2a;
+    --secondary-foreground: #d9d9d9;
+    --muted: #1c1c1c;
+    --muted-foreground: #a8a8a8;
+    --accent: #363636;
+    --accent-foreground: #f5f5f5;
     --destructive: #ec5a40; /* 5.7:1 on --card as text; solid red fills use --vermilion-deep */
-    --border: #262626;
-    --input: #404040;
-    --ring: #e7b14c;
+    --border: #333333;
+    --input: #3a3a3a;
+    --ring: #f5f5f5;
     --chart-1: #3987e5;
     --chart-2: #d95926;
     --chart-3: #199e70;
     --chart-4: #c98500;
     --chart-5: #d55181;
     --chart-7: #9085e9;
-    --sidebar: #0a0a0a;
-    --sidebar-foreground: #ffffff;
-    --sidebar-primary: #e7b14c;
-    --sidebar-primary-foreground: #000000;
-    --sidebar-accent: #262626;
-    --sidebar-accent-foreground: #ffffff;
-    --sidebar-border: #262626;
-    --sidebar-ring: #e7b14c;
-    --gold: #e7b14c;
+    --sidebar: #1a1a1a;
+    --sidebar-foreground: #f5f5f5;
+    --sidebar-primary: #f5f5f5;
+    --sidebar-primary-foreground: #111111;
+    --sidebar-accent: #363636;
+    --sidebar-accent-foreground: #f5f5f5;
+    --sidebar-border: #333333;
+    --sidebar-ring: #f5f5f5;
+    --gold: #c8c8c8;
+    --coin: #e7c178;
     --vermilion: #d8402c;
     --plate: #ffffff;
-    --pen: #ffffff;
-    --panel: #0a0a0a;
-    --code: #0a0a0a;
-    --tok-k: #ff8a70; --tok-s: #e7c178; --tok-t: #9cc3ff; --tok-c: #8a8a8a; /* comments 5.7:1 on --code */
-    --nb-rock: #e7b14c; --nb-leaf: #86b45e; --nb-rice: #8f7d3a; --nb-rice-2: #5f6e35; --nb-water: #6fb7c4; --nb-red: #ec5a40; --nb-cream: #ffffff;
+    --pen: #f5f5f5;
+    --well: #363636;
+    --panel: #1c1c1c;
+    --code: #181818;
+    --tok-c: #8a8a8a; /* comments 5.7:1 on --code */
+    --nb-rock: #e7b14c; --nb-leaf: #86b45e; --nb-rice: #8f7d3a; --nb-rice-2: #5f6e35; --nb-water: #6fb7c4;
 }
 
 @layer base {
@@ -193,8 +219,8 @@
   html:lang(ko) :is(code, pre, kbd) { word-break: normal; }
 }
 
-/* Code colours, used by <CodeBlock>. */
-.tok-k { color: var(--tok-k); } .tok-s { color: var(--tok-s); } .tok-t { color: var(--tok-t); } .tok-c { color: var(--tok-c); }
+/* Comments in code, used by <CodeBlock>. */
+.tok-c { color: var(--tok-c); }
 
 /* Prose for long text (docs, legal pages), on shadcn tokens. */
 .prose-vn { line-height: 1.7; color: color-mix(in srgb, var(--foreground) 88%, transparent); }
@@ -228,15 +254,37 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
 
-/* Footer: Ninh Bình in dots. */
-.nb { position: relative; height: 380px; overflow: hidden; border-bottom: 1px solid var(--border); background: radial-gradient(70% 90% at 50% 100%, color-mix(in srgb, var(--gold) 8%, transparent), transparent 70%); }
+/* Footer: the drum rises from the foot of the page and logos ride round its rim (components/site/drum-rim.tsx).
+   Drawn on a 1440px page, where --u is 1px; smaller windows shrink it whole. Its centre is 108 under the page's end. */
+.ft-link > span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .3s cubic-bezier(.2,.8,.2,1); }
+.ft-link:hover > span, .ft-link:focus-visible > span { background-size: 100% 1.5px; }
+.rim { --u: clamp(.6px, .07vw, 1px); position: relative; height: calc(var(--u) * 478); margin-top: 2.5rem; overflow: clip; content-visibility: auto; }
+.rim-in { position: absolute; left: 50%; bottom: calc(var(--u) * -108); width: 0; height: 0; animation: rim-up 1.2s cubic-bezier(.16,1,.3,1) both; }
+.rim-drum { position: absolute; inset: calc(var(--u) * -400) auto auto calc(var(--u) * -400); width: calc(var(--u) * 800); height: calc(var(--u) * 800); opacity: .26; animation: lgd-spin 160s linear infinite; }
+.rim-drum svg { display: block; width: 100%; height: 100%; }
+.rim-ring { --r: 545; --p: 52; position: absolute; inset: 0; animation: lgd-spin 170s linear infinite; }
+.rim-ring.is-inner { --r: 455; --p: 38; animation-duration: 130s; animation-direction: reverse; }
+.rim-ring > span { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.rim-ring img { position: absolute; box-sizing: border-box; left: calc(var(--u) * var(--p) / -2); top: calc(var(--u) * (var(--r) + var(--p) / 2) * -1); width: calc(var(--u) * var(--p)); height: calc(var(--u) * var(--p)); max-width: none; object-fit: contain; border-radius: 26%; background: #ffffff; box-shadow: 0 0 0 1px var(--muted), 0 10px 20px -12px rgb(0 0 0 / .4); transition: scale .3s cubic-bezier(.34,1.56,.64,1); }
+.rim-ring img.is-plain { padding: calc(var(--u) * var(--p) * .14); }
+.rim-ring span:hover { z-index: 1; }
+.rim-ring img:hover { scale: 1.35; }
+.rim-name { position: absolute; inset: auto 0 calc(var(--u) * 14); text-align: center; font-weight: 700; font-size: clamp(44px, 6vw, 84px); line-height: 1; letter-spacing: -.05em; pointer-events: none; user-select: none; }
+.rim-name span { display: inline-block; padding: .5em .7em .4em; background: radial-gradient(closest-side, var(--background) 62%, transparent); }
+@keyframes rim-up { from { opacity: 0; transform: translateY(60px); } }
+
+/* On the Di sản pages: Muôn loài in dots across the whole window, seen through the site's name. */
+.nb { position: relative; height: clamp(310px, 39vw, 700px); margin-top: 1.5rem; overflow: hidden; }
+.nb-name { position: absolute; inset: auto 0 0; height: 1.08em; text-align: center; white-space: nowrap; font-weight: 700; font-size: min(26vw, 400px); line-height: 1.1; letter-spacing: -.05em; color: color-mix(in srgb, var(--foreground) 9%, transparent); pointer-events: none; user-select: none; }
+.nb-note { left: 1rem; }
+@media (min-width: 40rem) { .nb-note { left: calc(50% - var(--frame) / 2 + 1.5rem); } }
+@media (min-width: 96rem) { .nb-note { left: calc(50% - var(--frame) / 2 + 3rem); } }
+@media print { .nb { display: none; } }
 .nb canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .nb.grab canvas { cursor: grabbing; }
 .nb-tags span { position: absolute; left: 0; top: 0; pointer-events: none; transition: opacity .25s; white-space: nowrap; font: 500 11.5px/1 var(--font-mono); color: var(--secondary-foreground); padding: 5px 8px; border: 1px solid var(--input); border-radius: 999px; background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(4px); margin: -30px 0 0 0; translate: -50% 0; }
 .nb-tags span::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: var(--input); }
-@media (min-width: 96rem) { .nb { height: 460px; } }
-@media (max-width: 900px) { .nb { height: 320px; } }
-@media (max-width: 560px) { .nb { height: 280px; } .nb-tags span { font-size: 10.5px; padding: 4px 6px; } }
+@media (max-width: 560px) { .nb-tags span { font-size: 10.5px; padding: 4px 6px; } }
 
 /* Small mono label above a heading. */
 .eyebrow { display: inline-block; font: 500 12px/1 var(--font-mono); color: var(--gold); letter-spacing: .04em; }
@@ -327,6 +375,17 @@
   .pulse-wait .pulse-line, .pulse-wait .pulse-area, .pulse-wait .pulse-dot { opacity: 0; animation: none; }
   @media (prefers-reduced-motion: reduce) { .pulse-ring { animation: none; opacity: 0; } }
 }
+/* The header's sponsor button: a slowly turning foil ring, a heart that beats, and a band of light on hover. */
+.foil-ring { position: relative; isolation: isolate; overflow: hidden; }
+.foil-ring::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; background: conic-gradient(#f7dc8a, #f3a6c8, #a9c8ff, #a8f0d4, #fff3b8, #e9b4ff, #f7dc8a); animation: foil-turn 7s linear infinite; }
+.foil-in { position: relative; overflow: hidden; }
+.foil-in::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 46px; background: linear-gradient(90deg, transparent, rgb(233 180 255 / .55), rgb(255 243 184 / .7), transparent); transform: translateX(-80px) rotate(18deg); }
+.foil-heart { animation: foil-beat 2.4s ease-in-out infinite; }
+@media (hover: hover) { .foil-ring:hover .foil-in::after { animation: foil-sweep .9s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .foil-ring::before, .foil-heart, .foil-ring:hover .foil-in::after { animation: none; } }
+@keyframes foil-turn { to { transform: rotate(360deg); } }
+@keyframes foil-beat { 0%, 24%, 100% { transform: none; } 8% { transform: scale(1.18); } 14% { transform: scale(.98); } 19% { transform: scale(1.1); } }
+@keyframes foil-sweep { to { transform: translateX(240px) rotate(18deg); } }
 @keyframes wall-up { to { transform: translateY(-50%); } }
 @keyframes pulse-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pulse-fade { from { opacity: 0; } }
@@ -351,8 +410,6 @@
 @keyframes sp-tile { from { opacity: 0; transform: translateY(10px) scale(.96); } }
 @keyframes sp-land { from { opacity: 0; transform: translateY(-34px) scale(1.08) rotate(-2deg); box-shadow: 0 40px 50px -24px rgb(0 0 0 / .4); } 55% { opacity: 1; } }
 
-.sp-price { border: 1.5px solid transparent; background: linear-gradient(var(--card), var(--card)) padding-box, conic-gradient(from 200deg, #f7dc8a, color-mix(in srgb, #b07f22 55%, var(--border)) 22%, var(--border) 45%, var(--border) 60%, color-mix(in srgb, #d6a13a 50%, var(--border)) 82%, #f7dc8a) border-box; box-shadow: 0 30px 60px -40px color-mix(in srgb, #b07f22 70%, transparent); }
-
 .sp-fan { position: relative; width: 300px; max-width: 100%; height: 150px; }
 .sp-fan img { position: absolute; top: 8px; left: 50%; width: 128px; height: 128px; margin-left: -64px; border-radius: 22px; box-shadow: 0 18px 30px -16px rgb(0 0 0 / .45); transition: transform .7s var(--sp-ease); }
 .sp-fan img:nth-child(1) { transform: translateX(-58%) rotate(-8deg); }
@@ -371,7 +428,7 @@
 .sp-q { interpolate-size: allow-keywords; }
 .sp-q summary { list-style: none; }
 .sp-q summary::-webkit-details-marker { display: none; }
-.sp-q summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+.sp-q summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 18px; }
 .sp-q::details-content { block-size: 0; overflow: hidden; transition: block-size .5s var(--sp-ease), content-visibility .5s allow-discrete; }
 .sp-q[open]::details-content { block-size: auto; }
 .sp-q[open] .sp-q-a { animation: sp-fade .6s var(--sp-ease) both; }
@@ -476,10 +533,6 @@
   }
   .lgx-pill { position: absolute; left: 0; right: 0; top: 0; border-radius: 8px; background: var(--accent); pointer-events: none; transition: transform .42s cubic-bezier(.3,1.3,.5,1), height .3s; }
   .lgx-pill::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; background: var(--gold); }
-  .lgx-tab-pill { view-transition-name: logos-tab; }
-  .lgx-tab-label { position: relative; z-index: 1; }
-  .lgx-tab-label[data-tab="vn"] { view-transition-name: logos-tab-vn; }
-  .lgx-tab-label[data-tab="global"] { view-transition-name: logos-tab-global; }
 
   @media (prefers-reduced-motion: reduce) {
     .lgx-rise > *, .lgx-wall-in, .lgx-card, .lgx-pop, .lgx-in, .lgx-stage .lgx-float, .lgx-swap, .lgx-reveal, .lgx-drum svg { animation: none; }
@@ -489,7 +542,6 @@
     .lgx-pill { transition: none; }
   }
 }
-::view-transition-group(logos-tab) { animation-duration: .42s; animation-timing-function: cubic-bezier(.3,1.2,.5,1); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
 @keyframes lgx-up { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
 @keyframes lgx-fade { from { opacity: 0; } }

@@ -1,22 +1,27 @@
 // One ecosystem's page, a parent company and the companies and brands under it, in sections
 // (data/groups.json): /group/<id>/ for a Vietnamese group, /tech/group/<id>/ for a tech company
-// (Google, Microsoft…), both drawn here. Every member is a logo of the library and opens its own page;
-// the logo pages link back here ("Ecosystem"). The list of every group is /groups/.
-import { useCallback, useRef, useState } from "react"
-import { ArrowDownIcon, ArrowUpRightIcon, DownloadIcon, GlobeIcon, LayoutGridIcon, PlusIcon } from "lucide-react"
-import { BackRow, glow } from "@/components/logo/detail"
+// (Google, Microsoft…), both drawn here. Beside it, the sidebar of every ecosystem (side.tsx); in it,
+// the parent on a tray with its figures, then the ecosystem as a tree (tree.tsx) whose members open
+// their own logo pages, and the map on a canvas. The logo pages link back here ("Ecosystem").
+// The list of every group is /groups/.
+import { useCallback, useRef } from "react"
+import { ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon } from "lucide-react"
+import { groupKind, kindHref, kindName, neighbours, shortName } from "@/components/group/kinds"
+import { Mark } from "@/components/group/mark"
+import { GroupSide } from "@/components/group/side"
+import { CARD, EcoMain, Figure, FOCUS, NOTE, PILL, PILL_INK, RISE, TRAY } from "@/components/group/parts"
+import { GroupTree } from "@/components/group/tree"
 import { EcosystemMap } from "@/components/logo/family"
-import { FRAME } from "@/components/logo/parts"
-import { LogoArt, entryGroup, entryHref, type Entry } from "@/components/site/logo-card"
+import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { count } from "@/lib/actions"
-import { REPO, SITE, catName, groupHref, groupIds, memberCount, memberHref, memberOf, parentOf, techGroups, viGroups, type Group } from "@/lib/data"
+import { REPO, SITE, groupHref, groupIds, memberCount, memberHref, memberOf, parentOf, type Group } from "@/lib/data"
 import { longDate, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { breadcrumbLd, firstFit as firstFitTitle, pageUrl, seo } from "@/lib/seo"
 
 const memberEntry = (id: string): Entry => memberOf(id)
-/** The first title that fits in 70 letters once seo() has fitted it, else the last. */
+/** "https://www.masangroup.com/…" → "masangroup.com": a link shown by its site. */
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "")
 
 function words(lang: Lang, g: Group) {
@@ -78,30 +83,40 @@ export function groupHead(lang: Lang, g: Group) {
   })
 }
 
-/** One logo of the set: the tile large on its own square, the name, what it is and its colour. */
-function SetTile({ entry, i }: { entry: Entry; i: number }) {
-  const lang = useLang()
-  const b = glow(entry)
+/**
+ * A figure's label, from the sentence that holds it: "11 companies and brands" without its "11". The
+ * sentences are the ones the dictionaries already have, so the labels need no keys of their own; a
+ * counter word written against the number (Korean "11개") goes with it.
+ */
+const labelOf = (sentence: string, value: string) => {
+  const at = sentence.indexOf(value)
+  if (at < 0) return sentence
+  return (sentence.slice(0, at) + sentence.slice(at + value.length).replace(/^\S+/, "")).replace(/\s+/g, " ").trim()
+}
+
+/** "2026-12-23" → "23.12.2026": how the Vietnamese page writes the day a group was checked. */
+const dotted = (day: string) => day.split("-").reverse().join(".")
+
+/**
+ * The ecosystem before or after this one, at the foot of the page. Its English label is the plain
+ * "Previous page": "Previous ecosystem" would be read by the dictionaries as "{0} ecosystem".
+ */
+function Near({ g, next }: { g: Group; next?: boolean }) {
+  const t = useT()
+  const Arrow = next ? ChevronRightIcon : ChevronLeftIcon
   return (
-    <SiteLink to={entryHref(entry)} className="group/tile flex min-w-0 flex-col gap-2.5 rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-      style={{ "--b": b, "--i": i } as React.CSSProperties}>
-      <span className="lgx-pop relative grid aspect-square place-items-center overflow-hidden rounded-2xl border bg-card transition-[transform,border-color,box-shadow] duration-300 group-hover/tile:-translate-y-1 group-hover/tile:border-[color-mix(in_srgb,var(--b)_45%,var(--border))] group-hover/tile:shadow-[0_18px_34px_-20px_var(--b)]">
-        <span className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,color-mix(in_srgb,var(--b)_22%,transparent),transparent_75%)] opacity-0 transition-opacity duration-300 group-hover/tile:opacity-100" aria-hidden="true" />
-        <LogoArt entry={entry} className="relative !size-[52%] !rounded-[24%] transition-transform duration-400 group-hover/tile:scale-[1.06] [&.lc-plate]:!h-[42%] [&.lc-plate]:!w-[74%] [&.lc-plate]:!rounded-[16%] [&.lc-plate]:!px-[9%] [&.lc-plate]:shadow-[0_0_0_1px_rgb(0_0_0/.06),0_12px_26px_-16px_rgb(0_0_0/.5)] [&.lc-plate_img]:!max-h-[60%]" />
+    <SiteLink to={groupHref(g)} rel={next ? "next" : "prev"}
+      className={cn("flex min-w-0 flex-[1_1_220px] items-center gap-3 rounded-[24px] bg-muted p-2.5 pr-[18px] transition-colors hover:bg-accent", FOCUS,
+        next && "flex-row-reverse text-right")}>
+      <span className="grid size-12 flex-none place-items-center rounded-[16px] bg-card"><Mark entry={parentOf(g)} className="!size-[30px]" /></span>
+      <span className="min-w-0 flex-1">
+        <span className="block text-[12.5px] leading-[17px] font-medium text-muted-foreground">{next ? t("Next page", "Hệ sinh thái tiếp") : t("Previous page", "Hệ sinh thái trước")}</span>
+        <span className="block truncate text-[15px] leading-[21px] font-bold">{shortName(g)}</span>
       </span>
-      <span className="flex items-start justify-between gap-2 px-0.5">
-        <span className="min-w-0">
-          <span className="block truncate text-[13.5px] font-medium">{entry.e.name}</span>
-          <span className="block truncate text-[11.5px] text-muted-foreground">{catName(lang, entryGroup(entry))}</span>
-        </span>
-        <i className="mt-1.5 size-2 flex-none rounded-full shadow-[inset_0_0_0_1px_rgb(0_0_0/.12)]" style={{ background: b }} aria-hidden="true" />
-      </span>
+      <Arrow className="size-[18px] flex-none" aria-hidden="true" />
     </SiteLink>
   )
 }
-
-const chip = "inline-flex h-9 items-center gap-2 rounded-full border bg-background/60 px-3.5 text-[13px] font-medium backdrop-blur transition-colors outline-none hover:border-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50 [&_svg]:size-3.5"
-const link = "inline-flex items-center gap-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-3.5"
 
 export function GroupPage({ g }: { g: Group }) {
   const t = useT()
@@ -109,8 +124,7 @@ export function GroupPage({ g }: { g: Group }) {
   const w = words(lang, g)
   const parent = parentOf(g)
   const n = memberCount(g)
-  const accent = parent.accent
-  const [part, setPart] = useState<number | null>(null)
+  const kind = groupKind(g)
   const png = useRef<(() => Promise<Blob | null>) | null>(null)
   const onReady = useCallback((f: () => Promise<Blob | null>) => { png.current = f }, [])
   const save = async () => {
@@ -121,142 +135,85 @@ export function GroupPage({ g }: { g: Group }) {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)
     count("download", `group:${g.id}`)
   }
-  // The first logo of each business, up to four, stand for the family at the top.
-  const flagships = g.sections.map((s) => s.members[0]).slice(0, 4).map(memberEntry)
-  const shown = g.sections.map((s, i) => ({ s, i })).filter(({ i }) => part === null || part === i)
   const short = g.name.replace(/ Group$/, "")
-  // The other groups of its kind: Vietnamese groups beside Vietnamese ones, tech companies beside tech companies.
-  const others = (g.tech ? techGroups : viGroups).filter((x) => x.id !== g.id)
+  // The board writes the day with dots; the other languages spell the month out, which no reader takes for a day.
+  const day = lang === "vi" ? dotted(g.asOf) : longDate(g.asOf, lang)
+  const { prev, next } = neighbours(g)
+  // Where the page sits: a tech company's under Tech and the list's tech set, the others under the list and their set.
+  const crumbs: [string, string | null][] = g.tech
+    ? [[t("Tech", "Công nghệ"), "logos/tech/"], [t("Ecosystems", "Hệ sinh thái"), kindHref(kind)]]
+    : [[t("Ecosystems", "Hệ sinh thái"), "groups/"], [kindName(t, kind), kind === "vn" ? null : kindHref(kind)]]
 
   return (
-    <main id="main" className={FRAME} style={{ "--b": accent } as React.CSSProperties}>
-      <div className="px-4 pt-6 pb-4 sm:px-8 2xl:px-12"><BackRow links={g.tech ? [[t("Tech", "Công nghệ"), "logos/tech/"], [t("Ecosystems", "Hệ sinh thái"), "groups/#tech"]] : [[t("Ecosystems", "Hệ sinh thái"), "groups/"]]} /></div>
+    // The sidebar is 232px and the page takes the rest (the board's flex: 1 to 999 of what is left over).
+    <EcoMain className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+      <GroupSide current={g} skipTo="eco" className="lg:flex-[1_1_232px]" />
 
-      {/* The family at a glance: what it is, how big, and its best-known logos. */}
-      <section className="px-4 sm:px-8 2xl:px-12" aria-labelledby="h-family">
-        <div className="lgx-rise relative overflow-hidden rounded-3xl border bg-card">
-          <span className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_90%_at_0%_0%,color-mix(in_srgb,var(--b)_20%,transparent),transparent_70%),radial-gradient(45%_80%_at_100%_100%,color-mix(in_srgb,var(--gold)_14%,transparent),transparent_70%)]" aria-hidden="true" />
-          <div className="relative grid gap-8 p-6 sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,430px)] lg:items-center">
-            <div className="min-w-0">
-              <span className="inline-flex h-7 items-center gap-2 rounded-full border bg-background/60 px-3 font-mono text-[10.5px] tracking-[.1em] text-muted-foreground uppercase backdrop-blur">
-                <i className="size-1.5 rounded-full" style={{ background: accent }} aria-hidden="true" />{g.name} · {t("Brand family", "Hệ sinh thái")}
-              </span>
-              <h1 id="h-family" className="mt-5 text-[clamp(32px,4.4vw,52px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">
-                {t(`Every ${short} brand,`, `Mọi thương hiệu ${short},`)}{" "}
-                <span style={{ color: "color-mix(in srgb, var(--b) 50%, var(--muted-foreground))" }}>{t("one set", "một bộ logo")}</span>
-              </h1>
-              <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                {([[String(n), t("logos", "logo")], [String(g.sections.length), t("parts", "mảng")], [String(g.sources.length), t("sources", "nguồn")]] as const).map(([v, k]) => (
-                  <div key={k} className="flex items-baseline gap-2">
-                    <dt className="sr-only">{k}</dt>
-                    <dd className="text-[26px] font-semibold tracking-[-0.03em] tabular-nums">{v}</dd>
-                    <span className="text-[13px] text-muted-foreground" aria-hidden="true">{k}</span>
-                  </div>
+      <article id="eco" tabIndex={-1} className="min-w-0 scroll-mt-24 outline-none lg:flex-[999_1_560px]" aria-labelledby="h-family">
+        {/* The parent on its tray: what the ecosystem is, where to go from it, and its figures. */}
+        <div className={cn(TRAY, "flex flex-wrap gap-2", RISE)}>
+          <div className={cn(CARD, "flex min-w-0 flex-[4_1_440px] items-start gap-[26px] px-[30px] py-7 max-sm:flex-col")}>
+            <SiteLink to={parent.href} aria-label={t(`${parent.name} logo`, `Logo ${parent.name}`)}
+              className={cn("grid size-[124px] flex-none place-items-center rounded-[34px] bg-well transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:scale-[1.04] hover:-rotate-2 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:hover:rotate-0", FOCUS)}>
+              <Mark entry={parent} className="!size-[84px]" />
+            </SiteLink>
+            <div className="min-w-0 flex-1">
+              <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="text-[13.5px] leading-5 font-semibold text-muted-foreground">
+                {crumbs.map(([label, to], i) => (
+                  <span key={label}>
+                    {i > 0 && <span aria-hidden="true"> · </span>}
+                    {to ? <SiteLink to={to} className={cn("rounded-sm transition-colors hover:text-foreground", FOCUS)}>{label}</SiteLink> : label}
+                  </span>
                 ))}
-              </dl>
-              <p className="mt-2 font-mono text-[11px] text-muted-foreground">{t(`Checked ${longDate(g.asOf, lang)}`, `Đối chiếu ${longDate(g.asOf, lang)}`)}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                <SiteLink to={parent.href} className={chip}>
-                  {parent.tile
-                    ? <img src={parent.thumb} alt="" width={18} height={18} className="size-[18px] rounded-[5px]" />
-                    : <img src={parent.thumb} alt="" height={14} className="h-3.5 w-auto max-w-12 object-contain" />}
-                  {t(`${parent.name} logo`, `Logo ${parent.name}`)}<ArrowUpRightIcon className="text-muted-foreground" aria-hidden="true" />
-                </SiteLink>
-                <button type="button" className={chip} onClick={() => void save()}>
-                  <DownloadIcon className="text-muted-foreground" aria-hidden="true" />{t("Download the map (PNG)", "Tải sơ đồ (PNG)")}
+              </nav>
+              <h1 id="h-family" className="mt-0.5 text-[30px] leading-[1.12] font-bold tracking-[-1.1px] text-balance break-words sm:text-[40px]">{g.name}</h1>
+              <p className="mt-3 max-w-[64ch] text-[15px] leading-6 font-medium text-muted-foreground text-pretty">{w.lead}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <SiteLink to={parent.href} className={PILL_INK}>{t(`${short} logo`, `Xem logo ${short}`)}</SiteLink>
+                {parent.website && <a href={parent.website} rel="noopener" target="_blank" className={PILL}>{host(parent.website)}<ArrowUpRightIcon aria-hidden="true" /></a>}
+                <SiteLink to="request/" className={PILL}>{t(`Request a missing ${short} logo`, "Gửi logo còn thiếu")}</SiteLink>
+                {/* The map as a picture: the board has no such button, so it is the row's one round pill, named by its label. */}
+                <button type="button" className={cn(PILL, "w-10 justify-center px-0 max-sm:w-11")} onClick={() => void save()}
+                  aria-label={t("Download the map (PNG)", "Tải sơ đồ (PNG)")} title={t("Download the map (PNG)", "Tải sơ đồ (PNG)")}>
+                  <DownloadIcon aria-hidden="true" />
                 </button>
               </div>
-              <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-                {parent.website && <a href={parent.website} rel="noopener" target="_blank" className={link}><GlobeIcon aria-hidden="true" />{host(parent.website)}<ArrowUpRightIcon aria-hidden="true" /></a>}
-                <SiteLink to="groups/" className={link}><LayoutGridIcon aria-hidden="true" />{t("All ecosystems", "Mọi hệ sinh thái")}</SiteLink>
-                <SiteLink to="request/" className={link}><PlusIcon aria-hidden="true" />{t(`Request a missing ${short} logo`, `Gửi logo ${short} còn thiếu`)}</SiteLink>
-              </div>
-            </div>
-
-            <div className="rounded-2xl border bg-background/60 p-4 backdrop-blur sm:p-5">
-              <div className="mb-4 flex items-center justify-between font-mono text-[10.5px] tracking-[.1em] text-muted-foreground uppercase">
-                <span>{t("Flagships", "Tiêu biểu")}</span>
-                <a href="#full-set" className="inline-flex items-center gap-1 hover:text-foreground">{t("All", "Trọn bộ")}<ArrowDownIcon className="size-3" aria-hidden="true" /></a>
-              </div>
-              <ul className="grid grid-cols-4 gap-2">
-                {flagships.map((x) => (
-                  <li key={x.e.id}>
-                    <SiteLink to={entryHref(x)} title={x.e.name} className="group/f grid aspect-square place-items-center rounded-xl outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-                      <LogoArt entry={x} className="lgx-pop !size-[82%] !rounded-[24%] shadow-[0_10px_24px_-12px_rgb(0_0_0/.55)] transition-transform duration-300 group-hover/f:-translate-y-1 group-hover/f:scale-[1.05] [&.lc-plate]:!px-[12%] [&.lc-plate_img]:!max-h-[34%]" />
-                      <span className="sr-only">{x.e.name}</span>
-                    </SiteLink>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-[12.5px] leading-relaxed text-muted-foreground">{w.lead}</p>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* The full set, a part at a time or all together. */}
-      <section id="full-set" className="scroll-mt-20 px-4 pt-14 sm:px-8 2xl:px-12" aria-labelledby="h-set">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <h2 id="h-set" className="text-[clamp(22px,2.4vw,28px)] font-semibold tracking-[-0.03em]">
-            {t("The full set", "Trọn bộ")} <span className="ml-1 text-[14px] font-normal tracking-normal text-muted-foreground">{n} logo</span>
-          </h2>
-        </div>
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={t("Show a part", "Lọc theo mảng")}>
-          {[{ i: null as number | null, name: t("All", "Tất cả"), c: n }, ...g.sections.map((s, i) => ({ i, name: t(s.english, s.name).split(" · ")[0], c: s.members.length }))].map((x) => (
-            <button key={x.i ?? "all"} type="button" aria-pressed={part === x.i} onClick={() => setPart(x.i)}
-              className={cn("inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[12.5px] transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
-                part === x.i ? "border-foreground bg-foreground text-background" : "text-secondary-foreground hover:border-muted-foreground hover:text-foreground")}>
-              {x.name}<span className={cn("font-mono text-[11px]", part === x.i ? "text-background/70" : "text-muted-foreground")}>{x.c}</span>
-            </button>
-          ))}
+          <dl className="flex min-w-0 flex-[1_1_190px] flex-col gap-2">
+            <Figure value={String(n)} label={g.tech ? labelOf(t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`), String(n)) : labelOf(t(`${n} companies and brands`, `${n} công ty và thương hiệu`), String(n))} />
+            <Figure value={String(g.sections.length)} label={t("parts", "mảng kinh doanh")} />
+            <Figure small value={day} label={labelOf(t(`Checked ${day}`, `Ngày đối chiếu ${day}`), day)} />
+          </dl>
         </div>
 
-        {/* A column grid the parts flow through: each part is as wide as its logos, so the small ones share a row. */}
-        <div className="@container mt-8 flex flex-wrap gap-x-3 gap-y-10 [--tile:calc((100cqw-12px)/2)] sm:[--tile:calc((100cqw-24px)/3)] md:[--tile:calc((100cqw-36px)/4)] lg:[--tile:calc((100cqw-60px)/6)]">
-          {shown.map(({ s, i }) => (
-            <section key={s.english} aria-labelledby={`h-part-${i}`} style={{ "--n": s.members.length } as React.CSSProperties}
-              className="w-[min(100%,calc(var(--n)*var(--tile)+(var(--n)-1)*12px))] min-w-0">
-              <h3 id={`h-part-${i}`} title={t(s.english, s.name)} className="mb-4 flex min-w-0 items-baseline gap-1.5 pr-2 font-mono text-[10.5px] leading-[1.3] tracking-[.1em] text-muted-foreground uppercase">
-                <span className="min-w-0 truncate">{t(s.english, s.name)}</span><span className="flex-none text-muted-foreground/70">{s.members.length}</span>
-              </h3>
-              <div className="flex flex-wrap gap-x-3 gap-y-6">
-                {s.members.map((m, j) => <div key={m} className="w-[var(--tile)] min-w-0"><SetTile entry={memberEntry(m)} i={j} /></div>)}
-              </div>
-            </section>
-          ))}
-        </div>
-      </section>
+        <GroupTree g={g} />
 
-      {/* The map, drawn on a canvas. */}
-      <section className="px-4 pt-14 sm:px-8 2xl:px-12" aria-labelledby="h-map">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <h2 id="h-map" className="text-[clamp(22px,2.4vw,28px)] font-semibold tracking-[-0.03em]">{t("Ecosystem map", "Sơ đồ hệ sinh thái")}</h2>
-          <span className="font-mono text-[11px] text-muted-foreground">{t("Point at a logo for its name · click to open", "Rê chuột để xem tên · bấm để mở")}</span>
-        </div>
-        <div className="overflow-hidden rounded-2xl border bg-card"><EcosystemMap group={g} onReady={onReady} /></div>
-      </section>
-
-      <section className="px-4 pt-10 pb-12 sm:px-8 2xl:px-12 md:pb-16">
-        <p className="text-[13px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a:hover]:text-foreground">
-          {t(`Checked on ${longDate(g.asOf, lang)} against `, `Đối chiếu ngày ${longDate(g.asOf, lang)} với `)}
+        {/* 22px under the tree, as on the board: the tree keeps 10px under itself for its scrollbar. */}
+        <p className={cn(NOTE, "mx-1 mt-[22px] text-center lg:mt-3")}>
+          {t(`Checked on ${day} against `, `Đối chiếu ngày ${day} với `)}
           {g.sources.map((u, i) => <span key={u}>{i > 0 && ", "}<a href={u} rel="noopener" target="_blank">{host(u)}</a></span>)}
           {t(". Only logos the library has are shown.", ". Chỉ hiện những logo thư viện đã có.")}
         </p>
-        <p className="mt-[18px] rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3">
+
+        {/* The map, drawn on a canvas: the same ecosystem in circles, and the picture the round button saves. */}
+        <section className={cn(TRAY, "mt-[26px]")} aria-labelledby="h-map">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-[22px] pt-2.5 pb-[14px]">
+            <h2 id="h-map" className="text-[15px] leading-[21px] font-bold">{t("Ecosystem map", "Sơ đồ hệ sinh thái")}</h2>
+            <span className="text-[13px] leading-[19px] font-medium text-muted-foreground">{t("Point at a logo for its name · click to open", "Rê chuột để xem tên · bấm để mở")}</span>
+          </div>
+          <div className={cn(CARD, "overflow-hidden")}><EcosystemMap group={g} onReady={onReady} /></div>
+        </section>
+
+        <p className={cn(NOTE, "mx-1 mt-[22px] text-center")}>
           {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
             <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
         </p>
-        {others.length > 0 && (
-          <div className="mt-8">
-            <h2 className="mb-3 text-[15px] font-semibold tracking-[-0.02em]">{g.tech ? t("Other tech ecosystems", "Hệ sinh thái công nghệ khác") : t("Other ecosystems", "Hệ sinh thái khác")}</h2>
-            <ul className="flex flex-wrap gap-2">
-              {others.map((x) => (
-                <li key={x.id}><SiteLink to={groupHref(x)} className={chip}>{x.name} <span className="font-mono text-[11.5px] text-muted-foreground">{memberCount(x)}</span></SiteLink></li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </section>
-    </main>
+
+        <nav aria-label={t("Other ecosystems", "Hệ sinh thái khác")} className="mt-[26px] flex flex-wrap gap-2.5">
+          <Near g={prev} /><Near g={next} next />
+        </nav>
+      </article>
+    </EcoMain>
   )
 }

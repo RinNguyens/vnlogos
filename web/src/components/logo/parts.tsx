@@ -1,14 +1,14 @@
 // Small pieces shared by the logo, tech and line icon pages (laid out by components/logo/detail.tsx)
-// and the group pages: the group page head, the preview canvas with its switches and corner tools,
+// and the maker pages (/qr/, /payments/…): the preview canvas with its switches and corner tools,
 // small tags, the side call to action, the SVG source panel and the "Use" block of the icon index.
+// They follow the site's one container shape: a soft tray, white where something is picked.
 import { useEffect, useState, type ReactNode } from "react"
-import { ArrowLeftIcon, ArrowRightIcon, ArrowUpRightIcon, CopyIcon, DownloadIcon, LinkIcon } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
+import { ArrowRightIcon, CopyIcon, DownloadIcon, LinkIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Toggle } from "@/components/ui/toggle"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { CodeTabs, PmRun, paint, type Pane } from "@/components/site/code"
+import { CAP, DOTTED, FOCUS } from "@/components/logo/controls"
 import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { CDN, REPO } from "@/lib/data"
@@ -18,48 +18,8 @@ import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export const FRAME = "frame mx-auto max-w-frame border-x"
-/** A section under a rule, like the old ".cross.sec". */
-export const SEC = "border-t px-4 py-12 sm:px-8 2xl:px-12 md:py-16"
-
-// ---- Page head
-export function PageHead({ back, crumbs, title, titleLang, desc, website, mark }: {
-  back: string; crumbs: [string, string][]; title: string; titleLang?: string; desc: string; website?: string
-  /** Beside the website pill: the verified mark of an official brand page (components/logo/verified.tsx). */
-  mark?: ReactNode
-}) {
-  const t = useT()
-  const last = crumbs.length - 1
-  return (
-    <div className="px-4 pt-8 pb-6 sm:px-8 2xl:px-12">
-      <Breadcrumb aria-label={t("Breadcrumb", "Đường dẫn")}>
-        <BreadcrumbList className="gap-2.5 text-[13px]">
-          <BreadcrumbItem>
-            <Button variant="outline" size="sm" asChild>
-              <SiteLink to={back}><ArrowLeftIcon />{t("Back", "Quay lại")}</SiteLink>
-            </Button>
-          </BreadcrumbItem>
-          {crumbs.map(([label, to], i) => (
-            <span key={i} className="contents">
-              {i > 0 && <BreadcrumbSeparator>/</BreadcrumbSeparator>}
-              <BreadcrumbItem>
-                {i === last ? <BreadcrumbPage className="font-medium">{label}</BreadcrumbPage>
-                  : <BreadcrumbLink asChild><SiteLink to={to}>{label}</SiteLink></BreadcrumbLink>}
-              </BreadcrumbItem>
-            </span>
-          ))}
-        </BreadcrumbList>
-      </Breadcrumb>
-      <h1 lang={titleLang} className="mt-6 mb-3 text-[clamp(34px,4.4vw,50px)] leading-[1.04] font-semibold tracking-[-0.045em] text-balance">{title}</h1>
-      {(website || mark) && (
-        <div className="mb-4 flex flex-wrap items-center gap-2 text-[13.5px]">
-          {website && <SiteBadge url={website} />}
-          {mark}
-        </div>
-      )}
-      <p className="max-w-[38em] text-[15.5px] text-muted-foreground">{desc}</p>
-    </div>
-  )
-}
+/** A section of a page that pads its own sections: the header's side padding, and the page kit's space above. */
+export const SEC = "px-4 max-[359px]:px-3 sm:px-6 2xl:px-12 pt-[88px] max-md:pt-14"
 
 /** "https://www.grab.com/vn/" → "grab.com/vn": what the official-site link shows. */
 export const siteLabel = (url: string) => {
@@ -67,52 +27,23 @@ export const siteLabel = (url: string) => {
   return (u.host.replace(/^www\./, "") + u.pathname).replace(/\/+$/, "")
 }
 
-/** Con dấu son: the red seal a Vietnamese paper gets when it is official, with a tick inside. */
-function Seal() {
-  return (
-    <svg viewBox="0 0 24 24" className="lg-seal size-[22px] shrink-0" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="11.2" fill="var(--vermilion)" />
-      <circle cx="12" cy="12" r="8.7" fill="none" stroke="#ffffff" strokeWidth="0.9" opacity=".75" />
-      <path d="M7.7 12.4l2.9 2.8 5.7-6" fill="none" stroke="#ffffff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-/** The brand's official homepage under the title, under a red seal: we confirmed the link by hand. */
-function SiteBadge({ url }: { url: string }) {
-  const t = useT()
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <a href={url} rel="noopener" target="_blank"
-          className="lg-official group inline-flex items-center gap-2 rounded-full border bg-card py-[3px] pr-3 pl-[3px] font-medium text-foreground transition-colors outline-none hover:border-vermilion/50 focus-visible:ring-3 focus-visible:ring-ring/50">
-          <Seal />
-          <span className="sr-only">{t("Official website:", "Website chính thức:")} </span>{siteLabel(url)}
-          <ArrowUpRightIcon className="size-[13px] text-muted-foreground transition-transform group-hover:translate-x-px group-hover:-translate-y-px" aria-hidden="true" />
-        </a>
-      </TooltipTrigger>
-      <TooltipContent>{t("Official website, checked by vnlogos", "Website chính thức, vnlogos đã kiểm tra")}</TooltipContent>
-    </Tooltip>
-  )
-}
-
 export type Bg = "light" | "dark" | "grid" | "brand"
 
-/** The preview stage. `data-bg` paints it (logo.css). */
+/** The preview stage: a card on a tray. `data-bg` paints it (logo.css). */
 export function Canvas({ bg, className, children, tools, ...rest }: { bg: Bg; className?: string; children: ReactNode; tools?: ReactNode } & Record<`data-${string}`, string | number | undefined>) {
   return (
-    <div className={cn("lg-canvas relative grid min-h-[260px] flex-1 place-items-center p-7 sm:min-h-[340px] sm:p-10", className)} data-bg={bg} {...rest}>
+    <div className={cn("lg-canvas relative grid min-h-[440px] flex-1 place-items-center overflow-hidden rounded-[25px] p-6", className)} data-bg={bg} {...rest}>
       {children}
-      {tools && <div className="absolute top-3 right-3 flex gap-1.5">{tools}</div>}
+      {tools && <div className="absolute top-3 right-3 z-[2] flex gap-1.5">{tools}</div>}
     </div>
   )
 }
 
-/** A small icon button with a tooltip, for panel heads; `dark` is the glassy one on the canvas corner. */
+/** A small icon button with a tooltip, for panel heads; `dark` is the round white one on the canvas corner. */
 export function IconAction({ label, onClick, href: url, download, children, className, dark }: {
   label: string; onClick?: (e: React.MouseEvent) => void; href?: string; download?: string; children: ReactNode; className?: string; dark?: boolean
 }) {
-  const glass = cn("inline-grid size-9 place-items-center rounded-[9px] border border-white/10 bg-[rgb(20_20_24/.72)] text-white backdrop-blur-md transition-[background,transform] outline-none hover:bg-[rgb(20_20_24/.9)] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.93] [&_svg]:size-[17px]", className)
+  const glass = cn("inline-grid size-[42px] place-items-center rounded-full bg-card text-foreground shadow-[0_0_0_1px_var(--input)] transition-[background-color,scale] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.95] motion-reduce:transition-none [&_svg]:size-[17px]", className)
   const ghost = cn("text-muted-foreground hover:text-foreground", className)
   const el = dark
     ? url ? <a className={glass} href={url} download={download ?? ""} aria-label={label} onClick={onClick}>{children}</a>
@@ -127,9 +58,9 @@ export function IconAction({ label, onClick, href: url, download, children, clas
   )
 }
 
-/** Copies an SVG (a promise, so Safari keeps the click) and says which. */
-export function copySvg(t: ReturnType<typeof useT>, name: string, text: Promise<string>, id: string) {
-  return copyText(text, t(`Copied the ${name} SVG`, `Đã chép SVG ${name}`), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-svg", id])
+/** Copies an SVG (a promise, so Safari keeps the click) and says which, unless `quiet`: then the logo drops into its tray (CopyDrop). */
+export function copySvg(t: ReturnType<typeof useT>, name: string, text: Promise<string>, id: string, quiet?: boolean) {
+  return copyText(text, quiet ? "" : t(`Copied the ${name} SVG`, `Đã chép SVG ${name}`), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-svg", id])
 }
 
 /** The canvas corner: Copy SVG (when there is one), copy the CDN link, download. */
@@ -152,16 +83,24 @@ export function CanvasTools({ name, id, svg, cdnFile, download, downloadName, on
   )
 }
 
-/** A row of pressed/unpressed buttons (aria-pressed), like the old ".seg". */
-export function Seg<TKey extends string | number>({ label, options, value, onChange, mono }: {
+/**
+ * A row of pressed/unpressed buttons (aria-pressed): a small tray, the pressed one a white pill.
+ * `bare` is for a row that already sits on a tray (under the logo page's stage): no ground of its own.
+ */
+export function Seg<TKey extends string | number>({ label, options, value, onChange, mono, size = "sm", bare, className }: {
   label: string; options: [TKey, ReactNode][]; value: TKey; onChange: (k: TKey) => void; mono?: boolean
+  size?: "sm" | "lg"; bare?: boolean; className?: string
 }) {
   if (!options.length) return <span />
   return (
-    <div role="group" aria-label={label} className="inline-flex rounded-[10px] border bg-background/40 p-[3px]">
+    <div role="group" aria-label={label} className={cn("inline-flex max-w-full flex-wrap gap-0.5", !bare && "rounded-[22px] bg-muted p-1", className)}>
       {options.map(([k, text]) => (
         <Toggle key={k} size="sm" pressed={k === value} onPressedChange={() => onChange(k)}
-          className={cn("h-7 rounded-[7px] px-3 text-[12.5px] text-muted-foreground hover:bg-transparent hover:text-foreground data-[state=on]:bg-foreground data-[state=on]:text-background", mono && "font-mono tabular-nums")}>
+          className={cn("font-semibold text-muted-foreground hover:bg-transparent hover:text-foreground aria-pressed:bg-card data-[state=on]:bg-card data-[state=on]:text-foreground dark:data-[state=on]:bg-card",
+            size === "lg" ? "h-10 rounded-[15px] px-[13px] text-sm" : "h-[34px] min-w-[46px] rounded-[12px] px-2.5 text-[13px] pointer-coarse:h-10",
+            // On its own tray it is the site's 44px switch, a pill in a pill; wrapped over two lines the corners still fit.
+            !bare && "h-9 rounded-[18px] px-3.5 text-sm pointer-coarse:h-9",
+            mono && "font-mono tabular-nums")}>
           {text}
         </Toggle>
       ))}
@@ -169,45 +108,45 @@ export function Seg<TKey extends string | number>({ label, options, value, onCha
   )
 }
 
-/** The four background dots. */
-export function BgDots({ value, onChange, brandLabel, brand }: { value: Bg; onChange: (b: Bg) => void; brandLabel: string; brand: string }) {
+/**
+ * The four grounds of the stage, each a swatch and its name; the pressed one is a white pill on the tray.
+ * `brandLabel` says the last one in full (its tooltip), `brandShort` is the word on the button.
+ */
+export function BgDots({ value, onChange, brandLabel, brand, brandShort }: { value: Bg; onChange: (b: Bg) => void; brandLabel: string; brand: string; brandShort?: string }) {
   const t = useT()
-  const dots: [Bg, string, React.CSSProperties?][] = [
-    ["light", t("White background", "Nền trắng")],
-    ["dark", t("Black background", "Nền đen")],
-    ["grid", t("Checkered background", "Nền ô caro")],
-    ["brand", brandLabel, { background: brand }],
+  const dots: [Bg, string, string, React.CSSProperties?][] = [
+    ["light", t("White", "Trắng"), t("White background", "Nền trắng")],
+    // The key is still "grid": this ground is checked while a cut-out is on it (logo.css).
+    ["grid", t("Grey", "Xám"), t("Grey background", "Nền xám")],
+    ["dark", t("Black", "Đen"), t("Black background", "Nền đen")],
+    ["brand", brandShort ?? t("Brand", "Màu hiệu"), brandLabel, { background: brand }],
   ]
   return (
-    <div role="group" aria-label={t("Background", "Nền")} className="flex gap-1.5">
-      {dots.map(([k, label, style]) => (
-        <Tooltip key={k}>
-          <TooltipTrigger asChild>
-            <button type="button" aria-pressed={value === k} aria-label={label} onClick={() => onChange(k)} style={style}
-              className="lg-dot size-[26px] rounded-[7px] border border-input transition-[transform,box-shadow] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-90 aria-pressed:shadow-[0_0_0_2px_var(--card),0_0_0_4px_var(--muted-foreground)]" data-bg={k} />
-          </TooltipTrigger>
-          <TooltipContent>{label}</TooltipContent>
-        </Tooltip>
+    <div role="group" aria-label={t("Background", "Nền")} className="flex flex-wrap gap-0.5">
+      {dots.map(([k, short, full, style]) => (
+        <button key={k} type="button" aria-pressed={value === k} title={full} onClick={() => onChange(k)}
+          className={cn("inline-flex h-10 items-center gap-2 rounded-[15px] px-[13px] text-sm font-semibold text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-[.97] aria-pressed:bg-card aria-pressed:text-foreground motion-reduce:transition-none motion-reduce:active:scale-100", FOCUS)}>
+          <span aria-hidden="true" className="lg-dot size-3.5 flex-none rounded-full shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_30%,transparent)]" data-bg={k} style={style} />{short}
+        </button>
       ))}
     </div>
   )
 }
 
-/** A small mono tag; with `to`, a link inside the site. */
+/** A value in an Information row; with `to`, a link inside the site. */
 export function Mini({ children, to, lang }: { children: ReactNode; to?: string; lang?: string }) {
-  const cls = "h-auto rounded-md bg-secondary px-[7px] py-[5px] font-mono text-[11.5px] leading-none font-normal text-secondary-foreground"
-  if (to) return <Badge variant="outline" className={cn(cls, "hover:border-muted-foreground hover:text-foreground")} asChild><SiteLink to={to}>{children}</SiteLink></Badge>
-  return <Badge variant="outline" className={cls} lang={lang}>{children}</Badge>
+  if (to) return <SiteLink to={to} className={DOTTED}>{children}</SiteLink>
+  return <span lang={lang}>{children}</span>
 }
 
 export function SideCta({ title, text, link, to }: { title: string; text: string; link: string; to: string }) {
   const lang = useLang()
-  const cls = "text-foreground underline underline-offset-3 hover:text-gold"
+  const cls = cn(DOTTED, "font-semibold text-foreground")
   return (
-    <div className="flex items-center gap-3 rounded-2xl border bg-[linear-gradient(150deg,color-mix(in_srgb,var(--gold)_12%,transparent),transparent_60%),var(--card)] p-4">
-      <DrumMark size={46} className="text-gold" />
-      <p className="text-[13px] text-muted-foreground">
-        <b className="block text-sm font-semibold text-foreground">{title}</b>
+    <div className="flex items-center gap-3.5 rounded-[26px] bg-muted px-5 py-4">
+      <DrumMark size={40} className="flex-none text-foreground" />
+      <p className="text-[13.5px] leading-5 text-muted-foreground">
+        <b className="block text-[15px] leading-[22px] font-semibold text-foreground">{title}</b>
         {text} {to.includes("?") ? <a href={href(lang, to)} className={cls}>{link}</a> : <SiteLink to={to} className={cls}>{link}</SiteLink>}
       </p>
     </div>
@@ -219,9 +158,9 @@ export function ReportLogo({ id, name }: { id: string; name: string }) {
   const t = useT()
   const url = `${REPO}/issues/new?template=outdated.yml&logo=${encodeURIComponent(id)}&title=${encodeURIComponent(`[Outdated] ${name}`)}`
   return (
-    <p className="px-1 text-[13px] text-muted-foreground">
+    <p className="px-5 text-[13.5px] leading-5 text-muted-foreground">
       {t("Is this logo wrong or out of date?", "Logo này sai hoặc đã cũ?")}{" "}
-      <a href={url} target="_blank" rel="noopener" className="text-foreground underline underline-offset-3 hover:text-gold">{t("Tell us", "Báo cho vnlogos")}</a>
+      <a href={url} target="_blank" rel="noopener" className={cn(DOTTED, "font-semibold text-foreground")}>{t("Tell us", "Báo cho vnlogos")}</a>
     </p>
   )
 }
@@ -263,22 +202,22 @@ export const isLight = ([r, g, b]: [number, number, number]) => 0.2126 * r + 0.7
 export const savePng = (svg: { text: string } | { src: string }, name: string, size: number, id: string, round: boolean | RoundFit = false) =>
   svgPng(svg, size, round).then((b) => saveFile(b, name, ["download", id])).catch(() => { /* the SVG link is still there */ })
 
-/** The SVG source panel: file name, copy and download, and the file with its code coloured. */
-export function SvgSource({ id, src, name, text, onCopy, onDownload }: {
-  id: string; src: string; name?: string; text: string | null; onCopy: () => void; onDownload?: (e: React.MouseEvent) => void
+/** The SVG source: a tray with the file name, copy and download on its white cap, and the file with its code coloured. */
+export function SvgSource({ id, src, name, text, onCopy, onDownload, className }: {
+  id: string; src: string; name?: string; text: string | null; onCopy: () => void; onDownload?: (e: React.MouseEvent) => void; className?: string
 }) {
   const t = useT()
   const file = name ?? src.split("/").pop()!
   return (
-    <div className="flex min-h-[280px] min-w-0 flex-col overflow-hidden rounded-xl border bg-code md:h-0 md:min-h-full">
-      <div className="flex min-h-10 flex-none items-center gap-2 border-b py-1 pr-1.5 pl-3.5">
-        <span className="truncate font-mono text-xs text-muted-foreground">{file}</span>
+    <div className={cn("flex min-h-[280px] min-w-0 flex-col overflow-hidden rounded-[26px] bg-muted md:h-0 md:min-h-full", className)}>
+      <div className={cn(CAP, "flex min-h-11 flex-none items-center gap-2 py-1 pr-[5px] pl-[15px]")}>
+        <span className="truncate font-mono text-[12.5px] text-muted-foreground">{file}</span>
         <span className="ml-auto inline-flex gap-0.5">
           <IconAction label={t("Copy SVG", "Chép SVG")} onClick={onCopy}><CopyIcon /></IconAction>
           <IconAction label={t("Download SVG", "Tải SVG")} href={fileHref(src)} download={file} onClick={(e) => { downloadClick(e, file); onDownload ? onDownload(e) : count("download", id) }}><DownloadIcon /></IconAction>
         </span>
       </div>
-      <pre className="lg-src min-h-0 flex-1 overflow-auto px-3.5 py-3.5 font-mono text-[11.5px] leading-[1.65] break-all whitespace-pre-wrap text-secondary-foreground">
+      <pre className="lg-src min-h-0 flex-1 overflow-auto px-5 py-3.5 font-mono text-[11.5px] leading-[1.65] break-all whitespace-pre-wrap text-secondary-foreground" tabIndex={0} role="region" aria-label={file}>
         {text === null
           ? <code><a href={fileHref(src)} className="underline underline-offset-3">{t(`Open ${file}`, `Mở ${file}`)}</a></code>
           : <code dangerouslySetInnerHTML={{ __html: paint(text) }} />}
@@ -305,19 +244,19 @@ export function UseBlock({ cli, cliNote, panes, source, downloads, id, onDownloa
         {source}
       </div>
       <div className="mt-3.5 flex flex-wrap items-center gap-2">
-        <span className="mr-1.5 font-mono text-xs text-muted-foreground">{t("Download", "Tải về")}</span>
+        <span className="mr-1.5 text-[13.5px] font-semibold text-muted-foreground">{t("Download", "Tải về")}</span>
         {downloads.map((d) => d.save ? (
-          <Button key={d.src} variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" onClick={d.save}>
+          <Button key={d.src} variant="outline" className="h-11 gap-[7px] rounded-full px-[18px] text-[14px] font-semibold" onClick={d.save}>
             <DownloadIcon className="size-[15px]" /> {d.label}
           </Button>
         ) : (
-          <Button key={d.src} variant="outline" asChild className="h-[34px] gap-[7px] px-3 text-[13px]">
+          <Button key={d.src} variant="outline" asChild className="h-11 gap-[7px] rounded-full px-[18px] text-[14px] font-semibold">
             <a href={fileHref(d.src)} download={d.name ?? d.src.split("/").pop()} onClick={(e) => { downloadClick(e, d.name ?? d.src.split("/").pop()!); onDownload ? onDownload(e, d) : count("download", id) }}>
               <DownloadIcon className="size-[15px]" /> {d.label}
             </a>
           </Button>
         ))}
-        <SiteLink to="docs/" className="ml-auto inline-flex items-center gap-1.5 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground">
+        <SiteLink to="docs/" className="ml-auto inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-muted-foreground transition-colors hover:text-foreground">
           {t("Read the docs", "Đọc tài liệu")} <ArrowRightIcon className="size-[15px]" />
         </SiteLink>
       </div>

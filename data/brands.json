@@ -8455,5 +8455,2111 @@
     "category": "Fuel & travel",
     "global": true,
     "website": "https://www.bookingholdings.com/"
+  },
+  {
+    "id": "tripadvisor",
+    "name": "Tripadvisor",
+    "mark": "TA",
+    "background": "#FFFFFF",
+    "foreground": "#0E2C19",
+    "aliases": [
+      "trip advisor"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.tripadvisor.com/"
+  },
+  {
+    "id": "trivago",
+    "name": "trivago",
+    "mark": "t",
+    "background": "#FFFFFF",
+    "foreground": "#E32851",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.trivago.com/"
+  },
+  {
+    "id": "uber-eats",
+    "name": "Uber Eats",
+    "mark": "UE",
+    "background": "#FFFFFF",
+    "foreground": "#06C167",
+    "aliases": [
+      "ubereats"
+    ],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.ubereats.com/"
+  },
+  {
+    "id": "foodpanda",
+    "name": "foodpanda",
+    "mark": "FP",
+    "background": "#FF3A8A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "food panda"
+    ],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.foodpanda.com/"
+  },
+  {
+    "id": "gojek",
+    "name": "Gojek",
+    "mark": "GJ",
+    "background": "#FFFFFF",
+    "foreground": "#00AA13",
+    "aliases": [
+      "go-jek",
+      "go jek"
+    ],
+    "category": "Ride-hailing",
+    "global": true,
+    "website": "https://www.gojek.com/"
+  },
+  {
+    "id": "tokopedia",
+    "name": "Tokopedia",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#42B549",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.tokopedia.com/"
+  },
+  {
+    "id": "bukalapak",
+    "name": "Bukalapak",
+    "mark": "BL",
+    "background": "#FFFFFF",
+    "foreground": "#E31E52",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.bukalapak.com/"
+  },
+  {
+    "id": "ferrari",
+    "name": "Ferrari",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.ferrari.com/"
+  },
+  {
+    "id": "lamborghini",
+    "name": "Lamborghini",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.lamborghini.com/"
+  },
+  {
+    "id": "maserati",
+    "name": "Maserati",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.maserati.com/"
+  },
+  {
+    "id": "bentley",
+    "name": "Bentley",
+    "mark": "B",
+    "background": "#173318",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.bentleymotors.com/"
+  },
+  {
+    "id": "rolls-royce",
+    "name": "Rolls-Royce",
+    "mark": "RR",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.rolls-roycemotorcars.com/"
+  },
+  {
+    "id": "aston-martin",
+    "name": "Aston Martin",
+    "mark": "AM",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.astonmartin.com/"
+  },
+  {
+    "id": "mclaren",
+    "name": "McLaren",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://cars.mclaren.com/"
+  },
+  {
+    "id": "bugatti",
+    "name": "Bugatti",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.bugatti.com/"
+  },
+  {
+    "id": "jaguar",
+    "name": "Jaguar",
+    "mark": "J",
+    "background": "#FFFFFF",
+    "foreground": "#4C4A4D",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.jaguar.com/"
+  },
+  {
+    "id": "jeep",
+    "name": "Jeep",
+    "mark": "J",
+    "background": "#FFFFFF",
+    "foreground": "#424D07",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.jeep.com/"
+  },
+  {
+    "id": "ram-trucks",
+    "name": "Ram Trucks",
+    "mark": "RT",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "dodge ram"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.ramtrucks.com/"
+  },
+  {
+    "id": "mini",
+    "name": "MINI",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "mini cooper"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.mini.com/",
+    "notWith": [
+      "mart",
+      "market",
+      "store",
+      "shop",
+      "sieu thi",
+      "tap hoa",
+      "cua hang",
+      "can ho",
+      "chung cu",
+      "khach san",
+      "nha nghi",
+      "hotel",
+      "homestay",
+      "game",
+      "gym",
+      "cafe",
+      "ca phe",
+      "spa",
+      "bar",
+      "bida",
+      "karaoke",
+      "quan",
+      "tiem",
+      "san bong"
+    ]
+  },
+  {
+    "id": "renault",
+    "name": "Renault",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#231F20",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.renault.com/"
+  },
+  {
+    "id": "citroen",
+    "name": "Citroën",
+    "mark": "CN",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "citroen"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://citroen.com/"
+  },
+  {
+    "id": "skoda",
+    "name": "Škoda",
+    "mark": "Š",
+    "background": "#FFFFFF",
+    "foreground": "#0D392E",
+    "aliases": [
+      "skoda"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.skoda-auto.com/"
+  },
+  {
+    "id": "opel",
+    "name": "Opel",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.opel.com/"
+  },
+  {
+    "id": "fiat",
+    "name": "Fiat",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#EA587C",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.fiat.com/"
+  },
+  {
+    "id": "cadillac",
+    "name": "Cadillac",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.cadillac.com/"
+  },
+  {
+    "id": "chrysler",
+    "name": "Chrysler",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.chrysler.com/"
+  },
+  {
+    "id": "infiniti",
+    "name": "INFINITI",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.infiniti.com/"
+  },
+  {
+    "id": "acura",
+    "name": "Acura",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.acura.com/"
+  },
+  {
+    "id": "polestar",
+    "name": "Polestar",
+    "mark": "P",
+    "background": "#081822",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.polestar.com/"
+  },
+  {
+    "id": "rivian",
+    "name": "Rivian",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://rivian.com/"
+  },
+  {
+    "id": "ktm",
+    "name": "KTM",
+    "mark": "KTM",
+    "background": "#F27620",
+    "foreground": "#221F1F",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.ktm.com/"
+  },
+  {
+    "id": "scania",
+    "name": "Scania",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#00275D",
+    "aliases": [],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.scania.com/"
+  },
+  {
+    "id": "man-truck",
+    "name": "MAN Truck & Bus",
+    "mark": "MT",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "man truck"
+    ],
+    "category": "Cars & motorbikes",
+    "global": true,
+    "website": "https://www.mantruckandbus.com/"
+  },
+  {
+    "id": "air-france",
+    "name": "Air France",
+    "mark": "AF",
+    "background": "#FFFFFF",
+    "foreground": "#051039",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.airfrance.com/"
+  },
+  {
+    "id": "klm",
+    "name": "KLM",
+    "mark": "KLM",
+    "background": "#FFFFFF",
+    "foreground": "#00A1E4",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.klm.com/"
+  },
+  {
+    "id": "lufthansa",
+    "name": "Lufthansa",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#0A1D3D",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://lufthansa.com/"
+  },
+  {
+    "id": "turkish-airlines",
+    "name": "Turkish Airlines",
+    "mark": "TA",
+    "background": "#FFFFFF",
+    "foreground": "#C70A0C",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.turkishairlines.com/"
+  },
+  {
+    "id": "etihad-airways",
+    "name": "Etihad Airways",
+    "mark": "EA",
+    "background": "#FFFFFF",
+    "foreground": "#BD8B13",
+    "aliases": [
+      "etihad"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.etihad.com/"
+  },
+  {
+    "id": "qantas",
+    "name": "Qantas",
+    "mark": "Q",
+    "background": "#FFFFFF",
+    "foreground": "#323232",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.qantas.com/"
+  },
+  {
+    "id": "british-airways",
+    "name": "British Airways",
+    "mark": "BA",
+    "background": "#FFFFFF",
+    "foreground": "#2252A5",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://britishairways.com/"
+  },
+  {
+    "id": "finnair",
+    "name": "Finnair",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#0B1560",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.finnair.com/"
+  },
+  {
+    "id": "air-china",
+    "name": "Air China",
+    "mark": "AC",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.airchina.com/"
+  },
+  {
+    "id": "china-eastern",
+    "name": "China Eastern Airlines",
+    "mark": "CE",
+    "background": "#FFFFFF",
+    "foreground": "#E60012",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://global.ceair.com/"
+  },
+  {
+    "id": "china-southern",
+    "name": "China Southern Airlines",
+    "mark": "CS",
+    "background": "#FFFFFF",
+    "foreground": "#02204F",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.csair.com/"
+  },
+  {
+    "id": "asiana-airlines",
+    "name": "Asiana Airlines",
+    "mark": "AA",
+    "background": "#FFFFFF",
+    "foreground": "#E60013",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.flyasiana.com/"
+  },
+  {
+    "id": "air-india",
+    "name": "Air India",
+    "mark": "AI",
+    "background": "#FFFFFF",
+    "foreground": "#DA0E29",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.airindia.com/"
+  },
+  {
+    "id": "indigo",
+    "name": "IndiGo",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#001B94",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.goindigo.in/"
+  },
+  {
+    "id": "lion-air",
+    "name": "Lion Air",
+    "mark": "LA",
+    "background": "#D6131D",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.lionair.co.id/"
+  },
+  {
+    "id": "united-airlines",
+    "name": "United Airlines",
+    "mark": "UA",
+    "background": "#FFFFFF",
+    "foreground": "#1414D2",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.united.com/"
+  },
+  {
+    "id": "american-airlines",
+    "name": "American Airlines",
+    "mark": "AA",
+    "background": "#FFFFFF",
+    "foreground": "#334357",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.aa.com/"
+  },
+  {
+    "id": "delta-air-lines",
+    "name": "Delta Air Lines",
+    "mark": "DA",
+    "background": "#FFFFFF",
+    "foreground": "#003D79",
+    "aliases": [
+      "delta airlines"
+    ],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.delta.com/"
+  },
+  {
+    "id": "air-canada",
+    "name": "Air Canada",
+    "mark": "AC",
+    "background": "#FFFFFF",
+    "foreground": "#F01428",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.aircanada.com/"
+  },
+  {
+    "id": "ethiopian-airlines",
+    "name": "Ethiopian Airlines",
+    "mark": "EA",
+    "background": "#FFFFFF",
+    "foreground": "#C52528",
+    "aliases": [],
+    "category": "Fuel & travel",
+    "global": true,
+    "website": "https://www.ethiopianairlines.com/"
+  },
+  {
+    "id": "airbus",
+    "name": "Airbus",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#00205B",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://airbus.com/"
+  },
+  {
+    "id": "boeing",
+    "name": "Boeing",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#0033A1",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://boeing.com/"
+  },
+  {
+    "id": "procter-gamble",
+    "name": "Procter & Gamble",
+    "mark": "PG",
+    "background": "#FFFFFF",
+    "foreground": "#043799",
+    "aliases": [
+      "p&g"
+    ],
+    "category": "Consumer goods",
+    "global": true,
+    "website": "https://www.pg.com/"
+  },
+  {
+    "id": "colgate",
+    "name": "Colgate",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#ED192E",
+    "aliases": [],
+    "category": "Consumer goods",
+    "global": true,
+    "website": "https://www.colgate.com/"
+  },
+  {
+    "id": "pepsico",
+    "name": "PepsiCo",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#03345A",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.pepsico.com/"
+  },
+  {
+    "id": "fanta",
+    "name": "Fanta",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#193BC0",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://fanta.com/"
+  },
+  {
+    "id": "mountain-dew",
+    "name": "Mountain Dew",
+    "mark": "MD",
+    "background": "#FFFFFF",
+    "foreground": "#064724",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.mountaindew.com/"
+  },
+  {
+    "id": "heinz",
+    "name": "Heinz",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.heinz.com/"
+  },
+  {
+    "id": "hersheys",
+    "name": "Hershey's",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#3E000F",
+    "aliases": [
+      "hershey"
+    ],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.hersheyland.com/"
+  },
+  {
+    "id": "m-and-ms",
+    "name": "M&M's",
+    "mark": "M&M",
+    "background": "#FFFFFF",
+    "foreground": "#592411",
+    "aliases": [
+      "m&m"
+    ],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.mms.com/"
+  },
+  {
+    "id": "kelloggs",
+    "name": "Kellogg's",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#D31245",
+    "aliases": [
+      "kellogg"
+    ],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.kelloggs.com/"
+  },
+  {
+    "id": "ben-and-jerrys",
+    "name": "Ben & Jerry's",
+    "mark": "BJ",
+    "background": "#FFFFFF",
+    "foreground": "#231F20",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.benjerry.com/"
+  },
+  {
+    "id": "chupa-chups",
+    "name": "Chupa Chups",
+    "mark": "CC",
+    "background": "#FFFFFF",
+    "foreground": "#CF103E",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.chupachups.com/"
+  },
+  {
+    "id": "carlsberg",
+    "name": "Carlsberg",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#00321E",
+    "aliases": [],
+    "category": "Food & drinks",
+    "global": true,
+    "website": "https://www.carlsberggroup.com/"
+  },
+  {
+    "id": "lego",
+    "name": "LEGO",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#E3000B",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.lego.com/"
+  },
+  {
+    "id": "taco-bell",
+    "name": "Taco Bell",
+    "mark": "TB",
+    "background": "#FFFFFF",
+    "foreground": "#5B2994",
+    "aliases": [],
+    "category": "Fast food",
+    "global": true,
+    "website": "https://www.tacobell.com/"
+  },
+  {
+    "id": "wendys",
+    "name": "Wendy's",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#E7001C",
+    "aliases": [],
+    "category": "Fast food",
+    "global": true,
+    "website": "https://www.wendys.com/"
+  },
+  {
+    "id": "five-guys",
+    "name": "Five Guys",
+    "mark": "FG",
+    "background": "#D21033",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Fast food",
+    "global": true,
+    "website": "https://www.fiveguys.com/"
+  },
+  {
+    "id": "carrefour",
+    "name": "Carrefour",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#095BA5",
+    "aliases": [],
+    "category": "Supermarkets",
+    "global": true,
+    "website": "https://www.carrefour.com/"
+  },
+  {
+    "id": "tesco",
+    "name": "Tesco",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#E71C2C",
+    "aliases": [],
+    "category": "Supermarkets",
+    "global": true,
+    "website": "https://www.tesco.com/"
+  },
+  {
+    "id": "etsy",
+    "name": "Etsy",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#F45800",
+    "aliases": [],
+    "category": "E-commerce",
+    "global": true,
+    "website": "https://www.etsy.com/"
+  },
+  {
+    "id": "best-buy",
+    "name": "Best Buy",
+    "mark": "BB",
+    "background": "#FFFFFF",
+    "foreground": "#1C252C",
+    "aliases": [],
+    "category": "Electronics chains",
+    "global": true,
+    "website": "https://www.bestbuy.com/"
+  },
+  {
+    "id": "the-north-face",
+    "name": "The North Face",
+    "mark": "TN",
+    "background": "#DA2427",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "north face"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.thenorthface.com/"
+  },
+  {
+    "id": "reebok",
+    "name": "Reebok",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#E41D1B",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.reebok.com/"
+  },
+  {
+    "id": "fila",
+    "name": "FILA",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#3D3D6A",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.fila.com/"
+  },
+  {
+    "id": "jordan",
+    "name": "Jordan",
+    "mark": "J",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "air jordan"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.nike.com/jordan"
+  },
+  {
+    "id": "li-ning",
+    "name": "Li-Ning",
+    "mark": "LN",
+    "background": "#FFFFFF",
+    "foreground": "#E83928",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.lining.com/"
+  },
+  {
+    "id": "anta",
+    "name": "ANTA",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#E72515",
+    "aliases": [
+      "anta sports"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://anta.com/"
+  },
+  {
+    "id": "dior",
+    "name": "Dior",
+    "mark": "D",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.dior.com/"
+  },
+  {
+    "id": "ralph-lauren",
+    "name": "Ralph Lauren",
+    "mark": "RL",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "polo ralph lauren"
+    ],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.ralphlauren.com/"
+  },
+  {
+    "id": "omega",
+    "name": "OMEGA",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#C50124",
+    "aliases": [],
+    "category": "Jewelry",
+    "global": true,
+    "website": "https://www.omegawatches.com/",
+    "notWith": [
+      "omega 3",
+      "dau ca"
+    ]
+  },
+  {
+    "id": "bata",
+    "name": "Bata",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#E2001A",
+    "aliases": [],
+    "category": "Fashion",
+    "global": true,
+    "website": "https://www.bata.com/"
+  },
+  {
+    "id": "dhl",
+    "name": "DHL",
+    "mark": "DHL",
+    "background": "#FECC00",
+    "foreground": "#D50029",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.dhl.com/"
+  },
+  {
+    "id": "fedex",
+    "name": "FedEx",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#652C8F",
+    "aliases": [
+      "fedex express"
+    ],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.fedex.com/"
+  },
+  {
+    "id": "ups",
+    "name": "UPS",
+    "mark": "UPS",
+    "background": "#FFFFFF",
+    "foreground": "#301506",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.ups.com/",
+    "notWith": [
+      "bo luu dien",
+      "luu dien"
+    ]
+  },
+  {
+    "id": "dpd",
+    "name": "DPD",
+    "mark": "DPD",
+    "background": "#FFFFFF",
+    "foreground": "#DC0032",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.dpd.com/"
+  },
+  {
+    "id": "maersk",
+    "name": "Maersk",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#42B0D5",
+    "aliases": [],
+    "category": "Delivery & logistics",
+    "global": true,
+    "website": "https://www.maersk.com/"
+  },
+  {
+    "id": "shell",
+    "name": "Shell",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#DD1D21",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.shell.com/"
+  },
+  {
+    "id": "totalenergies",
+    "name": "TotalEnergies",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [
+      "total energies"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.totalenergies.com/"
+  },
+  {
+    "id": "chevron",
+    "name": "Chevron",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#2FA1D3",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.chevron.com/"
+  },
+  {
+    "id": "bosch",
+    "name": "Bosch",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#ED0007",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.bosch.com/"
+  },
+  {
+    "id": "siemens",
+    "name": "Siemens",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#009999",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.siemens.com/"
+  },
+  {
+    "id": "schneider-electric",
+    "name": "Schneider Electric",
+    "mark": "SE",
+    "background": "#FFFFFF",
+    "foreground": "#009E4D",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.se.com/"
+  },
+  {
+    "id": "abb-group",
+    "name": "ABB Group",
+    "mark": "AG",
+    "background": "#FFFFFF",
+    "foreground": "#FF000F",
+    "aliases": [
+      "asea brown boveri"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://global.abb/"
+  },
+  {
+    "id": "honeywell",
+    "name": "Honeywell Technologies",
+    "mark": "HT",
+    "background": "#FFFFFF",
+    "foreground": "#E20100",
+    "aliases": [
+      "honeywell"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.honeywell.com/"
+  },
+  {
+    "id": "3m",
+    "name": "3M",
+    "mark": "3M",
+    "background": "#FFFFFF",
+    "foreground": "#FF0000",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.3m.com/"
+  },
+  {
+    "id": "general-electric",
+    "name": "General Electric",
+    "mark": "GE",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "ge"
+    ],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.ge.com/"
+  },
+  {
+    "id": "caterpillar",
+    "name": "Caterpillar",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Energy & industry",
+    "global": true,
+    "website": "https://www.caterpillar.com/"
+  },
+  {
+    "id": "metlife",
+    "name": "MetLife",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#239DE0",
+    "aliases": [],
+    "category": "Insurance",
+    "global": true,
+    "website": "https://www.metlife.com/"
+  },
+  {
+    "id": "allianz",
+    "name": "Allianz",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#003781",
+    "aliases": [],
+    "category": "Insurance",
+    "global": true,
+    "website": "https://www.allianz.com/"
+  },
+  {
+    "id": "axa",
+    "name": "AXA",
+    "mark": "AXA",
+    "background": "#00008F",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Insurance",
+    "global": true,
+    "website": "https://www.axa.com/"
+  },
+  {
+    "id": "aviva",
+    "name": "Aviva",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#191D64",
+    "aliases": [],
+    "category": "Insurance",
+    "global": true,
+    "website": "https://aviva.co.uk/"
+  },
+  {
+    "id": "maybank",
+    "name": "Maybank",
+    "mark": "M",
+    "background": "#FFC70A",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.maybank.com/"
+  },
+  {
+    "id": "bank-of-america",
+    "name": "Bank of America",
+    "mark": "BO",
+    "background": "#FFFFFF",
+    "foreground": "#04246B",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.bankofamerica.com/"
+  },
+  {
+    "id": "chase",
+    "name": "Chase",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#005EB8",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.chase.com/"
+  },
+  {
+    "id": "wells-fargo",
+    "name": "Wells Fargo",
+    "mark": "WF",
+    "background": "#DD1E25",
+    "foreground": "#FFFFFF",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.wellsfargo.com/"
+  },
+  {
+    "id": "barclays",
+    "name": "Barclays",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#00AEEF",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://home.barclays/"
+  },
+  {
+    "id": "santander",
+    "name": "Santander",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#EA1D25",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.santander.com/"
+  },
+  {
+    "id": "ing",
+    "name": "ING",
+    "mark": "ING",
+    "background": "#FFFFFF",
+    "foreground": "#000066",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://ing.com/"
+  },
+  {
+    "id": "goldman-sachs",
+    "name": "Goldman Sachs",
+    "mark": "GS",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.goldmansachs.com/"
+  },
+  {
+    "id": "morgan-stanley",
+    "name": "Morgan Stanley",
+    "mark": "MS",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://morganstanley.com/"
+  },
+  {
+    "id": "western-union",
+    "name": "Western Union",
+    "mark": "WU",
+    "background": "#000000",
+    "foreground": "#FFDD00",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.westernunion.com/"
+  },
+  {
+    "id": "moneygram",
+    "name": "MoneyGram",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#DF2127",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.moneygram.com/"
+  },
+  {
+    "id": "payoneer",
+    "name": "Payoneer",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#252526",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.payoneer.com/"
+  },
+  {
+    "id": "skrill",
+    "name": "Skrill",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.skrill.com/"
+  },
+  {
+    "id": "tradingview",
+    "name": "TradingView",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.tradingview.com/"
+  },
+  {
+    "id": "nasdaq",
+    "name": "Nasdaq",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#0996C7",
+    "aliases": [],
+    "category": "Finance & investing",
+    "global": true,
+    "website": "https://www.nasdaq.com/"
+  },
+  {
+    "id": "pfizer",
+    "name": "Pfizer",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#2B01BE",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.pfizer.com/"
+  },
+  {
+    "id": "astrazeneca",
+    "name": "AstraZeneca",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#8A0051",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.astrazeneca.com/"
+  },
+  {
+    "id": "bayer",
+    "name": "Bayer",
+    "mark": "B",
+    "background": "#FFFFFF",
+    "foreground": "#10384F",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://bayer.com/"
+  },
+  {
+    "id": "novartis",
+    "name": "Novartis",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#0460A9",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.novartis.com/"
+  },
+  {
+    "id": "gsk",
+    "name": "GSK",
+    "mark": "GSK",
+    "background": "#FFFFFF",
+    "foreground": "#F36633",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.gsk.com/"
+  },
+  {
+    "id": "merck",
+    "name": "Merck & Co.",
+    "mark": "MC",
+    "background": "#FFFFFF",
+    "foreground": "#007A73",
+    "aliases": [
+      "msd"
+    ],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.merck.com/"
+  },
+  {
+    "id": "johnson-and-johnson",
+    "name": "Johnson & Johnson",
+    "mark": "JJ",
+    "background": "#FFFFFF",
+    "foreground": "#EB1700",
+    "aliases": [
+      "j&j"
+    ],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.jnj.com/"
+  },
+  {
+    "id": "abbott",
+    "name": "Abbott",
+    "mark": "A",
+    "background": "#FFFFFF",
+    "foreground": "#000075",
+    "aliases": [],
+    "category": "Health",
+    "global": true,
+    "website": "https://abbott.com/"
+  },
+  {
+    "id": "who",
+    "name": "World Health Organization",
+    "mark": "WH",
+    "background": "#FFFFFF",
+    "foreground": "#0093D5",
+    "aliases": [
+      "to chuc y te the gioi"
+    ],
+    "category": "Health",
+    "global": true,
+    "website": "https://www.who.int/"
+  },
+  {
+    "id": "tp-link",
+    "name": "TP-Link",
+    "mark": "TL",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "tplink"
+    ],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.tp-link.com/"
+  },
+  {
+    "id": "msi",
+    "name": "MSI",
+    "mark": "MSI",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.msi.com/"
+  },
+  {
+    "id": "kingston",
+    "name": "Kingston",
+    "mark": "K",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "kingston technology"
+    ],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.kingston.com/"
+  },
+  {
+    "id": "sandisk",
+    "name": "SanDisk",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#E10600",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.sandisk.com/"
+  },
+  {
+    "id": "western-digital",
+    "name": "Western Digital",
+    "mark": "WD",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [
+      "wd"
+    ],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.westerndigital.com/"
+  },
+  {
+    "id": "seagate",
+    "name": "Seagate",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#70BF4E",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.seagate.com/"
+  },
+  {
+    "id": "corsair",
+    "name": "Corsair",
+    "mark": "C",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.corsair.com/"
+  },
+  {
+    "id": "cooler-master",
+    "name": "Cooler Master",
+    "mark": "CM",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.coolermaster.com/"
+  },
+  {
+    "id": "hyperx",
+    "name": "HyperX",
+    "mark": "H",
+    "background": "#FFFFFF",
+    "foreground": "#C8202F",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://hyperx.com/"
+  },
+  {
+    "id": "steelseries",
+    "name": "SteelSeries",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.steelseries.com/"
+  },
+  {
+    "id": "nzxt",
+    "name": "NZXT",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.nzxt.com/"
+  },
+  {
+    "id": "synology",
+    "name": "Synology",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#A7A5A6",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.synology.com/"
+  },
+  {
+    "id": "qnap",
+    "name": "QNAP",
+    "mark": "Q",
+    "background": "#FFFFFF",
+    "foreground": "#212529",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.qnap.com/"
+  },
+  {
+    "id": "ubiquiti",
+    "name": "Ubiquiti",
+    "mark": "U",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.ui.com/"
+  },
+  {
+    "id": "mikrotik",
+    "name": "MikroTik",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://mikrotik.com/"
+  },
+  {
+    "id": "wacom",
+    "name": "Wacom",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Computers",
+    "global": true,
+    "website": "https://www.wacom.com/"
+  },
+  {
+    "id": "htc",
+    "name": "HTC",
+    "mark": "HTC",
+    "background": "#FFFFFF",
+    "foreground": "#8CC751",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.htc.com/"
+  },
+  {
+    "id": "zte",
+    "name": "ZTE",
+    "mark": "ZTE",
+    "background": "#FFFFFF",
+    "foreground": "#00BFFE",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.zte.com.cn/"
+  },
+  {
+    "id": "tecno",
+    "name": "TECNO",
+    "mark": "T",
+    "background": "#FFFFFF",
+    "foreground": "#0064FE",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.tecno.com/"
+  },
+  {
+    "id": "meizu",
+    "name": "Meizu",
+    "mark": "M",
+    "background": "#FFFFFF",
+    "foreground": "#FF4132",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.meizu.com/"
+  },
+  {
+    "id": "epson",
+    "name": "Epson",
+    "mark": "E",
+    "background": "#FFFFFF",
+    "foreground": "#003F98",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://corporate.epson/"
+  },
+  {
+    "id": "fujitsu",
+    "name": "Fujitsu",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#EA0000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://global.fujitsu/"
+  },
+  {
+    "id": "insta360",
+    "name": "Insta360",
+    "mark": "I",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.insta360.com/"
+  },
+  {
+    "id": "leica",
+    "name": "Leica",
+    "mark": "L",
+    "background": "#FFFFFF",
+    "foreground": "#ED1C24",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.leica-camera.com/"
+  },
+  {
+    "id": "kodak",
+    "name": "Kodak",
+    "mark": "K",
+    "background": "#FAB617",
+    "foreground": "#E30613",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.kodak.com/"
+  },
+  {
+    "id": "sonos",
+    "name": "Sonos",
+    "mark": "S",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Electronics & appliances",
+    "global": true,
+    "website": "https://www.sonos.com/"
+  },
+  {
+    "id": "bilibili",
+    "name": "bilibili",
+    "mark": "B",
+    "background": "#FF508A",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "bstation"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.bilibili.com/"
+  },
+  {
+    "id": "xiaohongshu",
+    "name": "Xiaohongshu",
+    "mark": "X",
+    "background": "#FF2442",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "rednote",
+      "red note",
+      "tieu hong thu"
+    ],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://xiaohongshu.com/"
+  },
+  {
+    "id": "qq",
+    "name": "QQ",
+    "mark": "QQ",
+    "background": "#FDFEFE",
+    "foreground": "#F00F2A",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://im.qq.com/"
+  },
+  {
+    "id": "sina-weibo",
+    "name": "Weibo",
+    "mark": "W",
+    "background": "#FFE17B",
+    "foreground": "#F0131B",
+    "aliases": [
+      "sina weibo"
+    ],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://weibo.com/"
+  },
+  {
+    "id": "zhihu",
+    "name": "Zhihu",
+    "mark": "Z",
+    "background": "#FFFFFF",
+    "foreground": "#0F88EB",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://www.zhihu.com/"
+  },
+  {
+    "id": "onlyfans",
+    "name": "OnlyFans",
+    "mark": "O",
+    "background": "#FFFFFF",
+    "foreground": "#00AEEF",
+    "aliases": [],
+    "category": "Social & ads",
+    "global": true,
+    "website": "https://onlyfans.com/"
+  },
+  {
+    "id": "webtoon",
+    "name": "WEBTOON",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#12CC6E",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.webtoons.com/"
+  },
+  {
+    "id": "wattpad",
+    "name": "Wattpad",
+    "mark": "W",
+    "background": "#FFFFFF",
+    "foreground": "#FF6122",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.wattpad.com/"
+  },
+  {
+    "id": "rockstar-games",
+    "name": "Rockstar Games",
+    "mark": "RG",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.rockstargames.com/"
+  },
+  {
+    "id": "ubisoft",
+    "name": "Ubisoft",
+    "mark": "U",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.ubisoft.com/"
+  },
+  {
+    "id": "electronic-arts",
+    "name": "Electronic Arts",
+    "mark": "EA",
+    "background": "#FFFFFF",
+    "foreground": "#FF4747",
+    "aliases": [
+      "ea",
+      "ea games"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.ea.com/"
+  },
+  {
+    "id": "valorant",
+    "name": "VALORANT",
+    "mark": "V",
+    "background": "#FFFFFF",
+    "foreground": "#FF4655",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://playvalorant.com/"
+  },
+  {
+    "id": "league-of-legends",
+    "name": "League of Legends",
+    "mark": "LO",
+    "background": "#FFFFFF",
+    "foreground": "#C79B3B",
+    "aliases": [
+      "lien minh huyen thoai"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.leagueoflegends.com/"
+  },
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://fortnite.com/"
+  },
+  {
+    "id": "fifa",
+    "name": "FIFA",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#326295",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.fifa.com/"
+  },
+  {
+    "id": "premier-league",
+    "name": "Premier League",
+    "mark": "PL",
+    "background": "#FFFFFF",
+    "foreground": "#37003C",
+    "aliases": [
+      "ngoai hang anh"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.premierleague.com/"
+  },
+  {
+    "id": "nba",
+    "name": "NBA",
+    "mark": "NBA",
+    "background": "#FFFFFF",
+    "foreground": "#17408B",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.nba.com/"
+  },
+  {
+    "id": "ufc",
+    "name": "UFC",
+    "mark": "UFC",
+    "background": "#FFFFFF",
+    "foreground": "#D20A0A",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://ufc.com/"
+  },
+  {
+    "id": "pixar",
+    "name": "Pixar",
+    "mark": "P",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.pixar.com/"
+  },
+  {
+    "id": "warner-bros",
+    "name": "Warner Bros.",
+    "mark": "WB",
+    "background": "#FFFFFF",
+    "foreground": "#007AC2",
+    "aliases": [
+      "warner bros"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.warnerbros.com/"
+  },
+  {
+    "id": "nickelodeon",
+    "name": "Nickelodeon",
+    "mark": "N",
+    "background": "#FFFFFF",
+    "foreground": "#FF6700",
+    "aliases": [],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.nick.com/"
+  },
+  {
+    "id": "bbc",
+    "name": "BBC",
+    "mark": "BBC",
+    "background": "#FFFFFF",
+    "foreground": "#000000",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://bbc.co.uk/"
+  },
+  {
+    "id": "cnn",
+    "name": "CNN",
+    "mark": "CNN",
+    "background": "#FFFFFF",
+    "foreground": "#EC1C2E",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://cnn.com/"
+  },
+  {
+    "id": "reuters",
+    "name": "Reuters",
+    "mark": "R",
+    "background": "#FFFFFF",
+    "foreground": "#D64000",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://www.reuters.com/"
+  },
+  {
+    "id": "forbes",
+    "name": "Forbes",
+    "mark": "F",
+    "background": "#FFFFFF",
+    "foreground": "#33629A",
+    "aliases": [],
+    "category": "Media",
+    "global": true,
+    "website": "https://www.forbes.com/"
+  },
+  {
+    "id": "pubg-mobile",
+    "name": "PUBG Mobile",
+    "mark": "PM",
+    "background": "#449FE8",
+    "foreground": "#FFFFFF",
+    "aliases": [
+      "pubg",
+      "pubg battlegrounds"
+    ],
+    "category": "Entertainment",
+    "global": true,
+    "website": "https://www.pubgmobile.com/"
   }
 ]

@@ -36,7 +36,7 @@
   <main id="main" class="doc">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="../">vnlogos</a>/<b>Docs</b></nav>
     <h1>Docs</h1>
-    <p class="intro">{{COUNT}} logos of {{BANKS}} Vietnamese banks and {{BRANDS}} merchant brands, plus {{DISHES}} Vietnamese dishes, {{LINES}} line icons and over 1,000 tech logos, for the web, iOS, Android and Python. Pick whichever way fits.</p>
+    <p class="intro">{{COUNT}} logos of {{BANKS}} Vietnamese banks and {{BRANDS}} Vietnamese and international brands, plus {{DISHES}} Vietnamese dishes, {{LINES}} line icons and {{TECH}} tech logos, for the web, iOS, Android and Python. Pick whichever way fits.</p>
 
     <h2 id="getting-started">Getting started</h2>
     <p>The quickest way: add a logo to your React project as a component.</p>
@@ -162,7 +162,7 @@ Then delete the file marked “delete” above.</pre>
 
 getBrand("gs25");
 // { id: "gs25", name: "GS25", mark: "GS25",
-//   background: "#0A8FD1", foreground: "#FFFFFF",
+//   background: "#FFFFFF", foreground: "#0A8FD1",
 //   aliases: ["gs 25"], category: "Convenience",
 //   logo: { file: "brands/gs25.png", format: "png", width: 512, height: 512 } }
 
@@ -204,7 +204,7 @@ matchBrand("Corner shop");             // undefined</pre>
     <p>The same matching, for a server or app that is not in JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Give up to 50 <code>q</code>; one answers with its result, several with <code>{ results }</code> in the same order. Open to every site (CORS), no key: each address gets 30 calls a minute, then <code>429</code> with <code>Retry-After: 60</code>.</p>
     <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
 # {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#0A8FD1","foreground":"#FFFFFF",
+#   "background":"#FFFFFF","foreground":"#0A8FD1",
 #   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
     <h3 id="match-batch">A whole statement at once</h3>
     <p><code>POST</code> a JSON array of lines to the same address. The answer is always <code>{ results }</code>, one per line in the same order, with <code>brand</code> set to <code>null</code> where nothing matched. Lines longer than 200 characters are cut.</p>
@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>For email, canvas or PDF work, import a <code>data:</code> URI instead. Each logo is its own module, so a bundler keeps only what you import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">Don't <code>import *</code> from <code>vnlogos/inline</code>: that pulls in every logo file, tech logos included, about 24 MB.</div>
+    <div class="note">Don't <code>import *</code> from <code>vnlogos/inline</code>: that pulls in every logo file, tech logos included, about 63 MB.</div>
 
     <h2 id="react">React helpers</h2>
     <p>If you'd rather not copy components, the package has two that load files from a folder. Copy the files once, then point the provider at it.</p>
@@ -251,7 +251,7 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <pre class="x" data-title="app.tsx" data-lang="js">import { BankMarquee } from "vnlogos/react";
 
 &lt;BankMarquee /&gt;
-&lt;BankMarquee banks={["vcb", "tcb", "mb"]} speed={50} /&gt;
+&lt;BankMarquee banks={["vcb", "tcb", "mbb"]} speed={50} /&gt;
 &lt;BankMarquee mono rows={2} color="#fff" /&gt;</pre>
 
     <h2 id="vue-svelte">Vue and Svelte</h2>
@@ -435,7 +435,7 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
         <tr><td><code>categories</code></td><td>Group slugs such as <code>languages</code> or <code>databases</code>; <code>techCategories</code> lists them with their names.</td></tr>
         <tr><td><code>hex</code></td><td>The brand colour, or <code>null</code>.</td></tr>
         <tr><td><code>website</code><br><code>guidelines</code></td><td>The official site and brand guidelines, when there are any.</td></tr>
-        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>The SVG files; <code>icon</code> and <code>round</code> (the mark on a white circle, 512 × 512) are always there. A missing version falls back to the colour one.</td></tr>
+        <tr><td><code>logos.icon</code><br><code>logos.round</code><br><code>logos.mono</code><br><code>logos.dark</code></td><td>The SVG files; <code>icon</code> and <code>round</code> (the mark in a circle of the brand's colour, or white when it has several, 512 × 512) are always there. A missing version falls back to the colour one.</td></tr>
       </tbody>
     </table>
     <p>Tech ids share the id space with banks and brands, so the Go language is <code>golang</code> (<code>go</code> is the GO! supermarket). In inline imports they start with <code>tech</code>: <code>techPython</code>, <code>techGithubMono</code>. Swift has <code>TechLogo("swift")</code> and Kotlin <code>TechLogo("kotlin")</code>; Python has <code>get_tech()</code> and <code>tech()</code>. The logos are trademarks of their owners and come with no licence; follow each owner's guidelines.</p>

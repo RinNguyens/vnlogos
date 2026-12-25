@@ -7,7 +7,8 @@
 // orders paid on Polar (worker/polar.js: the checkout, its webhook, and the way back to the order page),
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
 // every parameter, escaping and caching; and /r/<name>.json, shadcn registry items read from their shard
-// (worker/registry-shards.js); and /og/<kind>/<id>.png, share cards read from their pack (worker/og-packs.js).
+// (worker/registry-shards.js); and /og/<kind>/<id>.png, share cards read from their pack (worker/og-packs.js),
+// and /svg/{banks,brands}/<id>.svg from theirs (worker/svg-packs.js).
 // Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
 // web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
@@ -38,6 +39,7 @@ const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
 const { default: worker, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
+const { packSvgs, SVG_DIR } = await import(new URL("worker/svg-packs.js", root));
 
 const SITE = "https://vnlogos.com";
 const SECRET = "test-order-secret";
@@ -2204,7 +2206,7 @@ test("claim submit: checks DNS again, mails Rin everything with a reply-to, answ
   assert.match(m.subject, /GS25/);
   assert.ok(m.subject.includes(GS25) && m.subject.includes(data.ref));
   for (const s of ["https://vnlogos.com/vi/logo/gs25/", RECORD, "Nguyễn Thị Lan", "https://gs25.com.vn/press/gs25-logo.svg", "https://cdn.gs25.com.vn/brand/tile.PNG",
-    "https://gs25.com.vn/press/", "#0A8FD1, #00A0E9", "nền #0A8FD1, chữ #FFFFFF", "Logo mới từ tháng 6/2026.\n\nMàu xanh đậm hơn.", "data/brands.json"])
+    "https://gs25.com.vn/press/", "#0A8FD1, #00A0E9", "nền #FFFFFF, chữ #0A8FD1", "Logo mới từ tháng 6/2026.\n\nMàu xanh đậm hơn.", "data/brands.json"])
     assert.ok(m.text.includes(s), `the mail has ${s}`);
   assert.ok(m.text.includes(`"verified": {\n  "domain": "${GS25}",\n  "date": "2030-03-10",\n  "guidelines": "https://gs25.com.vn/press/"\n}`), "ready to paste");
 
@@ -2982,11 +2984,11 @@ test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", 
 });
 
 test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the file it replaced", async () => {
-  // 600 cards in at most 256 packs, so most packs hold more than one; ids with dots and digits too.
+  // 600 cards in at most 64 packs, so most packs hold more than one; ids with dots and digits too.
   const cards = Array.from({ length: 600 }, (_, i) => [`${["bank", "dish", "icon", "tech"][i % 4]}/logo-${i}`, new Uint8Array(20 + (i % 37)).fill(i % 251)]);
   cards.push(["tech/0x-protocol", new Uint8Array([1, 2, 3])], ["tech/node.js", new Uint8Array([4, 5])]);
   const packs = packCards(cards);
-  assert.ok(packs.size <= 256);
+  assert.ok(packs.size <= 64);
   const asked = [];
   const env = {
     ASSETS: {
@@ -3015,4 +3017,42 @@ test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the fil
   assert.equal(await head.text(), "");
   for (const path of ["/og/tech/nope.png", "/og/tech/constructor.png", "/og/tech/", "/og/x"]) assert.equal((await get(path)).status, 404, path);
   assert.equal(asked.at(-1), "/og/x", "a path that is no card goes to the assets as it is");
+});
+
+test("/svg/{banks,brands}/<id>.svg: from its pack, for the site and for other sites", async () => {
+  const svg = (id) => new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg"><title>${id} ở Việt Nam</title></svg>`);
+  const files = [...Array.from({ length: 200 }, (_, i) => `brands/logo-${i}`), "brands/7-eleven", "banks/vcb", "banks/vcb-mono"].map((n) => [n, svg(n)]);
+  const packs = packSvgs(files);
+  assert.ok(packs.size <= 32);
+  const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));
+  const env = fresh({
+    REFS: { writeDataPoint: (p) => void env.points.push(p) },
+    ASSETS: {
+      fetch: async (req) => {
+        const path = new URL(req.url).pathname;
+        const pack = path.startsWith(SVG_DIR) && packs.get(path.slice(SVG_DIR.length, -4));
+        if (pack) return new Response(pack, { headers: { "content-type": "application/octet-stream", etag: '"pack"', "access-control-allow-origin": "*", "content-security-policy": "sandbox" } });
+        return path === "/svg/tech/new-logo.svg" ? new Response("tech") : new Response("none", { status: 404 });
+      },
+    },
+  });
+  const get = (path, init) => worker.fetch(new Request(SITE + path, init), env, { waitUntil() {} });
+  const away = { headers: { referer: "https://shop.example/" } };
+  for (const [name, bytes] of files) {
+    for (const res of [await get(`/svg/${name}.svg`), await get(`/_ref/svg/${name}.svg`, away)]) {
+      assert.equal(res.status, 200, name);
+      assert.deepEqual(new Uint8Array(await res.arrayBuffer()), bytes, name);
+      assert.equal(res.headers.get("content-type"), "image/svg+xml");
+      assert.equal(res.headers.get("content-length"), String(bytes.length));
+      assert.equal(res.headers.get("access-control-allow-origin"), "*", "the Figma and Framer plugins fetch them");
+      assert.equal(res.headers.get("content-security-policy"), "sandbox", "the policy of an SVG opened on its own");
+      assert.equal(res.headers.get("etag"), null, "the pack's etag is not the file's");
+    }
+  }
+  assert.equal(env.points.length, files.length, "a file fetched from another site is still counted");
+  assert.equal(await (await get("/svg/banks/vcb.svg", { method: "HEAD" })).text(), "");
+  assert.equal(await (await get("/svg/tech/new-logo.svg")).text(), "tech", "the tech logos are plain files");
+  for (const path of ["/svg/brands/nope.svg", "/svg/brands/constructor.svg", "/svg/x"]) assert.equal((await get(path)).status, 404, path);
+  const tech = await get("/_ref/logos/tech/react.svg", away);
+  assert.equal(tech.headers.get("location"), `${TECH_CDN}react.svg`, "an older tech link on another site goes on to jsDelivr too");
 });

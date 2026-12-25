@@ -1,6 +1,6 @@
 // Rewrites the gallery in docs/gallery.md between the GALLERY markers, draws the line icon
 // sheet it shows (.github/readme/readme-lines-{light,dark}.svg), and sets the counts in README.md,
-// its translations (docs/readme/README.<lang>.md) and docs/collections.md, the numbers between <!-- n:<what> -->
+// its translations (docs/readme/README.<lang>.md), docs/collections.md and native/README.md, the numbers between <!-- n:<what> -->
 // and <!-- /n -->. Run after build.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -94,8 +94,9 @@ writeFileSync(galleryFile, gallery.slice(0, i + start.length) + "\n" + out.join(
 
 // ---- Counts in the README and its translations, written the way each language writes numbers
 const counts = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: icons.length, tech: tech.length, categories: new Set(brands.map((b) => b.category)).size,
-  vn: brands.filter((b) => !b.global).length, global: brands.filter((b) => b.global).length, web3: tech.filter((l) => l.categories.includes("web3")).length, groups: ecosystems.length };
-const readmes = [["README.md", "en-US"], ["docs/collections.md", "en-US"], ...readdirSync(join(root, "docs/readme")).filter((f) => /^README\..+\.md$/.test(f))
+  vn: brands.filter((b) => !b.global).length, global: brands.filter((b) => b.global).length, web3: tech.filter((l) => l.categories.includes("web3")).length, groups: ecosystems.length,
+  dark: tech.filter((l) => l.logos.dark).length, techGroups: new Set(tech.flatMap((l) => l.categories)).size };
+const readmes = [["README.md", "en-US"], ["docs/collections.md", "en-US"], ["native/README.md", "en-US"], ...readdirSync(join(root, "docs/readme")).filter((f) => /^README\..+\.md$/.test(f))
   .map((f) => [`docs/readme/${f}`, { vi: "vi-VN", fr: "fr-FR", "zh-Hans": "zh-CN" }[f.slice(7, -3)] ?? f.slice(7, -3)])];
 for (const [file, locale] of readmes) {
   const text = readFileSync(join(root, file), "utf8");
@@ -105,4 +106,4 @@ for (const [file, locale] of readmes) {
   });
   if (next !== text) writeFileSync(join(root, file), next);
 }
-console.log(`docs/gallery.md and ${readmes.length - 1} READMEs: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);
+console.log(`docs/gallery.md and ${readmes.length - 2} READMEs: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);

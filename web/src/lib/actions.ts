@@ -56,11 +56,12 @@ function copyBySelection(text: string) {
  * Copies text (or a promise of text: Safari keeps the user gesture while a file loads) and says
  * so in a toast. A plain string goes straight to writeText, inside the click. When the Clipboard
  * API is denied, it falls back to the select-and-copy command. `track` counts it, e.g.
- * ["copy-svg", "vcb"]. Resolves to whether the text was copied.
+ * ["copy-svg", "vcb"]. An empty `label` says nothing: the place it was copied from does (CopyDrop).
+ * Resolves to whether the text was copied.
  */
 export async function copyText(text: string | Promise<string>, label: string, failLabel: string, track?: [Action, string]): Promise<boolean> {
   const done = () => {
-    toast(label)
+    if (label) toast(label)
     if (track) count(...track)
     return true
   }
