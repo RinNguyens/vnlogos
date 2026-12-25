@@ -111,7 +111,9 @@
 
 /* The pit: a logo is a 24px button moved by a transform (pit.ts). The words over the pit let the
    pointer through to the logos, except on their own buttons. */
-.hp-over { pointer-events: none; } .hp-over :is(a, button) { pointer-events: auto; }
+.hp-over { isolation: isolate; pointer-events: none; } .hp-over :is(a, button) { pointer-events: auto; }
+/* The words' own ground, so they read when the box is full of logos. */
+.hp-over::before { content: ""; position: absolute; z-index: -1; inset: -14px -24px; border-radius: 60px; background: var(--card); filter: blur(14px); }
 .hp-lg { position: absolute; top: 0; left: 0; width: 24px; height: 24px; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .hp-lg img { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); animation: hp-lgin .35s ease-out; }
 .hp-lg:hover { z-index: 2; } .hp-lg:hover img { transform: scale(1.35); }

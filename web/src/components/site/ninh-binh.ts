@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment, prefer-const */
+/* eslint-disable @typescript-eslint/ban-ts-comment */
 // @ts-nocheck
 // Footer: Ninh Bình drawn in dots. The limestone towers of Tràng An, the river at Tam Cốc
 // with its sampans, Hang Múa with its stairs, pavilion and stone dragon, and the pagoda
@@ -120,7 +120,7 @@ export function startNinhBinh(host: HTMLElement): () => void {
   const total = pts.reduce((n, a) => n + a.length / 4, 0) + boats.length * boat.length;
   host.querySelectorAll(".nb-n").forEach((b) => (b.textContent = total.toLocaleString(document.documentElement.lang === "vi" ? "vi-VN" : "en-US")));
   const tallest = peaks.slice(1).filter((p) => p.x > -30 && p.x < 30).sort((a, b) => b.h - a.h)[0] || peaks[1];
-  const LABELS = [[tallest.x, tallest.h + 2.5, tallest.z], [12, 1.5, river(12)], [mua.x, mua.h + 4, mua.z], [bai.x, stupaTop + 1.5, bai.z]];
+  const LABELS = [[tallest.x, tallest.h + 2.5, tallest.z], [50, 1.5, river(50)], [mua.x, mua.h + 4, mua.z], [bai.x, stupaTop + 1.5, bai.z]];
 
   // ---- Drawing.
   let w = 0, h = 0, dpr = 1;
@@ -129,13 +129,15 @@ export function startNinhBinh(host: HTMLElement): () => void {
     w = cv.clientWidth; h = cv.clientHeight;
     cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
   };
-  let yaw = -0.3, pitch = 0.52, drag = 0, t0 = performance.now(), last = t0;
+  // The camera only sways: the scene is a background, and the pointer passes over it.
+  const yaw = -0.3, pitch = 0.52, t0 = performance.now();
+  let last = t0;
   function draw(now) {
     const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const a = yaw + drag + (calm ? 0 : Math.sin(t * 0.07) * 0.22);
+    const a = yaw + (calm ? 0 : Math.sin(t * 0.07) * 0.22);
     const ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const F = Math.max(w * 0.62, 270), DIST = 126, cx = w / 2, cy = h * (w < 600 ? 0.78 : 0.7);
+    const F = Math.max(w * 0.62, 270), DIST = 126, cx = w / 2, cy = w < 640 ? h * 0.62 : (h - 64) * 0.5 + 64;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const proj = (x, y, z) => {
@@ -184,20 +186,6 @@ export function startNinhBinh(host: HTMLElement): () => void {
   const ro = new ResizeObserver(() => { size(); draw(performance.now()); }); ro.observe(cv);
   const io = "IntersectionObserver" in window ? new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())) : null; io?.observe(host);
   const mo = new MutationObserver(() => { readColors(); draw(performance.now()); }); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-
-  // Drag sideways to turn the valley, up and down to tilt it.
-  let px = null, py = 0;
-  cv.addEventListener("pointerdown", (e) => { px = e.clientX; py = e.clientY; cv.setPointerCapture(e.pointerId); host.classList.add("grab"); });
-  cv.addEventListener("pointermove", (e) => {
-    if (px === null) return;
-    drag += (e.clientX - px) * 0.006;
-    pitch = Math.min(0.95, Math.max(0.12, pitch + (e.clientY - py) * 0.003));
-    px = e.clientX; py = e.clientY;
-    if (calm || !on) draw(performance.now());
-  });
-  const end = () => { px = null; host.classList.remove("grab"); };
-  cv.addEventListener("pointerup", end);
-  cv.addEventListener("pointercancel", end);
 
   return () => { stop(); ro.disconnect(); io?.disconnect(); mo.disconnect(); };
 }

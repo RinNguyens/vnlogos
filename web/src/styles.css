@@ -257,12 +257,16 @@
 /* Footer: Ninh Bình in dots across the whole window, with the site's name over it. */
 .nb { position: relative; height: clamp(310px, 39vw, 700px); margin-top: 1.5rem; overflow: hidden; }
 .nb-name { position: absolute; inset: auto 0 0; height: 1.08em; text-align: center; white-space: nowrap; font-weight: 700; font-size: min(26vw, 400px); line-height: 1.1; letter-spacing: -.05em; color: color-mix(in srgb, var(--foreground) 9%, transparent); pointer-events: none; user-select: none; }
+/* Over Ninh Bình the name is solid ink and the scene a still background; Muôn loài shows through its name and can be dragged round. */
+@media (min-width: 40rem) { .nb:has(> .is-solid) { height: calc(clamp(310px, 39vw, 700px) + 64px); } }
+.nb-name.is-solid { bottom: .1em; height: 1.1em; color: var(--foreground); }
 .nb-note { left: 1rem; }
 @media (min-width: 40rem) { .nb-note { left: calc(50% - var(--frame) / 2 + 1.5rem); } }
 @media (min-width: 96rem) { .nb-note { left: calc(50% - var(--frame) / 2 + 3rem); } }
 @media print { .nb { display: none; } }
 .nb canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .nb.grab canvas { cursor: grabbing; }
+.nb:has(> .is-solid) canvas { pointer-events: none; }
 .nb-tags span { position: absolute; left: 0; top: 0; pointer-events: none; transition: opacity .25s; white-space: nowrap; font: 500 11.5px/1 var(--font-mono); color: var(--secondary-foreground); padding: 5px 8px; border: 1px solid var(--input); border-radius: 999px; background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(4px); margin: -30px 0 0 0; translate: -50% 0; }
 .nb-tags span::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: var(--input); }
 @media (max-width: 560px) { .nb-tags span { font-size: 10.5px; padding: 4px 6px; } }

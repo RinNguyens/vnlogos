@@ -11,11 +11,12 @@ import { COMMISSION } from "@/content/commission"
 import { CLAIM } from "@/content/claim"
 import { NPM, REPO, VERSION } from "@/lib/data"
 import { useLang, useT, stripLang, LOCALE } from "@/lib/i18n"
+import { cn } from "@/lib/utils"
 
 const NpmIcon = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fillRule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z" /></svg>
 
-/** The name over the scene, see-through so the dots go on behind it; the pointer passes to the scene. */
-const Name = () => <div aria-hidden="true" className="nb-name">vnlogos</div>
+/** The name over the scene: solid ink, or see-through so the dots go on behind it. */
+const Name = ({ solid }: { solid?: boolean }) => <div aria-hidden="true" className={cn("nb-name", solid && "is-solid")}>vnlogos</div>
 
 function NinhBinh() {
   const t = useT()
@@ -24,13 +25,13 @@ function NinhBinh() {
   return (
     <div className="nb" ref={ref}>
       <canvas role="img" aria-label={t("Ninh Bình drawn in dots: the limestone towers of Tràng An, boats on the river at Tam Cốc, the stairs and stone dragon of Hang Múa, and the pagoda tower of Bái Đính.", "Ninh Bình vẽ bằng chấm: núi đá vôi Tràng An, thuyền trên sông Tam Cốc, bậc đá và rồng đá Hang Múa, tháp chùa Bái Đính.")} />
-      <Name />
+      <Name solid />
       <div className="nb-tags" aria-hidden="true"><span>Tràng An</span><span>Tam Cốc</span><span>Hang Múa</span><span>Bái Đính</span></div>
       <div className="nb-note pointer-events-none absolute top-2 max-w-[230px] sm:top-5 sm:max-w-[300px]">
         <span className="mb-1 block text-[13.5px] leading-5 font-semibold text-foreground">Ninh Bình</span>
         <p className="text-xs text-muted-foreground sm:text-[13px] [&_b]:font-semibold [&_b]:text-secondary-foreground [&_b]:tabular-nums">
-          {t(<>Tràng An, Tam Cốc, Hang Múa and Bái Đính, drawn in <b className="nb-n">thousands of</b> dots. Drag to look around.</>,
-            <>Tràng An, Tam Cốc, Hang Múa và Bái Đính, vẽ bằng <b className="nb-n">hàng nghìn</b> chấm. Kéo để xoay xem.</>)}
+          {t(<>Tràng An, Tam Cốc, Hang Múa and Bái Đính, drawn in <b className="nb-n">thousands of</b> dots.</>,
+            <>Tràng An, Tam Cốc, Hang Múa và Bái Đính, vẽ bằng <b className="nb-n">hàng nghìn</b> chấm.</>)}
         </p>
       </div>
     </div>

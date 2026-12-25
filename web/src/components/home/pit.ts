@@ -1,12 +1,13 @@
-// The pit of the closing call: small logos fall into a box and pile up. Each is a disc that feels
+// The pit of the closing call: small logos fall into a box and pile up, jump when the mouse comes in,
+// and with enough clicks fill the box. Each is a disc that feels
 // gravity, the two walls, the floor and the other discs. One requestAnimationFrame loop moves them
 // and writes a transform on each logo; it stops as soon as everything is at rest (or after seven
 // seconds), and whenever the pit leaves the screen. React only knows which logos are in the pit.
 // Under reduced motion nothing moves: a drop is worked out to its resting place and drawn there.
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react"
 import { reducedMotion } from "./section"
 
-type Body = { x: number; y: number; vx: number; vy: number; tilt: number; spin: number }
+type Body = { x: number; y: number; vx: number; vy: number; tilt: number; spin: number; /** The mouse leaves it alone until then (ms). */ rest?: number }
 /** A logo in the pit: its place in the pool, and a serial so a slot that is reused draws a new logo. */
 export type Dropped = { p: number; k: number }
 
@@ -14,6 +15,8 @@ export type Dropped = { p: number; k: number }
 const R = 13
 /** Frames a drop may take to settle: seven seconds at 60 a second. */
 const FRAMES = 420
+/** How near the mouse throws a logo up (px). */
+const REACH = 64
 
 const place = (b: Body) => `translate(${(b.x - 12).toFixed(1)}px,${(b.y - 12).toFixed(1)}px) rotate(${(b.tilt + b.spin).toFixed(1)}deg)`
 
@@ -36,7 +39,10 @@ export function usePit(pool: number) {
     for (let pass = 0; pass < 5; pass++) {
       for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
         const p = B[i], q = B[j]
-        let dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy)
+        let dx = q.x - p.x, dy = q.y - p.y
+        // Most pairs are far apart, and a full box has two hundred thousand of them.
+        if (dx > 2 * R || dx < -2 * R || dy > 2 * R || dy < -2 * R) continue
+        let d = Math.hypot(dx, dy)
         if (d >= 2 * R) continue
         // Two discs on the very same spot have no direction to part in: give them one.
         if (d < 0.01) { dx = 0.1; dy = 0.01 * (i - j); d = Math.hypot(dx, dy) }
@@ -58,7 +64,7 @@ export function usePit(pool: number) {
 
   const run = useCallback(() => {
     const s = sim.current
-    if (reducedMotion()) { for (let k = 0; k < s.left; k++) tick(); s.left = 0; paint(); return }
+    if (reducedMotion()) { for (let k = Math.min(s.left, 240); k > 0; k--) tick(); s.left = 0; paint(); return }
     if (s.raf || !s.seen || s.left <= 0) return
     const go = () => {
       const fast = tick()
@@ -73,8 +79,8 @@ export function usePit(pool: number) {
   const drop = useCallback((n: number, make: (k: number) => Pick<Body, "x" | "y" | "vx" | "vy">) => {
     const box = el.current, s = sim.current
     if (!box || !pool) return
-    // 90 on a wide screen, about 40 on a phone: three rows' worth of the floor.
-    const cap = Math.min(90, Math.floor((box.clientWidth / 26) * 3))
+    // As many as fill the box nearly to the top: about 680 on a wide screen, 230 on a phone.
+    const cap = Math.floor((box.clientWidth * box.clientHeight) / 580)
     // Worked out here, not in a state updater: the discs live outside React and must change once.
     const out = s.items.slice()
     for (let k = 0; k < n; k++) {
@@ -89,17 +95,51 @@ export function usePit(pool: number) {
     s.left = FRAMES
   }, [pool])
 
-  /** Three or four more, from a point: thrown up from a logo, let fall from the drum. */
+  /** A handful more from a point, spread over the box (20 on a wide screen, 7 on a phone): thrown up from a click, let fall from the drum. */
   const burst = useCallback((x: number, y: number, up: boolean) => {
-    drop(3 + Math.floor(Math.random() * 2), (k) => ({ x: x + (k - 1.5) * 5, y, vx: (k - 1.5) * 1.9 + Math.random() - 0.5, vy: up ? -7 - Math.random() * 3 : 1 + Math.random() }))
+    const n = Math.max(7, Math.min(20, Math.round((el.current?.clientWidth ?? 0) / 54)))
+    drop(n, (k) => {
+      const side = ((k + 0.5) / n) * 2 - 1
+      return { x: x + side * 20, y: y - Math.random() * 12, vx: side * 11 + Math.random() * 2 - 1, vy: up ? -9 - Math.random() * 7 : Math.random() * 3 - 1 }
+    })
   }, [drop])
   const pop = useCallback((i: number) => {
     const b = sim.current.bodies[i] as Body | undefined
     if (!b) return
-    b.vy = -5; b.spin = 200
+    b.vy = -9; b.spin = 200
     burst(b.x, b.y - 8, true)
   }, [burst])
   const seed = useCallback(() => { if (el.current) burst(el.current.clientWidth / 2, 34, false) }, [burst])
+  /** A click on the empty part of the box. A logo has its own click (pop). */
+  const pour = useCallback((e: MouseEvent<HTMLElement>) => {
+    if (e.target !== el.current) return
+    const r = el.current.getBoundingClientRect()
+    burst(e.clientX - r.left, e.clientY - r.top, true)
+  }, [burst])
+
+  /** The mouse comes in: every logo jumps and falls again. */
+  const hop = useCallback((e: PointerEvent) => {
+    const s = sim.current
+    if (e.pointerType !== "mouse" || reducedMotion() || !s.bodies.length) return
+    const rest = performance.now() + 500
+    for (const b of s.bodies) { b.vy = -7 - Math.random() * 8; b.vx += Math.random() * 6 - 3; b.spin = Math.random() * 360 - 180; b.rest = rest }
+    s.left = FRAMES
+    run()
+  }, [run])
+  /** The mouse moves: the logos near it are thrown up and away. */
+  const kick = useCallback((e: PointerEvent) => {
+    const box = el.current, s = sim.current
+    if (!box || e.pointerType !== "mouse" || reducedMotion()) return
+    const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now()
+    let hit = false
+    for (const b of s.bodies) {
+      const dx = b.x - x, d = Math.hypot(dx, b.y - y)
+      if (d > REACH || now < (b.rest ?? 0)) continue
+      b.vy = -6 - (1 - d / REACH) * 7; b.vx = (dx / REACH) * 5 + Math.random() * 2 - 1; b.spin = dx < 0 ? -160 : 160; b.rest = now + 450
+      hit = true
+    }
+    if (hit) { s.left = FRAMES; run() }
+  }, [run])
 
   // New logos are in the page: put them where their discs are, then let the pile move.
   useLayoutEffect(() => { paint(); run() }, [items, paint, run])
@@ -128,6 +168,6 @@ export function usePit(pool: number) {
   }, [drop, run])
 
   /** Where disc `i` is now, for a logo's first frame. */
-  const at = (i: number) => { const b = sim.current.bodies[i] as Body | undefined; return b ? place(b) : undefined }
-  return { el, items, pop, seed, at }
+  const at = useCallback((i: number) => { const b = sim.current.bodies[i] as Body | undefined; return b ? place(b) : undefined }, [])
+  return { el, items, pop, seed, pour, hop, kick, at }
 }
