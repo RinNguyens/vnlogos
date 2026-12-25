@@ -1,9 +1,10 @@
 // /stats/sites/ (behind the /stats/ sign-in): the websites and GitHub repositories that use vnlogos.
 // Sites that fetch files from vnlogos.com (counted by Referer at /_ref/), repositories that name the
 // package or link its files (GitHub code search), and what each site's home page says about itself.
-// Filled hourly by the Worker's cron; data and buttons: worker/usedby.js. Canvas: "Stats: website
+// Filled hourly by the Worker's cron; today's fetches per site come live every five seconds, and the
+// list again after each cron run. Data and buttons: worker/usedby.js. Canvas: "Stats: website
 // đang dùng vnlogos".
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { ArrowLeftIcon, ExternalLinkIcon, LoaderIcon, MoonIcon, PlayIcon, RefreshCwIcon, SunIcon, TriangleAlertIcon } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Badge } from "@/components/ui/badge"
@@ -17,6 +18,8 @@ import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { DrumMark } from "@/components/site/drum"
 import { SmartTable, type Column } from "@/components/sen/smart-table"
 import { LineChart, Sparkline } from "@/components/stats/charts"
+import { Ago, LiveStatus } from "@/components/stats/live-status"
+import { ask, LIVE, poll } from "@/components/stats/poll"
 import { countryName, dayLabel, fileId, fmt, metaOf, series, type Row as KN } from "@/lib/stats"
 import { maskVar } from "@/lib/data"
 import { setTheme, useTheme } from "@/lib/theme"
@@ -31,8 +34,12 @@ type One = {
   checked_at: string | null; check_status: number | null; hidden: boolean; note: string
   total: number; days: { d: string; n: number }[]; files: KN[]
   pages: (KN & { first: string; last: string })[]; countries: KN[]
+  /** This browser's clock at its newest fetch today. */
+  seen?: number
 }
-type Report = { generated: string; from: string; to: string; sample?: boolean; runs: Partial<Record<string, { at: string; note: string; day?: string }>>; sites: One[] }
+/** Today's fetches per site, straight from the counter. `stamp`: the last cron run. */
+type Today = { now: string; day: string; stamp: string; sites: { key: string; n: number; t: number; files: string[] }[]; got: number }
+type Report = { stamp: string; generated: string; from: string; to: string; sample?: boolean; runs: Partial<Record<string, { at: string; note: string; day?: string }>>; sites: One[] }
 type TRow = { id: string; name: string; src: string; total: number; first: string; last: string; status: string; s: One }
 
 const SRC: Record<Source, { label: string; cls: string }> = {
@@ -67,6 +74,30 @@ const TONE = {
   bad: "bg-destructive/10 text-destructive [--dot:var(--destructive)]",
 }
 
+const blank = (key: string, day: string): One => ({
+  key, kind: key.startsWith("github:") ? "repo" : "site", sources: ["embed"], first_seen: day, last_seen: day, link: key.startsWith("github:") ? `https://github.com/${key.slice(7)}` : `https://${key}/`,
+  title: "", description: "", icon: "", lang: "", generator: "", final_url: "", found: [], found_files: [], homepage: "", repo: "", version: "", where: "",
+  stars: null, language: "", pushed_at: null, owner_type: "", archived: false, checked_at: null, check_status: null, hidden: false, note: "",
+  total: 0, days: [], files: [], pages: [], countries: [],
+})
+/** The hourly report with today's live counts in it. A site seen for the first time today comes first. */
+function withToday(r: Report, live: Today | null): Report {
+  if (!live) return r
+  const by = new Map(live.sites.map((x) => [x.key, x])), known = new Set(r.sites.map((s) => s.key))
+  const fresh = live.sites.filter((x) => !known.has(x.key)).map((x) => ({ ...blank(x.key, live.day), files: x.files.map((k) => ({ k, n: 0 })) }))
+  const sites = [...fresh, ...r.sites].map((s): One => {
+    const x = by.get(s.key)
+    if (!x) return s
+    // The larger of the two counts: a day only grows.
+    const had = s.days.find((d) => d.d === live.day)?.n ?? 0, n = Math.max(had, x.n)
+    return {
+      ...s, sources: s.sources.includes("embed") ? s.sources : ["embed", ...s.sources], total: s.total + n - had,
+      days: [...s.days.filter((d) => d.d !== live.day), { d: live.day, n }], last_seen: live.day, seen: live.got - (Date.parse(live.now) - x.t * 1000),
+    }
+  })
+  return { ...r, to: r.to > live.day ? r.to : live.day, sites }
+}
+
 async function call<T>(init?: RequestInit): Promise<T> {
   const r = await fetch("/stats/sites/api", { credentials: "same-origin", ...init })
   if (r.status === 401) location.assign("/stats/login/")
@@ -78,7 +109,10 @@ const post = <T,>(body: object) => call<T>({ method: "POST", headers: { "content
 
 export function SitesPage() {
   const theme = useTheme()
-  const [data, setData] = useState<Report | null>(null)
+  const [report, setData] = useState<Report | null>(null)
+  const [live, setLive] = useState<Today | null>(null)
+  const [liveError, setLiveError] = useState("")
+  const stamp = useRef<string | null>(null)
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(true)
   const [running, setRunning] = useState<string[] | null>(null)
@@ -89,9 +123,27 @@ export function SitesPage() {
   const load = useCallback(async () => {
     setLoading(true)
     setError("")
-    try { setData(await call<Report>()) } catch (e) { setError((e as Error).message) } finally { setLoading(false) }
+    try {
+      const r = await ask<Report>("/stats/sites/api")
+      stamp.current = r.stamp
+      setData(r)
+    } catch (e) { setError((e as Error).message) } finally { setLoading(false) }
   }, [])
-  useEffect(() => { load() }, [load])
+  useEffect(() => poll(async () => {
+    try {
+      const [r] = await Promise.all([ask<Omit<Today, "got">>("/stats/sites/api/live"), stamp.current === null ? load() : null])
+      setLive({ ...r, got: Date.now() })
+      setLiveError("")
+      // The cron has run since: the whole list again.
+      if (stamp.current !== null && stamp.current !== r.stamp) await load()
+      return true
+    } catch (e) {
+      // The counter not answering does not hide the list: load() runs on its own.
+      setLiveError((e as Error).message)
+      return false
+    }
+  }, LIVE), [load])
+  const data = useMemo(() => report && withToday(report, live), [report, live])
 
   const run = async () => {
     setRunning([])
@@ -113,11 +165,12 @@ export function SitesPage() {
           <DrumMark size={30} />
           <span>
             <span className="block text-lg leading-tight font-semibold tracking-tight">vnlogos <span className="font-normal text-muted-foreground">· Website dùng vnlogos</span></span>
-            <span className="block text-xs text-muted-foreground">{loading ? "Đang tải…" : data ? `Cập nhật ${new Date(data.generated).toLocaleString("vi-VN")}` : ""}</span>
+            <span className="block text-xs text-muted-foreground">{!data ? "Đang tải…" : "Lượt tải file chạy trực tiếp, phần còn lại mỗi giờ"}</span>
           </span>
         </a>
         {data?.sample && <Badge variant="outline" className="border-gold/40 text-gold">Dữ liệu mẫu</Badge>}
         <div className="ml-auto flex flex-wrap items-center gap-2">
+          <LiveStatus got={live?.got ?? 0} error={liveError} className="h-8 px-3 text-xs" />
           <Button variant="outline" size="sm" asChild><a href="/stats/"><ArrowLeftIcon /> Thống kê</a></Button>
           <Button variant="outline" size="sm" onClick={run} disabled={running?.length === 0}>{running?.length === 0 ? <LoaderIcon className="animate-spin" /> : <PlayIcon />} Chạy ngay</Button>
           <Button variant="outline" size="sm" onClick={load} disabled={loading}><RefreshCwIcon className={loading ? "animate-spin" : ""} /> Tải lại</Button>
@@ -136,7 +189,7 @@ export function SitesPage() {
         </div>
         {data && (
           <p className="text-xs text-muted-foreground">
-            Lượt nhúng cập nhật {time(data.runs.cf?.at ?? null)} · GitHub lúc {time(data.runs.github?.at ?? null)}
+            Logo, trang và nước tính tới {time(data.runs.cf?.at ?? null)} · GitHub lúc {time(data.runs.github?.at ?? null)}
           </p>
         )}
       </div>
@@ -153,6 +206,7 @@ export function SitesPage() {
             <Tile label="Website" value={visible.filter((s) => s.kind === "site").length} sub={`+${visible.filter((s) => s.kind === "site" && s.first_seen >= week).length} trong 7 ngày`} />
             <Tile label="Repo trên GitHub" value={visible.filter((s) => s.kind === "repo").length} sub="code search, mỗi ngày" />
             <Tile label="Lượt tải file từ trang khác" value={visible.reduce((t, s) => t + s.total, 0)} sub={`${dayLabel(data.from)} – ${dayLabel(data.to)}, theo Referer`} />
+            <Tile label="Đang tải file" value={visible.filter((s) => s.seen && live && live.got - s.seen < 300_000).length} sub="trong 5 phút qua" />
             <Tile label="Trang có chữ vnlogos" value={visible.filter((s) => s.found.length).length} sub="khi mở trang chủ" />
           </div>
 
@@ -197,7 +251,7 @@ function Tile({ label, value, sub }: { label: string; value: number; sub: string
 
 function SitesTable({ sites, to, onOpen }: { sites: One[]; to: string; onOpen: (k: string) => void }) {
   const rows = useMemo<TRow[]>(() => sites.map((s) => ({
-    id: s.key, name: `${nameOf(s)} ${s.title}`, src: s.sources.join(" "), total: s.total, first: s.first_seen, last: s.last_seen, status: statusOf(s).label, s,
+    id: s.key, name: `${nameOf(s)} ${s.title}`, src: s.sources.join(" "), total: s.total, first: s.first_seen, last: s.seen ? new Date(s.seen).toISOString() : s.last_seen, status: statusOf(s).label, s,
   })), [sites])
   const columns: Column<TRow>[] = [
     { key: "name", label: "Website hoặc repo", render: (r) => <SiteName s={r.s} onOpen={onOpen} /> },
@@ -210,7 +264,7 @@ function SitesTable({ sites, to, onOpen }: { sites: One[]; to: string; onOpen: (
       </span>
     ) },
     { key: "first", label: "Lần đầu", width: 90, render: (r) => <span className="tabular-nums text-muted-foreground">{dayLabel(r.first)}</span> },
-    { key: "last", label: "Gần nhất", width: 90, render: (r) => <span className="tabular-nums text-muted-foreground">{ago(r.last) <= 1 ? (ago(r.last) ? "Hôm qua" : "Hôm nay") : dayLabel(r.last)}</span> },
+    { key: "last", label: "Gần nhất", width: 120, render: (r) => <span className="tabular-nums text-muted-foreground">{r.s.seen ? <Ago at={r.s.seen} /> : ago(r.last) <= 1 ? (ago(r.last) ? "Hôm qua" : "Hôm nay") : dayLabel(r.last)}</span> },
     { key: "status", label: "Trạng thái", width: 150, render: (r) => <Status s={r.s} /> },
   ]
   return <SmartTable<TRow> columns={columns} rows={rows} pageSize={25} locale="vi-VN" labels={LABELS} selectable={false} accent="var(--primary)" style={{ background: "var(--card)" }} />
@@ -340,7 +394,7 @@ function Detail({ s, to, onChange }: { s: One; to: string; onChange: (s: One) =>
                 <li key={f.k} className="flex items-center gap-2.5 text-sm">
                   {id ? <LogoTile id={id} size={24} /> : <span className="size-6 flex-none rounded-md bg-muted" />}
                   <span className="min-w-0 flex-1 truncate">{m?.name ?? <span className="font-mono text-xs">{f.k}</span>}</span>
-                  <span className="tabular-nums text-muted-foreground">{f.n ? fmt(f.n) : "trên trang chủ"}</span>
+                  <span className="tabular-nums text-muted-foreground">{f.n ? fmt(f.n) : s.files.length ? "hôm nay" : "trên trang chủ"}</span>
                 </li>
               )
             })}

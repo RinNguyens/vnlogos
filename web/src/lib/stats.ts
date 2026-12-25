@@ -51,12 +51,61 @@ export type Stats = {
   releases?: Release[] | Failed
 }
 
-export async function fetchStats(days: number | "all"): Promise<Stats> {
-  const r = await fetch(`/stats/api?days=${days}`, { credentials: "same-origin" })
-  // The session ran out: back to the sign-in page.
-  if (r.status === 401) location.assign("/stats/login/")
-  if (!r.ok) throw new Error(`HTTP ${r.status}`)
-  return r.json()
+/** The last hour of site events, asked for every few seconds. `days` is yesterday and today, from `since`. */
+export type Live = {
+  now: string; since: string; sample?: boolean
+  /** Sixty minutes, oldest first: page views, and copies or downloads. */
+  minutes: { view: number; act: number }[]
+  feed: { t: string; a: Action; id: string; p: string; r: string; c: string }[]
+  pages: Row[]; refs: Row[]; countries: Row[]
+  days: { d: string; a: Action; n: number }[]
+}
+
+async function ask<T>(path: string, timeout: number): Promise<T> {
+  const r = await fetch(path, { credentials: "same-origin", signal: AbortSignal.timeout(timeout) })
+  // The session ran out: back to the sign-in page, and nothing of the numbers stays in the browser.
+  if (r.status === 401) { forgetStats(); location.assign("/stats/login/") }
+  if (!r.ok) throw new Error(((await r.json().catch(() => ({}))) as { error?: string }).error || `HTTP ${r.status}`)
+  return r.json() as Promise<T>
+}
+export const fetchStats = () => ask<Stats>("/stats/api?days=all", 45_000)
+export const fetchLive = () => ask<Live>("/stats/api/live", 12_000)
+
+/** A source that failed this time keeps its last good numbers; `kept` says when those were fetched. */
+export type Board = Stats & { kept?: Partial<Record<Source, string>> }
+const SOURCES = ["events", "zone", "cdn", "npm", "github", "pypi", "releases"] as const
+export type Source = (typeof SOURCES)[number]
+export function keepGood(prev: Board | null, next: Stats): Board {
+  if (!prev) return next
+  const out: Board = { ...next }, kept: Board["kept"] = {}
+  for (const k of SOURCES) {
+    const old = prev[k]
+    if (!failed(out[k]) || !old || failed(old)) continue
+    Object.assign(out, { [k]: old })
+    kept[k] = prev.kept?.[k] ?? prev.generated
+  }
+  return { ...out, kept }
+}
+
+/** The board with yesterday's and today's events taken from the live answer, when that one is newer. */
+export function withLive(data: Board, live: Live | null): Board {
+  const ev = data.events
+  if (!live || failed(ev) || Date.parse(live.now) < Date.parse(data.generated)) return data
+  return { ...data, events: { ...ev, daily: [...ev.daily.filter((x) => x.d < live.since), ...live.days] } }
+}
+
+// The last answer stays in this browser, so the page opens full instead of empty; signing out clears it.
+const KEEP = "vn-stats"
+export function readStats(): Board | null {
+  try { return JSON.parse(localStorage.getItem(KEEP) || "null") as Board | null } catch { return null }
+}
+export function storeStats(data: Board) {
+  // The per-logo event rows are the bulk of it, and this page does not draw them.
+  const slim = failed(data.events) ? data : { ...data, events: { ...data.events, items: [] } }
+  try { localStorage.setItem(KEEP, JSON.stringify(slim)) } catch { /* private mode, or full */ }
+}
+export function forgetStats() {
+  try { localStorage.removeItem(KEEP) } catch { /* private mode */ }
 }
 
 export const fmt = (n: number | null | undefined) => (n == null ? "–" : n.toLocaleString("vi-VN"))

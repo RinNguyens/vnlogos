@@ -2,8 +2,9 @@
 // (sponsor cards VNL, hand-drawn sets VNV, Di sản packs VNH) with the buyer's name and email, in
 // SenUI's Smart Table. Nothing watches the bank account: when the bank app shows a transfer with an
 // order's code and the full amount, "Đã nhận tiền" marks it paid (one row, or every row selected), and
-// the buyer's own page moves on by itself. Data and the button: worker/orders-admin.js.
-import { useCallback, useEffect, useMemo, useState } from "react"
+// the buyer's own page moves on by itself. The list is live: a new or paid order shows within five
+// seconds (poll.ts). Data and the button: worker/orders-admin.js.
+import { useMemo, useState } from "react"
 import { ArrowLeftIcon, CheckIcon, DownloadIcon, LoaderIcon, MoonIcon, RefreshCwIcon, SunIcon, TriangleAlertIcon } from "lucide-react"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
@@ -13,6 +14,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { DrumMark } from "@/components/site/drum"
 import { SmartTable, type Column } from "@/components/sen/smart-table"
+import { LiveStatus } from "@/components/stats/live-status"
+import { useFresh } from "@/components/stats/poll"
 import { setTheme, useTheme } from "@/lib/theme"
 
 type Order = {
@@ -20,7 +23,7 @@ type Order = {
   name: string; email: string; created: string; paid_at: string | null; via: "vietqr" | "polar" | null
   card: { name: string; url: string; status: string } | null; brief: string | null; refs: string | null; downloads: number | null; link: string
 }
-type Data = { bank: { name: string; account: string; holder: string }; orders: Order[] }
+type Data = { stamp: string; bank: { name: string; account: string; holder: string }; orders: Order[] }
 type Result = { code: string; ok: boolean; notes: string[] }
 type Row = { id: string; code: string; customer: string; email: string; what: string; amount: number; created: string; act: string; o: Order }
 
@@ -38,8 +41,8 @@ const LABELS = {
 const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 const time = (iso: string | null) => (iso ? new Date(iso).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "")
 
-async function call<T>(init?: RequestInit): Promise<T> {
-  const r = await fetch("/stats/orders/api", { credentials: "same-origin", ...init })
+async function markPaid(codes: string[]): Promise<{ results: Result[] }> {
+  const r = await fetch("/stats/orders/api", { credentials: "same-origin", method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "paid", codes }) })
   // The session ran out: back to the sign-in page.
   if (r.status === 401) location.assign("/stats/login/")
   if (!r.ok) throw new Error(`HTTP ${r.status}`)
@@ -48,9 +51,8 @@ async function call<T>(init?: RequestInit): Promise<T> {
 
 export function OrdersPage() {
   const theme = useTheme()
-  const [data, setData] = useState<Data | null>(null)
-  const [error, setError] = useState("")
-  const [loading, setLoading] = useState(true)
+  const { data, error, got, loading, reload } = useFresh<Data>("/stats/orders/api")
+  const [failed, setFailed] = useState("")
   const [show, setShow] = useState<"pending" | "paid" | "all">("pending")
   const [ask, setAsk] = useState<Order[] | null>(null)
   const [busy, setBusy] = useState(false)
@@ -58,24 +60,18 @@ export function OrdersPage() {
   // Bumped after each press, so the table starts again with nothing selected.
   const [round, setRound] = useState(0)
 
-  const load = useCallback(async () => {
-    setLoading(true)
-    setError("")
-    try { setData(await call<Data>()) } catch (e) { setError((e as Error).message) } finally { setLoading(false) }
-  }, [])
-  useEffect(() => { load() }, [load])
-
   async function confirm() {
     if (!ask) return
     setBusy(true)
+    setFailed("")
     try {
-      const { results } = await call<{ results: Result[] }>({ method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "paid", codes: ask.map((o) => o.code) }) })
+      const { results } = await markPaid(ask.map((o) => o.code))
       setDone(results)
       setAsk(null)
       setRound((n) => n + 1)
-      await load()
+      await reload()
     } catch (e) {
-      setError((e as Error).message)
+      setFailed((e as Error).message)
     } finally {
       setBusy(false)
     }
@@ -99,20 +95,21 @@ export function OrdersPage() {
           </span>
         </a>
         <div className="ml-auto flex flex-wrap items-center gap-2">
+          <LiveStatus got={got} error={error} idle="Đang tải đơn" className="h-8 px-3 text-xs" />
           <Button variant="outline" size="sm" asChild><a href="/stats/"><ArrowLeftIcon /> Thống kê</a></Button>
           <Button variant="outline" size="sm" asChild><a href="/stats/orders/?format=csv"><DownloadIcon /> Tải CSV</a></Button>
-          <Button variant="outline" size="sm" onClick={load} disabled={loading}><RefreshCwIcon className={loading ? "animate-spin" : ""} /> Tải lại</Button>
+          <Button variant="outline" size="sm" onClick={reload} disabled={loading}><RefreshCwIcon className={loading ? "animate-spin" : ""} /> Tải lại</Button>
           <Button variant="outline" size="icon-sm" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}>
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </Button>
         </div>
       </header>
 
-      {error && (
+      {(failed || (error && !data)) && (
         <Alert variant="destructive" className="mt-5">
           <TriangleAlertIcon />
-          <AlertTitle>Không tải được đơn hàng</AlertTitle>
-          <AlertDescription>{error}. Nếu phiên đăng nhập đã hết hạn, tải lại trang để đăng nhập lại.</AlertDescription>
+          <AlertTitle>{failed ? "Chưa xác nhận được" : "Không tải được đơn hàng"}</AlertTitle>
+          <AlertDescription>{failed || error}. Nếu phiên đăng nhập đã hết hạn, tải lại trang để đăng nhập lại.</AlertDescription>
         </Alert>
       )}
       {done && <Done results={done} onClose={() => setDone(null)} />}

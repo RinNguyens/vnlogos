@@ -36,7 +36,7 @@ const root = new URL("../", import.meta.url);
 const offer = JSON.parse(readFileSync(new URL("web/src/content/sponsor-offer.json", root), "utf8"));
 const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
 const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
-const { default: worker, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
+const { default: worker, liveShape, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
 const { packSvgs, SVG_DIR } = await import(new URL("worker/svg-packs.js", root));
@@ -952,8 +952,13 @@ test("/stats/orders/: behind the sign-in; every kind of order with its buyer as 
   assert.equal(by.get(h.code).link, `/order/?code=${h.code}&t=${h.token}`, "a link to the buyer's order page");
   assert.equal(by.get(card.code).token, undefined, "the token only inside the link");
 
+  const since = async (stamp) => (await w(env, `/stats/orders/api?since=${encodeURIComponent(stamp)}`)).json();
+  assert.deepEqual(await since(data.stamp), { same: true }, "nothing new: no list");
+  assert.equal((await since("0.0.")).orders.length, 3);
+
   const bulk = await (await w(env, "/stats/orders/api", json([h.code, drawing.code.toLowerCase(), h.code]))).json();
   assert.deepEqual(bulk.results.map((r) => [r.code, r.ok]), [[h.code, true], [drawing.code, true]], "codes deduplicated, case ignored");
+  assert.equal((await since(data.stamp)).orders.filter((o) => o.status === "paid").length, 2, "a payment moves the stamp");
   assert.equal((await (await w(env, `/api/heritage/status?code=${h.code}&t=${h.token}`)).json()).status, "paid", "the Di sản page shows its downloads");
   assert.deepEqual((await (await w(env, "/stats/orders/api", json([h.code]))).json()).results, [{ code: h.code, ok: false, notes: [] }]);
 
@@ -1426,6 +1431,16 @@ test("/stats/match/: the owner's view, behind the /stats/ sign-in", async () => 
   assert.equal(mine.month_matched, 1);
   assert.equal(data.keys.find((x) => x.id === "").today, 1, "calls without a key are shown too");
 
+  const stamp = /<body data-stamp="([^"]+)">/.exec(text)[1];
+  const again = () => api(env, `/stats/match/?since=${encodeURIComponent(stamp)}`);
+  assert.equal((await again()).status, 204, "no call since: nothing to send");
+  await api(env, "/api/match?q=quan%20moi%20mo");
+  const moved = await again();
+  assert.equal(moved.status, 200);
+  assert.match(await moved.text(), /<tr data-k="quan moi mo">/);
+  env.DB.raw.prepare("DELETE FROM match_misses WHERE text = 'quan moi mo'").run();
+  new Function(/<script>([\s\S]*?)<\/script>/.exec(text)[1]); // the page's own script parses
+
   const form = (body, origin = SITE) => api(env, "/stats/match/", { method: "POST", headers: { origin }, body: new URLSearchParams(body) });
   assert.equal((await form({ action: "forget", text: "lau de 404" }, "https://evil.example")).status, 403);
   const posted = (fetchSite) => api(env, "/stats/match/", { method: "POST", headers: { origin: "null", "sec-fetch-site": fetchSite }, body: new URLSearchParams({ action: "forget", text: "nothing" }) });
@@ -1445,6 +1460,7 @@ test("/stats: locked until signed in with the right name and password", async ()
   assert.equal(away.status, 303);
   assert.equal(away.headers.get("location"), `${SITE}/stats/login/`);
   assert.equal((await hit(env, "/stats/api")).status, 401);
+  assert.equal((await hit(env, "/stats/api/live")).status, 401);
   assert.equal((await hit(env, "/stats/login/")).status, 200);
 
   const wrong = await form("rin", "wrong");
@@ -1466,6 +1482,49 @@ test("/stats: locked until signed in with the right name and password", async ()
   env.STATS_PASSWORD = "new password";
   mock.timers.setTime(QUIET);
   assert.equal((await hit(env, "/stats/", { headers: { cookie: session } })).status, 303, "a new password signs everyone out");
+});
+
+test("/stats/api/live: the last hour by minute, its newest events and its tops", () => {
+  const now = Date.parse("2026-12-25T07:30:10Z");
+  const row = (t, a, x = {}) => ({ t: `2026-12-25 ${t}`, a, id: "", p: "/", r: "", c: "VN", n: 1, ...x });
+  const live = liveShape([
+    row("07:30:05", "view", { p: "/icons/", r: "github.com", n: "2" }),
+    row("07:30:01", "download", { id: "momo", p: "/logo/momo/" }),
+    row("07:29:59", "view", { c: "" }),
+    row("06:31:00", "view", { p: "/icons/", c: "JP" }),
+    row("06:30:59", "view", { p: "/docs/" }),
+  ], [
+    { d: "2026-12-23 00:00:00", a: "view", n: 9 }, { d: "2026-12-24 00:00:00", a: "view", n: "7" }, { d: "2026-12-25 00:00:00", a: "download", n: 1 },
+  ], now);
+  assert.equal(live.minutes.length, 60);
+  assert.deepEqual([live.minutes[59], live.minutes[58], live.minutes[0]], [{ view: 2, act: 1 }, { view: 1, act: 0 }, { view: 1, act: 0 }], "sampled rows count for all they stand for; the 61st minute is out");
+  assert.deepEqual(live.pages, [{ k: "/icons/", n: 3 }, { k: "/", n: 1 }], "views only");
+  assert.deepEqual(live.refs, [{ k: "github.com", n: 2 }]);
+  assert.deepEqual(live.countries.map((x) => x.k), ["VN", "?", "JP"]);
+  assert.deepEqual(live.feed[1], { t: "2026-12-25T07:30:01.000Z", a: "download", id: "momo", p: "/logo/momo/", r: "", c: "VN" });
+  assert.deepEqual(live.days, [{ d: "2026-12-24", a: "view", n: 7 }, { d: "2026-12-25", a: "download", n: 1 }], "48 hours back cuts the first day short, so it is dropped");
+
+  const many = Array.from({ length: 40 }, (_, i) => row("07:29:00", "view", { p: `/p${i}/` }));
+  assert.equal(liveShape(many, [], now).feed.length, 14);
+  assert.equal(liveShape(many, [], now).pages.length, 10);
+});
+
+test("/stats/api/live: a failing source is a 502 with its reason", async () => {
+  const env = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw", CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "tok" });
+  const signIn = await hit(env, "/stats/login", { method: "POST", body: new URLSearchParams({ username: "rin", password: "pw" }) });
+  const headers = { cookie: signIn.headers.get("set-cookie").split(";")[0] };
+  const real = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => new Response("too many", { status: 429 });
+    const bad = await hit(env, "/stats/api/live", { headers });
+    assert.equal(bad.status, 502);
+    assert.match((await bad.json()).error, /Analytics Engine 429/);
+    globalThis.fetch = async () => Response.json({ data: [] });
+    const quiet = await hit(env, "/stats/api/live", { headers });
+    assert.equal(quiet.status, 200);
+    assert.match(quiet.headers.get("cache-control"), /no-store/);
+    assert.deepEqual((await quiet.json()).feed, []);
+  } finally { globalThis.fetch = real; }
 });
 
 test("/stats: the rate limit and a Worker with no password set", async () => {
@@ -2804,6 +2863,7 @@ test("/stats/sites/: behind the sign-in; the cron reads the /_ref/ counts, GitHu
   const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
   assert.equal((await w(locked, "/stats/sites/")).status, 303);
   assert.equal((await w(locked, "/stats/sites/api")).status, 401);
+  assert.equal((await w(locked, "/stats/sites/api/live")).status, 401);
 
   const row = (host, page, file, cc, n) => ({ host, page, file, cc, n: String(n) });
   const pages = {
@@ -2817,6 +2877,7 @@ test("/stats/sites/: behind the sign-in; the cron reads the /_ref/ counts, GitHu
     seen.push({ u, headers: init.headers || {} });
     if (u.endsWith("/analytics_engine/sql")) {
       assert.match(String(init.body), /FROM vnlogos_refs/);
+      if (/index1 AS k/.test(init.body)) return Response.json({ data: [{ k: "example.com", file: "/logos/brands/momo.png", n: "12", t: 1899349200 }, { k: "example.com", file: "/logos/banks/vcb.png", n: "3", t: "1899349260" }, { k: "new.example", file: "/logos/brands/grab.png", n: 1, t: 1899349300 }] });
       return Response.json({ data: [row("example.com", "/pay/", "/logos/brands/momo.png", "VN", 6), row("www.example.com", "/", "/logos/brands/momo.png", "VN", 3),
         row("www.example.com", "/", "/logos/brands/momo.png", "SG", 1), row("localhost", "/", "/logos/brands/momo.png", "VN", 50), row("vnlogos.com", "/", "/logos/brands/momo.png", "VN", 80),
         row("10.0.0.1", "/", "/logos/brands/momo.png", "VN", 3), row("github.com", "/someone/readme-repo/blob/main/README.md", "/logos/banks/vcb.png", "VN", 2)] });
@@ -2861,6 +2922,13 @@ test("/stats/sites/: behind the sign-in; the cron reads the /_ref/ counts, GitHu
     assert.equal(app.stars, 4);
     assert.equal(by["app.example.org"].repo, "github:someone/app", "a repository's homepage becomes a site, linked back");
     assert.deepEqual(by["github:someone/readme-repo"].sources, ["embed"], "a README on github.com that shows a logo");
+
+    const live = await (await w(env, "/stats/sites/api/live")).json();
+    assert.deepEqual(live.sites, [
+      { key: "new.example", n: 1, t: 1899349300, files: ["/logos/brands/grab.png"] },
+      { key: "example.com", n: 15, t: 1899349260, files: ["/logos/brands/momo.png", "/logos/banks/vcb.png"] },
+    ], "a site's files added up, the newest fetch first");
+    assert.ok(r.stamp && live.stamp === r.stamp, "the same cron run");
 
     const act = (body) => w(env, "/stats/sites/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(body) });
     assert.equal((await (await act({ action: "hide", key: "example.com" })).json()).site.hidden, true);
