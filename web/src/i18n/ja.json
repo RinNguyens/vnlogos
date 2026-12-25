@@ -1474,7 +1474,6 @@
  "What are you building with today": "今日は何で作る",
  "They help keep this library going, so everyone can use it for free.": "このライブラリの運営を支え、誰もが無料で使えるようにしてくれています。",
  "Merry Christmas!": "メリークリスマス!",
- "<0>Your brand here.</0> {0} for {1} days, in front of Vietnamese developers while they work.": "<0>ここにあなたのブランドを。</0>{0} で{1}日間、作業中のベトナムの開発者の目に留まります。",
  "{0} brands": "{0}のブランド",
  "{0} Vietnamese brands and {1} global ones, from cafés to airlines.": "カフェから航空会社まで、ベトナムのブランド{0}件と海外ブランド{1}件。",
  "{0} banks": "{0}の銀行",
@@ -1593,5 +1592,17 @@
  "In your code": "コードで",
  "One command writes the logo as a component into your project.": "コマンド1つで、ロゴがコンポーネントとしてプロジェクトに入ります。",
  "Through MCP": "MCP で",
- "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "エージェントがオフラインで自分でロゴを探して追加します。<0>MCP のドキュメント</0>"
+ "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "エージェントがオフラインで自分でロゴを探して追加します。<0>MCP のドキュメント</0>",
+ "View": "表示",
+ "Globe": "地球儀",
+ "Map": "地図",
+ "World map: vnlogos.com has been opened from {0} countries and territories": "世界地図: vnlogos.com は {0} の国と地域で開かれました",
+ "Fewer views": "表示が少ない",
+ "More views": "表示が多い",
+ "countries and territories": "の国と地域",
+ "Countries and territories": "国と地域",
+ "vnlogos around the world": "世界に広がる vnlogos",
+ "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "2026年11月29日の公開以来、vnlogos.com が開かれたすべての場所です。",
+ "Your brand": "あなたのブランド",
+ "{0} for {1} days, {2} of {3} slots left.": "{1}日間 {0}、{3}枠中 {2}枠が空いています。"
 }

@@ -1,6 +1,6 @@
 /* Styles for the home pages that Tailwind classes can't express (keyframes, masks, canvas). */
 
-/* ---- The home page (hp-): hero table, wheels, side strips, sponsor tray, pit. Every loop here is a
+/* ---- The home page (hp-): hero table, wheels, side strips, sponsor cards, pit. Every loop here is a
    CSS transition or animation on transform, opacity or filter; the scripts only change a number once
    a beat (components/home/motion.ts) or write transforms in one frame loop (components/home/pit.ts). */
 
@@ -52,27 +52,46 @@
 /* A white card that is a link lifts a little under the pointer. */
 .hp-card { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
 .hp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px -16px rgb(0 0 0 / .35); }
-.hp-sp > :is(img, span):first-child, .hp-sp > img { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
-.hp-sp:hover > img, .hp-sp:hover > span:first-child { transform: rotate(-6deg) scale(1.1); }
 
-/* The sponsor tray's Christmas dress (components/home/noel.tsx), only under data-season="noel":
-   a candy-cane edge round the tray (the tray steps in 4px, so the edge stays inside the page's
-   column), a light that sweeps each card, a gold edge under the pointer. */
-[data-season="noel"] .hp-candy { margin: 4px; }
-[data-season="noel"] .hp-candy::before { content: ""; position: absolute; inset: -4px; z-index: -1; border-radius: 38px; background: repeating-linear-gradient(-45deg, #c9534b 0 9px, #fbf6ee 9px 18px); box-shadow: 0 14px 40px -18px rgb(201 83 75 / .45); }
-[data-season="noel"] .hp-sp::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgb(232 186 84 / .26) 50%, transparent 65%); transform: translateX(-120%); animation: hp-sheen 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
-[data-season="noel"] .hp-sp:hover { box-shadow: 0 0 0 2px #dba63f, 0 12px 26px -14px rgb(219 166 63 / .8); }
-.hp-bulb { animation: hp-glow 2.8s ease-in-out infinite; }
+/* Sponsor cards (components/home/foil.tsx): a rainbow edge that turns, the logo on its own colour (--c),
+   a lean of its own (--r), and a tilt after the mouse (--x, --y). */
+.hp-foils { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; padding: 8px 6px 0; list-style: none; }
+.hp-foils > li { display: flex; flex: 0 0 calc((100% - 66px) / 4); min-width: 0; }
+.hp-foil { --foil-card: var(--card); --foil-line: var(--input); --foil-well: var(--well); outline: none; position: relative; display: flex; flex: 1; min-width: 0; padding: 4px; overflow: hidden; border-radius: 30px; box-shadow: 0 24px 40px -24px rgb(0 0 0 / .45); transform: perspective(1100px) rotate(var(--r, 0deg)) rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), box-shadow .3s; }
+.hp-foil:not(.is-open)::before { content: ""; position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: conic-gradient(#f7dc8a, #f3a6c8, #a9c8ff, #a8f0d4, #fff3b8, #e9b4ff, #f7dc8a); animation: hp-turn 9s linear infinite; }
+.hp-foil:not(.is-open):hover { transform: perspective(1100px) translateY(-8px) rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)); box-shadow: 0 36px 56px -26px var(--c, rgb(0 0 0 / .5)); }
+.hp-foil.is-open { box-shadow: inset 0 0 0 2px var(--foil-line); }
+.hp-foil-in { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 26px; background: var(--foil-card); }
+.is-open > .hp-foil-in { background: none; }
+.hp-foil-art { position: relative; display: flex; align-items: center; justify-content: center; height: 196px; margin: 6px 6px 0; overflow: hidden; border-radius: 20px; background: radial-gradient(90% 90% at 50% 20%, color-mix(in srgb, var(--c, var(--foil-line)) 20%, var(--foil-card)), color-mix(in srgb, var(--c, var(--foil-line)) 48%, var(--foil-card))); }
+.is-open .hp-foil-art { background: var(--foil-well); }
+.hp-foil-tile { position: relative; z-index: 1; display: grid; place-items: center; width: 112px; height: 112px; overflow: hidden; border-radius: 30px; background: #fff; box-shadow: 0 14px 26px -12px rgb(0 0 0 / .4); }
+.hp-foil-tile.is-full { background: none; }
+.hp-foil-no { position: absolute; right: 10px; top: 10px; z-index: 1; padding: 0 9px; border-radius: 999px; background: var(--foil-card); font: 500 11.5px/22px var(--font-mono); }
+/* The shine: a band of colour that crosses the art behind the logo, or follows the pointer (--m) while it is on the card. */
+.hp-foil-art::after { content: ""; position: absolute; inset: 0 -30%; pointer-events: none; mix-blend-mode: color-dodge; opacity: .34; background: linear-gradient(115deg, transparent 34%, #ffd6ec 42%, #c9e2ff 48%, #d1ffe9 53%, #fff4c2 59%, transparent 67%); transform: translateX(-90%); animation: hp-shine 5.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.is-open .hp-foil-art::after { content: none; }
+.hp-foil:hover .hp-foil-art::after { animation: none; opacity: .42; transform: translateX(var(--m, 0%)); }
+.hp-foil-words { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 14px 16px 18px; }
+.hp-foil:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
+@keyframes hp-turn { to { transform: rotate(360deg); } }
+@keyframes hp-shine { 0%, 20% { transform: translateX(-90%); } 75%, 100% { transform: translateX(90%); } }
+@media (max-width: 1023px) { .hp-foils > li { flex-basis: min(300px, calc((100% - 22px) / 2)); } }
+@media (max-width: 640px) {
+  .hp-foils { gap: 14px 12px; padding: 4px 2px 0; } .hp-foils > li { flex-basis: calc((100% - 12px) / 2); }
+  .hp-foil { border-radius: 26px; } .hp-foil-in { border-radius: 22px; } .hp-foil-art { height: 124px; margin: 5px 5px 0; border-radius: 17px; } .hp-foil-tile { width: 72px; height: 72px; border-radius: 20px; } .hp-foil-no { right: 7px; top: 7px; padding: 0 7px; font-size: 10.5px; line-height: 19px; } .hp-foil-words { padding: 11px 11px 13px; }
+}
+
+/* Snow behind the sponsors in season (components/home/noel.tsx). */
 .hp-flake { position: absolute; top: 0; width: var(--s); height: 100%; animation: hp-fall linear infinite; }
 .hp-flake::after { content: ""; position: absolute; bottom: 0; left: 0; width: var(--s); height: var(--s); border-radius: 50%; background: #c3cdd3; }
 .dark .hp-flake::after { background: #fff6; }
-.hp-wink { animation: hp-wink 4.8s ease-in-out infinite; }
-@keyframes hp-glow { 0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); } 50% { opacity: .5; filter: none; } }
 @keyframes hp-fall { from { transform: translate(0, -102%); } 50% { transform: translate(16px, -51%); } to { transform: translate(-4px, 1%); } }
-@keyframes hp-wink { 0%, 62%, 100% { transform: scale(0) rotate(-30deg); opacity: 0; } 78% { transform: none; opacity: 1; } }
-@keyframes hp-sheen { 0%, 72% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
-/* Off screen (data-live="off") the dress rests. */
-[data-live="off"] :is(.hp-bulb, .hp-flake, .hp-wink), [data-live="off"] .hp-sp::after { animation-play-state: paused; }
+/* Off screen (data-live="off") they rest. */
+[data-live="off"] .hp-flake, [data-live="off"] .hp-foil::before, [data-live="off"] .hp-foil-art::after { animation-play-state: paused; }
+
+/* The list of countries scrolls under a soft edge. */
+.hp-lands { scrollbar-width: none; mask-image: linear-gradient(#000 calc(100% - 40px), transparent); padding-bottom: 28px; }
 
 /* One comment leaves upwards, the next comes up into its place a moment later. */
 .hp-quote { transition: opacity .45s ease .18s, transform .55s cubic-bezier(.2,.8,.2,1) .18s, visibility 0s; }
@@ -106,7 +125,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hp *, .hp *::before, .hp *::after { transition: none !important; animation: none !important; }
   .hp-flake { display: none; }
-  .hp-card:hover, .hp-seed:hover, .hp-seed:active { transform: none; }
+  .hp-card:hover, .hp-seed:hover, .hp-seed:active { transform: none; } .hp-foil:not(.is-open):hover { transform: perspective(1100px) rotate(var(--r, 0deg)); }
 }
 
 /* ---- The earlier home sections (hm-, eco-, mcp-, pl-). Their components are still in

@@ -7,6 +7,7 @@ import { Fragment, useState, type ReactNode } from "react"
 import { LinkIcon, TerminalIcon } from "lucide-react"
 import { CAP, CopyLabel, FOCUS } from "@/components/logo/controls"
 import { ADD, CopyButton, PMS, PM_ICON, RUN, paint, setPm, usePm, type Pane } from "@/components/site/code"
+import { Terminal, type Code } from "@/components/logo/terminal"
 import { maskVar } from "@/lib/data"
 import { copyText } from "@/lib/actions"
 import { useT } from "@/lib/i18n"
@@ -20,9 +21,11 @@ import { cn } from "@/lib/utils"
  */
 export type UsePane = Pane & { mark?: Mark; file?: string; command?: boolean; install?: boolean }
 type Mark = "react" | "vue" | "svelte" | "swift" | "kotlin" | "shadcn" | "npm" | "html" | "markdown"
-type Tab = UsePane & { key: string; icon: ReactNode; link?: boolean; run?: boolean }
+type Tab = UsePane & { key: string; kind?: Code["kind"]; icon: ReactNode; link?: boolean; run?: boolean }
 
 const MARK: Record<string, Mark | undefined> = { React: "react", Vue: "vue", Svelte: "svelte", Swift: "swift", Kotlin: "kotlin", shadcn: "shadcn", HTML: "html", Markdown: "markdown" }
+/** How the terminal colours each kind of code. */
+const KIND: Partial<Record<Mark, Code["kind"]>> = { swift: "call", kotlin: "call", shadcn: "shell" }
 /** Where each kind of code usually goes. */
 const FILE: Record<Mark, string> = { react: "page.tsx", vue: "App.vue", svelte: "+page.svelte", swift: "ContentView.swift", kotlin: "MainActivity.kt", shadcn: "terminal", npm: "page.tsx", html: "index.html", markdown: "README.md" }
 /** The tech logo (logos/tech/<id>.svg) that stands for a tab. */
@@ -43,15 +46,15 @@ export const TAB = "lgu-tab inline-flex h-10 min-w-0 items-center justify-center
 export const LISTING = "lgu-code flex-1 overflow-auto px-[22px] pt-2 pb-4 font-mono text-[13px] leading-[21px] whitespace-pre"
 
 /** The package manager, picked here or anywhere on the site. */
-function PmSwitch() {
+function PmSwitch({ dark }: { dark?: boolean }) {
   const t = useT()
   const pm = usePm()
   return (
-    <div role="group" aria-label={t("Package manager", "Trình quản lý gói")} className="-my-[5px] -mr-2.5 flex flex-none gap-0.5">
+    <div role="group" aria-label={t("Package manager", "Trình quản lý gói")} className={cn("flex flex-none gap-0.5", !dark && "-my-[5px] -mr-2.5")}>
       {PMS.map((p) => (
         <button key={p} type="button" aria-pressed={p === pm} onClick={() => setPm(p)}
-          className={cn("inline-flex h-7 items-center gap-1.5 rounded-[10px] px-2 font-mono text-[11.5px] text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground pointer-coarse:h-9", FOCUS)}>
-          <svg viewBox="0 0 24 24" className="size-3.5 flex-none" aria-hidden="true">{PM_ICON[p]}</svg>{p}
+          className={cn("inline-flex h-7 items-center gap-1.5 rounded-[10px] px-2 font-mono text-[11.5px] transition-colors", dark ? "hover:text-white aria-pressed:bg-[#454545] aria-pressed:text-white max-sm:px-1.5" : "text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground pointer-coarse:h-9", FOCUS)}>
+          <svg viewBox="0 0 24 24" className={cn("size-3.5 flex-none", dark && "max-sm:hidden")} aria-hidden="true">{PM_ICON[p]}</svg>{p}
         </button>
       ))}
     </div>
@@ -61,16 +64,17 @@ function PmSwitch() {
 /**
  * The tray: the CLI first, then `panes` (React, Vue, Svelte, Swift, Kotlin, shadcn, the package,
  * HTML…), the CDN link last. `add` is what follows `vnlogos` on the command line ("add gs25"),
- * `cdn` the file's address, `id` what a copy is counted for.
+ * `cdn` the file's address, `id` what a copy is counted for. `printed` is what the CLI prints: with
+ * it the code stands in a terminal window (components/logo/terminal.tsx), as on the home page.
  */
-export function HowToUse({ add, cdn, panes = [], id = "", className, children }: { add: string; cdn: string; panes?: UsePane[]; id?: string; className?: string; /** Set between the code and the button. */ children?: ReactNode }) {
+export function HowToUse({ add, cdn, panes = [], id = "", className, printed, children }: { add: string; cdn: string; panes?: UsePane[]; id?: string; className?: string; printed?: Code["out"]; /** Set between the code and the button. */ children?: ReactNode }) {
   const t = useT()
   const pm = usePm()
   const tabs: Tab[] = [
     { key: "cli", tab: "CLI", icon: <TerminalIcon className="size-4 flex-none" aria-hidden="true" />, file: "terminal", code: `${RUN[pm]} vnlogos ${add}`, plain: true, command: true, run: true },
     ...panes.map((p): Tab => {
       const mark = p.mark ?? MARK[p.tab]
-      return { ...p, key: p.tab, icon: mark ? <TabMark mark={mark} /> : null, file: p.file ?? (mark ? FILE[mark] : undefined), command: p.command ?? mark === "shadcn" }
+      return { ...p, key: p.tab, kind: mark && KIND[mark], icon: mark ? <TabMark mark={mark} /> : null, file: p.file ?? (mark ? FILE[mark] : undefined), command: p.command ?? mark === "shadcn" }
     }),
     { key: "cdn", tab: "CDN", icon: <LinkIcon className="size-4 flex-none" aria-hidden="true" />, file: "jsDelivr", code: cdn, plain: true, link: true },
   ]
@@ -94,6 +98,10 @@ export function HowToUse({ add, cdn, panes = [], id = "", className, children }:
           </button>
         ))}
       </div>
+      {printed ? (
+        <Terminal title={cur.command ? "zsh" : cur.file ?? ""} side={cur.run && <PmSwitch dark />} className="max-md:h-[222px] max-md:flex-none"
+          code={cur.code} kind={cur.command ? "shell" : cur.link ? "url" : cur.kind ?? "markup"} out={cur.run ? printed : undefined} />
+      ) : <>
       <div className="flex items-center justify-between gap-3 px-[22px] pt-[13px]">
         <p className="min-w-0 truncate font-mono text-[12.5px] leading-[18px] text-muted-foreground">{cur.file}</p>
         {(cur.run || cur.install) && <PmSwitch />}
@@ -110,6 +118,7 @@ export function HowToUse({ add, cdn, panes = [], id = "", className, children }:
           : cur.plain ? <code key={cur.code} className="lgx-swap block">{cur.code}</code> : <code dangerouslySetInnerHTML={{ __html: paint(cur.code) }} />}
       </pre>
       {cur.note && <p className="px-[22px] pb-3.5 text-[12.5px] leading-[19px] text-muted-foreground [overflow-wrap:anywhere] [&_code]:font-mono [&_code]:text-[12px] [&_code]:text-foreground">{cur.note}</p>}
+      </>}
       {children}
       <div className="px-2 pb-2">
         <CopyLabel key={cur.key} label={label} onCopy={copy} className="h-11 w-full" />

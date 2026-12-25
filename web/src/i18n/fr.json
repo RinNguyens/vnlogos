@@ -1474,7 +1474,6 @@
  "What are you building with today": "Avec quoi construisez-vous aujourd'hui",
  "They help keep this library going, so everyone can use it for free.": "Ils aident à faire vivre cette bibliothèque, pour que tout le monde puisse l'utiliser gratuitement.",
  "Merry Christmas!": "Joyeux Noël !",
- "<0>Your brand here.</0> {0} for {1} days, in front of Vietnamese developers while they work.": "<0>Votre marque ici.</0> {0} pour {1} jours, sous les yeux des développeurs vietnamiens pendant qu'ils travaillent.",
  "{0} brands": "{0} marques",
  "{0} Vietnamese brands and {1} global ones, from cafés to airlines.": "{0} marques vietnamiennes et {1} internationales, des cafés aux compagnies aériennes.",
  "{0} banks": "{0} banques",
@@ -1593,5 +1592,17 @@
  "In your code": "Dans votre code",
  "One command writes the logo as a component into your project.": "Une commande écrit le logo comme composant dans votre projet.",
  "Through MCP": "Par MCP",
- "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "Votre agent trouve et ajoute les logos lui-même, hors ligne. <0>Documentation MCP</0>"
+ "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "Votre agent trouve et ajoute les logos lui-même, hors ligne. <0>Documentation MCP</0>",
+ "View": "Affichage",
+ "Globe": "Globe",
+ "Map": "Carte",
+ "World map: vnlogos.com has been opened from {0} countries and territories": "Carte du monde : vnlogos.com a été ouvert depuis {0} pays et territoires",
+ "Fewer views": "Moins de vues",
+ "More views": "Plus de vues",
+ "countries and territories": "pays et territoires",
+ "Countries and territories": "Pays et territoires",
+ "vnlogos around the world": "vnlogos dans le monde",
+ "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "Tous les endroits d'où vnlogos.com a été ouvert depuis son lancement, le 29 novembre 2026.",
+ "Your brand": "Votre marque",
+ "{0} for {1} days, {2} of {3} slots left.": "{0} pour {1} jours, {2} places libres sur {3}."
 }

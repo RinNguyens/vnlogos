@@ -1474,7 +1474,6 @@
  "What are you building with today": "오늘은 무엇으로 만드나요",
  "They help keep this library going, so everyone can use it for free.": "이 라이브러리가 계속 운영되도록 도와, 누구나 무료로 쓸 수 있게 해 주는 분들입니다.",
  "Merry Christmas!": "메리 크리스마스!",
- "<0>Your brand here.</0> {0} for {1} days, in front of Vietnamese developers while they work.": "<0>여기에 내 브랜드.</0> {0}에 {1}일 동안, 작업 중인 베트남 개발자들 앞에 보입니다.",
  "{0} brands": "브랜드 {0}개",
  "{0} Vietnamese brands and {1} global ones, from cafés to airlines.": "카페부터 항공사까지, 베트남 브랜드 {0}개와 글로벌 브랜드 {1}개.",
  "{0} banks": "은행 {0}곳",
@@ -1593,5 +1592,17 @@
  "In your code": "코드에서",
  "One command writes the logo as a component into your project.": "명령 하나로 로고가 컴포넌트로 프로젝트에 추가됩니다.",
  "Through MCP": "MCP로",
- "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "에이전트가 오프라인에서 스스로 로고를 찾아 추가합니다. <0>MCP 문서</0>"
+ "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "에이전트가 오프라인에서 스스로 로고를 찾아 추가합니다. <0>MCP 문서</0>",
+ "View": "보기",
+ "Globe": "지구본",
+ "Map": "지도",
+ "World map: vnlogos.com has been opened from {0} countries and territories": "세계 지도: vnlogos.com은 {0}개 국가 및 지역에서 열렸습니다",
+ "Fewer views": "조회 적음",
+ "More views": "조회 많음",
+ "countries and territories": "개 국가 및 지역",
+ "Countries and territories": "국가 및 지역",
+ "vnlogos around the world": "전 세계의 vnlogos",
+ "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "2026년 11월 29일 출시 이후 vnlogos.com이 열린 모든 곳입니다.",
+ "Your brand": "내 브랜드",
+ "{0} for {1} days, {2} of {3} slots left.": "{1}일에 {0}, {3}자리 중 {2}자리 남음."
 }

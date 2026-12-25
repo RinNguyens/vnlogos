@@ -1474,7 +1474,6 @@
  "What are you building with today": "आज आप किससे बना रहे हैं",
  "They help keep this library going, so everyone can use it for free.": "ये इस लाइब्रेरी को चलाए रखने में मदद करते हैं, ताकि हर कोई इसे मुफ़्त इस्तेमाल कर सके।",
  "Merry Christmas!": "क्रिसमस की शुभकामनाएँ!",
- "<0>Your brand here.</0> {0} for {1} days, in front of Vietnamese developers while they work.": "<0>आपका ब्रांड यहाँ।</0> {1} दिनों के लिए {0}, वियतनामी डेवलपरों के सामने, जब वे काम कर रहे हों।",
  "{0} brands": "{0} ब्रांड",
  "{0} Vietnamese brands and {1} global ones, from cafés to airlines.": "{0} वियतनामी ब्रांड और {1} ग्लोबल ब्रांड, कैफ़े से लेकर एयरलाइनों तक।",
  "{0} banks": "{0} बैंक",
@@ -1593,5 +1592,17 @@
  "In your code": "अपने कोड में",
  "One command writes the logo as a component into your project.": "एक कमांड से लोगो कंपोनेंट बनकर आपके प्रोजेक्ट में आ जाता है।",
  "Through MCP": "MCP से",
- "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "आपका एजेंट ऑफ़लाइन ही ख़ुद लोगो ढूँढकर जोड़ता है। <0>MCP दस्तावेज़</0>"
+ "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "आपका एजेंट ऑफ़लाइन ही ख़ुद लोगो ढूँढकर जोड़ता है। <0>MCP दस्तावेज़</0>",
+ "View": "दृश्य",
+ "Globe": "ग्लोब",
+ "Map": "नक्शा",
+ "World map: vnlogos.com has been opened from {0} countries and territories": "दुनिया का नक्शा: vnlogos.com {0} देशों और क्षेत्रों से खोला गया है",
+ "Fewer views": "कम व्यू",
+ "More views": "ज़्यादा व्यू",
+ "countries and territories": "देश और क्षेत्र",
+ "Countries and territories": "देश और क्षेत्र",
+ "vnlogos around the world": "दुनिया भर में vnlogos",
+ "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "29 नवंबर 2026 को लॉन्च के बाद से vnlogos.com जहाँ-जहाँ से खोला गया है।",
+ "Your brand": "आपका ब्रांड",
+ "{0} for {1} days, {2} of {3} slots left.": "{1} दिनों के लिए {0}, {3} में से {2} स्लॉट बाकी।"
 }

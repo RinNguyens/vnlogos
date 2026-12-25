@@ -1,12 +1,13 @@
 // Home, top to bottom, as the design lays it out. The hero: the headline, the install command and a
 // table of logos that steps along, with two strips of line icons and sponsors beside the page on a
 // wide screen. Why vnlogos, in six cells with the library's real counts. Two phone-like cards where
-// logos roll past in a real app. The ways to use a logo, in code and through MCP. The sponsors' tray
-// (in its Christmas dress in season) and the banner slot. Pricing, what people said at launch, the
-// FAQ. And the closing call, with a pit of small logos to play with.
+// logos roll past in a real app. The ways to use a logo, in code and through MCP. The sponsors'
+// foil cards and the banner slot. Pricing, the countries it is used in, what people said at launch,
+// the FAQ. And the closing call, with a pit of small logos to play with.
 import { useMemo } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Closing } from "@/components/home/closing"
+import { Countries } from "@/components/home/countries"
 import { Faq } from "@/components/home/faq"
 import { Hero } from "@/components/home/hero"
 import { TECH_IDS, homePicks } from "@/components/home/picks"
@@ -55,7 +56,7 @@ function Home() {
   if (checked) known = gone
   const picks = useMemo(() => homePicks(gone), [gone])
   return (
-    // Clipped sideways: the sponsor tray's sprigs and snow reach a little past the column.
+    // Clipped sideways: the sponsors' snow and the corners of their tilted cards reach a little past the column.
     <main id="main" className="hp relative overflow-x-clip pb-16 md:pb-[104px]">
       <SideStrips />
       <div className="relative mx-auto w-full max-w-[1144px] px-5">
@@ -66,6 +67,7 @@ function Home() {
         <AdSlot place="home" className="mt-14 md:mt-24" />
         <Sponsors />
         <Pricing />
+        <Countries />
         <Quotes />
         <Faq />
         <Closing picks={picks} />

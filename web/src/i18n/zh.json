@@ -1474,7 +1474,6 @@
  "What are you building with today": "今天用什么来构建",
  "They help keep this library going, so everyone can use it for free.": "他们帮助这个资料库持续运转，让每个人都能免费使用。",
  "Merry Christmas!": "圣诞快乐！",
- "<0>Your brand here.</0> {0} for {1} days, in front of Vietnamese developers while they work.": "<0>你的品牌放在这里。</0>{0} 展示 {1} 天，在越南开发者工作时出现在他们眼前。",
  "{0} brands": "{0} 个品牌",
  "{0} Vietnamese brands and {1} global ones, from cafés to airlines.": "{0} 个越南品牌和 {1} 个国际品牌，从咖啡馆到航空公司。",
  "{0} banks": "{0} 家银行",
@@ -1593,5 +1592,17 @@
  "In your code": "在代码中",
  "One command writes the logo as a component into your project.": "一条命令，Logo 就以组件形式写入你的项目。",
  "Through MCP": "通过 MCP",
- "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "智能体自己查找并添加 Logo，无需联网。<0>MCP 文档</0>"
+ "Your agent finds and adds logos by itself, offline. <0>MCP docs</0>": "智能体自己查找并添加 Logo，无需联网。<0>MCP 文档</0>",
+ "View": "视图",
+ "Globe": "地球仪",
+ "Map": "地图",
+ "World map: vnlogos.com has been opened from {0} countries and territories": "世界地图：已有 {0} 个国家和地区打开过 vnlogos.com",
+ "Fewer views": "浏览较少",
+ "More views": "浏览较多",
+ "countries and territories": "个国家和地区",
+ "Countries and territories": "国家和地区",
+ "vnlogos around the world": "vnlogos 走向世界",
+ "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "自 2026 年 11 月 29 日上线以来，打开过 vnlogos.com 的所有地方。",
+ "Your brand": "你的品牌",
+ "{0} for {1} days, {2} of {3} slots left.": "{1} 天 {0}，{3} 个名额中还剩 {2} 个。"
 }
