@@ -2,21 +2,24 @@
 // search has a page for "framework logos svg" or "logo ngôn ngữ lập trình" and every tech logo page
 // a real parent in its breadcrumb. The home Logos browser (#logos?cat=Tech&sub=…) filters the same
 // groups in place.
-// Laid out like the catalogue at /logos/tech/: the logo size and every tech group down the side (each
-// a link to its page), the group's logos as tiles that open the logo dialog.
+// Laid out like the catalogue at /logos/tech/: the search row, the logo size and every tech group down
+// the side (each a link to its page), the group's logos as tiles that open the logo dialog. The title
+// is the small label over the trays and the description sits under the tiles (components/logos/category.tsx).
+import { useMemo } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { FRAME, PageHead } from "@/components/logo/parts"
-import { CategoryShell, GROUP_NOTE } from "@/components/logos/category"
+import { FRAME } from "@/components/logo/parts"
+import { CategoryShell } from "@/components/logos/category"
 import { TileGrid } from "@/components/logos/tiles"
+import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, SITE } from "@/lib/data"
 import { toLang, duo, tFor, useLang, useT, type Lang, type Duo } from "@/lib/i18n"
 import { breadcrumbLd, seo } from "@/lib/seo"
-import { TECH, techCatCount, techCatHref, techCatName, techCats, techs } from "@/lib/tech"
+import { cn } from "@/lib/utils"
+import { techCatCount, techCatHref, techCatName, techCats, techs } from "@/lib/tech"
 
 /** Fewer logos than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
 const THIN = 3
-const cats = (slug?: string) => `#logos?cat=${TECH}${slug ? `&sub=${slug}` : ""}`
 
 // What people type: "framework logos", "logo ngôn ngữ lập trình". A group missing here reads its name.
 const PHRASE: Record<Duo, Record<string, string>> = {
@@ -99,23 +102,17 @@ function TechCategoryPage() {
   const { name } = Route.useLoaderData()
   const t = useT()
   const lang = useLang()
-  const list = techs.filter((l) => l.categories.includes(slug))
-  const w = words(lang, slug, name, list)
+  const list = useMemo((): Entry[] => techs.filter((l) => l.categories.includes(slug)).map((e) => ({ kind: "tech", e })), [slug])
+  const w = words(lang, slug, name, list.map((x) => x.e))
   return (
-    <main id="main" className={FRAME}>
-      <PageHead back={cats(slug)} crumbs={[[`Logo${t("s", "")}`, "#logos"], [t("Tech", "Công nghệ"), cats()], [name, ""]]} title={w.h1} desc={w.desc} />
+    <main id="main" className={cn(FRAME, "lib")}>
       <CategoryShell
-        label={w.h1}
-        all={{ to: "logos/tech/", label: t("All tech logos", "Mọi logo công nghệ"), n: techs.length }}
+        title={w.h1} intro={w.desc} here="tech" entries={list}
         groups={techCats.map((c) => ({ to: techCatHref(c.slug), label: techCatName(lang, c.slug), n: techCatCount.get(c.slug) ?? 0, current: c.slug === slug }))}
+        note={t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. Missing one? <SiteLink to="request/">Ask for it</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
+          <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Thiếu logo nào? <SiteLink to="request/">Gửi yêu cầu</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
       >
-        {(size) => <>
-          <TileGrid items={list.map((l) => ({ entry: { kind: "tech", e: l }, note: name }))} size={size} />
-          <p className={GROUP_NOTE}>
-            {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. Missing one? <SiteLink to="request/">Ask for it</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
-              <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Thiếu logo nào? <SiteLink to="request/">Gửi yêu cầu</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
-          </p>
-        </>}
+        {({ size, mono, keep }) => <TileGrid items={keep(list).map((entry) => ({ entry, note: name }))} size={size} mono={mono} />}
       </CategoryShell>
     </main>
   )

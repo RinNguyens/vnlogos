@@ -48,7 +48,7 @@ function entryOf(it: Item): Entry | null {
 /** Rows drawn at once: the list scrolls, and typing narrows it. */
 const SHOWN = 60
 /** A pressed chip or a picked row on a white card. */
-const TINT = "bg-muted dark:bg-accent"
+const TINT = "bg-well"
 const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 
 export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: boolean; initial: string; setOpen: (v: boolean) => void }) {
@@ -71,7 +71,6 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
   // changes the list, so it is set here for both.
   const [at, setAt] = useState("")
   useEffect(() => { setAt(found.at(0)?.key ?? "") }, [found])
-  const nIcons = lineItems.length, nLogos = items.length - nIcons
   const chips: [Kind, string][] = [["all", t("All", "Tất cả")], ["brand", t("Brands", "Thương hiệu")], ["bank", t("Banks", "Ngân hàng")], ["tech", t("Tech", "Công nghệ")], ["web3", "Web3"], ["dish", t("Dishes", "Món ăn")], ["line", t("Places", "Địa danh")]]
 
   const pick = (it: Item, entry: Entry | null) => {
@@ -97,7 +96,7 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
             if (toModal.current) ev.preventDefault()
             else if (el?.isConnected && el !== document.body) { ev.preventDefault(); el.focus({ preventScroll: true }) }
           }}
-          className="tray fixed top-[min(9vh,84px)] left-1/2 z-50 w-[calc(100%-24px)] max-w-[600px] -translate-x-1/2 rounded-[34px] text-left shadow-[0_30px_80px_-24px_rgb(0_0_0/.45)] outline-none duration-300 ease-[cubic-bezier(.3,1.4,.5,1)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-open:slide-in-from-bottom-2.5 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:duration-150 motion-reduce:animate-none! max-[860px]:rounded-[30px]"
+          className="tray fixed top-[calc(min(9vh,84px)+12px)] left-1/2 z-50 w-[calc(100%-24px)] max-w-[600px] -translate-x-1/2 rounded-[34px] text-left shadow-[0_30px_80px_-24px_rgb(0_0_0/.45)] outline-none duration-300 ease-[cubic-bezier(.3,1.4,.5,1)] data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-open:slide-in-from-bottom-2.5 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-closed:duration-150 motion-reduce:animate-none! max-[860px]:rounded-[30px]"
         >
           <DialogTitle className="sr-only">{t("Search logos", "Tìm logo")}</DialogTitle>
           <DialogDescription className="sr-only">{t("Search every logo and icon", "Tìm mọi logo và icon")}</DialogDescription>
@@ -107,8 +106,9 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
                 <SearchIcon className="size-[19px] flex-none" aria-hidden="true" />
                 <Command.Input
                   ref={input} value={q} onValueChange={(v) => { setQ(v); if (list.current) list.current.scrollTop = 0 }}
-                  placeholder={t(`Search ${nLogos} logos and ${nIcons} icons: bank, brand, dish, place…`, `Tìm trong ${nLogos} logo và ${nIcons} icon: ngân hàng, thương hiệu, món ăn, địa danh…`)}
-                  className="h-14 min-w-0 flex-1 bg-transparent text-[17px] font-semibold text-ellipsis text-foreground outline-none placeholder:text-[15px] placeholder:font-medium placeholder:text-muted-foreground"
+                  // Short, in the field's own size: the count of what there is to find stands under the list.
+                  placeholder={t("Logo, bank, dish or place", "Tên logo, ngân hàng, món ăn, địa danh")}
+                  className="h-14 min-w-0 flex-1 bg-transparent text-[17px] font-semibold text-ellipsis text-foreground outline-none placeholder:text-muted-foreground"
                 />
                 <DialogClose aria-label={t("Close", "Đóng")} className={cn("h-[34px] flex-none rounded-full px-3 text-[13px] font-semibold text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-95", TINT, RING)}>Esc</DialogClose>
               </div>
@@ -116,7 +116,7 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
                 {chips.map(([k, label]) => (
                   <button key={k} type="button" aria-pressed={k === kind}
                     onClick={() => { setKind(k); if (list.current) list.current.scrollTop = 0; input.current?.focus({ preventScroll: true }) }}
-                    className={cn("h-8 rounded-full px-[11px] text-[13px] font-semibold text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-95 aria-pressed:text-foreground max-sm:h-9", k === kind && TINT, RING)}>
+                    className={cn("h-8 rounded-full px-2.5 text-[13px] font-semibold text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-95 aria-pressed:text-foreground max-sm:h-9", k === kind && TINT, RING)}>
                     {label}
                   </button>
                 ))}
@@ -131,7 +131,7 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
               </Command.Empty>
               {rows.map(({ it, entry }) => (
                 <Command.Item key={it.key} value={it.key} onSelect={() => pick(it, entry)}
-                  className="group/row flex h-[50px] cursor-pointer items-center gap-3.5 rounded-[21px] px-3.5 text-muted-foreground select-none data-[selected=true]:bg-background data-[selected=true]:text-foreground dark:data-[selected=true]:bg-accent [&_img]:grayscale [&_img]:transition-[filter] [&_img]:duration-200 data-[selected=true]:[&_img]:grayscale-0">
+                  className="group/row flex h-[50px] cursor-pointer items-center gap-3.5 rounded-[21px] px-3.5 text-muted-foreground select-none data-[selected=true]:bg-well data-[selected=true]:text-foreground [&_img]:grayscale [&_img]:transition-[filter] [&_img]:duration-200 data-[selected=true]:[&_img]:grayscale-0">
                   <span className="grid size-8 flex-none place-items-center">{entry && <TileArt entry={entry} size={32} />}</span>
                   <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{it.name}</span>
                   <span className="max-w-[45%] flex-none truncate text-[13px] font-medium text-muted-foreground">{catName(lang, it.group)}{it.meta && ` · ${it.meta}`}</span>

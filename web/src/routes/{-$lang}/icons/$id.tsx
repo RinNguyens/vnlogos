@@ -7,7 +7,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 import { DownloadIcon, InfoIcon } from "lucide-react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { CopyLabel, DOTTED, TRAY_BUTTON } from "@/components/logo/controls"
+import { CopyLabel, DOTTED, TRAY_BUTTON, TRAY_SIDE } from "@/components/logo/controls"
 import { AboutPanel, DetailShell, HowToUse, Near, Panel, PngExport, Rows, Stage, type UsePane } from "@/components/logo/detail"
 import { Mini, Note, Seg, SideCta, SvgSource, copySvg, savePng, saveSvg, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
@@ -98,7 +98,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
     ...nativePanes(t, { view: "LineIcon", id: l.id, version: VERSION, tune: T, uses: [[], [["size", "dp", 32], ["strokeWidth", "float", 1.5], ["color", "color", "#A8541F"]]] }),
     { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${file}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${file}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${file}</code>.`)} /> },
     { tab: t("Package", "Gói npm"), mark: "npm", install: true, code: tuneJsx(`import { LineIcon } from "vnlogos/react";\nimport ${camel(l.id)} from "vnlogos/inline/lines/${l.id}";\n\n<LineIcon icon="${l.id}" />\n<LineIcon icon="${l.id}" size={32} color="#A8541F" />`, T) },
-    { tab: "HTML", code: `<img src="${CDN}/logos/${l.logo.file}"\n     width="24" height="24" alt="${l.name}">`, note: <Note html={t("An <code>&lt;img&gt;</code> draws it black: images can't take <code>currentColor</code>. Paste the SVG inline to colour it.", "Thẻ <code>&lt;img&gt;</code> vẽ icon màu đen vì ảnh không nhận <code>currentColor</code>. Dán thẳng SVG để đổi màu.")} /> },
+    { tab: "HTML", code: `<img\n  src="${CDN}/logos/${l.logo.file}"\n  alt="${l.name}"\n  width="24" height="24"\n>`, note: <Note html={t("An <code>&lt;img&gt;</code> draws it black: images can't take <code>currentColor</code>. Paste the SVG inline to colour it.", "Thẻ <code>&lt;img&gt;</code> vẽ icon màu đen vì ảnh không nhận <code>currentColor</code>. Dán thẳng SVG để đổi màu.")} /> },
   ]
 
   return (
@@ -108,7 +108,7 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
       stage={
         // The stage is shorter than a logo's: the Customise rows under it must stay in view with it.
         <Stage brand="var(--primary)" bg={bg} setBg={setBg} brandLabel={t("Accent background", "Nền màu nhấn")} brandShort={t("Accent", "Màu nhấn")} data={{ "data-size": size }}
-          className="lg:min-h-[clamp(300px,calc(100dvh-34rem),480px)]" note="24 × 24"
+          className="@min-[836px]:min-h-[clamp(300px,calc(100dvh-34rem),480px)]" note="24 × 24"
           aside={<Seg bare mono size="lg" label={t("Size", "Cỡ")} options={[24, 48, 128].map((n) => [n as 24 | 48 | 128, String(n)])} value={size} onChange={setSize} />}
           foot={<TunePanel T={T} set={setTune} />}>
           {glyph("")}
@@ -119,8 +119,8 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
         <HowToUse id={`line:${l.id}`} add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} panes={panes} />
         <section aria-label={t("Download", "Tải về")} className="rounded-[26px] bg-muted p-2">
           <PngExport onSave={savePngAt} variant={tuned ? t("As set up here", "Theo chỉnh ở đây") : undefined}>
-            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className="flex-[1_1_auto]" />
-            <a className={cn(TRAY_BUTTON, "flex-[1_1_auto]")} href={`/${src}`} download={`${l.id}.svg`} onClick={download}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
+            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className={TRAY_SIDE} />
+            <a className={cn(TRAY_BUTTON, TRAY_SIDE)} href={`/${src}`} download={`${l.id}.svg`} onClick={download}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
           </PngExport>
         </section>
         <SvgSource className="h-[300px] min-h-0 md:h-[320px] md:min-h-0" id={`line:${l.id}`} src={src} text={out} onCopy={() => { void copyNow() }} onDownload={download} />

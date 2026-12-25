@@ -1,6 +1,7 @@
 // Code blocks with a copy button, package-manager tabs that remember the pick, and tabbed
 // code panels ("React / shadcn / Package / HTML"). Each is a small tray: a caption row (the file
-// name or the tabs, and Copy) over a white card that holds the code.
+// name or the tabs, and Copy) over a white card that holds the code. The code is set in ink, with
+// only its comments in the quiet grey.
 import { useSyncExternalStore, type ReactNode } from "react"
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { useState } from "react"
@@ -12,13 +13,16 @@ import { cn } from "@/lib/utils"
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
 
-/** A light colouring for JS/JSX/HTML: comments, strings, keywords, tags. */
+/**
+ * JS/JSX/HTML as HTML: the comments in the quiet grey, the rest in ink (the design has no tint).
+ * A string is matched only so that a "//" inside one is not taken for a comment.
+ */
 export function paint(text: string) {
-  const re = /(\/\/[^\n]*|\{\/\*[\s\S]*?\*\/\})|("(?:[^"\\\n]|\\.)*")|\b(import|from|export|function|return|const|default|type)\b|(<\/?[A-Za-z][\w.]*)/g
+  const re = /(\/\/[^\n]*|\{\/\*[\s\S]*?\*\/\})|("(?:[^"\\\n]|\\.)*")/g
   let out = "", last = 0, m: RegExpExecArray | null
   while ((m = re.exec(text))) {
     out += esc(text.slice(last, m.index))
-    out += `<span class="${m[1] ? "tok-c" : m[2] ? "tok-s" : m[3] ? "tok-k" : "tok-t"}">${esc(m[0])}</span>`
+    out += m[1] ? `<span class="tok-c">${esc(m[0])}</span>` : esc(m[0])
     last = re.lastIndex
   }
   return out + esc(text.slice(last))
@@ -72,11 +76,11 @@ function CopyPill({ text, label, track, tight }: { text: string; label: string; 
 }
 
 // The tray. The code is a direct child (callers size it with [&>pre]:…), a note sits under it.
-const PRE = "m-0 overflow-x-auto rounded-[19px] bg-card px-[18px] py-3.5 font-mono text-[13px] leading-[22px] text-foreground [scrollbar-width:thin]"
+const PRE = "m-0 overflow-x-auto rounded-[19px] bg-card px-[18px] py-3.5 font-mono text-[13px] leading-[22px] font-medium text-foreground [scrollbar-width:thin]"
 function Frame({ head, children, foot, className }: { head: ReactNode; children: ReactNode; foot?: ReactNode; className?: string }) {
   return (
-    <figure className={cn("min-w-0 rounded-3xl bg-muted p-[5px]", className)}>
-      <figcaption className="flex min-h-9 items-center gap-2 pb-[5px] pl-[13px] text-[13px] leading-[18px] font-semibold text-muted-foreground">{head}</figcaption>
+    <figure className={cn("min-w-0 rounded-[24px] bg-muted p-[5px]", className)}>
+      <figcaption className="flex min-h-[41px] items-center gap-2 pb-[5px] pl-[13px] text-[13px] leading-[18px] font-semibold text-muted-foreground">{head}</figcaption>
       {children}
       {foot && <p className="px-[13px] pt-2.5 pb-1.5 text-[12.5px] leading-[19px] font-medium text-muted-foreground [overflow-wrap:anywhere] [&_code]:font-mono [&_code]:text-foreground/80">{foot}</p>}
     </figure>
@@ -143,6 +147,7 @@ export const usePm = (): Pm => useSyncExternalStore(pmStore.sub, pmStore.get, ()
 /** Change the site-wide pick, the same one the package-manager tabs use. */
 export const setPm = (v: Pm) => pmStore.set(v)
 
+/** The package managers' marks, for a picker that shows them (the logo page's). */
 export const PM_ICON: Record<Pm, ReactNode> = {
   npm: <path fill="currentColor" fillRule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z" />,
   pnpm: <g fill="currentColor"><path d="M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM16 9h6v6h-6z" /><path opacity=".45" d="M9 9h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z" /></g>,
@@ -150,16 +155,14 @@ export const PM_ICON: Record<Pm, ReactNode> = {
   bun: <path fill="currentColor" fillRule="evenodd" d="M12 4.5c5.2 0 9.5 3.3 9.5 7.9S17.2 19.5 12 19.5 2.5 17 2.5 12.4 6.8 4.5 12 4.5zM9.1 11.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm5.8 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z" />,
 }
 
-function TabRow<TKey extends string>({ keys, value, onChange, icons, label }: { keys: readonly TKey[]; value: TKey; onChange: (k: TKey) => void; icons?: Partial<Record<TKey, ReactNode>>; label: string }) {
+function TabRow<TKey extends string>({ keys, value, onChange, label }: { keys: readonly TKey[]; value: TKey; onChange: (k: TKey) => void; label: string }) {
   return (
     <div role="tablist" aria-label={label} className="-ml-2 flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none]">
       {keys.map((k) => (
         <button
           key={k} type="button" role="tab" aria-selected={k === value} onClick={() => onChange(k)}
-          className="relative inline-flex h-[30px] shrink-0 items-center gap-1.5 rounded-full px-[11px] font-mono text-[12.5px] font-medium text-muted-foreground transition-colors outline-none after:absolute after:inset-x-0 after:-inset-y-[7px] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-selected:bg-card aria-selected:text-foreground"
+          className="relative inline-flex h-[30px] shrink-0 items-center rounded-full px-[11px] font-mono text-[12.5px] font-semibold text-muted-foreground transition-colors outline-none after:absolute after:inset-x-0 after:-inset-y-[7px] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-selected:bg-card aria-selected:text-foreground"
         >
-          {/* The marks give way on a phone, so the four names and Copy fit the row. */}
-          {icons?.[k] && <svg viewBox="0 0 24 24" className="size-3.5 max-sm:hidden" aria-hidden="true">{icons[k]}</svg>}
           {k}
         </button>
       ))}
@@ -181,7 +184,7 @@ export function PmTabs({ cmd, foot, className }: { cmd: (p: Pm) => string; foot?
   const text = cmd(p)
   return (
     <Frame className={className} foot={foot} head={<>
-      <TabRow keys={PMS} value={p} onChange={pmStore.set} icons={PM_ICON} label={t("Package manager", "Trình quản lý gói")} />
+      <TabRow keys={PMS} value={p} onChange={pmStore.set} label={t("Package manager", "Trình quản lý gói")} />
       <CopyPill text={text} label={t("Copy the command", "Chép lệnh")} track={["copy-code", ""]} />
     </>}>
       <Pre code={text} shell />

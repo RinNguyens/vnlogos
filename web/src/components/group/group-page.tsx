@@ -9,9 +9,9 @@ import { ArrowUpRightIcon, ChevronLeftIcon, ChevronRightIcon, DownloadIcon } fro
 import { groupKind, kindHref, kindName, neighbours, shortName } from "@/components/group/kinds"
 import { Mark } from "@/components/group/mark"
 import { GroupSide } from "@/components/group/side"
-import { GroupTree, RISE } from "@/components/group/tree"
+import { CARD, EcoMain, Figure, FOCUS, NOTE, PILL, PILL_INK, RISE, TRAY } from "@/components/group/parts"
+import { GroupTree } from "@/components/group/tree"
 import { EcosystemMap } from "@/components/logo/family"
-import { FRAME } from "@/components/logo/parts"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { count } from "@/lib/actions"
@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils"
 import { breadcrumbLd, firstFit as firstFitTitle, pageUrl, seo } from "@/lib/seo"
 
 const memberEntry = (id: string): Entry => memberOf(id)
-/** The first title that fits in 70 letters once seo() has fitted it, else the last. */
+/** "https://www.masangroup.com/…" → "masangroup.com": a link shown by its site. */
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, "")
 
 function words(lang: Lang, g: Group) {
@@ -83,12 +83,6 @@ export function groupHead(lang: Lang, g: Group) {
   })
 }
 
-// The entrance of the tray and of the tree's columns (RISE in tree.tsx).
-const KEYFRAMES = "@keyframes eco-in{from{opacity:0;transform:translateY(14px)}}"
-
-const pill = "inline-flex h-10 items-center gap-1.5 rounded-full bg-muted px-[15px] text-sm font-semibold transition-[background-color,scale] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] max-sm:h-11 [&_svg]:size-4 [&_svg]:flex-none"
-const note = "text-[13px] leading-[19px] text-muted-foreground text-pretty [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-3 [&_a:hover]:text-foreground"
-
 /**
  * A figure's label, from the sentence that holds it: "11 companies and brands" without its "11". The
  * sentences are the ones the dictionaries already have, so the labels need no keys of their own; a
@@ -100,15 +94,8 @@ const labelOf = (sentence: string, value: string) => {
   return (sentence.slice(0, at) + sentence.slice(at + value.length).replace(/^\S+/, "")).replace(/\s+/g, " ").trim()
 }
 
-/** One figure of the ecosystem on its own card: the value large, what it counts under it. */
-function Figure({ value, label, small }: { value: string; label: string; small?: boolean }) {
-  return (
-    <div className="flex flex-auto flex-col-reverse justify-center rounded-[27px] bg-card px-[22px] py-3.5">
-      <dt className="text-[13.5px] leading-[19px] text-muted-foreground first-letter:uppercase">{label}</dt>
-      <dd className={cn("font-bold tabular-nums", small ? "text-[21px] leading-[30px] tracking-[-.4px]" : "text-[34px] leading-[38px] tracking-[-1px]")}>{value}</dd>
-    </div>
-  )
-}
+/** "2026-12-23" → "23.12.2026": how the Vietnamese page writes the day a group was checked. */
+const dotted = (day: string) => day.split("-").reverse().join(".")
 
 /**
  * The ecosystem before or after this one, at the foot of the page. Its English label is the plain
@@ -119,8 +106,8 @@ function Near({ g, next }: { g: Group; next?: boolean }) {
   const Arrow = next ? ChevronRightIcon : ChevronLeftIcon
   return (
     <SiteLink to={groupHref(g)} rel={next ? "next" : "prev"}
-      className={cn("flex min-w-0 flex-[1_1_220px] items-center gap-3 rounded-[24px] bg-muted p-2.5 transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50",
-        next ? "flex-row-reverse pl-[18px] text-right" : "pr-[18px]")}>
+      className={cn("flex min-w-0 flex-[1_1_220px] items-center gap-3 rounded-[24px] bg-muted p-2.5 pr-[18px] transition-colors hover:bg-accent", FOCUS,
+        next && "flex-row-reverse text-right")}>
       <span className="grid size-12 flex-none place-items-center rounded-[16px] bg-card"><Mark entry={parentOf(g)} className="!size-[30px]" /></span>
       <span className="min-w-0 flex-1">
         <span className="block text-[12.5px] leading-[17px] font-medium text-muted-foreground">{next ? t("Next page", "Hệ sinh thái tiếp") : t("Previous page", "Hệ sinh thái trước")}</span>
@@ -149,7 +136,8 @@ export function GroupPage({ g }: { g: Group }) {
     count("download", `group:${g.id}`)
   }
   const short = g.name.replace(/ Group$/, "")
-  const day = longDate(g.asOf, lang)
+  // The board writes the day with dots; the other languages spell the month out, which no reader takes for a day.
+  const day = lang === "vi" ? dotted(g.asOf) : longDate(g.asOf, lang)
   const { prev, next } = neighbours(g)
   // Where the page sits: a tech company's under Tech and the list's tech set, the others under the list and their set.
   const crumbs: [string, string | null][] = g.tech
@@ -157,74 +145,75 @@ export function GroupPage({ g }: { g: Group }) {
     : [[t("Ecosystems", "Hệ sinh thái"), "groups/"], [kindName(t, kind), kind === "vn" ? null : kindHref(kind)]]
 
   return (
-    <main id="main" className={FRAME}>
-      <style>{KEYFRAMES}</style>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 px-4 pt-6 pb-12 sm:px-8 md:pb-16 lg:grid-cols-[232px_minmax(0,1fr)] lg:items-start lg:gap-8 2xl:px-12">
-        <GroupSide current={g} skipTo="eco" />
+    // The sidebar is 232px and the page takes the rest (the board's flex: 1 to 999 of what is left over).
+    <EcoMain className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+      <GroupSide current={g} skipTo="eco" className="lg:flex-[1_1_232px]" />
 
-        <article id="eco" tabIndex={-1} className="min-w-0 scroll-mt-24 outline-none" aria-labelledby="h-family">
-          {/* The parent on its tray: what the ecosystem is, where to go from it, and its figures. */}
-          <div className={cn("flex flex-wrap gap-2 rounded-[34px] bg-muted p-2", RISE)}>
-            <div className="flex min-w-0 flex-[4_1_440px] items-start gap-[26px] rounded-[27px] bg-card px-[30px] py-7 max-sm:flex-col max-sm:gap-5 max-sm:px-6 max-sm:py-6">
-              <SiteLink to={parent.href} aria-label={t(`${parent.name} logo`, `Logo ${parent.name}`)}
-                className="grid size-[124px] flex-none place-items-center rounded-[34px] bg-muted transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] outline-none hover:scale-[1.04] hover:-rotate-2 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:hover:rotate-0">
-                <Mark entry={parent} className="!size-[84px]" />
-              </SiteLink>
-              <div className="min-w-0 flex-1">
-                <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="text-[13.5px] leading-5 font-semibold text-muted-foreground">
-                  {crumbs.map(([label, to], i) => (
-                    <span key={label}>
-                      {i > 0 && <span aria-hidden="true"> · </span>}
-                      {to ? <SiteLink to={to} className="rounded-sm transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{label}</SiteLink> : label}
-                    </span>
-                  ))}
-                </nav>
-                <h1 id="h-family" className="mt-0.5 text-[30px] leading-[1.12] font-bold tracking-[-1.1px] text-balance break-words sm:text-[40px] lg:text-[34px] xl:text-[40px]">{g.name}</h1>
-                <p className="mt-3 max-w-[64ch] text-[15px] leading-6 text-muted-foreground text-pretty">{w.lead}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  <SiteLink to={parent.href} className="inline-flex h-10 items-center rounded-full bg-primary px-[17px] text-sm font-semibold text-primary-foreground transition-[background-color,scale] outline-none hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] max-sm:h-11">
-                    {t(`${short} logo`, `Xem logo ${short}`)}
-                  </SiteLink>
-                  {parent.website && <a href={parent.website} rel="noopener" target="_blank" className={pill}>{host(parent.website)}<ArrowUpRightIcon aria-hidden="true" /></a>}
-                  <SiteLink to="request/" className={pill}>{t(`Request a missing ${short} logo`, `Gửi logo ${short} còn thiếu`)}</SiteLink>
-                  <button type="button" className={pill} onClick={() => void save()}><DownloadIcon aria-hidden="true" />{t("Download the map (PNG)", "Tải sơ đồ (PNG)")}</button>
-                </div>
+      <article id="eco" tabIndex={-1} className="min-w-0 scroll-mt-24 outline-none lg:flex-[999_1_560px]" aria-labelledby="h-family">
+        {/* The parent on its tray: what the ecosystem is, where to go from it, and its figures. */}
+        <div className={cn(TRAY, "flex flex-wrap gap-2", RISE)}>
+          <div className={cn(CARD, "flex min-w-0 flex-[4_1_440px] items-start gap-[26px] px-[30px] py-7 max-sm:flex-col")}>
+            <SiteLink to={parent.href} aria-label={t(`${parent.name} logo`, `Logo ${parent.name}`)}
+              className={cn("grid size-[124px] flex-none place-items-center rounded-[34px] bg-well transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] hover:scale-[1.04] hover:-rotate-2 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:hover:rotate-0", FOCUS)}>
+              <Mark entry={parent} className="!size-[84px]" />
+            </SiteLink>
+            <div className="min-w-0 flex-1">
+              <nav aria-label={t("Breadcrumb", "Đường dẫn")} className="text-[13.5px] leading-5 font-semibold text-muted-foreground">
+                {crumbs.map(([label, to], i) => (
+                  <span key={label}>
+                    {i > 0 && <span aria-hidden="true"> · </span>}
+                    {to ? <SiteLink to={to} className={cn("rounded-sm transition-colors hover:text-foreground", FOCUS)}>{label}</SiteLink> : label}
+                  </span>
+                ))}
+              </nav>
+              <h1 id="h-family" className="mt-0.5 text-[30px] leading-[1.12] font-bold tracking-[-1.1px] text-balance break-words sm:text-[40px]">{g.name}</h1>
+              <p className="mt-3 max-w-[64ch] text-[15px] leading-6 font-medium text-muted-foreground text-pretty">{w.lead}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <SiteLink to={parent.href} className={PILL_INK}>{t(`${short} logo`, `Xem logo ${short}`)}</SiteLink>
+                {parent.website && <a href={parent.website} rel="noopener" target="_blank" className={PILL}>{host(parent.website)}<ArrowUpRightIcon aria-hidden="true" /></a>}
+                <SiteLink to="request/" className={PILL}>{t(`Request a missing ${short} logo`, "Gửi logo còn thiếu")}</SiteLink>
+                {/* The map as a picture: the board has no such button, so it is the row's one round pill, named by its label. */}
+                <button type="button" className={cn(PILL, "w-10 justify-center px-0 max-sm:w-11")} onClick={() => void save()}
+                  aria-label={t("Download the map (PNG)", "Tải sơ đồ (PNG)")} title={t("Download the map (PNG)", "Tải sơ đồ (PNG)")}>
+                  <DownloadIcon aria-hidden="true" />
+                </button>
               </div>
             </div>
-            <dl className="flex min-w-0 flex-[1_1_190px] flex-col gap-2">
-              <Figure value={String(n)} label={g.tech ? labelOf(t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`), String(n)) : labelOf(t(`${n} companies and brands`, `${n} công ty và thương hiệu`), String(n))} />
-              <Figure value={String(g.sections.length)} label={t("parts", "mảng kinh doanh")} />
-              <Figure small value={day} label={labelOf(t(`Checked ${day}`, `Ngày đối chiếu ${day}`), day)} />
-            </dl>
           </div>
+          <dl className="flex min-w-0 flex-[1_1_190px] flex-col gap-2">
+            <Figure value={String(n)} label={g.tech ? labelOf(t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`), String(n)) : labelOf(t(`${n} companies and brands`, `${n} công ty và thương hiệu`), String(n))} />
+            <Figure value={String(g.sections.length)} label={t("parts", "mảng kinh doanh")} />
+            <Figure small value={day} label={labelOf(t(`Checked ${day}`, `Ngày đối chiếu ${day}`), day)} />
+          </dl>
+        </div>
 
-          <GroupTree g={g} />
+        <GroupTree g={g} />
 
-          <p className={cn(note, "mx-1 mt-3 text-center")}>
-            {t(`Checked on ${day} against `, `Đối chiếu ngày ${day} với `)}
-            {g.sources.map((u, i) => <span key={u}>{i > 0 && ", "}<a href={u} rel="noopener" target="_blank">{host(u)}</a></span>)}
-            {t(". Only logos the library has are shown.", ". Chỉ hiện những logo thư viện đã có.")}
-          </p>
+        {/* 22px under the tree, as on the board: the tree keeps 10px under itself for its scrollbar. */}
+        <p className={cn(NOTE, "mx-1 mt-[22px] text-center lg:mt-3")}>
+          {t(`Checked on ${day} against `, `Đối chiếu ngày ${day} với `)}
+          {g.sources.map((u, i) => <span key={u}>{i > 0 && ", "}<a href={u} rel="noopener" target="_blank">{host(u)}</a></span>)}
+          {t(". Only logos the library has are shown.", ". Chỉ hiện những logo thư viện đã có.")}
+        </p>
 
-          {/* The map, drawn on a canvas: the same ecosystem in circles, and the picture "Download the map" saves. */}
-          <section className="tray mt-10" aria-labelledby="h-map">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3.5 pt-2.5 pb-3">
-              <h2 id="h-map" className="text-[15px] leading-[22px] font-semibold">{t("Ecosystem map", "Sơ đồ hệ sinh thái")}</h2>
-              <span className="text-[13px] leading-[19px] text-muted-foreground">{t("Point at a logo for its name · click to open", "Rê chuột để xem tên · bấm để mở")}</span>
-            </div>
-            <div className="tray-card overflow-hidden"><EcosystemMap group={g} onReady={onReady} /></div>
-          </section>
+        {/* The map, drawn on a canvas: the same ecosystem in circles, and the picture the round button saves. */}
+        <section className={cn(TRAY, "mt-[26px]")} aria-labelledby="h-map">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 px-[22px] pt-2.5 pb-[14px]">
+            <h2 id="h-map" className="text-[15px] leading-[21px] font-bold">{t("Ecosystem map", "Sơ đồ hệ sinh thái")}</h2>
+            <span className="text-[13px] leading-[19px] font-medium text-muted-foreground">{t("Point at a logo for its name · click to open", "Rê chuột để xem tên · bấm để mở")}</span>
+          </div>
+          <div className={cn(CARD, "overflow-hidden")}><EcosystemMap group={g} onReady={onReady} /></div>
+        </section>
 
-          <p className={cn(note, "mx-1 mt-5 text-center")}>
-            {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
-              <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
-          </p>
+        <p className={cn(NOTE, "mx-1 mt-[22px] text-center")}>
+          {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
+            <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
+        </p>
 
-          <nav aria-label={t("Other ecosystems", "Hệ sinh thái khác")} className="mt-[26px] flex flex-wrap gap-2.5">
-            <Near g={prev} /><Near g={next} next />
-          </nav>
-        </article>
-      </div>
-    </main>
+        <nav aria-label={t("Other ecosystems", "Hệ sinh thái khác")} className="mt-[26px] flex flex-wrap gap-2.5">
+          <Near g={prev} /><Near g={next} next />
+        </nav>
+      </article>
+    </EcoMain>
   )
 }

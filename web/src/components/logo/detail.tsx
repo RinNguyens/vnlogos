@@ -1,17 +1,18 @@
 // Every logo and icon page (/logo/<id>/ for brands, banks and dishes, /tech/<id>/, /icons/<id>/)
-// in one layout. DetailShell puts a breadcrumb, the name and a line about the file on top, then two
-// columns: on the left the preview (Stage: a white card on a tray, the art on a faint construction
-// grid, with the switches for variant, ground and colour), kept in view on a wide screen; on the
-// right the trays (`side`: Information, How to use, the downloads, the SVG source). `children` run
-// under both: the logos around it and the note at the end. The face of the Ngọc Lũ drum turns in
-// the window's bottom-left corner, behind it all.
-// The pieces are here too: trays with a white head (Panel), info rows, the variant switch, PNG at
+// in one layout, set in the same 1104px column as the home page (`lgp` on <main>: styles.css brings
+// the header and footer in to it). DetailShell puts a breadcrumb, the name and a line about the file
+// on top, then two columns: on the left the preview (Stage: a white card on a tray, the art on a
+// faint construction grid, with the switches for variant, ground and colour), kept in view while
+// the right column scrolls; on the right the trays (`side`: Information, How to use, the downloads,
+// the SVG source). `children` run under both: the logos around it and the note at the end. The face
+// of the Ngọc Lũ drum turns in the window's bottom-left corner, behind it all.
+// The pieces are here too: trays with a white cap (Panel), info rows, the variant switch, PNG at
 // fixed sizes, the files to take away and the small tiles for the logos nearby.
 import { useState, type ReactNode } from "react"
 import { ArrowUpRightIcon, DownloadIcon, GlobeIcon } from "lucide-react"
 import { drumFace } from "@/components/home/drum-face"
-import { DOTTED, FOCUS, INK_BUTTON, TRAY_CHIP } from "@/components/logo/controls"
-import { BgDots, Canvas, FRAME, Seg, siteLabel, type Bg } from "@/components/logo/parts"
+import { CAP, DOTTED, FOCUS, INK_BUTTON, TRAY_CHIP } from "@/components/logo/controls"
+import { BgDots, Canvas, Seg, siteLabel, type Bg } from "@/components/logo/parts"
 import { RUN } from "@/components/site/code"
 import { LogoArt, entryHref, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -48,12 +49,13 @@ export function DetailShell({ back, title, titleLang, meta, website, actions, de
   desc: string; stage: ReactNode; side?: ReactNode; children: ReactNode
 }) {
   return (
-    <main id="main" className={cn(FRAME, "relative")}>
+    <main id="main" className="lgp relative">
       <DrumCorner />
-      <div className="relative px-4 pt-8 pb-14 sm:px-6 md:pt-11 md:pb-[72px] 2xl:px-12">
+      {/* The column: 1104px, as on the home page. Text is medium by default, as the design sets it. */}
+      <div className="relative mx-auto w-full max-w-[1152px] px-4 max-[359px]:px-3 sm:px-6 pt-[34px] pb-14 font-medium md:pb-[72px]">
         <header className="lgx-rise">
           <BackRow links={back} />
-          <div className="mt-1.5 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+          <div className="mt-2.5 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
             <h1 lang={titleLang} className="min-w-0 text-[clamp(30px,3.6vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-balance">{title}</h1>
             {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
           </div>
@@ -63,12 +65,14 @@ export function DetailShell({ back, title, titleLang, meta, website, actions, de
               {website && <WebsiteChip url={website} />}
             </div>
           )}
-          <p className="mt-2.5 max-w-[62ch] text-base leading-[25px] text-muted-foreground">{desc}</p>
+          <p className="mt-2.5 max-w-[62ch] text-base leading-[25px] text-pretty text-muted-foreground">{desc}</p>
         </header>
-        <div className="mt-7 grid items-start gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
-          {/* The preview, kept in view on a wide screen while the trays beside it scroll. */}
-          <div className="lgx-rise min-w-0 lg:sticky lg:top-20">{stage}</div>
-          {side && <div className="flex min-w-0 flex-col gap-3">{side}</div>}
+        {/* Two columns that share the row 1.45 to 1 from a base of 480 and 340px, and stack when the
+            row is narrower than both (836px). A container, so the preview knows which it is. */}
+        <div className="@container mt-7 flex flex-wrap items-start gap-4">
+          {/* The preview, kept in view while the trays beside it scroll. */}
+          <div className="lgx-rise min-w-0 flex-[1.45_1_480px] @min-[836px]:sticky @min-[836px]:top-20">{stage}</div>
+          {side && <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-3">{side}</div>}
         </div>
         <div className="flex min-w-0 flex-col">{children}</div>
       </div>
@@ -122,11 +126,11 @@ export function Stage({ brand, bg, setBg, brandLabel, brandShort, tools, classNa
   switcher?: ReactNode; note?: ReactNode; aside?: ReactNode; low?: boolean; children: ReactNode
 }) {
   const t = useT()
-  const pill = "flex h-[42px] items-center rounded-full bg-card px-[15px] font-mono text-[12.5px] whitespace-nowrap text-muted-foreground shadow-[0_0_0_1px_var(--border)] pointer-coarse:h-12"
+  const pill = "flex h-[42px] items-center rounded-full bg-card px-[15px] font-mono text-[12.5px] font-medium whitespace-nowrap text-muted-foreground shadow-[0_0_0_1px_var(--input)] pointer-coarse:h-12"
   return (
     <section aria-label={t("Preview", "Xem trước")} className="flex flex-col rounded-[2rem] bg-muted p-2" style={{ "--brand": brand } as React.CSSProperties}>
-      {/* On a wide screen the card is as tall as the window allows, so the tray stays in view whole. */}
-      <Canvas bg={bg} className={cn("lgs-card lg:min-h-[clamp(440px,calc(100dvh-20rem),600px)]", className)} {...data}>
+      {/* Beside the trays the card is as tall as the window allows, up to the design's 633px, so the tray stays in view whole. */}
+      <Canvas bg={bg} className={cn("lgs-card @min-[836px]:min-h-[clamp(440px,calc(100dvh-14rem),633px)]", className)} {...data}>
         <div className="lgs-plot"><Guide />{children}</div>
         {switcher && <div className="absolute top-3 left-3 z-[2] max-w-[calc(100%-1.5rem)]">{switcher}</div>}
         {(note || tools) && (
@@ -158,7 +162,7 @@ export function StageRow({ label, children }: { label?: ReactNode; children: Rea
 /** The note at the end: how it is used, and whose it is. */
 export function AboutPanel({ title, use, note }: { title: string; use: ReactNode; note: ReactNode }) {
   return (
-    <section className="mt-10 max-w-[640px] px-1 text-[13px] leading-5 text-muted-foreground">
+    <section className="mt-10 max-w-[628px] px-1 text-[13px] leading-5 text-pretty text-muted-foreground">
       <h2 className="text-sm font-semibold text-foreground">{title}</h2>
       <p className="mt-1.5">{use}</p>
       <p className="mt-2 [&_a]:font-semibold [&_a]:text-foreground [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-4 [&_a:hover]:decoration-solid">{note}</p>
@@ -171,12 +175,12 @@ export const useLine = (t: ReturnType<typeof useT>, add: string) =>
   t(`Use it in React, Vue, Svelte, plain HTML or a native app through the npm package, the CLI or the CDN: ${RUN.npm} vnlogos add ${add}.`,
     `Dùng trong React, Vue, Svelte, HTML thuần hay app native qua gói npm, CLI hoặc CDN: ${RUN.npm} vnlogos add ${add}.`)
 
-/** A tray; with a `title`, under a white head that carries it (and `icon`, `aside`). */
+/** A tray; with a `title`, under a white cap that carries it (and `icon`, `aside`). */
 export function Panel({ title, icon, aside, children, className, pad = true }: { title?: ReactNode; icon?: ReactNode; aside?: ReactNode; children: ReactNode; className?: string; pad?: boolean }) {
   return (
     <section className={cn("rounded-[26px] bg-muted", className)}>
       {title && (
-        <div className="flex min-h-12 items-center justify-between gap-3 rounded-[26px] bg-card px-5 py-[13px]">
+        <div className={cn(CAP, "flex min-h-11 items-center justify-between gap-3 px-[15px] py-[11px]")}>
           <h2 className="flex items-center gap-[9px] text-[15px] leading-[22px] font-semibold [&_svg]:size-[17px] [&_svg]:flex-none">{icon}{title}</h2>
           {aside}
         </div>
@@ -191,7 +195,7 @@ export function Rows({ rows }: { rows: [ReactNode, ReactNode][] }) {
   return (
     <dl className="px-5 pt-[7px] pb-[9px]">
       {rows.map(([k, v], i) => (
-        <div key={i} className="flex min-h-9 items-center justify-between gap-4 py-1 text-sm leading-5">
+        <div key={i} className="flex min-h-9 items-center justify-between gap-4 py-[3px] text-sm leading-5">
           <dt className="flex-none text-muted-foreground">{k}</dt>
           <dd className="flex min-w-0 flex-wrap items-center justify-end gap-x-2 gap-y-1 text-right font-semibold [overflow-wrap:anywhere]">{v}</dd>
         </div>
@@ -203,11 +207,12 @@ export function Rows({ rows }: { rows: [ReactNode, ReactNode][] }) {
 /** "Vietnamese brands / Coffee & tea": where the logo is listed, then its group. */
 export function BackRow({ links }: { links: [string, string][] }) {
   return (
-    <nav className="flex flex-wrap items-center gap-x-2 text-sm font-semibold text-muted-foreground" aria-label={links[0][0]}>
+    <nav className="flex flex-wrap gap-x-2 text-sm leading-[18px] font-semibold text-muted-foreground" aria-label={links[0][0]}>
       {links.map(([label, to], i) => (
         <span key={i} className="contents">
           {i > 0 && <span aria-hidden="true">/</span>}
-          <SiteLink to={to} className={cn("inline-flex min-h-9 items-center rounded-md transition-colors hover:text-foreground", FOCUS)}>{label}</SiteLink>
+          {/* One line of text, as drawn; the link takes touches 9px above and below it. */}
+          <SiteLink to={to} className={cn("relative rounded-sm transition-colors after:absolute after:inset-x-0 after:-inset-y-[9px] hover:text-foreground", FOCUS)}>{label}</SiteLink>
         </span>
       ))}
     </nav>
@@ -218,11 +223,11 @@ export type Variant<TKey extends string> = { key: TKey; label: string }
 /** A pill switch on the stage card: the variants by name, one pressed. */
 export function VariantPicker<TKey extends string>({ label, variants, value, onChange }: { label: string; variants: Variant<TKey>[]; value: TKey; onChange: (k: TKey) => void }) {
   return (
-    <div role="group" aria-label={label} className="flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-card p-1 text-[13.5px] shadow-[0_0_0_1px_var(--border)] [scrollbar-width:none]">
+    <div role="group" aria-label={label} className="flex max-w-full gap-0.5 overflow-x-auto rounded-full bg-card p-1 text-[13.5px] shadow-[0_0_0_1px_var(--input)] [scrollbar-width:none]">
       {variants.map((v) => (
         <button
           key={v.key} type="button" aria-pressed={v.key === value} onClick={() => onChange(v.key)}
-          className={cn("h-[34px] flex-none rounded-full px-3.5 font-semibold whitespace-nowrap text-muted-foreground pointer-coarse:h-10 transition-[background-color,color,scale] hover:text-foreground active:scale-[.97] aria-pressed:bg-accent aria-pressed:text-foreground motion-reduce:transition-none motion-reduce:active:scale-100", FOCUS)}
+          className={cn("h-[34px] flex-none rounded-full px-3.5 font-semibold whitespace-nowrap text-muted-foreground pointer-coarse:h-10 transition-[background-color,color,scale] hover:text-foreground active:scale-[.97] aria-pressed:bg-well aria-pressed:text-foreground motion-reduce:transition-none motion-reduce:active:scale-100", FOCUS)}
         >
           {v.label}
         </button>
@@ -247,7 +252,7 @@ export function PngExport({ onSave, variant, children }: { onSave: (size: number
         <Seg bare mono label={t("PNG size", "Cỡ PNG")} options={PNG_SIZES.map((n) => [n, String(n)])} value={px} onChange={setPx} />
       </div>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => onSave(px)} className={cn(INK_BUTTON, "flex-[1.5_1_auto]")}>
+        <button type="button" onClick={() => onSave(px)} className={cn(INK_BUTTON, "min-w-fit flex-[1.5_1_150px]")}>
           <DownloadIcon aria-hidden="true" />{t(`Download a ${px} px PNG`, `Tải PNG ${px} px`)}
         </button>
         {children}
@@ -280,7 +285,7 @@ export function FileRow({ id, files, extra }: { id: string; files: { label: stri
 export function NearTile({ entry }: { entry: Entry; i?: number }) {
   return (
     <SiteLink to={entryHref(entry)} title={entry.e.name}
-      className={cn("lgn group flex flex-col items-center gap-3 rounded-[22px] bg-muted px-2 pt-[22px] pb-4 text-center transition-[background-color,scale] hover:bg-accent active:scale-[.98] motion-reduce:transition-none motion-reduce:active:scale-100", FOCUS)}>
+      className={cn("lgn group flex flex-col items-center gap-3 rounded-[22px] bg-muted px-2 pt-[22px] pb-4 text-center transition-[scale] active:scale-[.97] motion-reduce:transition-none motion-reduce:active:scale-100", FOCUS)}>
       <span className="lgn-art"><LogoArt entry={entry} /></span>
       <span className="line-clamp-2 text-[13px] leading-[18px] font-semibold">{entry.e.name}</span>
     </SiteLink>
@@ -295,8 +300,8 @@ export function Near({ title, more, to, list }: { title: string; more: string; t
       <NearHead title={title} more={more} to={to} />
       {/* A row's worth of tiles fills the row; only a few keep their size, so two tiles are not two slabs. */}
       <div className={cn("grid gap-2.5", list.length >= 6
-        ? "grid-cols-[repeat(auto-fit,minmax(98px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(126px,1fr))]"
-        : "grid-cols-[repeat(auto-fill,minmax(98px,1fr))] sm:grid-cols-[repeat(auto-fill,minmax(126px,1fr))]")}>
+        ? "grid-cols-[repeat(auto-fit,minmax(min(126px,100%),1fr))]"
+        : "grid-cols-[repeat(auto-fill,minmax(min(126px,100%),1fr))]")}>
         {list.map((x, i) => <NearTile key={`${x.kind}:${x.e.id}`} entry={x} i={i} />)}
       </div>
     </section>
@@ -307,7 +312,7 @@ export function Near({ title, more, to, list }: { title: string; more: string; t
 export function NearHead({ title, more, to }: { title: string; more: string; to: string }) {
   return (
     <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-      <h2 className="text-2xl leading-[1.2] font-bold tracking-[-0.02em]">{title}</h2>
+      <h2 className="text-2xl leading-[1.2] font-bold tracking-[-0.5px]">{title}</h2>
       <SiteLink to={to} className={cn(DOTTED, "text-sm font-semibold text-muted-foreground hover:text-foreground")}>{more}</SiteLink>
     </div>
   )

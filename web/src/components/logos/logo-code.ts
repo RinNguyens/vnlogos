@@ -96,7 +96,7 @@ export function codeFor(t: T, entry: ModalEntry, o: { tab: Exclude<CodeTab, "svg
     const css = kind === "brand" && v === "round" ? "border-radius: 50%"
       : kind === "dish" && v === "tile" ? `background: ${entry.e.background}; border-radius: ${Math.round(z * 0.24)}px`
       : kind === "bank" && v === "mono" ? `filter: brightness(0)${o.dark ? " invert(1)" : ""}` : ""
-    return `<img src="${CDN}/logos/${file ?? `banks/${e.id}.png`}"\n     ${wide ? "" : `width="${z}" `}height="${z}" alt="${e.name}"${css ? `\n     style="${css}"` : ""}>`
+    return `<img\n  src="${CDN}/logos/${file ?? `banks/${e.id}.png`}"\n  alt="${e.name}"\n  ${wide ? "" : `width="${z}" `}height="${z}"${css ? `\n  style="${css}"` : ""}\n>`
   }
   if (!own) {
     // Only the package draws it: the same lines, without a component of its own.

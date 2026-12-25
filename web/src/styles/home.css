@@ -5,7 +5,7 @@
    a beat (components/home/motion.ts) or write transforms in one frame loop (components/home/pit.ts). */
 
 /* A ground one shade off the card it lies on: paper on the white card, the accent on the dark one. */
-:root { --hp-tint: var(--muted); }
+:root { --hp-tint: var(--well); }
 .dark { --hp-tint: var(--accent); }
 
 /* Hero table. --n: how many columns there are (drawn twice); --h: how many have left. Seven show at
@@ -44,10 +44,10 @@
 
 /* "Why vnlogos": hairlines between the cells that fade at their ends. Three columns, then two, then
    one with a rule between cells; rows are equal so the lines fall between them. */
-.hp-cells { grid-auto-rows: 1fr; --hp-v: linear-gradient(transparent, var(--border) 18%, var(--border) 82%, transparent); --hp-h: linear-gradient(90deg, transparent, var(--border) 14%, var(--border) 86%, transparent); }
+.hp-cells { grid-auto-rows: 1fr; --hp-v: linear-gradient(transparent, var(--input) 18%, var(--input) 82%, transparent); --hp-h: linear-gradient(90deg, transparent, var(--input) 14%, var(--input) 86%, transparent); }
 @media (width >= 64rem) { .hp-cells { background: var(--hp-v) 33.33% 0 / 1px 100% no-repeat, var(--hp-v) 66.67% 0 / 1px 100% no-repeat, var(--hp-h) 0 50% / 100% 1px no-repeat; } }
 @media (40rem <= width < 64rem) { .hp-cells { background: var(--hp-v) 50% 0 / 1px 100% no-repeat, var(--hp-h) 0 33.33% / 100% 1px no-repeat, var(--hp-h) 0 66.67% / 100% 1px no-repeat; } }
-@media (width < 40rem) { .hp-cells { grid-auto-rows: auto; } .hp-cells > li + li { border-top: 1px solid var(--border); } }
+@media (width < 40rem) { .hp-cells { grid-auto-rows: auto; } .hp-cells > li + li { border-top: 1px solid var(--input); } }
 
 /* A white card that is a link lifts a little under the pointer. */
 .hp-card { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
@@ -56,7 +56,9 @@
 .hp-sp:hover > img, .hp-sp:hover > span:first-child { transform: rotate(-6deg) scale(1.1); }
 
 /* The sponsor tray's Christmas dress (components/home/noel.tsx), only under data-season="noel":
-   a candy-cane edge round the tray, a light that sweeps each card, a gold edge under the pointer. */
+   a candy-cane edge round the tray (the tray steps in 4px, so the edge stays inside the page's
+   column), a light that sweeps each card, a gold edge under the pointer. */
+[data-season="noel"] .hp-candy { margin: 4px; }
 [data-season="noel"] .hp-candy::before { content: ""; position: absolute; inset: -4px; z-index: -1; border-radius: 38px; background: repeating-linear-gradient(-45deg, #c9534b 0 9px, #fbf6ee 9px 18px); box-shadow: 0 14px 40px -18px rgb(201 83 75 / .45); }
 [data-season="noel"] .hp-sp::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgb(232 186 84 / .26) 50%, transparent 65%); transform: translateX(-120%); animation: hp-sheen 7s ease-in-out infinite; animation-delay: var(--d, 0s); }
 [data-season="noel"] .hp-sp:hover { box-shadow: 0 0 0 2px #dba63f, 0 12px 26px -14px rgb(219 166 63 / .8); }
@@ -72,11 +74,17 @@
 /* Off screen (data-live="off") the dress rests. */
 [data-live="off"] :is(.hp-bulb, .hp-flake, .hp-wink), [data-live="off"] .hp-sp::after { animation-play-state: paused; }
 
+/* One comment leaves upwards, the next comes up into its place a moment later. */
+.hp-quote { transition: opacity .45s ease .18s, transform .55s cubic-bezier(.2,.8,.2,1) .18s, visibility 0s; }
+.hp-quote.is-gone, .hp-quote.is-next { visibility: hidden; opacity: 0; transition: opacity .22s ease, transform .22s ease-in, visibility 0s .22s; }
+.hp-quote.is-gone { transform: translateY(-10px); }
+.hp-quote.is-next { transform: translateY(12px); }
+@media (prefers-reduced-motion: reduce) { .hp-quote { transition: none !important; } }
 /* What people say: dotted rules between the quotes, none on the outer edges. */
-.hp-quotes > * { border-bottom: 2px dotted var(--border); }
+.hp-quotes > * { border-bottom: 2px dotted var(--input); }
 .hp-quotes > :last-child { border-bottom: 0; }
 @media (width >= 48rem) {
-  .hp-quotes > :nth-child(odd) { border-right: 2px dotted var(--border); }
+  .hp-quotes > :nth-child(odd) { border-right: 2px dotted var(--input); }
   .hp-quotes > :nth-last-child(-n+2) { border-bottom: 0; }
 }
 /* FAQ answers stay in the page (forceMount) for search engines; closed ones are not shown. */

@@ -8,6 +8,7 @@ import { SearchIcon, XIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { AREAS, areaName, batchName, iconSrc } from "@/content/heritage"
 import type { EditionDetail } from "@/content/heritage-detail"
+import { count, useCart } from "@/lib/heritage-cart"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { Province } from "./province"
@@ -55,7 +56,7 @@ export function Explorer() {
   const pick = (id: string, drawing: number) => { setPid(id); setAt(Math.max(drawing, 0)) }
 
   return (
-    <section id="provinces" aria-labelledby="h-provinces" className="mt-10 grid scroll-mt-20 items-start gap-x-6 gap-y-5 sm:mt-13 min-[861px]:grid-cols-[232px_minmax(0,1fr)] xl:gap-x-9">
+    <section id="provinces" aria-labelledby="h-provinces" className="mt-13 grid scroll-mt-20 items-start gap-x-9 gap-y-6 min-[861px]:grid-cols-[232px_minmax(0,1fr)]">
       <h2 id="h-provinces" className="sr-only">{t("Provinces", "Các tỉnh, thành")}</h2>
       <Sidebar q={q} setQ={setQ} found={found} picked={e.id} onPick={pick} />
       <Province e={e} at={at} setAt={setAt} />
@@ -68,6 +69,8 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
   const lang = useLang()
   const list = useRef<HTMLDivElement>(null)
   const n = found.length
+  // The cart's bar rises over the foot of the page once the cart holds something: the list ends above it.
+  const bar = count(useCart()) > 0
 
   // The picked row stays in view inside the list, which scrolls down on a wide screen and sideways on
   // a phone. Only the list moves: scrollIntoView would move the page too.
@@ -85,7 +88,8 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
       else if (a.bottom > b.bottom - 6) l.scrollTop += a.bottom - b.bottom + 6
     }
   }
-  useEffect(keep, [picked])
+  // Also when the cart's bar comes or goes: the list gets shorter or longer under the picked row.
+  useEffect(keep, [picked, bar])
   // What a search finds is read from its start; with the field empty again, back to the picked row.
   useEffect(() => {
     if (q.trim()) list.current?.scrollTo(0, 0)
@@ -103,14 +107,15 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
   }
 
   return (
-    <aside aria-label={t("Pick a province", "Chọn tỉnh")} className="min-w-0 rounded-[22px] bg-muted min-[861px]:sticky min-[861px]:top-[76px]">
-      <label className="flex h-11 items-center gap-[9px] rounded-[22px] bg-card pr-1 pl-3.5 text-muted-foreground focus-within:ring-3 focus-within:ring-ring/50">
+    <aside aria-label={t("Pick a province", "Chọn tỉnh")} className="flow-root min-w-0 rounded-[22px] bg-muted min-[861px]:sticky min-[861px]:top-[76px]">
+      {/* A white field never touches the tray's edge: 5px of tray all round, so it reads on a white page. */}
+      <label className={cn("mx-[5px] mt-[5px] flex h-10 items-center gap-[9px] rounded-[17px] bg-card pl-3 text-muted-foreground focus-within:ring-3 focus-within:ring-ring/50", q ? "pr-0.5" : "pr-3")}>
         <SearchIcon className="size-4 shrink-0" aria-hidden="true" />
         <span className="sr-only">{t("Find a province or a drawing", "Tìm tỉnh hoặc hình")}</span>
         {/* 16px on a phone, so iOS does not zoom the page when the field is tapped. */}
         <input type="search" value={q} onChange={(ev) => setQ(ev.target.value)} onKeyDown={onKey} autoComplete="off" enterKeyHint="search"
-          placeholder={`${t("Find", "Tìm")}: Huế, phở, chùa…`}
-          className="h-10 min-w-0 flex-1 bg-transparent text-[16px] font-medium text-foreground outline-none placeholder:text-muted-foreground min-[861px]:text-[14px] [&::-webkit-search-cancel-button]:appearance-none" />
+          placeholder={lang === "vi" ? "Tìm tỉnh, món ăn, chùa" : `${t("Find", "Tìm")}: Huế, phở, chùa…`}
+          className="h-10 min-w-0 flex-1 bg-transparent px-0.5 text-[16px] font-medium text-foreground outline-none placeholder:text-muted-foreground min-[861px]:text-[14px] [&::-webkit-search-cancel-button]:appearance-none" />
         {q && (
           <button type="button" onClick={() => setQ("")} aria-label={t("Clear the search", "Xoá ô tìm")}
             className="grid size-9 flex-none place-items-center rounded-full outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
@@ -119,7 +124,8 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
         )}
       </label>
       <span className="sr-only" aria-live="polite">{n === 1 ? t("1 province", "1 tỉnh") : t(`${n} provinces`, `${n} tỉnh`)}</span>
-      <div ref={list} className="hx-list flex gap-1 overflow-x-auto p-[5px] min-[861px]:block min-[861px]:max-h-[min(calc(100dvh-240px),724px)] min-[861px]:min-h-[132px] min-[861px]:overflow-x-hidden min-[861px]:overflow-y-auto min-[861px]:pt-0">
+      <div ref={list} className={cn("hx-list flex gap-1 overflow-x-auto p-[5px] min-[861px]:block min-[861px]:min-h-[132px] min-[861px]:overflow-x-hidden min-[861px]:overflow-y-auto min-[861px]:pt-0",
+        bar ? "min-[861px]:max-h-[min(calc(100dvh-240px),729px)]" : "min-[861px]:max-h-[min(calc(100dvh-171px),729px)]")}>
         {AREAS.map((area) => {
           const rows = found.filter((x) => x.e.area === area)
           if (!rows.length) return null
@@ -133,7 +139,7 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
                 return (
                   <button key={e.id} type="button" aria-pressed={on} onClick={() => onPick(e.id, at)}
                     className={cn("flex min-h-11 max-w-[220px] flex-none items-center gap-2.5 rounded-[14px] py-1.5 pr-2.5 pl-[7px] text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 min-[861px]:w-full min-[861px]:max-w-none",
-                      on ? "bg-card text-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground")}>
+                      on ? "bg-card text-foreground" : "text-muted-foreground hover:bg-well hover:text-foreground focus-visible:bg-well focus-visible:text-foreground")}>
                     {/* The drawing that was found, else the province's first. */}
                     <img src={iconSrc(e, e.icons[Math.max(at, 0)].id)} alt="" width={30} height={30} loading="lazy" decoding="async" className="size-[30px] flex-none" />
                     <span className="min-w-0 flex-1">
@@ -149,7 +155,7 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
           )
         })}
         {!n && (
-          <p className="px-2.5 pt-3 pb-2 text-[13.5px] leading-5 text-muted-foreground">
+          <p className="px-2.5 pt-4 pb-3 text-[13.5px] leading-5 text-muted-foreground">
             {t("No province has that yet. ", "Chưa tỉnh nào có hình này. ")}
             <SiteLink to="request/?kind=icon" className="text-foreground underline underline-offset-3">{t("Ask for it", "Gửi yêu cầu")}</SiteLink>
           </p>

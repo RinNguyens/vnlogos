@@ -33,8 +33,8 @@ export function LogoTable({ cols, total }: { cols: Pick[][]; /** "3,104 logos an
   const drop = () => { hold(false); setHov(null) }
   const rows = [t("Vietnam", "Việt Nam"), t("Tech", "Techs"), "Web3", t("Dishes", "Món ăn")]
   return (
-    <div ref={ref} className="max-w-[520px] min-w-0 flex-[11_1_400px] rounded-[26px] bg-muted">
-      <div className="flex rounded-[26px] bg-card py-3 pr-2.5">
+    <div ref={ref} className="max-w-[520px] min-w-0 flex-[1_1_440px] rounded-[26px] bg-muted">
+      <div className="mx-1.5 mt-1.5 flex rounded-[20px] bg-card py-2.5 pr-1.5">
         <div className="w-[72px] flex-none pl-3 text-[11px] font-semibold whitespace-nowrap text-muted-foreground sm:w-[92px] sm:pl-5 sm:text-xs" aria-hidden="true">
           {rows.map((label, r) => (
             <div key={r} className="flex h-[60px] items-center">
@@ -59,13 +59,14 @@ export function LogoTable({ cols, total }: { cols: Pick[][]; /** "3,104 logos an
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5 px-5 py-[13px] text-[13px] leading-[18px] font-semibold">
-        <span>
+      {/* One line always, so the box keeps its height while the names change; long names are cut with an ellipsis. */}
+      <div className="flex justify-between gap-4 px-5 py-[13px] text-[13px] leading-[18px] font-semibold">
+        <span className="min-w-0 truncate" title={twice[act].map((p) => p.name).join(" · ")}>
           {twice[act].map((p, k) => (
-            <span key={p.kind + p.id}>{k > 0 && " · "}<SiteLink to={p.to} className="rounded-sm outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">{p.name}</SiteLink></span>
+            <span key={p.kind + p.id}>{k > 0 && " · "}<SiteLink to={p.to} className="outline-none hover:underline focus-visible:underline">{p.name}</SiteLink></span>
           ))}
         </span>
-        <span className="text-muted-foreground">{total}</span>
+        <span className="flex-none whitespace-nowrap text-muted-foreground">{total}</span>
       </div>
     </div>
   )

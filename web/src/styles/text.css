@@ -15,9 +15,18 @@
 .doc-html a:hover { text-decoration-style: solid; }
 .doc-html code, .doc-intro code { font-family: var(--font-mono); font-size: .84em; padding: 2px 6px; border-radius: 7px; background: var(--muted); overflow-wrap: anywhere; }
 .doc-html :is(h2, h3) code { font-size: .8em; }
-.doc-html kbd, .doc-intro kbd { font-family: var(--font-mono); font-size: .8em; padding: 2px 7px; border-radius: 7px; background: var(--card); box-shadow: 0 0 0 1px var(--border); }
-/* Docs open each topic with a lead: the first paragraph under its title. */
-.doc-leads .doc-html h2 + p { margin-top: 14px; font-size: 18px; line-height: 29px; color: var(--muted-foreground); }
+.doc-html kbd, .doc-intro kbd { font-family: var(--font-mono); font-size: .8em; padding: 2px 7px; border-radius: 7px; background: var(--card); box-shadow: 0 0 0 1px var(--input); }
+
+/* Docs: every topic opens like a page of its own, with the line that says where it is, a title the
+   size of the page's and a lead. A jump to a topic leaves its line in sight under the header. */
+.doc-leads .doc-html .doc-kicker { margin: 96px 0 0; max-width: none; font-size: 13.5px; line-height: 20px; font-weight: 600; color: var(--muted-foreground); }
+.doc-leads .doc-html h2 { margin: 4px 0 0; font-size: 46px; line-height: 1.1; letter-spacing: -1.4px; text-wrap: balance; scroll-margin-top: 28px; }
+.doc-leads .doc-html h2 + p { margin-top: 26px; font-size: 18px; line-height: 29px; color: var(--muted-foreground); }
+/* A topic that opens with code and no lead keeps the same gap under its title. */
+.doc-leads .doc-html:has(> h2:last-child) + .doc-code { margin-top: 26px; }
+/* The first topic's head is the page's own (the title and the intro), so its h2 is there for the
+   anchor, the outline and screen readers only; a jump to it goes to the top of the page. */
+.doc-leads .doc-prose > .doc-html:first-child > h2:first-child { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; scroll-margin-top: 400px; }
 
 /* A table is a tray: the column names on the ground, the rows one white card with hairlines. */
 .doc-html .table-wrap { margin: 18px 0 0; border-radius: 24px; background: var(--muted); padding: 5px; overflow-x: auto; scrollbar-width: thin; }
@@ -29,9 +38,9 @@
 .doc-html tbody tr:first-child td:last-child { border-top-right-radius: 19px; }
 .doc-html tbody tr:last-child td:first-child { border-bottom-left-radius: 19px; }
 .doc-html tbody tr:last-child td:last-child { border-bottom-right-radius: 19px; }
-.doc-html td code { background: var(--muted); white-space: nowrap; }
-/* In Docs the first column names the thing (a command, an option, a field). */
-.doc-leads .doc-html td:first-child { font-weight: 600; }
+.doc-html td code { background: var(--well); white-space: nowrap; }
+/* In Docs the first column names the thing (a command, an option, a field), on one line. */
+.doc-leads .doc-html td:first-child { font-weight: 600; white-space: nowrap; }
 /* On a phone a table of two columns reads as a list: each row its name, then what it says, the
    full width. The column names stay for screen readers. Wider tables keep their columns and scroll. */
 @media (max-width: 640px) {
@@ -42,14 +51,13 @@
   .doc-html table:not(:has(th:nth-child(3))) td:first-child { padding-bottom: 0; }
   .doc-html table:not(:has(th:nth-child(3))) td + td { border-top: 0; padding-top: 3px; }
   .doc-html table:not(:has(th:nth-child(3))) td:empty { display: none; }
-  .doc-html table:not(:has(th:nth-child(3))) td code { white-space: normal; }
+  .doc-html table:not(:has(th:nth-child(3))) :is(td, td code) { white-space: normal; }
   .doc-html table:has(th:nth-child(3)) { min-width: 30rem; }
 }
 
-/* A note is a white card with an "i" disc. */
-.doc-html .note { position: relative; margin: 18px 0 0; border-radius: 20px; background: var(--muted); padding: 14px 18px 14px 48px; font-size: 14.5px; line-height: 23px; }
+/* A note is a quiet card with an "i" disc. */
+.doc-html .note { position: relative; margin: 18px 0 0; border-radius: 20px; background: var(--well); padding: 14px 18px 14px 48px; font-size: 14.5px; line-height: 23px; }
 .doc-html .note::before { content: "i"; position: absolute; left: 16px; top: 15px; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-size: 12.5px; line-height: 20px; font-weight: 700; text-align: center; }
-.doc-html .note code { background: var(--card); }
 
 .doc-html ul, .doc-html ol { margin: 14px 0 0; padding: 0; list-style: none; }
 .doc-html li { position: relative; padding-left: 24px; margin-top: 8px; }
@@ -63,6 +71,8 @@
   .doc-html :is(h2, h3) { scroll-margin-top: 60px; }
   .doc-html h2 { margin-top: 56px; font-size: 26px; }
   .doc-html h3 { font-size: 21px; line-height: 28px; }
+  .doc-leads .doc-html .doc-kicker { margin-top: 72px; }
+  .doc-leads .doc-html h2 { margin-top: 4px; font-size: 34px; scroll-margin-top: 88px; }
 }
 
 /* The docs' side list scrolls inside itself, quietly. */
@@ -72,6 +82,8 @@
 /* What changes with a pick (the quick start's steps, the license's panel) rises into place. */
 .doc-rise { animation: doc-rise .45s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes doc-rise { from { opacity: 0; transform: translateY(12px); } }
+.lic-rise { animation: lic-rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes lic-rise { from { opacity: 0; transform: translateY(10px); } }
 /* The quick start's choices and the "go on" cards: a small lift, and the mark tips over. */
 .doc-pick img { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
 .doc-pick:hover img { transform: scale(1.15) rotate(-6deg); }
@@ -84,7 +96,7 @@
 .lic-pick:hover .lic-art > :nth-child(1) { transform: rotate(-8deg) translateY(-2px); }
 .lic-pick:hover .lic-art > :nth-child(3) { transform: rotate(8deg) translateY(-2px); }
 @media (prefers-reduced-motion: reduce) {
-  .doc-rise { animation: none; }
+  .doc-rise, .lic-rise { animation: none; }
   .doc-pick:hover img, .doc-go:hover, .lic-pick[aria-pressed="false"]:hover, .lic-pick:hover .lic-art > * { transform: none; }
 }
 

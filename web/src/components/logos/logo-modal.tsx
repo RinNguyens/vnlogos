@@ -29,7 +29,7 @@ const STAGE = {
   dark: { "--sb": "#1f1f1f", "--si": "#f5f5f5", "--sm": "#a8a8a8", "--sl": "#3d3d3d", "--st": "#343434" },
 } as unknown as Record<"light" | "dark", CSSProperties>
 /** A pressed chip or a quiet button on a white card. */
-const TINT = "bg-muted dark:bg-accent"
+const TINT = "bg-well"
 const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 /** Focus inside the stage, in the stage's own ink: the site's ring could be dark on dark there. */
 const STAGE_RING = "outline-none focus-visible:ring-3 focus-visible:ring-[color-mix(in_srgb,var(--si)_55%,transparent)]"
@@ -174,7 +174,8 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
           <DialogDescription className="mt-px text-[13px] leading-[18px] font-medium text-(--sm)">{what}</DialogDescription>
         </div>
         <DialogClose className={cn("absolute top-2.5 right-2.5 inline-flex size-10 items-center justify-center rounded-full text-(--sm) transition-[background-color,scale] hover:bg-(--st) active:scale-95", STAGE_RING)} aria-label={t("Close", "Đóng")}>
-          <XIcon className="size-[18px]" aria-hidden="true" />
+          {/* The design's cross is a small one: 9px arms at a 1.5px stroke. */}
+          <XIcon className="size-[13px]" strokeWidth={2.75} aria-hidden="true" />
         </DialogClose>
         <div className="absolute inset-x-0 bottom-3.5 flex justify-center">
           <div className="flex items-center gap-0.5 rounded-full bg-(--sb) p-1 text-[13px] font-semibold shadow-[0_0_0_1px_var(--sl),0_12px_26px_-12px_rgb(0_0_0/.35)] transition-colors duration-200">
@@ -213,8 +214,8 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
           ))}
         </div>
         <p className="px-[18px] pt-3 font-mono text-[12px] leading-[17px] text-muted-foreground">{caption}</p>
-        <pre tabIndex={0} aria-label={caption} className={cn("h-[118px] overflow-y-auto px-[18px] pt-1.5 pb-3 font-mono text-[12.5px] leading-[21px] break-all whitespace-pre-wrap text-muted-foreground [scrollbar-width:thin]", RING, "focus-visible:ring-inset")}>
-          {at === "svg" ? code || "…" : <Code text={code} />}
+        <pre tabIndex={0} aria-label={caption} className={cn("h-[126px] overflow-auto px-[18px] pt-1.5 pb-3 font-mono text-[12.5px] leading-[21px] text-muted-foreground [scrollbar-width:thin]", at === "svg" ? "break-all whitespace-pre-wrap" : "lgu-code whitespace-pre", RING, "focus-visible:ring-inset")}>
+          {at === "svg" ? code || "…" : <code className="block"><Code text={code} /></code>}
         </pre>
         <div className="flex flex-wrap gap-1.5 px-[7px] pb-[7px]">
           <button type="button" onClick={() => void copy()} disabled={at === "svg" && !code} className={cn(act, TINT, "flex-[1_1_120px] text-foreground hover:bg-accent dark:hover:bg-input")}>

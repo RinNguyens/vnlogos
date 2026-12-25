@@ -1,8 +1,10 @@
 // Docs: the npx CLI, components, the package, files, CDN and the shadcn registry. The text is
 // web/src/content/docs.html (and docs.vi.html), parsed at load into HTML and code blocks. The
 // {{START_*}} markers in "Getting started" are filled here with the sponsors' logos. Every topic is
-// on the one page, under its anchor; the side list finds a topic by its title or its words, and
-// "Getting started" opens with the quick start and closes with cards to the topics after it.
+// on the one page, under its anchor, and opens like a page of its own: a line saying where it is
+// ("Docs · Package · 7 / 23"), its title, its lead. The side list finds a topic by its title or its
+// words. The first topic's head is the page's own; it opens with the quick start and closes with
+// cards to the topics after it.
 import { createFileRoute } from "@tanstack/react-router"
 import { DocShell } from "@/components/text/doc-shell"
 import { Prose, insert, type Piece } from "@/components/text/prose"
@@ -89,14 +91,22 @@ function Docs() {
     agents: t("Teach your coding agent to use vnlogos", "Dạy agent lập trình dùng vnlogos"),
     mcp: t("For Claude Code, Cursor and Copilot", "Cho Claude Code, Cursor và Copilot"),
   }
+  // Where each topic stands: the docs' name, its group in the side list, its number of them all.
+  const order = d.groups.flatMap((g) => g.links.map((l) => ({ id: l.id, group: g.title })))
+  const kicker = (id?: string) => {
+    const i = order.findIndex((o) => o.id === id)
+    return i < 0 ? d.title : `${d.title} · ${order[i].group} · ${i + 1} / ${order.length}`
+  }
   // The quick start goes right under the title of the first topic, the cards at that topic's end.
   const first = d.heads[0]?.id, second = d.heads[1]?.id
   let parts: Piece[] = d.parts
   if (first) parts = insert(parts, new RegExp(`<h2 id="${first}"[^>]*>[\\s\\S]*?</h2>`), { t: "node", key: "quick-start", node: <QuickStart /> }, "after")
   if (second) parts = insert(parts, new RegExp(`<h2 id="${second}"`), { t: "node", key: "go-on", node: <GoOn links={NEXT.filter((id) => name.has(id)).map((id) => ({ id, name: name.get(id)!, desc: lines[id] }))} /> }, "before")
+  // Every topic after the first gets its line over the title; the first one's is the page's.
+  parts = parts.map((p) => (p.t === "html" ? { ...p, html: p.html.replace(/<h2 id="([^"]+)"/g, (m, id: string) => (id === first ? m : `<p class="doc-kicker">${esc(kicker(id))}</p>${m}`)) } : p))
   return (
     <DocShell
-      sideLabel={d.sideLabel} crumbs={d.crumbs} leads
+      sideLabel={d.sideLabel} kicker={kicker(first)} leads
       groups={d.groups.map((g) => ({ title: g.title, links: g.links.map((l) => ({ text: l.text, hash: l.id })) }))}
       search={{
         label: t("Search the docs", "Tìm trong tài liệu"), hay: d.hay,

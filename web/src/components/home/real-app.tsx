@@ -28,10 +28,10 @@ function Wheel({ rows, title, round, mark, delay, live, armed }: {
   const on = n + MARK - p
   return (
     <div className="w-full">
-      <p className="mb-2 px-3.5 text-[13px] font-semibold text-muted-foreground">{title}</p>
+      <p className="mb-2 px-3.5 text-[13px] leading-4 font-semibold text-muted-foreground">{title}</p>
       <div role="img" aria-label={`${title}: ${rows.map((r) => r.name).join(", ")}`} className="hp-wheel relative overflow-hidden" style={{ height: ROWS * ROW }}
         data-snap={go ? undefined : ""} onMouseEnter={() => hold(true)} onMouseLeave={() => hold(false)}>
-        <span aria-hidden="true" className="absolute inset-x-0 flex items-center justify-end rounded-2xl bg-(--hp-tint) px-3.5" style={{ top: MARK * ROW, height: ROW }}>{mark}</span>
+        <span aria-hidden="true" className="absolute inset-x-0 flex items-center justify-end rounded-[16px] bg-(--hp-tint) px-3.5" style={{ top: MARK * ROW, height: ROW }}>{mark}</span>
         <ul aria-hidden="true" className="hp-wheel-list relative" style={{ "--y": `${(p - n) * ROW}px` } as CSSProperties}>
           {[...rows, ...rows].map((r, i) => (
             <li key={i} data-on={i === on ? "" : undefined} className="flex items-center gap-3.5 px-3.5" style={{ height: ROW }}>
@@ -49,7 +49,7 @@ function Wheel({ rows, title, round, mark, delay, live, armed }: {
 function Phone({ children, caption, width }: { children: ReactNode; caption: ReactNode; width: string }) {
   return (
     <figure className="flex flex-col gap-3 rounded-[30px] bg-muted p-2 pb-3.5">
-      <div className="flex min-h-[316px] flex-1 items-center justify-center rounded-[23px] bg-card p-4 sm:p-6"><div className={cn("w-full", width)}>{children}</div></div>
+      <div className="flex min-h-[316px] flex-1 items-center justify-center rounded-[23px] bg-card p-6"><div className={cn("w-full", width)}>{children}</div></div>
       <figcaption className="px-3.5 text-center text-sm leading-5 font-medium text-pretty text-muted-foreground">{caption}</figcaption>
     </figure>
   )
@@ -66,10 +66,10 @@ export function RealApp({ picks }: { picks: Picks }) {
   const [armed, setArmed] = useState(false)
   useEffect(() => { if (close) setArmed(true) }, [close])
   return (
-    <Part aria-labelledby="app-title" gap="pt-14 md:pt-[104px]">
+    <Part aria-labelledby="app-title" gap="pt-11 md:pt-[104px]">
       <Head id="app-title" title={t("See it in a real app", "Nhìn thử trong app thật")} lead={t("Logos stay black and white until you need the colour.", "Logo đen trắng cho đến khi bạn cần đến màu.")} />
       <div ref={near}>
-        <div ref={ref} className="mx-auto mt-8 grid max-w-[920px] gap-3.5 md:mt-11 md:grid-cols-2">
+        <div ref={ref} className="mx-auto mt-11 grid max-w-[920px] gap-3.5 md:grid-cols-2">
           <Phone width="max-w-[300px]" caption={t(<>{num(banks.length, locale)} banks, with <SiteLink to={catHref("Banks")} className={more}>round marks</SiteLink> for pickers.</>, <>{num(banks.length, locale)} ngân hàng, có <SiteLink to={catHref("Banks")} className={more}>bản tròn</SiteLink> cho danh sách chọn.</>)}>
             <Wheel rows={picks.banks} title={t("Transfer to a bank", "Chuyển đến ngân hàng")} round mark={<CheckIcon className="size-[18px]" />} delay={BEAT / 3} live={live} armed={armed} />
           </Phone>

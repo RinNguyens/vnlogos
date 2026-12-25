@@ -2,6 +2,7 @@
 // button. No email carries it (worker/sponsor.js), so the pay and done pages show it for the buyer to keep.
 import { CheckIcon, CopyIcon } from "lucide-react"
 import { useState } from "react"
+import { FOCUS, PILL_ON_TRAY } from "@/components/site/page-kit"
 import { copyText } from "@/lib/actions"
 import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -18,17 +19,17 @@ export function KeepLink({ code, token, note, className, path = "sponsor/done/" 
     setTimeout(() => setDone(false), 1600)
   }
   return (
-    <div className={cn("grid gap-2 rounded-xl border border-dashed p-3 text-[13px]", className)}>
+    <div className={cn("grid gap-3 rounded-[19px] bg-well p-4 text-[13.5px] leading-5", className)}>
       <p className="text-muted-foreground">
         {note ?? t("This link is the key to your card: save it to edit the card or pick your logo later. No email is sent with it.",
           "Link này là chìa khoá của thẻ: lưu lại để sửa thẻ hoặc chọn logo sau. Không có email nào gửi kèm link này.")}
       </p>
       <div className="flex min-w-0 items-center gap-2">
         <input readOnly value={link} onFocus={(e) => e.currentTarget.select()} aria-label={t("Manage link", "Link quản lý")}
-          className="h-9 min-w-0 flex-1 rounded-lg border bg-muted/40 px-2.5 font-mono text-[12px] text-muted-foreground outline-none focus-visible:border-gold" />
+          className={cn("h-11 min-w-0 flex-1 rounded-[14px] bg-card px-3.5 font-mono text-[12px] text-muted-foreground", FOCUS)} />
         <button type="button" onClick={copy}
-          className="flex h-9 shrink-0 items-center gap-1.5 rounded-lg border px-3 font-medium transition-colors hover:border-gold">
-          {done ? <CheckIcon className="size-4 text-gold" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
+          className={cn(PILL_ON_TRAY, "shrink-0 px-4")}>
+          {done ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
           {done ? t("Copied", "Đã chép") : t("Copy link", "Chép link")}
         </button>
       </div>

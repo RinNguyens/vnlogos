@@ -135,7 +135,7 @@ export function startNinhBinh(host: HTMLElement): () => void {
     last = now;
     const a = yaw + drag + (calm ? 0 : Math.sin(t * 0.07) * 0.22);
     const ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const F = Math.max(w * 0.62, 270), DIST = 126, cx = w / 2, cy = h * (w < 600 ? 0.66 : 0.7);
+    const F = Math.max(w * 0.62, 270), DIST = 126, cx = w / 2, cy = h * (w < 600 ? 0.78 : 0.7);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const proj = (x, y, z) => {

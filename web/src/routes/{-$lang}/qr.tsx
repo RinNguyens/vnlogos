@@ -6,12 +6,12 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { DownloadIcon, LoaderCircleIcon, PrinterIcon, ShieldCheckIcon, UploadIcon } from "lucide-react"
 import { toast } from "sonner"
-import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { BankPicker } from "@/components/site/bank-picker"
 import { SiteLink } from "@/components/site/site-link"
-import { FRAME, SEC, Seg } from "@/components/logo/parts"
+import { CARD, NOTE, PAGE, PILL, PILL_INK, PILL_ON_TRAY, PageTop, SectionTop, TRAY, WELL } from "@/components/site/page-kit"
+import { Seg } from "@/components/logo/parts"
 import { count, fileText, saveFile } from "@/lib/actions"
 import { svgPng } from "@/lib/cutout"
 import { bankById, banks } from "@/lib/data"
@@ -119,43 +119,41 @@ function QrStand() {
   const print = () => { printStand(svg, paper); count("download", "qr-print") }
 
   return (
-    <main id="main" className={FRAME}>
-      <section aria-labelledby="h-qr" className="px-5 pt-14 pb-10 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("For shops, cafés and street stalls", "Cho quán, tiệm và gánh hàng")}</span>
-        <h1 id="h-qr" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
-          {t("Make a QR stand for your shop", "Tạo bảng QR chuyển khoản cho quán")}
-        </h1>
-        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
-          {t(
-            `Pick your bank from ${banks.length}, type the account number, and print a card customers scan with any banking app. Your bank's logo on top, and a frame drawn from your province's line icons, or red and gold for Tết.`,
-            `Chọn ngân hàng trong ${banks.length} ngân hàng, nhập số tài khoản, rồi in tấm bảng khách quét bằng app ngân hàng nào cũng được. Logo ngân hàng ở trên, viền vẽ từ line icon tỉnh bạn, hoặc đỏ vàng cho Tết.`,
-          )}
-        </p>
-      </section>
+    <main id="main" className={PAGE}>
+      <PageTop
+        id="h-qr" label={t("For shops, cafés and street stalls", "Cho quán, tiệm và gánh hàng")}
+        title={t("Make a QR stand for your shop", "Tạo bảng QR chuyển khoản cho quán")}
+        lead={<p>
+            {t(
+              `Pick your bank from ${banks.length}, type the account number, and print a card customers scan with any banking app. Your bank's logo on top, and a frame drawn from your province's line icons, or red and gold for Tết.`,
+              `Chọn ngân hàng trong ${banks.length} ngân hàng, nhập số tài khoản, rồi in tấm bảng khách quét bằng app ngân hàng nào cũng được. Logo ngân hàng ở trên, viền vẽ từ line icon tỉnh bạn, hoặc đỏ vàng cho Tết.`,
+            )}
+          </p>}
+      />
 
-      <section aria-label={t("Stand maker", "Trình tạo bảng QR")} className="grid gap-3.5 border-t px-4 py-8 sm:px-8 2xl:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+      <section aria-label={t("Stand maker", "Trình tạo bảng QR")} className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] max-md:mt-8">
         {/* Preview and downloads */}
-        <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card lg:sticky lg:top-[76px] lg:self-start">
-          <div className="lg-canvas relative flex items-center justify-center p-6 sm:p-8" data-bg="grid">
-            <div className="w-full max-w-[380px] overflow-hidden rounded-[10px] shadow-[0_18px_40px_-18px_rgba(0,0,0,.45)] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
+        <div className={cn(TRAY, "flex min-w-0 flex-col gap-2 lg:sticky lg:top-20 lg:self-start")}>
+          <div className="flex items-center justify-center p-5 sm:p-8">
+            <div className="w-full max-w-[380px] overflow-hidden rounded-[10px] [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
               style={{ aspectRatio: `${W} / ${H}` }} role="img" aria-label={t(`QR stand for ${bank.name}`, `Bảng QR ${bank.name}`)}
               dangerouslySetInnerHTML={{ __html: svg }} />
           </div>
-          <div className="grid gap-2.5 border-t px-4 py-3">
-            {!real && <p className="text-[13px] text-muted-foreground">{t("Type your account number to download or print.", "Nhập số tài khoản để tải hoặc in.")}</p>}
+          <div className={cn(CARD, "grid gap-3 p-3")}>
+            {!real && <p className="px-2 pt-1 text-[13.5px] leading-5 text-muted-foreground">{t("Type your account number to download or print.", "Nhập số tài khoản để tải hoặc in.")}</p>}
             <div className="flex flex-wrap items-center gap-2">
-              <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={!real || !svg} onClick={savePng}><DownloadIcon className="size-[15px]" /> PNG</Button>
-              <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={!real || !svg} onClick={saveSvg}><DownloadIcon className="size-[15px]" /> SVG</Button>
+              <button type="button" className={PILL} disabled={!real || !svg} onClick={savePng}><DownloadIcon aria-hidden="true" /> PNG</button>
+              <button type="button" className={PILL} disabled={!real || !svg} onClick={saveSvg}><DownloadIcon aria-hidden="true" /> SVG</button>
               <span className="flex flex-wrap items-center gap-2 sm:ml-auto">
                 <Seg<Paper> label={t("Paper", "Khổ giấy")} value={paper} onChange={setPaper} options={[["a6", "A6"], ["a5", "A5"], ["a4x4", t("4 on A4", "4 tấm A4")]]} />
-                <Button className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={!real || !svg} onClick={print}><PrinterIcon className="size-[15px]" /> {t("Print", "In")}</Button>
+                <button type="button" className={PILL_INK} disabled={!real || !svg} onClick={print}><PrinterIcon aria-hidden="true" /> {t("Print", "In")}</button>
               </span>
             </div>
           </div>
         </div>
 
         {/* Controls */}
-        <div className="flex min-w-0 flex-col gap-3">
+        <div className={cn(TRAY, "flex min-w-0 flex-col gap-2")}>
           <Panel title={t("Bank", "Ngân hàng")}>
             <BankPicker value={o.bank} onChange={(id) => setO((prev) => ({ ...prev, bank: id, logo: true }))} />
           </Panel>
@@ -163,7 +161,7 @@ function QrStand() {
             <div className="grid gap-2.5">
               <UploadQr onText={fromQr} />
               {o.raw && (
-                <div className="flex flex-wrap items-start gap-x-3 gap-y-1 rounded-lg bg-accent/60 p-3 text-[13px] leading-relaxed">
+                <div className={cn(WELL, "flex flex-wrap items-start gap-x-3 gap-y-1 px-4 py-3 text-[13.5px] leading-5")}>
                   <span className="min-w-0 flex-1 basis-[16em]">{t("Printing the QR you uploaded, exactly as it is. The fields below are only the words on the card.", "Đang in đúng mã QR bạn tải lên. Các ô bên dưới chỉ là chữ in trên bảng.")}</span>
                   <button type="button" className="underline underline-offset-3 hover:text-foreground" onClick={() => setO((prev) => ({ ...prev, raw: "", logo: true }))}>
                     {t("Use an account number instead", "Dùng số tài khoản thay thế")}
@@ -173,25 +171,25 @@ function QrStand() {
               <Field id="qr-account" label={t("Account number", "Số tài khoản")}
                 hint={o.account && !accountOk(o.account) && !o.raw ? t("4 to 19 letters or digits.", "Từ 4 đến 19 chữ số hoặc chữ cái.") : undefined}>
                 <Input id="qr-account" inputMode="numeric" autoComplete="off" value={o.account} maxLength={24} onChange={(e) => set("account", e.target.value)}
-                  placeholder="0123456789" aria-invalid={Boolean(o.account) && !accountOk(o.account) && !o.raw} className="h-10 font-mono text-[16px] tracking-wide" />
+                  placeholder="0123456789" aria-invalid={Boolean(o.account) && !accountOk(o.account) && !o.raw} className="h-11 font-mono text-[16px] tracking-wide" />
               </Field>
               <Field id="qr-holder" label={t("Account holder, as the bank shows it", "Tên chủ tài khoản, như ngân hàng hiện")}>
-                <Input id="qr-holder" autoComplete="off" value={o.holder} maxLength={50} onChange={(e) => set("holder", e.target.value)} placeholder="NGUYEN VAN A" className="h-10 text-[16px] uppercase" />
+                <Input id="qr-holder" autoComplete="off" value={o.holder} maxLength={50} onChange={(e) => set("holder", e.target.value)} placeholder="NGUYEN VAN A" className="h-11 text-[16px] uppercase" />
               </Field>
             </div>
           </Panel>
           <Panel title={t("On the card", "Trên bảng")}>
             <div className="grid gap-2.5">
               <Field id="qr-shop" label={t("Shop name", "Tên quán")}>
-                <Input id="qr-shop" value={o.shop} maxLength={40} onChange={(e) => set("shop", e.target.value)} placeholder={SAMPLE.shop} className="h-10 text-[16px]" />
+                <Input id="qr-shop" value={o.shop} maxLength={40} onChange={(e) => set("shop", e.target.value)} placeholder={SAMPLE.shop} className="h-11 text-[16px]" />
               </Field>
               <div className="grid gap-2.5 sm:grid-cols-2">
                 <Field id="qr-amount" label={t("Fixed amount, đồng (optional)", "Số tiền cố định, đồng (không bắt buộc)")}>
                   <Input id="qr-amount" inputMode="numeric" disabled={Boolean(o.raw)} value={o.amount ? o.amount.toLocaleString("vi-VN") : ""} onChange={(e) => set("amount", Math.min(999_999_999, Number(e.target.value.replace(/\D/g, "")) || 0))}
-                    placeholder={t("Customer types it", "Khách tự nhập")} className="h-10 font-mono text-[16px]" />
+                    placeholder={t("Customer types it", "Khách tự nhập")} className="h-11 font-mono text-[16px]" />
                 </Field>
                 <Field id="qr-note" label={t("Transfer note (optional)", "Nội dung chuyển khoản (không bắt buộc)")}>
-                  <Input id="qr-note" disabled={Boolean(o.raw)} value={o.note} maxLength={NOTE_MAX + 10} onChange={(e) => set("note", e.target.value)} placeholder={t("e.g. Ca phe", "vd. Ca phe")} className="h-10 text-[16px]" />
+                  <Input id="qr-note" disabled={Boolean(o.raw)} value={o.note} maxLength={NOTE_MAX + 10} onChange={(e) => set("note", e.target.value)} placeholder={t("e.g. Ca phe", "vd. Ca phe")} className="h-11 text-[16px]" />
                 </Field>
               </div>
               <Row label={t("Words", "Chữ")}><Seg<StandLang> label={t("Language on the card", "Ngôn ngữ trên bảng")} value={o.lang} onChange={(v) => set("lang", v)} options={[["vi", "Tiếng Việt"], ["both", t("+ English", "+ English")]]} /></Row>
@@ -204,52 +202,52 @@ function QrStand() {
               {o.look === "province" && (
                 <Row label={t("Province", "Tỉnh")}>
                   <select id="qr-province" value={o.province} onChange={(e) => set("province", e.target.value)} aria-label={t("Province for the frame", "Tỉnh cho viền")}
-                    className="h-9 max-w-[240px] rounded-lg border bg-background px-2.5 text-[16px] sm:text-[14px]">
+                    className="h-11 max-w-[240px] rounded-[14px] bg-muted px-3.5 text-[16px] font-medium outline-none focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm">
                     {PROVINCES.map((p) => <option key={p.id} value={p.id}>{p.name.replace(/ mới$/, "")}</option>)}
                   </select>
                 </Row>
               )}
               {o.raw && (
                 <Row label={t("Bank logo", "Logo")}>
-                  <label className="inline-flex items-center gap-2 text-[13px] text-muted-foreground">
+                  <label className="inline-flex min-h-11 items-center gap-2.5 text-sm">
                     <Switch id="qr-logo" checked={o.logo} onCheckedChange={(v) => set("logo", v)} />
                     {t(`Show ${bank.name}`, `Hiện ${bank.name}`)}
                   </label>
                 </Row>
               )}
               <Row label="vnlogos.com">
-                <label className="inline-flex items-center gap-2 text-[13px] text-muted-foreground">
+                <label className="inline-flex min-h-11 items-center gap-2.5 text-sm">
                   <Switch id="qr-credit" checked={o.credit} onCheckedChange={(v) => set("credit", v)} />
                   {t("Small credit in the corner", "Ghi nhỏ ở góc")}
                 </label>
               </Row>
             </div>
           </Panel>
-          <p className="flex gap-2 px-1 text-[13px] leading-relaxed text-muted-foreground">
+          <p className={cn(NOTE, "flex gap-2 px-4 pt-1.5 pb-2.5")}>
             <ShieldCheckIcon className="mt-0.5 size-4 flex-none" aria-hidden="true" />
             {t("Nothing you type leaves this page. It's kept in this browser so the card is still here next time.", "Những gì bạn nhập không rời khỏi trang này. Trình duyệt nhớ lại để lần sau bảng vẫn còn đây.")}
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="h-check" className={SEC}>
-        <h2 id="h-check" className="text-[clamp(24px,3vw,32px)] font-semibold tracking-tight">{t("Scan it before you print", "Quét thử trước khi in")}</h2>
-        <ol className="mt-5 grid max-w-[60em] gap-3 sm:grid-cols-3">
+      <section aria-labelledby="h-check">
+        <SectionTop id="h-check" title={t("Scan it before you print", "Quét thử trước khi in")} />
+        <ol className={cn(TRAY, "grid gap-2 sm:grid-cols-3")}>
           {[
             t("Open your own banking app and scan the card on screen.", "Mở app ngân hàng của bạn và quét bảng trên màn hình."),
             t("Check the bank, the account number and the name the app shows.", "Xem app hiện đúng ngân hàng, số tài khoản và tên chủ tài khoản."),
             t("Print, and stick it where customers pay. A copy shop prints 4 on A4 for a few thousand đồng.", "In ra và đặt ở chỗ khách trả tiền. Tiệm photo in 4 tấm trên A4 chỉ vài nghìn đồng."),
           ].map((s, i) => (
-            <li key={i} className="flex gap-3 rounded-xl border bg-card p-4 text-[14.5px] leading-relaxed">
-              <span className="grid size-6 flex-none place-items-center rounded-full bg-foreground text-[12px] font-semibold text-background">{i + 1}</span>{s}
+            <li key={i} className={cn(CARD, "flex flex-col gap-4 p-5 text-[15px] leading-6 text-pretty")}>
+              <span className="grid size-8 flex-none place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground tabular-nums">{i + 1}</span>{s}
             </li>
           ))}
         </ol>
-        <p className="mt-6 max-w-[42em] text-[14.5px] text-muted-foreground">
+        <p className="mt-5 max-w-[68ch] text-[15px] leading-6 text-pretty text-muted-foreground">
           {t(<>The code is a standard VietQR transfer code, so every Vietnamese banking app reads it. Want more for Tết? The <SiteLink to="tet/" className="underline underline-offset-3">Tết Đinh Mùi pack</SiteLink> has the full-colour art.</>,
             <>Mã là mã VietQR chuyển khoản chuẩn, app ngân hàng Việt Nam nào cũng đọc được. Muốn đẹp hơn cho Tết? <SiteLink to="tet/" className="underline underline-offset-3">Bộ Tết Đinh Mùi</SiteLink> có tranh màu đầy đủ.</>)}
         </p>
-        <p className="mt-3 max-w-[42em] text-[13px] text-muted-foreground">
+        <p className={cn(NOTE, "mt-3 max-w-[68ch]")}>
           {t(<>Bank names and logos belong to the banks. Use your own bank's logo, for your own account. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Trademark notes</SiteLink>.</>,
             <>Tên và logo ngân hàng thuộc về ngân hàng. Chỉ dùng logo ngân hàng của bạn, cho tài khoản của bạn. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Ghi chú về nhãn hiệu</SiteLink>.</>)}
         </p>
@@ -281,8 +279,8 @@ function printStand(svg: string, paper: Paper) {
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border bg-card p-4">
-      <h2 className="mb-3 font-mono text-xs text-muted-foreground">{title}</h2>
+    <div className={cn(CARD, "p-5")}>
+      <h2 className="mb-3.5 text-[15px] leading-5 font-semibold">{title}</h2>
       {children}
     </div>
   )
@@ -290,8 +288,8 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1.5">
-      <span className="w-[84px] flex-none text-[12.5px] text-muted-foreground">{label}</span>
+    <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1.5">
+      <span className="w-[84px] flex-none text-[13.5px] text-muted-foreground">{label}</span>
       {children}
     </div>
   )
@@ -300,9 +298,9 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 function Field({ id, label, hint, children }: { id: string; label: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={id} className="text-[12.5px] text-muted-foreground">{label}</label>
+      <label htmlFor={id} className="text-[13.5px] leading-5 text-muted-foreground">{label}</label>
       {children}
-      {hint && <p className="text-[12.5px] text-destructive">{hint}</p>}
+      {hint && <p className="text-[13px] leading-5 text-destructive">{hint}</p>}
     </div>
   )
 }
@@ -343,15 +341,15 @@ function UploadQr({ onText }: { onText: (text: string) => void }) {
   return (
     <div onDragOver={(e) => { e.preventDefault(); setOver(true) }} onDragLeave={() => setOver(false)}
       onDrop={(e) => { e.preventDefault(); setOver(false); void read(e.dataTransfer.files[0]) }}
-      className={cn("rounded-lg border border-dashed p-3 transition-colors", over && "border-foreground bg-accent")}>
+      className={cn(WELL, "p-2.5 transition-[background-color,box-shadow]", over && "bg-accent shadow-[inset_0_0_0_2px_var(--foreground)]")}>
       <input ref={input} id="qr-upload" type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true"
         onChange={(e) => { void read(e.target.files?.[0]); e.target.value = "" }} />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Button type="button" variant="outline" className="h-9 gap-2 text-[13px]" disabled={busy} onClick={() => input.current?.click()}>
+        <button type="button" className={PILL_ON_TRAY} disabled={busy} onClick={() => input.current?.click()}>
           {busy ? <LoaderCircleIcon className="size-4 animate-spin" /> : <UploadIcon className="size-4" />}
           {t("Upload your QR", "Tải ảnh QR lên")}
-        </Button>
-        <span className="min-w-0 flex-1 basis-[14em] text-[12.5px] leading-snug text-muted-foreground">
+        </button>
+        <span className="min-w-0 flex-1 basis-[14em] text-[13px] leading-[19px] text-muted-foreground">
           {t("A screenshot of the QR in your bank app fills this in. You can drop or paste it too.", "Ảnh chụp mã QR trong app ngân hàng sẽ tự điền các ô. Kéo thả hoặc dán ảnh cũng được.")}
         </span>
       </div>

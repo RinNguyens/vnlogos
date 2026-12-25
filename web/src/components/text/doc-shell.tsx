@@ -1,10 +1,10 @@
 // The layout of Docs and the text pages: a side tray (a search field on Docs, then the links in
-// their groups, scrolling inside itself and pinned beside the page) and the page. The section in
-// view is marked aria-current="location" and kept in sight in the list. Under 861px the links are
-// one strip pinned under the header, scrolled sideways.
+// their groups, scrolling inside itself and pinned beside the page) and the page, which opens with
+// a small line saying where you are, the title and the intro. The section in view is marked
+// aria-current="location" and kept in sight in the list. Under 861px the links are one strip pinned
+// under the header, scrolled sideways.
 import { SearchIcon } from "lucide-react"
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb"
 import { SiteLink } from "@/components/site/site-link"
 import { fold } from "@/lib/data"
 import { cn } from "@/lib/utils"
@@ -36,18 +36,30 @@ export function useCurrent(ids: string[]) {
 }
 
 // A row of the list: the white pill is the page you are on, or the section in view.
-const linkCls = "block rounded-xl px-2.5 py-[7.5px] text-[13.5px] leading-[19px] font-semibold text-muted-foreground no-underline outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset max-[860px]:flex max-[860px]:min-h-10 max-[860px]:shrink-0 max-[860px]:items-center max-[860px]:whitespace-nowrap [&[aria-current]]:bg-card [&[aria-current]]:text-foreground"
+const linkCls = "block rounded-[12px] px-2.5 py-[7.5px] text-[13.5px] leading-[19px] font-semibold text-muted-foreground no-underline outline-none transition-colors hover:bg-well hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset max-[860px]:flex max-[860px]:min-h-10 max-[860px]:shrink-0 max-[860px]:items-center max-[860px]:whitespace-nowrap [&[aria-current]]:bg-card [&[aria-current]]:text-foreground"
 
-export function DocShell({ sideLabel, groups, search, crumbs, title, intro, updated, leads, children }: {
+export function DocShell({ sideLabel, groups, search, kicker, title, intro, updated, leads, children }: {
   sideLabel: string; groups: SideGroup[]; search?: SideSearch
-  crumbs: string; title: string; intro: ReactNode; updated?: ReactNode
-  /** The first paragraph under each h2 reads as a lead (Docs). */
+  /** The small line over the title: where the page is ("Docs · Getting started · 1 / 23"). */
+  kicker: string; title: string; intro: ReactNode; updated?: ReactNode
+  /** Docs: every h2 is a topic with a head of its own, and the page's head stands for the first one. */
   leads?: boolean; children: ReactNode
 }) {
   const ids = useMemo(() => groups.flatMap((g) => g.links.flatMap((l) => (l.hash ? [l.hash] : []))), [groups])
   const current = useCurrent(ids)
   const [q, setQ] = useState("")
   const list = useRef<HTMLDivElement>(null)
+  // On a small screen the field and the strip are one tray until the strip pins under the header
+  // and the field scrolls away behind it: from then on the strip is a tray of its own.
+  const field = useRef<HTMLDivElement>(null)
+  const [alone, setAlone] = useState(false)
+  useEffect(() => {
+    const el = field.current
+    if (!el) return
+    const io = new IntersectionObserver(([e]) => setAlone(!e.isIntersecting), { rootMargin: "-72px 0px 0px 0px" })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
 
   // The words typed, each of which a topic must hold in its title or its text; a topic whose title
   // holds them all comes first in its group.
@@ -95,23 +107,28 @@ export function DocShell({ sideLabel, groups, search, crumbs, title, intro, upda
 
   return (
     <div className="mx-auto max-w-frame px-4 font-medium sm:px-6 2xl:px-12">
-      <div className="mx-auto max-w-[1216px] items-start gap-11 pt-5 pb-24 min-[861px]:flex min-[861px]:pt-10">
+      <div className="mx-auto max-w-[1216px] items-start gap-11 pt-[30px] pb-[72px] min-[861px]:flex">
         {/* On a small screen the two wrappers step aside (display: contents), so the strip can pin to the page itself. */}
-        <div className="contents min-[861px]:sticky min-[861px]:top-[76px] min-[861px]:block min-[861px]:w-[228px] min-[861px]:shrink-0">
-          <div className="contents rounded-[22px] bg-muted min-[861px]:block">
+        <div className="contents min-[861px]:sticky min-[861px]:top-[76px] min-[861px]:block min-[861px]:w-[230px] min-[861px]:shrink-0">
+          {/* flow-root: the field's margin stays inside the tray, so a white cap never touches the tray's edge. */}
+          <div className="contents rounded-[22px] bg-muted min-[861px]:flow-root">
             {search && (
-              <label className="flex h-11 items-center gap-[9px] rounded-[22px] bg-card px-3.5 text-muted-foreground focus-within:relative focus-within:z-10 focus-within:shadow-[inset_0_0_0_2px_var(--foreground)]">
-                <SearchIcon className="size-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">{search.label}</span>
-                <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder={search.label} autoComplete="off" spellCheck={false}
-                  className="h-10 min-w-0 flex-1 border-0 bg-transparent text-sm font-medium text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:grayscale" />
-              </label>
+              <div ref={field} className="px-[5px] pt-[5px] max-[860px]:relative max-[860px]:z-[31] max-[860px]:-mb-2 max-[860px]:rounded-t-[22px] max-[860px]:bg-muted">
+                <label className="flex h-10 items-center gap-[9px] rounded-[17px] bg-card px-3 text-muted-foreground focus-within:relative focus-within:z-10 focus-within:shadow-[inset_0_0_0_2px_var(--foreground)]">
+                  <SearchIcon className="size-4 shrink-0" aria-hidden="true" />
+                  <span className="sr-only">{search.label}</span>
+                  <input type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey} placeholder={search.label} autoComplete="off" spellCheck={false}
+                    className="h-10 min-w-0 flex-1 border-0 bg-transparent px-0.5 text-sm font-medium text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:grayscale" />
+                </label>
+              </div>
             )}
             <nav id="side" aria-label={sideLabel}
-              className="max-[860px]:sticky max-[860px]:top-16 max-[860px]:z-30 max-[860px]:-mx-4 max-[860px]:bg-background/85 max-[860px]:px-4 max-[860px]:py-2 max-[860px]:backdrop-blur-xl max-[860px]:backdrop-saturate-150 sm:max-[860px]:-mx-6 sm:max-[860px]:px-6">
+              className={cn(!search && "max-[860px]:-mt-2", "max-[860px]:sticky max-[860px]:top-16 max-[860px]:z-30 max-[860px]:-mx-4 max-[860px]:bg-background/85 max-[860px]:px-4 max-[860px]:py-2 max-[860px]:backdrop-blur-xl max-[860px]:backdrop-saturate-150 sm:max-[860px]:-mx-6 sm:max-[860px]:px-6")}>
+              {/* The list is as tall as the first screen leaves it under the field, and no taller than the canvas draws it. */}
               <div ref={list}
-                className={cn("doc-side-list relative overflow-auto max-[860px]:flex max-[860px]:gap-1 max-[860px]:rounded-[22px] max-[860px]:bg-muted max-[860px]:p-[5px] min-[861px]:px-[5px] min-[861px]:pb-[5px]",
-                  search ? "min-[861px]:max-h-[calc(100vh-136px)] min-[861px]:rounded-b-[22px]" : "min-[861px]:max-h-[calc(100vh-92px)] min-[861px]:rounded-[22px]")}>
+                className={cn("doc-side-list relative overflow-auto rounded-b-[22px] max-[860px]:flex max-[860px]:gap-1 max-[860px]:bg-muted max-[860px]:p-[5px] max-[860px]:transition-[border-radius] min-[861px]:px-[5px] min-[861px]:pb-[5px]",
+                  search ? "min-[861px]:max-h-[min(100vh-171px,721px)]" : "rounded-t-[22px] min-[861px]:max-h-[min(100vh-126px,766px)]",
+                  alone && "max-[860px]:rounded-t-[22px]")}>
                 {shown.map((g) => (
                   <div key={g.title} role="group" aria-label={g.title} className={g.wide ? "max-[860px]:hidden" : "max-[860px]:contents"}>
                     <div className="sticky top-0 z-[1] bg-muted px-2.5 pt-3 pb-[5px] text-xs leading-4 font-semibold text-muted-foreground max-[860px]:hidden">{g.title}</div>
@@ -124,18 +141,13 @@ export function DocShell({ sideLabel, groups, search, crumbs, title, intro, upda
           </div>
         </div>
 
-        <main id="main" className="doc min-w-0 flex-1 max-[860px]:mt-5">
-          <Breadcrumb aria-label={crumbs}>
-            <BreadcrumbList className="gap-1.5 text-[13.5px] leading-5 font-semibold sm:gap-1.5">
-              <BreadcrumbItem><BreadcrumbLink asChild><SiteLink to="">vnlogos</SiteLink></BreadcrumbLink></BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem><BreadcrumbPage className="font-semibold">{title}</BreadcrumbPage></BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
+        <main id="main" className="doc min-w-0 flex-1 max-[860px]:mt-4">
+          <p className="text-[13.5px] leading-5 font-semibold text-muted-foreground">{kicker}</p>
           <h1 className="mt-1 text-[34px] leading-[1.1] font-bold tracking-[-1.4px] text-balance min-[861px]:text-[46px]">{title}</h1>
           <p className="doc-intro mt-3.5 max-w-[68ch] text-lg leading-[29px] text-pretty text-muted-foreground">{intro}</p>
-          {updated && <p className="mt-2.5 font-mono text-xs font-normal text-muted-foreground">{updated}</p>}
-          <div className={cn("mt-9 min-[861px]:mt-11", leads && "doc-leads")}>{children}</div>
+          {updated && <p className="mt-2.5 font-mono text-xs text-muted-foreground">{updated}</p>}
+          {/* Docs go straight on to the quick start; a text page leaves a section's gap before its first heading. */}
+          <div className={leads ? "doc-leads mt-[26px]" : "mt-9 min-[861px]:mt-11"}>{children}</div>
         </main>
       </div>
     </div>

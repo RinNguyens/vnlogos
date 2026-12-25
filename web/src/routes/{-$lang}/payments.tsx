@@ -5,13 +5,13 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowLeftIcon, ArrowRightIcon, CodeXmlIcon, CopyIcon, DownloadIcon, LinkIcon, PlusIcon, SearchIcon, XIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { Input } from "@/components/ui/input"
 import { CodeTabs } from "@/components/site/code"
 import { ItemIcon } from "@/components/site/palette"
 import { SiteLink } from "@/components/site/site-link"
-import { FRAME, SEC, Seg } from "@/components/logo/parts"
+import { CARD, NOTE, PAGE, PILL, PILL_INK, PageTop, SectionTop, TRAY } from "@/components/site/page-kit"
+import { Seg } from "@/components/logo/parts"
 import { copyText, fileText, saveFile } from "@/lib/actions"
 import { svgPng } from "@/lib/cutout"
 import { SITE, bankById, banks, brandById, items, search, type Item } from "@/lib/data"
@@ -117,56 +117,56 @@ function Payments() {
   const copyLink = () => copyText(location.href, t("Copied the link to this strip", "Đã chép link dải này"), fail, ["copy-url", "payments"])
 
   return (
-    <main id="main" className={FRAME}>
-      <section aria-labelledby="h-pay" className="px-5 pt-14 pb-10 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("For checkout pages, receipts and shop windows", "Cho trang checkout, hoá đơn và quầy thu ngân")}</span>
-        <h1 id="h-pay" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
-          {t("Make a payment logo strip", "Tạo dải logo thanh toán")}
-        </h1>
-        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
-          {t(
-            `Pick the e-wallets, cards and banks you take, from ${banks.length} Vietnamese banks, MoMo, ZaloPay, VNPAY, Visa, Mastercard and more. Set the size and look, then download an SVG or PNG, or copy the HTML or React code.`,
-            `Chọn ví điện tử, thẻ và ngân hàng bạn nhận, từ ${banks.length} ngân hàng Việt Nam, MoMo, ZaloPay, VNPAY, Visa, Mastercard và nhiều hơn nữa. Chỉnh cỡ và kiểu, rồi tải SVG, PNG hoặc chép code HTML, React.`,
-          )}
-        </p>
-        <p className="mt-3 text-[14.5px] text-muted-foreground">
-          {t(<>Need a QR code customers scan at the counter? <SiteLink to="qr/" className="underline underline-offset-3">Make a shop QR stand</SiteLink>. For Tết, there's a <SiteLink to="lucky-money/" className="underline underline-offset-3">lì xì card with your QR</SiteLink>.</>,
-            <>Cần mã QR cho khách quét ở quầy? <SiteLink to="qr/" className="underline underline-offset-3">Tạo bảng QR cho quán</SiteLink>. Dịp Tết thì có <SiteLink to="lucky-money/" className="underline underline-offset-3">thiệp lì xì kèm mã QR</SiteLink>.</>)}
-        </p>
-      </section>
+    <main id="main" className={PAGE}>
+      <PageTop
+        id="h-pay" label={t("For checkout pages, receipts and shop windows", "Cho trang checkout, hoá đơn và quầy thu ngân")}
+        title={t("Make a payment logo strip", "Tạo dải logo thanh toán")}
+        lead={<>
+          <p>
+            {t(
+              `Pick the e-wallets, cards and banks you take, from ${banks.length} Vietnamese banks, MoMo, ZaloPay, VNPAY, Visa, Mastercard and more. Set the size and look, then download an SVG or PNG, or copy the HTML or React code.`,
+              `Chọn ví điện tử, thẻ và ngân hàng bạn nhận, từ ${banks.length} ngân hàng Việt Nam, MoMo, ZaloPay, VNPAY, Visa, Mastercard và nhiều hơn nữa. Chỉnh cỡ và kiểu, rồi tải SVG, PNG hoặc chép code HTML, React.`,
+            )}
+          </p>
+          <p className="mt-3 text-[15px] leading-6">
+            {t(<>Need a QR code customers scan at the counter? <SiteLink to="qr/" className="underline underline-offset-3">Make a shop QR stand</SiteLink>. For Tết, there's a <SiteLink to="lucky-money/" className="underline underline-offset-3">lì xì card with your QR</SiteLink>.</>,
+              <>Cần mã QR cho khách quét ở quầy? <SiteLink to="qr/" className="underline underline-offset-3">Tạo bảng QR cho quán</SiteLink>. Dịp Tết thì có <SiteLink to="lucky-money/" className="underline underline-offset-3">thiệp lì xì kèm mã QR</SiteLink>.</>)}
+          </p>
+        </>}
+      />
 
-      <section aria-label={t("Strip maker", "Trình tạo dải")} className="grid gap-3.5 border-t px-4 py-8 sm:px-8 2xl:px-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      <section aria-label={t("Strip maker", "Trình tạo dải")} className="mt-10 grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] max-md:mt-8">
         {/* Preview and downloads */}
-        <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card lg:sticky lg:top-[76px] lg:self-start">
-          <div className="lg-canvas relative flex min-h-[260px] flex-1 items-center justify-center p-6 pt-14 sm:min-h-[380px] sm:p-10 sm:pt-14" data-bg={o.bg === "dark" ? "dark" : "grid"}>
-            <div className="absolute top-3 left-3 rounded-[11px] bg-background/80 backdrop-blur-md">
+        <div className={cn(TRAY, "flex min-w-0 flex-col gap-2 lg:sticky lg:top-20 lg:self-start")}>
+          <div className="lg-canvas relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden rounded-[27px] p-6 pt-20 sm:min-h-[380px] sm:p-10 sm:pt-20" data-bg={o.bg === "dark" ? "dark" : "grid"}>
+            <div className="absolute top-3 left-3">
               <Seg<number> mono label={t("Preview zoom", "Phóng preview")} value={zoom} onChange={setZoom} options={[[1, "1×"], [2, "2×"]]} />
             </div>
+            <span className="absolute top-3 right-3 flex h-11 items-center rounded-full bg-muted px-4 text-[13.5px] font-semibold whitespace-nowrap text-muted-foreground tabular-nums">{L.w} × {L.h}</span>
             {empty
-              ? <p className="text-sm text-muted-foreground">{t("Add a logo to start.", "Thêm một logo để bắt đầu.")}</p>
+              ? <p className="rounded-full bg-muted px-4 py-2 text-sm text-foreground">{t("Add a logo to start.", "Thêm một logo để bắt đầu.")}</p>
               : <div className="max-w-full [&>svg]:h-auto [&>svg]:max-w-full" style={{ width: L.w * zoom }} dangerouslySetInnerHTML={{ __html: preview.replace(/ width="\d+" height="\d+"/, ` width="${L.w * zoom}" height="${L.h * zoom}"`) }} />}
           </div>
-          <div className="flex flex-wrap items-center gap-2 border-t px-4 py-3">
-            <span className="mr-1 font-mono text-xs text-muted-foreground tabular-nums">{L.w} × {L.h}</span>
-            <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={saveSvgFile}><DownloadIcon className="size-[15px]" /> SVG</Button>
-            <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={savePngFile}><DownloadIcon className="size-[15px]" /> PNG @3x</Button>
-            <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={copySvgText}><CopyIcon className="size-[15px]" /> {t("Copy SVG", "Chép SVG")}</Button>
-            <Button variant="outline" className="h-[34px] gap-[7px] px-3 text-[13px]" disabled={empty} onClick={copyEmbed}><CodeXmlIcon className="size-[15px]" /> {t("Copy embed", "Chép mã nhúng")}</Button>
-            <Button variant="ghost" className="h-[34px] sm:ml-auto gap-[7px] px-3 text-[13px]" onClick={copyLink}><LinkIcon className="size-[15px]" /> {t("Copy link", "Chép link")}</Button>
+          <div className={cn(CARD, "flex flex-wrap items-center gap-2 p-3")}>
+            <button type="button" className={PILL_INK} disabled={empty} onClick={saveSvgFile}><DownloadIcon aria-hidden="true" /> SVG</button>
+            <button type="button" className={PILL} disabled={empty} onClick={savePngFile}><DownloadIcon aria-hidden="true" /> PNG @3x</button>
+            <button type="button" className={PILL} disabled={empty} onClick={copySvgText}><CopyIcon aria-hidden="true" /> {t("Copy SVG", "Chép SVG")}</button>
+            <button type="button" className={PILL} disabled={empty} onClick={copyEmbed}><CodeXmlIcon aria-hidden="true" /> {t("Copy embed", "Chép mã nhúng")}</button>
+            <button type="button" className={PILL} onClick={copyLink}><LinkIcon aria-hidden="true" /> {t("Copy link", "Chép link")}</button>
           </div>
         </div>
 
         {/* Controls */}
-        <div className="flex min-w-0 flex-col gap-3">
+        <div className={cn(TRAY, "flex min-w-0 flex-col gap-2")}>
           <Panel title={t("Start from", "Bắt đầu từ")}>
             <div className="flex flex-wrap gap-1.5">
               {PRESETS.map((p) => (
-                <Button key={p.key} variant="outline" size="sm" className="h-7 rounded-full px-3 text-[12.5px]" onClick={() => setIds(p.ids.filter(known))}>{t(p.en, p.vi)}</Button>
+                <button key={p.key} type="button" className={cn(PILL, "px-4 text-sm")} onClick={() => setIds(p.ids.filter(known))}>{t(p.en, p.vi)}</button>
               ))}
             </div>
           </Panel>
           <Panel title={t(`In the strip (${parts.length})`, `Trong dải (${parts.length})`)} action={parts.length > 0 && (
-            <button type="button" className="text-xs text-muted-foreground underline-offset-3 hover:text-foreground hover:underline" onClick={() => setIds([])}>{t("Clear", "Xoá hết")}</button>
+            <button type="button" className="relative rounded-full px-2 text-[13.5px] leading-5 text-muted-foreground outline-none after:absolute after:-inset-3 hover:text-foreground hover:underline hover:underline-offset-3 focus-visible:ring-3 focus-visible:ring-ring/50" onClick={() => setIds([])}>{t("Clear", "Xoá hết")}</button>
           )}>
             <Picked parts={parts} move={move} remove={remove} />
             <Adder picked={ids} add={add} />
@@ -182,18 +182,18 @@ function Payments() {
               <Row label={t("Align", "Căn")}><Seg<StripAlign> label={t("Align", "Căn")} value={o.align} onChange={(v) => set("align", v)} options={[["center", t("Centre", "Giữa")], ["start", t("Left", "Trái")]]} /></Row>
               <Row label={t("Title", "Tiêu đề")}>
                 <Input value={o.title} maxLength={MAX_TITLE} onChange={(e) => set("title", e.target.value.replace(CONTROL, ""))} placeholder={t("We accept", "Chấp nhận thanh toán")}
-                  aria-label={t("Title above the logos", "Tiêu đề trên dải logo")} className="h-8 max-w-[260px] text-[13px]" />
+                  aria-label={t("Title above the logos", "Tiêu đề trên dải logo")} className="h-11 max-w-[260px]" />
               </Row>
             </div>
           </Panel>
         </div>
       </section>
 
-      <section aria-labelledby="h-code" className={SEC}>
-        <h2 id="h-code" className="text-[clamp(24px,3vw,32px)] font-semibold tracking-tight">{t("Put it in your site", "Gắn vào trang của bạn")}</h2>
-        <div id="embed" className="mt-6 scroll-mt-24">
-          <h3 className="text-[18px] font-semibold tracking-tight">{t("Embed it as one image", "Nhúng thành một ảnh")}</h3>
-          <p className="mt-2 mb-4 max-w-[38em] text-[15px] text-muted-foreground">
+      <section aria-labelledby="h-code">
+        <SectionTop id="h-code" title={t("Put it in your site", "Gắn vào trang của bạn")} />
+        <div id="embed" className="scroll-mt-24">
+          <h3 className="text-xl leading-7 font-bold tracking-[-.4px]">{t("Embed it as one image", "Nhúng thành một ảnh")}</h3>
+          <p className="mt-1.5 mb-4 max-w-[68ch] text-[15px] leading-6 text-pretty text-muted-foreground">
             {t("No package to install and no files to upload: one image address draws this strip, with every logo inside the image. It suits shop builders that take a bit of HTML, like Haravan, Sapo, WordPress and Shopify. Change the strip above and the code follows.",
               "Không cần cài gói hay tải file lên: một địa chỉ ảnh vẽ đúng dải này, logo nằm sẵn trong ảnh. Hợp với các nền tảng làm shop nhận một đoạn HTML như Haravan, Sapo, WordPress, Shopify. Sửa dải ở trên thì code đổi theo.")}
           </p>
@@ -204,13 +204,13 @@ function Payments() {
             { tab: "Markdown", code: embed.md, plain: true, note: t("For a README, a forum post, Notion or anything else that takes Markdown.", "Cho README, bài đăng diễn đàn, Notion hay bất cứ chỗ nào nhận Markdown.") },
           ]} />}
         </div>
-        <h3 className="mt-10 text-[18px] font-semibold tracking-tight">{t("Or build it from the files", "Hoặc dựng từ file logo")}</h3>
-        <p className="mt-2 mb-4 max-w-[38em] text-[15px] text-muted-foreground">
+        <h3 className="mt-10 text-xl leading-7 font-bold tracking-[-.4px]">{t("Or build it from the files", "Hoặc dựng từ file logo")}</h3>
+        <p className="mt-1.5 mb-4 max-w-[68ch] text-[15px] leading-6 text-pretty text-muted-foreground">
           {t(<>The HTML loads the files from the jsDelivr CDN. The React code uses the <code className="font-mono text-[0.9em]">vnlogos</code> package, so the logos ship with your app (<SiteLink to="docs/#components" className="underline underline-offset-3">components</SiteLink>).</>,
             <>Code HTML lấy file từ CDN jsDelivr. Code React dùng gói <code className="font-mono text-[0.9em]">vnlogos</code>, logo đi kèm app của bạn (<SiteLink to="docs/#components" className="underline underline-offset-3">component</SiteLink>).</>)}
         </p>
         {empty ? null : <CodeTabs panes={[{ tab: "HTML", code: html }, { tab: "React", code: react }]} className="[&>pre]:max-h-[420px]" />}
-        <p className="mt-5 max-w-[42em] text-[13px] text-muted-foreground">
+        <p className={cn(NOTE, "mt-3 max-w-[68ch]")}>
           {t(<>Bank, wallet and card names and logos belong to their owners. Show them only for the payment methods you really take. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Trademark notes</SiteLink>.</>,
             <>Tên và logo ngân hàng, ví, thẻ thuộc về chủ sở hữu. Chỉ hiện các phương thức bạn thật sự nhận. <SiteLink to="legal/#trademarks" className="underline underline-offset-3">Ghi chú về nhãn hiệu</SiteLink>.</>)}
         </p>
@@ -221,9 +221,9 @@ function Payments() {
 
 function Panel({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border bg-card p-4">
-      <div className="mb-3 flex items-center gap-2">
-        <h2 className="font-mono text-xs text-muted-foreground">{title}</h2>
+    <div className={cn(CARD, "p-5")}>
+      <div className="mb-3.5 flex items-center gap-2">
+        <h2 className="text-[15px] leading-5 font-semibold">{title}</h2>
         <span className="ml-auto">{action}</span>
       </div>
       {children}
@@ -233,8 +233,8 @@ function Panel({ title, action, children }: { title: string; action?: React.Reac
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-8 flex-wrap items-center gap-x-3 gap-y-1.5">
-      <span className="w-[68px] flex-none text-[12.5px] text-muted-foreground">{label}</span>
+    <div className="flex min-h-11 flex-wrap items-center gap-x-3 gap-y-1.5">
+      <span className="w-[68px] flex-none text-[13.5px] text-muted-foreground">{label}</span>
       {children}
     </div>
   )
@@ -244,13 +244,13 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 function Picked({ parts, move, remove }: { parts: Part[]; move: (i: number, by: number) => void; remove: (id: string) => void }) {
   const t = useT()
   if (!parts.length) return <p className="mb-3 text-[13px] text-muted-foreground">{t("Nothing yet. Pick a set above or search below.", "Chưa có gì. Chọn một bộ ở trên hoặc tìm bên dưới.")}</p>
-  const btn = "inline-grid size-6 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-30 [&_svg]:size-3.5"
+  const btn = "inline-grid size-9 flex-none place-items-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-30 [&_svg]:size-4"
   return (
-    <ol className="mb-3 grid max-h-[244px] gap-1 overflow-y-auto pr-1" aria-label={t("Logos in the strip", "Logo trong dải")}>
+    <ol className="mb-3 grid max-h-[284px] gap-1 overflow-y-auto rounded-[14px] [scrollbar-width:thin]" aria-label={t("Logos in the strip", "Logo trong dải")}>
       {parts.map((p, i) => (
-        <li key={p.id} className="flex items-center gap-2 rounded-lg border bg-background/40 py-1 pr-1 pl-1.5">
+        <li key={p.id} className="flex h-11 items-center gap-2 rounded-[14px] bg-well pr-1 pl-2">
           <Thumb part={p} />
-          <span className="min-w-0 flex-1 truncate text-[13px]">{p.name}</span>
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold">{p.name}</span>
           <button type="button" className={btn} disabled={i === 0} onClick={() => move(i, -1)} aria-label={t(`Move ${p.name} left`, `Đưa ${p.name} sang trái`)}><ArrowLeftIcon /></button>
           <button type="button" className={btn} disabled={i === parts.length - 1} onClick={() => move(i, 1)} aria-label={t(`Move ${p.name} right`, `Đưa ${p.name} sang phải`)}><ArrowRightIcon /></button>
           <button type="button" className={btn} onClick={() => remove(p.id)} aria-label={t(`Remove ${p.name}`, `Bỏ ${p.name}`)}><XIcon /></button>
@@ -279,8 +279,8 @@ function Adder({ picked, add }: { picked: string[]; add: (id: string) => void })
   const pick = (id: string) => { add(id); setQ(""); input.current?.focus() }
   return (
     <div>
-      <InputGroup className="h-9">
-        <InputGroupAddon><SearchIcon /></InputGroupAddon>
+      <InputGroup className="h-11">
+        <InputGroupAddon className="pl-3.5"><SearchIcon /></InputGroupAddon>
         <InputGroupInput ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Add a bank, wallet or card…", "Thêm ngân hàng, ví, thẻ…")}
           aria-label={t("Search logos to add", "Tìm logo để thêm")}
           onKeyDown={(e) => { if (e.key === "Enter" && results[0]) { e.preventDefault(); pick(results[0].id) } }} />
@@ -288,7 +288,7 @@ function Adder({ picked, add }: { picked: string[]; add: (id: string) => void })
       <ul className="mt-2 flex flex-wrap gap-1.5" aria-label={q.trim() ? t("Search results", "Kết quả tìm") : t("Suggestions", "Gợi ý")}>
         {results.map((it) => (
           <li key={it.key}>
-            <button type="button" onClick={() => pick(it.id)} className={cn("inline-flex h-8 items-center gap-1.5 rounded-lg border bg-background/40 pr-2.5 pl-1 text-[12.5px] transition-colors hover:bg-accent")}
+            <button type="button" onClick={() => pick(it.id)} className={"inline-flex h-11 items-center gap-2 rounded-full bg-muted pr-3.5 pl-2.5 text-[13.5px] font-semibold transition-[background-color,scale] outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] motion-reduce:transition-none"}
               aria-label={t(`Add ${it.name}`, `Thêm ${it.name}`)}>
               <ItemIcon it={it} size={22} />
               <span className="max-w-[140px] truncate">{it.name}</span>

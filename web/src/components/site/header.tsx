@@ -1,5 +1,7 @@
-// The top bar: brand, the sections in a tray (the open one is the white pill), search, language,
-// Sponsor, the GitHub star count in ink, cart, theme and account.
+// The top bar: brand, five sections in a tray (each with its icon, the open one a white pill), the
+// open-source tray with the GitHub star count in ink, then language, theme, cart, account and search.
+// The other sections (icons, payments, skills, requests, sponsoring) are in the menu on a phone and
+// in the footer.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { MenuIcon, SearchIcon, StarIcon } from "lucide-react"
@@ -42,7 +44,19 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "groups" | "icons" | "heritage" | "payments" | "skills" | "docs" | "request" | "sponsor" | ""
+export type Section = "logos" | "groups" | "icons" | "heritage" | "payments" | "skills" | "docs" | "license" | "request" | "sponsor" | ""
+
+// The sections' icons, drawn for this bar: a grid, an orbit, a drop of ink, an open book, a page.
+const Glyph = ({ children, className }: { children: ReactNode; className?: string }) => (
+  <svg viewBox="0 0 24 24" className={cn("size-4 flex-none", className)} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
+)
+const GLYPH: Partial<Record<Section, ReactNode>> = {
+  logos: <><rect x="4" y="4" width="6.5" height="6.5" rx="2" /><rect x="13.5" y="4" width="6.5" height="6.5" rx="2" /><rect x="4" y="13.5" width="6.5" height="6.5" rx="2" /><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2" /></>,
+  groups: <><circle cx="12" cy="12" r="2.8" /><path d="M16.2 5.2a8 8 0 1 0 2.6 2.6" /><circle cx="17.7" cy="6.3" r="1.3" /></>,
+  heritage: <path d="M12 4c3.5 4 5.5 6.5 5.5 9.5a5.5 5.5 0 0 1-11 0C6.5 10.500 8.5 8 12 4z" />,
+  docs: <path d="M12 6.5C10 5 7 4.700 4 5v13c3-.3 6 0 8 1.500 2-1.500 5-1.800 8-1.500V5c-3-.3-6 0-8 1.500zM12 6.500v13" />,
+  license: <><rect x="5" y="4" width="14" height="16" rx="3" /><path d="M9 9h6M9 13h6M9 16.5h3" /></>,
+}
 
 export function SiteHeader() {
   const t = useT()
@@ -53,28 +67,32 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const langLinks = useLangLinks()
   const rest = stripLang(pathname)
-  const active: Section = rest.startsWith("/groups/") || rest.startsWith("/group/") || rest.startsWith("/tech/group/") ? "groups" : rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
-  const nav: [Section, string, ReactNode][] = [
-    ["logos", "logos/", t("Logos", "Logo")],
+  const active: Section = rest.startsWith("/groups/") || rest.startsWith("/group/") || rest.startsWith("/tech/group/") ? "groups" : rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/license/") ? "license" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  // The bar's five. The line icons are part of the library, so their pages light the library's pill.
+  const nav: [Section, string, string][] = [
+    ["logos", "logos/", t("Library", "Thư viện")],
     ["groups", "groups/", t("Ecosystems", "Hệ sinh thái")],
-    ["icons", "icons/", t("Icons", "Icon")],
     ["heritage", "heritage/", t("Heritage", "Di sản")],
-    ["payments", "payments/", t("Payments", "Thanh toán")],
-    ["skills", "skills/", t("Skills", "Skills")],
     ["docs", "docs/", t("Docs", "Tài liệu")],
-    ["request", "request/", t("Request", "Yêu cầu")],
+    ["license", "license/", t("License", "Giấy phép")],
   ]
   const sponsorLabel = <span key="sp" className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" />{t("Sponsor", "Tài trợ")}</span>
-  // Between lg and xl the bar has no room for the word in every language (French needs about 90px more),
-  // so the button shows the coin alone there; the word stays for screen readers and as a tooltip.
-  const sponsorButton = <span className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" /><span className="lg:max-xl:sr-only">{t("Sponsor", "Tài trợ")}</span></span>
-  // In the bar the sections sit in a tray, and the open one is a white pill on it. The tray needs
-  // about 1100px beside the buttons in the longest language (French); under that the menu button has them.
-  // The bar is as wide as the page's own column (narrower on the home page and the docs), so it
-  // opens out to its roomy form by its own width (a container query), not the window's.
-  const link = (s: Section, to: string, label: ReactNode) => (
-    <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className="inline-flex h-9 items-center rounded-full px-1.5 text-[13px] font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,scale] duration-200 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-[current=page]:bg-card aria-[current=page]:text-foreground @[1340px]:px-3 @[1340px]:text-sm">
+  // The menu on a phone has every section.
+  const all: [Section, string, ReactNode][] = [
+    ...nav.slice(0, 2), ["icons", "icons/", t("Icons", "Icon")], nav[2],
+    ["payments", "payments/", t("Payments", "Thanh toán")], ["skills", "skills/", t("Skills", "Skills")], nav[3],
+    ["request", "request/", t("Request", "Yêu cầu")], nav[4], ["sponsor", "sponsor/", sponsorLabel],
+  ]
+  const on = (s: Section) => active === s || (s === "logos" && active === "icons")
+  // French and Japanese write the sections longer: there the icons and the words "Open source" wait
+  // for a wider bar. The bar is as wide as the page's own column (narrower on the home page and the
+  // docs), so it opens out by its own width (a container query), not the window's.
+  const long = lang === "fr" || lang === "ja"
+  // The white pill springs in under the pointer and stays under the open section.
+  const link = (s: Section, to: string, label: string) => (
+    <SiteLink key={s} to={to} aria-current={on(s) ? "page" : undefined}
+      className="group/nv relative isolate inline-flex h-9 items-center gap-[7px] rounded-full px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground outline-none transition-[color,scale] duration-200 before:absolute before:inset-0 before:-z-10 before:scale-x-[.72] before:scale-y-[.8] before:rounded-full before:bg-card before:opacity-0 before:transition-[transform,opacity] before:duration-300 before:ease-[cubic-bezier(.34,1.56,.64,1)] hover:text-foreground hover:before:scale-100 hover:before:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-[current=page]:text-foreground aria-[current=page]:before:scale-100 aria-[current=page]:before:opacity-100 motion-reduce:before:transition-none">
+      <Glyph className={cn("hidden", long ? "@[1080px]:block" : "@[1000px]:block")}>{GLYPH[s]}</Glyph>
       {label}
     </SiteLink>
   )
@@ -90,57 +108,53 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 print:hidden bg-background/85 backdrop-blur-xl backdrop-saturate-150">
-      <div className="@container mx-auto flex h-16 max-w-frame items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 2xl:px-12">
-        <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
-          <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
+      <div className="group/hd @container mx-auto flex h-[68px] max-w-frame items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 2xl:px-12">
+        <SiteLink to="" className="group/home inline-flex min-h-11 items-center gap-2.5 text-xl font-bold tracking-[-0.4px]" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
+          <span className="inline-flex transition-transform duration-700 ease-[cubic-bezier(.3,.8,.3,1)] group-hover/home:rotate-[60deg] motion-reduce:transition-none"><DrumMark size={36} /></span><span>vnlogos</span>
         </SiteLink>
-        <nav aria-label={t("Main", "Chính")} className="hidden h-11 items-center rounded-full bg-muted p-1 min-[1100px]:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
-        {/* Under 360px the cart and the round icons fill the row, and between lg and xl the sections do: a
-            little less padding and gap there. */}
-        <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5 lg:max-xl:gap-1.5">
-          {/* Opens the same search as ⌘K; the key hint shows where there is room. */}
-          <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")} title={t("Search logos (⌘K)", "Tìm logo (⌘K)")}
-            className="relative inline-flex h-9 items-center gap-2 rounded-full bg-muted px-3 text-[13.5px] font-medium text-muted-foreground transition-colors outline-none after:absolute after:-inset-[5px] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 @[1340px]:min-w-40">
-            <SearchIcon className="size-4" aria-hidden="true" />
-            <span className="hidden @[1340px]:inline">{t("Search…", "Tìm kiếm…")}</span>
-            <kbd className="ml-auto hidden h-6 items-center rounded-full bg-card px-2 font-mono text-[11px] text-foreground @[1340px]:inline-flex" aria-hidden="true">⌘K</kbd>
-          </button>
-          <LangMenu className="hidden sm:block" />
-          <SiteLink to="sponsor/" aria-current={active === "sponsor" ? "page" : undefined}
-            title={t("Sponsor", "Tài trợ")}
-            className="hidden h-9 items-center rounded-full bg-muted px-3 text-[13.5px] font-medium whitespace-nowrap text-foreground transition-colors hover:bg-accent aria-[current=page]:bg-accent lg:inline-flex lg:max-xl:px-2.5">
-            {sponsorButton}
-          </SiteLink>
-          <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
-            className="group hidden h-9 items-center gap-1.5 rounded-full bg-primary px-3 text-primary-foreground transition-colors hover:bg-primary/85 lg:inline-flex">
-            <GitHubIcon className="size-[17px]" />
-            {stars !== null && (
-              <>
-                {/* A hollow star that fills with gold on hover, with a little overshoot; still under reduced motion. */}
-                <StarIcon className="size-3.5 fill-transparent transition-[fill,color,scale] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:scale-120 group-hover:fill-current motion-reduce:transition-none motion-reduce:group-hover:scale-100" aria-hidden="true" />
-                <span className="inline-flex h-[13px] overflow-hidden font-mono text-[12.5px] leading-[13px] tabular-nums" aria-hidden="true">
+        {/* The sections and the open-source tray sit together in the middle of the bar. */}
+        <div className="mx-auto hidden items-center gap-2 min-[1100px]:flex">
+          <nav aria-label={t("Main", "Chính")} className="flex h-11 items-center rounded-full bg-muted px-1">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
+          <div className={cn("flex h-11 items-center gap-3 rounded-full bg-muted pr-1 text-sm font-semibold", long ? "@[1300px]:pl-[18px]" : "@[1080px]:pl-[18px]", "pl-1 @max-[1200px]:group-has-[.hd-x>*]/hd:pl-1!")}>
+            {/* With a cart or an account in the bar, the words wait for a wider bar still. */}
+            <span className={cn("hidden whitespace-nowrap @max-[1200px]:group-has-[.hd-x>*]/hd:hidden!", long ? "@[1300px]:inline" : "@[1080px]:inline")}>{t("Open source", "Mã nguồn mở")}</span>
+            <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
+              className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 text-primary-foreground outline-none transition-[background-color,scale] hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97]">
+              {/* A hollow star that fills on hover, with a little overshoot; still under reduced motion. */}
+              <StarIcon className="size-[15px] fill-transparent transition-[fill,color,scale] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:scale-120 group-hover:fill-current motion-reduce:transition-none motion-reduce:group-hover:scale-100" aria-hidden="true" />
+              {stars === null ? <GitHubIcon className="size-[17px]" /> : (
+                <span className="inline-flex h-[15px] overflow-hidden text-sm leading-[15px] tabular-nums" aria-hidden="true">
                   {[...now].map((c, i) => (
-                    <span key={i} className={cn("flex flex-col", now.length === then.length && c !== then[i] && "transition-transform duration-450 ease-[cubic-bezier(.3,1.3,.5,1)] group-hover:-translate-y-[13px] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0")} style={{ transitionDelay: `${i * 40}ms` }}>
+                    <span key={i} className={cn("flex flex-col", now.length === then.length && c !== then[i] && "transition-transform duration-450 ease-[cubic-bezier(.3,1.3,.5,1)] group-hover:-translate-y-[15px] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0")} style={{ transitionDelay: `${i * 40}ms` }}>
                       <span>{c}</span>{now.length === then.length && <span>{then[i]}</span>}
                     </span>
                   ))}
                 </span>
-              </>
-            )}
-          </a>
-          <CartLink />
+              )}
+            </a>
+          </div>
+        </div>
+
+        {/* Under 360px the cart and the round icons fill the row: a little less gap there. */}
+        <div className="ml-auto flex items-center gap-1.5 min-[1100px]:ml-0">
+          <LangMenu className="hidden sm:block" />
           <ThemeToggle />
-          <AccountButton />
+          <span className="hd-x contents"><CartLink /><AccountButton /></span>
+          {/* Opens the same search as ⌘K; the key hint shows where there is room. */}
+          <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")} title={t("Search logos (⌘K)", "Tìm logo (⌘K)")}
+            className="group/fs relative inline-flex h-11 min-w-11 items-center justify-center gap-[9px] rounded-full bg-muted px-3 font-semibold text-muted-foreground outline-none transition-[background-color,color,scale] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] sm:pr-1.5 sm:pl-4">
+            <SearchIcon className="size-[17px]" aria-hidden="true" />
+            <kbd className="hidden h-8 items-center rounded-full bg-card px-[11px] font-sans text-xs font-semibold text-foreground sm:inline-flex" aria-hidden="true">⌘K</kbd>
+          </button>
           <Sheet>
-            {/* Drawn at 36px like the theme button; the after: box (5px past the 1px border) makes the tap target 44px. */}
             <SheetTrigger asChild>
-              <Button variant="outline" size="icon" className="relative size-9 after:absolute after:-inset-[5px] min-[1100px]:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
+              <Button variant="ghost" size="icon" className="size-11 rounded-2xl bg-muted hover:bg-accent min-[1100px]:hidden" aria-label={t("Menu", "Menu")}><MenuIcon /></Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-72">
               <SheetHeader><SheetTitle className="flex items-center gap-2"><DrumMark size={22} />vnlogos</SheetTitle></SheetHeader>
               <nav className="flex flex-col gap-1 px-4" aria-label={t("Main", "Chính")}>
-                {[...nav, ["sponsor", "sponsor/", sponsorLabel] as [Section, string, ReactNode]].map(([s, to, l]) => sheetLink(s, to, l))}
+                {all.map(([s, to, l]) => sheetLink(s, to, l))}
                 {langLinks.filter(([l]) => l !== lang).map(([l, to]) => (
                   <a key={l} href={to} hrefLang={LANG_TAG[l]} lang={LANG_TAG[l]} className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-base text-muted-foreground hover:bg-accent hover:text-foreground"><LangFlag lang={l} />{LANG_NAME[l]}</a>
                 ))}

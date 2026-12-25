@@ -22,13 +22,13 @@ export function BuyerFields({ id, value, onChange, invalid }: {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div className="grid gap-1.5">
-        <Label htmlFor={`${id}-name`} className="text-[13.5px]">{t("Your name", "Tên của bạn")}</Label>
-        <Input id={`${id}-name`} placeholder="Nguyễn Văn An" autoComplete="name" maxLength={80} className="h-10" value={value.name}
+        <Label htmlFor={`${id}-name`} className="text-[13.5px] font-semibold">{t("Your name", "Tên của bạn")}</Label>
+        <Input id={`${id}-name`} placeholder="Nguyễn Văn An" autoComplete="name" maxLength={80} className="h-11" value={value.name}
           onChange={(e) => onChange({ ...value, name: e.target.value })} {...bad("name")} />
       </div>
       <div className="grid gap-1.5">
-        <Label htmlFor={`${id}-email`} className="text-[13.5px]">Email</Label>
-        <Input id={`${id}-email`} placeholder={t("you@example.com", "ban@example.com")} type="email" inputMode="email" autoComplete="email" maxLength={120} className="h-10" value={value.email}
+        <Label htmlFor={`${id}-email`} className="text-[13.5px] font-semibold">Email</Label>
+        <Input id={`${id}-email`} placeholder={t("you@example.com", "ban@example.com")} type="email" inputMode="email" autoComplete="email" maxLength={120} className="h-11" value={value.email}
           onChange={(e) => onChange({ ...value, email: e.target.value })} {...bad("email")} />
       </div>
     </div>

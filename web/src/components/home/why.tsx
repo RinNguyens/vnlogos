@@ -26,12 +26,12 @@ export function Why() {
       t("Add a logo from the terminal, or let your coding agent do it for you.", "Thêm logo từ terminal, hoặc để coding agent của bạn làm hộ.")],
   ]
   return (
-    <Part aria-labelledby="why-title" gap="pt-14 md:pt-[132px]">
+    <Part aria-labelledby="why-title" gap="pt-11 md:pt-[132px]">
       <Head id="why-title" title={t("Why vnlogos", "Vì sao dùng vnlogos")} lead={t("Everything you used to pick up one logo at a time, already in one place.", "Gom sẵn những thứ bạn vẫn phải đi lượm từng cái một.")} />
       <ul className="hp-cells mt-6 grid sm:grid-cols-2 md:mt-[52px] lg:grid-cols-3">
         {cells.map(([icon, title, line]) => (
           <li key={icon} className="flex flex-col gap-2 px-1 py-5 sm:px-7 sm:py-9">
-            <LineIcon id={icon} className="mb-1 sm:mb-3" />
+            <LineIcon id={icon} className="mb-2 sm:mb-4" />
             <h3 className="text-lg leading-6 font-semibold">{title}</h3>
             <p className="text-[15px] leading-6 font-medium text-pretty text-muted-foreground">{line}</p>
           </li>

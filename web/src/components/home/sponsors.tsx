@@ -17,7 +17,7 @@ import { Lights, Snow, Sprig, Wink, useNoel } from "./noel"
 
 const BOOK = "sponsor/#card"
 // A card: logo beside the words on a wide screen; on a phone a small tile, the logo over the name.
-const CARD = "hp-card relative flex min-w-0 flex-1 gap-3.5 overflow-hidden rounded-[26px] bg-card p-[18px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 max-md:flex-col max-md:items-center max-md:gap-2.5 max-md:rounded-3xl max-md:px-1.5 max-md:pt-[18px] max-md:pb-3.5 max-md:text-center"
+const CARD = "hp-card relative flex min-w-0 flex-1 gap-3.5 overflow-hidden rounded-[26px] bg-card p-[18px] outline-none focus-visible:ring-3 focus-visible:ring-ring/50 max-md:flex-col max-md:items-center max-md:gap-2.5 max-md:rounded-[24px] max-md:px-1.5 max-md:pt-[18px] max-md:pb-3.5 max-md:text-center"
 
 export function Sponsors() {
   const t = useT()
@@ -36,9 +36,11 @@ export function Sponsors() {
       <div className="relative">
         <Head id="sponsors-title" title={t("Sponsors", "Nhà tài trợ")}
           lead={<>{t("They help keep this library going, so everyone can use it for free.", "Họ góp phần nuôi thư viện này, để ai cũng dùng miễn phí.")}{noel && <> {t("Merry Christmas!", "Giáng sinh an lành!")}</>}</>} />
-        {/* The room above the tray is always there; in season the lights hang in it. */}
-        <div className="relative isolate mt-11 md:mt-[58px]">
-          {noel && <><Lights /><Sprig /><Sprig flip /></>}
+        {/* The row the lights hang in is always there; in season it is strung, and the tray steps in
+            4px on every side to make room for its candy-cane edge (styles/home.css). */}
+        <div className="relative isolate mt-[22px]">
+          <Lights on={noel} />
+          {noel && <><Sprig /><Sprig flip /></>}
           <div className="hp-candy relative rounded-[34px] bg-muted p-2">
             <ul className="grid grid-cols-3 gap-1.5 md:gap-2">
               {list.map((s, k) => (
@@ -57,7 +59,7 @@ export function Sponsors() {
               {Array.from({ length: blanks }, (_, i) => (
                 <li key={i} className="flex min-w-0">
                   <SiteLink to={BOOK} aria-label={t("Book this slot", "Đặt chỗ này")}
-                    className="flex min-h-[88px] min-w-0 flex-1 flex-col items-center justify-center gap-1.5 rounded-[26px] border-[1.5px] border-dashed border-muted-foreground/35 p-3 text-center text-[13px] leading-[18px] font-semibold text-muted-foreground outline-none transition-colors hover:border-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 max-md:rounded-3xl">
+                    className="flex min-h-[88px] min-w-0 flex-1 flex-col items-center justify-center gap-1.5 rounded-[26px] border-[1.5px] border-dashed border-muted-foreground/35 p-3 text-center text-[13px] leading-[18px] font-semibold text-muted-foreground outline-none transition-colors hover:border-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 max-md:rounded-[24px]">
                     <PlusIcon className="size-5" strokeWidth={1.6} aria-hidden="true" />
                     <span aria-hidden="true">{t("Your brand here", "Thương hiệu của bạn ở đây")}</span>
                   </SiteLink>

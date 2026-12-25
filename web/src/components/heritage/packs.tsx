@@ -16,14 +16,14 @@ export function Packs() {
   const lang = useLang()
   const vi = lang === "vi"
   return (
-    <section id="packs" aria-labelledby="h-packs" className="scroll-mt-20 pt-16 sm:pt-22">
+    <section id="packs" aria-labelledby="h-packs" className="scroll-mt-20 pt-22">
       <p className="text-[13.5px] leading-5 font-semibold text-muted-foreground">{t("Packs", "Các gói")}</p>
       <h2 id="h-packs" className="mt-1 text-[clamp(26px,3.2vw,34px)] leading-[1.15] font-bold tracking-[-.9px] text-balance">{t("One province, or every province", "Một tỉnh, hay mọi tỉnh")}</h2>
       <div className="mt-[26px] flex flex-wrap gap-2 rounded-[34px] bg-muted p-2">
         {TIERS.map((tier) => {
           const one = tier === personalTier
           const featured = tier.id === "commercial"
-          const soft = featured ? "text-primary-foreground/70" : "text-muted-foreground"
+          const soft = featured ? "text-primary-foreground/66" : "text-muted-foreground"
           const points = vi ? POINTS.get(tier.id) ?? [] : []
           const button = cn("mt-5 flex h-[46px] items-center justify-center gap-1.5 rounded-[17px] text-[14.5px] font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
             one ? "bg-muted hover:bg-accent" : featured ? "bg-card text-foreground hover:bg-card/85" : "bg-primary text-primary-foreground hover:bg-primary/85")
@@ -32,19 +32,19 @@ export function Packs() {
               <h3 className="flex items-center justify-between gap-2 text-base leading-6 font-bold">
                 {tierName(lang, tier)}
                 {/* The dictionaries have this label in capitals; shown here in sentence case. */}
-                {featured && <span className="inline-block h-6 rounded-full bg-primary-foreground/15 px-2.5 text-xs leading-6 font-semibold lowercase first-letter:uppercase">{t("ALL PROVINCES", "MỌI TỈNH")}</span>}
+                {featured && <span className="inline-block h-6 rounded-full bg-primary-foreground/16 px-2.5 text-xs leading-6 font-semibold lowercase first-letter:uppercase">{t("ALL PROVINCES", "MỌI TỈNH")}</span>}
               </h3>
               <p className="mt-3 text-[36px] leading-10 font-bold tracking-[-1px] tabular-nums">{vnd(tier.price)}</p>
               {!vi && USD[tier.id] && <p className={cn("mt-1 font-mono text-[12.5px]", soft)}>US${USD[tier.id]}</p>}
               <p className={cn("mt-3 text-[14.5px] leading-[23px] text-pretty", soft, !points.length && "flex-1")}>{tierUse(lang, tier)}</p>
               {points.length > 0 && (
                 <ul className="mt-2.5 flex-1 text-sm leading-[21px]">
-                  {points.map((x) => <li key={x} className="mt-2 flex gap-[9px]"><CheckIcon className="mt-[3px] size-4 shrink-0" aria-hidden="true" />{x}</li>)}
+                  {points.map((x) => <li key={x} className="mt-2 flex gap-[9px]"><CheckIcon className="size-4 shrink-0" aria-hidden="true" />{x}</li>)}
                 </ul>
               )}
               {one
                 ? <a href="#provinces" className={button}>{t("Pick a province", "Chọn tỉnh")}</a>
-                : <SiteLink to={payPath(tier)} className={button}>{t("Buy", "Mua")} <ArrowRightIcon className="size-4" aria-hidden="true" /></SiteLink>}
+                : <SiteLink to={payPath(tier)} className={button}>{t("Buy this pack", "Mua gói này")} <ArrowRightIcon className="size-4" aria-hidden="true" /></SiteLink>}
             </div>
           )
         })}
@@ -64,7 +64,7 @@ export function Packs() {
               "4 con dấu của tỉnh: bản màu, bản một màu son khoét chữ và bản mực",
               "PNG nền trong suốt: icon 160, 320, 480 px, bản nhỏ 32, 48, 64 px, con dấu 200, 400, 800 px",
               "Component React (TypeScript), và file manifest ghi tên, địa danh, mốc thời gian của từng chủ đề",
-            ]).map((x) => <li key={x} className="mt-2.5 flex gap-2.5"><CheckIcon className="mt-[3px] size-[17px] shrink-0 text-foreground" aria-hidden="true" />{x}</li>)}
+            ]).map((x) => <li key={x} className="mt-2.5 flex min-h-[27px] gap-2.5"><CheckIcon className="mt-[3px] size-[17px] shrink-0 text-foreground" aria-hidden="true" />{x}</li>)}
           </ul>
         </div>
         <dl className="min-w-0 flex-[1_1_380px]">
@@ -86,7 +86,7 @@ export function Packs() {
       </div>
       <p className="mt-7 max-w-[74ch] text-[13px] leading-5 text-pretty text-muted-foreground">
         {t(<>The Heritage packs (Di sản) are not MIT licensed: the zip carries its license, and each pack allows its own range of uses. Questions before buying: <SiteLink to="license/" className="underline decoration-dotted underline-offset-3 hover:text-foreground">license</SiteLink>.</>,
-          <>Bộ Di sản không theo giấy phép MIT: giấy phép nằm trong file zip, mỗi gói cho một phạm vi dùng riêng. Cần hỏi trước khi mua: xem <SiteLink to="license/" className="underline decoration-dotted underline-offset-3 hover:text-foreground">giấy phép</SiteLink>.</>)}
+          <>Bộ Di sản không theo giấy phép MIT: giấy phép nằm trong file zip, mỗi gói cho một phạm vi dùng riêng. Cần hỏi trước khi mua: <SiteLink to="license/" className="underline decoration-dotted underline-offset-3 hover:text-foreground">xem giấy phép</SiteLink>.</>)}
       </p>
     </section>
   )

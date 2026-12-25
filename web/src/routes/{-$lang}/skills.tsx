@@ -12,7 +12,9 @@ import phinSymbol from "../../../../skills/vn-logo/assets/vi-du/symbol.svg?raw"
 import phinWord from "../../../../skills/vn-logo/assets/vi-du/wordmark.svg?raw"
 import phin from "../../../../skills/vn-logo/assets/vi-du/logo.json"
 import { CodeBlock, PmTabs, RUN } from "@/components/site/code"
+import { CARD, CARD_SM, NOTE, PAGE, PILL, PILL_INK, PageTop, TRAY, TRAY_SM, WELL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
+import { DataTable, Section } from "@/components/text/offer"
 import { REPO } from "@/lib/data"
 import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -45,17 +47,6 @@ type Tones = { paper: string; ink: string; brand: string; accent: string }
 const vars = (p: Tones) => ({ "--ps-ink": p.ink, "--ps-brand": p.brand, "--ps-accent": p.accent, background: p.paper, color: p.ink }) as React.CSSProperties
 const MONO = { "--ps-ink": "currentColor", "--ps-brand": "currentColor", "--ps-accent": "currentColor" } as React.CSSProperties
 
-function Section({ id, eyebrow, title, lead, children, className }: { id: string; eyebrow: ReactNode; title: ReactNode; lead?: ReactNode; children: ReactNode; className?: string }) {
-  return (
-    <section id={id} aria-labelledby={`h-${id}`} className={cn("scroll-mt-20 border-t px-5 py-14 sm:px-8 lg:px-12", className)}>
-      <span className="eyebrow">{eyebrow}</span>
-      <h2 id={`h-${id}`} className="mt-3 max-w-[22em] text-[clamp(24px,3vw,32px)] leading-tight font-semibold tracking-tight text-balance">{title}</h2>
-      {lead && <p className="mt-4 max-w-[39em] text-[15.5px] leading-relaxed text-pretty text-muted-foreground">{lead}</p>}
-      {children}
-    </section>
-  )
-}
-
 /** The four vn-motion examples, played again on demand by mounting them afresh. */
 function MotionStrip() {
   const t = useT()
@@ -72,29 +63,28 @@ function MotionStrip() {
     [pavilion, "Khuê Văn Các", "vẽ dần", "Vẽ từng nét, mái trước, như tay người vẽ."],
   ])
   return (
-    <div className="mt-10">
-      <ul className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+    <div className="mt-9">
+      <ul className={cn(TRAY, "grid grid-cols-2 gap-2 lg:grid-cols-4")}>
         {shows.map(([svg, name, recipe, note]) => (
-          <li key={name} className="flex flex-col rounded-2xl border bg-card p-4">
+          <li key={name} className={cn(CARD, "flex flex-col p-2")}>
             <div
               key={round} role="img" aria-label={name}
-              className="flex aspect-[4/3] items-center justify-center rounded-xl bg-muted/50 text-foreground [&>svg]:size-[46%]"
+              className={cn(WELL, "flex aspect-[4/3] items-center justify-center text-foreground [&>svg]:size-[46%]")}
               dangerouslySetInnerHTML={{ __html: svg }}
             />
-            <span className="mt-3 flex items-baseline gap-2">
-              <span lang="vi" className="text-[14px] font-semibold">{name}</span>
-              <span className="font-mono text-[11px] text-gold">{recipe}</span>
+            <span className="mt-3 flex flex-wrap items-baseline gap-x-2 px-3">
+              <span lang="vi" className="text-base leading-6 font-bold">{name}</span>
+              <span className="text-[13px] leading-5 font-semibold text-muted-foreground">{recipe}</span>
             </span>
-            <span className="mt-1 text-[13px] leading-snug text-muted-foreground">{note}</span>
+            <span className="mt-0.5 px-3 pb-3 text-[14px] leading-[21px] text-muted-foreground">{note}</span>
           </li>
         ))}
       </ul>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => setRound((r) => r + 1)}
-          className="inline-flex h-9 items-center gap-2 rounded-lg border bg-background px-3.5 text-[13px] font-medium transition-colors hover:bg-muted">
-          <RotateCcwIcon className="size-3.5" aria-hidden="true" /> {t("Play again", "Chạy lại")}
+        <button type="button" onClick={() => setRound((r) => r + 1)} className={PILL}>
+          <RotateCcwIcon aria-hidden="true" /> {t("Play again", "Chạy lại")}
         </button>
-        <span className="text-[12.5px] text-muted-foreground">
+        <span className={cn(NOTE, "min-w-0 flex-[1_1_260px]")}>
           {t(<>Made by <code className="font-mono">vn-motion</code> from vnlogos line icons. Plain SVG and CSS, under 2 KB each, still if your system asks for less motion.</>,
             <>Do <code className="font-mono">vn-motion</code> làm từ line icon vnlogos. Chỉ SVG và CSS, mỗi file dưới 2 KB, đứng yên nếu máy bạn bật giảm chuyển động.</>)}
         </span>
@@ -108,29 +98,28 @@ type Skill = { id: string; kind: string; title: string; text: string; asks: stri
 function SkillCard({ s }: { s: Skill }) {
   const t = useT()
   return (
-    <article id={s.id} className="flex min-w-0 scroll-mt-20 flex-col rounded-2xl border bg-card p-5 sm:p-6">
-      <div className="flex items-baseline gap-2.5">
-        <h3 className="font-mono text-[17px] font-semibold">{s.id}</h3>
-        <span className="font-mono text-[11px] text-gold">{s.kind}</span>
-      </div>
-      <p className="mt-1 text-[15px] font-medium">{s.title}</p>
-      <p className="mt-2 text-[14px] leading-relaxed text-muted-foreground">{s.text}</p>
-      <p className="mt-4 font-mono text-[11px] tracking-wide text-muted-foreground uppercase">{t("Ask it", "Cứ nói")}</p>
-      <ul className="mt-1.5 flex flex-wrap gap-1.5">
-        {s.asks.map((a) => <li key={a} className="rounded-full border bg-background px-2.5 py-1 text-[12.5px]">“{a}”</li>)}
+    <article id={s.id} className={cn(CARD, "flex min-w-0 scroll-mt-24 flex-col p-7 max-sm:p-5")}>
+      <p className="flex items-center gap-2 font-mono text-[13px] leading-5 font-semibold text-muted-foreground">
+        {s.id} <span className="rounded-full bg-muted px-2.5 py-0.5 font-sans text-[12.5px] text-foreground">{s.kind}</span>
+      </p>
+      <h3 className="mt-2 text-xl leading-7 font-bold tracking-[-.4px] text-balance">{s.title}</h3>
+      <p className="mt-2 text-[15px] leading-[23px] text-muted-foreground">{s.text}</p>
+      <p className="mt-5 text-[13.5px] leading-5 font-semibold">{t("Ask it", "Cứ nói")}</p>
+      <ul className="mt-2 flex flex-wrap gap-1.5">
+        {s.asks.map((a) => <li key={a} className="rounded-[14px] bg-muted px-3 py-1.5 text-[13px] leading-5">“{a}”</li>)}
       </ul>
-      <dl className="mt-4 grid gap-1.5 text-[13px]">
+      <dl className="mt-5 grid gap-2 text-[14px] leading-[21px]">
         {s.tools.map(([k, v]) => (
           <div key={k} className="grid grid-cols-[minmax(0,10.5em)_minmax(0,1fr)] gap-3">
-            <dt className="font-mono text-[12px] [overflow-wrap:anywhere] text-foreground/85">{k}</dt>
+            <dt className="font-mono text-[12.5px] [overflow-wrap:anywhere]">{k}</dt>
             <dd className="text-muted-foreground">{v}</dd>
           </div>
         ))}
       </dl>
-      <div className="mt-auto pt-5">
-        <code className="block overflow-x-auto rounded-lg border bg-code px-3 py-2 font-mono text-[12px] whitespace-nowrap">npx skills add RinNguyens/vnlogos --skill {s.id}</code>
-        <a href={s.to} className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] text-muted-foreground transition-colors hover:text-foreground">
-          {t("Read SKILL.md", "Đọc SKILL.md")} <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+      <div className="mt-auto pt-6">
+        <code className="block overflow-x-auto rounded-[14px] bg-well px-4 py-3 font-mono text-[12.5px] leading-5 whitespace-nowrap [scrollbar-width:thin]">npx skills add RinNguyens/vnlogos --skill {s.id}</code>
+        <a href={s.to} className={cn(PILL, "mt-3")}>
+          {t("Read SKILL.md", "Đọc SKILL.md")} <ArrowRightIcon aria-hidden="true" />
         </a>
       </div>
     </article>
@@ -146,12 +135,13 @@ function PhinDemo() {
     </span>
   )
   const symbol = <span className="flex h-full items-center justify-center [&>svg]:h-[56%] [&>svg]:w-auto" dangerouslySetInnerHTML={{ __html: SYMBOL }} />
+  const one = t("One colour", "Một màu") // drawn in the text colour, on the quiet ground
   const tiles: [string, React.CSSProperties, ReactNode, string][] = [
     [t("Lockup · light", "Lockup · nền sáng"), vars(phin.palette.light), lockup, "col-span-2"],
     [t("Lockup · dark", "Lockup · nền tối"), vars(phin.palette.dark), lockup, "col-span-2"],
     [t("App icon", "App icon"), vars(phin.palette.light), symbol, ""],
     [t("Dark", "Tối"), vars(phin.palette.dark), symbol, ""],
-    [t("One colour", "Một màu"), { ...MONO, color: "var(--foreground)" }, symbol, ""],
+    [one, { ...MONO, color: "var(--foreground)" }, symbol, ""],
     [t("Reversed", "Âm bản"), { ...MONO, background: phin.palette.light.brand, color: phin.palette.light.paper }, symbol, ""],
   ]
   const files: string[] = t([
@@ -166,23 +156,23 @@ function PhinDemo() {
     "Component React có kiểu, và trang xem trước để nhìn cả bộ một lượt",
   ])
   return (
-    <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-      <ul className="grid grid-cols-4 gap-2.5">
+    <div className={cn(TRAY, "grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]")}>
+      <ul className={cn(CARD, "grid grid-cols-4 content-center gap-x-2 gap-y-4 p-5 max-sm:p-3")}>
         {tiles.map(([label, style, art, span]) => (
           <li key={label} className={cn("flex flex-col", span)}>
-            <div role="img" aria-label={`Phin Sớm · ${label}`} className={cn("rounded-2xl border", span ? "aspect-[2/1]" : "aspect-square")} style={style}>{art}</div>
-            <span className="mt-1.5 text-[11.5px] text-muted-foreground">{label}</span>
+            <div role="img" aria-label={`Phin Sớm · ${label}`} className={cn("rounded-[19px]", label === one && "bg-well", span ? "aspect-[2/1]" : "aspect-square")} style={style}>{art}</div>
+            <span className="mt-2 px-1 text-[13px] leading-[18px] font-semibold text-muted-foreground">{label}</span>
           </li>
         ))}
       </ul>
-      <div>
-        <p className="text-[15px] leading-relaxed text-muted-foreground">
+      <div className={cn(CARD, "min-w-0 p-7 max-sm:p-5")}>
+        <p className="text-[15px] leading-[23px] text-muted-foreground">
           {t(<><b className="font-semibold text-foreground">Phin Sớm</b> is a made-up café that opens at five in the morning at the corner of a market. Its mark is a phin over a glass of cà phê sữa: the coffee in brown, the condensed milk left as the paper showing through. One manifest and two drawings, then one command:</>,
             <><b className="font-semibold text-foreground">Phin Sớm</b> là một quán cà phê bịa ra, mở từ 5 giờ sáng ở góc chợ. Biểu tượng là cái phin trên ly cà phê sữa: cà phê màu nâu, sữa đặc là phần giấy nền lộ ra. Một file manifest, hai bản vẽ, rồi một lệnh:</>)}
         </p>
         <CodeBlock className="mt-4" title="vn-logo" plain code={"node scripts/build.mjs logo.json --png\nnode scripts/kiem.mjs logo.json"} />
-        <ul className="mt-5 grid gap-2 text-[14px] text-muted-foreground">
-          {files.map((f) => <li key={f} className="flex gap-2"><CheckIcon className="mt-1 size-4 shrink-0 text-foreground" aria-hidden="true" />{f}</li>)}
+        <ul className="mt-5 grid gap-3 text-[14.5px] leading-[22px]">
+          {files.map((f) => <li key={f} className="flex gap-3"><CheckIcon className="mt-[3px] size-4 shrink-0" aria-hidden="true" />{f}</li>)}
         </ul>
       </div>
     </div>
@@ -308,108 +298,83 @@ function Skills() {
   ])
 
   return (
-    <main id="main" className="frame mx-auto max-w-frame border-x">
-      <section aria-labelledby="h-skills" className="px-5 pt-14 pb-12 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("Agent Skills · open source · MIT", "Agent Skills · mã nguồn mở · MIT")}</span>
-        <h1 id="h-skills" className="mt-3 max-w-[15em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
-          {t("Teach your AI agent to draw Vietnam right", "Dạy AI agent vẽ Việt Nam cho đúng")}
-        </h1>
-        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
-          {t(
-            "Four skills for Claude Code, Codex, Cursor and any agent that reads SKILL.md. One finds the logos already in vnlogos. Three draw new things: icons true to each region, a logo grown from a real story with its whole kit, and line icons that move like the real thing.",
-            "Bốn skill cho Claude Code, Codex, Cursor và mọi agent đọc được SKILL.md. Một skill tìm logo có sẵn trong vnlogos. Ba skill vẽ cái mới: icon đúng từng vùng miền, logo mọc ra từ câu chuyện thật kèm cả bộ nhận diện, và line icon chuyển động như vật thật.",
-          )}
-        </p>
-        <PmTabs className="mt-7 max-w-[34em]" cmd={add()} foot={t(<>Adds all four. Pick one with <code>--skill vn-logo</code>.</>, <>Cài cả bốn. Chọn một skill bằng <code>--skill vn-logo</code>.</>)} />
-        <div className="mt-5 flex flex-wrap gap-2.5">
-          <a href="#the-set" className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
-            {t("See the four skills", "Xem bốn skill")} <ArrowRightIcon className="size-4" aria-hidden="true" />
-          </a>
-          <a href={SKILLS_TREE} className="inline-flex h-10 items-center rounded-lg border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted">
-            {t("Read them on GitHub", "Đọc trên GitHub")}
-          </a>
-        </div>
-        <MotionStrip />
-      </section>
+    <main id="main" className={PAGE}>
+      <PageTop
+        id="h-skills" label={t("Agent Skills · open source · MIT", "Agent Skills · mã nguồn mở · MIT")}
+        title={t("Teach your AI agent to draw Vietnam right", "Dạy AI agent vẽ Việt Nam cho đúng")}
+        lead={t("Four skills for Claude Code, Codex, Cursor and any agent that reads SKILL.md. One finds the logos already in vnlogos. Three draw new things: icons true to each region, a logo grown from a real story with its whole kit, and line icons that move like the real thing.",
+          "Bốn skill cho Claude Code, Codex, Cursor và mọi agent đọc được SKILL.md. Một skill tìm logo có sẵn trong vnlogos. Ba skill vẽ cái mới: icon đúng từng vùng miền, logo mọc ra từ câu chuyện thật kèm cả bộ nhận diện, và line icon chuyển động như vật thật.")}
+        actions={<>
+          <a href="#the-set" className={PILL_INK}>{t("See the four skills", "Xem bốn skill")} <ArrowRightIcon aria-hidden="true" /></a>
+          <a href={SKILLS_TREE} className={PILL}>{t("Read them on GitHub", "Đọc trên GitHub")}</a>
+        </>}
+        aside={<PmTabs cmd={add()} foot={t(<>Adds all four. Pick one with <code>--skill vn-logo</code>.</>, <>Cài cả bốn. Chọn một skill bằng <code>--skill vn-logo</code>.</>)} />}
+      />
+      <MotionStrip />
 
-      <Section id="the-set" eyebrow={t("The set", "Bộ skill")} title={t("One to find, three to draw", "Một skill để tìm, ba skill để vẽ")}
+      <Section id="the-set" label={t("The set", "Bộ skill")} title={t("One to find, three to draw", "Một skill để tìm, ba skill để vẽ")}
         lead={t("Each skill is a folder: a SKILL.md with the rules and the steps, references the agent reads only when a step needs them, and small scripts that check the work and exit with an error when it falls short.",
           "Mỗi skill là một thư mục: SKILL.md ghi luật và các bước, tài liệu tham khảo agent chỉ đọc khi bước đó cần, và vài script nhỏ kiểm bài, báo lỗi khi chưa đạt.")}>
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
+        <div className={cn(TRAY, "grid grid-cols-[minmax(0,1fr)] gap-2 md:grid-cols-2")}>
           {skills.map((s) => <SkillCard key={s.id} s={s} />)}
         </div>
       </Section>
 
-      <Section id="process" eyebrow="vn-icon" title={t("Draw from the field, not from memory", "Vẽ từ điền dã, không vẽ theo trí nhớ")}
+      <Section id="process" label="vn-icon" title={t("Draw from the field, not from memory", "Vẽ từ điền dã, không vẽ theo trí nhớ")}
         lead={t("Ask a model to draw the One Pillar Pagoda and you get a generic pagoda. vn-icon makes the agent work the way an illustrator does, and stop at the points where you should have a say.",
           "Bảo một model vẽ chùa Một Cột, bạn sẽ nhận một ngôi chùa chung chung. vn-icon bắt agent làm như người hoạ sĩ, và dừng lại đúng những chỗ bạn cần được hỏi.")}>
-        <ol className="mt-8 grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <ol className={cn(TRAY, "grid gap-2 sm:grid-cols-2 lg:grid-cols-4")}>
           {steps.map(([k, v], i) => (
-            <li key={k} className="bg-card p-4">
-              <span className="font-mono text-[11px] text-gold tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-              <span className="mt-1 block text-[14.5px] font-semibold">{k}</span>
-              <span className="mt-1 block text-[13px] leading-snug text-muted-foreground">{v}</span>
+            <li key={k} className={cn(CARD, "p-5")}>
+              <span className="grid size-[30px] place-items-center rounded-full bg-muted text-[13px] font-bold tabular-nums">{i + 1}</span>
+              <span className="mt-4 block text-base leading-6 font-bold">{k}</span>
+              <span className="mt-1 block text-[14px] leading-[21px] text-muted-foreground">{v}</span>
             </li>
           ))}
         </ol>
-        <dl className="mt-10 grid gap-6 sm:grid-cols-2">
+        <dl className="mt-9 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {rules.map(([k, v]) => (
             <div key={k}>
-              <dt className="font-semibold">{k}</dt>
-              <dd className="mt-1 text-[15px] leading-relaxed text-muted-foreground">{v}</dd>
+              <dt className="text-base leading-6 font-bold">{k}</dt>
+              <dd className="mt-1 text-[15px] leading-[23px] text-muted-foreground">{v}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
-      <Section id="logo" eyebrow="vn-logo" title={t("From a story to a finished identity kit", "Từ một câu chuyện tới cả bộ nhận diện")}
+      <Section id="logo" label="vn-logo" title={t("From a story to a finished identity kit", "Từ một câu chuyện tới cả bộ nhận diện")}
         lead={t("Two drawings in, a kit out: every lockup, a dark version, one-colour files, favicons, app icons, colour tokens and a React component, all from the same shapes so nothing drifts.",
           "Đưa vào hai bản vẽ, nhận về cả bộ: mọi kiểu lockup, bản tối, bản một màu, favicon, app icon, mã màu và component React, tất cả từ cùng một bộ hình nên không lệch nhau.")}>
         <PhinDemo />
       </Section>
 
-      <Section id="motion" eyebrow="vn-motion" title={t("Five ways to move, each from something real", "Năm kiểu chuyển động, kiểu nào cũng từ vật thật")}
+      <Section id="motion" label="vn-motion" title={t("Five ways to move, each from something real", "Năm kiểu chuyển động, kiểu nào cũng từ vật thật")}
         lead={t("No JavaScript, no animation library, no loop that runs forever unless it is smoke. Every file honours reduced motion and stays small enough to inline.",
           "Không JavaScript, không thư viện animation, không lặp mãi trừ khói. File nào cũng tôn trọng chế độ giảm chuyển động và đủ nhỏ để nhúng thẳng vào trang.")}>
-        <div className="mt-8 overflow-x-auto rounded-2xl border">
-          <table className="w-full min-w-[560px] text-left text-[14px]">
-            <thead className="border-b bg-muted/40 font-mono text-[11.5px] text-muted-foreground">
-              <tr><th className="px-4 py-2.5 font-normal">{t("Recipe", "Kiểu")}</th><th className="px-4 py-2.5 font-normal">{t("What moves", "Chuyển động")}</th><th className="px-4 py-2.5 font-normal">{t("Good for", "Hợp với")}</th></tr>
-            </thead>
-            <tbody>
-              {recipes.map(([k, a, b]) => (
-                <tr key={k} className="border-b last:border-0">
-                  <td className="px-4 py-3 font-mono text-[13px]">{k}</td>
-                  <td className="px-4 py-3">{a}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{b}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DataTable mono={1} rows={recipes} head={[t("Recipe", "Kiểu"), t("What moves", "Chuyển động"), t("Good for", "Hợp với")]} />
       </Section>
 
-      <Section id="install" eyebrow={t("Install", "Cài đặt")} title={t("Add them to your agent", "Thêm vào agent của bạn")}>
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <Section id="install" label={t("Install", "Cài đặt")} title={t("Add them to your agent", "Thêm vào agent của bạn")}>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-2">
           <div>
-            <h3 className="text-[15px] font-semibold">{t("Any agent", "Mọi agent")}</h3>
-            <p className="mt-1 text-[14px] text-muted-foreground">{t("Claude Code, Codex, Cursor, Copilot, OpenCode and others.", "Claude Code, Codex, Cursor, Copilot, OpenCode và các agent khác.")}</p>
+            <h3 className="text-lg leading-6 font-bold tracking-[-.3px]">{t("Any agent", "Mọi agent")}</h3>
+            <p className="mt-1 text-[15px] leading-[23px] text-muted-foreground">{t("Claude Code, Codex, Cursor, Copilot, OpenCode and others.", "Claude Code, Codex, Cursor, Copilot, OpenCode và các agent khác.")}</p>
             <PmTabs className="mt-3" cmd={add("vn-icon")} />
-            <h3 className="mt-7 text-[15px] font-semibold">{t("Claude Code plugin", "Plugin Claude Code")}</h3>
-            <p className="mt-1 text-[14px] text-muted-foreground">{t("The three drawing skills as one plugin that updates with each release.", "Ba skill vẽ gộp thành một plugin, tự cập nhật theo mỗi bản phát hành.")}</p>
+            <h3 className="mt-8 text-lg leading-6 font-bold tracking-[-.3px]">{t("Claude Code plugin", "Plugin Claude Code")}</h3>
+            <p className="mt-1 text-[15px] leading-[23px] text-muted-foreground">{t("The three drawing skills as one plugin that updates with each release.", "Ba skill vẽ gộp thành một plugin, tự cập nhật theo mỗi bản phát hành.")}</p>
             <CodeBlock className="mt-3" title="Claude Code" plain code="/plugin install vn-craft --marketplace RinNguyens/vnlogos" />
           </div>
           <div>
-            <h3 className="text-[15px] font-semibold">{t("What the scripts need", "Script cần gì")}</h3>
-            <dl className="mt-3 grid gap-3">
+            <h3 className="text-lg leading-6 font-bold tracking-[-.3px]">{t("What the scripts need", "Script cần gì")}</h3>
+            <dl className={cn(TRAY_SM, "mt-3 grid gap-1.5")}>
               {needs.map(([k, v]) => (
-                <div key={k} className="rounded-xl border bg-card px-4 py-3">
-                  <dt className="text-[14px] font-medium">{k}</dt>
-                  <dd className="mt-0.5 text-[13.5px] text-muted-foreground">{v}</dd>
+                <div key={k} className={cn(CARD_SM, "px-5 py-3.5")}>
+                  <dt className="text-[15px] leading-[22px] font-bold">{k}</dt>
+                  <dd className="text-[14px] leading-[21px] text-muted-foreground">{v}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-5 text-[13.5px] leading-relaxed text-muted-foreground">
+            <p className={cn(NOTE, "mt-4")}>
               {t(<>The skills are not a trademark search: check a new logo at the <a className="underline underline-offset-2 hover:text-foreground" href="https://ipvietnam.gov.vn">IP Vietnam</a> registry before you print it. Drew something good for the library? <SiteLink className="underline underline-offset-2 hover:text-foreground" to="contributing/">Send it in</SiteLink>.</>,
                 <>Skill không tra cứu nhãn hiệu: trước khi in logo mới, hãy tra ở <a className="underline underline-offset-2 hover:text-foreground" href="https://ipvietnam.gov.vn">Cục Sở hữu trí tuệ</a>. Vẽ được icon hay cho thư viện? <SiteLink className="underline underline-offset-2 hover:text-foreground" to="contributing/">Gửi vào vnlogos</SiteLink>.</>)}
             </p>

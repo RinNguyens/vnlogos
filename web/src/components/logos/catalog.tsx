@@ -1,16 +1,19 @@
 // The logo catalogue at /logos/ (Vietnamese brands and banks), /logos/global/ (international brands
 // seen in Vietnam) and /logos/tech/ (Công nghệ: languages, frameworks, cloud, AI and dev tools):
-// three tabs, each a page of its own so all are prerendered and indexed. The tech logos are a big
-// list, so only their route loads them (./tech.ts) and hands them in as the tab's data.
-// Down the side, a tray for the logo size and a tray of the groups with their counts (searchable
-// when there are many; one row that scrolls sideways on a small screen). Over the grid, a search,
-// the order and colour or black and white. The grid is square tiles with just the logo (./tiles.tsx):
-// a click opens the logo dialog, which has the code, Copy, Download and the way to the logo's page.
-// The tab's state (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page
-// has loaded, so a filtered view can be shared; the prerendered page always starts on everything.
-import { useEffect, useMemo, useRef, useState } from "react"
+// three collections, each a page of its own so all are prerendered and indexed. The tech logos are
+// a big list, so only their route loads them (./tech.ts) and hands them in as the collection's data.
+// The page opens on its search row: the search, colour or black and white, the count and the order.
+// Under it, down the side, a tray for the logo size and a tray of the groups with their counts: the
+// three collections first, then the groups of the open one (searchable when there are many; one row
+// that scrolls sideways on a small screen). Beside them the grid, square tiles with just the logo
+// (./tiles.tsx): a click opens the logo dialog, which has the code, Copy, Download and the way to
+// the logo's page. The page's title is a small label in the corner over the trays, and its
+// description sits under the tiles, so the logos start at the top of the first screen.
+// The view (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page has
+// loaded, so a filtered view can be shared; the prerendered page always starts on everything.
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Link } from "@tanstack/react-router"
-import { SearchIcon, XIcon } from "lucide-react"
+import { ArrowDownAZIcon, SearchIcon } from "lucide-react"
 import { Pager } from "@/components/home/browse"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -18,7 +21,7 @@ import { REPO, banks, brands, catName, catSlug, fold, techCount } from "@/lib/da
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { openLogo } from "./modal-store"
-import { GROUP_COUNT, GROUP_ROW, GroupsTray, LibraryShell, Pills, SizeTray, TILE_SIZE, TileGrid } from "./tiles"
+import { GROUP_COUNT, GROUP_ROW, GROUP_RULE, GroupsTray, LIB_NOTE, LibraryShell, Pills, SearchField, SizeTray, TILE_SIZE, TileGrid } from "./tiles"
 
 export type Tab = "vn" | "global" | "tech"
 export const TAB_PATH: Record<Tab, string> = { vn: "logos/", global: "logos/global/", tech: "logos/tech/" }
@@ -53,7 +56,7 @@ function brandTab(tab: "vn" | "global"): TabData {
 }
 /** The two brand tabs, built once: their route modules share this file. */
 export const BRAND_TABS = { vn: brandTab("vn"), global: brandTab("global") }
-/** How many logos a tab holds, for the tab row (the tech list itself is not loaded for that). */
+/** How many logos a collection holds, for its row in the groups tray (the tech list itself is not loaded for that). */
 export const tabCount = (tab: Tab) => (tab === "tech" ? techCount : BRAND_TABS[tab].cards.length)
 
 type Sort = "group" | "az"
@@ -67,7 +70,31 @@ function tabWords(t: ReturnType<typeof useT>, tab: Tab) {
       : { label: t("Tech", "Công nghệ"), all: t("All tech logos", "Mọi logo công nghệ"), examples: ["react", "python", "vercel"] }
 }
 
-export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
+const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+const TABS: Tab[] = ["vn", "global", "tech"]
+
+/**
+ * The three collections, as the first rows of the groups tray: each is a page of its own, so the
+ * others are links. The open one (`here`) is in ink; with `onAll` it is the "everything" row of the
+ * page (a button, pressed while no group is picked), else a link back to the whole collection.
+ */
+export function CollectionRows({ here, all, onAll }: { here?: Tab; all?: boolean; onAll?: () => void }) {
+  const t = useT()
+  const name: Record<Tab, string> = { vn: t("Vietnam", "Việt Nam"), global: t("Global", "Quốc tế"), tech: t("Tech", "Công nghệ") }
+  return (
+    <>
+      {TABS.map((k) => {
+        const inner = <><span>{name[k]}</span><span className={GROUP_COUNT}>{tabCount(k)}</span></>
+        return k === here && onAll
+          ? <button key={k} type="button" className={cn(GROUP_ROW, "text-foreground")} aria-pressed={all} onClick={onAll}>{inner}</button>
+          : <SiteLink key={k} to={TAB_PATH[k]} className={cn(GROUP_ROW, k === here && "text-foreground")}>{inner}</SiteLink>
+      })}
+      <span aria-hidden="true" className={GROUP_RULE} />
+    </>
+  )
+}
+
+export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: TabData; title: string; intro: string; facts: ReactNode }) {
   const t = useT()
   const lang = useLang()
   const all = data.cards
@@ -81,8 +108,9 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
   const [size, setSize] = useState(TILE_SIZE)
   const [page, setPage] = useState(1)
   const [catQ, setCatQ] = useState("")
+  const [catFind, setCatFind] = useState(false)
   const ready = useRef(false)
-  const top = useRef<HTMLDivElement>(null)
+  const top = useRef<HTMLElement>(null)
   const input = useRef<HTMLInputElement>(null)
 
   // The query asks for a view (a shared link); read once, after the prerendered first paint.
@@ -149,25 +177,54 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
     const first = shown.at(0)
     if (first) openLogo(first.entry, { note: label(lang, first.cats[0]), from: input.current })
   }
-  const empty = "rounded-3xl bg-muted px-5 py-[72px] text-center"
+  const empty = "rounded-[24px] bg-muted px-5 py-[72px] text-center"
   const link = "font-semibold text-foreground underline underline-offset-3"
+  const findCats = cats.length > 12
 
   return (
-    <div ref={top} className="scroll-mt-20">
-      <LibraryShell sideLabel={t("Categories", "Nhóm")} side={<>
-        <SizeTray size={size} onSize={setSize} />
-        <GroupsTray title={t("Categories", "Nhóm")} tools={cats.length > 12 && (
-          <label className="block px-[5px] pt-[5px] max-lg:hidden">
-            <span className="sr-only">{t("Search categories", "Tìm danh mục")}</span>
-            <input
-              type="search" value={catQ} onChange={(e) => setCatQ(e.target.value)} placeholder={t("Search categories", "Tìm danh mục")}
-              className="h-8 w-full rounded-xl bg-card/60 px-2.5 text-[13px] font-medium outline-none placeholder:text-muted-foreground focus-visible:shadow-[inset_0_0_0_2px_var(--foreground)] [&::-webkit-search-cancel-button]:grayscale"
-            />
-          </label>
-        )}>
-          <button type="button" className={GROUP_ROW} aria-pressed={cat === "all"} onClick={() => pick("all")}>
-            <span>{w.all}</span><span className={GROUP_COUNT}>{all.length}</span>
+    <LibraryShell
+      title={title} sideLabel={t("Categories", "Nhóm")}
+      bar={<>
+        <SearchField
+          inputRef={input} value={q} onChange={(v) => { setQ(v); setPage(1) }} onEnter={openFirst}
+          placeholder={t(`Search ${all.length} logos: ${w.examples.join(", ")}…`, `Tìm trong ${all.length} logo: ${w.examples.join(", ")}…`)}
+          className="flex-[1_1_220px] min-[861px]:max-w-[460px]"
+        />
+        <Pills label={t("Logo colour", "Màu logo")} value={mono ? "mono" : "color"} onChange={(k) => setMono(k === "mono")} options={[["color", t("Color", "Màu gốc")], ["mono", t("Mono", "Đen trắng")]]} className="min-[861px]:ml-2" />
+        <div className="ml-auto flex items-center gap-1 pl-2">
+          <span aria-live="polite" className="px-2 text-[13px] max-[860px]:px-1 font-medium whitespace-nowrap text-muted-foreground tabular-nums">{countText}</span>
+          {/* The order, kept quiet: off is the data's own order (by group), on is A to Z. */}
+          <button type="button" aria-pressed={sort === "az"} onClick={() => setSort(sort === "az" ? "group" : "az")}
+            aria-label={`${t("Order", "Thứ tự")}: A–Z`} title={sort === "az" ? "A–Z" : t("By group", "Theo nhóm")}
+            className={cn("inline-flex h-11 flex-none items-center gap-1.5 rounded-full px-3.5 text-sm font-semibold text-muted-foreground transition-[background-color,color,scale] hover:bg-muted hover:text-foreground active:scale-[.97] aria-pressed:bg-muted aria-pressed:text-foreground", RING)}>
+            <ArrowDownAZIcon className="size-4 max-[400px]:hidden" aria-hidden="true" />A–Z
           </button>
+        </div>
+      </>}
+      side={<>
+        <SizeTray size={size} onSize={setSize} />
+        <GroupsTray
+          title={t("Categories", "Nhóm")}
+          // Many groups: a search of them, one click away so the tray opens as plain as the rest.
+          aside={findCats && (
+            <button type="button" aria-expanded={catFind} aria-label={t("Search categories", "Tìm danh mục")} title={t("Search categories", "Tìm danh mục")}
+              onClick={() => { setCatFind(!catFind); setCatQ("") }}
+              className={cn("-my-0.5 -mr-1 grid size-6 flex-none place-items-center rounded-[8px] text-muted-foreground transition-[background-color,color] hover:bg-well hover:text-foreground aria-expanded:bg-well aria-expanded:text-foreground max-[860px]:hidden", RING)}>
+              <SearchIcon className="size-3.5" aria-hidden="true" />
+            </button>
+          )}
+          tools={findCats && catFind && (
+            <label className="block px-[5px] pt-[5px] max-[860px]:hidden">
+              <span className="sr-only">{t("Search categories", "Tìm danh mục")}</span>
+              <input
+                type="search" autoFocus value={catQ} onChange={(e) => setCatQ(e.target.value)} placeholder={t("Search categories", "Tìm danh mục")}
+                onKeyDown={(e) => { if (e.key === "Escape") { setCatFind(false); setCatQ("") } }}
+                className="h-8 w-full rounded-[12px] bg-card/60 px-2.5 text-[13px] font-medium outline-none placeholder:text-muted-foreground focus-visible:shadow-[inset_0_0_0_2px_var(--foreground)] [&::-webkit-search-cancel-button]:grayscale"
+              />
+            </label>
+          )}
+        >
+          <CollectionRows here={tab} all={cat === "all"} onAll={() => pick("all")} />
           {shownCats.map((c) => (
             <button key={c.slug} type="button" className={GROUP_ROW} aria-pressed={cat === c.slug} onClick={() => pick(c.slug)}>
               <span>{label(lang, c.slug)}</span><span className={GROUP_COUNT}>{c.n}</span>
@@ -175,96 +232,42 @@ export function Catalog({ tab, data }: { tab: Tab; data: TabData }) {
           ))}
           {shownCats.length === 0 && <p className="px-2.5 py-2 text-[13px] text-muted-foreground">{t("No category by that name.", "Không có danh mục này.")}</p>}
         </GroupsTray>
-      </>}>
-        <section aria-label={w.label}>
-          <div className="mb-5 flex flex-wrap items-center gap-2">
-            <label className="flex h-11 min-w-0 flex-[1_1_260px] items-center gap-2.5 rounded-full bg-muted pr-[9px] pl-[18px] text-muted-foreground transition-shadow focus-within:shadow-[inset_0_0_0_2px_var(--foreground)] sm:max-w-[460px]">
-              <SearchIcon className="size-[17px] flex-none" aria-hidden="true" />
-              <span className="sr-only">{t("Search logos", "Tìm logo")}</span>
-              {/* id "q": the site's "/" shortcut focuses the page's own search (components/site/palette.tsx). */}
-              <input
-                ref={input} id="q" type="search" value={q} onChange={(e) => { setQ(e.target.value); setPage(1) }}
-                onKeyDown={(e) => {
-                  if (e.key === "Escape") setQ("")
-                  else if (e.key === "Enter" && !e.nativeEvent.isComposing) { e.preventDefault(); openFirst() }
-                }}
-                placeholder={t(`Search ${all.length} logos: ${w.examples.join(", ")}…`, `Tìm trong ${all.length} logo: ${w.examples.join(", ")}…`)}
-                autoComplete="off" spellCheck={false}
-                className="h-10 min-w-0 flex-1 bg-transparent text-[15px] font-medium text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
-              />
-              {q ? (
-                <button type="button" aria-label={t("Clear the search", "Xoá ô tìm")} onClick={() => { setQ(""); input.current?.focus() }}
-                  className="grid size-[26px] flex-none place-items-center rounded-full bg-card text-foreground outline-none transition-transform hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-95">
-                  <XIcon className="size-3.5" aria-hidden="true" />
-                </button>
-              ) : <kbd aria-hidden="true" className="flex h-[26px] flex-none items-center rounded-full bg-card px-[9px] font-sans text-xs font-semibold text-foreground">/</kbd>}
-            </label>
-            <Pills label={t("Order", "Thứ tự")} value={sort} onChange={setSort} options={[["group", t("By group", "Theo nhóm")], ["az", "A–Z"]]} />
-            <Pills label={t("Logo colour", "Màu logo")} value={mono ? "mono" : "color"} onChange={(k) => setMono(k === "mono")} options={[["color", t("Color", "Màu gốc")], ["mono", t("Mono", "Đen trắng")]]} />
-          </div>
-
-          <div className="mb-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1">
-            <h2 className="text-[17px] font-semibold tracking-[-0.02em]">{catLabel}</h2>
-            <span aria-live="polite" className="text-[13px] font-medium text-muted-foreground tabular-nums">{countText}</span>
-          </div>
-
-          <TileGrid items={items} size={size} mono={mono} />
-          {elsewhere > 0 && (
-            <p className={cn(empty, "text-muted-foreground")}>
-              {t("Not on this tab, but ", "Tab này chưa có, nhưng ")}
-              <SiteLink to={`${TAB_PATH[other]}?q=${encodeURIComponent(ask)}`} className={link}>
-                {other === "global"
-                  ? (elsewhere === 1 ? t("1 global brand matches", "1 thương hiệu quốc tế khớp") : t(`${elsewhere} global brands match`, `${elsewhere} thương hiệu quốc tế khớp`))
-                  : (elsewhere === 1 ? t("1 Vietnamese brand matches", "1 thương hiệu Việt khớp") : t(`${elsewhere} Vietnamese brands match`, `${elsewhere} thương hiệu Việt khớp`))}
-              </SiteLink>.
+      </>}
+    >
+      <section ref={top} aria-label={w.label} className="scroll-mt-24">
+        <h2 className="sr-only">{catLabel}</h2>
+        <TileGrid items={items} size={size} mono={mono} />
+        {elsewhere > 0 && (
+          <p className={cn(empty, "text-muted-foreground")}>
+            {t("Not on this tab, but ", "Tab này chưa có, nhưng ")}
+            <SiteLink to={`${TAB_PATH[other]}?q=${encodeURIComponent(ask)}`} className={link}>
+              {other === "global"
+                ? (elsewhere === 1 ? t("1 global brand matches", "1 thương hiệu quốc tế khớp") : t(`${elsewhere} global brands match`, `${elsewhere} thương hiệu quốc tế khớp`))
+                : (elsewhere === 1 ? t("1 Vietnamese brand matches", "1 thương hiệu Việt khớp") : t(`${elsewhere} Vietnamese brands match`, `${elsewhere} thương hiệu Việt khớp`))}
+            </SiteLink>.
+          </p>
+        )}
+        {hits.length === 0 && elsewhere === 0 && (
+          <div className={empty}>
+            <p className="text-lg font-semibold">{t("No logo matches that yet.", "Chưa có logo nào khớp.")}</p>
+            <p className="mt-1.5 text-[15px] text-muted-foreground first-letter:uppercase">
+              {cat !== "all" && <><button type="button" className={link} onClick={() => pick("all")}>{t("Search every category", "Tìm ở mọi danh mục")}</button>{t(", or ", ", hoặc ")}</>}
+              <Link to={href(lang, "request/") as never} search={(ask ? { name: ask } : {}) as never} className={link}>{t("request it", "gửi yêu cầu")}</Link>.
             </p>
-          )}
-          {hits.length === 0 && elsewhere === 0 && (
-            <div className={empty}>
-              <p className="text-lg font-semibold">{t("No logo matches that yet.", "Chưa có logo nào khớp.")}</p>
-              <p className="mt-1.5 text-[15px] text-muted-foreground first-letter:uppercase">
-                {cat !== "all" && <><button type="button" className={link} onClick={() => pick("all")}>{t("Search every category", "Tìm ở mọi danh mục")}</button>{t(", or ", ", hoặc ")}</>}
-                <Link to={href(lang, "request/") as never} search={(ask ? { name: ask } : {}) as never} className={link}>{t("request it", "gửi yêu cầu")}</Link>.
-              </p>
-            </div>
-          )}
-          <Pager page={at} pages={pages} onPage={goTo} />
+          </div>
+        )}
+        <Pager page={at} pages={pages} onPage={goTo} />
 
-          <p className="mt-10 max-w-[48em] px-1 text-[12.5px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3">
+        {/* What the page is, and whose the logos are: small print under the tiles, as on the design. */}
+        <div className="mt-[18px] flex flex-col gap-2">
+          <p className={LIB_NOTE}>{intro}</p>
+          {facts}
+          <p className={LIB_NOTE}>
             {t(<>These names and logos are trademarks of their owners, shown to identify the brands; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
               <>Các tên và logo này là nhãn hiệu của chủ sở hữu, đăng ở đây để nhận diện thương hiệu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
           </p>
-        </section>
-      </LibraryShell>
-    </div>
-  )
-}
-
-/**
- * The three tabs, as links in a tray: each is its own page, and the open one is the white pill.
- * Going from one to the other is a view transition where the browser has them: the pill slides
- * across while the page crossfades under it.
- */
-export function Tabs({ tab }: { tab: Tab }) {
-  const t = useT()
-  const item = (k: Tab, label: string, short: string) => (
-    <SiteLink
-      key={k} to={TAB_PATH[k]} role="tab" aria-selected={k === tab} aria-current={k === tab ? "page" : undefined}
-      {...({ viewTransition: true } as object)}
-      className="relative inline-flex h-9 min-w-0 flex-1 items-center justify-center rounded-full px-2.5 text-sm font-semibold whitespace-nowrap text-muted-foreground outline-none transition-[color,scale] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-selected:text-foreground sm:flex-none sm:px-4"
-    >
-      {k === tab && <span aria-hidden="true" className="lgx-tab-pill absolute inset-0 rounded-full bg-card" />}
-      <span data-tab={k} className="lgx-tab-label inline-flex items-center gap-2">
-        <span className="sm:hidden">{short}</span><span className="hidden sm:inline">{label}</span>
-        <span className="hidden text-xs font-medium text-muted-foreground tabular-nums min-[480px]:inline">{tabCount(k)}</span>
-      </span>
-    </SiteLink>
-  )
-  return (
-    <div role="tablist" aria-label={t("Logos", "Logo")} className="flex h-11 w-full items-center rounded-full bg-muted p-1 sm:inline-flex sm:w-auto">
-      {item("vn", t("Vietnamese brands", "Thương hiệu Việt Nam"), t("Vietnam", "Việt Nam"))}
-      {item("global", t("Global brands", "Thương hiệu quốc tế"), t("Global", "Quốc tế"))}
-      {item("tech", t("Tech", "Công nghệ"), t("Tech", "Công nghệ"))}
-    </div>
+        </div>
+      </section>
+    </LibraryShell>
   )
 }

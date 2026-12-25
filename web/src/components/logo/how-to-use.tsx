@@ -1,11 +1,11 @@
-// "How to use" on a logo, tech or icon page: one tray. Its white head holds a tab for every way in,
+// "How to use" on a logo, tech or icon page: one tray. Its white cap holds a tab for every way in,
 // each with its mark (the CLI a terminal, React, Vue and the others their logos, the CDN a link);
 // under it the file the code goes in, the code, the note that goes with it, and one wide button
 // that says what it copies. The CLI command and the package's install line follow the package
 // manager picked once for the whole site (components/site/code.tsx), switched here too.
-import { useState, type ReactNode } from "react"
+import { Fragment, useState, type ReactNode } from "react"
 import { LinkIcon, TerminalIcon } from "lucide-react"
-import { CopyLabel, FOCUS } from "@/components/logo/controls"
+import { CAP, CopyLabel, FOCUS } from "@/components/logo/controls"
 import { ADD, CopyButton, PMS, PM_ICON, RUN, paint, setPm, usePm, type Pane } from "@/components/site/code"
 import { maskVar } from "@/lib/data"
 import { copyText } from "@/lib/actions"
@@ -37,12 +37,17 @@ function TabMark({ mark }: { mark: Mark }) {
   return <img src={techUrl({ id: LOGO[mark]! })} alt="" width={16} height={16} loading="lazy" decoding="async" className="lgu-mark size-4 flex-none object-contain" />
 }
 
+/** A tab of a tray's white cap; the open one stands on a grey pill. */
+export const TAB = "lgu-tab inline-flex h-10 min-w-0 items-center justify-center gap-[7px] rounded-[21px] px-1.5 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-[.97] aria-pressed:bg-well aria-pressed:text-foreground motion-reduce:transition-none motion-reduce:active:scale-100"
+/** The code on a tray. A line is never broken: a long one runs under the fade at the right edge and scrolls. */
+export const LISTING = "lgu-code flex-1 overflow-auto px-[22px] pt-2 pb-4 font-mono text-[13px] leading-[21px] whitespace-pre"
+
 /** The package manager, picked here or anywhere on the site. */
 function PmSwitch() {
   const t = useT()
   const pm = usePm()
   return (
-    <div role="group" aria-label={t("Package manager", "Trình quản lý gói")} className="-mr-2.5 flex flex-none gap-0.5">
+    <div role="group" aria-label={t("Package manager", "Trình quản lý gói")} className="-my-[5px] -mr-2.5 flex flex-none gap-0.5">
       {PMS.map((p) => (
         <button key={p} type="button" aria-pressed={p === pm} onClick={() => setPm(p)}
           className={cn("inline-flex h-7 items-center gap-1.5 rounded-[10px] px-2 font-mono text-[11.5px] text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground pointer-coarse:h-9", FOCUS)}>
@@ -58,7 +63,7 @@ function PmSwitch() {
  * HTML…), the CDN link last. `add` is what follows `vnlogos` on the command line ("add gs25"),
  * `cdn` the file's address, `id` what a copy is counted for.
  */
-export function HowToUse({ add, cdn, panes = [], id = "" }: { add: string; cdn: string; panes?: UsePane[]; id?: string }) {
+export function HowToUse({ add, cdn, panes = [], id = "", className, children }: { add: string; cdn: string; panes?: UsePane[]; id?: string; className?: string; /** Set between the code and the button. */ children?: ReactNode }) {
   const t = useT()
   const pm = usePm()
   const tabs: Tab[] = [
@@ -76,31 +81,36 @@ export function HowToUse({ add, cdn, panes = [], id = "" }: { add: string; cdn: 
   const copy = () => cur.link
     ? copyText(cur.code, t("Copied the CDN link", "Đã chép link CDN"), fail, ["copy-url", id])
     : copyText(cur.code, t("Copied", "Đã chép"), fail, ["copy-code", id])
+  const even = tabs.length === 10
   const install = `${ADD[pm]} vnlogos`
   return (
-    <section aria-label={t("How to use", "Cách dùng")} className="flex flex-col rounded-[26px] bg-muted">
-      <div role="group" aria-label={t("Ways to use it", "Cách dùng")} className="flex flex-wrap gap-0.5 rounded-[26px] bg-card p-[5px]">
+    <section aria-label={t("How to use", "Cách dùng")} className={cn("@container flex flex-col rounded-[26px] bg-muted", className)}>
+      {/* Ten tabs stand in two even rows of five, the mark over the name where the tray is narrow. Any other number goes four to a row. */}
+      <div role="group" aria-label={t("Ways to use it", "Cách dùng")} className={cn(CAP, "gap-y-0.5 p-1", even ? "grid grid-cols-5" : "flex flex-wrap")}>
         {tabs.map((x) => (
           <button key={x.key} type="button" aria-pressed={x.key === cur.key} onClick={() => setOpen(x.key)}
-            className={cn("lgu-tab inline-flex h-10 flex-auto items-center justify-center gap-[7px] rounded-[21px] px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-[.97] aria-pressed:bg-accent aria-pressed:text-foreground motion-reduce:transition-none motion-reduce:active:scale-100", FOCUS)}>
+            className={cn(TAB, even ? "px-0 @max-[520px]:gap-[5px] @max-[520px]:text-[13px] @max-[420px]:h-[54px] @max-[420px]:flex-col @max-[420px]:gap-1 @max-[420px]:rounded-[17px] @max-[420px]:text-xs" : "flex-[1_1_23%]", FOCUS)}>
             {x.icon}{x.tab}
           </button>
         ))}
       </div>
-      <div className="flex min-h-11 items-center justify-between gap-3 px-5 pt-2">
+      <div className="flex items-center justify-between gap-3 px-[22px] pt-[13px]">
         <p className="min-w-0 truncate font-mono text-[12.5px] leading-[18px] text-muted-foreground">{cur.file}</p>
         {(cur.run || cur.install) && <PmSwitch />}
       </div>
       {cur.install && (
-        <div className="mx-2 mb-2.5 flex min-h-11 items-center gap-2 rounded-[18px] bg-card py-1 pr-2 pl-3.5">
+        <div className="mx-2 mt-2.5 flex min-h-11 items-center gap-2 rounded-[18px] bg-card py-1 pr-2 pl-3.5">
           <code key={install} className="lgx-swap min-w-0 flex-1 truncate font-mono text-[13px]"><span className="text-muted-foreground select-none">$ </span>{install}</code>
           <CopyButton text={install} label={t("Copy the command", "Chép lệnh")} className="flex-none" track={["copy-code", id]} />
         </div>
       )}
-      <pre className="min-h-[104px] flex-1 px-5 pb-4 font-mono text-[13px] leading-[21px] [overflow-wrap:anywhere] whitespace-pre-wrap">
-        {cur.plain ? <code key={cur.code} className="lgx-swap block">{cur.code}</code> : <code dangerouslySetInnerHTML={{ __html: paint(cur.code) }} />}
+      <pre className={cn(LISTING, "min-h-[96px]", cur.link && "is-link whitespace-pre-wrap")}>
+        {/* A bare link may turn to a new line, but only after a slash. */}
+        {cur.link ? <code key={cur.code} className="lgx-swap block">{cur.code.split(/(?<=[^/:]\/)/).map((s, i) => <Fragment key={i}>{i > 0 && <wbr />}{s}</Fragment>)}</code>
+          : cur.plain ? <code key={cur.code} className="lgx-swap block">{cur.code}</code> : <code dangerouslySetInnerHTML={{ __html: paint(cur.code) }} />}
       </pre>
-      {cur.note && <p className="px-5 pb-3.5 text-[12.5px] leading-[19px] text-muted-foreground [overflow-wrap:anywhere] [&_code]:font-mono [&_code]:text-[12px] [&_code]:text-foreground">{cur.note}</p>}
+      {cur.note && <p className="px-[22px] pb-3.5 text-[12.5px] leading-[19px] text-muted-foreground [overflow-wrap:anywhere] [&_code]:font-mono [&_code]:text-[12px] [&_code]:text-foreground">{cur.note}</p>}
+      {children}
       <div className="px-2 pb-2">
         <CopyLabel key={cur.key} label={label} onCopy={copy} className="h-11 w-full" />
       </div>

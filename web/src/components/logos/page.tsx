@@ -1,13 +1,14 @@
-// The page around the catalogue: head (title, description, structured data), then a short top with
-// the title, a line about the tab, the three tabs in a tray and its numbers. No breadcrumb: the tabs
-// say where you are.
-// /logos/, /logos/global/ and /logos/tech/ are this page with a different tab and its data.
+// The page around the catalogue: head (title, description, structured data) and the words the
+// catalogue shows about itself: its title (a small label over the trays), a line about the
+// collection and its numbers (under the tiles). No breadcrumb: the groups tray says where you are.
+// /logos/, /logos/global/ and /logos/tech/ are this page with a different collection and its data.
 import { FRAME } from "@/components/logo/parts"
 import { entryHref } from "@/components/site/logo-card"
 import { SITE, banks, brands, site } from "@/lib/data"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo, pageUrl } from "@/lib/seo"
-import { Catalog, TAB_PATH, Tabs, tabCount, type Tab, type TabData } from "./catalog"
+import { cn } from "@/lib/utils"
+import { Catalog, TAB_PATH, tabCount, type Tab, type TabData } from "./catalog"
 
 const vn = brands.filter((b) => !b.global)
 const gl = brands.filter((b) => b.global)
@@ -72,23 +73,17 @@ export function LogosPage({ tab, data }: { tab: Tab; data: TabData }) {
   const w = words(lang, tab)
   const nums: [number, string][] = [[data.cards.length, t("Logos", "Logo")], [data.cats.length, t("Categories", "Danh mục")], [withSvg(tab, data), t("With SVG", "Có SVG")]]
   return (
-    <main id="main" className={FRAME}>
-      <header className="lgx-rise px-4 pt-8 pb-7 sm:px-8 2xl:px-12 lg:pt-10">
-        <h1 className="max-w-[22em] text-[clamp(28px,3.4vw,40px)] leading-[1.1] font-bold tracking-[-0.03em] text-balance">{w.h1}</h1>
-        <p className="mt-2.5 max-w-[46em] text-[15px] text-muted-foreground">{w.desc}</p>
-        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <Tabs tab={tab} />
-          <dl className="flex flex-wrap gap-x-5 gap-y-1 px-1 text-[13px] font-medium text-muted-foreground">
-            {nums.map(([n, label]) => (
-              <div key={label} className="flex flex-row-reverse items-baseline gap-1.5">
-                <dt>{label}</dt>
-                <dd className="font-semibold text-foreground tabular-nums">{n}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </header>
-      <Catalog key={tab} tab={tab} data={data} />
+    <main id="main" className={cn(FRAME, "lib")}>
+      <Catalog key={tab} tab={tab} data={data} title={w.h1} intro={w.desc} facts={
+        <dl className="flex flex-wrap gap-x-5 gap-y-1 px-1 text-[13px] leading-5 font-medium text-muted-foreground">
+          {nums.map(([n, label]) => (
+            <div key={label} className="flex flex-row-reverse items-baseline gap-1.5">
+              <dt>{label}</dt>
+              <dd className="font-semibold text-foreground tabular-nums">{n}</dd>
+            </div>
+          ))}
+        </dl>
+      } />
     </main>
   )
 }

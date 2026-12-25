@@ -93,7 +93,9 @@ export function SideStrips() {
     })
   }, [on, ready, n])
   useBeat(() => { if (!held.current) setDeals((now) => now && [slide(now[0]), slide(now[1])]) }, 2400, on && !!deals && n > 0)
-  const box = "hp-side absolute top-0 z-[1] hidden h-[414px] w-[138px] min-[1401px]:block print:hidden"
+  // The strips start at the top of the window, beside the header (68px tall, and above <main>), and
+  // are drawn over its ground: the header's own things all stand inside the page's column.
+  const box = "hp-side absolute -top-[68px] z-50 hidden h-[414px] w-[138px] min-[1401px]:block print:hidden"
   const hold = { onMouseEnter: () => { held.current = true }, onMouseLeave: () => { held.current = false } }
   return (
     <>

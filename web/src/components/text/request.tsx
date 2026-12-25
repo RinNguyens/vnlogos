@@ -1,18 +1,17 @@
 // Request page, as the old site/request.js: the form opens a pre-filled GitHub issue (template
 // request.yml), and the board lists the open requests from the GitHub API, most 👍 first.
 // Nothing is posted from here.
-import { ArrowUpRightIcon, ThumbsUpIcon } from "lucide-react"
+import { ArrowUpRightIcon } from "lucide-react"
 import { useEffect, useRef, useState, type FormEvent } from "react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
 import { GitHubIcon } from "@/components/site/header"
+import { CARD_SM, FOCUS, PILL_INK, TRAY, TRAY_SM, WELL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
+import { CHOICE, CHOICES, CHOICE_DOT, FIELD_LABEL, FORM_CARD, HINT } from "@/components/text/offer"
 import { REPO, search, type Item } from "@/lib/data"
 import { tFor, useLang, type Lang, type Duo } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -100,17 +99,16 @@ export function RequestForm() {
   const invalid = (f: "name" | "source") => (err?.field === f ? { "aria-invalid": true, "aria-describedby": "rq-err" } : {})
 
   return (
-    <form id="rq-form" noValidate onSubmit={submit} className="grid gap-5">
+    <form id="rq-form" noValidate onSubmit={submit} className={TRAY}><div className={cn(FORM_CARD, "grid grid-cols-[minmax(0,1fr)] gap-6")}>
       <fieldset className="grid gap-2.5">
-        <legend id="rq-kind-legend" className="mb-2.5 text-sm font-semibold">{t("What do you need?", "Bạn cần gì?")}</legend>
-        <RadioGroup name="kind" value={kind} onValueChange={(v) => setKind(v as Kind)} aria-labelledby="rq-kind-legend" className="grid gap-2 sm:grid-cols-3">
+        <legend id="rq-kind-legend" className={cn(FIELD_LABEL, "mb-2.5")}>{t("What do you need?", "Bạn cần gì?")}</legend>
+        <RadioGroup name="kind" value={kind} onValueChange={(v) => setKind(v as Kind)} aria-labelledby="rq-kind-legend" className={cn(CHOICES, "sm:grid-cols-3")}>
           {KINDS.map(([k, , label, hint]) => (
-            <Label key={k} htmlFor={`rq-kind-${k}`}
-              className="relative flex cursor-pointer items-start gap-3 rounded-xl border bg-card p-3.5 font-normal transition-colors hover:border-muted-foreground has-[[data-state=checked]]:border-gold has-[[data-state=checked]]:bg-gold/8 has-[[data-state=checked]]:ring-1 has-[[data-state=checked]]:ring-gold has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-gold/30">
-              <RadioGroupItem id={`rq-kind-${k}`} value={k} className="mt-0.5 data-[state=checked]:border-gold data-[state=checked]:bg-gold" />
+            <Label key={k} htmlFor={`rq-kind-${k}`} className={CHOICE}>
+              <RadioGroupItem id={`rq-kind-${k}`} value={k} className={CHOICE_DOT} />
               <span className="grid gap-1">
-                <b className="text-sm font-semibold">{t(label.en, label.vi)}</b>
-                <small className="text-[12.5px] leading-snug text-muted-foreground">{t(hint.en, hint.vi)}</small>
+                <b className="text-[14.5px] font-semibold">{t(label.en, label.vi)}</b>
+                <small className={HINT}>{t(hint.en, hint.vi)}</small>
               </span>
             </Label>
           ))}
@@ -118,29 +116,27 @@ export function RequestForm() {
       </fieldset>
 
       <div className="grid gap-2">
-        <Label htmlFor="rq-name">{t("Name", "Tên")}</Label>
-        <Input ref={nameRef} id="rq-name" name="name" required autoComplete="off" spellCheck={false} placeholder={ui.ph[kind]} className="h-10"
+        <Label htmlFor="rq-name" className={FIELD_LABEL}>{t("Name", "Tên")}</Label>
+        <Input ref={nameRef} id="rq-name" name="name" required autoComplete="off" spellCheck={false} placeholder={ui.ph[kind]} className="h-11"
           value={name} onChange={(e) => { setName(e.target.value); setErr(null) }} {...invalid("name")} />
         {hits.length > 0 && (
           <p id="rq-have" className="flex flex-wrap items-center gap-1.5 text-[13px] text-muted-foreground">
             {ui.have}
             {hits.map((it) => (
-              <Badge key={it.key} variant="outline" asChild className="h-6 hover:border-gold hover:text-foreground">
-                <SiteLink to={it.url}>{it.name}</SiteLink>
-              </Badge>
+              <SiteLink key={it.key} to={it.url} className={cn("inline-flex min-h-8 items-center rounded-full bg-muted px-3 font-semibold text-foreground transition-colors hover:bg-accent", FOCUS)}>{it.name}</SiteLink>
             ))}
           </p>
         )}
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="rq-source" data-rq-src>{ui.srcLabel[kind]}</Label>
-        <Input ref={sourceRef} id="rq-source" name="source" type="url" inputMode="url" autoComplete="off" spellCheck={false} placeholder={ui.srcPh[kind]} className="h-10"
+        <Label htmlFor="rq-source" className={FIELD_LABEL} data-rq-src>{ui.srcLabel[kind]}</Label>
+        <Input ref={sourceRef} id="rq-source" name="source" type="url" inputMode="url" autoComplete="off" spellCheck={false} placeholder={ui.srcPh[kind]} className="h-11"
           required={needSource} value={source} onChange={(e) => { setSource(e.target.value); setErr(null) }} {...invalid("source")} />
       </div>
 
       <div className="grid gap-2">
-        <Label htmlFor="rq-use">{t("What is it for?", "Dùng vào việc gì?")} <i className="font-normal text-muted-foreground not-italic text-[12.5px]">{t("optional", "không bắt buộc")}</i></Label>
+        <Label htmlFor="rq-use" className={FIELD_LABEL}>{t("What is it for?", "Dùng vào việc gì?")} <i className="font-normal text-muted-foreground not-italic text-[12.5px]">{t("optional", "không bắt buộc")}</i></Label>
         <Textarea id="rq-use" name="use" rows={3} value={use} onChange={(e) => setUse(e.target.value)}
           placeholder={t("The app or screen, and the size or style you need", "App hay màn hình nào, kích thước hoặc kiểu bạn cần")} />
       </div>
@@ -148,11 +144,11 @@ export function RequestForm() {
       <p id="rq-err" role="alert" className={cn("text-sm font-medium text-destructive", !err && "hidden")}>{err?.msg}</p>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Button type="submit" size="lg" className="h-10"><GitHubIcon className="size-4" />{t("Continue on GitHub", "Tiếp tục trên GitHub")}</Button>
-        <span className="max-w-sm text-[13px] text-muted-foreground">{t("Opens a pre-filled issue in a new tab. Nothing is posted until you press Create there.", "Mở một issue đã điền sẵn trong tab mới. Chưa có gì được đăng cho tới khi bạn bấm Create ở đó.")}</span>
+        <button type="submit" className={PILL_INK}><GitHubIcon className="size-4" />{t("Continue on GitHub", "Tiếp tục trên GitHub")}</button>
+        <span className="max-w-sm text-[13px] leading-[19px] text-muted-foreground">{t("Opens a pre-filled issue in a new tab. Nothing is posted until you press Create there.", "Mở một issue đã điền sẵn trong tab mới. Chưa có gì được đăng cho tới khi bạn bấm Create ở đó.")}</span>
       </div>
-      <p id="rq-ok" role="status" className={cn(ok && "rounded-lg border border-gold/40 bg-gold/8 px-3.5 py-2.5 text-sm")}>{ok}</p>
-    </form>
+      <p id="rq-ok" role="status" className={ok ? cn(WELL, "px-4 py-3 text-[14px] leading-[21px]") : "-mt-6"}>{ok}</p>
+    </div></form>
   )
 }
 
@@ -220,65 +216,62 @@ export function RequestBoard() {
     .sort((a, b) => new Date(b.closed_at!).getTime() - new Date(a.closed_at!).getTime()).slice(0, 5)
 
   return (
-    <aside aria-labelledby="h-open" className="lg:sticky lg:top-20">
-      <Card className="gap-0 p-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="h-open" className="text-lg font-semibold tracking-tight">{t("Open requests", "Yêu cầu đang mở")}</h2>
-          <a href={listUrl} className="inline-flex items-center gap-1 text-[13px] text-muted-foreground transition-colors hover:text-foreground">
-            {t("All on GitHub", "Xem trên GitHub")} <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
-          </a>
-        </div>
-        <p className="mt-1.5 mb-4 flex items-center gap-2 text-[13px] text-muted-foreground">
-          <ThumbsUpIcon className="size-3.5 shrink-0 text-gold" aria-hidden="true" />
-          {t("Most 👍 first. Need one of these too? Add a 👍 to it on GitHub.", "Nhiều 👍 nhất ở trên. Bạn cũng cần? Thả 👍 cho nó trên GitHub.")}
-        </p>
+    <aside aria-labelledby="h-open" className={cn(TRAY_SM, "lg:sticky lg:top-[84px]")}>
+      <div className="flex items-baseline justify-between gap-3 px-3.5 pt-3">
+        <h2 id="h-open" className="text-lg leading-6 font-bold tracking-[-.3px]">{t("Open requests", "Yêu cầu đang mở")}</h2>
+        <a href={listUrl} className={cn("inline-flex items-center gap-1 rounded-md text-[13px] font-semibold text-muted-foreground transition-colors hover:text-foreground", FOCUS)}>
+          {t("All on GitHub", "Xem trên GitHub")} <ArrowUpRightIcon className="size-3.5" aria-hidden="true" />
+        </a>
+      </div>
+      <p className="px-3.5 pt-1 pb-3 text-[13px] leading-[19px] text-muted-foreground">
+        {t("Most 👍 first. Need one of these too? Add a 👍 to it on GitHub.", "Nhiều 👍 nhất ở trên. Bạn cũng cần? Thả 👍 cho nó trên GitHub.")}
+      </p>
 
-        <ol id="rq-list" aria-busy={state.at === "loading" || undefined} className="grid gap-2">
-          {state.at === "loading" && Array.from({ length: 4 }, (_, i) => (
-            <li key={i} className="flex items-center gap-3 rounded-lg border p-2.5">
-              <Skeleton className="size-11 rounded-md" />
-              <div className="grid flex-1 gap-1.5"><Skeleton className="h-3.5 w-2/3" /><Skeleton className="h-3 w-1/3" /></div>
-            </li>
-          ))}
-          {state.at === "error" && (
-            <li className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">
-              {ui.error} <a className="text-foreground underline underline-offset-3" href={`${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3Arequest`}>{ui.errorLink}</a>
-            </li>
-          )}
-          {state.at === "done" && !open.length && <li className="rounded-lg border border-dashed p-4 text-sm text-muted-foreground">{ui.empty}</li>}
-          {open.slice(0, 12).map((i) => {
-            const v = votes(i), c = i.comments
-            const meta = [ui.kindShort[kindOf(i)], ago(i.created_at), c ? (c === 1 ? ui.comments1 : ui.comments.replace("{n}", String(c))) : ""].filter(Boolean).join(" · ")
-            return (
-              <li key={i.html_url}>
-                <a href={i.html_url} className="group flex items-center gap-3 rounded-lg border p-2.5 transition-colors hover:border-muted-foreground hover:bg-muted/50">
-                  <span className={cn("grid size-11 shrink-0 place-items-center content-center rounded-md border text-muted-foreground", v && "rq-votes-on")}>
-                    <b className="font-mono text-sm leading-none font-semibold">{v}</b><small className="text-[11px] leading-none">👍</small>
-                  </span>
-                  <span className="grid min-w-0 gap-0.5">
-                    <b className="truncate text-sm font-medium group-hover:text-foreground">{titleOf(i)}</b>
-                    <small className="truncate text-xs text-muted-foreground">{meta}</small>
-                  </span>
-                </a>
-              </li>
-            )
-          })}
-        </ol>
-
-        {done.length > 0 && (
-          <div id="rq-shipped" className="mt-5 border-t pt-4">
-            <h3 className="mb-2 text-sm font-semibold">{t("Recently made", "Mới làm xong")}</h3>
-            <ul className="grid gap-1.5">
-              {done.map((i) => (
-                <li key={i.html_url} className="flex items-baseline justify-between gap-3 text-sm">
-                  <a href={i.html_url} className="truncate hover:underline">{titleOf(i)}</a>
-                  <small className="shrink-0 text-xs text-muted-foreground">{ago(i.closed_at!)}</small>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <ol id="rq-list" aria-busy={state.at === "loading" || undefined} className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
+        {state.at === "loading" && Array.from({ length: 4 }, (_, i) => (
+          <li key={i} className={cn(CARD_SM, "flex items-center gap-3 p-2.5")}>
+            <Skeleton className="size-11 rounded-[14px]" />
+            <div className="grid flex-1 gap-1.5"><Skeleton className="h-3.5 w-2/3" /><Skeleton className="h-3 w-1/3" /></div>
+          </li>
+        ))}
+        {state.at === "error" && (
+          <li className={cn(CARD_SM, "p-5 text-[14px] leading-[21px] text-muted-foreground")}>
+            {ui.error} <a className="text-foreground underline underline-offset-3" href={`${REPO}/issues?q=is%3Aissue+is%3Aopen+label%3Arequest`}>{ui.errorLink}</a>
+          </li>
         )}
-      </Card>
+        {state.at === "done" && !open.length && <li className={cn(CARD_SM, "p-5 text-[14px] leading-[21px] text-muted-foreground")}>{ui.empty}</li>}
+        {open.slice(0, 12).map((i) => {
+          const v = votes(i), c = i.comments
+          const meta = [ui.kindShort[kindOf(i)], ago(i.created_at), c ? (c === 1 ? ui.comments1 : ui.comments.replace("{n}", String(c))) : ""].filter(Boolean).join(" · ")
+          return (
+            <li key={i.html_url}>
+              <a href={i.html_url} className={cn(CARD_SM, FOCUS, "flex items-center gap-3 p-2.5 transition-colors hover:bg-well")}>
+                <span className={cn("grid size-11 shrink-0 place-items-center content-center rounded-[14px] bg-muted", !v && "text-muted-foreground")}>
+                  <b className="text-sm leading-none font-bold tabular-nums">{v}</b><small className="text-[11px] leading-none">👍</small>
+                </span>
+                <span className="grid min-w-0 gap-0.5">
+                  <b className="truncate text-[14.5px] leading-5 font-semibold">{titleOf(i)}</b>
+                  <small className="truncate text-[12.5px] leading-[18px] text-muted-foreground">{meta}</small>
+                </span>
+              </a>
+            </li>
+          )
+        })}
+      </ol>
+
+      {done.length > 0 && (
+        <div id="rq-shipped" className="px-3.5 pt-4 pb-3">
+          <h3 className="mb-2 text-[14.5px] leading-5 font-bold">{t("Recently made", "Mới làm xong")}</h3>
+          <ul className="grid gap-1.5">
+            {done.map((i) => (
+              <li key={i.html_url} className="flex items-baseline justify-between gap-3 text-sm">
+                <a href={i.html_url} className="truncate hover:underline">{titleOf(i)}</a>
+                <small className="shrink-0 text-xs text-muted-foreground">{ago(i.closed_at!)}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </aside>
   )
 }

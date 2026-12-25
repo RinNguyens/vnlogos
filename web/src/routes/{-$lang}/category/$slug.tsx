@@ -1,13 +1,13 @@
 // /category/<slug>/: one page per group of logos (banks, dishes, and each brand category), so search
 // has a page for "logo ngân hàng việt nam" or "logo cà phê" and every logo page a real parent in its
 // breadcrumb. The home Logos browser (#logos?cat=…) filters the same groups in place.
-// Laid out like the catalogue at /logos/: the logo size and every group down the side (each a link
-// to its page), the group's logos as tiles that open the logo dialog.
+// Laid out like the catalogue at /logos/: the search row, the logo size and every group down the side
+// (each a link to its page), the group's logos as tiles that open the logo dialog. The title is the
+// small label over the trays and the description sits under the tiles (components/logos/category.tsx).
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
-import { FRAME, PageHead } from "@/components/logo/parts"
-import { TAB_PATH, tabCount } from "@/components/logos/catalog"
-import { CategoryShell, GROUP_NOTE } from "@/components/logos/category"
+import { FRAME } from "@/components/logo/parts"
+import { CategoryShell } from "@/components/logos/category"
 import { TileGrid } from "@/components/logos/tiles"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -112,35 +112,33 @@ function CategoryPage() {
   const local = list.filter((x) => !isGlobal(x)), global = list.filter(isGlobal)
   const tiles = (l: Entry[]) => l.map((entry) => ({ entry }))
   return (
-    <main id="main" className={FRAME}>
-      <PageHead back="#logos" crumbs={[[t("Logos", "Logo"), "#logos"], [catName(lang, c), ""]]} title={w.h1} desc={w.desc} />
+    <main id="main" className={cn(FRAME, "lib")}>
       <CategoryShell
-        label={w.h1}
-        all={{ to: TAB_PATH.vn, label: t("All Vietnamese brands", "Mọi thương hiệu Việt"), n: tabCount("vn") }}
+        title={w.h1} intro={w.desc} entries={list}
         groups={catPages.map((x) => ({ to: catHref(x), label: catName(lang, x), n: entriesOf(x).length, current: x === c }))}
+        note={c !== "Dishes" && t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
+          <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
       >
-        {(size) => <>
-          {local.length > 0 && <TileGrid items={tiles(local)} size={size} />}
-          {global.length > 0 && (
-            <>
-              <div className={cn("mb-3.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1", local.length > 0 && "mt-10")}>
-                <h2 id="h-global" className="text-[17px] font-semibold tracking-[-0.02em]">
-                  {t("International brands", "Thương hiệu quốc tế")} <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{global.length}</span>
-                </h2>
-                <SiteLink to="logos/global/" className="group/more inline-flex items-center gap-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
-                  {t("All international brands", "Mọi thương hiệu quốc tế")} <ArrowRightIcon className="size-3.5 transition-transform group-hover/more:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
-                </SiteLink>
-              </div>
-              <TileGrid items={tiles(global)} size={size} />
-            </>
-          )}
-          {c !== "Dishes" && (
-            <p className={GROUP_NOTE}>
-              {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
-                <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
-            </p>
-          )}
-        </>}
+        {({ size, mono, keep }) => {
+          const vn = keep(local), gl = keep(global)
+          return <>
+            {vn.length > 0 && <TileGrid items={tiles(vn)} size={size} mono={mono} />}
+            {gl.length > 0 && (
+              <>
+                {/* The international brands of the group, apart: a quiet label over their own tiles. */}
+                <div className={cn("mb-2.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-1", vn.length > 0 && "mt-7")}>
+                  <h2 id="h-global" className="text-sm leading-5 font-semibold">
+                    {t("International brands", "Thương hiệu quốc tế")} <span className="text-[13px] font-medium text-muted-foreground tabular-nums">{gl.length}</span>
+                  </h2>
+                  <SiteLink to="logos/global/" className="group/more inline-flex items-center gap-1 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+                    {t("All international brands", "Mọi thương hiệu quốc tế")} <ArrowRightIcon className="size-3.5 transition-transform group-hover/more:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+                  </SiteLink>
+                </div>
+                <TileGrid items={tiles(gl)} size={size} mono={mono} />
+              </>
+            )}
+          </>
+        }}
       </CategoryShell>
     </main>
   )

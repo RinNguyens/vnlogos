@@ -7,12 +7,14 @@
 // everything happens in the browser. Server: worker/receipt.js.
 import { createFileRoute } from "@tanstack/react-router"
 import {
-  AlertCircleIcon, ArrowLeftIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, ChevronDownIcon, CircleIcon, ClockIcon, CopyIcon,
+  AlertCircleIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, ChevronDownIcon, CircleIcon, ClockIcon, CopyIcon,
   LoaderIcon, PrinterIcon, RotateCcwIcon,
 } from "lucide-react"
 import { useEffect, useState, type ReactNode } from "react"
+import { CARD, FOCUS, PAGE, PILL, PILL_INK, PageTop, TRAY, WELL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
+import { ALERT, BackPill, NOTICE } from "@/components/site/sponsor-steps"
 import { openSignIn } from "@/components/site/account"
 import { claimOrder, useMe } from "@/lib/account"
 import { PayMethodPicker, type PayMethod } from "@/components/site/pay-method"
@@ -97,15 +99,13 @@ function OrderPage() {
   }, [key, o, checkout])
 
   return (
-    <main id="main" className="relative isolate frame mx-auto max-w-frame overflow-x-clip border-x px-5 py-12 sm:px-8 lg:px-12 print:max-w-none print:border-0 print:p-0">
-      {state === "loading" && <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading your order…", "Đang tải đơn hàng…")}</p>}
+    <main id="main" className={cn(PAGE, "min-h-[70vh] print:max-w-none print:p-0")}>
+      {state === "loading" && <p className="flex items-center gap-2 pt-[42px] text-[15px] text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading your order…", "Đang tải đơn hàng…")}</p>}
       {state === "missing" && <Missing />}
       {state === "error" && (
-        <div className="grid max-w-[34em] gap-3">
-          <h1 className="text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{t("Can't load this order", "Chưa tải được đơn")}</h1>
-          <p className="text-[14.5px] leading-relaxed text-muted-foreground">{t("The server didn't answer. Check your connection and reload the page; the link still works.", "Máy chủ chưa trả lời. Kiểm tra mạng rồi tải lại trang; link vẫn dùng được.")}</p>
-          <button type="button" onClick={() => location.reload()} className="justify-self-start rounded-lg border px-3.5 py-2 text-sm font-medium hover:border-gold">{t("Reload", "Tải lại")}</button>
-        </div>
+        <PageTop title={t("Can't load this order", "Chưa tải được đơn")}
+          lead={t("The server didn't answer. Check your connection and reload the page; the link still works.", "Máy chủ chưa trả lời. Kiểm tra mạng rồi tải lại trang; link vẫn dùng được.")}
+          actions={<button type="button" onClick={() => location.reload()} className={PILL_INK}>{t("Reload", "Tải lại")}</button>} />
       )}
       {state === "ready" && o && key && <Order o={o} k={key} justPaid={justPaid} method={o.polar ? method : "qr"} setMethod={setMethod} settling={Boolean(checkout)} failed={failed} />}
     </main>
@@ -115,18 +115,14 @@ function OrderPage() {
 function Missing() {
   const t = useT()
   return (
-    <div className="grid max-w-[36em] gap-4">
-      <h1 className="text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{t("No order here", "Không có đơn nào ở đây")}</h1>
-      <p className="text-[14.5px] leading-relaxed text-muted-foreground">
-        {t("An order opens from the link you saved when you made it (it has ?code=… and &t=… at the end). Check that the whole link was copied.",
-          "Đơn hàng mở từ link bạn lưu lúc đặt (cuối link có ?code=… và &t=…). Kiểm tra xem đã chép đủ cả link chưa.")}
-      </p>
-      <ul className="grid gap-1.5 text-[14px]">
-        <li><SiteLink to="sponsor/" className="underline underline-offset-3">{t("Sponsor card", "Thẻ tài trợ")}</SiteLink></li>
-        <li><SiteLink to="heritage/" className="underline underline-offset-3">{t("Heritage packs", "Bộ Di sản")}</SiteLink></li>
-        {COMMISSION.open && <li><SiteLink to="commission/" className="underline underline-offset-3">{t("Commission a drawing", "Đặt vẽ riêng")}</SiteLink></li>}
-      </ul>
-    </div>
+    <PageTop title={t("No order here", "Không có đơn nào ở đây")}
+      lead={t("An order opens from the link you saved when you made it (it has ?code=… and &t=… at the end). Check that the whole link was copied.",
+        "Đơn hàng mở từ link bạn lưu lúc đặt (cuối link có ?code=… và &t=…). Kiểm tra xem đã chép đủ cả link chưa.")}
+      actions={<ul className="flex flex-wrap gap-2">
+        <li><SiteLink to="sponsor/" className={PILL}>{t("Sponsor card", "Thẻ tài trợ")}</SiteLink></li>
+        <li><SiteLink to="heritage/" className={PILL}>{t("Heritage packs", "Bộ Di sản")}</SiteLink></li>
+        {COMMISSION.open && <li><SiteLink to="commission/" className={PILL}>{t("Commission a drawing", "Đặt vẽ riêng")}</SiteLink></li>}
+      </ul>} />
   )
 }
 
@@ -191,7 +187,7 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
       lines: [
         ...(many ? [[t("Provinces", "Các tỉnh"), (
           <ul key="p" lang="vi" className="grid gap-1">
-            {items.map((i) => <li key={i.edition} className="flex justify-between gap-3"><span>{i.editionName ?? i.edition}</span><span className="font-mono text-[12.5px] font-normal text-muted-foreground">{vnd(i.price)}</span></li>)}
+            {items.map((i) => <li key={i.edition} className="flex justify-between gap-3"><span>{i.editionName ?? i.edition}</span><span className="font-normal text-muted-foreground tabular-nums">{vnd(i.price)}</span></li>)}
           </ul>
         )] as [ReactNode, ReactNode]] : []),
         [t("Licence", "Giấy phép"), tier ? tierUse(lang, tier) || tn : tn],
@@ -261,74 +257,67 @@ function Order({ o, k, justPaid, method, setMethod, settling, failed }: {
 
   return (
     <>
-      <SiteLink to={it.back[0]} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground print:hidden">
-        <ArrowLeftIcon className="size-4" aria-hidden="true" /> {it.back[1]}
-      </SiteLink>
+      <BackPill to={it.back[0]} className="print:hidden">{it.back[1]}</BackPill>
 
-      <header className="mt-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
-        <div className="min-w-0">
-          <p className="flex items-center gap-2 font-mono text-[12.5px] text-muted-foreground">
-            <span className="hidden print:inline">vnlogos.com · </span>
-            {paid ? t("Receipt", "Biên nhận") : t("Order", "Đơn hàng")} <CodeChip code={o.code} />
-          </p>
-          <h1 className="mt-2 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">
-            {paid ? t("Payment received", "Đã nhận thanh toán") : t("Waiting for your payment", "Chờ thanh toán")}
-          </h1>
-          <p className="mt-1.5 text-[13.5px] text-muted-foreground">
-            {t("Placed", "Đặt lúc")} {when(o.created, lang)}
-            {o.paidAt && <> · {t("paid", "xác nhận lúc")} {when(o.paidAt, lang)}</>}
-          </p>
-        </div>
-        <div className="flex items-center gap-2.5">
+      <PageTop className="pt-5"
+        label={<span className="flex items-center gap-2">
+          <span className="hidden print:inline">vnlogos.com · </span>
+          {paid ? t("Receipt", "Biên nhận") : t("Order", "Đơn hàng")} <CodeChip code={o.code} />
+        </span>}
+        title={paid ? t("Payment received", "Đã nhận thanh toán") : t("Waiting for your payment", "Chờ thanh toán")}
+        lead={<>
+          {t("Placed", "Đặt lúc")} {when(o.created, lang)}
+          {o.paidAt && <> · {t("paid", "xác nhận lúc")} {when(o.paidAt, lang)}</>}
+        </>}
+        actions={<>
           <StatusBadge paid={paid} />
           {paid && (
-            <button type="button" onClick={() => window.print()} className="flex h-9 items-center gap-1.5 rounded-lg border px-3 text-[13px] font-medium transition-colors hover:border-gold print:hidden">
-              <PrinterIcon className="size-4" aria-hidden="true" /> {t("Print or save as PDF", "In / lưu PDF")}
+            <button type="button" onClick={() => window.print()} className={cn(PILL, "print:hidden")}>
+              <PrinterIcon aria-hidden="true" /> {t("Print or save as PDF", "In / lưu PDF")}
             </button>
           )}
-        </div>
-      </header>
+        </>} />
 
       <Progress o={o} last={it.last} polar={(paid ? o.via : method) === "polar"} />
 
-      <div className="mt-10 grid items-start gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] print:block">
-        <section aria-labelledby="pay-h" className="min-w-0 print:hidden">
+      <div className="mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_400px] print:block">
+        <section aria-labelledby="pay-h" className={cn(TRAY, "grid min-w-0 gap-2 print:hidden")}>
           {paid ? (
-            <div className="grid gap-5">
+            <div className={cn(CARD, "grid gap-5 p-6 sm:p-7")}>
               <h2 id="pay-h" className="sr-only">{t("What's next", "Bước tiếp theo")}</h2>
-              <p role={justPaid ? "status" : undefined} className="flex items-start gap-2.5 rounded-xl border border-gold/60 bg-gold/[.06] px-4 py-3.5 text-[14.5px] leading-relaxed">
-                <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
+              <p role={justPaid ? "status" : undefined} className={NOTICE}>
+                <CheckCircle2Icon className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
                 <span>{t(`${vnd(o.paid)} arrived for ${o.code}. Thank you.`, `Đơn ${o.code} đã nhận ${vnd(o.paid)}. Cảm ơn bạn.`)}{" "}{it.next ? it.next.note : it.last[2] ? t(`Rin reads your brief and replies to your email ${it.last[2]}.`, `Rin đọc brief và trả lời qua email của bạn ${it.last[2]}.`) : null}</span>
               </p>
               {it.next && (
-                <SiteLink to={it.next.path} className="flex h-11 items-center justify-center gap-2 justify-self-start rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85">
+                <SiteLink to={it.next.path} className={cn(PILL_INK, "justify-self-start")}>
                   {it.next.label} <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </SiteLink>
               )}
               <InAccount o={o} k={k} />
-              <KeepLink code={k.code} token={k.token} path="order/" className="max-w-[40em]"
+              <KeepLink code={k.code} token={k.token} path="order/"
                 note={t("This link opens this receipt and what you bought, on any device, now or later. No email is sent with it.",
                   "Link này mở biên nhận và món bạn đã mua, trên máy nào cũng được, bây giờ hay về sau. Không có email nào gửi kèm link này.")} />
             </div>
           ) : (
-            <>
-              <h2 id="pay-h" className="text-[19px] font-semibold tracking-tight">{t("Payment", "Thanh toán")}</h2>
+            <div className={cn(CARD, "overflow-hidden p-6 sm:p-7")}>
+              <h2 id="pay-h" className="text-[22px] font-bold tracking-[-.5px]">{t("Payment", "Thanh toán")}</h2>
               {o.kind !== "commission" && !settling && <PayMethodPicker value={method} onChange={setMethod} polar={o.polar} className="mt-4 max-w-[34em]" />}
               {method === "qr" && <ol className="mt-5 grid gap-1.5 text-[14px] text-muted-foreground">
-                <li><span className="mr-2 font-mono text-foreground">1</span>{t("Open your bank app and scan the code (or type the details below).", "Mở app ngân hàng, quét mã (hoặc nhập tay thông tin bên dưới).")}</li>
-                <li><span className="mr-2 font-mono text-foreground">2</span>{t(`Check the amount, ${vnd(o.amount)}, and the note, ${o.content}, then send.`, `Kiểm tra số tiền ${vnd(o.amount)} và nội dung ${o.content}, rồi chuyển.`)}</li>
-                <li><span className="mr-2 font-mono text-foreground">3</span>{t("Keep this page open, or come back with the link below. It moves on by itself once Rin confirms.", "Để trang mở, hoặc quay lại bằng link bên dưới. Rin xác nhận xong là trang tự chuyển.")}</li>
+                <li><span className="mr-2 font-bold text-foreground tabular-nums">1</span>{t("Open your bank app and scan the code (or type the details below).", "Mở app ngân hàng, quét mã (hoặc nhập tay thông tin bên dưới).")}</li>
+                <li><span className="mr-2 font-bold text-foreground tabular-nums">2</span>{t(`Check the amount, ${vnd(o.amount)}, and the note, ${o.content}, then send.`, `Kiểm tra số tiền ${vnd(o.amount)} và nội dung ${o.content}, rồi chuyển.`)}</li>
+                <li><span className="mr-2 font-bold text-foreground tabular-nums">3</span>{t("Keep this page open, or come back with the link below. It moves on by itself once Rin confirms.", "Để trang mở, hoặc quay lại bằng link bên dưới. Rin xác nhận xong là trang tự chuyển.")}</li>
               </ol>}
               {o.sponsor?.promoUntil && (
-                <p className="mt-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[13.5px]">
-                  <ClockIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+                <p className={cn(NOTICE, "mt-5")}>
+                  <ClockIcon className="mt-1 size-4 shrink-0" aria-hidden="true" />
                   {t(`Pay by ${when(o.sponsor.promoUntil, lang)} to keep the ${o.sponsor.promo} offer. Paid later, it is a plain ${SPONSOR.card.days}-day card at the same price.`,
                     `Chuyển trước ${when(o.sponsor.promoUntil, lang)} để giữ ưu đãi ${o.sponsor.promo}. Chuyển sau mốc đó, thẻ thành thẻ ${SPONSOR.card.days} ngày, cùng giá.`)}
                 </p>
               )}
               {o.sponsor?.lapsed && (
-                <p className="mt-5 flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-[13.5px]">
-                  <ClockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <p className={cn(NOTICE, "mt-5")}>
+                  <ClockIcon className="mt-1 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
                   {t(`The launch offer on this order lapsed after 72 hours unpaid: it is now a ${SPONSOR.card.days}-day card at the same price.`,
                     `Ưu đãi của đơn này đã hết sau 72 giờ chưa thanh toán: đơn giờ là thẻ ${SPONSOR.card.days} ngày, cùng giá.`)}
                 </p>
@@ -342,7 +331,7 @@ function Order({ o, k, justPaid, method, setMethod, settling, failed }: {
                   <RotateCcwIcon className="size-3.5" aria-hidden="true" /> {t("Start over with a new code", "Làm lại với mã mới")}
                 </button>
               </PayBox>
-            </>
+            </div>
           )}
           {method === "qr" && o.via !== "polar" && <Faq o={o} extra={it.faq} />}
         </section>
@@ -375,27 +364,27 @@ function PayBox({ o, k, notes, method, settling, failed, children }: {
     await goToPolar(k.code, k.token).catch(() => { setBusy(false); setError(true) })
   }
   return (
-    <div className="ds-fade mt-6 grid max-w-[34em] gap-5">
+    <div className="ds-fade mt-6 grid gap-5">
       {settling ? (
-        <p role="status" className="flex items-start gap-2.5 rounded-xl border border-gold/60 bg-gold/[.06] px-4 py-3.5 text-[14.5px] leading-relaxed">
-          <LoaderIcon className="mt-0.5 size-5 shrink-0 animate-spin text-gold" aria-hidden="true" />
+        <p role="status" className={NOTICE}>
+          <LoaderIcon className="mt-0.5 size-5 shrink-0 animate-spin" aria-hidden="true" />
           {t("Polar is confirming your payment. This page moves on by itself; don't pay again.", "Polar đang xác nhận khoản thanh toán. Trang tự chuyển tiếp khi xong, bạn đừng trả lại lần nữa.")}
         </p>
       ) : (
-        <div className="grid gap-4 rounded-2xl border bg-card p-5">
+        <div className="grid gap-4 rounded-[19px] bg-well p-5">
           <p className="text-[14px] leading-relaxed text-muted-foreground">
             {t(`Pay ${vnd(o.amount)}, or the same in your currency, on Polar's payment page. Tax may be added there, depending on your country. You come back here once it's done, and the order is confirmed right away.`,
               `Trả ${vnd(o.amount)}, hoặc số tiền tương đương theo tiền của bạn, trên trang thanh toán của Polar. Tuỳ quốc gia, Polar có thể cộng thêm thuế. Trả xong bạn được đưa về trang này và đơn được xác nhận ngay.`)}
           </p>
           {(error || failed) && (
-            <p role="alert" className="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">
+            <p role="alert" className={cn(ALERT, "flex items-start gap-2")}>
               <AlertCircleIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               {error ? t("Couldn't open Polar. Try again in a minute, or pay by QR.", "Chưa mở được Polar. Thử lại sau một phút, hoặc trả bằng mã QR.")
                 : t("The payment on Polar wasn't completed. Try again, or pay by QR.", "Thanh toán trên Polar chưa hoàn tất. Thử lại, hoặc trả bằng mã QR.")}
             </p>
           )}
           <button type="button" onClick={go} disabled={busy}
-            className="ds-press flex h-11 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-60">
+            className={cn(PILL_INK, "ds-press justify-self-start")}>
             {busy && <LoaderIcon className="size-4 animate-spin" aria-hidden="true" />}
             {t("Pay on Polar", "Thanh toán trên Polar")} <ArrowRightIcon className="size-4" aria-hidden="true" />
           </button>
@@ -414,8 +403,8 @@ function InAccount({ o, k }: { o: OrderView; k: Key }) {
   if (!me) return null
   if (o.account === "mine" || state === "done") {
     return (
-      <p className="ds-fade flex max-w-[40em] items-center gap-2 text-[13.5px] text-muted-foreground print:hidden">
-        <CheckIcon className="size-4 shrink-0 text-gold" aria-hidden="true" />
+      <p className="ds-fade flex items-center gap-2 text-[13.5px] text-muted-foreground print:hidden">
+        <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
         {t("In your account. ", "Đơn đã nằm trong tài khoản của bạn. ")}
         <SiteLink to="account/" className="text-foreground underline underline-offset-3">{t("Open your library", "Mở thư viện")}</SiteLink>
       </p>
@@ -423,10 +412,10 @@ function InAccount({ o, k }: { o: OrderView; k: Key }) {
   }
   if (o.account === "none") {
     return (
-      <div className="flex max-w-[40em] flex-wrap items-center gap-3 rounded-xl border px-4 py-3 text-[13.5px] print:hidden">
+      <div className={cn(WELL, "flex flex-wrap items-center gap-3 p-4 text-[13.5px] print:hidden")}>
         <span className="min-w-0 flex-1">{t("Keep this order in your account, to download again from anywhere.", "Giữ đơn này trong tài khoản để tải lại ở đâu cũng được.")}</span>
         <button type="button" disabled={state === "busy"} onClick={() => { setState("busy"); claimOrder(k.code, k.token).then(() => setState("done"), () => setState("error")) }}
-          className="ds-press inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-[13px] font-medium text-primary-foreground hover:bg-primary/85 disabled:opacity-60">
+          className={cn(PILL_INK, "ds-press")}>
           {state === "busy" && <LoaderIcon className="size-3.5 animate-spin" aria-hidden="true" />}{t("Keep it", "Lưu vào tài khoản")}
         </button>
         {state === "error" && <span role="alert" className="w-full text-[12.5px] text-muted-foreground">{t("Couldn't keep it. Try again in a minute.", "Chưa lưu được. Thử lại sau một phút.")}</span>}
@@ -435,7 +424,7 @@ function InAccount({ o, k }: { o: OrderView; k: Key }) {
   }
   if (!me.user && me.providers.length) {
     return (
-      <p className="max-w-[40em] text-[13.5px] text-muted-foreground print:hidden">
+      <p className="text-[13.5px] text-muted-foreground print:hidden">
         {t("Have an account? ", "Có tài khoản? ")}
         <button type="button" onClick={openSignIn} className="font-medium text-foreground underline underline-offset-3">{t("Sign in", "Đăng nhập")}</button>
         {t(" to keep this order in it.", " để giữ đơn này trong đó.")}
@@ -450,7 +439,7 @@ function CodeChip({ code }: { code: string }) {
   return (
     <button type="button" onClick={() => copyText(code, t("Copied", "Đã chép"), t("Couldn't copy", "Không chép được"))}
       aria-label={t(`Copy order code ${code}`, `Chép mã đơn ${code}`)}
-      className="inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 font-semibold text-foreground transition-colors hover:border-gold print:border-0 print:p-0">
+      className={cn("inline-flex h-8 items-center gap-1.5 rounded-full bg-muted px-3 font-mono text-foreground transition-colors hover:bg-accent print:p-0", FOCUS)}>
       {code} <CopyIcon className="size-3 text-muted-foreground print:hidden" aria-hidden="true" />
     </button>
   )
@@ -459,9 +448,9 @@ function CodeChip({ code }: { code: string }) {
 function StatusBadge({ paid }: { paid: boolean }) {
   const t = useT()
   return (
-    <span className={cn("inline-flex h-9 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-semibold",
-      paid ? "border-gold/60 bg-gold/[.08] text-gold" : "border-border text-foreground")}>
-      {paid ? <CheckIcon className="size-4" aria-hidden="true" /> : <span className="size-2 animate-pulse rounded-full bg-gold" aria-hidden="true" />}
+    <span className={cn("inline-flex h-11 items-center gap-2 rounded-full px-[18px] text-[14.5px] font-semibold",
+      paid ? "bg-primary text-primary-foreground" : "bg-muted text-foreground")}>
+      {paid ? <CheckIcon className="size-4" aria-hidden="true" /> : <span className="size-2 animate-pulse rounded-full bg-foreground" aria-hidden="true" />}
       {paid ? t("Paid", "Đã thanh toán") : t("Unpaid", "Chưa thanh toán")}
     </span>
   )
@@ -479,15 +468,15 @@ function Progress({ o, last, polar }: { o: OrderView; last: Item["last"]; polar:
     { label: last[0], detail: last[2], done: last[1], now: paid && !last[1] },
   ]
   return (
-    <ol className="mt-8 grid gap-px overflow-hidden rounded-xl border bg-border sm:grid-cols-4" aria-label={t("Order progress", "Tiến độ đơn hàng")}>
+    <ol className="mt-[26px] grid gap-1 rounded-[28px] bg-muted p-1.5 sm:grid-cols-2 lg:grid-cols-4" aria-label={t("Order progress", "Tiến độ đơn hàng")}>
       {steps.map((s, i) => (
-        <li key={i} aria-current={s.now ? "step" : undefined} className={cn("flex gap-2.5 bg-card px-4 py-3", s.now && "bg-gold/[.06]")}>
-          {s.done ? <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
-            : s.now ? <LoaderIcon className="mt-0.5 size-4 shrink-0 animate-spin text-gold" aria-hidden="true" />
+        <li key={i} aria-current={s.now ? "step" : undefined} className={cn("flex gap-2.5 rounded-[22px] px-4 py-3.5", s.now && "bg-card")}>
+          {s.done ? <CheckCircle2Icon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            : s.now ? <LoaderIcon className="mt-0.5 size-4 shrink-0 animate-spin" aria-hidden="true" />
             : <CircleIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground/50" aria-hidden="true" />}
           <span className="min-w-0">
-            <span className={cn("block text-[13.5px] font-medium", !s.done && !s.now && "text-muted-foreground")}>{s.label}</span>
-            {s.detail && <span className="block text-[12px] text-muted-foreground">{s.detail}</span>}
+            <span className={cn("block text-[14px] font-semibold", !s.done && !s.now && "text-muted-foreground")}>{s.label}</span>
+            {s.detail && <span className="block text-[12.5px] text-muted-foreground">{s.detail}</span>}
           </span>
         </li>
       ))}
@@ -502,17 +491,17 @@ function Summary({ o, it, left, polar }: { o: OrderView; it: Item; left: number;
   const row = (k: ReactNode, v: ReactNode, strong = false) => (
     <div className="flex items-baseline justify-between gap-4">
       <dt className={strong ? "font-semibold" : "text-muted-foreground"}>{k}</dt>
-      <dd className={cn("text-right font-mono", strong ? "text-[17px] font-bold" : "font-medium")}>{v}</dd>
+      <dd className={cn("text-right tabular-nums", strong ? "text-[17px] font-bold" : "font-medium")}>{v}</dd>
     </div>
   )
   return (
-    <aside aria-labelledby="sum-h" className="grid gap-px overflow-hidden rounded-2xl border bg-border lg:sticky lg:top-20 print:mt-8 print:max-w-[34em]">
-      <div className="bg-card p-5">
-        <h2 id="sum-h" className="text-[13px] font-medium text-muted-foreground">{t("Order summary", "Tóm tắt đơn hàng")}</h2>
+    <aside aria-labelledby="sum-h" className={cn(TRAY, "grid gap-2 lg:sticky lg:top-20 print:mt-8 print:max-w-[34em]")}>
+      <div className={cn(CARD, "p-6")}>
+        <h2 id="sum-h" className="text-[13.5px] font-semibold text-muted-foreground">{t("Order summary", "Tóm tắt đơn hàng")}</h2>
         <div className="mt-3 flex items-start gap-3.5">
-          {it.image && <img src={it.image} alt="" width={64} height={64} className="size-16 shrink-0 rounded-xl border bg-muted/40 object-contain p-1" />}
+          {it.image && <img src={it.image} alt="" width={64} height={64} className="size-16 shrink-0 rounded-[17px] bg-well object-contain p-1" />}
           <div className="min-w-0">
-            <p className="text-[16px] leading-snug font-semibold tracking-tight">{it.title}</p>
+            <p className="text-[18px] leading-snug font-bold tracking-[-.3px]">{it.title}</p>
             {it.subtitle && <p className="mt-0.5 text-[13px] text-muted-foreground">{it.subtitle}</p>}
           </div>
         </div>
@@ -526,17 +515,17 @@ function Summary({ o, it, left, polar }: { o: OrderView; it: Item; left: number;
         </dl>
       </div>
 
-      <dl className="grid gap-2 bg-card p-5 text-[13.5px]">
+      <dl className={cn(CARD, "grid gap-2 p-6 text-[13.5px]")}>
         {row(t("Price", "Giá"), vnd(o.amount))}
         {it.extra && row(it.extra[0], it.extra[1])}
-        <div className="my-1 border-t border-dashed" />
+        <div className="h-1" />
         {row(t("Total", "Tổng cộng"), vnd(o.amount), true)}
-        {lang === "en" && it.usd ? <p className="-mt-1 text-right font-mono text-[11.5px] text-muted-foreground">≈ US${it.usd}</p> : null}
+        {lang === "en" && it.usd ? <p className="-mt-1 text-right text-[12.5px] text-muted-foreground">≈ US${it.usd}</p> : null}
         {row(paid ? t("Paid", "Đã thanh toán") : t("Paid so far", "Đã nhận"), vnd(o.paid))}
-        {!paid && row(t("To pay", "Cần trả"), <span className="text-gold">{vnd(left)}</span>)}
+        {!paid && row(t("To pay", "Cần trả"), <span className="font-bold">{vnd(left)}</span>)}
       </dl>
 
-      <dl className="grid gap-2.5 bg-card p-5 text-[13.5px]">
+      <dl className={cn(CARD, "grid gap-2.5 p-6 text-[13.5px]")}>
         <div className="grid grid-cols-[7.5em_minmax(0,1fr)] gap-3">
           <dt className="text-muted-foreground">{t("Buyer", "Người mua")}</dt>
           <dd className="min-w-0 font-medium">{o.buyer.name || "—"}{o.buyer.email && <span className="block break-all font-normal text-muted-foreground">{o.buyer.email}</span>}</dd>
@@ -557,7 +546,7 @@ function Summary({ o, it, left, polar }: { o: OrderView; it: Item; left: number;
       </dl>
 
       {o.commission && (
-        <details className="group bg-card p-5 text-[13.5px]">
+        <details className={cn(CARD, "group p-6 text-[13.5px]")}>
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium [&::-webkit-details-marker]:hidden">
             {t("Your brief", "Brief của bạn")}
             <ChevronDownIcon className="size-4 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -587,15 +576,15 @@ function Faq({ o, extra }: { o: OrderView; extra: Item["faq"] }) {
     ...extra,
   ]
   return (
-    <div className="mt-10 border-t pt-6">
-      <h2 className="text-[15px] font-semibold">{t("Questions", "Câu hỏi thường gặp")}</h2>
-      <div className="mt-3 grid divide-y rounded-xl border">
+    <div className={cn(CARD, "p-6 sm:p-7")}>
+      <h2 className="text-[17px] font-bold tracking-[-.3px]">{t("Questions", "Câu hỏi thường gặp")}</h2>
+      <div className="mt-4 grid gap-2">
         {items.map(([q, a], i) => (
-          <details key={i} className="group px-4 py-3 text-[13.5px]">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 font-medium [&::-webkit-details-marker]:hidden">
+          <details key={i} className="group rounded-[18px] bg-well text-[14.5px]">
+            <summary className={cn("flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-3 rounded-[18px] px-[18px] py-2 font-semibold [&::-webkit-details-marker]:hidden", FOCUS)}>
               {q}<ChevronDownIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
             </summary>
-            <p className="mt-2 leading-relaxed text-muted-foreground">{a}</p>
+            <p className="px-[18px] pb-4 leading-6 text-muted-foreground">{a}</p>
           </details>
         ))}
       </div>

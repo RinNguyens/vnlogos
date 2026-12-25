@@ -10,7 +10,7 @@ export function Part({ gap = "pt-11 md:pt-32", className, ...props }: ComponentP
 export function Head({ id, title, lead }: { id: string; title: ReactNode; lead?: ReactNode }) {
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      <h2 id={id} className="text-[30px] leading-[1.15] font-bold tracking-[-0.8px] text-balance md:text-[32px]">{title}</h2>
+      <h2 id={id} className="text-[32px] leading-[1.15] font-bold tracking-[-0.8px] text-balance">{title}</h2>
       {lead && <p className="max-w-[40em] text-base leading-normal font-medium text-balance text-muted-foreground">{lead}</p>}
     </div>
   )

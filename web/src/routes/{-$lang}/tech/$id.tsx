@@ -7,10 +7,10 @@
 // A logo in a tech company's ecosystem (Gmail in Google's) shows the Family chip that opens it.
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { ArrowUpRightIcon, DownloadIcon, InfoIcon } from "lucide-react"
+import { DownloadIcon, InfoIcon } from "lucide-react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { CopyLabel, DOTTED, HexCopy, TRAY_BUTTON } from "@/components/logo/controls"
+import { CopyLabel, DOTTED, HexCopy, TRAY_BUTTON, TRAY_SIDE } from "@/components/logo/controls"
 import { AboutPanel, DetailShell, FileRow, HowToUse, Near, Panel, PngExport, Rows, Stage, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
 import { Mini, Note, ReportLogo, Seg, SideCta, SvgSource, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
@@ -97,10 +97,10 @@ function TechPage({ l }: { l: Tech }) {
   // Its ecosystem, the one it heads first (Google's page is Google's, Gmail's is Google's too).
   const eco = groupsOf(id).at(0)
   const groupHref = `${tab}?cat=${first}`
-  const outLink = (url: string) => <a href={url} rel="noopener" target="_blank" className={cn(DOTTED, "inline-flex items-center gap-1")}>{siteLabel(url)} <ArrowUpRightIcon className="size-[13px] flex-none" aria-hidden="true" /></a>
+  const outLink = (url: string) => <a href={url} rel="noopener" target="_blank" className={DOTTED}>{siteLabel(url)}</a>
   const infoRows = ([
     ["ID", <code className="font-mono text-[13px] font-medium">{l.id}</code>],
-    [t("Category", "Danh mục"), <>{l.categories.map((c, i) => <span key={c}><Mini to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</Mini>{i < l.categories.length - 1 && ","}</span>)}</>],
+    [t("Category", "Nhóm"), <>{l.categories.map((c, i) => <span key={c}><Mini to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</Mini>{i < l.categories.length - 1 && ","}</span>)}</>],
     eco && [t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>],
     hex && [t("Colour", "Màu"), <HexCopy hex={hex} id={id} />],
     l.aliases.length > 0 && [t("Other names", "Tên khác"), l.aliases.join(", ")],
@@ -122,7 +122,7 @@ function TechPage({ l }: { l: Tech }) {
     ...(l.dark ? [[["variant", "dark"]] as [string, string][]] : [])]
   const usage = `import { ${name} } from "@/components/logos/${l.id}";\n\n${own.map((u) => `<${[name, ...u.map(([k, x]) => (typeof x === "number" ? `${k}={${x}}` : `${k}="${x}"`))].join(" ")} />`).join("\n")}`
   const pkgUse = `import { getTech } from "vnlogos";\nimport { TechLogo } from "vnlogos/react";\nimport logo from "vnlogos/tech/${l.id}.svg";\n\ngetTech("${l.id}");\n<TechLogo tech="${l.id}" size={48} />${l.mono ? `\n<TechLogo tech="${l.id}" variant="mono" color="${ink}" />` : ""}`
-  const html = `<img src="${CDN}/logos/tech/${l.id}.svg"\n     width="48" height="48" alt="${l.name}">`
+  const html = `<img\n  src="${CDN}/logos/tech/${l.id}.svg"\n  alt="${l.name}"\n  width="48" height="48"\n>`
   const panes: UsePane[] = [
     { tab: "React", code: usage },
     ...frameworkPanes(t, { add: l.id, name, own, pkg: ["TechLogo", [[["tech", l.id], ["size", 48]]]] }),
@@ -159,8 +159,8 @@ function TechPage({ l }: { l: Tech }) {
         <HowToUse id={id} add={`add ${l.id}`} cdn={`${CDN}${techFile(l, v)}`} panes={panes} />
         <section aria-label={t("Download", "Tải về")} className="rounded-[26px] bg-muted p-2">
           <PngExport onSave={savePngAt} variant={v === "icon" ? undefined : variants.find(([k]) => k === v)?.[1]}>
-            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className="flex-[1_1_auto]" />
-            <a className={cn(TRAY_BUTTON, "flex-[1_1_auto]")} href={file} download={file.split("/").pop()} onClick={(e) => { downloadClick(e, file.split("/").pop()!); count("download", id) }}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
+            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className={TRAY_SIDE} />
+            <a className={cn(TRAY_BUTTON, TRAY_SIDE)} href={file} download={file.split("/").pop()} onClick={(e) => { downloadClick(e, file.split("/").pop()!); count("download", id) }}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
           </PngExport>
           <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
         </section>
@@ -169,7 +169,7 @@ function TechPage({ l }: { l: Tech }) {
         <ReportLogo id={`tech/${l.id}`} name={l.name} />
       </>}>
       {eco && <Near title={t(`${eco.name} ecosystem`, `Hệ sinh thái ${eco.name}`)} more={t("See the ecosystem", "Xem hệ sinh thái")} to={ecoHref(eco)} list={groupIds(eco).filter((x) => x !== id).slice(0, 12).map(memberOf)} />}
-      <Near title={t(`More in ${techCatName(lang, first)}`, `Thêm trong ${techCatName(lang, first)}`)} more={t(`All ${techCatCount.get(first)}`, `Cả ${techCatCount.get(first)} logo`)} to={groupHref} list={near} />
+      <Near title={t(`More in ${techCatName(lang, first)}`, "Cùng nhóm")} more={t(`All ${techCatCount.get(first)}`, `Cả ${techCatCount.get(first)} logo`)} to={groupHref} list={near} />
       <AboutPanel title={t(`About the ${l.name} logo`, `Về logo ${l.name}`)} use={useLine(t, l.id)} note={t(
         <>{l.name} and its logo are trademarks of their owner. vnlogos is not affiliated with or endorsed by {l.name}; the logo is here to identify the project or company. Follow the owner's brand guidelines.</>,
         <>{l.name} và logo của nó là nhãn hiệu của chủ sở hữu. vnlogos không liên kết với và không được {l.name} bảo trợ; logo ở đây để nhận ra dự án hay công ty đó. Hãy theo hướng dẫn thương hiệu của chủ sở hữu.</>,

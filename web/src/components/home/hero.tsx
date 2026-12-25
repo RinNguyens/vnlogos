@@ -22,7 +22,7 @@ const DocsLink = ({ children }: { children?: ReactNode }) => (
   <SiteLink to="docs/" className="rounded-sm font-semibold text-foreground underline decoration-muted-foreground decoration-dotted underline-offset-[5px] outline-none hover:text-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50">{children}</SiteLink>
 )
 const PromptButton = ({ onClick, children }: { onClick: () => void; children?: ReactNode }) => (
-  <button type="button" onClick={onClick} className="rounded-lg bg-muted px-2 py-px text-[15px] leading-[22px] font-semibold text-foreground outline-none transition-[background-color,scale] duration-150 hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] motion-reduce:transition-none">{children}</button>
+  <button type="button" onClick={onClick} className="rounded-[8px] bg-muted px-2 py-px text-[15px] leading-[22px] font-semibold text-muted-foreground outline-none transition-[background-color,scale] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] motion-reduce:transition-none">{children}</button>
 )
 
 export function Hero({ picks }: { picks: Picks }) {
@@ -36,8 +36,8 @@ export function Hero({ picks }: { picks: Picks }) {
   }
   const promptLabel = copied ? t("copied", "đã chép") : t("copy the prompt", "chép prompt")
   return (
-    <section aria-labelledby="hero-title" className="flex flex-wrap items-center gap-x-12 gap-y-10 pt-9 md:pt-[66px]">
-      <div className="flex min-w-0 flex-[16_1_440px] flex-col gap-5">
+    <section aria-labelledby="hero-title" className="flex flex-wrap items-center gap-12 pt-[34px] md:pt-14">
+      <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-5">
         <h1 id="hero-title" className="text-[36px] leading-[1.14] font-normal tracking-[-1.2px] text-balance md:text-[42px]">
           {t(<><strong className="font-bold">Logos from Vietnam and the world</strong> for every interface you build.</>,
             <><strong className="font-bold">Logo Việt&nbsp;Nam và thế&nbsp;giới</strong> cho mọi giao diện bạn làm.</>)}

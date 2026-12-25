@@ -1,12 +1,16 @@
 // The pieces a logo library page is built from (the catalogue at /logos/ and the group pages):
-// a grid of square tiles holding just the logo, the side trays for the logo size and the groups,
-// and the pill switch. A tile is a real link to the logo's page, for search engines, middle-click
-// and "open in a new tab"; a plain click opens the logo dialog instead (./logo-modal.tsx). No name
-// under a tile: the name is its title and accessible name, and the dialog shows it.
-import { useEffect, useRef, type ReactNode } from "react"
-import { LayoutGridIcon, ScalingIcon } from "lucide-react"
+// the search row at the top of the page, the side trays for the logo size and the groups, the pill
+// switch and a grid of square tiles holding just the logo. A tile is a real link to the logo's
+// page, for search engines, middle-click and "open in a new tab"; a plain click opens the logo
+// dialog instead (./logo-modal.tsx). No name under a tile: the name is its title and accessible
+// name, and the dialog shows it.
+// The side column stands beside the tiles from 861px up; under that the trays stack over the grid
+// and the groups become one row that scrolls sideways.
+import { useEffect, useRef, type ReactNode, type Ref } from "react"
+import { LayoutGridIcon, SearchIcon, XIcon } from "lucide-react"
 import { VerifiedTick } from "@/components/logo/verified"
 import { entryHref, type Entry } from "@/components/site/logo-card"
+import { openPalette } from "@/components/site/palette"
 import { SiteLink } from "@/components/site/site-link"
 import { maskVar } from "@/lib/data"
 import { useT } from "@/lib/i18n"
@@ -90,7 +94,7 @@ export function Pills<TKey extends string>({ label, value, onChange, options, cl
     <div role="group" aria-label={label} className={cn("flex h-11 flex-none items-center rounded-full bg-muted p-1", className)}>
       {options.map(([k, text]) => (
         <button key={k} type="button" aria-pressed={k === value} onClick={() => onChange(k)}
-          className={cn("h-9 rounded-full px-4 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-[.97] aria-pressed:bg-card aria-pressed:text-foreground max-sm:px-3", RING)}>
+          className={cn("h-9 rounded-full px-4 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-[.97] aria-pressed:bg-card aria-pressed:text-foreground", RING)}>
           {text}
         </button>
       ))}
@@ -98,12 +102,52 @@ export function Pills<TKey extends string>({ label, value, onChange, options, cl
   )
 }
 
-/** A side tray: a white head with a small icon and a title, and its content on the tray's ground. */
+/**
+ * The page's search field: a long pill on the tray grey. What is typed filters the tiles under it;
+ * the chip at its end opens the site's search of every logo and icon (⌘K; not on a small screen,
+ * where the header's search button does that) and becomes a clear button once there is text.
+ * Enter is the page's to answer (`onEnter`).
+ */
+export function SearchField({ value, onChange, onEnter, placeholder, inputRef, className }: {
+  value: string; onChange: (q: string) => void; onEnter?: () => void; placeholder: string; inputRef?: Ref<HTMLInputElement>; className?: string
+}) {
+  const t = useT()
+  const own = useRef<HTMLInputElement>(null)
+  const chip = "flex h-[26px] flex-none items-center justify-center rounded-full bg-card text-foreground transition-[background-color,scale] hover:bg-accent active:scale-95 max-[860px]:h-8"
+  return (
+    <label className={cn("flex h-11 min-w-0 items-center gap-2.5 rounded-full bg-muted pr-[9px] pl-[18px] text-muted-foreground transition-shadow focus-within:shadow-[inset_0_0_0_2px_var(--foreground)] max-[860px]:pr-1.5", className)}>
+      <SearchIcon className="size-[17px] flex-none" aria-hidden="true" />
+      <span className="sr-only">{t("Search logos", "Tìm logo")}</span>
+      {/* id "q": the site's "/" shortcut focuses the page's own search (components/site/palette.tsx). */}
+      <input
+        ref={(el) => { own.current = el; if (typeof inputRef === "function") inputRef(el); else if (inputRef) inputRef.current = el }}
+        id="q" type="search" value={value} onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") onChange("")
+          else if (e.key === "Enter" && !e.nativeEvent.isComposing && onEnter) { e.preventDefault(); onEnter() }
+        }}
+        placeholder={placeholder} autoComplete="off" spellCheck={false}
+        className="h-10 min-w-0 flex-1 bg-transparent text-[15px] font-medium text-ellipsis text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+      />
+      {value ? (
+        <button type="button" aria-label={t("Clear the search", "Xoá ô tìm")} onClick={() => { onChange(""); own.current?.focus() }} className={cn(chip, "w-[26px] max-[860px]:w-8", RING)}>
+          <XIcon className="size-3.5" aria-hidden="true" />
+        </button>
+      ) : (
+        <button type="button" aria-label={t("Search every logo and icon", "Tìm mọi logo và icon")} title={t("Search logos (⌘K)", "Tìm logo (⌘K)")} onClick={() => openPalette()} className={cn(chip, "px-[9px] text-xs font-semibold max-[860px]:hidden", RING)}>
+          <kbd aria-hidden="true" className="font-sans">⌘K</kbd>
+        </button>
+      )}
+    </label>
+  )
+}
+
+/** A side tray: a white cap with a small icon and a title, inset so it never touches the tray's edge, and its content on the tray's ground. */
 export function SideTray({ icon, title, aside, children, className }: { icon: ReactNode; title: ReactNode; aside?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={cn("shrink-0 overflow-hidden rounded-[18px] bg-muted", className)}>
-      <div className="flex shrink-0 items-center justify-between gap-2 rounded-[18px] bg-card px-3.5 py-[9px] text-sm leading-5">
-        <h2 className="flex items-center gap-[9px] font-semibold [&_svg]:size-4">{icon}{title}</h2>
+    <section className={cn("shrink-0 rounded-[18px] bg-muted", className)}>
+      <div className="mx-[5px] mt-[5px] flex shrink-0 items-center justify-between gap-2 rounded-[13px] bg-card px-2.5 py-2 text-sm leading-5">
+        <h2 className="flex items-center gap-[9px] font-semibold [&_svg]:size-4 [&_svg]:flex-none">{icon}{title}</h2>
         {aside}
       </div>
       {children}
@@ -111,15 +155,22 @@ export function SideTray({ icon, title, aside, children, className }: { icon: Re
   )
 }
 
+/** The design's own mark for "size": two corners and two arrows pulling the other corners out (the icon set has none like it). */
+const SizeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 4H7a3 3 0 0 0-3 3v2M15 20h2a3 3 0 0 0 3-3v-2M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7" />
+  </svg>
+)
+
 /** The size of the logos in the tiles: five steps. */
 export function SizeTray({ size, onSize }: { size: number; onSize: (n: number) => void }) {
   const t = useT()
   return (
-    <SideTray icon={<ScalingIcon aria-hidden="true" />} title={t("Logo size", "Cỡ logo")} aside={<span className="text-muted-foreground tabular-nums">{size}px</span>}>
+    <SideTray icon={<SizeIcon />} title={t("Logo size", "Cỡ logo")} aside={<span className="text-muted-foreground tabular-nums">{size}px</span>}>
       <div role="group" aria-label={t("Logo size", "Cỡ logo")} className="flex gap-0.5 p-[5px]">
         {TILE_SIZES.map((n) => (
           <button key={n} type="button" aria-pressed={n === size} aria-label={`${n} px`} onClick={() => onSize(n)}
-            className={cn("h-8 min-w-0 flex-1 rounded-xl text-[13px] font-semibold text-muted-foreground tabular-nums transition-[background-color,color,scale] hover:text-foreground active:scale-95 aria-pressed:bg-card aria-pressed:text-foreground max-lg:h-10", RING)}>
+            className={cn("h-8 min-w-0 flex-1 rounded-[12px] text-[13px] font-semibold text-muted-foreground tabular-nums transition-[background-color,color,scale] hover:text-foreground active:scale-95 aria-pressed:bg-card aria-pressed:text-foreground max-[860px]:h-10", RING)}>
             {n}
           </button>
         ))}
@@ -129,14 +180,17 @@ export function SizeTray({ size, onSize }: { size: number; onSize: (n: number) =
 }
 
 /** The row class of the groups list: a white pill on the open one. Shared by buttons (filter in place) and links (a page per group). */
-export const GROUP_ROW = cn("flex min-h-8 w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1 text-left text-[13.5px] leading-[18px] font-semibold text-muted-foreground transition-[background-color,color] hover:text-foreground aria-[current]:bg-card aria-[current]:text-foreground aria-pressed:bg-card aria-pressed:text-foreground max-lg:min-h-10 max-lg:w-auto max-lg:flex-none max-lg:gap-[7px] max-lg:whitespace-nowrap", RING)
+export const GROUP_ROW = cn("flex min-h-8 w-full flex-none items-center justify-between gap-2 rounded-[12px] px-2.5 py-1 text-left text-[13.5px] leading-[18px] font-semibold text-muted-foreground transition-[background-color,color] hover:text-foreground aria-[current]:bg-card aria-[current]:text-foreground aria-pressed:bg-card aria-pressed:text-foreground max-[860px]:min-h-10 max-[860px]:w-auto max-[860px]:gap-[7px] max-[860px]:whitespace-nowrap", RING)
 export const GROUP_COUNT = "text-xs font-medium text-muted-foreground tabular-nums"
+/** A hair between two parts of the groups list (the collections, then the groups of the open one). */
+export const GROUP_RULE = "mx-2.5 my-1 h-px flex-none bg-foreground/10 max-[860px]:mx-1 max-[860px]:my-0 max-[860px]:h-5 max-[860px]:w-px max-[860px]:self-center"
 
 /**
  * The groups, in a tray: a list down the side on a wide screen, one row that scrolls sideways on
- * a narrow one. `children` are the rows (GROUP_ROW); `tools` sits over them (a search of the groups).
+ * a narrow one. `children` are the rows (GROUP_ROW); `aside` sits at the end of the cap and `tools`
+ * over the rows (a search of the groups).
  */
-export function GroupsTray({ title, tools, children, className }: { title: string; tools?: ReactNode; children: ReactNode; className?: string }) {
+export function GroupsTray({ title, aside, tools, children, className }: { title: string; aside?: ReactNode; tools?: ReactNode; children: ReactNode; className?: string }) {
   const list = useRef<HTMLDivElement>(null)
   // The open group is brought into view inside the tray (never by scrolling the page): a group page opens on its own row.
   useEffect(() => {
@@ -147,19 +201,35 @@ export function GroupsTray({ title, tools, children, className }: { title: strin
     if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - box.clientHeight / 2
   }, [])
   return (
-    <SideTray icon={<LayoutGridIcon aria-hidden="true" />} title={title} className={cn("flex min-h-0 shrink flex-col", className)}>
+    <SideTray icon={<LayoutGridIcon aria-hidden="true" />} title={title} aside={aside} className={cn("flex min-h-0 shrink flex-col", className)}>
       {tools}
-      <div ref={list} className="flex min-h-0 gap-0.5 overflow-x-auto p-[5px] [scrollbar-width:thin] lg:flex-col lg:overflow-x-visible lg:overflow-y-auto">{children}</div>
+      <div ref={list} className="flex min-h-0 gap-0.5 overflow-x-auto overscroll-contain p-[5px] [scrollbar-width:thin] min-[861px]:flex-col min-[861px]:gap-0 min-[861px]:overflow-x-visible min-[861px]:overflow-y-auto">{children}</div>
     </SideTray>
   )
 }
 
-/** The page's two columns: the trays on the left (above, on a narrow screen), the tiles on the right. */
-export function LibraryShell({ side, children, className, sideLabel }: { side: ReactNode; children: ReactNode; className?: string; sideLabel: string }) {
+/** The side padding of a library page: the header's own, so the brand stands over the trays and the last tile under the header's last button. */
+export const LIB_PAD = "px-4 max-[359px]:px-3 sm:px-6 2xl:px-12"
+
+/**
+ * The page: the search row first (`title` is the page's h1, small, in the corner the side column
+ * leaves; `bar` the search and its switches, in line with the tiles), then the two columns: the
+ * trays on the left (above, on a narrow screen), the tiles on the right, and `foot` under the tiles.
+ */
+export function LibraryShell({ title, bar, side, children, className, sideLabel }: { title: ReactNode; bar: ReactNode; side: ReactNode; children: ReactNode; className?: string; sideLabel: string }) {
   return (
-    <div className={cn("flex flex-col gap-6 px-4 pb-12 sm:px-8 md:pb-16 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:items-start lg:gap-8 2xl:px-12", className)}>
-      <aside aria-label={sideLabel} className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-96px)]">{side}</aside>
-      <div className="min-w-0">{children}</div>
+    <div className={cn(LIB_PAD, "pt-3.5 pb-12 md:pb-16", className)}>
+      <div className="flex flex-wrap items-center gap-y-3">
+        <h1 className="min-w-0 text-[13.5px] leading-[18px] font-semibold text-balance max-[860px]:basis-full min-[861px]:flex-[0_0_232px] min-[861px]:pr-8">{title}</h1>
+        {bar}
+      </div>
+      <div className="mt-[26px] flex flex-col gap-6 min-[861px]:grid min-[861px]:grid-cols-[200px_minmax(0,1fr)] min-[861px]:items-start min-[861px]:gap-8">
+        <aside aria-label={sideLabel} className="flex min-w-0 flex-col gap-3 min-[861px]:sticky min-[861px]:top-20 min-[861px]:max-h-[calc(100dvh-96px)]">{side}</aside>
+        <div className="min-w-0">{children}</div>
+      </div>
     </div>
   )
 }
+
+/** The small print under the tiles: what the page is, whose the logos are. */
+export const LIB_NOTE = "max-w-[62em] text-[13px] leading-5 text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3"

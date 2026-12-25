@@ -152,8 +152,8 @@ const CARD = "min-w-0 rounded-[27px] bg-card px-4 pt-[18px] pb-4"
 const Disc = ({ children }: { children: ReactNode }) => (
   <span className="grid size-[26px] shrink-0 place-items-center rounded-full bg-primary text-[13px] leading-none text-primary-foreground">{children}</span>
 )
-// Inside a white card the code sits on paper, and wraps rather than scrolls: the card is narrow.
-const CODE = "mt-3.5 [&>pre]:bg-background [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]"
+// Inside a white card the code sits in a well, and wraps rather than scrolls: the card is narrow.
+const CODE = "mt-3.5 [&>pre]:bg-well [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]"
 
 function Picture({ s }: { s: Shot }) {
   const box: CSSProperties = { width: s.w, height: s.h, borderRadius: s.round, background: s.bg }
@@ -170,7 +170,7 @@ export function QuickStart() {
   const stack = all.find((s) => s.id === pick) ?? all[0]
 
   return (
-    <section aria-label={t("Quick start", "Bắt đầu nhanh")} className="mt-6 rounded-[34px] bg-muted p-2 leading-normal">
+    <section aria-label={t("Quick start", "Bắt đầu nhanh")} className="rounded-[34px] bg-muted p-2 leading-normal">
       <div className="rounded-[27px] bg-card px-5 pt-[18px] pb-5">
         <h3 id="quick-start-pick" className="mx-0.5 text-[17px] leading-6 font-bold">{t("What are you building with?", "Bạn đang làm với gì?")}</h3>
         <div role="group" aria-labelledby="quick-start-pick" className="mt-3 flex flex-wrap gap-1.5">
@@ -196,8 +196,8 @@ export function QuickStart() {
         </div>
         <div className={cn(CARD, "flex flex-[1_1_250px] flex-col")}>
           <p className="mx-1 flex items-center gap-2.5 text-base leading-[22px] font-bold"><Disc><CheckIcon className="size-[15px]" strokeWidth={2.4} aria-hidden="true" /></Disc>{t("Result", "Kết quả")}</p>
-          {/* Squared paper, with the pictures at the size the code asks for. */}
-          <div className="mt-3.5 flex min-h-[150px] flex-1 flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[19px] bg-muted bg-[image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:16px_16px] bg-center p-4">
+          {/* Squared paper, with the pictures at the size the code asks for. The lines are a shade under the well in both themes. */}
+          <div className="mt-3.5 flex min-h-[150px] flex-1 flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[19px] bg-well bg-[image:linear-gradient(var(--grid)_1px,transparent_1px),linear-gradient(90deg,var(--grid)_1px,transparent_1px)] [--grid:var(--muted)] dark:[--grid:var(--card)] bg-[size:16px_16px] bg-center p-4">
             {stack.shots.length > 0 && <div className="flex flex-wrap items-center justify-center gap-3.5 text-foreground">{stack.shots.map((s) => <Picture key={s.src} s={s} />)}</div>}
             {stack.text && <pre className="m-0 max-w-full rounded-[13px] bg-card px-[13px] py-[9px] font-mono text-xs leading-5 font-normal whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]">{stack.text}</pre>}
           </div>
@@ -216,7 +216,7 @@ export function GoOn({ links }: { links: { id: string; name: string; desc: strin
       <h3 className="mx-1 text-xl leading-[26px] font-bold tracking-[-.3px]">{t("Go on", "Đi tiếp")}</h3>
       <div className="mt-3.5 grid grid-cols-[repeat(auto-fill,minmax(min(230px,100%),1fr))] gap-2.5">
         {links.map((l) => (
-          <a key={l.id} href={`#${l.id}`} className="doc-go flex flex-col gap-1 rounded-3xl bg-muted px-[18px] pt-4 pb-[17px] text-foreground no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          <a key={l.id} href={`#${l.id}`} className="doc-go flex flex-col gap-1 rounded-[24px] bg-muted px-[18px] pt-4 pb-[17px] text-foreground no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
             <span className="flex items-center justify-between gap-2 text-[15.5px] leading-[22px] font-bold">{l.name}<ChevronRightIcon className="size-[17px] shrink-0" aria-hidden="true" /></span>
             <span className="text-[13.5px] leading-5 text-muted-foreground">{l.desc}</span>
           </a>
