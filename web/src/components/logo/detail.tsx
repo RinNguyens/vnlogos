@@ -5,13 +5,14 @@
 // faint construction grid, with the switches for variant, ground and colour), kept in view while
 // the right column scrolls; on the right the trays (`side`: Information, How to use, the downloads,
 // the SVG source). `children` run under both: the logos around it and the note at the end. The face
-// of the Ngọc Lũ drum turns in the window's bottom-left corner, behind it all.
+// of the Ngọc Lũ drum rises behind the right column, beside the name.
 // The pieces are here too: trays with a white cap (Panel), info rows, the variant switch, PNG at
 // fixed sizes, the files to take away and the small tiles for the logos nearby.
 import { useState, type ReactNode } from "react"
 import { ArrowUpRightIcon, BadgeCheckIcon, CheckIcon, ChevronDownIcon, CopyIcon, DownloadIcon, InfoIcon } from "lucide-react"
 import { drumFace } from "@/components/home/drum-face"
-import { CAP, DOTTED, FOCUS, INK_BUTTON, TRAY_BUTTON, TRAY_CHIP, TRAY_SIDE, useCopied } from "@/components/logo/controls"
+import { CopyDrop, type DropArt } from "@/components/logo/copy-drop"
+import { CAP, DOTTED, DROP_MS, FOCUS, INK_BUTTON, TRAY_BUTTON, TRAY_CHIP, TRAY_SIDE, useCopied } from "@/components/logo/controls"
 import { BgDots, Canvas, Seg, siteLabel, type Bg } from "@/components/logo/parts"
 import { TERM_ACTION, Terminal } from "@/components/logo/terminal"
 import { RUN } from "@/components/site/code"
@@ -27,13 +28,15 @@ export { HowToUse, type UsePane } from "@/components/logo/how-to-use"
 const DRUM = drumFace().replace(/hm-sun/g, "lgd-sun")
 
 /**
- * Mặt trống Ngọc Lũ in the bottom-left corner of the window: fixed behind the page, turning slowly
- * anticlockwise as it does on the bronze, with three thin rings beating outward every few seconds
- * (logo.css, .lgd). It takes no clicks and stands still under reduced motion.
+ * Mặt trống Ngọc Lũ rising behind the trays, beside the name: its upper half stands on the top edge
+ * of the right column like a sun on the horizon, turning slowly anticlockwise as it does on the
+ * bronze, with three thin rings beating outward every few seconds (logo.css, .lgd). `low` is for a
+ * page whose name has no line of chips under it, so less room. It takes no clicks and stands still
+ * under reduced motion.
  */
-function DrumCorner() {
+function DrumRise({ low }: { low?: boolean }) {
   return (
-    <div className="lgd print:hidden" aria-hidden="true">
+    <div className={cn("lgd print:hidden", low && "is-low")} aria-hidden="true">
       <span><svg viewBox="-300 -300 600 600" focusable="false" dangerouslySetInnerHTML={{ __html: DRUM }} /></span>
       <i /><i /><i />
     </div>
@@ -41,20 +44,19 @@ function DrumCorner() {
 }
 
 /**
- * The page: the drum in the corner, the breadcrumb, the name, its official `website` and what
+ * The page: the breadcrumb, the name, its official `website` and what
  * `meta` says about it, the lede; then the preview on the left, kept in view on a wide screen, and `side` on the right;
- * `children` under both.
+ * `children` under both. The drum rises from the row's top edge.
  */
 export function DetailShell({ back, title, titleLang, meta, website, actions, desc, stage, side, children }: {
   back: [string, string][]; title: string; titleLang?: string; meta?: ReactNode; website?: string | null; actions?: ReactNode
   desc: string; stage: ReactNode; side?: ReactNode; children: ReactNode
 }) {
   return (
-    <main id="main" className="lgp relative">
-      <DrumCorner />
+    <main id="main" className="lgp relative overflow-x-clip">
       {/* The column: 1104px, as on the home page. Text is medium by default, as the design sets it. */}
       <div className="relative mx-auto w-full max-w-[1152px] px-4 max-[359px]:px-3 sm:px-6 pt-[34px] pb-14 font-medium md:pb-[72px]">
-        <header className="lgx-rise">
+        <header className="lgx-rise relative z-[1]">
           <BackRow links={back} />
           <div className="mt-2.5 flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
             <h1 lang={titleLang} className="min-w-0 text-[clamp(30px,3.6vw,40px)] leading-[1.15] font-bold tracking-[-0.025em] text-balance">{title}</h1>
@@ -66,11 +68,12 @@ export function DetailShell({ back, title, titleLang, meta, website, actions, de
               {meta}
             </div>
           )}
-          <p className="mt-2.5 max-w-[62ch] text-base leading-[25px] text-pretty text-muted-foreground">{desc}</p>
+          <p className="mt-2.5 max-w-[62ch] text-base lg:max-w-[600px] leading-[25px] text-pretty text-muted-foreground">{desc}</p>
         </header>
         {/* Two columns that share the row 1.45 to 1 from a base of 480 and 340px, and stack when the
             row is narrower than both (836px). A container, so the preview knows which it is. */}
-        <div className="@container mt-7 flex flex-wrap items-start gap-4">
+        <div className="@container relative mt-7 flex flex-wrap items-start gap-4">
+          <DrumRise low={!meta && !website} />
           {/* The preview, kept in view while the trays beside it scroll. */}
           <div className="lgx-rise min-w-0 flex-[1.45_1_480px] @min-[836px]:sticky @min-[836px]:top-20">{stage}</div>
           {side && <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-3">{side}</div>}
@@ -263,15 +266,15 @@ export type SvgFile = { src: string; name?: string; text: string | null; onCopy:
  * The files, in one tray: a PNG at a fixed size (made in the browser from the best file there is),
  * the SVG and its source in a terminal window, then `files`, the ones the two buttons don't give,
  * and `extra` (one made in the browser). `variant` names what is saved when it is not the default
- * (Round, Transparent); `noSvg` leaves the SVG's button out, for a cut-out that is a PNG only.
+ * (Round, Transparent); `art` is the logo that drops into its tray when the SVG is copied; `noSvg` leaves the SVG's button out, for a cut-out that is a PNG only.
  */
 export const PNG_SIZES = [32, 64, 128, 256, 512] as const
-export function FilesTray({ id, onSave, variant, svg, noSvg, files = [], extra }: {
-  id: string; onSave: (size: number) => void; variant?: ReactNode; svg?: SvgFile | null; noSvg?: boolean; files?: { label: string; src: string }[]; extra?: ReactNode
+export function FilesTray({ id, art, onSave, variant, svg, noSvg, files = [], extra }: {
+  id: string; art: DropArt; onSave: (size: number) => void; variant?: ReactNode; svg?: SvgFile | null; noSvg?: boolean; files?: { label: string; src: string }[]; extra?: ReactNode
 }) {
   const t = useT()
   const [px, setPx] = useState<number>(512)
-  const [copied, mark] = useCopied()
+  const [copied, mark] = useCopied(DROP_MS)
   const name = svg ? svg.name ?? svg.src.split("/").pop()! : ""
   const save = (e: React.MouseEvent) => { if (!svg) return; if (svg.onDownload) svg.onDownload(e); else { downloadClick(e, name); count("download", id) } }
   const png = t(`Download a ${px} px PNG`, `Tải PNG ${px} px`)
@@ -294,11 +297,11 @@ export function FilesTray({ id, onSave, variant, svg, noSvg, files = [], extra }
         )}
       </div>
       {svg && (
-        <Terminal title={name} bare wrap kind="markup" code={svg.text ?? "…"} className="mx-0 mb-0 h-[158px] flex-none text-[11.5px]"
+        <Terminal title={name} bare wrap kind="markup" code={svg.text ?? "…"} className="mx-0 mb-0 h-[158px] flex-none text-[11.5px]" drop={<CopyDrop on={copied} art={art} />}
           side={
             <button type="button" className={TERM_ACTION} onClick={() => { void svg.onCopy().then((ok) => { if (ok) mark() }) }}>
               {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-              <span aria-live="polite">{copied ? t("Copied", "Đã chép") : t("Copy SVG", "Chép SVG")}</span>
+              <span>{copied ? t("Copied", "Đã chép") : t("Copy SVG", "Chép SVG")}</span>
             </button>
           } />
       )}

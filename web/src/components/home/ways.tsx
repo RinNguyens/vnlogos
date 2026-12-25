@@ -3,7 +3,8 @@
 // MCP server: how each agent adds it. The code of both stands in a macOS terminal window.
 import { useState } from "react"
 import { PlugIcon } from "lucide-react"
-import { CAP, CopyLabel, FOCUS } from "@/components/logo/controls"
+import { CopyDrop, dropArt } from "@/components/logo/copy-drop"
+import { CAP, CopyLabel, DROP_MS, FOCUS, useCopied } from "@/components/logo/controls"
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { HowToUse, TAB, type UsePane } from "@/components/logo/how-to-use"
 import { Terminal, cliPrints, type Code } from "@/components/logo/terminal"
@@ -36,6 +37,7 @@ function Mcp() {
   const t = useT()
   const [open, setOpen] = useState(AGENTS[0].key)
   const cur = AGENTS.find((a) => a.key === open) ?? AGENTS[0]
+  const [copied, mark] = useCopied(DROP_MS)
   return (
     <section aria-label="MCP server" className="@container flex min-w-0 flex-1 flex-col rounded-[26px] bg-muted md:min-h-[470px]">
       <div role="group" aria-label="Agent" className={cn(CAP, "grid grid-cols-2 gap-y-0.5 p-1 @min-[500px]:grid-cols-4")}>
@@ -50,10 +52,10 @@ function Mcp() {
         ))}
       </div>
       {/* The window keeps its height, so nothing below moves from tab to tab. */}
-      <Terminal title={cur.file} code={cur.code} kind={cur.kind} out={cur.out} className="max-md:h-[222px] max-md:flex-none" />
+      <Terminal title={cur.file} code={cur.code} kind={cur.kind} out={cur.out} drop={<CopyDrop on={copied} art={{ src: cur.tech ? techUrl({ id: cur.tech }) : "/assets/favicon.svg" }} below />} className="max-md:h-[222px] max-md:flex-none" />
       <div className="px-2 pb-2">
-        <CopyLabel key={open} label={cur.kind === "shell" ? t("Copy the command", "Chép lệnh") : t("Copy the code", "Chép mã")} className="h-11 w-full"
-          onCopy={() => copyText(cur.code, t("Copied", "Đã chép"), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", "mcp"])} />
+        <CopyLabel key={open} label={cur.kind === "shell" ? t("Copy the command", "Chép lệnh") : t("Copy the code", "Chép mã")} className="h-11 w-full" onCopied={mark}
+          onCopy={() => copyText(cur.code, "", t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", "mcp"])} />
       </div>
     </section>
   )
@@ -87,7 +89,7 @@ export function Ways() {
           </div>
           {/* Beside the MCP tray it is exactly as tall, and a long listing scrolls, so the page keeps still from tab to tab. */}
           <div className="flex-1 md:relative">
-          <HowToUse add={`add ${ID}`} cdn={`${CDN}/logos/${e.logo.file}`} panes={panes} id={ID} printed={printed}
+          <HowToUse add={`add ${ID}`} cdn={`${CDN}/logos/${e.logo.file}`} panes={panes} id={ID} printed={printed} art={dropArt({ kind: "brand", e })}
             className="md:absolute md:inset-0">
             <div className="mx-2 mb-2 flex items-center gap-3 rounded-[19px] bg-card px-3.5 py-3">
               <img src={src} alt="" width={44} height={44} loading="lazy" decoding="async" className="size-11 flex-none rounded-[12px]" />

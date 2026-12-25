@@ -61,12 +61,12 @@ export const TERM_ACTION = "inline-flex h-7 flex-none items-center gap-1.5 round
 
 export type Code = { code: string; kind: Kind | "shell"; /** What the command prints. */ out?: Line[] }
 
-export function Terminal({ title, side, className, code, kind, wrap, out = [], bare }: Code & { title: string; /** The file's name alone, without the folder before it; it gives way to a full title bar. */ bare?: boolean; /** Wraps the lines instead of numbering them: an SVG is one long line. */ wrap?: boolean; /** At the right end of the title bar. */ side?: ReactNode; className?: string }) {
+export function Terminal({ title, side, className, code, kind, wrap, out = [], bare, drop }: Code & { title: string; /** The copied logo falling into its tray (CopyDrop). */ drop?: ReactNode; /** The file's name alone, without the folder before it; it gives way to a full title bar. */ bare?: boolean; /** Wraps the lines instead of numbering them: an SVG is one long line. */ wrap?: boolean; /** At the right end of the title bar. */ side?: ReactNode; className?: string }) {
   const sh = kind === "shell"
   // A long source stays in one colour: a span for each of its thousands of pieces is slow to draw.
   const lines = sh ? shell(code, out) : wrap && code.length > 6000 ? [[["o", code]] as Line] : scan(code, kind)
   return (
-    <div className={cn("term mx-2 mt-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[19px] font-mono text-[13px] leading-5", className)}>
+    <div className={cn("term relative mx-2 mt-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[19px] font-mono text-[13px] leading-5", className)}>
       <div className="term-bar flex h-9 flex-none items-center gap-3.5 pl-3.5 text-xs">
         <span className="flex flex-none gap-2" aria-hidden="true">{["#ff5f57", "#febc2e", "#28c840"].map((c) => <i key={c} className="size-3 rounded-full" style={{ background: c }} />)}</span>
         <span className="min-w-0 truncate">{!bare && <span className="max-sm:hidden">my-app · </span>}{title}</span>
@@ -82,6 +82,7 @@ export function Terminal({ title, side, className, code, kind, wrap, out = [], b
           ))}
         </code>
       </pre>
+      {drop}
     </div>
   )
 }

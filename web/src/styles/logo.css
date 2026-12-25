@@ -104,6 +104,26 @@
 .term-cur { display: inline-block; width: 8px; height: 16px; vertical-align: -3px; background: currentColor; animation: term-blink 1.1s steps(1) infinite; }
 @keyframes term-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .term-cur { animation: none; } }
+
+/* A copy (components/logo/copy-drop.tsx): the logo hops off the copy button and falls into a small tray
+   at the foot of the terminal, which dips as it lands. --x and --y are the middle of the tray's slot. */
+.cpd { position: absolute; inset: 0; z-index: 2; overflow: hidden; container-type: size; pointer-events: none; }
+.cpd img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 28%; }
+.cpd img.is-plain { padding: 12%; }
+.cpd-tray { position: absolute; inset-inline: 8px; bottom: 6px; width: fit-content; max-width: calc(100% - 16px); height: 36px; margin-inline: auto; padding: 0 14px 0 7px; border-radius: 13px; background: #f5f5f5; color: #171717; display: flex; align-items: center; gap: 9px; font-size: 13px; line-height: 20px; font-weight: 600; white-space: nowrap; animation: cpd-tray 2.3s .1s cubic-bezier(.2,.9,.25,1) both; }
+.cpd-slot { flex: none; width: 24px; height: 24px; border-radius: 7px; background: #d2d2d2; }
+.cpd-slot img { animation: cpd-in 2.3s .1s both; }
+.cpd-fly { position: absolute; left: -20px; top: -20px; width: 40px; height: 40px; animation: cpd-x .78s .12s linear both; }
+.cpd-fly > span { display: block; width: 40px; height: 40px; animation: cpd-y .78s .12s both; }
+.cpd-fly.is-below { animation-name: cpd-xb; }
+.cpd-fly.is-below > span { animation-name: cpd-yb; }
+@keyframes cpd-x { 0% { opacity: 0; transform: translateX(calc(100cqw - 46px)); } 8%, 97% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--x)); } }
+@keyframes cpd-y { 0% { transform: translateY(18px) scale(.3); animation-timing-function: cubic-bezier(.2,.7,.5,1); } 30% { transform: translateY(26px) scale(1.15) rotate(-12deg); animation-timing-function: cubic-bezier(.5,0,.9,.6); } 100% { transform: translateY(var(--y)) scale(.6) rotate(-360deg); } }
+@keyframes cpd-xb { 0% { opacity: 0; transform: translateX(calc(var(--x) + 90px)); } 8%, 97% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--x)); } }
+@keyframes cpd-yb { 0% { transform: translateY(calc(100cqh + 20px)) scale(.4); animation-timing-function: cubic-bezier(.15,.7,.4,1); } 46% { transform: translateY(calc(var(--y) - 74px)) scale(1.15) rotate(-150deg); animation-timing-function: cubic-bezier(.55,0,.9,.6); } 100% { transform: translateY(var(--y)) scale(.6) rotate(-360deg); } }
+@keyframes cpd-tray { 0% { transform: translateY(48px); opacity: 0; } 16% { transform: none; opacity: 1; } 33% { transform: none; } 38% { transform: translateY(4px); } 44%, 88% { transform: none; opacity: 1; } 100% { transform: translateY(48px); opacity: 0; } }
+@keyframes cpd-in { 0%, 33% { opacity: 0; } 34%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cpd-tray, .cpd-slot img { animation: none; } .cpd-fly { display: none; } }
 .lgu-mark { opacity: .6; filter: grayscale(1); transition: opacity .2s, filter .2s; }
 .lgu-tab:hover .lgu-mark, .lgu-tab[aria-pressed="true"] .lgu-mark { opacity: 1; filter: none; }
 
@@ -120,26 +140,22 @@
   .lgn:hover .lgn-art, .lgn:focus-visible .lgn-art { filter: none; }
 }
 
-/* Mặt trống Ngọc Lũ in the window's bottom-left corner (components/logo/detail.tsx, DrumCorner):
-   fixed behind the whole page, in the ink colour, fading toward the page. The face opens once,
-   then turns anticlockwise, one turn in two and a half minutes; three thin rings beat outward from
-   it every seven seconds, a mallet's stroke. Smaller on a phone, and still under reduced motion,
-   where the rings do not show at all. */
+/* Mặt trống Ngọc Lũ rising behind the trays of a logo's page (components/logo/detail.tsx, DrumRise):
+   a circle as wide as the right column, its centre on the row's top edge and the lower half cut away.
+   Where the columns stack it goes faint, half out of the right edge, behind the description. */
 @keyframes lgd-spin { to { transform: rotate(-360deg); } }
-@keyframes lgd-open { from { opacity: 0; transform: scale(.8) rotate(30deg); } }
-@keyframes lgd-beat { 0% { transform: scale(.24); opacity: 0; } 10% { opacity: .75; } 100% { transform: scale(1.22); opacity: 0; } }
-.lgd { position: fixed; left: 0; bottom: 0; z-index: -1; width: 440px; height: 440px; overflow: hidden; pointer-events: none; color: var(--foreground);
-  -webkit-mask-image: radial-gradient(circle at 0 100%, #000 52%, transparent 80%); mask-image: radial-gradient(circle at 0 100%, #000 52%, transparent 80%); }
-.lgd > span { position: absolute; left: -300px; bottom: -300px; width: 600px; height: 600px; opacity: .23; transform-origin: 50% 50%; animation: lgd-open 1.5s cubic-bezier(.16,1,.3,1) both; }
-.lgd svg { display: block; width: 600px; height: 600px; animation: lgd-spin 150s linear infinite; }
-.lgd i { position: absolute; left: -300px; bottom: -300px; width: 600px; height: 600px; box-sizing: border-box; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; animation: lgd-beat 7s cubic-bezier(.2,.6,.3,1) 1.2s infinite; }
+@keyframes lgd-open { from { opacity: 0; transform: scale(.82) rotate(24deg); } }
+@keyframes lgd-beat { 0% { transform: scale(.3); opacity: 0; } 12% { opacity: .34; } 100% { transform: scale(1.16); opacity: 0; } }
+.lgd { --s: min(440px, 40cqw); position: absolute; right: 4px; top: calc(var(--s) / -2 - 4px); z-index: -1; width: var(--s); height: var(--s); pointer-events: none; color: var(--foreground); clip-path: inset(-20% -20% calc(50% - 4px) -20%); }
+.lgd.is-low { --s: min(340px, 36cqw); right: calc(20cqw - var(--s) / 2); }
+.lgd > span { position: absolute; inset: 0; opacity: .34; animation: lgd-open 1.6s cubic-bezier(.16,1,.3,1) both; }
+.lgd svg { display: block; width: 100%; height: 100%; animation: lgd-spin 150s linear infinite; }
+.lgd i { position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; animation: lgd-beat 7s cubic-bezier(.2,.6,.3,1) 1.2s infinite; }
 .lgd i + i { animation-delay: 1.75s; }
 .lgd i + i + i { animation-delay: 2.3s; }
-@media (max-width: 860px) {
-  .lgd { width: 230px; height: 230px; }
-  .lgd > span, .lgd i { left: -190px; bottom: -190px; width: 380px; height: 380px; }
-  .lgd svg { width: 380px; height: 380px; }
-}
+/* Under the full column the description reaches the drum: it steps back. */
+@container (max-width: 1060px) { .lgd > span { opacity: .15; } }
+@container (max-width: 835px) { .lgd, .lgd.is-low { --s: 300px; right: -90px; } .lgd > span { opacity: .14; } }
 @media (prefers-reduced-motion: reduce) {
   .lgd > span, .lgd svg, .lgd i { animation: none; }
   .lgu-mark, .lgn-art { transition: none; }

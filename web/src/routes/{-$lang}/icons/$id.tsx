@@ -7,6 +7,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { DOTTED } from "@/components/logo/controls"
+import { dropArt } from "@/components/logo/copy-drop"
 import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Stage, type UsePane } from "@/components/logo/detail"
 import { cliPrints } from "@/components/logo/terminal"
 import { Mini, Note, Seg, SideCta, copySvg, savePng, saveSvg, type Bg } from "@/components/logo/parts"
@@ -68,7 +69,8 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
   const tuned = isTuned(T)
   // What Copy SVG, the downloads and the source panel give out.
   const out = tuneSvg(svg, T, l.id)
-  const copyNow = () => copySvg(t, l.name, Promise.resolve(out), `line:${l.id}`)
+  const copyNow = () => copySvg(t, l.name, Promise.resolve(out), `line:${l.id}`, true)
+  const drop = dropArt({ kind: "line", e: l })
   const download = (e: React.MouseEvent) => {
     if (!tuned) return count("download", `line:${l.id}`)
     e.preventDefault()
@@ -116,8 +118,8 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
       }
       side={<>
         <InfoPanel rows={infoRows} />
-        <HowToUse id={`line:${l.id}`} add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} panes={panes} printed={cliPrints(file, name)} compact />
-        <FilesTray id={`line:${l.id}`} onSave={savePngAt} variant={tuned ? t("As set up here", "Theo chỉnh ở đây") : undefined}
+        <HowToUse id={`line:${l.id}`} art={drop} add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} panes={panes} printed={cliPrints(file, name)} compact />
+        <FilesTray id={`line:${l.id}`} art={drop} onSave={savePngAt} variant={tuned ? t("As set up here", "Theo chỉnh ở đây") : undefined}
           svg={{ src, name: `${l.id}.svg`, text: out, onCopy: copyNow, onDownload: download }} />
         <SideCta title={t("Missing a place?", "Thiếu địa danh?")} text={t("Ask for an icon and we will draw it.", "Yêu cầu một icon, chúng tôi sẽ vẽ.")} link={t("Request an icon", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>

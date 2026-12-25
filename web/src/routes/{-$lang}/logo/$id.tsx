@@ -13,6 +13,7 @@ import { AdSlot } from "@/components/site/ad-slot"
 import { SiteLink } from "@/components/site/site-link"
 import { FamilyChip } from "@/components/logo/family"
 import { DOTTED, HexCopy, TRAY_CHIP } from "@/components/logo/controls"
+import { dropArt } from "@/components/logo/copy-drop"
 import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Panel, Stage, StageRow, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
 import { cliPrints } from "@/components/logo/terminal"
 import { TAB_PATH } from "@/components/logos/catalog"
@@ -207,6 +208,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const t = useT()
   const lang = useLang()
   const { kind, e } = f
+  const drop = dropArt(f)
   const bank = kind === "bank" ? f.e : null
   const brand = kind === "brand" ? f.e : null
   const name = componentName(e.id)
@@ -260,7 +262,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   } : undefined
   const fileSource = useFileText(svgNow)
   const text = fileSource && shape(fileSource)
-  const copyNow = () => copySvg(t, e.name, svgText(), e.id)
+  const copyNow = () => copySvg(t, e.name, svgText(), e.id, true)
   // SVG downloads for the files that only ship as PNG; a shipped SVG is already in `files`.
   const svgDownloads = ([
     svg && color && color.format !== "svg" && [brand ? t("Tile", "Tile") : t("Colour", "Màu"), svg],
@@ -391,9 +393,9 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
       side={<>
         <InfoPanel rows={infoRows} />
         {color ? <>
-          <HowToUse id={e.id} add={`add ${e.id}`} cdn={`${CDN}/logos/${fileNow!.file}`} panes={panes} printed={cliPrints(e.id, name)} compact />
+          <HowToUse id={e.id} art={drop} add={`add ${e.id}`} cdn={`${CDN}/logos/${fileNow!.file}`} panes={panes} printed={cliPrints(e.id, name)} compact />
           {/* A cut-out is a PNG only: at a size from the ink button, or whole from "Transparent PNG" among the files. A brand's tile is 512 px, which the ink button gives. */}
-          <FilesTray id={e.id} onSave={savePngAt} variant={variantName} noSvg={Boolean(showCut)}
+          <FilesTray id={e.id} art={drop} onSave={savePngAt} variant={variantName} noSvg={Boolean(showCut)}
             svg={svgNow ? { src: svgNow, name: svgName ?? undefined, text, onCopy: copyNow, onDownload: saveCircle } : null}
             files={[...files.filter(([, x]) => !brand || x.width !== 512).map(([v, x]) => ({ label: `${v} ${x.format.toUpperCase()}`, src: `logos/${x.file}` })), ...svgDownloads.map(([v, src]) => ({ label: `${v} SVG`, src }))]}
             extra={canCut && <button type="button" className={TRAY_CHIP} onClick={saveCut}><DownloadIcon aria-hidden="true" />{t("Transparent PNG", "PNG trong suốt")}</button>} />
@@ -432,11 +434,12 @@ function DishPage({ e }: { e: Dish }) {
   const name = componentName(e.id)
   const { icon: ic, seal } = e.logos
   const desc = descOf(lang, { kind: "dish", e })
+  const drop = dropArt({ kind: "dish", e })
   const [variant, setVariant] = useState<"icon" | "seal">("icon")
   const [bg, setBg] = useState<Bg>("brand")
   const src = `logos/${variant === "seal" ? seal.file : ic.file}`
   const text = useFileText(src)
-  const copyNow = () => copySvg(t, e.name, fileText(`/${src}`), e.id)
+  const copyNow = () => copySvg(t, e.name, fileText(`/${src}`), e.id, true)
 
   const usage = `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} size={48} tile />\n<${name} variant="seal" size={96} />`
   const pkgUse = `import { getDish } from "vnlogos";\nimport { DishLogo } from "vnlogos/react";\nimport icon from "vnlogos/${ic.file}";\n\ngetDish("${e.id}");\n<DishLogo dish="${e.id}" size={48} />`
@@ -481,8 +484,8 @@ function DishPage({ e }: { e: Dish }) {
       }
       side={<>
         <InfoPanel rows={infoRows} />
-        <HowToUse id={e.id} add={`add ${e.id}`} cdn={`${CDN}/logos/${shown.file}`} panes={panes} printed={cliPrints(e.id, name)} compact />
-        <FilesTray id={e.id} onSave={savePngAt} variant={variant === "seal" ? t("Seal", "Con dấu") : undefined} svg={{ src, text, onCopy: copyNow }}
+        <HowToUse id={e.id} art={drop} add={`add ${e.id}`} cdn={`${CDN}/logos/${shown.file}`} panes={panes} printed={cliPrints(e.id, name)} compact />
+        <FilesTray id={e.id} art={drop} onSave={savePngAt} variant={variant === "seal" ? t("Seal", "Con dấu") : undefined} svg={{ src, text, onCopy: copyNow }}
           files={[{ label: t("Icon SVG", "Icon SVG"), src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
         <SideCta title={t("Missing a dish?", "Thiếu món?")} text={t("Ask for one and we will draw it.", "Yêu cầu một món, chúng tôi sẽ vẽ.")} link={t("Request a dish", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>

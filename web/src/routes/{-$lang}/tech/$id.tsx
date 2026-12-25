@@ -10,6 +10,7 @@ import { createFileRoute, notFound } from "@tanstack/react-router"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { DOTTED, HexCopy } from "@/components/logo/controls"
+import { dropArt } from "@/components/logo/copy-drop"
 import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Stage, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
 import { cliPrints } from "@/components/logo/terminal"
 import { Mini, Note, ReportLogo, Seg, SideCta, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
@@ -89,7 +90,8 @@ function TechPage({ l }: { l: Tech }) {
   const file = techUrl(l, v)
   const src = file.replace(/^\//, "")
   const text = useFileText(src)
-  const copyNow = () => copySvg(t, l.name, fileText(file), id)
+  const copyNow = () => copySvg(t, l.name, fileText(file), id, true)
+  const drop = dropArt({ kind: "tech", e: l })
 
   const first = l.categories[0]
   const tab = "logos/tech/"
@@ -155,8 +157,8 @@ function TechPage({ l }: { l: Tech }) {
       }
       side={<>
         <InfoPanel rows={infoRows} />
-        <HowToUse id={id} add={`add ${l.id}`} cdn={`${CDN}${techFile(l, v)}`} panes={panes} printed={cliPrints(l.id, name)} compact />
-        <FilesTray id={id} onSave={savePngAt} variant={v === "icon" ? undefined : variants.find(([k]) => k === v)?.[1]} svg={{ src, text, onCopy: copyNow }}
+        <HowToUse id={id} art={drop} add={`add ${l.id}`} cdn={`${CDN}${techFile(l, v)}`} panes={panes} printed={cliPrints(l.id, name)} compact />
+        <FilesTray id={id} art={drop} onSave={savePngAt} variant={v === "icon" ? undefined : variants.find(([k]) => k === v)?.[1]} svg={{ src, text, onCopy: copyNow }}
           files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a language, framework or tool and we will add it.", "Yêu cầu một ngôn ngữ, framework hay công cụ, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
         <ReportLogo id={`tech/${l.id}`} name={l.name} />

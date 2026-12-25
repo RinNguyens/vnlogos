@@ -58,9 +58,9 @@ export function IconAction({ label, onClick, href: url, download, children, clas
   )
 }
 
-/** Copies an SVG (a promise, so Safari keeps the click) and says which. */
-export function copySvg(t: ReturnType<typeof useT>, name: string, text: Promise<string>, id: string) {
-  return copyText(text, t(`Copied the ${name} SVG`, `Đã chép SVG ${name}`), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-svg", id])
+/** Copies an SVG (a promise, so Safari keeps the click) and says which, unless `quiet`: then the logo drops into its tray (CopyDrop). */
+export function copySvg(t: ReturnType<typeof useT>, name: string, text: Promise<string>, id: string, quiet?: boolean) {
+  return copyText(text, quiet ? "" : t(`Copied the ${name} SVG`, `Đã chép SVG ${name}`), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-svg", id])
 }
 
 /** The canvas corner: Copy SVG (when there is one), copy the CDN link, download. */

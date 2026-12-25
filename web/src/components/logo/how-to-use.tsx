@@ -4,7 +4,8 @@
 // manager picked once for the whole site (components/site/code.tsx), switched here too.
 import { useState, type ReactNode } from "react"
 import { CheckIcon, CopyIcon, LinkIcon, TerminalIcon } from "lucide-react"
-import { CAP, CopyLabel, FOCUS, useCopied } from "@/components/logo/controls"
+import { CopyDrop, type DropArt } from "@/components/logo/copy-drop"
+import { CAP, CopyLabel, DROP_MS, FOCUS, useCopied } from "@/components/logo/controls"
 import { ADD, PMS, PmLogo, RUN, setPm, usePm, type Pane } from "@/components/site/code"
 import { TERM_ACTION, Terminal, type Code } from "@/components/logo/terminal"
 import { maskVar } from "@/lib/data"
@@ -62,9 +63,9 @@ function PmSwitch() {
  * HTML…), the CDN link last. `add` is what follows `vnlogos` on the command line ("add gs25"),
  * `cdn` the file's address, `id` what a copy is counted for, `printed` what the CLI prints. On a
  * logo's page it is `compact`: the copy button moves up into the terminal's title bar, and a tab's
- * note stands under the window. On the home page one wide button under it says what it copies.
+ * note stands under the window. `art` is the logo that drops into its tray on a copy. On the home page one wide button under it says what it copies.
  */
-export function HowToUse({ add, cdn, panes = [], id = "", className, printed, compact, children }: { add: string; cdn: string; panes?: UsePane[]; id?: string; className?: string; printed?: Code["out"]; compact?: boolean; /** Set between the code and the button. */ children?: ReactNode }) {
+export function HowToUse({ add, cdn, panes = [], id = "", className, printed, compact, art, children }: { add: string; cdn: string; art: DropArt; panes?: UsePane[]; id?: string; className?: string; printed?: Code["out"]; compact?: boolean; /** Set between the code and the button. */ children?: ReactNode }) {
   const t = useT()
   const pm = usePm()
   const tabs: Tab[] = [
@@ -75,15 +76,13 @@ export function HowToUse({ add, cdn, panes = [], id = "", className, printed, co
     }),
     { key: "cdn", tab: "CDN", icon: <LinkIcon className="size-4 flex-none" aria-hidden="true" />, file: "jsDelivr", code: cdn, plain: true, link: true },
   ]
-  const [copied, mark] = useCopied()
+  const [copied, mark] = useCopied(DROP_MS)
   const [open, setOpen] = useState("cli")
   const cur = tabs.find((x) => x.key === open) ?? tabs[0]
   const fail = t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép.")
   const label = cur.link ? t("Copy CDN link", "Chép link CDN") : cur.command ? t("Copy the command", "Chép lệnh") : t("Copy the code", "Chép mã")
   const code = cur.install ? `// ${ADD[pm]} vnlogos\n${cur.code}` : cur.code
-  const copy = () => cur.link
-    ? copyText(code, t("Copied the CDN link", "Đã chép link CDN"), fail, ["copy-url", id])
-    : copyText(code, t("Copied", "Đã chép"), fail, ["copy-code", id])
+  const copy = () => copyText(code, "", fail, [cur.link ? "copy-url" : "copy-code", id])
   const even = tabs.length === 10
   // Eleven (a tech logo has Markdown too) stand six to a row, always with the mark over the name.
   const many = tabs.length > 10
@@ -99,7 +98,7 @@ export function HowToUse({ add, cdn, panes = [], id = "", className, printed, co
         ))}
       </div>
       <Terminal title={cur.command ? "zsh" : cur.file ?? ""} bare={compact} className={compact ? "h-[172px] flex-none" : "max-md:h-[222px] max-md:flex-none"}
-        code={code} kind={cur.command ? "shell" : cur.link ? "url" : cur.kind ?? "markup"} out={cur.run ? printed : undefined}
+        code={code} kind={cur.command ? "shell" : cur.link ? "url" : cur.kind ?? "markup"} out={cur.run ? printed : undefined} drop={<CopyDrop on={copied} art={art} below={!compact} />}
         side={(cur.run || cur.install || compact) && (
           <span className="flex items-center gap-1">
             {(cur.run || cur.install) && <PmSwitch />}
@@ -115,7 +114,7 @@ export function HowToUse({ add, cdn, panes = [], id = "", className, printed, co
       {children}
       {!compact && (
         <div className="px-2 pb-2">
-          <CopyLabel key={cur.key} label={label} onCopy={copy} className="h-11 w-full" />
+          <CopyLabel key={cur.key} label={label} onCopy={copy} onCopied={mark} className="h-11 w-full" />
         </div>
       )}
     </section>

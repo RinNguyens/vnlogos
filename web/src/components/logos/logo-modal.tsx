@@ -9,6 +9,8 @@ import { useLocation } from "@tanstack/react-router"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { ArrowRightIcon, CheckIcon, CodeXmlIcon, CopyIcon, DownloadIcon, TerminalIcon, XIcon } from "lucide-react"
 import { toast } from "sonner"
+import { CopyDrop, dropArt } from "@/components/logo/copy-drop"
+import { DROP_MS, useCopied } from "@/components/logo/controls"
 import { Terminal } from "@/components/logo/terminal"
 import { Dialog, DialogClose, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog"
 import { copySvg, savePng, useFileText } from "@/components/logo/parts"
@@ -113,9 +115,8 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
   const hasDark = entry.kind === "tech" && entry.e.dark
   const [v, setV] = useState<V>(() => (hasDark && dark ? "dark" : variants.at(0)?.[0] ?? "word"))
   const [size, setSize] = useState(START[entry.kind])
-  const [copied, setCopied] = useState(false)
-  useEffect(() => { if (copied) { const timer = setTimeout(() => setCopied(false), 1600); return () => clearTimeout(timer) } }, [copied])
-  const pick = (k: V) => { setV(k); setCopied(false); if (k === "dark") setDark(true) }
+  const [copied, mark, unmark] = useCopied(DROP_MS)
+  const pick = (k: V) => { setV(k); unmark(); if (k === "dark") setDark(true) }
   const flip = () => {
     setDark(!dark)
     if (hasDark && !dark && v === "icon") setV("dark")
@@ -137,9 +138,9 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
 
   const copy = async () => {
     const ok = at === "svg" && svg
-      ? await copySvg(t, e.name, fileText(fileHref(svg.src)).then(shape), id)
-      : await copyText(code, t("Copied", "Đã chép"), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", id])
-    if (ok) setCopied(true)
+      ? await copySvg(t, e.name, fileText(fileHref(svg.src)).then(shape), id, true)
+      : await copyText(code, "", t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", id])
+    if (ok) mark()
   }
 
   // Download: the version's SVG when it has one, else the package's picture. A brand's circle is made here from its tile.
@@ -190,7 +191,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
             <button type="button" onClick={flip} aria-label={dark ? t("White background", "Nền trắng") : t("Black background", "Nền đen")} title={dark ? t("White background", "Nền trắng") : t("Black background", "Nền đen")} className={BAR}>
               <span aria-hidden="true" className="size-[18px] rounded-full bg-[linear-gradient(135deg,#171717_50%,#ffffff_50%)] shadow-[0_0_0_1px_var(--sl)]" />
             </button>
-            <button type="button" onClick={() => { setSize(SIZES[(SIZES.indexOf(size) + 1) % SIZES.length]); setCopied(false) }}
+            <button type="button" onClick={() => { setSize(SIZES[(SIZES.indexOf(size) + 1) % SIZES.length]); unmark() }}
               title={t("Change the size", "Đổi cỡ")} aria-label={`${t("Size", "Cỡ")} ${size}px. ${t("Change the size", "Đổi cỡ")}`} className={cn(BAR, "w-auto min-w-[54px] px-[9px] tabular-nums sm:w-auto")}>
               {size}px
             </button>
@@ -201,7 +202,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
       <section className="tray-card mt-2 rounded-[27px]">
         <div role="group" aria-label={t("How to use", "Cách dùng")} className="flex px-[7px] pt-[7px]">
           {tabs.map((k) => (
-            <button key={k} type="button" aria-pressed={k === at} onClick={() => { setTab(k); setCopied(false) }}
+            <button key={k} type="button" aria-pressed={k === at} onClick={() => { setTab(k); unmark() }}
               className={cn("group/tab inline-flex h-[38px] flex-auto items-center justify-center gap-[7px] rounded-[19px] px-[clamp(6px,2vw,12px)] text-sm font-semibold text-muted-foreground transition-[background-color,color,scale] hover:text-foreground active:scale-95 aria-pressed:text-foreground", k === at && TINT, RING)}>
               {TAB_LOGO[k] ? <img src={techUrl({ id: TAB_LOGO[k] })} alt="" className="size-4 object-contain opacity-60 grayscale transition-[opacity,filter] duration-200 group-hover/tab:opacity-100 group-hover/tab:grayscale-0 group-aria-pressed/tab:opacity-100 group-aria-pressed/tab:grayscale-0 max-[520px]:hidden" />
                 : k === "svg" ? <CodeXmlIcon className="size-4 max-[520px]:hidden" aria-hidden="true" /> : <TerminalIcon className="size-4 max-[520px]:hidden" aria-hidden="true" />}
@@ -209,11 +210,12 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
             </button>
           ))}
         </div>
-        <Terminal title={caption} code={code || "…"} kind={at === "cli" ? "shell" : "markup"} wrap={at === "svg"} className="m-[7px] h-[162px] flex-none rounded-[20px] dark:ring-1 dark:ring-white/10" />
+        <Terminal title={caption} code={code || "…"} kind={at === "cli" ? "shell" : "markup"} wrap={at === "svg"} className="m-[7px] h-[162px] flex-none rounded-[20px] dark:ring-1 dark:ring-white/10"
+          drop={<CopyDrop on={copied} art={dropArt(entry)} below />} />
         <div className="flex flex-wrap gap-1.5 px-[7px] pb-[7px]">
           <button type="button" onClick={() => void copy()} disabled={at === "svg" && !code} className={cn(act, TINT, "flex-[1_1_120px] text-foreground hover:bg-accent dark:hover:bg-input")}>
             {copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}
-            <span aria-live="polite">{copied ? t("Copied", "Đã chép") : `${t("Copy", "Chép")} ${TAB_NAME[at]}`}</span>
+            <span>{copied ? t("Copied", "Đã chép") : `${t("Copy", "Chép")} ${TAB_NAME[at]}`}</span>
           </button>
           {file && (
             <a href={file.href} download={file.name} onClick={download} className={cn(act, TINT, "flex-[1_1_96px] text-foreground hover:bg-accent dark:hover:bg-input")}>

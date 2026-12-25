@@ -26,33 +26,37 @@ export const TRAY_SIDE = "min-w-fit flex-[1_1_110px]"
  */
 export const CAP = "mx-[5px] mt-[5px] rounded-[21px] bg-card"
 
-/** True for a moment after `mark()`: a copy button says "Copied", then goes back to its label. */
-export function useCopied(ms = 1600): [boolean, () => void] {
-  const [on, setOn] = useState(false)
+/** How long the tray with the copied logo stays (logo.css, .cpd). */
+export const DROP_MS = 2300
+/** On for a moment after `mark()`: a copy button says "Copied", then goes back to its label. It counts
+ *  the copies, and is 0 when off; the last of the three turns it off at once. */
+export function useCopied(ms = 1600): [number, () => void, () => void] {
+  const [on, setOn] = useState(0)
+  const times = useRef(0)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
   const mark = () => {
-    setOn(true)
+    setOn(++times.current)
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => setOn(false), ms)
+    timer.current = setTimeout(() => setOn(0), ms)
   }
-  return [on, mark]
+  return [on, mark, () => setOn(0)]
 }
 
 /**
  * A copy button that names what it copies ("Copy the command"); `onCopy` resolves to whether it did.
  * The label keeps the width of the longer of its two texts, so the buttons beside it stay put when it says "Copied".
  */
-export function CopyLabel({ label, onCopy, className, icon }: { label: string; onCopy: () => Promise<boolean>; className?: string; icon?: ReactNode }) {
+export function CopyLabel({ label, onCopy, onCopied, className, icon }: { label: string; onCopy: () => Promise<boolean>; onCopied?: () => void; className?: string; icon?: ReactNode }) {
   const t = useT()
   const [done, mark] = useCopied()
   const copied = t("Copied", "Đã chép")
   return (
-    <button type="button" className={cn(TRAY_BUTTON, className)} onClick={() => { void onCopy().then((ok) => { if (ok) mark() }) }}>
+    <button type="button" className={cn(TRAY_BUTTON, className)} onClick={() => { void onCopy().then((ok) => { if (ok) { mark(); onCopied?.() } }) }}>
       {done ? <CheckIcon aria-hidden="true" /> : icon ?? <CopyIcon aria-hidden="true" />}
       <span className="relative">
         <span className="invisible" aria-hidden="true">{label.length >= copied.length ? label : copied}</span>
-        <span className="absolute inset-0 text-center" aria-live="polite">{done ? copied : label}</span>
+        <span className="absolute inset-0 text-center" aria-live={onCopied ? undefined : "polite"}>{done ? copied : label}</span>
       </span>
     </button>
   )
