@@ -120,6 +120,8 @@ export type SmartTableProps<T extends Row = Row> = {
   statuses?: Record<string, string>
   /** Height of the scrolling body, so the header sticks. Leave out to grow with the rows. */
   height?: number
+  /** Narrower than this many pixels, each row becomes a card. Default 112 per column. */
+  stackBelow?: number
   /** Locale for numbers, dates and sorting. */
   locale?: string
   /** Colour of focus, selection, sort arrows and matches. */
@@ -167,7 +169,7 @@ function Marked({ text, q }: { text: string; q: string }) {
 
 const Arrow = () => <svg className="sen-smt-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 9.5V2.5M3 5.5l3-3 3 3" /></svg>
 
-export function SmartTable<T extends Row = Row>({ columns, rows, pageSize = 10, actions = [], selectable = true, density = "comfortable", statuses = {}, height, locale = "en", accent = "#c2255c", onSelectionChange, labels, className, style }: SmartTableProps<T>) {
+export function SmartTable<T extends Row = Row>({ columns, rows, pageSize = 10, actions = [], selectable = true, density = "comfortable", statuses = {}, height, stackBelow, locale = "en", accent = "#c2255c", onSelectionChange, labels, className, style }: SmartTableProps<T>) {
   const L = { ...LABELS, ...labels }
   const uid = useId().replace(/[^\w-]/g, "")
   const [q, setQ] = useState("")
@@ -260,7 +262,7 @@ export function SmartTable<T extends Row = Row>({ columns, rows, pageSize = 10, 
 
   // Too narrow for every column side by side: each row becomes a card of label and value.
   const box = useRef<HTMLDivElement>(null), [stack, setStack] = useState(false)
-  const need = columns.length * 112 + (selectable ? 40 : 0)
+  const need = stackBelow ?? columns.length * 112 + (selectable ? 40 : 0)
   useLayoutEffect(() => {
     const el = box.current
     if (!el) return
