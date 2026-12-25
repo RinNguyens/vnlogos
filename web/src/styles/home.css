@@ -24,6 +24,26 @@
 @keyframes hp-blip { 40% { color: var(--foreground); transform: scale(1.12); } }
 .hp-blip { animation: hp-blip .7s ease; }
 
+/* A copied "npm i vnlogos" (components/home/burst.tsx): logos shoot out of the copy icon and fall, and
+   the icon draws a tick. The outer span carries a logo sideways, the inner one up and down. */
+.hp-burst { position: absolute; top: 50%; right: 26px; width: 0; height: 0; pointer-events: none; }
+.hp-burst > span { position: absolute; top: -14px; left: -14px; opacity: 0; animation: hp-burst-x 1.35s cubic-bezier(.2, .55, .5, 1) var(--wait); }
+.hp-burst > span > span { display: block; animation: hp-burst-y 1.35s var(--wait) both; }
+.hp-burst img { max-width: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--foreground) 8%, transparent); }
+@keyframes hp-burst-x { 0% { opacity: 0; } 5%, 94% { opacity: 1; } 100% { opacity: 0; transform: translateX(var(--x)); } }
+@keyframes hp-burst-y {
+  0% { transform: scale(.2); animation-timing-function: cubic-bezier(.15, .7, .5, 1); }
+  38% { transform: translateY(var(--up)) rotate(calc(var(--turn) * .4)); animation-timing-function: cubic-bezier(.5, 0, .85, .6); }
+  100% { transform: translateY(150px) rotate(var(--turn)); }
+}
+.hp-tick > :nth-child(-n+2) { transform-box: fill-box; transform-origin: 50% 50%; }
+.hp-tick > :last-child { stroke-dasharray: 1; opacity: 0; }
+.hp-tick[data-on] > :nth-child(-n+2) { opacity: 0; animation: hp-tick-out 2.3s; }
+.hp-tick[data-on] > :last-child { opacity: 1; animation: hp-tick-in 2.3s cubic-bezier(.3, .7, .2, 1); }
+@keyframes hp-tick-out { 0%, 100% { opacity: 1; transform: none; } 8%, 92% { opacity: 0; transform: scale(.5); } }
+@keyframes hp-tick-in { 0%, 6% { stroke-dashoffset: 1; opacity: 0; } 7% { opacity: 1; } 20%, 86% { stroke-dashoffset: 0; opacity: 1; } 92%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .hp-burst { display: none; } .hp-tick > * { animation: none !important; } }
+
 /* Wheels. --y: how far the list has rolled. The marked row's logo is in colour. */
 .hp-wheel { -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); }
 .hp-wheel-list { transform: translateY(var(--y)); transition: transform .75s cubic-bezier(.5, 0, .2, 1); }
