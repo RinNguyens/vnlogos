@@ -7,19 +7,18 @@
 // A logo in a tech company's ecosystem (Gmail in Google's) shows the Family chip that opens it.
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { DownloadIcon, InfoIcon } from "lucide-react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { CopyLabel, DOTTED, HexCopy, TRAY_BUTTON, TRAY_SIDE } from "@/components/logo/controls"
-import { AboutPanel, DetailShell, FileRow, HowToUse, Near, Panel, PngExport, Rows, Stage, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
-import { Mini, Note, ReportLogo, Seg, SideCta, SvgSource, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
+import { DOTTED, HexCopy } from "@/components/logo/controls"
+import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Stage, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
+import { cliPrints } from "@/components/logo/terminal"
+import { Mini, Note, ReportLogo, Seg, SideCta, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { FamilyChip } from "@/components/logo/family"
 import { CDN, SHADCN, VERSION, banks, brands, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf } from "@/lib/data"
-import { count, downloadClick, fileText } from "@/lib/actions"
+import { fileText } from "@/lib/actions"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
-import { cn } from "@/lib/utils"
 import { techById, techCatCount, techCatName, techs } from "@/lib/tech"
 import { techCatHref, techFile, techUrl, type Tech, type TechVariant } from "@/lib/tech-file"
 
@@ -155,16 +154,10 @@ function TechPage({ l }: { l: Tech }) {
         </Stage>
       }
       side={<>
-        <Panel pad={false} title={t("Information", "Thông tin")} icon={<InfoIcon aria-hidden="true" />}><Rows rows={infoRows} /></Panel>
-        <HowToUse id={id} add={`add ${l.id}`} cdn={`${CDN}${techFile(l, v)}`} panes={panes} />
-        <section aria-label={t("Download", "Tải về")} className="rounded-[26px] bg-muted p-2">
-          <PngExport onSave={savePngAt} variant={v === "icon" ? undefined : variants.find(([k]) => k === v)?.[1]}>
-            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className={TRAY_SIDE} />
-            <a className={cn(TRAY_BUTTON, TRAY_SIDE)} href={file} download={file.split("/").pop()} onClick={(e) => { downloadClick(e, file.split("/").pop()!); count("download", id) }}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
-          </PngExport>
-          <FileRow id={id} files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
-        </section>
-        <SvgSource className="h-[300px] min-h-0 md:h-[320px] md:min-h-0" id={id} src={src} text={text} onCopy={() => { void copyNow() }} />
+        <InfoPanel rows={infoRows} />
+        <HowToUse id={id} add={`add ${l.id}`} cdn={`${CDN}${techFile(l, v)}`} panes={panes} printed={cliPrints(l.id, name)} compact />
+        <FilesTray id={id} onSave={savePngAt} variant={v === "icon" ? undefined : variants.find(([k]) => k === v)?.[1]} svg={{ src, text, onCopy: copyNow }}
+          files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a language, framework or tool and we will add it.", "Yêu cầu một ngôn ngữ, framework hay công cụ, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
         <ReportLogo id={`tech/${l.id}`} name={l.name} />
       </>}>

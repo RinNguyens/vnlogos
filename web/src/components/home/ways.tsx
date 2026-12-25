@@ -6,7 +6,7 @@ import { PlugIcon } from "lucide-react"
 import { CAP, CopyLabel, FOCUS } from "@/components/logo/controls"
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { HowToUse, TAB, type UsePane } from "@/components/logo/how-to-use"
-import { Terminal, type Code } from "@/components/logo/terminal"
+import { Terminal, cliPrints, type Code } from "@/components/logo/terminal"
 import { SiteLink } from "@/components/site/site-link"
 import { CDN, SHADCN, VERSION, brandById, componentName, maskVar } from "@/lib/data"
 import { copyText } from "@/lib/actions"
@@ -75,10 +75,7 @@ export function Ways() {
     { tab: "HTML", code: `<img\n  src="${CDN}/logos/${e.logo.file}"\n  alt="${e.name}"\n  width="44" height="44"\n>` },
   ] as UsePane[]).map((p) => ({ ...p, note: undefined }))
   // What `npx vnlogos add highlands` prints.
-  const printed: Code["out"] = [
-    [["g", "✓ "], ["o", `components/logos/${ID}.tsx  `], ["c", `<${name} />`]], [],
-    [["k", "import"], ["p", " { "], ["v", name], ["p", " } "], ["k", "from"], ["s", ` "@/components/logos/${ID}"`]],
-  ]
+  const printed = cliPrints(ID, name)
   return (
     <Part id="use" aria-labelledby="use-title" gap="pt-11 md:pt-[104px]">
       <Head id="use-title" title={t("Works where you build", "Dùng được ở nơi bạn code")} lead={t("On the web, on iOS and Android, or straight from your agent.", "Trên web, trên iOS và Android, hoặc để agent tự làm.")} />

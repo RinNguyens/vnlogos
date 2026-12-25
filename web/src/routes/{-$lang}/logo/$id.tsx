@@ -5,25 +5,26 @@
 // ground taken out in the browser ("Tách nền", lib/cutout.ts); dishes are drawn clear and save as PNG.
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { DownloadIcon, InfoIcon } from "lucide-react"
+import { DownloadIcon } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import type { Entry } from "@/components/site/logo-card"
 import { AdSlot } from "@/components/site/ad-slot"
 import { SiteLink } from "@/components/site/site-link"
 import { FamilyChip } from "@/components/logo/family"
-import { CopyLabel, DOTTED, HexCopy, TRAY_BUTTON, TRAY_CHIP, TRAY_SIDE } from "@/components/logo/controls"
-import { AboutPanel, DetailShell, FileRow, HowToUse, Near, Panel, PngExport, Rows, Stage, StageRow, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
+import { DOTTED, HexCopy, TRAY_CHIP } from "@/components/logo/controls"
+import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Panel, Stage, StageRow, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
+import { cliPrints } from "@/components/logo/terminal"
 import { TAB_PATH } from "@/components/logos/catalog"
 import {
-  Mini, Note, ReportLogo, Seg, SideCta, SvgSource, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg,
+  Mini, Note, ReportLogo, Seg, SideCta, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
   CDN, REGION, REGION_LONG, REPO, SITE, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
-import { count, fileText, saveFile } from "@/lib/actions"
+import { fileText, saveFile } from "@/lib/actions"
 import { TILES, cutFile, roundSvg, type CutMode, type CutOptions, type RoundFit } from "@/lib/cutout"
 import brandRound from "@/content/brand-round.json"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
@@ -388,23 +389,14 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         </Stage>
       }
       side={<>
-        <Panel pad={false} title={t("Information", "Thông tin")} icon={<InfoIcon aria-hidden="true" />}><Rows rows={infoRows} /></Panel>
+        <InfoPanel rows={infoRows} />
         {color ? <>
-          <HowToUse id={e.id} add={`add ${e.id}`} cdn={`${CDN}/logos/${fileNow!.file}`} panes={panes} />
-          <section aria-label={t("Download", "Tải về")} className="rounded-[26px] bg-muted p-2">
-            <PngExport onSave={savePngAt} variant={variantName}>
-              {/* A cut-out is a PNG only: at a size from the ink button, or whole from "Transparent PNG" among the files. */}
-              {!showCut && <>
-                {svgNow && <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className={TRAY_SIDE} />}
-                <a className={cn(TRAY_BUTTON, TRAY_SIDE)} href={`/${svgNow ?? `logos/${color.file}`}`} download={svgName ?? color.file.split("/").pop()} onClick={saveCircle ?? (() => count("download", e.id))}>
-                  <DownloadIcon aria-hidden="true" />{t(`Download ${svgNow ? "SVG" : color.format.toUpperCase()}`, `Tải ${svgNow ? "SVG" : color.format.toUpperCase()}`)}
-                </a>
-              </>}
-            </PngExport>
-            <FileRow id={e.id} files={[...files.map(([v, x]) => ({ label: `${v} ${x.format.toUpperCase()}`, src: `logos/${x.file}` })), ...svgDownloads.map(([v, src]) => ({ label: `${v} SVG`, src }))]}
-              extra={canCut && <button type="button" className={TRAY_CHIP} onClick={saveCut}><DownloadIcon aria-hidden="true" />{t("Transparent PNG", "PNG trong suốt")}</button>} />
-          </section>
-          {svgNow ? <SvgSource className="h-[300px] min-h-0 md:h-[320px] md:min-h-0" id={e.id} src={svgNow} name={svgName ?? undefined} text={text} onCopy={() => { void copyNow() }} onDownload={saveCircle} /> : null}
+          <HowToUse id={e.id} add={`add ${e.id}`} cdn={`${CDN}/logos/${fileNow!.file}`} panes={panes} printed={cliPrints(e.id, name)} compact />
+          {/* A cut-out is a PNG only: at a size from the ink button, or whole from "Transparent PNG" among the files. A brand's tile is 512 px, which the ink button gives. */}
+          <FilesTray id={e.id} onSave={savePngAt} variant={variantName} noSvg={Boolean(showCut)}
+            svg={svgNow ? { src: svgNow, name: svgName ?? undefined, text, onCopy: copyNow, onDownload: saveCircle } : null}
+            files={[...files.filter(([, x]) => !brand || x.width !== 512).map(([v, x]) => ({ label: `${v} ${x.format.toUpperCase()}`, src: `logos/${x.file}` })), ...svgDownloads.map(([v, src]) => ({ label: `${v} SVG`, src }))]}
+            extra={canCut && <button type="button" className={TRAY_CHIP} onClick={saveCut}><DownloadIcon aria-hidden="true" />{t("Transparent PNG", "PNG trong suốt")}</button>} />
         </> : (
           <Panel title={t("No file yet", "Chưa có file")}>
             <p className="mb-3 text-sm text-muted-foreground">{t("The package components print the name until one is added.", "Component trong gói sẽ in tên cho tới khi có file.")}</p>
@@ -488,16 +480,10 @@ function DishPage({ e }: { e: Dish }) {
         </Stage>
       }
       side={<>
-        <Panel pad={false} title={t("Information", "Thông tin")} icon={<InfoIcon aria-hidden="true" />}><Rows rows={infoRows} /></Panel>
-        <HowToUse id={e.id} add={`add ${e.id}`} cdn={`${CDN}/logos/${shown.file}`} panes={panes} />
-        <section aria-label={t("Download", "Tải về")} className="rounded-[26px] bg-muted p-2">
-          <PngExport onSave={savePngAt} variant={variant === "seal" ? t("Seal", "Con dấu") : undefined}>
-            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className={TRAY_SIDE} />
-            <a className={cn(TRAY_BUTTON, TRAY_SIDE)} href={`/${src}`} download={src.split("/").pop()} onClick={() => count("download", e.id)}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
-          </PngExport>
-          <FileRow id={e.id} files={[{ label: t("Icon SVG", "Icon SVG"), src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
-        </section>
-        <SvgSource className="h-[300px] min-h-0 md:h-[320px] md:min-h-0" id={e.id} src={src} text={text} onCopy={() => { void copyNow() }} />
+        <InfoPanel rows={infoRows} />
+        <HowToUse id={e.id} add={`add ${e.id}`} cdn={`${CDN}/logos/${shown.file}`} panes={panes} printed={cliPrints(e.id, name)} compact />
+        <FilesTray id={e.id} onSave={savePngAt} variant={variant === "seal" ? t("Seal", "Con dấu") : undefined} svg={{ src, text, onCopy: copyNow }}
+          files={[{ label: t("Icon SVG", "Icon SVG"), src: `logos/${ic.file}` }, { label: `${t("Seal", "Con dấu")} SVG`, src: `logos/${seal.file}` }]} />
         <SideCta title={t("Missing a dish?", "Thiếu món?")} text={t("Ask for one and we will draw it.", "Yêu cầu một món, chúng tôi sẽ vẽ.")} link={t("Request a dish", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>
       <AdSlot place="logo" className="mt-10 px-0" />

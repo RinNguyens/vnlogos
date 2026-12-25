@@ -4,12 +4,12 @@
 // source; under both, icons from the same place.
 import { useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { DownloadIcon, InfoIcon } from "lucide-react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { CopyLabel, DOTTED, TRAY_BUTTON, TRAY_SIDE } from "@/components/logo/controls"
-import { AboutPanel, DetailShell, HowToUse, Near, Panel, PngExport, Rows, Stage, type UsePane } from "@/components/logo/detail"
-import { Mini, Note, Seg, SideCta, SvgSource, copySvg, savePng, saveSvg, type Bg } from "@/components/logo/parts"
+import { DOTTED } from "@/components/logo/controls"
+import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Stage, type UsePane } from "@/components/logo/detail"
+import { cliPrints } from "@/components/logo/terminal"
+import { Mini, Note, Seg, SideCta, copySvg, savePng, saveSvg, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
 import { TunePanel, useTune } from "@/components/logo/tune"
@@ -115,15 +115,10 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
         </Stage>
       }
       side={<>
-        <Panel pad={false} title={t("Information", "Thông tin")} icon={<InfoIcon aria-hidden="true" />}><Rows rows={infoRows} /></Panel>
-        <HowToUse id={`line:${l.id}`} add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} panes={panes} />
-        <section aria-label={t("Download", "Tải về")} className="rounded-[26px] bg-muted p-2">
-          <PngExport onSave={savePngAt} variant={tuned ? t("As set up here", "Theo chỉnh ở đây") : undefined}>
-            <CopyLabel label={t("Copy SVG", "Chép SVG")} onCopy={copyNow} className={TRAY_SIDE} />
-            <a className={cn(TRAY_BUTTON, TRAY_SIDE)} href={`/${src}`} download={`${l.id}.svg`} onClick={download}><DownloadIcon aria-hidden="true" />{t("Download SVG", "Tải SVG")}</a>
-          </PngExport>
-        </section>
-        <SvgSource className="h-[300px] min-h-0 md:h-[320px] md:min-h-0" id={`line:${l.id}`} src={src} text={out} onCopy={() => { void copyNow() }} onDownload={download} />
+        <InfoPanel rows={infoRows} />
+        <HowToUse id={`line:${l.id}`} add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} panes={panes} printed={cliPrints(file, name)} compact />
+        <FilesTray id={`line:${l.id}`} onSave={savePngAt} variant={tuned ? t("As set up here", "Theo chỉnh ở đây") : undefined}
+          svg={{ src, name: `${l.id}.svg`, text: out, onCopy: copyNow, onDownload: download }} />
         <SideCta title={t("Missing a place?", "Thiếu địa danh?")} text={t("Ask for an icon and we will draw it.", "Yêu cầu một icon, chúng tôi sẽ vẽ.")} link={t("Request an icon", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>
       <Near title={t(`More from ${prov}`, `Thêm icon ${prov}`)} more={l.region === "ca-nuoc" ? t("All icons", "Tất cả icon") : t(`All of ${prov}`, `Cả bộ ${prov}`)} to={provHref} list={related} />

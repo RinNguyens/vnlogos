@@ -93,10 +93,6 @@
 
 /* "How to use" (components/logo/how-to-use.tsx): a tab's logo is grey and faint until its tab is
    open or under the pointer. */
-/* Code on a tray: lines keep whole and fade out at the right edge; the last of the padding keeps a short line clear of it. */
-.lgu-code { scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 56px), transparent calc(100% - 12px)); }
-.lgu-code:not(.is-link) > code { width: max-content; min-width: 100%; padding-right: 34px; }
-.lgu-code.is-link { mask-image: none; }
 /* The terminal window (components/logo/terminal.tsx), black in both themes. */
 .term { background: #141414; color: #eff0eb; }
 .term-bar { background: #262626; color: #b4b4b4; }
@@ -148,3 +144,11 @@
   .lgd > span, .lgd svg, .lgd i { animation: none; }
   .lgu-mark, .lgn-art { transition: none; }
 }
+
+/* Information (components/logo/detail.tsx, InfoPanel): the rows slide open where the browser can animate to their own height. */
+.lgi { interpolate-size: allow-keywords; }
+.lgi::details-content { height: 0; overflow: clip; transition: height .28s cubic-bezier(.2,.8,.2,1), content-visibility .28s allow-discrete; }
+.lgi[open]::details-content { height: auto; }
+.lgi-turn { transition: rotate .28s cubic-bezier(.2,.8,.2,1); }
+.lgi[open] .lgi-turn { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .lgi::details-content, .lgi-turn { transition: none; } }

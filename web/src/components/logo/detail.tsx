@@ -9,10 +9,11 @@
 // The pieces are here too: trays with a white cap (Panel), info rows, the variant switch, PNG at
 // fixed sizes, the files to take away and the small tiles for the logos nearby.
 import { useState, type ReactNode } from "react"
-import { ArrowUpRightIcon, BadgeCheckIcon, DownloadIcon } from "lucide-react"
+import { ArrowUpRightIcon, BadgeCheckIcon, CheckIcon, ChevronDownIcon, CopyIcon, DownloadIcon, InfoIcon } from "lucide-react"
 import { drumFace } from "@/components/home/drum-face"
-import { CAP, DOTTED, FOCUS, INK_BUTTON, TRAY_CHIP } from "@/components/logo/controls"
+import { CAP, DOTTED, FOCUS, INK_BUTTON, TRAY_BUTTON, TRAY_CHIP, TRAY_SIDE, useCopied } from "@/components/logo/controls"
 import { BgDots, Canvas, Seg, siteLabel, type Bg } from "@/components/logo/parts"
+import { TERM_ACTION, Terminal } from "@/components/logo/terminal"
 import { RUN } from "@/components/site/code"
 import { LogoArt, entryHref, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
@@ -209,6 +210,21 @@ export function Rows({ rows }: { rows: [ReactNode, ReactNode][] }) {
   )
 }
 
+/** Information: closed to its cap, so the code and the files stand beside the logo; a click opens the rows. */
+export function InfoPanel({ rows }: { rows: [ReactNode, ReactNode][] }) {
+  const t = useT()
+  return (
+    <details className="lgi rounded-[26px] bg-muted">
+      <summary className={cn(CAP, "mb-[5px] flex min-h-11 cursor-pointer list-none items-center gap-[9px] px-[15px] py-[11px] transition-colors hover:bg-accent [&::-webkit-details-marker]:hidden", FOCUS)}>
+        <InfoIcon className="size-[17px] flex-none" aria-hidden="true" />
+        <h2 className="text-[15px] leading-[22px] font-semibold">{t("Information", "Thông tin")}</h2>
+        <ChevronDownIcon className="lgi-turn ml-auto size-[17px] flex-none text-muted-foreground" aria-hidden="true" />
+      </summary>
+      <Rows rows={rows} />
+    </details>
+  )
+}
+
 /** "Vietnamese brands / Coffee & tea": where the logo is listed, then its group. */
 export function BackRow({ links }: { links: [string, string][] }) {
   return (
@@ -241,28 +257,53 @@ export function VariantPicker<TKey extends string>({ label, variants, value, onC
   )
 }
 
+/** The SVG on show, for the tray of files: its text, how to copy it, and `onDownload` where the file is made in the browser. */
+export type SvgFile = { src: string; name?: string; text: string | null; onCopy: () => Promise<boolean>; onDownload?: (e: React.MouseEvent) => void }
 /**
- * PNG at fixed sizes, made in the browser from the best file there is: the sizes, then one ink
- * button that says the size it saves. `variant` names what is saved when it is not the default
- * (Round, Transparent); `children` are the buttons beside it (Copy SVG, Download SVG).
+ * The files, in one tray: a PNG at a fixed size (made in the browser from the best file there is),
+ * the SVG and its source in a terminal window, then `files`, the ones the two buttons don't give,
+ * and `extra` (one made in the browser). `variant` names what is saved when it is not the default
+ * (Round, Transparent); `noSvg` leaves the SVG's button out, for a cut-out that is a PNG only.
  */
 export const PNG_SIZES = [32, 64, 128, 256, 512] as const
-export function PngExport({ onSave, variant, children }: { onSave: (size: number) => void; variant?: ReactNode; children?: ReactNode }) {
+export function FilesTray({ id, onSave, variant, svg, noSvg, files = [], extra }: {
+  id: string; onSave: (size: number) => void; variant?: ReactNode; svg?: SvgFile | null; noSvg?: boolean; files?: { label: string; src: string }[]; extra?: ReactNode
+}) {
   const t = useT()
   const [px, setPx] = useState<number>(512)
+  const [copied, mark] = useCopied()
+  const name = svg ? svg.name ?? svg.src.split("/").pop()! : ""
+  const save = (e: React.MouseEvent) => { if (!svg) return; if (svg.onDownload) svg.onDownload(e); else { downloadClick(e, name); count("download", id) } }
+  const png = t(`Download a ${px} px PNG`, `Tải PNG ${px} px`)
+  const more = files.filter((f) => f.src !== svg?.src)
   return (
-    <>
+    <section aria-label={t("Download", "Tải về")} className="@container rounded-[26px] bg-muted p-2">
       <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pr-1 pb-2 pl-3 text-sm font-semibold">
         <span className="text-muted-foreground">{t("PNG size", "Cỡ PNG")}{variant && <span className="text-foreground"> · {variant}</span>}</span>
         <Seg bare mono label={t("PNG size", "Cỡ PNG")} options={PNG_SIZES.map((n) => [n, String(n)])} value={px} onChange={setPx} />
       </div>
       <div className="flex flex-wrap gap-2">
-        <button type="button" onClick={() => onSave(px)} className={cn(INK_BUTTON, "min-w-fit flex-[1.5_1_150px]")}>
-          <DownloadIcon aria-hidden="true" />{t(`Download a ${px} px PNG`, `Tải PNG ${px} px`)}
+        {/* On a narrow tray the two say only what they save, so they stay on one row in every language. */}
+        <button type="button" onClick={() => onSave(px)} aria-label={png} className={cn(INK_BUTTON, "h-11 min-w-fit flex-[1.5_1_110px]")}>
+          <DownloadIcon aria-hidden="true" /><span className="@max-[410px]:hidden">{png}</span><span className="@min-[410px]:hidden">PNG {px} px</span>
         </button>
-        {children}
+        {svg && !noSvg && (
+          <a className={cn(TRAY_BUTTON, TRAY_SIDE, "h-11")} href={fileHref(svg.src)} download={name} onClick={save} aria-label={t("Download SVG", "Tải SVG")}>
+            <DownloadIcon aria-hidden="true" /><span className="@max-[410px]:hidden">{t("Download SVG", "Tải SVG")}</span><span className="@min-[410px]:hidden">SVG</span>
+          </a>
+        )}
       </div>
-    </>
+      {svg && (
+        <Terminal title={name} bare wrap kind="markup" code={svg.text ?? "…"} className="mx-0 mb-0 h-[158px] flex-none text-[11.5px]"
+          side={
+            <button type="button" className={TERM_ACTION} onClick={() => { void svg.onCopy().then((ok) => { if (ok) mark() }) }}>
+              {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
+              <span aria-live="polite">{copied ? t("Copied", "Đã chép") : t("Copy SVG", "Chép SVG")}</span>
+            </button>
+          } />
+      )}
+      {(more.length > 0 || extra) && <FileRow id={id} files={more} extra={extra} />}
+    </section>
   )
 }
 
@@ -271,7 +312,7 @@ export const glow = (entry: Entry) => entry.kind === "bank" ? entry.e.color : en
   : entry.kind === "tech" ? entry.e.hex ?? "var(--gold)" : entry.kind === "dish" ? entry.e.background : "var(--gold)"
 
 /** The files to take away, as small white chips on the tray, and `extra` (one made in the browser). */
-export function FileRow({ id, files, extra }: { id: string; files: { label: string; src: string }[]; extra?: ReactNode }) {
+function FileRow({ id, files, extra }: { id: string; files: { label: string; src: string }[]; extra?: ReactNode }) {
   const t = useT()
   return (
     <div className="flex flex-wrap items-center gap-1.5 pt-2.5 pr-1 pb-1 pl-3">

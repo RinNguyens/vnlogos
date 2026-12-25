@@ -1,4 +1,4 @@
-// A macOS terminal window for the code on the home page and in the logo dialog: three lights, the file's name, and the code
+// A macOS terminal window for the code on the home page, on a logo's page and in the logo dialog: three lights, the file's name, and the code
 // in colour on black, the same in both themes. Commands stand after a prompt with what they print
 // under them; a file has line numbers, and a long source (`wrap`) runs on without them. Its colours are in styles/logo.css (.term).
 import type { ReactNode } from "react"
@@ -50,9 +50,18 @@ function shell(code: string, out: Line[]): Line[] {
   return [...lines, ...out, ...(out.length ? [[] as Line] : []), [...PROMPT, ["cur", " "]]]
 }
 
+/** What `npx vnlogos add <id>` prints: the file it wrote and the line that imports it. */
+export const cliPrints = (file: string, name: string): Line[] => [
+  [["g", "✓ "], ["o", `components/logos/${file}.tsx  `], ["c", `<${name} />`]], [],
+  [["k", "import"], ["p", " { "], ["v", name], ["p", " } "], ["k", "from"], ["s", ` "@/components/logos/${file}"`]],
+]
+
+/** A button on the title bar. */
+export const TERM_ACTION = "inline-flex h-7 flex-none items-center gap-1.5 rounded-[10px] px-2 font-sans text-xs font-semibold outline-none transition-colors hover:bg-[#454545] hover:text-white focus-visible:ring-2 focus-visible:ring-[#8a8a8a] pointer-coarse:h-8 pointer-coarse:min-w-9 [&_svg]:size-3.5 [&_svg]:flex-none"
+
 export type Code = { code: string; kind: Kind | "shell"; /** What the command prints. */ out?: Line[] }
 
-export function Terminal({ title, side, className, code, kind, wrap, out = [] }: Code & { title: string; /** Wraps the lines instead of numbering them: an SVG is one long line. */ wrap?: boolean; /** At the right end of the title bar. */ side?: ReactNode; className?: string }) {
+export function Terminal({ title, side, className, code, kind, wrap, out = [], bare }: Code & { title: string; /** The file's name alone, without the folder before it; it gives way to a full title bar. */ bare?: boolean; /** Wraps the lines instead of numbering them: an SVG is one long line. */ wrap?: boolean; /** At the right end of the title bar. */ side?: ReactNode; className?: string }) {
   const sh = kind === "shell"
   // A long source stays in one colour: a span for each of its thousands of pieces is slow to draw.
   const lines = sh ? shell(code, out) : wrap && code.length > 6000 ? [[["o", code]] as Line] : scan(code, kind)
@@ -60,11 +69,11 @@ export function Terminal({ title, side, className, code, kind, wrap, out = [] }:
     <div className={cn("term mx-2 mt-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[19px] font-mono text-[13px] leading-5", className)}>
       <div className="term-bar flex h-9 flex-none items-center gap-3.5 pl-3.5 text-xs">
         <span className="flex flex-none gap-2" aria-hidden="true">{["#ff5f57", "#febc2e", "#28c840"].map((c) => <i key={c} className="size-3 rounded-full" style={{ background: c }} />)}</span>
-        <span className="min-w-0 truncate"><span className="max-sm:hidden">my-app · </span>{title}</span>
+        <span className="min-w-0 truncate">{!bare && <span className="max-sm:hidden">my-app · </span>}{title}</span>
         {side && <span className="ml-auto flex-none pr-[7px]">{side}</span>}
       </div>
       <pre className={cn("term-code min-h-0 flex-1 overflow-auto py-2.5", wrap && "is-wrap")} tabIndex={0} aria-label={title}>
-        <code key={code} className={cn("lgx-swap block", wrap ? "px-4 [overflow-wrap:anywhere] whitespace-pre-wrap" : "w-max min-w-full pr-[34px]")}>
+        <code key={wrap ? title : code} className={cn("lgx-swap block", wrap ? "px-4 [overflow-wrap:anywhere] whitespace-pre-wrap" : "w-max min-w-full pr-[34px]")}>
           {lines.map((line, i) => (
             <span key={i} className={wrap ? "block min-h-5" : "flex min-h-5"}>
               {wrap ? null : sh ? <span className="w-4 flex-none" /> : <span className="term-no w-10 flex-none pr-3.5 text-right select-none" aria-hidden="true">{i + 1}</span>}
