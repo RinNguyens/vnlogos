@@ -3,7 +3,6 @@ import { fixOldAnchor } from "@/lib/old-anchors"
 import { HeadContent, Scripts, createRootRoute, useRouterState } from "@tanstack/react-router"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { CatCursor } from "@/components/site/cat-cursor"
 import { NotFound } from "@/components/site/not-found"
 import { Palette } from "@/components/site/palette"
 import { count, pageItem } from "@/lib/actions"
@@ -63,7 +62,6 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <Palette />
           <Toaster position="bottom-center" containerAriaLabel={t("Notifications", "Thông báo")} />
           <PageViews />
-          <CatCursor />
         </TooltipProvider>
         <Scripts />
       </body>
