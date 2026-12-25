@@ -8,15 +8,17 @@
 | `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Orders (`identify`) and the payments confirmed on `/stats/orders/` (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
 | `/stats/login/` | The sign-in page (`web/src/routes/stats_.login.tsx`). Posting it checks the name and password and sets a session cookie. |
 | `POST /stats/logout` | Signs out. |
-| `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
-| `/stats/api?days=1\|7\|30\|90` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, GitHub traffic. 401 without a session. |
+| `/stats/` | The private stats page (`web/src/routes/stats.tsx`, parts in `web/src/components/stats/`), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
+| `/stats/api?days=1\|7\|30\|90\|all` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, PyPI, GitHub traffic. The page asks for `all` (since launch) every minute while its tab is in view. 401 without a session. |
+| `/stats/api/live` | The top of that page, asked for every 5 seconds while its tab is in view: the last 60 minutes of site events by minute, the newest 14 events, the hour's pages, referrers and countries, and the totals of yesterday and today (UTC). Two Analytics Engine queries a call. 401 without a session. |
 | `/api/pulse` | Public, for the home page's "Open numbers" section: daily page views, visitors, copies, downloads, jsDelivr and npm since launch. Daily totals only (no pages, referrers, countries or logos); cached an hour at the edge, five minutes when a source failed. |
 | `/api/countries` | Public, for the home page's map: the countries page views have come from since launch, each with a shade from 1 to 10 (log scale). No counts, shares or ranks. The hourly cron keeps the daily totals in D1 (`view_country`, `migrations/2026-12-view-country.sql`), since Analytics Engine forgets after about three months. Cached an hour at the edge; 503 when it has nothing to read (the section then hides). |
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
 | `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
 | `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. Same keys as `/api/match`. See below. |
 | `/stats/sites/`, `/stats/sites/api` | Who uses vnlogos (`usedby.js`): sites that fetch files from vnlogos.com, repositories that name the package, what each home page says. Behind the same sign-in. See below. |
-| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. |
+| `/stats/sites/api/live` | Today's fetches per site, straight from Analytics Engine, and when the cron last finished. The page asks every 5 seconds while its tab is in view and takes the whole list again only after a cron run. |
+| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. The open page asks for itself every 5 seconds with `?since=<stamp>` and gets a 204 while no call has come in. |
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
@@ -229,7 +231,8 @@ is VietQR's free Quick Link (`img.vietqr.io`), straight to the account in `spons
 
 `/stats/orders/`, behind the `/stats/` sign-in, is a prerendered page (`web/src/routes/stats_.orders.tsx`,
 SenUI's Smart Table in `web/src/components/sen/smart-table.tsx`) filled from `GET /stats/orders/api`
-(`orders-admin.js`): every order newest first with what was bought, the amount, the buyer, and a link
+(`orders-admin.js`), asked every 5 seconds with `?since=<stamp>`, which answers `{"same":true}` while no
+order is new or paid: every order newest first with what was bought, the amount, the buyer, and a link
 to the buyer's own page. It sorts, searches without accents, filters waiting / paid / all, and exports
 CSV (`?format=csv` for all, or the rows selected). When the bank app shows a transfer with an order's
 code and the full amount, press "Đã nhận tiền" on the row, or select several and confirm them at once

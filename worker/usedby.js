@@ -21,6 +21,8 @@
 // people who use vnlogos only through those never show here.
 //
 //   GET  /stats/sites/api                  every site and repository, with 30 days of numbers
+//   GET  /stats/sites/api/live             today's fetches per site, straight from Analytics Engine, and
+//                                          when the cron last ran; the page asks every five seconds
 //   POST /stats/sites/api {action, key}    hide | show | check (open the site now) | note (with note)
 //                         {action:"run"}   run the cron's work once now (first deploy, or to catch up)
 //
@@ -91,20 +93,53 @@ export async function countEmbed(req, env, url, packed) {
   return (await packed(asked, env, to)) ?? env.ASSETS.fetch(asked);
 }
 
-/** One UTC day of /_ref/ counts from Analytics Engine: rows of { host, page, file, cc, n }. */
-export async function fetchDay(env, day) {
+async function refsSql(env, q) {
   if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) throw new Error("Set the CF_ACCOUNT_ID and CF_API_TOKEN secrets (Account › Analytics › Read)");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`bad day ${day}`);
-  const q = `SELECT blob1 AS host, blob2 AS page, blob3 AS file, blob4 AS cc, SUM(_sample_interval) AS n FROM ${REFS}
-    WHERE timestamp >= toDateTime('${day} 00:00:00') AND timestamp < toDateTime('${dayBefore(day, -1)} 00:00:00')
-    GROUP BY host, page, file, cc ORDER BY n DESC LIMIT 20000 FORMAT JSON`;
   const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, {
-    method: "POST", headers: { authorization: `Bearer ${env.CF_API_TOKEN}` }, body: q,
+    method: "POST", headers: { authorization: `Bearer ${env.CF_API_TOKEN}` }, body: `${q} FORMAT JSON`,
   });
   const text = await r.text();
   // A dataset nobody has written to yet does not exist: that is an empty day, not an error.
   if (!r.ok) { if (/unknown table|does not exist|not found/i.test(text)) return []; throw new Error(`Analytics Engine ${r.status}: ${text.slice(0, 160)}`); }
-  return (JSON.parse(text).data || []).map((x) => ({ host: x.host, page: x.page, file: x.file, cc: x.cc, n: Number(x.n) || 0 }));
+  return JSON.parse(text).data || [];
+}
+
+/** One UTC day of /_ref/ counts from Analytics Engine: rows of { host, page, file, cc, n }. */
+export async function fetchDay(env, day) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`bad day ${day}`);
+  const rows = await refsSql(env, `SELECT blob1 AS host, blob2 AS page, blob3 AS file, blob4 AS cc, SUM(_sample_interval) AS n FROM ${REFS}
+    WHERE timestamp >= toDateTime('${day} 00:00:00') AND timestamp < toDateTime('${dayBefore(day, -1)} 00:00:00')
+    GROUP BY host, page, file, cc ORDER BY n DESC LIMIT 20000`);
+  return rows.map((x) => ({ host: x.host, page: x.page, file: x.file, cc: x.cc, n: Number(x.n) || 0 }));
+}
+
+/** Today's fetches per site and file, folded per site: the count, the newest fetch (Unix seconds) and
+ *  the files, most fetched first. countEmbed() writes the site's key as the index. */
+export function foldLive(rows) {
+  const sites = new Map();
+  for (const r of rows) {
+    const n = Number(r.n) || 0;
+    if (!r.k || !(n > 0)) continue;
+    const s = sites.get(r.k) || sites.set(r.k, { key: r.k, n: 0, t: 0, files: [] }).get(r.k);
+    s.n += n;
+    s.t = Math.max(s.t, Number(r.t) || 0);
+    if (s.files.length < 15 && FILES.test(r.file || "")) s.files.push(r.file);
+  }
+  return [...sites.values()].sort((a, b) => b.t - a.t);
+}
+
+// When the cron last finished. One row, so asking every few seconds costs next to nothing.
+const lastRun = async (env) => (await env.DB.prepare("SELECT at FROM usedby_runs WHERE job = 'done'").first())?.at || "";
+
+async function liveToday(env) {
+  const day = today();
+  if (env.STATS_DEV === "1" && !env.CF_API_TOKEN) return { now: new Date().toISOString(), day, stamp: await lastRun(env), sites: sampleLive() };
+  const [rows, stamp] = await Promise.all([
+    refsSql(env, `SELECT index1 AS k, blob3 AS file, SUM(_sample_interval) AS n, MAX(toUnixTimestamp(timestamp)) AS t FROM ${REFS}
+      WHERE timestamp >= toDateTime('${day} 00:00:00') GROUP BY k, file ORDER BY n DESC LIMIT 5000`),
+    lastRun(env),
+  ]);
+  return { now: new Date().toISOString(), day, stamp, sites: foldLive(rows) };
 }
 
 /** Folds one day's rows into per-site totals: { key: { files: {path: n}, pages: {path: n}, countries: {cc: n} } }. */
@@ -317,6 +352,8 @@ export async function usedbyCron(env) {
       await env.DB.prepare("INSERT INTO usedby_runs (job, at, note) VALUES (?, ?, ?) ON CONFLICT(job) DO UPDATE SET at = excluded.at, note = excluded.note").bind(`error:${name}`, new Date().toISOString(), String(e.message).slice(0, 300)).run().catch(() => {});
     }
   }
+  // Read by liveToday(): an open /stats/sites/ page then asks for the whole list again.
+  await env.DB.prepare("INSERT INTO usedby_runs (job, at, note) VALUES ('done', ?, '') ON CONFLICT(job) DO UPDATE SET at = excluded.at").bind(new Date().toISOString()).run().catch(() => {});
   return log;
 }
 
@@ -326,10 +363,13 @@ export async function usedbyAdmin(req, env, ctx, url) {
   if (!env.DB) return out({ error: "No database (binding DB)" }, 503);
   if (req.method === "POST") return post(req, env);
   if (req.method !== "GET" && req.method !== "HEAD") return out({ error: "Method not allowed" }, 405);
+  if (url.pathname === "/stats/sites/api/live") {
+    try { return out(await liveToday(env)); } catch (e) { return out({ error: String(e?.message || e) }, 502); }
+  }
   try {
-    const r = await report(env);
+    const stamp = await lastRun(env), r = { stamp, ...await report(env) };
     // `wrangler dev` with nothing counted yet: made-up sites, so the page can be looked at.
-    if (env.STATS_DEV === "1" && !r.sites.length) return out(sampleReport());
+    if (env.STATS_DEV === "1" && !r.sites.length) return out({ stamp, ...sampleReport() });
     return out(r);
   }
   catch (e) {
@@ -393,6 +433,15 @@ async function report(env, only) {
   };
 }
 
+// Made-up fetches to go with them: two sites busy now, one that is new today.
+function sampleLive() {
+  const s = Math.floor(Date.now() / 1000), day = s % 86400;
+  return [
+    { key: "tracuu-nganhang-demo.app", n: 40 + Math.floor(day / 7), t: s - (s % 7), files: ["/logos/banks/vcb.png"] },
+    { key: "banhmi-cuatui-demo.vn", n: 5 + Math.floor(day / 40), t: s - (s % 40), files: ["/logos/brands/momo.png"] },
+    { key: "trang-moi-demo.vn", n: 1 + Math.floor(day / 600), t: s - (s % 600), files: ["/logos/brands/zalopay.png", "/logos/brands/momo.png"] },
+  ];
+}
 // Made-up sites for `wrangler dev` (STATS_DEV=1 and empty tables). The names are invented.
 function sampleReport() {
   const end = dayBefore(today());

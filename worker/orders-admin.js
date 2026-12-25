@@ -7,7 +7,9 @@
 // buyer's page, asking every few seconds, moves on. Orders paid on Polar are marked paid by themselves
 // (worker/polar.js).
 //
-//   GET  /stats/orders/api              every order (up to 2,000, newest first) and the bank account
+//   GET  /stats/orders/api              every order (up to 2,000, newest first), the bank account and a stamp
+//   GET  /stats/orders/api?since=…      {"same":true} while the stamp has not moved: the page asks every
+//                                       five seconds, and this reads the orders table alone, no joins
 //   POST /stats/orders/api              {"action":"paid","codes":[…]}: mark up to 50 orders paid in full
 //   GET  /stats/orders/?format=csv      the same list as a CSV file, to keep the customers elsewhere
 
@@ -28,8 +30,12 @@ export async function ordersAdmin(req, env, ctx, url) {
   }
   if (req.method === "POST") return post(req, env, ctx, url);
   if (req.method !== "GET" && req.method !== "HEAD") return out({ error: "Method not allowed" }, 405);
+  // Read before the list: an order made in between moves the next stamp, so it is never missed.
+  const n = await env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(status = 'paid'), 0) AS paid, MAX(created) AS last FROM orders").first();
+  const stamp = `${n.n}.${n.paid}.${n.last || ""}`;
+  if (url.searchParams.get("since") === stamp) return out({ same: true });
   const rows = await list(env);
-  return out({ bank: offer.bank, orders: rows.map(publicRow) });
+  return out({ stamp, bank: offer.bank, orders: rows.map(publicRow) });
 }
 
 const out = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { ...PRIVATE, "content-type": "application/json" } });

@@ -6,6 +6,7 @@
 //   /stats/login/        the sign-in page (POST checks the name and password, sets a session cookie)
 //   POST /stats/logout   signs out
 //   /stats/api           the numbers it shows, gathered here so no token ever reaches the browser
+//   /stats/api/live      the last hour of site events and today's totals, asked for every few seconds
 //   /api/pulse           the public part of them for the home page: daily totals since launch, nothing else
 //   /api/countries       the countries vnlogos.com is opened from, for the home page's map: codes with
 //                        a shade from 1 to 10, no counts; kept since launch in D1 (view_country)
@@ -172,11 +173,12 @@ async function statsRoutes(req, env, ctx, url) {
   }
   if (p === "/stats/logout") return to(url, "/stats/login/?e=out", { "set-cookie": cookie("", 0) });
   if (!(await signedIn(req, env))) {
-    if (p === "/stats/api" || p === "/stats/orders/api" || p === "/stats/sites/api") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
+    if (p === "/stats/api" || p === "/stats/api/live" || p === "/stats/orders/api" || p === "/stats/sites/api" || p === "/stats/sites/api/live") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
     return to(url, "/stats/login/");
   }
   if (p === "/stats/") return asset(req, env, url, "/stats/");
   if (p === "/stats/api") return stats(url, env);
+  if (p === "/stats/api/live") return live(env);
   if (p === "/stats/match") return to(url, "/stats/match/");
   if (p === "/stats/match/") return matchAdmin(req, env, url);
   if (p === "/stats/orders") return to(url, "/stats/orders/");
@@ -185,7 +187,7 @@ async function statsRoutes(req, env, ctx, url) {
   if (p === "/stats/orders/" || p === "/stats/orders/api") return ordersAdmin(req, env, ctx, url);
   if (p === "/stats/sites") return to(url, "/stats/sites/");
   if (p === "/stats/sites/") return asset(req, env, url, "/stats/sites/");
-  if (p === "/stats/sites/api") return usedbyAdmin(req, env, ctx, url);
+  if (p === "/stats/sites/api" || p === "/stats/sites/api/live") return usedbyAdmin(req, env, ctx, url);
   return new Response("Not found", { status: 404, headers: PRIVATE });
 }
 
@@ -423,6 +425,55 @@ async function stats(url, env) {
   return json(out);
 }
 
+// ---------- Live ----------
+// What the open stats page asks for every five seconds: two reads of Analytics Engine (the last
+// hour's events, and the totals per day of yesterday and today), so it stays cheap to ask for often.
+// The other sources have nothing newer to give: npm, PyPI and jsDelivr count a day once it is over.
+const FEED = 14, TOP = 10, HOUR_ROWS = 5000;
+async function live(env) {
+  const now = Date.now();
+  if (env.STATS_DEV === "1" && !env.CF_API_TOKEN) return json({ ...liveShape(sampleHour(now), sampleDays(now), now), sample: true });
+  try {
+    const sql = eventSql(env), N = "SUM(_sample_interval)";
+    const [rows, days] = await Promise.all([
+      sql(`SELECT timestamp AS t, blob1 AS a, blob2 AS id, blob3 AS p, blob4 AS r, blob5 AS c, _sample_interval AS n FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '1' HOUR ORDER BY t DESC LIMIT ${HOUR_ROWS}`),
+      sql(`SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS d, blob1 AS a, ${N} AS n FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '48' HOUR GROUP BY d, a ORDER BY d`),
+    ]);
+    return json(liveShape(rows, days, now));
+  } catch (e) {
+    return new Response(JSON.stringify({ error: String(e?.message || e) }), { status: 502, headers: { ...PRIVATE, "content-type": "application/json" } });
+  }
+}
+/** The hour's rows (newest first) as sixty minutes, the top pages, referrers and countries, and the
+ *  newest events. `days` holds yesterday and today only: 48 hours back is always all of yesterday. */
+export function liveShape(rows, days, now) {
+  const nowMin = Math.floor(now / 6e4);
+  const minutes = Array.from({ length: 60 }, () => ({ view: 0, act: 0 }));
+  const pages = new Map(), refs = new Map(), countries = new Map();
+  const add = (m, k, n) => m.set(k, (m.get(k) || 0) + n);
+  const top = (m) => [...m].map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n || (a.k < b.k ? -1 : 1)).slice(0, TOP);
+  // Analytics Engine writes "2026-12-25 07:12:33", in UTC.
+  const at = (t) => Date.parse(`${String(t).replace(" ", "T").slice(0, 19)}Z`);
+  const feed = [];
+  for (const x of rows) {
+    const t = at(x.t), n = num(x.n), age = Math.max(0, nowMin - Math.floor(t / 6e4));
+    if (!(age < 60)) continue;
+    minutes[59 - age][x.a === "view" ? "view" : "act"] += n;
+    if (x.a === "view") {
+      add(pages, x.p || "/", n);
+      add(countries, x.c || "?", n);
+      if (x.r) add(refs, x.r, n);
+    }
+    if (feed.length < FEED) feed.push({ t: new Date(t).toISOString(), a: x.a, id: x.id || "", p: x.p || "/", r: x.r || "", c: x.c || "?" });
+  }
+  const since = new Date(now - 864e5).toISOString().slice(0, 10);
+  return {
+    now: new Date(now).toISOString(), since, minutes, feed,
+    pages: top(pages), refs: top(refs), countries: top(countries),
+    days: days.map((x) => ({ d: String(x.d).slice(0, 10), a: x.a, n: num(x.n) })).filter((x) => x.d >= since && x.d >= LAUNCH),
+  };
+}
+
 // The first day of the period, never before LAUNCH.
 const since = (days) => {
   const d = new Date(Date.now() - days * 864e5).toISOString().slice(0, 10);
@@ -579,15 +630,19 @@ async function githubStars(env) {
   return n;
 }
 
-async function siteEvents(env, days, dailyOnly = false) {
+/** Asks Analytics Engine: one SQL query in, its rows out. */
+function eventSql(env) {
   if (!env.CF_ACCOUNT_ID || !env.CF_API_TOKEN) throw new Error("Set the CF_ACCOUNT_ID and CF_API_TOKEN secrets");
-  const sql = async (q) => {
+  return async (q) => {
     const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/analytics_engine/sql`, {
       method: "POST", headers: { authorization: `Bearer ${env.CF_API_TOKEN}` }, body: `${q} FORMAT JSON`,
     });
     if (!r.ok) throw new Error(`Analytics Engine ${r.status}: ${(await r.text()).slice(0, 160)}`);
     return (await r.json()).data || [];
   };
+}
+async function siteEvents(env, days, dailyOnly = false) {
+  const sql = eventSql(env);
   // The last `days` days, cut at the start of LAUNCH (UTC) so test events from before it never count.
   const hours = Math.min(days * 24, Math.ceil((Date.now() - Date.parse(`${LAUNCH}T00:00:00Z`)) / 36e5));
   const W = `FROM ${DATASET} WHERE timestamp > NOW() - INTERVAL '${hours}' HOUR`;
@@ -716,6 +771,29 @@ async function github(env) {
     stars: repo.stargazers_count ?? null, forks: repo.forks_count ?? null,
     paths: paths.map((x) => ({ k: x.path, n: x.count })), refs: refs.map((x) => ({ k: x.referrer, n: x.count })),
   };
+}
+
+// Made-up events for the live part under `wrangler dev`: one every seven seconds or so, the same each
+// time a given moment is asked for, so the page is seen moving without ever jumping back.
+function sampleHour(now) {
+  const pages = [["/", ""], ["/icons/", ""], ["/logo/vcb/", "vcb"], ["/vi/", ""], ["/logo/momo/", "momo"], ["/docs/", ""], ["/payments/", ""], ["/logo/highlands/", "highlands"]];
+  const refs = ["", "", "www.google.com", "", "github.com", "l.facebook.com", "", "chatgpt.com"], from = ["VN", "VN", "US", "VN", "VN", "CN", "VN", "SG", "JP"];
+  const acts = ["view", "view", "view", "download", "view", "view", "copy-svg", "view", "view", "copy-url", "view"];
+  const pick = (list, k, m) => list[Math.floor(Math.abs(Math.sin(k * m)) * 1e4) % list.length];
+  const last = Math.floor(now / 7000), out = [];
+  for (let k = last; k > last - 514; k--) {
+    if (Math.abs(Math.sin(k * 0.013)) < 0.35 && k % 3) continue;
+    let a = pick(acts, k, 1.7);
+    const [p, id] = pick(pages, k, 2.3);
+    if (!id) a = "view";
+    out.push({ t: new Date(k * 7000).toISOString(), a, id, p, r: a === "view" ? pick(refs, k, 3.1) : "", c: pick(from, k, 4.9), n: 1 });
+  }
+  return out;
+}
+function sampleDays(now) {
+  const day = (ms) => new Date(ms).toISOString().slice(0, 10), done = now % 864e5;
+  const row = (d, ms) => [["view", 60], ["download", 1100], ["copy-svg", 4300], ["copy-url", 3100]].map(([a, s]) => ({ d, a, n: Math.floor(ms / 1000 / s) }));
+  return [...row(day(now - 864e5), 864e5), ...row(day(now), done)];
 }
 
 // Made-up numbers for `wrangler dev`, so the page can be looked at before anything is counted.
