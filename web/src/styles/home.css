@@ -5,7 +5,7 @@
    a beat (components/home/motion.ts) or write transforms in one frame loop (components/home/pit.ts). */
 
 /* A ground one shade off the card it lies on: paper on the white card, the accent on the dark one. */
-:root { --hp-tint: var(--background); }
+:root { --hp-tint: var(--muted); }
 .dark { --hp-tint: var(--accent); }
 
 /* Hero table. --n: how many columns there are (drawn twice); --h: how many have left. Seven show at

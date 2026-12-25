@@ -56,11 +56,11 @@ export function Faq() {
       <Head id="faq-title" title={t("FAQ", "Hỏi nhanh")} lead={t("What people ask before they start.", "Những câu hay gặp trước khi dùng.")} />
       <Accordion.Root type="single" collapsible defaultValue="faq-0" className="hp-faq mx-auto mt-7 flex max-w-2xl flex-col gap-2 md:mt-9">
         {faq(t).map(([q, a], i) => (
-          <Accordion.Item key={i} value={`faq-${i}`} className="rounded-[18px] bg-card">
+          <Accordion.Item key={i} value={`faq-${i}`} className="rounded-[18px] bg-muted">
             <Accordion.Header className="text-[15px] font-semibold">
               <Accordion.Trigger className="group flex min-h-[50px] w-full items-center justify-between gap-3 rounded-[18px] py-2 pr-2.5 pl-[18px] text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
                 <span>{q}</span>
-                <span className="grid size-[30px] flex-none place-items-center rounded-[10px] bg-(--hp-tint) transition-transform duration-200 group-data-[state=open]:rotate-45 motion-reduce:transition-none" aria-hidden="true"><PlusIcon className="size-4" /></span>
+                <span className="grid size-[30px] flex-none place-items-center rounded-[10px] bg-card transition-transform duration-200 group-data-[state=open]:rotate-45 motion-reduce:transition-none" aria-hidden="true"><PlusIcon className="size-4" /></span>
               </Accordion.Trigger>
             </Accordion.Header>
             <Accordion.Content forceMount className="pr-6 pb-[18px] pl-[18px] text-[15px] leading-6 font-medium text-pretty text-muted-foreground sm:pr-14">{a}</Accordion.Content>

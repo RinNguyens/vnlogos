@@ -167,7 +167,7 @@ export function GroupPage({ g }: { g: Group }) {
           <div className={cn("flex flex-wrap gap-2 rounded-[34px] bg-muted p-2", RISE)}>
             <div className="flex min-w-0 flex-[4_1_440px] items-start gap-[26px] rounded-[27px] bg-card px-[30px] py-7 max-sm:flex-col max-sm:gap-5 max-sm:px-6 max-sm:py-6">
               <SiteLink to={parent.href} aria-label={t(`${parent.name} logo`, `Logo ${parent.name}`)}
-                className="grid size-[124px] flex-none place-items-center rounded-[34px] bg-background transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] outline-none hover:scale-[1.04] hover:-rotate-2 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:hover:rotate-0">
+                className="grid size-[124px] flex-none place-items-center rounded-[34px] bg-muted transition-transform duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] outline-none hover:scale-[1.04] hover:-rotate-2 focus-visible:ring-3 focus-visible:ring-ring/50 motion-reduce:transition-none motion-reduce:hover:scale-100 motion-reduce:hover:rotate-0">
                 <Mark entry={parent} className="!size-[84px]" />
               </SiteLink>
               <div className="min-w-0 flex-1">

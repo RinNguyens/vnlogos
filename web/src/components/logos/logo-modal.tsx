@@ -29,7 +29,7 @@ const STAGE = {
   dark: { "--sb": "#1f1f1f", "--si": "#f5f5f5", "--sm": "#a8a8a8", "--sl": "#3d3d3d", "--st": "#343434" },
 } as unknown as Record<"light" | "dark", CSSProperties>
 /** A pressed chip or a quiet button on a white card. */
-const TINT = "bg-background dark:bg-accent"
+const TINT = "bg-muted dark:bg-accent"
 const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 /** Focus inside the stage, in the stage's own ink: the site's ring could be dark on dark there. */
 const STAGE_RING = "outline-none focus-visible:ring-3 focus-visible:ring-[color-mix(in_srgb,var(--si)_55%,transparent)]"

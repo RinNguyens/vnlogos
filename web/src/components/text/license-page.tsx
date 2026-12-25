@@ -229,7 +229,7 @@ export function LicensePage() {
                     </div>
                   ))}
                 </div>
-                <p className={cn("mt-[26px] rounded-[18px] bg-background px-[18px] py-3.5 text-[14.5px] leading-[23px] text-pretty", HTML)}>{p.note}</p>
+                <p className={cn("mt-[26px] rounded-[18px] bg-muted px-[18px] py-3.5 text-[14.5px] leading-[23px] text-pretty", HTML)}>{p.note}</p>
               </div>
             ))}
           </div>

@@ -98,7 +98,7 @@ html:not(.dark) .ds-faint { opacity: .34; }
   .hx-pack:hover { transform: translateY(-4px); }
 }
 /* Squared paper under the picture in the viewer. */
-.hx-stage { background-color: var(--background); background-image: linear-gradient(var(--muted) 1px, transparent 1px), linear-gradient(90deg, var(--muted) 1px, transparent 1px); background-size: 20px 20px; background-position: center; }
+.hx-stage { background-color: var(--muted); background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 20px 20px; background-position: center; }
 
 @media (prefers-reduced-motion: reduce) {
   [class*="hx-"] { animation: none !important; transition: none !important; }

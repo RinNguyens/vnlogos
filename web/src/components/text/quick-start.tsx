@@ -197,7 +197,7 @@ export function QuickStart() {
         <div className={cn(CARD, "flex flex-[1_1_250px] flex-col")}>
           <p className="mx-1 flex items-center gap-2.5 text-base leading-[22px] font-bold"><Disc><CheckIcon className="size-[15px]" strokeWidth={2.4} aria-hidden="true" /></Disc>{t("Result", "Kết quả")}</p>
           {/* Squared paper, with the pictures at the size the code asks for. */}
-          <div className="mt-3.5 flex min-h-[150px] flex-1 flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[19px] bg-background bg-[image:linear-gradient(var(--muted)_1px,transparent_1px),linear-gradient(90deg,var(--muted)_1px,transparent_1px)] bg-[size:16px_16px] bg-center p-4">
+          <div className="mt-3.5 flex min-h-[150px] flex-1 flex-col items-center justify-center gap-3.5 overflow-hidden rounded-[19px] bg-muted bg-[image:linear-gradient(var(--border)_1px,transparent_1px),linear-gradient(90deg,var(--border)_1px,transparent_1px)] bg-[size:16px_16px] bg-center p-4">
             {stack.shots.length > 0 && <div className="flex flex-wrap items-center justify-center gap-3.5 text-foreground">{stack.shots.map((s) => <Picture key={s.src} s={s} />)}</div>}
             {stack.text && <pre className="m-0 max-w-full rounded-[13px] bg-card px-[13px] py-[9px] font-mono text-xs leading-5 font-normal whitespace-pre-wrap text-foreground [overflow-wrap:anywhere]">{stack.text}</pre>}
           </div>

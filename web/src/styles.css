@@ -87,13 +87,13 @@
 @utility tray { border-radius: 1.75rem; background: var(--muted); padding: 0.5rem; }
 @utility tray-card { border-radius: 1.3rem; background: var(--card); }
 
-/* vnlogos: black and white. Light is a pale neutral grey ground with white cards, grey trays
+/* vnlogos: black and white. Light is a white ground with white cards on pale grey trays
    (--muted) and black ink for every primary action; dark is the same in near-black. Every grey is
    neutral, with no tint. No accent colour: --gold is kept as a quiet grey for the places that
    used it, vermilion for warnings.
    Chart series use the validated categorical pair (blue, orange) in each mode. */
 :root {
-    --background: #f3f3f3;
+    --background: #ffffff;
     --foreground: #171717;
     --card: #ffffff;
     --card-foreground: #171717;
@@ -101,15 +101,15 @@
     --popover-foreground: #171717;
     --primary: #171717;
     --primary-foreground: #ffffff;
-    --secondary: #e7e7e7;
+    --secondary: #f0f0f0;
     --secondary-foreground: #333333;
-    --muted: #e7e7e7;
-    --muted-foreground: #626262;
-    --accent: #dedede;
+    --muted: #f0f0f0;
+    --muted-foreground: #5f5f5f;
+    --accent: #e6e6e6;
     --accent-foreground: #171717;
     --destructive: #c0321f;
-    --border: #dbdbdb;
-    --input: #cdcdcd;
+    --border: #e3e3e3;
+    --input: #d4d4d4;
     --ring: #171717;
     --chart-1: #2a78d6;
     --chart-2: #eb6834;
@@ -118,13 +118,13 @@
     --chart-5: #e87ba4;
     --chart-7: #6250d6;
     --radius: 1rem;
-    --sidebar: #f3f3f3;
+    --sidebar: #ffffff;
     --sidebar-foreground: #171717;
     --sidebar-primary: #171717;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #e7e7e7;
+    --sidebar-accent: #f0f0f0;
     --sidebar-accent-foreground: #171717;
-    --sidebar-border: #dbdbdb;
+    --sidebar-border: #e3e3e3;
     --sidebar-ring: #171717;
     /* vnlogos extras */
     --gold: #555555;
@@ -134,8 +134,8 @@
     --vermilion-deep: #c0321f;
     --plate: #ffffff;
     --pen: #171717;
-    --panel: #e7e7e7;
-    --code: #ececec;
+    --panel: #f0f0f0;
+    --code: #f4f4f4;
     --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #626262; /* comments 5.3:1 on --code */
     --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91; --nb-red: #c0321f; --nb-cream: #737373;
 }

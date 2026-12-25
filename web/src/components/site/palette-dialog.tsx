@@ -48,7 +48,7 @@ function entryOf(it: Item): Entry | null {
 /** Rows drawn at once: the list scrolls, and typing narrows it. */
 const SHOWN = 60
 /** A pressed chip or a picked row on a white card. */
-const TINT = "bg-background dark:bg-accent"
+const TINT = "bg-muted dark:bg-accent"
 const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 
 export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: boolean; initial: string; setOpen: (v: boolean) => void }) {
