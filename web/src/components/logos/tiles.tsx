@@ -203,7 +203,7 @@ export function GroupsTray({ title, aside, tools, children, className }: { title
   return (
     <SideTray icon={<LayoutGridIcon aria-hidden="true" />} title={title} aside={aside} className={cn("flex min-h-0 shrink flex-col", className)}>
       {tools}
-      <div ref={list} className="flex min-h-0 gap-0.5 overflow-x-auto overscroll-contain p-[5px] [scrollbar-width:thin] min-[861px]:flex-col min-[861px]:gap-0 min-[861px]:overflow-x-visible min-[861px]:overflow-y-auto">{children}</div>
+      <div ref={list} className="flex min-h-0 gap-0.5 overflow-x-auto overscroll-contain p-[5px] [scrollbar-width:none] min-[861px]:flex-col min-[861px]:gap-0 min-[861px]:overflow-x-visible min-[861px]:overflow-y-auto min-[861px]:[scrollbar-width:thin]">{children}</div>
     </SideTray>
   )
 }
