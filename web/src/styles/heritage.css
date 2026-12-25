@@ -25,15 +25,6 @@
 .ds-shine::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .38) 50%, transparent 70%); transform: translateX(-120%); transition: transform .9s; }
 .ds-shine:hover::after { transform: translateX(120%); }
 
-@property --ds-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.ds-ring {
-  border: 1px solid transparent !important;
-  background: linear-gradient(var(--card), var(--card)) padding-box,
-    conic-gradient(from var(--ds-a), color-mix(in srgb, var(--gold) 35%, var(--border)), var(--gold), color-mix(in srgb, var(--gold) 35%, var(--border)) 40%) border-box !important;
-  animation: ds-ringspin 6s linear infinite;
-}
-@keyframes ds-ringspin { to { --ds-a: 360deg; } }
-
 /* Backgrounds: behind the content of an `isolate` parent. */
 .ds-bg { position: absolute; pointer-events: none; z-index: -1; }
 .ds-drum * { transform-box: fill-box; transform-origin: center; }
@@ -45,12 +36,8 @@
 @keyframes ds-turn { to { transform: rotate(360deg); } }
 .ds-glow { animation: ds-breathe 5s ease-in-out infinite; }
 @keyframes ds-breathe { 50% { opacity: .4; transform: scale(1.2); } }
-.ds-flow { position: absolute; left: 0; right: 0; height: 10px; background-image: radial-gradient(circle, var(--gold) 1.3px, transparent 1.9px); background-size: 28px 10px; animation: ds-flow var(--d, 6s) linear infinite; transition: animation-duration .6s; }
-@keyframes ds-flow { to { background-position-x: 28px; } }
 .ds-rip { position: absolute; left: -130px; top: -130px; width: 260px; height: 260px; border-radius: 50%; border: 1px solid var(--gold); opacity: 0; animation: ds-rip 7.2s cubic-bezier(.2, .6, .3, 1) infinite; }
 @keyframes ds-rip { 0% { transform: scale(.35); opacity: 0; } 12% { opacity: .7; } 100% { transform: scale(4.6); opacity: 0; } }
-.ds-waves { animation: ds-waves 60s linear infinite; }
-@keyframes ds-waves { to { transform: translateX(-1280px); } }
 .ds-orb { transform-box: view-box; transform-origin: center; animation: ds-turn 26s linear infinite; }
 .ds-orb.o2 { animation-duration: 40s; animation-direction: reverse; }
 .ds-fast .ds-orb { animation-duration: 2.6s; }
@@ -76,4 +63,36 @@ html:not(.dark) .ds-faint { opacity: .34; }
 @media (prefers-reduced-motion: reduce) {
   [class*="ds-"], [class*="ds-"] *, [class*="ds-"]::after { animation: none !important; transition: none !important; }
   .ds-draw { stroke-dashoffset: 0; }
+}
+
+/* The shop and each province's page are set in a 1216px column (main.her). The header and the footer
+   take their width from --frame (styles.css), so they come in to the same edges. */
+@media (min-width: 1220px) { :root:has(main.her) { --frame: min(1264px, calc(100% - 48px)); } }
+@media (min-width: 1536px) { :root:has(main.her) { --frame: min(1312px, calc(100% - 48px)); } }
+
+/* The explorer and the packs of /heritage/ (web/src/components/heritage/). A tray, its tiles and the
+   picture in the viewer come in each time something else is picked; React gives each a new key, so
+   one keyframe does. --d staggers the tiles. */
+.hx-in { animation: hx-in .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
+.hx-show { animation: hx-in .38s cubic-bezier(.2, .8, .2, 1) both; }
+.hx-stamp { animation: hx-stamp .38s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes hx-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+@keyframes hx-stamp { from { opacity: 0; transform: scale(1.25) rotate(-9deg); } }
+
+.hx-list { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; overscroll-behavior: contain; }
+/* A drawing or a seal as a button: the picked one wears an ink outline. */
+.hx-tile { display: block; transition: transform .28s cubic-bezier(.34, 1.56, .64, 1); outline: 2px solid transparent; outline-offset: 3px; }
+.hx-tile[aria-pressed="true"] { outline-color: var(--foreground); }
+.hx-pack { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+@media (hover: hover) {
+  .hx-tile:hover { transform: translateY(-4px) rotate(-2deg); }
+  .hx-seal:hover { transform: rotate(-8deg) scale(1.06); }
+  .hx-pack:hover { transform: translateY(-4px); }
+}
+/* Squared paper under the picture in the viewer: the well, ruled in the tray's grey. */
+.hx-stage { background-color: var(--well); background-image: linear-gradient(var(--muted) 1px, transparent 1px), linear-gradient(90deg, var(--muted) 1px, transparent 1px); background-size: 20px 20px; background-position: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="hx-"] { animation: none !important; transition: none !important; }
+  .hx-tile:hover, .hx-pack:hover { transform: none; }
 }

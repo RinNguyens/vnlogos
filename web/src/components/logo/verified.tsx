@@ -19,9 +19,9 @@ export function VerifiedMark({ name, verified }: { name: string; verified: Verif
     <Tooltip>
       <TooltipTrigger asChild>
         <span tabIndex={0}
-          className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/[.07] py-[5px] pr-3 pl-2 text-[13px] font-medium text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
-          <BadgeCheckIcon className="size-4 text-gold" aria-hidden="true" />
-          {t(<>Official<span className="text-muted-foreground"> · verified by {name}</span></>, <>Chính chủ<span className="text-muted-foreground"> · đã xác minh</span></>)}
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-muted pr-3.5 pl-2.5 text-[13px] font-semibold text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+          <BadgeCheckIcon className="size-4 flex-none" aria-hidden="true" />
+          {t(<>Official<span className="font-medium text-muted-foreground"> · verified by {name}</span></>, <>Chính chủ<span className="font-medium text-muted-foreground"> · đã xác minh</span></>)}
           <time dateTime={verified.date} className="font-mono text-[11.5px] text-muted-foreground">{when}</time>
         </span>
       </TooltipTrigger>

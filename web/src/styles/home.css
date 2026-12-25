@@ -1,6 +1,179 @@
 /* Styles for the home pages that Tailwind classes can't express (keyframes, masks, canvas). */
 
-/* ---- Home main sections (hm-). */
+/* ---- The home page (hp-): hero table, wheels, side strips, sponsor cards, pit. Every loop here is a
+   CSS transition or animation on transform, opacity or filter; the scripts only change a number once
+   a beat (components/home/motion.ts) or write transforms in one frame loop (components/home/pit.ts). */
+
+/* A ground one shade off the card it lies on: paper on the white card, the accent on the dark one. */
+:root { --hp-tint: var(--well); }
+.dark { --hp-tint: var(--accent); }
+
+/* Hero table. --n: how many columns there are (drawn twice); --h: how many have left. Seven show at
+   once, so the row is 2n/7 of the window wide and a step is one column of it. */
+.hp-belt { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 14px), transparent); }
+.hp-belt-row { width: calc(var(--n) * 200% / 7); transform: translateX(calc(var(--h) * -50% / var(--n))); transition: transform .8s cubic-bezier(.5, 0, .2, 1); }
+.hp-col { flex: 0 0 calc(50% / var(--n)); min-width: 0; padding: 0; border-radius: 18px; cursor: pointer; outline: none; }
+.hp-col:focus-visible { box-shadow: inset 0 0 0 2px var(--ring); }
+/* A column that has left slips under the row labels, each row a moment after the one above. */
+.hp-col > span { display: flex; height: 60px; align-items: center; justify-content: center; transition: transform .6s cubic-bezier(.5, 0, .75, .4) var(--d, 0s), opacity .5s ease-in calc(var(--d, 0s) + .08s); }
+.hp-col > span:nth-child(2) { --d: .05s; } .hp-col > span:nth-child(3) { --d: .1s; } .hp-col > span:nth-child(4) { --d: .15s; }
+.hp-col[data-gone] > span { opacity: 0; transform: translateX(-14px) scale(.35); }
+.hp-col img { filter: grayscale(1); transition: filter .4s ease .15s, transform .4s ease .15s; }
+.hp-col[aria-pressed="true"] img { filter: none; transform: scale(1.12); }
+.hp-pill { transition: left .35s cubic-bezier(.3, .9, .3, 1); }
+@keyframes hp-blip { 40% { color: var(--foreground); transform: scale(1.12); } }
+.hp-blip { animation: hp-blip .7s ease; }
+
+/* Wheels. --y: how far the list has rolled. The marked row's logo is in colour. */
+.hp-wheel { -webkit-mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); mask-image: linear-gradient(transparent, #000 28%, #000 72%, transparent); }
+.hp-wheel-list { transform: translateY(var(--y)); transition: transform .75s cubic-bezier(.5, 0, .2, 1); }
+.hp-wheel-list img { filter: grayscale(1); transition: filter .45s ease .2s, transform .45s ease .2s; }
+.hp-wheel-name { color: var(--muted-foreground); transition: color .45s ease .2s; }
+.hp-wheel-list li[data-on] img { filter: none; transform: scale(1.1); }
+.hp-wheel-list li[data-on] .hp-wheel-name { color: var(--foreground); }
+/* The jump back to the start of a loop (data-snap, for one frame) must not be seen. */
+[data-snap] :is(.hp-belt-row, .hp-col > span, .hp-col img, .hp-wheel-list, .hp-wheel-list img, .hp-wheel-name) { transition: none; }
+
+/* Side strips: everything is placed by a transform, so a trade of places is one transition. */
+.hp-side > * { animation: hp-fade .8s ease-out backwards; }
+.hp-side-i { transition: transform .8s cubic-bezier(.5, 0, .2, 1), opacity .8s; }
+.hp-side-s { transition: transform .8s cubic-bezier(.5, 0, .2, 1); }
+.hp-side-s > * { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.hp-side-s:hover { z-index: 2; } .hp-side-s:hover > * { transform: scale(1.25); }
+@keyframes hp-fade { from { opacity: 0; } }
+
+/* "Why vnlogos" (components/home/why.tsx): six trays, each with a small scene. Without motion each scene
+   stands complete; with it, the loops run while .why is on screen (data-live) and rest elsewhere. */
+.why-rows { display: flex; height: 100%; flex-direction: column; justify-content: center; gap: 12px; }
+.why-row { display: flex; width: max-content; }
+.why-row img { flex: none; margin-right: 12px; border-radius: 26%; object-fit: contain; box-shadow: 0 0 0 1px var(--muted); }
+.why-card:has(> .why-rows)::after, .why-card:has(> .why-banks)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--card), transparent 9%, transparent 91%, var(--card)); }
+.why-card:has(> .why-banks)::after { background: linear-gradient(var(--card), transparent 20%, transparent 80%, var(--card)); }
+.why-banks { padding-inline: 18px; }
+.why-bank { display: flex; height: 52px; align-items: center; gap: 14px; border-bottom: 1px solid var(--muted); }
+.why-bank > img:first-child { flex: none; border-radius: 50%; }
+.why-word { width: 112px; height: 24px; min-width: 0; object-fit: contain; object-position: 0 50%; }
+.why-word.is-ink { background: currentColor; -webkit-mask: var(--m) 0 50% / contain no-repeat; mask: var(--m) 0 50% / contain no-repeat; }
+.why-techs { display: grid; height: 100%; grid-template-columns: repeat(4, 40px); place-content: center; gap: 14px; }
+.why-techs img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.why-turn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.why-turn + .why-turn { opacity: 0; }
+.why-turn.is-line { flex-direction: column; gap: 12px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted-foreground); }
+.why-turn svg { display: block; width: 100px; height: 100px; color: var(--foreground); stroke-width: 1.2; }
+.why-type { display: inline-block; overflow: hidden; vertical-align: bottom; width: 25ch; }
+.why-code b { font-weight: inherit; }
+@media (width < 40rem) {
+  .why-banks { padding-inline: 10px; } .why-bank { gap: 9px; } .why-bank > img:first-child { width: 28px; height: 28px; } .why-word { width: 96px; }
+  .why-techs { grid-template-columns: repeat(4, 28px); gap: 10px; }
+  .why-turn { gap: 10px; } .why-turn > img { width: 74px; height: 74px; } .why-turn > .why-seal { width: 62px; height: 62px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .why[data-live] .why-row { animation: why-run 48s linear infinite; }
+  .why[data-live] .why-row:nth-child(2) { animation-duration: 56s; animation-direction: reverse; }
+  .why[data-live] .why-banks { animation: why-roll 18s linear infinite; }
+  .why[data-live] .why-techs img { animation: why-tint 6s ease-in-out calc(var(--k) * .16s) infinite; }
+  .why[data-live] .why-turn { animation: why-turn 12s calc(var(--k) * 3s - .5s) infinite backwards; }
+  .why[data-live] .why-seal { animation: lgd-spin 24s linear infinite reverse; }
+  .why[data-live] .why-turn svg * { stroke-dasharray: 1; animation: why-draw 12s calc(var(--k) * 3s - .5s) infinite backwards; }
+  .why[data-live] .why-type { animation: why-type 11s steps(25) infinite; }
+  .why[data-live] .why-code > [style] { animation: why-line-1 11s infinite; }
+  .why[data-live] .why-code > [style*="--k:2"] { animation-name: why-line-2; }
+  .why[data-live] .why-code > [style*="--k:3"] { animation-name: why-line-3; }
+  .why[data-live="rest"], .why[data-live="rest"] * { animation-play-state: paused !important; }
+}
+@keyframes why-run { to { transform: translateX(-50%); } }
+@keyframes why-roll { to { transform: translateY(-50%); } }
+@keyframes why-tint { 0%, 38%, 100% { filter: grayscale(1) opacity(.55); } 52%, 88% { filter: none; } }
+@keyframes why-turn { 0% { opacity: 0; } 3%, 23% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes why-draw { 0%, 1% { stroke-dashoffset: 1; } 13%, 100% { stroke-dashoffset: 0; } }
+@keyframes why-type { 0%, 3% { width: 0; } 21%, 100% { width: 25ch; } }
+@keyframes why-line-1 { 0%, 26% { visibility: hidden; } 27%, 100% { visibility: visible; } }
+@keyframes why-line-2 { 0%, 34% { visibility: hidden; } 35%, 100% { visibility: visible; } }
+@keyframes why-line-3 { 0%, 50% { visibility: hidden; } 51%, 100% { visibility: visible; } }
+
+/* A white card that is a link lifts a little under the pointer. */
+.hp-card { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
+.hp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px -16px rgb(0 0 0 / .35); }
+
+/* Sponsor cards (components/home/foil.tsx): a rainbow edge that turns, the logo on its own colour (--c),
+   a lean of its own (--r), and a tilt after the mouse (--x, --y). */
+.hp-foils { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; padding: 8px 6px 0; list-style: none; }
+.hp-foils > li { display: flex; flex: 0 0 calc((100% - 66px) / 4); min-width: 0; }
+.hp-foil { --foil-card: var(--card); --foil-line: var(--input); --foil-well: var(--well); outline: none; position: relative; display: flex; flex: 1; min-width: 0; padding: 4px; overflow: hidden; border-radius: 30px; box-shadow: 0 24px 40px -24px rgb(0 0 0 / .45); transform: perspective(1100px) rotate(var(--r, 0deg)) rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)); transition: transform .35s cubic-bezier(.2, .9, .3, 1.2), box-shadow .3s; }
+.hp-foil:not(.is-open)::before { content: ""; position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; background: conic-gradient(#f7dc8a, #f3a6c8, #a9c8ff, #a8f0d4, #fff3b8, #e9b4ff, #f7dc8a); animation: hp-turn 9s linear infinite; }
+.hp-foil:not(.is-open):hover { transform: perspective(1100px) translateY(-8px) rotateX(var(--x, 0deg)) rotateY(var(--y, 0deg)); box-shadow: 0 36px 56px -26px var(--c, rgb(0 0 0 / .5)); }
+.hp-foil.is-open { box-shadow: inset 0 0 0 2px var(--foil-line); }
+.hp-foil-in { position: relative; display: flex; flex: 1; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 26px; background: var(--foil-card); }
+.is-open > .hp-foil-in { background: none; }
+.hp-foil-art { position: relative; display: flex; align-items: center; justify-content: center; height: 196px; margin: 6px 6px 0; overflow: hidden; border-radius: 20px; background: radial-gradient(90% 90% at 50% 20%, color-mix(in srgb, var(--c, var(--foil-line)) 20%, var(--foil-card)), color-mix(in srgb, var(--c, var(--foil-line)) 48%, var(--foil-card))); }
+.is-open .hp-foil-art { background: var(--foil-well); }
+.hp-foil-tile { position: relative; z-index: 1; display: grid; place-items: center; width: 112px; height: 112px; overflow: hidden; border-radius: 30px; background: #fff; box-shadow: 0 14px 26px -12px rgb(0 0 0 / .4); }
+.hp-foil-tile.is-full { background: none; }
+.hp-foil-no { position: absolute; right: 10px; top: 10px; z-index: 1; padding: 0 9px; border-radius: 999px; background: var(--foil-card); font: 500 11.5px/22px var(--font-mono); }
+/* The shine: a band of colour that crosses the art behind the logo, or follows the pointer (--m) while it is on the card. */
+.hp-foil-art::after { content: ""; position: absolute; inset: 0 -30%; pointer-events: none; mix-blend-mode: color-dodge; opacity: .34; background: linear-gradient(115deg, transparent 34%, #ffd6ec 42%, #c9e2ff 48%, #d1ffe9 53%, #fff4c2 59%, transparent 67%); transform: translateX(-90%); animation: hp-shine 5.5s ease-in-out infinite; animation-delay: var(--d, 0s); }
+.is-open .hp-foil-art::after { content: none; }
+.hp-foil:hover .hp-foil-art::after { animation: none; opacity: .42; transform: translateX(var(--m, 0%)); }
+.hp-foil-words { display: flex; flex: 1; flex-direction: column; gap: 4px; padding: 14px 16px 18px; }
+.hp-foil:focus-visible { box-shadow: 0 0 0 3px var(--ring); }
+@keyframes hp-turn { to { transform: rotate(360deg); } }
+@keyframes hp-shine { 0%, 20% { transform: translateX(-90%); } 75%, 100% { transform: translateX(90%); } }
+@media (max-width: 1023px) { .hp-foils > li { flex-basis: min(300px, calc((100% - 22px) / 2)); } }
+@media (max-width: 640px) {
+  .hp-foils { gap: 14px 12px; padding: 4px 2px 0; } .hp-foils > li { flex-basis: calc((100% - 12px) / 2); }
+  .hp-foil { border-radius: 26px; } .hp-foil-in { border-radius: 22px; } .hp-foil-art { height: 124px; margin: 5px 5px 0; border-radius: 17px; } .hp-foil-tile { width: 72px; height: 72px; border-radius: 20px; } .hp-foil-no { right: 7px; top: 7px; padding: 0 7px; font-size: 10.5px; line-height: 19px; } .hp-foil-words { padding: 11px 11px 13px; }
+}
+
+/* Snow behind the sponsors in season (components/home/noel.tsx). */
+.hp-flake { position: absolute; top: 0; width: var(--s); height: 100%; animation: hp-fall linear infinite; }
+.hp-flake::after { content: ""; position: absolute; bottom: 0; left: 0; width: var(--s); height: var(--s); border-radius: 50%; background: #c3cdd3; }
+.dark .hp-flake::after { background: #fff6; }
+@keyframes hp-fall { from { transform: translate(0, -102%); } 50% { transform: translate(16px, -51%); } to { transform: translate(-4px, 1%); } }
+/* Off screen (data-live="off") they rest. */
+[data-live="off"] .hp-flake, [data-live="off"] .hp-foil::before, [data-live="off"] .hp-foil-art::after { animation-play-state: paused; }
+
+/* The list of countries scrolls under a soft edge. */
+.hp-lands { scrollbar-width: none; mask-image: linear-gradient(#000 calc(100% - 40px), transparent); padding-bottom: 28px; }
+
+/* One comment leaves upwards, the next comes up into its place a moment later. */
+.hp-quote { transition: opacity .45s ease .18s, transform .55s cubic-bezier(.2,.8,.2,1) .18s, visibility 0s; }
+.hp-quote.is-gone, .hp-quote.is-next { visibility: hidden; opacity: 0; transition: opacity .22s ease, transform .22s ease-in, visibility 0s .22s; }
+.hp-quote.is-gone { transform: translateY(-10px); }
+.hp-quote.is-next { transform: translateY(12px); }
+@media (prefers-reduced-motion: reduce) { .hp-quote { transition: none !important; } }
+/* What people say: dotted rules between the quotes, none on the outer edges. */
+.hp-quotes > * { border-bottom: 2px dotted var(--input); }
+.hp-quotes > :last-child { border-bottom: 0; }
+@media (width >= 48rem) {
+  .hp-quotes > :nth-child(odd) { border-right: 2px dotted var(--input); }
+  .hp-quotes > :nth-last-child(-n+2) { border-bottom: 0; }
+}
+/* FAQ answers stay in the page (forceMount) for search engines; closed ones are not shown. */
+.hp-faq [role="region"][data-state="closed"] { display: none; }
+
+/* The pit: a logo is a 24px button moved by a transform (pit.ts). The words over the pit let the
+   pointer through to the logos, except on their own buttons. */
+.hp-over { isolation: isolate; pointer-events: none; } .hp-over :is(a, button) { pointer-events: auto; }
+/* The words' own ground, so they read when the box is full of logos. */
+.hp-over::before { content: ""; position: absolute; z-index: -1; inset: -14px -24px; border-radius: 60px; background: var(--card); filter: blur(14px); }
+.hp-lg { position: absolute; top: 0; left: 0; width: 24px; height: 24px; padding: 0; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.hp-lg img { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); animation: hp-lgin .35s ease-out; }
+.hp-lg:hover { z-index: 2; } .hp-lg:hover img { transform: scale(1.35); }
+@keyframes hp-lgin { from { opacity: 0; transform: scale(.2); } }
+.hp-seed { transition: transform .35s cubic-bezier(.34, 1.56, .64, 1); }
+.hp-seed svg { transition: transform .7s cubic-bezier(.3, .8, .3, 1); }
+.hp-seed:hover { transform: scale(1.07); } .hp-seed:hover svg { transform: rotate(60deg); }
+.hp-seed:active { transform: scale(.94); }
+
+/* Reduced motion: the page stands still. The loops never start (motion.ts, pit.ts); this stops the rest. */
+@media (prefers-reduced-motion: reduce) {
+  .hp *, .hp *::before, .hp *::after { transition: none !important; animation: none !important; }
+  .hp-flake { display: none; }
+  .hp-card:hover, .hp-seed:hover, .hp-seed:active { transform: none; } .hp-foil:not(.is-open):hover { transform: perspective(1100px) rotate(var(--r, 0deg)); }
+}
+
+/* ---- The earlier home sections (hm-, eco-, mcp-, pl-). Their components are still in
+   components/home/ but no longer on the home page; these rules go when those files do. */
 /* Section rule with a gold diamond where it meets each side border (the old .cross). */
 .hm-cross::before, .hm-cross::after {
   content: ""; position: absolute; top: -6px; width: 11px; height: 11px; pointer-events: none; z-index: 2;

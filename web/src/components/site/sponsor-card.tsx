@@ -138,7 +138,7 @@ export function KindBadge({ kind, small = false, coin = false }: { kind: Sponsor
       </span>
     )
   return (
-    <span className={cn("inline-flex shrink-0 items-center rounded-full bg-gold/10 font-mono font-semibold tracking-[.06em] text-gold uppercase ring-1 ring-gold/30 ring-inset",
+    <span className={cn("inline-flex shrink-0 items-center rounded-full bg-coin/10 font-mono font-semibold tracking-[.06em] text-coin uppercase ring-1 ring-coin/30 ring-inset",
       small ? "h-5 gap-1 px-1.5 text-[11px] leading-none" : "h-6 gap-1.5 px-2.5 text-[11px]")}>
       <Icon className={small ? "size-2.5" : "size-3"} strokeWidth={2.2} aria-hidden="true" />
       {word}

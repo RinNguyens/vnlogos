@@ -1,16 +1,22 @@
 // /icons/province/<id>/: the line icons of one province (after the 1 July 2025 merger), so search has a
 // page for "line icon Ninh Bình" or "icon Huế svg" and every icon page a real parent in its breadcrumb.
+// Laid out as the library: a search of the province's icons, the icon size and the region's provinces
+// down the side, the tiles, then every other province by region.
 // /icons/ shows every province on one page (#<id> anchors); the nationwide sets (Tết, instruments) have
 // no page here: setPage() in lib/data.ts.
+import { useState } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
-import { FRAME, PageHead, SEC } from "@/components/logo/parts"
-import { LogoCard, LogoGrid } from "@/components/site/logo-card"
+import { FRAME } from "@/components/logo/parts"
+import { LineGrid } from "@/components/logos/line-tile"
+import { GROUP_COUNT, GROUP_ROW, GROUP_RULE, GroupsTray, LIB_NOTE, LibraryShell, SearchField, SizeTray, TILE_SIZE } from "@/components/logos/tiles"
+import { CARD, PILL, TRAY } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
-import { REGION, REGION_LONG, SITE, provinceHref, shortProvince, type LineRegion } from "@/lib/data"
+import { REGION, REGION_LONG, SITE, fold, provinceHref, shortProvince, type LineRegion } from "@/lib/data"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, seo, pageUrl } from "@/lib/seo"
 import { lines, provinces } from "@/lib/lines"
+import { cn } from "@/lib/utils"
 
 /** Fewer icons than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
 const THIN = 3
@@ -77,32 +83,66 @@ function ProvincePage() {
   const t = useT()
   const lang = useLang()
   const w = words(lang, g)
+  const [q, setQ] = useState("")
+  const [size, setSize] = useState(TILE_SIZE)
   const own = lines.filter((l) => l.province === slug)
+  const terms = fold(q).trim().split(/\s+/).filter(Boolean)
+  const shown = own.filter((l) => { const h = fold(`${l.name} ${l.id} ${l.oldProvince} ${l.place ?? ""}`); return terms.every((x) => h.includes(x)) })
+  const n = shown.length
   const REG = REGION(lang)
+  const count = (id: string) => lines.filter((l) => l.province === id).length
+  const short = (name: string) => name.replace(/ mới$/, "")
   return (
-    <main id="main" className={FRAME}>
-      <PageHead back={`icons/#${slug}`} crumbs={[[t("Icons", "Icon"), "icons/"], [g.name, ""]]} title={w.h1} titleLang="vi" desc={w.desc} />
-      <section className="px-4 pb-12 sm:px-8 2xl:px-12 md:pb-16" aria-label={w.h1}>
-        <LogoGrid>{own.map((l) => <LogoCard key={l.id} entry={{ kind: "line", e: l }} />)}</LogoGrid>
-        <p className="mt-[26px] flex flex-wrap items-center justify-between gap-3 rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground">
-          <span>{t("Original drawings made for vnlogos, MIT licensed with the code. Each icon's page has its SVG and the code to use it.", "Nét vẽ riêng cho vnlogos, theo giấy phép MIT cùng mã nguồn. Trang của từng icon có file SVG và đoạn code để dùng.")}</span>
-          <SiteLink to="icons/" className="inline-flex items-center gap-1.5 text-secondary-foreground hover:text-foreground">{t("All line icons", "Tất cả line icon")} <ArrowRightIcon className="size-[15px]" /></SiteLink>
-        </p>
-      </section>
-      {(Object.keys(REG) as LineRegion[]).filter((k) => k !== "ca-nuoc").map((k) => (
-        <section key={k} className={SEC} aria-labelledby={`h-${k}`}>
-          <h2 id={`h-${k}`} className="mb-5 text-[clamp(20px,2.2vw,24px)] font-semibold tracking-[-0.03em]">{k === g.region ? t(`Other provinces in ${REGION_LONG(lang)[k]}`, `Tỉnh, thành khác ở ${REGION_LONG(lang)[k]}`) : REG[k]}</h2>
-          <ul className="flex flex-wrap gap-2">
-            {provinces.filter((p) => p.region === k && p.id !== slug).map((p) => (
-              <li key={p.id}>
-                <SiteLink to={provinceHref(p.id)} lang="vi" className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] text-secondary-foreground hover:border-foreground hover:text-foreground">
-                  {p.name.replace(/ mới$/, "")} <span className="font-mono text-[11.5px] text-muted-foreground">{lines.filter((l) => l.province === p.id).length}</span>
-                </SiteLink>
-              </li>
+    <main id="main" className={cn(FRAME, "lib")}>
+      <LibraryShell
+        title={<span lang="vi">{w.h1}</span>} sideLabel={REG[g.region]}
+        bar={<>
+          <SearchField value={q} onChange={setQ} placeholder={`${t("Filter", "Lọc")}: ${own.slice(0, 3).map((l) => l.name).join(", ")}…`} className="flex-[1_1_220px] min-[861px]:max-w-[460px]" />
+          <span aria-live="polite" className="ml-auto pr-1 pl-4 text-[13px] font-medium whitespace-nowrap text-muted-foreground tabular-nums">{n === 1 ? t("1 icon", "1 icon") : t(`${n} icons`, `${n} icon`)}</span>
+        </>}
+        side={<>
+          <SizeTray size={size} onSize={setSize} />
+          <GroupsTray title={REG[g.region]}>
+            {/* Back to every icon, at this province. */}
+            <SiteLink to={`icons/#${slug}`} className={cn(GROUP_ROW, "text-foreground")}>
+              <span>{t("All line icons", "Tất cả line icon")}</span><span className={GROUP_COUNT}>{lines.length}</span>
+            </SiteLink>
+            <span aria-hidden="true" className={GROUP_RULE} />
+            {provinces.filter((p) => p.region === g.region).map((p) => (
+              <SiteLink key={p.id} to={provinceHref(p.id)} className={GROUP_ROW} aria-current={p.id === slug ? "page" : undefined}>
+                <span lang="vi">{short(p.name)}</span><span className={GROUP_COUNT}>{count(p.id)}</span>
+              </SiteLink>
             ))}
-          </ul>
+          </GroupsTray>
+        </>}
+      >
+        <section aria-label={w.h1}>
+          <LineGrid list={shown} size={size} />
+          {n === 0 && <p className="rounded-[24px] bg-muted px-5 py-[72px] text-center text-[15px] font-medium text-muted-foreground">{t("No icon matches. Try a place, a province or a word like “chùa”.", "Không có icon nào khớp. Thử tên địa danh, tên tỉnh hoặc một từ như “chùa”.")}</p>}
+          <div className="mt-[18px] flex flex-col gap-2">
+            <p className={LIB_NOTE}>{w.desc}</p>
+            <p className={LIB_NOTE}>{t("Original drawings made for vnlogos, MIT licensed with the code. Each icon's page has its SVG and the code to use it.", "Nét vẽ riêng cho vnlogos, theo giấy phép MIT cùng mã nguồn. Trang của từng icon có file SVG và đoạn code để dùng.")}</p>
+          </div>
+          <SiteLink to="icons/" className={cn(PILL, "mt-4")}>{t("All line icons", "Tất cả line icon")} <ArrowRightIcon aria-hidden="true" /></SiteLink>
         </section>
-      ))}
+
+        <div className={cn(TRAY, "mt-14 grid gap-2 font-medium")}>
+          {(Object.keys(REG) as LineRegion[]).filter((k) => k !== "ca-nuoc").map((k) => (
+            <section key={k} className={cn(CARD, "px-[26px] py-6 max-sm:px-5")} aria-labelledby={`h-${k}`}>
+              <h2 id={`h-${k}`} className="mb-4 text-xl leading-7 font-bold tracking-[-.4px]">{k === g.region ? t(`Other provinces in ${REGION_LONG(lang)[k]}`, `Tỉnh, thành khác ở ${REGION_LONG(lang)[k]}`) : REG[k]}</h2>
+              <ul className="flex flex-wrap gap-2">
+                {provinces.filter((p) => p.region === k && p.id !== slug).map((p) => (
+                  <li key={p.id}>
+                    <SiteLink to={provinceHref(p.id)} lang="vi" className={cn(PILL, "px-4 text-sm")}>
+                      {short(p.name)} <span className={GROUP_COUNT}>{count(p.id)}</span>
+                    </SiteLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </LibraryShell>
     </main>
   )
 }

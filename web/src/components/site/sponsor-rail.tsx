@@ -85,14 +85,14 @@ export function SponsorRail() {
         </div>
       )}
 
-      <div className="relative overflow-hidden rounded-[22px] border bg-card p-5">
+      <div className="relative overflow-hidden rounded-[28px] bg-muted p-5">
         <DrumMark size={140} className="pointer-events-none absolute -top-8 -right-10 text-foreground/[.06]" />
-        <p className="relative font-mono text-[11px] tracking-wide text-muted-foreground uppercase">{t("Sponsored by", "Nhà tài trợ")}</p>
+        <p className="relative text-[13.5px] font-semibold text-muted-foreground">{t("Sponsored by", "Nhà tài trợ")}</p>
         {list.length > 0 && (
           <div className="relative -mx-1.5 mt-2.5 grid gap-0.5">
             {list.map((s) => (
               <SponsorLink key={s.id} s={s} title={taglineOf(s, lang) || s.name}
-                className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-muted/60">
+                className="flex min-w-0 items-center gap-3 rounded-xl p-1.5 transition-colors hover:bg-accent">
                 <SponsorLogo src={s.logo} dark={s.logoDark} className="size-9 shrink-0 rounded-[9px]" />
                 <b className="truncate text-[14px] font-semibold">{s.name}</b>
                 <span className="ml-auto"><KindBadge kind={s.kind} small /></span>
@@ -104,17 +104,17 @@ export function SponsorRail() {
           <div className="relative mt-3 grid grid-cols-2 gap-2">
             {Array.from({ length: Math.min(2, free) }, (_, i) => (
               <SiteLink key={i} to={BOOK} aria-label={t("Book this slot", "Đặt chỗ này")}
-                className="grid h-12 place-items-center rounded-xl border border-dashed border-input text-muted-foreground transition-colors hover:border-gold hover:text-gold">
+                className="grid h-12 place-items-center rounded-[14px] bg-card text-muted-foreground transition-colors hover:text-foreground">
                 <PlusIcon className="size-5" strokeWidth={1.6} aria-hidden="true" />
               </SiteLink>
             ))}
           </div>
         )}
-        <SiteLink to={BOOK} className="group relative mt-4 flex items-center justify-between text-[15px] font-semibold text-gold">
+        <SiteLink to={BOOK} className="group relative mt-4 flex items-center justify-between text-[15px] font-semibold">
           {t("Sponsor vnlogos", "Tài trợ vnlogos")}
           <ArrowRightIcon className="size-4.5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
         </SiteLink>
-        <a href={REPO} className="relative mt-1.5 inline-block text-[13.5px] text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-gold">
+        <a href={REPO} className="relative mt-1.5 inline-block text-[13.5px] text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground hover:decoration-foreground">
           {t("Or star the project on GitHub", "Hoặc thả sao cho dự án trên GitHub")}
         </a>
       </div>

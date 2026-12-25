@@ -1,6 +1,6 @@
 // How to pay: the choice between VietQR and Polar on /heritage/pay/, /sponsor/pay/ and the order page.
 // Polar can be picked only for the kinds of order the Worker has it set up for (worker/polar.js); until
-// then its option is there but closed.
+// then its option is there but closed. A tray with the picked one white, as every switch of the site.
 import { CreditCardIcon, QrCodeIcon } from "lucide-react"
 import { useEffect, useId, useState } from "react"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
@@ -28,15 +28,15 @@ export function PayMethodPicker({ value, onChange, polar, className }: {
   ]
   return (
     <div className={cn("grid gap-2", className)}>
-      <span id={`${id}-l`} className="text-[13.5px] font-medium">{t("Pay with", "Phương thức thanh toán")}</span>
-      <RadioGroup value={value} onValueChange={(v) => onChange(v as PayMethod)} aria-labelledby={`${id}-l`} className="grid-cols-2">
+      <span id={`${id}-l`} className="text-[13.5px] font-semibold">{t("Pay with", "Phương thức thanh toán")}</span>
+      <RadioGroup value={value} onValueChange={(v) => onChange(v as PayMethod)} aria-labelledby={`${id}-l`} className="grid-cols-2 gap-1 rounded-[22px] bg-muted p-1.5">
         {options.map((o) => (
           <label key={o.id} htmlFor={`${id}-${o.id}`}
-            className={cn("flex min-w-0 items-start gap-2.5 rounded-xl border p-3 transition-colors",
-              value === o.id ? "border-gold bg-gold/[.06]" : "bg-background", o.off ? "cursor-not-allowed opacity-60" : "cursor-pointer hover:border-gold")}>
-            <RadioGroupItem id={`${id}-${o.id}`} value={o.id} disabled={o.off} className="mt-0.5" />
+            className={cn("flex min-w-0 items-start gap-2.5 rounded-[17px] p-3 transition-colors",
+              value === o.id && "bg-card", o.off ? "cursor-not-allowed opacity-60" : cn("cursor-pointer", value !== o.id && "hover:bg-accent"))}>
+            <RadioGroupItem id={`${id}-${o.id}`} value={o.id} disabled={o.off} className="mt-0.5 border-muted-foreground/60" />
             <span className="min-w-0 flex-1">
-              <span className="flex items-center justify-between gap-2 text-[14px] leading-tight font-semibold">{o.label}<o.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" /></span>
+              <span className="flex items-center justify-between gap-2 text-[14px] leading-tight font-semibold">{o.label}<o.icon className="size-4 shrink-0 text-muted-foreground max-sm:hidden" aria-hidden="true" /></span>
               <span className="mt-1 block text-[12.5px] leading-snug text-muted-foreground">{o.note}</span>
             </span>
           </label>

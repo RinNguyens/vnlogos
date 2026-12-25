@@ -39,12 +39,12 @@ export function LogoPicker({ value, onChange }: { value: string; onChange: (src:
     <div className="grid gap-3">
       <label className="relative block">
         <span className="sr-only">{t("Search the library", "Tìm trong thư viện")}</span>
-        <SearchIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Your brand's name, e.g. Grab, Vietcombank…", "Tên thương hiệu của bạn, ví dụ Grab, Vietcombank…")} className="h-10 pl-9" />
+        <SearchIcon aria-hidden="true" className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("Your brand's name, e.g. Grab, Vietcombank…", "Tên thương hiệu của bạn, ví dụ Grab, Vietcombank…")} className="h-11 pl-10" />
       </label>
       {chosen && (
-        <p className="flex items-center gap-3 rounded-xl border border-gold/60 bg-gold/[.06] p-2.5 text-[13.5px]">
-          <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-card"><SponsorLogo src={chosen.src} className="size-10" /></span>
+        <p className="flex items-center gap-3 rounded-[19px] bg-well p-2.5 text-[13.5px]">
+          <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-card"><SponsorLogo src={chosen.src} className="size-10" /></span>
           <span><b className="font-semibold">{chosen.name}</b> <span className="text-muted-foreground">· {label[chosen.group as keyof typeof label]} · {t("picked", "đã chọn")}</span></span>
         </p>
       )}
@@ -53,8 +53,8 @@ export function LogoPicker({ value, onChange }: { value: string; onChange: (src:
           {found.map((p) => (
             <li key={p.src} role="option" aria-selected={p.src === value}>
               <button type="button" onClick={() => onChange(p.src)}
-                className={cn("flex w-full flex-col items-center gap-1.5 rounded-xl border bg-card p-2 text-center transition-colors hover:border-gold",
-                  p.src === value && "border-gold ring-1 ring-gold/40")}>
+                className={cn("flex h-full w-full flex-col items-center gap-1.5 rounded-[17px] bg-well p-2 text-center transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50",
+                  p.src === value && "ring-2 ring-foreground")}>
                 <span className="grid h-12 place-items-center"><SponsorLogo src={p.src} className="size-11" /></span>
                 <span className="line-clamp-2 text-[11.5px] leading-tight">{p.name}</span>
               </button>

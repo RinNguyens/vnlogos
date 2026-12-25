@@ -2,6 +2,7 @@
 // from the bottom once the cart has something, with its total and a word on the all-province tier.
 // The cart itself: @/lib/heritage-cart.
 import { ArrowRightIcon, CheckIcon, PlusIcon } from "lucide-react"
+import { FOCUS, PILL, PILL_INK } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
 import { coverSrc, editionById, personalTier, TIERS, tierName, vnd } from "@/content/heritage"
 import { owns, useLibrary } from "@/lib/account"
@@ -20,15 +21,15 @@ export function AddButton({ id, className }: { id: string; className?: string })
   const name = editionById.get(id)?.short ?? id
   if (owns(lib, id)) {
     return (
-      <SiteLink to="account/" className={cn("inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-gold/60 text-[13px] font-medium text-gold", className)}>
+      <SiteLink to="account/" className={cn(PILL, className)}>
         <CheckIcon className="size-4" aria-hidden="true" />{t("Bought · download", "Đã mua · tải về")}
       </SiteLink>
     )
   }
-  if (!personalTier) return <span className={cn("inline-flex h-9 items-center justify-center rounded-lg border text-[13px] text-muted-foreground", className)}>{t("Coming soon", "Sắp mở bán")}</span>
+  if (!personalTier) return <span className={cn(PILL, "text-muted-foreground hover:bg-muted", className)}>{t("Coming soon", "Sắp mở bán")}</span>
   if (c.all) {
     return (
-      <SiteLink to="heritage/pay/" className={cn("inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-gold/60 text-[13px] font-medium text-gold", className)}>
+      <SiteLink to="heritage/pay/" className={cn(PILL, className)}>
         <CheckIcon className="size-4" aria-hidden="true" />{t("In your all-province pack", "Có trong gói mọi tỉnh")}
       </SiteLink>
     )
@@ -36,8 +37,7 @@ export function AddButton({ id, className }: { id: string; className?: string })
   return (
     <button type="button" onClick={() => cart.toggle(id)} aria-pressed={inCart}
       aria-label={inCart ? t(`Take ${name} out of the cart`, `Bỏ ${name} khỏi giỏ`) : t(`Add ${name} to the cart`, `Thêm ${name} vào giỏ`)}
-      className={cn("ds-press inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border text-[13.5px] font-medium",
-        inCart ? "ds-pop border-gold bg-background text-gold" : "border-primary bg-primary text-primary-foreground hover:bg-primary/85", className)}>
+      className={cn("ds-press", inCart ? cn("ds-pop", PILL) : PILL_INK, className)}>
       {inCart ? <><CheckIcon className="size-4" aria-hidden="true" />{t("In the cart", "Trong giỏ")}</> : <><PlusIcon className="size-4" aria-hidden="true" />{vnd(personalTier.price)}</>}
     </button>
   )
@@ -56,11 +56,11 @@ export function CartBar() {
   const gap = commercial && !all ? commercial.price - sum : 0
   return (
     <div className="ds-up pointer-events-none sticky bottom-4 z-30 px-4 print:hidden">
-      <div className="pointer-events-auto mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-gold/70 bg-card/85 py-2.5 pr-2.5 pl-4 shadow-[0_24px_50px_-20px_rgb(0_0_0/.6)] backdrop-blur-xl backdrop-saturate-150">
+      <div className="pointer-events-auto mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 rounded-[28px] bg-muted/90 py-2 pr-2 pl-4 shadow-[0_24px_50px_-20px_rgb(0_0_0/.6)] backdrop-blur-xl backdrop-saturate-150">
         <div className="flex -space-x-2.5" aria-hidden="true">
           {(all ? [] : c.editions.slice(-4)).map((id) => {
             const e = editionById.get(id)
-            return e ? <img key={id} src={coverSrc(e)} alt="" width={36} height={36} className="ds-pop size-9 rounded-lg border-2 border-card bg-muted object-cover" /> : null
+            return e ? <img key={id} src={coverSrc(e)} alt="" width={36} height={36} className="ds-pop size-9 rounded-[12px] border-2 border-muted bg-card object-cover" /> : null
           })}
         </div>
         <div className="min-w-0 flex-[1_1_240px]">
@@ -75,7 +75,7 @@ export function CartBar() {
           </p>
         </div>
         <span key={sum} className={`ds-b${n % 2} inline-block text-[20px] font-bold tracking-tight tabular-nums`}>{vnd(sum)}</span>
-        <SiteLink to="heritage/pay/" className="ds-press ds-shine inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-4 text-[14px] font-semibold text-primary-foreground hover:bg-primary/85">
+        <SiteLink to="heritage/pay/" className={cn(PILL_INK, "ds-press ds-shine")}>
           {t("Cart and pay", "Xem giỏ và trả tiền")} <ArrowRightIcon className="size-4" aria-hidden="true" />
         </SiteLink>
       </div>
@@ -91,9 +91,9 @@ export function CartLink() {
   if (!n) return null
   return (
     <SiteLink to="heritage/pay/" aria-label={t(`Cart, ${n} in it`, `Giỏ, có ${n}`)}
-      className="ds-press inline-flex h-9 items-center gap-1.5 rounded-lg border border-gold/70 px-2.5 text-[13px] font-medium">
+      className={cn("ds-press relative inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-muted px-3 text-[13px] font-semibold hover:bg-accent max-sm:w-10 max-sm:px-0", FOCUS)}>
       <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 6h15l-1.5 9h-12z" /><path d="M6 6 5 3H2" /><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /></svg>
-      <span key={n} className={`ds-b${n % 2} inline-flex min-w-5 items-center justify-center rounded-full bg-gold px-1.5 font-mono text-[11px] text-background`}>{n}</span>
+      <span key={n} className={`ds-b${n % 2} inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] max-sm:absolute max-sm:-top-1 max-sm:-right-1 max-sm:h-[18px] max-sm:min-w-[18px] max-sm:px-1 tabular-nums text-primary-foreground`}>{n}</span>
     </SiteLink>
   )
 }

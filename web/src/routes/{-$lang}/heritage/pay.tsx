@@ -10,12 +10,13 @@
 //                                              is the only key, no email carries it
 // Prerendered empty and noindex; everything happens in the browser. Server: worker/heritage.js.
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { ArrowLeftIcon, ArrowRightIcon, CheckCircle2Icon, CheckIcon, DownloadIcon, LoaderIcon, XIcon } from "lucide-react"
+import { ArrowRightIcon, CheckCircle2Icon, CheckIcon, DownloadIcon, LoaderIcon, XIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+import { CARD, FOCUS, PAGE, PILL, PILL_INK, PageTop, TRAY } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
+import { ALERT, BackPill, NOTICE, StepRow } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
 import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
-import { CartFlow } from "@/components/site/heritage-motion"
 import { openSignIn } from "@/components/site/account"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { EDITIONS, TIERS, USD, allTiers, coverSrc, editionById, personalTier, tierName, tierUse, vnd } from "@/content/heritage"
@@ -45,16 +46,7 @@ type Key = { code: string; token: string }
 
 function Steps({ at }: { at: 1 | 2 | 3 }) {
   const t = useT()
-  const steps = [t("Cart", "Giỏ hàng"), t("Payment", "Thanh toán"), t("Download", "Tải về")]
-  return (
-    <ol className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-[13px]">
-      {steps.map((s, i) => (
-        <li key={s} aria-current={i + 1 === at ? "step" : undefined} className={i + 1 === at ? "font-semibold text-foreground" : "text-muted-foreground"}>
-          <span className="mr-1.5 font-mono">{i + 1 < at ? "✓" : i + 1}</span>{s}
-        </li>
-      ))}
-    </ol>
-  )
+  return <StepRow at={at} steps={[t("Cart", "Giỏ hàng"), t("Payment", "Thanh toán"), t("Download", "Tải về")]} />
 }
 
 /** A link from before the cart (?tier=…&e=…, or e=a,b,c from "start over") goes into the cart. True when it asked for something. */
@@ -168,32 +160,27 @@ function Pay() {
   const paid = st?.status === "paid"
   const one = lines.length === 1 && lines[0].edition ? editionById.get(lines[0].edition) : undefined
   const title = paid ? t("Payment received", "Đã nhận thanh toán") : t("Your cart", "Giỏ của bạn")
-  // The dots run faster the fuller the cart: 7 s a step when empty, down to 2 s.
-  const pace = Math.max(2, 7 - n * 0.8)
 
   return (
-    <main id="main" className="relative isolate frame mx-auto max-w-frame overflow-clip border-x px-5 py-12 sm:px-8 lg:px-12">
-      {!paid && <CartFlow pace={pace} />}
-      <SiteLink to={one ? `heritage/${one.id}/` : "heritage/#provinces"} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeftIcon className="size-4" aria-hidden="true" /> {one ? <span lang="vi">{one.short}</span> : t("Heritage", "Di sản")}
-      </SiteLink>
-      <h1 className="mt-4 text-[clamp(28px,3.6vw,40px)] leading-tight font-bold tracking-tight">{title}</h1>
+    <main id="main" className={cn(PAGE, "min-h-[70vh]")}>
+      <BackPill to={one ? `heritage/${one.id}/` : "heritage/#provinces"}>{one ? <span lang="vi">{one.short}</span> : t("Heritage", "Di sản")}</BackPill>
+      <PageTop className="pt-5" title={title} />
       <Steps at={paid ? 3 : 1} />
 
-      {state === "loading" && <p className="mt-8 flex items-center gap-2 text-sm text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading…", "Đang tải…")}</p>}
+      {state === "loading" && <p className="mt-7 flex items-center gap-2 text-[15px] text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading…", "Đang tải…")}</p>}
       {state === "ready" && (st && key ? <Downloads st={st} k={key} /> : (
-        <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-          <section aria-label={t("In the cart", "Trong giỏ")} className="grid gap-4">
+        <div className="mt-[26px] grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_420px]">
+          <section aria-label={t("In the cart", "Trong giỏ")} className={cn(TRAY, "grid gap-2")}>
             {personalTier && allTiers.length > 0 && (
-              <div role="radiogroup" aria-label={t("What to buy", "Mua theo")} className="flex flex-wrap gap-1 rounded-xl border bg-card/80 p-1 backdrop-blur">
+              <div role="radiogroup" aria-label={t("What to buy", "Mua theo")} className="flex flex-wrap gap-0.5">
                 {[{ id: null as string | null, label: t("Province by province", "Từng tỉnh"), price: personalTier.price, each: true },
                   ...allTiers.map((x) => ({ id: x.id, label: tierName(lang, x), price: x.price, each: false }))].map((o) => {
                   const on = (c.all ?? null) === o.id
                   return (
                     <button key={o.id ?? "one"} type="button" role="radio" aria-checked={on} onClick={() => pickAll(o.id)}
-                      className={cn("ds-press flex flex-[1_1_140px] flex-col items-start rounded-lg px-3 py-2 text-left", on ? "bg-primary text-primary-foreground" : "hover:bg-accent")}>
-                      <span className="text-[13.5px] font-semibold">{o.label}</span>
-                      <span className={cn("text-[12px] tabular-nums", on ? "opacity-80" : "text-muted-foreground")}>{o.each ? t(`${vnd(o.price)} a province`, `${vnd(o.price)} mỗi tỉnh`) : t(`${vnd(o.price)}, every province`, `${vnd(o.price)}, mọi tỉnh`)}</span>
+                      className={cn("ds-press flex min-h-[62px] flex-[1_1_150px] flex-col items-start justify-center rounded-[27px] px-5 py-2.5 text-left", FOCUS, on ? "bg-primary text-primary-foreground" : "hover:bg-accent")}>
+                      <span className="text-[14.5px] font-semibold">{o.label}</span>
+                      <span className={cn("text-[12.5px] tabular-nums", on ? "opacity-80" : "text-muted-foreground")}>{o.each ? t(`${vnd(o.price)} a province`, `${vnd(o.price)} mỗi tỉnh`) : t(`${vnd(o.price)}, every province`, `${vnd(o.price)}, mọi tỉnh`)}</span>
                     </button>
                   )
                 })}
@@ -201,17 +188,17 @@ function Pay() {
             )}
 
             {dropped.length > 0 && (
-              <p role="status" className="ds-fade rounded-xl border border-gold/50 bg-gold/[.06] px-4 py-3 text-[13.5px] leading-relaxed">
+              <p role="status" className={cn(CARD, "ds-fade px-5 py-4 text-[14px] leading-relaxed")}>
                 {t("Taken out of the cart, already in your account: ", "Đã bỏ khỏi giỏ vì tài khoản đã có: ")}
                 <span lang="vi" className="font-medium">{dropped.map((e) => editionById.get(e)?.short ?? e).join(", ")}</span>.{" "}
                 <SiteLink to="account/" className="underline underline-offset-3">{t("Download them", "Tải về")}</SiteLink>
               </p>
             )}
             {lines.length === 0 ? (
-              <div className="ds-fade rounded-2xl border border-dashed bg-card/70 p-8 text-center backdrop-blur">
-                <p className="text-[16px] font-semibold">{t("The cart is empty", "Giỏ đang trống")}</p>
-                <p className="mx-auto mt-1.5 max-w-[30em] text-[14px] text-muted-foreground">{t("Add provinces from the shop, or pick a pack for every province above.", "Thêm tỉnh từ trang Di sản, hoặc chọn một gói cho mọi tỉnh ở trên.")}</p>
-                <SiteLink to="heritage/#provinces" className="ds-press mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/85">
+              <div className={cn(CARD, "ds-fade px-6 py-14 text-center")}>
+                <p className="text-[22px] font-bold tracking-[-.5px]">{t("The cart is empty", "Giỏ đang trống")}</p>
+                <p className="mx-auto mt-1.5 max-w-[34em] text-[15px] text-muted-foreground">{t("Add provinces from the shop, or pick a pack for every province above.", "Thêm tỉnh từ trang Di sản, hoặc chọn một gói cho mọi tỉnh ở trên.")}</p>
+                <SiteLink to="heritage/#provinces" className={cn(PILL_INK, "ds-press mt-5")}>
                   {t("Pick provinces", "Chọn tỉnh")} <ArrowRightIcon className="size-4" aria-hidden="true" />
                 </SiteLink>
               </div>
@@ -220,9 +207,9 @@ function Pay() {
                 {lines.map((l, i) => {
                   const e = l.edition ? editionById.get(l.edition) : undefined
                   return (
-                    <li key={l.edition ?? l.tier.id} className="ds-rise flex items-center gap-4 rounded-2xl border bg-card/85 p-3 pr-4 backdrop-blur" style={{ "--i": i } as React.CSSProperties}>
-                      {e ? <img src={coverSrc(e)} alt="" width={64} height={64} className="size-16 shrink-0 rounded-xl bg-muted/40 object-cover" />
-                        : <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-xl border border-gold/60 bg-gold/[.08] font-mono text-[18px] font-bold text-gold">{EDITIONS.length}</span>}
+                    <li key={l.edition ?? l.tier.id} className={cn(CARD, "ds-rise flex items-center gap-4 p-3 pr-4 max-sm:gap-3")} style={{ "--i": i } as React.CSSProperties}>
+                      {e ? <img src={coverSrc(e)} alt="" width={64} height={64} className="size-16 shrink-0 rounded-[17px] bg-well object-cover" />
+                        : <span aria-hidden="true" className="flex size-16 shrink-0 items-center justify-center rounded-[17px] bg-well text-[20px] font-bold tabular-nums">{EDITIONS.length}</span>}
                       <div className="min-w-0 flex-1">
                         <p lang={e ? "vi" : undefined} className="truncate text-[15.5px] font-semibold">{e ? e.name : t(`Every province: ${EDITIONS.length} today, and those to come`, `Mọi tỉnh: ${EDITIONS.length} tỉnh hiện có và các tỉnh ra sau`)}</p>
                         <p className="text-[12.5px] text-muted-foreground">
@@ -232,7 +219,7 @@ function Pay() {
                       <span className="shrink-0 text-[15px] font-semibold tabular-nums">{vnd(l.price)}</span>
                       {e && (
                         <button type="button" onClick={() => cart.remove(e.id)} aria-label={t(`Take ${e.short} out`, `Bỏ ${e.short} khỏi giỏ`)}
-                          className="ds-press -mr-1 inline-flex size-8 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground">
+                          className="ds-press -mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
                           <XIcon className="size-4" aria-hidden="true" />
                         </button>
                       )}
@@ -242,29 +229,29 @@ function Pay() {
               </ul>
             )}
             {lines.length > 0 && !c.all && (
-              <SiteLink to="heritage/#provinces" className="inline-flex w-fit items-center gap-1.5 text-[13.5px] text-muted-foreground underline underline-offset-3 hover:text-foreground">
+              <SiteLink to="heritage/#provinces" className={cn(PILL, "w-fit bg-card hover:bg-card/60")}>
                 {t("Add another province", "Thêm tỉnh khác")}
               </SiteLink>
             )}
           </section>
 
-          <form onSubmit={start} className="ds-ring grid gap-5 rounded-2xl border bg-card p-6 lg:sticky lg:top-20">
+          <form onSubmit={start} className={cn(TRAY, "lg:sticky lg:top-20")}><div className={cn(CARD, "grid gap-5 p-6")}>
             <div>
-              <span className="text-[13px] text-muted-foreground">{c.all ? t("One pack", "Một gói") : t(`${n} ${n === 1 ? "province" : "provinces"}`, `${n} tỉnh`)}</span>
+              <span className="text-[13.5px] font-semibold text-muted-foreground">{c.all ? t("One pack", "Một gói") : t(`${n} ${n === 1 ? "province" : "provinces"}`, `${n} tỉnh`)}</span>
               <div className="mt-1 flex items-baseline gap-2">
-                <span key={sum} className={`ds-b${n % 2} inline-block text-[34px] leading-none font-bold tracking-tight tabular-nums`}>{vnd(sum)}</span>
-                {lang === "en" && lines.length > 0 && <span className="font-mono text-[12px] text-muted-foreground">≈ US${lines.reduce((x, l) => x + (USD[l.tier.id] ?? 0), 0)}</span>}
+                <span key={sum} className={`ds-b${n % 2} inline-block text-[40px] leading-none font-bold tracking-tight tabular-nums`}>{vnd(sum)}</span>
+                {lang === "en" && lines.length > 0 && <span className="text-[13px] text-muted-foreground">≈ US${lines.reduce((x, l) => x + (USD[l.tier.id] ?? 0), 0)}</span>}
               </div>
               <Nudge sum={sum} n={n} all={Boolean(c.all)} onPick={pickAll} />
             </div>
             <ul className="grid gap-1.5 text-[13.5px]">
               {[t("SVG and transparent PNG, with React components", "SVG, PNG nền trong suốt, kèm component React"),
                 t("The license is in every zip", "Giấy phép nằm trong mỗi file zip"),
-                t("One payment for the whole cart", "Thanh toán một lần cho cả giỏ")].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />{x}</li>)}
+                t("One payment for the whole cart", "Thanh toán một lần cho cả giỏ")].map((x) => <li key={x} className="flex gap-2"><CheckIcon className="mt-0.5 size-4 shrink-0" aria-hidden="true" />{x}</li>)}
             </ul>
             {me?.user ? (
-              <p className="flex items-center gap-2 rounded-lg border px-3 py-2 text-[13px] text-muted-foreground">
-                <CheckIcon className="size-4 shrink-0 text-gold" aria-hidden="true" />
+              <p className="flex items-center gap-2 rounded-[14px] bg-well px-3.5 py-2.5 text-[13.5px] text-muted-foreground">
+                <CheckIcon className="size-4 shrink-0" aria-hidden="true" />
                 <span>{t("Kept in your account", "Đơn được lưu vào tài khoản")} <b className="font-medium text-foreground">{me.user.email || me.user.name}</b></span>
               </p>
             ) : me && me.providers.length > 0 ? (
@@ -277,8 +264,8 @@ function Pay() {
             <BuyerFields id="ds" value={who} onChange={(b) => { setWho(b); setBadField(null); setError("") }} invalid={badField} />
             <PayMethodPicker value={method} onChange={(m) => { setMethod(m); setError("") }} polar={polar} />
             <PayMethodNote method={method} />
-            {error && <p id="ds-err" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 px-3 py-2 text-[13.5px]">{error}</p>}
-            <button disabled={busy || !lines.length} className="ds-press ds-shine flex h-11 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-primary-foreground hover:bg-primary/85 disabled:opacity-50">
+            {error && <p id="ds-err" role="alert" className={ALERT}>{error}</p>}
+            <button disabled={busy || !lines.length} className={cn(PILL_INK, "ds-press ds-shine")}>
               {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : null}
               {method === "polar" ? t("Continue to Polar", "Tiếp tục với Polar") : t("Show the QR code", "Hiện mã QR")} <ArrowRightIcon className="size-4" aria-hidden="true" />
             </button>
@@ -287,13 +274,13 @@ function Pay() {
                 <>Không theo giấy phép MIT: mỗi gói cho một phạm vi dùng riêng. Xem <SiteLink to="license/" className="underline underline-offset-2">giấy phép</SiteLink>.</>)}
             </p>
             {earlier && (
-              <p className="border-t pt-4 text-[13px] text-muted-foreground">
+              <p className="rounded-[14px] bg-well px-3.5 py-3 text-[13px] text-muted-foreground">
                 {t("You paid for ", "Bạn đã trả tiền đơn ")}<span className="font-mono">{earlier.st.code}</span>
                 {t(" on this browser before. ", " trên trình duyệt này. ")}
                 <a href={`${href(lang, "heritage/pay/")}?code=${earlier.code}&t=${earlier.token}`} className="text-foreground underline underline-offset-3">{t("Open its downloads", "Mở trang tải của đơn đó")}</a>
               </p>
             )}
-          </form>
+          </div></form>
         </div>
       ))}
     </main>
@@ -308,7 +295,7 @@ function Nudge({ sum, n, all, onPick }: { sum: number; n: number; all: boolean; 
   if (all || !commercial || n < 3) return null
   const gap = commercial.price - sum
   return (
-    <p className="ds-fade mt-3 rounded-lg border border-gold/50 bg-gold/[.06] px-3 py-2 text-[13px] leading-relaxed">
+    <p className="ds-fade mt-3 rounded-[14px] bg-well px-3.5 py-2.5 text-[13.5px] leading-relaxed">
       {gap > 0 ? t(`${vnd(gap)} more is ${tierName(lang, commercial)}: every province, for work too. `, `Thêm ${vnd(gap)} là có gói ${tierName(lang, commercial)}: mọi tỉnh, dùng cả cho việc thương mại. `)
         : t(`That is more than ${tierName(lang, commercial)} (${vnd(commercial.price)}), which has every province and allows work use. `, `Đã quá giá gói ${tierName(lang, commercial)} (${vnd(commercial.price)}): có mọi tỉnh và dùng được cho việc thương mại. `)}
       <button type="button" onClick={() => onPick(commercial.id)} className="font-medium underline underline-offset-3">{t("Switch", "Đổi sang gói này")}</button>
@@ -322,32 +309,31 @@ function Downloads({ st, k }: { st: HeritageStatus; k: Key }) {
   const tier = TIERS.find((x) => x.id === st.tier)
   const packs = st.packs ?? []
   return (
-    <div className="mt-8 grid max-w-[40em] gap-5">
-      <p className="ds-pop flex items-start gap-2.5 rounded-xl border border-gold/60 bg-gold/[.06] px-4 py-3.5 text-[14.5px] leading-relaxed">
-        <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden="true" />
+    <div className={cn(TRAY, "mt-[26px] grid gap-2")}>
+      <p className={cn(NOTICE, CARD, "ds-pop px-5 py-5")}>
+        <CheckCircle2Icon className="mt-0.5 size-5 shrink-0" aria-hidden="true" />
         <span>
           {t(`${vnd(st.paid)} arrived for ${st.code}${tier ? ` (${tierName(lang, tier)})` : ""}. Thank you. Download below; the license is in each zip.`,
             `Đơn ${st.code}${tier ? ` (gói ${tierName(lang, tier)})` : ""} đã nhận ${vnd(st.paid)}. Cảm ơn bạn. Tải file ở dưới; giấy phép nằm trong mỗi file zip.`)}
         </span>
       </p>
-      <ul className="grid gap-px overflow-hidden rounded-xl border bg-border">
+      <ul className={cn(CARD, "grid gap-1 p-2")}>
         {packs.map((p, i) => (
-          <li key={p.id} className="ds-rise flex items-center justify-between gap-3 bg-card px-4 py-2.5" style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
+          <li key={p.id} className="ds-rise flex items-center justify-between gap-3 rounded-[19px] py-1.5 pr-1.5 pl-4 odd:bg-well" style={{ "--i": Math.min(i, 12) } as React.CSSProperties}>
             <span className="min-w-0">
-              <span lang="vi" className="font-medium">{p.name}</span>
-              <span className="ml-2 font-mono text-[11.5px] text-muted-foreground">v{p.version}</span>
+              <span lang="vi" className="font-semibold">{p.name}</span>
+              <span className="ml-2 text-[13px] tabular-nums text-muted-foreground">v{p.version}</span>
             </span>
-            <a href={zipUrl(k.code, k.token, p.id)} download
-              className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border bg-background px-3 text-[13px] font-medium transition-colors hover:border-gold">
-              <DownloadIcon className="size-3.5" aria-hidden="true" /> {t("Zip", "Tải zip")}
+            <a href={zipUrl(k.code, k.token, p.id)} download className={cn(PILL, "shrink-0")}>
+              <DownloadIcon aria-hidden="true" /> {t("Zip", "Tải zip")}
             </a>
           </li>
         ))}
       </ul>
-      {tier && tier !== personalTier && <p className="text-[13px] text-muted-foreground">{t("New provinces appear in this list when they come out. Come back with the same link.", "Tỉnh mới ra sẽ hiện thêm trong danh sách này. Quay lại bằng đúng link này.")}</p>}
-      <KeepLink code={k.code} token={k.token} path="heritage/pay/"
+      {tier && tier !== personalTier && <p className="px-4 py-1.5 text-[13.5px] text-muted-foreground">{t("New provinces appear in this list when they come out. Come back with the same link.", "Tỉnh mới ra sẽ hiện thêm trong danh sách này. Quay lại bằng đúng link này.")}</p>}
+      <div className={cn(CARD, "p-2")}><KeepLink code={k.code} token={k.token} path="heritage/pay/"
         note={t("This link is your key to the files: save it to download them again later, on any device. No email is sent with it.",
-          "Link này là chìa khoá tải file: lưu lại để tải lại về sau, trên máy nào cũng được. Không có email nào gửi kèm link này.")} />
+          "Link này là chìa khoá tải file: lưu lại để tải lại về sau, trên máy nào cũng được. Không có email nào gửi kèm link này.")} /></div>
     </div>
   )
 }

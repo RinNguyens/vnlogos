@@ -47,7 +47,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   const t = tFor(langOf(pathname))
   const lang = LANG_TAG[langOf(pathname)]
   return (
-    <html lang={lang} className="dark" style={{ colorScheme: "dark" }} suppressHydrationWarning>
+    <html lang={lang} style={{ colorScheme: "light" }} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {/* minkview: page views, visits and page-load speed, first party, nothing stored in the browser (see /privacy/) */}

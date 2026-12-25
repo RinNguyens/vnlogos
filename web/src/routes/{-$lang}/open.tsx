@@ -10,7 +10,7 @@ import { useEffect, useState, type ReactNode } from "react"
 import { BracesIcon } from "lucide-react"
 import SNAPSHOT from "@/content/pulse.json"
 import { DayChart, ddmm, type Point } from "@/components/home/pulse"
-import { FRAME } from "@/components/logo/parts"
+import { CARD, NOTE, PAGE, PILL, PageTop, SectionTop, TRAY } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
 import { site } from "@/lib/data"
 import { useLang, useT, type Lang, tFor, toLang, LOCALE } from "@/lib/i18n"
@@ -95,25 +95,21 @@ function OpenNumbers() {
   const range = data.from && data.to ? `${ddmm(data.from)} – ${ddmm(data.to)}` : ""
 
   return (
-    <main id="main" className={FRAME}>
-      <section aria-labelledby="h-open" className="px-5 pt-14 pb-10 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("Open numbers", "Số liệu mở")}</span>
-        <h1 id="h-open" className="mt-3 max-w-[16em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
-          {t("How much vnlogos is used, in public", "vnlogos được dùng bao nhiêu, công khai")}
-        </h1>
-        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
-          {t("Views and downloads on vnlogos.com, files fetched through jsDelivr, installs from npm and PyPI, and GitHub stars. Daily totals for the last 30 full days (UTC), updated every day. Each number says where it comes from.",
-            "Lượt xem và lượt tải trên vnlogos.com, file tải qua jsDelivr, lượt cài từ npm và PyPI, và số sao GitHub. Tổng theo ngày của 30 ngày trọn gần nhất (giờ UTC), cập nhật mỗi ngày. Mỗi con số ghi rõ nguồn.")}
-        </p>
-        <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-muted-foreground" aria-live="polite">
-          <Status state={state} data={data} lang={lang} />
-          <a href="/api/open.json" className="inline-flex items-center gap-1.5 underline underline-offset-2 hover:text-foreground"><BracesIcon className="size-3.5" aria-hidden="true" />/api/open.json</a>
-        </p>
-      </section>
+    <main id="main" className={PAGE}>
+      <PageTop
+        id="h-open" label={t("Open numbers", "Số liệu mở")}
+        title={t("How much vnlogos is used, in public", "vnlogos được dùng bao nhiêu, công khai")}
+        lead={t("Views and downloads on vnlogos.com, files fetched through jsDelivr, installs from npm and PyPI, and GitHub stars. Daily totals for the last 30 full days (UTC), updated every day. Each number says where it comes from.",
+          "Lượt xem và lượt tải trên vnlogos.com, file tải qua jsDelivr, lượt cài từ npm và PyPI, và số sao GitHub. Tổng theo ngày của 30 ngày trọn gần nhất (giờ UTC), cập nhật mỗi ngày. Mỗi con số ghi rõ nguồn.")}
+        actions={<div className="flex flex-wrap items-center gap-x-4 gap-y-2" aria-live="polite">
+          <a href="/api/open.json" className={PILL}><BracesIcon aria-hidden="true" />/api/open.json</a>
+          <span className={NOTE}><Status state={state} data={data} lang={lang} /></span>
+        </div>}
+      />
 
-      <section aria-labelledby="h-packages" className="border-t px-5 py-10 sm:px-8 lg:px-12">
-        <h2 id="h-packages" className="text-xl font-semibold tracking-tight">{t("Packages and repository", "Gói và kho mã")}</h2>
-        <div className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-[14px] border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-labelledby="h-packages">
+        <SectionTop id="h-packages" title={t("Packages and repository", "Gói và kho mã")} />
+        <div className={cn(TRAY, "grid gap-2 sm:grid-cols-2 lg:grid-cols-4")}>
           <Tile name={t("npm downloads", "Lượt tải npm")} source={<a href="https://www.npmjs.com/package/vnlogos" className="underline underline-offset-2 hover:text-foreground">api.npmjs.org</a>}
             rows={[[t("Last 7 days", "7 ngày qua"), fmt(data.npm?.week)], [t("Last 30 days", "30 ngày qua"), fmt(data.npm?.month)]]}
             note={data.npm?.through ? `${t("through", "đến hết")} ${ddmm(data.npm.through)}` : undefined} />
@@ -127,12 +123,9 @@ function OpenNumbers() {
         </div>
       </section>
 
-      <section aria-labelledby="h-days" className="border-t px-5 py-10 sm:px-8 lg:px-12">
-        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 id="h-days" className="text-xl font-semibold tracking-tight">{t("Day by day", "Từng ngày")}</h2>
-          {range && <span className="font-mono text-[11.5px] text-muted-foreground">{range} · UTC</span>}
-        </div>
-        <div className="mt-5 grid gap-3 lg:grid-cols-2">
+      <section aria-labelledby="h-days">
+        <SectionTop id="h-days" label={range ? `${range} · UTC` : undefined} title={t("Day by day", "Từng ngày")} />
+        <div className={cn(TRAY, "grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-2")}>
           {KEYS.map((k) => {
             const points: Point[] = data.daily.map((r) => ({ d: r.d, n: r[k] }))
             const counted = points.filter((p) => p.n != null) as { d: string; n: number }[]
@@ -141,17 +134,17 @@ function OpenNumbers() {
             const w = words[k]
             const late = counted.length > 0 && counted.at(-1)!.d !== data.to ? counted.at(-1)!.d : null
             return (
-              <article key={k} aria-labelledby={`h-${k}`} className="min-w-0 overflow-hidden rounded-[14px] border bg-panel p-4.5 sm:p-5">
+              <article key={k} aria-labelledby={`h-${k}`} className={cn(CARD, "min-w-0 overflow-hidden p-6 max-sm:p-4.5")}>
                 <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
                   <div className="min-w-0">
-                    <h3 id={`h-${k}`} className="text-[15px] font-semibold">{w.name}</h3>
-                    <p className="mt-0.5 font-mono text-[11.5px] leading-snug text-muted-foreground">
+                    <h3 id={`h-${k}`} className="text-base leading-6 font-bold">{w.name}</h3>
+                    <p className="text-[13px] leading-[19px] text-muted-foreground">
                       {w.source}{late ? ` · ${t("through", "đến hết")} ${ddmm(late)}` : ""}
                     </p>
                   </div>
                   <div className="sm:text-right">
-                    <div className="text-[26px] leading-tight font-bold tracking-[-0.03em] text-gold tabular-nums">{counted.length ? fmt(w.avg ? avg : total) : "–"}</div>
-                    <div className="text-[12px] text-muted-foreground">
+                    <div className="text-[30px] leading-9 font-bold tracking-[-1px] tabular-nums">{counted.length ? fmt(w.avg ? avg : total) : "–"}</div>
+                    <div className="text-[13px] leading-[19px] text-muted-foreground">
                       {w.avg ? t(`a day on average, ${counted.length} days`, `trung bình mỗi ngày, ${counted.length} ngày`) : t(`in ${counted.length} days`, `trong ${counted.length} ngày`)}
                     </div>
                   </div>
@@ -161,15 +154,15 @@ function OpenNumbers() {
             )
           })}
         </div>
-        <p className="mt-4 max-w-[40em] text-sm text-muted-foreground">
+        <p className={cn(NOTE, "mt-4 max-w-[68em] px-3.5")}>
           {t("Unique IPs are Cloudflare's count of different IP addresses that reached vnlogos.com each day. They are not people: one person can come from several addresses, many people can share one, and bots count too. That is why the card shows a daily average rather than a 30-day sum.",
             "IP duy nhất là số địa chỉ IP khác nhau mà Cloudflare thấy truy cập vnlogos.com mỗi ngày. Đó không phải số người: một người có thể dùng nhiều địa chỉ, nhiều người có thể chung một địa chỉ, và bot cũng được tính. Vì vậy thẻ này ghi trung bình mỗi ngày thay vì cộng 30 ngày.")}
         </p>
       </section>
 
-      <section aria-labelledby="h-how" className="border-t px-5 py-10 sm:px-8 lg:px-12">
-        <h2 id="h-how" className="text-xl font-semibold tracking-tight">{t("What is counted, and what is not", "Đếm gì, và không đếm gì")}</h2>
-        <ul className="mt-4 max-w-[48em] list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-muted-foreground marker:text-gold">
+      <section aria-labelledby="h-how">
+        <SectionTop id="h-how" title={t("What is counted, and what is not", "Đếm gì, và không đếm gì")} />
+        <ul className={cn(TRAY, "grid gap-2 text-[15px] leading-[23px] md:grid-cols-2 [&>li]:rounded-[27px] [&>li]:bg-card [&>li]:p-6 max-sm:[&>li]:p-5")}>
           <li>{t("Only totals per day are published, and the countries with a rough shade from fewer to more visits, without their numbers: no pages, logos, referrers or IP addresses.", "Chỉ công bố tổng theo ngày, và các quốc gia với độ đậm nhạt ước chừng theo lượt xem, không kèm con số: không có trang, logo, trang giới thiệu hay địa chỉ IP.")}</li>
           <li>{t("Page views, copies and downloads come from the site's own counter, which keeps no cookie and no IP address.", "Lượt xem, lượt copy và lượt tải đến từ bộ đếm riêng của website, không dùng cookie và không giữ địa chỉ IP.")}{" "}
             <SiteLink to="privacy/#counting" className="underline underline-offset-2 hover:text-foreground">{t("What the counter records", "Bộ đếm ghi những gì")}</SiteLink></li>
@@ -185,7 +178,7 @@ function Status({ state, data, lang }: { state: "loading" | "live" | "failed"; d
   const t = tFor(lang)
   // Written out by hand, so the prerendered page and the browser agree whatever the locale.
   const at = `${data.generated.slice(11, 16)}, ${ddmm(data.generated.slice(0, 10))}`
-  if (data.sample) return <span className="rounded-full border border-gold/40 px-2 py-0.5 text-gold">{t("Made-up numbers from wrangler dev", "Số bịa khi chạy wrangler dev")}</span>
+  if (data.sample) return <span className="rounded-full bg-muted px-3 py-1 font-semibold text-foreground">{t("Made-up numbers from wrangler dev", "Số bịa khi chạy wrangler dev")}</span>
   if (state === "live") return <span>{t("Updated", "Cập nhật")} {at} UTC</span>
   return (
     <span className={cn(state === "failed" && "text-foreground")}>
@@ -197,16 +190,16 @@ function Status({ state, data, lang }: { state: "loading" | "live" | "failed"; d
 
 function Tile({ name, source, rows, note, big = false }: { name: string; source: ReactNode; rows: [string, string][]; note?: string; big?: boolean }) {
   return (
-    <div className="flex min-w-0 flex-col gap-3 bg-background p-4.5">
+    <div className={cn(CARD, "flex min-w-0 flex-col gap-5 p-6 max-sm:p-5")}>
       <div>
-        <h3 className="text-[14px] font-semibold">{name}</h3>
-        <p className="mt-0.5 font-mono text-[11.5px] text-muted-foreground">{source}{note ? ` · ${note}` : ""}</p>
+        <h3 className="text-base leading-6 font-bold">{name}</h3>
+        <p className="text-[13px] leading-[19px] text-muted-foreground">{source}{note ? ` · ${note}` : ""}</p>
       </div>
       <dl className="mt-auto grid gap-1.5">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-baseline justify-between gap-3">
-            <dt className="text-[13px] text-muted-foreground">{label}</dt>
-            <dd className={cn("font-bold tracking-[-0.02em] tabular-nums", big ? "text-[30px] leading-tight text-gold" : "text-[19px]")}>{value}</dd>
+            <dt className="text-[14px] text-muted-foreground">{label}</dt>
+            <dd className={cn("font-bold tabular-nums", big ? "text-[34px] leading-10 tracking-[-1px]" : "text-xl leading-7 tracking-[-.4px]")}>{value}</dd>
           </div>
         ))}
       </dl>

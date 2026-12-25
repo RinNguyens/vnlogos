@@ -1,131 +1,112 @@
-// The stats page's choropleth (Fig. 10, components/stats/geo.tsx) for the home page: the same map, ramp,
-// Southeast Asia inset, tooltip and list (the home page leaves the list out), in the page's language
-// and with no numbers. Its colours are
-// the stats page's (.sv2, styles/stats.css).
-import { useEffect, useMemo, useState } from "react"
+// The two cards of the "countries" section: the globe (globe.ts) with its Globe/Map switch, the name
+// of the country it points at and the key to the shades; and the list of every country with its flag.
+// A row turns the globe to its country.
+import { useEffect, useMemo, useRef, useState } from "react"
 import { flagOf } from "@/components/stats/flags"
-import { heatAt, MAP_H, MAP_W, SEA, worldMap } from "@/components/stats/world"
+import { FOCUS } from "@/components/logo/controls"
 import { LOCALE, useLang, useT } from "@/lib/i18n"
+import { useTheme } from "@/lib/theme"
+import { cn } from "@/lib/utils"
+import { shadeOf, startGlobe, type Globe, type Ink } from "./globe"
+import { reducedMotion } from "./section"
+import { useOnScreen } from "./motion"
 
 /** A country (ISO alpha-2) and its shade, 1 to 10. */
 export type Shade = { k: string; s: number }
 
-function Flag({ code, size = 22 }: { code: string; size?: number }) {
-  const src = flagOf(code), h = Math.round((size * 3) / 4)
-  if (!src) return <span className="shrink-0 rounded-[3px]" style={{ width: size, height: h, background: "var(--sv-soft)" }} aria-hidden />
-  return <img src={src} alt="" width={size} height={h} loading="lazy" className="shrink-0 rounded-[3px] object-cover shadow-[0_0_0_1px_rgb(23_20_15/.12)]" style={{ width: size, height: h }} />
+// The page's own greys: a country runs from mid grey to ink, one with no visit stays close to the sea.
+const INK: Record<"light" | "dark", Ink> = {
+  light: { sea: "#f1f1f1", line: "#e3e3e3", none: "#dcdcdc", edge: "#ffffff", low: [172, 172, 172], high: [23, 23, 23], mark: "#171717" },
+  dark: { sea: "#1f1f1f", line: "#303030", none: "#3d3d3d", edge: "#2a2a2a", low: [110, 110, 110], high: [245, 245, 245], mark: "#f5f5f5" },
+}
+const CARD = "relative min-h-0 min-w-0 overflow-hidden rounded-[26px] bg-card"
+
+function Flag({ code, className }: { code: string; className?: string }) {
+  const src = flagOf(code)
+  const box = cn("h-[15px] w-5 flex-none rounded-[3px] object-cover shadow-[0_0_0_1px_rgb(0_0_0/.12)]", className)
+  return src ? <img src={src} alt="" width={20} height={15} loading="lazy" decoding="async" className={box} /> : <span aria-hidden="true" className={cn(box, "bg-well")} />
 }
 
-function useWide() {
-  const [wide, setWide] = useState(false)
-  useEffect(() => {
-    const q = window.matchMedia("(min-width: 768px)")
-    const on = () => setWide(q.matches)
-    on()
-    q.addEventListener("change", on)
-    return () => q.removeEventListener("change", on)
-  }, [])
-  return wide
-}
-
-export default function CountriesMap({ rows, list: withList = true }: { rows: Shade[]; /** The list of every country beside the map. Off, the map stands alone and names a country when pointed at. */ list?: boolean }) {
+export default function CountriesMap({ rows }: { rows: Shade[] }) {
   const t = useT()
   const lang = useLang()
-  const map = useMemo(worldMap, [])
-  const [hi, setHi] = useState<string | null>(null)
-  const [zoom, setZoom] = useState<"world" | "sea">("world")
-  const by = useMemo(() => new Map(rows.map((r) => [r.k, r.s / 10])), [rows])
+  const theme = useTheme()
+  const [box, live] = useOnScreen<HTMLDivElement>("0px")
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const tip = useRef<HTMLDivElement>(null)
+  const globe = useRef<Globe | null>(null)
+  const first = useRef(theme)
+  const [flat, setFlat] = useState(false)
+  const [code, setCode] = useState<string | null>(null)
   const list = useMemo(() => {
     // Full names ("Hoa Kỳ", not "Mỹ"), but Hong Kong and Macao without "SAR China".
     const names = (style: "long" | "short") => new Intl.DisplayNames([LOCALE[lang]], { type: "region", style })
     const long = names("long"), short = names("short")
-    return rows.map((r) => ({ ...r, name: (r.k === "HK" || r.k === "MO" ? short : long).of(r.k) ?? r.k })).sort((a, b) => b.s - a.s || a.name.localeCompare(b.name, LOCALE[lang]))
+    return rows.map((r) => ({ ...r, name: (r.k === "HK" || r.k === "MO" ? short : long).of(r.k) ?? r.k }))
+      .sort((a, b) => b.s - a.s || a.name.localeCompare(b.name, LOCALE[lang]))
   }, [rows, lang])
-  const pick = hi ?? (by.has("VN") ? "VN" : rows[0].k)
-  const name = list.find((r) => r.k === pick)?.name
-  const at = map.at(pick)
-  // The zoom is a phone control: from md up the inset shows Southeast Asia, so the map stays whole.
-  const wide = useWide()
-  const sea = zoom === "sea" && !wide
-  const set = (k: string) => () => { if (by.has(k)) setHi(k) }
 
-  const paths = (inset: boolean) => map.countries.map((c, i) => {
-    const v = c.a2 ? by.get(c.a2) : undefined
-    const on = c.a2 === pick
-    return (
-      <path key={i} d={c.d} onMouseEnter={v && !inset ? set(c.a2!) : undefined} onClick={v ? set(c.a2!) : undefined}
-        style={{ fill: v ? heatAt(v) : "var(--sv-map-none)", stroke: on ? "var(--sv-ink)" : "var(--sv-surface)", strokeWidth: on ? 1.3 : 0.5, cursor: v ? "pointer" : "default" }}
-        vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-    )
-  })
-  const dots = (scale: number) => map.dots.filter((d) => by.has(d.a2)).map((d) => (
-    <circle key={d.a2} cx={d.x} cy={d.y} r={(5 + by.get(d.a2)! * 2) / scale} onMouseEnter={set(d.a2)} onClick={set(d.a2)}
-      style={{ fill: heatAt(by.get(d.a2)!), stroke: d.a2 === pick ? "var(--sv-ink)" : "var(--sv-surface)", cursor: "pointer" }} strokeWidth={1.6} vectorEffect="non-scaling-stroke" />
-  ))
-  const S = 2.2, IW = 214, IH = 156, IX = 14, IY = MAP_H - IH - 18
+  useEffect(() => {
+    if (!canvas.current) return
+    const g = startGlobe(canvas.current, {
+      shades: new Map(rows.map((r) => [r.k, r.s])), ink: INK[first.current], still: reducedMotion(),
+      // Called on every frame: the label is moved by hand, and React hears only of a new country.
+      onPick(p) {
+        const el = tip.current, w = canvas.current?.clientWidth ?? 0
+        if (el) {
+          el.style.opacity = p ? "1" : "0"
+          if (p) el.style.transform = `translate(${Math.max(el.offsetWidth / 2 + 8, Math.min(w - el.offsetWidth / 2 - 8, p.x)).toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%, calc(-100% - 14px))`
+        }
+        if (p) setCode(p.code)
+      },
+    })
+    globe.current = g
+    return () => { g.stop(); globe.current = null }
+  }, [rows])
+  useEffect(() => globe.current?.play(live), [live, rows])
+  useEffect(() => { first.current = theme; globe.current?.ink(INK[theme]) }, [theme])
 
+  const name = list.find((r) => r.k === code)?.name
+  const ink = INK[theme]
   return (
-    <div className={withList ? "sv2 grid items-stretch gap-4 lg:grid-cols-[minmax(0,1fr)_300px] 2xl:grid-cols-[minmax(0,1fr)_360px] 2xl:gap-6" : "sv2"} style={{ background: "none" }}>
-      <div className="grid min-w-0 content-start gap-3.5">
-        <div className="sv-seg flex w-full md:hidden" role="group" aria-label={t("Map area", "Vùng bản đồ")}>
-          {([["world", t("World", "Thế giới")], ["sea", t("Southeast Asia", "Đông Nam Á")]] as const).map(([k, l]) => (
-            <button key={k} type="button" className="!flex-1" aria-pressed={zoom === k} onClick={() => setZoom(k)}>{l}</button>
+    <div ref={box} className="grid h-full grid-rows-[minmax(0,1fr)_300px] gap-2 md:grid-cols-[minmax(0,1fr)_320px] md:grid-rows-1">
+      <div className={cn(CARD, "flex flex-col")}>
+        <div role="group" aria-label={t("View", "Kiểu xem")} className="m-2.5 flex gap-0.5 self-start rounded-[16px] bg-well p-1">
+          {[t("Globe", "Quả địa cầu"), t("Map", "Bản đồ")].map((label, i) => (
+            <button key={i} type="button" aria-pressed={flat === (i === 1)} onClick={() => { setFlat(i === 1); globe.current?.view(i === 1) }}
+              className={cn("h-9 rounded-[12px] px-3.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground dark:aria-pressed:bg-muted", FOCUS)}>{label}</button>
           ))}
         </div>
-        <div className="sv-rule relative overflow-hidden rounded-[18px] border px-1.5 pt-2.5 pb-2.5 sm:px-3.5 sm:pt-4.5 sm:pb-3" style={{ background: "var(--sv-surface)" }} onMouseLeave={() => setHi(null)}>
-          <svg viewBox={sea ? `${SEA.x} ${SEA.y} ${SEA.w} ${SEA.h}` : `0 0 ${MAP_W} ${MAP_H}`} className="block h-auto w-full" style={{ aspectRatio: `${MAP_W} / ${MAP_H}` }}
-            role="img" aria-label={t("World map of the countries vnlogos is used in", "Bản đồ thế giới các quốc gia đang dùng vnlogos")}>
-            <defs>
-              <pattern id="cm-grid" width={24} height={24} patternUnits="userSpaceOnUse"><circle cx={1} cy={1} r={0.9} fill="var(--sv-line)" /></pattern>
-              <clipPath id="cm-sea"><rect x={IX} y={IY} width={IW} height={IH} rx={12} /></clipPath>
-            </defs>
-            {!sea && <rect width={MAP_W} height={MAP_H} fill="url(#cm-grid)" />}
-            <g key={sea ? "sea" : "world"} className="sv-in">{paths(false)}</g>
-            {dots(sea ? 4.5 : 1)}
-            {!sea && (
-              <g className="hidden md:inline">
-                <rect x={IX} y={IY} width={IW} height={IH} rx={12} fill="var(--sv-surface)" stroke="var(--sv-line)" />
-                <g clipPath="url(#cm-sea)">
-                  <g transform={`translate(${IX + IW / 2 - (SEA.x + SEA.w / 2) * S} ${IY + IH / 2 + 6 - (SEA.y + SEA.h / 2) * S}) scale(${S})`}>{paths(true)}{dots(S)}</g>
-                </g>
-                <text x={IX + 10} y={IY + 16} fontSize={10} fill="var(--sv-ink-3)" stroke="var(--sv-surface)" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke" className="sv-mono uppercase">{t("Southeast Asia", "Đông Nam Á")}</text>
-              </g>
-            )}
-            {at && (
-              <g style={{ pointerEvents: "none" }}>
-                <circle cx={at.x} cy={at.y} r={sea ? 1 : 4} fill="none" stroke="var(--sv-ink)" strokeWidth={1.6} vectorEffect="non-scaling-stroke" className="sv-pulse" />
-                <circle cx={at.x} cy={at.y} r={sea ? 0.8 : 3.2} fill="var(--sv-ink)" stroke="var(--sv-surface)" strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
-              </g>
-            )}
-          </svg>
-          {at && !sea && (
-            <div className="pointer-events-none absolute hidden rounded-xl px-3 py-2.5 whitespace-nowrap shadow-[0_12px_28px_-14px_rgb(0_0_0/.55)] transition-[left,top] duration-300 md:block"
-              style={{ left: `${(at.x / MAP_W) * 100}%`, top: `${(at.y / MAP_H) * 100}%`, transform: `translate(${at.x > 760 ? "-88%" : at.x < 180 ? "-12%" : "-50%"}, calc(-100% - 14px))`, background: "var(--sv-tip)", color: "var(--sv-tip-ink)" }}>
-              <div className="sv-mono text-[10.5px] opacity-70">{pick}</div>
-              <div className="flex items-center gap-2 text-[15px] font-semibold"><Flag code={pick} size={24} />{name}</div>
-            </div>
-          )}
-          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-1.5 pt-3 text-xs" style={{ color: "var(--sv-ink-3)" }}>
-            <span className="flex flex-1 items-center gap-2.5 sm:flex-none">{t("fewer visits", "ít lượt")}<span className="h-2 flex-1 rounded-full sm:w-44 sm:flex-none" style={{ background: "linear-gradient(90deg, var(--sv-map-lo), var(--sv-map-mid) 45%, var(--sv-red) 80%, var(--sv-heat-hi))" }} />{t("more visits", "nhiều lượt")}</span>
-            <span className="hidden items-center gap-2 sm:flex"><span className="size-3 rounded-[3px]" style={{ background: "var(--sv-map-none)" }} />{t("no visits yet", "chưa có lượt xem")}</span>
+        <div className="relative min-h-0 flex-1">
+          <canvas ref={canvas} role="img" aria-label={t(`World map: vnlogos.com has been opened from ${rows.length} countries and territories`, `Bản đồ thế giới: vnlogos.com đã được mở từ ${rows.length} quốc gia và vùng lãnh thổ`)}
+            className={cn("absolute inset-0 size-full touch-pan-y select-none", flat ? "max-md:cursor-grab" : "cursor-grab", "data-grab:cursor-grabbing")} />
+          <div ref={tip} aria-hidden="true" className="pointer-events-none absolute top-0 left-0 flex items-center gap-2 rounded-[12px] bg-primary px-3 py-2 text-sm font-semibold whitespace-nowrap text-primary-foreground opacity-0 transition-opacity">
+            {code && <Flag code={code} />}{name}
           </div>
         </div>
-        <div className="flex items-center gap-2.5 rounded-xl px-3.5 py-3 md:hidden" style={{ background: "var(--sv-tip)", color: "var(--sv-tip-ink)" }} aria-live="polite">
-          <Flag code={pick} size={28} /><span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{name}</span><span className="sv-mono text-[10.5px] opacity-70">{pick}</span>
+        <div className="flex items-center gap-2.5 px-5 pt-2 pb-4 text-[12.5px] leading-[18px] font-medium text-muted-foreground">
+          {t("Fewer views", "Ít lượt xem")}
+          <span aria-hidden="true" className="h-2 max-w-40 flex-1 rounded-full" style={{ background: `linear-gradient(90deg, ${[1, 3, 5, 7, 10].map((s) => shadeOf(s, ink)).join(", ")})` }} />
+          {t("More views", "Nhiều lượt xem")}
         </div>
       </div>
-      {/* Every country; from lg up the list is as tall as the map and scrolls inside its card. */}
-      {withList && <div className="sv-card relative max-lg:h-[320px]">
-        <div className="sv-scroll absolute inset-2 grid content-start gap-0.5 overflow-y-auto overscroll-contain pr-1 sm:inset-3" tabIndex={0} role="group" aria-label={t("Where vnlogos is used", "Người dùng vnlogos đến từ đâu")}>
+      <div className={cn(CARD, "flex flex-col")}>
+        <p className="flex items-baseline gap-2.5 px-5 pt-4 pb-3">
+          <strong className="text-[32px] leading-10 font-bold tracking-[-0.8px]">{rows.length}</strong>
+          <span className="text-sm leading-5 font-medium text-muted-foreground">{t("countries and territories", "quốc gia và vùng lãnh thổ")}</span>
+        </p>
+        <ul className="hp-lands min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 pb-2" aria-label={t("Countries and territories", "Quốc gia và vùng lãnh thổ")}>
           {list.map((r) => (
-            <button key={r.k} type="button" onMouseEnter={set(r.k)} onClick={set(r.k)}
-              className="flex items-center gap-2.5 rounded-[10px] px-2.5 py-2.5 text-left transition-colors" style={{ background: r.k === pick ? "var(--sv-sunk)" : "transparent" }}>
-              <Flag code={r.k} /><span className="min-w-0 flex-1 truncate text-sm font-medium">{r.name}</span>
-              <span className="size-2.5 flex-none rounded-full" style={{ background: heatAt(r.s / 10) }} />
-            </button>
+            <li key={r.k}>
+              <button type="button" aria-pressed={r.k === code} onClick={() => globe.current?.focus(r.k)}
+                className={cn("flex h-10 w-full items-center gap-3 rounded-[14px] px-3 text-left text-sm font-medium transition-colors hover:bg-well aria-pressed:bg-well aria-pressed:font-semibold", FOCUS)}>
+                <Flag code={r.k} /><span className="min-w-0 flex-1 truncate">{r.name}</span>
+                <span aria-hidden="true" className="size-2.5 flex-none rounded-full" style={{ background: shadeOf(r.s, ink) }} />
+              </button>
+            </li>
           ))}
-        </div>
-      </div>}
+        </ul>
+      </div>
     </div>
   )
 }

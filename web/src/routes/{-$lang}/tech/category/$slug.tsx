@@ -2,18 +2,25 @@
 // search has a page for "framework logos svg" or "logo ngôn ngữ lập trình" and every tech logo page
 // a real parent in its breadcrumb. The home Logos browser (#logos?cat=Tech&sub=…) filters the same
 // groups in place.
+// Laid out like the catalogue at /logos/tech/: the search row, the logo size and every tech group down
+// the side (each a link to its page), the group's logos as tiles that open the logo dialog. The title
+// is the small label over the trays and the description sits under the tiles (components/logos/category.tsx).
+import { useMemo } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { FRAME, PageHead, SEC } from "@/components/logo/parts"
-import { LogoCard, LogoGrid } from "@/components/site/logo-card"
+import { FRAME } from "@/components/logo/parts"
+import { WEB3 } from "@/components/logos/catalog"
+import { CategoryShell } from "@/components/logos/category"
+import { TileGrid } from "@/components/logos/tiles"
+import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { REPO, SITE } from "@/lib/data"
 import { toLang, duo, tFor, useLang, useT, type Lang, type Duo } from "@/lib/i18n"
 import { breadcrumbLd, seo } from "@/lib/seo"
-import { TECH, techCatCount, techCatHref, techCatName, techCats, techs } from "@/lib/tech"
+import { cn } from "@/lib/utils"
+import { techCatCount, techCatHref, techCatName, techCats, techs } from "@/lib/tech"
 
 /** Fewer logos than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
 const THIN = 3
-const cats = (slug?: string) => `#logos?cat=${TECH}${slug ? `&sub=${slug}` : ""}`
 
 // What people type: "framework logos", "logo ngôn ngữ lập trình". A group missing here reads its name.
 const PHRASE: Record<Duo, Record<string, string>> = {
@@ -96,30 +103,18 @@ function TechCategoryPage() {
   const { name } = Route.useLoaderData()
   const t = useT()
   const lang = useLang()
-  const list = techs.filter((l) => l.categories.includes(slug))
-  const w = words(lang, slug, name, list)
+  const list = useMemo((): Entry[] => techs.filter((l) => l.categories.includes(slug)).map((e) => ({ kind: "tech", e })), [slug])
+  const w = words(lang, slug, name, list.map((x) => x.e))
   return (
-    <main id="main" className={FRAME}>
-      <PageHead back={cats(slug)} crumbs={[[`Logo${t("s", "")}`, "#logos"], [t("Tech", "Công nghệ"), cats()], [name, ""]]} title={w.h1} desc={w.desc} />
-      <section className="px-4 pb-12 sm:px-8 2xl:px-12 md:pb-16" aria-label={w.h1}>
-        <LogoGrid>{list.map((l) => <LogoCard key={l.id} entry={{ kind: "tech", e: l }} />)}</LogoGrid>
-        <p className="mt-[26px] rounded-xl border px-[18px] py-4 text-[13px] text-muted-foreground [&_a]:text-secondary-foreground [&_a]:underline [&_a]:underline-offset-3">
-          {t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. Missing one? <SiteLink to="request/">Ask for it</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
-            <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Thiếu logo nào? <SiteLink to="request/">Gửi yêu cầu</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
-        </p>
-      </section>
-      <section className={SEC} aria-labelledby="h-cats">
-        <h2 id="h-cats" className="mb-5 text-[clamp(24px,2.6vw,30px)] font-semibold tracking-[-0.03em]">{t("Other tech groups", "Nhóm công nghệ khác")}</h2>
-        <ul className="flex flex-wrap gap-2">
-          {techCats.filter((c) => c.slug !== slug).map((c) => (
-            <li key={c.slug}>
-              <SiteLink to={techCatHref(c.slug)} className="inline-flex h-8 items-center gap-1.5 rounded-full border px-3 text-[13px] text-secondary-foreground hover:border-foreground hover:text-foreground">
-                {techCatName(lang, c.slug)} <span className="font-mono text-[11.5px] text-muted-foreground">{techCatCount.get(c.slug)}</span>
-              </SiteLink>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <main id="main" className={cn(FRAME, "lib")}>
+      <CategoryShell
+        title={w.h1} intro={w.desc} here={slug === WEB3 ? WEB3 : "tech"} entries={list}
+        groups={techCats.filter((c) => c.slug !== WEB3).map((c) => ({ to: techCatHref(c.slug), label: techCatName(lang, c.slug), n: techCatCount.get(c.slug) ?? 0, current: c.slug === slug }))}
+        note={t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. Missing one? <SiteLink to="request/">Ask for it</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
+          <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Thiếu logo nào? <SiteLink to="request/">Gửi yêu cầu</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
+      >
+        {({ size, mono, keep }) => <TileGrid items={keep(list).map((entry) => ({ entry, note: name }))} size={size} mono={mono} />}
+      </CategoryShell>
     </main>
   )
 }

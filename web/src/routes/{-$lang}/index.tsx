@@ -1,33 +1,43 @@
-// Home, top to bottom. The hero (the drum, the install box and one rail of logos) opens the page;
-// a quick look at the library with its search; what the library holds past brand logos, the line
-// icons province by province and the ecosystems of the big groups; the MCP server and Agent Skills
-// for AI editors; where vnlogos is used and what builders said when it launched; and, after a lotus
-// divider, how to contribute, with the FAQ. Sections come in once as they are scrolled to and rest
-// their loops while off screen (components/home/section.tsx).
-import { AdSlot } from "@/components/site/ad-slot"
-import { useState } from "react"
+// Home, top to bottom, as the design lays it out. The hero: the headline, the install command and a
+// table of logos that steps along, with two strips of line icons and sponsors beside the page on a
+// wide screen. Why vnlogos, in six cells with the library's real counts. Two phone-like cards where
+// logos roll past in a real app. The ways to use a logo, in code and through MCP. The sponsors'
+// foil cards and the banner slot. Pricing, the countries it is used in, what people said at launch,
+// the FAQ. And the closing call, with a pit of small logos to play with.
+import { useMemo } from "react"
 import { createFileRoute } from "@tanstack/react-router"
-import { Browse } from "@/components/home/browse"
-import { Community } from "@/components/home/community"
-import { Contribute } from "@/components/home/contribute"
-import { Collections } from "@/components/home/collections"
-import { Ecosystems } from "@/components/home/ecosystems"
+import { Closing } from "@/components/home/closing"
+import { Countries } from "@/components/home/countries"
+import { Faq } from "@/components/home/faq"
 import { Hero } from "@/components/home/hero"
-import { Mcp } from "@/components/home/mcp"
-import { Places } from "@/components/home/places"
-import { MarginNotes, type MarginNote } from "@/components/site/margin-note"
-import { LotusDivider } from "@/components/sen/lotus-divider"
+import { TECH_IDS, homePicks } from "@/components/home/picks"
+import { Pricing } from "@/components/home/pricing"
+import { Quotes } from "@/components/home/quotes"
+import { RealApp } from "@/components/home/real-app"
+import { SideStrips } from "@/components/home/side-strips"
+import { Sponsors } from "@/components/home/sponsors"
+import { Ways } from "@/components/home/ways"
+import { Why } from "@/components/home/why"
+import { AdSlot } from "@/components/site/ad-slot"
 import { ALL, banks, brands, dishes, lineCount, techCount } from "@/lib/data"
 import { toLang, tFor } from "@/lib/i18n"
 import { seo, siteLd } from "@/lib/seo"
 
-// Hand-written hints in the margin, beside the parts of the page that do something when touched.
-// i18n
-const NOTES: MarginNote[] = [
-  { at: ".hm-drum", side: "right", arrow: "up", dy: 150, en: "tap the drum to sound it", vi: "gõ lên mặt trống xem" },
-]
+// The tech logos the page names that the library no longer has, as found the last time a page
+// rendered on the server said (the prerendered page carries it): kept for visits that come back to
+// the home page from another page, where the loader runs in the browser and cannot look.
+let known: string[] = []
 
 export const Route = createFileRoute("/{-$lang}/")({
+  // The page names a few tech logos by id (components/home/picks.ts) but does not carry the tech
+  // list, which is big. While the page is rendered on the server (the prerender), the ids are
+  // checked against the list, so a logo that left the library (data/removed.json) is not drawn.
+  // In the browser this branch, and the list with it, is not in the bundle.
+  loader: async () => {
+    if (!import.meta.env.SSR) return { gone: known, checked: false }
+    const { techById } = await import("@/lib/tech")
+    return { gone: TECH_IDS.filter((id) => !techById.has(id)), checked: true }
+  },
   head: ({ params }) => {
     const lang = toLang(params.lang)
     const t = tFor(lang)
@@ -42,22 +52,26 @@ export const Route = createFileRoute("/{-$lang}/")({
 })
 
 function Home() {
-  const [q, setQ] = useState("")
+  const { gone, checked } = Route.useLoaderData()
+  if (checked) known = gone
+  const picks = useMemo(() => homePicks(gone), [gone])
   return (
-    <main id="main" className="relative frame mx-auto max-w-frame min-[561px]:border-x">
-      <Hero />
-      <Browse q={q} setQ={setQ} />
-      <AdSlot place="home" />
-      <Collections />
-      <Places />
-      <Ecosystems />
-      <Mcp />
-      <Community />
-      <div className="flex justify-center px-4 pt-2 text-gold" aria-hidden="true">
-        <LotusDivider className="w-full max-w-[520px]" height={34} />
+    // Clipped sideways: the sponsors' snow and the corners of their tilted cards reach a little past the column.
+    <main id="main" className="hp relative overflow-x-clip pb-16 md:pb-[104px]">
+      <SideStrips />
+      <div className="relative mx-auto w-full max-w-[1144px] px-5">
+        <Hero picks={picks} />
+        <Why picks={picks} />
+        <RealApp picks={picks} />
+        <Ways />
+        <AdSlot place="home" className="mt-14 md:mt-24" />
+        <Sponsors />
+        <Pricing />
+        <Countries />
+        <Quotes />
+        <Faq />
+        <Closing picks={picks} />
       </div>
-      <Contribute />
-      <MarginNotes notes={NOTES} />
     </main>
   )
 }

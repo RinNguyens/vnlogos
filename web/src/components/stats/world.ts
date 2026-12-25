@@ -21,11 +21,11 @@ const ISO =
   "591PA598PG600PY604PE608PH616PL620PT624GW626TL630PR634QA642RO643RU646RW682SA686SN688RS694SL703SK704VN705SI706SO710ZA716ZW" +
   "724ES728SS729SD732EH740SR748SZ752SE756CH760SY762TJ764TH768TG780TT784AE788TN792TR795TM800UG804UA807MK818EG826GB834TZ840US" +
   "854BF858UY860UZ862VE887YE894ZM"
-const A2 = new Map<string, string>()
+export const A2 = new Map<string, string>()
 for (let i = 0; i < ISO.length; i += 5) A2.set(ISO.slice(i, i + 3), ISO.slice(i + 3, i + 5))
 
 /** Too small to draw at this scale: a dot at [longitude, latitude]. */
-const SMALL: Record<string, [number, number]> = {
+export const SMALL: Record<string, [number, number]> = {
   SG: [103.82, 1.35], HK: [114.17, 22.32], MO: [113.54, 22.19], BH: [50.56, 26.07], MT: [14.4, 35.9], MV: [73.5, 4.2],
   MU: [57.55, -20.2], AD: [1.52, 42.5], MC: [7.42, 43.74], LI: [9.55, 47.16], BB: [-59.6, 13.1], GU: [144.79, 13.44],
 }

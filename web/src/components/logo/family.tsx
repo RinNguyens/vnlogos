@@ -29,12 +29,12 @@ export function FamilyChip({ group, current }: { group: Group; current: string }
   const ids = groupIds(group).filter((id) => id !== current).slice(0, 5)
   return (
     <SiteLink to={groupHref(group)} title={t(`Every logo of the ${group.name} family`, `Mọi logo trong gia đình ${group.name}`)}
-      className="group/fam inline-flex h-9 max-w-full items-center gap-2.5 rounded-full border bg-card py-1 pr-2 pl-1.5 transition-colors outline-none hover:border-muted-foreground focus-visible:ring-3 focus-visible:ring-ring/50">
+      className="group/fam inline-flex h-9 max-w-full items-center gap-2.5 rounded-full bg-muted py-1 pr-2 pl-1.5 transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
       <span className="flex flex-none items-center" aria-hidden="true">
         {ids.map((id, i) => {
           const a = artOf(id)
           return (
-            <span key={id} className="-ml-2 grid size-6 place-items-center overflow-hidden rounded-[7px] shadow-[0_0_0_2px_var(--card)] transition-[margin] duration-300 first:ml-0 group-hover/fam:-ml-1 group-hover/fam:first:ml-0" style={{ zIndex: ids.length - i, background: a.bg }}>
+            <span key={id} className="-ml-2 grid size-6 place-items-center overflow-hidden rounded-[7px] shadow-[0_0_0_2px_var(--muted)] transition-[margin] duration-300 first:ml-0 group-hover/fam:-ml-1 group-hover/fam:first:ml-0" style={{ zIndex: ids.length - i, background: a.bg }}>
               <img src={a.thumb} alt="" width={24} height={24} loading="lazy" className={a.fit === "tile" ? "size-full" : a.fit === "icon" ? "size-4 object-contain" : "max-h-3 max-w-5 object-contain"} />
             </span>
           )
@@ -44,7 +44,7 @@ export function FamilyChip({ group, current }: { group: Group; current: string }
         <span className="font-mono text-[10.5px] tracking-[.08em] text-muted-foreground uppercase">Family</span>
         <span className="truncate font-medium text-foreground">{group.name}</span>
       </span>
-      <span className="flex-none rounded-full bg-secondary px-1.5 py-0.5 font-mono text-[11px] leading-none text-secondary-foreground">{memberCount(group) + 1}</span>
+      <span className="flex-none rounded-full bg-card px-1.5 py-0.5 font-mono text-[11px] leading-none text-secondary-foreground">{memberCount(group) + 1}</span>
       <ArrowRightIcon className="size-3.5 flex-none text-muted-foreground transition-transform group-hover/fam:translate-x-0.5 group-hover/fam:text-foreground" aria-hidden="true" />
     </SiteLink>
   )

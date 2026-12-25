@@ -1,23 +1,104 @@
 /* Styles for the text pages that Tailwind classes can't express (keyframes, masks, canvas). */
 
-/* Docs and the legal pages: HTML from the templates, inside .prose-vn. */
-.prose-vn.doc-prose > div > h2:first-child { margin-top: 0; }
-.prose-vn.doc-prose h2 { margin-top: 3rem; font-size: 1.5rem; scroll-margin-top: 0; } /* html already has scroll-padding-top */
-.prose-vn.doc-prose h2::before { content: ""; display: block; width: 28px; height: 2px; margin-bottom: 14px; border-radius: 2px; background: var(--gold); opacity: .7; }
-.prose-vn.doc-prose a { color: var(--foreground); text-decoration-color: color-mix(in srgb, var(--foreground) 30%, transparent); transition: text-decoration-color .15s; }
-.prose-vn.doc-prose a:hover { text-decoration-color: var(--gold); }
-.prose-vn.doc-prose td code, .prose-vn.doc-prose th code { white-space: nowrap; }
-.prose-vn.doc-prose .note {
-  margin: 1rem 0; padding: 0.75rem 1rem; border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
-  border-radius: calc(var(--radius) * 0.8);
-  background: color-mix(in srgb, var(--gold) 6%, var(--card)); font-size: 0.9rem;
+/* Docs and the text pages (components/text/prose.tsx). The words come as HTML from the templates,
+   each chunk in a .doc-html; code blocks sit between the chunks as components. One measure of about
+   74 characters for running text; tables and code keep the column. */
+.doc-prose { font-size: 15.5px; line-height: 26px; }
+.doc-prose > .doc-code { margin-top: 18px; }
+.doc-html :is(p, ul, ol, .note) { max-width: 74ch; }
+.doc-html p { margin: 18px 0 0; }
+.doc-html h2 { margin: 72px 0 0; font-size: 30px; line-height: 1.18; font-weight: 700; letter-spacing: -.7px; }
+.doc-prose > .doc-html:first-child > h2:first-child, .doc-prose > .doc-html:first-child > :first-child { margin-top: 0; }
+.doc-html h3 { margin: 44px 0 0; font-size: 23px; line-height: 30px; font-weight: 700; letter-spacing: -.4px; }
+.doc-html :is(b, strong) { font-weight: 700; }
+.doc-html a { color: var(--foreground); text-decoration: underline dotted; text-underline-offset: 3px; }
+.doc-html a:hover { text-decoration-style: solid; }
+.doc-html code, .doc-intro code { font-family: var(--font-mono); font-size: .84em; padding: 2px 6px; border-radius: 7px; background: var(--muted); overflow-wrap: anywhere; }
+.doc-html :is(h2, h3) code { font-size: .8em; }
+.doc-html kbd, .doc-intro kbd { font-family: var(--font-mono); font-size: .8em; padding: 2px 7px; border-radius: 7px; background: var(--card); box-shadow: 0 0 0 1px var(--input); }
+
+/* Docs: every topic opens like a page of its own, with the line that says where it is, a title the
+   size of the page's and a lead. A jump to a topic leaves its line in sight under the header. */
+.doc-leads .doc-html .doc-kicker { margin: 96px 0 0; max-width: none; font-size: 13.5px; line-height: 20px; font-weight: 600; color: var(--muted-foreground); }
+.doc-leads .doc-html h2 { margin: 4px 0 0; font-size: 46px; line-height: 1.1; letter-spacing: -1.4px; text-wrap: balance; scroll-margin-top: 28px; }
+.doc-leads .doc-html h2 + p { margin-top: 26px; font-size: 18px; line-height: 29px; color: var(--muted-foreground); }
+/* A topic that opens with code and no lead keeps the same gap under its title. */
+.doc-leads .doc-html:has(> h2:last-child) + .doc-code { margin-top: 26px; }
+/* The first topic's head is the page's own (the title and the intro), so its h2 is there for the
+   anchor, the outline and screen readers only; a jump to it goes to the top of the page. */
+.doc-leads .doc-prose > .doc-html:first-child > h2:first-child { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; scroll-margin-top: 400px; }
+
+/* A table is a tray: the column names on the ground, the rows one white card with hairlines. */
+.doc-html .table-wrap { margin: 18px 0 0; border-radius: 24px; background: var(--muted); padding: 5px; overflow-x: auto; scrollbar-width: thin; }
+.doc-html table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; line-height: 23px; }
+.doc-html th { text-align: left; padding: 6px 14px 10px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--muted-foreground); white-space: nowrap; }
+.doc-html td { padding: 11px 14px; background: var(--card); vertical-align: top; border-top: 1px solid var(--muted); }
+.doc-html tbody tr:first-child td { border-top: 0; }
+.doc-html tbody tr:first-child td:first-child { border-top-left-radius: 19px; }
+.doc-html tbody tr:first-child td:last-child { border-top-right-radius: 19px; }
+.doc-html tbody tr:last-child td:first-child { border-bottom-left-radius: 19px; }
+.doc-html tbody tr:last-child td:last-child { border-bottom-right-radius: 19px; }
+.doc-html td code { background: var(--well); white-space: nowrap; }
+/* In Docs the first column names the thing (a command, an option, a field), on one line. */
+.doc-leads .doc-html td:first-child { font-weight: 600; white-space: nowrap; }
+/* On a phone a table of two columns reads as a list: each row its name, then what it says, the
+   full width. The column names stay for screen readers. Wider tables keep their columns and scroll. */
+@media (max-width: 640px) {
+  .doc-html table:not(:has(th:nth-child(3))) :is(tbody, tr, td) { display: block; }
+  .doc-html table:not(:has(th:nth-child(3))) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc-html table:not(:has(th:nth-child(3))) tbody { border-radius: 19px; overflow: hidden; }
+  .doc-html table:not(:has(th:nth-child(3))) td { border-radius: 0 !important; }
+  .doc-html table:not(:has(th:nth-child(3))) td:first-child { padding-bottom: 0; }
+  .doc-html table:not(:has(th:nth-child(3))) td + td { border-top: 0; padding-top: 3px; }
+  .doc-html table:not(:has(th:nth-child(3))) td:empty { display: none; }
+  .doc-html table:not(:has(th:nth-child(3))) :is(td, td code) { white-space: normal; }
+  .doc-html table:has(th:nth-child(3)) { min-width: 30rem; }
 }
-.prose-vn.doc-prose kbd, .doc-intro kbd {
-  display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; padding: 0 0.35rem;
-  font: 500 0.78rem/1 var(--font-mono); color: var(--foreground);
-  border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 5px; background: var(--muted);
+
+/* A note is a quiet card with an "i" disc. */
+.doc-html .note { position: relative; margin: 18px 0 0; border-radius: 20px; background: var(--well); padding: 14px 18px 14px 48px; font-size: 14.5px; line-height: 23px; }
+.doc-html .note::before { content: "i"; position: absolute; left: 16px; top: 15px; width: 20px; height: 20px; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-size: 12.5px; line-height: 20px; font-weight: 700; text-align: center; }
+
+.doc-html ul, .doc-html ol { margin: 14px 0 0; padding: 0; list-style: none; }
+.doc-html li { position: relative; padding-left: 24px; margin-top: 8px; }
+.doc-html ul > li::before { content: ""; position: absolute; left: 7px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--muted-foreground); }
+.doc-html ol { counter-reset: doc-step; }
+.doc-html ol > li { counter-increment: doc-step; padding-left: 34px; }
+.doc-html ol > li::before { content: counter(doc-step); position: absolute; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--muted); font-size: 12.5px; line-height: 22px; font-weight: 700; text-align: center; }
+
+/* Under 861px the topics are a strip pinned under the header: a jump lands below it. */
+@media (max-width: 860px) {
+  .doc-html :is(h2, h3) { scroll-margin-top: 60px; }
+  .doc-html h2 { margin-top: 56px; font-size: 26px; }
+  .doc-html h3 { font-size: 21px; line-height: 28px; }
+  .doc-leads .doc-html .doc-kicker { margin-top: 72px; }
+  .doc-leads .doc-html h2 { margin-top: 4px; font-size: 34px; scroll-margin-top: 88px; }
 }
-.doc-intro code { font-family: var(--font-mono); font-size: 0.86em; }
+
+/* The docs' side list scrolls inside itself, quietly. */
+.doc-side-list { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; overscroll-behavior: contain; }
+@media (max-width: 860px) { .doc-side-list { scrollbar-width: none; } }
+
+/* What changes with a pick (the quick start's steps, the license's panel) rises into place. */
+.doc-rise { animation: doc-rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes doc-rise { from { opacity: 0; transform: translateY(12px); } }
+.lic-rise { animation: lic-rise .45s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes lic-rise { from { opacity: 0; transform: translateY(10px); } }
+/* The quick start's choices and the "go on" cards: a small lift, and the mark tips over. */
+.doc-pick img { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.doc-pick:hover img { transform: scale(1.15) rotate(-6deg); }
+.doc-go { transition: background-color .15s, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.doc-go:hover { background: var(--accent); transform: translateY(-2px); }
+/* License: the three choices lift, and the outer two pictures lean out. */
+.lic-pick { transition: background-color .2s, color .2s, transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.lic-pick[aria-pressed="false"]:hover { transform: translateY(-3px); }
+.lic-art > * { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
+.lic-pick:hover .lic-art > :nth-child(1) { transform: rotate(-8deg) translateY(-2px); }
+.lic-pick:hover .lic-art > :nth-child(3) { transform: rotate(8deg) translateY(-2px); }
+@media (prefers-reduced-motion: reduce) {
+  .doc-rise, .lic-rise { animation: none; }
+  .doc-pick:hover img, .doc-go:hover, .lic-pick[aria-pressed="false"]:hover, .lic-pick:hover .lic-art > * { transform: none; }
+}
 
 /* The request board: a gentle highlight for a request with votes. */
 .rq-votes-on { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, var(--border)); background: color-mix(in srgb, var(--gold) 8%, transparent); }

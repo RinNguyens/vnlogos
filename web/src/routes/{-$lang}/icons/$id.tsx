@@ -1,15 +1,16 @@
 // A page per line icon: /icons/<id>/, in the layout every logo page shares (components/logo/detail.tsx).
-// Preview at 24, 48 or 128 px on four grounds with the Customise panel (stroke colour, drop shadow)
-// under it, facts, the code to use it, the SVG source, PNG at fixed sizes and icons from the same place.
+// On the stage the icon at 24, 48 or 128 px on four grounds, with the Customise rows (stroke colour,
+// drop shadow) under it; beside it the facts, the code to use it, PNG at fixed sizes and the SVG
+// source; under both, icons from the same place.
 import { useState, type ReactNode } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { CopyIcon, DownloadIcon } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { CodeTabs } from "@/components/site/code"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { AboutPanel, DetailShell, HowToUse, MetaChip, MetaId, Near, Panel, PngExport, Rows, Stage } from "@/components/logo/detail"
-import { CanvasTools, Mini, Note, Seg, SideCta, SvgSource, copySvg, savePng, saveSvg, type Bg } from "@/components/logo/parts"
+import { DOTTED } from "@/components/logo/controls"
+import { dropArt } from "@/components/logo/copy-drop"
+import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Stage, type UsePane } from "@/components/logo/detail"
+import { cliPrints } from "@/components/logo/terminal"
+import { Mini, Note, Seg, SideCta, copySvg, savePng, saveSvg, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes } from "@/components/logo/frameworks"
 import { isTuned, lineGlyph, publicText, tuneJsx, tunePreview, tuneSvg } from "@/components/logo/svg"
 import { TunePanel, useTune } from "@/components/logo/tune"
@@ -68,7 +69,8 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
   const tuned = isTuned(T)
   // What Copy SVG, the downloads and the source panel give out.
   const out = tuneSvg(svg, T, l.id)
-  const copyNow = () => copySvg(t, l.name, Promise.resolve(out), `line:${l.id}`)
+  const copyNow = () => copySvg(t, l.name, Promise.resolve(out), `line:${l.id}`, true)
+  const drop = dropArt({ kind: "line", e: l })
   const download = (e: React.MouseEvent) => {
     if (!tuned) return count("download", `line:${l.id}`)
     e.preventDefault()
@@ -77,69 +79,50 @@ function IconPage({ l, svg }: { l: Line; svg: string }) {
 
   const provHref = l.region === "ca-nuoc" ? setPage(l.province) : provinceHref(l.province)
   const infoRows: [ReactNode, ReactNode][] = [
+    ["ID", <code className="font-mono text-[13px] font-medium">{l.id}</code>],
     l.region === "ca-nuoc"
       ? [t("Set", "Bộ"), <Mini to={setPage(l.province)}>{prov}</Mini>]
       : [t("Province", "Tỉnh, thành"), <Mini to={provinceHref(l.province)}>{prov}</Mini>],
     ...(l.region !== "ca-nuoc" && prov !== l.oldProvince ? [[t("Before 1 Jul 2025", "Trước 1/7/2025"), <Mini>{l.oldProvince}</Mini>] as [ReactNode, ReactNode]] : []),
     ...(l.place ? [[t("Place", "Địa danh"), <Mini lang="vi">{l.place}</Mini>] as [ReactNode, ReactNode]] : []),
     [t("Region", "Vùng"), <Mini>{REGION(lang)[l.region]}</Mini>],
-    [t("License", "Giấy phép"), <SiteLink to="license/" className="hover:underline hover:underline-offset-3">MIT</SiteLink>],
+    [t("Formats", "Định dạng"), "SVG, PNG"],
+    [t("License", "Giấy phép"), <SiteLink to="license/" className={DOTTED}>MIT</SiteLink>],
   ]
   const related: Entry[] = lines.filter((x) => x.province === l.province && x.id !== l.id).slice(0, 12).map((x) => ({ kind: "line", e: x }))
   // The PNG is the icon as it is set up here (colour, shadow), on a clear ground.
   const savePngAt = (n: number) => savePng({ text: out }, `${l.id}-${n}.png`, n, `line:${l.id}`)
   const glyph = (cls: string) => <span className={cn("lg-line", cls)} style={T.color ? { color: T.color } : undefined} dangerouslySetInnerHTML={{ __html: tunePreview(lineGlyph(svg), T, l.id) }} />
 
+  const panes: UsePane[] = [
+    { tab: "React", code: tuneJsx(`import { ${name} } from "@/components/logos/${file}";\n\n<${name} />\n<${name} size={32} color="#A8541F" />`, T) },
+    ...frameworkPanes(t, { add: `${l.id}${clash}`, name, own: [[], [["size", 32], ["color", "#A8541F"], ["strokeWidth", 1.5]]], pkg: ["LineIcon", [[["icon", l.id], ["size", 32]]]], tune: T }),
+    ...nativePanes(t, { view: "LineIcon", id: l.id, version: VERSION, tune: T, uses: [[], [["size", "dp", 32], ["strokeWidth", "float", 1.5], ["color", "color", "#A8541F"]]] }),
+    { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${file}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${file}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${file}</code>.`)} /> },
+    { tab: t("Package", "Gói npm"), mark: "npm", install: true, code: tuneJsx(`import { LineIcon } from "vnlogos/react";\nimport ${camel(l.id)} from "vnlogos/inline/lines/${l.id}";\n\n<LineIcon icon="${l.id}" />\n<LineIcon icon="${l.id}" size={32} color="#A8541F" />`, T) },
+    { tab: "HTML", code: `<img\n  src="${CDN}/logos/${l.logo.file}"\n  alt="${l.name}"\n  width="24" height="24"\n>`, note: <Note html={t("An <code>&lt;img&gt;</code> draws it black: images can't take <code>currentColor</code>. Paste the SVG inline to colour it.", "Thẻ <code>&lt;img&gt;</code> vẽ icon màu đen vì ảnh không nhận <code>currentColor</code>. Dán thẳng SVG để đổi màu.")} /> },
+  ]
+
   return (
     <DetailShell
       back={[[t("Icons", "Icon"), "icons/"], [prov, provHref]]}
       title={l.name} titleLang="vi" desc={descOf(lang, l)}
-      meta={<><MetaId>{l.id}</MetaId><MetaChip to={provHref}>{prov}</MetaChip></>}
-      actions={<>
-        <Button variant="outline" className="h-10 gap-2 px-3.5" onClick={copyNow}><CopyIcon />{t("Copy SVG", "Chép SVG")}</Button>
-        <Button asChild className="h-10 gap-2 px-4">
-          <a href={`/${src}`} download={`${l.id}.svg`} onClick={download}><DownloadIcon />{t("Download SVG", "Tải SVG")}</a>
-        </Button>
-      </>}
       stage={
-        <Stage id={`line:${l.id}`} brand="var(--primary)" bg={bg} setBg={setBg} brandLabel={t("Accent background", "Nền màu nhấn")} data={{ "data-size": size }}
-          tools={<CanvasTools name={l.name} id={`line:${l.id}`} svg={() => Promise.resolve(out)} cdnFile={l.logo.file} download={`/${src}`} downloadName={`${l.id}.svg`} onDownload={download} />}
-          foot={<>
-            <div className="flex items-center justify-between gap-2 border-t px-3 py-2.5">
-              <span className="font-mono text-[11px] text-muted-foreground">{t("Size", "Cỡ")}</span>
-              <Seg mono label={t("Size", "Cỡ")} options={[24, 48, 128].map((n) => [n as 24 | 48 | 128, String(n)])} value={size} onChange={setSize} />
-            </div>
-            <TunePanel T={T} set={setTune} />
-          </>}>
+        // The stage is shorter than a logo's: the Customise rows under it must stay in view with it.
+        <Stage brand="var(--primary)" bg={bg} setBg={setBg} brandLabel={t("Accent background", "Nền màu nhấn")} brandShort={t("Accent", "Màu nhấn")} data={{ "data-size": size }}
+          className="@min-[836px]:min-h-[clamp(300px,calc(100dvh-34rem),480px)]" note="24 × 24"
+          aside={<Seg bare mono size="lg" label={t("Size", "Cỡ")} options={[24, 48, 128].map((n) => [n as 24 | 48 | 128, String(n)])} value={size} onChange={setSize} />}
+          foot={<TunePanel T={T} set={setTune} />}>
           {glyph("")}
         </Stage>
       }
       side={<>
-        <Panel pad={false}><Rows rows={infoRows} /></Panel>
+        <InfoPanel rows={infoRows} />
+        <HowToUse id={`line:${l.id}`} art={drop} add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} panes={panes} printed={cliPrints(file, name)} compact />
+        <FilesTray id={`line:${l.id}`} art={drop} onSave={savePngAt} variant={tuned ? t("As set up here", "Theo chỉnh ở đây") : undefined}
+          svg={{ src, name: `${l.id}.svg`, text: out, onCopy: copyNow, onDownload: download }} />
         <SideCta title={t("Missing a place?", "Thiếu địa danh?")} text={t("Ask for an icon and we will draw it.", "Yêu cầu một icon, chúng tôi sẽ vẽ.")} link={t("Request an icon", "Gửi yêu cầu")} to="request/?kind=icon" />
       </>}>
-      <HowToUse add={`add ${l.id}${clash}`} cdn={`${CDN}/logos/${l.logo.file}`} />
-      <div className="lgx-reveal grid min-w-0 gap-3 xl:grid-cols-2">
-        <CodeTabs className="flex min-h-[260px] min-w-0 flex-col [&>pre]:flex-1 [&>pre]:whitespace-pre-wrap [&>pre]:[overflow-wrap:anywhere]" panes={[
-          { tab: "React", code: tuneJsx(`import { ${name} } from "@/components/logos/${file}";\n\n<${name} />\n<${name} size={32} color="#A8541F" />`, T) },
-          ...frameworkPanes(t, { add: `${l.id}${clash}`, name, own: [[], [["size", 32], ["color", "#A8541F"], ["strokeWidth", 1.5]]], pkg: ["LineIcon", [[["icon", l.id], ["size", 32]]]], tune: T }),
-          ...nativePanes(t, { view: "LineIcon", id: l.id, version: VERSION, tune: T, uses: [[], [["size", "dp", 32], ["strokeWidth", "float", 1.5], ["color", "color", "#A8541F"]]] }),
-          { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${file}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${file}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${file}</code>.`)} /> },
-          { tab: t("Package", "Gói npm"), code: tuneJsx(`import { LineIcon } from "vnlogos/react";\nimport ${camel(l.id)} from "vnlogos/inline/lines/${l.id}";\n\n<LineIcon icon="${l.id}" />\n<LineIcon icon="${l.id}" size={32} color="#A8541F" />`, T) },
-          { tab: "HTML", code: `<img src="${CDN}/logos/${l.logo.file}"\n     width="24" height="24" alt="${l.name}">`, note: <Note html={t("An <code>&lt;img&gt;</code> draws it black: images can't take <code>currentColor</code>. Paste the SVG inline to colour it.", "Thẻ <code>&lt;img&gt;</code> vẽ icon màu đen vì ảnh không nhận <code>currentColor</code>. Dán thẳng SVG để đổi màu.")} /> },
-        ]} />
-        <SvgSource id={`line:${l.id}`} src={src} text={out} onCopy={copyNow} onDownload={download} />
-      </div>
-      <Panel className="lgx-reveal" title={t("Export PNG", "Xuất PNG")} aside={tuned ? <span className="text-[12px] text-muted-foreground">{t("As set up here", "Theo chỉnh ở đây")}</span> : undefined}>
-        <PngExport onSave={savePngAt} preview={glyph("size-full [&_svg]:!size-full")} />
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 border-t pt-3.5">
-          <span className="mr-1 font-mono text-[11px] text-muted-foreground">{t("Files", "File")}</span>
-          <a href={`/${src}`} download={`${l.id}.svg`} onClick={download}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border bg-background px-2.5 text-[12.5px] transition-colors hover:bg-accent hover:text-foreground">
-            <DownloadIcon className="size-3.5" aria-hidden="true" />SVG
-          </a>
-        </div>
-      </Panel>
       <Near title={t(`More from ${prov}`, `Thêm icon ${prov}`)} more={l.region === "ca-nuoc" ? t("All icons", "Tất cả icon") : t(`All of ${prov}`, `Cả bộ ${prov}`)} to={provHref} list={related} />
       <AboutPanel title={t(`About the ${l.name} icon`, `Về icon ${l.name}`)}
         use={t(`It draws in the text colour. Use it in React, Vue, Svelte, plain HTML or a native app through the npm package, the CLI or the CDN: npx vnlogos add ${l.id}${clash}.`, `Icon tự lấy màu chữ. Dùng trong React, Vue, Svelte, HTML thuần hay app native qua gói npm, CLI hoặc CDN: npx vnlogos add ${l.id}${clash}.`)}

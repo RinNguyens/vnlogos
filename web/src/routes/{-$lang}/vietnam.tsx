@@ -5,7 +5,9 @@ import type { ReactNode } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { ArrowRightIcon } from "lucide-react"
 import { CodeBlock } from "@/components/site/code"
+import { CARD, CARD_SM, NOTE, PAGE, PILL, PageTop, TRAY, TRAY_SM } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
+import { DataTable, Section } from "@/components/text/offer"
 import { REPO, bankById, banks, brandById, dishById, maskVar, provinceCount } from "@/lib/data"
 import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
@@ -38,44 +40,14 @@ const SRC = {
 
 const link = "underline underline-offset-2 transition-colors hover:text-foreground"
 const Ext = ({ to, children }: { to: string; children: ReactNode }) => <a className={link} href={to}>{children}</a>
-const Code = ({ children }: { children: ReactNode }) => <code className="rounded bg-muted px-1 py-0.5 font-mono text-[0.88em] text-foreground">{children}</code>
+const Code = ({ children }: { children: ReactNode }) => <code className="rounded-[7px] bg-muted px-1.5 py-0.5 font-mono text-[0.86em] text-foreground">{children}</code>
 
-function Section({ id, eyebrow, title, lead, children, className }: { id: string; eyebrow: ReactNode; title: ReactNode; lead?: ReactNode; children: ReactNode; className?: string }) {
+/** Prose beside a code block: two columns on wide screens. `below`: it follows a row or a table, not the section's head. */
+function Split({ text, code, below }: { text: ReactNode; code: ReactNode; below?: boolean }) {
   return (
-    <section id={id} aria-labelledby={`h-${id}`} className={cn("scroll-mt-20 border-t px-5 py-14 sm:px-8 lg:px-12", className)}>
-      <span className="eyebrow">{eyebrow}</span>
-      <h2 id={`h-${id}`} className="mt-3 max-w-[22em] text-[clamp(24px,3vw,32px)] leading-tight font-semibold tracking-tight text-balance">{title}</h2>
-      {lead && <p className="mt-4 max-w-[39em] text-[15.5px] leading-relaxed text-pretty text-muted-foreground">{lead}</p>}
-      {children}
-    </section>
-  )
-}
-
-/** Prose beside a code block: two columns on wide screens. */
-function Split({ text, code }: { text: ReactNode; code: ReactNode }) {
-  return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-      <div className="grid content-start gap-4 text-[15px] leading-relaxed text-pretty text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">{text}</div>
-      <div className="grid content-start gap-4">{code}</div>
-    </div>
-  )
-}
-
-function Table({ head, rows, mono = 0 }: { head: string[]; rows: ReactNode[][]; mono?: number }) {
-  return (
-    <div className="mt-8 overflow-x-auto rounded-2xl border">
-      <table className="w-full min-w-[600px] text-left text-[14px]">
-        <thead className="border-b bg-muted/40 font-mono text-[11.5px] text-muted-foreground">
-          <tr>{head.map((h) => <th key={h} className="px-4 py-2.5 font-normal">{h}</th>)}</tr>
-        </thead>
-        <tbody>
-          {rows.map((r, i) => (
-            <tr key={i} className="border-b align-top last:border-0">
-              {r.map((c, j) => <td key={j} className={cn("px-4 py-3", j < mono && "font-mono text-[13px] whitespace-nowrap", j === r.length - 1 && "text-muted-foreground")}>{c}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-x-10 gap-y-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]", below && "mt-9")}>
+      <div className="grid content-start gap-4 text-base leading-[26px] text-pretty text-muted-foreground [&_b]:font-semibold [&_b]:text-foreground">{text}</div>
+      <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-3">{code}</div>
     </div>
   )
 }
@@ -88,17 +60,17 @@ const DISHES = ["pho-bo", "banh-mi-hoi-an", "ca-phe-sua-da"]
 
 function PayRow() {
   return (
-    <ul className="mt-8 flex flex-wrap items-center gap-2.5" aria-label="MoMo, Zalopay, VNPAY, Vietcombank, BIDV, Techcombank, MB, ACB">
+    <ul className={cn(TRAY, "flex flex-wrap gap-2")} aria-label="MoMo, Zalopay, VNPAY, Vietcombank, BIDV, Techcombank, MB, ACB">
       {WALLETS.map((id) => {
         const b = brandById.get(id)
-        return b && <li key={id}><img src={`/logos/${b.logo.file}`} alt="" width={52} height={52} className="size-[52px] rounded-xl border" /></li>
+        return b && <li key={id} className={cn(CARD, "grid h-24 flex-[1_1_96px] place-items-center")}><img src={`/logos/${b.logo.file}`} alt="" width={52} height={52} className="size-[52px] rounded-[14px]" /></li>
       })}
       {BANKS.map((id) => {
         const b = bankById.get(id)
         const f = b?.logos.color
         return f && (
-          <li key={id} className="flex h-[52px] items-center rounded-xl border bg-white px-4">
-            <img src={`/logos/${f.file}`} alt="" height={22} className="h-[22px] w-auto" />
+          <li key={id} className={cn(CARD, "grid h-24 flex-[1_1_140px] place-items-center bg-plate px-4")}>
+            <img src={`/logos/${f.file}`} alt="" height={24} className="h-6 w-auto" />
           </li>
         )
       })}
@@ -109,19 +81,19 @@ function PayRow() {
 function FlavourRow() {
   const t = useT()
   return (
-    <ul className="mt-8 grid grid-cols-4 gap-2.5 sm:grid-cols-8">
+    <ul className={cn(TRAY, "grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8")}>
       {LINES.map(([id, name]) => (
-        <li key={id} className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-3">
-          <span className="mask-art size-10 text-foreground" style={maskVar(`/logos/lines/${id}.svg`)} role="img" aria-label={name} />
-          <span lang="vi" className="text-center text-[11.5px] leading-tight text-muted-foreground">{name}</span>
+        <li key={id} className={cn(CARD, "flex flex-col items-center gap-3 px-2 py-5")}>
+          <span className="mask-art size-12 text-foreground" style={maskVar(`/logos/lines/${id}.svg`)} role="img" aria-label={name} />
+          <span lang="vi" className="text-center text-[13px] leading-[18px] font-semibold text-muted-foreground">{name}</span>
         </li>
       ))}
       {DISHES.map((id) => {
         const d = dishById.get(id)
         return d && (
-          <li key={id} className="flex flex-col items-center gap-2 rounded-2xl border bg-card p-3">
-            <img src={`/logos/${d.logos.icon.file}`} alt={d.name} width={40} height={40} className="size-10" />
-            <span lang="vi" className="text-center text-[11.5px] leading-tight text-muted-foreground">{t(d.english, d.name)}</span>
+          <li key={id} className={cn(CARD, "flex flex-col items-center gap-3 px-2 py-5")}>
+            <img src={`/logos/${d.logos.icon.file}`} alt={d.name} width={48} height={48} className="size-12" />
+            <span lang="vi" className="text-center text-[13px] leading-[18px] font-semibold text-muted-foreground">{t(d.english, d.name)}</span>
           </li>
         )
       })}
@@ -308,33 +280,25 @@ function Vietnam() {
   ])
 
   return (
-    <main id="main" className="frame mx-auto max-w-frame border-x">
-      <section aria-labelledby="h-vietnam" className="px-5 pt-14 pb-12 sm:px-8 lg:px-12">
-        <span className="eyebrow">{t("Guide · for teams new to Vietnam", "Hướng dẫn · cho đội mới vào Việt Nam")}</span>
-        <h1 id="h-vietnam" className="mt-3 max-w-[15em] text-[clamp(32px,4.6vw,52px)] leading-[1.05] font-bold tracking-tight text-balance">
-          {t("Building for Vietnam", "Làm sản phẩm cho người Việt")}
-        </h1>
-        <p className="mt-4 max-w-[38em] text-[16.5px] leading-relaxed text-pretty text-muted-foreground">
-          {t(
-            "Launching an app or a shop in Vietnam from somewhere else? This page is what a team usually has to find out in its first weeks: which payment logos people look for, how a VietQR transfer code is built, how to write the đồng, how names and addresses work after the 2025 merger of provinces, and how to turn a card statement line into a brand. The code uses the vnlogos package; the facts link to their sources.",
-            "Đội của bạn ở nước ngoài và sắp ra mắt app hay cửa hàng ở Việt Nam? Trang này gom những thứ một đội thường phải tự tìm trong mấy tuần đầu: người dùng tìm logo thanh toán nào, mã VietQR được dựng ra sao, viết tiền đồng thế nào, tên người và địa chỉ sau đợt sáp nhập tỉnh năm 2025, và cách đổi một dòng sao kê thẻ thành thương hiệu. Code dùng gói vnlogos; mỗi dữ kiện đều dẫn nguồn.",
-          )}
-        </p>
-        <CodeBlock className="mt-7 max-w-[34em]" title="npm" plain code="npm install vnlogos" />
-        <nav aria-label={t("On this page", "Trong trang này")} className="mt-7">
-          <ul className="flex flex-wrap gap-1.5">
-            {toc.map(([id, label]) => (
-              <li key={id}><a href={`#${id}`} className="inline-flex rounded-full border bg-background px-3 py-1.5 text-[13px] transition-colors hover:bg-muted">{label}</a></li>
-            ))}
-          </ul>
-        </nav>
-      </section>
+    <main id="main" className={PAGE}>
+      <PageTop
+        id="h-vietnam" label={t("Guide · for teams new to Vietnam", "Hướng dẫn · cho đội mới vào Việt Nam")}
+        title={t("Building for Vietnam", "Làm sản phẩm cho người Việt")}
+        lead={t("Launching an app or a shop in Vietnam from somewhere else? This page is what a team usually has to find out in its first weeks: which payment logos people look for, how a VietQR transfer code is built, how to write the đồng, how names and addresses work after the 2025 merger of provinces, and how to turn a card statement line into a brand. The code uses the vnlogos package; the facts link to their sources.",
+          "Đội của bạn ở nước ngoài và sắp ra mắt app hay cửa hàng ở Việt Nam? Trang này gom những thứ một đội thường phải tự tìm trong mấy tuần đầu: người dùng tìm logo thanh toán nào, mã VietQR được dựng ra sao, viết tiền đồng thế nào, tên người và địa chỉ sau đợt sáp nhập tỉnh năm 2025, và cách đổi một dòng sao kê thẻ thành thương hiệu. Code dùng gói vnlogos; mỗi dữ kiện đều dẫn nguồn.")}
+        aside={<CodeBlock title="npm" plain code="npm install vnlogos" />}
+      />
+      <nav aria-label={t("On this page", "Trong trang này")} className="mt-7">
+        <ul className="flex flex-wrap gap-2">
+          {toc.map(([id, label]) => <li key={id}><a href={`#${id}`} className={PILL}>{label}</a></li>)}
+        </ul>
+      </nav>
 
-      <Section id="payments" eyebrow={t("Payments", "Thanh toán")} title={t("Show the wallets and banks people already use", "Đặt đúng ví và ngân hàng người dùng đang xài")}
+      <Section id="payments" label={t("Payments", "Thanh toán")} title={t("Show the wallets and banks people already use", "Đặt đúng ví và ngân hàng người dùng đang xài")}
         lead={t(`Many people here pay with a bank app or an e-wallet rather than a card. A checkout that shows MoMo, Zalopay, VNPAY and the big banks tells them at a glance that their way of paying works. vnlogos has ${banks.length} Vietnamese banks and these three wallets, with their colours.`,
           `Nhiều người ở đây trả tiền bằng app ngân hàng hay ví điện tử thay vì thẻ. Trang thanh toán có MoMo, Zalopay, VNPAY và các ngân hàng lớn cho họ biết ngay cách trả của mình dùng được. vnlogos có ${banks.length} ngân hàng Việt Nam và ba ví này, kèm màu thương hiệu.`)}>
         <PayRow />
-        <Split
+        <Split below
           text={<>
             <p>{t(<>Wallets are brand tiles (<Code>BrandTile</Code>), banks are wordmarks at a fixed height (<Code>BankLogo</Code>), and Visa, Mastercard and JCB are in the tech logos (<Code>TechLogo</Code>). Bank ids are short codes: <Code>vcb</Code> is Vietcombank, <Code>tcb</Code> Techcombank, <Code>mbb</Code> MB.</>,
               <>Ví là ô thương hiệu (<Code>BrandTile</Code>), ngân hàng là chữ logo với chiều cao cố định (<Code>BankLogo</Code>), còn Visa, Mastercard, JCB nằm trong logo công nghệ (<Code>TechLogo</Code>). Id ngân hàng là mã ngắn: <Code>vcb</Code> là Vietcombank, <Code>tcb</Code> Techcombank, <Code>mbb</Code> MB.</>)}</p>
@@ -350,13 +314,13 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="vietqr" eyebrow="VietQR" title={t("Get paid by bank transfer with a QR code", "Nhận tiền chuyển khoản bằng mã QR")}
+      <Section id="vietqr" label="VietQR" title={t("Get paid by bank transfer with a QR code", "Nhận tiền chuyển khoản bằng mã QR")}
         lead={t(<>VietQR is the bank-transfer QR standard run by NAPAS, the national payment switch. The customer opens any bank app, scans, checks the name and the amount, and confirms; the money moves over NAPAS's 24/7 transfer service. NAPAS says the format follows the EMVCo QR standard <Ext to={SRC.napas247}>[NAPAS]</Ext>. The code is plain text, so you can make it yourself.</>,
           <>VietQR là chuẩn mã QR chuyển khoản do NAPAS, công ty chuyển mạch thanh toán quốc gia, vận hành. Khách mở app ngân hàng bất kỳ, quét, xem tên và số tiền, rồi xác nhận; tiền đi qua dịch vụ chuyển nhanh 24/7 của NAPAS. NAPAS cho biết định dạng theo chuẩn QR của EMVCo <Ext to={SRC.napas247}>[NAPAS]</Ext>. Mã chỉ là một chuỗi chữ, nên bạn tự dựng được.</>)}>
-        <Table head={[t("ID", "ID"), t("Example", "Ví dụ"), t("Meaning", "Ý nghĩa")]} rows={qrRows} mono={2} />
-        <p className="mt-3 text-[13px] text-muted-foreground">{t(<>From the NAPAS QR specification, version 1.5.2 <Ext to={SRC.napasSpec}>[spec]</Ext>, and the EMVCo merchant-presented QR format <Ext to={SRC.emvco}>[EMVCo]</Ext>.</>,
+        <DataTable head={[t("ID", "ID"), t("Example", "Ví dụ"), t("Meaning", "Ý nghĩa")]} rows={qrRows} mono={2} />
+        <p className={cn(NOTE, "mt-3 px-3.5")}>{t(<>From the NAPAS QR specification, version 1.5.2 <Ext to={SRC.napasSpec}>[spec]</Ext>, and the EMVCo merchant-presented QR format <Ext to={SRC.emvco}>[EMVCo]</Ext>.</>,
           <>Theo đặc tả QR của NAPAS, phiên bản 1.5.2 <Ext to={SRC.napasSpec}>[đặc tả]</Ext>, và định dạng QR do người bán xuất của EMVCo <Ext to={SRC.emvco}>[EMVCo]</Ext>.</>)}</p>
-        <Split
+        <Split below
           text={<>
             <p>{t(<>Every field is an <b>ID</b>, a <b>two-digit length</b> and a <b>value</b>. Field 38 holds three fields of its own, and its 01 holds two more: the bank's <b>BIN</b> and the <b>account number</b>. The code ends with a CRC so a bank app can tell a damaged scan from a real one.</>,
               <>Mỗi trường gồm <b>ID</b>, <b>độ dài hai chữ số</b> và <b>giá trị</b>. Trường 38 chứa ba trường con, trong đó trường 01 lại chứa hai trường: <b>BIN</b> của ngân hàng và <b>số tài khoản</b>. Cuối mã là CRC để app ngân hàng biết mã bị hỏng hay không.</>)}</p>
@@ -373,7 +337,7 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="money" eyebrow={t("Money", "Tiền")} title={t("The đồng has no cents", "Tiền đồng không có số lẻ")}
+      <Section id="money" label={t("Money", "Tiền")} title={t("The đồng has no cents", "Tiền đồng không có số lẻ")}
         lead={t(<>ISO 4217 lists the Vietnamese đồng as <Code>VND</Code>, number 704, with <b className="font-semibold text-foreground">0</b> minor units <Ext to={SRC.iso4217}>[ISO 4217]</Ext>. Prices are whole numbers, and large ones: keep them as integers, and check that your payment provider treats VND as a zero-decimal currency rather than dividing by 100.</>,
           <>ISO 4217 ghi đồng Việt Nam là <Code>VND</Code>, mã số 704, với <b className="font-semibold text-foreground">0</b> chữ số lẻ <Ext to={SRC.iso4217}>[ISO 4217]</Ext>. Giá luôn là số nguyên, và số lớn: lưu bằng số nguyên, và kiểm tra cổng thanh toán coi VND là tiền không có số lẻ, không tự chia cho 100.</>)}>
         <Split
@@ -389,7 +353,7 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="names" eyebrow={t("Names", "Tên người")} title={t("Family name first, given name last", "Họ trước, tên sau")}
+      <Section id="names" label={t("Names", "Tên người")} title={t("Family name first, given name last", "Họ trước, tên sau")}
         lead={t("A Vietnamese name is written family name, middle name, given name: in Nguyễn Văn An, Nguyễn is the family and An is the person. People are called by the given name, so “Hi An” is right and “Hi Nguyễn” is not. A few family names are very common, so the family name alone tells you little.",
           "Tên người Việt viết theo thứ tự họ, tên đệm, tên: trong Nguyễn Văn An, Nguyễn là họ, An là tên. Người ta gọi nhau bằng tên, nên “Chào An” là đúng, “Chào Nguyễn” thì không. Vài họ rất phổ biến, nên chỉ nhìn họ thì gần như không biết là ai.")}>
         <Split
@@ -405,7 +369,7 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="text" eyebrow={t("Text", "Chữ")} title={t("Keep the accents, search without them", "Giữ dấu khi lưu, bỏ dấu khi tìm")}
+      <Section id="text" label={t("Text", "Chữ")} title={t("Keep the accents, search without them", "Giữ dấu khi lưu, bỏ dấu khi tìm")}
         lead={t("Vietnamese is written in Latin letters with extra ones (ă, â, đ, ê, ô, ơ, ư) and five tone marks, often two marks on one letter: ặ, ở, ữ. Accents change the word, so never strip them from what you store or show. People do type without them when they search, so fold both sides before you compare.",
           "Tiếng Việt viết bằng chữ Latin thêm vài chữ riêng (ă, â, đ, ê, ô, ơ, ư) và năm dấu thanh, nhiều khi hai dấu trên một chữ: ặ, ở, ữ. Bỏ dấu là đổi nghĩa, nên đừng bỏ dấu ở dữ liệu lưu hay hiển thị. Nhưng người ta hay gõ không dấu khi tìm, nên bỏ dấu cả hai phía rồi mới so.")}>
         <Split
@@ -421,7 +385,7 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="places" eyebrow={t("Places", "Địa danh")} title={t("34 provinces since 2025, and no more districts", "34 tỉnh thành từ năm 2025, không còn cấp huyện")}
+      <Section id="places" label={t("Places", "Địa danh")} title={t("34 provinces since 2025, and no more districts", "34 tỉnh thành từ năm 2025, không còn cấp huyện")}
         lead={t(<>On 12 June 2025 the National Assembly merged Vietnam's 63 provincial-level units into 34: 28 provinces and 6 cities run by the centre, Hà Nội, Hải Phòng, Huế, Đà Nẵng, Hồ Chí Minh City and Cần Thơ <Ext to={SRC.nq202}>[Resolution 202/2025/QH15]</Ext> <Ext to={SRC.provinces}>[list]</Ext>. The new provincial governments started on 1 July 2025. The same reform left local government with two levels, the province and the commune (xã, phường or đặc khu); the district level is gone <Ext to={SRC.law72}>[Law 72/2025/QH15]</Ext>.</>,
           <>Ngày 12/6/2025, Quốc hội sắp xếp 63 đơn vị hành chính cấp tỉnh thành 34: 28 tỉnh và 6 thành phố trực thuộc trung ương là Hà Nội, Hải Phòng, Huế, Đà Nẵng, TP. Hồ Chí Minh và Cần Thơ <Ext to={SRC.nq202}>[Nghị quyết 202/2025/QH15]</Ext> <Ext to={SRC.provinces}>[danh sách]</Ext>. Chính quyền các tỉnh mới hoạt động từ 1/7/2025. Cùng đợt này, chính quyền địa phương còn hai cấp là tỉnh và xã (xã, phường, đặc khu); cấp huyện không còn <Ext to={SRC.law72}>[Luật 72/2025/QH15]</Ext>.</>)}>
         <Split
@@ -440,7 +404,7 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="statements" eyebrow={t("Statements", "Sao kê")} title={t("From “POS GS25 HCM” to a logo", "Từ “POS GS25 HCM” tới logo")}
+      <Section id="statements" label={t("Statements", "Sao kê")} title={t("From “POS GS25 HCM” to a logo", "Từ “POS GS25 HCM” tới logo")}
         lead={t("Card and bank statements print the merchant the way the terminal names it: short, in capitals, with a city code. If you build a banking, budgeting or expense app, matchBrand turns that line into a brand with its colours and logo.",
           "Sao kê thẻ và tài khoản in tên người bán theo cách máy POS đặt: ngắn, viết hoa, kèm mã thành phố. Nếu bạn làm app ngân hàng, quản lý chi tiêu hay báo cáo chi phí, matchBrand đổi dòng đó thành thương hiệu kèm màu và logo.")}>
         <Split
@@ -457,11 +421,11 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="flavour" eyebrow={t("Local flavour", "Chất Việt")} title={t("Line icons and dishes, drawn for vnlogos", "Line icon và món ăn, vẽ riêng cho vnlogos")}
+      <Section id="flavour" label={t("Local flavour", "Chất Việt")} title={t("Line icons and dishes, drawn for vnlogos", "Line icon và món ăn, vẽ riêng cho vnlogos")}
         lead={t("For empty states, onboarding, a city picker or a menu: landmarks, crafts and festivals of each province as 24 px line icons in your text colour, and dishes from the three regions as icons and round seals. They are drawn for vnlogos and MIT licensed, so you can use them freely.",
           "Cho màn hình trống, màn chào, ô chọn thành phố hay thực đơn: địa danh, nghề, lễ hội của từng tỉnh thành line icon 24 px theo màu chữ, và món ăn ba miền dạng icon và con dấu tròn. Tất cả vẽ riêng cho vnlogos, giấy phép MIT, dùng thoải mái.")}>
         <FlavourRow />
-        <Split
+        <Split below
           text={<>
             <p>{t(<>Browse and copy them on the <SiteLink className={link} to="icons/">line icons page</SiteLink>, or add one as a component with <Code>npx vnlogos add khue-van-cac</Code>.</>,
               <>Xem và chép ở <SiteLink className={link} to="icons/">trang line icon</SiteLink>, hoặc thêm thành component bằng <Code>npx vnlogos add khue-van-cac</Code>.</>)}</p>
@@ -472,14 +436,14 @@ function Vietnam() {
         />
       </Section>
 
-      <Section id="sources" eyebrow={t("Sources", "Nguồn")} title={t("Where the facts come from", "Dữ kiện lấy từ đâu")}
+      <Section id="sources" label={t("Sources", "Nguồn")} title={t("Where the facts come from", "Dữ kiện lấy từ đâu")}
         lead={t(<>Checked in December 2026. Rules change: if something here is out of date, <a className={link} href={`${REPO}/issues/new`}>tell us</a>.</>,
           <>Kiểm tra vào tháng 12/2026. Quy định có thể đổi: nếu thấy chỗ nào đã cũ, <a className={link} href={`${REPO}/issues/new`}>báo cho chúng tôi</a>.</>)}>
-        <ol className="mt-8 grid gap-2.5">
+        <ol className={cn(TRAY_SM, "grid gap-1.5")}>
           {sources.map(([href, who, what]) => (
-            <li key={href} className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-xl border bg-card px-4 py-3 text-[14px]">
-              <span className="font-mono text-[11.5px] text-gold">{who}</span>
-              <a href={href} className="inline-flex items-center gap-1.5 transition-colors hover:text-gold">{what} <ArrowRightIcon className="size-3.5 shrink-0" aria-hidden="true" /></a>
+            <li key={href} className={cn(CARD_SM, "grid gap-x-4 px-5 py-3.5 text-[15px] leading-[23px] sm:grid-cols-[180px_minmax(0,1fr)]")}>
+              <span className="text-[14px] font-semibold text-muted-foreground">{who}</span>
+              <a href={href} className="inline-flex items-center justify-between gap-3 rounded-md font-semibold underline-offset-3 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">{what} <ArrowRightIcon className="size-4 shrink-0" aria-hidden="true" /></a>
             </li>
           ))}
         </ol>

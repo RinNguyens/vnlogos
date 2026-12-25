@@ -87,46 +87,47 @@ export function DayChart({ points, label, locale, lang, seen, height = 240 }: { 
 
   return (
     <div ref={plot} tabIndex={0} role="img" aria-label={summary}
-      className={cn("relative mt-4 touch-pan-y rounded-lg text-gold outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-panel", !seen && "pulse-wait")}
+      className={cn("relative mt-5 touch-pan-y rounded-lg text-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-4 focus-visible:ring-offset-card", !seen && "pulse-wait")}
       onPointerMove={move} onPointerDown={move} onPointerLeave={() => setHover(null)} onKeyDown={key} onBlur={() => setHover(null)}>
       <svg width={w} height={H} viewBox={measured == null ? `0 0 ${w} ${H}` : undefined} preserveAspectRatio="xMinYMid meet" className={cn("block overflow-visible", measured == null && "max-w-full")} aria-hidden>
         <defs>
           <linearGradient id={fill} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="currentColor" stopOpacity=".28" />
+            <stop offset="0" stopColor="currentColor" stopOpacity=".14" />
             <stop offset="1" stopColor="currentColor" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[0, 0.5, 1].map((k) => (
-          <g key={k}>
-            <line x1={0} x2={w} y1={Y(k * top)} y2={Y(k * top)} className="stroke-border" strokeDasharray={k ? "2 4" : undefined} />
-            {k ? <text x={0} y={Y(k * top) - 5} className="fill-muted-foreground font-mono text-[11px]">{(top < 1e5 ? fmt : compact).format(k * top)}</text> : null}
-          </g>
+          <line key={k} x1={0} x2={w} y1={Y(k * top)} y2={Y(k * top)} className="stroke-border" strokeDasharray={k ? "2 4" : undefined} />
         ))}
         {xl.map((i, j) => (
-          <text key={i} x={X(i)} y={H - 6} textAnchor={j === 0 ? "start" : j === xl.length - 1 ? "end" : "middle"} className="fill-muted-foreground font-mono text-[11px]">{ddmm(points[i].d)}</text>
+          <text key={i} x={X(i)} y={H - 6} textAnchor={j === 0 ? "start" : j === xl.length - 1 ? "end" : "middle"} className="fill-muted-foreground text-[12px] font-medium tabular-nums">{ddmm(points[i].d)}</text>
         ))}
         {/* Days the source has not counted yet: a faint dashed run to the end of the axis. */}
         {last && counted.at(-1)![0] < n - 1 && <line x1={last[0]} x2={X(n - 1)} y1={pad.t + ih} y2={pad.t + ih} stroke="currentColor" strokeOpacity={0.5} strokeWidth={2} strokeDasharray="1 5" strokeLinecap="round" />}
         <path className="pulse-area" d={area} fill={`url(#${fill})`} />
         <path className="pulse-line" d={line} pathLength={1} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+        {/* The scale, over the line and with a rim of the card's colour, so a line never runs through a number. */}
+        {[0.5, 1].map((k) => (
+          <text key={k} x={0} y={Y(k * top) - 5} strokeWidth={8} strokeLinejoin="round" className="fill-muted-foreground stroke-card text-[12px] font-medium tabular-nums [paint-order:stroke]">{(top < 1e5 ? fmt : compact).format(k * top)}</text>
+        ))}
         {last && hp == null && (
           <g className="pulse-dot">
             <circle className="pulse-ring" cx={last[0]} cy={last[1]} r={4.5} fill="currentColor" />
-            <circle cx={last[0]} cy={last[1]} r={4.5} className="fill-panel" stroke="currentColor" strokeWidth={2.5} />
+            <circle cx={last[0]} cy={last[1]} r={4.5} className="fill-card" stroke="currentColor" strokeWidth={2.5} />
           </g>
         )}
         {hp != null && (
           <g>
             <line x1={X(hp)} x2={X(hp)} y1={pad.t} y2={pad.t + ih} className="stroke-muted-foreground" strokeOpacity={0.5} />
-            <circle cx={X(hp)} cy={Y(points[hp].n!)} r={4.5} className="fill-panel" stroke="currentColor" strokeWidth={2.5} />
+            <circle cx={X(hp)} cy={Y(points[hp].n!)} r={4.5} className="fill-card" stroke="currentColor" strokeWidth={2.5} />
           </g>
         )}
       </svg>
       {hp != null && (
-        <div aria-hidden className="pointer-events-none absolute top-0 z-10 rounded-[10px] border bg-popover px-2.5 py-2 text-[12.5px] whitespace-nowrap text-foreground shadow-[0_10px_28px_-10px_rgba(0,0,0,.35)] transition-transform duration-100 ease-out"
+        <div aria-hidden className="pointer-events-none absolute top-0 z-10 rounded-[14px] bg-primary px-3 py-2 text-[12.5px] whitespace-nowrap text-primary-foreground transition-transform duration-100 ease-out"
           style={{ width: tipW, transform: `translate(${tx}px, ${Math.max(0, Y(points[hp].n!) - 64)}px)` }}>
-          <div className="font-mono text-[11px] text-muted-foreground">{ddmm(points[hp].d)}</div>
-          <div className="flex items-baseline gap-2"><span className="truncate text-muted-foreground">{label}</span><b className="ml-auto tabular-nums">{fmt.format(points[hp].n!)}</b></div>
+          <div className="text-[12px] text-primary-foreground/70">{ddmm(points[hp].d)}</div>
+          <div className="flex items-baseline gap-2"><span className="truncate text-primary-foreground/70">{label}</span><b className="ml-auto tabular-nums">{fmt.format(points[hp].n!)}</b></div>
         </div>
       )}
       {!counted.length && <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">{t("Nothing counted yet.", "Chưa có số liệu.")}</p>}
