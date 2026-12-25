@@ -360,6 +360,17 @@
   .pulse-wait .pulse-line, .pulse-wait .pulse-area, .pulse-wait .pulse-dot { opacity: 0; animation: none; }
   @media (prefers-reduced-motion: reduce) { .pulse-ring { animation: none; opacity: 0; } }
 }
+/* The header's sponsor button: a slowly turning foil ring, a heart that beats, and a band of light on hover. */
+.foil-ring { position: relative; isolation: isolate; overflow: hidden; }
+.foil-ring::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 180px; height: 180px; margin: -90px 0 0 -90px; background: conic-gradient(#f7dc8a, #f3a6c8, #a9c8ff, #a8f0d4, #fff3b8, #e9b4ff, #f7dc8a); animation: foil-turn 7s linear infinite; }
+.foil-in { position: relative; overflow: hidden; }
+.foil-in::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 46px; background: linear-gradient(90deg, transparent, rgb(233 180 255 / .55), rgb(255 243 184 / .7), transparent); transform: translateX(-80px) rotate(18deg); }
+.foil-heart { animation: foil-beat 2.4s ease-in-out infinite; }
+@media (hover: hover) { .foil-ring:hover .foil-in::after { animation: foil-sweep .9s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .foil-ring::before, .foil-heart, .foil-ring:hover .foil-in::after { animation: none; } }
+@keyframes foil-turn { to { transform: rotate(360deg); } }
+@keyframes foil-beat { 0%, 24%, 100% { transform: none; } 8% { transform: scale(1.18); } 14% { transform: scale(.98); } 19% { transform: scale(1.1); } }
+@keyframes foil-sweep { to { transform: translateX(240px) rotate(18deg); } }
 @keyframes wall-up { to { transform: translateY(-50%); } }
 @keyframes pulse-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pulse-fade { from { opacity: 0; } }

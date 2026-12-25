@@ -1,5 +1,6 @@
 // The top bar: brand, five sections in a tray (each with its icon, the open one a white pill), the
-// open-source tray with the GitHub star count in ink, then language, theme, cart, account and search.
+// support tray (the sponsor button in a foil ring, the GitHub star count in ink), then language,
+// theme, cart, account and search.
 // The other sections (icons, payments, skills, requests, sponsoring) are in the menu on a phone and
 // in the footer.
 import { useEffect, useState, type ReactNode } from "react"
@@ -64,6 +65,7 @@ export function SiteHeader() {
   const stars = useStars()
   // The full count for screen readers ("1,234 stars"), where the button shows "1.2k".
   const starCount = stars === null ? "" : `${stars.toLocaleString(LOCALE[lang])} ${t(stars === 1 ? "star" : "stars", "sao")}`
+  const starLabel = t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const langLinks = useLangLinks()
   const rest = stripLang(pathname)
@@ -84,7 +86,7 @@ export function SiteHeader() {
     ["request", "request/", t("Request", "Yêu cầu")], nav[4], ["sponsor", "sponsor/", sponsorLabel],
   ]
   const on = (s: Section) => active === s || (s === "logos" && active === "icons")
-  // French and Japanese write the sections longer: there the icons and the words "Open source" wait
+  // French and Japanese write the sections longer: there the icons and the word "Sponsor" wait
   // for a wider bar. The bar is as wide as the page's own column (narrower on the home page and the
   // docs), so it opens out by its own width (a container query), not the window's.
   const long = lang === "fr" || lang === "ja"
@@ -102,6 +104,17 @@ export function SiteHeader() {
       {label}
     </SiteLink>
   )
+  // The way to the sponsor page, in the foil of the sponsors' cards (styles.css, .foil-ring). `word`
+  // is the word's classes; without it the heart stands alone.
+  const sponsor = (word?: string) => (
+    <SiteLink to="sponsor/" aria-label={t("Sponsor vnlogos", "Tài trợ vnlogos")} title={t("Sponsor vnlogos", "Tài trợ vnlogos")} aria-current={active === "sponsor" ? "page" : undefined}
+      className="foil-ring group/sp inline-flex h-9 flex-none rounded-full p-[2.5px] text-foreground outline-none transition-[scale] focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97]">
+      <span className="foil-in inline-flex h-full min-w-[31px] items-center justify-center gap-[7px] rounded-full bg-card px-[7.5px]">
+        <svg viewBox="0 0 24 24" className="foil-heart size-4 flex-none text-[#e8477f]" aria-hidden="true"><path fill="currentColor" d="M12 20.5C5.5 16.2 3 12.7 3 9.2 3 6.3 5.2 4.2 7.8 4.2c1.7 0 3.3.9 4.2 2.5.9-1.6 2.5-2.5 4.2-2.5C18.8 4.2 21 6.3 21 9.2c0 3.5-2.5 7-9 11.3Z" /></svg>
+        {word && <span className={cn("whitespace-nowrap", word)}>{t("Sponsor", "Tài trợ")}</span>}
+      </span>
+    </SiteLink>
+  )
   // The count rolls up to the next one on hover, as if your star were added; only the digits that change
   // move. When both have different lengths ("999" and "1k"), it stays still.
   const now = stars === null ? "" : starText(stars), then = stars === null ? "" : starText(stars + 1)
@@ -113,14 +126,14 @@ export function SiteHeader() {
           <span className="inline-flex transition-transform duration-700 ease-[cubic-bezier(.3,.8,.3,1)] group-hover/home:rotate-[60deg] motion-reduce:transition-none"><DrumMark size={36} /></span><span>vnlogos</span>
         </SiteLink>
 
-        {/* The sections and the open-source tray sit together in the middle of the bar. */}
+        {/* The sections and the support tray sit together in the middle of the bar. */}
         <div className="mx-auto hidden items-center gap-2 min-[1100px]:flex">
           <nav aria-label={t("Main", "Chính")} className="flex h-11 items-center rounded-full bg-muted px-1">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
-          <div className={cn("flex h-11 items-center gap-3 rounded-full bg-muted pr-1 text-sm font-semibold", long ? "@[1300px]:pl-[18px]" : "@[1080px]:pl-[18px]", "pl-1 @max-[1200px]:group-has-[.hd-x>*]/hd:pl-1!")}>
-            {/* With a cart or an account in the bar, the words wait for a wider bar still. */}
-            <span className={cn("hidden whitespace-nowrap @max-[1200px]:group-has-[.hd-x>*]/hd:hidden!", long ? "@[1300px]:inline" : "@[1080px]:inline")}>{t("Open source", "Mã nguồn mở")}</span>
-            <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
-              className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 text-primary-foreground outline-none transition-[background-color,scale] hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97]">
+          <div className="flex h-11 items-center gap-1 rounded-full bg-muted p-1 text-sm font-semibold">
+            {/* With a cart or an account in the bar, the word waits for a wider bar still. */}
+            {sponsor(cn("hidden pr-[3px] @max-[1200px]:group-has-[.hd-x>*]/hd:hidden!", long ? "@[1240px]:inline" : "@[1080px]:inline"))}
+            <a href={REPO} aria-label={starLabel}
+              className="group inline-flex h-9 items-center gap-1.5 rounded-full bg-primary pr-[13px] pl-[11px] text-primary-foreground outline-none transition-[background-color,scale] hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97]">
               {/* A hollow star that fills on hover, with a little overshoot; still under reduced motion. */}
               <StarIcon className="size-[15px] fill-transparent transition-[fill,color,scale] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:scale-120 group-hover:fill-current motion-reduce:transition-none motion-reduce:group-hover:scale-100" aria-hidden="true" />
               {stars === null ? <GitHubIcon className="size-[17px]" /> : (
@@ -138,6 +151,11 @@ export function SiteHeader() {
 
         {/* Under 360px the cart and the round icons fill the row: a little less gap there. */}
         <div className="ml-auto flex items-center gap-1.5 min-[1100px]:ml-0">
+          {/* On a phone the tray is two round buttons; the star, then the heart, give way when the row is full. */}
+          <div className="hidden h-11 items-center gap-1 rounded-full bg-muted p-1 @[328px]:flex @max-[440px]:group-has-[.hd-x>*]/hd:hidden min-[1100px]:hidden!">
+            {sponsor()}
+            <a href={REPO} aria-label={starLabel} className="hidden size-9 items-center justify-center rounded-full bg-primary text-primary-foreground outline-none transition-[background-color,scale] hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] @[380px]:inline-flex @max-[490px]:group-has-[.hd-x>*]/hd:hidden"><StarIcon className="size-[17px]" aria-hidden="true" /></a>
+          </div>
           <LangMenu className="hidden sm:block" />
           <ThemeToggle />
           <span className="hd-x contents"><CartLink /><AccountButton /></span>

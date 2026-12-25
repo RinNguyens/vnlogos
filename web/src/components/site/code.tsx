@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { copyText } from "@/lib/actions"
 import { useT } from "@/lib/i18n"
+import { techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!)
@@ -155,15 +156,22 @@ export const PM_ICON: Record<Pm, ReactNode> = {
   bun: <path fill="currentColor" fillRule="evenodd" d="M12 4.5c5.2 0 9.5 3.3 9.5 7.9S17.2 19.5 12 19.5 2.5 17 2.5 12.4 6.8 4.5 12 4.5zM9.1 11.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm5.8 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z" />,
 }
 
-function TabRow<TKey extends string>({ keys, value, onChange, label }: { keys: readonly TKey[]; value: TKey; onChange: (k: TKey) => void; label: string }) {
+/** A package manager's own logo, in its colours; pnpm and bun have a drawing for the dark theme. */
+function PmLogo({ id }: { id: Pm }) {
+  const dark = id === "pnpm" || id === "bun"
+  const img = (v: "icon" | "dark", on: string) => <img src={techUrl({ id }, v)} alt="" width={15} height={15} loading="lazy" decoding="async" className={cn("size-[15px] flex-none object-contain", on)} />
+  return <>{img("icon", dark ? "dark:hidden" : "")}{dark && img("dark", "hidden dark:block")}</>
+}
+
+function TabRow<TKey extends string>({ keys, value, onChange, label, icon }: { keys: readonly TKey[]; value: TKey; onChange: (k: TKey) => void; label: string; icon?: (k: TKey) => ReactNode }) {
   return (
     <div role="tablist" aria-label={label} className="-ml-2 flex min-w-0 gap-0.5 overflow-x-auto [scrollbar-width:none]">
       {keys.map((k) => (
         <button
           key={k} type="button" role="tab" aria-selected={k === value} onClick={() => onChange(k)}
-          className="relative inline-flex h-[30px] shrink-0 items-center rounded-full px-[11px] font-mono text-[12.5px] font-semibold text-muted-foreground transition-colors outline-none after:absolute after:inset-x-0 after:-inset-y-[7px] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-selected:bg-card aria-selected:text-foreground"
+          className="relative inline-flex h-[30px] shrink-0 items-center gap-1.5 rounded-full px-[11px] font-mono text-[12.5px] font-semibold text-muted-foreground transition-colors outline-none after:absolute after:inset-x-0 after:-inset-y-[7px] hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset aria-selected:bg-card aria-selected:text-foreground"
         >
-          {k}
+          {icon?.(k)}{k}
         </button>
       ))}
     </div>
@@ -184,7 +192,7 @@ export function PmTabs({ cmd, foot, className }: { cmd: (p: Pm) => string; foot?
   const text = cmd(p)
   return (
     <Frame className={className} foot={foot} head={<>
-      <TabRow keys={PMS} value={p} onChange={pmStore.set} label={t("Package manager", "Trình quản lý gói")} />
+      <TabRow keys={PMS} value={p} onChange={pmStore.set} label={t("Package manager", "Trình quản lý gói")} icon={(k) => <PmLogo id={k} />} />
       <CopyPill text={text} label={t("Copy the command", "Chép lệnh")} track={["copy-code", ""]} />
     </>}>
       <Pre code={text} shell />
