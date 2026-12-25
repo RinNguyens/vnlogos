@@ -80,6 +80,7 @@ html:not(.dark) .ds-faint { opacity: .34; }
 @keyframes hx-stamp { from { opacity: 0; transform: scale(1.25) rotate(-9deg); } }
 
 .hx-list { scrollbar-width: thin; scrollbar-color: var(--accent) transparent; overscroll-behavior: contain; }
+@media (max-width: 860px) { .hx-list { scrollbar-width: none; } }
 /* A drawing or a seal as a button: the picked one wears an ink outline. */
 .hx-tile { display: block; transition: transform .28s cubic-bezier(.34, 1.56, .64, 1); outline: 2px solid transparent; outline-offset: 3px; }
 .hx-tile[aria-pressed="true"] { outline-color: var(--foreground); }
