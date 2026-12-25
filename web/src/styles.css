@@ -143,7 +143,7 @@
     --panel: #e7e7e7;
     --code: #f1f1f1;
     --tok-c: #626262; /* comments 5.3:1 on --code */
-    --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91; --nb-red: #c0321f; --nb-cream: #737373;
+    --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91;
 }
 
 .dark {
@@ -188,7 +188,7 @@
     --panel: #1c1c1c;
     --code: #181818;
     --tok-c: #8a8a8a; /* comments 5.7:1 on --code */
-    --nb-rock: #e7b14c; --nb-leaf: #86b45e; --nb-rice: #8f7d3a; --nb-rice-2: #5f6e35; --nb-water: #6fb7c4; --nb-red: #ec5a40; --nb-cream: #ffffff;
+    --nb-rock: #e7b14c; --nb-leaf: #86b45e; --nb-rice: #8f7d3a; --nb-rice-2: #5f6e35; --nb-water: #6fb7c4;
 }
 
 @layer base {
@@ -254,19 +254,34 @@
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 
 
-/* Footer: Ninh Bình in dots across the whole window, with the site's name over it. */
+/* Footer: the drum rises from the foot of the page and logos ride round its rim (components/site/drum-rim.tsx).
+   Drawn on a 1440px page, where --u is 1px; smaller windows shrink it whole. Its centre is 108 under the page's end. */
+.ft-link > span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .3s cubic-bezier(.2,.8,.2,1); }
+.ft-link:hover > span, .ft-link:focus-visible > span { background-size: 100% 1.5px; }
+.rim { --u: clamp(.6px, .07vw, 1px); position: relative; height: calc(var(--u) * 478); margin-top: 2.5rem; overflow: clip; content-visibility: auto; }
+.rim-in { position: absolute; left: 50%; bottom: calc(var(--u) * -108); width: 0; height: 0; animation: rim-up 1.2s cubic-bezier(.16,1,.3,1) both; }
+.rim-drum { position: absolute; inset: calc(var(--u) * -400) auto auto calc(var(--u) * -400); width: calc(var(--u) * 800); height: calc(var(--u) * 800); opacity: .26; animation: lgd-spin 160s linear infinite; }
+.rim-drum svg { display: block; width: 100%; height: 100%; }
+.rim-ring { --r: 545; --p: 52; position: absolute; inset: 0; animation: lgd-spin 170s linear infinite; }
+.rim-ring.is-inner { --r: 455; --p: 38; animation-duration: 130s; animation-direction: reverse; }
+.rim-ring > span { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.rim-ring img { position: absolute; box-sizing: border-box; left: calc(var(--u) * var(--p) / -2); top: calc(var(--u) * (var(--r) + var(--p) / 2) * -1); width: calc(var(--u) * var(--p)); height: calc(var(--u) * var(--p)); max-width: none; object-fit: contain; border-radius: 26%; background: #ffffff; box-shadow: 0 0 0 1px var(--muted), 0 10px 20px -12px rgb(0 0 0 / .4); transition: scale .3s cubic-bezier(.34,1.56,.64,1); }
+.rim-ring img.is-plain { padding: calc(var(--u) * var(--p) * .14); }
+.rim-ring span:hover { z-index: 1; }
+.rim-ring img:hover { scale: 1.35; }
+.rim-name { position: absolute; inset: auto 0 calc(var(--u) * 14); text-align: center; font-weight: 700; font-size: clamp(44px, 6vw, 84px); line-height: 1; letter-spacing: -.05em; pointer-events: none; user-select: none; }
+.rim-name span { display: inline-block; padding: .5em .7em .4em; background: radial-gradient(closest-side, var(--background) 62%, transparent); }
+@keyframes rim-up { from { opacity: 0; transform: translateY(60px); } }
+
+/* On the Di sản pages: Muôn loài in dots across the whole window, seen through the site's name. */
 .nb { position: relative; height: clamp(310px, 39vw, 700px); margin-top: 1.5rem; overflow: hidden; }
 .nb-name { position: absolute; inset: auto 0 0; height: 1.08em; text-align: center; white-space: nowrap; font-weight: 700; font-size: min(26vw, 400px); line-height: 1.1; letter-spacing: -.05em; color: color-mix(in srgb, var(--foreground) 9%, transparent); pointer-events: none; user-select: none; }
-/* Over Ninh Bình the name is solid ink and the scene a still background; Muôn loài shows through its name and can be dragged round. */
-@media (min-width: 40rem) { .nb:has(> .is-solid) { height: calc(clamp(310px, 39vw, 700px) + 64px); } }
-.nb-name.is-solid { bottom: .1em; height: 1.1em; color: var(--foreground); }
 .nb-note { left: 1rem; }
 @media (min-width: 40rem) { .nb-note { left: calc(50% - var(--frame) / 2 + 1.5rem); } }
 @media (min-width: 96rem) { .nb-note { left: calc(50% - var(--frame) / 2 + 3rem); } }
 @media print { .nb { display: none; } }
 .nb canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
 .nb.grab canvas { cursor: grabbing; }
-.nb:has(> .is-solid) canvas { pointer-events: none; }
 .nb-tags span { position: absolute; left: 0; top: 0; pointer-events: none; transition: opacity .25s; white-space: nowrap; font: 500 11.5px/1 var(--font-mono); color: var(--secondary-foreground); padding: 5px 8px; border: 1px solid var(--input); border-radius: 999px; background: color-mix(in srgb, var(--background) 78%, transparent); backdrop-filter: blur(4px); margin: -30px 0 0 0; translate: -50% 0; }
 .nb-tags span::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1px; height: 8px; background: var(--input); }
 @media (max-width: 560px) { .nb-tags span { font-size: 10.5px; padding: 4px 6px; } }
