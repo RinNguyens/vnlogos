@@ -1,6 +1,6 @@
 // "Use it anywhere", under the phone cards: the same tray a logo's own page has (CLI, React, Vue,
 // Svelte, Swift, Kotlin, shadcn, the package, HTML, CDN), filled in for one logo, and beside it the
-// MCP server: how each agent adds it, and what the agent then does by itself.
+// MCP server: how each agent adds it.
 import { useState } from "react"
 import { PlugIcon } from "lucide-react"
 import { CAP, CopyLabel, FOCUS } from "@/components/logo/controls"
@@ -36,7 +36,7 @@ function Mcp() {
   const [open, setOpen] = useState(AGENTS[0].key)
   const cur = AGENTS.find((a) => a.key === open) ?? AGENTS[0]
   return (
-    <section aria-label="MCP server" className="@container flex min-w-0 flex-1 flex-col rounded-[26px] bg-muted md:min-h-[486px]">
+    <section aria-label="MCP server" className="@container flex min-w-0 flex-1 flex-col rounded-[26px] bg-muted md:min-h-[470px]">
       <div role="group" aria-label="Agent" className={cn(CAP, "grid grid-cols-2 gap-y-0.5 p-1 @min-[500px]:grid-cols-4")}>
         {AGENTS.map((a) => (
           <button key={a.key} type="button" aria-pressed={a.key === open} onClick={() => setOpen(a.key)}
@@ -53,13 +53,6 @@ function Mcp() {
       <pre className={cn(LISTING, "grid")}>
         {AGENTS.map((a) => <code key={a.key} aria-hidden={a !== cur} className={cn("block [grid-area:1/1]", a === cur ? "lgx-swap" : "invisible")}>{a.code}</code>)}
       </pre>
-      <div className="mx-2 mb-2 rounded-[19px] bg-card px-3.5 pt-3.5 pb-3">
-        <p className="ml-auto w-fit max-w-[90%] rounded-[16px] rounded-br-[6px] bg-primary px-3.5 py-2 text-sm leading-5 font-medium text-primary-foreground">{t("Add the Highlands logo next to the shop's name", "Thêm logo Highlands cạnh tên quán")}</p>
-        <ul className="mt-2.5 flex flex-col gap-1 font-mono text-[12.5px] leading-5 text-muted-foreground">
-          <li><b className="font-semibold text-foreground">search</b> highlands</li>
-          <li className="[overflow-wrap:anywhere]"><b className="font-semibold text-foreground">add</b> {ID} → components/logos/{ID}.tsx</li>
-        </ul>
-      </div>
       <div className="px-2 pb-2">
         <CopyLabel key={open} label={cur.command ? t("Copy the command", "Chép lệnh") : t("Copy the code", "Chép mã")} className="h-11 w-full"
           onCopy={() => copyText(cur.code, t("Copied", "Đã chép"), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", "mcp"])} />
