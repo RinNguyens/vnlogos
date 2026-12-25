@@ -38,26 +38,64 @@ const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 const STAGE_RING = "outline-none focus-visible:ring-3 focus-visible:ring-[color-mix(in_srgb,var(--si)_55%,transparent)]"
 const BAR = cn("inline-flex h-11 w-11 flex-none items-center justify-center rounded-full transition-[background-color,scale] hover:bg-(--st) active:scale-95 sm:h-9 sm:w-10", STAGE_RING)
 
-/** Keylines behind the logo: a square grid, the diagonals, the rounded tile and the circle. */
-const GRID = Array.from({ length: 13 }, (_, i) => 10 + i * 16).map((x) => `M${x} 0V212M0 ${x}H212`).join("")
-function Keylines() {
+/** A bank's wordmark is drawn at its own proportions, at most this much wider than the height asked for. */
+const WIDE = 1.9
+/** Width over height of the wordmark a version shows; null for a version drawn in a square. */
+function wideOf(entry: ModalEntry, v: V): number | null {
+  if (entry.kind !== "bank" || v === "round") return null
+  const { color, mono } = entry.e.logos
+  const f = v === "mono" ? mono ?? color : color
+  return f ? f.width / f.height : null
+}
+
+/** The square grid of the keylines, 16px apart from the middle out. */
+const lines = (length: number) => Array.from({ length: 2 * Math.floor(length / 32) + 1 }, (_, i) => length / 2 + (i - Math.floor(length / 32)) * 16)
+const grid = (w: number, h: number) => lines(w).map((x) => `M${x} 0V${h}`).join("") + lines(h).map((y) => `M0 ${y}H${w}`).join("")
+/** 188px high, so it clears the name above and the bar below. */
+const SHEET = { h: 188, square: 188, wide: 312 }
+const GRID = { square: grid(SHEET.square, SHEET.h), wide: grid(SHEET.wide, SHEET.h) }
+
+/**
+ * Keylines behind the logo: a square grid and the diagonals, with the rounded tile and the circle
+ * for a square one. A wordmark has its clear space instead (ClearSpace), on a wider grid.
+ */
+function Keylines({ wide }: { wide: boolean }) {
+  const w = wide ? SHEET.wide : SHEET.square, { h } = SHEET
   return (
-    <svg viewBox="0 0 212 212" width={212} height={212} fill="none" stroke="var(--sl)" aria-hidden="true" className="absolute top-1/2 left-1/2 -mt-[106px] -ml-[106px] transition-[stroke] duration-200">
-      <path d={GRID} strokeWidth=".6" opacity=".55" />
-      <path d="M0 0l212 212M212 0L0 212" strokeWidth=".8" />
-      <rect x="18" y="18" width="176" height="176" rx="26" strokeWidth=".8" />
-      <circle cx="106" cy="106" r="88" strokeWidth=".8" />
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMid slice" fill="none" stroke="var(--sl)" aria-hidden="true" className="absolute inset-0 size-full transition-[stroke] duration-200">
+      <path d={wide ? GRID.wide : GRID.square} strokeWidth=".6" opacity=".55" />
+      <path d={`M0 0L${w} ${h}M${w} 0L0 ${h}`} strokeWidth=".8" />
+      {!wide && (
+        <>
+          <rect x="6" y="6" width="176" height="176" rx="26" strokeWidth=".8" />
+          <circle cx="94" cy="94" r="88" strokeWidth=".8" />
+        </>
+      )}
     </svg>
+  )
+}
+
+/** Around a wordmark: a rounded frame the same 22px away on every side, and the lines its edges sit on. */
+function ClearSpace() {
+  const line = "absolute bg-(--sl) opacity-70 transition-colors duration-200"
+  return (
+    <span aria-hidden="true" className="absolute -inset-[22px] rounded-[22px] border border-(--sl) transition-colors duration-200">
+      <i className={cn(line, "top-[20px] left-1/2 h-px w-[400px] -translate-x-1/2")} />
+      <i className={cn(line, "bottom-[20px] left-1/2 h-px w-[400px] -translate-x-1/2")} />
+      <i className={cn(line, "top-1/2 left-[20px] h-[240px] w-px -translate-y-1/2")} />
+      <i className={cn(line, "top-1/2 right-[20px] h-[240px] w-px -translate-y-1/2")} />
+    </span>
   )
 }
 
 /**
  * A version of the logo, `h` pixels high: on the stage, or small in the bar. A brand tile is drawn
  * as it is (its corners are part of the PNG); its circle follows the recipe of its page (FITS).
+ * On the stage a wordmark's box is the wordmark itself, so the frame around it is even.
  */
 function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: number; small?: boolean; alt?: string }) {
   const img = "block size-full object-contain"
-  let w = h, shape = "", style: CSSProperties | undefined, art: ReactNode
+  let w: number | string = h, tall: number | string = h, shape = "", style: CSSProperties | undefined, art: ReactNode
   if (entry.kind === "brand") {
     const e = entry.e, file = `/logos/${e.logo.file}`, thumb = `/thumbs/brands/${e.id}.png`
     if (v === "round") {
@@ -75,7 +113,15 @@ function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: num
     const { round, color, mono } = entry.e.logos
     if (v === "round" && round) { shape = "rounded-full"; art = <img src={`/logos/${round.file}`} alt={alt} className={img} /> }
     else if (color) {
-      w = small ? 30 : Math.round(h * 1.9)
+      const ratio = wideOf(entry, v)
+      if (small) w = 30
+      else if (ratio) {
+        // Even pixels keep the lines round it sharp; a phone narrower than 360px gets a smaller one.
+        const even = (n: number) => 2 * Math.round(n / 2)
+        const wide = even(h * Math.min(WIDE, ratio))
+        w = `min(${wide}px, 100vw - 116px)`
+        tall = `min(${even(wide / ratio)}px, (100vw - 116px) / ${ratio.toFixed(4)})`
+      }
       art = v === "mono"
         ? <span className="mask-art block size-full" style={maskVar(`/logos/${(mono ?? color).file}`)} role={alt ? "img" : undefined} aria-label={alt || undefined} />
         : <img src={`/logos/${color.file}`} alt={alt} className={img} />
@@ -92,7 +138,7 @@ function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: num
     art = <img src={`/logos/${(v === "seal" ? seal : icon).file}`} alt={alt} className={img} />
   }
   return (
-    <span className={cn("block flex-none overflow-hidden", shape, !small && "transition-[width,height] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none")} style={{ width: w, height: h, ...style }}>
+    <span className={cn("block flex-none overflow-hidden", shape, !small && "transition-[width,height] duration-300 ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none")} style={{ width: w, height: tall, ...style }}>
       {art}
     </span>
   )
@@ -128,6 +174,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
     : entry.kind === "dish" ? `${t("Dish", "Món ăn")} · ${entry.e.place}`
     : `${t("Tech", "Công nghệ")}${note ? ` · ${note}` : ""}`
 
+  const wide = wideOf(entry, v) !== null
   const svg = svgOf(entry, v)
   const tabs: CodeTab[] = ["react", "vue", "svelte", "html", ...(svg ? ["svg" as const] : []), "cli"]
   const at: CodeTab = tab === "svg" && !svg ? "react" : tab
@@ -162,19 +209,23 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
   return (
     <>
       <section className="relative h-80 overflow-hidden rounded-[27px] bg-(--sb) text-(--si) transition-colors duration-200" style={dark ? STAGE.dark : STAGE.light}>
-        <Keylines />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Pic entry={entry} v={v} h={Math.round(72 + size * 0.95)} alt={t(`${e.name} logo`, `Logo ${e.name}`)} />
+        <div className="absolute top-[158px] left-1/2 flex max-w-[calc(100%-16px)] -translate-1/2 items-center justify-center overflow-hidden sm:top-1/2" style={{ width: wide ? SHEET.wide : SHEET.square, height: SHEET.h }}>
+          <Keylines wide={wide} />
+          <div className="relative">
+            {wide && <ClearSpace />}
+            <Pic entry={entry} v={v} h={Math.round(72 + size * 0.95)} alt={t(`${e.name} logo`, `Logo ${e.name}`)} />
+          </div>
         </div>
-        <div className="absolute top-4 left-[18px] max-w-[62%]">
-          <DialogTitle className="text-[17px] leading-[23px] font-bold">{e.name}</DialogTitle>
-          <DialogDescription className="mt-px text-[13px] leading-[18px] font-medium text-(--sm)">{what}</DialogDescription>
+        {/* One line each, up to the cross: a bank's full name can be three lines long. */}
+        <div className="absolute top-4 right-14 left-[18px]">
+          <DialogTitle className="truncate text-[17px] leading-[23px] font-bold">{e.name}</DialogTitle>
+          <DialogDescription title={what} className="mt-px truncate text-[13px] leading-[18px] font-medium text-(--sm)">{what}</DialogDescription>
         </div>
         <DialogClose className={cn("absolute top-2.5 right-2.5 inline-flex size-10 items-center justify-center rounded-full text-(--sm) transition-[background-color,scale] hover:bg-(--st) active:scale-95", STAGE_RING)} aria-label={t("Close", "Đóng")}>
           {/* The design's cross is a small one: 9px arms at a 1.5px stroke. */}
           <XIcon className="size-[13px]" strokeWidth={2.75} aria-hidden="true" />
         </DialogClose>
-        <div className="absolute inset-x-0 bottom-3.5 flex justify-center">
+        <div className="absolute inset-x-0 bottom-2.5 flex justify-center sm:bottom-3.5">
           <div className="flex items-center gap-0.5 rounded-full bg-(--sb) p-1 text-[13px] font-semibold shadow-[0_0_0_1px_var(--sl),0_12px_26px_-12px_rgb(0_0_0/.35)] transition-colors duration-200">
             {variants.length > 1 && (
               <>
