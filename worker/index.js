@@ -28,6 +28,8 @@
 //   /r/<name>.json       a shadcn registry item for older `npx shadcn add` links, read from its shard in
 //                        /r/_/ (worker/registry-shards.js); /r/registry.json stays static
 //   /og/<kind>/<id>.png  a share card, read from its pack in /og/_/ (worker/og-packs.js)
+//   /svg/banks/*, /svg/brands/*  the SVG of a logo that ships as PNG, read from its pack in /svg/_/
+//                        (worker/svg-packs.js); /svg/tech/ stays static
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by hand on /stats/orders/ (worker/sponsor.js)
 //   /api/commission/*    hand-drawn sets ordered on /commission/ (worker/commission.js)
@@ -59,6 +61,7 @@ import { stripRoute } from "./strip.js";
 import { registryItem } from "./registry-shards.js";
 import { techRedirect } from "./tech-files.js";
 import { ogCard } from "./og-packs.js";
+import { svgFile } from "./svg-packs.js";
 import { ordersAdmin } from "./orders-admin.js";
 import { countEmbed, usedbyAdmin, usedbyCron } from "./usedby.js";
 import { publicJson } from "./public-json.js";
@@ -77,7 +80,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/e") return event(req, env);
-    if (url.pathname.startsWith("/_ref/")) return countEmbed(req, env, url);
+    if (url.pathname.startsWith("/_ref/")) return countEmbed(req, env, url, packedFile);
     if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
@@ -86,18 +89,8 @@ export default {
     if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
     if (url.pathname === "/api/address" || url.pathname.startsWith("/api/address/")) return addressRoutes(req, env, ctx, url);
     if (url.pathname === "/strip.svg") return stripRoute(req, env, ctx, url);
-    if (url.pathname.startsWith("/logos/tech/")) {
-      const res = await techRedirect(req, env, url);
-      if (res) return res;
-    }
-    if (url.pathname.startsWith("/og/")) {
-      const card = await ogCard(req, env, url);
-      if (card) return card;
-    }
-    if (url.pathname.startsWith("/r/")) {
-      const item = await registryItem(req, env, url);
-      if (item) return item;
-    }
+    const file = await packedFile(req, env, url);
+    if (file) return file;
     if (url.pathname === "/hooks/polar" || url.pathname.startsWith("/api/order/")) return polarRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/sponsor") || url.pathname.startsWith("/hooks/")) return sponsorRoutes(req, env, ctx, url);
     if (url.pathname.startsWith("/api/commission/")) return commissionRoutes(req, env, ctx, url);
@@ -120,6 +113,17 @@ export default {
     ctx.waitUntil(storeCountries(env).then((n) => console.log("countries", n), (e) => console.error("countries", e)));
   },
 };
+
+// ---------- Files that are not single static files ----------
+// A tech logo on jsDelivr, or a share card, registry item or SVG kept in a pack; null for any other path.
+async function packedFile(req, env, url) {
+  const p = url.pathname;
+  if (p.startsWith("/logos/tech/")) return techRedirect(req, env, url);
+  if (p.startsWith("/og/")) return ogCard(req, env, url);
+  if (p.startsWith("/r/")) return registryItem(req, env, url);
+  if (p.startsWith("/svg/")) return svgFile(req, env, url);
+  return null;
+}
 
 // ---------- Pages that moved ----------
 // Every page path is English, in both languages (/heritage/ and /vi/heritage/); the Vietnamese ones

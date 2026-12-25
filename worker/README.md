@@ -256,8 +256,8 @@ An hourly cron (`triggers` in `wrangler.jsonc`, `scheduled()` in `index.js`) run
 `usedby.js`, a little each time to stay under a Worker's subrequest limit:
 
 - **Files fetched from other sites** (`/_ref/`, dataset `vnlogos_refs`, read with `CF_ACCOUNT_ID` and
-  `CF_API_TOKEN`, Account › Analytics › Read, as `/stats/` does). Files under `/logos/`, `/svg/`,
-  `/thumbs/` and `/r/` skip the Worker, and the Free plan's analytics API has no Referer, so a Transform
+  `CF_API_TOKEN`, Account › Analytics › Read, as `/stats/` does). Most files under `/logos/`,
+  `/svg/`, `/thumbs/` and `/r/` skip the Worker, and the Free plan's analytics API has no Referer, so a Transform
   Rule on the zone sends the ones fetched from another site to `/_ref/<path>` (below). The Worker writes
   one data point (Referer host and path without the query, the file, the country) and serves the file.
   The cron sums today on every run, then yesterday and older days not read yet, three a run.

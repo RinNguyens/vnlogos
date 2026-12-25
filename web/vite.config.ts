@@ -1,7 +1,7 @@
 // vnlogos.com: TanStack Start, prerendered to static HTML (dist/client/), served by the
 // Cloudflare Worker in ../worker/ (and mirrored on GitHub Pages).
 // Run `npm run web:assets` in the repository root first: it writes public/ files and src/generated/.
-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs"
+import { createReadStream, existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import type { Plugin } from "vite"
 import { defineConfig } from "vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
@@ -26,6 +26,25 @@ const localArt = (): Plugin => ({
       const file = m && new URL(`../art/${m[1]}`, import.meta.url)
       if (!m || !file || !existsSync(file) || !statSync(file).isFile()) return next()
       res.setHeader("content-type", ART_TYPES[m[2]])
+      createReadStream(file).pipe(res)
+    })
+  },
+})
+
+// /svg/banks/* and /svg/brands/* are read by the Worker from packs (../worker/svg-packs.js): in `pnpm dev`
+// they come from the files the packs are made of, ../extra/logos/.
+const localSvg = (): Plugin => ({
+  name: "vnlogos-local-svg",
+  apply: "serve",
+  configureServer(server) {
+    const extra = new URL("../extra/logos/", import.meta.url)
+    server.middlewares.use((req, res, next) => {
+      const m = req.url?.split("?")[0].match(/^\/svg\/(banks|brands)\/([a-z0-9][a-z0-9.-]*)\.svg$/)
+      if (!m) return next()
+      const file = (m[1] === "banks" ? ["ngan-hang"] : readdirSync(extra))
+        .map((g) => new URL(`${g}/${m[2]}${m[1] === "banks" ? "" : "-tile"}.svg`, extra)).find((f) => existsSync(f))
+      if (!file) return next()
+      res.setHeader("content-type", "image/svg+xml")
       createReadStream(file).pipe(res)
     })
   },
@@ -63,6 +82,7 @@ export default defineConfig({
   preview: { host: "127.0.0.1" },
   plugins: [
     localArt(),
+    localSvg(),
     tailwindcss(),
     tanstackStart({
       prerender: { enabled: true, crawlLinks: false, autoSubfolderIndex: true, failOnError: true, autoStaticPathsDiscovery: false },
