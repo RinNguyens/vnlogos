@@ -70,9 +70,11 @@ export function SiteHeader() {
   const sponsorButton = <span className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" /><span className="lg:max-xl:sr-only">{t("Sponsor", "Tài trợ")}</span></span>
   // In the bar the sections sit in a tray, and the open one is a white pill on it. The tray needs
   // about 1100px beside the buttons in the longest language (French); under that the menu button has them.
+  // The bar is as wide as the page's own column (narrower on the home page and the docs), so it
+  // opens out to its roomy form by its own width (a container query), not the window's.
   const link = (s: Section, to: string, label: ReactNode) => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className="inline-flex h-9 items-center rounded-full px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,scale] duration-200 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-[current=page]:bg-card aria-[current=page]:text-foreground max-[1439px]:px-1.5 max-[1439px]:text-[13px] 2xl:px-3.5">
+      className="inline-flex h-9 items-center rounded-full px-1.5 text-[13px] font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,scale] duration-200 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-[current=page]:bg-card aria-[current=page]:text-foreground @[1340px]:px-3 @[1340px]:text-sm">
       {label}
     </SiteLink>
   )
@@ -88,7 +90,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 print:hidden bg-background/85 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex h-16 max-w-frame items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 xl:gap-4 2xl:px-12">
+      <div className="@container mx-auto flex h-16 max-w-frame items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 2xl:px-12">
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>
@@ -99,10 +101,10 @@ export function SiteHeader() {
         <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5 lg:max-xl:gap-1.5">
           {/* Opens the same search as ⌘K; the key hint shows where there is room. */}
           <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")} title={t("Search logos (⌘K)", "Tìm logo (⌘K)")}
-            className="relative inline-flex h-9 items-center gap-2 rounded-full bg-muted px-3 text-[13.5px] font-medium text-muted-foreground transition-colors outline-none after:absolute after:-inset-[5px] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 2xl:min-w-40">
+            className="relative inline-flex h-9 items-center gap-2 rounded-full bg-muted px-3 text-[13.5px] font-medium text-muted-foreground transition-colors outline-none after:absolute after:-inset-[5px] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 @[1340px]:min-w-40">
             <SearchIcon className="size-4" aria-hidden="true" />
-            <span className="hidden 2xl:inline">{t("Search…", "Tìm kiếm…")}</span>
-            <kbd className="ml-auto hidden h-6 items-center rounded-full bg-card px-2 font-mono text-[11px] text-foreground min-[1440px]:inline-flex" aria-hidden="true">⌘K</kbd>
+            <span className="hidden @[1340px]:inline">{t("Search…", "Tìm kiếm…")}</span>
+            <kbd className="ml-auto hidden h-6 items-center rounded-full bg-card px-2 font-mono text-[11px] text-foreground @[1340px]:inline-flex" aria-hidden="true">⌘K</kbd>
           </button>
           <LangMenu className="hidden sm:block" />
           <SiteLink to="sponsor/" aria-current={active === "sponsor" ? "page" : undefined}

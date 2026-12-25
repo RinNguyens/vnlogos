@@ -167,7 +167,7 @@ export function LicensePage() {
   const moreCls = "doc-go flex min-w-0 flex-[1_1_240px] flex-col gap-1 rounded-3xl bg-muted px-5 pt-[18px] pb-[19px] text-foreground no-underline outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 
   return (
-    <main id="main" className="mx-auto max-w-frame px-4 font-medium sm:px-6 2xl:px-12" onClick={onLinks}>
+    <main id="main" className="lic mx-auto max-w-frame px-4 font-medium sm:px-6 2xl:px-12" onClick={onLinks}>
       <div className="mx-auto max-w-[1216px] pb-24">
         <section className="flex flex-wrap items-end gap-x-12 gap-y-6 pt-9 min-[861px]:pt-14">
           <div className="min-w-0 flex-[1.6_1_460px]">

@@ -61,7 +61,7 @@ function Request() {
       </section>
 
       <section aria-label={t("Request form and open requests", "Form yêu cầu và các yêu cầu đang mở")}
-        className="grid items-start gap-10 border-t px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:px-12">
+        className="grid grid-cols-[minmax(0,1fr)] items-start gap-10 border-t px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,.9fr)] lg:px-12">
         <RequestForm />
         <RequestBoard />
       </section>

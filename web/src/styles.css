@@ -69,6 +69,16 @@
 @media (min-width: 1220px) {
   :root { --frame: min(1600px, calc(100% - 48px)); }
 }
+/* Pages set in a narrower column (the home page, the docs and the text pages) bring the header and
+   the footer in to the same width, so the brand and the buttons line up with the page's edges. */
+@media (min-width: 1220px) {
+  :root:has(main.hp) { --frame: min(1152px, calc(100% - 48px)); }
+  :root:has(main.doc), :root:has(main.lic) { --frame: min(1264px, calc(100% - 48px)); }
+}
+@media (min-width: 1536px) {
+  :root:has(main.hp) { --frame: min(1200px, calc(100% - 48px)); }
+  :root:has(main.doc), :root:has(main.lic) { --frame: min(1312px, calc(100% - 48px)); }
+}
 /* No ruled frame: sections are set apart by space and by trays, not by lines. */
 .frame { border-inline-width: 0; }
 .frame > .border-t { border-top-width: 0; }
@@ -77,12 +87,13 @@
 @utility tray { border-radius: 1.75rem; background: var(--muted); padding: 0.5rem; }
 @utility tray-card { border-radius: 1.3rem; background: var(--card); }
 
-/* vnlogos: ink on paper. Light is a warm paper ground with white cards, soft grey-brown trays
-   (--muted) and black ink for every primary action; dark is the same in warm near-black. No accent
-   colour: --gold is kept as a quiet ink for the places that used it, vermilion for warnings.
+/* vnlogos: black and white. Light is a pale neutral grey ground with white cards, grey trays
+   (--muted) and black ink for every primary action; dark is the same in near-black. Every grey is
+   neutral, with no tint. No accent colour: --gold is kept as a quiet grey for the places that
+   used it, vermilion for warnings.
    Chart series use the validated categorical pair (blue, orange) in each mode. */
 :root {
-    --background: #f4f2ee;
+    --background: #f3f3f3;
     --foreground: #171717;
     --card: #ffffff;
     --card-foreground: #171717;
@@ -90,15 +101,15 @@
     --popover-foreground: #171717;
     --primary: #171717;
     --primary-foreground: #ffffff;
-    --secondary: #e9e6df;
-    --secondary-foreground: #33302b;
-    --muted: #e9e6df;
-    --muted-foreground: #625e57;
-    --accent: #dfdbd2;
+    --secondary: #e7e7e7;
+    --secondary-foreground: #333333;
+    --muted: #e7e7e7;
+    --muted-foreground: #626262;
+    --accent: #dedede;
     --accent-foreground: #171717;
     --destructive: #c0321f;
-    --border: #dcd7cd;
-    --input: #cfc9be;
+    --border: #dbdbdb;
+    --input: #cdcdcd;
     --ring: #171717;
     --chart-1: #2a78d6;
     --chart-2: #eb6834;
@@ -107,67 +118,67 @@
     --chart-5: #e87ba4;
     --chart-7: #6250d6;
     --radius: 1rem;
-    --sidebar: #f4f2ee;
+    --sidebar: #f3f3f3;
     --sidebar-foreground: #171717;
     --sidebar-primary: #171717;
     --sidebar-primary-foreground: #ffffff;
-    --sidebar-accent: #e9e6df;
+    --sidebar-accent: #e7e7e7;
     --sidebar-accent-foreground: #171717;
-    --sidebar-border: #dcd7cd;
+    --sidebar-border: #dbdbdb;
     --sidebar-ring: #171717;
     /* vnlogos extras */
-    --gold: #57534a;
+    --gold: #555555;
     --vermilion: #c0321f;
     /* Vermilion under white text, the same in both themes: 5.65:1 with white. Dark's brighter
        --vermilion (4.48:1 under white) stays for vermilion drawn on the dark page. */
     --vermilion-deep: #c0321f;
     --plate: #ffffff;
     --pen: #171717;
-    --panel: #e9e6df;
-    --code: #ece9e2;
-    --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #625e57; /* comments 5.4:1 on --code */
+    --panel: #e7e7e7;
+    --code: #ececec;
+    --tok-k: #c0321f; --tok-s: #8a5a10; --tok-t: #1e5aa8; --tok-c: #626262; /* comments 5.3:1 on --code */
     --nb-rock: #8f6a2a; --nb-leaf: #4f7a35; --nb-rice: #b39b4a; --nb-rice-2: #8a9a55; --nb-water: #2f7f91; --nb-red: #c0321f; --nb-cream: #737373;
 }
 
 .dark {
-    --background: #100f0d;
-    --foreground: #f5f3ef;
-    --card: #262320;
-    --card-foreground: #f5f3ef;
-    --popover: #2c2a26;
-    --popover-foreground: #f5f3ef;
-    --primary: #f5f3ef;
-    --primary-foreground: #12110f;
-    --secondary: #2c2a26;
-    --secondary-foreground: #dbd7cf;
-    --muted: #1b1917;
-    --muted-foreground: #aaa59c;
-    --accent: #36332e;
-    --accent-foreground: #f5f3ef;
+    --background: #0d0d0d;
+    --foreground: #f5f5f5;
+    --card: #242424;
+    --card-foreground: #f5f5f5;
+    --popover: #2a2a2a;
+    --popover-foreground: #f5f5f5;
+    --primary: #f5f5f5;
+    --primary-foreground: #111111;
+    --secondary: #2a2a2a;
+    --secondary-foreground: #d9d9d9;
+    --muted: #1a1a1a;
+    --muted-foreground: #a8a8a8;
+    --accent: #363636;
+    --accent-foreground: #f5f5f5;
     --destructive: #ec5a40; /* 5.7:1 on --card as text; solid red fills use --vermilion-deep */
-    --border: #36332e;
-    --input: #4a463f;
-    --ring: #f5f3ef;
+    --border: #333333;
+    --input: #474747;
+    --ring: #f5f5f5;
     --chart-1: #3987e5;
     --chart-2: #d95926;
     --chart-3: #199e70;
     --chart-4: #c98500;
     --chart-5: #d55181;
     --chart-7: #9085e9;
-    --sidebar: #1e1c19;
-    --sidebar-foreground: #f5f3ef;
-    --sidebar-primary: #f5f3ef;
-    --sidebar-primary-foreground: #12110f;
-    --sidebar-accent: #36332e;
-    --sidebar-accent-foreground: #f5f3ef;
-    --sidebar-border: #36332e;
-    --sidebar-ring: #f5f3ef;
-    --gold: #c9c3b8;
+    --sidebar: #1a1a1a;
+    --sidebar-foreground: #f5f5f5;
+    --sidebar-primary: #f5f5f5;
+    --sidebar-primary-foreground: #111111;
+    --sidebar-accent: #363636;
+    --sidebar-accent-foreground: #f5f5f5;
+    --sidebar-border: #333333;
+    --sidebar-ring: #f5f5f5;
+    --gold: #c8c8c8;
     --vermilion: #d8402c;
     --plate: #ffffff;
-    --pen: #f5f3ef;
-    --panel: #1b1917;
-    --code: #1a1816;
+    --pen: #f5f5f5;
+    --panel: #1a1a1a;
+    --code: #181818;
     --tok-k: #ff8a70; --tok-s: #e7c178; --tok-t: #9cc3ff; --tok-c: #8a8a8a; /* comments 5.7:1 on --code */
     --nb-rock: #e7b14c; --nb-leaf: #86b45e; --nb-rice: #8f7d3a; --nb-rice-2: #5f6e35; --nb-water: #6fb7c4; --nb-red: #ec5a40; --nb-cream: #ffffff;
 }
