@@ -1470,7 +1470,7 @@
  "Logos stay black and white until you need the colour.": "Logo 保持黑白，直到你需要颜色。",
  "{0} banks, with <0>round marks</0> for pickers.": "{0} 家银行，附带用于选择器的<0>圆形图标</0>。",
  "Transfer to a bank": "转账到银行",
- "The code may still have bugs; the logos are right. <0>{0} tech logos</0> are ready.": "代码可能还有 bug，Logo 却是对的。<0>{0} 个技术 Logo</0> 已经备好。",
+ "<0>{0} tech logos</0>, bugs not included.": "<0>{0} 个技术 Logo</0>，不含 bug。",
  "What are you building with today": "今天用什么来构建",
  "They help keep this library going, so everyone can use it for free.": "他们帮助这个资料库持续运转，让每个人都能免费使用。",
  "Merry Christmas!": "圣诞快乐！",

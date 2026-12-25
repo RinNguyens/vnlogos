@@ -1470,7 +1470,7 @@
  "Logos stay black and white until you need the colour.": "색이 필요해질 때까지 로고는 흑백입니다.",
  "{0} banks, with <0>round marks</0> for pickers.": "은행 {0}곳, 선택 화면용 <0>원형 아이콘</0> 포함.",
  "Transfer to a bank": "은행으로 송금",
- "The code may still have bugs; the logos are right. <0>{0} tech logos</0> are ready.": "코드에는 아직 버그가 있을 수 있어도 로고는 정확합니다. <0>기술 로고 {0}개</0>가 준비되어 있습니다.",
+ "<0>{0} tech logos</0>, bugs not included.": "<0>기술 로고 {0}개</0>, 버그는 미포함.",
  "What are you building with today": "오늘은 무엇으로 만드나요",
  "They help keep this library going, so everyone can use it for free.": "이 라이브러리가 계속 운영되도록 도와, 누구나 무료로 쓸 수 있게 해 주는 분들입니다.",
  "Merry Christmas!": "메리 크리스마스!",

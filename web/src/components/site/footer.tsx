@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { BracesIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { CatToggle } from "@/components/site/cat-cursor"
 import { GitHubIcon } from "@/components/site/header"
 import { SiteLink } from "@/components/site/site-link"
 import { COMMISSION } from "@/content/commission"
@@ -135,6 +136,7 @@ export function SiteFooter() {
           <>Mã nguồn và dữ liệu mở trên <a href={REPO}>GitHub</a> · Làm tại Việt Nam bởi <a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> · v{VERSION}</>)}</p>
             </div>
             <div className="flex gap-2 text-foreground">
+              <CatToggle />
               <Button variant="ghost" size="icon" className="rounded-full bg-muted hover:bg-accent" asChild><a href={REPO} aria-label={t("vnlogos on GitHub", "vnlogos trên GitHub")}><GitHubIcon /></a></Button>
               <Button variant="ghost" size="icon" className="rounded-full bg-muted hover:bg-accent" asChild><a href={NPM} aria-label={t("vnlogos on npm", "vnlogos trên npm")}><NpmIcon /></a></Button>
               <Button variant="ghost" size="icon" className="rounded-full bg-muted hover:bg-accent" asChild><a href="/meta.json" aria-label={t("All the data as JSON", "Toàn bộ dữ liệu dạng JSON")}><BracesIcon /></a></Button>

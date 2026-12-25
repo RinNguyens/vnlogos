@@ -70,10 +70,10 @@ export function RealApp({ picks }: { picks: Picks }) {
       <Head id="app-title" title={t("See it in a real app", "Nhìn thử trong app thật")} lead={t("Logos stay black and white until you need the colour.", "Logo đen trắng cho đến khi bạn cần đến màu.")} />
       <div ref={near}>
         <div ref={ref} className="mx-auto mt-11 grid max-w-[920px] gap-3.5 md:grid-cols-2">
-          <Phone width="max-w-[300px]" caption={t(<>{num(banks.length, locale)} banks, with <SiteLink to={catHref("Banks")} className={more}>round marks</SiteLink> for pickers.</>, <>{num(banks.length, locale)} ngân hàng, có <SiteLink to={catHref("Banks")} className={more}>bản tròn</SiteLink> cho danh sách chọn.</>)}>
+          <Phone width="max-w-[300px]" caption={t(<>{num(banks.length, locale)} banks, with <SiteLink to={catHref("Banks")} className={more}>round marks</SiteLink> for pickers.</>, <>{num(banks.length, locale)} ngân hàng, có sẵn <SiteLink to={catHref("Banks")} className={more}>bản tròn</SiteLink>.</>)}>
             <Wheel rows={picks.banks} title={t("Transfer to a bank", "Chuyển đến ngân hàng")} round mark={<CheckIcon className="size-[18px]" />} delay={BEAT / 3} live={live} armed={armed} />
           </Phone>
-          <Phone width="max-w-[330px]" caption={t(<>The code may still have bugs; the logos are right. <SiteLink to="logos/tech/" className={more}>{num(techCount, locale)} tech logos</SiteLink> are ready.</>, <>Code có thể còn bug, logo thì chuẩn. Có sẵn <SiteLink to="logos/tech/" className={more}>{num(techCount, locale)} logo công nghệ</SiteLink>.</>)}>
+          <Phone width="max-w-[330px]" caption={t(<><SiteLink to="logos/tech/" className={more}>{num(techCount, locale)} tech logos</SiteLink>, bugs not included.</>, <><SiteLink to="logos/tech/" className={more}>{num(techCount, locale)} logo công nghệ</SiteLink>, không kèm bug.</>)}>
             <Wheel rows={picks.techs} title={t("What are you building with today", "Hôm nay build bằng gì")} delay={(BEAT * 2) / 3} live={live} armed={armed} />
           </Phone>
         </div>

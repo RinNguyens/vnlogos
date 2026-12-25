@@ -1470,7 +1470,7 @@
  "Logos stay black and white until you need the colour.": "色が必要になるまで、ロゴは白黒のままです。",
  "{0} banks, with <0>round marks</0> for pickers.": "{0}の銀行、選択リスト用の<0>丸型マーク</0>付き。",
  "Transfer to a bank": "銀行へ振込",
- "The code may still have bugs; the logos are right. <0>{0} tech logos</0> are ready.": "コードにはまだバグがあるかもしれませんが、ロゴは正確です。<0>テックロゴ{0}件</0>を用意しています。",
+ "<0>{0} tech logos</0>, bugs not included.": "<0>テックロゴ{0}件</0>、バグは付属しません。",
  "What are you building with today": "今日は何で作る",
  "They help keep this library going, so everyone can use it for free.": "このライブラリの運営を支え、誰もが無料で使えるようにしてくれています。",
  "Merry Christmas!": "メリークリスマス!",
