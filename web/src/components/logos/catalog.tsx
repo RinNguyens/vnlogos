@@ -4,7 +4,7 @@
 // a big list, so only their route loads them (./tech.ts) and hands them in as the collection's data.
 // The page opens on its search row: the search, colour or black and white, the count and the order.
 // Under it, down the side, a tray for the logo size and a tray of the groups with their counts: the
-// three collections and Web3 first, then the groups of the open one (searchable when there are many; one row
+// three collections and Web3 first, then the groups of the open one from A to Z (searchable when there are many; one row
 // that scrolls sideways on a small screen). Beside them the grid, square tiles with just the logo
 // (./tiles.tsx): a click opens the logo dialog, which has the code, Copy, Download and the way to
 // the logo's page. The page's title is a small label in the corner over the trays, and its
@@ -17,7 +17,7 @@ import { ArrowDownAZIcon, SearchIcon } from "lucide-react"
 import { Pager } from "@/components/home/browse"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { REPO, banks, brands, catName, catSlug, fold, techCount, web3Count } from "@/lib/data"
+import { REPO, banks, brands, byLabel, catName, catSlug, fold, techCount, web3Count } from "@/lib/data"
 import { techCatHref } from "@/lib/tech-file"
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -107,8 +107,8 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
   const t = useT()
   const lang = useLang()
   const all = data.cards
-  const cats = data.cats
   const label = data.label
+  const cats = useMemo(() => byLabel(lang, data.cats, (c) => data.label(lang, c.slug)), [data, lang])
   const w = tabWords(t, tab)
   const [q, setQ] = useState("")
   const [cat, setCat] = useState("all") // a category slug, or "all"
@@ -237,7 +237,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
         >
           <CollectionRows here={tab} all={cat === "all"} onAll={() => pick("all")} />
           {shownCats.map((c) => (
-            <button key={c.slug} type="button" className={GROUP_ROW} aria-pressed={cat === c.slug} onClick={() => pick(c.slug)}>
+            <button key={c.slug} type="button" className={GROUP_ROW} title={label(lang, c.slug)} aria-pressed={cat === c.slug} onClick={() => pick(c.slug)}>
               <span>{label(lang, c.slug)}</span><span className={GROUP_COUNT}>{c.n}</span>
             </button>
           ))}

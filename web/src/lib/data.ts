@@ -145,6 +145,11 @@ export const REGION_LONG = (lang: Lang): Record<LineRegion, string> => {
 export const shortProvince = (l: Line) => l.provinceName.replace(/ mới$/, "")
 
 // ---- Helpers
+/** A to Z by a name as the page's language shows and orders it (in Vietnamese, đ after d), for lists of categories. */
+export const byLabel = <T,>(lang: Lang, list: T[], label: (x: T) => string) => {
+  const { compare } = new Intl.Collator(lang)
+  return [...list].sort((a, b) => compare(label(a), label(b)))
+}
 export const fold = (s: string) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d")
 export const kb = (n: number) => (n < 1024 ? `${n} B` : `${Math.round(n / 1024)} KB`)
 export const starText = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n))

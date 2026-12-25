@@ -179,8 +179,8 @@ export function SizeTray({ size, onSize }: { size: number; onSize: (n: number) =
   )
 }
 
-/** The row class of the groups list: a white pill on the open one. Shared by buttons (filter in place) and links (a page per group). */
-export const GROUP_ROW = cn("flex min-h-8 w-full flex-none items-center justify-between gap-2 rounded-[12px] px-2.5 py-1 text-left text-[13.5px] leading-[18px] font-semibold text-muted-foreground transition-[background-color,color] hover:text-foreground aria-[current]:bg-card aria-[current]:text-foreground aria-pressed:bg-card aria-pressed:text-foreground max-[860px]:min-h-10 max-[860px]:w-auto max-[860px]:gap-[7px] max-[860px]:whitespace-nowrap", RING)
+/** The row class of the groups list: a white pill on the open one. Shared by buttons (filter in place) and links (a page per group). A long name is cut short, never wrapped: give the row a title. */
+export const GROUP_ROW = cn("flex min-h-8 w-full flex-none items-center justify-between gap-2 rounded-[12px] px-2.5 py-1 text-left text-[13.5px] leading-[18px] font-semibold text-muted-foreground transition-[background-color,color] hover:text-foreground aria-[current]:bg-card aria-[current]:text-foreground aria-pressed:bg-card aria-pressed:text-foreground max-[860px]:min-h-10 max-[860px]:w-auto max-[860px]:gap-[7px] whitespace-nowrap [&>span:first-child]:truncate", RING)
 export const GROUP_COUNT = "text-xs font-medium text-muted-foreground tabular-nums"
 /** A hair between two parts of the groups list (the collections, then the groups of the open one). */
 export const GROUP_RULE = "mx-2.5 my-1 h-px flex-none bg-foreground/10 max-[860px]:mx-1 max-[860px]:my-0 max-[860px]:h-5 max-[860px]:w-px max-[860px]:self-center"

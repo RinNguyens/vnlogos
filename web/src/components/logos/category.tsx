@@ -3,12 +3,12 @@
 // black and white, the count), then the logo size and the groups down the side and the group's
 // tiles beside them, with the page's description as small print under the tiles. Here every group
 // is a page of its own, so the rows of the groups tray are links and the open one is this page; the
-// three collections and Web3 stand first, as on the catalogue.
+// three collections and Web3 stand first and the groups follow from A to Z, as on the catalogue.
 import { useMemo, useRef, useState, type ReactNode } from "react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { fold } from "@/lib/data"
-import { useT } from "@/lib/i18n"
+import { byLabel, fold } from "@/lib/data"
+import { useLang, useT } from "@/lib/i18n"
 import { CollectionRows, TAB_PATH, WEB3, type Top } from "./catalog"
 import { hasModal, openLogo } from "./modal-store"
 import { GROUP_COUNT, GROUP_ROW, GroupsTray, LIB_NOTE, LibraryShell, Pills, SearchField, SizeTray, TILE_SIZE } from "./tiles"
@@ -30,6 +30,7 @@ export function CategoryShell({ title, intro, here, groups, entries, note, child
   title: string; intro: string; here?: Top; groups: GroupLink[]; entries: Entry[]; note?: ReactNode; children: (view: GroupView) => ReactNode
 }) {
   const t = useT()
+  const lang = useLang()
   const [size, setSize] = useState(TILE_SIZE)
   const [mono, setMono] = useState(false)
   const [q, setQ] = useState("")
@@ -57,8 +58,8 @@ export function CategoryShell({ title, intro, here, groups, entries, note, child
         <SizeTray size={size} onSize={setSize} />
         <GroupsTray title={t("Categories", "Nhóm")}>
           <CollectionRows here={here} />
-          {groups.map((g) => (
-            <SiteLink key={g.to} to={g.to} className={GROUP_ROW} aria-current={g.current ? "page" : undefined}>
+          {byLabel(lang, groups, (g) => g.label).map((g) => (
+            <SiteLink key={g.to} to={g.to} className={GROUP_ROW} title={g.label} aria-current={g.current ? "page" : undefined}>
               <span>{g.label}</span><span className={GROUP_COUNT}>{g.n}</span>
             </SiteLink>
           ))}
