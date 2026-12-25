@@ -97,11 +97,12 @@ function TechPage({ l }: { l: Tech }) {
   const tab = "logos/tech/"
   // Its ecosystem, the one it heads first (Google's page is Google's, Gmail's is Google's too).
   const eco = groupsOf(id).at(0)
-  const groupHref = `${tab}?cat=${first}`
+  // The category's own page, not the library filtered to it (?cat=), whose canonical is the whole library.
+  const groupHref = techCatHref(first)
   const outLink = (url: string) => <a href={url} rel="noopener" target="_blank" className={DOTTED}>{siteLabel(url)}</a>
   const infoRows = ([
     ["ID", <code className="font-mono text-[13px] font-medium">{l.id}</code>],
-    [t("Category", "Nhóm"), <>{l.categories.map((c, i) => <span key={c}><Mini to={`${tab}?cat=${c}`}>{techCatName(lang, c)}</Mini>{i < l.categories.length - 1 && ","}</span>)}</>],
+    [t("Category", "Nhóm"), <>{l.categories.map((c, i) => <span key={c}><Mini to={techCatHref(c)}>{techCatName(lang, c)}</Mini>{i < l.categories.length - 1 && ","}</span>)}</>],
     eco && [t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>],
     hex && [t("Colour", "Màu"), <HexCopy hex={hex} id={id} />],
     l.aliases.length > 0 && [t("Other names", "Tên khác"), l.aliases.join(", ")],

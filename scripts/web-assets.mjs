@@ -193,6 +193,11 @@ const lastStars = (() => { try { return JSON.parse(readFileSync(join(gen, "site.
 const ghHeaders = { accept: "application/vnd.github+json", ...(process.env.GITHUB_TOKEN ? { authorization: `Bearer ${process.env.GITHUB_TOKEN}` } : {}) };
 const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { headers: ghHeaders, signal: AbortSignal.timeout(5000) })
   .then((r) => (r.ok ? r.json() : null)).then((j) => j?.stargazers_count ?? lastStars).catch(() => lastStars);
+// The sponsor cards bought on the site, for the prerendered pages (web/src/components/site/sponsor-card.tsx):
+// a card that only comes in once the page is open pushes down what is under it. Without an answer the
+// pages list the hand-booked cards alone, and the bought ones come in when a page asks for them.
+const boughtSponsors = await fetch(`${SITE}api/sponsors`, { signal: AbortSignal.timeout(5000) })
+  .then((r) => (r.ok ? r.json() : null)).then((j) => (Array.isArray(j?.sponsors) ? j.sponsors : [])).catch(() => []);
 // Every page imports meta.json, so the 1,009 tech logos go apart, in tech.json: only the home Logos
 // browser and the /tech/<id>/ pages load it (web/src/lib/tech.ts).
 // The 513 line icons go apart too, in lines.json: the icon pages, the home page and the palette load
@@ -276,7 +281,7 @@ ${entries.join("\n")}
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
 // The letter tiles that stand in for a logo not found yet (extra/traced.json): their pages say so.
 const monograms = JSON.parse(readFileSync(join(root, "extra/traced.json"), "utf8")).monograms.map((m) => m.id);
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length }));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length, sponsors: boughtSponsors }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages`);

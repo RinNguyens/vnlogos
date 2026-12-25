@@ -543,7 +543,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
-@keyframes lgx-up { from { opacity: 0; transform: translateY(16px); filter: blur(4px); } }
+/* Moves only, never from transparent: the name and the lede are the page's largest paint, and text that
+   starts at opacity 0 is not counted as painted until the fade is over. */
+@keyframes lgx-up { from { transform: translateY(16px); } }
 @keyframes lgx-fade { from { opacity: 0; } }
 @keyframes lgx-card { from { opacity: 0; transform: translateY(12px) scale(.97); } }
 @keyframes lgx-spin { to { rotate: 360deg; } }

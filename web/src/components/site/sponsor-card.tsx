@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { SPONSOR, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/sponsor"
-import { brandById, dishById, maskVar } from "@/lib/data"
+import { brandById, dishById, maskVar, site } from "@/lib/data"
 import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
@@ -17,11 +17,16 @@ const BOOK = "sponsor/#card"
 
 /**
  * The sponsors running today: the cards booked by hand in sponsor.ts, then the cards bought on the
- * site (worker/sponsor.js, /api/sponsors). The prerendered page lists the hand-booked cards; once
- * the page is open, those out of their dates drop out and the bought ones come in. One request per
- * page load, shared by every slot on the page.
+ * site (worker/sponsor.js, /api/sponsors). The prerendered page lists the hand-booked cards and the
+ * ones bought by the day of the build, so the grid already has its rows and what is under it stays
+ * put; once the page is open, those out of their dates drop out and the newly bought ones come in.
+ * One request per page load, shared by every slot on the page.
  */
 let live: Promise<Sponsor[]> | null = null
+const boughtAtBuild = site.sponsors as Sponsor[]
+const today = () => new Date().toLocaleDateString("sv-SE")
+/** The cards bought by the day of the build that still run on `day`. */
+const builtOn = (day: string) => boughtAtBuild.filter((s) => s.from <= day && day <= s.to)
 // The bought cards from the last answer in this tab, so a reload or the next page shows the full
 // list at once instead of growing it when /api/sponsors answers (the rail jumped by a few rows).
 const LIVE_KEY = "vn-sponsors-live"
@@ -31,7 +36,7 @@ const cachedLive = (): Sponsor[] | null => {
 const fetchLive = () => (live ??= runningSponsors().then((r) => {
   try { sessionStorage.setItem(LIVE_KEY, JSON.stringify(r.sponsors)) } catch { /* private mode */ }
   return r.sponsors
-}, () => cachedLive() ?? []))
+}, () => cachedLive() ?? builtOn(today())))
 
 // Newest card first: whoever went up last leads the row, on every page.
 const merge = (own: Sponsor[], bought: Sponsor[]) =>
@@ -43,12 +48,12 @@ const merge = (own: Sponsor[], bought: Sponsor[]) =>
  * waits for it before it slides in, so it shows up once with every row instead of growing.
  */
 export function useSponsorList(): { list: Sponsor[]; ready: boolean } {
-  const [state, setState] = useState({ list: SPONSOR.sponsors, ready: false })
+  const [state, setState] = useState(() => ({ list: merge(SPONSOR.sponsors, boughtAtBuild), ready: false }))
   useEffect(() => {
     let on = true
-    const own = runningOn(new Date().toLocaleDateString("sv-SE"))
+    const own = runningOn(today())
     const cached = cachedLive()
-    setState({ list: merge(own, cached ?? []), ready: cached !== null })
+    setState({ list: merge(own, cached ?? builtOn(today())), ready: cached !== null })
     fetchLive().then((bought) => on && setState({ list: merge(own, bought), ready: true }))
     const late = window.setTimeout(() => on && setState((s) => (s.ready ? s : { ...s, ready: true })), 1500)
     return () => { on = false; window.clearTimeout(late) }
