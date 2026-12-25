@@ -1,4 +1,4 @@
-// Dark (lacquer) by default. The header's theme button flips between light and dark. The old menu
+// Light (ink on paper) by default. The header's theme button flips between light and dark. The old menu
 // could also pick "system", which follows the device's light or dark setting; a pick of it left in a
 // browser keeps working until the next click. The pick is remembered under "vn-theme", the same key
 // the old site used. The class on <html> (which the button's icon reads) is set before paint by an
@@ -10,14 +10,14 @@ export type ThemePick = Theme | "system"
 
 const LIGHT = "(prefers-color-scheme: light)"
 const read = (): Theme =>
-  typeof document === "undefined" || document.documentElement.classList.contains("dark") ? "dark" : "light"
+  typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light"
 
 function storedPick(): ThemePick {
   try {
     const t = localStorage.getItem("vn-theme")
-    return t === "light" || t === "system" ? t : "dark"
+    return t === "dark" || t === "system" ? t : "light"
   } catch {
-    return "dark"
+    return "light"
   }
 }
 
@@ -31,7 +31,7 @@ const pickers = new Set<(p: ThemePick) => void>()
 
 /** The theme painted now: dark or light, whatever was picked. */
 export function useTheme(): Theme {
-  const [theme, setCurrent] = useState<Theme>("dark")
+  const [theme, setCurrent] = useState<Theme>("light")
   useEffect(() => {
     setCurrent(read())
     const mo = new MutationObserver(() => setCurrent(read()))
@@ -47,7 +47,7 @@ export function useTheme(): Theme {
 
 /** What was picked: dark, light, or system. */
 export function useThemePick(): ThemePick {
-  const [pick, setPick] = useState<ThemePick>("dark")
+  const [pick, setPick] = useState<ThemePick>("light")
   useEffect(() => {
     setPick(storedPick())
     pickers.add(setPick)
@@ -68,4 +68,4 @@ export function setTheme(next: ThemePick) {
 }
 
 /** Runs in <head> before anything paints. */
-export const THEME_SCRIPT = `try{var t=localStorage.getItem("vn-theme");document.documentElement.dataset.themePick=t==="light"||t==="system"?t:"dark";if(t==="light"||(t==="system"&&matchMedia("${LIGHT}").matches)){document.documentElement.classList.remove("dark");document.documentElement.style.colorScheme="light"}}catch(e){}`
+export const THEME_SCRIPT = `try{var t=localStorage.getItem("vn-theme");document.documentElement.dataset.themePick=t==="dark"||t==="system"?t:"light";if(t==="dark"||(t==="system"&&!matchMedia("${LIGHT}").matches)){document.documentElement.classList.add("dark");document.documentElement.style.colorScheme="dark"}}catch(e){}`

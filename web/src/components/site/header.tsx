@@ -1,5 +1,5 @@
-// The top bar: brand, sections (the open one underlined in gold), language, Sponsor, the GitHub star
-// count, cart, theme and account.
+// The top bar: brand, the sections in a tray (the open one is the white pill), search, language,
+// Sponsor, the GitHub star count in ink, cart, theme and account.
 import { useEffect, useState, type ReactNode } from "react"
 import { useRouterState } from "@tanstack/react-router"
 import { MenuIcon, SearchIcon, StarIcon } from "lucide-react"
@@ -68,10 +68,10 @@ export function SiteHeader() {
   // Between lg and xl the bar has no room for the word in every language (French needs about 90px more),
   // so the button shows the coin alone there; the word stays for screen readers and as a tooltip.
   const sponsorButton = <span className="inline-flex items-center gap-1.5"><TienDongIcon className="size-3.5 text-gold" aria-hidden="true" /><span className="lg:max-xl:sr-only">{t("Sponsor", "Tài trợ")}</span></span>
-  // In the bar a section is as tall as the bar, and the open one has a gold line on the bar's bottom edge.
+  // In the bar the sections sit in a tray, and the open one is a white pill on it.
   const link = (s: Section, to: string, label: ReactNode) => (
     <SiteLink key={s} to={to} aria-current={active === s ? "page" : undefined}
-      className="relative inline-flex h-15 items-center px-1.5 max-[1099px]:px-1 text-sm whitespace-nowrap text-muted-foreground transition-colors after:absolute after:inset-x-1.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-gold after:opacity-0 after:transition-opacity hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:after:opacity-100 xl:px-2.5 xl:after:inset-x-2.5">
+      className="inline-flex h-9 items-center rounded-full px-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground outline-none transition-[color,background-color,scale] duration-200 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 active:scale-[.97] aria-[current=page]:bg-card aria-[current=page]:text-foreground max-[1199px]:px-2 2xl:px-3.5">
       {label}
     </SiteLink>
   )
@@ -86,36 +86,36 @@ export function SiteHeader() {
   const now = stars === null ? "" : starText(stars), then = stars === null ? "" : starText(stars + 1)
 
   return (
-    <header className="sticky top-0 z-50 border-b print:hidden bg-background/80 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto flex h-15 max-w-frame items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 xl:gap-5 2xl:px-12">
+    <header className="sticky top-0 z-50 print:hidden bg-background/85 backdrop-blur-xl backdrop-saturate-150">
+      <div className="mx-auto flex h-16 max-w-frame items-center gap-3 px-4 max-[359px]:px-3 sm:px-6 xl:gap-4 2xl:px-12">
         <SiteLink to="" className="inline-flex min-h-11 items-center gap-2 text-[17px] font-semibold tracking-tight" aria-label={t("vnlogos home", "Trang chủ vnlogos")}>
           <DrumMark size={28} /><span>vn<span className="font-medium text-muted-foreground">logos</span></span>
         </SiteLink>
-        <nav aria-label={t("Main", "Chính")} className="hidden self-stretch lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
+        <nav aria-label={t("Main", "Chính")} className="hidden h-11 items-center rounded-full bg-muted p-1 lg:flex">{nav.map(([s, to, l]) => link(s, to, l))}</nav>
 
         {/* Under 360px the cart and the round icons fill the row, and between lg and xl the sections do: a
             little less padding and gap there. */}
         <div className="ml-auto flex items-center gap-2 max-[359px]:gap-1.5 lg:max-xl:gap-1.5">
           {/* Opens the same search as ⌘K; the key hint shows where there is room. */}
           <button type="button" onClick={() => openPalette()} aria-label={t("Search logos", "Tìm logo")} title={t("Search logos (⌘K)", "Tìm logo (⌘K)")}
-            className="relative inline-flex h-9 items-center gap-2 rounded-lg border px-2.5 text-[13.5px] text-muted-foreground transition-colors outline-none after:absolute after:-inset-[5px] hover:border-gold/60 hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 xl:min-w-40">
+            className="relative inline-flex h-9 items-center gap-2 rounded-full bg-muted px-3 text-[13.5px] font-medium text-muted-foreground transition-colors outline-none after:absolute after:-inset-[5px] hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 2xl:min-w-40">
             <SearchIcon className="size-4" aria-hidden="true" />
-            <span className="hidden xl:inline">{t("Search…", "Tìm kiếm…")}</span>
-            <kbd className="ml-auto hidden font-mono text-[11px] xl:inline" aria-hidden="true">⌘K</kbd>
+            <span className="hidden 2xl:inline">{t("Search…", "Tìm kiếm…")}</span>
+            <kbd className="ml-auto hidden h-6 items-center rounded-full bg-card px-2 font-mono text-[11px] text-foreground xl:inline-flex" aria-hidden="true">⌘K</kbd>
           </button>
           <LangMenu className="hidden sm:block" />
           <SiteLink to="sponsor/" aria-current={active === "sponsor" ? "page" : undefined}
             title={t("Sponsor", "Tài trợ")}
-            className="hidden h-9 items-center rounded-lg border border-gold/45 px-3 text-[13.5px] whitespace-nowrap text-gold transition-colors hover:border-gold hover:bg-gold/10 aria-[current=page]:border-gold aria-[current=page]:bg-gold/10 lg:inline-flex lg:max-xl:px-2.5">
+            className="hidden h-9 items-center rounded-full bg-muted px-3 text-[13.5px] font-medium whitespace-nowrap text-foreground transition-colors hover:bg-accent aria-[current=page]:bg-accent lg:inline-flex lg:max-xl:px-2.5">
             {sponsorButton}
           </SiteLink>
           <a href={REPO} aria-label={t("Star vnlogos on GitHub", "Gắn sao vnlogos trên GitHub") + (starCount && `, ${starCount}`)}
-            className="group hidden h-9 items-center gap-1.5 rounded-lg border px-2.5 text-muted-foreground transition-colors hover:border-gold/60 hover:text-foreground lg:inline-flex">
+            className="group hidden h-9 items-center gap-1.5 rounded-full bg-primary px-3 text-primary-foreground transition-colors hover:bg-primary/85 lg:inline-flex">
             <GitHubIcon className="size-[17px]" />
             {stars !== null && (
               <>
                 {/* A hollow star that fills with gold on hover, with a little overshoot; still under reduced motion. */}
-                <StarIcon className="size-3.5 fill-transparent transition-[fill,color,scale] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:scale-120 group-hover:fill-gold group-hover:text-gold motion-reduce:transition-none motion-reduce:group-hover:scale-100" aria-hidden="true" />
+                <StarIcon className="size-3.5 fill-transparent transition-[fill,color,scale] duration-300 ease-[cubic-bezier(.3,1.6,.5,1)] group-hover:scale-120 group-hover:fill-current motion-reduce:transition-none motion-reduce:group-hover:scale-100" aria-hidden="true" />
                 <span className="inline-flex h-[13px] overflow-hidden font-mono text-[12.5px] leading-[13px] tabular-nums" aria-hidden="true">
                   {[...now].map((c, i) => (
                     <span key={i} className={cn("flex flex-col", now.length === then.length && c !== then[i] && "transition-transform duration-450 ease-[cubic-bezier(.3,1.3,.5,1)] group-hover:-translate-y-[13px] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0")} style={{ transitionDelay: `${i * 40}ms` }}>
