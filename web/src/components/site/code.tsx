@@ -148,18 +148,11 @@ export const usePm = (): Pm => useSyncExternalStore(pmStore.sub, pmStore.get, ()
 /** Change the site-wide pick, the same one the package-manager tabs use. */
 export const setPm = (v: Pm) => pmStore.set(v)
 
-/** The package managers' marks, for a picker that shows them (the logo page's). */
-export const PM_ICON: Record<Pm, ReactNode> = {
-  npm: <path fill="currentColor" fillRule="evenodd" d="M3 3h18v18H3zM6.5 6.5v11h5.25V9.75H14.5v7.75h3v-11z" />,
-  pnpm: <g fill="currentColor"><path d="M2 2h6v6H2zM9 2h6v6H9zM16 2h6v6h-6zM16 9h6v6h-6z" /><path opacity=".45" d="M9 9h6v6H9zM2 16h6v6H2zM9 16h6v6H9zM16 16h6v6h-6z" /></g>,
-  yarn: <g fill="none" stroke="currentColor" strokeLinecap="round"><circle cx="12" cy="12" r="9.2" strokeWidth="2" /><path strokeWidth="1.6" d="M6.4 9.6c3 .7 7.4-.2 10.6-3M5.6 13.4c3.6.8 8.6-.1 12.6-3.3M7.6 17.4c3 .1 6.8-1 9.6-3.6" /></g>,
-  bun: <path fill="currentColor" fillRule="evenodd" d="M12 4.5c5.2 0 9.5 3.3 9.5 7.9S17.2 19.5 12 19.5 2.5 17 2.5 12.4 6.8 4.5 12 4.5zM9.1 11.6a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3zm5.8 0a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z" />,
-}
-
-/** A package manager's own logo, in its colours; pnpm and bun have a drawing for the dark theme. */
-function PmLogo({ id }: { id: Pm }) {
+/** A package manager's own logo, in its colours; pnpm and bun have a drawing for the dark theme, and for a ground that is always dark (`onDark`). */
+export function PmLogo({ id, onDark, className }: { id: Pm; onDark?: boolean; className?: string }) {
   const dark = id === "pnpm" || id === "bun"
-  const img = (v: "icon" | "dark", on: string) => <img src={techUrl({ id }, v)} alt="" width={15} height={15} loading="lazy" decoding="async" className={cn("size-[15px] flex-none object-contain", on)} />
+  const img = (v: "icon" | "dark", on: string) => <img src={techUrl({ id }, v)} alt="" width={15} height={15} loading="lazy" decoding="async" className={cn("size-[15px] flex-none object-contain", className, on)} />
+  if (onDark) return img(dark ? "dark" : "icon", "")
   return <>{img("icon", dark ? "dark:hidden" : "")}{dark && img("dark", "hidden dark:block")}</>
 }
 

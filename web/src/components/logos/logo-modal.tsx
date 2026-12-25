@@ -1,7 +1,7 @@
 // The logo dialog: opens when a tile in a logo grid is clicked, or a logo is picked in the ⌘K
 // palette (./modal-store.ts). A stage with the logo on a faint construction grid, its versions,
 // a light/dark switch and a size; under it one card with the code for React, Vue, Svelte, HTML,
-// the SVG itself and the CLI, then Copy, Download and the way to the logo's own page.
+// the SVG itself and the CLI in a terminal window, then Copy, Download and the way to the logo's own page.
 // Its own chunk, loaded on the first open. Built on the app's Dialog, so Escape closes it, Tab
 // stays inside and the page behind does not scroll.
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
@@ -9,6 +9,7 @@ import { useLocation } from "@tanstack/react-router"
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { ArrowRightIcon, CheckIcon, CodeXmlIcon, CopyIcon, DownloadIcon, TerminalIcon, XIcon } from "lucide-react"
 import { toast } from "sonner"
+import { Terminal } from "@/components/logo/terminal"
 import { Dialog, DialogClose, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog"
 import { copySvg, savePng, useFileText } from "@/components/logo/parts"
 import { usePm } from "@/components/site/code"
@@ -95,11 +96,6 @@ function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: num
   )
 }
 
-/** The code, its strings in ink and the rest quieter. */
-function Code({ text }: { text: string }) {
-  return <>{text.split(/("[^"\n]*")/).filter(Boolean).map((s, i) => (s.startsWith('"') ? <span key={i} className="text-foreground">{s}</span> : s))}</>
-}
-
 const TAB_NAME: Record<CodeTab, string> = { react: "React", vue: "Vue", svelte: "Svelte", html: "HTML", svg: "SVG", cli: "CLI" }
 /** Each tab's mark: the framework's own logo, from the tech set. */
 const TAB_LOGO: Partial<Record<CodeTab, string>> = { react: "react", vue: "vue", svelte: "svelte", html: "html5" }
@@ -137,7 +133,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
   const shape = (s: string) => (svg?.round ? roundSvg(s, e.id, FITS[e.id]) : s)
   const source = useFileText(at === "svg" && svg ? svg.src : null)
   const code = at === "svg" ? (source ? shape(source) : "") : codeFor(t, entry, { tab: at, v, size, pm, dark })
-  const caption = at === "svg" ? svg!.name : at === "cli" ? t("Terminal", "Terminal") : CAPTION[at]
+  const caption = at === "svg" ? svg!.name : at === "cli" ? "zsh" : CAPTION[at]
 
   const copy = async () => {
     const ok = at === "svg" && svg
@@ -213,10 +209,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
             </button>
           ))}
         </div>
-        <p className="px-[18px] pt-3 font-mono text-[12px] leading-[17px] text-muted-foreground">{caption}</p>
-        <pre tabIndex={0} aria-label={caption} className={cn("h-[126px] overflow-auto px-[18px] pt-1.5 pb-3 font-mono text-[12.5px] leading-[21px] text-muted-foreground [scrollbar-width:thin]", at === "svg" ? "break-all whitespace-pre-wrap" : "lgu-code whitespace-pre", RING, "focus-visible:ring-inset")}>
-          {at === "svg" ? code || "…" : <code className="block"><Code text={code} /></code>}
-        </pre>
+        <Terminal title={caption} code={code || "…"} kind={at === "cli" ? "shell" : "markup"} wrap={at === "svg"} className="m-[7px] h-[162px] flex-none rounded-[20px] dark:ring-1 dark:ring-white/10" />
         <div className="flex flex-wrap gap-1.5 px-[7px] pb-[7px]">
           <button type="button" onClick={() => void copy()} disabled={at === "svg" && !code} className={cn(act, TINT, "flex-[1_1_120px] text-foreground hover:bg-accent dark:hover:bg-input")}>
             {copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}

@@ -1489,7 +1489,6 @@
  "PNG size": "PNG साइज़",
  "Wordmark": "वर्डमार्क",
  "colours, other names and links to the files": "रंग, दूसरे नाम और फ़ाइलों के लिंक",
- "Terminal": "टर्मिनल",
  "Change the size": "साइज़ बदलें",
  "See details": "विवरण देखें",
  "Logo size": "लोगो का साइज़",
@@ -1604,5 +1603,7 @@
  "vnlogos around the world": "दुनिया भर में vnlogos",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "29 नवंबर 2026 को लॉन्च के बाद से vnlogos.com जहाँ-जहाँ से खोला गया है।",
  "Your brand": "आपका ब्रांड",
- "{0} for {1} days, {2} of {3} slots left.": "{1} दिनों के लिए {0}, {3} में से {2} स्लॉट बाकी।"
+ "{0} for {1} days, {2} of {3} slots left.": "{1} दिनों के लिए {0}, {3} में से {2} स्लॉट बाकी।",
+ "meow~": "म्याऊँ~",
+ "The cat that follows the mouse": "माउस के पीछे चलने वाली बिल्ली"
 }

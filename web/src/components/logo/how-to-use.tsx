@@ -6,7 +6,7 @@
 import { Fragment, useState, type ReactNode } from "react"
 import { LinkIcon, TerminalIcon } from "lucide-react"
 import { CAP, CopyLabel, FOCUS } from "@/components/logo/controls"
-import { ADD, CopyButton, PMS, PM_ICON, RUN, paint, setPm, usePm, type Pane } from "@/components/site/code"
+import { ADD, CopyButton, PMS, PmLogo, RUN, paint, setPm, usePm, type Pane } from "@/components/site/code"
 import { Terminal, type Code } from "@/components/logo/terminal"
 import { maskVar } from "@/lib/data"
 import { copyText } from "@/lib/actions"
@@ -54,7 +54,7 @@ function PmSwitch({ dark }: { dark?: boolean }) {
       {PMS.map((p) => (
         <button key={p} type="button" aria-pressed={p === pm} onClick={() => setPm(p)}
           className={cn("inline-flex h-7 items-center gap-1.5 rounded-[10px] px-2 font-mono text-[11.5px] transition-colors", dark ? "hover:text-white aria-pressed:bg-[#454545] aria-pressed:text-white max-sm:px-1.5" : "text-muted-foreground hover:text-foreground aria-pressed:bg-card aria-pressed:text-foreground pointer-coarse:h-9", FOCUS)}>
-          <svg viewBox="0 0 24 24" className={cn("size-3.5 flex-none", dark && "max-sm:hidden")} aria-hidden="true">{PM_ICON[p]}</svg>{p}
+          <PmLogo id={p} onDark={dark} className={cn("size-3.5", dark && "max-sm:hidden")} />{p}
         </button>
       ))}
     </div>

@@ -1489,7 +1489,6 @@
  "PNG size": "PNG 크기",
  "Wordmark": "워드마크",
  "colours, other names and links to the files": "색상, 다른 이름, 파일 링크",
- "Terminal": "터미널",
  "Change the size": "크기 변경",
  "See details": "자세히 보기",
  "Logo size": "로고 크기",
@@ -1604,5 +1603,7 @@
  "vnlogos around the world": "전 세계의 vnlogos",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "2026년 11월 29일 출시 이후 vnlogos.com이 열린 모든 곳입니다.",
  "Your brand": "내 브랜드",
- "{0} for {1} days, {2} of {3} slots left.": "{1}일에 {0}, {3}자리 중 {2}자리 남음."
+ "{0} for {1} days, {2} of {3} slots left.": "{1}일에 {0}, {3}자리 중 {2}자리 남음.",
+ "meow~": "야옹~",
+ "The cat that follows the mouse": "마우스를 따라다니는 고양이"
 }

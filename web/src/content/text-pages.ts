@@ -167,6 +167,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <p>Vài cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
     ${tbl(["Khoá", "Ghi nhớ điều gì"], [
       ["<code>vn-theme</code>", "Nền tối, sáng, hay theo máy, khi bạn đã đổi"],
+      ["<code>vn-cat</code>", "Bật hay tắt mèo chạy theo chuột, khi bạn đã bấm nút của nó"],
       ["<code>vnlogos:heritage-cart</code>", "Các bộ Di sản bạn bỏ vào giỏ, tới khi đặt đơn"],
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
       ["<code>vn-star-asked</code>", "Website đã mời bạn star trên GitHub một lần (sau lần Copy hay Tải đầu tiên), để không hỏi lại"],
@@ -349,6 +350,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <p>A few small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
     ${tbl(["Key", "What it remembers"], [
       ["<code>vn-theme</code>", "Dark, light, or the device's theme, once you switch it"],
+      ["<code>vn-cat</code>", "Whether the cat that follows the mouse is on or off, once you press its button"],
       ["<code>vnlogos:heritage-cart</code>", "The Heritage packs in your cart, until you order them"],
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
       ["<code>vn-star-asked</code>", "That the site has asked you once for a GitHub star (after your first copy or download), so it doesn't ask again"],

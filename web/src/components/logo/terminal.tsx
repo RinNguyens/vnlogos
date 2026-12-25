@@ -1,6 +1,6 @@
-// A macOS terminal window for the code on the home page: three lights, the file's name, and the code
-// in colour on black, the same in both themes. A command stands after a prompt with what it prints
-// under it; a file has line numbers. Its colours are in styles/logo.css (.term).
+// A macOS terminal window for the code on the home page and in the logo dialog: three lights, the file's name, and the code
+// in colour on black, the same in both themes. Commands stand after a prompt with what they print
+// under them; a file has line numbers, and a long source (`wrap`) runs on without them. Its colours are in styles/logo.css (.term).
 import type { ReactNode } from "react"
 import { cn } from "@/lib/utils"
 
@@ -13,7 +13,7 @@ const STR: Rule = [/"[^"\n]*"/, "s"], NUM: Rule = [/\b\d+(?:\.\d+)?\b/, "n"], WO
 type Rule = [RegExp, string]
 const RULES: Record<Kind, Rule[]> = {
   // JSX, Vue, Svelte, HTML
-  markup: [STR, WORD, [/(?<=<\/?)[a-z]\w*/, "t"], [/(?<=<\/?)[A-Z]\w*/, "c"], [/\b(?:[A-Z]\w*|[a-z]+[A-Z]\w*)\b/, "v"], [/:?\b[a-z]+\b(?=[=>])/, "a"], NUM, [/<\/|\/>|[<>{}=;]/, "p"]],
+  markup: [STR, [/\/\/[^\n]*|<!--[^]*?-->/, "q"], WORD, [/(?<=<\/?)[a-z]\w*/, "t"], [/(?<=<\/?)[A-Z]\w*/, "c"], [/\b(?:[A-Z]\w*|[a-z]+[A-Z]\w*)\b/, "v"], [/:?\b[a-z]+\b(?=[=>])/, "a"], NUM, [/<\/|\/>|[<>{}=;]/, "p"]],
   // Swift, Kotlin
   call: [STR, WORD, [/\b[A-Z]\w*(?=\()/, "f"], [/\b[a-z]\w*(?=:| =)/, "a"], NUM, [/[(),.:=]/, "p"]],
   json: [[/"[^"\n]*"(?=:)/, "a"], STR, [/[{}[\],:]/, "p"]],
@@ -40,17 +40,22 @@ function scan(code: string, kind: Kind): Line[] {
 }
 
 const PROMPT: Bit[] = [["g", "➜ "], ["d", "my-app "]]
-/** A command after the prompt, what it prints, and the prompt again. */
-function shell(command: string, out: Line[]): Line[] {
-  const [first, ...rest] = command.split(" ")
-  return [[...PROMPT, ["f", first], ["o", ` ${rest.join(" ")}`]], ...out, ...(out.length ? [[] as Line] : []), [...PROMPT, ["cur", " "]]]
+/** Each command after the prompt (a # line is a note), what they print, and the prompt again. */
+function shell(code: string, out: Line[]): Line[] {
+  const lines = code.split("\n").map((line): Line => {
+    if (!line || line.startsWith("#")) return line ? [["q", line]] : []
+    const [first, ...rest] = line.split(" ")
+    return [...PROMPT, ["f", first], ["o", ` ${rest.join(" ")}`]]
+  })
+  return [...lines, ...out, ...(out.length ? [[] as Line] : []), [...PROMPT, ["cur", " "]]]
 }
 
 export type Code = { code: string; kind: Kind | "shell"; /** What the command prints. */ out?: Line[] }
 
-export function Terminal({ title, side, className, code, kind, out = [] }: Code & { title: string; /** At the right end of the title bar. */ side?: ReactNode; className?: string }) {
+export function Terminal({ title, side, className, code, kind, wrap, out = [] }: Code & { title: string; /** Wraps the lines instead of numbering them: an SVG is one long line. */ wrap?: boolean; /** At the right end of the title bar. */ side?: ReactNode; className?: string }) {
   const sh = kind === "shell"
-  const lines = sh ? shell(code, out) : scan(code, kind)
+  // A long source stays in one colour: a span for each of its thousands of pieces is slow to draw.
+  const lines = sh ? shell(code, out) : wrap && code.length > 6000 ? [[["o", code]] as Line] : scan(code, kind)
   return (
     <div className={cn("term mx-2 mt-2 mb-2 flex min-h-0 flex-1 flex-col overflow-hidden rounded-[19px] font-mono text-[13px] leading-5", className)}>
       <div className="term-bar flex h-9 flex-none items-center gap-3.5 pl-3.5 text-xs">
@@ -58,11 +63,11 @@ export function Terminal({ title, side, className, code, kind, out = [] }: Code 
         <span className="min-w-0 truncate"><span className="max-sm:hidden">my-app · </span>{title}</span>
         {side && <span className="ml-auto flex-none pr-[7px]">{side}</span>}
       </div>
-      <pre className="term-code min-h-0 flex-1 overflow-auto py-2.5" tabIndex={0}>
-        <code key={code} className="lgx-swap block w-max min-w-full pr-[34px]">
+      <pre className={cn("term-code min-h-0 flex-1 overflow-auto py-2.5", wrap && "is-wrap")} tabIndex={0} aria-label={title}>
+        <code key={code} className={cn("lgx-swap block", wrap ? "px-4 [overflow-wrap:anywhere] whitespace-pre-wrap" : "w-max min-w-full pr-[34px]")}>
           {lines.map((line, i) => (
-            <span key={i} className="flex min-h-5">
-              {sh ? <span className="w-4 flex-none" /> : <span className="term-no w-10 flex-none pr-3.5 text-right select-none" aria-hidden="true">{i + 1}</span>}
+            <span key={i} className={wrap ? "block min-h-5" : "flex min-h-5"}>
+              {wrap ? null : sh ? <span className="w-4 flex-none" /> : <span className="term-no w-10 flex-none pr-3.5 text-right select-none" aria-hidden="true">{i + 1}</span>}
               <span>{line.map(([c, text], k) => <span key={k} className={`term-${c}`} aria-hidden={c === "cur" || undefined}>{text}</span>)}</span>
             </span>
           ))}

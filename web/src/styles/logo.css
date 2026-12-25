@@ -101,8 +101,9 @@
 .term { background: #141414; color: #eff0eb; }
 .term-bar { background: #262626; color: #b4b4b4; }
 .term-code { scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent calc(100% - 6px)); outline: none; }
+.term-code.is-wrap { mask-image: none; }
 .term-code:focus-visible { box-shadow: inset 0 0 0 2px #8a8a8a; }
-.term-no { color: #7d7d7d; } .term-p { color: #a8a8a8; } .term-n { color: #ff9f43; } .term-s { color: #f3f99d; } .term-k { color: #ff6ac1; }
+.term-no { color: #7d7d7d; } .term-q { color: #949494; } .term-p { color: #a8a8a8; } .term-n { color: #ff9f43; } .term-s { color: #f3f99d; } .term-k { color: #ff6ac1; }
 .term-t, .term-d { color: #57c7ff; } .term-c, .term-v { color: #9aedfe; } .term-a, .term-f, .term-g { color: #5af78e; }
 .term-cur { display: inline-block; width: 8px; height: 16px; vertical-align: -3px; background: currentColor; animation: term-blink 1.1s steps(1) infinite; }
 @keyframes term-blink { 50% { opacity: 0; } }
