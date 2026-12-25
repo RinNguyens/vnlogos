@@ -15,8 +15,3 @@ export function Head({ id, title, lead }: { id: string; title: ReactNode; lead?:
     </div>
   )
 }
-
-/** A line icon of the library in the text colour (/logos/lines/<id>.svg). */
-export function LineIcon({ id, className }: { id: string; className?: string }) {
-  return <span aria-hidden="true" className={cn("mask-art block size-[30px] flex-none", className)} style={{ "--m": `url("/logos/lines/${id}.svg")` } as React.CSSProperties} />
-}

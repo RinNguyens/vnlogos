@@ -1,4 +1,4 @@
-// The logos the home page shows by name: the hero's table, the two wheels and the pit of the closing
+// The logos the home page shows by name: the hero's table, "Why vnlogos", the two wheels and the pit of the closing
 // call. Brands, banks and dishes are looked up in the library's data, so one that leaves it (a
 // removal, data/removed.json) leaves the page with the next build. Tech logos are not in the home
 // page's bundle (the list is 300 KB, @/lib/tech), so they are named here by id and name, and the
@@ -53,6 +53,9 @@ const WHEEL_TECH: [id: string, en: string, vi: string][] = [
   ["postgresql", "Database", "Database"], ["python", "Language", "Ngôn ngữ"], ["nodejs", "Runtime", "Runtime"], ["supabase", "Database", "Database"], ["tailwindcss", "CSS", "CSS"],
 ]
 
+/** The tech logos of "Why vnlogos", dev and Web3 in turn. */
+const WHY_TECH = ["react", "bitcoin", "figma", "ethereum", "github", "docker", "solana", "typescript", "python", "tether", "claude", "vue"]
+
 /** The named ids the data still has, topped up from the rest of the data to `n`. */
 function named<TEntry extends { id: string }>(ids: string[], byId: Map<string, TEntry>, all: TEntry[], n: number) {
   const out = ids.map((id) => byId.get(id)).filter((e): e is TEntry => !!e)
@@ -71,11 +74,16 @@ export function homePicks(gone: string[] = []) {
   const round = banks.filter((b) => b.logos.round).slice(0, 10).map(bank)
   // A column of the hero's table is one logo of each row; the shortest row sets how many there are.
   const n = Math.min(heroBrands.length, techs.length, web3.length, heroDishes.length, 10)
-  const techById = new Map(techs.map((p) => [p.id, p]))
+  const techById = new Map([...techs, ...web3].map((p) => [p.id, p]))
   return {
     cols: Array.from({ length: n }, (_, i) => [heroBrands[i], techs[i], web3[i], heroDishes[i]]),
     banks: round,
     techs: WHEEL_TECH.flatMap(([id, en, vi]): Pick[] => { const p = techById.get(id); return p ? [{ ...p, tag: [en, vi] }] : [] }),
+    why: {
+      brands: named(PIT_BRANDS, brandById, brands, 42).map(brand),
+      techs: WHY_TECH.flatMap((id) => techById.get(id) ?? []),
+      dishes: heroDishes.slice(0, 4).map((p) => ({ ...p, seal: `/logos/${dishById.get(p.id)!.logos.seal.file}` })),
+    },
     pit: [...PIT_BRANDS.map((id) => brandById.get(id)).filter((b): b is Brand => !!b).map(brand), ...techs, ...web3, ...heroDishes, ...round],
   }
 }

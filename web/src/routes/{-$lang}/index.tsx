@@ -61,7 +61,7 @@ function Home() {
       <SideStrips />
       <div className="relative mx-auto w-full max-w-[1144px] px-5">
         <Hero picks={picks} />
-        <Why />
+        <Why picks={picks} />
         <RealApp picks={picks} />
         <Ways />
         <AdSlot place="home" className="mt-14 md:mt-24" />

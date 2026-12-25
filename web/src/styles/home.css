@@ -42,12 +42,54 @@
 .hp-side-s:hover { z-index: 2; } .hp-side-s:hover > * { transform: scale(1.25); }
 @keyframes hp-fade { from { opacity: 0; } }
 
-/* "Why vnlogos": hairlines between the cells that fade at their ends. Three columns, then two, then
-   one with a rule between cells; rows are equal so the lines fall between them. */
-.hp-cells { grid-auto-rows: 1fr; --hp-v: linear-gradient(transparent, var(--input) 18%, var(--input) 82%, transparent); --hp-h: linear-gradient(90deg, transparent, var(--input) 14%, var(--input) 86%, transparent); }
-@media (width >= 64rem) { .hp-cells { background: var(--hp-v) 33.33% 0 / 1px 100% no-repeat, var(--hp-v) 66.67% 0 / 1px 100% no-repeat, var(--hp-h) 0 50% / 100% 1px no-repeat; } }
-@media (40rem <= width < 64rem) { .hp-cells { background: var(--hp-v) 50% 0 / 1px 100% no-repeat, var(--hp-h) 0 33.33% / 100% 1px no-repeat, var(--hp-h) 0 66.67% / 100% 1px no-repeat; } }
-@media (width < 40rem) { .hp-cells { grid-auto-rows: auto; } .hp-cells > li + li { border-top: 1px solid var(--input); } }
+/* "Why vnlogos" (components/home/why.tsx): six trays, each with a small scene. Without motion each scene
+   stands complete; with it, the loops run while .why is on screen (data-live) and rest elsewhere. */
+.why-rows { display: flex; height: 100%; flex-direction: column; justify-content: center; gap: 12px; }
+.why-row { display: flex; width: max-content; }
+.why-row img { flex: none; margin-right: 12px; border-radius: 26%; object-fit: contain; box-shadow: 0 0 0 1px var(--muted); }
+.why-card:has(> .why-rows)::after, .why-card:has(> .why-banks)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--card), transparent 9%, transparent 91%, var(--card)); }
+.why-card:has(> .why-banks)::after { background: linear-gradient(var(--card), transparent 20%, transparent 80%, var(--card)); }
+.why-banks { padding-inline: 18px; }
+.why-bank { display: flex; height: 52px; align-items: center; gap: 14px; border-bottom: 1px solid var(--muted); }
+.why-bank > img:first-child { flex: none; border-radius: 50%; }
+.why-word { width: 112px; height: 24px; min-width: 0; object-fit: contain; object-position: 0 50%; }
+.why-word.is-ink { background: currentColor; -webkit-mask: var(--m) 0 50% / contain no-repeat; mask: var(--m) 0 50% / contain no-repeat; }
+.why-techs { display: grid; height: 100%; grid-template-columns: repeat(4, 40px); place-content: center; gap: 14px; }
+.why-techs img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.why-turn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 24px; }
+.why-turn + .why-turn { opacity: 0; }
+.why-turn.is-line { flex-direction: column; gap: 12px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted-foreground); }
+.why-turn svg { display: block; width: 100px; height: 100px; color: var(--foreground); stroke-width: 1.2; }
+.why-type { display: inline-block; overflow: hidden; vertical-align: bottom; width: 25ch; }
+.why-code b { font-weight: inherit; }
+@media (width < 40rem) {
+  .why-banks { padding-inline: 10px; } .why-bank { gap: 9px; } .why-bank > img:first-child { width: 28px; height: 28px; } .why-word { width: 96px; }
+  .why-techs { grid-template-columns: repeat(4, 28px); gap: 10px; }
+  .why-turn { gap: 10px; } .why-turn > img { width: 74px; height: 74px; } .why-turn > .why-seal { width: 62px; height: 62px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .why[data-live] .why-row { animation: why-run 48s linear infinite; }
+  .why[data-live] .why-row:nth-child(2) { animation-duration: 56s; animation-direction: reverse; }
+  .why[data-live] .why-banks { animation: why-roll 18s linear infinite; }
+  .why[data-live] .why-techs img { animation: why-tint 6s ease-in-out calc(var(--k) * .16s) infinite; }
+  .why[data-live] .why-turn { animation: why-turn 12s calc(var(--k) * 3s - .5s) infinite backwards; }
+  .why[data-live] .why-seal { animation: lgd-spin 24s linear infinite reverse; }
+  .why[data-live] .why-turn svg * { stroke-dasharray: 1; animation: why-draw 12s calc(var(--k) * 3s - .5s) infinite backwards; }
+  .why[data-live] .why-type { animation: why-type 11s steps(25) infinite; }
+  .why[data-live] .why-code > [style] { animation: why-line-1 11s infinite; }
+  .why[data-live] .why-code > [style*="--k:2"] { animation-name: why-line-2; }
+  .why[data-live] .why-code > [style*="--k:3"] { animation-name: why-line-3; }
+  .why[data-live="rest"], .why[data-live="rest"] * { animation-play-state: paused !important; }
+}
+@keyframes why-run { to { transform: translateX(-50%); } }
+@keyframes why-roll { to { transform: translateY(-50%); } }
+@keyframes why-tint { 0%, 38%, 100% { filter: grayscale(1) opacity(.55); } 52%, 88% { filter: none; } }
+@keyframes why-turn { 0% { opacity: 0; } 3%, 23% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes why-draw { 0%, 1% { stroke-dashoffset: 1; } 13%, 100% { stroke-dashoffset: 0; } }
+@keyframes why-type { 0%, 3% { width: 0; } 21%, 100% { width: 25ch; } }
+@keyframes why-line-1 { 0%, 26% { visibility: hidden; } 27%, 100% { visibility: visible; } }
+@keyframes why-line-2 { 0%, 34% { visibility: hidden; } 35%, 100% { visibility: visible; } }
+@keyframes why-line-3 { 0%, 50% { visibility: hidden; } 51%, 100% { visibility: visible; } }
 
 /* A white card that is a link lifts a little under the pointer. */
 .hp-card { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }
