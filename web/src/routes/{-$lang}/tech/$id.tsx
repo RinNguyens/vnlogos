@@ -104,7 +104,6 @@ function TechPage({ l }: { l: Tech }) {
     eco && [t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>],
     hex && [t("Colour", "Màu"), <HexCopy hex={hex} id={id} />],
     l.aliases.length > 0 && [t("Other names", "Tên khác"), l.aliases.join(", ")],
-    l.website && [t("Website", "Trang chủ"), outLink(l.website)],
     l.guidelines && [t("Brand guidelines", "Hướng dẫn thương hiệu"), outLink(l.guidelines)],
     [t("Formats", "Định dạng"), "SVG, PNG"],
     [t("License", "Giấy phép"), <SiteLink to="legal/" className={DOTTED}>{t("Trademark", "Nhãn hiệu")}</SiteLink>],
@@ -146,6 +145,7 @@ function TechPage({ l }: { l: Tech }) {
     <DetailShell
       back={[[t("Tech", "Công nghệ"), tab], [techCatName(lang, first), groupHref]]}
       title={l.name} desc={descOf(lang, l, groups)}
+      website={l.website}
       meta={eco && <FamilyChip group={eco} current={id} />}
       stage={
         <Stage brand={brand} bg={bg} setBg={setBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")} note="SVG"

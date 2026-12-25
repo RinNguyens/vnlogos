@@ -351,7 +351,6 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
       ? [[t("Background colour", "Màu nền"), <HexCopy hex={brand.background} id={e.id} />], [t("Text colour", "Màu chữ"), <HexCopy hex={brand.foreground} id={e.id} />]]
       : [[t("Colour", "Màu"), <HexCopy hex={brandBg} id={e.id} />]]),
     aliases.length > 0 && [t("Other names", "Tên khác"), <span lang="vi">{aliases.join(", ")}</span>],
-    e.website && [t("Website", "Trang chủ"), siteLink(e.website)],
     e.verified?.guidelines && [t("Brand guidelines", "Hướng dẫn thương hiệu"), siteLink(e.verified.guidelines)],
     bank && [t("Credit cards", "Thẻ tín dụng"), <a href={bank.cardsUrl} rel="noopener" className={DOTTED}>{host}</a>],
     formats && [t("Formats", "Định dạng"), formats],
@@ -366,6 +365,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     <DetailShell
       back={[[tabLabel, tab], [catName(lang, group), groupHref]]}
       title={e.name} desc={desc}
+      website={e.website}
       meta={(eco || e.verified) && <>
         {eco && <FamilyChip group={eco} current={e.id} />}
         {e.verified && <VerifiedMark name={e.name} verified={e.verified} />}

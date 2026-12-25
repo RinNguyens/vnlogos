@@ -9,7 +9,7 @@
 // The pieces are here too: trays with a white cap (Panel), info rows, the variant switch, PNG at
 // fixed sizes, the files to take away and the small tiles for the logos nearby.
 import { useState, type ReactNode } from "react"
-import { ArrowUpRightIcon, DownloadIcon, GlobeIcon } from "lucide-react"
+import { ArrowUpRightIcon, BadgeCheckIcon, DownloadIcon } from "lucide-react"
 import { drumFace } from "@/components/home/drum-face"
 import { CAP, DOTTED, FOCUS, INK_BUTTON, TRAY_CHIP } from "@/components/logo/controls"
 import { BgDots, Canvas, Seg, siteLabel, type Bg } from "@/components/logo/parts"
@@ -40,8 +40,8 @@ function DrumCorner() {
 }
 
 /**
- * The page: the drum in the corner, the breadcrumb, the name, what `meta` says about it and the
- * lede; then the preview on the left, kept in view on a wide screen, and `side` on the right;
+ * The page: the drum in the corner, the breadcrumb, the name, its official `website` and what
+ * `meta` says about it, the lede; then the preview on the left, kept in view on a wide screen, and `side` on the right;
  * `children` under both.
  */
 export function DetailShell({ back, title, titleLang, meta, website, actions, desc, stage, side, children }: {
@@ -61,8 +61,8 @@ export function DetailShell({ back, title, titleLang, meta, website, actions, de
           </div>
           {(meta || website) && (
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              {meta}
               {website && <WebsiteChip url={website} />}
+              {meta}
             </div>
           )}
           <p className="mt-2.5 max-w-[62ch] text-base leading-[25px] text-pretty text-muted-foreground">{desc}</p>
@@ -86,12 +86,17 @@ export function MetaChip({ to, children }: { to: string; children: ReactNode }) 
   return <SiteLink to={to} className={cn("inline-flex h-8 items-center rounded-full bg-muted px-3 text-[13px] font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground", FOCUS)}>{children}</SiteLink>
 }
 
-/** The website under the name. */
+/**
+ * The official website, first under the name, with a solid check badge before it. The badge speaks
+ * for the address only: a brand that proved it owns its page has VerifiedMark beside this.
+ */
 function WebsiteChip({ url }: { url: string }) {
+  const t = useT()
+  const label = t("Official website", "Trang chủ chính thức")
   return (
-    <a href={url} rel="noopener" target="_blank"
-      className={cn("group/site inline-flex h-8 max-w-full items-center gap-1.5 rounded-full bg-muted pr-3 pl-2.5 text-[13px] font-semibold text-foreground transition-colors hover:bg-accent", FOCUS)}>
-      <GlobeIcon className="size-3.5 flex-none text-muted-foreground" aria-hidden="true" />
+    <a href={url} rel="noopener" target="_blank" title={label}
+      className={cn("group/site inline-flex h-9 max-w-full items-center gap-1.5 rounded-full bg-muted pr-3 pl-2 text-[13px] font-semibold text-foreground transition-colors hover:bg-accent", FOCUS)}>
+      <BadgeCheckIcon className="size-[18px] flex-none [&>path:first-child]:fill-current [&>path:last-child]:stroke-muted" role="img" aria-label={label} />
       <span className="truncate">{siteLabel(url)}</span>
       <ArrowUpRightIcon className="size-3.5 flex-none text-muted-foreground transition-transform group-hover/site:translate-x-0.5 group-hover/site:-translate-y-0.5 motion-reduce:transition-none" aria-hidden="true" />
     </a>
