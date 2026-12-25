@@ -1,8 +1,10 @@
-// What the cat of the cat cursor does: it runs to the pointer and sits down beside it, swats at a
-// click (the other paw for the right button, both for the middle one), meows at three quick ones,
-// crouches while the page scrolls, purrs when the pointer rests on it or shakes gently, falls over
-// dizzy when it shakes hard, rolls over now and then and naps when the mouse stops. Over a link, a button or a field it steps aside, so it never hides what is
-// about to be clicked. The drawing is cat-draw.ts; this moves one small fixed canvas about the window.
+// What the cat of the cat cursor does: it runs to the pointer (a walk, a trot, then a gallop, each paw
+// planted while the body passes over it), stands, then sits beside it. It rears up and swats at a click
+// (the other paw for the right button, both for the middle one), gets ready to pounce while the button
+// is held, meows at three quick clicks, crouches while the page scrolls, kneads when the pointer rests
+// on it, dances when it shakes gently and falls over dizzy when it shakes hard. Left alone it washes,
+// stretches, rolls over and naps. Over a link, a button or a field it steps aside, so it never hides
+// what is about to be clicked. The drawing is cat-draw.ts; this moves one small fixed canvas about.
 import { REST, catPainter, type Pose } from "@/components/site/cat-draw"
 
 /** Screen pixels per unit of the drawing: about 80px tall sitting. */
@@ -18,7 +20,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 const wrap = (a: number) => a - TAU * Math.round(a / TAU)
 const ease = (k: number) => k * k * (3 - 2 * k)
 
-type Act = { kind: "meow" | "roll"; from: number; till: number }
+type Act = { kind: "meow" | "roll" | "wash" | "stretch"; from: number; till: number }
 type Bit = { x: number; y: number; from: number; size: number; drift: number }
 
 /** Starts the cat on a canvas at the mouse's place; `say` is its meow. Returns the way to stop it. */
@@ -37,7 +39,7 @@ export function startCat(cv: HTMLCanvasElement, mouse: { x: number; y: number },
   let goal: { x: number; y: number } | null = null
   let vx = 0, vy = 0
   let now = performance.now() / 1000, moved = now, swatAt = -9, swatBy = 0, wheelAt = -9, purrTill = 0, dizzyTill = 0, blinkAt = now + 2, earAt = now + 4, actAt = now + 5, bitAt = 0
-  let act: Act | null = null, rollTo = 0, clicks: number[] = []
+  let act: Act | null = null, clicks: number[] = []
   const hearts: Bit[] = [], zeds: Bit[] = []
   // The shakes: when the pointer last turned back, how far it had gone, and which way it goes.
   let turns: { at: number; gone: number }[] = [], shakeWay = 0, shakeGone = 0
@@ -55,9 +57,48 @@ export function startCat(cv: HTMLCanvasElement, mouse: { x: number; y: number },
     return [spot(ax, ay), spot(-ax, ay), spot(ax, -ay), spot(1, 0), spot(-1, 0), spot(0, -1)].find(free) ?? spot(ax, ay)
   }
 
+  // Everything that moves is on a spring: it leans into a change, runs past it a little and settles.
+  type Sprung = "sit" | "lie" | "rear" | "bow" | "roll" | "hop" | "slope" | "stretch" | "lean" | "headYaw" | "headPitch" | "headTilt" | "eyes" | "mouth" | "paw" | "both" | "wash" | "tailBend" | "wag" | "ear" | "earsBack"
+  const rate: Partial<Record<Sprung, number>> = {}
+  /** Pulls a value to `goal`: `pace` in radians a second, `calm` 1 for no overshoot, less for bounce. */
+  function spring(key: Sprung, aim: number, pace: number, calm: number, dt: number) {
+    let v = rate[key] ?? 0
+    for (let i = 0, h = dt / 4; i < 4; i++) { v += (pace * pace * (aim - p[key]) - 2 * calm * pace * v) * h; p[key] += v * h }
+    rate[key] = v
+  }
+  const kick = (key: Sprung, by: number) => { rate[key] = (rate[key] ?? 0) + by }
+
+  // The step: how far through it is, and how much of it is trot and gallop.
+  let phase = 0, stride = 0, yawRate = 0, stoodAt = 0, wasGoing = false, wasAsleep = false, wokeAt = -9, held = false
+  /** When each leg lands, in turns of the step: a walk, a trot, a gallop. */
+  const BEATS = [[0.75, 0.5, 0.52], [0.25, 0, 0.64], [0.5, 0, 0], [0, 0.5, 0.1]]
+  /** The paws of a real step: down, each stays where it is on the ground while the body goes over it. */
+  function walk(ground: number, dt: number) {
+    const trot = ease(clamp((ground - 45) / 80, 0, 1)), run = ease(clamp((ground - 190) / 190, 0, 1))
+    const of = (a: number, b: number, c: number) => a + (b - a) * trot + (c - b) * run
+    const down = of(0.64, 0.5, 0.3), reach = of(4.2, 6.6, 9), high = of(2.6, 4, 6.5)
+    phase += Math.min(6.2, (ground * down) / (2 * reach)) * dt
+    p.feet = BEATS.map(([a, b, c]) => {
+      let beat = a + wrapTurn(b - a) * trot
+      beat += wrapTurn(c - beat) * run
+      const k = (((phase - beat) % 1) + 1) % 1
+      if (k < down) return [reach * (1 - (2 * k) / down) * stride, 0] as const
+      const air = (k - down) / (1 - down)
+      return [reach * (2 * ease(air) - 1) * stride, Math.sin(Math.PI * air) * high * stride] as const
+    })
+    // A gallop folds and stretches the back and leaves the ground twice; a trot only bobs.
+    const t = phase * TAU, g = run * stride, b = (1 - run) * stride
+    return {
+      hop: g * (2.6 + 2.6 * Math.cos(2 * (t - 0.42 * TAU))) + b * (0.7 + trot * 0.9) * (0.5 + 0.5 * Math.cos(2 * t)),
+      slope: g * 0.2 * Math.cos(t - 0.27 * TAU) + b * 0.025 * Math.sin(2 * t),
+      stretch: g * 0.13 * Math.cos(t - 0.42 * TAU),
+      run: g,
+    }
+  }
+  const wrapTurn = (a: number) => a - Math.round(a)
+
   function step(dt: number) {
-    const near = (rate: number) => 1 - Math.exp(-dt * rate)
-    const to = (key: "sit" | "lie" | "headYaw" | "headPitch" | "headTilt" | "eyes" | "mouth" | "paw" | "both" | "stride" | "ear", v: number, rate = 10) => { p[key] += (v - p[key]) * near(rate) }
+    const near = (r: number) => 1 - Math.exp(-dt * r)
     const dx = mx - x, dy = my - (y - MID), d = Math.hypot(dx, dy) || 1
     const idle = now - moved
     if (y <= innerHeight - 8) entering = false
@@ -65,73 +106,119 @@ export function startCat(cv: HTMLCanvasElement, mouse: { x: number; y: number },
 
     // Too far: run after it. On top of something to click: step aside.
     const inWay = onClick && Math.abs(dx) < 42 && Math.abs(dy) < 50
-    if (goal || d > REACH + 26 || inWay) goal = beside()
-    const dizzy = now < dizzyTill
+    if (goal || d > REACH + 22 || inWay) goal = beside()
+    const dizzy = now < dizzyTill, swat = now - swatAt, waking = now - wokeAt < 0.42
     if (dizzy) goal = null
-    if (goal) {
+    // Off its back, out of its stretch and through with its swat before it runs on.
+    const ready = !(p.roll > 0.5 && p.roll < TAU - 0.5) && !waking && (swat > 0.3 || d > 260)
+    if (goal && ready) {
       const gx = goal.x - x, gy = goal.y - y, g = Math.hypot(gx, gy)
       if (g < 3) goal = null
       else {
-        // Up on its feet first, if it was on its back.
-        const speed = p.roll > 0.4 && p.roll < TAU - 0.4 ? 0 : Math.min(clamp(g * 5.5, 70, 1150), g / Math.max(dt, 0.001))
-        vx += ((gx / g) * speed - vx) * near(14); vy += ((gy / g) * speed - vy) * near(14)
+        const top = Math.min(clamp(g * 9, 60, 1700), g / Math.max(dt, 0.001))
+        vx += ((gx / g) * top - vx) * near(15); vy += ((gy / g) * top - vy) * near(15)
         x += vx * dt; y += vy * dt
       }
-    }
-    if (!goal) { vx *= 1 - near(16); vy *= 1 - near(16) }
-    const speed = Math.hypot(vx, vy), going = !!goal
+    } else { vx *= 1 - near(18); vy *= 1 - near(18) }
+    const speed = Math.hypot(vx, vy), going = !!goal && ready
+    // Down the page is away over the ground, which is seen from low: more steps for the same pixels.
+    const ground = Math.hypot(vx, vy / 0.55) / K
+    stride += ((going ? 1 : 0) - stride) * near(going ? 18 : 12)
+    const gait = walk(going ? ground : 0, dt)
+
+    // It pulls up short: the weight goes forward, the back springs.
+    if (wasGoing && !going) { stoodAt = now; kick("slope", -clamp(speed / 260, 0.3, 2.6)); kick("stretch", -clamp(speed / 420, 0.2, 1.4)); kick("tailBend", (Math.random() - 0.5) * 5) }
+    if (!wasGoing && going) kick("slope", 1.5)
+    wasGoing = going
+
+    const asleep = !going && !goal && idle > 11
+    if (wasAsleep && !asleep && !dizzy) wokeAt = now
+    wasAsleep = asleep
 
     // Something to do while it waits; the mouse moving off ends it.
-    const asleep = !going && idle > 11
     if (going || asleep || dizzy) {
-      if (act?.kind === "roll" || going) act = null
-      actAt = now + 3.5 + Math.random() * 3
-    } else if (!act && idle > 2.5 && now > actAt) act = Math.random() < 0.5 ? { kind: "meow", from: now, till: now + 1.3 } : { kind: "roll", from: now, till: now + 2.6 }
-    if (act && now > act.till) { act = null; actAt = now + 4 + Math.random() * 3 }
-    const rolling = act?.kind === "roll", meow = act?.kind === "meow"
+      if (act?.kind !== "meow" || going) act = null
+      actAt = now + 3 + Math.random() * 2
+    } else if (!act && idle > 2.2 && now > actAt) {
+      const kind = (["meow", "wash", "wash", "roll", "stretch"] as const)[Math.floor(Math.random() * 5)]
+      act = { kind, from: now, till: now + { meow: 1.3, wash: 3, roll: 2.8, stretch: 1.5 }[kind] }
+    }
+    if (act && now > act.till) { act = null; actAt = now + 3 + Math.random() * 3 }
+    const kind = act?.kind, rolling = kind === "roll", meow = kind === "meow", washing = kind === "wash"
 
-    // On its back for a while, then on round to its feet.
-    rollTo = dizzy || (rolling && now < act!.till - 0.7) ? Math.PI : p.roll > (going ? Math.PI * 0.9 : 1.2) ? TAU : 0
-    p.roll += clamp(rollTo - p.roll, -dt * 9, dt * (going || dizzy ? 14 : 6))
-    if (p.roll > TAU - 0.02) p.roll = 0
-    const down = p.roll > 0.15
+    // Over on its back with a bump, then on round to its feet.
+    const onBack = dizzy || (rolling && now < act!.till - 0.8)
+    const rollTo = onBack ? Math.PI : p.roll > 1.2 ? TAU : 0
+    if (onBack && p.roll < 0.05 && (rate.roll ?? 0) < 1) kick("hop", dizzy ? 60 : 26)
+    spring("roll", rollTo, dizzy ? 11 : going || goal ? 15 : 7.5, onBack ? (dizzy ? 0.42 : 0.62) : 0.85, dt)
+    if (rollTo === TAU && Math.abs(p.roll - TAU) < 0.05) { p.roll = 0; rate.roll = 0 }
+    const down = p.roll > 0.2 && p.roll < TAU - 0.2
 
-    const petted = !going && !asleep && !down && (now < purrTill || (!onClick && idle > 0.2 && Math.abs(dx) < 32 && dy < 16 && dy > -48))
-    const crouch = !going && !asleep && !down && !petted && now - wheelAt < 0.35
-    const swat = now - swatAt
-    const swinging = swat < 0.34
+    const free = !going && !asleep && !down && !waking
+    const dancing = free && now < purrTill
+    const petted = free && (dancing || (!onClick && idle > 0.2 && Math.abs(dx) < 32 && dy < 16 && dy > -48))
+    const crouch = free && !petted && now - wheelAt < 0.4
+    // The button held down: it gets ready to pounce, rump up and wiggling.
+    const stalk = free && held && swat > 0.45
 
-    // Heading: along its run; once there it faces out of the page, turned to the pointer.
+    // The swat: a dip, up on its hind legs, the blow, and down again.
+    const swinging = swat < 0.42 && !down && !asleep
+    const reared = swinging && swat > 0.06 ? (swatBy === 1 ? 1 : 0.85) : dancing ? 0.45 : 0
+
     const side = clamp(dx / Math.max(d, 30), -1, 1)
-    const yaw = going && speed > 30 ? Math.atan2(vy, vx) : asleep || down ? (Math.sin(p.yaw) > 0.3 ? p.yaw : Math.PI / 2 - side * 0.7) : Math.PI / 2 - side * 0.75
-    p.yaw = wrap(p.yaw + wrap(yaw - p.yaw) * near(going ? 13 : 8))
-    // The face keeps to the viewer a little, even running sideways.
-    const out = wrap(Math.PI / 2 - p.yaw)
-    to("headYaw", going ? (Math.abs(out) < 2.2 ? clamp(out * 0.36, -0.55, 0.55) : 0) : asleep || down ? 0 : -side * 0.2 * Math.sin(p.yaw))
-    to("headPitch", asleep ? -0.1 : going ? 0.04 : petted ? 0.16 : meow ? 0.2 : clamp(-dy / Math.max(d, 40), -0.7, 1) * 0.24)
-    to("headTilt", petted ? Math.sin(now * 3.4) * 0.16 : down ? Math.sin(now * 5) * 0.12 : asleep ? 0.06 : 0, 7)
-    to("sit", going || asleep || down || crouch ? 0 : 1, 9)
-    to("lie", asleep ? 1 : crouch ? 0.75 : 0, asleep ? 4 : 11)
-    to("stride", going ? clamp(speed / 190, 0.45, 1) : 0, 14)
-    p.gait += dt * (going ? clamp(speed / 17, 9, 24) : down ? 7 : 0)
-    p.tail += dt * (going ? 7 : petted ? 3.2 : asleep ? 0.6 : 2)
+    // Along its run; once there it faces out of the page, turned to the pointer.
+    const yaw = going && speed > 30 ? Math.atan2(vy, vx) : asleep || down ? (Math.sin(p.yaw) > 0.3 ? p.yaw : Math.PI / 2 - side * 0.7) : Math.PI / 2 - side * (washing ? 0.4 : 0.85)
+    const turned = wrap(yaw - p.yaw) * near(going ? 15 : 9)
+    p.yaw = wrap(p.yaw + turned)
+    yawRate += ((dt > 0 ? turned / dt : 0) - yawRate) * near(16)
+
+    const seated = free && !crouch && !stalk && !swinging && !dancing && kind !== "stretch" && (now - stoodAt > 0.7 || petted || washing)
+    spring("sit", seated ? 1 : 0, going ? 22 : 12, going ? 1 : 0.72, dt)
+    spring("lie", asleep ? 1 : crouch ? 0.72 : 0, asleep ? 3.6 : 16, asleep ? 1 : 0.7, dt)
+    const wake = clamp((now - wokeAt) / 0.42, 0, 1), long = kind === "stretch" ? Math.sin(Math.PI * clamp((now - act!.from) / 1.5, 0, 1)) : 0
+    spring("bow", waking ? Math.sin(Math.PI * wake) * 0.9 : long ? long : stalk ? 0.8 : swinging && swat < 0.06 ? 0.4 : 0, 20, 0.8, dt)
+    spring("rear", reared, swinging ? 27 : 15, 0.62, dt)
+    spring("hop", gait.hop + (dancing ? Math.abs(Math.sin(now * 8.5)) * 6 : 0), going ? 60 : 24, going ? 1 : 0.55, dt)
+    if (p.hop < 0) { p.hop = 0; if ((rate.hop ?? 0) < 0) rate.hop = -(rate.hop ?? 0) * 0.35 }
+    spring("slope", gait.slope + (dancing ? Math.sin(now * 8.5) * 0.06 : 0), going ? 60 : 17, going ? 1 : 0.42, dt)
+    spring("stretch", gait.stretch + long * 0.1, going ? 60 : 19, going ? 1 : 0.4, dt)
+    spring("lean", going ? clamp(-yawRate * 0.028 * gait.run, -0.3, 0.3) : stalk ? Math.sin(now * 21) * 0.06 : dancing ? Math.sin(now * 8.5) * 0.14 : 0, 22, 0.7, dt)
+
+    // Paws on the spot: kneading while it is stroked.
+    if (petted && !dancing && stride < 0.1) { const k = Math.sin(now * 6.5); p.feet = [[0, Math.max(0, k) * 3.4], [0, Math.max(0, -k) * 3.4], [0, 0], [0, 0]] }
+
+    // The paw on the pointer's side for a plain click, the other one for the right button.
+    if (p.paw < 0.05 && (swinging || washing)) p.pawSide = (dx * -Math.sin(p.yaw) >= 0 ? 1 : -1) * (swinging && swatBy === 2 ? -1 : 1)
+    const lick = washing ? clamp(Math.min(now - act!.from - 0.25, act!.till - now - 0.25) * 6, 0, 1) : 0
+    spring("paw", swinging && swat > 0.03 ? 1 : lick, swinging ? 42 : 13, 0.75, dt)
+    spring("both", swinging && swatBy === 1 ? 1 : 0, 34, 0.7, dt)
+    spring("wash", swinging ? 0 : lick, 20, 0.9, dt)
+    p.swing = swatBy === 1 && swinging ? Math.sin(swat * 26) : lick ? 0 : 1 - 2 * ease(clamp((swat - 0.12) / 0.11, 0, 1))
+
+    // The head leads: it turns first, stays level at a run, and nods along with the washing.
+    const out = wrap(Math.PI / 2 - p.yaw), licks = lick * Math.sin(now * 11)
+    spring("headYaw", going ? (Math.abs(out) < 2.2 ? clamp(out * 0.36, -0.55, 0.55) : 0) : asleep || down ? 0 : -side * 0.26 * Math.sin(p.yaw), 14, 0.65, dt)
+    spring("headPitch", asleep ? -0.12 : going ? 0.02 - gait.slope * 0.35 : washing ? -0.16 + licks * 0.13 : petted ? 0.18 : meow ? 0.26 : stalk ? 0.1 : clamp(-dy / Math.max(d, 40), -0.7, 1) * 0.26, washing ? 26 : 13, 0.6, dt)
+    spring("headTilt", petted ? Math.sin(now * 3.4) * 0.2 : down ? Math.sin(now * 5) * 0.16 : washing ? 0.12 * p.pawSide + licks * 0.04 : asleep ? 0.07 : 0, 10, 0.6, dt)
+
+    // The tail trails behind a turn, stands up glad, and only its tip moves when it sits still.
+    p.tail += dt * (going ? 9 : stalk ? 11 : petted ? 4 : asleep ? 0.6 : 2.3)
+    spring("wag", going ? 0.55 : asleep ? 0.3 : stalk ? 1.5 : 1, 8, 0.8, dt)
+    spring("tailBend", clamp(-yawRate * 0.16, -1.3, 1.3), 9, 0.32, dt)
+    p.paddle += dt * (dizzy ? 9 : 5)
     p.breath = Math.sin(now * (asleep ? 1.7 : 3)) * (asleep ? 1.5 : 0.7)
     p.look = [clamp(dx / 60, -1, 1), clamp(-dy / 60, -1, 1)]
 
-    // The paw on the pointer's side for a plain click, the other one for the right button.
-    if (p.paw < 0.05 && swinging) p.pawSide = (dx * -Math.sin(p.yaw) >= 0 ? 1 : -1) * (swatBy === 2 ? -1 : 1)
-    to("both", swinging && swatBy === 1 ? 1 : 0, swinging ? 34 : 13)
-    to("paw", swinging ? 1 : 0, swinging ? 34 : 13)
-    p.swing = Math.cos(clamp(swat / 0.3, 0, 1) * Math.PI)
-
     // Each wait ends in a blink; now and then two come close together.
     if (now > blinkAt) blinkAt = now + (Math.random() < 0.2 ? 0.3 : 2 + Math.random() * 3.5)
-    const blink = blinkAt - now < 0.13
-    p.glad = petted || meow || down
-    to("eyes", asleep || petted || meow || blink || (down && p.roll > 2) ? 0 : 1, asleep ? 5 : 30)
-    to("mouth", meow && now - act!.from < 0.95 ? 1 : 0, 18)
-    if (now > earAt) earAt = now + 2.5 + Math.random() * 4
-    to("ear", earAt - now < 0.16 ? 1 : 0, 26)
+    const shut = asleep || petted || meow || lick > 0.5 || waking || long > 0.4 || blinkAt - now < 0.13 || (down && p.roll > 2)
+    p.glad = petted || meow || down || washing || long > 0
+    p.eyes += ((shut ? 0 : 1) - p.eyes) * near(asleep ? 5 : 30)
+    spring("mouth", meow && now - act!.from < 0.95 ? 1 : waking || long > 0.6 ? 0.8 : 0, 24, 0.7, dt)
+    p.mouth = clamp(p.mouth, 0, 1.2)
+    if (now > earAt) earAt = now + 2.2 + Math.random() * 3.5
+    spring("ear", earAt - now < 0.1 ? 1 : 0, 34, 0.4, dt)
+    spring("earsBack", gait.run * 0.8 + (stalk || crouch ? 0.6 : 0) + (dizzy ? 0.5 : 0), 14, 0.7, dt)
 
     // Hearts over a petted cat, z's over a sleeping one.
     if (now > bitAt && (petted || (asleep && p.lie > 0.9))) {
@@ -148,7 +235,7 @@ export function startCat(cv: HTMLCanvasElement, mouse: { x: number; y: number },
     ctx.clearRect(0, 0, cv.width, cv.height)
     ctx.setTransform(dpr, 0, 0, dpr, FX * dpr, FY * dpr)
     ctx.fillStyle = "rgba(0,0,0,.13)"
-    ctx.beginPath(); ctx.ellipse(0, 0, 33 + p.lie * 7, 11 + p.lie * 3, 0, 0, TAU); ctx.fill()
+    ctx.beginPath(); { const s = 1 - Math.min(0.4, p.hop * 0.025); ctx.ellipse(0, 0, (33 + p.lie * 7 - p.rear * 6) * s, (11 + p.lie * 3) * s, 0, 0, TAU) }; ctx.fill()
     painter!.draw(ctx, p, K, dpr)
 
     bits(hearts, 1.3, (b, k) => {
@@ -244,11 +331,14 @@ export function startCat(cv: HTMLCanvasElement, mouse: { x: number; y: number },
     if (sweep > 130) { dizzyTill = now + 2.4; purrTill = 0 } else purrTill = now + 1.8
     turns = []
   }
+  const onUp = () => { held = false }
   const onWheel = () => { wake(); wheelAt = now }
   const onDown = (e: PointerEvent) => {
     if (e.pointerType !== "mouse" || e.button > 2) return
     wake()
-    swatAt = now; swatBy = e.button
+    // Clicks in a row strike again from up there, without the dip.
+    swatAt = now - swatAt < 0.45 ? now - 0.07 : now
+    swatBy = e.button; held = !e.button
     if (e.button) return
     clicks = [...clicks.filter((t) => now - t < 1.1), now]
     if (clicks.length >= 3 && act?.kind !== "meow") { clicks = []; act = { kind: "meow", from: now, till: now + 1.3 } }
@@ -256,11 +346,15 @@ export function startCat(cv: HTMLCanvasElement, mouse: { x: number; y: number },
   addEventListener("pointermove", onMove, { passive: true })
   addEventListener("pointerdown", onDown, { passive: true, capture: true })
   addEventListener("wheel", onWheel, { passive: true })
+  addEventListener("pointerup", onUp, { passive: true, capture: true })
+  addEventListener("pointercancel", onUp, { passive: true, capture: true })
   raf = requestAnimationFrame(frame)
   return () => {
     cancelAnimationFrame(raf); clearTimeout(timer)
     removeEventListener("pointermove", onMove)
     removeEventListener("wheel", onWheel)
+    removeEventListener("pointerup", onUp, { capture: true })
+    removeEventListener("pointercancel", onUp, { capture: true })
     removeEventListener("pointerdown", onDown, { capture: true })
     uncursor()
     painter.stop()

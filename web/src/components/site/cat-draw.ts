@@ -11,14 +11,22 @@ type Frame = { o: V3; f: V3; s: V3; u: V3 }
 export type Pose = {
   /** Heading on the ground: 0 faces right, π/2 faces the viewer. */
   yaw: number
-  /** 0 standing, 1 sitting; 0 up, 1 lying down. */
+  /** How much of each stance, 0 to 1: standing is all at 0. Rearing is up on its hind legs, bowing is
+   * front down and rump up. */
   sit: number
   lie: number
-  /** Turn about its own length: π is on its back. */
+  rear: number
+  bow: number
+  /** Turn about its own length: π is on its back; there its legs paddle by `paddle`. */
   roll: number
-  /** The step (radians) and how much of it shows, 0 to 1. */
-  gait: number
-  stride: number
+  paddle: number
+  /** Off the ground, the back's extra slope (nose up), its stretch, and the lean into a turn. */
+  hop: number
+  slope: number
+  stretch: number
+  lean: number
+  /** Each paw from its place, forward and up: front left and right, hind left and right. */
+  feet: readonly (readonly [number, number])[]
   /** The head against the body: turn, nod, tilt. */
   headYaw: number
   headPitch: number
@@ -30,22 +38,29 @@ export type Pose = {
   /** Where the eyes look, -1 to 1 each way. */
   look: readonly [number, number]
   mouth: number
-  /** The raised paw: how far (0 to 1), its swing (-1 to 1) and which side (1 or -1). */
+  /** The raised paw: how far (0 to 1), from drawn back (1) to landed (-1), and which side (1 or -1). */
   paw: number
   swing: number
   pawSide: number
   /** The other front paw goes up too, 0 to 1. */
   both: number
-  /** Tail sway, radians, and breath, -1 to 1. */
+  /** The raised paw is at its mouth, to wash. */
+  wash: number
+  /** Tail sway in radians, how wide it swings, and its bend to a side from a turn. */
   tail: number
+  wag: number
+  tailBend: number
   breath: number
-  /** An ear's twitch, 0 to 1. */
+  /** An ear's twitch, and both laid back, 0 to 1. */
   ear: number
+  earsBack: number
 }
 
+const STILL = [[0, 0], [0, 0], [0, 0], [0, 0]] as const
 export const REST: Pose = {
-  yaw: Math.PI / 2, sit: 1, lie: 0, roll: 0, gait: 0, stride: 0, headYaw: 0, headPitch: 0, headTilt: 0, eyes: 1, glad: false,
-  look: [0, 0], mouth: 0, paw: 0, swing: 0, pawSide: 1, both: 0, tail: 0, breath: 0, ear: 0,
+  yaw: Math.PI / 2, sit: 1, lie: 0, rear: 0, bow: 0, roll: 0, paddle: 0, hop: 0, slope: 0, stretch: 0, lean: 0, feet: STILL,
+  headYaw: 0, headPitch: 0, headTilt: 0, eyes: 1, glad: false, look: [0, 0], mouth: 0, paw: 0, swing: 0, pawSide: 1, both: 0, wash: 0,
+  tail: 0, wag: 1, tailBend: 0, breath: 0, ear: 0, earsBack: 0,
 }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
@@ -94,26 +109,29 @@ type Part = {
 
 /** The pose as parts in space, and the points the coat gives way to (eyes, nose). */
 function build(pose: Pose) {
-  const { sit, lie, stride, gait } = pose
+  const { sit, lie, rear, bow, hop } = pose
   const up = 1 - lie
-  // The whole cat turns to its heading, then rolls about its middle.
+  // The whole cat turns to its heading, then rolls about its middle; a turn at speed leans it in.
   const f: V3 = [Math.cos(pose.yaw), 0, Math.sin(pose.yaw)], side: V3 = [-Math.sin(pose.yaw), 0, Math.cos(pose.yaw)]
-  const [s, u] = turn(side, [0, 1, 0], pose.roll)
+  const [s, u] = turn(side, [0, 1, 0], pose.roll + pose.lean)
   const over = (1 - Math.cos(pose.roll)) / 2
   const root: Frame = { o: add([0, 13, 0], scale(u, -13)), f, s, u }
   const parts: Part[] = []
   const way = (a: number, b: number, c: number) => unit(add(scale(f, a), add(scale(s, b), scale(u, c))))
-  const blend = (stand: V3, seat: V3, down: V3) => mix(mix(stand, seat, sit), down, lie)
-  const bob = Math.abs(Math.sin(gait)) * 1.6 * stride
+  /** One place in the five stances. */
+  const blend = (stand: V3, seat: V3, down: V3, bowed: V3, reared: V3) => mix(mix(mix(mix(stand, seat, sit), down, lie), bowed, bow), reared, rear)
+  const blend1 = (a: number, b: number, c: number, d: number, e: number) => lerp(lerp(lerp(lerp(a, b, sit), c, lie), d, bow), e, rear)
+  /** Lifted with the body; the front goes further with the back's slope and stretch. */
+  const ride = (p: V3): V3 => [p[0] * (1 + pose.stretch), p[1], p[2] + hop + p[0] * Math.sin(pose.slope)]
 
-  const pitch = lerp(lerp(0.05, 0.72, sit), 0, lie)
-  const torso = inside(root, add(blend([-2, 0, 14.5], [-4, 0, 14], [-3, 0, 10]), [0, 0, bob]), 0, pitch, Math.sin(gait) * 0.05 * stride)
-  parts.push({ m: torso, r: [lerp(16.5, 15.5, sit * up), 12.6 + lie * 1.6 + pose.breath * 0.35, 11.4 - lie + pose.breath * 0.45], kind: KIND.body, hairs: 12000, long: 4.6, comb: way(-1, 0, lerp(-0.3, -1.1, sit)) })
+  const pitch = blend1(0.05, 0.72, 0, -0.34, 1.12) + pose.slope
+  const torso = inside(root, ride(blend([-2, 0, 14.5], [-4, 0, 14], [-3, 0, 10], [-3, 0, 13], [-3.5, 0, 19])), 0, pitch)
+  parts.push({ m: torso, r: [lerp(16.5, 15.5, sit * up) * (1 + pose.stretch), (12.6 + lie * 1.6 + pose.breath * 0.35) * (1 - pose.stretch * 0.45), (11.4 - lie + pose.breath * 0.45) * (1 - pose.stretch * 0.45)], kind: KIND.body, hairs: 12000, long: 4.6, comb: way(-1, 0, lerp(lerp(-0.3, -1.1, sit), -1.6, rear)) })
   // The chest, full and pale.
-  const chest = inside(root, add(blend([8.5, 0, 14.5], [4.5, 0, 17.5], [8, 0, 9.5]), [0, 0, bob]), 0, 0)
+  const chest = inside(root, ride(blend([8.5, 0, 14.5], [4.5, 0, 17.5], [8, 0, 9.5], [10, 0, 9.8], [2.5, 0, 26])))
   parts.push({ m: chest, r: [9.5, 11, lerp(10, 11, sit * up) - lie * 1.5], kind: KIND.body, hairs: 7500, long: 5.2, comb: way(0.25, 0, -1), k: 1 })
 
-  const neck = add(mix(blend([14, 0, 26], [6, 0, 33], [15, 0, 14.5]), [18, 0, 12.5], over), [0, 0, bob * 0.7 + pose.breath * 0.4 * up])
+  const neck = add(ride(mix(blend([14, 0, 26], [6, 0, 33], [15, 0, 14.5], [18, 0, 18], [6, 0, 41]), [18, 0, 12.5], over)), [0, 0, pose.breath * 0.4 * up])
   const head = inside(root, neck, pose.headYaw, pose.headPitch, pose.headTilt)
   const hway = (a: number, b: number, c: number) => unit(add(scale(head.f, a), add(scale(head.s, b), scale(head.u, c))))
   parts.push({ m: head, r: [15.5, 19, 15.5], kind: KIND.head, hairs: 15000, long: 3, comb: hway(-1, 0, -0.1) })
@@ -121,8 +139,8 @@ function build(pose: Pose) {
     parts.push({ m: inside(head, [4.5, sd * 9.2, -5.5]), r: [9.6, 9.8, 8.6], kind: KIND.head, hairs: 5000, long: 3.6, comb: hway(-0.7, sd * 0.7, -0.6), k: sd })
     parts.push({ m: inside(head, [14.2, sd * 2.9, -5.9]), r: [4.1, 4.3, 3.4], kind: KIND.muzzle, hairs: 2200, long: 1.25, comb: hway(-0.2, sd, -0.5), k: sd })
     // The ear: a small rounded leaf leaning out, open to the front.
-    const tw = pose.ear * (sd === 1 ? 1 : 0.15)
-    parts.push({ m: inside(head, [-0.5, sd * (14 + tw), 11.8 - tw], sd * 0.35, -0.1 - tw * 0.35, -sd * (0.74 + tw * 0.25)), r: [2.6, 6.2, 7.2], kind: KIND.ear, hairs: 3200, long: 2, comb: hway(-0.2, sd * 0.5, 0.9), k: sd })
+    const tw = pose.ear * (sd === 1 ? 1 : 0.15), back = pose.earsBack
+    parts.push({ m: inside(head, [-0.5, sd * (14 + tw), 11.8 - tw], sd * (0.35 + back * 0.55), -0.1 - tw * 0.35 + back * 0.55, -sd * (0.74 + tw * 0.25 + back * 0.3)), r: [2.6, 6.2, 7.2], kind: KIND.ear, hairs: 3200, long: 2, comb: hway(-0.2, sd * 0.5, 0.9), k: sd })
   }
   parts.push({ m: inside(head, [12, 0, -9.6 - pose.mouth * 2.3]), r: [4, 4.6, 2.9], kind: KIND.muzzle, hairs: 1500, long: 1.7, comb: hway(-0.3, 0, -1), k: 0 })
   if (pose.mouth > 0.04) {
@@ -138,16 +156,24 @@ function build(pose: Pose) {
     return at(m, [3, 0, 0])
   })
 
-  // Legs, very short: hip, paw. A trot: opposite corners step together.
-  for (const [fore, sd] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-    const t = gait + (fore * sd > 0 ? 0 : Math.PI)
-    const go = Math.sin(t) * 6.5 * stride, lift = Math.max(0, Math.cos(t)) * 4.5 * stride
-    const kick = over * Math.sin(gait * 1.3 + fore + sd) * 2.5
-    const hip = fore > 0 ? blend([8, sd * 6.4, 11.5], [6, sd * 6.2, 14], [9, sd * 8, 7]) : blend([-9.5, sd * 6.8, 11], [-5, sd * 9, 8.5], [-9, sd * 10, 6])
-    let paw: V3 = fore > 0 ? blend([9.5 + go, sd * 6.4, 3.2 + lift], [11, sd * 5.8, 3.2], [18, sd * 6.5, 3.2]) : blend([-9 + go, sd * 6.8, 3.2 + lift], [6, sd * 11.8, 3.2], [-2, sd * 13, 3.2])
-    paw = add(paw, [kick, 0, -over * 1.5])
+  // Legs, very short: hip, paw. The walk places each paw (cat-walk.ts); the hips ride with the body.
+  for (const [i, [fore, sd]] of [[1, 1], [1, -1], [-1, 1], [-1, -1]].entries()) {
+    const [go, lift] = pose.feet[i]
+    const kick = over * Math.sin(pose.paddle + fore + sd * 1.7) * 3.2
+    const hip = ride(fore > 0
+      ? blend([8, sd * 6.4, 11.5], [6, sd * 6.2, 14], [9, sd * 8, 7], [11, sd * 7, 8.5], [4.5, sd * 7.5, 26])
+      : blend([-9.5, sd * 6.8, 11], [-5, sd * 9, 8.5], [-9, sd * 10, 6], [-10, sd * 7, 13.5], [-5, sd * 7.5, 10]))
+    let paw: V3 = fore > 0
+      ? blend([9.5, sd * 6.4, 3.2], [11, sd * 5.8, 3.2], [18, sd * 6.5, 3.2], [23, sd * 7, 3.2], [14, sd * 7.5, 24])
+      : blend([-9, sd * 6.8, 3.2], [6, sd * 11.8, 3.2], [-2, sd * 13, 3.2], [-10, sd * 7.5, 3.2], [-1, sd * 9, 3.2])
+    paw = add(paw, [go + kick, 0, lift + hop - over * 1.5])
     const raised = fore < 0 ? 0 : sd === pose.pawSide ? pose.paw : pose.both
-    if (raised > 0) paw = mix(paw, [15, sd * (22.5 + pose.swing * 5), 29 + pose.swing * 7], raised)
+    if (raised > 0) {
+      // Drawn back over the shoulder, then down across the front; both up is a wave; or to the mouth.
+      const k = (1 - pose.swing) / 2, high = rear * 9
+      const hit: V3 = mix([9, sd * 17, 31 + high], [23, sd * 6, 18 + high * 0.6], k), wave: V3 = [9, sd * (20 + pose.swing * 3), 32 + high + pose.swing * 3]
+      paw = mix(paw, mix(mix(hit, wave, pose.both), add(neck, [16.5, sd * 4.5, -9.5]), pose.wash), raised)
+    }
     const a = at(root, hip), b = at(root, paw)
     const leg = along(b, a, f)
     parts.push({ m: leg, r: [5.6, 5.4, len(sub(a, b)) / 2 + 3], kind: KIND.leg, hairs: 2600, long: 2.8, comb: unit(sub(b, a)) })
@@ -156,17 +182,18 @@ function build(pose: Pose) {
     const lifted: Frame = { o: add(b, scale(leg.u, -1.5)), f: scale(leg.u, -1), s: leg.s, u: leg.f }
     parts.push({ m: raised > 0.4 ? lifted : flat, r: [6, 5.2, 3.7], kind: KIND.paw, hairs: 2600, long: 1.1, comb: raised > 0.4 ? scale(leg.u, -1) : way(1, 0, -0.5) })
     // The haunch, round when it sits.
-    if (fore < 0) parts.push({ m: inside(root, blend([-8.5, sd * 5.5, 13], [-3, sd * 8, 9.5], [-8, sd * 8.5, 8.5])), r: [lerp(8, 10, Math.max(sit, lie)), 6.5, lerp(8, 8.8, Math.max(sit, lie))], kind: KIND.body, hairs: 4200, long: 4, comb: way(-0.4, 0, -1), k: 2 })
+    if (fore < 0) parts.push({ m: inside(root, ride(blend([-8.5, sd * 5.5, 13], [-3, sd * 8, 9.5], [-8, sd * 8.5, 8.5], [-9, sd * 5.5, 15.5], [-4.5, sd * 6.5, 12]))), r: [lerp(8, 10, Math.max(sit, lie)), 6.5, lerp(8, 8.8, Math.max(sit, lie))], kind: KIND.body, hairs: 4200, long: 4, comb: way(-0.4, 0, -1), k: 2 })
   }
 
   // The tail: up and swaying on its feet, round the side when it sits or sleeps.
   const N = 10, tail: V3[] = []
   for (let i = 0; i <= N; i++) {
-    const k = i / N, sway = Math.sin(pose.tail + k * 1.6)
-    const stand: V3 = [-15 - 11 * Math.sin(k * 1.7), sway * 7 * k, 17 + 24 * k ** 1.15]
-    const seat: V3 = [-13 - 10 * Math.sin(k * 2.7), 4 + k * 20 + sway * 3 * k, 5 + (k > 0.6 ? (k - 0.6) * 22 * (1 + sway * 0.4) : 0)]
+    const k = i / N, sway = Math.sin(pose.tail - k * 2.1) * pose.wag
+    const stand: V3 = [-15 - 11 * Math.sin(k * 1.7), sway * 7 * k + pose.tailBend * 15 * k * k, 17 + 24 * k ** 1.15]
+    const seat: V3 = [-13 - 10 * Math.sin(k * 2.7), 4 + k * 20 + sway * 2 * k, 5 + (k > 0.6 ? (k - 0.6) * 22 * (1 + sway * 0.4) : 0)]
     const a = -2.8 + k * 2.75
-    tail.push(at(root, blend(stand, seat, [-1 + 21 * Math.cos(a), -18.4 * Math.sin(a), 4.5])))
+    const down: V3 = [-1 + 21 * Math.cos(a), -18.4 * Math.sin(a), 4.5], high: V3 = [stand[0], stand[1], stand[2] + 3], low: V3 = [-13 - 20 * k, sway * 9 * k, 9 - 5 * Math.sin(k * 2.2) + 7 * k * k]
+    tail.push(at(root, ride(blend(stand, seat, down, high, low))))
   }
   for (let i = 0; i < N; i++) {
     const k = i / (N - 1), w = lerp(3, 4.1, Math.sin(k * 2.6)) - (k > 0.9 ? 0.5 : 0)

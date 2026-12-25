@@ -8,6 +8,7 @@
 import { useMemo } from "react"
 import { createFileRoute, notFound } from "@tanstack/react-router"
 import { FRAME } from "@/components/logo/parts"
+import { WEB3 } from "@/components/logos/catalog"
 import { CategoryShell } from "@/components/logos/category"
 import { TileGrid } from "@/components/logos/tiles"
 import type { Entry } from "@/components/site/logo-card"
@@ -107,8 +108,8 @@ function TechCategoryPage() {
   return (
     <main id="main" className={cn(FRAME, "lib")}>
       <CategoryShell
-        title={w.h1} intro={w.desc} here="tech" entries={list}
-        groups={techCats.map((c) => ({ to: techCatHref(c.slug), label: techCatName(lang, c.slug), n: techCatCount.get(c.slug) ?? 0, current: c.slug === slug }))}
+        title={w.h1} intro={w.desc} here={slug === WEB3 ? WEB3 : "tech"} entries={list}
+        groups={techCats.filter((c) => c.slug !== WEB3).map((c) => ({ to: techCatHref(c.slug), label: techCatName(lang, c.slug), n: techCatCount.get(c.slug) ?? 0, current: c.slug === slug }))}
         note={t(<>These names and logos are trademarks of their owners; vnlogos is not affiliated with them. Missing one? <SiteLink to="request/">Ask for it</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
           <>Các tên và logo này là nhãn hiệu của chủ sở hữu; vnlogos không liên kết với họ. Thiếu logo nào? <SiteLink to="request/">Gửi yêu cầu</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
       >

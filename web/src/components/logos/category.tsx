@@ -3,13 +3,13 @@
 // black and white, the count), then the logo size and the groups down the side and the group's
 // tiles beside them, with the page's description as small print under the tiles. Here every group
 // is a page of its own, so the rows of the groups tray are links and the open one is this page; the
-// three collections stand first, as on the catalogue.
+// three collections and Web3 stand first, as on the catalogue.
 import { useMemo, useRef, useState, type ReactNode } from "react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { fold } from "@/lib/data"
 import { useT } from "@/lib/i18n"
-import { CollectionRows, TAB_PATH, type Tab } from "./catalog"
+import { CollectionRows, TAB_PATH, WEB3, type Top } from "./catalog"
 import { hasModal, openLogo } from "./modal-store"
 import { GROUP_COUNT, GROUP_ROW, GroupsTray, LIB_NOTE, LibraryShell, Pills, SearchField, SizeTray, TILE_SIZE } from "./tiles"
 
@@ -27,7 +27,7 @@ const hay = (x: Entry) => fold([x.e.id, x.e.name, ...("aliases" in x.e ? x.e.ali
  * `children` draws the tiles.
  */
 export function CategoryShell({ title, intro, here, groups, entries, note, children }: {
-  title: string; intro: string; here?: Tab; groups: GroupLink[]; entries: Entry[]; note?: ReactNode; children: (view: GroupView) => ReactNode
+  title: string; intro: string; here?: Top; groups: GroupLink[]; entries: Entry[]; note?: ReactNode; children: (view: GroupView) => ReactNode
 }) {
   const t = useT()
   const [size, setSize] = useState(TILE_SIZE)
@@ -71,7 +71,7 @@ export function CategoryShell({ title, intro, here, groups, entries, note, child
           <div className="rounded-[24px] bg-muted px-5 py-[72px] text-center">
             <p className="text-lg font-semibold">{t("No logo matches that yet.", "Chưa có logo nào khớp.")}</p>
             <p className="mt-1.5 text-[15px] text-muted-foreground">
-              <SiteLink to={`${TAB_PATH[here ?? "vn"]}?q=${encodeURIComponent(q.trim())}`} className="font-semibold text-foreground underline underline-offset-3">{t("Search every category", "Tìm ở mọi danh mục")}</SiteLink>
+              <SiteLink to={`${TAB_PATH[here === WEB3 ? "tech" : here ?? "vn"]}?q=${encodeURIComponent(q.trim())}`} className="font-semibold text-foreground underline underline-offset-3">{t("Search every category", "Tìm ở mọi danh mục")}</SiteLink>
             </p>
           </div>
         )}

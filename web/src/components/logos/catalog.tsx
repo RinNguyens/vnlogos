@@ -4,7 +4,7 @@
 // a big list, so only their route loads them (./tech.ts) and hands them in as the collection's data.
 // The page opens on its search row: the search, colour or black and white, the count and the order.
 // Under it, down the side, a tray for the logo size and a tray of the groups with their counts: the
-// three collections first, then the groups of the open one (searchable when there are many; one row
+// three collections and Web3 first, then the groups of the open one (searchable when there are many; one row
 // that scrolls sideways on a small screen). Beside them the grid, square tiles with just the logo
 // (./tiles.tsx): a click opens the logo dialog, which has the code, Copy, Download and the way to
 // the logo's page. The page's title is a small label in the corner over the trays, and its
@@ -17,7 +17,8 @@ import { ArrowDownAZIcon, SearchIcon } from "lucide-react"
 import { Pager } from "@/components/home/browse"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { REPO, banks, brands, catName, catSlug, fold, techCount } from "@/lib/data"
+import { REPO, banks, brands, catName, catSlug, fold, techCount, web3Count } from "@/lib/data"
+import { techCatHref } from "@/lib/tech-file"
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { openLogo } from "./modal-store"
@@ -71,23 +72,31 @@ function tabWords(t: ReturnType<typeof useT>, tab: Tab) {
 }
 
 const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-const TABS: Tab[] = ["vn", "global", "tech"]
+/** The tech group that stands with the collections: big enough to be looked for by itself. Its page is the group's own. */
+export const WEB3 = "web3"
+/** A first row of the groups tray. */
+export type Top = Tab | typeof WEB3
+const TOPS: { key: Top; to: string; n: number }[] = [
+  ...(["vn", "global", "tech"] as const).map((key) => ({ key, to: TAB_PATH[key], n: tabCount(key) })),
+  { key: WEB3, to: techCatHref(WEB3), n: web3Count },
+]
 
 /**
- * The three collections, as the first rows of the groups tray: each is a page of its own, so the
- * others are links. The open one (`here`) is in ink; with `onAll` it is the "everything" row of the
- * page (a button, pressed while no group is picked), else a link back to the whole collection.
+ * The three collections and Web3, as the first rows of the groups tray: each is a page of its own,
+ * so the others are links. The open one (`here`) is in ink; with `onAll` it is the "everything" row of the
+ * page (a button, pressed while no group is picked), else a link back to the whole collection. On
+ * Web3's own page its row is the open one.
  */
-export function CollectionRows({ here, all, onAll }: { here?: Tab; all?: boolean; onAll?: () => void }) {
+export function CollectionRows({ here, all, onAll }: { here?: Top; all?: boolean; onAll?: () => void }) {
   const t = useT()
-  const name: Record<Tab, string> = { vn: t("Vietnam", "Việt Nam"), global: t("Global", "Quốc tế"), tech: t("Tech", "Công nghệ") }
+  const name: Record<Top, string> = { vn: t("Vietnam", "Việt Nam"), global: t("Global", "Quốc tế"), tech: t("Tech", "Công nghệ"), web3: "Web3" }
   return (
     <>
-      {TABS.map((k) => {
-        const inner = <><span>{name[k]}</span><span className={GROUP_COUNT}>{tabCount(k)}</span></>
+      {TOPS.map(({ key: k, to, n }) => {
+        const inner = <><span>{name[k]}</span><span className={GROUP_COUNT}>{n}</span></>
         return k === here && onAll
           ? <button key={k} type="button" className={cn(GROUP_ROW, "text-foreground")} aria-pressed={all} onClick={onAll}>{inner}</button>
-          : <SiteLink key={k} to={TAB_PATH[k]} className={cn(GROUP_ROW, k === here && "text-foreground")}>{inner}</SiteLink>
+          : <SiteLink key={k} to={to} aria-current={k === here && k === WEB3 ? "page" : undefined} className={cn(GROUP_ROW, k === here && "text-foreground")}>{inner}</SiteLink>
       })}
       <span aria-hidden="true" className={GROUP_RULE} />
     </>
@@ -156,7 +165,9 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
     requestAnimationFrame(() => top.current?.scrollIntoView({ behavior: "smooth", block: "start" }))
   }
   const catLabel = cat === "all" ? w.all : label(lang, cat)
-  const shownCats = catQ.trim() ? cats.filter((c) => fold(`${label("en", c.slug)} ${label("vi", c.slug)}`).includes(fold(catQ.trim()))) : cats
+  const shownCats = catQ.trim() ? cats.filter((c) => fold(`${label("en", c.slug)} ${label("vi", c.slug)}`).includes(fold(catQ.trim())))
+    // Web3 stands with the collections above; here only while a shared link has it picked.
+    : cats.filter((c) => c.slug !== WEB3 || cat === WEB3)
   const ask = q.trim()
   // Nothing here, but the other brand tab has it (Nike on the Vietnamese tab): say so, with a link.
   const other: Tab = tab === "vn" ? "global" : "vn"
