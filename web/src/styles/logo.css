@@ -19,7 +19,16 @@
 .lgs-card { container-type: inline-size; }
 .lgs-plot { --plot: 400px; position: absolute; left: 50%; top: 50%; width: var(--plot); height: var(--plot); translate: -50% -50%; display: grid; place-items: center; }
 .lgs-guide { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.lg-canvas[data-bg="grid"]:has(.lg-cut, .is-cut) .lgs-guide { display: none; }
+.lg-canvas[data-bg="grid"]:has(.lg-cut, .is-cut) :is(.lgs-guide, .lgs-clear > i), .lg-canvas[data-bg="grid"]:has(.is-cut) .lgs-clear::before { display: none; }
+/* A bank's wordmark (detail.tsx, ClearSpace): the box is the wordmark's own shape, up to 288px wide
+   and 120px high, less on a narrow card so the frame, 28px out on every side, stays on the card.
+   The frame is ::before; each <i> is a pair of lines along the box's edges, cut at the plot. */
+.lgs-plot:has(.lgs-clear) { overflow: clip; }
+.lgs-plot:has(.lgs-clear) .lgs-square { display: none; }
+.lgs-clear { position: relative; isolation: isolate; width: min(288px, 120px * var(--r), 100cqw - 40px); aspect-ratio: var(--r); }
+.lgs-clear::before { content: ""; position: absolute; inset: -28px; border: 1px solid rgb(128 128 128 / .3); border-radius: 28px; pointer-events: none; }
+.lgs-clear > i { position: absolute; z-index: -2; inset: -1px -400px; border: 0 solid rgb(128 128 128 / .2); border-block-width: 1px; pointer-events: none; }
+.lgs-clear > i + i { inset: -400px -1px; border-block-width: 0; border-inline-width: 1px; }
 
 /* Brand tile, bank wordmark (and its one-colour mask), dish, a bank with no file: each a share of the plot. */
 /* The tile lies flat on the grid. A hair of drop-shadow, not a box-shadow, keeps a white tile's edge
@@ -34,10 +43,10 @@
 /* Tách nền: the tile with its ground taken out, no corners or shadow of its own; the tile dims while it is made. */
 .lg-canvas .lg-cut { width: 60%; aspect-ratio: 1; height: auto; }
 .lg-canvas .lg-sq.is-busy, .lg-canvas .lg-wm.is-busy { opacity: .45; }
-.lg-canvas[data-bg="dark"] .lg-wm.is-cut { background: none; padding: 0; border-radius: 0; }
-.lg-canvas .lg-wm { width: 72%; height: auto; max-height: 30%; object-fit: contain; }
-.lg-canvas[data-bg="dark"] .lg-wm { background: #fff; padding: 18px 22px; border-radius: 14px; }
-.lg-canvas .lg-wm-mask { display: none; width: 72%; max-height: 30%; color: #111; }
+.lg-canvas .lg-wm { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
+/* On black a wordmark in colour keeps a white plate, halfway out to the frame. */
+.lg-canvas[data-bg="dark"]:not(.is-mono) .lgs-clear:not(:has(.is-cut))::after { content: ""; position: absolute; inset: -14px; z-index: -1; border-radius: 14px; background: #fff; }
+.lg-canvas .lg-wm-mask { display: none; position: relative; width: 100%; height: 100%; color: #111; }
 .lg-canvas.is-mono .lg-wm-mask { display: block; }
 .lg-canvas.is-mono .lg-wm { display: none; }
 .lg-canvas[data-bg="dark"] .lg-wm-mask, .lg-canvas[data-bg="brand"] .lg-wm-mask { color: #fff; }

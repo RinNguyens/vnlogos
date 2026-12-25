@@ -14,7 +14,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { FamilyChip } from "@/components/logo/family"
 import { DOTTED, HexCopy, TRAY_CHIP } from "@/components/logo/controls"
 import { dropArt } from "@/components/logo/copy-drop"
-import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Panel, Stage, StageRow, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
+import { AboutPanel, ClearSpace, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Panel, Stage, StageRow, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
 import { cliPrints } from "@/components/logo/terminal"
 import { TAB_PATH } from "@/components/logos/catalog"
 import {
@@ -334,11 +334,11 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
         : <Tile key="tile" id={e.id} round={variant === "round"} src={variant === "round" ? roundFrom : `/logos/${color.file}`}
             alt={variant === "round" ? t(`${e.name} round icon`, `Logo tròn ${e.name}`) : t(`${e.name} logo`, `Logo ${e.name}`)}
             className={cn("lgx-in", variant === "mono" && "is-mono", variant === "cut" && !cutNow && "is-busy")} />
-      : <>
+      : <ClearSpace ratio={(showCut ?? color).width / (showCut ?? color).height}>
           <img key={showCut ? "cut" : "wm"} className={cn("lg-wm lgx-in", showCut && "is-cut", variant === "cut" && !cutNow && "is-busy")} src={showCut ? showCut.url : `/logos/${color.file}`}
             alt={showCut ? t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`) : t(`${e.name} logo`, `Logo ${e.name}`)} width={color.width} height={color.height} />
-          {bank!.oneColour && <span className="lg-wm-mask mask-art" aria-hidden="true" style={{ ...maskVar(`/logos/${(mono || color).file}`), aspectRatio: `${color.width} / ${color.height}` }} />}
-        </>
+          {bank!.oneColour && <span className="lg-wm-mask mask-art" aria-hidden="true" style={{ ...maskVar(`/logos/${(mono || color).file}`) }} />}
+        </ClearSpace>
 
   // The facts, in the order the eye asks for them: what it is called here, where it sits, its colours, its owner's pages, the files.
   const formats = brand

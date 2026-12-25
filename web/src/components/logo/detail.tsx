@@ -108,17 +108,30 @@ function WebsiteChip({ url }: { url: string }) {
 }
 
 // The construction grid behind the art: a 24-unit grid, the diagonals, the tile's rounded square
-// and two circles, as on a logo's drawing sheet. One grey for every ground.
+// and two circles, as on a logo's drawing sheet. One grey for every ground. A bank's wordmark brings
+// a frame of its own shape (ClearSpace), and logo.css hides the square's lines under it.
 const GRID = Array.from({ length: 17 }, (_, i) => 8 + i * 24).map((x) => `M${x} 0V400M0 ${x}H400`).join("")
 function Guide() {
   return (
     <svg className="lgs-guide" viewBox="0 0 400 400" fill="none" stroke="rgb(128 128 128 / .3)" aria-hidden="true" focusable="false">
       <path d={GRID} strokeWidth=".7" opacity=".6" />
       <path d="M0 0l400 400M400 0L0 400" />
-      <rect x="56" y="56" width="288" height="288" rx="58" />
-      <circle cx="200" cy="200" r="144" />
-      <circle cx="200" cy="200" r="72" />
+      <g className="lgs-square">
+        <rect x="56" y="56" width="288" height="288" rx="58" />
+        <circle cx="200" cy="200" r="144" />
+        <circle cx="200" cy="200" r="72" />
+      </g>
     </svg>
+  )
+}
+
+/** A wordmark on the stage, in a box of its own proportions (`ratio`, width over height): a rounded frame the same distance away on every side, and the lines its edges sit on. */
+export function ClearSpace({ ratio, children }: { ratio: number; children: ReactNode }) {
+  return (
+    <div className="lgs-clear" style={{ "--r": ratio } as React.CSSProperties}>
+      <i aria-hidden="true" /><i aria-hidden="true" />
+      {children}
+    </div>
   )
 }
 
