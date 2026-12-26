@@ -12,7 +12,6 @@
       <h5>पैकेज</h5>
       <a href="#install">इंस्टॉल</a>
       <a href="#data">डेटा</a>
-      <a href="#match">स्टेटमेंट मिलान</a>
       <a href="#files">फ़ाइलें और data URI</a>
       <a href="#react">React हेल्पर</a>
       <a href="#vue-svelte">Vue और Svelte</a>
@@ -148,7 +147,6 @@ Then delete the file marked “delete” above.</pre>
         <tr><td><code>search</code></td><td>नाम, उपनाम, श्रेणी या प्रांत से लोगो, व्यंजन, लाइन आइकन और टेक लोगो ढूँढता है, <code>vnlogos list</code> की तरह। <code>kinds</code> इसे <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> या <code>tech</code> तक सीमित करता है; <code>limit</code> नतीजों की सीमा तय करता है (डिफ़ॉल्ट 25)।</td></tr>
         <tr><td><code>info</code></td><td>एक या ज़्यादा id के लिए रंग, उपनाम, प्रांत, वेबसाइट और jsDelivr URL वाली फ़ाइलें, <code>vnlogos info --json</code> की तरह।</td></tr>
         <tr><td><code>add</code></td><td><code>project</code> पर मौजूद प्रोजेक्ट में React, Vue या Svelte कंपोनेंट लिखता है, <code>vnlogos add</code> की तरह, और import लाइन लौटाता है। <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> और <code>lines</code> लेता है। यही अकेला टूल है जो लिखता है, और पहले से मौजूद फ़ाइलों को रहने देता है।</td></tr>
-        <tr><td><code>match</code></td><td><code>matchBrand()</code> से 50 तक कार्ड-स्टेटमेंट लाइनों, जैसे “POS GS25 HCM”, को हर एक के पीछे के ब्रांड और उसके लोगो में बदलता है।</td></tr>
       </tbody>
     </table>
     <p>“कार्ड के बगल में Techcombank का लोगो” या “Huế के लाइन आइकन” माँगें और टूल पहले <code>search</code>, फिर <code>add</code> को कॉल करता है।</p>
@@ -185,46 +183,6 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>website</code></td><td>ब्रांड या बैंक का आधिकारिक होमपेज, हाथ से जाँचा गया। जहाँ हम पुष्टि नहीं कर सके वहाँ नहीं है।</td></tr>
       </tbody>
     </table>
-
-    <h2 id="match">स्टेटमेंट मिलान</h2>
-    <p><code>matchBrand()</code> बैंक के छापे मर्चेंट नाम में ब्रांड ढूँढता है। Accents और case से फ़र्क़ नहीं पड़ता।</p>
-    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
-
-matchBrand("POS GS25 HCM")?.id;        // "gs25"
-matchBrand("MINISTOP Q.3")?.id;        // "ministop"
-matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
-matchBrand("Corner shop");             // undefined</pre>
-    <ul>
-      <li>नाम या उपनाम पूरे शब्दों के रूप में होना चाहिए, इसलिए “Bé Mart” Be से मेल नहीं खाता।</li>
-      <li>जब कई ब्रांड मेल खाते हैं, तो टेक्स्ट में सबसे पहले आने वाला जीतता है, फिर सबसे लंबा।</li>
-      <li>एक और दो अक्षरों वाले उपनाम सिर्फ़ पूरे टेक्स्ट से मेल खाते हैं।</li>
-      <li>किसी ब्रांड के <code>notWith</code> शब्द उसे बाहर कर देते हैं: <code>"AMAZON PRIME"</code> Prime नहीं है।</li>
-    </ul>
-    <h3 id="match-api">किसी भी भाषा से: HTTP API</h3>
-    <p>वही मिलान, ऐसे सर्वर या ऐप के लिए जो JavaScript में नहीं है: <code>GET https://vnlogos.com/api/match?q=…</code>। 50 तक <code>q</code> दें; एक देने पर उसका नतीजा मिलता है, कई देने पर उसी क्रम में <code>{ results }</code>। हर साइट के लिए खुला (CORS), कोई key नहीं: हर पते को एक मिनट में 30 कॉल मिलती हैं, फिर <code>Retry-After: 60</code> के साथ <code>429</code>।</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
-# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#FFFFFF","foreground":"#0A8FD1",
-#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <h3 id="match-batch">पूरा स्टेटमेंट एक बार में</h3>
-    <p>उसी पते पर लाइनों का JSON array <code>POST</code> करें। जवाब हमेशा <code>{ results }</code> होता है, उसी क्रम में हर लाइन के लिए एक, और जहाँ कुछ मेल नहीं खाया वहाँ <code>brand</code> <code>null</code> होता है। 200 अक्षरों से लंबी लाइनें काट दी जाती हैं।</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
-  -H "Authorization: Bearer $VNLOGOS_KEY" \
-  -H "content-type: application/json" \
-  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
-# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
-#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
-#   {"q":"Corner shop","brand":null}]}</pre>
-    <h3 id="match-keys">API कुंजियाँ</h3>
-    <p>रोज़ स्टेटमेंट भेजने वाले प्रोडक्ट के लिए <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub पर issue</a> खोलकर key माँगें; अभी कोई साइन-अप पेज नहीं है। इसे <code>Authorization: Bearer</code> header में अपने सर्वर से भेजें, ऐसे पेज से नहीं जिसे कोई भी खोल सके।</p>
-    <table>
-      <tr><th></th><th>बिना key</th><th>key के साथ</th></tr>
-      <tr><td>प्रति कॉल लाइनें</td><td>50 (<code>GET</code> या <code>POST</code>)</td><td><code>POST</code> से 1,000, <code>GET</code> से 50</td></tr>
-      <tr><td>प्रति मिनट कॉल</td><td>प्रति पता 30</td><td>प्रति key 600</td></tr>
-      <tr><td>जवाब cache होते हैं</td><td><code>GET</code>, एक दिन के लिए</td><td>कभी नहीं</td></tr>
-    </table>
-    <p>ग़लत या रद्द की गई key को <code>401</code> मिलता है, बिना key वाला जवाब कभी नहीं, ताकि ग़लती तुरंत दिखे। भेजी गई और मेल खाई लाइनें प्रति key और प्रति दिन गिनी जाती हैं।</p>
-    <p>जो लाइन किसी ब्रांड से मेल नहीं खाती उसे रखा जाता है ताकि छूटा ब्रांड जोड़ा जा सके: छोटे अक्षरों में, बिना accents के, चार या ज़्यादा अंकों के हर सिलसिले (कार्ड, खाता और फ़ोन नंबर) को <code>#</code> से बदलकर, गिनती के साथ, और पहले व आख़िरी दिन के साथ जब यह आई। जो लाइनें लोगों के बीच ट्रांसफ़र जैसी दिखती हैं, जिनमें नाम होते हैं, या जिनमें ईमेल पता हो, उन्हें बिल्कुल नहीं रखा जाता। और कुछ नहीं लिखा जाता: न किसने भेजा, न key, न पता, न समय।</p>
 
     <h2 id="files">फ़ाइलें और data URI</h2>
     <p>हर लोगो पैकेज में एक फ़ाइल है। Vite, Next.js और webpack import को URL में बदल देते हैं।</p>
@@ -289,9 +247,7 @@ BrandTile("gs25")
 BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", size: 48, tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
-TechLogo("swift", size: 32)
-
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("swift", size: 32)</pre>
     <p>Android पर लाइब्रेरी JitPack से जोड़ें:</p>
     <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
 dependencyResolutionManagement {
@@ -306,22 +262,18 @@ BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 DishLogo("pho-bo", tile = true)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
-TechLogo("kotlin", size = 32.dp)
-
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("kotlin", size = 32.dp)</pre>
     <p>जब तक आप कोई रंग न दें, लाइन आइकन foreground रंग (SwiftUI) या <code>LocalContentColor</code> (Compose) का पालन करते हैं। mono में <code>BankLogo</code> वर्डमार्क को एक रंग में बनाता है; बिना फ़ाइल वाले बैंक अपना नाम दिखाते हैं।</p>
 
     <h2 id="python">Python</h2>
-    <p>Python 3.10 और नए के लिए वही catalog, लोगो फ़ाइलें और स्टेटमेंट मैचर। पैकेज में हर फ़ाइल है, यह ऑफ़लाइन काम करता है और इसकी कोई dependency नहीं।</p>
+    <p>Python 3.10 और नए के लिए वही catalog और लोगो फ़ाइलें। पैकेज में हर फ़ाइल है, यह ऑफ़लाइन काम करता है और इसकी कोई dependency नहीं।</p>
     <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
-    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url
 
-match_brand("POS GS25 HCM")["id"]               # "gs25"
 logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
 data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
 inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
-    <p><code>data_uri()</code> HTML ईमेल, PDF रिपोर्ट और notebooks के लिए है; <code>inline_svg()</code> ऐसा markup देता है जो आसपास के टेक्स्ट का रंग लेता है। <code>read_logo()</code> फ़ाइल के bytes लौटाता है। pandas से पूरे स्टेटमेंट को tag करने के लिए:</p>
-    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p><code>data_uri()</code> HTML ईमेल, PDF रिपोर्ट और notebooks के लिए है; <code>inline_svg()</code> ऐसा markup देता है जो आसपास के टेक्स्ट का रंग लेता है। <code>read_logo()</code> फ़ाइल के bytes लौटाता है।</p>
     <p>Entries npm पैकेज जैसी ही keys वाली dictionaries हैं, <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> और <code>Tech</code> के रूप में typed। पूरा API <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">Python README</a> में है।</p>
 
     <h2 id="vietqr">VietQR</h2>
@@ -493,7 +445,7 @@ curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
 #  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
 #  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
     <p>कोड सहेजें, नाम नहीं: प्रांत दो अंकों का है, वार्ड पाँच का, जैसे Cục Thống kê उन्हें नंबर देता है। <code>reason</code> <code>unknown-province</code>, <code>unknown-ward</code> या <code>ward-not-in-province</code> होता है। ऐसा कोड जो दो या पाँच अंकों का न हो, 64 अक्षरों से लंबा <code>q</code>, 1 से 50 के बाहर <code>limit</code> या ऐसा पैरामीटर जिसे पता नहीं लेता, उसे कारण बताने वाली एक लाइन के साथ <code>400</code> मिलता है; जो कोड किसी प्रांत या वार्ड का न हो उसे <code>404</code>; <code>GET</code> के अलावा कुछ भी, <code>405</code>।</p>
-    <p>बिना key के हर पते को एक मिनट में 60 कॉल मिलती हैं, जो ख़रीदार के टाइप करते हुए खोजने वाले picker के लिए काफ़ी है; फिर <code>Retry-After: 60</code> के साथ <code>429</code>। <a href="#match-keys">स्टेटमेंट-मिलान API keys</a> यहाँ भी काम करती हैं, प्रति key एक मिनट में 1,200 कॉल; कॉल प्रति key और प्रति दिन गिनी जाती हैं, क्या पूछा गया इसके बारे में कुछ नहीं। जवाब तभी बदलते हैं जब सूचियाँ बदलती हैं, इसलिए वे सार्वजनिक हैं: browsers उन्हें एक घंटा रखते हैं और edge एक दिन।</p>
+    <p>बिना key के हर पते को एक मिनट में 60 कॉल मिलती हैं, जो ख़रीदार के टाइप करते हुए खोजने वाले picker के लिए काफ़ी है; फिर <code>Retry-After: 60</code> के साथ <code>429</code>। API key से यह सीमा प्रति key एक मिनट में 1,200 कॉल हो जाती है: इसे <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub पर issue</a> में माँगें और अपने सर्वर से <code>Authorization: Bearer</code> header में भेजें। ग़लत या रद्द की गई key को <code>401</code> मिलता है। key वाली कॉल प्रति key और प्रति दिन गिनी जाती हैं, क्या पूछा गया इसके बारे में कुछ नहीं। जवाब तभी बदलते हैं जब सूचियाँ बदलती हैं, इसलिए वे सार्वजनिक हैं: browsers उन्हें एक घंटा रखते हैं और edge एक दिन।</p>
 
     <h2 id="contributing">योगदान</h2>
     <p>कोई बैंक या ब्रांड नहीं है? <a href="{{REPO}}/issues/new?template=add-logo.yml">उसका सुझाव दें</a>, या pull request भेजें:</p>

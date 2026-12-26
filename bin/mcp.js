@@ -1,19 +1,17 @@
 // `npx vnlogos mcp`: a Model Context Protocol server over stdio, so Claude Code, Cursor, Copilot and
 // other AI tools can search vnlogos and add logos on their own. JSON-RPC 2.0, one message per line,
 // written by hand to keep the package free of dependencies. The tools wrap what the CLI does
-// (bin/catalog.js) and the package's matchBrand(); nothing here calls the network.
+// (bin/catalog.js); nothing here calls the network.
 import { existsSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { UsageError, addComponents, byId, files, find, kinds, lineEntries, meta, near, pkgDir, posix, record, search } from "./catalog.js";
 
 const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_IDS = 100;
-const MAX_STATEMENTS = 50;
 const lineCount = lineEntries.length;
 
 const instructions = `vnlogos: logos of ${meta.banks.length} Vietnamese banks and ${meta.brands.length} merchant brands, icons of ${meta.dishes.length} Vietnamese dishes, ${lineCount} line icons of places, landmarks and crafts in every province, and ${(meta.tech || []).length} tech logos (languages, frameworks, databases, cloud, dev tools).
-Never guess an id: call search first (it ignores accents and case and matches substrings, so read the results before picking one). info gives colours, aliases and file URLs; add writes standalone React, Vue or Svelte components into the app; match turns card-statement lines such as "POS GS25 HCM" into the brand and its logo.
+Never guess an id: call search first (it ignores accents and case and matches substrings, so read the results before picking one). info gives colours, aliases and file URLs; add writes standalone React, Vue or Svelte components into the app.
 bun-bo-hue and mi-quang are both a dish and a line icon: the dish wins unless lines is true. The Go language is golang (go is GO! the supermarket).
 hasFile false means the brand is in the data with no logo file yet: say so and point to https://vnlogos.com/request/ instead of drawing one. Bank, brand and tech logos stay the trademarks of their owners: use the files as shipped, at a modest size, to identify that company; never redraw, restyle or combine them.`;
 
@@ -77,20 +75,6 @@ const tools = [
     // Destructive only with overwrite (it replaces component files it wrote before), but the hint is per tool.
     annotations: { title: "Add logo components", readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
   },
-  {
-    name: "match",
-    title: "Match statement lines",
-    description: "Turn card-statement lines or merchant names (\"POS GS25 HCM\", \"MINISTOP Q.3\", \"Bách hoá xanh Q7\") into the brand behind each and its logo, with the package's matchBrand(): a brand name or alias must appear as whole words, accents and case ignored. brand is null when no brand matches.",
-    inputSchema: {
-      type: "object",
-      properties: {
-        statements: { type: "array", items: { type: "string" }, minItems: 1, maxItems: MAX_STATEMENTS, description: "Statement lines or merchant names, one per item." },
-      },
-      required: ["statements"],
-      additionalProperties: false,
-    },
-    annotations: { title: "Match statement lines", readOnlyHint: true, openWorldHint: false },
-  },
 ];
 
 /** A mistake in the arguments: shown to the model as a tool error it can fix, not a protocol error. */
@@ -110,7 +94,6 @@ function optional(args, name, type) {
   return v;
 }
 
-let core;
 const run = {
   search(args) {
     const query = optional(args, "query", "string") ?? "";
@@ -179,26 +162,6 @@ const run = {
       } : {}),
       ...(done.problems.length ? { problems: done.problems.map(({ id, reason, message, didYouMean }) => ({ id, reason, message, ...(didYouMean.length ? { didYouMean } : {}) })) } : {}),
       import: done.importLine,
-    };
-  },
-
-  async match(args) {
-    const statements = strings(args.statements, "statements", MAX_STATEMENTS);
-    core ??= await import(pathToFileURL(join(pkgDir, "dist/index.js")).href);
-    return {
-      results: statements.map((q) => {
-        const b = core.matchBrand(q.slice(0, 200));
-        if (!b) return { q, brand: null };
-        const hit = byId.get(b.id);
-        return {
-          q,
-          brand: {
-            id: b.id, name: b.name, category: b.category, background: b.background, foreground: b.foreground,
-            logo: hit ? files(hit)[0]?.url ?? null : null,
-            page: `https://vnlogos.com/logo/${b.id}/`,
-          },
-        };
-      }),
     };
   },
 };

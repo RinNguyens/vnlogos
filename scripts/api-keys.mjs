@@ -1,17 +1,17 @@
-// API keys for vnlogos.com/api/match and /api/address, made and revoked by the owner. There is no sign-up page.
-//   node scripts/match-keys.mjs new "Công ty A" --note "app chi tiêu, liên hệ qua Zalo" --remote
-//   node scripts/match-keys.mjs list --remote
-//   node scripts/match-keys.mjs revoke <id> --remote
+// API keys for vnlogos.com/api/address, made and revoked by the owner. There is no sign-up page.
+//   node scripts/api-keys.mjs new "Công ty A" --note "app chi tiêu, liên hệ qua Zalo" --remote
+//   node scripts/api-keys.mjs list --remote
+//   node scripts/api-keys.mjs revoke <id> --remote
 // --remote writes to the production D1 (vnlogos-sponsors), --local to the one `wrangler dev` uses; one
 // of the two must be given, so production is never touched by accident.
 // `new` prints the key once. Only its SHA-256 is stored, so a lost key cannot be shown again: revoke
-// it and make another. A revoked key stops working within a minute (worker/match.js trusts a key it
+// it and make another. A revoked key stops working within a minute (worker/keys.js trusts a key it
 // has looked up for that long). Uses the Cloudflare login of `npx wrangler@4 login`.
 // Tables: worker/schema.sql (run it once with `d1 execute … --file worker/schema.sql`).
 import { execFileSync } from "node:child_process";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { newKey } from "../worker/match.js";
+import { newKey } from "../worker/keys.js";
 
 const DB = "vnlogos-sponsors";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -22,7 +22,7 @@ const note = flag("--note") ?? "";
 const [cmd, arg] = args.filter((a) => !a.startsWith("--"));
 
 const usage = () => {
-  console.error('Usage: node scripts/match-keys.mjs new "<name>" [--note "<note>"] | list | revoke <id>   (--remote or --local)');
+  console.error('Usage: node scripts/api-keys.mjs new "<name>" [--note "<note>"] | list | revoke <id>   (--remote or --local)');
   process.exit(1);
 };
 if (!cmd || remote === local) usage();
@@ -48,9 +48,8 @@ if (cmd === "new") {
 } else if (cmd === "list") {
   const since = new Date(Date.now() + 7 * 3600e3 - 29 * 864e5).toISOString().slice(0, 10);
   const rows = sql(`SELECT k.id, k.name, k.note, substr(k.created, 1, 10) AS created, substr(k.revoked, 1, 10) AS revoked,
-    COALESCE(SUM(u.lines), 0) AS lines_30d, COALESCE(SUM(u.matched), 0) AS matched_30d,
-    (SELECT COALESCE(SUM(a.calls), 0) FROM api_usage a WHERE a.key_id = 'address:' || k.id AND a.day >= ${lit(since)}) AS address_calls_30d
-    FROM api_keys k LEFT JOIN api_usage u ON u.key_id = k.id AND u.day >= ${lit(since)}
+    COALESCE(SUM(u.calls), 0) AS calls_30d, COALESCE(SUM(u.matched), 0) AS found_30d
+    FROM api_keys k LEFT JOIN api_usage u ON u.key_id = 'address:' || k.id AND u.day >= ${lit(since)}
     GROUP BY k.id ORDER BY k.created`);
   if (rows.length) console.table(rows);
   else console.log("No keys yet.");

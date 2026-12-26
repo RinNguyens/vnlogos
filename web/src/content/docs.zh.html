@@ -12,7 +12,6 @@
       <h5>包</h5>
       <a href="#install">安装</a>
       <a href="#data">数据</a>
-      <a href="#match">流水匹配</a>
       <a href="#files">文件和 data URI</a>
       <a href="#react">React 辅助组件</a>
       <a href="#vue-svelte">Vue 和 Svelte</a>
@@ -148,7 +147,6 @@ Then delete the file marked “delete” above.</pre>
         <tr><td><code>search</code></td><td>按名称、别名、类别或省份查找 Logo、菜品、线性图标和技术 Logo，类似 <code>vnlogos list</code>。<code>kinds</code> 把范围缩小到 <code>bank</code>、<code>brand</code>、<code>dish</code>、<code>line</code> 或 <code>tech</code>；<code>limit</code> 限制结果数量（默认 25）。</td></tr>
         <tr><td><code>info</code></td><td>一个或多个 id 的颜色、别名、省份、网站，以及带 jsDelivr URL 的文件，类似 <code>vnlogos info --json</code>。</td></tr>
         <tr><td><code>add</code></td><td>把 React、Vue 或 Svelte 组件写入位于 <code>project</code> 的项目，类似 <code>vnlogos add</code>，并返回导入语句。接受 <code>framework</code>、<code>language</code>、<code>dir</code>、<code>overwrite</code> 和 <code>lines</code>。它是唯一会写入文件的工具，并且会保留已存在的文件。</td></tr>
-        <tr><td><code>match</code></td><td>用 <code>matchBrand()</code> 把最多 50 行银行卡流水（例如“POS GS25 HCM”）转换为每行背后的品牌及其 Logo。</td></tr>
       </tbody>
     </table>
     <p>提出“在卡片旁边放 Techcombank 的 Logo”或“Huế 的线性图标”，工具就会先调用 <code>search</code>，再调用 <code>add</code>。</p>
@@ -185,46 +183,6 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>website</code></td><td>品牌或银行的官方主页，经人工核实。无法确认的则没有此字段。</td></tr>
       </tbody>
     </table>
-
-    <h2 id="match">流水匹配</h2>
-    <p><code>matchBrand()</code> 从银行打印的商户名称中找出品牌。声调和大小写无关。</p>
-    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
-
-matchBrand("POS GS25 HCM")?.id;        // "gs25"
-matchBrand("MINISTOP Q.3")?.id;        // "ministop"
-matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
-matchBrand("Corner shop");             // undefined</pre>
-    <ul>
-      <li>名称或别名必须作为完整的词出现，所以“Bé Mart”不会匹配到 Be。</li>
-      <li>多个品牌同时匹配时，文本中最早出现的优先，其次是最长的。</li>
-      <li>一个和两个字母的别名只匹配整段文本。</li>
-      <li>品牌的 <code>notWith</code> 词会排除它：<code>"AMAZON PRIME"</code> 不是 Prime。</li>
-    </ul>
-    <h3 id="match-api">从任何语言调用：HTTP API</h3>
-    <p>同样的匹配，供不使用 JavaScript 的服务器或应用使用：<code>GET https://vnlogos.com/api/match?q=…</code>。最多可传 50 个 <code>q</code>；一个时直接返回其结果，多个时按相同顺序返回 <code>{ results }</code>。对所有网站开放（CORS），无需密钥：每个地址每分钟可调用 30 次，超出后返回 <code>429</code> 和 <code>Retry-After: 60</code>。</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
-# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#FFFFFF","foreground":"#0A8FD1",
-#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <h3 id="match-batch">一次处理整份流水</h3>
-    <p>向同一地址 <code>POST</code> 一个由各行组成的 JSON 数组。返回的始终是 <code>{ results }</code>，每行一个，顺序相同，没有匹配的行 <code>brand</code> 为 <code>null</code>。超过 200 个字符的行会被截断。</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
-  -H "Authorization: Bearer $VNLOGOS_KEY" \
-  -H "content-type: application/json" \
-  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
-# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
-#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
-#   {"q":"Corner shop","brand":null}]}</pre>
-    <h3 id="match-keys">API 密钥</h3>
-    <p>如果你的产品每天都要发送流水，请在 <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub 上提交 issue</a> 申请密钥；目前还没有注册页面。在 <code>Authorization: Bearer</code> 请求头中发送它，要从你的服务器发送，不要从任何人都能打开的页面发送。</p>
-    <table>
-      <tr><th></th><th>无密钥</th><th>有密钥</th></tr>
-      <tr><td>每次调用的行数</td><td>50（<code>GET</code> 或 <code>POST</code>）</td><td><code>POST</code> 为 1,000，<code>GET</code> 为 50</td></tr>
-      <tr><td>每分钟调用次数</td><td>每个地址 30 次</td><td>每个密钥 600 次</td></tr>
-      <tr><td>响应缓存</td><td><code>GET</code>，缓存一天</td><td>从不缓存</td></tr>
-    </table>
-    <p>错误或已吊销的密钥会得到 <code>401</code>，绝不会退回到无密钥的响应，所以错误会立即暴露。发送的行数和匹配的行数按密钥、按天统计。</p>
-    <p>没有匹配到任何品牌的行会被保留，以便补充缺失的品牌：转为小写、去掉声调，所有连续四位及以上的数字（卡号、账号和电话号码）替换为 <code>#</code>，并记录次数以及首次和最后出现的日期。看起来像个人之间转账的行（其中带有姓名），或包含邮箱地址的行，完全不保留。除此之外不写入任何内容：不记录发送者、密钥、地址或时间。</p>
 
     <h2 id="files">文件和 data URI</h2>
     <p>每个 Logo 都是包中的一个文件。Vite、Next.js 和 webpack 会把导入转换为 URL。</p>
@@ -289,9 +247,7 @@ BrandTile("gs25")
 BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", size: 48, tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
-TechLogo("swift", size: 32)
-
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("swift", size: 32)</pre>
     <p>在 Android 上，从 JitPack 添加这个库：</p>
     <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
 dependencyResolutionManagement {
@@ -306,22 +262,18 @@ BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 DishLogo("pho-bo", tile = true)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
-TechLogo("kotlin", size = 32.dp)
-
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("kotlin", size = 32.dp)</pre>
     <p>除非你传入颜色，否则线性图标会跟随前景色（SwiftUI）或 <code>LocalContentColor</code>（Compose）。单色模式下的 <code>BankLogo</code> 以一种颜色绘制文字标；没有文件的银行会显示其名称。</p>
 
     <h2 id="python">Python</h2>
-    <p>同样的目录、Logo 文件和流水匹配器，适用于 Python 3.10 及更新版本。包中包含所有文件，可离线使用，没有依赖。</p>
+    <p>同样的目录和 Logo 文件，适用于 Python 3.10 及更新版本。包中包含所有文件，可离线使用，没有依赖。</p>
     <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
-    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url
 
-match_brand("POS GS25 HCM")["id"]               # "gs25"
 logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
 data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
 inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
-    <p><code>data_uri()</code> 用于 HTML 邮件、PDF 报告和 notebook；<code>inline_svg()</code> 生成会采用周围文字颜色的标记。<code>read_logo()</code> 返回文件的字节。用 pandas 给整份流水打上品牌标签：</p>
-    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p><code>data_uri()</code> 用于 HTML 邮件、PDF 报告和 notebook；<code>inline_svg()</code> 生成会采用周围文字颜色的标记。<code>read_logo()</code> 返回文件的字节。</p>
     <p>条目是字典，键与 npm 包相同，类型为 <code>Brand</code>、<code>Bank</code>、<code>Dish</code>、<code>Line</code> 和 <code>Tech</code>。完整 API 见 <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">Python README</a>。</p>
 
     <h2 id="vietqr">VietQR</h2>
@@ -493,7 +445,7 @@ curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
 #  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
 #  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
     <p>请保存代码，而不是名称：省份是两位数字，坊/社是五位，按 Cục Thống kê 的编号。<code>reason</code> 为 <code>unknown-province</code>、<code>unknown-ward</code> 或 <code>ward-not-in-province</code>。不是两位或五位数字的代码、超过 64 个字符的 <code>q</code>、超出 1 到 50 的 <code>limit</code>，或该地址不接受的参数，都会得到 <code>400</code>，并附一行原因说明；不对应任何省份或坊/社的代码得到 <code>404</code>；<code>GET</code> 以外的方法得到 <code>405</code>。</p>
-    <p>无密钥时，每个地址每分钟可调用 60 次，足够支持随买家输入而搜索的选择器；超出后返回 <code>429</code> 和 <code>Retry-After: 60</code>。<a href="#match-keys">流水匹配的 API 密钥</a>在这里同样有效，每个密钥每分钟 1,200 次；调用按密钥、按天统计，不记录查询内容。响应只在列表变化时才会变，所以它们是公开缓存的：浏览器缓存一小时，边缘节点缓存一天。</p>
+    <p>无密钥时，每个地址每分钟可调用 60 次，足够支持随买家输入而搜索的选择器；超出后返回 <code>429</code> 和 <code>Retry-After: 60</code>。使用 API 密钥后，每个密钥每分钟可调用 1,200 次：请在 <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub issue</a> 中申请，并从你的服务器通过 <code>Authorization: Bearer</code> 请求头发送。错误或已撤销的密钥会收到 <code>401</code>。带密钥的调用按密钥、按天统计，不记录查询内容。响应只在列表变化时才会变，所以它们是公开缓存的：浏览器缓存一小时，边缘节点缓存一天。</p>
 
     <h2 id="contributing">参与贡献</h2>
     <p>缺少某家银行或某个品牌？<a href="{{REPO}}/issues/new?template=add-logo.yml">提出建议</a>，或者提交 pull request：</p>

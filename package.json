@@ -155,7 +155,6 @@
     "test:qr": "node scripts/build.mjs && node --test scripts/test-vietqr.mjs",
     "test:address": "node scripts/build.mjs && node --test scripts/test-address.mjs",
     "test:lixi": "node scripts/build.mjs && node --test scripts/test-lixi.mjs",
-    "test:wrapped": "node --test scripts/test-wrapped.mjs",
     "readme": "node scripts/build.mjs && node scripts/readme.mjs",
     "changes": "node scripts/changes.mjs",
     "native": "node scripts/build.mjs && node scripts/native.mjs",

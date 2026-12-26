@@ -12,12 +12,8 @@
 //                        a shade from 1 to 10, no counts; kept since launch in D1 (view_country)
 //   /api/open.json       the numbers of the public /open/ page: daily totals for the last 30 days, npm,
 //                        jsDelivr and PyPI downloads, GitHub stars. Totals only, nothing per page or person
-//   /api/match           the brand behind a card-statement line ("POS GS25 HCM" → GS25), with its logo: the
-//                        package's matchBrand(), for apps that are not in JavaScript. GET ?q= (up to 50) or
-//                        POST a JSON array (up to 1,000 with an API key); worker/match.js
 //   /api/address/*       provinces and wards (vnlogos/address) for shops that can't npm install: search,
-//                        lists, a ward by code, and a province–ward check; the same API keys; worker/address.js
-//   /stats/match/        the owner's view of statement lines that matched nothing and of use per API key
+//                        lists, a ward by code, and a province–ward check; API keys for a higher limit; worker/address.js
 //   /stats/sites/        the websites and repositories that use vnlogos (worker/usedby.js, filled hourly)
 //   /stats/orders/       the owner's list of orders and buyers (a static page filled from /stats/orders/api),
 //                        and the "Đã nhận tiền" button that marks orders paid once their VietQR transfer is in
@@ -56,7 +52,6 @@ import { receiptRoutes } from "./receipt.js";
 import { claimRoutes } from "./claim.js";
 import { authRoutes } from "./auth.js";
 import { accountRoutes } from "./account.js";
-import { matchRoutes, matchAdmin } from "./match.js";
 import { addressRoutes } from "./address.js";
 import { stripRoute } from "./strip.js";
 import { registryItem } from "./registry-shards.js";
@@ -87,7 +82,6 @@ export default {
     if (url.pathname === "/api/pulse") return pulse(env, ctx, url);
     if (url.pathname === "/api/countries") return countryList(env, ctx, url);
     if (url.pathname === "/api/open.json") return openNumbers(req, env, ctx, url);
-    if (url.pathname === "/api/match") return matchRoutes(req, env, ctx, url);
     if (url.pathname === "/api/address" || url.pathname.startsWith("/api/address/")) return addressRoutes(req, env, ctx, url);
     if (url.pathname === "/strip.svg") return stripRoute(req, env, ctx, url);
     const file = await packedFile(req, env, url);
@@ -179,8 +173,6 @@ async function statsRoutes(req, env, ctx, url) {
   if (p === "/stats/") return asset(req, env, url, "/stats/");
   if (p === "/stats/api") return stats(url, env);
   if (p === "/stats/api/live") return live(env);
-  if (p === "/stats/match") return to(url, "/stats/match/");
-  if (p === "/stats/match/") return matchAdmin(req, env, url);
   if (p === "/stats/orders") return to(url, "/stats/orders/");
   // The page is a static shell; its data, the payment button and the CSV come from orders-admin.js.
   if (p === "/stats/orders/" && url.searchParams.get("format") !== "csv") return asset(req, env, url, "/stats/orders/");

@@ -6,9 +6,6 @@
       "id": "gs25",
       "name": "GS25",
       "group": "Convenience",
-      "mccs": [
-        "5499"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/gs25.png",
       "files": {
@@ -19,9 +16,6 @@
       "id": "circle-k",
       "name": "Circle K",
       "group": "Convenience",
-      "mccs": [
-        "5499"
-      ],
       "tile_background": "#F79A2E",
       "from": "logos/brands/circle-k.png",
       "files": {
@@ -32,9 +26,6 @@
       "id": "7-eleven",
       "name": "7-Eleven",
       "group": "Convenience",
-      "mccs": [
-        "5499"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/7-eleven.png",
       "files": {
@@ -45,9 +36,6 @@
       "id": "ministop",
       "name": "Ministop",
       "group": "Convenience",
-      "mccs": [
-        "5499"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/ministop.png",
       "files": {
@@ -58,10 +46,6 @@
       "id": "winmart",
       "name": "WinMart",
       "group": "Supermarkets",
-      "mccs": [
-        "5411",
-        "5300"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/winmart.png",
       "files": {
@@ -72,10 +56,6 @@
       "id": "coopmart",
       "name": "Co.opmart",
       "group": "Supermarkets",
-      "mccs": [
-        "5411",
-        "5300"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/coopmart.png",
       "files": {
@@ -86,10 +66,6 @@
       "id": "bach-hoa-xanh",
       "name": "Bách Hoá Xanh",
       "group": "Supermarkets",
-      "mccs": [
-        "5411",
-        "5300"
-      ],
       "tile_background": "#007E42",
       "from": "logos/brands/bach-hoa-xanh.png",
       "files": {
@@ -100,10 +76,6 @@
       "id": "lotte-mart",
       "name": "Lotte Mart",
       "group": "Supermarkets",
-      "mccs": [
-        "5411",
-        "5300"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/lotte-mart.png",
       "files": {
@@ -114,10 +86,6 @@
       "id": "highlands",
       "name": "Highlands Coffee",
       "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
       "tile_background": "#B2282F",
       "from": "logos/brands/highlands.png",
       "files": {
@@ -128,10 +96,6 @@
       "id": "starbucks",
       "name": "Starbucks",
       "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
       "tile_background": "#018D4C",
       "from": "logos/brands/starbucks.png",
       "files": {
@@ -142,10 +106,6 @@
       "id": "phuc-long",
       "name": "Phúc Long",
       "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/phuc-long.png",
       "files": {
@@ -156,10 +116,6 @@
       "id": "kfc",
       "name": "KFC",
       "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/kfc.png",
       "files": {
@@ -170,10 +126,6 @@
       "id": "lotteria",
       "name": "Lotteria",
       "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
       "tile_background": "#E20031",
       "from": "logos/brands/lotteria.png",
       "files": {
@@ -184,10 +136,6 @@
       "id": "jollibee",
       "name": "Jollibee",
       "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
       "tile_background": "#E31439",
       "from": "logos/brands/jollibee.png",
       "files": {
@@ -198,10 +146,6 @@
       "id": "pizza-4ps",
       "name": "Pizza 4P's",
       "group": "Coffee & fast food",
-      "mccs": [
-        "5812",
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/pizza-4ps.png",
       "files": {
@@ -212,9 +156,6 @@
       "id": "the-coffee-house",
       "name": "The Coffee House",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#DB622B",
       "from": "logos/brands/the-coffee-house.png",
       "files": {
@@ -225,9 +166,6 @@
       "id": "koi-the",
       "name": "Koi Thé",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#F5D8BA",
       "from": "logos/brands/koi-the.png",
       "files": {
@@ -238,9 +176,6 @@
       "id": "gong-cha",
       "name": "Gong Cha",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#C90020",
       "from": "logos/brands/gong-cha.png",
       "files": {
@@ -251,9 +186,6 @@
       "id": "mixue",
       "name": "Mixue",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FC0001",
       "from": "logos/brands/mixue.png",
       "files": {
@@ -264,9 +196,6 @@
       "id": "cong-ca-phe",
       "name": "Cộng Cà Phê",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/cong-ca-phe.png",
       "files": {
@@ -277,9 +206,6 @@
       "id": "tocotoco",
       "name": "Tocotoco",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/tocotoco.png",
       "files": {
@@ -290,9 +216,6 @@
       "id": "ong-bau",
       "name": "Cà phê Ông Bầu",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFCC08",
       "from": "logos/brands/ong-bau.png",
       "files": {
@@ -303,9 +226,6 @@
       "id": "arabica",
       "name": "%Arabica",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/arabica.png",
       "files": {
@@ -316,9 +236,6 @@
       "id": "dominos",
       "name": "Domino's Pizza",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#10597C",
       "from": "logos/brands/dominos.png",
       "files": {
@@ -329,9 +246,6 @@
       "id": "pizza-hut",
       "name": "Pizza Hut",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/pizza-hut.png",
       "files": {
@@ -342,9 +256,6 @@
       "id": "pizza-company",
       "name": "The Pizza Company",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#008556",
       "from": "logos/brands/pizza-company.png",
       "files": {
@@ -355,9 +266,6 @@
       "id": "popeyes",
       "name": "Popeyes",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/popeyes.png",
       "files": {
@@ -368,9 +276,6 @@
       "id": "texas-chicken",
       "name": "Texas Chicken",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/texas-chicken.png",
       "files": {
@@ -381,9 +286,6 @@
       "id": "burger-king",
       "name": "Burger King",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/burger-king.png",
       "files": {
@@ -394,9 +296,6 @@
       "id": "subway",
       "name": "Subway",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/subway.png",
       "files": {
@@ -407,9 +306,6 @@
       "id": "banh-mi-huynh-hoa",
       "name": "Bánh mì Huỳnh Hoa",
       "group": "Fast food",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/banh-mi-huynh-hoa.png",
       "files": {
@@ -420,9 +316,6 @@
       "id": "sushi-hokkaido-sachi",
       "name": "Sushi Hokkaido Sachi",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#DCC64C",
       "from": "logos/brands/sushi-hokkaido-sachi.png",
       "files": {
@@ -433,9 +326,6 @@
       "id": "isushi",
       "name": "iSushi",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/isushi.png",
       "files": {
@@ -446,9 +336,6 @@
       "id": "tokyo-deli",
       "name": "Tokyo Deli",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/tokyo-deli.png",
       "files": {
@@ -459,9 +346,6 @@
       "id": "marukame-udon",
       "name": "Marukame Udon",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#C81332",
       "from": "logos/brands/marukame-udon.png",
       "files": {
@@ -472,9 +356,6 @@
       "id": "sushi-tei",
       "name": "Sushi Tei",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#005D28",
       "from": "logos/brands/sushi-tei.png",
       "files": {
@@ -485,9 +366,6 @@
       "id": "al-frescos",
       "name": "Al Fresco's",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#151416",
       "from": "logos/brands/al-frescos.png",
       "files": {
@@ -498,9 +376,6 @@
       "id": "nha-hang-ngon",
       "name": "Nhà hàng Ngon",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/nha-hang-ngon.png",
       "files": {
@@ -511,9 +386,6 @@
       "id": "pho-thin",
       "name": "Phở Thìn",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/pho-thin.png",
       "files": {
@@ -524,9 +396,6 @@
       "id": "crystal-jade",
       "name": "Crystal Jade",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#6C3BB8",
       "from": "logos/brands/crystal-jade.png",
       "files": {
@@ -537,9 +406,6 @@
       "id": "wrap-roll",
       "name": "Wrap & Roll",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/wrap-roll.png",
       "files": {
@@ -550,9 +416,6 @@
       "id": "quan-bui",
       "name": "Quán Bụi",
       "group": "Restaurants",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/quan-bui.png",
       "files": {
@@ -563,9 +426,6 @@
       "id": "gogi",
       "name": "Gogi House",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/gogi.png",
       "files": {
@@ -576,9 +436,6 @@
       "id": "manwah",
       "name": "Manwah",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/manwah.png",
       "files": {
@@ -589,9 +446,6 @@
       "id": "kichi-kichi",
       "name": "Kichi-Kichi",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/kichi-kichi.png",
       "files": {
@@ -602,9 +456,6 @@
       "id": "dookki",
       "name": "Dookki",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/dookki.png",
       "files": {
@@ -615,9 +466,6 @@
       "id": "sumo-bbq",
       "name": "Sumo BBQ",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/sumo-bbq.png",
       "files": {
@@ -628,9 +476,6 @@
       "id": "king-bbq",
       "name": "King BBQ",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/king-bbq.png",
       "files": {
@@ -641,9 +486,6 @@
       "id": "hutong",
       "name": "Hutong",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/hutong.png",
       "files": {
@@ -654,9 +496,6 @@
       "id": "lau-phan",
       "name": "Lẩu Phan",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/lau-phan.png",
       "files": {
@@ -667,9 +506,6 @@
       "id": "ashima",
       "name": "Ashima",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#231F20",
       "from": "logos/brands/ashima.png",
       "files": {
@@ -680,9 +516,6 @@
       "id": "haidilao",
       "name": "Haidilao",
       "group": "Hotpot & BBQ",
-      "mccs": [
-        "5812"
-      ],
       "tile_background": "#FF3334",
       "from": "logos/brands/haidilao.png",
       "files": {
@@ -693,10 +526,6 @@
       "id": "breadtalk",
       "name": "BreadTalk",
       "group": "Bakeries",
-      "mccs": [
-        "5462",
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/breadtalk.png",
       "files": {
@@ -707,10 +536,6 @@
       "id": "givral",
       "name": "Givral",
       "group": "Bakeries",
-      "mccs": [
-        "5462",
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/givral.png",
       "files": {
@@ -721,10 +546,6 @@
       "id": "tous-les-jours",
       "name": "Tous les Jours",
       "group": "Bakeries",
-      "mccs": [
-        "5462",
-        "5814"
-      ],
       "tile_background": "#075837",
       "from": "logos/brands/tous-les-jours.png",
       "files": {
@@ -735,10 +556,6 @@
       "id": "paris-baguette",
       "name": "Paris Baguette",
       "group": "Bakeries",
-      "mccs": [
-        "5462",
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/paris-baguette.png",
       "files": {
@@ -749,10 +566,6 @@
       "id": "banh-mi-nhu-lan",
       "name": "Bánh mì Như Lan",
       "group": "Bakeries",
-      "mccs": [
-        "5462",
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/banh-mi-nhu-lan.png",
       "files": {
@@ -763,10 +576,6 @@
       "id": "pasteur-street",
       "name": "Pasteur Street Brewing",
       "group": "Bars & karaoke",
-      "mccs": [
-        "5813",
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/pasteur-street.png",
       "files": {
@@ -777,10 +586,6 @@
       "id": "vuvuzela",
       "name": "Vuvuzela",
       "group": "Bars & karaoke",
-      "mccs": [
-        "5813",
-        "5812"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/vuvuzela.png",
       "files": {
@@ -791,10 +596,6 @@
       "id": "chill-sky-bar",
       "name": "Chill Sky Bar",
       "group": "Bars & karaoke",
-      "mccs": [
-        "5813",
-        "5812"
-      ],
       "tile_background": "#111111",
       "from": "logos/brands/chill-sky-bar.png",
       "files": {
@@ -805,10 +606,6 @@
       "id": "icool",
       "name": "ICOOL Karaoke",
       "group": "Bars & karaoke",
-      "mccs": [
-        "5813",
-        "5812"
-      ],
       "tile_background": "#1C1C34",
       "from": "logos/brands/icool.png",
       "files": {
@@ -819,9 +616,6 @@
       "id": "grab",
       "name": "Grab",
       "group": "Ride-hailing",
-      "mccs": [
-        "4121"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/grab.png",
       "files": {
@@ -832,9 +626,6 @@
       "id": "be",
       "name": "Be",
       "group": "Ride-hailing",
-      "mccs": [
-        "4121"
-      ],
       "tile_background": "#FFD200",
       "from": "logos/brands/be.png",
       "files": {
@@ -845,10 +636,6 @@
       "id": "shopee",
       "name": "Shopee",
       "group": "E-commerce",
-      "mccs": [
-        "5969",
-        "5399"
-      ],
       "tile_background": "#EE4D2D",
       "from": "logos/brands/shopee.png",
       "files": {
@@ -859,10 +646,6 @@
       "id": "lazada",
       "name": "Lazada",
       "group": "E-commerce",
-      "mccs": [
-        "5969",
-        "5399"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/lazada.png",
       "files": {
@@ -873,10 +656,6 @@
       "id": "tiki",
       "name": "Tiki",
       "group": "E-commerce",
-      "mccs": [
-        "5969",
-        "5399"
-      ],
       "tile_background": "#0A68FF",
       "from": "logos/brands/tiki.png",
       "files": {
@@ -887,10 +666,6 @@
       "id": "tiktok-shop",
       "name": "TikTok Shop",
       "group": "E-commerce",
-      "mccs": [
-        "5969",
-        "5399"
-      ],
       "tile_background": "#F5F5F5",
       "from": "logos/brands/tiktok-shop.png",
       "files": {
@@ -901,11 +676,6 @@
       "id": "the-gioi-di-dong",
       "name": "Thế Giới Di Động",
       "group": "Electronics & retail",
-      "mccs": [
-        "5732",
-        "5651",
-        "5942"
-      ],
       "tile_background": "#000000",
       "from": "logos/brands/the-gioi-di-dong.png",
       "files": {
@@ -916,11 +686,6 @@
       "id": "fpt-shop",
       "name": "FPT Shop",
       "group": "Electronics & retail",
-      "mccs": [
-        "5732",
-        "5651",
-        "5942"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/fpt-shop.png",
       "files": {
@@ -931,11 +696,6 @@
       "id": "dien-may-xanh",
       "name": "Điện Máy Xanh",
       "group": "Electronics & retail",
-      "mccs": [
-        "5732",
-        "5651",
-        "5942"
-      ],
       "tile_background": "#00AEEF",
       "from": "logos/brands/dien-may-xanh.png",
       "files": {
@@ -946,11 +706,6 @@
       "id": "fahasa",
       "name": "Fahasa",
       "group": "Electronics & retail",
-      "mccs": [
-        "5732",
-        "5651",
-        "5942"
-      ],
       "tile_background": "#B51720",
       "from": "logos/brands/fahasa.png",
       "files": {
@@ -961,10 +716,6 @@
       "id": "long-chau",
       "name": "Long Châu",
       "group": "Pharmacy & beauty",
-      "mccs": [
-        "5912",
-        "5977"
-      ],
       "tile_background": "#072D94",
       "from": "logos/brands/long-chau.png",
       "files": {
@@ -975,10 +726,6 @@
       "id": "hasaki",
       "name": "Hasaki",
       "group": "Pharmacy & beauty",
-      "mccs": [
-        "5912",
-        "5977"
-      ],
       "tile_background": "#306E51",
       "from": "logos/brands/hasaki.png",
       "files": {
@@ -989,10 +736,6 @@
       "id": "guardian",
       "name": "Guardian",
       "group": "Pharmacy & beauty",
-      "mccs": [
-        "5912",
-        "5977"
-      ],
       "tile_background": "#FF8300",
       "from": "logos/brands/guardian.png",
       "files": {
@@ -1003,10 +746,6 @@
       "id": "cgv",
       "name": "CGV",
       "group": "Entertainment",
-      "mccs": [
-        "7832",
-        "5968"
-      ],
       "tile_background": "#ED3024",
       "from": "logos/brands/cgv.png",
       "files": {
@@ -1017,10 +756,6 @@
       "id": "lotte-cinema",
       "name": "Lotte Cinema",
       "group": "Entertainment",
-      "mccs": [
-        "7832",
-        "5968"
-      ],
       "tile_background": "#ED1D24",
       "from": "logos/brands/lotte-cinema.png",
       "files": {
@@ -1031,10 +766,6 @@
       "id": "galaxy-cinema",
       "name": "Galaxy Cinema",
       "group": "Entertainment",
-      "mccs": [
-        "7832",
-        "5968"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/galaxy-cinema.png",
       "files": {
@@ -1045,10 +776,6 @@
       "id": "bhd-star",
       "name": "BHD Star",
       "group": "Entertainment",
-      "mccs": [
-        "7832",
-        "5968"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/bhd-star.png",
       "files": {
@@ -1059,11 +786,6 @@
       "id": "petrolimex",
       "name": "Petrolimex",
       "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
       "tile_background": "#F25A1A",
       "from": "logos/brands/petrolimex.png",
       "files": {
@@ -1074,11 +796,6 @@
       "id": "pvoil",
       "name": "PVOIL",
       "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/pvoil.png",
       "files": {
@@ -1089,11 +806,6 @@
       "id": "vietnam-airlines",
       "name": "Vietnam Airlines",
       "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/vietnam-airlines.png",
       "files": {
@@ -1104,11 +816,6 @@
       "id": "vietjet",
       "name": "Vietjet Air",
       "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
       "tile_background": "#E91119",
       "from": "logos/brands/vietjet.png",
       "files": {
@@ -1119,11 +826,6 @@
       "id": "bamboo-airways",
       "name": "Bamboo Airways",
       "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
       "tile_background": "#246703",
       "from": "logos/brands/bamboo-airways.png",
       "files": {
@@ -1134,9 +836,6 @@
       "id": "zangtee",
       "name": "ZangTee",
       "group": "Coffee & tea",
-      "mccs": [
-        "5814"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/zangtee.png",
       "files": {
@@ -1147,10 +846,6 @@
       "id": "momo",
       "name": "MoMo",
       "group": "E-wallets",
-      "mccs": [
-        "6540",
-        "4829"
-      ],
       "tile_background": "#A50064",
       "from": "logos/brands/momo.png",
       "files": {
@@ -1161,10 +856,6 @@
       "id": "zalopay",
       "name": "Zalopay",
       "group": "E-wallets",
-      "mccs": [
-        "6540",
-        "4829"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/zalopay.png",
       "files": {
@@ -1175,11 +866,6 @@
       "id": "vinfast",
       "name": "VinFast",
       "group": "Cars & motorbikes",
-      "mccs": [
-        "5511",
-        "5571",
-        "7538"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/vinfast.png",
       "files": {
@@ -1190,10 +876,6 @@
       "id": "hyundai",
       "name": "Hyundai",
       "group": "Cars & motorbikes",
-      "mccs": [
-        "5511",
-        "7538"
-      ],
       "tile_background": "#003469",
       "from": "logos/brands/hyundai.png",
       "files": {
@@ -1204,9 +886,6 @@
       "id": "facebook",
       "name": "Facebook",
       "group": "Social & ads",
-      "mccs": [
-        "7311"
-      ],
       "tile_background": "#0866FF",
       "from": "logos/brands/facebook.png",
       "files": {
@@ -1217,9 +896,6 @@
       "id": "instagram",
       "name": "Instagram",
       "group": "Social & ads",
-      "mccs": [
-        "7311"
-      ],
       "tile_background": "#FF005F",
       "from": "logos/brands/instagram.png",
       "files": {
@@ -1230,9 +906,6 @@
       "id": "tiktok",
       "name": "TikTok",
       "group": "Social & ads",
-      "mccs": [
-        "7311"
-      ],
       "tile_background": "#000000",
       "from": "logos/brands/tiktok.png",
       "files": {
@@ -1243,9 +916,6 @@
       "id": "threads",
       "name": "Threads",
       "group": "Social & ads",
-      "mccs": [
-        "7311"
-      ],
       "tile_background": "#000000",
       "from": "logos/brands/threads.png",
       "files": {
@@ -1256,9 +926,6 @@
       "id": "ghn",
       "name": "GHN",
       "group": "Delivery & logistics",
-      "mccs": [
-        "4215"
-      ],
       "tile_background": "#FF5200",
       "from": "logos/brands/ghn.png",
       "files": {
@@ -1269,10 +936,6 @@
       "id": "metfone",
       "name": "Metfone",
       "group": "Telecom",
-      "mccs": [
-        "4814",
-        "4899"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/metfone.png",
       "files": {
@@ -1293,10 +956,6 @@
       "id": "coninco",
       "name": "CONINCO",
       "group": "Construction",
-      "mccs": [
-        "1520",
-        "1771"
-      ],
       "tile_background": "#FFFFFF",
       "from": "logos/brands/coninco.png",
       "files": {
@@ -1317,10 +976,6 @@
       "id": "got-it",
       "name": "Got It",
       "group": "E-commerce",
-      "mccs": [
-        "5969",
-        "5399"
-      ],
       "tile_background": "#F64540",
       "from": "logos/brands/got-it.png",
       "files": {
@@ -1331,11 +986,6 @@
       "id": "vinbus",
       "name": "VinBus",
       "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
       "tile_background": "#D5D9DC",
       "from": "logos/brands/vinbus.png",
       "files": {
@@ -1346,11 +996,6 @@
       "id": "vinwonders",
       "name": "VinWonders",
       "group": "Fuel & travel",
-      "mccs": [
-        "5541",
-        "4511",
-        "4722"
-      ],
       "tile_background": "#EF5C1E",
       "from": "logos/brands/vinwonders.png",
       "files": {
@@ -1496,10 +1141,6 @@
       "id": "song-da",
       "name": "Sông Đà",
       "group": "Construction",
-      "mccs": [
-        "1520",
-        "1771"
-      ],
       "mark": "SĐ",
       "tile_background": "#0072BC",
       "from": "logos/brands/song-da.png",
@@ -1511,10 +1152,6 @@
       "id": "viglacera",
       "name": "Viglacera",
       "group": "Building materials",
-      "mccs": [
-        "5211",
-        "5039"
-      ],
       "mark": "V",
       "tile_background": "#0E4D92",
       "from": "logos/brands/viglacera.png",
@@ -1526,10 +1163,6 @@
       "id": "prime",
       "name": "Prime",
       "group": "Building materials",
-      "mccs": [
-        "5211",
-        "5039"
-      ],
       "mark": "P",
       "tile_background": "#00539F",
       "from": "logos/brands/prime.png",
@@ -1541,9 +1174,6 @@
       "id": "1-1-2-architects",
       "name": "1+1>2 Architects",
       "group": "Architecture",
-      "mccs": [
-        "8911"
-      ],
       "mark": "1+1",
       "tile_background": "#E4002B",
       "from": "logos/brands/1-1-2-architects.png",
@@ -1555,9 +1185,6 @@
       "id": "ho-khue-architects",
       "name": "Ho Khue Architects",
       "group": "Architecture",
-      "mccs": [
-        "8911"
-      ],
       "mark": "HK",
       "tile_background": "#5A6B5D",
       "from": "logos/brands/ho-khue-architects.png",
@@ -1569,9 +1196,6 @@
       "id": "sanuki-daisuke",
       "name": "Sanuki Daisuke",
       "group": "Architecture",
-      "mccs": [
-        "8911"
-      ],
       "mark": "SD",
       "tile_background": "#2B2B2B",
       "from": "logos/brands/sanuki-daisuke.png",

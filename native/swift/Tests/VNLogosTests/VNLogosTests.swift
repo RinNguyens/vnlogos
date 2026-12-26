@@ -13,14 +13,12 @@ private let nativeDir = URL(fileURLWithPath: #filePath).deletingLastPathComponen
 private struct Fixtures: Decodable {
   let version: String
   let tokens: [[Token]]
-  let match: [[Token]]
 
   enum Token: Decodable {
-    case text(String), list([String]), none
+    case text(String), list([String])
     init(from decoder: Decoder) throws {
       let c = try decoder.singleValueContainer()
-      if c.decodeNil() { self = .none }
-      else if let s = try? c.decode(String.self) { self = .text(s) }
+      if let s = try? c.decode(String.self) { self = .text(s) }
       else { self = .list(try c.decode([String].self)) }
     }
   }
@@ -28,7 +26,7 @@ private struct Fixtures: Decodable {
 
 final class VNLogosTests: XCTestCase {
   private let fixtures: Fixtures = {
-    let data = try! Data(contentsOf: nativeDir.appendingPathComponent("fixtures/match.json"))
+    let data = try! Data(contentsOf: nativeDir.appendingPathComponent("fixtures/tokens.json"))
     return try! JSONDecoder().decode(Fixtures.self, from: data)
   }()
 
@@ -55,19 +53,6 @@ final class VNLogosTests: XCTestCase {
       guard case .text(let text) = pair[0], case .list(let words) = pair[1] else { return XCTFail() }
       XCTAssertEqual(VNLogos.tokens(text), words, text)
     }
-  }
-
-  func testMatchBrandMatchesJavaScript() {
-    XCTAssertGreaterThan(fixtures.match.count, 500)
-    var wrong: [String] = []
-    for pair in fixtures.match {
-      guard case .text(let text) = pair[0] else { return XCTFail() }
-      let want: String? = if case .text(let id) = pair[1] { id } else { nil }
-      let got = VNLogos.matchBrand(text)?.id
-      if got != want { wrong.append("\(text): \(got ?? "nil") ≠ \(want ?? "nil")") }
-    }
-    XCTAssertEqual(wrong, [])
-    XCTAssertEqual(VNLogos.matchBrand("POS GS25 HCM")?.id, "gs25")
   }
 
   func testEveryFileLoads() {

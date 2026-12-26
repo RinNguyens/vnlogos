@@ -76,7 +76,7 @@
 
 ## 왜 vnlogos인가
 
-베트남 로고는 앱에서 바로 쓸 수 있는 형태로 구하기 어렵습니다. 은행 워드마크는 연차 보고서에, 브랜드 타일은 보도 자료 키트에 흩어져 있고, phở나 Khuê Văn Các을 24 px 아이콘으로 그려 둔 사람은 없습니다. **vnlogos**는 이것들을 하나의 오픈 라이브러리에 모았습니다. 베트남 카드 명세서에 찍히는 로고와 그에 딸린 데이터(브랜드 색상, 은행이 찍는 표기, `POS GS25 HCM`을 GS25로 바꿔 주는 매칭기), 그리고 이 라이브러리를 위해 손으로 그린 음식과 라인 아이콘이 들어 있습니다. 베트남에서 흔히 보는 글로벌 브랜드와 개발자가 자주 찾는 로고(언어, 프레임워크, 클라우드, AI, Web3)도 함께 있습니다.
+베트남 로고는 앱에서 바로 쓸 수 있는 형태로 구하기 어렵습니다. 은행 워드마크는 연차 보고서에, 브랜드 타일은 보도 자료 키트에 흩어져 있고, phở나 Khuê Văn Các을 24 px 아이콘으로 그려 둔 사람은 없습니다. **vnlogos**는 이것들을 하나의 오픈 라이브러리에 모았습니다. 베트남 카드 명세서에 찍히는 로고와 그에 딸린 데이터(브랜드 색상, 은행이 찍는 표기, NAPAS BIN), 그리고 이 라이브러리를 위해 손으로 그린 음식과 라인 아이콘이 들어 있습니다. 베트남에서 흔히 보는 글로벌 브랜드와 개발자가 자주 찾는 로고(언어, 프레임워크, 클라우드, AI, Web3)도 함께 있습니다.
 
 <table>
   <tr>
@@ -117,7 +117,6 @@
 
 ## 주요 기능
 
-- **명세서 매칭**: `matchBrand("POS GS25 HCM")`은 은행이 찍는 가맹점명에서 성조 부호와 대소문자를 무시하고 브랜드를 찾습니다. `/api/match`에서 HTTP로도 쓸 수 있습니다.
 - **VietQR**: 베트남의 모든 계좌 이체 QR 코드 텍스트를 만들고 읽으며, 같은 레코드에서 은행 로고도 가져옵니다([docs/vietqr.md](../vietqr.md)).
 - **주소**: 2025년 7월 1일부터 적용된 34개 성과 3,321개 phường·xã, React, Vue, Svelte, shadcn/ui용 성 → phường·xã 선택기, 그리고 HTTP API([docs/address.md](../address.md)).
 - **파일 하나로 옮겨 가는 컴포넌트**: `npx vnlogos add vcb`는 로고를 파일 안에 담은 React, Vue, Svelte 컴포넌트를 만듭니다. 설치할 것도, 호스팅할 것도 없습니다.
@@ -137,10 +136,10 @@ npm install vnlogos
 ```
 
 ```tsx
-import { matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
+getBrand("gs25")?.background;       // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // 텍스트 색상을 따릅니다
@@ -164,7 +163,7 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5용 같은 컴포넌트 | `vnlogos`에 포함 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI용 `VNLogos`: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › 이 저장소 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Android 라이브러리](https://jitpack.io/#RinNguyens/vnlogos) | Jetpack Compose용 `com.vnlogos`, minSdk 21 | `com.github.RinNguyens:vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI의 `vnlogos`](https://pypi.org/project/vnlogos/) | 카탈로그, 모든 파일, `match_brand()`, VietQR, 주소. 오프라인 작동 | `pip install vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI의 `vnlogos`](https://pypi.org/project/vnlogos/) | 카탈로그, 모든 파일, VietQR, 주소. 오프라인 작동 | `pip install vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn 레지스트리](../../registry.json) | 모든 로고, 라인 아이콘, 기술 로고와 `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](../collections.md#iconify) | 라인 아이콘을 담은 Iconify 세트. 접두사 `vnlogos-lines`, UnoCSS와 Tailwind용 | `vnlogos`에 포함 |
 
@@ -172,7 +171,7 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 확장 | 상태 | 기능 |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP 서버](../agents.md#mcp-server) | ![배포됨](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: 검색, 정보, 추가, 매칭. 로컬에서 오프라인으로 작동 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP 서버](../agents.md#mcp-server) | ![배포됨](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: 검색, 정보, 추가. 로컬에서 오프라인으로 작동 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Agent Skills](../agents.md) | ![배포됨](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `npx skills add RinNguyens/vnlogos`: 로고를 찾아 추가하거나, 베트남 아이콘·로고·모션을 그림 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/github-actions.svg" width="28" height="28" alt=""> | [vnlogos check](../../action/README.md) | ![배포됨](https://img.shields.io/badge/published-2EA44F?style=flat-square) | 풀 리퀘스트마다 오래된 로고를 알려 주는 GitHub Action |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/raycast.svg" width="28" height="28" alt=""> | [Raycast](../../raycast/) | ![출시 예정](https://img.shields.io/badge/coming_soon-e7b14c?style=flat-square) | 런처에서 모든 로고를 검색하고 SVG, CDN URL, React 스니펫, 색상을 복사하거나 붙여 넣음 |
@@ -188,7 +187,6 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 모든 파일은 버전을 고정해 jsDelivr에서 받을 수 있고, 전체 데이터는 `…/dist/meta.json`에 있습니다. vnlogos.com의 HTTP API는 모든 origin에 열려 있으며 키가 필요 없습니다.
 
 ```bash
-curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"          # 명세서 내역에 해당하는 브랜드
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # 이름으로 phường·xã 검색, 성조 부호는 생략 가능
 ```
 

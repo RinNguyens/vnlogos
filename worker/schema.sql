@@ -1,6 +1,6 @@
 -- D1 database vnlogos-sponsors (binding DB): orders paid by VietQR (sponsor cards, hand-drawn sets,
--- Di sản packs) with their buyers, and the sponsor cards themselves; and for /api/match, the API keys, use per day and lines that matched
--- nothing. Apply with:
+-- Di sản packs) with their buyers, and the sponsor cards themselves; and the API keys of /api/address and their
+-- use per day. Apply with:
 --   npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql
 -- (--local for `wrangler dev`). Every statement is safe to run again.
 
@@ -144,9 +144,9 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id);
 
--- ---------- Statement matching (/api/match, worker/match.js) ----------
+-- ---------- API keys (/api/address, worker/keys.js) ----------
 
--- API keys, made and revoked by the owner with scripts/match-keys.mjs. Only the SHA-256 of a key is
+-- API keys, made and revoked by the owner with scripts/api-keys.mjs. Only the SHA-256 of a key is
 -- kept; the key itself is shown once, when it is made. `id` is the part of the key after "vnl_" and
 -- before the second "_", so a key can be named without showing it.
 CREATE TABLE IF NOT EXISTS api_keys (
@@ -158,9 +158,9 @@ CREATE TABLE IF NOT EXISTS api_keys (
   revoked  TEXT
 );
 
--- Lines sent and lines matched, per key and per day (Vietnam time). key_id '' is calls without a key.
--- /api/address (worker/address.js) counts in the same table under key_id 'address:<id>' ('address:'
--- without a key): calls, lines = wards or provinces answered, matched = calls that found something.
+-- Use per key and per day (Vietnam time), written by worker/address.js under key_id 'address:<id>':
+-- calls, lines = wards or provinces answered, matched = calls that found something. Calls without a key
+-- are not written.
 CREATE TABLE IF NOT EXISTS api_usage (
   key_id   TEXT NOT NULL,
   day      TEXT NOT NULL,
@@ -169,17 +169,6 @@ CREATE TABLE IF NOT EXISTS api_usage (
   matched  INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (key_id, day)
 );
-
--- Lines that matched no brand, for the owner to add aliases. Only the normalised text (lower case, no
--- accents, digit runs that could be card or account numbers replaced by #), how often, and the first
--- and last day it came. Nothing about who sent it.
-CREATE TABLE IF NOT EXISTS match_misses (
-  text     TEXT PRIMARY KEY,
-  n        INTEGER NOT NULL DEFAULT 0,
-  first_day TEXT NOT NULL,
-  last_day  TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS match_misses_top ON match_misses (n DESC);
 
 -- Who uses vnlogos (worker/usedby.js, /stats/sites/). A site is a host (example.com) or a GitHub
 -- repository (github:owner/name). Only what a site or repository says about itself in public, and

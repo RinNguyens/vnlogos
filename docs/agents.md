@@ -50,7 +50,6 @@ VS Code with Copilot (`.vscode/mcp.json`):
 | `search` | Logos, dishes, line icons and tech logos by name, alias, category or province, like `vnlogos list`. `kinds` and `limit` narrow it. |
 | `info` | Colours, aliases, provinces and files with jsDelivr URLs, like `vnlogos info --json`. |
 | `add` | Writes React, Vue or Svelte components into the project at `project`, like `vnlogos add`, and returns the import line. The only tool that writes; existing files are kept unless `overwrite`. |
-| `match` | Up to 50 card-statement lines (`POS GS25 HCM`) to the brand behind each and its logo, with `matchBrand()`. |
 
 ### Drawing skills (nghề Việt)
 

@@ -12,7 +12,6 @@
       <h5>Paquet</h5>
       <a href="#install">Installation</a>
       <a href="#data">Données</a>
-      <a href="#match">Correspondance des relevés</a>
       <a href="#files">Fichiers et data URI</a>
       <a href="#react">Utilitaires React</a>
       <a href="#vue-svelte">Vue et Svelte</a>
@@ -148,7 +147,6 @@ Then delete the file marked “delete” above.</pre>
         <tr><td><code>search</code></td><td>Trouve logos, plats, icônes au trait et logos tech par nom, alias, catégorie ou province, comme <code>vnlogos list</code>. <code>kinds</code> restreint à <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> ou <code>tech</code> ; <code>limit</code> plafonne les résultats (25 par défaut).</td></tr>
         <tr><td><code>info</code></td><td>Couleurs, alias, provinces, site et fichiers avec leurs URL jsDelivr pour un ou plusieurs id, comme <code>vnlogos info --json</code>.</td></tr>
         <tr><td><code>add</code></td><td>Écrit des composants React, Vue ou Svelte dans le projet situé à <code>project</code>, comme <code>vnlogos add</code>, et renvoie la ligne d'import. Accepte <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> et <code>lines</code>. C'est le seul outil qui écrit, et il conserve les fichiers déjà présents.</td></tr>
-        <tr><td><code>match</code></td><td>Transforme jusqu'à 50 lignes de relevé de carte, comme « POS GS25 HCM », en la marque derrière chacune et son logo, avec <code>matchBrand()</code>.</td></tr>
       </tbody>
     </table>
     <p>Demandez « le logo Techcombank à côté de la carte » ou « des icônes au trait pour Huế » et l'outil appelle <code>search</code>, puis <code>add</code>.</p>
@@ -185,46 +183,6 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>website</code></td><td>La page d'accueil officielle de la marque ou de la banque, vérifiée à la main. Absente là où nous n'avons pas pu en confirmer une.</td></tr>
       </tbody>
     </table>
-
-    <h2 id="match">Correspondance des relevés</h2>
-    <p><code>matchBrand()</code> trouve la marque dans le nom de commerçant qu'imprime une banque. Les accents et la casse ne comptent pas.</p>
-    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
-
-matchBrand("POS GS25 HCM")?.id;        // "gs25"
-matchBrand("MINISTOP Q.3")?.id;        // "ministop"
-matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
-matchBrand("Corner shop");             // undefined</pre>
-    <ul>
-      <li>Un nom ou un alias doit apparaître en mots entiers : « Bé Mart » ne correspond donc pas à Be.</li>
-      <li>Quand plusieurs marques correspondent, la première dans le texte l'emporte, puis la plus longue.</li>
-      <li>Les alias d'une ou deux lettres ne correspondent qu'au texte entier.</li>
-      <li>Les mots <code>notWith</code> d'une marque l'excluent : <code>"AMAZON PRIME"</code> n'est pas Prime.</li>
-    </ul>
-    <h3 id="match-api">Depuis n'importe quel langage : l'API HTTP</h3>
-    <p>La même correspondance, pour un serveur ou une app qui n'est pas en JavaScript : <code>GET https://vnlogos.com/api/match?q=…</code>. Donnez jusqu'à 50 <code>q</code> ; un seul répond avec son résultat, plusieurs avec <code>{ results }</code> dans le même ordre. Ouvert à tous les sites (CORS), sans clé : chaque adresse a droit à 30 appels par minute, puis <code>429</code> avec <code>Retry-After: 60</code>.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
-# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#FFFFFF","foreground":"#0A8FD1",
-#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <h3 id="match-batch">Un relevé entier d'un coup</h3>
-    <p>Envoyez en <code>POST</code> un tableau JSON de lignes à la même adresse. La réponse est toujours <code>{ results }</code>, une par ligne dans le même ordre, avec <code>brand</code> à <code>null</code> là où rien n'a correspondu. Les lignes de plus de 200 caractères sont coupées.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
-  -H "Authorization: Bearer $VNLOGOS_KEY" \
-  -H "content-type: application/json" \
-  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
-# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
-#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
-#   {"q":"Corner shop","brand":null}]}</pre>
-    <h3 id="match-keys">Clés d'API</h3>
-    <p>Pour un produit qui envoie des relevés chaque jour, demandez une clé dans une <a href="https://github.com/RinNguyens/vnlogos/issues">issue sur GitHub</a> ; il n'y a pas encore de page d'inscription. Envoyez-la dans l'en-tête <code>Authorization: Bearer</code>, depuis votre serveur, pas depuis une page que n'importe qui peut ouvrir.</p>
-    <table>
-      <tr><th></th><th>Sans clé</th><th>Avec une clé</th></tr>
-      <tr><td>Lignes par appel</td><td>50 (<code>GET</code> ou <code>POST</code>)</td><td>1 000 avec <code>POST</code>, 50 avec <code>GET</code></td></tr>
-      <tr><td>Appels par minute</td><td>30 par adresse</td><td>600 par clé</td></tr>
-      <tr><td>Réponses en cache</td><td><code>GET</code>, pendant un jour</td><td>Jamais</td></tr>
-    </table>
-    <p>Une clé fausse ou révoquée reçoit <code>401</code>, jamais la réponse sans clé : une erreur se voit donc tout de suite. Les lignes envoyées et les lignes reconnues sont comptées par clé et par jour.</p>
-    <p>Une ligne qui ne correspond à aucune marque est gardée pour que la marque manquante puisse être ajoutée : en minuscules, sans accents, chaque suite de quatre chiffres ou plus (numéros de carte, de compte et de téléphone) remplacée par <code>#</code>, comptée, avec le premier et le dernier jour où elle est arrivée. Les lignes qui ressemblent à un virement entre particuliers, qui portent des noms, ou qui contiennent une adresse e-mail ne sont pas gardées du tout. Rien d'autre n'est écrit : ni l'expéditeur, ni la clé, ni l'adresse, ni l'heure.</p>
 
     <h2 id="files">Fichiers et data URI</h2>
     <p>Chaque logo est un fichier du paquet. Vite, Next.js et webpack transforment un import en URL.</p>
@@ -289,9 +247,7 @@ BrandTile("gs25")
 BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", size: 48, tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
-TechLogo("swift", size: 32)
-
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("swift", size: 32)</pre>
     <p>Sur Android, ajoutez la bibliothèque depuis JitPack :</p>
     <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
 dependencyResolutionManagement {
@@ -306,22 +262,18 @@ BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 DishLogo("pho-bo", tile = true)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
-TechLogo("kotlin", size = 32.dp)
-
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("kotlin", size = 32.dp)</pre>
     <p>Les icônes au trait suivent la couleur de premier plan (SwiftUI) ou <code>LocalContentColor</code> (Compose), sauf si vous passez une couleur. <code>BankLogo</code> en mono dessine le logotype d'une seule couleur ; les banques sans fichier affichent leur nom.</p>
 
     <h2 id="python">Python</h2>
-    <p>Le même catalogue, les mêmes fichiers de logos et le même matcher de relevés pour Python 3.10 et plus récent. Le paquet contient tous les fichiers, fonctionne hors ligne et n'a aucune dépendance.</p>
+    <p>Le même catalogue et les mêmes fichiers de logos pour Python 3.10 et plus récent. Le paquet contient tous les fichiers, fonctionne hors ligne et n'a aucune dépendance.</p>
     <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
-    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url
 
-match_brand("POS GS25 HCM")["id"]               # "gs25"
 logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
 data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
 inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
-    <p><code>data_uri()</code> sert pour les e-mails HTML, les rapports PDF et les notebooks ; <code>inline_svg()</code> donne un balisage qui prend la couleur du texte autour. <code>read_logo()</code> renvoie les octets du fichier. Pour étiqueter tout un relevé avec pandas :</p>
-    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p><code>data_uri()</code> sert pour les e-mails HTML, les rapports PDF et les notebooks ; <code>inline_svg()</code> donne un balisage qui prend la couleur du texte autour. <code>read_logo()</code> renvoie les octets du fichier.</p>
     <p>Les entrées sont des dictionnaires avec les mêmes clés que le paquet npm, typés <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> et <code>Tech</code>. L'API complète est dans le <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">README Python</a>.</p>
 
     <h2 id="vietqr">VietQR</h2>
@@ -493,7 +445,7 @@ curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
 #  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
 #  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
     <p>Stockez les codes, pas les noms : une province fait deux chiffres, un quartier cinq, selon la numérotation du Cục Thống kê. <code>reason</code> vaut <code>unknown-province</code>, <code>unknown-ward</code> ou <code>ward-not-in-province</code>. Un code qui ne fait pas deux ou cinq chiffres, un <code>q</code> de plus de 64 caractères, un <code>limit</code> hors de 1 à 50 ou un paramètre que l'adresse n'accepte pas reçoit <code>400</code> avec une ligne expliquant pourquoi ; un code qui n'est ni une province ni un quartier reçoit <code>404</code> ; tout autre chose que <code>GET</code>, <code>405</code>.</p>
-    <p>Sans clé, chaque adresse a droit à 60 appels par minute, assez pour un sélecteur qui cherche pendant que l'acheteur tape ; ensuite <code>429</code> avec <code>Retry-After: 60</code>. Les <a href="#match-keys">clés de l'API de correspondance des relevés</a> fonctionnent ici aussi, à 1 200 appels par minute et par clé ; les appels sont comptés par clé et par jour, sans rien sur ce qui a été demandé. Les réponses ne changent que lorsque les listes changent, elles sont donc publiques : les navigateurs les gardent une heure et la périphérie un jour.</p>
+    <p>Sans clé, chaque adresse a droit à 60 appels par minute, assez pour un sélecteur qui cherche pendant que l'acheteur tape ; ensuite <code>429</code> avec <code>Retry-After: 60</code>. Une clé d'API porte la limite à 1 200 appels par minute et par clé : demandez-la dans une <a href="https://github.com/RinNguyens/vnlogos/issues">issue sur GitHub</a> et envoyez-la dans l'en-tête <code>Authorization: Bearer</code>, depuis votre serveur. Une clé fausse ou révoquée reçoit <code>401</code>. Les appels avec clé sont comptés par clé et par jour, sans rien sur ce qui a été demandé. Les réponses ne changent que lorsque les listes changent, elles sont donc publiques : les navigateurs les gardent une heure et la périphérie un jour.</p>
 
     <h2 id="contributing">Contribuer</h2>
     <p>Une banque ou une marque manque ? <a href="{{REPO}}/issues/new?template=add-logo.yml">Suggérez-la</a>, ou envoyez une pull request :</p>

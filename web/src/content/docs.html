@@ -12,7 +12,6 @@
       <h5>Package</h5>
       <a href="#install">Install</a>
       <a href="#data">Data</a>
-      <a href="#match">Statement matching</a>
       <a href="#files">Files and data URIs</a>
       <a href="#react">React helpers</a>
       <a href="#vue-svelte">Vue and Svelte</a>
@@ -148,7 +147,6 @@ Then delete the file marked “delete” above.</pre>
         <tr><td><code>search</code></td><td>Finds logos, dishes, line icons and tech logos by name, alias, category or province, like <code>vnlogos list</code>. <code>kinds</code> narrows it to <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> or <code>tech</code>; <code>limit</code> caps the results (25 by default).</td></tr>
         <tr><td><code>info</code></td><td>Colours, aliases, provinces, website and files with their jsDelivr URLs for one or more ids, like <code>vnlogos info --json</code>.</td></tr>
         <tr><td><code>add</code></td><td>Writes React, Vue or Svelte components into the project at <code>project</code>, like <code>vnlogos add</code>, and returns the import line. Takes <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> and <code>lines</code>. It is the only tool that writes, and it keeps files that are already there.</td></tr>
-        <tr><td><code>match</code></td><td>Turns up to 50 card-statement lines, such as “POS GS25 HCM”, into the brand behind each and its logo, with <code>matchBrand()</code>.</td></tr>
       </tbody>
     </table>
     <p>Ask for “the Techcombank logo next to the card” or “line icons for Huế” and the tool calls <code>search</code>, then <code>add</code>.</p>
@@ -185,46 +183,6 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>website</code></td><td>The brand's or bank's official homepage, checked by hand. Missing where we couldn't confirm one.</td></tr>
       </tbody>
     </table>
-
-    <h2 id="match">Statement matching</h2>
-    <p><code>matchBrand()</code> finds the brand in the merchant name a bank prints. Accents and case don't matter.</p>
-    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
-
-matchBrand("POS GS25 HCM")?.id;        // "gs25"
-matchBrand("MINISTOP Q.3")?.id;        // "ministop"
-matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
-matchBrand("Corner shop");             // undefined</pre>
-    <ul>
-      <li>A name or alias must appear as whole words, so “Bé Mart” does not match Be.</li>
-      <li>When several brands match, the earliest one in the text wins, then the longest.</li>
-      <li>One- and two-letter aliases only match the whole text.</li>
-      <li>A brand's <code>notWith</code> words rule it out: <code>"AMAZON PRIME"</code> is not Prime.</li>
-    </ul>
-    <h3 id="match-api">From any language: the HTTP API</h3>
-    <p>The same matching, for a server or app that is not in JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Give up to 50 <code>q</code>; one answers with its result, several with <code>{ results }</code> in the same order. Open to every site (CORS), no key: each address gets 30 calls a minute, then <code>429</code> with <code>Retry-After: 60</code>.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
-# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#FFFFFF","foreground":"#0A8FD1",
-#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <h3 id="match-batch">A whole statement at once</h3>
-    <p><code>POST</code> a JSON array of lines to the same address. The answer is always <code>{ results }</code>, one per line in the same order, with <code>brand</code> set to <code>null</code> where nothing matched. Lines longer than 200 characters are cut.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
-  -H "Authorization: Bearer $VNLOGOS_KEY" \
-  -H "content-type: application/json" \
-  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
-# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
-#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
-#   {"q":"Corner shop","brand":null}]}</pre>
-    <h3 id="match-keys">API keys</h3>
-    <p>For a product that sends statements every day, ask for a key in an <a href="https://github.com/RinNguyens/vnlogos/issues">issue on GitHub</a>; there is no sign-up page yet. Send it in the <code>Authorization: Bearer</code> header, from your server, not from a page anyone can open.</p>
-    <table>
-      <tr><th></th><th>Without a key</th><th>With a key</th></tr>
-      <tr><td>Lines per call</td><td>50 (<code>GET</code> or <code>POST</code>)</td><td>1,000 with <code>POST</code>, 50 with <code>GET</code></td></tr>
-      <tr><td>Calls a minute</td><td>30 per address</td><td>600 per key</td></tr>
-      <tr><td>Answers cached</td><td><code>GET</code>, for a day</td><td>Never</td></tr>
-    </table>
-    <p>A wrong or revoked key gets <code>401</code>, never the keyless answer, so a mistake shows at once. Lines sent and lines matched are counted per key and per day.</p>
-    <p>A line that matches no brand is kept so the missing brand can be added: lower case, without accents, with every run of four digits or more (card, account and phone numbers) replaced by <code>#</code>, counted, with the first and last day it came. Lines that look like a transfer between people, which carry names, or that hold an email address are not kept at all. Nothing else is written: not who sent it, the key, the address or the time.</p>
 
     <h2 id="files">Files and data URIs</h2>
     <p>Every logo is a file in the package. Vite, Next.js and webpack turn an import into a URL.</p>
@@ -289,9 +247,7 @@ BrandTile("gs25")
 BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", size: 48, tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
-TechLogo("swift", size: 32)
-
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("swift", size: 32)</pre>
     <p>On Android, add the library from JitPack:</p>
     <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
 dependencyResolutionManagement {
@@ -306,22 +262,18 @@ BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 DishLogo("pho-bo", tile = true)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
-TechLogo("kotlin", size = 32.dp)
-
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("kotlin", size = 32.dp)</pre>
     <p>Line icons follow the foreground colour (SwiftUI) or <code>LocalContentColor</code> (Compose) unless you pass a colour. <code>BankLogo</code> in mono draws the wordmark in one colour; banks without a file show their name.</p>
 
     <h2 id="python">Python</h2>
-    <p>The same catalog, logo files and statement matcher for Python 3.10 and newer. The package carries every file, works offline and has no dependencies.</p>
+    <p>The same catalog and logo files for Python 3.10 and newer. The package carries every file, works offline and has no dependencies.</p>
     <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
-    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url
 
-match_brand("POS GS25 HCM")["id"]               # "gs25"
 logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
 data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
 inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
-    <p><code>data_uri()</code> is for HTML email, PDF reports and notebooks; <code>inline_svg()</code> gives markup that takes the text colour around it. <code>read_logo()</code> returns the file's bytes. To tag a whole statement with pandas:</p>
-    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p><code>data_uri()</code> is for HTML email, PDF reports and notebooks; <code>inline_svg()</code> gives markup that takes the text colour around it. <code>read_logo()</code> returns the file's bytes.</p>
     <p>Entries are dictionaries with the same keys as the npm package, typed as <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> and <code>Tech</code>. The full API is in the <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">Python README</a>.</p>
 
     <h2 id="vietqr">VietQR</h2>
@@ -493,7 +445,7 @@ curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
 #  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
 #  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
     <p>Store the codes, not the names: a province is two digits, a ward five, as Cục Thống kê numbers them. <code>reason</code> is <code>unknown-province</code>, <code>unknown-ward</code> or <code>ward-not-in-province</code>. A code that isn't two or five digits, a <code>q</code> over 64 characters, a <code>limit</code> outside 1 to 50 or a parameter the address doesn't take gets <code>400</code> with a line saying why; a code that is no province or ward gets <code>404</code>; anything but <code>GET</code>, <code>405</code>.</p>
-    <p>Without a key each address gets 60 calls a minute, enough for a picker that searches as the buyer types; then <code>429</code> with <code>Retry-After: 60</code>. The <a href="#match-keys">statement-matching API keys</a> work here too, at 1,200 calls a minute per key; calls are counted per key and per day, nothing about what was asked. Answers change only when the lists do, so they are public: browsers keep them an hour and the edge a day.</p>
+    <p>Without a key each address gets 60 calls a minute, enough for a picker that searches as the buyer types; then <code>429</code> with <code>Retry-After: 60</code>. An API key raises that to 1,200 calls a minute per key: ask for one in an <a href="https://github.com/RinNguyens/vnlogos/issues">issue on GitHub</a>, and send it in the <code>Authorization: Bearer</code> header, from your server. A wrong or revoked key gets <code>401</code>. Calls with a key are counted per key and per day, nothing about what was asked. Answers change only when the lists do, so they are public: browsers keep them an hour and the edge a day.</p>
 
     <h2 id="contributing">Contributing</h2>
     <p>Missing a bank or brand? <a href="{{REPO}}/issues/new?template=add-logo.yml">Suggest it</a>, or send a pull request:</p>

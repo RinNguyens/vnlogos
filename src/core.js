@@ -54,63 +54,10 @@ export function tokens(text) {
     .filter(Boolean);
 }
 
-/**
- * The brand a merchant name belongs to: "MINISTOP Q.3" → Ministop, "POS GS25 HCM" → GS25.
- * A name or alias must appear as whole words; the earliest match wins, then the longest;
- * one- and two-letter aliases match only the whole text; a brand's `notWith` words rule it out.
- */
-export function matchBrand(merchant) {
-  const words = tokens(merchant);
-  if (words.length === 0) return undefined;
-  const compact = words.join("");
-  let best;
-  for (const entry of brandIndex()) {
-    if (entry.notWith.some((w) => firstIndex(w, words) !== undefined)) continue;
-    for (const alias of entry.aliases) {
-      const joined = alias.join("");
-      let start;
-      if (joined.length <= 2) start = sameWords(words, alias) ? 0 : undefined;
-      else if (compact === joined) start = 0;
-      else start = firstIndex(alias, words);
-      if (start === undefined) continue;
-      const length = joined.length;
-      if (best && (start > best.start || (start === best.start && length <= best.length))) continue;
-      best = { brand: entry.brand, start, length };
-    }
-  }
-  return best && best.brand;
-}
-
 // Built on the first lookup, not at load: a Map made at the top level is code a bundler must keep, and it
 // would keep every list with it, so an app showing one bank logo would ship all the tech logos too.
 let brandById, bankById, dishById, lineById, techById;
 
 function byId(list) {
   return new Map(list.map((e) => [e.id, e]));
-}
-
-let cachedIndex;
-
-function brandIndex() {
-  if (!cachedIndex) {
-    cachedIndex = brands.map((brand) => {
-      const seen = new Set();
-      const aliases = [brand.name, ...brand.aliases]
-        .map(tokens)
-        .filter((t) => t.length > 0 && !seen.has(t.join(" ")) && seen.add(t.join(" ")));
-      return { brand, aliases, notWith: (brand.notWith || []).map(tokens) };
-    });
-  }
-  return cachedIndex;
-}
-
-function sameWords(a, b) {
-  return a.length === b.length && a.every((w, i) => w === b[i]);
-}
-
-function firstIndex(needle, words) {
-  for (let start = 0; start + needle.length <= words.length; start++) {
-    if (needle.every((w, i) => words[start + i] === w)) return start;
-  }
-  return undefined;
 }

@@ -76,7 +76,7 @@
 
 ## Why vnlogos
 
-Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit in annual reports, brand tiles in press kits, and nobody draws phở or Khuê Văn Các as a 24 px icon. **vnlogos** puts them in one open library: the logos people see on Vietnamese card statements, with the data around them (brand colours, the spellings banks print, a matcher that turns `POS GS25 HCM` into GS25), and dishes and line icons drawn for it by hand. Beside them stand the global brands people meet in Vietnam, and the logos developers reach for: languages, frameworks, cloud, AI and Web3.
+Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit in annual reports, brand tiles in press kits, and nobody draws phở or Khuê Văn Các as a 24 px icon. **vnlogos** puts them in one open library: the logos people see on Vietnamese card statements, with the data around them (brand colours, the spellings banks print, NAPAS BINs), and dishes and line icons drawn for it by hand. Beside them stand the global brands people meet in Vietnam, and the logos developers reach for: languages, frameworks, cloud, AI and Web3.
 
 <table>
   <tr>
@@ -117,7 +117,6 @@ If this is the library you wished existed, **[star the repo](https://github.com/
 
 ## Highlights
 
-- **Statement matching**: `matchBrand("POS GS25 HCM")` finds the brand in a merchant name as banks print it, ignoring accents and case. Also over HTTP at `/api/match`.
 - **VietQR**: write and read the text of any Vietnamese bank-transfer QR code, with the bank logo from the same record ([docs/vietqr.md](docs/vietqr.md)).
 - **Addresses**: the 34 provinces and 3,321 wards since 1 July 2025, a province → ward picker for React, Vue, Svelte and shadcn/ui, and an HTTP API ([docs/address.md](docs/address.md)).
 - **Components that travel**: `npx vnlogos add vcb` writes a React, Vue or Svelte component with the logo inside the file. No install, nothing to host.
@@ -137,10 +136,10 @@ npm install vnlogos
 ```
 
 ```tsx
-import { matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
+getBrand("gs25")?.background;       // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // takes the text colour
@@ -164,7 +163,7 @@ Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their 
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | The same components for Svelte 5 | in `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](docs/usage.md#swift-and-android) | `VNLogos` for SwiftUI: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › this repo |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Android library](https://jitpack.io/#RinNguyens/vnlogos) | `com.vnlogos` for Jetpack Compose, minSdk 21 | `com.github.RinNguyens:vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [`vnlogos` on PyPI](https://pypi.org/project/vnlogos/) | The catalogue, every file, `match_brand()`, VietQR and addresses, offline | `pip install vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [`vnlogos` on PyPI](https://pypi.org/project/vnlogos/) | The catalogue, every file, VietQR and addresses, offline | `pip install vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn registry](registry.json) | Every logo, line icon and tech logo, and `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](docs/collections.md#iconify) | The line icons as an Iconify set, prefix `vnlogos-lines`, for UnoCSS and Tailwind | in `vnlogos` |
 
@@ -172,7 +171,7 @@ Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their 
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Extension | Status | What it does |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP server](docs/agents.md#mcp-server) | ![Published](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: search, info, add and match, local and offline |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP server](docs/agents.md#mcp-server) | ![Published](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: search, info and add, local and offline |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Agent Skills](docs/agents.md) | ![Published](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `npx skills add RinNguyens/vnlogos`: find and add logos, or draw Vietnamese icons, logos and motion |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/github-actions.svg" width="28" height="28" alt=""> | [vnlogos check](action/README.md) | ![Published](https://img.shields.io/badge/published-2EA44F?style=flat-square) | A GitHub Action that flags outdated logos on every pull request |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/raycast.svg" width="28" height="28" alt=""> | [Raycast](raycast/) | ![Coming soon](https://img.shields.io/badge/coming_soon-e7b14c?style=flat-square) | Search every logo from the launcher, copy or paste the SVG, the CDN URL, a React snippet or the colour |
@@ -188,7 +187,6 @@ Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their 
 Every file is on jsDelivr, pinned to a version, and all the data is at `…/dist/meta.json`. The HTTP APIs on vnlogos.com are open to any origin and need no key:
 
 ```bash
-curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"          # the brand behind a statement line
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # wards by name, accents optional
 ```
 

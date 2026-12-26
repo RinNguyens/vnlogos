@@ -27,7 +27,6 @@ LineIcon("khue-van-cac", size: 32, color: .orange)
 TechLogo("python", size: 32)
 TechLogo("github", variant: .mono, color: .white)        // also .dark for dark backgrounds
 
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
 VNLogos.brand("phuc-long")?.background   // "#FFFFFF"
 VNLogos.bank("vcb")?.image               // UIImage / NSImage
 VNLogos.techLogo("golang")?.categories   // ["languages"]
@@ -60,7 +59,7 @@ LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
 TechLogo("python", size = 32.dp)
 TechLogo("github", variant = TechLogoVariant.Mono, color = Color.White)
 
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"
+VNLogos.catalog(context).brand("phuc-long")?.background   // "#FFFFFF"
 ```
 
 minSdk 21. Line icons follow `LocalContentColor` unless you pass `color`.
@@ -69,8 +68,8 @@ minSdk 21. Line icons follow `LocalContentColor` unless you pass `color`.
 
 `npm run native` (on a Mac) writes `native/assets/` from `data/` and `logos/`: `vnlogos.json` with every
 entry and the line icons as path data, the brand tiles as they are, and bank wordmarks, dishes and tech logos
-(160 px on the long side) drawn to PNG by `scripts/rasterize.swift`. It also writes `native/fixtures/match.json`, the statement names
-`matchBrand()` finds in JavaScript, which the Swift and Kotlin tests must find too. Commit both after
+(160 px on the long side) drawn to PNG by `scripts/rasterize.swift`. It also writes `native/fixtures/tokens.json`, the words
+`tokens()` splits names into in JavaScript, which the Swift, Kotlin and Python tests must get too. Commit both after
 changing a logo; CI fails while they are out of date.
 
 ```bash

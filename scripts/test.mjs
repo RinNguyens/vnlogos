@@ -5,7 +5,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-const statements = JSON.parse(readFileSync(new URL("./fixtures/statements.json", import.meta.url), "utf8")).cases;
 
 const pkgDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const esm = await import(pathToFileURL(join(pkgDir, "dist/index.js")).href);
@@ -113,12 +112,6 @@ for (const d of esm.dishes) for (const f of Object.values(d.logos)) {
 }
 
 for (const mod of [esm, cjs]) {
-  assert.equal(mod.matchBrand("MINISTOP Q.3")?.id, "ministop");
-  assert.equal(mod.matchBrand("POS GS25 HCM")?.id, "gs25");
-  assert.equal(mod.matchBrand("Bách hoá xanh Q7")?.id, "bach-hoa-xanh");
-  assert.equal(mod.matchBrand("random shop"), undefined);
-  // Lines shaped like real card statements (scripts/fixtures/statements.json), each with the brand a person expects.
-  for (const [line, id] of statements) assert.equal(mod.matchBrand(line)?.id ?? null, id, `matchBrand(${JSON.stringify(line)})`);
   assert.equal(mod.logoUrl(mod.getBrand("gs25")), "/logos/brands/gs25.png");
   assert.equal(mod.logoUrl(mod.getBank("hsbc"), "https://cdn.example/x/", "mono"), "https://cdn.example/x/banks/hsbc-mono.svg");
   assert.equal(mod.logoUrl(mod.getBank("tcb"), "/logos", "round"), "/logos/banks/tcb-round.svg");
@@ -580,9 +573,9 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   child.stdin.write(JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" }) + "\n");
   assert.deepEqual((await rpc("ping")).result, {});
   const { tools } = (await rpc("tools/list")).result;
-  assert.deepEqual(tools.map((t) => t.name).sort(), ["add", "info", "match", "search"]);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["add", "info", "search"]);
   for (const t of tools) assert.ok(t.description.length > 50 && t.inputSchema.type === "object" && t.annotations, `${t.name} schema`);
-  assert.equal(tools.filter((t) => t.annotations.readOnlyHint).length, 3, "only add writes");
+  assert.equal(tools.filter((t) => t.annotations.readOnlyHint).length, 2, "only add writes");
   assert.equal(tools.find((t) => t.name === "add").annotations.destructiveHint, true, "add can replace files (overwrite)");
 
   // search: the same rows as `list --json`, cut to limit.
@@ -628,17 +621,6 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   assert.ok(existsSync(join(sub, "components/logos/vcb.jsx")));
   assert.ok((await call("add", { ids: ["vcb"], project: "relative/path" })).isError, "project must be absolute");
   assert.ok((await call("add", { ids: ["vcb"], project: join(project, "package.json") })).isError, "project must be a folder");
-
-  // match: the package's matchBrand, with the logo.
-  const matched = await data("match", { statements: ["POS GS25 HCM", "MINISTOP Q.3", "random shop"] });
-  assert.deepEqual(matched.results.map((r) => r.brand?.id ?? null), ["gs25", "ministop", null]);
-  assert.equal(matched.results[0].brand.logo, `https://cdn.jsdelivr.net/npm/vnlogos@${meta.version}/logos/brands/gs25.png`);
-  for (let i = 0; i < statements.length; i += 50) {
-    const chunk = statements.slice(i, i + 50);
-    const { results } = await data("match", { statements: chunk.map(([line]) => line) });
-    chunk.forEach(([line, id], j) => assert.equal(results[j].brand?.id ?? null, id, `match ${JSON.stringify(line)}`));
-  }
-  assert.ok((await call("match", { statements: Array(51).fill("x") })).isError, "at most 50 lines at once");
 
   // Protocol edges: unknown tools and methods are JSON-RPC errors; bad JSON gets a parse error.
   assert.equal((await rpc("tools/call", { name: "nope", arguments: {} })).error.code, -32602);

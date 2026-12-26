@@ -76,7 +76,7 @@
 
 ## Vì sao có vnlogos
 
-Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, bộ khớp biến `POS GS25 HCM` thành GS25), cùng món ăn và line icon vẽ tay riêng cho thư viện. Bên cạnh đó là các thương hiệu quốc tế quen thuộc ở Việt Nam, và những logo dân lập trình hay dùng: ngôn ngữ, framework, cloud, AI và Web3.
+Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, mã BIN NAPAS), cùng món ăn và line icon vẽ tay riêng cho thư viện. Bên cạnh đó là các thương hiệu quốc tế quen thuộc ở Việt Nam, và những logo dân lập trình hay dùng: ngôn ngữ, framework, cloud, AI và Web3.
 
 <table>
   <tr>
@@ -117,7 +117,6 @@ Nếu đây là thư viện bạn từng mong có, hãy **[thả sao cho repo](h
 
 ## Điểm nổi bật
 
-- **Khớp sao kê**: `matchBrand("POS GS25 HCM")` tìm ra thương hiệu từ tên cửa hàng đúng như ngân hàng in trên sao kê, không phân biệt dấu và hoa thường. Cũng gọi được qua HTTP ở `/api/match`.
 - **VietQR**: tạo và đọc nội dung mọi mã QR chuyển khoản ngân hàng Việt Nam, kèm logo ngân hàng lấy từ cùng một bản ghi ([docs/vietqr.md](../vietqr.md)).
 - **Địa chỉ**: 34 tỉnh thành và 3.321 phường, xã từ 1/7/2025, ô chọn tỉnh → phường cho React, Vue, Svelte và shadcn/ui, và một HTTP API ([docs/address.md](../address.md)).
 - **Component tự chứa logo**: `npx vnlogos add vcb` ghi một component React, Vue hoặc Svelte có logo nằm ngay trong file. Không cần cài, không phải host gì.
@@ -137,10 +136,10 @@ npm install vnlogos
 ```
 
 ```tsx
-import { matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
+getBrand("gs25")?.background;       // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // nhận màu chữ
@@ -164,7 +163,7 @@ Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Các component trên cho Svelte 5 | có sẵn trong `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | `VNLogos` cho SwiftUI: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › repo này |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Thư viện Android](https://jitpack.io/#RinNguyens/vnlogos) | `com.vnlogos` cho Jetpack Compose, minSdk 21 | `com.github.RinNguyens:vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [`vnlogos` trên PyPI](https://pypi.org/project/vnlogos/) | Danh mục logo, mọi file, `match_brand()`, VietQR và địa chỉ, chạy offline | `pip install vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [`vnlogos` trên PyPI](https://pypi.org/project/vnlogos/) | Danh mục logo, mọi file, VietQR và địa chỉ, chạy offline | `pip install vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn registry](../../registry.json) | Mọi logo, line icon và logo công nghệ, cùng `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](../collections.md#iconify) | Line icon dưới dạng một bộ Iconify, prefix `vnlogos-lines`, dùng với UnoCSS và Tailwind | có sẵn trong `vnlogos` |
 
@@ -172,7 +171,7 @@ Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Tiện ích | Trạng thái | Chức năng |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP server](../agents.md#mcp-server) | ![Đã phát hành](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: tìm, xem thông tin, thêm và khớp logo, chạy trên máy, không cần mạng |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP server](../agents.md#mcp-server) | ![Đã phát hành](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: tìm, xem thông tin và thêm logo, chạy trên máy, không cần mạng |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Agent Skills](../agents.md) | ![Đã phát hành](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `npx skills add RinNguyens/vnlogos`: tìm và thêm logo, hoặc vẽ icon, logo và chuyển động mang nét Việt |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/github-actions.svg" width="28" height="28" alt=""> | [vnlogos check](../../action/README.md) | ![Đã phát hành](https://img.shields.io/badge/published-2EA44F?style=flat-square) | GitHub Action báo các logo đã cũ trên mỗi pull request |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/raycast.svg" width="28" height="28" alt=""> | [Raycast](../../raycast/) | ![Sắp ra mắt](https://img.shields.io/badge/coming_soon-e7b14c?style=flat-square) | Tìm mọi logo ngay từ launcher, copy hoặc dán SVG, URL CDN, đoạn code React hay mã màu |
@@ -188,7 +187,6 @@ Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng
 Mọi file đều có trên jsDelivr, ghim theo phiên bản, và toàn bộ dữ liệu nằm ở `…/dist/meta.json`. HTTP API trên vnlogos.com mở cho mọi origin và không cần key:
 
 ```bash
-curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"          # thương hiệu đứng sau một dòng sao kê
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # tìm phường, xã theo tên, gõ dấu hay không đều được
 ```
 

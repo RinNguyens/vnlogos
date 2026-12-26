@@ -4,7 +4,7 @@
 //   GET /strip.svg?l=vcb,momo,visa&h=36&s=plain&t=gray&bg=dark&g=16&r=4&a=start&title=…
 //
 // The same query as the /payments/ maker's address, drawn by the same code (web/src/lib/strip-core.ts)
-// with the package's own data (dist/index.js, loaded on the first call like match.js does). Every logo
+// with the package's own data (dist/index.js, loaded on the first call like address.js does). Every logo
 // is read from the site's files and put inside the SVG as a data URI: an SVG shown by <img> loads
 // nothing from outside, so the image has to stand alone. The snippet /payments/ hands out wraps the
 // image in a link to the maker; links inside an SVG don't work in <img>.

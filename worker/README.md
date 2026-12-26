@@ -14,11 +14,9 @@
 | `/api/pulse` | Public, for the home page's "Open numbers" section: daily page views, visitors, copies, downloads, jsDelivr and npm since launch. Daily totals only (no pages, referrers, countries or logos); cached an hour at the edge, five minutes when a source failed. |
 | `/api/countries` | Public, for the home page's map: the countries page views have come from since launch, each with a shade from 1 to 10 (log scale). No counts, shares or ranks. The hourly cron keeps the daily totals in D1 (`view_country`, `migrations/2026-12-view-country.sql`), since Analytics Engine forgets after about three months. Cached an hour at the edge; 503 when it has nothing to read (the section then hides). |
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
-| `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
-| `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. Same keys as `/api/match`. See below. |
+| `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. An API key raises the limit. See below. |
 | `/stats/sites/`, `/stats/sites/api` | Who uses vnlogos (`usedby.js`): sites that fetch files from vnlogos.com, repositories that name the package, what each home page says. Behind the same sign-in. See below. |
 | `/stats/sites/api/live` | Today's fetches per site, straight from Analytics Engine, and when the cron last finished. The page asks every 5 seconds while its tab is in view and takes the whole list again only after a cron run. |
-| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. The open page asks for itself every 5 seconds with `?since=<stamp>` and gets a 204 while no call has come in. |
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
@@ -89,31 +87,21 @@ From the repository folder; each command asks for the value and the Worker picks
    node scripts/art-push.mjs
    ```
 
-## Statement matching
+## API keys
 
-`match.js` serves `/api/match` with the package's own `matchBrand()`. Without a key it is open to
-every site, 30 calls a minute per address (`MATCH_LIMIT`), 50 lines a call. With an API key
-(`Authorization: Bearer vnl_…`) it takes 1,000 lines a `POST` and 600 calls a minute per key
-(`MATCH_KEY_LIMIT`). A wrong or revoked key gets 401.
-
-D1 (binding `DB`, tables in `schema.sql`) keeps:
+`keys.js` checks the keys `/api/address` takes (`Authorization: Bearer vnl_…`). D1 (binding `DB`,
+tables in `schema.sql`) keeps:
 
 - `api_keys`: the SHA-256 of each key, a name and a note. Never the key.
-- `api_usage`: calls, lines and matched lines per key and Vietnam day (`''` for no key).
-- `match_misses`: lines that matched nothing, scrubbed by `scrub()` (lower case, no accents, runs of
-  four digits or more turned into `#`; transfers between people and lines with an email skipped),
-  with a count and the first and last day. Nothing about the caller.
-
-`/stats/match/` lists the 200 most common misses with the brand each one matches now, so after
-adding aliases to `data/brands.json` and deploying, the button "Xoá những dòng giờ đã khớp" clears them.
+- `api_usage`: calls per key and Vietnam day.
 
 Keys are made by the owner; there is no sign-up:
 
 ```bash
 npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/schema.sql   # once, adds the tables
-node scripts/match-keys.mjs new "Công ty A" --note "who, how to reach them" --remote
-node scripts/match-keys.mjs list --remote
-node scripts/match-keys.mjs revoke <id> --remote
+node scripts/api-keys.mjs new "Công ty A" --note "who, how to reach them" --remote
+node scripts/api-keys.mjs list --remote
+node scripts/api-keys.mjs revoke <id> --remote
 ```
 
 `new` prints the key once. A revoked key stops working within a minute. Use `--local` instead of
@@ -135,7 +123,7 @@ HTTP answers and the npm package never disagree. wrangler bundles the lists into
 | `GET /api/address/wards/26743` | One ward and its province |
 | `GET /api/address/check?province=79&ward=26743` | `ok: true` with both, or `ok: false` with `reason` (`unknown-province`, `unknown-ward`, `ward-not-in-province`), a message in English and Vietnamese, and the ward's real province |
 
-The scheme: the collection is `/api/address`, searched with `?q=` like `/api/match`; things with a
+The scheme: the collection is `/api/address`, searched with `?q=`; things with a
 code are paths (`/provinces/<2 digits>`, `/provinces/<2 digits>/wards`, `/wards/<5 digits>`); the one
 question that takes two codes, `check`, takes them as parameters. Every answer is JSON with `asOf`
 (`{ provinces, wards }`, the day each list was checked), errors included.
@@ -145,12 +133,11 @@ unknown or repeated parameters (jQuery's `_` cache buster is ignored). Those get
 a code that is no province or ward `404`, other methods `405`. CORS is open; `OPTIONS` answers the
 preflight for `Authorization`.
 
-Without a key: 60 calls a minute per address (`ADDRESS_LIMIT`). With an `/api/match` key
+Without a key: 60 calls a minute per address (`ADDRESS_LIMIT`). With an API key
 (`Authorization: Bearer vnl_…`): 1,200 a minute per key (`ADDRESS_KEY_LIMIT`). A wrong or revoked
 key gets `401`. Each answered `GET` with a key adds to `api_usage` under `key_id` `address:<key id>`
 (calls without a key are not written: a picker calls on every keystroke): `calls`, `lines` (wards or provinces in the answer) and `matched` (calls that found
-something). That is the existing table, so **no migration**; `/stats/match/` and
-`node scripts/match-keys.mjs list` show these calls apart from the statement lines. Nothing about the
+something); `node scripts/api-keys.mjs list` shows them. Nothing about the
 query or the caller is kept.
 
 Answers are `public, max-age=3600, s-maxage=86400` and kept in the edge cache under the route, the
@@ -169,7 +156,7 @@ backlink is the wrapping link).
 - **One renderer.** Layout and the SVG writer are `web/src/lib/strip-core.ts`, used by the page and
   here, with no DOM: the title's width is a guess (0.56 em a letter), and the page sizes the
   snippet's `width` and `height` with the same guess. The data is the package's (`dist/index.js`,
-  loaded on the first call, like `match.js`).
+  loaded on the first call, like `address.js`).
 - **Self-contained.** Every logo is read from the site's files through `ASSETS` and put in the SVG as
   a base64 `data:` URI; an SVG shown by `<img>` loads nothing from outside. Tech logos are measured
   from their viewBox, as on the page. At most 2 MB of logo files per image.

@@ -76,7 +76,7 @@
 
 ## vnlogos क्यों
 
-वियतनामी लोगो ऐसे रूप में मुश्किल से मिलते हैं जिसे कोई ऐप इस्तेमाल कर सके। बैंकों के वर्डमार्क सालाना रिपोर्टों में पड़े रहते हैं, ब्रांड टाइलें प्रेस किट में, और phở या Khuê Văn Các को 24 px के आइकन के रूप में कोई नहीं बनाता। **vnlogos** इन सबको एक ओपन लाइब्रेरी में रखता है: वे लोगो जो लोग वियतनामी कार्ड स्टेटमेंट पर देखते हैं, उनके साथ का डेटा (ब्रांड रंग, बैंक जिन रूपों में नाम छापते हैं, और एक मैचर जो `POS GS25 HCM` से GS25 पहचान लेता है), और इसी लाइब्रेरी के लिए हाथ से बने व्यंजन और लाइन आइकन। इनके साथ वे ग्लोबल ब्रांड भी हैं जो वियतनाम में दिखते हैं, और वे लोगो जिनकी डेवलपरों को ज़रूरत पड़ती है: भाषाएँ, फ़्रेमवर्क, क्लाउड, AI और Web3।
+वियतनामी लोगो ऐसे रूप में मुश्किल से मिलते हैं जिसे कोई ऐप इस्तेमाल कर सके। बैंकों के वर्डमार्क सालाना रिपोर्टों में पड़े रहते हैं, ब्रांड टाइलें प्रेस किट में, और phở या Khuê Văn Các को 24 px के आइकन के रूप में कोई नहीं बनाता। **vnlogos** इन सबको एक ओपन लाइब्रेरी में रखता है: वे लोगो जो लोग वियतनामी कार्ड स्टेटमेंट पर देखते हैं, उनके साथ का डेटा (ब्रांड रंग, बैंक जिन रूपों में नाम छापते हैं, और NAPAS BIN), और इसी लाइब्रेरी के लिए हाथ से बने व्यंजन और लाइन आइकन। इनके साथ वे ग्लोबल ब्रांड भी हैं जो वियतनाम में दिखते हैं, और वे लोगो जिनकी डेवलपरों को ज़रूरत पड़ती है: भाषाएँ, फ़्रेमवर्क, क्लाउड, AI और Web3।
 
 <table>
   <tr>
@@ -117,7 +117,6 @@
 
 ## ख़ास बातें
 
-- **स्टेटमेंट मिलान**: `matchBrand("POS GS25 HCM")` मर्चेंट के उस नाम में ब्रांड ढूँढता है जैसा बैंक उसे छापते हैं; accents और case से फ़र्क़ नहीं पड़ता। HTTP पर `/api/match` से भी।
 - **VietQR**: किसी भी वियतनामी बैंक-ट्रांसफ़र QR कोड का टेक्स्ट लिखें और पढ़ें, और उसी रिकॉर्ड से बैंक का लोगो लें ([docs/vietqr.md](../vietqr.md))।
 - **पते**: 1 जुलाई 2025 से लागू 34 प्रांत और 3,321 वार्ड, React, Vue, Svelte और shadcn/ui के लिए प्रांत → वार्ड picker, और एक HTTP API ([docs/address.md](../address.md))।
 - **साथ चलने वाले कंपोनेंट**: `npx vnlogos add vcb` एक React, Vue या Svelte कंपोनेंट लिखता है, जिसमें लोगो फ़ाइल के अंदर ही होता है। न कुछ इंस्टॉल करना, न कुछ होस्ट करना।
@@ -137,10 +136,10 @@ npm install vnlogos
 ```
 
 ```tsx
-import { matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
+getBrand("gs25")?.background;       // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // टेक्स्ट का रंग ले लेता है
@@ -164,7 +163,7 @@ id छोटे अक्षरों में और बिना accents क�
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5 के लिए वही कंपोनेंट | `vnlogos` में |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI के लिए `VNLogos`: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › यह रिपो |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Android लाइब्रेरी](https://jitpack.io/#RinNguyens/vnlogos) | Jetpack Compose के लिए `com.vnlogos`, minSdk 21 | `com.github.RinNguyens:vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI पर `vnlogos`](https://pypi.org/project/vnlogos/) | कैटलॉग, हर फ़ाइल, `match_brand()`, VietQR और पते, ऑफ़लाइन | `pip install vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI पर `vnlogos`](https://pypi.org/project/vnlogos/) | कैटलॉग, हर फ़ाइल, VietQR और पते, ऑफ़लाइन | `pip install vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn registry](../../registry.json) | हर लोगो, लाइन आइकन और टेक लोगो, और `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](../collections.md#iconify) | लाइन आइकन एक Iconify सेट के रूप में, prefix `vnlogos-lines`, UnoCSS और Tailwind के लिए | `vnlogos` में |
 
@@ -172,7 +171,7 @@ id छोटे अक्षरों में और बिना accents क�
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | एक्सटेंशन | स्थिति | यह क्या करता है |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP सर्वर](../agents.md#mcp-server) | ![प्रकाशित](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: खोज, जानकारी, जोड़ना और मिलान, लोकल और ऑफ़लाइन |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP सर्वर](../agents.md#mcp-server) | ![प्रकाशित](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: खोज, जानकारी और जोड़ना, लोकल और ऑफ़लाइन |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Agent Skills](../agents.md) | ![प्रकाशित](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `npx skills add RinNguyens/vnlogos`: लोगो ढूँढें और जोड़ें, या वियतनामी आइकन, लोगो और मोशन बनाएँ |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/github-actions.svg" width="28" height="28" alt=""> | [vnlogos check](../../action/README.md) | ![प्रकाशित](https://img.shields.io/badge/published-2EA44F?style=flat-square) | एक GitHub Action जो हर pull request पर पुराने लोगो पकड़ता है |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/raycast.svg" width="28" height="28" alt=""> | [Raycast](../../raycast/) | ![जल्द आ रहा है](https://img.shields.io/badge/coming_soon-e7b14c?style=flat-square) | लॉन्चर से हर लोगो खोजें, और SVG, CDN URL, React स्निपेट या रंग कॉपी या पेस्ट करें |
@@ -188,7 +187,6 @@ id छोटे अक्षरों में और बिना accents क�
 हर फ़ाइल jsDelivr पर है, किसी एक वर्ज़न पर पिन की हुई, और सारा डेटा `…/dist/meta.json` में है। vnlogos.com के HTTP API किसी भी origin के लिए खुले हैं और इन्हें key नहीं चाहिए:
 
 ```bash
-curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"          # स्टेटमेंट लाइन के पीछे का ब्रांड
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # नाम से वार्ड, accents ज़रूरी नहीं
 ```
 

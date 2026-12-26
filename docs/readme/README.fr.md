@@ -76,7 +76,7 @@
 
 ## Pourquoi vnlogos
 
-Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, un matcher qui transforme `POS GS25 HCM` en GS25), plus des plats et des icônes au trait dessinés à la main exprès pour elle. S'y ajoutent les marques internationales présentes au Vietnam et les logos dont les développeurs ont besoin : langages, frameworks, cloud, IA et Web3.
+Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, BIN NAPAS), plus des plats et des icônes au trait dessinés à la main exprès pour elle. S'y ajoutent les marques internationales présentes au Vietnam et les logos dont les développeurs ont besoin : langages, frameworks, cloud, IA et Web3.
 
 <table>
   <tr>
@@ -117,7 +117,6 @@ Si c'est la bibliothèque que vous auriez aimé trouver, **[mettez une étoile a
 
 ## Points forts
 
-- **Lecture des relevés** : `matchBrand("POS GS25 HCM")` retrouve la marque dans un nom de marchand tel que les banques l'impriment, sans tenir compte des accents ni de la casse. Aussi en HTTP sur `/api/match`.
 - **VietQR** : générez et lisez le texte de n'importe quel QR code de virement bancaire vietnamien, avec le logo de la banque tiré de la même fiche ([docs/vietqr.md](../vietqr.md)).
 - **Adresses** : les 34 provinces et 3 321 quartiers et communes en vigueur depuis le 1er juillet 2025, un sélecteur province → quartier pour React, Vue, Svelte et shadcn/ui, et une API HTTP ([docs/address.md](../address.md)).
 - **Des composants autonomes** : `npx vnlogos add vcb` écrit un composant React, Vue ou Svelte qui contient le logo dans le fichier même. Rien à installer, rien à héberger.
@@ -137,10 +136,10 @@ npm install vnlogos
 ```
 
 ```tsx
-import { matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
+getBrand("gs25")?.background;       // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // prend la couleur du texte
@@ -164,7 +163,7 @@ Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les ban
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Les mêmes composants pour Svelte 5 | dans `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | `VNLogos` pour SwiftUI : iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › ce dépôt |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Bibliothèque Android](https://jitpack.io/#RinNguyens/vnlogos) | `com.vnlogos` pour Jetpack Compose, minSdk 21 | `com.github.RinNguyens:vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [`vnlogos` sur PyPI](https://pypi.org/project/vnlogos/) | Le catalogue, tous les fichiers, `match_brand()`, VietQR et les adresses, hors ligne | `pip install vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [`vnlogos` sur PyPI](https://pypi.org/project/vnlogos/) | Le catalogue, tous les fichiers, VietQR et les adresses, hors ligne | `pip install vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [Registre shadcn](../../registry.json) | Chaque logo, icône au trait et logo tech, et `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](../collections.md#iconify) | Les icônes au trait en jeu Iconify, préfixe `vnlogos-lines`, pour UnoCSS et Tailwind | dans `vnlogos` |
 
@@ -172,7 +171,7 @@ Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les ban
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Extension | Statut | Ce qu'elle fait |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Serveur MCP](../agents.md#mcp-server) | ![Publié](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp` : recherche, infos, ajout et reconnaissance, en local et hors ligne |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Serveur MCP](../agents.md#mcp-server) | ![Publié](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp` : recherche, infos et ajout, en local et hors ligne |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Agent Skills](../agents.md) | ![Publié](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `npx skills add RinNguyens/vnlogos` : trouver et ajouter des logos, ou dessiner des icônes, des logos et des animations vietnamiens |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/github-actions.svg" width="28" height="28" alt=""> | [vnlogos check](../../action/README.md) | ![Publié](https://img.shields.io/badge/published-2EA44F?style=flat-square) | Une GitHub Action qui signale les logos obsolètes à chaque pull request |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/raycast.svg" width="28" height="28" alt=""> | [Raycast](../../raycast/) | ![Bientôt](https://img.shields.io/badge/coming_soon-e7b14c?style=flat-square) | Cherchez n'importe quel logo depuis le lanceur, copiez ou collez le SVG, l'URL CDN, un extrait React ou la couleur |
@@ -188,7 +187,6 @@ Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les ban
 Tous les fichiers sont sur jsDelivr, épinglés à une version, et toutes les données sont dans `…/dist/meta.json`. Les API HTTP de vnlogos.com acceptent toutes les origines et ne demandent aucune clé :
 
 ```bash
-curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"          # la marque derrière une ligne de relevé
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # quartiers par nom, accents facultatifs
 ```
 

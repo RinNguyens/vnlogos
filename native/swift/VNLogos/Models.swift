@@ -13,7 +13,6 @@ public struct Brand: Identifiable, Hashable, Sendable, Decodable {
   public let category: String
   /// Spellings banks print: "CIRCLE K", "CIRCLEK".
   public let aliases: [String]
-  let notWith: [String]?
   let file: String?
 }
 

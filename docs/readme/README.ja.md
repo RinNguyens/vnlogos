@@ -76,7 +76,7 @@
 
 ## なぜ vnlogos なのか
 
-ベトナムのロゴを、アプリでそのまま使える形で見つけるのは大変です。銀行のワードマークは年次報告書の中に、ブランドのタイルはプレスキットの中にあり、phở や Khuê Văn Các を 24 px のアイコンとして描く人もいません。**vnlogos** はそれらを1つのオープンなライブラリにまとめました。ベトナムのカード明細に出てくるロゴと、それにまつわるデータ(ブランドカラー、銀行が印字する表記、`POS GS25 HCM` を GS25 に変換するマッチャー)、そしてこのライブラリのために手で描いた料理とラインアイコンです。ベトナムでよく見かける世界のブランドと、開発者がよく使うロゴ(言語、フレームワーク、クラウド、AI、Web3)も揃っています。
+ベトナムのロゴを、アプリでそのまま使える形で見つけるのは大変です。銀行のワードマークは年次報告書の中に、ブランドのタイルはプレスキットの中にあり、phở や Khuê Văn Các を 24 px のアイコンとして描く人もいません。**vnlogos** はそれらを1つのオープンなライブラリにまとめました。ベトナムのカード明細に出てくるロゴと、それにまつわるデータ(ブランドカラー、銀行が印字する表記、NAPAS BIN)、そしてこのライブラリのために手で描いた料理とラインアイコンです。ベトナムでよく見かける世界のブランドと、開発者がよく使うロゴ(言語、フレームワーク、クラウド、AI、Web3)も揃っています。
 
 <table>
   <tr>
@@ -117,7 +117,6 @@
 
 ## 主な機能
 
-- **明細の照合**: `matchBrand("POS GS25 HCM")` は、銀行が印字したままの加盟店名からブランドを見つけます。声調記号と大文字小文字は区別しません。HTTP の `/api/match` でも使えます。
 - **VietQR**: ベトナムのどの銀行振込 QR コードでも、そのテキストを作成・読み取りでき、同じレコードから銀行のロゴも取れます([docs/vietqr.md](../vietqr.md))。
 - **住所**: 2025年7月1日からの34省と3,321の坊・社、React、Vue、Svelte、shadcn/ui 向けの省 → 坊・社の選択 UI、HTTP API([docs/address.md](../address.md))。
 - **持ち運べるコンポーネント**: `npx vnlogos add vcb` は、ロゴをファイル内に埋め込んだ React、Vue、Svelte のコンポーネントを書き出します。インストールもホスティングも不要です。
@@ -137,10 +136,10 @@ npm install vnlogos
 ```
 
 ```tsx
-import { matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
+getBrand("gs25")?.background;       // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // テキストの色になる
@@ -164,7 +163,7 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5 向けの同じコンポーネント | `vnlogos` に同梱 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI 向けの `VNLogos`。iOS 15、macOS 12、tvOS、watchOS、visionOS | Xcode › Add Package › このリポジトリ |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Android ライブラリ](https://jitpack.io/#RinNguyens/vnlogos) | Jetpack Compose 向けの `com.vnlogos`。minSdk 21 | `com.github.RinNguyens:vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI の `vnlogos`](https://pypi.org/project/vnlogos/) | カタログ、全ファイル、`match_brand()`、VietQR、住所。オフラインで動きます | `pip install vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI の `vnlogos`](https://pypi.org/project/vnlogos/) | カタログ、全ファイル、VietQR、住所。オフラインで動きます | `pip install vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn レジストリ](../../registry.json) | すべてのロゴ、ラインアイコン、テックロゴと `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](../collections.md#iconify) | ラインアイコンの Iconify セット。プレフィックスは `vnlogos-lines`、UnoCSS や Tailwind で使えます | `vnlogos` に同梱 |
 
@@ -172,7 +171,7 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 拡張機能 | 状態 | できること |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP サーバー](../agents.md#mcp-server) | ![公開済み](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: 検索、情報の表示、追加、照合。ローカルかつオフラインで動きます |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP サーバー](../agents.md#mcp-server) | ![公開済み](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`: 検索、情報の表示、追加。ローカルかつオフラインで動きます |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [エージェントスキル](../agents.md) | ![公開済み](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `npx skills add RinNguyens/vnlogos`: ロゴを探して追加したり、ベトナムのアイコン、ロゴ、モーションを描いたりします |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/github-actions.svg" width="28" height="28" alt=""> | [vnlogos check](../../action/README.md) | ![公開済み](https://img.shields.io/badge/published-2EA44F?style=flat-square) | pull request ごとに古くなったロゴを知らせる GitHub Action |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/raycast.svg" width="28" height="28" alt=""> | [Raycast](../../raycast/) | ![近日公開](https://img.shields.io/badge/coming_soon-e7b14c?style=flat-square) | ランチャーから全ロゴを検索し、SVG、CDN の URL、React のスニペット、色をコピーまたは貼り付けできます |
@@ -188,7 +187,6 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 すべてのファイルはバージョンを固定して jsDelivr から使え、データは `…/dist/meta.json` にまとまっています。vnlogos.com の HTTP API はどのオリジンからでも呼べて、キーも要りません。
 
 ```bash
-curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"          # 明細の行に対応するブランド
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # 名前で坊・社を検索、声調記号は省略可
 ```
 
