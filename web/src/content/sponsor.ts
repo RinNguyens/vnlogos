@@ -1,9 +1,8 @@
 // Settings for /sponsor/ (web/src/routes/{-$lang}/sponsor.tsx): the sponsor card, the ways to give,
 // and the audience numbers. Change them here; the page reads nothing else.
 //
-// Polar's acceptable use policy forbids donations, sponsorship and advertising, so the sponsor card
-// and gifts are paid by bank transfer (VietQR). /sponsor/pay/ has the Polar option too, closed until the
-// Worker has a product for it (POLAR_PRODUCT_SPONSOR, worker/polar.js).
+// The sponsor card is paid by bank transfer (VietQR) or on Polar, which /sponsor/pay/ offers while the
+// Worker has a product for it (POLAR_PRODUCT_SPONSOR, worker/polar.js). Gifts are by bank transfer only.
 
 import offer from "./sponsor-offer.json"
 import own from "./sponsors.json"
