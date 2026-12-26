@@ -413,6 +413,8 @@ export function cutFile(src: string, options: CutOptions = {}): Promise<CutFile>
     made = (async () => {
       const img = new Image()
       img.decoding = "async"
+      // Brand tiles come from jsDelivr: asked for with CORS, so the canvas can be read back.
+      img.crossOrigin = "anonymous"
       img.src = src
       await img.decode()
       const w = img.naturalWidth || 512, h = img.naturalHeight || 512
@@ -456,6 +458,8 @@ export async function svgPng(svg: { text: string } | { src: string }, size: numb
   const url = "src" in svg ? svg.src : URL.createObjectURL(new Blob([svg.text], { type: "image/svg+xml" }))
   try {
     const img = new Image()
+    // A file from jsDelivr is asked for with CORS, so the canvas can be saved.
+    img.crossOrigin = "anonymous"
     img.src = url
     await img.decode()
     const ratio = img.naturalWidth && img.naturalHeight ? img.naturalHeight / img.naturalWidth : 1

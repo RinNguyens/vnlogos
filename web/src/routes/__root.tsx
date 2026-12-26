@@ -25,6 +25,8 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/png", sizes: "192x192", href: "/assets/favicon-192.png" },
       { rel: "icon", type: "image/svg+xml", href: "/assets/favicon.svg" },
       { rel: "apple-touch-icon", href: "/assets/apple-touch-icon.png" },
+      // Most logos load from the npm package on jsDelivr (lib/tech-file.ts).
+      { rel: "preconnect", href: "https://cdn.jsdelivr.net" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playwrite+VN:wght@400&display=swap" },

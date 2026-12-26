@@ -1,7 +1,9 @@
 // Everything the website serves as plain files, and the data its pages are built from.
 //   npm run web:assets   (after `npm run build`)
 // Writes into web/ (all git-ignored):
-//   public/logos/         the logo files, as in the package
+//   public/logos/         the bank logos and dishes, as in the package; in _/, the brand tiles and line icons changed
+//                         since the last release (the rest load from jsDelivr)
+//   public/_redirects     where the addresses of those lead: web/redirects.txt and the rules written here
 //   public/thumbs/brands/ 128 px brand tiles for grids (drawn with sharp, from web/'s dev dependencies)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), in packs,
 //                         _/<key>.bin (worker/svg-packs.js), and in svg/tech/
@@ -40,37 +42,68 @@ for (const d of ["logos", "thumbs", "svg", "r"]) rmSync(join(pub, d), { recursiv
 mkdirSync(gen, { recursive: true });
 
 // ---- Files
-// Not the brand wordmarks: ~540 files, served from the packs below (/svg/brands/<id>-wordmark.svg), which
-// /logos/brands/<id>-wordmark.svg redirects to (public/_redirects).
+// Workers Free serves at most 20,000 static files, so most of the package's files are not among the site's:
+//   logos/tech/ (~5,400), logos/brands/ (~900) and logos/lines/ (~525) load from jsDelivr, the npm package of
+//   this version, the one the CDN links on the pages name too. A file added or changed since that release is
+//   not in it yet, so the site holds it until the next one: a tech logo in svg/tech/, a tile or a line icon in
+//   logos/_/<group>/. Read by web/src/lib/tech-file.ts (siteFile) through site.json.
+//   The brand wordmarks (~540) are in the packs below (/svg/brands/<id>-wordmark.svg).
+// The addresses the site had for them keep working: the Worker answers /logos/tech/* (worker/tech-files.js),
+// _redirects (written below) the rest.
+const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}/logos/`;
+const ON_CDN = ["brands", "lines"];
 const isWordmark = (f) => f.endsWith("-wordmark.svg");
-cpSync(join(root, "logos"), join(pub, "logos"), { recursive: true, filter: (f) => !isWordmark(f) });
+const elsewhere = new Set(["tech", ...ON_CDN].map((d) => join(root, "logos", d)));
+cpSync(join(root, "logos"), join(pub, "logos"), { recursive: true, filter: (f) => !elsewhere.has(f) });
 writeFileSync(join(pub, "meta.json"), JSON.stringify(meta));
 
-// ---- Tech logos come from jsDelivr: ~2,600 files the site need not hold (Workers Free serves at most
-// 20,000). The site loads them from the npm package of this version, the one the CDN links on the
-// pages name too. Files added or changed since that release are not in it yet: those few are served
-// from public/svg/tech/ until the next release. vnlogos.com/logos/tech/* redirects to the CDN for
-// older links (public/_redirects). Read by web/src/lib/tech-file.ts through site.json.
-rmSync(join(pub, "logos/tech"), { recursive: true, force: true });
-const TECH_CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}/logos/tech/`;
-const techLocal = (() => {
+/** The files of logos/<dir>/ that are not in the release as they are now (`local`), and the ones it has that are gone since. */
+const sinceRelease = (dir) => {
   const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
-  const tag = `v${pkg.version}`;
+  const tag = `v${pkg.version}`, path = `logos/${dir}`;
+  const names = (out) => out.split("\n").filter(Boolean).map((f) => f.slice(path.length + 1)).filter((f) => !isWordmark(f)).sort();
   try {
     try { git("rev-parse", "--verify", "--quiet", `refs/tags/${tag}`); }
     catch { git("fetch", "--depth=1", "--no-tags", "origin", `refs/tags/${tag}:refs/tags/${tag}`); }
-    const changed = git("diff", "--name-only", "--no-renames", "--diff-filter=AMR", tag, "--", "logos/tech").split("\n");
-    const added = git("ls-files", "--others", "--exclude-standard", "--", "logos/tech").split("\n");
-    return [...changed, ...added].filter(Boolean).map((f) => f.slice("logos/tech/".length));
+    const diff = (filter) => git("diff", "--name-only", "--no-renames", `--diff-filter=${filter}`, tag, "--", path);
+    return { local: names(`${diff("AMT")}\n${git("ls-files", "--others", "--exclude-standard", "--", path)}`), gone: names(diff("D")) };
   } catch {
     // No release tag to compare with: every file stays here, which the file count in pages.yml will catch.
-    console.warn(`web-assets: no git tag ${tag}, so every tech logo is served from vnlogos.com`);
-    return readdirSync(join(root, "logos/tech"));
+    console.warn(`web-assets: no git tag ${tag}, so every file of ${path} is served from vnlogos.com`);
+    return { local: names(readdirSync(join(root, path)).map((f) => `${path}/${f}`).join("\n")), gone: [] };
   }
-})().sort();
+};
+const techLocal = sinceRelease("tech").local;
 mkdirSync(join(pub, "svg/tech"), { recursive: true });
 for (const f of techLocal) cpSync(join(root, "logos/tech", f), join(pub, "svg/tech", f));
-const techUrl = (file) => (techLocal.includes(file) ? `${SITE}svg/tech/${file}` : `${TECH_CDN}${file}`);
+
+const since = Object.fromEntries(ON_CDN.map((d) => [d, sinceRelease(d)]));
+const logoLocal = ON_CDN.flatMap((d) => since[d].local.map((f) => `${d}/${f}`));
+for (const f of logoLocal) cpSync(join(root, "logos", f), join(pub, "logos/_", f));
+/** Where a file of the package is ("brands/momo.png"): on jsDelivr, or on the site. */
+const fileUrl = (file) => {
+  if (file.startsWith("tech/")) return techLocal.includes(file.slice(5)) ? `${SITE}svg/${file}` : CDN + file;
+  return ON_CDN.includes(file.split("/")[0]) && !logoLocal.includes(file) ? CDN + file : `${SITE}logos/${file}`;
+};
+
+// public/_redirects: web/redirects.txt, kept by hand, and between its one-to-one rules and the end the rules
+// for logos/brands/ and logos/lines/. Cloudflare applies them before it looks for a file and without calling
+// the Worker (these folders skip it: run_worker_first in wrangler.jsonc), and puts the headers of _headers on
+// them, so a fetch from another site may follow them. A file the site holds is answered in place (200); one
+// removed since the release leads to no file, a 404, since jsDelivr still has it; any other goes to jsDelivr.
+// 302, not 301: that address names a version, and the next release moves it.
+const rules = [
+  ...logoLocal.map((f) => `/logos/${f} /logos/_/${f} 200`),
+  ...ON_CDN.flatMap((d) => since[d].gone.map((f) => `/logos/${d}/${f} /logos/_/gone 200`)),
+];
+const byHand = readFileSync(join(web, "redirects.txt"), "utf8");
+const isRule = (l) => l.startsWith("/");
+const ruled = new Set(byHand.split("\n").filter(isRule).map((l) => l.split(/\s+/)[0]));
+const fixed = rules.filter((l) => !ruled.has(l.split(" ")[0]));
+const total = fixed.length + ruled.size;
+// Cloudflare reads at most 2,000 one-to-one rules and drops the rest.
+if (total > 1900) throw new Error(`web-assets: ${total} redirects, and Cloudflare takes 2,000: release a version, so new logos load from jsDelivr`);
+writeFileSync(join(pub, "_redirects"), `# Written by scripts/web-assets.mjs: edit web/redirects.txt.\n${fixed.join("\n")}\n\n${byHand.trimEnd()}\n\n# The rest of these folders, on jsDelivr.\n${ON_CDN.map((d) => `/logos/${d}/* ${CDN}${d}/:splat 302`).join("\n")}\n`);
 
 writeFileSync(join(pub, ".nojekyll"), "");
 
@@ -160,10 +193,10 @@ const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "
 // A bank's page has two: the wordmark and the round icon.
 const pictures = new Map([
   ...banks.map((b) => [`logo/${b.id}/`, [b.logos.color && (b.logos.color.format === "svg" ? `logos/${b.logos.color.file}` : svgMap[`banks/${b.id}`] ?? `logos/${b.logos.color.file}`), b.logos.round && `logos/${b.logos.round.file}`].filter(Boolean)]),
-  ...brands.map((b) => [`logo/${b.id}/`, [svgMap[`brands/${b.id}`] ?? `logos/${b.logo.file}`, b.wordmark && `svg/brands/${b.id}-wordmark.svg`].filter(Boolean)]),
+  ...brands.map((b) => [`logo/${b.id}/`, [svgMap[`brands/${b.id}`] ?? fileUrl(b.logo.file), b.wordmark && `svg/brands/${b.id}-wordmark.svg`].filter(Boolean)]),
   ...dishes.map((d) => [`logo/${d.id}/`, `logos/${d.logos.icon.file}`]),
-  ...lines.map((l) => [`icons/${l.id}/`, `logos/${l.logo.file}`]),
-  ...techLogos.map((l) => [`tech/${l.id}/`, techUrl(`${l.id}.svg`)]),
+  ...lines.map((l) => [`icons/${l.id}/`, fileUrl(l.logo.file)]),
+  ...techLogos.map((l) => [`tech/${l.id}/`, fileUrl(`tech/${l.id}.svg`)]),
 ]);
 // <lastmod> for a logo or icon page: the day of the last release that added, redrew or renamed it
 // (data/changes.json), so a crawler comes back to the pages that changed and leaves the others.
@@ -286,7 +319,7 @@ ${entries.join("\n")}
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
 // The letter tiles that stand in for a logo not found yet (extra/traced.json): their pages say so.
 const monograms = JSON.parse(readFileSync(join(root, "extra/traced.json"), "utf8")).monograms.map((m) => m.id);
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, techCdn: TECH_CDN, techLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length, sponsors: boughtSponsors }));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, cdn: CDN, techLocal, logoLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length, sponsors: boughtSponsors }));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages`);

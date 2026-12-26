@@ -21,7 +21,7 @@ import { copyText, count, downloadClick, fileHref, fileText, saveFile } from "@/
 import { roundSvg } from "@/lib/cutout"
 import { catName, maskVar, svgSrc, wordmarkOf } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
-import { techUrl } from "@/lib/tech-file"
+import { logoFile, techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { CAPTION, FITS, SIZES, START, codeFor, countId, plainFile, svgOf, variantsOf, type CodeTab, type V } from "./logo-code"
 import { closeLogo, logoKey, useOpened, type ModalEntry, type Opened } from "./modal-store"
@@ -107,7 +107,7 @@ function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: num
     tall = `min(${even(wide / ratio)}px, (100vw - 116px) / ${ratio.toFixed(4)})`
   }
   if (entry.kind === "brand") {
-    const e = entry.e, file = `/logos/${e.logo.file}`, thumb = `/thumbs/brands/${e.id}.png`
+    const e = entry.e, file = logoFile(e.logo.file), thumb = `/thumbs/brands/${e.id}.png`
     const word = v === "word" && wordmarkOf(e)
     if (word) art = <img src={`/${word.src}`} alt={alt} className={img} />
     else if (v === "round") {

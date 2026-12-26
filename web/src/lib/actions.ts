@@ -5,6 +5,7 @@
 // The first Copy or Download also asks once for a GitHub star (lib/star-nudge.ts), on every host.
 import { toast } from "sonner"
 import { nudgeStar } from "@/lib/star-nudge"
+import { siteFile } from "@/lib/tech-file"
 
 export type Action = "view" | "copy-svg" | "copy-url" | "copy-hex" | "copy-code" | "download"
 
@@ -82,12 +83,12 @@ export async function copyText(text: string | Promise<string>, label: string, fa
   }
 }
 
-/** A file's address for a link: a site path ("logos/banks/vcb.svg") from the root, a full URL as it is. */
-export const fileHref = (src: string) => (/^https?:\/\//.test(src) ? src : `/${src}`)
+/** A file's address for a link: a site path ("logos/banks/vcb.svg") from where the site loads it, a full URL as it is. */
+export const fileHref = (src: string) => (/^https?:\/\//.test(src) ? src : siteFile(`/${src}`))
 
 /**
  * For a download link's click. A browser saves a file of the site itself but only opens one from
- * elsewhere (the tech logos come from jsDelivr), so that one is fetched and saved here.
+ * elsewhere (tech logos, brand tiles and line icons come from jsDelivr), so that one is fetched and saved here.
  */
 export function downloadClick(e: { preventDefault: () => void; currentTarget: EventTarget }, name: string) {
   const href = (e.currentTarget as HTMLAnchorElement).href
@@ -109,8 +110,9 @@ export function saveFile(src: Blob | string, name: string, track?: [Action, stri
 }
 
 const texts = new Map<string, Promise<string>>()
-/** A site file as text, fetched once. */
-export function fileText(src: string): Promise<string> {
+/** A file as text, from its address or its path in the package, fetched once. */
+export function fileText(path: string): Promise<string> {
+  const src = siteFile(path)
   if (!texts.has(src)) texts.set(src, fetch(src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.text() }).then((s) => s.trim()))
   return texts.get(src)!
 }

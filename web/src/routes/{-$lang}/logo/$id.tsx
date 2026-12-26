@@ -30,6 +30,7 @@ import { TILES, cutFile, roundSvg, type CutMode, type CutOptions, type RoundFit 
 import brandRound from "@/content/brand-round.json"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, firstFit, imageLd, ogCard, pageUrl, seo } from "@/lib/seo"
+import { logoFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
 import { CLAIM, claimDomains } from "@/content/claim"
@@ -152,7 +153,7 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     // parent ("(ĐH Thái Nguyên)"), and only then left out (the heading and description still give it whole).
     const title = firstFit(`${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`,
       ...(short ? [`${base} – ${shortName(f.e.name)}`, `${base} – ${shortName(f.e.name, true)}`, base] : []))
-    const image = color ? `logos/${color.file}` : undefined
+    const image = color ? logoFile(color.file).replace(/^\//, "") : undefined
     // A bank wordmark in SVG shares as its card; brand tiles and PNG wordmarks share as they are.
     const card = f.kind === "bank" && color?.format === "svg" ? ogCard("bank", f.e.id) : image
     const group = f.kind === "bank" ? "Banks" : f.e.category
@@ -229,7 +230,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   // Tách nền: the ground is taken out when the variant is first picked, or a download asks for it.
   const canCut = cuts(f)
-  const tile = canCut ? `/logos/${color!.file}` : null
+  const tile = canCut ? logoFile(color!.file) : null
   const [inside, setInside] = useState<CutMode>("auto")
   const cutOptions: CutOptions = { ...(TILES[e.id] ?? PLAIN), ...(inside !== "auto" && { mode: inside }) }
   const cutNow = useCut(tile, cutOptions, variant === "cut")
@@ -252,7 +253,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const fileNow = onWord ?? (variant === "round" && roundFile ? roundFile : color)
   // An emblem much enlarged for its circle comes from the vector; the rest from the tile itself.
   const enlarged = brand ? (FITS[e.id]?.[1] ?? 1) > 1.5 : false
-  const roundFrom = `/${enlarged && svg ? svg : `logos/${color?.file}`}`
+  const roundFrom = enlarged && svg ? `/${svg}` : logoFile(color?.file ?? "")
   // A brand's round SVG is made here from its tile, so what is copied and saved is the circle on show.
   const circle = Boolean(brand && svg && variant === "round")
   const shape = (s: string) => (circle ? roundSvg(s, e.id, FITS[e.id]) : s)
@@ -333,7 +334,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const groupHref = catHref(group)
 
   // A PNG at a fixed size: from the cut-out when that is shown, else the SVG, else the file.
-  const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? `/logos/${color.file}` : null
+  const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? logoFile(color.file) : null
   const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : onWord ? "-wordmark" : ""}-${n}.png`, n, e.id, variant === "round" && !roundFile && (FITS[e.id] ?? true))
 
   const art = !color
@@ -348,7 +349,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
       ? showCut
         ? <img key="cut" className="lg-cut lgx-in" src={showCut.url} alt={t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`)} width={230} height={230} />
         // One tile for the default, the round and the black and white: it moves from one to the next.
-        : <Tile key="tile" id={e.id} round={variant === "round"} src={variant === "round" ? roundFrom : `/logos/${color.file}`}
+        : <Tile key="tile" id={e.id} round={variant === "round"} src={variant === "round" ? roundFrom : logoFile(color.file)}
             alt={variant === "round" ? t(`${e.name} round icon`, `Logo tròn ${e.name}`) : t(`${e.name} logo`, `Logo ${e.name}`)}
             className={cn("lgx-in", variant === "mono" && "is-mono", variant === "cut" && !cutNow && "is-busy")} />
       : <ClearSpace ratio={(showCut ?? color).width / (showCut ?? color).height}>

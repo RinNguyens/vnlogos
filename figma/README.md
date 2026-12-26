@@ -6,7 +6,8 @@ SVG come in as an image. Line icons arrive black, ready to recolour. A size menu
 
 Nothing to build: `manifest.json`, `code.js` (the canvas side) and `ui.html` (the panel) are the plugin.
 The panel reads `https://vnlogos.com/meta.json` and the files under `/logos`, `/svg` and `/thumbs`,
-which `web/public/_headers` opens to every origin (Figma's panel runs without one).
+which `web/public/_headers` opens to every origin (Figma's panel runs without one). Tech logos, line icons and
+most brand PNGs are redirected to jsDelivr, so its address is allowed in `manifest.json` too.
 
 ## Try it
 
@@ -27,4 +28,4 @@ is inserted there).
 Plugins → Development → vnlogos → Publish. Figma fills in `"id"` in `manifest.json`: commit it.
 Name "vnlogos", tagline "Logos from Vietnam and the world: banks, brands, tech, dishes, places", the drum as the
 icon, a cover from the site's share image, and the trademark note from `/legal/` in the description.
-Network access is limited to vnlogos.com, which the review asks about.
+Network access is limited to vnlogos.com and cdn.jsdelivr.net, which the review asks about.

@@ -8,6 +8,7 @@ import { SPONSOR, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/
 import { brandById, dishById, maskVar, site } from "@/lib/data"
 import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
+import { siteFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
 declare const __BUILD_DAY__: string
@@ -106,7 +107,7 @@ export function SponsorLogo({ src, dark, className, raised = false }: { src: str
   if (src.startsWith("blob:")) return plate
   const m = src.match(/^\/logos\/(brands|dishes)\/([a-z0-9-]+)\.\w+$/)
   const background = m ? (m[1] === "brands" ? brandById.get(m[2])?.background : dishById.get(m[2])?.background) : undefined
-  return <img src={src} alt="" width={56} height={56} loading="lazy" style={background ? { background } : undefined}
+  return <img src={siteFile(src)} alt="" width={56} height={56} loading="lazy" style={background ? { background } : undefined}
     className={cn("size-14 object-contain", background && "rounded-[22%] p-1.5", background && raised && "shadow-[0_8px_22px_-12px_rgb(0_0_0/.6)]", className)} />
 }
 
