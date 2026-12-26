@@ -82,7 +82,7 @@ assert.ok(inline.techGolang && inline.brandGo, "Go the language is golang; go is
   const { componentSource, vueSource, svelteSource } = await import(pathToFileURL(join(pkgDir, "bin/component.js")).href);
   for (const make of [(e) => componentSource(e, "brand", join(pkgDir, "logos")), (e) => vueSource(e, "brand", join(pkgDir, "logos")), (e) => svelteSource(e, "brand", join(pkgDir, "logos"))]) {
     const honda = make(esm.getBrand("honda")), nike = make(esm.getBrand("nike"));
-    assert.ok(honda.includes(inline.brandHondaWordmark) && /variant\?: "tile" \| "wordmark"/.test(honda), "a component carries its wordmark");
+    assert.ok(honda.includes(readFileSync(join(pkgDir, "logos/brands/honda-wordmark.svg")).toString("base64")) && /variant\?: "tile" \| "wordmark"/.test(honda), "a component carries its wordmark");
     assert.ok(!/wordmark|variant/.test(nike), "a component without a wordmark does not mention one");
   }
   console.log(`ok · ${words.length} brand wordmarks`);
