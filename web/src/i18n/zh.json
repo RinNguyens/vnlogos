@@ -1485,6 +1485,8 @@
  "Everything you used to pick up one logo at a time, already in one place.": "以前要一个一个去找的 Logo，现在都在一处。",
  "Preview": "预览",
  "PNG size": "PNG 尺寸",
+ "{0} wordmark": "{0} 文字标",
+ " The full logo with the name is here too, as an SVG wordmark.": " 另有带名称的完整标志，为 SVG 文字标。",
  "Wordmark": "文字标",
  "colours, other names and links to the files": "颜色、别名和文件链接",
  "Change the size": "更改尺寸",

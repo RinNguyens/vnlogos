@@ -3121,7 +3121,7 @@ test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the fil
 
 test("/svg/{banks,brands}/<id>.svg: from its pack, for the site and for other sites", async () => {
   const svg = (id) => new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg"><title>${id} ở Việt Nam</title></svg>`);
-  const files = [...Array.from({ length: 200 }, (_, i) => `brands/logo-${i}`), "brands/7-eleven", "banks/vcb", "banks/vcb-mono"].map((n) => [n, svg(n)]);
+  const files = [...Array.from({ length: 200 }, (_, i) => `brands/logo-${i}`), "brands/7-eleven", "brands/honda-wordmark", "banks/vcb", "banks/vcb-mono"].map((n) => [n, svg(n)]);
   const packs = packSvgs(files);
   assert.ok(packs.size <= 32);
   const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));

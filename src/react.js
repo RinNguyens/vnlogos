@@ -75,6 +75,32 @@ export function BrandTile({ brand, size = 44, radius, src, baseUrl, style, ...re
 }
 
 /**
+ * A brand's full logo with its name (`brand.wordmark`) at a fixed height. A brand without one
+ * shows its square tile; when the file fails to load, its name.
+ * <BrandLogo brand="honda" height={24} />
+ */
+export function BrandLogo({ brand, height = 24, width, src, baseUrl, style, ...rest }) {
+  const contextBase = useContext(BaseUrl);
+  const [failed, setFailed] = useState(null);
+  const entry = resolve(brand, drawBrand);
+  if (!entry) return null;
+  const url = src || logoUrl(entry, baseUrl || contextBase, "wordmark");
+  if (!url || failed === url) {
+    return createElement("span", { ...spanProps(rest), style: { fontWeight: 700, fontSize: Math.round(height * 0.7), lineHeight: `${height}px`, ...style } }, entry.name);
+  }
+  const tile = !src && !entry.wordmark;
+  return createElement("img", {
+    src: url,
+    alt: entry.name,
+    height,
+    draggable: false,
+    onError: () => setFailed(url),
+    ...rest,
+    style: { height, width: width ?? (tile ? height : "auto"), display: "inline-block", ...style },
+  });
+}
+
+/**
  * Bank wordmark at a fixed height. `variant="mono"` draws it in one colour (the text
  * colour, or `color`), using the bank's mask file as a CSS mask. Banks without a logo
  * file (NCB) show the name. `variant="round"` draws the round icon, `height` × `height`.

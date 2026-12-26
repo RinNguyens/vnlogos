@@ -1485,6 +1485,8 @@
  "Everything you used to pick up one logo at a time, already in one place.": "これまで1つずつ集めていたロゴが、すでに1か所にそろっています。",
  "Preview": "プレビュー",
  "PNG size": "PNG のサイズ",
+ "{0} wordmark": "{0} のワードマーク",
+ " The full logo with the name is here too, as an SVG wordmark.": " 名前入りのロゴ全体も SVG のワードマークで用意しています。",
  "Wordmark": "ワードマーク",
  "colours, other names and links to the files": "色、別名、ファイルへのリンク",
  "Change the size": "サイズを変更",

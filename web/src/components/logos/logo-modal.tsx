@@ -19,7 +19,7 @@ import { entryHref } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { copyText, count, downloadClick, fileHref, fileText, saveFile } from "@/lib/actions"
 import { roundSvg } from "@/lib/cutout"
-import { catName, maskVar, svgSrc } from "@/lib/data"
+import { catName, maskVar, svgSrc, wordmarkOf } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
 import { techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
@@ -38,10 +38,11 @@ const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 const STAGE_RING = "outline-none focus-visible:ring-3 focus-visible:ring-[color-mix(in_srgb,var(--si)_55%,transparent)]"
 const BAR = cn("inline-flex h-11 w-11 flex-none items-center justify-center rounded-full transition-[background-color,scale] hover:bg-(--st) active:scale-95 sm:h-9 sm:w-10", STAGE_RING)
 
-/** A bank's wordmark is drawn at its own proportions, at most this much wider than the height asked for. */
+/** A wordmark is drawn at its own proportions, at most this much wider than the height asked for. */
 const WIDE = 1.9
 /** Width over height of the wordmark a version shows; null for a version drawn in a square. */
 function wideOf(entry: ModalEntry, v: V): number | null {
+  if (entry.kind === "brand" && v === "word") { const w = wordmarkOf(entry.e); return w && w.width / w.height }
   if (entry.kind !== "bank" || v === "round") return null
   const { color, mono } = entry.e.logos
   const f = v === "mono" ? mono ?? color : color
@@ -96,9 +97,20 @@ function ClearSpace() {
 function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: number; small?: boolean; alt?: string }) {
   const img = "block size-full object-contain"
   let w: number | string = h, tall: number | string = h, shape = "", style: CSSProperties | undefined, art: ReactNode
+  const ratio = wideOf(entry, v)
+  if (small && ratio) w = 30
+  else if (ratio) {
+    // Even pixels keep the lines round it sharp; a phone narrower than 360px gets a smaller one.
+    const even = (n: number) => 2 * Math.round(n / 2)
+    const wide = even(h * Math.min(WIDE, ratio))
+    w = `min(${wide}px, 100vw - 116px)`
+    tall = `min(${even(wide / ratio)}px, (100vw - 116px) / ${ratio.toFixed(4)})`
+  }
   if (entry.kind === "brand") {
     const e = entry.e, file = `/logos/${e.logo.file}`, thumb = `/thumbs/brands/${e.id}.png`
-    if (v === "round") {
+    const word = v === "word" && wordmarkOf(e)
+    if (word) art = <img src={`/${word.src}`} alt={alt} className={img} />
+    else if (v === "round") {
       const fit = FITS[e.id], svg = svgSrc("brand", e)
       // An emblem much enlarged for its circle comes from the vector; the rest from the tile itself.
       const src = (fit?.[1] ?? 1) > 1.5 && svg ? `/${svg}` : small ? thumb : file
@@ -113,15 +125,6 @@ function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: num
     const { round, color, mono } = entry.e.logos
     if (v === "round" && round) { shape = "rounded-full"; art = <img src={`/logos/${round.file}`} alt={alt} className={img} /> }
     else if (color) {
-      const ratio = wideOf(entry, v)
-      if (small) w = 30
-      else if (ratio) {
-        // Even pixels keep the lines round it sharp; a phone narrower than 360px gets a smaller one.
-        const even = (n: number) => 2 * Math.round(n / 2)
-        const wide = even(h * Math.min(WIDE, ratio))
-        w = `min(${wide}px, 100vw - 116px)`
-        tall = `min(${even(wide / ratio)}px, (100vw - 116px) / ${ratio.toFixed(4)})`
-      }
       art = v === "mono"
         ? <span className="mask-art block size-full" style={maskVar(`/logos/${(mono ?? color).file}`)} role={alt ? "img" : undefined} aria-label={alt || undefined} />
         : <img src={`/logos/${color.file}`} alt={alt} className={img} />

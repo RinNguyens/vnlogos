@@ -1,4 +1,12 @@
 {
+  "logos/brands/panasonic-wordmark.svg": {
+    "hash": "bca0516d77970a7b",
+    "why": "AppKit draws it differently after SVGO"
+  },
+  "logos/brands/samsung-wordmark.svg": {
+    "hash": "9410a5795e3f3712",
+    "why": "AppKit draws it differently after SVGO"
+  },
   "logos/dishes/banh-can-seal.svg": {
     "hash": "b9c0328753ca98e5",
     "why": "AppKit draws it differently after SVGO"

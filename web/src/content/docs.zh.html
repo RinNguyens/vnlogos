@@ -239,10 +239,11 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <h2 id="react">React 辅助组件</h2>
     <p>如果你不想复制组件，包里有两个从文件夹加载文件的组件。先把文件复制一次，再把 provider 指向那个文件夹。</p>
     <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
-    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BrandLogo, BankLogo, LogoProvider } from "vnlogos/react";
 
 &lt;LogoProvider baseUrl="/logos"&gt;
   &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BrandLogo brand="honda" height={24} /&gt;
   &lt;BankLogo bank="vcb" height={24} /&gt;
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
@@ -258,19 +259,21 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <p>同样的组件也为 Vue 3 和 Svelte 5 提供，props 相同。它们和 React 版本一样从文件夹加载文件。</p>
     <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
 app.use(vnlogos, { baseUrl: "/logos" });</pre>
-    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
 
 &lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BrandLogo brand="honda" :height="24" /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" :size="32" /&gt;
 &lt;TechLogo tech="python" :size="32" /&gt;</pre>
     <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
-  import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
+  import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
   setLogoBaseUrl("/logos"); // once, e.g. in +layout.svelte
 &lt;/script&gt;
 
 &lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BrandLogo brand="honda" height={24} /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" size={32} /&gt;

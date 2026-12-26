@@ -7,6 +7,7 @@ Bản vector gốc của các ô thương hiệu trong `logos/brands/`, một s�
 ## Files · Tệp
 
 - `logos/<group>/<id>.svg`: the full logo, pure vector, tight viewBox.
+- `wordmarks.json`: the full logos that do not ship as a brand's wordmark (`logos/brands/<id>-wordmark.svg`), and why. The others are copied there by `scripts/brand-wordmarks.mjs`. · Các logo đầy đủ không phát hành thành logo chữ, kèm lý do; số còn lại do `scripts/brand-wordmarks.mjs` chép sang.
 - `logos/<group>/<id>-tile.svg`: a 512×512 tile with 30% rounded corners, like the brand tiles.
 - `sources.json`: each logo that was drawn or collected for this folder, its MCCs, where the logo came from, and how it was made.
 

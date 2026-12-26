@@ -1485,6 +1485,8 @@
  "Everything you used to pick up one logo at a time, already in one place.": "Tout ce que vous alliez chercher un logo à la fois, déjà réuni au même endroit.",
  "Preview": "Aperçu",
  "PNG size": "Taille du PNG",
+ "{0} wordmark": "Logotype {0}",
+ " The full logo with the name is here too, as an SVG wordmark.": " Le logo complet avec le nom est aussi disponible, en logotype SVG.",
  "Wordmark": "Logotype",
  "colours, other names and links to the files": "couleurs, autres noms et liens vers les fichiers",
  "Change the size": "Changer la taille",

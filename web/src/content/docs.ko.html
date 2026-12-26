@@ -239,10 +239,11 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <h2 id="react">React 헬퍼</h2>
     <p>컴포넌트를 복사하고 싶지 않다면, 패키지에 폴더에서 파일을 불러오는 컴포넌트가 두 개 있습니다. 파일을 한 번 복사한 다음 provider가 그 폴더를 가리키게 하세요.</p>
     <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
-    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BrandLogo, BankLogo, LogoProvider } from "vnlogos/react";
 
 &lt;LogoProvider baseUrl="/logos"&gt;
   &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BrandLogo brand="honda" height={24} /&gt;
   &lt;BankLogo bank="vcb" height={24} /&gt;
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
@@ -258,19 +259,21 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <p>Vue 3와 Svelte 5용으로도 같은 prop을 가진 같은 컴포넌트가 제공됩니다. React 컴포넌트처럼 폴더에서 파일을 불러옵니다.</p>
     <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
 app.use(vnlogos, { baseUrl: "/logos" });</pre>
-    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
 
 &lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BrandLogo brand="honda" :height="24" /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" :size="32" /&gt;
 &lt;TechLogo tech="python" :size="32" /&gt;</pre>
     <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
-  import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
+  import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
   setLogoBaseUrl("/logos"); // once, e.g. in +layout.svelte
 &lt;/script&gt;
 
 &lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BrandLogo brand="honda" height={24} /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" size={32} /&gt;

@@ -12,6 +12,8 @@ export type Verified = { domain: string; date: string; guidelines?: string }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
   aliases: string[]; notWith?: string[]; category: string; logo: LogoFile; website?: string; verified?: Verified
+  /** Width and height of the full logo with the name, when there is one: wordmarkOf(). */
+  wordmark?: [number, number]
   /** An international brand sold in Vietnam (Nike, BMW, OPPO…), listed on /logos/global/. */
   global?: true
 }
@@ -191,6 +193,14 @@ export function svgSrc(kind: "brand" | "bank", e: Brand | Bank, variant: "color"
   if (own?.format === "svg") return `logos/${own.file}`
   return site.svg[`banks/${variant === "mono" ? `${b.id}-mono` : b.id}`] ?? null
 }
+
+/**
+ * A brand's wordmark: its file in the package, and where the site reads it (site-relative, no leading
+ * slash; the Worker answers it from a pack, worker/svg-packs.js). Null when the brand has none.
+ */
+export const wordmarkOf = (e: Brand) => e.wordmark
+  ? { file: `brands/${e.id}-wordmark.svg`, src: `svg/brands/${e.id}-wordmark.svg`, width: e.wordmark[0], height: e.wordmark[1] }
+  : null
 
 // ---- Search (⌘K palette, home grid, request form). Line icons add theirs: lineItems in lib/lines.ts.
 export type Item = {

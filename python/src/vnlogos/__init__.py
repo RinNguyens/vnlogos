@@ -121,6 +121,8 @@ def get_tech(id: str) -> Tech | None:
 def _logo(entry: Mapping[str, Any] | None, variant: str) -> Mapping[str, Any] | None:
     if not entry:
         return None
+    if variant == "wordmark" and entry.get("wordmark"):
+        return entry["wordmark"]
     logos = entry.get("logos", {})
     return entry.get("logo") or logos.get(variant) or logos.get("color") or logos.get("icon")
 

@@ -40,7 +40,10 @@ for (const d of ["logos", "thumbs", "svg", "r"]) rmSync(join(pub, d), { recursiv
 mkdirSync(gen, { recursive: true });
 
 // ---- Files
-cpSync(join(root, "logos"), join(pub, "logos"), { recursive: true });
+// Not the brand wordmarks: ~540 files, served from the packs below (/svg/brands/<id>-wordmark.svg), which
+// /logos/brands/<id>-wordmark.svg redirects to (public/_redirects).
+const isWordmark = (f) => f.endsWith("-wordmark.svg");
+cpSync(join(root, "logos"), join(pub, "logos"), { recursive: true, filter: (f) => !isWordmark(f) });
 writeFileSync(join(pub, "meta.json"), JSON.stringify(meta));
 
 // ---- Tech logos come from jsDelivr: ~2,600 files the site need not hold (Workers Free serves at most
@@ -91,6 +94,7 @@ for (const g of readdirSync(join(root, "extra/logos"))) {
     svgMap[key] = `svg/${key}.svg`;
   }
 }
+for (const b of brands) if (b.wordmark) svgFiles.push([`brands/${b.id}-wordmark`, readFileSync(join(root, "logos", b.wordmark.file))]);
 mkdirSync(join(pub, "svg/_"), { recursive: true });
 for (const [key, pack] of packSvgs(svgFiles)) writeFileSync(join(pub, "svg/_", `${key}.bin`), pack);
 
@@ -156,7 +160,7 @@ const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "
 // A bank's page has two: the wordmark and the round icon.
 const pictures = new Map([
   ...banks.map((b) => [`logo/${b.id}/`, [b.logos.color && (b.logos.color.format === "svg" ? `logos/${b.logos.color.file}` : svgMap[`banks/${b.id}`] ?? `logos/${b.logos.color.file}`), b.logos.round && `logos/${b.logos.round.file}`].filter(Boolean)]),
-  ...brands.map((b) => [`logo/${b.id}/`, svgMap[`brands/${b.id}`] ?? `logos/${b.logo.file}`]),
+  ...brands.map((b) => [`logo/${b.id}/`, [svgMap[`brands/${b.id}`] ?? `logos/${b.logo.file}`, b.wordmark && `svg/brands/${b.id}-wordmark.svg`].filter(Boolean)]),
   ...dishes.map((d) => [`logo/${d.id}/`, `logos/${d.logos.icon.file}`]),
   ...lines.map((l) => [`icons/${l.id}/`, `logos/${l.logo.file}`]),
   ...techLogos.map((l) => [`tech/${l.id}/`, techUrl(`${l.id}.svg`)]),
@@ -204,7 +208,8 @@ const STARS = await fetch("https://api.github.com/repos/RinNguyens/vnlogos", { h
 const techEntry = ({ id, name, aliases, categories, hex, website, guidelines, logos }) => ({ id, name, aliases, categories, hex, website, guidelines, mono: Boolean(logos.mono), dark: Boolean(logos.dark) });
 const groupTechIds = new Set(rest.groups.flatMap((g) => [g.parent ?? g.id, ...g.sections.flatMap((s) => s.members)]).filter((r) => r.startsWith("tech:")).map((r) => r.slice(5)));
 const groupTech = techLogos.filter((l) => groupTechIds.has(l.id)).map(techEntry);
-writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands, banks, dishes, groups: rest.groups, groupTech, version: rest.version }));
+// A brand's wordmark is only its [width, height]: the rest follows from the id (wordmarkOf in web/src/lib/data.ts).
+writeFileSync(join(gen, "meta.json"), JSON.stringify({ brands: brands.map((b) => (b.wordmark ? { ...b, wordmark: [b.wordmark.width, b.wordmark.height] } : b)), banks, dishes, groups: rest.groups, groupTech, version: rest.version }));
 writeFileSync(join(gen, "lines.json"), JSON.stringify(lines));
 writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
