@@ -1,0 +1,27 @@
+// Magma logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Im1hZ21hLXN0YWtpbmctYSIgeDE9IjI1NiIgeDI9IjI1NiIgeTE9IjQwIiB5Mj0iNDkwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjE3ODE0Ii8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2YxNmMwNSIvPjxzdG9wIG9mZnNldD0iLjciIHN0b3AtY29sb3I9IiNlMjU2MGEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNkOTQ1MDQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzAxMTkyYyIgcng9IjExMiIvPjxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjI2IiBmaWxsPSIjMDIyMzNjIi8+PHBhdGggZmlsbD0idXJsKCNtYWdtYS1zdGFraW5nLWEpIiBkPSJNNDc2LjQgMjk4LjZjMS45LTMuOSAzLjYtOC41IDMuNi0xMy43di01My4ybC0uNC00LjktNC4xLTIxLjJjLTIuNS0xMy0xMy45LTQyLjMtMjAuNy01My43bC0xMC43LTE3LjUtMTMuMi0xOC41LTEyLjEtMTMuNi01LjktNi0xMi41LTExLjJjLTIzLjctMjEuMS02OC00My40LTk5LjQtNDguNGwtMTcuMi0yLjgtMTQuNC0xLjhoLTIwLjVsLTEzLjMuNi0yNS42IDMuN2EyMzQgMjM0IDAgMCAwLTYxLjMgMjJjLTEzLjIgNy4xLTE4LjUgOS4zLTI0LjUgMjRhNjcgNjcgMCAwIDAgOS42IDY2LjRjMTUgMTguMiA0MCAyNS40IDYyLjkgMjQuMmwyMy44LTEuM2MxMC4zLS42IDIxLjYtMy4yIDMxLjYtNS41bDIyLjUtNS4zYzguNC0yIDI2LjgtNC44IDM1LjMtNC44aDIxLjdjMTEuMiAwIDMzLjcgNS4xIDQ0LjQgOC45bDEzLjggNWExNTMgMTUzIDAgMCAxIDQzLjQgMjUuOGMyMS4yIDE5LjUgNDIuMiA1My40IDQyLjggODIuOXptLTkwLjIgMTM3LjZjNC43LTkuMSAxMC40LTI5LjMgMTMtNDAuM2wzLjItMTIuOCA0LjktMjEuOWM3LTMzLjEtMS43LTg5LjEtMjQtMTE1LjJhOTAgOTAgMCAwIDAtNTYuMS0yOS43bC0xNS4yLTEuOWExODcgMTg3IDAgMCAwLTI4LS40bC0yMC4yIDEuOC05LjEuNy0yMCAzLjEtNy43LjgtMTYuNCAzLjUtMTcuMSAzLjQtMTkuNCAyLjhjLTQuNS42LTIwIC42LTI0LjUtLjFsLTEzLjItMS45YTEzMSAxMzEgMCAwIDEtNzMtMzMuMWMtNy41LTYuNS0xMi41LTEzLjYtMTguNy0xOS4yLTUuNCA3LjgtMTAuNyAyOC45LTEyLjMgMzguN0wyOS42IDIzMWMtMy4zIDIwLjMtMi40IDI1IDYuNSA0Mi44IDE1LjUgMzAuOCAzNS41IDU2LjMgNjYuOSA3Mi4xIDcuMyAzLjYgMjQgOS4xIDMxLjkgOS44bDIyLjQgMS45aDIzLjFsMjEuNi0xLjkgMjIuNi00LjUgMTkuNS01LjMgMTkuNi01IDE5LjQtM2MzNi43LTUuNyA5MC45IDIwLjEgMTAxLjMgNTcuN2E3NSA3NSAwIDAgMSAzLjEgMjdjLS4xIDUuMy0xLjMgNy45LTEuMyAxMy42TTQxLjMgMzMxLjRjMy45IDIyLjMgMzEuNiA2NC4zIDQ4LjIgODEuMWw4LjQgOC40YzI2IDI2LjMgNzMuOSA1Mi43IDExMC40IDU4LjVsMjQuOSAzLjkgOC40LjUgMzAuOS0uMWMyMi40IDAgMzkuNC02Ni0uMy04MC41YTk4IDk4IDAgMCAwLTMzLTVsLTE3LjUgMS4yYy05LjMuNi0xOSAzLjEtMjguMyA0LjdsLTE3LjkgMy4xYy0zMC42IDUuMy02OC42LTcuNS05MS41LTI3LjlsLTkuMy04LjUtOC41LTguNC03LjktOC45LTQuMS00Ljh6Ii8+PC9zdmc+Cg==";
+
+export type MagmaStakingLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Magma, brand colour #F16C05. */
+export function MagmaStakingLogo({ size = 48, alt = "Magma", style, ...props }: MagmaStakingLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default MagmaStakingLogo;
