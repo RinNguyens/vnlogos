@@ -230,17 +230,21 @@ the buyer's name and email before it shows the QR, keeps them on the order (`ord
 is VietQR's free Quick Link (`img.vietqr.io`), straight to the account in `sponsor-offer.json`.
 
 `/stats/orders/`, behind the `/stats/` sign-in, is a prerendered page (`web/src/routes/stats_.orders.tsx`,
-SenUI's Smart Table in `web/src/components/sen/smart-table.tsx`) filled from `GET /stats/orders/api`
+`web/src/components/stats/orders.tsx`) filled from `GET /stats/orders/api`
 (`orders-admin.js`), asked every 5 seconds with `?since=<stamp>`, which answers `{"same":true}` while no
-order is new or paid: every order newest first with what was bought, the amount, the buyer, and a link
-to the buyer's own page. It sorts, searches without accents, filters waiting / paid / all, and exports
+order is new or paid. The orders waiting for money come first, then the paid ones by day, and the chosen
+order stands beside the list with what to look for in the bank app, its buyer, what was bought, its card
+on the site and what happened when. It searches without accents, filters by state and kind, and exports
 CSV (`?format=csv` for all, or the rows selected). When the bank app shows a transfer with an order's
-code and the full amount, press "Đã nhận tiền" on the row, or select several and confirm them at once
+code and the full amount, press "Đã nhận tiền" on the order, or select several and confirm them at once
 (`POST /stats/orders/api`, `{"action":"paid","codes":[…]}`, up to 50, JSON only, same origin).
 `confirmPaid()` in `sponsor.js` marks each one paid once (two presses at once pay it once) and does
 what that kind needs (a sponsor slot and the card form, a renewal's days, a commission receipt, the
 Di sản downloads). The page says when a payment needs a refund: past the last slot or the month's
 places, a renewal for a card that is off, or a launch code paid after its 72 hours.
+
+"Xoá đơn" (`{"action":"delete","codes":[…]}`, same limits) removes orders nobody has paid, with their
+`heritage_*` and `commissions` rows, for good. The Worker leaves a paid order whole whatever the page asks.
 
 Before deploying the Worker that has this, once:
 

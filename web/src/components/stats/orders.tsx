@@ -1,264 +1,300 @@
-// The owner's orders page (/stats/orders/, behind the /stats/ sign-in): every order sold by VietQR
-// (sponsor cards VNL, hand-drawn sets VNV, Di sản packs VNH) with the buyer's name and email, in
-// SenUI's Smart Table. Nothing watches the bank account: when the bank app shows a transfer with an
-// order's code and the full amount, "Đã nhận tiền" marks it paid (one row, or every row selected), and
-// the buyer's own page moves on by itself. The list is live: a new or paid order shows within five
-// seconds (poll.ts). Data and the button: worker/orders-admin.js.
-import { useMemo, useState } from "react"
-import { ArrowLeftIcon, CheckIcon, DownloadIcon, LoaderIcon, MoonIcon, RefreshCwIcon, SunIcon, TriangleAlertIcon } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+// The owner's orders page (/stats/orders/, behind the /stats/ sign-in): every order (sponsor cards VNL,
+// hand-drawn sets VNV, Di sản packs VNH) in a list by day, the ones waiting for money first, and
+// everything about the chosen one beside it (order-detail.tsx; a sheet on a small screen). Nothing
+// watches the bank account: when the bank app shows a transfer with an order's code and the full amount,
+// "Đã nhận tiền" marks it paid, and the buyer's own page moves on by itself. Orders paid on Polar confirm
+// themselves. An unpaid order can be removed. The list is live: a new or paid order shows within five
+// seconds (poll.ts). The owner's mails link here with ?q=<code>. Data and buttons: worker/orders-admin.js.
+import { useEffect, useMemo, useState, type ReactNode } from "react"
+import { CheckIcon, DownloadIcon, LandmarkIcon, LoaderIcon, MegaphoneIcon, PencilLineIcon, SearchIcon, Trash2Icon, TriangleAlertIcon, XIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { DrumMark } from "@/components/site/drum"
-import { SmartTable, type Column } from "@/components/sen/smart-table"
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet"
+import { CARD, FOCUS, PAGE_X, PILL, PILL_INK, PILL_ON_TRAY, TRAY, WELL } from "@/components/site/page-kit"
+import { StatsHeader } from "@/components/stats/header"
 import { LiveStatus } from "@/components/stats/live-status"
+import { OrderDetail, Status } from "@/components/stats/order-detail"
+import { act, buyerOf, dayName, dayOf, download, hour, KIND, matches, NOTES, total, VIA, vnd, whatOf, type Act, type Data, type Order, type Result } from "@/components/stats/order"
 import { useFresh } from "@/components/stats/poll"
-import { setTheme, useTheme } from "@/lib/theme"
 
-type Order = {
-  code: string; kind: "sponsor" | "commission" | "heritage"; what: string; amount: number; status: "pending" | "paid"; lang: string
-  name: string; email: string; created: string; paid_at: string | null; via: "vietqr" | "polar" | null
-  card: { name: string; url: string; status: string } | null; brief: string | null; refs: string | null; downloads: number | null; link: string
-}
-type Data = { stamp: string; bank: { name: string; account: string; holder: string }; orders: Order[] }
-type Result = { code: string; ok: boolean; notes: string[] }
-type Row = { id: string; code: string; customer: string; email: string; what: string; amount: number; created: string; act: string; o: Order }
+const ICON = { sponsor: MegaphoneIcon, heritage: LandmarkIcon, commission: PencilLineIcon }
+const PAGE_ROWS = 50
+type Show = "all" | Order["status"]
+type Kind = "all" | Order["kind"]
+type Ask = { action: Act; orders: Order[] }
 
-const KIND = { sponsor: "Tài trợ", commission: "Đặt vẽ", heritage: "Di sản" } as const
-const NOTES: Record<string, string> = {
-  lapsed: "trả sau 72 giờ nên mất ưu đãi ra mắt: thẻ chạy như thẻ thường. Muốn giữ ưu đãi thì sửa days của đơn bằng tay.",
-  over: "trả tiền khi đã hết chỗ (hai người cùng mở mã QR). Cần hoàn tiền hoặc hẹn người mua chờ.",
-  "renew-dead": "là đơn gia hạn cho một thẻ không còn chạy. Cần hoàn tiền hoặc bật lại thẻ bằng tay.",
-}
-const LABELS = {
-  search: "Tìm mã đơn, tên, email…", rows: "{n} đơn", selected: "Đã chọn {n}", selectAll: "Chọn cả {total}", selectPage: "Chọn trang này", selectRow: "Chọn đơn",
-  clear: "Bỏ chọn", empty: "Không có đơn nào khớp “{q}”", emptyHint: "Thử một từ ngắn hơn, hoặc xoá ô tìm.", clearSearch: "Xoá tìm kiếm", prev: "Trang trước",
-  next: "Trang sau", range: "{from}–{to} trên {total}", sortedAsc: "Sắp theo {col}, tăng dần", sortedDesc: "Sắp theo {col}, giảm dần",
-}
-const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
-const time = (iso: string | null) => (iso ? new Date(iso).toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "")
-
-async function markPaid(codes: string[]): Promise<{ results: Result[] }> {
-  const r = await fetch("/stats/orders/api", { credentials: "same-origin", method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "paid", codes }) })
-  // The session ran out: back to the sign-in page.
-  if (r.status === 401) location.assign("/stats/login/")
-  if (!r.ok) throw new Error(`HTTP ${r.status}`)
-  return r.json()
+/** Wide enough for the order to stand beside the list. */
+function useWide() {
+  const [wide, setWide] = useState(true)
+  useEffect(() => {
+    const m = matchMedia("(min-width: 1024px)"), on = () => setWide(m.matches)
+    on()
+    m.addEventListener("change", on)
+    return () => m.removeEventListener("change", on)
+  }, [])
+  return wide
 }
 
 export function OrdersPage() {
-  const theme = useTheme()
-  const { data, error, got, loading, reload } = useFresh<Data>("/stats/orders/api")
-  const [failed, setFailed] = useState("")
-  const [show, setShow] = useState<"pending" | "paid" | "all">("pending")
-  const [ask, setAsk] = useState<Order[] | null>(null)
+  const { data, error, got, reload } = useFresh<Data>("/stats/orders/api")
+  const wide = useWide()
+  const [q, setQ] = useState("")
+  const [show, setShow] = useState<Show>("all")
+  const [kind, setKind] = useState<Kind>("all")
+  const [open, setOpen] = useState<string | null>(null)
+  const [picked, setPicked] = useState<string[]>([])
+  const [shown, setShown] = useState(PAGE_ROWS)
+  const [ask, setAsk] = useState<Ask | null>(null)
   const [busy, setBusy] = useState(false)
-  const [done, setDone] = useState<Result[] | null>(null)
-  // Bumped after each press, so the table starts again with nothing selected.
-  const [round, setRound] = useState(0)
+  const [failed, setFailed] = useState("")
+  const [done, setDone] = useState<{ action: Act; results: Result[] } | null>(null)
+
+  useEffect(() => {
+    const code = new URLSearchParams(location.search).get("q")?.trim()
+    if (code) { setQ(code); setOpen(code.toUpperCase()) }
+  }, [])
+
+  const orders = useMemo(() => data?.orders ?? [], [data])
+  const byStatus = useMemo(() => orders.filter((o) => (kind === "all" || o.kind === kind) && (!q.trim() || matches(o, q))), [orders, kind, q])
+  const list = useMemo(() => {
+    const l = show === "all" ? byStatus : byStatus.filter((o) => o.status === show)
+    // Paid orders by the day the money came, the same day they are grouped under.
+    const at = (o: Order) => Date.parse(o.paid_at || o.created)
+    return [...l.filter((o) => o.status === "pending"), ...l.filter((o) => o.status === "paid").sort((a, b) => at(b) - at(a))]
+  }, [byStatus, show])
+  const groups = useMemo(() => {
+    const out: { key: string; title: string; orders: Order[] }[] = []
+    for (const o of list.slice(0, shown)) {
+      const key = o.status === "pending" ? "pending" : dayOf(o.paid_at || o.created)
+      if (out.at(-1)?.key !== key) out.push({ key, title: key === "pending" ? "Chờ tiền" : dayName(key), orders: [] })
+      out.at(-1)!.orders.push(o)
+    }
+    return out
+  }, [list, shown])
+
+  // Beside the list there is always an order; on a small screen only the one that was pressed.
+  const current = list.find((o) => o.code === open) ?? (wide ? list[0] : undefined)
+  const chosen = orders.filter((o) => picked.includes(o.code)), unpaid = chosen.filter((o) => o.status === "pending")
+  const n = (s: Show) => (s === "all" ? byStatus.length : byStatus.filter((o) => o.status === s).length)
 
   async function confirm() {
     if (!ask) return
     setBusy(true)
     setFailed("")
     try {
-      const { results } = await markPaid(ask.map((o) => o.code))
-      setDone(results)
-      setAsk(null)
-      setRound((n) => n + 1)
-      await reload()
+      setDone({ action: ask.action, results: await act(ask.action, ask.orders.map((o) => o.code)) })
+      setPicked([])
+      if (ask.action === "delete") setOpen(null)
     } catch (e) {
       setFailed((e as Error).message)
     } finally {
+      setAsk(null)
+      await reload()
       setBusy(false)
     }
   }
-
-  const orders = data?.orders ?? []
-  const pending = orders.filter((o) => o.status === "pending")
-  const since = Date.now() - 30 * 864e5
-  const month = orders.filter((o) => o.status === "paid" && o.paid_at && Date.parse(o.paid_at) >= since)
-  const buyers = new Set(orders.map((o) => o.email.toLowerCase()).filter(Boolean)).size
-  const list = show === "all" ? orders : orders.filter((o) => o.status === show)
+  const onAct = (action: Act, l: Order[]) => { setDone(null); setAsk({ action, orders: l }) }
+  const detail = data && current && <OrderDetail o={current} bank={data.bank} onAct={onAct} />
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16">
-      <header className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b py-5">
-        <a href="/stats/" className="flex items-center gap-2.5">
-          <DrumMark size={30} />
-          <span>
-            <span className="block text-lg leading-tight font-semibold tracking-tight">vnlogos <span className="font-normal text-muted-foreground">· Đơn hàng</span></span>
-            <span className="block text-xs text-muted-foreground">{data ? `Tài khoản nhận: ${data.bank.name} ${data.bank.account} (${data.bank.holder})` : "Đang tải…"}</span>
-          </span>
-        </a>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          <LiveStatus got={got} error={error} idle="Đang tải đơn" className="h-8 px-3 text-xs" />
-          <Button variant="outline" size="sm" asChild><a href="/stats/"><ArrowLeftIcon /> Thống kê</a></Button>
-          <Button variant="outline" size="sm" asChild><a href="/stats/orders/?format=csv"><DownloadIcon /> Tải CSV</a></Button>
-          <Button variant="outline" size="sm" onClick={reload} disabled={loading}><RefreshCwIcon className={loading ? "animate-spin" : ""} /> Tải lại</Button>
-          <Button variant="outline" size="icon-sm" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}>
-            {theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </Button>
+    <div className="sv min-h-screen font-medium">
+      <StatsHeader at="/stats/orders/" />
+      <main className={cn("mx-auto max-w-frame pb-28", PAGE_X)}>
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pt-8 sm:pt-10">
+          <h1 className="text-[34px] leading-[1.08] font-bold tracking-[-1.4px] min-[861px]:text-[46px]">Đơn hàng</h1>
+          <LiveStatus got={got} error={error} idle="Đang tải đơn" className="min-h-11 px-4.5 text-[14.5px]" />
         </div>
-      </header>
 
-      {(failed || (error && !data)) && (
-        <Alert variant="destructive" className="mt-5">
-          <TriangleAlertIcon />
-          <AlertTitle>{failed ? "Chưa xác nhận được" : "Không tải được đơn hàng"}</AlertTitle>
-          <AlertDescription>{failed || error}. Nếu phiên đăng nhập đã hết hạn, tải lại trang để đăng nhập lại.</AlertDescription>
-        </Alert>
+        {(failed || (error && !data)) && (
+          <Note icon={<TriangleAlertIcon />} title={failed ? "Chưa làm được" : "Không tải được đơn hàng"} onClose={failed ? () => setFailed("") : undefined}>
+            <p>{failed || error}. Nếu phiên đăng nhập đã hết hạn, tải lại trang để đăng nhập lại.</p>
+          </Note>
+        )}
+        {done && <Done {...done} onClose={() => setDone(null)} />}
+
+        {!data ? <div aria-hidden className={cn(TRAY, "mt-8 h-[620px] animate-pulse")}><div className={cn(CARD, "h-full")} /></div> : (
+          <>
+            <Sums orders={orders} />
+
+            <div className="mt-8 flex flex-wrap items-center gap-2">
+              <label className="relative min-w-0 flex-[1_1_200px] sm:flex-[1_1_280px]">
+                <span className="sr-only">Tìm đơn</span>
+                <SearchIcon aria-hidden className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-muted-foreground" />
+                <input value={q} onChange={(e) => { setQ(e.target.value); setShown(PAGE_ROWS) }} type="text" inputMode="search" enterKeyHint="search" autoComplete="off" spellCheck={false} placeholder="Tìm mã đơn, tên, email, tên thẻ"
+                  className={cn("h-12 w-full rounded-full bg-muted pr-12 pl-11.5 text-[15px] font-medium placeholder:text-muted-foreground", FOCUS)} />
+                {q && <button type="button" onClick={() => setQ("")} aria-label="Xoá ô tìm" className={cn("absolute top-1/2 right-1.5 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full hover:bg-accent [&_svg]:size-4", FOCUS)}><XIcon /></button>}
+              </label>
+              <a href="/stats/orders/?format=csv" className={cn(PILL, "h-12 max-xl:w-12 max-xl:px-0 sm:order-last")} aria-label="Tải CSV"><DownloadIcon /><span className="max-xl:hidden">Tải CSV</span></a>
+              <Pick label="Trạng thái" value={show} onChange={(v) => { setShow(v); setShown(PAGE_ROWS) }} options={[["all", `Tất cả ${n("all")}`], ["pending", `Chờ tiền ${n("pending")}`], ["paid", `Đã trả ${n("paid")}`]]} />
+              <Pick label="Loại đơn" value={kind} onChange={(v) => { setKind(v); setShown(PAGE_ROWS) }} options={[["all", "Mọi loại"], ["sponsor", KIND.sponsor], ["heritage", KIND.heritage], ["commission", KIND.commission]]} />
+            </div>
+
+            <div className={cn(TRAY, "mt-3 grid items-start gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(360px,420px)]")}>
+              <div className={cn(CARD, "min-w-0 p-2 sm:p-3")}>
+                {groups.map((g) => (
+                  <section key={g.key} aria-label={g.title}>
+                    <h2 className="flex items-baseline justify-between gap-4 px-3 pt-4 pb-2 text-[13.5px] font-semibold text-muted-foreground"><span>{g.title}</span><span className="tabular-nums">{vnd(total(g.orders))}</span></h2>
+                    <ul>
+                      {g.orders.map((o) => (
+                        <Row key={o.code} o={o} on={wide && o.code === current?.code} picked={picked.includes(o.code)} onOpen={() => setOpen(o.code)}
+                          onPick={(v) => setPicked((p) => (v ? [...p, o.code] : p.filter((c) => c !== o.code)))} />
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+                {list.length > shown && <button type="button" className={cn(PILL, "m-3")} onClick={() => setShown((x) => x + PAGE_ROWS)}>Xem thêm {Math.min(PAGE_ROWS, list.length - shown)} đơn</button>}
+                {!list.length && (
+                  <div className="px-6 py-16 text-center">
+                    <p className="text-[17px] font-bold">{orders.length ? "Không có đơn nào khớp" : "Chưa có đơn nào"}</p>
+                    <p className="mx-auto mt-1.5 max-w-[42ch] text-[14.5px] leading-[22px] text-muted-foreground">{orders.length ? "Thử từ ngắn hơn, hoặc bỏ bớt bộ lọc." : "Khi có khách đặt, đơn hiện ở đây trong vài giây."}</p>
+                    {orders.length > 0 && <button type="button" className={cn(PILL, "mt-4")} onClick={() => { setQ(""); setShow("all"); setKind("all") }}>Bỏ mọi bộ lọc</button>}
+                  </div>
+                )}
+              </div>
+              {wide && detail && <div className={cn(CARD, "sticky top-[84px] max-h-[calc(100dvh-100px)] min-w-0 overflow-y-auto overscroll-contain")}>{detail}</div>}
+            </div>
+          </>
+        )}
+      </main>
+
+      {!wide && (
+        <Sheet open={Boolean(detail)} onOpenChange={(v) => !v && setOpen(null)}>
+          <SheetContent side="bottom" className="max-h-[92dvh] gap-0 overflow-y-auto rounded-t-[28px] border-t-0 font-medium">
+            <SheetTitle className="sr-only">Đơn {current?.code}</SheetTitle>
+            <SheetDescription className="sr-only">Chi tiết đơn hàng</SheetDescription>
+            {detail}
+          </SheetContent>
+        </Sheet>
       )}
-      {done && <Done results={done} onClose={() => setDone(null)} />}
 
-      {!data ? (
-        <div className="mt-6 grid gap-3"><div className="grid gap-3 sm:grid-cols-3">{[0, 1, 2].map((i) => <Skeleton key={i} className="h-28" />)}</div><Skeleton className="h-96" /></div>
-      ) : (
-        <>
-          <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <Tile label="Chờ tiền" value={`${pending.length} đơn`} sub={pending.length ? `${vnd(pending.reduce((s, o) => s + o.amount, 0))} cần đối chiếu` : "Không có đơn nào đang chờ"} />
-            <Tile label="Đã nhận, 30 ngày" value={vnd(month.reduce((s, o) => s + o.amount, 0))} sub={`${month.length} đơn`} />
-            <Tile label="Khách" value={buyers.toLocaleString("vi-VN")} sub={`${orders.length} đơn từ trước tới nay`} />
+      {chosen.length > 0 && (
+        <div role="region" aria-label="Đơn đã chọn" className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-3">
+          <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-[28px] bg-muted p-1.5 shadow-lg">
+            <p className="px-3.5 text-[14.5px] font-semibold tabular-nums">{chosen.length} đơn, {vnd(total(chosen))}</p>
+            {unpaid.length > 0 && <button type="button" className={PILL_INK} onClick={() => onAct("paid", unpaid)}><CheckIcon />Đã nhận tiền {unpaid.length < chosen.length && unpaid.length}</button>}
+            {unpaid.length > 0 && <button type="button" className={PILL_ON_TRAY} onClick={() => onAct("delete", unpaid)}><Trash2Icon />Xoá {unpaid.length < chosen.length && unpaid.length}</button>}
+            <button type="button" className={PILL_ON_TRAY} onClick={() => download(chosen)}><DownloadIcon />CSV</button>
+            <button type="button" className={cn(PILL_ON_TRAY, "w-11 px-0")} aria-label="Bỏ chọn" onClick={() => setPicked([])}><XIcon /></button>
           </div>
-
-          <p className="mt-6 max-w-3xl text-sm text-muted-foreground">
-            Khi app ngân hàng báo tiền về với nội dung là mã đơn (VNL… thẻ tài trợ, VNV… đặt vẽ, VNH… Di sản) và đủ số tiền, bấm “Đã nhận tiền”. Chọn nhiều đơn để xác nhận một lượt. Trang của khách tự chuyển sang bước tiếp trong vài giây.
-          </p>
-
-          <div className="mt-4 mb-3">
-            <ToggleGroup type="single" variant="outline" size="sm" value={show} onValueChange={(v) => v && setShow(v as typeof show)} aria-label="Lọc theo trạng thái">
-              <ToggleGroupItem value="pending" className="px-3">Chờ tiền · {pending.length}</ToggleGroupItem>
-              <ToggleGroupItem value="paid" className="px-3">Đã trả · {orders.length - pending.length}</ToggleGroupItem>
-              <ToggleGroupItem value="all" className="px-3">Tất cả · {orders.length}</ToggleGroupItem>
-            </ToggleGroup>
-          </div>
-          {list.length ? <Table key={`${show}-${round}`} orders={list} onPay={setAsk} /> : (
-            <p className="rounded-xl border px-4 py-10 text-center text-sm text-muted-foreground">
-              {show === "pending" ? "Không có đơn nào đang chờ tiền." : show === "paid" ? "Chưa có đơn nào đã trả." : "Chưa có đơn nào."}
-            </p>
-          )}
-        </>
+        </div>
       )}
 
-      <Dialog open={Boolean(ask)} onOpenChange={(v) => !v && !busy && setAsk(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{ask && ask.length > 1 ? `Đã nhận tiền cho ${ask.length} đơn?` : "Đã nhận tiền?"}</DialogTitle>
-            <DialogDescription>Chỉ bấm khi app ngân hàng đã báo đủ tiền với đúng nội dung. Không hoàn tác được trên trang này.</DialogDescription>
-          </DialogHeader>
-          <ul className="grid gap-1.5 text-sm">
-            {ask?.map((o) => (
-              <li key={o.code} className="flex items-baseline justify-between gap-4 rounded-lg border px-3 py-2">
-                <span><code className="font-mono font-semibold">{o.code}</code> <span className="text-muted-foreground">{o.name || o.email}</span></span>
-                <span className="font-mono tabular-nums">{vnd(o.amount)}</span>
-              </li>
-            ))}
-          </ul>
-          {ask && ask.length > 1 && <p className="text-right text-sm">Tổng <b className="font-mono">{vnd(ask.reduce((s, o) => s + o.amount, 0))}</b></p>}
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setAsk(null)} disabled={busy}>Huỷ</Button>
-            <Button onClick={confirm} disabled={busy}>{busy ? <LoaderIcon className="animate-spin" /> : <CheckIcon />} Đã nhận tiền</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      <Confirm ask={ask} busy={busy} onClose={() => setAsk(null)} onYes={confirm} />
     </div>
   )
 }
 
-function Tile({ label, value, sub }: { label: string; value: string; sub: string }) {
-  return (
-    <Card className="gap-1 py-4">
-      <CardHeader className="px-4"><CardDescription>{label}</CardDescription><CardTitle className="font-mono text-2xl tabular-nums">{value}</CardTitle></CardHeader>
-      <CardContent className="px-4 text-xs text-muted-foreground">{sub}</CardContent>
-    </Card>
-  )
-}
-
-/** What the last press did: which orders turned paid, which had been already, and what needs a refund. */
-function Done({ results, onClose }: { results: Result[]; onClose: () => void }) {
-  const ok = results.filter((r) => r.ok), gone = results.filter((r) => !r.ok)
-  const warn = ok.flatMap((r) => r.notes.map((n) => `${r.code} ${NOTES[n] ?? n}`))
-  return (
-    <Alert className={`mt-5 ${warn.length ? "border-gold/60" : ""}`}>
-      {warn.length ? <TriangleAlertIcon /> : <CheckIcon />}
-      <AlertTitle>{ok.length ? `Đã xác nhận ${ok.map((r) => r.code).join(", ")}` : "Không có đơn nào được xác nhận"}</AlertTitle>
-      <AlertDescription>
-        {warn.map((w) => <p key={w}>{w}</p>)}
-        {gone.length > 0 && <p>{gone.map((r) => r.code).join(", ")} không còn chờ tiền (đã xác nhận rồi, hoặc không có).</p>}
-        <button type="button" onClick={onClose} className="mt-1 underline underline-offset-2">Ẩn</button>
-      </AlertDescription>
-    </Alert>
-  )
-}
-
-function Table({ orders, onPay }: { orders: Order[]; onPay: (o: Order[]) => void }) {
-  const [sel, setSel] = useState<string[]>([])
-  const rows = useMemo<Row[]>(() => orders.map((o) => ({
-    // Orders from before the name was asked: the start of the email, or "Đơn cũ".
-    id: o.code, code: o.code, customer: o.name || o.email.split("@")[0] || "Đơn cũ", email: o.email, what: o.what, amount: o.amount, created: o.created,
-    act: "", o,
-  })), [orders])
-  const byCode = useMemo(() => new Map(orders.map((o) => [o.code, o])), [orders])
-  const chosen = sel.map((c) => byCode.get(c)).filter((o): o is Order => Boolean(o && o.status === "pending"))
-
-  const columns: Column<Row>[] = [
-    { key: "code", label: "Mã", width: 112, render: (r) => <span className="grid"><code className="font-mono text-[13px] font-semibold">{r.code}</code><small className="text-muted-foreground">{KIND[r.o.kind]} · {r.o.lang === "en" ? "EN" : "VI"}</small></span> },
-    { key: "customer", label: "Khách", type: "person" },
-    { key: "email", label: "Email", render: (r) => (r.email ? <a href={`mailto:${r.email}`} className="break-all underline-offset-2 hover:underline">{r.email}</a> : <span className="text-muted-foreground">—</span>) },
-    { key: "what", label: "Mua gì", render: (r) => <What o={r.o} /> },
-    { key: "amount", label: "Số tiền", type: "number", width: 112, format: { style: "currency", currency: "VND" } },
-    { key: "created", label: "Tạo lúc", type: "date", width: 112, render: (r) => <span className="text-[13px] tabular-nums text-muted-foreground">{time(r.created)}</span> },
-    { key: "act", label: "", sortable: false, width: 128, align: "right", render: (r) => r.o.status === "pending"
-      ? <Button size="sm" onClick={() => onPay([r.o])}>Đã nhận tiền</Button>
-      : <span className="inline-grid text-right text-[12px] leading-tight tabular-nums text-muted-foreground"><span className="font-medium text-[#2b8a3e] dark:text-[#69db7c]">✓ Đã trả{r.o.via === "polar" && " · Polar"}</span>{time(r.o.paid_at)}</span> },
+/** Four sums over every order, whatever the filters say. */
+function Sums({ orders }: { orders: Order[] }) {
+  const pending = orders.filter((o) => o.status === "pending"), paid = orders.filter((o) => o.status === "paid")
+  const since = Date.now() - 30 * 864e5
+  const month = paid.filter((o) => Date.parse(o.paid_at || o.created) >= since)
+  const by = <T extends string>(list: Order[], names: Record<T, string>, of: (o: Order) => T | null) =>
+    (Object.keys(names) as T[]).map((k) => [names[k], total(list.filter((o) => of(o) === k))] as const).filter(([, v]) => v > 0).map(([k, v]) => `${k} ${vnd(v)}`)
+  const emails = orders.map((o) => o.email.toLowerCase()).filter(Boolean), people = new Set(emails)
+  const back = [...people].filter((e) => emails.indexOf(e) !== emails.lastIndexOf(e)).length
+  const cards: [string, string, string[]][] = [
+    ["Chờ tiền", vnd(total(pending)), [pending.length ? `${pending.length} đơn cần đối chiếu` : "Không có đơn nào đang chờ"]],
+    ["Đã nhận trong 30 ngày", vnd(total(month)), [`${month.length} đơn`, ...by(month, VIA, (o) => o.via)]],
+    ["Đã nhận từ trước tới nay", vnd(total(paid)), [`${paid.length} đơn`, ...by(paid, KIND, (o) => o.kind)]],
+    ["Khách có email", String(people.size), [back ? `${back} người mua hơn một lần` : "Chưa ai mua lần hai"]],
   ]
-
   return (
-    <SmartTable<Row>
-      columns={columns} rows={rows} pageSize={20} locale="vi-VN" labels={LABELS}
-      accent="var(--gold)" style={{ background: "var(--card)" }}
-      onSelectionChange={setSel}
-      actions={[
-        ...(chosen.length ? [{ label: `Đã nhận tiền (${chosen.length})`, onClick: () => onPay(chosen) }] : []),
-        { label: "Xuất CSV", onClick: (ids: string[]) => download(ids.map((c) => byCode.get(c)).filter((o): o is Order => Boolean(o))) },
-      ]}
-    />
+    <dl className={cn(TRAY, "mt-8 grid grid-cols-2 gap-2 lg:grid-cols-4")}>
+      {cards.map(([label, value, sub]) => (
+        <div key={label} className={cn(CARD, "flex min-w-0 flex-col p-4 sm:p-5")}>
+          <dt className="text-[13.5px] leading-[18px] font-bold sm:text-[15px] sm:leading-5">{label}</dt>
+          <dd className="mt-auto pt-3 text-[clamp(18px,5.4vw,32px)] lg:max-xl:text-[25px] leading-none font-bold tracking-[-.04em] tabular-nums sm:mt-0">{value}</dd>
+          <dd className="mt-2.5 text-[13px] leading-[19px] text-muted-foreground tabular-nums max-sm:hidden">{sub.map((s) => <span key={s} className="block">{s}</span>)}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }
 
-/** What was bought, and what goes with it: the card, the brief, the downloads, the buyer's page. */
-function What({ o }: { o: Order }) {
+function Pick<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return (
-    <span className="grid gap-0.5 text-[13.5px]">
-      <span>{o.what}</span>
-      {o.card && <small className="text-muted-foreground">Thẻ: {o.card.name} ({o.card.status})</small>}
-      {o.downloads != null && o.status === "paid" && <small className="text-muted-foreground">Tải {o.downloads} lần</small>}
-      {o.brief && (
-        <details className="text-[12.5px]">
-          <summary className="cursor-pointer text-muted-foreground">Brief</summary>
-          <p className="mt-1 whitespace-pre-wrap">{o.brief}</p>
-          {o.refs && <p className="mt-1 break-all whitespace-pre-wrap text-muted-foreground">{o.refs}</p>}
-        </details>
-      )}
-      {o.link && <a href={o.link} target="_blank" rel="noreferrer" className="text-[12px] text-muted-foreground underline underline-offset-2">trang của khách</a>}
-    </span>
+    <div role="group" aria-label={label} className="flex max-w-full overflow-x-auto rounded-full bg-muted p-1 [scrollbar-width:none]">
+      {options.map(([v, l]) => (
+        <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}
+          className={cn("inline-flex h-10 flex-none items-center rounded-full px-3.5 text-sm font-semibold whitespace-nowrap tabular-nums", v === value ? "bg-card" : "text-muted-foreground hover:text-foreground", FOCUS)}>{l}</button>
+      ))}
+    </div>
   )
 }
 
-/** The selected orders as a CSV file, the same columns as the Worker's. */
-function download(list: Order[]) {
-  const cell = (v: unknown) => {
-    const s = String(v ?? "")
-    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s
-    return /[",\n\r]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe
-  }
-  const head = ["code", "kind", "what", "amount", "status", "name", "email", "lang", "created", "paid_at", "via"]
-  const lines = list.map((o) => [o.code, o.kind, o.what, o.amount, o.status, o.name, o.email, o.lang, o.created, o.paid_at, o.via].map(cell).join(","))
-  const url = URL.createObjectURL(new Blob([`\ufeff${[head.join(","), ...lines].join("\r\n")}\r\n`], { type: "text/csv;charset=utf-8" }))
-  const a = Object.assign(document.createElement("a"), { href: url, download: "vnlogos-orders-selected.csv" })
-  a.click()
-  URL.revokeObjectURL(url)
+function Row({ o, on, picked, onOpen, onPick }: { o: Order; on: boolean; picked: boolean; onOpen: () => void; onPick: (v: boolean) => void }) {
+  const Icon = ICON[o.kind]
+  return (
+    <li className={cn("flex items-center rounded-[19px] transition-colors", on ? "bg-well" : "hover:bg-well/60")}>
+      <label className="flex size-11 flex-none cursor-pointer items-center justify-center">
+        <input type="checkbox" checked={picked} onChange={(e) => onPick(e.target.checked)} aria-label={`Chọn đơn ${o.code}`} className={cn("size-[18px] cursor-pointer rounded accent-foreground", FOCUS)} />
+      </label>
+      <button type="button" onClick={onOpen} aria-current={on || undefined} className={cn("flex min-w-0 flex-1 items-center gap-3 rounded-[19px] py-3 pr-3 text-left", FOCUS)}>
+        <span className="hidden size-10 flex-none items-center justify-center rounded-full bg-muted sm:flex"><Icon aria-hidden className="size-[18px]" /></span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15.5px] leading-[22px] font-bold">{buyerOf(o)}</span>
+          <span className="block truncate text-[13px] leading-[19px] text-muted-foreground">{o.card ? `${KIND[o.kind]}: ${o.card.name}` : whatOf(o)}</span>
+          <span className="block truncate text-[13px] leading-[19px] text-muted-foreground tabular-nums"><span className="font-mono">{o.code}</span>, {o.status === "pending" ? <>{dayName(dayOf(o.created)).toLowerCase()}<span className="max-sm:hidden"> {hour(o.created)}</span></> : hour(o.paid_at || o.created)}</span>
+        </span>
+        <span className="flex flex-none flex-col items-end gap-1.5"><span className="text-[15.5px] leading-[22px] font-bold tabular-nums">{vnd(o.amount)}</span><Status o={o} className={on && o.status === "paid" ? "bg-card" : ""} /></span>
+      </button>
+    </li>
+  )
+}
+
+function Note({ icon, title, children, onClose }: { icon: ReactNode; title: string; children: ReactNode; onClose?: () => void }) {
+  return (
+    <div role="status" className="mt-6 flex items-start gap-3 rounded-[22px] bg-muted px-5 py-4 text-[14.5px] leading-[22px]">
+      <span className="mt-0.5 flex-none [&_svg]:size-[18px]">{icon}</span>
+      <div className="min-w-0 flex-1"><p className="font-bold">{title}</p>{children}</div>
+      {onClose && <button type="button" onClick={onClose} aria-label="Ẩn thông báo" className={cn("-my-2 -mr-2 inline-flex size-10 flex-none items-center justify-center rounded-full hover:bg-accent [&_svg]:size-4", FOCUS)}><XIcon /></button>}
+    </div>
+  )
+}
+
+/** What the last press did: which orders it reached, which it did not, and what needs a refund. */
+function Done({ action, results, onClose }: { action: Act; results: Result[]; onClose: () => void }) {
+  const ok = results.filter((r) => r.ok).map((r) => r.code), gone = results.filter((r) => !r.ok).map((r) => r.code)
+  const warn = results.flatMap((r) => r.notes.map((n) => `${r.code} ${NOTES[n] ?? n}`))
+  const did = action === "paid" ? "Đã xác nhận" : "Đã xoá"
+  return (
+    <Note icon={warn.length || !ok.length ? <TriangleAlertIcon /> : <CheckIcon />} title={ok.length ? `${did} ${ok.join(", ")}` : "Không có đơn nào thay đổi"} onClose={onClose}>
+      {warn.map((w) => <p key={w}>{w}</p>)}
+      {gone.length > 0 && <p>{gone.join(", ")} không còn chờ tiền: đã trả rồi, hoặc không còn đơn này.</p>}
+    </Note>
+  )
+}
+
+function Confirm({ ask, busy, onClose, onYes }: { ask: Ask | null; busy: boolean; onClose: () => void; onYes: () => void }) {
+  // Keeps its words while it fades out.
+  const [last, setLast] = useState<Ask | null>(null)
+  useEffect(() => { if (ask) setLast(ask) }, [ask])
+  const a = ask ?? last, count = a?.orders.length ?? 0, many = count > 1, paid = a?.action === "paid"
+  return (
+    <Dialog open={Boolean(ask)} onOpenChange={(v) => !v && !busy && onClose()}>
+      <DialogContent className="font-medium">
+        <DialogHeader>
+          <DialogTitle>{paid ? (many ? `Đã nhận tiền cho ${count} đơn?` : "Đã nhận tiền?") : many ? `Xoá ${count} đơn?` : "Xoá đơn này?"}</DialogTitle>
+          <DialogDescription>
+            {paid ? "Chỉ bấm khi app ngân hàng đã báo đủ tiền với đúng nội dung. Không hoàn tác được trên trang này."
+              : "Đơn mất hẳn, không lấy lại được. Nếu khách đang chuyển tiền, tiền vẫn về nhưng không còn đơn để khớp."}
+          </DialogDescription>
+        </DialogHeader>
+        <ul className={cn(WELL, "max-h-[40dvh] overflow-y-auto px-4 py-2")}>
+          {a?.orders.map((o) => (
+            <li key={o.code} className="flex items-baseline justify-between gap-4 py-1.5 text-[14.5px]">
+              <span className="min-w-0 truncate"><span className="font-mono font-bold">{o.code}</span> <span className="text-muted-foreground">{buyerOf(o)}</span></span>
+              <span className="flex-none font-semibold tabular-nums">{vnd(o.amount)}</span>
+            </li>
+          ))}
+        </ul>
+        {a && many && <p className="text-right text-[14.5px]">Tổng <b className="tabular-nums">{vnd(total(a.orders))}</b></p>}
+        <DialogFooter>
+          <button type="button" className={PILL} onClick={onClose} disabled={busy}>Huỷ</button>
+          <button type="button" className={PILL_INK} onClick={onYes} disabled={busy}>{busy ? <LoaderIcon className="animate-spin" /> : paid ? <CheckIcon /> : <Trash2Icon />}{paid ? "Đã nhận tiền" : "Xoá đơn"}</button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  )
 }

@@ -973,11 +973,43 @@ test("/stats/orders/: behind the sign-in; every kind of order with its buyer as 
   assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "null", "sec-fetch-site": "cross-site", "content-type": "application/json" }))).status, 403);
   assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: SITE, "content-type": "application/x-www-form-urlencoded" }))).status, 415, "JSON only");
   assert.equal(row(env, "orders", card.code).status, "pending");
-  for (const body of [{ action: "delete", codes: [card.code] }, { action: "paid", codes: [] }, { action: "paid", codes: ["DROP TABLE"] }, { action: "paid", codes: Array.from({ length: 51 }, (_, i) => `VNL${String(i).padStart(6, "0")}`) }]) {
+  for (const body of [{ action: "refund", codes: [card.code] }, { action: "delete", codes: [] }, { action: "paid", codes: [] }, { action: "paid", codes: ["DROP TABLE"] }, { action: "paid", codes: Array.from({ length: 51 }, (_, i) => `VNL${String(i).padStart(6, "0")}`) }]) {
     assert.equal((await w(env, "/stats/orders/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(body) })).status, 400, JSON.stringify(body).slice(0, 60));
   }
   assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "null", "sec-fetch-site": "same-origin", "content-type": "application/json" }))).status, 200, "the page's own call, under no-referrer");
   assert.equal(row(env, "orders", card.code).status, "paid");
+}));
+
+test("/stats/orders/: what each order holds; an unpaid order can be removed, a paid one never", () => opened(async () => {
+  const env = fresh({ STATS_DEV: "1" });
+  const send = async (action, codes, headers = {}) => {
+    const res = await worker.fetch(new Request(`${SITE}/stats/orders/api`, { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...headers }, body: JSON.stringify({ action, codes }) }), env, { waitUntil() {} });
+    return { status: res.status, results: (await res.json()).results };
+  };
+  const all = async () => new Map((await (await hit(env, "/stats/orders/api")).json()).orders.map((o) => [o.code, o]));
+  const left = (table, code) => env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE code = ?`).get(code).n;
+
+  const { order: card } = await newOrder(env);
+  const { order: drawing } = await commissionOrder(env);
+  const packs = async () => (await hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ items: [{ tier: "personal", edition: "hue" }, { tier: "personal", edition: "ha-noi" }], lang: "vi", ...BUYER }) })).json();
+  const kept = await packs(), gone = await packs();
+
+  const seen = await all();
+  assert.deepEqual([seen.get(card.code).days, seen.get(card.code).promo, seen.get(card.code).account, seen.get(card.code).checkout], [offer.card.days, null, false, null]);
+  assert.equal(seen.get(gone.code).items.length, 2, "one line per province");
+  assert.equal(seen.get(gone.code).items.reduce((n, i) => n + i.price, 0), gone.amount);
+  assert.ok(seen.get(gone.code).items.every((i) => i.name && !/^[a-z-]+$/.test(i.name)), "names, not ids");
+
+  assert.equal((await send("delete", [gone.code], { origin: "https://evil.example" })).status, 403);
+  assert.equal(left("orders", gone.code), 1);
+
+  await send("paid", [kept.code]);
+  const r = await send("delete", [gone.code, drawing.code, kept.code, "VNL000000"]);
+  assert.deepEqual(r.results.map((x) => [x.code, x.ok]), [[gone.code, true], [drawing.code, true], [kept.code, false], ["VNL000000", false]]);
+  for (const t of ["orders", "heritage_orders", "heritage_items"]) assert.equal(left(t, gone.code), 0, t);
+  for (const t of ["orders", "commissions"]) assert.equal(left(t, drawing.code), 0, t);
+  assert.deepEqual([left("orders", kept.code), left("heritage_orders", kept.code), left("heritage_items", kept.code)], [1, 1, 2], "a paid order keeps every part");
+  assert.deepEqual([...(await all()).keys()].sort(), [card.code, kept.code].sort());
 }));
 
 // ---------- /api/order: the order page, for every kind (worker/receipt.js) ----------
