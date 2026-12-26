@@ -97,7 +97,7 @@
 | [菜品](https://vnlogos.com/zh/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 图标，以及写着菜名和家乡的圆形印章，每个地区 12 道以上 | MIT，为 vnlogos 绘制 |
 | [线性图标](https://vnlogos.com/zh/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG，使用 `currentColor`；31 个省份每省 16 个以上，另有一套 Tết 图标和 12 种乐器；也提供 Iconify 图标集 | MIT，为 vnlogos 绘制 |
 | [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 彩色 SVG，大多也有单色版，<!-- n:dark -->539<!-- /n --> 个有深色背景版，分为 <!-- n:techGroups -->29<!-- /n --> 组，其中 <!-- n:web3 -->693<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
-| [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->57<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
+| [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->58<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
 | [遗产](https://vnlogos.com/zh/heritage/) | 31 个图包 | 各省份的全彩插画图标和印章，属于付费合集，不在本仓库中 | 商业许可 |
 
 所有合集及其全部 Logo：[docs/gallery.md](../gallery.md)。每个合集怎么画、怎么用：[docs/collections.md](../collections.md)。

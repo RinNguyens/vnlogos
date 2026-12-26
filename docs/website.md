@@ -9,7 +9,7 @@ What [vnlogos.com](https://vnlogos.com/) has, and the paid Heritage packs.
 - a home page that opens on the Ngọc Lũ drum with the install command for npm, pnpm, yarn or bun, one click to copy, then the library, the collections, the line icons by province, the ecosystems, the MCP setup, and who uses vnlogos: a world map and what people said;
 - a search over every bank, brand, dish and tech logo, accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>). The home page shows the first rows and opens the whole list, split into pages, on "Show all"; the biggest groups have a chip, and "+n" brings out the rest;
 - the full lists on pages of their own: [Vietnamese brands](https://vnlogos.com/logos/), [international brands](https://vnlogos.com/logos/global/) and [tech logos](https://vnlogos.com/logos/tech/);
-- the [ecosystems](https://vnlogos.com/groups/): a group and every company and brand under it, and the [Web3](https://vnlogos.com/tech/category/web3/) logos;
+- the [ecosystems](https://vnlogos.com/groups/): a group and every company and brand under it, or a blockchain and the apps on it ([Monad](https://vnlogos.com/tech/group/monad/)), and the [Web3](https://vnlogos.com/tech/category/web3/) logos;
 - a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package, Vue, Svelte, Swift, Kotlin or plain HTML, and one per tech logo with its versions;
 - the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
 - the industries of the library drawn in dots, one card per group;

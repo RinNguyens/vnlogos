@@ -35,10 +35,11 @@ export type Line = {
  * A member is a brand or bank id, or tech:<id> for a tech logo. The parent is the brand or bank whose id
  * is the group's id, or `parent` (tech:google) for a tech company's group. A Vietnamese group lives at
  * /group/<id>/; a tech company's ("tech": true: Google, Microsoft…) at /tech/group/<id>/, English and
- * Vietnamese only like the rest of Tech.
+ * Vietnamese only like the rest of Tech. A blockchain's ("network": true as well: Monad) holds the
+ * independent apps that run on it, not companies it owns, so the pages word it apart.
  */
 export type Group = {
-  id: string; parent?: string; tech?: true; name: string; description: string; english: string; asOf: string; sources: string[]
+  id: string; parent?: string; tech?: true; network?: true; name: string; description: string; english: string; asOf: string; sources: string[]
   sections: { name: string; english: string; members: string[] }[]
 }
 export type Region = "bac" | "trung" | "nam"

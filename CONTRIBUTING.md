@@ -50,6 +50,7 @@ An ecosystem is a group and the companies and brands it owns, shown together at 
 - `name`, `description` (Vietnamese) and `english`: what the group does, one or two sentences.
 - `asOf` (`YYYY-MM-DD`) and `sources` (https links): when and where the list was checked, such as the group's website or its latest annual report.
 - `sections`: `{ "name", "english", "members" }`, one per business (consumer goods, retail…). Members are brand or bank ids already in the library, each once; add a member's logo first, as above. A stake that is not control (an associate) goes in its own section.
+- `tech` and `network`: `"tech": true` for a tech company, with `"parent": "tech:<id>"`; add `"network": true` for a blockchain, whose members are the apps its own directory lists, in that directory’s categories.
 
 `npm test` fails on an unknown member, a repeated one or a missing field. Every logo page of a member links to its ecosystem.
 

@@ -97,7 +97,7 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
 | [Dishes](https://vnlogos.com/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG icon and round seal with the dish's name and hometown, 12 or more per region | MIT, drawn for vnlogos |
 | [Line icons](https://vnlogos.com/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG in `currentColor`, 16 or more for each of 31 provinces, a Tết set and 12 instruments; also an Iconify set | MIT, drawn for vnlogos |
 | [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | SVG in colour, most also in one colour, <!-- n:dark -->539<!-- /n --> for dark backgrounds, in <!-- n:techGroups -->29<!-- /n --> groups, <!-- n:web3 -->693<!-- /n --> of them [Web3](https://vnlogos.com/tech/category/web3/) | Trademark of each company or project |
-| [Ecosystems](https://vnlogos.com/groups/) | <!-- n:groups -->57<!-- /n --> | A group and the companies and brands under it: Vietnamese groups and banks, and tech companies from Google to xAI | As each logo above |
+| [Ecosystems](https://vnlogos.com/groups/) | <!-- n:groups -->58<!-- /n --> | A group and the companies and brands under it: Vietnamese groups and banks, tech companies from Google to xAI, and the apps on Monad | As each logo above |
 | [Heritage](https://vnlogos.com/heritage/) | 31 packs | Full-colour illustrated icons and seals of each province, a paid collection, not in this repository | Commercial licence |
 
 Every collection, with all its logos: [docs/gallery.md](docs/gallery.md). How each one is drawn and used: [docs/collections.md](docs/collections.md).

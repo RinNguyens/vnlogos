@@ -16,7 +16,7 @@ import { cliPrints } from "@/components/logo/terminal"
 import { Mini, Note, ReportLogo, Seg, SideCta, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { FamilyChip } from "@/components/logo/family"
-import { CDN, SHADCN, VERSION, banks, brands, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf } from "@/lib/data"
+import { CDN, SHADCN, VERSION, banks, brands, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, parentRef } from "@/lib/data"
 import { fileText } from "@/lib/actions"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, imageLd, ogCard, seo } from "@/lib/seo"
@@ -103,7 +103,8 @@ function TechPage({ l }: { l: Tech }) {
   const infoRows = ([
     ["ID", <code className="font-mono text-[13px] font-medium">{l.id}</code>],
     [t("Category", "Nhóm"), <>{l.categories.map((c, i) => <span key={c}><Mini to={techCatHref(c)}>{techCatName(lang, c)}</Mini>{i < l.categories.length - 1 && ","}</span>)}</>],
-    eco && [t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>],
+    // An app is on a blockchain (Uniswap on Monad), it does not belong to it.
+    eco && [eco.network && parentRef(eco) !== id ? t("Available on", "Có trên") : t("Ecosystem", "Hệ sinh thái"), <Mini to={ecoHref(eco)}>{eco.name}</Mini>],
     hex && [t("Colour", "Màu"), <HexCopy hex={hex} id={id} />],
     l.aliases.length > 0 && [t("Other names", "Tên khác"), l.aliases.join(", ")],
     l.guidelines && [t("Brand guidelines", "Hướng dẫn thương hiệu"), outLink(l.guidelines)],

@@ -131,7 +131,8 @@ const TECH_VARIANTS = ["icon", "mono", "dark", "round"];
 // sections. The group's id is the parent's brand or bank id (masan, mbb), so its page shows the parent's
 // logo; every member is a logo already in the library, listed once in the group: a brand or bank id, or
 // tech:<id> for a tech logo. A tech company's group ("tech": true, Google, Microsoft…) may name its
-// parent apart from its id, as "parent": "tech:google", when the parent is a tech logo.
+// parent apart from its id, as "parent": "tech:google", when the parent is a tech logo. A blockchain's
+// group ("network": true beside "tech", Monad) lists the independent apps on it, which it does not own.
 const groupsData = read("data/groups.json");
 {
   const brandIds = new Set(brandsData.map((b) => b.id)), bankIds = new Set(banksData.map((b) => b.id)), techIds = new Set((techData.logos ?? []).map((l) => l.id));
@@ -140,6 +141,7 @@ const groupsData = read("data/groups.json");
   for (const g of groupsData) {
     const where = `group ${g.id ?? JSON.stringify(g).slice(0, 40)}`;
     if (g.tech !== undefined && g.tech !== true) errors.push(`${where}: tech is true for a tech company's group, or left out`);
+    if (g.network !== undefined && !(g.network === true && g.tech)) errors.push(`${where}: network is true for a blockchain's group, beside tech, or left out`);
     if (g.parent !== undefined && !(g.tech && /^tech:/.test(g.parent))) errors.push(`${where}: parent is only for a tech group whose parent is a tech logo, as tech:<id>`);
     if (!ID.test(g.id || "")) errors.push(`${where}: id must be kebab-case`);
     const parent = g.parent ?? g.id;

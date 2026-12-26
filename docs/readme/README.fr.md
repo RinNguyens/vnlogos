@@ -97,7 +97,7 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
 | [Plats](https://vnlogos.com/fr/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icône SVG et sceau rond avec le nom du plat et sa ville d'origine, au moins 12 par région | MIT, dessinés pour vnlogos |
 | [Icônes au trait](https://vnlogos.com/fr/icons/) | <!-- n:lines -->525<!-- /n --> | SVG de 24 px en `currentColor`, au moins 16 pour chacune des 31 provinces, une série Tết et 12 instruments ; aussi en jeu Iconify | MIT, dessinées pour vnlogos |
 | [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 898<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, <!-- n:dark -->539<!-- /n --> pour fond sombre, répartis en <!-- n:techGroups -->29<!-- /n --> groupes, dont <!-- n:web3 -->693<!-- /n --> logos [Web3](https://vnlogos.com/tech/category/web3/) | Marque déposée de chaque entreprise ou projet |
-| [Écosystèmes](https://vnlogos.com/fr/groups/) | <!-- n:groups -->57<!-- /n --> | Un groupe et les entreprises et marques qu'il détient : groupes et banques du Vietnam, et entreprises tech de Google à xAI | Comme chaque logo ci-dessus |
+| [Écosystèmes](https://vnlogos.com/fr/groups/) | <!-- n:groups -->58<!-- /n --> | Un groupe et les entreprises et marques qu'il détient : groupes et banques du Vietnam, et entreprises tech de Google à xAI | Comme chaque logo ci-dessus |
 | [Patrimoine](https://vnlogos.com/fr/heritage/) | 31 packs | Icônes illustrées et sceaux en couleur de chaque province, une collection payante, absente de ce dépôt | Licence commerciale |
 
 Chaque collection, avec tous ses logos : [docs/gallery.md](../gallery.md). Comment chacune est dessinée et utilisée : [docs/collections.md](../collections.md).

@@ -97,7 +97,7 @@
 | [料理](https://vnlogos.com/ja/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG アイコンと、料理名と発祥の地を入れた丸い印。各地方12品以上 | MIT、vnlogos のために描いたもの |
 | [ラインアイコン](https://vnlogos.com/ja/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` の 24 px SVG。31省それぞれに16点以上、Tết のセット、楽器12点。Iconify セットもあります | MIT、vnlogos のために描いたもの |
 | [テックロゴ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | カラーの SVG。多くは単色版、<!-- n:dark -->539<!-- /n -->件はダーク背景用もあります。<!-- n:techGroups -->29<!-- /n -->グループ、うち [Web3](https://vnlogos.com/tech/category/web3/) が<!-- n:web3 -->693<!-- /n -->件 | 各企業・プロジェクトの商標 |
-| [エコシステム](https://vnlogos.com/ja/groups/) | <!-- n:groups -->57<!-- /n --> | 1つのグループと、その傘下の企業やブランド。ベトナムの企業グループと銀行、Google から xAI までのテック企業 | 上の各ロゴに準じる |
+| [エコシステム](https://vnlogos.com/ja/groups/) | <!-- n:groups -->58<!-- /n --> | 1つのグループと、その傘下の企業やブランド。ベトナムの企業グループと銀行、Google から xAI までのテック企業 | 上の各ロゴに準じる |
 | [ヘリテージ](https://vnlogos.com/ja/heritage/) | 31パック | 各省のフルカラーのイラストアイコンと印。有料コレクションで、このリポジトリには含まれません | 商用ライセンス |
 
 全コレクションとそのロゴの一覧は [docs/gallery.md](../gallery.md)、それぞれの描き方と使い方は [docs/collections.md](../collections.md) にあります。

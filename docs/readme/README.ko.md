@@ -97,7 +97,7 @@
 | [음식](https://vnlogos.com/ko/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 아이콘과 음식 이름·고향이 적힌 원형 인장. 지역마다 12개 이상 | MIT, vnlogos를 위해 그림 |
 | [라인 아이콘](https://vnlogos.com/ko/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor`를 쓰는 24 px SVG. 31개 성마다 16개 이상, Tết 세트, 악기 12종. Iconify 세트로도 제공 | MIT, vnlogos를 위해 그림 |
 | [기술 로고](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 컬러 SVG. 대부분은 단색 버전도, <!-- n:dark -->539<!-- /n -->개는 어두운 배경용 버전도 있음. <!-- n:techGroups -->29<!-- /n -->개 그룹, 그중 [Web3](https://vnlogos.com/tech/category/web3/) <!-- n:web3 -->693<!-- /n -->개 | 각 회사나 프로젝트의 상표 |
-| [생태계](https://vnlogos.com/ko/groups/) | <!-- n:groups -->57<!-- /n --> | 한 그룹과 그 아래의 회사 및 브랜드: 베트남 그룹과 은행, 그리고 Google부터 xAI까지의 기술 기업 | 위의 각 로고와 같음 |
+| [생태계](https://vnlogos.com/ko/groups/) | <!-- n:groups -->58<!-- /n --> | 한 그룹과 그 아래의 회사 및 브랜드: 베트남 그룹과 은행, 그리고 Google부터 xAI까지의 기술 기업 | 위의 각 로고와 같음 |
 | [헤리티지](https://vnlogos.com/ko/heritage/) | 31개 팩 | 성별 풀컬러 일러스트 아이콘과 인장. 유료 컬렉션이며 이 저장소에는 없음 | 상업용 라이선스 |
 
 컬렉션별 전체 로고는 [docs/gallery.md](../gallery.md)에, 각 컬렉션을 그리는 방식과 쓰는 법은 [docs/collections.md](../collections.md)에 있습니다.

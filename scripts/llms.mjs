@@ -102,7 +102,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [Line icons](${site}icons/): ${n(lines.length)} icons by province, ${site}icons/province/<province>/ for each province (e.g. ${site}icons/province/ninh-binh/), ${site}icons/<id>/ for each icon
 - [Tech logos](${site}#logos?cat=Tech): ${n(tech.length)} logos in ${techCategories.length} groups, ${site}tech/category/<group>/ for each group (e.g. ${site}tech/category/frameworks/), ${site}tech/<id>/ for each logo
 - [Web3 logos](${site}tech/category/web3/): ${web3} coins, chains, wallets, exchanges and tools
-- [Ecosystems](${site}groups/): ${ecosystems.length} groups with the companies and brands under them, ${site}group/<id>/ for a Vietnamese group (e.g. ${site}group/masan/), ${site}tech/group/<id>/ for a tech company (e.g. ${site}tech/group/google/); in meta.json as \`groups\`
+- [Ecosystems](${site}groups/): ${ecosystems.length} groups with the companies and brands under them, ${site}group/<id>/ for a Vietnamese group (e.g. ${site}group/masan/), ${site}tech/group/<id>/ for a tech company (e.g. ${site}tech/group/google/) or a blockchain with the apps on it (${site}tech/group/monad/); in meta.json as \`groups\`
 - A page per bank, brand and dish: ${site}logo/<id>/, with its colours, files, SVG and code to copy
 - By group: ${catLinks.join(", ")}
 

@@ -859,6 +859,33 @@
     ]
   },
   {
+    "id": "monad",
+    "parent": "tech:monad",
+    "name": "Monad",
+    "tech": true,
+    "network": true,
+    "description": "Hệ sinh thái trên Monad, blockchain lớp 1 tương thích EVM: 134 ứng dụng có trong App Hub của Monad, xếp theo nhóm mà App Hub đặt cho từng ứng dụng, từ giao dịch, sinh lời, vay và cho vay, cầu nối tới AI, giải trí và thanh toán. Đây là các dự án độc lập, nhiều dự án chạy trên cả blockchain khác; Monad không sở hữu họ.",
+    "english": "The ecosystem on Monad, an EVM-compatible layer 1 blockchain: 134 apps from Monad's App Hub, sorted by the category the App Hub gives each one, from trading, yield, lending and bridges to AI, entertainment and payments. They are independent projects, many of them on other blockchains too; Monad does not own them.",
+    "asOf": "2026-12-26",
+    "sources": [
+      "https://app.monad.xyz/app-hub",
+      "https://www.monad.xyz/"
+    ],
+    "sections": [
+      { "name": "Giao dịch", "english": "Trading", "members": ["tech:1inch", "tech:capricorn-exchange", "tech:clober", "tech:crystal-exchange", "tech:curve-dao", "tech:definitive", "tech:dirol", "tech:fomo", "tech:glider", "tech:gmgn", "tech:hanji", "tech:hellotrade", "tech:houdini-swap", "tech:infinex", "tech:kyber-network-crystal", "tech:leverup", "tech:matcha", "tech:mento", "tech:mevx", "tech:monday-trade", "tech:monorail", "tech:moose", "tech:o1-exchange", "tech:openocean", "tech:pancakeswap", "tech:plabs", "tech:relay-link", "tech:sushi", "tech:travix", "tech:trendle", "tech:uniswap", "tech:woo", "tech:xstable"] },
+      { "name": "Sinh lời", "english": "Yield", "members": ["tech:accountable", "tech:ample", "tech:avant", "tech:axal", "tech:beefy", "tech:coinfello", "tech:ethena", "tech:infinifi", "tech:infinit", "tech:lagoon", "tech:maple-finance", "tech:metamask", "tech:midas", "tech:pendle", "tech:spectra", "tech:strata", "tech:tori-finance", "tech:upshift", "tech:ur"] },
+      { "name": "Vay và cho vay", "english": "Lending and borrowing", "members": ["tech:aave", "tech:barterlend", "tech:covenant", "tech:curvance", "tech:euler", "tech:gearbox-protocol", "tech:morpho", "tech:neverland", "tech:rhea-finance", "tech:sumer-money", "tech:tadle", "tech:townsquare"] },
+      { "name": "Cầu nối", "english": "Bridges", "members": ["tech:across", "tech:bungee", "tech:cashmere", "tech:debridge", "tech:hyperlane", "tech:jumper-exchange", "tech:matcha-meta", "tech:mayan", "tech:stargate-finance", "tech:symbiosis", "tech:usdc", "tech:wormhole"] },
+      { "name": "Phát hành tài sản", "english": "Asset issuers", "members": ["tech:agora", "tech:centrifuge", "tech:multipli", "tech:newrails", "tech:renzo", "tech:saturn-credit", "tech:xstocks", "tech:yuzu-money"] },
+      { "name": "Staking", "english": "Staking", "members": ["tech:cp0x", "tech:fastlane", "tech:forest-staking", "tech:itrocket", "tech:kintsu", "tech:magma-staking", "tech:silk-nodes", "tech:stakemon-ad"] },
+      { "name": "Ra mắt token", "english": "Launchpads", "members": ["tech:clanker", "tech:doppler-protocol", "tech:flap", "tech:hookr", "tech:kuru", "tech:nad-fun", "tech:the-arena"] },
+      { "name": "AI và dữ liệu", "english": "AI and data", "members": ["tech:birdeye", "tech:circuit", "tech:dfusion-ai", "tech:fereai", "tech:fortytwo", "tech:geckoterminal", "tech:herd", "tech:kinetk", "tech:kinic", "tech:nubila-network", "tech:prismax", "tech:tiny"] },
+      { "name": "Giải trí và xã hội", "english": "Entertainment and social", "members": ["tech:aco-labs", "tech:bidali", "tech:breath-of-estova", "tech:collective-memory", "tech:farcaster", "tech:fluffle", "tech:kizzy", "tech:lootgo", "tech:muku", "tech:opensea", "tech:oripa", "tech:overtake-games", "tech:playkami", "tech:reverse-tcg", "tech:soundctrl"] },
+      { "name": "Thị trường dự đoán", "english": "Prediction markets", "members": ["tech:crsh-market", "tech:levr-bet", "tech:rocket", "tech:rocket-markets"] },
+      { "name": "Thanh toán và riêng tư", "english": "Payments and privacy", "members": ["tech:anomapay", "tech:nullmask", "tech:pingme", "tech:taceo"] }
+    ]
+  },
+  {
     "id": "disney",
     "name": "Disney",
     "description": "The Walt Disney Company: xem phim trực tuyến Disney+ và Hulu, thể thao ESPN, truyện tranh và phim Marvel.",
