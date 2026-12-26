@@ -13,8 +13,8 @@
 //
 // Secrets (worker/README.md, "Polar"): POLAR_TOKEN, POLAR_WEBHOOK_SECRET, and one product id per kind,
 // POLAR_PRODUCT_HERITAGE and POLAR_PRODUCT_SPONSOR. A kind without its product stays VietQR only.
-// Polar's acceptable use policy forbids taking money for sponsorship and advertising, so
-// POLAR_PRODUCT_SPONSOR is left unset. Commissions (human services, also forbidden) have no product.
+// Both are set since 26/12/2026; deleting one closes Polar for that kind alone. Commissions are human
+// services, which Polar does not take, so they have no product.
 
 import heritagePay from "../web/src/content/heritage-pay.json";
 import offer from "../web/src/content/sponsor-offer.json";

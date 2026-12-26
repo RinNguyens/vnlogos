@@ -16,8 +16,8 @@
 // uploaded logos go to the private R2 bucket under sponsor-uploads/, never served. Mail goes out
 // through Email Sending (binding EMAIL) to NOTIFY_EMAIL only (the plan sends only to verified
 // addresses, so the buyer gets no receipt: the page tells them to keep its link); without the binding the
-// rest still works. Orders can also be paid on Polar where it is switched on (worker/polar.js); its policy
-// forbids selling sponsorship, so for sponsor cards it is off.
+// rest still works. Orders can also be paid on Polar where it is switched on (worker/polar.js), sponsor
+// cards included since 26/12/2026.
 //
 // Everything after payment hangs on the order's code and token, the manage link /sponsor/done/ keeps:
 // the card, its counts, renewals (orders with `renews` set to the first code, sharing its token, which
