@@ -3041,14 +3041,16 @@ test("/r/<name>.json: a registry item from its shard, the same bytes as the file
 });
 
 test("/logos/tech/<file>.svg: older links go on to where the file is now", async () => {
-  const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));
+  const { TECH_CDN, TECH_GONE } = await import(new URL("worker/tech-files.js", root));
   const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
   assert.equal(TECH_CDN, `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}/logos/tech/`);
   const local = new Set(["/svg/tech/new-logo.svg"]);
+  let lists = 0;
   const env = fresh({
     ASSETS: {
       fetch: async (req) => {
         const p = new URL(req.url).pathname;
+        if (p === TECH_GONE) { lists++; return new Response('["old-logo.svg","old-logo-dark.svg"]'); }
         if (p === "/logos/tech/youtube.svg") return new Response(null, { status: 301, headers: { location: "/logos/brands/youtube.png" } });
         return local.has(p) ? new Response("<svg/>") : new Response("404 page", { status: 404 });
       },
@@ -3066,6 +3068,38 @@ test("/logos/tech/<file>.svg: older links go on to where the file is now", async
   assert.equal(moved.status, 301, "the assets' own redirects come first");
   assert.equal(moved.headers.get("location"), "/logos/brands/youtube.png");
   assert.equal((await get("/logos/tech/a/b.svg")).status, 404, "one file name only");
+
+  const gone = await get("/logos/tech/old-logo.svg");
+  assert.equal(gone.status, 404, "one removed since the release is not sent to jsDelivr, which still has it");
+  assert.equal(gone.headers.get("location"), null);
+  assert.equal(await gone.text(), "404 page", "the site's own 404 page");
+  assert.equal((await get("/logos/tech/old-logo-dark.svg", "HEAD")).status, 404);
+  assert.equal((await get("/_ref/logos/tech/old-logo.svg")).status, 404, "nor for a page on another site");
+  assert.equal(lists, 1, "the list is read once");
+  for (const [what, res] of Object.entries({ react, fresh_, moved, gone })) assert.equal(res.headers.get("access-control-allow-origin"), "*", `${what}: a fetch from another site may follow it`);
+
+  const bare = fresh({ ASSETS: { fetch: async () => new Response("404 page", { status: 404 }) } });
+  const without = await worker.fetch(new Request(`${SITE}/logos/tech/old-logo.svg`), bare, { waitUntil() {} });
+  assert.equal(without.headers.get("location"), `${TECH_CDN}old-logo.svg`, "a site built without the list still answers");
+});
+
+test("the list of removed tech logos is written where the Worker reads it", async () => {
+  const { TECH_GONE } = await import(new URL("worker/tech-files.js", root));
+  assert.ok(readFileSync(new URL("scripts/web-assets.mjs", root), "utf8").includes(`join(pub, "${TECH_GONE.slice(1)}")`));
+});
+
+test("techAsset: a tech logo removed since the release is a 404, not jsDelivr's copy", async () => {
+  const { techAsset, TECH_CDN, TECH_GONE } = await import(new URL("worker/tech-files.js", root));
+  const env = { ASSETS: { fetch: async (req) => (new URL(req.url).pathname === TECH_GONE ? new Response('["old-logo.svg"]') : new Response("none", { status: 404 })) } };
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { asked.push(String(u)); return new Response("<svg/>"); };
+  try {
+    assert.equal((await techAsset(env, SITE, "old-logo.svg")).status, 404);
+    assert.deepEqual(asked, []);
+    assert.equal((await techAsset(env, SITE, "react.svg")).status, 200);
+    assert.deepEqual(asked, [`${TECH_CDN}react.svg`]);
+  } finally { globalThis.fetch = real; }
 });
 
 test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", async () => {

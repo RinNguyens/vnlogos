@@ -7,7 +7,8 @@
 //   public/thumbs/brands/ 128 px brand tiles for grids (drawn with sharp, from web/'s dev dependencies)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), in packs,
 //                         _/<key>.bin (worker/svg-packs.js), and in svg/tech/
-//                         the tech logos changed since the last release (the rest load from jsDelivr)
+//                         the tech logos changed since the last release (the rest load from jsDelivr);
+//                         _/tech-gone.json names the ones removed since (worker/tech-files.js)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json
 //                         and the logo items in shards, _/<key>.json (worker/registry-shards.js)
 //   public/meta.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, .nojekyll
@@ -73,7 +74,7 @@ const sinceRelease = (dir) => {
     return { local: names(readdirSync(join(root, path)).map((f) => `${path}/${f}`).join("\n")), gone: [] };
   }
 };
-const techLocal = sinceRelease("tech").local;
+const { local: techLocal, gone: techGone } = sinceRelease("tech");
 mkdirSync(join(pub, "svg/tech"), { recursive: true });
 for (const f of techLocal) cpSync(join(root, "logos/tech", f), join(pub, "svg/tech", f));
 
@@ -129,6 +130,8 @@ for (const g of readdirSync(join(root, "extra/logos"))) {
 }
 for (const b of brands) if (b.wordmark) svgFiles.push([`brands/${b.id}-wordmark`, readFileSync(join(root, "logos", b.wordmark.file))]);
 mkdirSync(join(pub, "svg/_"), { recursive: true });
+// The tech logos removed since the release, for the Worker not to send anyone to jsDelivr's copy (worker/tech-files.js).
+writeFileSync(join(pub, "svg/_/tech-gone.json"), JSON.stringify(techGone));
 for (const [key, pack] of packSvgs(svgFiles)) writeFileSync(join(pub, "svg/_", `${key}.bin`), pack);
 
 // ---- shadcn registry, hosted copies: the source is registry.json and registry/ in the repo
