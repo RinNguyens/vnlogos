@@ -133,7 +133,7 @@ const CAT_VI: Record<string, string> = {
   Universities: "Đại học", Fashion: "Thời trang", Malls: "Trung tâm thương mại", Jewelry: "Vàng bạc & trang sức",
   Eyewear: "Mắt kính", "Mom & baby": "Mẹ & bé", Pets: "Thú cưng",
   Conglomerates: "Tập đoàn", "Real estate": "Bất động sản", "Energy & industry": "Năng lượng & công nghiệp",
-  "Food & drinks": "Thực phẩm & đồ uống", "Consumer goods": "Hàng tiêu dùng", Health: "Y tế & dược", Media: "Báo chí", Education: "Giáo dục",
+  "Food & drinks": "Thực phẩm & đồ uống", "Consumer goods": "Hàng tiêu dùng", Health: "Y tế & dược", Media: "Báo chí", Education: "Giáo dục", Government: "Cơ quan nhà nước",
 }
 /** Brand categories are English in the data and stay the filter keys; they show translated. */
 export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : tr(lang, c))
@@ -164,6 +164,7 @@ export const maskVar = (url: string) => ({ "--m": `url("${url}")` }) as React.CS
 const SAME_COMPANY: string[][] = [
   ["facebook", "instagram", "threads"], // Meta
   ["zalo", "zalopay", "vng-games"], // VNG
+  ["bo-cong-thuong", "da-thong-bao-bo-cong-thuong", "da-dang-ky-bo-cong-thuong"], // Bộ Công Thương
 ]
 const nameWords = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 /**
@@ -176,6 +177,9 @@ export function sameCompany(a: Brand, b: Brand) {
   const [short, long] = [nameWords(a.name), nameWords(b.name)].sort((p, q) => p.length - q.length)
   return short.length < long.length && short.every((w, i) => long[i] === w)
 }
+
+/** Confirmation badges: a site may show one only after its own filing is confirmed, so their pages say so. */
+export const BADGES = new Set(["da-thong-bao-bo-cong-thuong", "da-dang-ky-bo-cong-thuong"])
 
 /** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; line "khue-van-cac" → "KhueVanCacIcon". Same as bin/component.js. */
 export function componentName(id: string, kind?: Kind) {

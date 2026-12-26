@@ -91,3 +91,9 @@ Left out, with no vector fit to use from an official place: Open WebUI and dbdia
 Thêm 174 thương hiệu và 127 logo công nghệ, phần còn lại của danh sách chọn từ việc so thư viện với thesvg.org, vẫn không lấy file nào từ đó. 160 thương hiệu có bản vector: 130 lấy từ file Commons, 30 lấy từ website chính hãng. Năm thương hiệu chỉ có ô PNG (ghi `not_found` kèm trang Commons): Škoda, Carlsberg, Kingston chỉ có PNG trên Commons, SVG của Payoneer chứa ảnh bitmap bên trong, còn file gốc của Premier League thì Commons báo 404. 9 thương hiệu dùng icon App Store. Logo công nghệ lấy từ website sản phẩm hoặc repo GitHub chính thức. Honeywell nay là Honeywell Technologies, Freepik nay là Magnific (từ 2026). Các logo chưa đưa vào nằm trong danh sách tiếng Anh ở trên.
 
 Still waiting: Sông Đà (only a 64 px image), Viglacera (its site only shows the 50th-anniversary logo), Prime, 1+1>2, Hồ Khuê and Sanuki Daisuke (no site to take it from).
+
+## Bộ Công Thương and its e-commerce badges · Bộ Công Thương và hai huy hiệu thương mại điện tử (12/2026)
+
+3 more, `"method": "redrawn"`, in `co-quan-nha-nuoc/`: the ministry's logo from moit.gov.vn (the emblem is the public-domain vector on Wikimedia Commons), and the current "Đã thông báo" and "Đã đăng ký" badges from online.gov.vn, which only publishes them as 230 px PNGs. The badges confirm a filing: see [TRADEMARKS.md](../TRADEMARKS.md) before showing one.
+
+Thêm 3 logo vẽ lại trong `co-quan-nha-nuoc/`: logo của Bộ trên moit.gov.vn (Quốc huy lấy bản vector phạm vi công cộng trên Wikimedia Commons), và hai huy hiệu "Đã thông báo", "Đã đăng ký" bản hiện hành của online.gov.vn, nơi chỉ công bố PNG 230 px. Huy hiệu là dấu xác nhận hồ sơ: đọc [TRADEMARKS.md](../TRADEMARKS.md) trước khi gắn.
