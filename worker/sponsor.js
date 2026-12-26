@@ -35,6 +35,7 @@ import own from "../web/src/content/sponsors.json";
 import { currentUser } from "./auth.js";
 import { commissionPaid } from "./commission.js";
 import { EDITIONS, packKey } from "./heritage.js";
+import { siteAsset } from "./tech-files.js";
 import { EMAIL, NO_STORE, SITE, addDays, buyer, clean, enc, esc, fail, hex, json, mail, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, today, visitorMeta } from "./orders.js";
 
 export { visitorMeta }; // index.js counts pages with it
@@ -270,7 +271,7 @@ async function submit(req, env, ctx, url) {
   let attachment = null;
   if (logo) {
     if (!LIB.test(logo) || logo.includes("..")) return fail(400, "logo");
-    const r = await env.ASSETS.fetch(new Request(new URL(logo, url.origin)));
+    const r = await siteAsset(env, new URL(logo, url.origin));
     if (!r.ok) return fail(400, "logo");
   } else if (file && typeof file === "object" && file.size) {
     const ext = UPLOAD_TYPES[file.type];
@@ -539,7 +540,7 @@ const OWN_LOGO = /^\/sponsor\/logos\/[a-z0-9][a-z0-9_.-]{0,80}\.(svg|png|webp)$/
 /** A library logo, or a hand-kept sponsor's file, as a data: URL, or "" if the site does not have it. */
 async function inline(env, url, path) {
   if (!(LIB.test(path) || OWN_LOGO.test(path)) || path.includes("..")) return "";
-  const r = await env.ASSETS.fetch(new Request(new URL(path, url.origin))).catch(() => null);
+  const r = await siteAsset(env, new URL(path, url.origin)).catch(() => null);
   if (!r?.ok) return "";
   const bytes = new Uint8Array(await r.arrayBuffer());
   let bin = "";

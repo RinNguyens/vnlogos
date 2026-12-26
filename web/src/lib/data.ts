@@ -4,7 +4,7 @@ import metaJson from "@/generated/meta.json"
 import siteJson from "@/generated/site.json"
 import { type Lang, tFor, tr } from "@/lib/i18n"
 import { brandMatcher } from "@/lib/match"
-import { techUrl, type Tech } from "@/lib/tech-file"
+import { siteFile, techUrl, type Tech } from "@/lib/tech-file"
 
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
 /** An official brand page: the brand proved `domain` by DNS and Rin reviewed its claim on `date` (/claim/). */
@@ -156,8 +156,8 @@ export const byLabel = <T,>(lang: Lang, list: T[], label: (x: T) => string) => {
 export const fold = (s: string) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d")
 export const kb = (n: number) => (n < 1024 ? `${n} B` : `${Math.round(n / 1024)} KB`)
 export const starText = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n))
-/** CSS for an element that draws a file in its text colour (class "mask-art"). */
-export const maskVar = (url: string) => ({ "--m": `url("${url}")` }) as React.CSSProperties
+/** CSS for an element that draws a file in its text colour (class "mask-art"), from its address or its path in the package. */
+export const maskVar = (url: string) => ({ "--m": `url("${siteFile(url)}")` }) as React.CSSProperties
 
 // ---- Same company
 /** Brands of one company whose names don't show it, as groups of ids. Add a group to list them first under "Related logos". */

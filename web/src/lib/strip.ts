@@ -31,9 +31,10 @@ const SITE_CATALOG: Catalog = {
 /** A pick by id (see partFrom), from the site's data. */
 export const partOf = (id: string, ratios: Map<string, number>, dark = false): Part | null => partFrom(id, SITE_CATALOG, ratios, dark)
 
-/** The picture as a data URI, fetched once. */
+/** The picture as a data URI, from its address or its path in the package, fetched once. */
 const uris = new Map<string, Promise<string>>()
-export function dataUri(src: string): Promise<string> {
+export function dataUri(path: string): Promise<string> {
+  const src = siteFile(path)
   if (!uris.has(src)) {
     uris.set(src, fetch(src).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.blob() }).then((b) => new Promise<string>((ok, no) => {
       const fr = new FileReader()
@@ -48,7 +49,7 @@ export function dataUri(src: string): Promise<string> {
 /** The SVG with every picture inside it, for the download and the PNG. */
 export async function standaloneSvg(L: Layout, o: StripOpts): Promise<string> {
   const map = new Map<string, string>()
-  await Promise.all(L.boxes.map(async (b) => { map.set(b.part.src, await dataUri(siteFile(b.part.src))) }))
+  await Promise.all(L.boxes.map(async (b) => { map.set(b.part.src, await dataUri(b.part.src)) }))
   return stripSvg(L, o, (p) => map.get(p.src)!)
 }
 

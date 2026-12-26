@@ -16,7 +16,7 @@
 
 import { DEFAULT_OPTS, GAPS, MAX_LOGOS, MAX_TITLE, PER_ROW, SIZES, layout, partFrom, stripSvg, svgRatio, writeQuery } from "../web/src/lib/strip-core.ts";
 import pkg from "../package.json";
-import { techAsset } from "./tech-files.js";
+import { siteAsset, techAsset } from "./tech-files.js";
 
 /** Logo bytes one image may carry: a few dozen payment logos come to well under this. */
 export const MAX_BYTES = 2 * 1024 * 1024;
@@ -121,7 +121,7 @@ export async function drawStrip(ids, o, env, origin) {
   let bytes = 0;
   for (const p of first) {
     if (files.has(p.src)) continue;
-    const res = p.src.startsWith("/logos/tech/") ? await techAsset(env, origin, p.src.slice("/logos/tech/".length)) : await env.ASSETS.fetch(new Request(`${origin}${p.src}`));
+    const res = p.src.startsWith("/logos/tech/") ? await techAsset(env, origin, p.src.slice("/logos/tech/".length)) : await siteAsset(env, `${origin}${p.src}`);
     if (!res.ok) return { status: 502, error: `The file for "${p.id}" is missing.` };
     const buf = new Uint8Array(await res.arrayBuffer());
     bytes += buf.byteLength;

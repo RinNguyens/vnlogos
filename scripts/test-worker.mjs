@@ -3083,6 +3083,35 @@ test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", 
   } finally { globalThis.fetch = real; }
 });
 
+test("/strip.svg and sponsor logos: a tile the assets send on to jsDelivr is read there, and no other host is", async () => {
+  const { siteAsset } = await import(new URL("worker/tech-files.js", root));
+  const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  const cdn = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}`;
+  const moved = { "/logos/brands/momo.png": `${cdn}/logos/brands/momo.png`, "/logos/banks/old.png": "/logos/banks/vcb.svg", "/logos/brands/evil.png": "https://evil.example/x.png", "/logos/banks/loop.png": "/logos/banks/loop.png" };
+  const env = logoFiles(fresh());
+  const files = env.ASSETS.fetch;
+  env.ASSETS = {
+    fetch: async (req) => {
+      const to = moved[new URL(req.url).pathname];
+      // Followed on the binding itself, the jsDelivr address would be looked up among the site's files.
+      if (to) return req.redirect === "manual" ? new Response(null, { status: 302, headers: { location: to } }) : new Response("none", { status: 404 });
+      return files(req);
+    },
+  };
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { asked.push(String(u)); return new Response(readFileSync(new URL("logos/brands/momo.png", root))); };
+  try {
+    const res = await strip(env, "?l=vcb,momo");
+    assert.equal(res.status, 200);
+    assert.deepEqual(asked, [`${cdn}/logos/brands/momo.png`]);
+    assert.ok((await siteAsset(env, `${SITE}/logos/banks/old.png`)).ok, "a redirect within the site is followed");
+    assert.equal((await siteAsset(env, `${SITE}/logos/brands/evil.png`)).status, 404);
+    assert.equal((await siteAsset(env, `${SITE}/logos/banks/loop.png`)).status, 404);
+    assert.equal(asked.length, 1);
+  } finally { globalThis.fetch = real; }
+});
+
 test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the file it replaced", async () => {
   // 600 cards in at most 64 packs, so most packs hold more than one; ids with dots and digits too.
   const cards = Array.from({ length: 600 }, (_, i) => [`${["bank", "dish", "icon", "tech"][i % 4]}/logo-${i}`, new Uint8Array(20 + (i % 37)).fill(i % 251)]);

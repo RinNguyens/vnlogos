@@ -3,7 +3,9 @@
 //   - every link to a page of the site goes to a page that was built;
 //   - every indexable page has a canonical to itself, and hreflang alternates that exist and
 //     list it back;
-//   - the sitemap lists exactly the indexable pages.
+//   - the sitemap lists exactly the indexable pages;
+//   - every brand tile and line icon, most of which load from jsDelivr, answers at its address on the
+//     site (_redirects, written by scripts/web-assets.mjs), within the rules Cloudflare takes.
 //
 // Run: node web/scripts/site-check.mjs [dist]. Exits with 1 and the first few of each problem.
 // Paths the Worker answers (/api/, /stats/, /r/, /logos/tech/…) are not pages and are skipped.
@@ -70,8 +72,21 @@ for (const url of listed) {
 }
 for (const [url, p] of pages) if (!p.noindex && url !== `${SITE}404.html` && !listed.has(url)) report("indexable page missing from the sitemap", url)
 
+const rules = readFileSync(join(dist, "_redirects"), "utf8").split("\n").filter((l) => l.startsWith("/")).map((l) => l.split(/\s+/))
+const dynamic = rules.filter(([from]) => /[*:]/.test(from)).length
+if (rules.length - dynamic > 2000 || dynamic > 100) report("more redirects than Cloudflare takes (2,000 one-to-one, 100 with * or :)", `${rules.length - dynamic} and ${dynamic}`)
+const { version, brands, lines } = JSON.parse(readFileSync(join(dist, "meta.json"), "utf8"))
+// The first rule wins, so a rule is only looked up under its first address.
+const ruleFor = new Map(rules.toReversed().map(([from, ...to]) => [from, to.join(" ")]))
+for (const { logo } of [...brands, ...lines]) {
+  const dir = logo.file.split("/")[0], path = `/logos/${logo.file}`
+  const to = ruleFor.get(path) ?? ruleFor.get(`/logos/${dir}/*`)
+  const here = to?.match(/^(\/\S+) 200$/)?.[1]
+  if (here ? !existsSync(join(dist, here)) : to !== `https://cdn.jsdelivr.net/npm/vnlogos@${version}/logos/${dir}/:splat 302`) report("logo with no file at its address", `${path} → ${to}`)
+}
+
 if (!problems.size) {
-  console.log(`site-check: ${pages.size} pages, ${listed.size} in the sitemap, links and hreflang ok`)
+  console.log(`site-check: ${pages.size} pages, ${listed.size} in the sitemap, links and hreflang ok; ${rules.length} redirects`)
 } else {
   for (const [kind, list] of problems) console.error(`${kind}: ${list.length}\n  ${list.slice(0, 5).join("\n  ")}`)
   process.exit(1)

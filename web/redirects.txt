@@ -1,3 +1,6 @@
+# Redirects kept by hand. scripts/web-assets.mjs copies them into public/_redirects, with the rules for the
+# brand tiles and line icons, which load from jsDelivr. One-to-one rules first, then the ones with * or :name.
+
 # Bank logos that were small PNGs are now hand-redrawn SVGs (Dec 2026). Old links, from sites that
 # load the files from vnlogos.com, keep working. The npm and CDN copies of older versions still
 # hold the PNGs.
