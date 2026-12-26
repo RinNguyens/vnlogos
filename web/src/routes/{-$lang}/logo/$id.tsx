@@ -22,7 +22,7 @@ import {
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, wordmarkOf, REGION, REGION_LONG, REPO, SITE, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
+  CDN, wordmarkOf, REGION, REGION_LONG, REPO, SITE, catHref, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { fileText, saveFile } from "@/lib/actions"
@@ -329,7 +329,8 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const inGroup = brand ? brands.filter((b) => b.category === brand.category).length : 0
   const tab = brand?.global ? TAB_PATH.global : TAB_PATH.vn
   const tabLabel = brand?.global ? t("Global brands", "Thương hiệu quốc tế") : t("Vietnamese brands", "Thương hiệu Việt Nam")
-  const groupHref = `${tab}?cat=${catSlug(group)}`
+  // The category's own page, not the library filtered to it (?cat=), whose canonical is the whole library.
+  const groupHref = catHref(group)
 
   // A PNG at a fixed size: from the cut-out when that is shown, else the SVG, else the file.
   const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? `/logos/${color.file}` : null

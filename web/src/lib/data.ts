@@ -48,7 +48,7 @@ export type Kind = "brand" | "bank" | "dish" | "line"
 
 const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; groups: Group[]; groupTech: Tech[] }
 export const { brands, banks, dishes, groups } = meta
-export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number; web3Count: number }
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number; web3Count: number; sponsors: unknown[] }
 /** Brands whose tile is their initials on their colour, until their logo is found (extra/traced.json, `monograms`). */
 export const monograms = new Set(site.monograms)
 /** Line icons are in lib/lines.ts and tech logos in lib/tech.ts, loaded where they are shown; their counts are here for every page. */
