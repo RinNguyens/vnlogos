@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>メール、canvas、PDF 向けには、代わりに <code>data:</code> URI を import してください。ロゴはそれぞれ独立したモジュールなので、バンドラーは import したものだけを残します。</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note"><code>vnlogos/inline</code> から <code>import *</code> しないでください: テックロゴを含むすべてのロゴファイル、約 63 MB が読み込まれます。</div>
+    <div class="note"><code>vnlogos/inline</code> から <code>import *</code> しないでください: テックロゴを含むすべてのロゴファイル、約 49 MB が読み込まれます。</div>
 
     <h2 id="react">React ヘルパー</h2>
     <p>コンポーネントをコピーしたくない場合のために、パッケージにはフォルダからファイルを読み込むコンポーネントが2つあります。ファイルを一度コピーし、プロバイダーにそのフォルダを指定してください。</p>
@@ -299,7 +299,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

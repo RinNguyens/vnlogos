@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>用于邮件、canvas 或 PDF 时，请改为导入 <code>data:</code> URI。每个 Logo 都是独立的模块，所以打包工具只保留你导入的内容。</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">不要从 <code>vnlogos/inline</code> 中 <code>import *</code>：那会引入所有 Logo 文件，包括技术 Logo，大约 63 MB。</div>
+    <div class="note">不要从 <code>vnlogos/inline</code> 中 <code>import *</code>：那会引入所有 Logo 文件，包括技术 Logo，大约 49 MB。</div>
 
     <h2 id="react">React 辅助组件</h2>
     <p>如果你不想复制组件，包里有两个从文件夹加载文件的组件。先把文件复制一次，再把 provider 指向那个文件夹。</p>
@@ -299,7 +299,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

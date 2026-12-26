@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>For email, canvas or PDF work, import a <code>data:</code> URI instead. Each logo is its own module, so a bundler keeps only what you import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">Don't <code>import *</code> from <code>vnlogos/inline</code>: that pulls in every logo file, tech logos included, about 63 MB.</div>
+    <div class="note">Don't <code>import *</code> from <code>vnlogos/inline</code>: that pulls in every logo file, tech logos included, about 49 MB.</div>
 
     <h2 id="react">React helpers</h2>
     <p>If you'd rather not copy components, the package has two that load files from a folder. Copy the files once, then point the provider at it.</p>
@@ -299,7 +299,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

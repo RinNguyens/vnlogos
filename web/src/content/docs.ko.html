@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>이메일, canvas, PDF 작업에는 대신 <code>data:</code> URI를 import하세요. 로고마다 별도 모듈이므로 번들러는 import한 것만 남깁니다.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note"><code>vnlogos/inline</code>에서 <code>import *</code> 하지 마세요. 기술 로고를 포함해 모든 로고 파일, 약 63 MB를 끌어옵니다.</div>
+    <div class="note"><code>vnlogos/inline</code>에서 <code>import *</code> 하지 마세요. 기술 로고를 포함해 모든 로고 파일, 약 49 MB를 끌어옵니다.</div>
 
     <h2 id="react">React 헬퍼</h2>
     <p>컴포넌트를 복사하고 싶지 않다면, 패키지에 폴더에서 파일을 불러오는 컴포넌트가 두 개 있습니다. 파일을 한 번 복사한 다음 provider가 그 폴더를 가리키게 하세요.</p>
@@ -299,7 +299,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

@@ -17,7 +17,7 @@
 //             version the release that replaced it. Line icons are also keyed by their drawing
 //             (what `add` inlines): drawingKey() in bin/component.js.
 //   same      files a release re-encoded without changing the picture (data/reencoded.json, written
-//             by scripts/svg/svg.mjs): old hash → the hash shipped now. Such a logo is not counted
+//             by scripts/svg/svg.mjs and png.mjs): old hash → the hash shipped now. Such a logo is not counted
 //             as redrawn, and check calls the old file up to date. Should the new file be redrawn
 //             later, the old one goes into past with it.
 import { execFileSync } from "node:child_process";

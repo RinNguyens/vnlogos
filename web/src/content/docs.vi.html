@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>Khi làm email, canvas hay PDF, hãy import một <code>data:</code> URI. Mỗi logo là một module riêng, nên bundler chỉ giữ những gì bạn import.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">Đừng <code>import *</code> từ <code>vnlogos/inline</code>: làm vậy sẽ kéo vào mọi file logo, kể cả logo công nghệ, khoảng 63 MB.</div>
+    <div class="note">Đừng <code>import *</code> từ <code>vnlogos/inline</code>: làm vậy sẽ kéo vào mọi file logo, kể cả logo công nghệ, khoảng 49 MB.</div>
 
     <h2 id="react">Helper React</h2>
     <p>Nếu không muốn chép component, gói có sẵn hai component tải file từ một thư mục. Chép file một lần, rồi trỏ provider tới đó.</p>
@@ -299,7 +299,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

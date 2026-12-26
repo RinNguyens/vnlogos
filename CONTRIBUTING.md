@@ -20,6 +20,11 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
      ```
 
      `pnpm --dir scripts/svg check` (run in CI) fails if a file still has something to optimise, or if a line icon's strokes run into the edge of its 24 × 24 frame.
+   - Pack PNGs before you commit, as the last step after `brand-tile.mjs`. Not a pixel changes: every file is read back and compared. Commit `scripts/svg/packed.json` with them; CI runs `pnpm --dir scripts/svg png --check`.
+
+     ```bash
+     pnpm --dir scripts/svg png
+     ```
 3. **Add the data.**
    - A brand's wordmark, `logos/brands/<id>-wordmark.svg`, is its full logo from `extra/logos/<group>/<id>.svg`, when that is at least 1.6 times wider than high. Run `node scripts/brand-wordmarks.mjs` after adding or changing one, and look at it on white: a logo with white lettering, or with no name in it, goes into `skip` in `extra/wordmarks.json`. `npm test` checks that the two files are the same.
    - After adding or changing a brand tile, run `node scripts/brand-round.mjs`: it seats every mark in the circle of the Round version, large and centred. When a small emblem stands beside a long name, add the id to `EMBLEM` there so the circle shows the emblem alone. Look at the Round tab on the logo's page.

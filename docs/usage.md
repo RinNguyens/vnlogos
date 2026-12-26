@@ -73,12 +73,12 @@ Brand components draw a square tile (`size`, `radius`), and with `variant="wordm
 | `vnlogos/vue` | The same components for Vue 3, plus `app.use(vnlogos, { baseUrl })` |
 | `vnlogos/svelte` | The same components for Svelte 5, plus `setLogoBaseUrl()` |
 | `vnlogos/{brands,banks,dishes,lines,tech}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |
-| `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI, one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac`, `techPython`, `techPythonMono` |
+| `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI (SVGs URL-encoded, PNGs in base64), one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac`, `techPython`, `techPythonMono` |
 | `vnlogos/vietqr` | VietQR transfer codes: `vietqr`, `parseVietqr`, `bankForVietqr`, `BIN`, `crc16`; see [VietQR](vietqr.md) |
 | `vnlogos/meta.json` | All the data as JSON, with the [ecosystems](collections.md#ecosystems--hệ-sinh-thái) in `groups` |
 | `vnlogos/iconify` | The line icons as an Iconify icon set, prefix `vnlogos-lines` (also at `vnlogos/iconify/vnlogos-lines.json`) |
 
-ESM, CommonJS and TypeScript types, Node 18+. React, Vue and Svelte are optional peers; the Svelte components ship as `.svelte` files your app compiles. Import single modules from `vnlogos/inline`: all of it together is about 63 MB.
+ESM, CommonJS and TypeScript types, Node 18+. React, Vue and Svelte are optional peers; the Svelte components ship as `.svelte` files your app compiles. Import single modules from `vnlogos/inline`: all of it together is about 49 MB.
 
 **Statement matching.** `matchBrand()` finds the brand in a merchant name as banks print it, ignoring accents and case. Names and aliases must appear as whole words, the earliest match wins, then the longest.
 
@@ -112,7 +112,7 @@ VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
 
 ```kotlin
 // settings.gradle.kts: maven("https://jitpack.io")
-// implementation("com.github.RinNguyens:vnlogos:v0.14.0")
+// implementation("com.github.RinNguyens:vnlogos:v0.14.1")
 import com.vnlogos.*
 
 BrandTile("gs25")
