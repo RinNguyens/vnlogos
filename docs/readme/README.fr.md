@@ -81,7 +81,7 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
 <table>
   <tr>
     <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>banques</td>
-    <td align="center" width="20%"><strong><!-- n:brands -->900<!-- /n --></strong><br>marques</td>
+    <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>marques</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>plats</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>icônes au trait</td>
     <td align="center" width="20%"><strong><!-- n:tech -->1 898<!-- /n --></strong><br>logos tech</td>
@@ -93,11 +93,11 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
 | Collection | Nombre | Ce que vous obtenez | Licence |
 | --- | ---: | --- | --- |
 | [Banques](https://vnlogos.com/fr/category/banks/) | <!-- n:banks -->78<!-- /n --> | Logotype, en SVG quand la banque en publie un, et un masque monochrome ; BIN NAPAS pour VietQR | Marque déposée de chaque banque |
-| [Marques](https://vnlogos.com/fr/logos/) | <!-- n:brands -->900<!-- /n --> | Tuile carrée de 512 px sur la couleur de la marque, dans <!-- n:categories -->46<!-- /n --> catégories, avec les couleurs et les graphies des relevés ; <!-- n:vn -->600<!-- /n --> marques vietnamiennes et <!-- n:global -->300<!-- /n --> [marques internationales](https://vnlogos.com/fr/logos/global/) | Marque déposée de son propriétaire |
+| [Marques](https://vnlogos.com/fr/logos/) | <!-- n:brands -->903<!-- /n --> | Tuile carrée de 512 px sur la couleur de la marque, dans <!-- n:categories -->47<!-- /n --> catégories, avec les couleurs et les graphies des relevés ; <!-- n:vn -->603<!-- /n --> marques vietnamiennes et <!-- n:global -->300<!-- /n --> [marques internationales](https://vnlogos.com/fr/logos/global/) | Marque déposée de son propriétaire |
 | [Plats](https://vnlogos.com/fr/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icône SVG et sceau rond avec le nom du plat et sa ville d'origine, au moins 12 par région | MIT, dessinés pour vnlogos |
 | [Icônes au trait](https://vnlogos.com/fr/icons/) | <!-- n:lines -->525<!-- /n --> | SVG de 24 px en `currentColor`, au moins 16 pour chacune des 31 provinces, une série Tết et 12 instruments ; aussi en jeu Iconify | MIT, dessinées pour vnlogos |
 | [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 898<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, <!-- n:dark -->539<!-- /n --> pour fond sombre, répartis en <!-- n:techGroups -->29<!-- /n --> groupes, dont <!-- n:web3 -->693<!-- /n --> logos [Web3](https://vnlogos.com/tech/category/web3/) | Marque déposée de chaque entreprise ou projet |
-| [Écosystèmes](https://vnlogos.com/fr/groups/) | <!-- n:groups -->57<!-- /n --> | Un groupe et les entreprises et marques qu'il détient : groupes et banques du Vietnam, et entreprises tech de Google à xAI | Comme chaque logo ci-dessus |
+| [Écosystèmes](https://vnlogos.com/fr/groups/) | <!-- n:groups -->58<!-- /n --> | Un groupe et les entreprises et marques qu'il détient : groupes et banques du Vietnam, et entreprises tech de Google à xAI | Comme chaque logo ci-dessus |
 | [Patrimoine](https://vnlogos.com/fr/heritage/) | 31 packs | Icônes illustrées et sceaux en couleur de chaque province, une collection payante, absente de ce dépôt | Licence commerciale |
 
 Chaque collection, avec tous ses logos : [docs/gallery.md](../gallery.md). Comment chacune est dessinée et utilisée : [docs/collections.md](../collections.md).
@@ -149,7 +149,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- Ou un fichier depuis le CDN, sans installation -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les banques utilisent leur code court (`vcb`, `tcb`, `mbb`). Retrouvez n'importe quel id sur [vnlogos.com](https://vnlogos.com/fr/) ou avec `npx vnlogos list`. La CLI, tous les imports et les autres plateformes : [docs/usage.md](../usage.md).
@@ -182,7 +182,7 @@ Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les ban
 ## CDN et API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 Tous les fichiers sont sur jsDelivr, épinglés à une version, et toutes les données sont dans `…/dist/meta.json`. Les API HTTP de vnlogos.com acceptent toutes les origines et ne demandent aucune clé :

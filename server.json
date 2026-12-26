@@ -3,7 +3,7 @@
   "name": "io.github.RinNguyens/vnlogos",
   "title": "vnlogos",
   "description": "Logos from Vietnam and the world: banks, brands, dishes, places, tech, Web3. Search, add, match.",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "websiteUrl": "https://vnlogos.com",
   "repository": {
     "url": "https://github.com/RinNguyens/vnlogos",
@@ -15,7 +15,7 @@
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "vnlogos",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "runtimeHint": "npx",
       "transport": {
         "type": "stdio"

@@ -9,7 +9,7 @@ What [vnlogos.com](https://vnlogos.com/) has, and the paid Heritage packs.
 - a home page that opens on the Ngọc Lũ drum with the install command for npm, pnpm, yarn or bun, one click to copy, then the library, the collections, the line icons by province, the ecosystems, the MCP setup, and who uses vnlogos: a world map and what people said;
 - a search over every bank, brand, dish and tech logo, accents optional (press <kbd>⌘K</kbd> or <kbd>/</kbd>). The home page shows the first rows and opens the whole list, split into pages, on "Show all"; the biggest groups have a chip, and "+n" brings out the rest;
 - the full lists on pages of their own: [Vietnamese brands](https://vnlogos.com/logos/), [international brands](https://vnlogos.com/logos/global/) and [tech logos](https://vnlogos.com/logos/tech/);
-- the [ecosystems](https://vnlogos.com/groups/): a group and every company and brand under it, and the [Web3](https://vnlogos.com/tech/category/web3/) logos;
+- the [ecosystems](https://vnlogos.com/groups/): a group and every company and brand under it, or a blockchain and the apps on it ([Monad](https://vnlogos.com/tech/group/monad/)), and the [Web3](https://vnlogos.com/tech/category/web3/) logos;
 - a page per logo with its colours, files, SVG source and code to copy for npx, shadcn, the package, Vue, Svelte, Swift, Kotlin or plain HTML, and one per tech logo with its versions;
 - the [line icons](https://vnlogos.com/icons/) by province, each with a Customise panel for stroke colour and shadow;
 - the industries of the library drawn in dots, one card per group;
@@ -27,9 +27,9 @@ Every logo, line icon and tech logo is also a shadcn registry item. The registry
 npx shadcn@latest add RinNguyens/vnlogos/vcb
 ```
 
-Pin a release with `#v0.13.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](address.md), a province → ward field for forms.
+Pin a release with `#v0.14.0` after the name. `npx shadcn@latest list RinNguyens/vnlogos` lists every item. One item is not a logo: [`address-picker`](address.md), a province → ward field for forms.
 
-No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
+No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/brands/gs25.png`, and all the data at `…/dist/meta.json`.
 
 Raycast (coming to the Raycast Store): the extension in [`raycast/`](../raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
 

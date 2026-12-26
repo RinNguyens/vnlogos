@@ -81,7 +81,7 @@
 <table>
   <tr>
     <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>银行</td>
-    <td align="center" width="20%"><strong><!-- n:brands -->900<!-- /n --></strong><br>品牌</td>
+    <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>品牌</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>菜品</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>线性图标</td>
     <td align="center" width="20%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>技术 Logo</td>
@@ -93,11 +93,11 @@
 | 合集 | 数量 | 包含什么 | 许可 |
 | --- | ---: | --- | --- |
 | [银行](https://vnlogos.com/zh/category/banks/) | <!-- n:banks -->78<!-- /n --> | 文字标，银行有官方 SVG 的就提供 SVG，另有单色遮罩；附 VietQR 所需的 NAPAS BIN | 各银行的商标 |
-| [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->900<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->46<!-- /n --> 个类别，附配色和流水写法；包括 <!-- n:vn -->600<!-- /n --> 个越南品牌和 <!-- n:global -->300<!-- /n --> 个[国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
+| [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->903<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->47<!-- /n --> 个类别，附配色和流水写法；包括 <!-- n:vn -->603<!-- /n --> 个越南品牌和 <!-- n:global -->300<!-- /n --> 个[国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
 | [菜品](https://vnlogos.com/zh/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 图标，以及写着菜名和家乡的圆形印章，每个地区 12 道以上 | MIT，为 vnlogos 绘制 |
 | [线性图标](https://vnlogos.com/zh/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG，使用 `currentColor`；31 个省份每省 16 个以上，另有一套 Tết 图标和 12 种乐器；也提供 Iconify 图标集 | MIT，为 vnlogos 绘制 |
 | [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 彩色 SVG，大多也有单色版，<!-- n:dark -->539<!-- /n --> 个有深色背景版，分为 <!-- n:techGroups -->29<!-- /n --> 组，其中 <!-- n:web3 -->693<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
-| [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->57<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
+| [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->58<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
 | [遗产](https://vnlogos.com/zh/heritage/) | 31 个图包 | 各省份的全彩插画图标和印章，属于付费合集，不在本仓库中 | 商业许可 |
 
 所有合集及其全部 Logo：[docs/gallery.md](../gallery.md)。每个合集怎么画、怎么用：[docs/collections.md](../collections.md)。
@@ -149,7 +149,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- 或者直接用 CDN 上的文件，无需安装 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称（`vcb`、`tcb`、`mbb`）。任何 id 都可以在 [vnlogos.com](https://vnlogos.com/zh/) 上查到，或者运行 `npx vnlogos list`。CLI、所有导入方式和其他平台的用法见 [docs/usage.md](../usage.md)。
@@ -182,7 +182,7 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 ## CDN 和 API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 每个文件都在 jsDelivr 上，可以锁定版本，全部数据在 `…/dist/meta.json`。vnlogos.com 上的 HTTP API 允许任何来源访问，不需要密钥：

@@ -1,4 +1,4 @@
-// The sidebar of an ecosystem's page: every ecosystem as a link to its own page, in three sets, each
+// The sidebar of an ecosystem's page: every ecosystem as a link to its own page, in four sets, each
 // row the parent's logo, the name and how many logos it holds. On a wide screen it stays beside the
 // page and scrolls inside itself; on a narrow one it is one row of chips, scrolled sideways.
 import { useLayoutEffect, useRef } from "react"

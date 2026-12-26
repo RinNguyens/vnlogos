@@ -81,7 +81,7 @@
 <table>
   <tr>
     <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>은행</td>
-    <td align="center" width="20%"><strong><!-- n:brands -->900<!-- /n --></strong><br>브랜드</td>
+    <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>브랜드</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>음식</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>라인 아이콘</td>
     <td align="center" width="20%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>기술 로고</td>
@@ -93,11 +93,11 @@
 | 컬렉션 | 개수 | 내용 | 라이선스 |
 | --- | ---: | --- | --- |
 | [은행](https://vnlogos.com/ko/category/banks/) | <!-- n:banks -->78<!-- /n --> | 워드마크(은행이 공개한 경우 SVG)와 단색 마스크, VietQR용 NAPAS BIN | 각 은행의 상표 |
-| [브랜드](https://vnlogos.com/ko/logos/) | <!-- n:brands -->900<!-- /n --> | 브랜드 색상 위의 512 px 정사각형 타일. <!-- n:categories -->46<!-- /n -->개 카테고리, 색상과 명세서 표기 포함. 베트남 브랜드 <!-- n:vn -->600<!-- /n -->개와 [해외 브랜드](https://vnlogos.com/ko/logos/global/) <!-- n:global -->300<!-- /n -->개 | 각 브랜드의 상표 |
+| [브랜드](https://vnlogos.com/ko/logos/) | <!-- n:brands -->903<!-- /n --> | 브랜드 색상 위의 512 px 정사각형 타일. <!-- n:categories -->47<!-- /n -->개 카테고리, 색상과 명세서 표기 포함. 베트남 브랜드 <!-- n:vn -->603<!-- /n -->개와 [해외 브랜드](https://vnlogos.com/ko/logos/global/) <!-- n:global -->300<!-- /n -->개 | 각 브랜드의 상표 |
 | [음식](https://vnlogos.com/ko/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 아이콘과 음식 이름·고향이 적힌 원형 인장. 지역마다 12개 이상 | MIT, vnlogos를 위해 그림 |
 | [라인 아이콘](https://vnlogos.com/ko/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor`를 쓰는 24 px SVG. 31개 성마다 16개 이상, Tết 세트, 악기 12종. Iconify 세트로도 제공 | MIT, vnlogos를 위해 그림 |
 | [기술 로고](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 컬러 SVG. 대부분은 단색 버전도, <!-- n:dark -->539<!-- /n -->개는 어두운 배경용 버전도 있음. <!-- n:techGroups -->29<!-- /n -->개 그룹, 그중 [Web3](https://vnlogos.com/tech/category/web3/) <!-- n:web3 -->693<!-- /n -->개 | 각 회사나 프로젝트의 상표 |
-| [생태계](https://vnlogos.com/ko/groups/) | <!-- n:groups -->57<!-- /n --> | 한 그룹과 그 아래의 회사 및 브랜드: 베트남 그룹과 은행, 그리고 Google부터 xAI까지의 기술 기업 | 위의 각 로고와 같음 |
+| [생태계](https://vnlogos.com/ko/groups/) | <!-- n:groups -->58<!-- /n --> | 한 그룹과 그 아래의 회사 및 브랜드: 베트남 그룹과 은행, 그리고 Google부터 xAI까지의 기술 기업 | 위의 각 로고와 같음 |
 | [헤리티지](https://vnlogos.com/ko/heritage/) | 31개 팩 | 성별 풀컬러 일러스트 아이콘과 인장. 유료 컬렉션이며 이 저장소에는 없음 | 상업용 라이선스 |
 
 컬렉션별 전체 로고는 [docs/gallery.md](../gallery.md)에, 각 컬렉션을 그리는 방식과 쓰는 법은 [docs/collections.md](../collections.md)에 있습니다.
@@ -149,7 +149,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- 또는 설치 없이 CDN의 파일을 씁니다 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행은 약칭 코드를 씁니다(`vcb`, `tcb`, `mbb`). id는 [vnlogos.com](https://vnlogos.com/ko/)이나 `npx vnlogos list`로 찾을 수 있습니다. CLI, 모든 import 경로, 다른 플랫폼은 [docs/usage.md](../usage.md)를 보세요.
@@ -182,7 +182,7 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 ## CDN과 API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 모든 파일은 버전을 고정해 jsDelivr에서 받을 수 있고, 전체 데이터는 `…/dist/meta.json`에 있습니다. vnlogos.com의 HTTP API는 모든 origin에 열려 있으며 키가 필요 없습니다.

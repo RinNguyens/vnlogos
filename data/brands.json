@@ -10561,5 +10561,45 @@
     "category": "Entertainment",
     "global": true,
     "website": "https://www.pubgmobile.com/"
+  },
+  {
+    "id": "bo-cong-thuong",
+    "name": "Bộ Công Thương",
+    "mark": "BCT",
+    "background": "#FFFFFF",
+    "foreground": "#CE1126",
+    "aliases": [
+      "Ministry of Industry and Trade",
+      "MOIT",
+      "bo cong thuong viet nam"
+    ],
+    "category": "Government",
+    "website": "https://moit.gov.vn"
+  },
+  {
+    "id": "da-thong-bao-bo-cong-thuong",
+    "name": "Đã thông báo Bộ Công Thương",
+    "mark": "TB",
+    "background": "#FFFFFF",
+    "foreground": "#014CAC",
+    "aliases": [
+      "da thong bao thuong mai dien tu",
+      "da thong bao website thuong mai dien tu"
+    ],
+    "category": "Government",
+    "website": "https://online.gov.vn"
+  },
+  {
+    "id": "da-dang-ky-bo-cong-thuong",
+    "name": "Đã đăng ký Bộ Công Thương",
+    "mark": "DK",
+    "background": "#FFFFFF",
+    "foreground": "#D91D25",
+    "aliases": [
+      "da dang ky thuong mai dien tu",
+      "da dang ky website thuong mai dien tu"
+    ],
+    "category": "Government",
+    "website": "https://online.gov.vn"
   }
 ]

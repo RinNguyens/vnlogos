@@ -26,9 +26,11 @@ const artOf = (id: string): Art => {
 /** Under a logo's name: the family it belongs to, a few of its logos stacked, and the way to all of them. */
 export function FamilyChip({ group, current }: { group: Group; current: string }) {
   const t = useT()
+  // An app on a blockchain is not of its family: Uniswap is "on Monad".
+  const word = !group.network ? "Family" : current === parentRef(group) ? "Ecosystem" : t("On", "Trên")
   const ids = groupIds(group).filter((id) => id !== current).slice(0, 5)
   return (
-    <SiteLink to={groupHref(group)} title={t(`Every logo of the ${group.name} family`, `Mọi logo trong gia đình ${group.name}`)}
+    <SiteLink to={groupHref(group)} title={group.network ? t(`Every logo of the ${group.name} ecosystem`, `Mọi logo trong hệ sinh thái ${group.name}`) : t(`Every logo of the ${group.name} family`, `Mọi logo trong gia đình ${group.name}`)}
       className="group/fam inline-flex h-9 max-w-full items-center gap-2.5 rounded-full bg-muted py-1 pr-2 pl-1.5 transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
       <span className="flex flex-none items-center" aria-hidden="true">
         {ids.map((id, i) => {
@@ -41,7 +43,7 @@ export function FamilyChip({ group, current }: { group: Group; current: string }
         })}
       </span>
       <span className="flex min-w-0 items-baseline gap-1.5 text-[13px]">
-        <span className="font-mono text-[10.5px] tracking-[.08em] text-muted-foreground uppercase">Family</span>
+        <span className="font-mono text-[10.5px] tracking-[.08em] text-muted-foreground uppercase">{word}</span>
         <span className="truncate font-medium text-foreground">{group.name}</span>
       </span>
       <span className="flex-none rounded-full bg-card px-1.5 py-0.5 font-mono text-[11px] leading-none text-secondary-foreground">{memberCount(group) + 1}</span>
@@ -87,7 +89,8 @@ const hexOf = (id: string) => memberHex(memberOf(id))
 /** A logo on a circle of radius `r`, at angle `a0` before the circles turn; `dir` is which way and how fast its circle turns. */
 type Node = { id: string; name: string; x: number; y: number; r: number; a0: number; dir: number; size: number; part: number; k: number; art: Art }
 type Part = { full: string; label: string; hex: string; count: number }
-type Layout = { w: number; h: number; cx: number; cy: number; outer: number; inner: number; dots: number; parent: Node; parts: Part[]; nodes: Node[] }
+/** `rings`: the dashed circles inside the outer one. */
+type Layout = { w: number; h: number; cx: number; cy: number; outer: number; rings: number[]; dots: number; parent: Node; parts: Part[]; nodes: Node[] }
 
 const NAME = (f: string) => `600 12.5px ${f}`, SUB = (f: string) => `500 10.5px ${f}`
 const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x))
@@ -103,16 +106,18 @@ function fitText(c: CanvasRenderingContext2D, s: string, max: number) {
 
 /**
  * Circles round the parent, as many logos on the outer one as fit and some on the inner, dashed one,
- * in the order of their businesses, so a family's logos stay side by side.
+ * in the order of their businesses, so a family's logos stay side by side. Past CROWD logos (the 134
+ * apps on Monad) there are four circles. `poster` takes the whole width, for a PNG with every name.
  */
-function layout(g: Group, w: number, names: string[]): Layout {
-  const D = Math.round(Math.min(w, clamp(w * 0.72, 420, 720)))
+const CROWD = 64
+function layout(g: Group, w: number, names: string[], poster = false): Layout {
+  const D = poster ? w : Math.round(Math.min(w, clamp(w * 0.72, 420, 720)))
   const h = D, cx = w / 2, cy = h / 2
   const outer = D * 0.4, inner = D * 0.245, dots = D * 0.19
   const sOuter = Math.round(clamp(D * 0.12, 46, 86)), sInner = Math.round(clamp(D * 0.1, 40, 72))
   const node = (id: string, a0: number, r: number, dir: number, size: number, part: number, k: number): Node =>
     ({ id, name: memberOf(id).e.name, x: cx + Math.cos(a0) * r, y: cy + Math.sin(a0) * r, r, a0, dir, size, part, k, art: artOf(id) })
-  const parent = node(parentRef(g), 0, 0, 0, Math.round(clamp(D * 0.19, 66, 136)), -1, 0)
+  const parent = node(parentRef(g), 0, 0, 0, Math.round(clamp(D * 0.19, 66, poster ? 260 : 136)), -1, 0)
   const parts: Part[] = g.sections.map((s, i) => ({ full: names[i], label: names[i].split(" · ")[0], hex: hexOf(s.members[0]), count: s.members.length }))
   const nodes: Node[] = []
   // Every logo in turn round the circle, a business's logos together with a little room between
@@ -120,6 +125,19 @@ function layout(g: Group, w: number, names: string[]): Layout {
   // A big family (Google's 38) puts every other logo on the inner circle instead, and the tiles
   // shrink to the room between neighbours on their circle, so none overlap.
   const order = g.sections.flatMap((s, i) => s.members.map((id, j) => ({ id, part: i, first: j === 0 })))
+  if (order.length > CROWD) {
+    const radii = [0.462, 0.386, 0.31, 0.234].map((k) => k * D), turn = [1, -1.15, 1.3, -1.45]
+    const total = radii.reduce((x, y) => x + y, 0), pitch = (total * Math.PI * 2) / order.length
+    const size = Math.round(poster ? Math.min(pitch * 0.62, D * 0.04) : Math.min(sOuter, pitch * 0.84))
+    // Each logo goes to the circle furthest behind its share of the room, then every circle is spaced evenly.
+    const on: (typeof order[number] & { k: number })[][] = radii.map(() => [])
+    order.forEach((m, k) => {
+      const owed = radii.map((r, i) => ((k + 1) * r) / total - on[i].length)
+      on[owed.indexOf(Math.max(...owed))].push({ ...m, k })
+    })
+    on.forEach((list, i) => list.forEach((m, j) => nodes.push(node(m.id, -Math.PI / 2 + ((j + 0.5) / list.length) * Math.PI * 2, radii[i], turn[i], size, m.part, m.k))))
+    return { w, h, cx, cy, outer: radii[0], rings: radii.slice(1), dots: D * 0.155, parent, parts, nodes }
+  }
   const gap = 0.35, unit = (Math.PI * 2) / (order.length + gap * g.sections.length)
   const step = order.length > 24 ? 2 : 3
   const fitOuter = Math.round(Math.min(sOuter, unit * outer * (step === 2 ? 2 : 1) * 0.86))
@@ -131,7 +149,7 @@ function layout(g: Group, w: number, names: string[]): Layout {
     nodes.push(node(m.id, a, r, onInner ? -1.35 : 1, onInner ? fitInner : fitOuter, m.part, i))
     a += unit
   })
-  return { w, h, cx, cy, outer, inner, dots, parent, parts, nodes }
+  return { w, h, cx, cy, outer, rings: [inner], dots, parent, parts, nodes }
 }
 
 /** How lit each piece is, from -1 (faded) through 0 to 1 (lit), eased toward where it is going. */
@@ -162,7 +180,7 @@ function draw(c: CanvasRenderingContext2D, L: Layout, imgs: Map<string, HTMLImag
     c.beginPath(); c.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * easeOut(g)); c.stroke(); c.restore()
   }
   circle(L.outer, clamp01(p / 0.55), [], 1.2, 1)
-  circle(L.inner, clamp01((p - 0.08) / 0.55), [5, 6], 1.2, 1)
+  for (const r of L.rings) circle(r, clamp01((p - 0.08) / 0.55), [5, 6], 1.2, 1)
   circle(L.dots, clamp01((p - 0.16) / 0.55), [0.1, 9], 3, col.dark ? 0.9 : 0.75)
 
   // What is lit: a logo, a whole business from the key, or the parent.
@@ -210,7 +228,7 @@ function draw(c: CanvasRenderingContext2D, L: Layout, imgs: Map<string, HTMLImag
     c.textAlign = "center"; c.textBaseline = "top"; c.lineJoin = "round"; c.lineWidth = 4; c.strokeStyle = rgba(col.card, 0.9)
     for (const n of [parent, ...nodes]) {
       c.font = NAME(col.sans); c.fillStyle = rgba(col.fg)
-      const name = fitText(c, n.name, n === parent ? 180 : 130), y = n.y + n.size / 2 + 10
+      const name = fitText(c, n.name, n === parent ? 180 : L.nodes.length > CROWD ? 104 : 130), y = n.y + n.size / 2 + 10
       c.strokeText(name, n.x, y); c.fillText(name, n.x, y)
       if (n === parent) { c.font = `500 10.5px ${col.mono}`; c.fillStyle = rgba(col.muted); c.strokeText(f.caption, n.x, y + 17); c.fillText(f.caption, n.x, y + 17) }
     }
@@ -338,9 +356,11 @@ export function EcosystemMap({ group, onReady, className }: { group: Group; onRe
 
   // The PNG: every name written under its logo, and a footer with the family and where it lives.
   const png = useCallback(async () => {
-    const s = S.current, c = cv.current, lay = s.L
-    if (!c || !lay) return null
-    const foot = 48, k = 2, col = palette(c)
+    const s = S.current, c = cv.current
+    if (!c || !s.L) return null
+    // A crowded map has no room for names at the page's size: its picture is laid out anew, larger.
+    const lay = s.L.nodes.length > CROWD ? layout(group, 1800, s.partNames, true) : s.L
+    const foot = 48, k = lay === s.L ? 2 : 1.5, col = palette(c)
     const out = document.createElement("canvas")
     out.width = lay.w * k; out.height = (lay.h + 24 + foot) * k
     const ctx = out.getContext("2d")!

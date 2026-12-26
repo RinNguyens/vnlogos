@@ -88,7 +88,7 @@
 </details>
 
 <details>
-<summary><b>Brands · Thương hiệu (900)</b></summary>
+<summary><b>Brands · Thương hiệu (903)</b></summary>
 
 **Convenience**
 
@@ -273,6 +273,10 @@
 **Education**
 
 <img src="../logos/brands/apollo-english.png" width="36" height="36" alt="Apollo English" title="Apollo English (apollo-english)"> <img src="../logos/brands/prep.png" width="36" height="36" alt="PREP" title="PREP (prep)"> <img src="../logos/brands/vuihoc.png" width="36" height="36" alt="VUIHOC" title="VUIHOC (vuihoc)"> <img src="../logos/brands/vinschool.png" width="36" height="36" alt="Vinschool" title="Vinschool (vinschool)"> <img src="../logos/brands/fpt-polytechnic.png" width="36" height="36" alt="FPT Polytechnic" title="FPT Polytechnic (fpt-polytechnic)">
+
+**Government**
+
+<img src="../logos/brands/bo-cong-thuong.png" width="36" height="36" alt="Bộ Công Thương" title="Bộ Công Thương (bo-cong-thuong)"> <img src="../logos/brands/da-thong-bao-bo-cong-thuong.png" width="36" height="36" alt="Đã thông báo Bộ Công Thương" title="Đã thông báo Bộ Công Thương (da-thong-bao-bo-cong-thuong)"> <img src="../logos/brands/da-dang-ky-bo-cong-thuong.png" width="36" height="36" alt="Đã đăng ký Bộ Công Thương" title="Đã đăng ký Bộ Công Thương (da-dang-ky-bo-cong-thuong)">
 
 </details>
 

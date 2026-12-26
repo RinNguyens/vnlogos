@@ -117,7 +117,7 @@ Each entry has its groups (`techCategories` names them), aliases, the brand colo
 
 ## Ecosystems · Hệ sinh thái
 
-An ecosystem is a group with the companies and brands it owns: <!-- n:groups -->57<!-- /n --> of them, Vietnamese groups and banks (Vingroup, Masan, Viettel…) and tech companies (Google, Microsoft, xAI…). Browse them at [vnlogos.com/groups](https://vnlogos.com/groups/); a logo's page links to the ecosystem it belongs to.
+An ecosystem is a group with the companies and brands it owns: <!-- n:groups -->58<!-- /n --> of them, Vietnamese groups and banks (Vingroup, Masan, Viettel…) and tech companies (Google, Microsoft, xAI…). A blockchain’s ecosystem (`"network": true`) is the independent apps that run on it, not companies it owns: [Monad](https://vnlogos.com/tech/group/monad/) and the 134 apps of its App Hub. Browse them at [vnlogos.com/groups](https://vnlogos.com/groups/); a logo's page links to the ecosystem it belongs to.
 
 In the package they are the `groups` of `vnlogos/meta.json`. A member is a brand or bank id, or `tech:<id>` for a tech logo:
 

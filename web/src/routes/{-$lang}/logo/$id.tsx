@@ -22,7 +22,7 @@ import {
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, wordmarkOf, REGION, REGION_LONG, REPO, SITE, catHref, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
+  BADGES, CDN, wordmarkOf, REGION, REGION_LONG, REPO, SITE, catHref, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { fileText, saveFile } from "@/lib/actions"
@@ -115,7 +115,8 @@ function descOf(lang: Lang, f: Found) {
     : tr(lang, `${tile}: a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.`)
   const cut = !cuts(f) ? "" : t(" Take the background out on this page for a PNG with a clear ground.", " Tách nền ngay trên trang để lấy PNG nền trong.")
   const word = e.wordmark ? t(" The full logo with the name is here too, as an SVG wordmark.", " Có cả logo chữ đầy đủ tên, dạng SVG.") : ""
-  return lede + word + cut
+  const badge = !BADGES.has(e.id) ? "" : t(" Only a site or app whose filing online.gov.vn has confirmed may show this badge, linked to its own page there.", " Chỉ website hoặc ứng dụng đã được online.gov.vn xác nhận hồ sơ mới được gắn huy hiệu này, kèm liên kết tới trang xác nhận của chính mình.")
+  return lede + badge + word + cut
 }
 
 export const Route = createFileRoute("/{-$lang}/logo/$id")({

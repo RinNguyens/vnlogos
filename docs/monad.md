@@ -153,4 +153,10 @@ Monad và các ứng dụng trong App Hub của Monad ngày 26/12/2026. 70 logo 
 
 LFJ, Lumiterra, Valor Quest, MemeTok, Ember Protocol and Staking with Synergy: their logos are painted or 3D pictures, published only as small images, and can’t be redrawn exactly.
 
+## On the site · Trên vnlogos.com
+
+The 134 apps are the ecosystem [vnlogos.com/tech/group/monad](https://vnlogos.com/tech/group/monad/), from the `monad` group in `data/groups.json`. Each app is listed once, under the first category the App Hub gives it. Close categories share a section: leverage trading is with trading; liquid staking with staking; agents, data, robotics and analytics are "AI and data"; entertainment, collectibles and social are together, as are payments and privacy.
+
+134 ứng dụng này là hệ sinh thái Monad trên site. Mỗi ứng dụng xếp một lần, theo nhóm đầu tiên mà App Hub đặt cho nó; các nhóm gần nhau được gộp chung một mảng.
+
 Id notes: `crystal`, `relay`, `capricorn`, `overtake`, `magma-finance` and `doppler-finance` are other projects, so these are `crystal-exchange`, `relay-link`, `capricorn-exchange`, `overtake-games`, `magma-staking` and `doppler-protocol`.

@@ -81,7 +81,7 @@
 <table>
   <tr>
     <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>銀行</td>
-    <td align="center" width="20%"><strong><!-- n:brands -->900<!-- /n --></strong><br>ブランド</td>
+    <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>ブランド</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>料理</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>ラインアイコン</td>
     <td align="center" width="20%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>テックロゴ</td>
@@ -93,11 +93,11 @@
 | コレクション | 数 | 内容 | ライセンス |
 | --- | ---: | --- | --- |
 | [銀行](https://vnlogos.com/ja/category/banks/) | <!-- n:banks -->78<!-- /n --> | ワードマーク(銀行が公開していれば SVG)と単色マスク、VietQR 用の NAPAS BIN | 各銀行の商標 |
-| [ブランド](https://vnlogos.com/ja/logos/) | <!-- n:brands -->900<!-- /n --> | ブランドカラーの 512 px 正方形タイル。<!-- n:categories -->46<!-- /n -->のカテゴリに分け、色と明細での表記付き。ベトナムのブランド<!-- n:vn -->600<!-- /n -->件と、[海外ブランド](https://vnlogos.com/ja/logos/global/)<!-- n:global -->300<!-- /n -->件 | 各ブランドの商標 |
+| [ブランド](https://vnlogos.com/ja/logos/) | <!-- n:brands -->903<!-- /n --> | ブランドカラーの 512 px 正方形タイル。<!-- n:categories -->47<!-- /n -->のカテゴリに分け、色と明細での表記付き。ベトナムのブランド<!-- n:vn -->603<!-- /n -->件と、[海外ブランド](https://vnlogos.com/ja/logos/global/)<!-- n:global -->300<!-- /n -->件 | 各ブランドの商標 |
 | [料理](https://vnlogos.com/ja/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG アイコンと、料理名と発祥の地を入れた丸い印。各地方12品以上 | MIT、vnlogos のために描いたもの |
 | [ラインアイコン](https://vnlogos.com/ja/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` の 24 px SVG。31省それぞれに16点以上、Tết のセット、楽器12点。Iconify セットもあります | MIT、vnlogos のために描いたもの |
 | [テックロゴ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | カラーの SVG。多くは単色版、<!-- n:dark -->539<!-- /n -->件はダーク背景用もあります。<!-- n:techGroups -->29<!-- /n -->グループ、うち [Web3](https://vnlogos.com/tech/category/web3/) が<!-- n:web3 -->693<!-- /n -->件 | 各企業・プロジェクトの商標 |
-| [エコシステム](https://vnlogos.com/ja/groups/) | <!-- n:groups -->57<!-- /n --> | 1つのグループと、その傘下の企業やブランド。ベトナムの企業グループと銀行、Google から xAI までのテック企業 | 上の各ロゴに準じる |
+| [エコシステム](https://vnlogos.com/ja/groups/) | <!-- n:groups -->58<!-- /n --> | 1つのグループと、その傘下の企業やブランド。ベトナムの企業グループと銀行、Google から xAI までのテック企業 | 上の各ロゴに準じる |
 | [ヘリテージ](https://vnlogos.com/ja/heritage/) | 31パック | 各省のフルカラーのイラストアイコンと印。有料コレクションで、このリポジトリには含まれません | 商用ライセンス |
 
 全コレクションとそのロゴの一覧は [docs/gallery.md](../gallery.md)、それぞれの描き方と使い方は [docs/collections.md](../collections.md) にあります。
@@ -149,7 +149,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- または CDN のファイルを使う。インストール不要 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行は短いコードを使います(`vcb`、`tcb`、`mbb`)。id は [vnlogos.com](https://vnlogos.com/ja/) か `npx vnlogos list` で調べられます。CLI、すべての import、ほかのプラットフォームについては [docs/usage.md](../usage.md) を見てください。
@@ -182,7 +182,7 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 ## CDN と API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="20" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/banks/vcb.svg" height="20" alt="Vietcombank">
 ```
 
 すべてのファイルはバージョンを固定して jsDelivr から使え、データは `…/dist/meta.json` にまとまっています。vnlogos.com の HTTP API はどのオリジンからでも呼べて、キーも要りません。
