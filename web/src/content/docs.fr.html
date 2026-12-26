@@ -239,10 +239,11 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <h2 id="react">Utilitaires React</h2>
     <p>Si vous préférez ne pas copier de composants, le paquet en a deux qui chargent les fichiers depuis un dossier. Copiez les fichiers une fois, puis faites pointer le provider vers ce dossier.</p>
     <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
-    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BrandLogo, BankLogo, LogoProvider } from "vnlogos/react";
 
 &lt;LogoProvider baseUrl="/logos"&gt;
   &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BrandLogo brand="honda" height={24} /&gt;
   &lt;BankLogo bank="vcb" height={24} /&gt;
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
@@ -258,19 +259,21 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <p>Les mêmes composants sont livrés pour Vue 3 et Svelte 5, avec les mêmes props. Ils chargent les fichiers depuis un dossier, comme ceux de React.</p>
     <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
 app.use(vnlogos, { baseUrl: "/logos" });</pre>
-    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
 
 &lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BrandLogo brand="honda" :height="24" /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" :size="32" /&gt;
 &lt;TechLogo tech="python" :size="32" /&gt;</pre>
     <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
-  import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
+  import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
   setLogoBaseUrl("/logos"); // once, e.g. in +layout.svelte
 &lt;/script&gt;
 
 &lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BrandLogo brand="honda" height={24} /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" size={32} /&gt;

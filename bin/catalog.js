@@ -63,7 +63,7 @@ export function hasFile({ kind, e }) {
 
 /** Every file of an entry: its path in the package and a jsDelivr URL pinned to this version. */
 export function files({ kind, e }) {
-  const list = kind === "brand" || kind === "line" ? (e.logo ? [["logo", e.logo]] : []) : Object.entries(e.logos || {});
+  const list = kind === "brand" || kind === "line" ? [...(e.logo ? [["logo", e.logo]] : []), ...(e.wordmark ? [["wordmark", e.wordmark]] : [])] : Object.entries(e.logos || {});
   return list.map(([variant, f]) => ({
     variant,
     path: `logos/${f.file}`,
@@ -77,7 +77,7 @@ export function files({ kind, e }) {
 /** One entry as plain data for --json: what `info` shows, without colour codes. */
 export function record(hit, full) {
   const { kind, e } = hit;
-  const { logo, logos, ...fields } = e;
+  const { logo, logos, wordmark, ...fields } = e;
   const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
   const base = full ? { kind, ...fields } : {
     kind, id: e.id, name: e.name,

@@ -3,6 +3,7 @@
 // many for the Workers plan's file limit, so they are written into 32 packs, svg/_/<key>.bin, in the format of
 // the share cards' packs (og-packs.js), and the Worker answers a file from its pack. The addresses are
 // the ones the single files had: the site, the Figma plugin and the Framer plugin all fetch them.
+// The brand wordmarks, /svg/brands/<id>-wordmark.svg (logos/brands/ in the package), are in the packs too.
 // The tech logos in /svg/tech/ are not packed: the pages show them as pictures, many at a time, so they
 // stay plain static files that skip the Worker (run_worker_first in wrangler.jsonc).
 

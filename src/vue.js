@@ -103,6 +103,38 @@ export const BrandTile = /* @__PURE__ */ defineComponent({
 });
 
 /**
+ * A brand's full logo with its name (`brand.wordmark`) at a fixed height. A brand without one
+ * shows its square tile; when the file fails to load, its name.
+ * <BrandLogo brand="honda" :height="24" />
+ */
+export const BrandLogo = /* @__PURE__ */ defineComponent({
+  name: "BrandLogo",
+  props: { brand: { type: [String, Object], required: true }, height: { type: Number, default: 24 }, width: Number, alt: String, ...common },
+  setup(props) {
+    const base = useBase(props);
+    const failed = ref(null);
+    return () => {
+      const entry = resolve(props.brand, drawBrand);
+      if (!entry) return null;
+      const height = props.height;
+      const url = props.src || logoUrl(entry, base(), "wordmark");
+      if (!url || failed.value === url) {
+        return h("span", { style: { fontWeight: 700, fontSize: px(Math.round(height * 0.7)), lineHeight: px(height) } }, entry.name);
+      }
+      const tile = !props.src && !entry.wordmark;
+      return h("img", {
+        src: url,
+        alt: props.alt ?? entry.name,
+        height,
+        draggable: "false",
+        onError: () => (failed.value = url),
+        style: { height: px(height), width: props.width ? px(props.width) : tile ? px(height) : "auto", display: "inline-block" },
+      });
+    };
+  },
+});
+
+/**
  * Bank wordmark at a fixed height. `variant="mono"` draws it in one colour (the text
  * colour, or `color`) through the bank's mask file. Banks without a logo file show the name.
  * `variant="round"` draws the round icon, `height` × `height`.

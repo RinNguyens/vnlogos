@@ -62,14 +62,14 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 
 On GitHub, the [vnlogos check action](../action/README.md) runs `check` on every pull request and comments when it ships an outdated bank or brand logo: `uses: RinNguyens/vnlogos/action@main`.
 
-Brand components draw a square tile (`size`, `radius`); bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. `variant="round"` draws a bank's or a tech logo's round icon, and tech logos also take `variant="mono"` and `variant="dark"`; a version that is missing falls back to the colour one. Other props go to the `<img>`.
+Brand components draw a square tile (`size`, `radius`), and with `variant="wordmark"` the full logo with the name, `size` high, for the brands that have one; bank components draw the wordmark at a fixed `height`, in colour or, with `variant="mono"`, in one `tint`. `variant="round"` draws a bank's or a tech logo's round icon, and tech logos also take `variant="mono"` and `variant="dark"`; a version that is missing falls back to the colour one. Other props go to the `<img>`.
 
 ## Package
 
 | Import | Gives you |
 | --- | --- |
 | `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `tech`, `techCategories`, `getBrand`, `getBank`, `getDish`, `getLine`, `getTech`, `matchBrand`, `logoUrl`, `tokens` |
-| `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<LogoProvider>`, and `<BankMarquee>`, a strip of bank logos that slides sideways (React only for now) |
+| `vnlogos/react` | `<BrandTile>`, `<BrandLogo>` (the full logo with the name, or the tile when a brand has none), `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<LogoProvider>`, and `<BankMarquee>`, a strip of bank logos that slides sideways (React only for now) |
 | `vnlogos/vue` | The same components for Vue 3, plus `app.use(vnlogos, { baseUrl })` |
 | `vnlogos/svelte` | The same components for Svelte 5, plus `setLogoBaseUrl()` |
 | `vnlogos/{brands,banks,dishes,lines,tech}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |

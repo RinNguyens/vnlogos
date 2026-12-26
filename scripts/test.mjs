@@ -35,7 +35,7 @@ assert.deepEqual(cjs.techCategories, esm.techCategories);
 assert.ok(esm.tech.every((l) => l.logos.icon && l.categories.every((c) => esm.techCategories.some((k) => k.slug === c))), "every tech logo has a colour file and known groups");
 
 const files = [
-  ...esm.brands.map((b) => b.logo),
+  ...esm.brands.flatMap((b) => [b.logo, b.wordmark]),
   ...esm.banks.flatMap((b) => Object.values(b.logos)),
   ...esm.dishes.flatMap((d) => Object.values(d.logos)),
   ...esm.lines.map((l) => l.logo),
@@ -56,6 +56,30 @@ assert.ok(inline.lineKhueVanCac.startsWith("data:image/svg+xml;base64,"));
 assert.ok(inline.lineBunBoHue && inline.dishBunBoHue, "a line icon and a dish may share an id");
 assert.ok(inline.techPython.startsWith("data:image/svg+xml;base64,") && inline.techPythonMono);
 assert.ok(inline.techGolang && inline.brandGo, "Go the language is golang; go is GO! the supermarket");
+
+// Brand wordmarks: the same bytes as their source in extra/logos/, an SVG at least 1.6 times wider than
+// high, reachable from the package, the CLI's components and logoUrl; a brand without one falls back to its tile.
+{
+  const { checkWordmarks } = await import(pathToFileURL(join(pkgDir, "scripts/brand-wordmarks.mjs")).href);
+  assert.deepEqual(checkWordmarks(), [], "run node scripts/brand-wordmarks.mjs");
+  const { skip, reasons } = JSON.parse(readFileSync(join(pkgDir, "extra/wordmarks.json"), "utf8"));
+  assert.deepEqual(Object.keys(skip), Object.keys(reasons), "every reason for leaving a wordmark out is explained");
+  for (const id of Object.values(skip).flat()) assert.ok(esm.getBrand(id) && !esm.getBrand(id).wordmark, `extra/wordmarks.json: ${id}`);
+  const words = esm.brands.filter((b) => b.wordmark);
+  assert.ok(words.length >= 542, "brand wordmarks");
+  for (const { id, wordmark: w } of words) assert.ok(w.format === "svg" && w.file === `brands/${id}-wordmark.svg` && w.width / w.height >= 1.59, `${id}: wordmark`);
+  assert.ok(inline.brandHondaWordmark.startsWith("data:image/svg+xml;base64,"));
+  assert.equal(esm.logoUrl(esm.getBrand("honda"), "/x", "wordmark"), "/x/brands/honda-wordmark.svg");
+  assert.equal(esm.logoUrl(esm.getBrand("honda"), "/x"), "/x/brands/honda.png");
+  assert.equal(esm.logoUrl(esm.getBrand("nike"), "/x", "wordmark"), "/x/brands/nike.png");
+  const { componentSource, vueSource, svelteSource } = await import(pathToFileURL(join(pkgDir, "bin/component.js")).href);
+  for (const make of [(e) => componentSource(e, "brand", join(pkgDir, "logos")), (e) => vueSource(e, "brand", join(pkgDir, "logos")), (e) => svelteSource(e, "brand", join(pkgDir, "logos"))]) {
+    const honda = make(esm.getBrand("honda")), nike = make(esm.getBrand("nike"));
+    assert.ok(honda.includes(inline.brandHondaWordmark) && /variant\?: "tile" \| "wordmark"/.test(honda), "a component carries its wordmark");
+    assert.ok(!/wordmark|variant/.test(nike), "a component without a wordmark does not mention one");
+  }
+  console.log(`ok · ${words.length} brand wordmarks`);
+}
 
 // Tech SVGs carry no script, no outside file and no raster: they can be linked or inlined anywhere.
 for (const l of esm.tech) for (const f of Object.values(l.logos)) {
@@ -114,7 +138,7 @@ for (const mod of [esm, cjs]) {
     const target = pkg.exports[sub];
     for (const file of Object.values(target)) assert.ok(existsSync(join(pkgDir, file)), `${sub} → ${file}`);
   }
-  const names = ["LogoProvider", "BrandTile", "BankLogo", "DishLogo", "LineIcon", "TechLogo"];
+  const names = ["LogoProvider", "BrandTile", "BrandLogo", "BankLogo", "DishLogo", "LineIcon", "TechLogo"];
   // React-only so far.
   assert.ok(readFileSync(join(pkgDir, "dist/react.js"), "utf8").includes("export function BankMarquee("), "react BankMarquee");
   assert.ok(readFileSync(join(pkgDir, "dist/react.d.ts"), "utf8").includes("export declare function BankMarquee("), "react BankMarquee types");
@@ -169,7 +193,7 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
 // nothing for an id that is not in that list.
 {
   const draw = await import(pathToFileURL(join(pkgDir, "dist/draw.js")).href);
-  const variants = ["icon", "seal", "mono", "round", "dark", "color", "other"];
+  const variants = ["icon", "seal", "mono", "round", "dark", "color", "wordmark", "other"];
   const fileFields = ["file", "format", "width", "height"];
   const kinds = [
     ["drawBank", esm.banks, ["name", "color", "oneColour"], true],
@@ -725,7 +749,7 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   const generated = join(pkgDir, "web/src/generated/pages.json");
   const pages = new Set(["", "logos/", "logos/global/", "logos/tech/", ...(existsSync(generated) ? JSON.parse(readFileSync(generated, "utf8")).pages : [])]);
   for (const p of pages) assert.ok(!sandboxed.some((re) => re.test(`/${p}`)), `web/public/_headers: the sandbox policy would cover the page /${p}`);
-  const logoFiles = [...esm.banks.flatMap((b) => Object.values(b.logos)), ...esm.brands.map((b) => b.logo), ...esm.dishes.flatMap((d) => Object.values(d.logos)), ...esm.lines.map((l) => l.logo)].filter(Boolean);
+  const logoFiles = [...esm.banks.flatMap((b) => Object.values(b.logos)), ...esm.brands.flatMap((b) => [b.logo, b.wordmark]), ...esm.dishes.flatMap((d) => Object.values(d.logos)), ...esm.lines.map((l) => l.logo)].filter(Boolean);
   for (const f of logoFiles) assert.ok(sandboxed.some((re) => re.test(`/logos/${f.file}`)), `web/public/_headers: no sandbox policy for /logos/${f.file}`);
   console.log(`ok · _headers sandbox: ${logoFiles.length} logo files covered, ${pages.size} pages left alone`);
 }

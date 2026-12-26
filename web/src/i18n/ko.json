@@ -1485,6 +1485,8 @@
  "Everything you used to pick up one logo at a time, already in one place.": "로고 하나씩 찾아 모으던 것들이 이미 한곳에 있습니다.",
  "Preview": "미리보기",
  "PNG size": "PNG 크기",
+ "{0} wordmark": "{0} 워드마크",
+ " The full logo with the name is here too, as an SVG wordmark.": " 이름이 들어간 전체 로고도 SVG 워드마크로 제공합니다.",
  "Wordmark": "워드마크",
  "colours, other names and links to the files": "색상, 다른 이름, 파일 링크",
  "Change the size": "크기 변경",

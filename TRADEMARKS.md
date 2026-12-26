@@ -5,7 +5,7 @@
 | Folder | What it is | Rights |
 |---|---|---|
 | `logos/banks/` | Bank logos | Trademark and copyright of each bank. No licence is granted. |
-| `logos/brands/` | Merchant brand tiles | Trademark and copyright of each brand. No licence is granted. |
+| `logos/brands/` | Merchant brand tiles and wordmarks | Trademark and copyright of each brand. No licence is granted. |
 | `extra/logos/` | Vector sources of company logos | Trademark and copyright of each company. No licence is granted. |
 | `logos/tech/` | Tech logos: programming languages, frameworks, cloud and dev tools, software companies | Trademark of each company or project. No licence is granted. |
 | `logos/dishes/` | Dish icons and seals | Original artwork drawn for vnlogos. MIT, with the code. |
