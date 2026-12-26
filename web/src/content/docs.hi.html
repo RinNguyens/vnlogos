@@ -234,7 +234,7 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>ईमेल, canvas या PDF के काम के लिए इसके बजाय <code>data:</code> URI import करें। हर लोगो अपना अलग module है, इसलिए bundler सिर्फ़ वही रखता है जो आप import करते हैं।</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note"><code>vnlogos/inline</code> से <code>import *</code> न करें: इससे हर लोगो फ़ाइल आ जाती है, टेक लोगो समेत, लगभग 63 MB।</div>
+    <div class="note"><code>vnlogos/inline</code> से <code>import *</code> न करें: इससे हर लोगो फ़ाइल आ जाती है, टेक लोगो समेत, लगभग 49 MB।</div>
 
     <h2 id="react">React हेल्पर</h2>
     <p>अगर आप कंपोनेंट कॉपी नहीं करना चाहते, तो पैकेज में दो कंपोनेंट हैं जो किसी फ़ोल्डर से फ़ाइलें लोड करते हैं। फ़ाइलें एक बार कॉपी करें, फिर provider को उस फ़ोल्डर की ओर इंगित करें।</p>

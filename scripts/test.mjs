@@ -45,16 +45,23 @@ for (const f of files) assert.ok(existsSync(join(pkgDir, "logos", f.file)), `mis
 assert.equal(files.length, Object.keys(inline).length, "one inline export per logo file");
 
 assert.ok(inline.brandGs25.startsWith("data:image/png;base64,"));
-assert.ok(inline.bankVcb.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.bankVcb.startsWith("data:image/svg+xml,%3Csvg"));
 assert.ok(inline.bankScb.startsWith("data:image/png;base64,"));
-assert.ok(inline.bankAcb.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.bankAcb.startsWith("data:image/svg+xml,%3Csvg"));
 assert.ok(inline.bankHsbcMono);
 assert.ok(inline.brand7Eleven);
-assert.ok(inline.dishPhoBo.startsWith("data:image/svg+xml;base64,"));
-assert.ok(inline.dishBunBoHueSeal.startsWith("data:image/svg+xml;base64,"));
-assert.ok(inline.lineKhueVanCac.startsWith("data:image/svg+xml;base64,"));
+assert.ok(inline.dishPhoBo.startsWith("data:image/svg+xml,%3Csvg"));
+assert.ok(inline.dishBunBoHueSeal.startsWith("data:image/svg+xml,%3Csvg"));
+assert.ok(inline.lineKhueVanCac.startsWith("data:image/svg+xml,%3Csvg"));
 assert.ok(inline.lineBunBoHue && inline.dishBunBoHue, "a line icon and a dish may share an id");
-assert.ok(inline.techPython.startsWith("data:image/svg+xml;base64,") && inline.techPythonMono);
+assert.ok(inline.techPython.startsWith("data:image/svg+xml,%3Csvg") && inline.techPythonMono);
+// A URL-encoded SVG holds in url() and in attributes without quotes, and decodes to the file; only the
+// spaces between a path's numbers have become commas.
+for (const [name, uri] of Object.entries(inline)) if (uri.startsWith("data:image/svg")) assert.match(uri, /^data:image\/svg\+xml,[^\s"'()<>#\\]+$/, `inline ${name}`);
+for (const [name, file] of [["bankVcb", "banks/vcb.svg"], ["brandHondaWordmark", "brands/honda-wordmark.svg"], ["techPython", "tech/python.svg"], ["dishPhoBo", "dishes/pho-bo.svg"], ["lineKhueVanCac", "lines/khue-van-cac.svg"]]) {
+  const same = (svg) => svg.replace(/[\s,]+/g, " ");
+  assert.equal(same(decodeURIComponent(inline[name].slice(inline[name].indexOf(",") + 1))), same(readFileSync(join(pkgDir, "logos", file), "utf8")), `inline ${name} is ${file}`);
+}
 assert.ok(inline.techGolang && inline.brandGo, "Go the language is golang; go is GO! the supermarket");
 
 // Brand wordmarks: the same bytes as their source in extra/logos/, an SVG at least 1.6 times wider than
@@ -68,7 +75,7 @@ assert.ok(inline.techGolang && inline.brandGo, "Go the language is golang; go is
   const words = esm.brands.filter((b) => b.wordmark);
   assert.ok(words.length >= 542, "brand wordmarks");
   for (const { id, wordmark: w } of words) assert.ok(w.format === "svg" && w.file === `brands/${id}-wordmark.svg` && w.width / w.height >= 1.59, `${id}: wordmark`);
-  assert.ok(inline.brandHondaWordmark.startsWith("data:image/svg+xml;base64,"));
+  assert.ok(inline.brandHondaWordmark.startsWith("data:image/svg+xml,%3Csvg"));
   assert.equal(esm.logoUrl(esm.getBrand("honda"), "/x", "wordmark"), "/x/brands/honda-wordmark.svg");
   assert.equal(esm.logoUrl(esm.getBrand("honda"), "/x"), "/x/brands/honda.png");
   assert.equal(esm.logoUrl(esm.getBrand("nike"), "/x", "wordmark"), "/x/brands/nike.png");

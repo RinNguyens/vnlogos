@@ -798,11 +798,18 @@ export declare function comboboxKey(
 
 // Inline data URIs: one module per logo so bundlers keep only what is imported.
 const camel = (s) => s.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+// An SVG is URL-encoded, a fifth smaller than base64 and better to gzip. The space between two numbers of
+// a path would take three characters, so it becomes a comma, which draws the same. Quotes and brackets
+// are encoded too: the URI holds in an attribute and in url() with either quote or none.
+const svgUri = (svg) => "data:image/svg+xml," + svg
+  .replace(/ (d|points)="([^"]*)"/g, (_, name, value) => ` ${name}="${value.replace(/(?<=[\d.]) +(?=[\d.])/g, ",")}"`)
+  .replace(/[^A-Za-z0-9\-_.~!*$&+,;:=@/?]+/gu, encodeURIComponent)
+  .replace(/['()]/g, (c) => "%" + c.charCodeAt(0).toString(16));
 const inline = [];
 function emitInline(kind, key, logo) {
   const bytes = readFileSync(join(root, "logos", logo.file));
-  const mime = logo.format === "svg" ? "image/svg+xml" : "image/png";
-  writeFileSync(join(dist, "inline", kind, `${key}.js`), `export default ${JSON.stringify(`data:${mime};base64,${bytes.toString("base64")}`)};\n`);
+  const uri = logo.format === "svg" ? svgUri(bytes.toString("utf8")) : `data:image/png;base64,${bytes.toString("base64")}`;
+  writeFileSync(join(dist, "inline", kind, `${key}.js`), `export default ${JSON.stringify(uri)};\n`);
   inline.push({ name: { brands: "brand", banks: "bank", dishes: "dish", lines: "line", tech: "tech" }[kind] + camel(key), path: `./${kind}/${key}.js` });
 }
 for (const b of brands) {

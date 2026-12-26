@@ -28,6 +28,7 @@ vscode/    the VS Code and Cursor extension
 | `npm run build` | Checks `data/` and `logos/` and writes `dist/`. Fails on a missing file, a bad colour, a duplicate id or a script in an SVG. |
 | `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
 | `pnpm --dir scripts/svg iconify` | After `npm run build`: checks the Iconify set with `@iconify/utils` and draws every icon from it to compare with its SVG (`npm test` runs it too once `pnpm --dir scripts/svg install` is done). |
+| `pnpm --dir scripts/svg png` | Packs the PNGs in `logos/` smaller without changing a pixel; `--check` (run in CI) fails if one is left to pack. |
 | `npm run stickers` | Draws the Telegram stickers (the Tết line icons and a few more, in red on a white halo with a gold edge) into `dist/stickers/telegram/`, with a contact sheet. Needs `pnpm --dir scripts/svg install` once. |
 | `npm run readme` | Rebuilds [the gallery](gallery.md) and the counts in the README, its translations, [collections.md](collections.md) and [native/README.md](../native/README.md): the numbers between `<!-- n:… -->` and `<!-- /n -->`. |
 | `node web/scripts/i18n.mjs` | Counts the website texts each language still lacks; `missing ko` lists them, `check ko` finds stale keys and broken placeholders. |
