@@ -149,7 +149,7 @@ matchBrand("POS GS25 HCM")?.id;     // "gs25"
 
 ```html
 <!-- 或者直接用 CDN 上的文件，无需安装 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称（`vcb`、`tcb`、`mbb`）。任何 id 都可以在 [vnlogos.com](https://vnlogos.com/zh/) 上查到，或者运行 `npx vnlogos list`。CLI、所有导入方式和其他平台的用法见 [docs/usage.md](../usage.md)。
@@ -182,7 +182,7 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 ## CDN 和 API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.13.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 每个文件都在 jsDelivr 上，可以锁定版本，全部数据在 `…/dist/meta.json`。vnlogos.com 上的 HTTP API 允许任何来源访问，不需要密钥：
