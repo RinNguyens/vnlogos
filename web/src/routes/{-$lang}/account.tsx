@@ -165,7 +165,7 @@ function OrdersTab({ orders }: { orders: AccountOrder[] }) {
       const tier = TIERS.find((x) => x.id === items[0]?.tier)
       return items.length && items[0].edition ? items.map((i) => i.name ?? i.edition).join(", ") : t(`Every province · ${tier ? tierName(lang, tier) : ""}`, `Mọi tỉnh · gói ${tier ? tierName(lang, tier) : ""}`)
     }
-    return o.kind === "sponsor" ? t("Sponsor card", "Thẻ tài trợ") : t("Hand-drawn set", "Bộ vẽ riêng")
+    return o.kind === "sponsor" ? t("Sponsor card", "Thẻ tài trợ") : t("Custom set", "Bộ vẽ riêng")
   }
   return (
     <ul className={cn(TRAY, "grid gap-1")}>

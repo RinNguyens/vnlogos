@@ -1,4 +1,4 @@
-// Pricing (#pricing): the library is free, and the hand-drawn Di sản packs are paid once. One plan
+// Pricing (#pricing): the library is free, and the Di sản packs are paid once. One plan
 // for the library, then every tier the Di sản page sells (content/heritage.ts), with its real price.
 // A plan is a white card for its name and price on a tray that lists what is in it.
 import type { ReactNode } from "react"
@@ -73,7 +73,7 @@ export function Pricing() {
   const total = num(ALL + techCount, LOCALE[lang])
   return (
     <Part id="pricing" aria-labelledby="pricing-title">
-      <Head id="pricing-title" title={t("Pricing", "Bảng giá")} lead={t("The library is free. Only the hand-drawn Heritage set is paid, and you buy it once.", "Thư viện miễn phí. Chỉ bộ tranh Di sản là trả phí, mua một lần.")} />
+      <Head id="pricing-title" title={t("Pricing", "Bảng giá")} lead={t("The library is free. Only the Heritage set is paid, and you buy it once.", "Thư viện miễn phí. Chỉ bộ tranh Di sản là trả phí, mua một lần.")} />
       <div className="mt-9 grid gap-4 sm:grid-cols-2 md:mt-3 lg:grid-cols-4">
         <Plan band={t("Open source", "Mã nguồn mở")} name={t("Library", "Thư viện")} sub={t("Every logo and line icon", "Mọi logo và line icon")} price={vnd(0)}
           note={t("MIT license for the code and the data", "Giấy phép MIT cho mã nguồn và dữ liệu")}
@@ -88,7 +88,7 @@ export function Pricing() {
           const one = tier === personalTier
           return (
             <Plan key={tier.id} name={`${t("Heritage", "Di sản")}, ${tierName(lang, tier).toLowerCase()}`}
-              sub={one ? t("Full-colour drawings, province by province", "Tranh màu vẽ tay theo từng vùng")
+              sub={one ? t("Full-colour drawings, province by province", "Tranh màu theo từng vùng")
                 : tier.id === "commercial" ? t("The whole set, for business", "Cả bộ, dùng để kinh doanh")
                 : tier.id === "extended" ? t("The whole set, for goods you sell", "Cả bộ, in lên hàng hoá để bán") : t("The whole set", "Cả bộ")}
               price={vnd(tier.price)}

@@ -266,7 +266,7 @@ function Sponsor() {
                 t(<>Your logo, one line and a direct link to your site<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px" aria-hidden="true" /></>, <>Logo, một dòng giới thiệu và link thẳng tới trang của bạn<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px" aria-hidden="true" /></>),
                 t("Labelled “Sponsor” or “In kind”, the same size as a logo card", "Ghi rõ “Tài trợ” hoặc “Hiện vật”, cùng cỡ với một thẻ logo"),
                 t(`${card.days} full days from the day it goes live`, `${card.days} ngày tính từ ngày thẻ lên`),
-                t(<><b className="font-semibold text-foreground">{card.packs} Di sản packs</b> of your choice to keep: hand-drawn illustrations and seals, Personal licence</>, <><b className="font-semibold text-foreground">{card.packs} bộ Di sản</b> tự chọn, giữ luôn: minh hoạ và con dấu vẽ tay, giấy phép Cá nhân</>),
+                t(<><b className="font-semibold text-foreground">{card.packs} Di sản packs</b> of your choice to keep: illustrations and seals made with AI, Personal licence</>, <><b className="font-semibold text-foreground">{card.packs} bộ Di sản</b> tự chọn, giữ luôn: minh hoạ và con dấu vẽ bằng AI, giấy phép Cá nhân</>),
                 t("A manage page: views and clicks per day, renew in one tap, edit or take the card down any time", "Trang quản lý: lượt xem và lượt bấm từng ngày, gia hạn một chạm, sửa hoặc gỡ thẻ bất cứ lúc nào"),
                 t("A “Sponsor of vnlogos” badge for your site or README, and your logo in the vnlogos README on GitHub", "Huy hiệu “Nhà tài trợ vnlogos” cho web hoặc README của bạn, và logo của bạn trong README vnlogos trên GitHub"),
                 t(<>Your logo in <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-foreground">Getting started</SiteLink> on the Docs, the first command developers copy: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add your-brand</code></>,
@@ -312,8 +312,8 @@ function Sponsor() {
             <h3 className="mt-6 text-[22px] font-bold tracking-[-.5px]">{t("Heritage packs", "Bộ Di sản")}</h3>
             <p className="mt-1 text-[15px] font-semibold">{t("from", "từ")} {vnd(fromPrice)}</p>
             <p className="mt-3 max-w-[40ch] flex-1 text-[14.5px] leading-relaxed text-muted-foreground">
-              {t("Full-colour icons and seals of 31 provinces, drawn by hand. You get files you can use, and the project gets paid. The free line icons are line versions of the same drawings.",
-                "Icon minh hoạ màu và con dấu của 31 tỉnh, thành, vẽ tay. Bạn có file để dùng, dự án có tiền để vẽ tiếp. Bộ line icon miễn phí là bản nét của chính các hình này.")}
+              {t("Full-colour icons and seals of 31 provinces, made with AI. You get files you can use, and the project gets paid. The free line icons are line versions of the same drawings.",
+                "Icon minh hoạ màu và con dấu của 31 tỉnh, thành, vẽ bằng AI. Bạn có file để dùng, dự án có tiền để vẽ tiếp. Bộ line icon miễn phí là bản nét của chính các hình này.")}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <SiteLink to="heritage/" className={PRIMARY}>{t("See the packs", "Xem các gói")} <ArrowRightIcon className={ARROW} aria-hidden="true" /></SiteLink>

@@ -18,8 +18,8 @@ export const Route = createFileRoute("/{-$lang}/tet")({
     const t = tFor(toLang(params.lang))
     return seo({
       lang: toLang(params.lang), path: "tet/",
-      title: t("Tết 2027 icons and patterns, drawn by hand · vnlogos", "Icon, hoạ tiết Tết Đinh Mùi 2027 vẽ tay · vnlogos"),
-      description: t("Hand-drawn Vietnamese Lunar New Year art for Tết 2027 campaigns: 16 illustrated icons, 4 seals in Vietnamese script, 2 seamless patterns. Peach blossom, apricot blossom, bánh chưng, five-fruit trays of the north and south, the goat of the year. With 16 free Tết line icons.", "Bộ tranh Tết Việt vẽ tay cho chiến dịch Tết Đinh Mùi 2027: 16 icon minh hoạ, 4 con dấu chữ Quốc ngữ, 2 hoạ tiết nền lặp liền. Đào Bắc, mai Nam, bánh chưng, bánh tét, mâm ngũ quả hai miền, con dê năm Mùi. Kèm 16 line icon Tết miễn phí."),
+      title: t("Tết 2027 icons and patterns · vnlogos", "Icon, hoạ tiết Tết Đinh Mùi 2027 · vnlogos"),
+      description: t("Vietnamese Lunar New Year art for Tết 2027 campaigns, made with AI: 16 illustrated icons, 4 seals in Vietnamese script, 2 seamless patterns. Peach blossom, apricot blossom, bánh chưng, five-fruit trays of the north and south, the goat of the year. With 16 free Tết line icons.", "Bộ tranh Tết Việt cho chiến dịch Tết Đinh Mùi 2027, vẽ bằng AI: 16 icon minh hoạ, 4 con dấu chữ Quốc ngữ, 2 hoạ tiết nền lặp liền. Đào Bắc, mai Nam, bánh chưng, bánh tét, mâm ngũ quả hai miền, con dê năm Mùi. Kèm 16 line icon Tết miễn phí."),
     })
   },
   component: Tet,
@@ -74,10 +74,10 @@ function Tet() {
   return (
     <main id="main" className={PAGE}>
       <PageTop id="h-tet" label={t("Tết Đinh Mùi 2027 · a special Heritage pack", "Tết Đinh Mùi 2027 · bộ Di sản đặc biệt")}
-        title={t("Vietnamese Tết, drawn by hand for your campaign", "Tranh Tết Việt vẽ tay cho chiến dịch Tết của bạn")}
+        title={t("Vietnamese Tết for your campaign", "Tranh Tết Việt cho chiến dịch Tết của bạn")}
         lead={t(
-          "16 illustrated icons, 4 seals and 2 seamless patterns for Lunar New Year 2027, which falls on 6 February. Made for agencies, hotels, travel, restaurants and shops that want a Tết that looks Vietnamese.",
-          "16 icon minh hoạ, 4 con dấu và 2 hoạ tiết nền cho Tết Đinh Mùi, mùng 1 Tết là 6/2/2027. Dành cho agency, khách sạn, du lịch, quán ăn, cửa hàng muốn một cái Tết trông đúng là Tết Việt.",
+          "16 illustrated icons, 4 seals and 2 seamless patterns for Lunar New Year 2027, which falls on 6 February. Made for agencies, hotels, travel, restaurants and shops that want a Tết that looks Vietnamese. The drawings are made with AI.",
+          "16 icon minh hoạ, 4 con dấu và 2 hoạ tiết nền cho Tết Đinh Mùi, mùng 1 Tết là 6/2/2027. Dành cho agency, khách sạn, du lịch, quán ăn, cửa hàng muốn một cái Tết trông đúng là Tết Việt. Tranh được vẽ bằng AI.",
         )}
         actions={<>
           <a href="#buy" className={PILL_INK}>

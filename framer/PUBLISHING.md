@@ -60,7 +60,7 @@ Logos from Vietnam and the world: banks, brands, tech, dishes, places
 ### Description
 
 > Search 2,000+ logos and icons from vnlogos and add them to your canvas in one click: Vietnamese banks
-> and everyday brands, tech logos (languages, frameworks, dev tools), hand-drawn Vietnamese dishes, and
+> and everyday brands, tech logos (languages, frameworks, dev tools), Vietnamese dishes, and
 > line icons of places and culture in every province.
 >
 > - Type with or without accents: "pho bo", "vcb", "khue van cac", "react".

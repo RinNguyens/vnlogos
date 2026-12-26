@@ -217,7 +217,7 @@ function Done() {
                   <input type="file" accept={ACCEPT} className="sr-only" onChange={(e) => { take(e.target.files?.[0]); e.target.value = "" }} />
                 </label>
                 <p className="text-[12.5px] leading-relaxed text-muted-foreground">
-                  {t("vnlogos redraws it by hand to match the library, so it stays sharp on every page. Your card's time starts when it goes up, not today.",
+                  {t("vnlogos redraws it to match the library, so it stays sharp on every page. Your card's time starts when it goes up, not today.",
                     "vnlogos vẽ lại bằng tay cho đồng bộ với thư viện, để logo luôn sắc nét. Thời gian của thẻ tính từ ngày thẻ lên, không phải hôm nay.")}
                 </p>
               </div>

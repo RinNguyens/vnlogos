@@ -150,8 +150,8 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
     const c = o.commission
     const pkg = COMMISSION.packages.find((p) => p.id === c.package)
     return {
-      title: pkg ? pkg.name[duo(lang)] : t("A hand-drawn set", "Bộ vẽ riêng"),
-      subtitle: t("Drawn by hand for you by Rin", "Rin vẽ tay riêng cho bạn"),
+      title: pkg ? pkg.name[duo(lang)] : t("A custom set", "Bộ vẽ riêng"),
+      subtitle: t("Made for you by Rin, with AI", "Rin làm riêng cho bạn, vẽ bằng AI"),
       back: ["commission/", t("Commission a drawing", "Đặt vẽ riêng")],
       usd: pkg?.usd,
       lines: [
