@@ -13,7 +13,6 @@ data class Brand(
   val category: String,
   /** Spellings banks print: "CIRCLE K", "CIRCLEK". */
   val aliases: List<String>,
-  internal val notWith: List<String>,
   /** The 512 px tile inside the library's assets. */
   val file: String?,
 )

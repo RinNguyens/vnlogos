@@ -33,10 +33,9 @@ npm install vnlogos
 ```
 
 ```tsx
-import { getBrand, matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
 getBrand("phuc-long").background;   // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
@@ -68,7 +67,7 @@ Brand components draw a square tile (`size`, `radius`), and with `variant="wordm
 
 | Import | Gives you |
 | --- | --- |
-| `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `tech`, `techCategories`, `getBrand`, `getBank`, `getDish`, `getLine`, `getTech`, `matchBrand`, `logoUrl`, `tokens` |
+| `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `tech`, `techCategories`, `getBrand`, `getBank`, `getDish`, `getLine`, `getTech`, `logoUrl`, `tokens` |
 | `vnlogos/react` | `<BrandTile>`, `<BrandLogo>` (the full logo with the name, or the tile when a brand has none), `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<LogoProvider>`, and `<BankMarquee>`, a strip of bank logos that slides sideways (React only for now) |
 | `vnlogos/vue` | The same components for Vue 3, plus `app.use(vnlogos, { baseUrl })` |
 | `vnlogos/svelte` | The same components for Svelte 5, plus `setLogoBaseUrl()` |
@@ -79,16 +78,6 @@ Brand components draw a square tile (`size`, `radius`), and with `variant="wordm
 | `vnlogos/iconify` | The line icons as an Iconify icon set, prefix `vnlogos-lines` (also at `vnlogos/iconify/vnlogos-lines.json`) |
 
 ESM, CommonJS and TypeScript types, Node 18+. React, Vue and Svelte are optional peers; the Svelte components ship as `.svelte` files your app compiles. Import single modules from `vnlogos/inline`: all of it together is about 49 MB.
-
-**Statement matching.** `matchBrand()` finds the brand in a merchant name as banks print it, ignoring accents and case. Names and aliases must appear as whole words, the earliest match wins, then the longest.
-
-```ts
-matchBrand("MINISTOP Q.3")?.id;        // "ministop"
-matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
-matchBrand("Corner shop");             // undefined
-```
-
-Not in JavaScript? The same matcher answers over HTTP, CORS open, no key, up to 50 `q` at once: `curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"` returns the brand, its colours, the logo URL and its page.
 
 **Components that load files.** `npx vnlogos copy public/logos`, then wrap the app in `<LogoProvider baseUrl="/logos">` (Vue: `app.use(vnlogos, { baseUrl: "/logos" })`; Svelte: `setLogoBaseUrl("/logos")` in your root layout). `BrandTile` falls back to the brand's letters on its colour, `BankLogo` to the bank's name, and every component also takes `src` for an imported URL or data URI.
 
@@ -107,7 +96,6 @@ BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
 TechLogo("github", variant: .mono, color: .white)
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"
 ```
 
 ```kotlin
@@ -119,7 +107,6 @@ BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
 TechLogo("python", size = 32.dp)
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"
 ```
 
 iOS 15, macOS 12, tvOS 15, watchOS 8 and visionOS 1; Android minSdk 21. Details in [native/README.md](../native/README.md).
@@ -130,11 +117,7 @@ iOS 15, macOS 12, tvOS 15, watchOS 8 and visionOS 1; Android minSdk 21. Details 
 file, works offline and has no dependencies.
 
 ```python
-from vnlogos import get_bank, get_tech, logo_url, match_brand
-
-brand = match_brand("POS GS25 HCM")
-if brand:
-    print(brand["id"])  # gs25
+from vnlogos import get_bank, get_tech, logo_url
 
 print(logo_url(get_bank("hsbc"), variant="mono"))  # /logos/banks/hsbc-mono.svg
 print(logo_url(get_tech("python")))  # /logos/tech/python.svg

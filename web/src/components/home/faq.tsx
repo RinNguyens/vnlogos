@@ -27,8 +27,8 @@ function faq(t: T): [string, ReactNode][] {
         <>Chạy <C>npx vnlogos add vcb highlands pho-bo</C>. Lệnh này ghi component React, Vue hoặc Svelte vào dự án, logo nằm sẵn trong file. <L to="docs/">Tài liệu</L> có cả gói npm, CDN và các cách khác.</>)],
     [t("Can my coding agent use it?", "Coding agent dùng được không?"),
       <>
-        {t("vnlogos is also an MCP server. Claude Code, Cursor, Copilot, Codex and Windsurf search the library, add a logo as a component and match statement lines on their own, on your machine and offline. Chat apps like ChatGPT and Grok do not run a local server, so they read the index at vnlogos.com/llms.txt instead.",
-          "vnlogos cũng là một MCP server. Claude Code, Cursor, Copilot, Codex và Windsurf tự tìm trong thư viện, thêm logo thành component và khớp dòng sao kê, ngay trên máy bạn và không cần mạng. Các app chat như ChatGPT, Grok không chạy server cục bộ, nên đọc bản mục lục ở vnlogos.com/llms.txt.")}{" "}
+        {t("vnlogos is also an MCP server. Claude Code, Cursor, Copilot, Codex and Windsurf search the library and add a logo as a component on their own, on your machine and offline. Chat apps like ChatGPT and Grok do not run a local server, so they read the index at vnlogos.com/llms.txt instead.",
+          "vnlogos cũng là một MCP server. Claude Code, Cursor, Copilot, Codex và Windsurf tự tìm trong thư viện và thêm logo thành component, ngay trên máy bạn và không cần mạng. Các app chat như ChatGPT, Grok không chạy server cục bộ, nên đọc bản mục lục ở vnlogos.com/llms.txt.")}{" "}
         {t(<>In Claude Code, run <C>claude mcp add vnlogos -- npx -y vnlogos mcp</C> once; the <L to="docs/#mcp">docs</L> have the setup for the other editors, and the <L to="skills/">Agent Skills</L> teach an agent to draw Vietnam right.</>,
           <>Với Claude Code, chạy <C>claude mcp add vnlogos -- npx -y vnlogos mcp</C> một lần; <L to="docs/#mcp">tài liệu</L> có cấu hình cho các editor khác, và bộ <L to="skills/">Agent Skills</L> dạy agent vẽ Việt Nam cho đúng.</>)}
       </>],
@@ -39,8 +39,8 @@ function faq(t: T): [string, ReactNode][] {
       t("Brand tiles are mostly the brand's own app icon from the Vietnamese App Store, or its official logo set on a square tile. Bank logos come from each bank's website or Wikimedia Commons.",
         "Tile thương hiệu phần lớn là icon ứng dụng chính thức của thương hiệu trên App Store Việt Nam, hoặc bộ logo chính thức đặt trên nền vuông. Logo ngân hàng lấy từ website của từng ngân hàng hoặc Wikimedia Commons.")],
     [t("Do I have to type the accents to search?", "Tìm kiếm có cần gõ dấu không?"),
-      t(<>No. Search folds accents and đ, so <C>pho</C> finds Phở, <C>banh mi</C> finds Bánh mì Huỳnh Hoa, and a statement line in capitals still matches its brand.</>,
-        <>Không. Bộ tìm kiếm bỏ dấu và đ, nên <C>pho</C> ra Phở, <C>banh mi</C> ra Bánh mì Huỳnh Hoa, và một dòng sao kê viết hoa vẫn khớp đúng thương hiệu.</>)],
+      t(<>No. Search folds accents and đ, so <C>pho</C> finds Phở and <C>banh mi</C> finds Bánh mì Huỳnh Hoa.</>,
+        <>Không. Bộ tìm kiếm bỏ dấu và đ, nên <C>pho</C> ra Phở và <C>banh mi</C> ra Bánh mì Huỳnh Hoa.</>)],
     [t("Does it work offline?", "Có chạy offline được không?"),
       t(<>Yes. The files ship inside the npm package, <C>vnlogos/inline</C> gives every logo as a data URI, and <C>npx vnlogos add</C> writes the image into the component file itself. Nothing is fetched at runtime.</>,
         <>Được. File nằm sẵn trong gói npm, <C>vnlogos/inline</C> cho mọi logo dạng data URI, và <C>npx vnlogos add</C> ghi ảnh thẳng vào file component. Không có gì phải tải lúc chạy.</>)],

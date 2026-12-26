@@ -186,9 +186,8 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       <li><b>GitHub và npm</b> chỉ được kết nối khi bạn bấm link tới đó.</li>
     </ul>
 
-    <h2 id="match-api">API khớp dòng sao kê</h2>
-    <p><code>vnlogos.com/api/match</code> trả về thương hiệu đứng sau một dòng sao kê thẻ. Mỗi lượt gọi, nó đếm theo từng API key (hoặc "không có key") và từng ngày: bao nhiêu dòng gửi tới và bao nhiêu dòng khớp. Dòng không khớp thương hiệu nào được giữ lại để bổ sung thương hiệu: viết thường, bỏ dấu, mọi dãy từ bốn chữ số trở lên (số thẻ, số tài khoản, số điện thoại) thay bằng <code>#</code>, kèm số lần gặp, ngày đầu và ngày cuối. Dòng trông như chuyển khoản giữa người với người, hoặc có địa chỉ email, thì không giữ. Không ghi gì về người gửi: không ghi key, địa chỉ IP hay giờ gửi. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
-    <p><code>vnlogos.com/api/address</code> (tỉnh thành, phường xã) chỉ đếm các lượt gọi có API key, theo từng key và từng ngày: số lượt gọi, số kết quả trả về và số lượt tìm thấy. Không ghi nội dung tìm, mã đã tra, địa chỉ IP hay giờ gọi. Địa chỉ IP chỉ dùng cho giới hạn số lượt mỗi phút, do Cloudflare đếm trong phút đó; không được lưu.</p>
+    <h2 id="address-api">API địa chỉ</h2>
+    <p><code>vnlogos.com/api/address</code> (tỉnh thành, phường xã) chỉ đếm các lượt gọi có API key, theo từng key và từng ngày: số lượt gọi, số kết quả trả về và số lượt tìm thấy. Không ghi nội dung tìm, mã đã tra, địa chỉ IP hay giờ gọi. Địa chỉ IP chỉ dùng cho giới hạn số lượt mỗi phút, do Cloudflare đếm trong phút đó; không được lưu. Số đếm nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
 
     <h2 id="embeds">Trang khác dùng logo của vnlogos</h2>
     <p>Khi một trang khác hiện logo lấy thẳng từ vnlogos.com (<code>/logos/</code>, <code>/svg/</code>, <code>/thumbs/</code>, <code>/r/</code>), trình duyệt của người xem gửi kèm địa chỉ trang đó (Referer). Từ 14/12/2026, máy chủ của vnlogos.com đếm những lượt đó: tên miền và đường dẫn của trang đó (bỏ mọi thứ sau dấu <code>?</code>), file được tải, quốc gia do Cloudflare suy ra. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng. Không có địa chỉ IP hay thông tin trình duyệt của người xem, nên không biết được ai đã xem. Máy local (<code>localhost</code>, địa chỉ IP) bị bỏ qua.</p>
@@ -198,7 +197,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <p>Gói <code>vnlogos</code> chỉ có dữ liệu, file và component. Nó không có thư viện phụ thuộc, không thu thập dữ liệu sử dụng và không có mã mạng. <code>npx vnlogos add</code> ghi file vào dự án của bạn và không làm gì khác; npm, pnpm, yarn hay bun tải gói từ npm registry như mọi gói khác.</p>
 
     <h2 id="changes">Thay đổi</h2>
-    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026, minkview cùng phần đếm và dòng không khớp của API khớp sao kê vào tháng 12/2026, phần trang khác dùng logo vào 14/12/2026.</p>`,
+    <p>Nếu điều này thay đổi, trang này sẽ ghi trước, và thay đổi sẽ có trong <a href="${REPO}">lịch sử repository</a>. Phần đếm ở trên được thêm ngày 29/11/2026, minkview cùng phần đếm của API địa chỉ vào tháng 12/2026, phần trang khác dùng logo vào 14/12/2026.</p>`,
   },
   contributing: {
     slug: "contributing", title: "Đóng góp",
@@ -370,9 +369,8 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       <li><b>GitHub and npm</b> are only reached when you follow a link to them.</li>
     </ul>
 
-    <h2 id="match-api">The statement-matching API</h2>
-    <p><code>vnlogos.com/api/match</code> answers with the brand behind a card-statement line. For each call it counts, per API key (or "no key") and per day, how many lines came and how many matched. A line that matches no brand is kept so the brand can be added: in lower case, without accents, with every run of four digits or more (card, account and phone numbers) replaced by <code>#</code>, with how many times it came and the first and last day. Lines that look like a transfer between people, or that hold an email address, are not kept. Nothing about who sent a line is written: not the key, the IP address or the time. The data sits in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see it.</p>
-    <p><code>vnlogos.com/api/address</code> (provinces and wards) only counts calls made with an API key, per key and per day: the calls, the results it answered and how many found something. It does not write what was searched, the codes looked up, the IP address or the time. The IP address serves only the per-minute limit, which Cloudflare counts for that minute; it is not stored.</p>
+    <h2 id="address-api">The address API</h2>
+    <p><code>vnlogos.com/api/address</code> (provinces and wards) only counts calls made with an API key, per key and per day: the calls, the results it answered and how many found something. It does not write what was searched, the codes looked up, the IP address or the time. The IP address serves only the per-minute limit, which Cloudflare counts for that minute; it is not stored. The counts sit in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see them.</p>
 
     <h2 id="embeds">Other sites that show vnlogos files</h2>
     <p>When another site shows a logo straight from vnlogos.com (<code>/logos/</code>, <code>/svg/</code>, <code>/thumbs/</code>, <code>/r/</code>), the viewer's browser sends that page's address along (the Referer). Since 14 December 2026, the vnlogos.com server counts those requests: the host and path of that page (everything after a <code>?</code> dropped), the file fetched, and the country Cloudflare infers. The counts are kept in Cloudflare Workers Analytics Engine, for about three months. No IP address or browser details of the viewer, so nobody can tell who looked. Local machines (<code>localhost</code>, bare IP addresses) are skipped.</p>
@@ -382,7 +380,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <p>The <code>vnlogos</code> package is data, files and components. It has no dependencies, no telemetry and no network code. <code>npx vnlogos add</code> writes files into your project and does nothing else; npm, pnpm, yarn or bun download the package from the npm registry as for any other package.</p>
 
     <h2 id="changes">Changes</h2>
-    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026, minkview and the statement-matching counts and misses in December 2026, the sites that show vnlogos files on 14 December 2026.</p>`,
+    <p>If this ever changes, this page will say so first, and the change will be in the <a href="${REPO}">repository history</a>. The counting above was added on 29 November 2026, minkview and the address API counts in December 2026, the sites that show vnlogos files on 14 December 2026.</p>`,
   },
 
   contributing: {

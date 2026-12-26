@@ -7,7 +7,7 @@ How the repository is laid out and the commands that build it.
 ```
 data/      brands.json, banks.json, dishes.json, lines.json, tech.json, groups.json (ecosystems)
 logos/     brands/, banks/, dishes/, lines/, tech/
-src/       core.js (lookups, matchBrand), react.js (components)
+src/       core.js (lookups), react.js (components)
 bin/       the CLI, the MCP server (mcp.js) and the component writer
 skills/    Agent Skills: vnlogos (find and add logos), vn-icon, vn-logo, vn-motion (draw); .claude-plugin/ makes them Claude Code plugins
 scripts/   build, test, readme, native, registry, iconify, stickers, web-assets, redirect
@@ -26,7 +26,7 @@ vscode/    the VS Code and Cursor extension
 | | |
 | --- | --- |
 | `npm run build` | Checks `data/` and `logos/` and writes `dist/`. Fails on a missing file, a bad colour, a duplicate id or a script in an SVG. |
-| `npm test` | Builds, then checks ESM and CommonJS agree, every file exists, matching works and the CLI writes components. |
+| `npm test` | Builds, then checks ESM and CommonJS agree, every file exists and the CLI writes components. |
 | `pnpm --dir scripts/svg iconify` | After `npm run build`: checks the Iconify set with `@iconify/utils` and draws every icon from it to compare with its SVG (`npm test` runs it too once `pnpm --dir scripts/svg install` is done). |
 | `pnpm --dir scripts/svg png` | Packs the PNGs in `logos/` smaller without changing a pixel; `--check` (run in CI) fails if one is left to pack. |
 | `npm run stickers` | Draws the Telegram stickers (the Tết line icons and a few more, in red on a white halo with a gold edge) into `dist/stickers/telegram/`, with a contact sheet. Needs `pnpm --dir scripts/svg install` once. |

@@ -1,6 +1,6 @@
 ---
 name: vnlogos
-description: Find and add Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, international brand logos, and tech and Web3 logos (programming languages, frameworks, cloud, dev tools, coins) from vnlogos to an app. Use when the user wants the logo of a Vietnamese bank (Vietcombank, Techcombank, MB…), a shop, café or brand (Highlands, GS25, Phúc Long…), an icon of a Vietnamese dish (phở, bún bò Huế, cơm tấm…) or of a place, landmark, festival or craft in a province (Khuê Văn Các, chợ nổi Cái Răng…); the logo of a language, framework or dev tool (Python, React, PostgreSQL, Docker…) for a tech stack section, or of a coin, chain or wallet (Bitcoin, Ethereum, MetaMask…); when they need brand colours or to match a card-statement merchant name to a brand; or when they say "logo ngân hàng", "logo thương hiệu Việt", "icon món ăn", "icon tỉnh", "line icon di sản", "vnlogos".
+description: Find and add Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, international brand logos, and tech and Web3 logos (programming languages, frameworks, cloud, dev tools, coins) from vnlogos to an app. Use when the user wants the logo of a Vietnamese bank (Vietcombank, Techcombank, MB…), a shop, café or brand (Highlands, GS25, Phúc Long…), an icon of a Vietnamese dish (phở, bún bò Huế, cơm tấm…) or of a place, landmark, festival or craft in a province (Khuê Văn Các, chợ nổi Cái Răng…); the logo of a language, framework or dev tool (Python, React, PostgreSQL, Docker…) for a tech stack section, or of a coin, chain or wallet (Bitcoin, Ethereum, MetaMask…); when they need brand colours; or when they say "logo ngân hàng", "logo thương hiệu Việt", "icon món ăn", "icon tỉnh", "line icon di sản", "vnlogos".
 ---
 
 # vnlogos
@@ -32,16 +32,16 @@ Pick the first that fits the project:
    npx vnlogos add vcb highlands pho-bo khue-van-cac
    ```
    It picks React, Vue or Svelte from `package.json` (force with `--react`, `--vue`, `--svelte`), TypeScript when there is a `tsconfig.json` (`--js`, `--ts`), and writes to `src/components/logos/` (`src/lib/components/logos/` in SvelteKit; `--dir <path>` to choose). Existing files are kept unless `--overwrite`. It prints the import line to use. Components are named `VcbLogo`, `HighlandsLogo`, `PhoBoLogo`, `PythonLogo`, and line icons `KhueVanCacIcon`.
-2. **Needs the data or many logos at runtime** (lists of banks, statement matching): `npm install vnlogos`, then
+2. **Needs the data or many logos at runtime** (lists of banks, brand colours): `npm install vnlogos`, then
    ```ts
-   import { getBank, getBrand, getTech, matchBrand, lines, tech } from "vnlogos";
+   import { getBank, getBrand, getTech, lines, tech } from "vnlogos";
    import { BankLogo, BrandLogo, BrandTile, DishLogo, LineIcon, TechLogo } from "vnlogos/react"; // also vnlogos/vue, vnlogos/svelte
    import { BankMarquee } from "vnlogos/react"; // sliding strip of bank logos, React only: <BankMarquee mono rows={2} />
    ```
    Components that load files need them served: `npx vnlogos copy public/logos` and `<LogoProvider baseUrl="/logos">` (Vue `app.use(vnlogos, { baseUrl })`, Svelte `setLogoBaseUrl()`). Or import single data URIs from `vnlogos/inline/<kind>/<id>`.
 3. **Plain HTML, email, docs, no build step**: use the `url` from `info --json` (jsDelivr, pinned to a version).
 4. **Static files only**: `npx vnlogos copy <dir>` with `--banks`, `--brands`, `--dishes`, `--lines` or `--tech`.
-5. **Other stacks**: Python `pip install vnlogos` (`match_brand`, `logo_url`, `data_uri`), Swift Package and Android via JitPack from `https://github.com/RinNguyens/vnlogos` (`BankLogo`, `BrandTile`, `LineIcon`, `TechLogo`). Also a shadcn registry: `npx shadcn@latest add RinNguyens/vnlogos/<id>`.
+5. **Other stacks**: Python `pip install vnlogos` (`get_bank`, `logo_url`, `data_uri`), Swift Package and Android via JitPack from `https://github.com/RinNguyens/vnlogos` (`BankLogo`, `BrandTile`, `LineIcon`, `TechLogo`). Also a shadcn registry: `npx shadcn@latest add RinNguyens/vnlogos/<id>`.
 
 ## Things that trip agents up
 
@@ -49,7 +49,6 @@ Pick the first that fits the project:
 - **Line icons** are 24 px, stroke 1.75, drawn in `currentColor`. A plain `<img>` draws them black: use the generated component, `<LineIcon>` (CSS mask) or inline the SVG, and set the colour with `color`.
 - **Tech logos**: the Go language is `golang` (`go` is GO! the supermarket). `variant="mono"` draws one colour (`color`, or the text colour), `variant="dark"` is for dark backgrounds; a logo without that version falls back to the colour one.
 - **Bank logos** are wordmarks sized by `height`; `variant="mono"` with `tint` gives one colour. **Brand logos** are square tiles sized by `size`.
-- **Statement matching**: `matchBrand("POS GS25 HCM")` returns the brand found as whole words in a merchant name, ignoring accents and case.
 - **Missing logo**: point the user to https://vnlogos.com/request/ rather than inventing one.
 - **Drawing something new** (an icon of a Vietnamese place or dish that is not in the set, an original logo for a Vietnamese business, an animated line icon): that is the sibling skills `vn-icon`, `vn-logo` and `vn-motion` in the same repository, not this one.
 

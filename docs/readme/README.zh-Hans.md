@@ -76,7 +76,7 @@
 
 ## 为什么做 vnlogos
 
-越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、一个能把 `POS GS25 HCM` 识别成 GS25 的匹配器），还有专门手绘的菜品和线性图标。此外还有在越南常见的国际品牌，以及开发者常用的 Logo：编程语言、框架、云服务、AI 和 Web3。
+越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、NAPAS BIN），还有专门手绘的菜品和线性图标。此外还有在越南常见的国际品牌，以及开发者常用的 Logo：编程语言、框架、云服务、AI 和 Web3。
 
 <table>
   <tr>
@@ -117,7 +117,6 @@
 
 ## 主要功能
 
-- **流水匹配**：`matchBrand("POS GS25 HCM")` 能从银行打印的商户名里找出品牌，忽略声调和大小写。也可以通过 HTTP 调用 `/api/match`。
 - **VietQR**：生成和解析任意越南银行转账二维码的文本，并从同一条记录里拿到银行 Logo（[docs/vietqr.md](../vietqr.md)）。
 - **地址**：2025 年 7 月 1 日起的 34 个省级单位和 3,321 个坊/社，一个适用于 React、Vue、Svelte 和 shadcn/ui 的省 → 坊/社选择器，以及一个 HTTP API（[docs/address.md](../address.md)）。
 - **自带 Logo 的组件**：`npx vnlogos add vcb` 会写出一个 React、Vue 或 Svelte 组件，Logo 就在文件里。无需安装，也无需托管。
@@ -137,10 +136,10 @@ npm install vnlogos
 ```
 
 ```tsx
-import { matchBrand } from "vnlogos";
+import { getBrand } from "vnlogos";
 import { BankLogo, LineIcon, TechLogo } from "vnlogos/react";
 
-matchBrand("POS GS25 HCM")?.id;     // "gs25"
+getBrand("gs25")?.background;       // "#FFFFFF"
 
 <BankLogo bank="vcb" height={24} />
 <LineIcon icon="khue-van-cac" />    // 跟随文字颜色
@@ -164,7 +163,7 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | 同一套组件，适用于 Svelte 5 | 包含在 `vnlogos` 中 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | 适用于 SwiftUI 的 `VNLogos`：iOS 15、macOS 12、tvOS、watchOS、visionOS | Xcode › Add Package › 本仓库 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Android 库](https://jitpack.io/#RinNguyens/vnlogos) | 适用于 Jetpack Compose 的 `com.vnlogos`，minSdk 21 | `com.github.RinNguyens:vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI 上的 `vnlogos`](https://pypi.org/project/vnlogos/) | 目录、全部文件、`match_brand()`、VietQR 和地址，可离线使用 | `pip install vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [PyPI 上的 `vnlogos`](https://pypi.org/project/vnlogos/) | 目录、全部文件、VietQR 和地址，可离线使用 | `pip install vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn registry](../../registry.json) | 全部 Logo、线性图标和技术 Logo，以及 `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](../collections.md#iconify) | 线性图标的 Iconify 图标集，前缀为 `vnlogos-lines`，可用于 UnoCSS 和 Tailwind | 包含在 `vnlogos` 中 |
 
@@ -172,7 +171,7 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 扩展 | 状态 | 功能 |
 | --- | --- | --- | --- |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP 服务器](../agents.md#mcp-server) | ![已发布](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`：搜索、查看信息、添加和匹配，在本地离线运行 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [MCP 服务器](../agents.md#mcp-server) | ![已发布](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `claude mcp add vnlogos -- npx -y vnlogos mcp`：搜索、查看信息和添加，在本地离线运行 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/claude.svg" width="28" height="28" alt=""> | [Agent 技能](../agents.md) | ![已发布](https://img.shields.io/badge/published-2EA44F?style=flat-square) | `npx skills add RinNguyens/vnlogos`：查找并添加 Logo，或者绘制越南风格的图标、Logo 和动效 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/github-actions.svg" width="28" height="28" alt=""> | [vnlogos check](../../action/README.md) | ![已发布](https://img.shields.io/badge/published-2EA44F?style=flat-square) | 一个 GitHub Action，在每个 pull request 上标出过时的 Logo |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/raycast.svg" width="28" height="28" alt=""> | [Raycast](../../raycast/) | ![即将推出](https://img.shields.io/badge/coming_soon-e7b14c?style=flat-square) | 在启动器里搜索所有 Logo，复制或粘贴 SVG、CDN URL、React 代码片段或颜色 |
@@ -188,7 +187,6 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 每个文件都在 jsDelivr 上，可以锁定版本，全部数据在 `…/dist/meta.json`。vnlogos.com 上的 HTTP API 允许任何来源访问，不需要密钥：
 
 ```bash
-curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"          # 流水中一行记录背后的品牌
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # 按名称查坊/社，声调可省略
 ```
 

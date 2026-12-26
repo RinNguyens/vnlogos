@@ -37,7 +37,7 @@ class CatalogTests(unittest.TestCase):
         brand = vnlogos.get_brand("gs25")
         brand["id"] = "local"
         brand["logo"]["file"] = "local.png"
-        self.assertEqual(vnlogos.match_brand("GS25")["id"], "gs25")
+        self.assertEqual(vnlogos.get_brand("gs25")["id"], "gs25")
         self.assertEqual(vnlogos.get_brand("gs25")["logo"]["file"], "brands/gs25.png")
 
     def test_logo_variants_and_fallbacks(self):
@@ -131,21 +131,10 @@ class InlineTests(unittest.TestCase):
                             self.assertTrue(svg.startswith("<svg"))
 
 
-class MatchingTests(unittest.TestCase):
+class TokensTests(unittest.TestCase):
     def test_shared_javascript_fixtures(self):
-        fixture = ROOT / "native" / "fixtures" / "match.json"
+        fixture = ROOT / "native" / "fixtures" / "tokens.json"
         data = json.loads(fixture.read_text(encoding="utf-8"))
         for value, expected in data["tokens"]:
             with self.subTest(value=value):
                 self.assertEqual(vnlogos.tokens(value), expected)
-        for merchant, expected in data["match"]:
-            with self.subTest(merchant=merchant):
-                match = vnlogos.match_brand(merchant)
-                self.assertEqual(match["id"] if match else None, expected)
-
-    def test_match_order_and_word_boundaries(self):
-        self.assertEqual(vnlogos.match_brand("GRAB and GS25")["id"], "grab")
-        self.assertEqual(vnlogos.match_brand("Viettel Post")["id"], "viettel-post")
-        self.assertEqual(vnlogos.match_brand("POS GHN HCM")["id"], "ghn")
-        self.assertIsNone(vnlogos.match_brand("MegaGS25"))
-        self.assertIsNone(vnlogos.match_brand(None))

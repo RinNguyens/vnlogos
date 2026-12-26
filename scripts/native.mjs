@@ -5,8 +5,8 @@
 //   banks/<id>-mono.png one-colour wordmark, for banks with oneColour
 //   dishes/<id>.png     dish icon, 384 px; dishes/<id>-seal.png the seal
 //   tech/<id>.png       tech logo in colour, 160 px on its long side; -mono (a template image) and -dark too
-// and native/fixtures/match.json: statement names with the brand matchBrand() finds in
-// JavaScript, which the Swift and Kotlin tests must find too.
+// and native/fixtures/tokens.json: names with the words tokens() splits them into in JavaScript,
+// which the Swift, Kotlin and Python tests must get too.
 // SVGs are rasterised by scripts/rasterize.swift, so this runs on macOS. Unchanged files are
 // kept: a PNG is only redrawn when its SVG is newer. `--check` fails if anything is stale.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -95,7 +95,7 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefin
 const data = {
   version: meta.version,
   brands: meta.brands.map((b) => ({
-    ...pick(b, ["id", "name", "mark", "background", "foreground", "category", "aliases", "notWith"]),
+    ...pick(b, ["id", "name", "mark", "background", "foreground", "category", "aliases"]),
     ...(b.logo ? { file: file(b.logo, `brands/${b.id}.png`, {}) } : {}),
   })),
   banks: meta.banks.map((b) => {
@@ -126,23 +126,15 @@ const data = {
   })),
 };
 
-// Statement names: every brand's name and aliases, with noise around them, plus near misses.
-const cases = [];
-for (const b of meta.brands) {
-  for (const a of [b.name, ...b.aliases]) cases.push(a, `POS ${a.toUpperCase()} HCM`, `${a} Q.3`);
-}
-cases.push("random shop", "Corner shop", "", "   ", "Bách hoá xanh Q7", "MINISTOP Q.3", "Phở Thìn Lò Đúc", "Co.opmart Đà Nẵng");
-const match = [...new Set(cases)].map((text) => [text, core.matchBrand(text)?.id ?? null]);
-
 const json = JSON.stringify(data) + "\n";
-const fixtures = JSON.stringify({ version: meta.version, tokens: ["Phở Thìn Lò Đúc", "Co.opmart", "ĐẶNG  văn-Ngữ 24h"].map((t) => [t, core.tokens(t)]), match }, null, 0) + "\n";
+const fixtures = JSON.stringify({ version: meta.version, tokens: ["Phở Thìn Lò Đúc", "Co.opmart", "ĐẶNG  văn-Ngữ 24h"].map((t) => [t, core.tokens(t)]) }) + "\n";
 const writeIfChanged = (path, text) => {
   if (existsSync(path) && readFileSync(path, "utf8") === text) return;
   stale.push(path.slice(root.length + 1));
   if (!check) { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, text); }
 };
 writeIfChanged(join(out, "vnlogos.json"), json);
-writeIfChanged(join(root, "native/fixtures/match.json"), fixtures);
+writeIfChanged(join(root, "native/fixtures/tokens.json"), fixtures);
 
 // Files of logos that are gone.
 for (const dir of ["brands", "banks", "dishes", "tech"]) {
@@ -163,5 +155,5 @@ if (check) {
 } else {
   if (jobs.length) execFileSync("swift", [join(root, "scripts/rasterize.swift")], { input: jobs.join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"] });
   const paths = data.lines.reduce((n, l) => n + l.paths.length, 0);
-  console.log(`native/assets: ${data.brands.length} brands, ${data.banks.length} banks, ${data.dishes.length} dishes, ${data.lines.length} line icons (${paths} paths), ${data.tech.length} tech logos · ${stale.length} files written · ${match.length} match cases`);
+  console.log(`native/assets: ${data.brands.length} brands, ${data.banks.length} banks, ${data.dishes.length} dishes, ${data.lines.length} line icons (${paths} paths), ${data.tech.length} tech logos · ${stale.length} files written`);
 }

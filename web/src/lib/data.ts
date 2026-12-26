@@ -3,7 +3,6 @@
 import metaJson from "@/generated/meta.json"
 import siteJson from "@/generated/site.json"
 import { type Lang, tFor, tr } from "@/lib/i18n"
-import { brandMatcher } from "@/lib/match"
 import { siteFile, techUrl, type Tech } from "@/lib/tech-file"
 
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
@@ -11,7 +10,7 @@ export type LogoFile = { file: string; format: string; width: number; height: nu
 export type Verified = { domain: string; date: string; guidelines?: string }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
-  aliases: string[]; notWith?: string[]; category: string; logo: LogoFile; website?: string; verified?: Verified
+  aliases: string[]; category: string; logo: LogoFile; website?: string; verified?: Verified
   /** Width and height of the full logo with the name, when there is one: wordmarkOf(). */
   wordmark?: [number, number]
   /** An international brand sold in Vietnam (Nike, BMW, OPPO…), listed on /logos/global/. */
@@ -235,8 +234,6 @@ export function search(query: string, list: Item[] = items): Item[] {
     .map((x) => x[1])
 }
 
-// Same rules as matchBrand() in the package (lib/match.ts).
-export const matchBrand = brandMatcher(brands)
 
 // ---- Category pages (/category/<slug>/): banks, dishes and every brand category.
 /** "Coffee & tea" → "coffee-tea". Same as catSlug() in scripts/web-assets.mjs, which lists the pages. */

@@ -1,5 +1,5 @@
 // /vietnam/ and /vi/vietnam/: Building for Vietnam, a guide for teams outside Vietnam launching an app
-// or shop here. Payment logos, VietQR, the đồng, names, provinces and addresses, card statements and
+// or shop here. Payment logos, VietQR, the đồng, names, provinces and addresses, and
 // line icons, each with code that uses the vnlogos package. Every outside fact is in SOURCES below.
 import type { ReactNode } from "react"
 import { createFileRoute } from "@tanstack/react-router"
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/{-$lang}/vietnam")({
     return seo({
       lang: toLang(params.lang), path: "vietnam/",
       title: t("Building for Vietnam: payment logos, VietQR, đồng, names, addresses · vnlogos", "Làm cho Việt Nam: logo thanh toán, VietQR, tiền đồng, tên, địa chỉ · vnlogos"),
-      description: t("A short guide for teams launching an app or shop in Vietnam: bank and e-wallet logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the 34 provinces after the 2025 merger, and matching card statements to brands. With code.", "Hướng dẫn ngắn cho đội làm sản phẩm từ nước ngoài vào Việt Nam: logo ngân hàng và ví điện tử, cách dựng mã VietQR, định dạng tiền đồng, tên người, 34 tỉnh thành sau sáp nhập, khớp dòng sao kê với thương hiệu. Có code mẫu."),
+      description: t("A short guide for teams launching an app or shop in Vietnam: bank and e-wallet logos, how a VietQR code is built, formatting the đồng, Vietnamese names, and the 34 provinces after the 2025 merger. With code.", "Hướng dẫn ngắn cho đội làm sản phẩm từ nước ngoài vào Việt Nam: logo ngân hàng và ví điện tử, cách dựng mã VietQR, định dạng tiền đồng, tên người và 34 tỉnh thành sau sáp nhập. Có code mẫu."),
     })
   },
   component: Vietnam,
@@ -204,18 +204,6 @@ const ADDRESS_HTTP = `curl "https://vnlogos.com/api/address?q=ben%20thanh&provin
 curl "https://vnlogos.com/api/address/check?province=01&ward=26743"
 # {"ok":false,"reason":"ward-not-in-province", …}`
 
-const MATCH_CODE = `import { matchBrand } from "vnlogos"
-
-matchBrand("POS GS25 HCM")?.id          // "gs25"
-matchBrand("Bách hoá xanh Q7")?.name    // "Bách Hoá Xanh"
-matchBrand("Corner shop")               // undefined`
-
-const MATCH_HTTP = `curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
-# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25",
-#  "category":"Convenience","background":"#FFFFFF","foreground":"#0A8FD1",
-#  "logo":"https://vnlogos.com/logos/brands/gs25.png",
-#  "page":"https://vnlogos.com/logo/gs25/"}}`
-
 const FLAVOUR_CODE = `import { DishLogo, LineIcon } from "vnlogos/react"
 
 <LineIcon icon="khue-van-cac" />                  // takes the text colour
@@ -228,10 +216,10 @@ function Vietnam() {
 
   const toc: [string, string][] = t([
     ["payments", "Payment logos"], ["vietqr", "VietQR"], ["money", "The đồng"], ["names", "Names"],
-    ["text", "Accents and search"], ["places", "Provinces and addresses"], ["statements", "Card statements"], ["flavour", "Local flavour"], ["sources", "Sources"],
+    ["text", "Accents and search"], ["places", "Provinces and addresses"], ["flavour", "Local flavour"], ["sources", "Sources"],
   ], [
     ["payments", "Logo thanh toán"], ["vietqr", "VietQR"], ["money", "Tiền đồng"], ["names", "Tên người"],
-    ["text", "Dấu và tìm kiếm"], ["places", "Tỉnh thành, địa chỉ"], ["statements", "Sao kê thẻ"], ["flavour", "Chất Việt"], ["sources", "Nguồn"],
+    ["text", "Dấu và tìm kiếm"], ["places", "Tỉnh thành, địa chỉ"], ["flavour", "Chất Việt"], ["sources", "Nguồn"],
   ])
 
   const qrRows: ReactNode[][] = t([
@@ -285,8 +273,8 @@ function Vietnam() {
       <PageTop
         id="h-vietnam" label={t("Guide · for teams new to Vietnam", "Hướng dẫn · cho đội mới vào Việt Nam")}
         title={t("Building for Vietnam", "Làm sản phẩm cho người Việt")}
-        lead={t("Launching an app or a shop in Vietnam from somewhere else? This page is what a team usually has to find out in its first weeks: which payment logos people look for, how a VietQR transfer code is built, how to write the đồng, how names and addresses work after the 2025 merger of provinces, and how to turn a card statement line into a brand. The code uses the vnlogos package; the facts link to their sources.",
-          "Đội của bạn ở nước ngoài và sắp ra mắt app hay cửa hàng ở Việt Nam? Trang này gom những thứ một đội thường phải tự tìm trong mấy tuần đầu: người dùng tìm logo thanh toán nào, mã VietQR được dựng ra sao, viết tiền đồng thế nào, tên người và địa chỉ sau đợt sáp nhập tỉnh năm 2025, và cách đổi một dòng sao kê thẻ thành thương hiệu. Code dùng gói vnlogos; mỗi dữ kiện đều dẫn nguồn.")}
+        lead={t("Launching an app or a shop in Vietnam from somewhere else? This page is what a team usually has to find out in its first weeks: which payment logos people look for, how a VietQR transfer code is built, how to write the đồng, and how names and addresses work after the 2025 merger of provinces. The code uses the vnlogos package; the facts link to their sources.",
+          "Đội của bạn ở nước ngoài và sắp ra mắt app hay cửa hàng ở Việt Nam? Trang này gom những thứ một đội thường phải tự tìm trong mấy tuần đầu: người dùng tìm logo thanh toán nào, mã VietQR được dựng ra sao, viết tiền đồng thế nào, tên người và địa chỉ ra sao sau đợt sáp nhập tỉnh năm 2025. Code dùng gói vnlogos; mỗi dữ kiện đều dẫn nguồn.")}
         aside={<CodeBlock title="npm" plain code="npm install vnlogos" />}
       />
       <nav aria-label={t("On this page", "Trong trang này")} className="mt-7">
@@ -377,8 +365,8 @@ function Vietnam() {
           text={<>
             <p>{t(<>The same word can arrive composed (one code point per letter) or decomposed (letter plus marks), depending on the keyboard. Normalize to NFC when text comes in, or equal names will not match.</>,
               <>Cùng một chữ có thể tới ở dạng dựng sẵn (mỗi chữ một mã) hoặc tổ hợp (chữ cộng dấu), tuỳ bộ gõ. Chuẩn hoá về NFC ngay khi nhận, nếu không hai tên giống nhau sẽ không khớp.</>)}</p>
-            <p>{t(<>To fold, decompose and drop the marks. <Code>đ</Code> is a letter of its own with no mark to drop, so replace it by hand. This is the fold behind the vnlogos search, the CLI's <Code>list</Code> and <Code>matchBrand</Code>.</>,
-              <>Để bỏ dấu, tách dấu ra rồi xoá. <Code>đ</Code> là một chữ riêng, không có dấu để tách, nên phải thay tay. Đây là cách bỏ dấu dùng trong ô tìm của vnlogos, lệnh <Code>list</Code> của CLI và <Code>matchBrand</Code>.</>)}</p>
+            <p>{t(<>To fold, decompose and drop the marks. <Code>đ</Code> is a letter of its own with no mark to drop, so replace it by hand. This is the fold behind the vnlogos search and the CLI's <Code>list</Code>.</>,
+              <>Để bỏ dấu, tách dấu ra rồi xoá. <Code>đ</Code> là một chữ riêng, không có dấu để tách, nên phải thay tay. Đây là cách bỏ dấu dùng trong ô tìm của vnlogos và lệnh <Code>list</Code> của CLI.</>)}</p>
             <p>{t(<>Pick fonts that cover Vietnamese and check the stacked marks at small sizes. Many web fonts ship a separate Vietnamese subset you have to ask for.</>,
               <>Chọn font có đủ tiếng Việt và xem các chữ hai dấu ở cỡ nhỏ. Nhiều web font tách riêng bộ chữ tiếng Việt, phải chọn mới có.</>)}</p>
           </>}
@@ -401,23 +389,6 @@ function Vietnam() {
           code={<>
             <CodeBlock title="places.ts" code={PLACE_CODE} />
             <CodeBlock title="HTTP" plain code={ADDRESS_HTTP} />
-          </>}
-        />
-      </Section>
-
-      <Section id="statements" label={t("Statements", "Sao kê")} title={t("From “POS GS25 HCM” to a logo", "Từ “POS GS25 HCM” tới logo")}
-        lead={t("Card and bank statements print the merchant the way the terminal names it: short, in capitals, with a city code. If you build a banking, budgeting or expense app, matchBrand turns that line into a brand with its colours and logo.",
-          "Sao kê thẻ và tài khoản in tên người bán theo cách máy POS đặt: ngắn, viết hoa, kèm mã thành phố. Nếu bạn làm app ngân hàng, quản lý chi tiêu hay báo cáo chi phí, matchBrand đổi dòng đó thành thương hiệu kèm màu và logo.")}>
-        <Split
-          text={<>
-            <p>{t(<>Accents and case don't matter, names must appear as whole words, and the earliest match wins. When nothing fits it returns <Code>undefined</Code>, so you can fall back to a category icon.</>,
-              <>Không phân biệt dấu và hoa thường, tên phải đứng thành từ trọn vẹn, khớp sớm nhất thì thắng. Không khớp thì trả về <Code>undefined</Code>, để bạn dùng icon theo nhóm.</>)}</p>
-            <p>{t(<>Not in JavaScript? The same matcher answers over HTTP, up to 50 lines at once, no key. It does not keep the lines you send. The Python, Swift and Android packages have it too. Details in the <SiteLink className={link} to="docs/#match">docs</SiteLink>.</>,
-              <>Không dùng JavaScript? Cùng bộ khớp đó trả lời qua HTTP, tối đa 50 dòng một lần, không cần khoá. Nó không lưu các dòng bạn gửi. Gói Python, Swift và Android cũng có sẵn. Chi tiết ở <SiteLink className={link} to="docs/#match">tài liệu</SiteLink>.</>)}</p>
-          </>}
-          code={<>
-            <CodeBlock title="statements.ts" code={MATCH_CODE} />
-            <CodeBlock title="HTTP" plain code={MATCH_HTTP} />
           </>}
         />
       </Section>

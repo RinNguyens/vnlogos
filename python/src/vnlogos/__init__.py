@@ -1,4 +1,4 @@
-"""Vietnamese and international logos, dishes, line icons, tech logos and merchant statement matching."""
+"""Vietnamese and international logos, dishes, line icons and tech logos."""
 
 import base64
 import json
@@ -39,7 +39,6 @@ __all__ = [
     "inline_svg",
     "lines",
     "logo_url",
-    "match_brand",
     "read_logo",
     "tech",
     "tech_categories",
@@ -197,48 +196,3 @@ def tokens(text: str | None) -> list[str]:
     )
     lower = plain.lower().replace("đ", "d")
     return ["".join(chars) for is_word, chars in groupby(lower, str.isalnum) if is_word]
-
-
-@cache
-def _brand_index():
-    index = []
-    for brand in _catalog()["brands"].values():
-        aliases = dict.fromkeys(tuple(tokens(name)) for name in (brand["name"], *brand["aliases"]))
-        exclusions = [tuple(tokens(name)) for name in brand.get("notWith", ())]
-        index.append((brand, [(alias, "".join(alias)) for alias in aliases if alias], exclusions))
-    return index
-
-
-def _first_index(needle: tuple[str, ...], words: tuple[str, ...]) -> int | None:
-    length = len(needle)
-    for start in range(len(words) - length + 1):
-        if words[start : start + length] == needle:
-            return start
-    return None
-
-
-def match_brand(merchant: str | None) -> Brand | None:
-    """Match a statement name by earliest token position, then longest alias."""
-    words = tuple(tokens(merchant))
-    if not words:
-        return None
-
-    compact = "".join(words)
-    best = None
-    best_rank = None
-    for brand, aliases, exclusions in _brand_index():
-        if any(_first_index(exclusion, words) is not None for exclusion in exclusions):
-            continue
-        for alias, joined in aliases:
-            if len(joined) <= 2:
-                start = 0 if words == alias else None
-            elif compact == joined:
-                start = 0
-            else:
-                start = _first_index(alias, words)
-            if start is None:
-                continue
-            rank = (start, -len(joined))
-            if best_rank is None or rank < best_rank:
-                best, best_rank = brand, rank
-    return deepcopy(best)

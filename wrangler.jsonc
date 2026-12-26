@@ -2,7 +2,7 @@
 // served as static assets by a Cloudflare Worker.
 // Deployed by .github/workflows/pages.yml on every push to main; by hand: npm run site && npx wrangler@4 deploy
 // worker/index.js runs for /e and /mv/* (counting), /stats (private, behind a name and password), /art
-// (drawings from R2), /api/match and /api/address (worker/match.js, worker/address.js), /api/sponsor*,
+// (drawings from R2), /api/address (worker/address.js), /api/sponsor*,
 // /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js), and in front of every page, to count
 // fetches by AI crawlers (GPTBot, ClaudeBot...) in minkview before handing the page out from the assets.
 // Files under /assets, /logos/{banks,brands,dishes,lines,_}, /og/_ (the packs of share cards), /svg/{tech,_}, /thumbs, /r/_ (the registry shards), and
@@ -36,8 +36,8 @@
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.
   // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served).
   "r2_buckets": [{ "binding": "ART", "bucket_name": "vnlogos-art" }],
-  // Orders paid by VietQR with their buyers, and sponsor cards; /api/match keys, use per day and misses (and /api/address use
-  // per day, in the same api_usage table). Tables: worker/schema.sql.
+  // Orders paid by VietQR with their buyers, and sponsor cards; /api/address keys and their use
+  // per day. Tables: worker/schema.sql.
   "d1_databases": [{ "binding": "DB", "database_name": "vnlogos-sponsors", "database_id": "5aa6ce6c-9db3-4f86-9464-a48c6c6cb110" }],
   // Mail to the owner (secret NOTIFY_EMAIL) and to sponsors, from sponsor@vnlogos.com. Email
   // Sending is on for vnlogos.com (npx wrangler email sending list).
@@ -45,9 +45,8 @@
   // Secrets: ORDER_SECRET (signs the owner's take-down links for sponsor cards), NOTIFY_EMAIL, CLAIM_SECRET (signs the
   // DNS tokens of /api/claim/*, worker/claim.js; changing it voids every token handed out).
   // Sign-in tries on /stats/login: five a minute per address. Files from /art/*: 120 a minute.
-  // New sponsor orders: 10 a minute. /api/match without a key: 30 calls a minute per address; with an
-  // API key: 600 calls a minute per key (worker/match.js). /api/address without a key: 60 calls a minute
-  // per address (a picker in a shop's checkout asks as the buyer types); with the same API keys: 1,200
+  // New sponsor orders: 10 a minute. /api/address without a key: 60 calls a minute
+  // per address (a picker in a shop's checkout asks as the buyer types); with an API key: 1,200
   // a minute per key (worker/address.js). Brand claims (/api/claim/*: token, DNS check, submit): 20 calls a
   // minute per address, enough to re-check while DNS spreads. Sponsor-card counts (/api/sponsor/seen): 120
   // beacons a minute per address; past that they are dropped, not refused.
@@ -55,8 +54,6 @@
     { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
     { "name": "ART_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
     { "name": "ORDER_LIMIT", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } },
-    { "name": "MATCH_LIMIT", "namespace_id": "1004", "simple": { "limit": 30, "period": 60 } },
-    { "name": "MATCH_KEY_LIMIT", "namespace_id": "1005", "simple": { "limit": 600, "period": 60 } },
     { "name": "ADDRESS_LIMIT", "namespace_id": "1006", "simple": { "limit": 60, "period": 60 } },
     { "name": "ADDRESS_KEY_LIMIT", "namespace_id": "1007", "simple": { "limit": 1200, "period": 60 } },
     { "name": "CLAIM_LIMIT", "namespace_id": "1008", "simple": { "limit": 20, "period": 60 } },

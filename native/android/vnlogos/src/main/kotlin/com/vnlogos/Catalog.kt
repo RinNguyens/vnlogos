@@ -7,11 +7,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * Everything in vnlogos: brands, banks, dishes, line icons and tech logos, with brand matching.
+ * Everything in vnlogos: brands, banks, dishes, line icons and tech logos.
  *
  *     val logos = VNLogos.catalog(context)
  *     logos.brand("gs25")?.background        // "#FFFFFF"
- *     logos.matchBrand("POS GS25 HCM")?.id    // "gs25"
+ *     logos.bank("vcb")?.name              // "Vietcombank"
  */
 class Catalog internal constructor(
   /** The vnlogos version the data comes from. */
@@ -41,46 +41,6 @@ class Catalog internal constructor(
   /** Tech logo by id: `techLogo("python")`. */
   fun techLogo(id: String): Tech? = techById[id]
 
-  private class Entry(val brand: Brand, val aliases: List<List<String>>, val notWith: List<List<String>>)
-
-  private val index: List<Entry> by lazy {
-    brands.map { brand ->
-      val seen = HashSet<String>()
-      val aliases = (listOf(brand.name) + brand.aliases).map(::tokens).filter { it.isNotEmpty() && seen.add(it.joinToString(" ")) }
-      Entry(brand, aliases, brand.notWith.map(::tokens))
-    }
-  }
-
-  /**
-   * The brand a merchant name on a statement belongs to: "MINISTOP Q.3" → Ministop.
-   * A name or alias must appear as whole words; the earliest match wins, then the longest.
-   */
-  fun matchBrand(merchant: String): Brand? {
-    val words = tokens(merchant)
-    if (words.isEmpty()) return null
-    val compact = words.joinToString("")
-    var best: Brand? = null
-    var bestStart = 0
-    var bestLength = 0
-    for (entry in index) {
-      if (entry.notWith.any { firstIndex(it, words) != null }) continue
-      for (alias in entry.aliases) {
-        val joined = alias.joinToString("")
-        val start = when {
-          joined.length <= 2 -> if (words == alias) 0 else null
-          compact == joined -> 0
-          else -> firstIndex(alias, words)
-        } ?: continue
-        val length = joined.length
-        if (best != null && (start > bestStart || (start == bestStart && length <= bestLength))) continue
-        best = entry.brand
-        bestStart = start
-        bestLength = length
-      }
-    }
-    return best
-  }
-
   companion object {
     private val separators = Regex("[^\\p{L}\\p{N}]+")
 
@@ -90,14 +50,6 @@ class Catalog internal constructor(
       val plain = StringBuilder()
       for (c in Normalizer.normalize(text, Normalizer.Form.NFD)) if (c.code !in 0x300..0x36F) plain.append(c)
       return plain.toString().lowercase(Locale.ROOT).replace('đ', 'd').split(separators).filter { it.isNotEmpty() }
-    }
-
-    private fun firstIndex(needle: List<String>, words: List<String>): Int? {
-      // As in JavaScript, an empty needle is found at the start.
-      for (start in 0..words.size - needle.size) {
-        if (needle.indices.all { words[start + it] == needle[it] }) return start
-      }
-      return null
     }
 
     /** Reads assets/vnlogos.json. */
@@ -113,7 +65,7 @@ class Catalog internal constructor(
         version = root.getString("version"),
         brands = root.getJSONArray("brands").map {
           Brand(it.str("id"), it.str("name"), it.str("mark"), it.str("background"), it.str("foreground"), it.str("category"),
-            it.list("aliases"), it.list("notWith"), it.strOrNull("file"))
+            it.list("aliases"), it.strOrNull("file"))
         },
         banks = root.getJSONArray("banks").map {
           Bank(it.str("id"), it.str("name"), it.str("color"), it.str("accent"), it.optBoolean("oneColour"),

@@ -12,7 +12,6 @@
       <h5>Gói npm</h5>
       <a href="#install">Cài đặt</a>
       <a href="#data">Dữ liệu</a>
-      <a href="#match">Khớp dòng sao kê</a>
       <a href="#files">File và data URI</a>
       <a href="#react">Helper React</a>
       <a href="#vue-svelte">Vue và Svelte</a>
@@ -148,7 +147,6 @@ Then delete the file marked “delete” above.</pre>
         <tr><td><code>search</code></td><td>Tìm logo, món ăn, line icon và logo công nghệ theo tên, tên khác, nhóm hoặc tỉnh, như <code>vnlogos list</code>. <code>kinds</code> để thu hẹp về <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code> hoặc <code>tech</code>; <code>limit</code> giới hạn số kết quả (mặc định 25).</td></tr>
         <tr><td><code>info</code></td><td>Màu, tên khác, tỉnh, website và các file kèm URL jsDelivr của một hay nhiều id, như <code>vnlogos info --json</code>.</td></tr>
         <tr><td><code>add</code></td><td>Ghi component React, Vue hoặc Svelte vào dự án ở <code>project</code>, như <code>vnlogos add</code>, và trả về dòng import. Nhận <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code> và <code>lines</code>. Đây là tool duy nhất ghi file, và nó giữ nguyên file đã có.</td></tr>
-        <tr><td><code>match</code></td><td>Từ tối đa 50 dòng sao kê thẻ, như “POS GS25 HCM”, tìm ra thương hiệu đứng sau mỗi dòng kèm logo, bằng <code>matchBrand()</code>.</td></tr>
       </tbody>
     </table>
     <p>Bảo công cụ “thêm logo Techcombank cạnh thẻ” hay “line icon cho Huế” là nó tự gọi <code>search</code>, rồi <code>add</code>.</p>
@@ -185,46 +183,6 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>website</code></td><td>Trang chủ chính thức của thương hiệu hay ngân hàng, đã kiểm tra tay. Bỏ trống khi chưa xác nhận được.</td></tr>
       </tbody>
     </table>
-
-    <h2 id="match">Khớp dòng sao kê</h2>
-    <p><code>matchBrand()</code> tìm thương hiệu trong tên cửa hàng mà ngân hàng in ra. Dấu và chữ hoa, chữ thường không ảnh hưởng.</p>
-    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
-
-matchBrand("POS GS25 HCM")?.id;        // "gs25"
-matchBrand("MINISTOP Q.3")?.id;        // "ministop"
-matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
-matchBrand("Corner shop");             // undefined</pre>
-    <ul>
-      <li>Tên hoặc bí danh phải xuất hiện thành nguyên từ, nên “Bé Mart” không khớp với Be.</li>
-      <li>Khi nhiều thương hiệu cùng khớp, thương hiệu xuất hiện sớm nhất trong chuỗi thắng, sau đó tới tên dài nhất.</li>
-      <li>Bí danh một hoặc hai chữ cái chỉ khớp khi là toàn bộ chuỗi.</li>
-      <li>Các từ trong <code>notWith</code> của một thương hiệu sẽ loại nó ra: <code>"AMAZON PRIME"</code> không phải Prime.</li>
-    </ul>
-    <h3 id="match-api">Từ ngôn ngữ bất kỳ: HTTP API</h3>
-    <p>Cùng cách khớp đó, cho server hay app không viết bằng JavaScript: <code>GET https://vnlogos.com/api/match?q=…</code>. Gửi tối đa 50 <code>q</code>; một <code>q</code> trả về một kết quả, nhiều <code>q</code> trả về <code>{ results }</code> theo đúng thứ tự. Mở cho mọi trang (CORS), không cần key: mỗi địa chỉ được 30 lượt gọi một phút, quá thì nhận <code>429</code> kèm <code>Retry-After: 60</code>.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
-# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#FFFFFF","foreground":"#0A8FD1",
-#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <h3 id="match-batch">Cả bản sao kê một lần</h3>
-    <p><code>POST</code> một mảng JSON các dòng tới cùng địa chỉ. Kết quả luôn là <code>{ results }</code>, mỗi dòng một kết quả theo đúng thứ tự, <code>brand</code> là <code>null</code> ở dòng không khớp. Dòng dài hơn 200 ký tự bị cắt bớt.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
-  -H "Authorization: Bearer $VNLOGOS_KEY" \
-  -H "content-type: application/json" \
-  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
-# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
-#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
-#   {"q":"Corner shop","brand":null}]}</pre>
-    <h3 id="match-keys">API key</h3>
-    <p>Sản phẩm gửi sao kê hằng ngày thì xin key bằng một <a href="https://github.com/RinNguyens/vnlogos/issues">issue trên GitHub</a>; hiện chưa có trang đăng ký. Gửi key trong header <code>Authorization: Bearer</code>, từ server của bạn, không đặt trong trang ai cũng mở được.</p>
-    <table>
-      <tr><th></th><th>Không có key</th><th>Có key</th></tr>
-      <tr><td>Số dòng mỗi lượt</td><td>50 (<code>GET</code> hoặc <code>POST</code>)</td><td>1.000 với <code>POST</code>, 50 với <code>GET</code></td></tr>
-      <tr><td>Lượt gọi mỗi phút</td><td>30 cho mỗi địa chỉ</td><td>600 cho mỗi key</td></tr>
-      <tr><td>Lưu cache kết quả</td><td><code>GET</code>, một ngày</td><td>Không bao giờ</td></tr>
-    </table>
-    <p>Key sai hoặc đã bị thu hồi nhận <code>401</code>, không bao giờ nhận kết quả như khi không có key, nên lỗi lộ ra ngay. Số dòng gửi và số dòng khớp được đếm theo từng key, từng ngày.</p>
-    <p>Dòng không khớp thương hiệu nào được giữ lại để bổ sung thương hiệu còn thiếu: viết thường, bỏ dấu, mọi dãy từ bốn chữ số trở lên (số thẻ, số tài khoản, số điện thoại) thay bằng <code>#</code>, kèm số lần gặp, ngày đầu và ngày cuối. Dòng trông như chuyển khoản giữa người với người (có tên người) hoặc có địa chỉ email thì không giữ gì cả. Ngoài ra không ghi gì khác: không ghi ai gửi, key nào, địa chỉ nào hay giờ nào.</p>
 
     <h2 id="files">File và data URI</h2>
     <p>Mỗi logo là một file trong gói. Vite, Next.js và webpack biến lệnh import thành một URL.</p>
@@ -289,9 +247,7 @@ BrandTile("gs25")
 BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", size: 48, tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
-TechLogo("swift", size: 32)
-
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("swift", size: 32)</pre>
     <p>Với Android, thêm thư viện từ JitPack:</p>
     <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
 dependencyResolutionManagement {
@@ -306,22 +262,18 @@ BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 DishLogo("pho-bo", tile = true)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
-TechLogo("kotlin", size = 32.dp)
-
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("kotlin", size = 32.dp)</pre>
     <p>Line icon lấy màu chữ hiện tại (SwiftUI) hoặc <code>LocalContentColor</code> (Compose) nếu bạn không truyền màu. <code>BankLogo</code> ở chế độ mono vẽ logo bằng một màu; ngân hàng chưa có file sẽ hiện tên.</p>
 
     <h2 id="python">Python</h2>
-    <p>Cùng dữ liệu, file logo và bộ nhận diện sao kê cho Python 3.10 trở lên. Gói chứa sẵn mọi file, dùng được offline và không cần thư viện nào khác.</p>
+    <p>Cùng dữ liệu và file logo cho Python 3.10 trở lên. Gói chứa sẵn mọi file, dùng được offline và không cần thư viện nào khác.</p>
     <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
-    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url
 
-match_brand("POS GS25 HCM")["id"]               # "gs25"
 logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
 data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
 inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
-    <p><code>data_uri()</code> dùng cho email HTML, báo cáo PDF và notebook; <code>inline_svg()</code> trả về mã SVG nhận màu chữ xung quanh. <code>read_logo()</code> trả về nội dung file. Gắn thương hiệu cho cả file sao kê bằng pandas:</p>
-    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p><code>data_uri()</code> dùng cho email HTML, báo cáo PDF và notebook; <code>inline_svg()</code> trả về mã SVG nhận màu chữ xung quanh. <code>read_logo()</code> trả về nội dung file.</p>
     <p>Mỗi mục là một dictionary có cùng các key như gói npm, kèm kiểu <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code> và <code>Tech</code>. Toàn bộ API có trong <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">README của gói Python</a>.</p>
 
     <h2 id="vietqr">VietQR</h2>
@@ -493,7 +445,7 @@ curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
 #  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
 #  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
     <p>Hãy lưu mã, đừng lưu tên: tỉnh hai chữ số, phường xã năm chữ số, theo mã của Cục Thống kê. <code>reason</code> là <code>unknown-province</code>, <code>unknown-ward</code> hoặc <code>ward-not-in-province</code>. Mã không đủ hai hoặc năm chữ số, <code>q</code> dài quá 64 ký tự, <code>limit</code> ngoài khoảng 1 đến 50, hay tham số mà địa chỉ đó không nhận thì nhận <code>400</code> kèm một dòng giải thích; mã đúng dạng nhưng không có tỉnh hay phường nào thì nhận <code>404</code>; gọi bằng gì khác <code>GET</code> thì nhận <code>405</code>.</p>
-    <p>Không có key, mỗi địa chỉ IP được 60 lượt một phút, đủ cho ô chọn tìm theo từng chữ người mua gõ; quá thì nhận <code>429</code> với <code>Retry-After: 60</code>. <a href="#match-keys">API key của phần khớp sao kê</a> dùng được ở đây, 1.200 lượt một phút cho mỗi key; lượt gọi được đếm theo từng key, từng ngày, không ghi nội dung tìm. Kết quả chỉ đổi khi danh sách đổi, nên được cache công khai: trình duyệt giữ một giờ, edge giữ một ngày.</p>
+    <p>Không có key, mỗi địa chỉ IP được 60 lượt một phút, đủ cho ô chọn tìm theo từng chữ người mua gõ; quá thì nhận <code>429</code> với <code>Retry-After: 60</code>. Có API key thì được 1.200 lượt một phút cho mỗi key: xin key bằng một <a href="https://github.com/RinNguyens/vnlogos/issues">issue trên GitHub</a> và gửi trong header <code>Authorization: Bearer</code>, từ server của bạn. Key sai hoặc đã bị thu hồi nhận <code>401</code>. Lượt gọi có key được đếm theo từng key, từng ngày, không ghi nội dung tìm. Kết quả chỉ đổi khi danh sách đổi, nên được cache công khai: trình duyệt giữ một giờ, edge giữ một ngày.</p>
 
     <h2 id="contributing">Đóng góp</h2>
     <p>Thiếu ngân hàng hay thương hiệu? <a href="{{REPO}}/issues/new?template=add-logo.yml">Đề xuất nó</a>, hoặc gửi một pull request:</p>

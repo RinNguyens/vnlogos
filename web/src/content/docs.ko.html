@@ -12,7 +12,6 @@
       <h5>패키지</h5>
       <a href="#install">설치</a>
       <a href="#data">데이터</a>
-      <a href="#match">명세서 매칭</a>
       <a href="#files">파일과 data URI</a>
       <a href="#react">React 헬퍼</a>
       <a href="#vue-svelte">Vue와 Svelte</a>
@@ -148,7 +147,6 @@ Then delete the file marked “delete” above.</pre>
         <tr><td><code>search</code></td><td><code>vnlogos list</code>처럼 이름, 별칭, 카테고리, 성으로 로고, 음식, 라인 아이콘, 기술 로고를 찾습니다. <code>kinds</code>로 <code>bank</code>, <code>brand</code>, <code>dish</code>, <code>line</code>, <code>tech</code> 중에서 좁히고, <code>limit</code>로 결과 수를 제한합니다(기본 25).</td></tr>
         <tr><td><code>info</code></td><td><code>vnlogos info --json</code>처럼 하나 이상의 id에 대해 색상, 별칭, 성, 웹사이트, 그리고 jsDelivr URL이 있는 파일.</td></tr>
         <tr><td><code>add</code></td><td><code>vnlogos add</code>처럼 <code>project</code> 경로의 프로젝트에 React, Vue, Svelte 컴포넌트를 작성하고 import 줄을 돌려줍니다. <code>framework</code>, <code>language</code>, <code>dir</code>, <code>overwrite</code>, <code>lines</code>를 받습니다. 파일을 쓰는 유일한 도구이며, 이미 있는 파일은 그대로 둡니다.</td></tr>
-        <tr><td><code>match</code></td><td>“POS GS25 HCM” 같은 카드 명세서 줄을 최대 50개까지 <code>matchBrand()</code>로 각 줄의 브랜드와 로고로 바꿉니다.</td></tr>
       </tbody>
     </table>
     <p>“카드 옆에 Techcombank 로고”나 “Huế 라인 아이콘”을 요청하면 도구가 <code>search</code>를 호출한 다음 <code>add</code>를 호출합니다.</p>
@@ -185,46 +183,6 @@ getBank("vcb").logos.color.file; // "banks/vcb.svg"</pre>
         <tr><td><code>website</code></td><td>직접 확인한 브랜드나 은행의 공식 홈페이지. 확인할 수 없었던 경우에는 없습니다.</td></tr>
       </tbody>
     </table>
-
-    <h2 id="match">명세서 매칭</h2>
-    <p><code>matchBrand()</code>는 은행이 인쇄하는 가맹점 이름에서 브랜드를 찾습니다. 성조 부호와 대소문자는 상관없습니다.</p>
-    <pre class="x" data-title="match.ts" data-lang="js">import { matchBrand } from "vnlogos";
-
-matchBrand("POS GS25 HCM")?.id;        // "gs25"
-matchBrand("MINISTOP Q.3")?.id;        // "ministop"
-matchBrand("Bách hoá xanh Q7")?.name;  // "Bách Hoá Xanh"
-matchBrand("Corner shop");             // undefined</pre>
-    <ul>
-      <li>이름이나 별칭은 온전한 단어로 나타나야 하므로 “Bé Mart”는 Be와 일치하지 않습니다.</li>
-      <li>여러 브랜드가 일치하면 텍스트에서 가장 앞에 나온 것이, 그다음에는 가장 긴 것이 이깁니다.</li>
-      <li>한두 글자 별칭은 텍스트 전체와만 일치합니다.</li>
-      <li>브랜드의 <code>notWith</code> 단어가 있으면 그 브랜드는 제외됩니다: <code>"AMAZON PRIME"</code>은 Prime이 아닙니다.</li>
-    </ul>
-    <h3 id="match-api">어떤 언어에서든: HTTP API</h3>
-    <p>JavaScript가 아닌 서버나 앱을 위한 같은 매칭: <code>GET https://vnlogos.com/api/match?q=…</code>. <code>q</code>를 최대 50개까지 줄 수 있습니다. 하나면 그 결과를, 여러 개면 같은 순서의 <code>{ results }</code>를 돌려줍니다. 모든 사이트에 열려 있고(CORS) 키가 필요 없습니다. 주소마다 1분에 30회까지 호출할 수 있고, 넘으면 <code>Retry-After: 60</code>과 함께 <code>429</code>를 받습니다.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl "https://vnlogos.com/api/match?q=POS%20GS25%20HCM"
-# {"q":"POS GS25 HCM","brand":{"id":"gs25","name":"GS25","category":"Convenience",
-#   "background":"#FFFFFF","foreground":"#0A8FD1",
-#   "logo":"https://vnlogos.com/logos/brands/gs25.png","page":"https://vnlogos.com/logo/gs25/"}}</pre>
-    <h3 id="match-batch">명세서 전체를 한 번에</h3>
-    <p>같은 주소로 줄의 JSON 배열을 <code>POST</code>하세요. 응답은 항상 <code>{ results }</code>이며, 같은 순서로 줄마다 하나씩, 일치하는 것이 없는 줄은 <code>brand</code>가 <code>null</code>입니다. 200자보다 긴 줄은 잘립니다.</p>
-    <pre class="x" data-title="terminal" data-lang="sh">curl https://vnlogos.com/api/match \
-  -H "Authorization: Bearer $VNLOGOS_KEY" \
-  -H "content-type: application/json" \
-  -d '["POS GS25 HCM", "GRAB* A-8KZ2QW3 SINGAPORE SG", "Corner shop"]'
-# {"results":[{"q":"POS GS25 HCM","brand":{"id":"gs25",…}},
-#   {"q":"GRAB* A-8KZ2QW3 SINGAPORE SG","brand":{"id":"grab",…}},
-#   {"q":"Corner shop","brand":null}]}</pre>
-    <h3 id="match-keys">API 키</h3>
-    <p>매일 명세서를 보내는 제품이라면 <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub 이슈</a>로 키를 요청하세요. 아직 가입 페이지는 없습니다. 키는 누구나 열 수 있는 페이지가 아니라 서버에서 <code>Authorization: Bearer</code> 헤더로 보내세요.</p>
-    <table>
-      <tr><th></th><th>키 없음</th><th>키 있음</th></tr>
-      <tr><td>호출당 줄 수</td><td>50 (<code>GET</code> 또는 <code>POST</code>)</td><td><code>POST</code>로 1,000, <code>GET</code>으로 50</td></tr>
-      <tr><td>분당 호출 수</td><td>주소당 30</td><td>키당 600</td></tr>
-      <tr><td>응답 캐시</td><td><code>GET</code>, 하루 동안</td><td>없음</td></tr>
-    </table>
-    <p>틀리거나 폐기된 키는 키 없는 응답이 아니라 <code>401</code>을 받으므로 실수가 바로 드러납니다. 보낸 줄과 일치한 줄은 키별, 일별로 집계합니다.</p>
-    <p>어떤 브랜드와도 일치하지 않는 줄은 빠진 브랜드를 추가할 수 있도록 보관합니다: 소문자로, 성조 부호 없이, 네 자리 이상 이어진 숫자(카드, 계좌, 전화번호)는 모두 <code>#</code>로 바꾸고, 횟수와 처음과 마지막으로 들어온 날짜와 함께. 사람 사이의 송금처럼 보여 이름이 담긴 줄이나 이메일 주소가 있는 줄은 아예 보관하지 않습니다. 그 밖에는 아무것도 기록하지 않습니다: 보낸 사람, 키, 주소, 시각 모두.</p>
 
     <h2 id="files">파일과 data URI</h2>
     <p>모든 로고는 패키지 안의 파일입니다. Vite, Next.js, webpack은 import를 URL로 바꿉니다.</p>
@@ -289,9 +247,7 @@ BrandTile("gs25")
 BankLogo("hsbc", variant: .mono, tint: .white)
 DishLogo("pho-bo", size: 48, tile: true)
 LineIcon("khue-van-cac", size: 32, color: .orange)
-TechLogo("swift", size: 32)
-
-VNLogos.matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("swift", size: 32)</pre>
     <p>Android에서는 JitPack에서 라이브러리를 추가하세요:</p>
     <pre class="x" data-title="Gradle" data-lang="js">// settings.gradle.kts
 dependencyResolutionManagement {
@@ -306,22 +262,18 @@ BrandTile("gs25")
 BankLogo("hsbc", variant = BankLogoVariant.Mono, tint = Color.White)
 DishLogo("pho-bo", tile = true)
 LineIcon("khue-van-cac", size = 32.dp, color = Color(0xFFA8541F))
-TechLogo("kotlin", size = 32.dp)
-
-VNLogos.catalog(context).matchBrand("POS GS25 HCM")?.id   // "gs25"</pre>
+TechLogo("kotlin", size = 32.dp)</pre>
     <p>라인 아이콘은 색상을 넘기지 않으면 foreground 색상(SwiftUI)이나 <code>LocalContentColor</code>(Compose)를 따릅니다. mono로 설정한 <code>BankLogo</code>는 워드마크를 단색으로 그리고, 파일이 없는 은행은 이름을 표시합니다.</p>
 
     <h2 id="python">Python</h2>
-    <p>Python 3.10 이상을 위한 같은 카탈로그, 로고 파일, 명세서 매칭기. 패키지에 모든 파일이 들어 있어 오프라인에서 동작하며 의존성이 없습니다.</p>
+    <p>Python 3.10 이상을 위한 같은 카탈로그와 로고 파일. 패키지에 모든 파일이 들어 있어 오프라인에서 동작하며 의존성이 없습니다.</p>
     <pre class="x" data-title="Terminal" data-lang="sh">pip install vnlogos</pre>
-    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url, match_brand
+    <pre class="x" data-title="logos.py" data-lang="py">from vnlogos import data_uri, get_bank, get_line, inline_svg, logo_url
 
-match_brand("POS GS25 HCM")["id"]               # "gs25"
 logo_url(get_bank("hsbc"), variant="mono")     # "/logos/banks/hsbc-mono.svg"
 data_uri(get_bank("vcb"))                      # "data:image/png;base64,..."
 inline_svg(get_line("khue-van-cac"))           # '&lt;svg ... stroke="currentColor" ...'</pre>
-    <p><code>data_uri()</code>는 HTML 이메일, PDF 보고서, 노트북용이고, <code>inline_svg()</code>는 주변 텍스트 색상을 따르는 마크업을 돌려줍니다. <code>read_logo()</code>는 파일의 바이트를 돌려줍니다. pandas로 명세서 전체에 태그를 붙이려면:</p>
-    <pre class="x" data-title="statement.py" data-lang="py">df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"))</pre>
+    <p><code>data_uri()</code>는 HTML 이메일, PDF 보고서, 노트북용이고, <code>inline_svg()</code>는 주변 텍스트 색상을 따르는 마크업을 돌려줍니다. <code>read_logo()</code>는 파일의 바이트를 돌려줍니다.</p>
     <p>항목은 npm 패키지와 같은 키를 가진 딕셔너리이며, <code>Brand</code>, <code>Bank</code>, <code>Dish</code>, <code>Line</code>, <code>Tech</code>로 타입이 지정되어 있습니다. 전체 API는 <a href="https://github.com/RinNguyens/vnlogos/blob/main/python/README.md">Python README</a>에 있습니다.</p>
 
     <h2 id="vietqr">VietQR</h2>
@@ -493,7 +445,7 @@ curl "https://vnlogos.com/api/address/check?province=01&amp;ward=26743"
 #  "messageVi":"Phường Bến Thành (26743) thuộc Thành phố Hồ Chí Minh (79), không thuộc Thành phố Hà Nội (01)",
 #  "wardProvince":{"code":"79","name":"Hồ Chí Minh","fullName":"Thành phố Hồ Chí Minh"}}</pre>
     <p>이름이 아니라 코드를 저장하세요: Cục Thống kê가 매기는 대로 성은 두 자리, phường·xã는 다섯 자리입니다. <code>reason</code>은 <code>unknown-province</code>, <code>unknown-ward</code>, <code>ward-not-in-province</code> 중 하나입니다. 두 자리나 다섯 자리가 아닌 코드, 64자를 넘는 <code>q</code>, 1~50 범위를 벗어난 <code>limit</code>, 해당 주소가 받지 않는 파라미터는 이유를 적은 한 줄과 함께 <code>400</code>을 받습니다. 어떤 성이나 phường·xã도 아닌 코드는 <code>404</code>를, <code>GET</code>이 아닌 요청은 <code>405</code>를 받습니다.</p>
-    <p>키 없이 주소마다 1분에 60회까지 호출할 수 있어, 구매자가 입력하는 대로 검색하는 선택기에 충분합니다. 넘으면 <code>Retry-After: 60</code>과 함께 <code>429</code>를 받습니다. <a href="#match-keys">명세서 매칭 API 키</a>도 여기서 쓸 수 있으며, 키당 1분에 1,200회입니다. 호출은 키별, 일별로 집계하고, 무엇을 물었는지는 기록하지 않습니다. 응답은 목록이 바뀔 때만 바뀌므로 공개 캐시됩니다: 브라우저는 한 시간, 엣지는 하루 동안 보관합니다.</p>
+    <p>키 없이 주소마다 1분에 60회까지 호출할 수 있어, 구매자가 입력하는 대로 검색하는 선택기에 충분합니다. 넘으면 <code>Retry-After: 60</code>과 함께 <code>429</code>를 받습니다. API 키가 있으면 키당 1분에 1,200회까지 호출할 수 있습니다. 키는 <a href="https://github.com/RinNguyens/vnlogos/issues">GitHub 이슈</a>로 요청하고, 서버에서 <code>Authorization: Bearer</code> 헤더로 보내세요. 잘못되었거나 폐기된 키는 <code>401</code>을 받습니다. 키를 쓴 호출은 키별, 일별로 집계하고, 무엇을 물었는지는 기록하지 않습니다. 응답은 목록이 바뀔 때만 바뀌므로 공개 캐시됩니다: 브라우저는 한 시간, 엣지는 하루 동안 보관합니다.</p>
 
     <h2 id="contributing">기여하기</h2>
     <p>없는 은행이나 브랜드가 있나요? <a href="{{REPO}}/issues/new?template=add-logo.yml">제안하거나</a> pull request를 보내 주세요:</p>

@@ -152,7 +152,6 @@ for (const { name, title, description, content, dependencies, registryDependenci
 }
 for (const [key, shard] of shards) writeFileSync(join(pub, "r", "_", `${key}.json`), JSON.stringify(shard));
 // Pages that are built but not ready to be found: prerendered, noindex, out of the sitemap.
-// Sao kê Wrapped waits for real exports from each bank (web/src/routes/{-$lang}/wrapped.tsx).
 // Đặt vẽ riêng (/commission/) waits for Rin's prices: hidden until `open` in web/src/content/commission.json.
 // Its payment page is noindex and stays out of the sitemap either way.
 // So does the Di sản payment page (/heritage/pay/), which only makes sense with a pack or an order in its link,
@@ -163,7 +162,7 @@ for (const [key, shard] of shards) writeFileSync(join(pub, "r", "_", `${key}.jso
 const commissionOpen = JSON.parse(readFileSync(join(root, "web/src/content/commission.json"), "utf8")).open === true;
 // Official brand pages (/claim/) stay hidden until `open` in web/src/content/claim.json.
 const claimOpen = JSON.parse(readFileSync(join(root, "web/src/content/claim.json"), "utf8")).open === true;
-const hiddenPages = ["wrapped/", ...(commissionOpen ? [] : ["commission/"]), "commission/pay/", "heritage/pay/", "sponsor/pay/", "sponsor/done/", "order/", "account/", ...(claimOpen ? [] : ["claim/"])];
+const hiddenPages = [...(commissionOpen ? [] : ["commission/"]), "commission/pay/", "heritage/pay/", "sponsor/pay/", "sponsor/done/", "order/", "account/", ...(claimOpen ? [] : ["claim/"])];
 
 writeFileSync(join(pub, "r", "registry.json"), JSON.stringify({ $schema: "https://ui.shadcn.com/schema/registry.json", name: "vnlogos", homepage: SITE, items }, null, 2));
 

@@ -5,6 +5,6 @@ include scripts/iconify.mjs
 include worker/claim-domains.js
 recursive-include data *.json
 recursive-include logos *.png *.svg
-include native/fixtures/match.json
+include native/fixtures/tokens.json
 recursive-include python/tests *.py
 prune action
