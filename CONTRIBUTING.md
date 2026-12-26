@@ -20,6 +20,7 @@ Cảm ơn bạn đã muốn đóng góp. Thank you for helping.
      ```
 
      `pnpm --dir scripts/svg check` (run in CI) fails if a file still has something to optimise, or if a line icon's strokes run into the edge of its 24 × 24 frame.
+   - A logo traced from a picture and over about 20 KB: `node scripts/svg/simplify.mjs logos/tech/<id>.svg` redraws it with fewer curves, or leaves it alone when that would show. Compare it with the old one at a large size, then optimise. Don't run it on a brand's own vector.
    - Pack PNGs before you commit, as the last step after `brand-tile.mjs`. Not a pixel changes: every file is read back and compared. Commit `scripts/svg/packed.json` with them; CI runs `pnpm --dir scripts/svg png --check`.
 
      ```bash
