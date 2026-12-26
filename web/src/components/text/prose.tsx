@@ -3,6 +3,7 @@
 // Links to other pages of the site inside the HTML navigate through the router.
 import { useRouter } from "@tanstack/react-router"
 import type { MouseEvent, ReactNode } from "react"
+import { AdChoice } from "@/components/site/ad-consent"
 import { CodeBlock, CodeTabs, PMS, PmTabs, RUN, type Pm } from "@/components/site/code"
 import type { Part } from "@/components/text/parse"
 import { cn } from "@/lib/utils"
@@ -66,6 +67,7 @@ export function Prose({ parts, className }: { parts: Piece[]; className?: string
     <div className={cn("doc-prose", className)} onClick={onClick}>
       {parts.map((p, i) =>
         p.t === "html" ? <div key={i} className="doc-html" dangerouslySetInnerHTML={{ __html: p.html }} />
+        : p.t === "ads" ? <AdChoice key={i} />
         : p.t === "node" ? <div key={p.key}>{p.node}</div>
         : p.t === "code" ? <Code key={i} title={p.title} code={p.code} lang={p.lang} />
         : <Tabs key={i} tabs={p.tabs} />,

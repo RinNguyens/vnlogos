@@ -1491,7 +1491,6 @@
  "See details": "विवरण देखें",
  "Logo size": "लोगो का साइज़",
  "Ads and cookies": "विज्ञापन और कुकी",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "कुछ बैनर Google AdSense से आते हैं, जो कुकी सेट कर सकता है और आपका IP पता इस्तेमाल कर सकता है। क्या इन्हें अनुमति दें? आपकी हाँ के बिना Google से कुछ भी लोड नहीं होता।",
  "Details": "विवरण",
  "No, thanks": "नहीं, धन्यवाद",
  "Allow": "अनुमति दें",
@@ -1601,5 +1600,10 @@
  "vnlogos around the world": "दुनिया भर में vnlogos",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "29 नवंबर 2026 को लॉन्च के बाद से vnlogos.com जहाँ-जहाँ से खोला गया है।",
  "Your brand": "आपका ब्रांड",
- "{0} for {1} days, {2} of {3} slots left.": "{1} दिनों के लिए {0}, {3} में से {2} स्लॉट बाकी।"
+ "{0} for {1} days, {2} of {3} slots left.": "{1} दिनों के लिए {0}, {3} में से {2} स्लॉट बाकी।",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "कुछ बैनर Google AdSense से आते हैं, जो कुकी लगा सकता है और आपका IP पता इस्तेमाल कर सकता है। अनुमति दें? आपकी हाँ के बिना Google का कोई विज्ञापन लोड नहीं होता।",
+ "You have allowed Google AdSense banners in this browser.": "आपने इस ब्राउज़र में Google AdSense बैनर की अनुमति दी है।",
+ "You have turned off Google AdSense banners in this browser.": "आपने इस ब्राउज़र में Google AdSense बैनर बंद किए हैं।",
+ "You have not chosen yet, so no Google AdSense banners load.": "आपने अभी तक नहीं चुना है, इसलिए Google AdSense का कोई बैनर लोड नहीं होता।",
+ "Don't allow": "अनुमति न दें"
 }

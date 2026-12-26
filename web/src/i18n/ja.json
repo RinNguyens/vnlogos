@@ -1491,7 +1491,6 @@
  "See details": "詳細を見る",
  "Logo size": "ロゴのサイズ",
  "Ads and cookies": "広告と Cookie",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "一部のバナーは Google AdSense のもので、Cookie を設定し、IP アドレスを使用することがあります。許可しますか? 同意がなければ、Google からは何も読み込みません。",
  "Details": "詳細",
  "No, thanks": "いいえ、結構です",
  "Allow": "許可する",
@@ -1601,5 +1600,10 @@
  "vnlogos around the world": "世界に広がる vnlogos",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "2026年11月29日の公開以来、vnlogos.com が開かれたすべての場所です。",
  "Your brand": "あなたのブランド",
- "{0} for {1} days, {2} of {3} slots left.": "{1}日間 {0}、{3}枠中 {2}枠が空いています。"
+ "{0} for {1} days, {2} of {3} slots left.": "{1}日間 {0}、{3}枠中 {2}枠が空いています。",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "一部のバナーは Google AdSense が配信し、Cookie を設定したり IP アドレスを使用したりすることがあります。許可しますか？許可しない場合、Google の広告は読み込みません。",
+ "You have allowed Google AdSense banners in this browser.": "このブラウザでは Google AdSense のバナーを許可しています。",
+ "You have turned off Google AdSense banners in this browser.": "このブラウザでは Google AdSense のバナーをオフにしています。",
+ "You have not chosen yet, so no Google AdSense banners load.": "まだ選択していないため、Google AdSense のバナーは読み込みません。",
+ "Don't allow": "許可しない"
 }

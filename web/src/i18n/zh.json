@@ -1491,7 +1491,6 @@
  "See details": "查看详情",
  "Logo size": "Logo 尺寸",
  "Ads and cookies": "广告和 cookie",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "部分横幅广告来自 Google AdSense，它可能会设置 cookie 并使用你的 IP 地址。是否允许？未经你同意，不会从 Google 加载任何内容。",
  "Details": "详情",
  "No, thanks": "不用了",
  "Allow": "允许",
@@ -1601,5 +1600,10 @@
  "vnlogos around the world": "vnlogos 走向世界",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "自 2026 年 11 月 29 日上线以来，打开过 vnlogos.com 的所有地方。",
  "Your brand": "你的品牌",
- "{0} for {1} days, {2} of {3} slots left.": "{1} 天 {0}，{3} 个名额中还剩 {2} 个。"
+ "{0} for {1} days, {2} of {3} slots left.": "{1} 天 {0}，{3} 个名额中还剩 {2} 个。",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "部分横幅由 Google AdSense 提供，可能设置 cookie 并使用你的 IP 地址。是否允许？如果你不同意，就不会加载 Google 的广告。",
+ "You have allowed Google AdSense banners in this browser.": "你已在此浏览器中允许 Google AdSense 横幅。",
+ "You have turned off Google AdSense banners in this browser.": "你已在此浏览器中关闭 Google AdSense 横幅。",
+ "You have not chosen yet, so no Google AdSense banners load.": "你尚未选择，因此不会加载 Google AdSense 横幅。",
+ "Don't allow": "不允许"
 }
