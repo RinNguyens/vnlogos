@@ -325,3 +325,34 @@
 }
 /* A narrower fade on phones, where the marquee's own would cover a third of a card. */
 @media (max-width: 640px) { .eco-rails .sen-mq { --sen-mq-mask: linear-gradient(to right, transparent, #000 20px, #000 calc(100% - 20px), transparent) !important; } }
+
+/* The hello (components/home/welcome-dialog.tsx): the drum comes up behind the card, looks after the
+   pointer (--ex, --ey), blinks, and changes its face with data-mood. */
+.wl-drum, .wl-hand { --ink: #171717; --paper: #fff; --shine: #5d5d5d; --glow: #414141; --dusk: #d1d1d1; --edge: #7f7f7f; }
+.dark :is(.wl-drum, .wl-hand) { --ink: #0a0a0a; --shine: #757575; --glow: #4a4a4a; --edge: #a3a3a3; }
+.wl-flock { animation: wl-fly 70s linear infinite; }
+.wl-drum { animation: wl-peek .7s cubic-bezier(.3, 1.45, .5, 1) .12s both; }
+.wl-look { transform: translate(var(--ex, 0), var(--ey, 0)); transition: transform .18s ease-out; }
+.wl-dots { transform-box: fill-box; transform-origin: 50% 50%; animation: wl-blink 4.2s infinite; }
+.wl-look > :is(.wl-stars, .wl-hearts, .wl-brows, .wl-laugh, .wl-frown), .wl-tear { display: none; }
+.wl-drum:is([data-mood="star"], [data-mood="thanks"]) :is(.wl-stars, .wl-laugh), .wl-drum[data-mood="heart"] :is(.wl-hearts, .wl-laugh), .wl-drum[data-mood="beat"] .wl-laugh, .wl-drum[data-mood="sad"] :is(.wl-brows, .wl-frown, .wl-tear) { display: inline; }
+.wl-drum:is([data-mood="star"], [data-mood="thanks"], [data-mood="heart"]) .wl-dots, .wl-drum:not([data-mood="hi"]) .wl-smile { display: none; }
+.wl-tear { animation: wl-tear 1.6s ease-in infinite; }
+.wl-drum[data-mood="heart"] svg { animation: wl-beat .8s ease-in-out infinite; }
+.wl-drum[data-mood="star"] svg { animation: wl-sway .9s ease-in-out infinite; }
+.wl-hit { animation: wl-hit .45s cubic-bezier(.3, 1.6, .5, 1); }
+.wl-wave { position: absolute; inset: 0; border: 3px solid currentColor; border-radius: 50%; opacity: 0; pointer-events: none; animation: wl-wave .7s ease-out; }
+.wl-say > span { transform-origin: 0 100%; animation: wl-pop .32s cubic-bezier(.3, 1.6, .5, 1) both; }
+/* The foil edge of the header's button, big enough for a wide one. */
+.foil-ring.wl-foil::before { width: 440px; height: 440px; margin: -220px 0 0 -220px; }
+.wl-burst { z-index: 30; top: 110px; right: 50%; }
+@keyframes wl-peek { from { transform: translateY(170px) rotate(-14deg); } }
+@keyframes wl-fly { to { transform: rotate(-360deg); } }
+@keyframes wl-blink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.08); } }
+@keyframes wl-beat { 0%, 60%, 100% { transform: none; } 20% { transform: scale(1.05); } 40% { transform: scale(.985); } }
+@keyframes wl-sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+@keyframes wl-hit { 0% { transform: scale(1.08, .86); } }
+@keyframes wl-wave { from { opacity: .5; } to { opacity: 0; transform: scale(1.35); } }
+@keyframes wl-pop { from { opacity: 0; transform: scale(.7); } }
+@keyframes wl-tear { 0% { opacity: 0; } 20%, 60% { opacity: 1; } 100% { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { .wl-drum, .wl-drum *, .wl-wave, .wl-say > span { animation: none !important; } .wl-wave { display: none; } }
