@@ -30,6 +30,8 @@ Bộ Pro trả phí là tranh vẽ riêng của vnlogos. Bộ này không chứa
 
 When you do this, use the logo as it is, at a modest size, and keep your own name and logo more prominent than any of theirs. Read the owner's brand guidelines first: some owners have their own rules, and those win.
 
+The Ministry of Industry and Trade's two badges (`da-thong-bao-bo-cong-thuong`, `da-dang-ky-bo-cong-thuong`) are confirmations, not decoration. Show one only on a site or app whose own filing is confirmed on [online.gov.vn](https://online.gov.vn), and link it to that site's page there.
+
 **Tiếng Việt.** Logo có ở đây để ứng dụng *nhận diện* đúng ngân hàng hoặc cửa hàng thật, giống như sao kê ghi tên họ. Ví dụ:
 
 - cạnh thẻ, tài khoản hay giao dịch của chính ngân hàng hoặc cửa hàng đó;
@@ -37,6 +39,8 @@ When you do this, use the logo as it is, at a modest size, and keep your own nam
 - trong app chi tiêu, quản lý ngân sách, để cho biết tiền đã tiêu ở đâu.
 
 Khi dùng, giữ nguyên logo, để cỡ vừa phải, và để tên, logo của bạn nổi bật hơn logo của họ. Đọc hướng dẫn thương hiệu của chủ sở hữu trước: nếu họ có quy định riêng thì làm theo quy định đó.
+
+Hai huy hiệu của Bộ Công Thương (`da-thong-bao-bo-cong-thuong`, `da-dang-ky-bo-cong-thuong`) là dấu xác nhận, không phải hình trang trí. Chỉ gắn lên website hoặc ứng dụng có hồ sơ đã được xác nhận trên [online.gov.vn](https://online.gov.vn), và liên kết tới trang xác nhận của chính website đó.
 
 ## Not allowed · Không được dùng để làm gì
 

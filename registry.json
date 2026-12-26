@@ -4610,6 +4610,18 @@
       ]
     },
     {
+      "name": "bo-cong-thuong",
+      "type": "registry:component",
+      "title": "Bộ Công Thương logo",
+      "description": "Bộ Công Thương shows up on Vietnamese card statements under government. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/bo-cong-thuong.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "bochk",
       "type": "registry:component",
       "title": "Bank of China (Hong Kong) logo",
@@ -9045,6 +9057,30 @@
       "files": [
         {
           "path": "registry/da-ba-chong-dinh-quan-icon.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "da-dang-ky-bo-cong-thuong",
+      "type": "registry:component",
+      "title": "Đã đăng ký Bộ Công Thương logo",
+      "description": "Đã đăng ký Bộ Công Thương shows up on Vietnamese card statements under government. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/da-dang-ky-bo-cong-thuong.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "da-thong-bao-bo-cong-thuong",
+      "type": "registry:component",
+      "title": "Đã thông báo Bộ Công Thương logo",
+      "description": "Đã thông báo Bộ Công Thương shows up on Vietnamese card statements under government. Its logo is a 512 px square tile on the brand colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/da-thong-bao-bo-cong-thuong.tsx",
           "type": "registry:component"
         }
       ]

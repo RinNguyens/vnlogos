@@ -12081,5 +12081,50 @@
     "group": "Giải trí",
     "status": "not_found",
     "notes": "No vector found. The library tile is made from the 1024 px App Store icon (https://apps.apple.com/app/id1330123889)."
+  },
+  {
+    "id": "bo-cong-thuong",
+    "name": "Bộ Công Thương",
+    "group": "Cơ quan nhà nước",
+    "mccs": [],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://moit.gov.vn/upload/2005517/20210618/logo-bocongthuong_c2c7ef2468.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/co-quan-nha-nuoc/bo-cong-thuong.svg",
+      "tile": "logos/co-quan-nha-nuoc/bo-cong-thuong-tile.svg"
+    },
+    "notes": "The national emblem is the public-domain vector on Wikimedia Commons (File:Emblem of Vietnam.svg), the same drawing as on moit.gov.vn; the lettering (Bebas Neue, #3B5998) was redrawn as paths from the official PNG (2026-12). The PNG's soft shadow under the emblem is left out. Tile: the emblem alone."
+  },
+  {
+    "id": "da-thong-bao-bo-cong-thuong",
+    "name": "Đã thông báo Bộ Công Thương",
+    "group": "Cơ quan nhà nước",
+    "mccs": [],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/co-quan-nha-nuoc/da-thong-bao-bo-cong-thuong.svg",
+      "tile": "logos/co-quan-nha-nuoc/da-thong-bao-bo-cong-thuong-tile.svg"
+    },
+    "notes": "Redrawn as vector from the official 230 px PNG (2026-12), the only size online.gov.vn publishes: shapes and lettering fitted to its pixels. The tick is clear, as in the PNG. Tile: the round mark alone. The official PNG is 6.5% narrower than its red twin; the full badge keeps that, the tile's disc is round like online.gov.vn/icon_new.png."
+  },
+  {
+    "id": "da-dang-ky-bo-cong-thuong",
+    "name": "Đã đăng ký Bộ Công Thương",
+    "group": "Cơ quan nhà nước",
+    "mccs": [],
+    "status": "ok",
+    "method": "redrawn",
+    "source": "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaDangKy.png",
+    "tile_background": "#FFFFFF",
+    "files": {
+      "logo": "logos/co-quan-nha-nuoc/da-dang-ky-bo-cong-thuong.svg",
+      "tile": "logos/co-quan-nha-nuoc/da-dang-ky-bo-cong-thuong-tile.svg"
+    },
+    "notes": "Redrawn as vector from the official 230 px PNG (2026-12), the only size online.gov.vn publishes: shapes and lettering fitted to its pixels. The tick is clear, as in the PNG. Tile: the round mark alone."
   }
 ]
