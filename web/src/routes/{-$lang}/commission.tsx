@@ -1,4 +1,4 @@
-// /commission/ and /vi/commission/: Đặt vẽ riêng. Order a hand-drawn line-icon set or seal from Rin, in the
+// /commission/ and /vi/commission/: Đặt vẽ riêng. Order a custom line-icon set or seal from Rin, in the
 // vnlogos line style, with a commercial licence. What you get, samples (free files only), the four
 // steps, the packages, the order form, what is not taken on, and a FAQ.
 // Settings: web/src/content/commission.ts (values in commission.json). While `open` is false the page
@@ -27,8 +27,8 @@ export const Route = createFileRoute("/{-$lang}/commission")({
     const t = tFor(toLang(params.lang))
     return seo({
       lang: toLang(params.lang), path: "commission/", noindex: !COMMISSION.open,
-      title: t("Commission hand-drawn line icons or a seal · vnlogos", "Đặt vẽ riêng bộ line icon, con dấu cho quán, sản phẩm · vnlogos"),
-      description: t("Have Rin draw a set of 6 or 12 line icons, or a seal, for your shop, product, company or hometown, in the vnlogos line style. You get SVG, PNG and a commercial licence.", "Đặt Rin vẽ tay một bộ 6 hoặc 12 line icon, hoặc một con dấu, cho quán, sản phẩm, công ty hay quê của bạn, cùng nét với thư viện vnlogos. Nhận SVG, PNG và giấy phép dùng thương mại."),
+      title: t("Commission custom line icons or a seal · vnlogos", "Đặt vẽ riêng bộ line icon, con dấu cho quán, sản phẩm · vnlogos"),
+      description: t("Have Rin make a set of 6 or 12 line icons, or a seal, for your shop, product, company or hometown, with AI and in the vnlogos line style. You get SVG, PNG and a commercial licence.", "Đặt Rin làm một bộ 6 hoặc 12 line icon, hoặc một con dấu, cho quán, sản phẩm, công ty hay quê của bạn, vẽ bằng AI, cùng nét với thư viện vnlogos. Nhận SVG, PNG và giấy phép dùng thương mại."),
     })
   },
   component: Commission,
@@ -65,7 +65,7 @@ function Commission() {
   const steps: [string, string][] = [
     [t("Send the brief", "Gửi brief"), t("What to draw, a few reference links, your name and email. Then pay the package by VietQR.", "Vẽ gì, vài link tham khảo, tên và email của bạn. Rồi chuyển khoản gói đã chọn bằng VietQR.")],
     [t("Confirm", "Chốt brief"), t(`Rin reads it and replies by email within ${reviewDays} working days: the list of drawings, or a question. If it can't be taken on, you get all the money back.`, `Rin đọc và trả lời qua email trong ${reviewDays} ngày làm việc: danh sách hình sẽ vẽ, hoặc câu hỏi thêm. Nếu không nhận được, bạn được hoàn lại toàn bộ.`)],
-    [t("Drawing", "Vẽ"), t(`Drawn by hand, checked at real size, then sent as a preview. ${rounds} of changes included.`, `Vẽ tay, soát ở đúng cỡ thật, rồi gửi bản xem trước. Có ${revisions} vòng sửa.`)],
+    [t("Drawing", "Vẽ"), t(`Drawn with AI, checked at real size, then sent as a preview. ${rounds} of changes included.`, `Vẽ bằng AI, soát ở đúng cỡ thật, rồi gửi bản xem trước. Có ${revisions} vòng sửa.`)],
     [t("Files", "Nhận file"), t("SVG and PNG for every drawing, and the licence, by email.", "SVG và PNG của từng hình, kèm giấy phép, gửi qua email.")],
   ]
 
@@ -101,9 +101,9 @@ function Commission() {
       {/* The offer on the left, the style on the right (free files from the library). */}
       <PageTop
         className="items-start" id="h-dv" label={t("Commission a drawing", "Đặt vẽ riêng")}
-        title={t("Hand-drawn icons for your shop, product or hometown", "Bộ icon vẽ tay cho quán, sản phẩm hay quê của bạn")}
-        lead={t("Rin, who draws the line icons of vnlogos, draws a set of 6 or 12 icons, or a seal, just for you, in the same line style as the library. You get SVG and PNG files and a commercial licence.",
-          "Rin, người vẽ các line icon của vnlogos, vẽ riêng cho bạn một bộ 6 hoặc 12 icon, hoặc một con dấu, cùng nét với thư viện. Bạn nhận file SVG, PNG và giấy phép dùng thương mại.")}
+        title={t("Custom icons for your shop, product or hometown", "Bộ icon riêng cho quán, sản phẩm hay quê của bạn")}
+        lead={t("Rin, who makes the line icons of vnlogos, makes a set of 6 or 12 icons, or a seal, just for you, with AI and in the same line style as the library. You get SVG and PNG files and a commercial licence.",
+          "Rin, người làm các line icon của vnlogos, làm riêng cho bạn một bộ 6 hoặc 12 icon, hoặc một con dấu, vẽ bằng AI, cùng nét với thư viện. Bạn nhận file SVG, PNG và giấy phép dùng thương mại.")}
         actions={<>
           {open ? (
             <a href="#order" className={PILL_INK}>{t("Order a set", "Đặt vẽ")} <ArrowRightIcon aria-hidden="true" /></a>
@@ -119,7 +119,7 @@ function Commission() {
       <Section id="what-you-get" label={t("What you get", "Bạn nhận được gì")} title={t("A small set that looks like it belongs to you", "Một bộ hình nhỏ, nhìn là biết của bạn")}>
         <TickPair
           left={[
-            t("Drawn by hand from your references, not generated: the real bowl, the real shopfront, the real dish.", "Vẽ tay từ ảnh tham khảo của bạn, không phải ảnh AI: đúng cái bát, đúng mặt tiền quán, đúng món ăn."),
+            t("Drawn with AI from your references: the real bowl, the real shopfront, the real dish.", "Vẽ bằng AI từ ảnh tham khảo của bạn: đúng cái bát, đúng mặt tiền quán, đúng món ăn."),
             t(<>Line icons as 24 × 24 SVG in <code className="font-mono text-[0.9em]">currentColor</code>, on the grid of the library and of Lucide, so they sit beside the icons you already use.</>,
               <>Line icon là SVG 24 × 24 bằng <code className="font-mono text-[0.9em]">currentColor</code>, cùng lưới với thư viện và Lucide, nên đứng cạnh các icon bạn đang dùng.</>),
             t("Transparent PNG at 512 px for every drawing, for menus, posts and print.", "PNG nền trong suốt 512 px cho từng hình, để in menu, đăng bài, in ấn."),

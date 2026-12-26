@@ -17,8 +17,11 @@ const L = ({ to, children }: { to: string; children?: ReactNode }) => <SiteLink 
 function faq(t: T): [string, ReactNode][] {
   return [
     [t("Is it free?", "Dùng có mất phí không?"),
-      t(<>Yes. The logos, the dishes and the line icons in the library are free, and the code and the data are MIT. Only the hand-drawn <L to="heritage/">Heritage set</L> is paid.</>,
-        <>Không. Logo, món ăn và line icon trong thư viện đều miễn phí, mã nguồn và dữ liệu theo giấy phép MIT. Chỉ <L to="heritage/">bộ Di sản</L> vẽ tay là trả phí.</>)],
+      t(<>Yes. The logos, the dishes and the line icons in the library are free, and the code and the data are MIT. Only the <L to="heritage/">Heritage set</L> is paid.</>,
+        <>Không. Logo, món ăn và line icon trong thư viện đều miễn phí, mã nguồn và dữ liệu theo giấy phép MIT. Chỉ <L to="heritage/">bộ Di sản</L> là trả phí.</>)],
+    [t("Are the icons made with AI?", "Icon có vẽ bằng AI không?"),
+      t("Yes. The dishes, the line icons, the Heritage set and the Tết art are made with AI, starting from real photos.",
+        "Có. Món ăn, line icon, bộ Di sản và tranh Tết đều được vẽ bằng AI, bắt đầu từ ảnh thật.")],
     [t("Can I use these logos in a commercial app?", "Có được dùng các logo này trong app thương mại không?"),
       t(<>The code and data are MIT. The bank and brand logos stay trademarks of their owners: use them to identify the bank or shop, as next to a card or a transaction, and follow the owner's brand guidelines. The dish drawings were made for vnlogos and are MIT with the code. <A href={`${REPO}/blob/main/TRADEMARKS.md`}>Read the trademark notes</A>.</>,
         <>Mã nguồn và dữ liệu theo MIT. Logo ngân hàng và thương hiệu vẫn là nhãn hiệu của chủ sở hữu: dùng chúng để chỉ đúng ngân hàng hay cửa hàng, như cạnh một thẻ hay một giao dịch, và theo hướng dẫn thương hiệu của chủ sở hữu. Hình món ăn vẽ riêng cho vnlogos và theo MIT cùng mã nguồn. <A href={`${REPO}/blob/main/TRADEMARKS.md`}>Đọc ghi chú về nhãn hiệu</A>.</>)],

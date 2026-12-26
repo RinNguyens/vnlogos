@@ -247,7 +247,7 @@ function Skills() {
     ["Dossier", "The marks that make it recognisable, the traps, what is still unsure."],
     ["Shape", "Pick the silhouette and the line before any detail."],
     ["Concept", "You approve the direction before it is drawn in full."],
-    ["Draw", "Clean SVG by hand: no text, filters or embedded images."],
+    ["Draw", "Clean SVG code: no text, filters or embedded images."],
     ["Check", "Rendered at real sizes, then shown blind to fresh eyes."],
     ["Deliver", "Files, sources and what is still uncertain, in one report."],
   ], [
@@ -256,7 +256,7 @@ function Skills() {
     ["Hồ sơ", "Dấu nhận diện, bẫy dễ vẽ sai, chỗ còn nghi."],
     ["Dáng", "Chọn dáng và nét trước khi vào chi tiết."],
     ["Duyệt", "Bạn duyệt hướng vẽ trước khi vẽ hoàn chỉnh."],
-    ["Vẽ", "SVG viết tay sạch: không chữ, không filter, không ảnh nhúng."],
+    ["Vẽ", "Mã SVG sạch: không chữ, không filter, không ảnh nhúng."],
     ["Soi", "Dựng ở cỡ thật, rồi đưa người chưa xem đoán tên."],
     ["Giao", "File, nguồn ảnh và chỗ còn nghi, trong một bản báo cáo."],
   ])

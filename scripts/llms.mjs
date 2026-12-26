@@ -65,7 +65,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 - Quickest way into a project: \`npx vnlogos add vcb highlands pho-bo\` writes one React, Vue or Svelte component per logo, with the file inside it. \`npm install vnlogos\` gives the data, the files and the components (\`vnlogos/react\`, \`vnlogos/vue\`, \`vnlogos/svelte\`). \`npx vnlogos list <query>\` finds an id.
 - \`matchBrand("POS GS25 HCM")\` returns GS25: it turns a card-statement line into the brand behind it. Over HTTP too, CORS open, no key: ${site}api/match?q=POS%20GS25%20HCM
 - \`vnlogos/vietqr\` writes and reads VietQR bank-transfer codes; \`vnlogos/address\` has Vietnam's ${address.provinces.length} provinces and ${n(address.wards.length)} wards (two levels since 1 July 2025, dated ${address.asOf.wards}), and a province → ward picker.
-- License: MIT for the code, the data, the dishes and the line icons, which vnlogos draws by hand. Bank, brand and tech logos are trademarks of their owners, there to identify them; vnlogos is not affiliated with any of them.
+- License: MIT for the code, the data, the dishes and the line icons, which vnlogos makes with AI. Bank, brand and tech logos are trademarks of their owners, there to identify them; vnlogos is not affiliated with any of them.
 - The website is in English and, under a path prefix, Vietnamese (/vi/), Korean (/ko/), Japanese (/ja/), Simplified Chinese (/zh/), French (/fr/) and Hindi (/hi/): ${site}ko/logo/vcb/. Tech logo pages are in English and Vietnamese only.
 - The Heritage packs (full-colour illustrations and seals of each province) are paid and are not in the npm package or the repository.
 - Current release: ${version}. Source: https://github.com/RinNguyens/vnlogos. Made by Nguyễn Văn Rin.
@@ -115,7 +115,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 ## Optional
 
 - [Heritage](${site}heritage/): the paid illustrated icons and seals of ${heritage.length} provinces
-- [Tết 2027](${site}tet/): hand-drawn Tết Đinh Mùi art and ${tet} free Tết line icons
+- [Tết 2027](${site}tet/): Tết Đinh Mùi art made with AI and ${tet} free Tết line icons
 - [Request a logo](${site}request/): ask for a missing brand, bank, dish or place icon
 - [Sponsor](${site}sponsor/): sponsor cards and other ways to support vnlogos
 - [Open numbers](${site}open/): page views, downloads and GitHub stars, updated daily

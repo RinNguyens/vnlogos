@@ -21,8 +21,8 @@ export const Route = createFileRoute("/{-$lang}/heritage/")({
     const t = tFor(toLang(params.lang))
     return seo({
       lang: toLang(params.lang), path: "heritage/",
-      title: t(`Heritage: hand-drawn icons of ${EDITIONS.length} Vietnamese provinces · vnlogos`, `Bộ icon Di sản vẽ tay của ${EDITIONS.length} tỉnh, thành · vnlogos`),
-      description: t(`Full-colour illustrated icons and seals of ${EDITIONS.length} Vietnamese provinces, drawn by hand: ${ICON_COUNT} icons, ${SEAL_COUNT} seals, SVG and transparent PNG. See every drawing, then buy one province or the whole set for commercial work.`, `Icon minh hoạ màu và con dấu của ${EDITIONS.length} tỉnh, thành Việt Nam, vẽ tay: ${ICON_COUNT} icon, ${SEAL_COUNT} con dấu, SVG và PNG nền trong suốt. Xem đủ từng bộ rồi mua một tỉnh từ ${vnd(fromPrice)}, hoặc cả bộ cho dự án thương mại.`),
+      title: t(`Heritage: illustrated icons of ${EDITIONS.length} Vietnamese provinces · vnlogos`, `Bộ icon minh hoạ Di sản của ${EDITIONS.length} tỉnh, thành · vnlogos`),
+      description: t(`Full-colour illustrated icons and seals of ${EDITIONS.length} Vietnamese provinces, made with AI: ${ICON_COUNT} icons, ${SEAL_COUNT} seals, SVG and transparent PNG. See every drawing, then buy one province or the whole set for commercial work.`, `Icon minh hoạ màu và con dấu của ${EDITIONS.length} tỉnh, thành Việt Nam, vẽ bằng AI: ${ICON_COUNT} icon, ${SEAL_COUNT} con dấu, SVG và PNG nền trong suốt. Xem đủ từng bộ rồi mua một tỉnh từ ${vnd(fromPrice)}, hoặc cả bộ cho dự án thương mại.`),
     })
   },
   component: Shop,
@@ -36,7 +36,7 @@ function Shop() {
       {/* 42px under the 68px header puts the first line where the design has it. */}
       <section aria-labelledby="h-ds" className="flex flex-wrap items-end gap-x-11 gap-y-7 pt-[42px]">
         <div className="min-w-0 flex-[1.5_1_480px]">
-          <p className="ds-rise text-[13.5px] leading-5 font-semibold text-muted-foreground">{t("Heritage · drawn by hand", "Di sản · vẽ tay")}</p>
+          <p className="ds-rise text-[13.5px] leading-5 font-semibold text-muted-foreground">{t("Heritage · made with AI", "Di sản · vẽ bằng AI")}</p>
           <h1 id="h-ds" className="ds-rise mt-1.5 text-[34px] leading-[1.08] font-bold tracking-[-1.4px] text-balance min-[861px]:text-[46px]">
             {t(`The places, food and festivals of ${EDITIONS.length} provinces, in full colour`, `Danh thắng, món ăn, lễ hội của ${EDITIONS.length} tỉnh, thành, vẽ màu`)}
           </h1>

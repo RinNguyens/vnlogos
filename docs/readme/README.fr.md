@@ -76,7 +76,7 @@
 
 ## Pourquoi vnlogos
 
-Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, un matcher qui transforme `POS GS25 HCM` en GS25), plus des plats et des icônes au trait dessinés à la main exprès pour elle. S'y ajoutent les marques internationales présentes au Vietnam et les logos dont les développeurs ont besoin : langages, frameworks, cloud, IA et Web3.
+Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, un matcher qui transforme `POS GS25 HCM` en GS25), plus des plats et des icônes au trait créés avec l'IA exprès pour elle. S'y ajoutent les marques internationales présentes au Vietnam et les logos dont les développeurs ont besoin : langages, frameworks, cloud, IA et Web3.
 
 <table>
   <tr>
@@ -107,7 +107,7 @@ Chaque collection, avec tous ses logos : [docs/gallery.md](../gallery.md). Comm
 | Règle | Ce que ça veut dire en pratique |
 | --- | --- |
 | **Sources officielles** | Les logos de banques et de marques viennent du site ou du kit presse du propriétaire, de son icône sur l'App Store ou Google Play, ou de Wikimedia Commons, et chaque pull request cite sa source. Pas de versions faites par des fans, générées par IA ou saisonnières. |
-| **Dessiné à la main, fidèle au lieu** | Les plats et les icônes au trait partent de vraies photos et d'une note sur ce qui rend le sujet reconnaissable, puis sont vérifiés de 16 à 96 px. |
+| **Créé avec l'IA, fidèle au lieu** | Les plats et les icônes au trait partent de vraies photos et d'une note sur ce qui rend le sujet reconnaissable, puis sont vérifiés de 16 à 96 px. |
 | **Un seul id partout** | `vcb`, `phuc-long`, `pho-bo`, `khue-van-cac` : le même id dans la CLI, le paquet, Swift, Kotlin, Python, le chemin CDN et le site. |
 | **Aucune inscription** | Ni compte, ni clé, ni pistage dans le paquet. La CLI et le serveur MCP fonctionnent hors ligne ; les API HTTP ne demandent aucune clé. |
 | **Lisible par les machines** | `meta.json`, `llms.txt`, un serveur MCP et une Agent Skill, pour que les outils d'IA choisissent le bon logo aussi sûrement que les humains. |
@@ -204,7 +204,7 @@ Nouvelles banques, nouvelles marques et meilleurs fichiers sont les bienvenus. A
 
 ## Soutenir vnlogos
 
-vnlogos est gratuit. Le paquet ne contient ni publicité ni pistage ; le site affiche des cartes de sponsors et, parfois, une bannière. Chaque icône au trait et chaque plat est dessiné à la main ; votre soutien finance de nouveaux dessins, de nouveaux logos et le temps de garder les données exactes. Les façons de donner, et les façons gratuites d'aider (une étoile, un partage, une demande de logo), sont sur [vnlogos.com/sponsor](https://vnlogos.com/fr/sponsor/).
+vnlogos est gratuit. Le paquet ne contient ni publicité ni pistage ; le site affiche des cartes de sponsors et, parfois, une bannière. Les icônes au trait et les plats sont créés avec l'IA ; votre soutien finance de nouveaux dessins, de nouveaux logos et le temps de garder les données exactes. Les façons de donner, et les façons gratuites d'aider (une étoile, un partage, une demande de logo), sont sur [vnlogos.com/sponsor](https://vnlogos.com/fr/sponsor/).
 
 <a href="https://vnlogos.com/fr/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Sponsors de vnlogos"></a>
 
