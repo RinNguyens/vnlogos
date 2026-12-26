@@ -1,0 +1,27 @@
+// Lagoon logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNS45Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImxhZ29vbi1wYWludDBfbGluZWFyXzUzMzdfNzgwNCIgeDE9IjQuMjMiIHgyPSIzMS4xNCIgeTE9IjEyLjkiIHkyPSIyMy43OSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiM5MWYxYmQiLz48c3RvcCBvZmZzZXQ9Ii4yNSIgc3RvcC1jb2xvcj0iIzJiZDVjMSIvPjxzdG9wIG9mZnNldD0iLjUiIHN0b3AtY29sb3I9IiMxM2NmYzIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwNzlhYzYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibGFnb29uLXBhaW50MV9saW5lYXJfNTMzN183ODA0IiB4MT0iOS43OSIgeDI9IjkuNzkiIHkxPSIxNi40MyIgeTI9IjM1Ljg4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAwZDFmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMzljYiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJsYWdvb24tcGFpbnQyX2xpbmVhcl81MzM3Xzc4MDQiIHgxPSIyLjU0IiB4Mj0iMi41NCIgeTE9IjMwLjgxIiB5Mj0iMzUuODgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMDBkMWZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAzOWNiIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNsYWdvb24tcGFpbnQwX2xpbmVhcl81MzM3Xzc4MDQpIiBkPSJNMCAxNi40cS4wNC0yLjUzLjI0LTUuMDRsLjA2LS43LjQ3LS41NUE4MyA4MyAwIDAgMSAxMC4xMi43OGwuNTUtLjQ2LjctLjA2YTg0IDg0IDAgMCAxIDEzLjI0IDBsLjcuMDYuNTYuNDZhODMgODMgMCAwIDEgOS4zNSA5LjMzbC40Ni41NC4wNi43YTgzIDgzIDAgMCAxIDAgMTMuMmwtLjA2LjcxLS40Ni41NWE4MyA4MyAwIDAgMS05LjM1IDkuMzNsLS41NS40Ni0uNy4wNnEtMi41My4xOS01LjA3LjI0YTggOCAwIDAgMC0xLjUzLTQuMzlxMi43OCAwIDUuNTItLjE5YTc5IDc5IDAgMCAwIDcuODUtNy44M2MuMjYtMy42Ny4yNi03LjQgMC0xMS4wN2E3OSA3OSAwIDAgMC03Ljg1LTcuODIgNzkgNzkgMCAwIDAtMTEuMSAwIDc5IDc5IDAgMCAwLTcuODUgNy44MiA4NCA4NCAwIDAgMC0uMTkgNS41QTggOCAwIDAgMCAwIDE2LjRtMS4yOSA0Ljc3LS4wNC0uMDItLjA4LS4wNHoiLz48cGF0aCBmaWxsPSJ1cmwoI2xhZ29vbi1wYWludDFfbGluZWFyXzUzMzdfNzgwNCkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0ibTEuMTkgMjEuMTItMS4xNS0uNTQtLjAyLTEuMzZxLS4wMy0xLjQgMC0yLjhhOC4xIDguMSAwIDAgMSA3Ljc3IDguMDUgMy43IDMuNyAwIDAgMCAzLjcgMy42NyA4LjEgOC4xIDAgMCAxIDYuNTcgMy4zNSA4IDggMCAwIDEgMS41MiA0LjM3cS0xLjQuMDMtMi44LjAxbC0xLjM3LS4wMi0uNi0xLjIzYTMuNyAzLjcgMCAwIDAtMy4zMy0yLjEgOC4xIDguMSAwIDAgMS04LjEtOC4wNWMwLTEuNDUtLjg0LTIuNy0yLjA3LTMuMjl6IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48cGF0aCBmaWxsPSJ1cmwoI2xhZ29vbi1wYWludDJfbGluZWFyXzUzMzdfNzgwNCkiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTS4yIDMxYTE0IDE0IDAgMCAxIDQuNjkgMGMuMjYgMS41MS4yNSAzLjE4IDAgNC42OS0xLjUxLjI1LTMuMTkuMjUtNC43IDAtLjI1LTEuNTItLjI1LTMuMTkuMDEtNC43IiBjbGlwLXJ1bGU9ImV2ZW5vZGQiLz48L3N2Zz4K";
+
+export type LagoonLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Lagoon, brand colour #00D1FF. */
+export function LagoonLogo({ size = 48, alt = "Lagoon", style, ...props }: LagoonLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default LagoonLogo;

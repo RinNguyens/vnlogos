@@ -84,7 +84,7 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
     <td align="center" width="20%"><strong><!-- n:brands -->900<!-- /n --></strong><br>thương hiệu</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>món ăn</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>line icon</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1.787<!-- /n --></strong><br>logo công nghệ</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1.898<!-- /n --></strong><br>logo công nghệ</td>
   </tr>
 </table>
 
@@ -96,7 +96,7 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
 | [Thương hiệu](https://vnlogos.com/vi/logos/) | <!-- n:brands -->900<!-- /n --> | Logo vuông 512 px trên nền màu thương hiệu, chia thành <!-- n:categories -->46<!-- /n --> nhóm, kèm màu và cách in trên sao kê; gồm <!-- n:vn -->600<!-- /n --> thương hiệu Việt và <!-- n:global -->300<!-- /n --> [thương hiệu quốc tế](https://vnlogos.com/vi/logos/global/) | Nhãn hiệu của từng thương hiệu |
 | [Món ăn](https://vnlogos.com/vi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icon SVG và con dấu tròn ghi tên món và quê của món, mỗi miền từ 12 món trở lên | MIT, vẽ riêng cho vnlogos |
 | [Line icon](https://vnlogos.com/vi/icons/) | <!-- n:lines -->525<!-- /n --> | SVG 24 px dùng `currentColor`, mỗi tỉnh, thành trong 31 tỉnh, thành có từ 16 icon trở lên, thêm bộ Tết và 12 nhạc cụ; có cả bản Iconify | MIT, vẽ riêng cho vnlogos |
-| [Logo công nghệ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1.787<!-- /n --> | SVG màu, phần lớn có bản một màu, <!-- n:dark -->538<!-- /n --> logo có bản cho nền tối, chia thành <!-- n:techGroups -->29<!-- /n --> nhóm, trong đó có <!-- n:web3 -->582<!-- /n --> logo [Web3](https://vnlogos.com/vi/tech/category/web3/) | Nhãn hiệu của từng công ty hoặc dự án |
+| [Logo công nghệ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1.898<!-- /n --> | SVG màu, phần lớn có bản một màu, <!-- n:dark -->539<!-- /n --> logo có bản cho nền tối, chia thành <!-- n:techGroups -->29<!-- /n --> nhóm, trong đó có <!-- n:web3 -->693<!-- /n --> logo [Web3](https://vnlogos.com/vi/tech/category/web3/) | Nhãn hiệu của từng công ty hoặc dự án |
 | [Hệ sinh thái](https://vnlogos.com/vi/groups/) | <!-- n:groups -->57<!-- /n --> | Một tập đoàn cùng các công ty, thương hiệu bên dưới: tập đoàn và ngân hàng Việt Nam, và các hãng công nghệ từ Google đến xAI | Theo từng logo ở trên |
 | [Di sản](https://vnlogos.com/vi/heritage/) | 31 bộ | Icon minh hoạ và con dấu đủ màu của từng tỉnh, là bộ trả phí, không nằm trong repo này | Giấy phép thương mại |
 

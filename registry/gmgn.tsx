@@ -1,0 +1,27 @@
+// GMGN logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yLjggLTUuNTc2IDIxLjU3NiAyMS41NzYiPjxyZWN0IHdpZHRoPSIyMS41NzYiIGhlaWdodD0iMjEuNTc2IiB4PSItMi44IiB5PSItNS41NzYiIGZpbGw9IiMwZDBkMGQiIHJ4PSI0LjcyIi8+PGNsaXBQYXRoIGlkPSJnbWduLWEiPjxyZWN0IHdpZHRoPSIyMS41NzYiIGhlaWdodD0iMjEuNTc2IiB4PSItMi44IiB5PSItNS41NzYiIHJ4PSI0LjcyIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjZ21nbi1hKSIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48cGF0aCBmaWxsPSIjYTJlMDRmIiBkPSJNNSAwaDJ2MUg1em02IDBoMnYxaC0yek03IDFoMXYxSDd6bTYgMGgxdjFoLTF6TTcgMmgxdjFIN3ptMCAxaDF2MUg3em0wIDFoM3YxSDd6TTUgNWgxMHYxSDV6TTEgNmgxdjFIMXptNCAwaDl2MUg1ek0xIDdoMTN2MUgxem01IDFoN3YxSDZ6bTEgMWg1djFIN3ptMSAxaDJ2MUg4em0yIDFoMXYxaC0xem0xIDFoMXYxaC0xem0wIDFoMXYxaC0xem0tNSAxaDF2MUg2em01IDBoMnYxaC0yem0tNSAxaDF2MUg2em01IDBoMnYxaC0yeiIvPjxwYXRoIGZpbGw9IiM0NTdmMmIiIGQ9Ik03IDBoMXYxSDd6bTYgMGgxdjFoLTF6TTQgMWgxdjFINHptNCAwaDF2MUg4em0yIDBoMXYxaC0xem00IDBoMXYxaC0xek00IDJoMXYxSDR6bTQgMGgxdjFIOHptMiAwaDF2MWgtMXptNCAwaDF2MWgtMXpNNCAzaDF2MUg0em00IDBoM3YxSDh6bTYgMGgxdjFoLTF6TTEgNGgydjFIMXptMyAwaDF2MUg0em0xMCAwaDF2MWgtMXpNMCA1aDF2MUgwem0zIDBoMXYxSDN6bTEyIDBoMXYxaC0xek0wIDZoMXYxSDB6bTE1IDBoMXYxaC0xek0wIDdoMXYxSDB6bTE1IDBoMXYxaC0xek0wIDhoMXYxSDB6bTE1IDBoMXYxaC0xek0xIDloM3YxSDF6bTEzIDBoMXYxaC0xek00IDEwaDJ2MUg0em05IDBoMXYxaC0xem0tNyAxaDF2MUg2em02IDBoMXYxaC0xem0tNyAxaDF2MUg1em04IDBoMXYxaC0xem0tOCAxaDF2MUg1em04IDBoMXYxaC0xem0tOSAxaDF2MUg0em0xMCAwaDF2MWgtMXpNNCAxNWgxdjFINHptMTAgMGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iI2Q2Zjk2YiIgZD0iTTUgMWgydjFINXptNiAwaDJ2MWgtMnpNMSA1aDJ2MUgxem0xIDFoM3YxSDJ6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTUgMmgydjFINXptNiAwaDJ2MWgtMnpNNiAzaDF2MUg2em02IDBoMXYxaC0xek02IDRoMXYxSDZ6bTYgMGgxdjFoLTF6Ii8+PHBhdGggZmlsbD0iIzVkYTAzZiIgZD0iTTEzIDJoMXYxaC0xem0wIDFoMXYxaC0xem0tMyAxaDF2MWgtMXptMyAwaDF2MWgtMXpNNCA1aDF2MUg0em0xMCAxaDF2MWgtMXptMCAxaDF2MWgtMXpNMSA4aDJ2MUgxem0xMiAwaDJ2MWgtMnpNNCA5aDN2MUg0em04IDBoMnYxaC0yem0tNiAxaDJ2MUg2em00IDBoM3YxaC0zem0tMyAxaDF2MUg3em00IDBoMXYxaC0xem0tNSAxaDF2MUg2em02IDBoMXYxaC0xem0tNiAxaDF2MUg2em02IDBoMXYxaC0xem0tNyAxaDF2MUg1em04IDBoMXYxaC0xem0tOCAxaDF2MUg1em04IDBoMXYxaC0xeiIvPjxwYXRoIGZpbGw9IiNkZmM4NTYiIGQ9Ik04IDExaDJ2MUg4em0tMSAxaDR2MUg3em0wIDFoNHYxSDd6bTAgMWg0djFIN3ptMCAxaDR2MUg3eiIvPjwvZz48L3N2Zz4K";
+
+export type GmgnLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** GMGN, brand colour #A2E04F. */
+export function GmgnLogo({ size = 48, alt = "GMGN", style, ...props }: GmgnLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default GmgnLogo;

@@ -22,7 +22,7 @@ const ROOM = 0.74;        // how far a mark reaches from the centre, 1 is the ed
 const ROOM_WIDE = 0.84;   // the same for a wordmark or another long shape
 // Logos the rules read wrong: "tile", "solid" (one colour) or "white" by id. These have a drawing that
 // runs into the corners of its box, or a white ground of their own.
-const FORCE = Object.fromEntries(["amex", "brackets", "bugsnag", "eurcv", "erlang", "fireworks-ai", "fortran", "notion", "react-hook-form", "todoist", "waze", "z-ai"].map((id) => [id, "white"]));
+const FORCE = Object.fromEntries(["amex", "brackets", "bugsnag", "curvance", "eurcv", "erlang", "fireworks-ai", "fortran", "notion", "react-hook-form", "todoist", "upshift", "waze", "z-ai"].map((id) => [id, "white"]));
 
 const hex = ([r, g, b]) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
 const far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);

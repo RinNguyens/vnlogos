@@ -91,7 +91,7 @@ addCollection(lines);
 
 ## Tech logos · Công nghệ
 
-<!-- n:tech -->1,787<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in <!-- n:techGroups -->29<!-- /n --> groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark in a circle of the brand's colour, or white when it has several); most also come in one colour (to draw in any tint), and <!-- n:dark -->538<!-- /n --> have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
+<!-- n:tech -->1,898<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in <!-- n:techGroups -->29<!-- /n --> groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark in a circle of the brand's colour, or white when it has several); most also come in one colour (to draw in any tint), and <!-- n:dark -->539<!-- /n --> have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
 
 ```bash
 npx vnlogos list --tech database          # the database logos
@@ -113,7 +113,7 @@ Each entry has its groups (`techCategories` names them), aliases, the brand colo
 
 ### Web3
 
-<!-- n:web3 -->582<!-- /n --> of the tech logos are Web3: coins, chains, wallets, exchanges and developer tools, all at [vnlogos.com/tech/category/web3](https://vnlogos.com/tech/category/web3/). Where each coin's picture comes from, and which ones were redrawn, is in [coins.md](coins.md).
+<!-- n:web3 -->693<!-- /n --> of the tech logos are Web3: coins, chains, wallets, exchanges and developer tools, all at [vnlogos.com/tech/category/web3](https://vnlogos.com/tech/category/web3/). Where each coin's picture comes from, and which ones were redrawn, is in [coins.md](coins.md). The Monad ecosystem has its own list: [monad.md](monad.md).
 
 ## Ecosystems · Hệ sinh thái
 

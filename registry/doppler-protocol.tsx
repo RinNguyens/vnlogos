@@ -1,0 +1,27 @@
+// Doppler logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImRvcHBsZXItcHJvdG9jb2wtcGFpbnQwX2xpbmVhcl8xMDE3XzUzMiIgeDE9IjgyNy4xMyIgeDI9IjgyNy4xMyIgeTE9Ii41NiIgeTI9IjM2NS4zNiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPjxzdG9wIHN0b3AtY29sb3I9IiNkZGQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNhN2E3YTciLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iZG9wcGxlci1wcm90b2NvbC1wYWludDFfbGluZWFyXzEwMTdfNTMyIiB4MT0iNDgyLjM4IiB4Mj0iNDgyLjM4IiB5MT0iMTguNzgiIHkyPSIxNTAuNzgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjZGRkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYTdhN2E3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiLz48cGF0aCBmaWxsPSJ1cmwoI2RvcHBsZXItcHJvdG9jb2wtcGFpbnQwX2xpbmVhcl8xMDE3XzUzMikiIGQ9Ik0wIDM2NS4zNnYtOS45N2gxMi4xMnExNS45IDAgMjQuMjUtNC44NVE0NSAzNDUuNCA0OS4wNCAzMzYuOHEyLjQyLTUuNjcgMi40Mi0zMy45NVY2Mi41cTAtMjguMDItMi45Ni0zNS4wMy0yLjk3LTctMTIuMTMtMTIuMTItOC44OC01LjQtMjQuMjUtNS40SDBWMGgxNjMuNTVxNjUuNDcgMCAxMDUuMzUgMTcuNzggNDguNzcgMjEuODMgNzMuODIgNjYuMDEgMjUuMzMgNDQuMTkgMjUuMzMgOTkuOTcgMCAzOC41My0xMi40IDcxLjEzLTEyLjM4IDMyLjMzLTMyLjA2IDUzLjYyYTE2MCAxNjAgMCAwIDEtNDUuNTMgMzMuOTRxLTI1LjYgMTIuNjctNjIuNzggMTkuNjctMTYuNDQgMy4yNC01MS43MyAzLjI0ek0xMzkuMyAyMC43NVYzMDUuOHEwIDIyLjYzIDIuMTUgMjcuNzVhMTUuNCAxNS40IDAgMCAwIDcuMjggNy44MnE3LjI4IDQuMDUgMjEuMDIgNC4wNCA0NSAwIDY4LjctMzAuNzIgMzIuMzQtNDEuNDkgMzIuMzMtMTI4Ljc5IDAtNzAuMzItMjIuMDktMTEyLjM1LTE3LjUxLTMyLjg4LTQ1LTQ0LjczLTE5LjQtOC4zNS02NC40LTguMDgiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwMi40IDE1Ny44NilzY2FsZSguNTM3KSIvPjxwYXRoIGZpbGw9InVybCgjZG9wcGxlci1wcm90b2NvbC1wYWludDFfbGluZWFyXzEwMTdfNTMyKSIgZD0iTTQ2My4yOCAxMTkuNzFWMzkuNDZoMjcuMjhxMTkuMzIgMCAzMC4wNyA5Ljk1IDEwLjk1IDkuNzYgMTAuOTYgMjguNjggMCAyMC43LTExLjU1IDMxLjI3LTExLjU2IDEwLjM1LTMxLjQ3IDEwLjM1em0xOC4xMi0xNC41NGg2Ljk3cTEyLjM1IDAgMTguMzItNi41N3Q1Ljk4LTE5LjkxcTAtMjQuOS0yMi41LTI0LjloLTguNzd6bTExLjc1IDUzLjE3YTc4LjY2IDc4LjY2IDAgMSAxIDAtMTU3LjMyIDc4LjY2IDc4LjY2IDAgMCAxIDAgMTU3LjMybS02MS4xMy03OC42NmE2MS4xNCA2MS4xNCAwIDEgMCAxMjIuMjcgMCA2MS4xNCA2MS4xNCAwIDAgMC0xMjIuMjcgMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAyLjQgMTU3Ljg2KXNjYWxlKC41MzcpIi8+PC9zdmc+Cg==";
+
+export type DopplerProtocolLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Doppler, brand colour #000000. */
+export function DopplerProtocolLogo({ size = 48, alt = "Doppler", style, ...props }: DopplerProtocolLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default DopplerProtocolLogo;
