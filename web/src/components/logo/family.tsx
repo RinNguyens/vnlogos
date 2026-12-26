@@ -6,7 +6,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { ArrowRightIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { groupHref, groupIds, memberCount, memberHex, memberHref, memberOf, parentRef, type Group } from "@/lib/data"
-import { techUrl } from "@/lib/tech-file"
+import { logoFile, techUrl } from "@/lib/tech-file"
 import { tFor, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils"
 type Art = { src: string; thumb: string; fit: "tile" | "plate" | "icon"; bg: string }
 const artOf = (id: string): Art => {
   const m = memberOf(id)
-  if (m.kind === "brand") return { src: `/logos/${m.e.logo.file}`, thumb: `/thumbs/brands/${id}.png`, fit: "tile", bg: m.e.background }
+  if (m.kind === "brand") return { src: logoFile(m.e.logo.file), thumb: `/thumbs/brands/${id}.png`, fit: "tile", bg: m.e.background }
   if (m.kind === "tech") { const src = techUrl(m.e); return { src, thumb: src, fit: "icon", bg: "#FFFFFF" } }
   const src = m.e.logos.color ? `/logos/${m.e.logos.color.file}` : ""
   return { src, thumb: src, fit: "plate", bg: "#FFFFFF" }
@@ -311,7 +311,7 @@ export function EcosystemMap({ group, onReady, className }: { group: Group; onRe
       const { src } = artOf(id)
       if (!src || s.imgs.has(src)) continue
       const img = new Image()
-      // Tech logos come from jsDelivr: asked for with CORS, so the PNG of the map can still be read back.
+      // Tech logos and brand tiles come from jsDelivr: asked for with CORS, so the PNG of the map can still be read back.
       img.crossOrigin = "anonymous"
       img.onload = kick
       img.src = src

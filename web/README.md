@@ -22,4 +22,7 @@ npm run site             # everything above, then prerenders all pages into web/
   side by side in the code. `node scripts/i18n.mjs` says what they lack.
 - `src/routes/stats.tsx`: the private stats page (Chart.js), only served behind Cloudflare Access.
 - `src/lib/`: data, language, copy and counting, SEO helpers. `src/components/ui/`: shadcn/ui.
-- `src/generated/` and the logo folders in `public/` are written by `scripts/web-assets.mjs`.
+- `src/generated/`, `public/_redirects` and the logo folders in `public/` are written by `scripts/web-assets.mjs`.
+- Tech logos, brand tiles and line icons load from jsDelivr, at the released version (`siteFile` in
+  `src/lib/tech-file.ts`); the site holds only the ones changed since. Their old addresses under `/logos/` are
+  kept by `public/_redirects`. Redirects written by hand go in `redirects.txt`.

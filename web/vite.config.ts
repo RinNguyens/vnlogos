@@ -32,13 +32,21 @@ const localArt = (): Plugin => ({
 })
 
 // /svg/banks/* and /svg/brands/* are read by the Worker from packs (../worker/svg-packs.js): in `pnpm dev`
-// they come from the files the packs are made of, ../extra/logos/.
+// they come from the files the packs are made of, ../extra/logos/. The brand tiles and line icons changed since
+// the release, which _redirects answers from logos/_/ (../scripts/web-assets.mjs), come from ../logos/.
 const localSvg = (): Plugin => ({
   name: "vnlogos-local-svg",
   apply: "serve",
   configureServer(server) {
     const extra = new URL("../extra/logos/", import.meta.url)
     server.middlewares.use((req, res, next) => {
+      const own = req.url?.split("?")[0].match(/^\/logos\/((?:brands|lines)\/[a-z0-9][a-z0-9.-]*\.(svg|png))$/)
+      const at = own && new URL(`../logos/${own[1]}`, import.meta.url)
+      if (own && at && existsSync(at)) {
+        res.setHeader("content-type", own[2] === "svg" ? "image/svg+xml" : "image/png")
+        createReadStream(at).pipe(res)
+        return
+      }
       const m = req.url?.split("?")[0].match(/^\/svg\/(banks|brands)\/([a-z0-9][a-z0-9.-]*)\.svg$/)
       if (!m) return next()
       const file = m[2].endsWith("-wordmark") ? new URL(`../logos/brands/${m[2]}.svg`, import.meta.url) : (m[1] === "banks" ? ["ngan-hang"] : readdirSync(extra))

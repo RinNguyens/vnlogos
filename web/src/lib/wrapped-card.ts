@@ -4,6 +4,7 @@
 // it beyond what the card shows, and amounts only when the person turns them on.
 import { brandById } from "@/lib/data"
 import { dataUri } from "@/lib/strip"
+import { logoFile } from "@/lib/tech-file"
 import { shortVnd, type Year } from "@/lib/wrapped"
 
 export const CARD_W = 1080
@@ -25,8 +26,8 @@ export const monthName = (i: number, vi: boolean) => MONTHS[vi ? "vi" : "en"][i]
 
 export type CardOpts = { vi: boolean; amounts: boolean }
 
-/** The logo file of a brand, site-relative. */
-export const logoSrc = (id: string) => `/logos/${brandById.get(id)?.logo.file ?? `brands/${id}.png`}`
+/** The logo file of a brand, where the site loads it. */
+export const logoSrc = (id: string) => logoFile(brandById.get(id)?.logo.file ?? `brands/${id}.png`)
 
 /** The card as SVG. `href` maps a logo file to the picture's address (a site path, or a data URI). */
 export function cardSvg(y: Year, o: CardOpts, href: (src: string) => string = (s) => s): string {

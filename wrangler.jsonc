@@ -5,9 +5,10 @@
 // (drawings from R2), /api/match and /api/address (worker/match.js, worker/address.js), /api/sponsor*,
 // /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js), and in front of every page, to count
 // fetches by AI crawlers (GPTBot, ClaudeBot...) in minkview before handing the page out from the assets.
-// Files under /assets, /logos/{banks,brands,dishes,lines}, /og/_ (the packs of share cards), /svg/{tech,_}, /thumbs, /r/_ (the registry shards), and
+// Files under /assets, /logos/{banks,brands,dishes,lines,_}, /og/_ (the packs of share cards), /svg/{tech,_}, /thumbs, /r/_ (the registry shards), and
 // /r/registry.json, skip it and stay plain static files; /r/<name>.json is read from its shard by the Worker
 // (worker/registry-shards.js), and /logos/tech/*.svg sent on to jsDelivr (worker/tech-files.js),
+// (/logos/{brands,lines}/* lead there too, by public/_redirects, which costs no Worker request)
 // and /og/<kind>/<id>.png and /svg/{banks,brands}/<id>.svg are read from their packs (worker/og-packs.js,
 // worker/svg-packs.js). Setup for the stats page: worker/README.md.
 {
@@ -19,7 +20,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/*", "!/assets/*", "!/logos/banks/*", "!/logos/brands/*", "!/logos/dishes/*", "!/logos/lines/*", "!/og/_/*", "!/svg/tech/*", "!/svg/_/*", "!/thumbs/*", "!/r/_/*", "!/r/registry.json"]
+    "run_worker_first": ["/*", "!/assets/*", "!/logos/banks/*", "!/logos/brands/*", "!/logos/dishes/*", "!/logos/lines/*", "!/logos/_/*", "!/og/_/*", "!/svg/tech/*", "!/svg/_/*", "!/thumbs/*", "!/r/_/*", "!/r/registry.json"]
   },
   // minkview (the analytics Worker "minkview" on this account): /mv/s.js is its script and /mv/e its
   // collector, both first party. Its Collector entrypoint gets the visitor's IP and browser string to

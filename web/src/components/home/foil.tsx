@@ -5,6 +5,7 @@ import { useEffect, useState, type CSSProperties, type PointerEvent, type ReactN
 import { SponsorLink, SponsorLogo } from "@/components/site/sponsor-card"
 import { taglineOf, type Sponsor } from "@/content/sponsor"
 import { useLang } from "@/lib/i18n"
+import { siteFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { reducedMotion } from "./section"
 
@@ -23,6 +24,7 @@ function useLook(src: string) {
   useEffect(() => {
     let on = true
     const img = new Image()
+    img.crossOrigin = "anonymous" // a brand tile comes from jsDelivr
     img.onload = () => {
       try {
         const N = 32, c = document.createElement("canvas")
@@ -45,7 +47,7 @@ function useLook(src: string) {
         if (on) setLook({ colour: best[3] > 1500 ? `rgb(${best.slice(0, 3).map((v) => Math.round(v / best[3])).join(" ")})` : undefined, full })
       } catch { /* a picture the browser will not let us read: the card stays grey */ }
     }
-    img.src = src
+    img.src = siteFile(src)
     return () => { on = false }
   }, [src])
   return look

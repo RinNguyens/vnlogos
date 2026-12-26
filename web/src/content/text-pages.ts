@@ -182,7 +182,8 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi. Trang <a href="../request/">Yêu cầu</a> cũng hỏi API này để lấy các yêu cầu công khai đang mở, tối đa một lần mỗi 10 phút. Form trên trang đó không gửi gì: nó chỉ mở GitHub với nội dung bạn điền, và bạn tự quyết có đăng hay không.</li>
       <li><b>Google AdSense</b> phục vụ một số banner quảng cáo. Khi trang tải, trình duyệt của bạn kết nối tới Google, nơi có thể đặt cookie hoặc mã định danh tương tự để chọn và đo quảng cáo, và nhận địa chỉ IP cùng thông tin trình duyệt của bạn. Để hạn chế, dùng <a href="https://myadcenter.google.com/">cài đặt quảng cáo của Google</a> hoặc chặn quảng cáo trong trình duyệt; phần còn lại của site chạy như cũ. Xem <a href="https://policies.google.com/technologies/ads">cách Google dùng dữ liệu từ các site dùng dịch vụ của họ</a>. Banner bán trực tiếp trên vnlogos nằm trên vnlogos.com và không đặt gì.</li>
       <li><b>Google Fonts</b> cung cấp phông Be Vietnam Pro và JetBrains Mono, nên trình duyệt của bạn kết nối tới máy chủ phông của Google; xem <a href="https://developers.google.com/fonts/faq/privacy">hỏi đáp quyền riêng tư của Google Fonts</a>.</li>
-      <li><b>GitHub, npm và jsDelivr</b> chỉ được kết nối khi bạn bấm link tới đó, hoặc khi app của bạn tải logo từ CDN jsDelivr.</li>
+      <li><b>jsDelivr</b> cung cấp phần lớn logo và icon trên các trang này, nên trình duyệt của bạn kết nối tới máy chủ của họ khi trang tải; xem <a href="https://www.jsdelivr.com/terms/privacy-policy">chính sách quyền riêng tư của jsDelivr</a>.</li>
+      <li><b>GitHub và npm</b> chỉ được kết nối khi bạn bấm link tới đó.</li>
     </ul>
 
     <h2 id="match-api">API khớp dòng sao kê</h2>
@@ -365,7 +366,8 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries. The <a href="../request/">Request</a> page also asks it for the public open requests, at most once every 10 minutes. The form on that page sends nothing: it only opens GitHub with what you typed, and you decide there whether to post it.</li>
       <li><b>Google AdSense</b> serves some of the banner ads. When a page loads, your browser contacts Google, which may set cookies or similar identifiers and use them to choose and measure ads. It also receives your IP address and browser details. To limit this, use <a href="https://myadcenter.google.com/">Google's ad settings</a> or block ads in your browser; the rest of the site works the same. See <a href="https://policies.google.com/technologies/ads">how Google uses data from sites that use its services</a>. Banners sold directly on vnlogos come from vnlogos.com and set nothing.</li>
       <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
-      <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
+      <li><b>jsDelivr</b> serves most of the logos and icons on these pages, so your browser contacts its servers as a page loads; see <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr's privacy policy</a>.</li>
+      <li><b>GitHub and npm</b> are only reached when you follow a link to them.</li>
     </ul>
 
     <h2 id="match-api">The statement-matching API</h2>
