@@ -1,6 +1,6 @@
 // Checks the built site (web/dist/client) the way a crawler would see it, after `npm run site`:
 //
-//   - every link to a page of the site goes to a page that was built;
+//   - every link to a page or a file of the site goes to one that was built, or that _redirects leads to;
 //   - every indexable page has a canonical to itself, and hreflang alternates that exist and
 //     list it back;
 //   - the sitemap lists exactly the indexable pages;
@@ -25,6 +25,36 @@ const built = (path) => {
   if (!known.has(path)) known.set(path, existsSync(join(dist, path, "index.html")) || (path !== "" && existsSync(join(dist, path))))
   return known.get(path)
 }
+
+// _redirects, in file order: Cloudflare takes the first rule that matches. In an address, * is anything and
+// :name is anything but a slash.
+const rules = readFileSync(join(dist, "_redirects"), "utf8").split("\n").filter((l) => l.startsWith("/")).map((l) => l.split(/\s+/))
+const isDynamic = (from) => /[*:]/.test(from)
+const fixed = new Map(), patterns = []
+rules.forEach(([from, to, status], order) => {
+  const rule = { order, to, status }
+  if (!isDynamic(from)) { if (!fixed.has(from)) fixed.set(from, rule); return }
+  const source = from.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "(?<splat>.*)").replace(/:([A-Za-z]\w*)/g, "(?<$1>[^/]+)")
+  patterns.push({ ...rule, match: new RegExp(`^${source}$`) })
+})
+/** Where the first rule for a path leads, as "<address> <status>", or undefined with no rule. */
+const ruleFor = (path) => {
+  const one = fixed.get(path), many = patterns.find((r) => r.match.test(path))
+  if (one && !(many?.order < one.order)) return `${one.to} ${one.status}`
+  if (!many) return undefined
+  const { groups = {} } = path.match(many.match)
+  return `${many.to.replace(/:([A-Za-z]\w*)/g, (all, name) => groups[name] ?? all)} ${many.status}`
+}
+const { version, brands, lines } = JSON.parse(readFileSync(join(dist, "meta.json"), "utf8"))
+const CDN = `https://cdn.jsdelivr.net/npm/vnlogos@${version}/logos/`
+const LOGOS = new URL("../../logos/", import.meta.url).pathname
+/** Whether a rule answers a path with a file: one in the build (200), or one on jsDelivr at this version (302).
+ *  That redirect takes any name, so the file must also be in logos/, or a misspelt link would pass. */
+const answered = (path) => {
+  const [to, status] = ruleFor(path)?.split(" ") ?? []
+  if (status === "200") return existsSync(join(dist, to))
+  return status === "302" && to.startsWith(CDN) && existsSync(join(LOGOS, to.slice(CDN.length)))
+}
 const problems = new Map()
 const report = (kind, text) => { const list = problems.get(kind) ?? []; list.push(text); problems.set(kind, list) }
 // A copy of a short string, so it does not keep the whole page it was cut from in memory.
@@ -46,8 +76,8 @@ for (const file of files) {
 
   for (const m of html.slice(end).matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
     const path = decodeURIComponent(unescape(m[1]).split(/[?#]/)[0])
-    if (WORKER.test(path) || built(path.slice(1))) continue
-    report("link to a page that was not built", own(`${url} → ${path}`))
+    if (WORKER.test(path) || built(path.slice(1)) || answered(path)) continue
+    report("link to a page or file that was not built", own(`${url} → ${path}`))
   }
 }
 
@@ -72,17 +102,11 @@ for (const url of listed) {
 }
 for (const [url, p] of pages) if (!p.noindex && url !== `${SITE}404.html` && !listed.has(url)) report("indexable page missing from the sitemap", url)
 
-const rules = readFileSync(join(dist, "_redirects"), "utf8").split("\n").filter((l) => l.startsWith("/")).map((l) => l.split(/\s+/))
-const dynamic = rules.filter(([from]) => /[*:]/.test(from)).length
+const dynamic = rules.filter(([from]) => isDynamic(from)).length
 if (rules.length - dynamic > 2000 || dynamic > 100) report("more redirects than Cloudflare takes (2,000 one-to-one, 100 with * or :)", `${rules.length - dynamic} and ${dynamic}`)
-const { version, brands, lines } = JSON.parse(readFileSync(join(dist, "meta.json"), "utf8"))
-// The first rule wins, so a rule is only looked up under its first address.
-const ruleFor = new Map(rules.toReversed().map(([from, ...to]) => [from, to.join(" ")]))
 for (const { logo } of [...brands, ...lines]) {
-  const dir = logo.file.split("/")[0], path = `/logos/${logo.file}`
-  const to = ruleFor.get(path) ?? ruleFor.get(`/logos/${dir}/*`)
-  const here = to?.match(/^(\/\S+) 200$/)?.[1]
-  if (here ? !existsSync(join(dist, here)) : to !== `https://cdn.jsdelivr.net/npm/vnlogos@${version}/logos/${dir}/:splat 302`) report("logo with no file at its address", `${path} → ${to}`)
+  const path = `/logos/${logo.file}`
+  if (!answered(path)) report("logo with no file at its address", `${path} → ${ruleFor(path)}`)
 }
 
 if (!problems.size) {
