@@ -1485,6 +1485,8 @@
  "Everything you used to pick up one logo at a time, already in one place.": "जो कुछ आप अब तक एक-एक लोगो करके जुटाते थे, वह सब पहले से एक जगह।",
  "Preview": "प्रीव्यू",
  "PNG size": "PNG साइज़",
+ "{0} wordmark": "{0} वर्डमार्क",
+ " The full logo with the name is here too, as an SVG wordmark.": " नाम वाला पूरा लोगो भी SVG वर्डमार्क के रूप में यहाँ है।",
  "Wordmark": "वर्डमार्क",
  "colours, other names and links to the files": "रंग, दूसरे नाम और फ़ाइलों के लिंक",
  "Change the size": "साइज़ बदलें",
@@ -1601,5 +1603,18 @@
  "vnlogos around the world": "दुनिया भर में vnlogos",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "29 नवंबर 2026 को लॉन्च के बाद से vnlogos.com जहाँ-जहाँ से खोला गया है।",
  "Your brand": "आपका ब्रांड",
- "{0} for {1} days, {2} of {3} slots left.": "{1} दिनों के लिए {0}, {3} में से {2} स्लॉट बाकी।"
+ "{0} for {1} days, {2} of {3} slots left.": "{1} दिनों के लिए {0}, {3} में से {2} स्लॉट बाकी।",
+ "Hi! I'm the drum.": "नमस्ते! मैं ढोल हूँ।",
+ "Ooh, shiny!": "वाह, चमक गया!",
+ "My heart goes boom boom!": "मेरा दिल धम-धम कर रहा है!",
+ "Okay… see you around.": "ठीक है… फिर मिलेंगे।",
+ "Boom!": "धम!",
+ "Thank you so much!": "बहुत-बहुत धन्यवाद!",
+ "Beat the drum": "ढोल बजाएँ",
+ "The logos are free. My lunch isn't.": "लोगो मुफ़्त हैं। मेरा लंच नहीं।",
+ "One person makes and looks after vnlogos. If it helps you, leave a star. Or become a sponsor and put more beef in the phở.": "vnlogos को एक ही व्यक्ति बनाता और सँभालता है। काम आए तो एक स्टार दें। या प्रायोजक बनें और फ़ो में थोड़ा और मांस डलवाएँ।",
+ "Costs nothing, makes my day": "कुछ ख़र्च नहीं, मेरा दिन बन जाता है",
+ "Your logo goes on this page": "आपका लोगो इस पेज पर आएगा",
+ "On to the logos": "लोगो देखने चलें",
+ "Maybe later, show me the logos": "बाद में, पहले लोगो दिखाएँ"
 }

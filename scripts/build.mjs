@@ -8,6 +8,7 @@
 //   data/provinces.json  the 34 provinces since 1/7/2025: code, name, type, merged provinces, line icon
 //   data/wards.json      their phường, xã and đặc khu (scripts/address-import.mjs); empty until imported
 //   logos/brands/<id>.png           square tile, 512 px, corners rounded by 30% (scripts/brand-tile.mjs)
+//   logos/brands/<id>-wordmark.svg  the full logo with its name, for the brands that have one (scripts/brand-wordmarks.mjs)
 //   logos/banks/<id>.(svg|png)      colour wordmark
 //   logos/banks/<id>-mono.(svg|png) one-colour wordmark (optional)
 //   logos/banks/<id>-round.svg      round icon, 512 × 512, the bank's mark in a circle
@@ -264,9 +265,11 @@ const brands = brandsData.map((b) => {
   const logo = f ? describe(f) : null;
   if (logo && logo.format === "png" && (logo.width !== logo.height || logo.width < 256))
     errors.push(`brand ${b.id}: tile must be square and at least 256 px (is ${logo.width}×${logo.height})`);
-  return { ...b, logo };
+  const w = brandFiles.get(`${b.id}-wordmark`);
+  if (w && w.format !== "svg") errors.push(`brand ${b.id}: the wordmark is an SVG`);
+  return { ...b, logo, ...(w && { wordmark: describe(w) }) };
 });
-for (const key of brandFiles.keys()) if (!brandsData.some((b) => b.id === key)) errors.push(`logos/brands/${key}: not in data/brands.json`);
+for (const key of brandFiles.keys()) if (!brandsData.some((b) => b.id === key.replace(/-wordmark$/, ""))) errors.push(`logos/brands/${key}: not in data/brands.json`);
 
 const banks = banksData.map((b) => {
   const logos = {};
@@ -390,7 +393,8 @@ writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands,
   const brandDraw = {};
   for (const b of brands) {
     expect("brand", b.id, b.logo?.file, `brands/${b.id}.png`);
-    brandDraw[b.id] = [b.name, b.mark, b.background, b.foreground];
+    if (b.wordmark) expect("brand", b.id, b.wordmark.file, `brands/${b.id}-wordmark.svg`);
+    brandDraw[b.id] = [b.name, b.mark, b.background, b.foreground, ...(b.wordmark ? [1] : [])];
   }
   const bankDraw = {};
   for (const b of banks) {
@@ -489,6 +493,8 @@ export interface Brand {
   verified?: Verified;
   /** Square PNG tile. */
   logo: LogoFile | null;
+  /** The full logo with the name in it, an SVG made for light backgrounds. Left out when there is none. */
+  wordmark?: LogoFile;
 }
 
 export interface Bank {
@@ -594,7 +600,7 @@ export declare function getBank(id: BankId | (string & {})): Bank | undefined;
 export declare function getDish(id: DishId | (string & {})): Dish | undefined;
 export declare function getLine(id: LineId | (string & {})): Line | undefined;
 export declare function getTech(id: TechId | (string & {})): Tech | undefined;
-export declare function logoUrl(entry: Brand | Bank | Dish | Line | Tech | undefined, baseUrl?: string, variant?: "color" | "mono" | "round" | "icon" | "seal" | "dark"): string | undefined;
+export declare function logoUrl(entry: Brand | Bank | Dish | Line | Tech | undefined, baseUrl?: string, variant?: "color" | "mono" | "round" | "icon" | "seal" | "dark" | "wordmark"): string | undefined;
 export declare function tokens(text: string): string[];
 export declare function matchBrand(merchant: string): Brand | undefined;
 `,
@@ -797,7 +803,10 @@ function emitInline(kind, key, logo) {
   writeFileSync(join(dist, "inline", kind, `${key}.js`), `export default ${JSON.stringify(`data:${mime};base64,${bytes.toString("base64")}`)};\n`);
   inline.push({ name: { brands: "brand", banks: "bank", dishes: "dish", lines: "line", tech: "tech" }[kind] + camel(key), path: `./${kind}/${key}.js` });
 }
-for (const b of brands) if (b.logo) emitInline("brands", b.id, b.logo);
+for (const b of brands) {
+  if (b.logo) emitInline("brands", b.id, b.logo);
+  if (b.wordmark) emitInline("brands", `${b.id}-wordmark`, b.wordmark);
+}
 for (const b of banks) for (const [variant, logo] of Object.entries(b.logos)) emitInline("banks", variant === "color" ? b.id : `${b.id}-${variant}`, logo);
 for (const d of dishes) for (const [variant, logo] of Object.entries(d.logos)) emitInline("dishes", variant === "seal" ? `${d.id}-seal` : d.id, logo);
 for (const l of lines) emitInline("lines", l.id, l.logo);
@@ -846,6 +855,17 @@ export interface BrandTileProps extends Omit<HTMLAttributes<HTMLSpanElement>, "c
   baseUrl?: string;
 }
 export declare function BrandTile(props: BrandTileProps): ReactElement | null;
+
+export interface BrandLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "height"> {
+  brand: BrandId | Brand | (string & {});
+  /** Height in px; the width follows the logo. Default 24. */
+  height?: number;
+  /** Logo URL to use instead of baseUrl + file (an imported asset or a data URI). */
+  src?: string;
+  baseUrl?: string;
+}
+/** The brand's full logo with its name (\`brand.wordmark\`), or its square tile when it has none. */
+export declare function BrandLogo(props: BrandLogoProps): ReactElement | null;
 
 export interface BankLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "height"> {
   bank: BankId | Bank | (string & {});
@@ -965,6 +985,18 @@ export interface BrandTileProps {
   baseUrl?: string;
 }
 
+export interface BrandLogoProps {
+  brand: BrandId | Brand | (string & {});
+  /** Height in px. Default 24. */
+  height?: number;
+  /** Width in px. Default: follows the logo. */
+  width?: number;
+  alt?: string;
+  /** Logo URL to use instead of baseUrl + file (an imported asset or a data URI). */
+  src?: string;
+  baseUrl?: string;
+}
+
 export interface BankLogoProps {
   bank: BankId | Bank | (string & {});
   /** Height in px. Default 24. */
@@ -1028,6 +1060,8 @@ export declare const LogoProvider: DefineSetupFnComponent<{ baseUrl: string }, {
 /** \`app.use(vnlogos, { baseUrl: "/logos" })\` sets the base URL for the whole app. */
 export declare const vnlogos: Plugin<[{ baseUrl?: string }?]>;
 export declare const BrandTile: DefineComponent<BrandTileProps>;
+/** The brand's full logo with its name (\`brand.wordmark\`), or its square tile when it has none. */
+export declare const BrandLogo: DefineComponent<BrandLogoProps>;
 export declare const BankLogo: DefineComponent<BankLogoProps>;
 export declare const DishLogo: DefineComponent<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */
@@ -1084,6 +1118,8 @@ export declare const LogoProvider: Component<{ baseUrl: string; children?: Snipp
 /** Sets the base URL from a component's script, e.g. in +layout.svelte. Pass a function to keep it reactive. */
 export declare function setLogoBaseUrl(url: string | (() => string)): void;
 export declare const BrandTile: Component<BrandTileProps>;
+/** The brand's full logo with its name (\`brand.wordmark\`), or its square tile when it has none. */
+export declare const BrandLogo: Component<BrandLogoProps>;
 export declare const BankLogo: Component<BankLogoProps>;
 export declare const DishLogo: Component<DishLogoProps>;
 /** Line icon drawn in one colour through a CSS mask, so it follows the text colour. */

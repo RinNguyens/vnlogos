@@ -41,9 +41,9 @@ const localSvg = (): Plugin => ({
     server.middlewares.use((req, res, next) => {
       const m = req.url?.split("?")[0].match(/^\/svg\/(banks|brands)\/([a-z0-9][a-z0-9.-]*)\.svg$/)
       if (!m) return next()
-      const file = (m[1] === "banks" ? ["ngan-hang"] : readdirSync(extra))
+      const file = m[2].endsWith("-wordmark") ? new URL(`../logos/brands/${m[2]}.svg`, import.meta.url) : (m[1] === "banks" ? ["ngan-hang"] : readdirSync(extra))
         .map((g) => new URL(`${g}/${m[2]}${m[1] === "banks" ? "" : "-tile"}.svg`, extra)).find((f) => existsSync(f))
-      if (!file) return next()
+      if (!file || !existsSync(file)) return next()
       res.setHeader("content-type", "image/svg+xml")
       createReadStream(file).pipe(res)
     })

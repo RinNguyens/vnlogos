@@ -211,7 +211,7 @@ export function SitesPage() {
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <ToggleGroup type="single" variant="outline" size="sm" value={src} onValueChange={(v) => v && setSrc(v as typeof src)} aria-label="Lọc theo nguồn">
+            <ToggleGroup type="single" variant="outline" size="sm" value={src} onValueChange={(v) => v && setSrc(v as typeof src)} className="flex-wrap" aria-label="Lọc theo nguồn">
               <ToggleGroupItem value="all" className="px-3">Tất cả <span className="text-muted-foreground">{visible.length}</span></ToggleGroupItem>
               {(Object.keys(SRC) as Source[]).map((k) => (
                 <ToggleGroupItem key={k} value={k} className="px-3">{k === "embed" ? "Nhúng" : SRC[k].label} <span className="text-muted-foreground">{visible.filter((s) => s.sources.includes(k)).length}</span></ToggleGroupItem>
@@ -254,7 +254,8 @@ function SitesTable({ sites, to, onOpen }: { sites: One[]; to: string; onOpen: (
     id: s.key, name: `${nameOf(s)} ${s.title}`, src: s.sources.join(" "), total: s.total, first: s.first_seen, last: s.seen ? new Date(s.seen).toISOString() : s.last_seen, status: statusOf(s).label, s,
   })), [sites])
   const columns: Column<TRow>[] = [
-    { key: "name", label: "Website hoặc repo", render: (r) => <SiteName s={r.s} onOpen={onOpen} /> },
+    // Takes what the other columns leave, so a long name is cut short instead of pushing "Trạng thái" out.
+    { key: "name", label: "Website hoặc repo", width: "100%", render: (r) => <SiteName s={r.s} onOpen={onOpen} /> },
     { key: "src", label: "Nguồn", render: (r) => <Sources list={r.s.sources} /> },
     { key: "files", label: "Logo dùng", sortable: false, render: (r) => <Logos files={r.s.files.map((f) => f.k).concat(r.s.found_files)} /> },
     { key: "total", label: "Lượt 30 ngày", type: "number", align: "right", width: 150, render: (r) => (
@@ -267,16 +268,16 @@ function SitesTable({ sites, to, onOpen }: { sites: One[]; to: string; onOpen: (
     { key: "last", label: "Gần nhất", width: 120, render: (r) => <span className="tabular-nums text-muted-foreground">{r.s.seen ? <Ago at={r.s.seen} /> : ago(r.last) <= 1 ? (ago(r.last) ? "Hôm qua" : "Hôm nay") : dayLabel(r.last)}</span> },
     { key: "status", label: "Trạng thái", width: 150, render: (r) => <Status s={r.s} /> },
   ]
-  return <SmartTable<TRow> columns={columns} rows={rows} pageSize={25} locale="vi-VN" labels={LABELS} selectable={false} accent="var(--primary)" style={{ background: "var(--card)" }} />
+  return <SmartTable<TRow> columns={columns} rows={rows} pageSize={25} stackBelow={1064} locale="vi-VN" labels={LABELS} selectable={false} accent="var(--primary)" style={{ background: "var(--card)" }} />
 }
 
 function SiteName({ s, onOpen }: { s: One; onOpen: (k: string) => void }) {
   return (
-    <button type="button" onClick={() => onOpen(s.key)} className="group flex min-w-0 items-center gap-2.5 text-left">
+    <button type="button" onClick={() => onOpen(s.key)} title={nameOf(s)} className="group flex w-0 min-w-full items-center gap-2.5 text-left">
       <Icon s={s} />
       <span className="min-w-0">
-        <span className={`block max-w-[22rem] truncate font-mono text-[12.5px] font-medium group-hover:underline ${s.hidden ? "text-muted-foreground line-through" : ""}`}>{nameOf(s)}</span>
-        <span className="block max-w-[22rem] truncate text-xs text-muted-foreground">{s.title && s.title !== nameOf(s) ? s.title : s.description || (s.kind === "repo" ? s.where : "chưa mở trang")}</span>
+        <span className={`block truncate font-mono text-[12.5px] font-medium group-hover:underline ${s.hidden ? "text-muted-foreground line-through" : ""}`}>{nameOf(s)}</span>
+        <span className="block truncate text-xs text-muted-foreground">{s.title && s.title !== nameOf(s) ? s.title : s.description || (s.kind === "repo" ? s.where : "chưa mở trang")}</span>
       </span>
     </button>
   )

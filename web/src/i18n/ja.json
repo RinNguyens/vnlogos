@@ -1485,6 +1485,8 @@
  "Everything you used to pick up one logo at a time, already in one place.": "これまで1つずつ集めていたロゴが、すでに1か所にそろっています。",
  "Preview": "プレビュー",
  "PNG size": "PNG のサイズ",
+ "{0} wordmark": "{0} のワードマーク",
+ " The full logo with the name is here too, as an SVG wordmark.": " 名前入りのロゴ全体も SVG のワードマークで用意しています。",
  "Wordmark": "ワードマーク",
  "colours, other names and links to the files": "色、別名、ファイルへのリンク",
  "Change the size": "サイズを変更",
@@ -1601,5 +1603,18 @@
  "vnlogos around the world": "世界に広がる vnlogos",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "2026年11月29日の公開以来、vnlogos.com が開かれたすべての場所です。",
  "Your brand": "あなたのブランド",
- "{0} for {1} days, {2} of {3} slots left.": "{1}日間 {0}、{3}枠中 {2}枠が空いています。"
+ "{0} for {1} days, {2} of {3} slots left.": "{1}日間 {0}、{3}枠中 {2}枠が空いています。",
+ "Hi! I'm the drum.": "こんにちは、太鼓です!",
+ "Ooh, shiny!": "わあ、ピカピカ!",
+ "My heart goes boom boom!": "胸がドンドン鳴ってます!",
+ "Okay… see you around.": "はい…またいつか。",
+ "Boom!": "ドン!",
+ "Thank you so much!": "本当にありがとう!",
+ "Beat the drum": "太鼓をたたく",
+ "The logos are free. My lunch isn't.": "ロゴは無料。私のお昼は有料です。",
+ "One person makes and looks after vnlogos. If it helps you, leave a star. Or become a sponsor and put more beef in the phở.": "vnlogos は一人で作って、一人で世話をしています。役に立ったらスターを。スポンサーになってくれたら、フォーのお肉が増えます。",
+ "Costs nothing, makes my day": "お金はかからず、私は一日ごきげん",
+ "Your logo goes on this page": "あなたのロゴがこのページに載ります",
+ "On to the logos": "ロゴを見に行く",
+ "Maybe later, show me the logos": "また今度。先にロゴを見せて"
 }

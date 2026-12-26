@@ -27,3 +27,6 @@
 /studio/* / 301
 /vi/studio /vi/ 301
 /vi/studio/* /vi/ 301
+
+# The brand wordmarks are in packs, not single files (worker/svg-packs.js).
+/logos/brands/:id-wordmark.svg /svg/brands/:id-wordmark.svg 301

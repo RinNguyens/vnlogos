@@ -3,42 +3,24 @@
 // the site event by event, the rest is asked for again every minute (use-stats.ts). Days are UTC. A day
 // a source has not counted yet is "chưa có số", never 0. Marks and colours: styles/stats.css.
 import { useMemo, type ReactNode } from "react"
-import { LogOutIcon, MoonIcon, SunIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { DrumMark } from "@/components/site/drum"
-import { CARD, FOCUS, PAGE_X, SectionTop, TRAY } from "@/components/site/page-kit"
+import { CARD, PAGE_X, SectionTop, TRAY } from "@/components/site/page-kit"
 import { Geo } from "@/components/stats/geo"
 import { GitHubTraffic } from "@/components/stats/github"
+import { StatsHeader } from "@/components/stats/header"
 import { LiveNow } from "@/components/stats/live"
 import { LiveStatus } from "@/components/stats/live-status"
 import { cdnWindow, Logos } from "@/components/stats/logos"
 import { clock, model, Readings, Totals } from "@/components/stats/numbers"
 import { useStats } from "@/components/stats/use-stats"
-import { setTheme, useTheme } from "@/lib/theme"
-import { dayLabel, failed, forgetStats, LAUNCH, type Board } from "@/lib/stats"
-
-const ROUND = cn("inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-muted px-3.5 text-sm font-semibold transition-colors hover:bg-accent [&_svg]:size-[17px]", FOCUS)
+import { dayLabel, failed, LAUNCH, type Board } from "@/lib/stats"
 
 export function StatsDashboard() {
   const { data, live, error, liveError } = useStats()
-  const theme = useTheme()
   const m = useMemo(() => data && model(data), [data])
   return (
     <div className="sv min-h-screen font-medium">
-      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur-xl">
-        <div className={cn("mx-auto flex max-w-frame flex-wrap items-center gap-x-3 py-3", PAGE_X)}>
-          <a href="/" className={cn("inline-flex min-h-11 items-center gap-2.5 rounded-full text-xl font-bold tracking-[-0.4px]", FOCUS)}><DrumMark size={36} />vnlogos</a>
-          <nav aria-label="Trang thống kê khác" className="order-last flex w-full overflow-x-auto rounded-full bg-muted p-1 [scrollbar-width:none] md:order-none md:mx-auto md:w-auto">
-            {[["/stats/", "Thống kê"], ["/stats/sites/", "Website dùng"], ["/stats/orders/", "Đơn hàng"], ["/stats/match/", "Khớp sao kê"]].map(([href, l], i) => (
-              <a key={href} href={href} aria-current={i ? undefined : "page"} className={cn("inline-flex h-9 flex-1 flex-none items-center justify-center rounded-full px-3.5 text-sm font-semibold whitespace-nowrap max-md:grow", i ? "text-muted-foreground hover:text-foreground" : "bg-card", FOCUS)}>{l}</a>
-            ))}
-          </nav>
-          <div className="ml-auto flex gap-1.5 max-md:mb-2 md:ml-0">
-            <button type="button" className={ROUND} onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={theme === "dark" ? "Chuyển sang nền sáng" : "Chuyển sang nền tối"}>{theme === "dark" ? <SunIcon /> : <MoonIcon />}</button>
-            <form method="post" action="/stats/logout" onSubmit={forgetStats}><button type="submit" className={ROUND} aria-label="Đăng xuất"><LogOutIcon /><span className="max-lg:hidden">Đăng xuất</span></button></form>
-          </div>
-        </div>
-      </header>
+      <StatsHeader at="/stats/" />
 
       <main className={cn("mx-auto max-w-frame pb-20", PAGE_X)}>
         <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 pt-8 sm:pt-10">

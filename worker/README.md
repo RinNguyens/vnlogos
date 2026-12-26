@@ -187,7 +187,7 @@ backlink is the wrapping link).
 
 ## Sponsor cards
 
-`sponsor.js` sells the sponsor card on `/sponsor/` by VietQR (Polar's policy forbids sponsorship; see "Polar").
+`sponsor.js` sells the sponsor card on `/sponsor/` by VietQR or on Polar (see "Polar").
 
 1. `/sponsor/pay/` asks the buyer's name and email and posts them to `POST /api/sponsor/order`: back
    come a payment code `VNL` + 6 digits, a secret token, and a VietQR image (VietQR's Quick Link,
@@ -230,17 +230,21 @@ the buyer's name and email before it shows the QR, keeps them on the order (`ord
 is VietQR's free Quick Link (`img.vietqr.io`), straight to the account in `sponsor-offer.json`.
 
 `/stats/orders/`, behind the `/stats/` sign-in, is a prerendered page (`web/src/routes/stats_.orders.tsx`,
-SenUI's Smart Table in `web/src/components/sen/smart-table.tsx`) filled from `GET /stats/orders/api`
+`web/src/components/stats/orders.tsx`) filled from `GET /stats/orders/api`
 (`orders-admin.js`), asked every 5 seconds with `?since=<stamp>`, which answers `{"same":true}` while no
-order is new or paid: every order newest first with what was bought, the amount, the buyer, and a link
-to the buyer's own page. It sorts, searches without accents, filters waiting / paid / all, and exports
+order is new or paid. The orders waiting for money come first, then the paid ones by day, and the chosen
+order stands beside the list with what to look for in the bank app, its buyer, what was bought, its card
+on the site and what happened when. It searches without accents, filters by state and kind, and exports
 CSV (`?format=csv` for all, or the rows selected). When the bank app shows a transfer with an order's
-code and the full amount, press "Đã nhận tiền" on the row, or select several and confirm them at once
+code and the full amount, press "Đã nhận tiền" on the order, or select several and confirm them at once
 (`POST /stats/orders/api`, `{"action":"paid","codes":[…]}`, up to 50, JSON only, same origin).
 `confirmPaid()` in `sponsor.js` marks each one paid once (two presses at once pay it once) and does
 what that kind needs (a sponsor slot and the card form, a renewal's days, a commission receipt, the
 Di sản downloads). The page says when a payment needs a refund: past the last slot or the month's
 places, a renewal for a card that is off, or a launch code paid after its 72 hours.
+
+"Xoá đơn" (`{"action":"delete","codes":[…]}`, same limits) removes orders nobody has paid, with their
+`heritage_*` and `commissions` rows, for good. The Worker leaves a paid order whole whatever the page asks.
 
 Before deploying the Worker that has this, once:
 
@@ -407,9 +411,11 @@ does not add up (wrong amount, unknown order, paid twice) is mailed to the owner
 Refunds are made on Polar by hand.
 
 Each kind opens on its own, once `POLAR_TOKEN` and its product id are set; until then its Polar option
-shows as "Chưa mở". **Leave `POLAR_PRODUCT_SPONSOR` unset**: Polar's
-[acceptable use policy](https://polar.sh/docs/merchant-of-record/acceptable-use) (read 22/12/2026) forbids
-donations, advertising and sponsorship, and human services such as the hand-drawn sets.
+shows as "Chưa mở". Both are open since 26/12/2026. To close one, delete its product secret; the other
+keeps working: `npx wrangler@4 secret delete POLAR_PRODUCT_SPONSOR`. Read Polar's
+[acceptable use policy](https://polar.sh/legal/acceptable-use-policy) before selling another kind there.
+
+The access token expires on 26/12/2027: put a new one in `POLAR_TOKEN` before then, or Polar stops for both.
 
 Setup, once:
 
@@ -417,6 +423,7 @@ Setup, once:
    `npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-polar.sql`
 2. On Polar, make one product "vnlogos Di sản", one-time, private, priced in USD and VND, with **no
    benefits** (the zips come from the order page) and no checkout link. Its own price is never charged.
+   For sponsor cards, one more made the same way: "vnlogos sponsorships".
 3. Make an access token with `checkouts:write` and `checkouts:read`, and a webhook to
    `https://vnlogos.com/hooks/polar`, format Raw, API version 2026-10, event `order.paid`.
 4. The secrets:
@@ -425,12 +432,13 @@ Setup, once:
 npx wrangler@4 secret put POLAR_TOKEN
 npx wrangler@4 secret put POLAR_WEBHOOK_SECRET     # whsec_…
 npx wrangler@4 secret put POLAR_PRODUCT_HERITAGE   # the product's id
+npx wrangler@4 secret put POLAR_PRODUCT_SPONSOR    # the sponsor product's id
 ```
 
 To try it on this machine with no Polar account, copy the values listed at the top of
 `scripts/polar-dev.mjs` into `.dev.vars` and run `npm run polar:dev` next to `wrangler dev` and `pnpm dev`:
 a stand-in for Polar with a page to pay, fail or walk away, and the signed webhook. Both kinds can be
-opened there; the rule about `POLAR_PRODUCT_SPONSOR` is for the real site.
+opened there.
 
 To try it on Polar's sandbox, put the sandbox's values in `.dev.vars` with
 `POLAR_API=https://sandbox-api.polar.sh`, and run `wrangler dev --var AUTH_ORIGIN:http://localhost:3000`, so

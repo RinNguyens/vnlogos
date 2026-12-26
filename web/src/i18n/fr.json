@@ -1485,6 +1485,8 @@
  "Everything you used to pick up one logo at a time, already in one place.": "Tout ce que vous alliez chercher un logo à la fois, déjà réuni au même endroit.",
  "Preview": "Aperçu",
  "PNG size": "Taille du PNG",
+ "{0} wordmark": "Logotype {0}",
+ " The full logo with the name is here too, as an SVG wordmark.": " Le logo complet avec le nom est aussi disponible, en logotype SVG.",
  "Wordmark": "Logotype",
  "colours, other names and links to the files": "couleurs, autres noms et liens vers les fichiers",
  "Change the size": "Changer la taille",
@@ -1601,5 +1603,18 @@
  "vnlogos around the world": "vnlogos dans le monde",
  "Everywhere vnlogos.com has been opened from since it launched on 29 November 2026.": "Tous les endroits d'où vnlogos.com a été ouvert depuis son lancement, le 29 novembre 2026.",
  "Your brand": "Votre marque",
- "{0} for {1} days, {2} of {3} slots left.": "{0} pour {1} jours, {2} places libres sur {3}."
+ "{0} for {1} days, {2} of {3} slots left.": "{0} pour {1} jours, {2} places libres sur {3}.",
+ "Hi! I'm the drum.": "Salut ! Moi, c'est le tambour.",
+ "Ooh, shiny!": "Oh, ça brille !",
+ "My heart goes boom boom!": "Mon cœur fait boum boum !",
+ "Okay… see you around.": "Bon… à une prochaine.",
+ "Boom!": "Boum !",
+ "Thank you so much!": "Merci mille fois !",
+ "Beat the drum": "Frapper le tambour",
+ "The logos are free. My lunch isn't.": "Les logos sont gratuits. Mon déjeuner, non.",
+ "One person makes and looks after vnlogos. If it helps you, leave a star. Or become a sponsor and put more beef in the phở.": "Une seule personne crée et entretient vnlogos. S'il vous aide, laissez une étoile. Ou devenez sponsor et ajoutez du bœuf dans le phở.",
+ "Costs nothing, makes my day": "Ça ne coûte rien et ça fait ma journée",
+ "Your logo goes on this page": "Votre logo sur cette page",
+ "On to the logos": "Voir les logos",
+ "Maybe later, show me the logos": "Plus tard, montrez-moi les logos"
 }
