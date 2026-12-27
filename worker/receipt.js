@@ -80,9 +80,9 @@ function view(o, lines) {
     qr: qrUrl(o.code, o.amount), bank: BANK, content: o.code,
   };
   if (kind === "sponsor") {
-    const { days, promo, lapsed, promoUntil } = sponsorTerms(o);
+    const { days, promo, lapsed, ended, promoUntil } = sponsorTerms(o);
     out.sponsor = {
-      days, promo, lapsed, promoUntil, renews: o.renews || null,
+      days, promo, lapsed, ended, promoUntil, renews: o.renews || null,
       card: o.card ? { name: o.card, status: o.card_status, from: o.from_day || null, to: o.to_day || null } : null,
     };
   } else if (kind === "commission") {

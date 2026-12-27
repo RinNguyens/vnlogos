@@ -4,16 +4,15 @@ import { ArrowUpRightIcon, GiftIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
-import { SPONSOR, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/sponsor"
+import { SPONSOR, priceIn, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/sponsor"
 import { brandById, dishById, maskVar, site } from "@/lib/data"
-import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
+import { cardClicked, cardSeen, sponsorsNow, withUtm } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { siteFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
 declare const __BUILD_DAY__: string
 
-const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 const BOOK = "sponsor/#card"
 
 /**
@@ -34,7 +33,7 @@ const LIVE_KEY = "vn-sponsors-live"
 const cachedLive = (): Sponsor[] | null => {
   try { const v = JSON.parse(sessionStorage.getItem(LIVE_KEY) || "null"); return Array.isArray(v) ? v : null } catch { return null }
 }
-const fetchLive = () => (live ??= runningSponsors().then((r) => {
+const fetchLive = () => (live ??= sponsorsNow().then((r) => {
   try { sessionStorage.setItem(LIVE_KEY, JSON.stringify(r.sponsors)) } catch { /* private mode */ }
   return r.sponsors
 }, () => cachedLive() ?? builtOn(today())))
@@ -203,7 +202,7 @@ export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: bool
 export function SponsorSlot({ className }: { className?: string }) {
   const t = useT()
   const { card } = SPONSOR
-  const price = `${vnd(card.vnd)} / ${card.days} ${t("days", "ngày")}`
+  const price = `${priceIn(useLang(), card)} / ${card.days} ${t("days", "ngày")}`
   return (
     <SiteLink to={BOOK} title={price} className={cn("lc group border-dashed border-input bg-transparent hover:border-gold [&_.lc-stage]:bg-none", className)}>
       <span className="lc-stage content-center gap-2.5">

@@ -12,7 +12,7 @@
 //   GET  /api/sponsors.svg        the same cards as one image, logos inside it, for the README
 //   GET|POST /hooks/sponsor-off   the link in the owner's email that takes a card down
 //
-// Price and launch offer: web/src/content/sponsor-offer.json. Storage: D1 (binding DB, worker/schema.sql);
+// Price, launch offer and gifts: web/src/content/sponsor-offer.json (the gifts: worker/gifts.js). Storage: D1 (binding DB, worker/schema.sql);
 // uploaded logos go to the private R2 bucket under sponsor-uploads/, never served. Mail goes out
 // through Email Sending (binding EMAIL) to NOTIFY_EMAIL only (the plan sends only to verified
 // addresses, so the buyer gets no receipt: the page tells them to keep its link); without the binding the
@@ -35,6 +35,7 @@ import own from "../web/src/content/sponsors.json";
 import { currentUser } from "./auth.js";
 import { commissionPaid } from "./commission.js";
 import { EDITIONS, packKey } from "./heritage.js";
+import { GIFTS, giftOf, runningGifts } from "./gifts.js";
 import { siteAsset } from "./tech-files.js";
 import { EMAIL, NO_STORE, SITE, addDays, buyer, clean, enc, esc, fail, hex, json, mail, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, today, visitorMeta } from "./orders.js";
 
@@ -92,20 +93,25 @@ async function slotsTaken(env) {
 // A launch-offer order keeps its extra days only if it is paid within this long of being made: else a
 // code taken on the offer's last day could be paid months later, offer and all. Paid later, it is a
 // plain card of card.days (same price), and the owner is told.
+// A gift order has a lower price, which cannot quietly change under a QR already saved: after the same
+// hours it ends instead. The page stops offering to pay it and leads to a new order, and a transfer sent
+// in time still gets what was ordered whenever the owner confirms it.
 const PROMO_HOLD_MS = 72 * 3600e3;
 const promoCutoff = () => new Date(Date.now() - PROMO_HOLD_MS).toISOString();
-const promoLapsed = (o) => Boolean(o.promo) && o.status === "pending" && o.created < promoCutoff();
+const heldTooLong = (o) => Boolean(o.promo) && o.status === "pending" && o.created < promoCutoff();
+const promoLapsed = (o) => heldTooLong(o) && !giftOf(o.promo);
+export const giftEnded = (o) => heldTooLong(o) && Boolean(giftOf(o.promo));
 
 /**
  * What a sponsor order buys as it stands now, for the order page (worker/receipt.js): its days and
  * offer code (both back to a plain card once an unpaid offer has lapsed), and while it is unpaid with
- * the offer still on, until when it must be paid to keep it.
+ * the offer still on, until when it must be paid to keep it. `ended` is a gift order left unpaid too long.
  */
 export function sponsorTerms(o) {
   const lapsed = promoLapsed(o);
   const promo = lapsed ? null : o.promo || null;
   return {
-    days: lapsed ? offer.card.days : o.days, promo, lapsed,
+    days: lapsed ? offer.card.days : o.days, promo, lapsed, ended: giftEnded(o),
     promoUntil: promo && o.status === "pending" ? new Date(Date.parse(o.created) + PROMO_HOLD_MS).toISOString() : null,
   };
 }
@@ -126,9 +132,11 @@ async function order(req, env, ctx) {
   if (who.error) return fail(400, who.error);
   if ((await slotsTaken(env)) >= offer.card.slots) return fail(409, "full");
   const day = today();
-  const promo = promoOn(String(body.promo || ""), day) ? offer.promo.code : null;
+  const typed = String(body.promo || "").trim().toUpperCase();
+  const gift = typed ? (await runningGifts(env, day)).find((g) => g.code === typed) : null;
+  const promo = gift ? gift.code : promoOn(typed, day) ? offer.promo.code : null;
   if (body.promo && !promo) return fail(400, "promo");
-  const days = promo ? offer.promo.days : offer.card.days;
+  const { vnd: amount, days } = gift ?? { vnd: offer.card.vnd, days: promo ? offer.promo.days : offer.card.days };
   const lang = body.lang === "en" ? "en" : "vi";
   const token = newToken();
   for (let i = 0; i < 6; i++) {
@@ -136,12 +144,12 @@ async function order(req, env, ctx) {
     // Signed in (worker/auth.js): the order is kept in the buyer's account.
     const user = await currentUser(req, env);
     const r = await env.DB.prepare("INSERT OR IGNORE INTO orders (code, token, amount, days, promo, lang, created, name, email, user_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-      .bind(code, token, offer.card.vnd, days, promo, lang, now(), who.name, who.email, user?.id ?? null).run();
+      .bind(code, token, amount, days, promo, lang, now(), who.name, who.email, user?.id ?? null).run();
     if (r.meta.changes) {
       // minkview: tie the order to the visit it came from (source, landing page), not to a person
       if (env.MINKVIEW) ctx.waitUntil(env.MINKVIEW.identify("vnlogos.com", code, visitorMeta(req)).catch((e) => console.error("minkview", e)));
-      ctx.waitUntil(newOrderMail(env, { code, amount: offer.card.vnd, ...who }, `Thẻ tài trợ, ${days} ngày${promo ? `, mã ${promo}` : ""}`));
-      return json({ ...publicOrder({ code, amount: offer.card.vnd, days, promo, status: "pending", paid: 0 }), token });
+      ctx.waitUntil(newOrderMail(env, { code, amount, ...who }, `Thẻ tài trợ, ${days} ngày${promo ? `, mã ${promo}` : ""}`));
+      return json({ ...publicOrder({ code, amount, days, promo, status: "pending", paid: 0 }), token });
     }
   }
   return fail(500, "Could not make a payment code. Try again.");
@@ -198,7 +206,7 @@ async function stats(env, id) {
 /**
  * The owner saw the transfer for `code` arrive and marks the order paid in full: once, whatever its
  * kind. A launch offer paid more than PROMO_HOLD_MS after the order was made becomes a plain card (same
- * price). Returns null when there is no such order or it was paid already; else the order and `notes`,
+ * price); a gift is always confirmed as it was ordered. Returns null when there is no such order or it was paid already; else the order and `notes`,
  * the things the owner must act on (orders-admin.js words them): "lapsed" (the offer's days were
  * dropped), "over" (paid when every slot or this month's places were taken), "renew-dead" (a renewal
  * for a card that no longer runs). `polar` is the id of the Polar checkout that paid it, when one did
@@ -208,10 +216,12 @@ export async function confirmPaid(req, env, ctx, code, polar = null) {
   const before = await env.DB.prepare("SELECT * FROM orders WHERE code = ?").bind(code).first();
   if (!before || before.status !== "pending") return null;
   const at = now(), cutoff = promoCutoff();
+  const kept = GIFTS.length ? ` AND promo NOT IN (${GIFTS.map(() => "?").join(", ")})` : "";
+  const codes = GIFTS.map((g) => g.code);
   // One statement, so two presses at once pay it once: only the one that finds it pending gets a row.
   const o = await env.DB.prepare(`UPDATE orders SET status = 'paid', paid = amount, paid_at = ?, polar = ?,
-      days = CASE WHEN promo IS NOT NULL AND created < ? THEN ? ELSE days END, promo = CASE WHEN created < ? THEN NULL ELSE promo END
-    WHERE code = ? AND status = 'pending' RETURNING *`).bind(at, polar, cutoff, offer.card.days, cutoff, code).first();
+      days = CASE WHEN promo IS NOT NULL AND created < ?${kept} THEN ? ELSE days END, promo = CASE WHEN created < ?${kept} THEN NULL ELSE promo END
+    WHERE code = ? AND status = 'pending' RETURNING *`).bind(at, polar, cutoff, ...codes, offer.card.days, cutoff, ...codes, code).first();
   if (!o) return null;
   const notes = [];
   if (before.promo && !o.promo) notes.push("lapsed");
@@ -324,7 +334,7 @@ async function submit(req, env, ctx, url) {
 }
 
 /**
- * Cards running today, cached at the edge for a minute. A card going up or off clears that cache,
+ * Cards running today, and the gifts running for the next sponsor (worker/gifts.js), cached at the edge for a minute. A card going up or off clears that cache,
  * and browsers are told to ask again each time, so a new card shows on the next page load.
  */
 async function running(env, ctx, url) {
@@ -335,7 +345,7 @@ async function running(env, ctx, url) {
   const day = today();
   const { results } = await env.DB.prepare("SELECT * FROM sponsors WHERE status = 'live' AND from_day <= ? AND to_day >= ? ORDER BY from_day")
     .bind(day, day).all();
-  const res = new Response(JSON.stringify({ sponsors: results.map(publicCard), slots: offer.card.slots, taken: await slotsTaken(env) }), {
+  const res = new Response(JSON.stringify({ sponsors: results.map(publicCard), slots: offer.card.slots, taken: await slotsTaken(env), gifts: (await runningGifts(env, day)).map(({ id, from, to }) => ({ id, from, to })) }), {
     headers: { "content-type": "application/json", "cache-control": "public, max-age=60" },
   });
   ctx.waitUntil(caches.default.put(key, res.clone()));

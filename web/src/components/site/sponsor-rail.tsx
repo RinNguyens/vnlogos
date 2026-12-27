@@ -10,13 +10,12 @@ import { DrumMark } from "@/components/site/drum"
 import { SiteLink } from "@/components/site/site-link"
 import { COIN, KindBadge, SponsorLink, SponsorLogo, usePromo, useSponsorList } from "@/components/site/sponsor-card"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
-import { SPONSOR, taglineOf } from "@/content/sponsor"
+import { SPONSOR, priceIn, taglineOf } from "@/content/sponsor"
 import { REPO } from "@/lib/data"
 import { useLang, useT, LOCALE } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 const BOOK = "sponsor/#card"
-const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 
 export function SponsorRail() {
   const t = useT()
@@ -69,8 +68,8 @@ export function SponsorRail() {
             {t(`Pay for one month. Stay up ${promo.months}.`, `Trả 1 tháng. Thẻ ở ${promo.months} tháng.`)}
           </p>
           <p className="mt-2 text-[13.5px] leading-relaxed text-[#f3efe6]/65">
-            {t(<>Code <b className="font-mono font-semibold text-[#f7dc8a]">{promo.code}</b> until {until}, {vnd(card.vnd)} once. {free} of {card.slots} slots open.</>,
-              <>Mã <b className="font-mono font-semibold text-[#f7dc8a]">{promo.code}</b> đến hết {until}, chuyển {vnd(card.vnd)} một lần. Còn {free}/{card.slots} chỗ.</>)}
+            {t(<>Code <b className="font-mono font-semibold text-[#f7dc8a]">{promo.code}</b> until {until}, {priceIn(lang, card)} once. {free} of {card.slots} slots open.</>,
+              <>Mã <b className="font-mono font-semibold text-[#f7dc8a]">{promo.code}</b> đến hết {until}, chuyển {priceIn(lang, card)} một lần. Còn {free}/{card.slots} chỗ.</>)}
           </p>
 
           <SiteLink to={`sponsor/pay/?promo=${promo.code}`}

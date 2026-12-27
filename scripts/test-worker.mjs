@@ -35,7 +35,8 @@ registerHooks({
 const root = new URL("../", import.meta.url);
 const offer = JSON.parse(readFileSync(new URL("web/src/content/sponsor-offer.json", root), "utf8"));
 const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
-const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
+const { sponsorRoutes, sponsorTerms } = await import(new URL("worker/sponsor.js", root));
+const { giftsCron } = await import(new URL("worker/gifts.js", root));
 const { default: worker, liveShape, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
@@ -206,6 +207,86 @@ test("order: the launch code works on its days only", { skip: !offer.promo }, as
   assert.equal((await newOrder(env, { promo: "NOPE" })).res.status, 400);
   mock.timers.setTime(Date.parse(`${offer.promo.to}T05:00:00Z`) + DAY);
   assert.equal((await newOrder(env, { promo: offer.promo.code })).res.status, 400, "the day after it ends");
+});
+
+// ---------- Gifts: a lower price and more days while an event runs ----------
+
+const dated = offer.gifts.filter((g) => g.from), sprung = offer.gifts.filter((g) => g.since);
+const noon = (day) => Date.parse(`${day}T05:00:00Z`);
+
+test("gifts: every one is cheaper than a card, runs at least as long, and has its own code", () => {
+  assert.equal(new Set([...offer.gifts.map((g) => g.code), offer.promo?.code]).size, offer.gifts.length + (offer.promo ? 1 : 0));
+  for (const g of offer.gifts) {
+    assert.ok(g.vnd < offer.card.vnd && g.usd < offer.card.usd && g.days >= offer.card.days, g.id);
+    assert.ok(Math.abs(g.vnd / offer.card.vnd - g.usd / offer.card.usd) < 0.02, `${g.id}: the same cut in both currencies`);
+    assert.ok(g.from ? g.from <= g.to : g.run > 0, g.id);
+  }
+});
+
+test("gifts: a dated one is announced and sets the price on its days only", async () => {
+  for (const g of dated) {
+    const env = fresh();
+    assert.deepEqual((await running(env)).gifts, [], "a quiet day");
+    for (const day of [g.from, g.to]) {
+      edge.clear();
+      mock.timers.setTime(noon(day));
+      assert.deepEqual((await running(env)).gifts, [{ id: g.id, from: g.from, to: g.to }]);
+      const { order } = await newOrder(env, { promo: ` ${g.code.toLowerCase()} ` });
+      assert.deepEqual([order.amount, order.days, order.promo], [g.vnd, g.days, g.code]);
+      assert.match(order.qr, new RegExp(`amount=${g.vnd}\\b`), "the QR asks for the lower price");
+      assert.equal(row(env, "orders", order.code).amount, g.vnd);
+      assert.equal((await newOrder(env)).order.amount, offer.card.vnd, "no code, no gift");
+    }
+    edge.clear();
+    mock.timers.setTime(noon(g.to) + DAY);
+    assert.equal((await newOrder(env, { promo: g.code })).res.status, 400, "the day after");
+    assert.deepEqual((await running(env)).gifts, []);
+  }
+});
+
+test("gifts: the 500th star and 1.0 on npm start theirs, once, from the day they are seen", async () => {
+  const env = fresh();
+  env.DB.raw.exec("DROP TABLE gift_days");
+  assert.deepEqual((await running(env)).gifts, [], "no table before the first cron run");
+  const [stars, v1] = sprung;
+  const npm = { up: false };
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { assert.equal(String(u), "https://registry.npmjs.org/vnlogos/1.0.0"); return npm.up ? Response.json({ version: "1.0.0" }) : new Response("", { status: 404 }); };
+  try {
+    assert.deepEqual(await giftsCron(env, async () => 499), []);
+    assert.equal((await newOrder(env, { promo: stars.code })).res.status, 400, "not yet");
+    assert.deepEqual(await giftsCron(env, async () => 500), [stars.id]);
+    edge.clear();
+    assert.deepEqual((await running(env)).gifts, [{ id: stars.id, from: vnDay(), to: vnDay(Date.now() + 6 * DAY) }]);
+    const { order } = await newOrder(env, { promo: stars.code });
+    assert.deepEqual([order.amount, order.days], [stars.vnd, stars.days]);
+    const first = vnDay();
+    mock.timers.setTime(Date.now() + 2 * DAY);
+    npm.up = true;
+    assert.deepEqual(await giftsCron(env, async () => 480), [v1.id], "a star taken back changes nothing");
+    edge.clear();
+    assert.deepEqual((await running(env)).gifts.map((g) => [g.id, g.from]), [[stars.id, first], [v1.id, vnDay()]], "both, the lower price first");
+    assert.deepEqual(await giftsCron(env, async () => { throw new Error("asked again"); }), [], "nothing left to look for");
+    mock.timers.setTime(Date.now() + 5 * DAY);
+    assert.equal((await newOrder(env, { promo: stars.code })).res.status, 400, "seven days, then over");
+    assert.equal((await newOrder(env, { promo: v1.code })).order.amount, v1.vnd);
+  } finally { globalThis.fetch = real; }
+});
+
+test("gifts: unpaid for 72 hours the order ends, and a transfer already sent still gets what was ordered", async () => {
+  const env = fresh();
+  const g = dated[0];
+  mock.timers.setTime(noon(g.to));
+  const { order } = await newOrder(env, { promo: g.code });
+  const terms = () => sponsorTerms(row(env, "orders", order.code));
+  assert.equal(terms().ended, false);
+  assert.ok(terms().promoUntil);
+  mock.timers.setTime(Date.now() + 73 * 3600e3);
+  assert.deepEqual([terms().ended, terms().lapsed, terms().days, terms().promo], [true, false, g.days, g.code]);
+  assert.deepEqual(after(await pay(env, order)), ["ok"], "nothing lapsed");
+  const o = row(env, "orders", order.code);
+  assert.deepEqual([o.status, o.paid, o.days, o.promo], ["paid", g.vnd, g.days, g.code]);
+  assert.equal(env.revenue.at(-1).amount, g.vnd);
 });
 
 test("status: only for the holder of the token", async () => {
@@ -1034,7 +1115,7 @@ test("/api/order: one view of any order for its token holder, from checkout to r
   assert.deepEqual(c.body.buyer, { name: BUYER.name, email: "m••@example.com" }, "the email half hidden");
   assert.ok(!JSON.stringify(c.body).includes(BUYER.email));
   assert.equal(c.body.token, undefined);
-  assert.deepEqual(c.body.sponsor, { days: offer.card.days, promo: null, lapsed: false, promoUntil: null, renews: null, card: null });
+  assert.deepEqual(c.body.sponsor, { days: offer.card.days, promo: null, lapsed: false, ended: false, promoUntil: null, renews: null, card: null });
 
   const d = (await get(drawing)).body;
   assert.equal(d.kind, "commission");
@@ -1105,6 +1186,19 @@ function hook(env, data, { type = "order.paid", at = Math.floor(Date.now() / 100
 }
 const paidOnPolar = (order, over = {}) => ({ checkout_id: CHECKOUT, product_id: "prod-heritage", currency: "vnd", total_amount: order.amount, metadata: { code: order.code }, ...over });
 const viewOf = async (env, o, more = "") => (await full(env, `/api/order?code=${o.code}&t=${o.token}${more}`)).json();
+
+test("polar: a gift is charged at its own price in both currencies, and not at all once it has ended", () => withPolar(async ({ calls }) => {
+  const env = fresh({ ...POLAR, POLAR_PRODUCT_SPONSOR: "prod-sponsor" });
+  const g = dated[0];
+  mock.timers.setTime(noon(g.from));
+  const { order } = await newOrder(env, { promo: g.code });
+  const go = () => full(env, "/api/order/polar", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ code: order.code, t: order.token }) });
+  assert.equal((await go()).status, 200);
+  assert.deepEqual(calls.at(-1).body.prices["prod-sponsor"].map((p) => [p.price_currency, p.price_amount]), [["vnd", g.vnd], ["usd", Math.round(g.usd * 100)]]);
+  mock.timers.setTime(Date.now() + 73 * 3600e3);
+  const late = await go();
+  assert.deepEqual([late.status, (await late.json()).error], [409, "ended"]);
+}));
 
 test("polar: closed until its token and the kind's product are set", async () => {
   const off = fresh();

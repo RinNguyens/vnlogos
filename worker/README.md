@@ -204,7 +204,15 @@ backlink is the wrapping link).
 4. `GET /api/sponsors` lists the running cards (cached a minute); every sponsor slot on the site
    reads it. The owner's email has a link to `/hooks/sponsor-off` that takes a card down.
 
-Price, slots, launch code and bank account: `web/src/content/sponsor-offer.json`.
+Price, slots, launch code, gifts and bank account: `web/src/content/sponsor-offer.json`.
+
+**Gifts** (`gifts` in that file, `worker/gifts.js`): five events with a lower price and extra days, each with
+its own code. Three have dates; `STAR500` starts at the 500th star and `SHIP10` when `vnlogos@1.0.0` is on
+npm, for seven days. The hourly cron sees those two and keeps the day in D1 (`gift_days`, a table it makes
+itself, so there is nothing to run). `/api/sponsors` tells the site which one runs, and the site opens it
+once per browser. Look at any of them with `?gift=new-year`, `stars`, `v1`, `black-friday` or `birthday` on a
+page. A gift order is held for 72 hours, then ends: the buyer is asked to order again, and a transfer sent in
+time is still confirmed as ordered.
 
 Setup, once:
 
