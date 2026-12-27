@@ -59,7 +59,10 @@ export const packUrl = (code: string, token: string, edition: string) =>
 
 // Always ask the server: browsers that loaded the list while it was sent with a max-age (raised to
 // 4 hours by the zone's Browser Cache TTL) would otherwise keep showing an old one.
-export const runningSponsors = () => call<{ sponsors: Sponsor[]; slots: number; taken: number }>("/api/sponsors", { cache: "no-cache" })
+type Running = { sponsors: Sponsor[]; slots: number; taken: number; gifts?: { id: string; from: string; to: string }[] }
+let now: Promise<Running> | null = null
+/** The running cards and gifts (lib/gifts.ts): one request per page load, shared by all who ask. */
+export const sponsorsNow = () => (now ??= call<Running>("/api/sponsors", { cache: "no-cache" }))
 
 export function savedOrder(): { code: string; token: string } | null {
   try {

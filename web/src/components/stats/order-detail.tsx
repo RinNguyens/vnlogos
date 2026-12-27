@@ -30,7 +30,7 @@ function steps(o: Order): { at: string; text: string; done: boolean }[] {
   const list = [{ at: full(o.created), text: "Khách tạo đơn", done: true }]
   if (o.status === "pending") {
     list.push({ at: "", text: "Chờ tiền về", done: false })
-    if (o.promoUntil) list.push({ at: full(o.promoUntil), text: `${o.lapsed ? "Đã hết" : "Hết"} hạn giữ ưu đãi ${o.promo}`, done: Boolean(o.lapsed) })
+    if (o.promoUntil) list.push({ at: full(o.promoUntil), text: `${o.lapsed || o.ended ? "Đã hết" : "Hết"} hạn giữ ưu đãi ${o.promo}`, done: Boolean(o.lapsed || o.ended) })
   } else list.push({ at: o.paid_at ? full(o.paid_at) : "", text: o.via === "polar" ? "Polar thu tiền, đơn tự xác nhận" : "Bạn xác nhận đã nhận chuyển khoản", done: true })
   if (o.card?.from) list.push({ at: dmy(o.card.from), text: "Thẻ lên site", done: true })
   if (o.card?.to) list.push({ at: dmy(o.card.to), text: "Thẻ hết hạn", done: o.card.to < dayOf(Date.now()) })
@@ -83,6 +83,7 @@ export function OrderDetail({ o, bank, onAct }: { o: Order; bank: Bank; onAct: (
           {o.kind === "sponsor" && <Line k={o.renews ? `Gia hạn ${o.renews}` : "Thời gian"}>{o.days} ngày</Line>}
           {o.promo && <Line k="Mã ưu đãi">{o.promo}</Line>}
           {o.lapsed && <Line k="Ưu đãi">Đã hết hạn giữ</Line>}
+          {o.ended && <Line k="Quà">Quá 72 giờ, khách được mời đặt đơn mới. Tiền đã về thì cứ xác nhận: thẻ giữ đúng giá và số ngày này.</Line>}
         </dl>
         {o.brief && <div className={cn(WELL, "mt-2 px-4 py-3 text-[14px] leading-[21px]")}><p className="whitespace-pre-wrap">{o.brief}</p>{o.refs && <p className="mt-2 break-all whitespace-pre-wrap text-muted-foreground">{o.refs}</p>}</div>}
       </Part>

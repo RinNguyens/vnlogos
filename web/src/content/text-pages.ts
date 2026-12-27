@@ -171,6 +171,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
       ["<code>vn-star-asked</code>", "Website đã mời bạn star trên GitHub một lần (sau lần Copy hay Tải đầu tiên), để không hỏi lại"],
       ["<code>vn-welcome</code>", "Ngày bạn đóng lời chào mời star và tài trợ ở trang chủ, để nó nghỉ 30 ngày; hoặc việc bạn đã từ đó sang GitHub hay trang tài trợ, để nó không hiện lại"],
+      ["<code>vn-gift</code>", "Mã các món quà cho nhà tài trợ đã tự mở trên máy này, để mỗi món chỉ tự mở một lần"],
       ["<code>vnlogos:ads-consent</code>", "Bạn có cho phép banner Google AdSense hay không (có hoặc không), để không hỏi lại"],
     ])}
     <p>Số sao GitHub được giữ trong session storage dưới khoá <code>vn-stars</code> để không phải hỏi lại trên mỗi trang. Nó mất khi bạn đóng tab.</p>
@@ -355,6 +356,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
       ["<code>vn-star-asked</code>", "That the site has asked you once for a GitHub star (after your first copy or download), so it doesn't ask again"],
       ["<code>vn-welcome</code>", "When you closed the home page's hello, which asks for a star or a sponsor, so it stays away for 30 days; or that you went to GitHub or the sponsor page from it, so it doesn't come back"],
+      ["<code>vn-gift</code>", "The codes of the gifts for sponsors that have opened by themselves in this browser, so each one does it only once"],
       ["<code>vnlogos:ads-consent</code>", "Whether you allowed Google AdSense banners (yes or no), so it doesn't ask again"],
     ])}
     <p>The GitHub star count is kept in session storage under <code>vn-stars</code>, so it is not asked for again on every page. It goes when you close the tab.</p>

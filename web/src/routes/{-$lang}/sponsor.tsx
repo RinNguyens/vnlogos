@@ -3,8 +3,9 @@
 // Settings: web/src/content/sponsor.ts. Motion: "Sponsor page" (.sp-*) in styles.css. The hero comes
 // in once and the example card lands in its grid; numbers count up; the rest rises with the scroll
 // where the browser can tie an animation to it, and is simply there where it can't.
+import { dollars, useGifts } from "@/lib/gifts"
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, TicketPercentIcon } from "lucide-react"
+import { GiftIcon, ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, TicketPercentIcon } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { CARD, FOCUS, NOTE, PAGE, PILL, PILL_INK, PageTop, SectionTop, TRAY, WELL } from "@/components/site/page-kit"
@@ -99,6 +100,7 @@ function Sponsor() {
   const { card, qr, audience } = SPONSOR
   const running = useSponsors()
   const promo = usePromo()
+  const gift = useGifts().at(0)
   const until = promo ? promoDate(promo.to, lang) : ""
   const free = Math.max(0, card.slots - running.length)
 
@@ -114,11 +116,11 @@ function Sponsor() {
   const brief = t(
     "Product name:\nLink:\nLogo (SVG or a square PNG of at least 512 px):\nOne line about it:\nPreferred start date:\n",
     "Tên sản phẩm:\nLink:\nLogo (SVG hoặc PNG vuông từ 512 px):\nMột dòng giới thiệu:\nNgày muốn bắt đầu:\n",
-  ) + (promo ? t(`Offer code: ${promo.code}\n`, `Mã ưu đãi: ${promo.code}\n`) : "")
+  ) + (gift ?? promo ? t(`Offer code: ${(gift ?? promo)!.code}\n`, `Mã ưu đãi: ${(gift ?? promo)!.code}\n`) : "")
   const book = SPONSOR.contact
     ? `mailto:${SPONSOR.contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`
     : `${REPO}/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`
-  const pay = promo ? `sponsor/pay/?promo=${promo.code}` : "sponsor/pay/"
+  const pay = gift ?? promo ? `sponsor/pay/?promo=${(gift ?? promo)!.code}` : "sponsor/pay/"
 
   const stats: [ReactNode, string][] = [
     [<CountUp key="v" to={audience.views} fmt={(n) => n.toLocaleString(locale)} />, t(`page views in ${audience.days} days`, `lượt xem trong ${audience.days} ngày`)],
@@ -135,7 +137,16 @@ function Sponsor() {
     <main id="main" className={cn(PAGE, "sp")}>
       {/* Hero: the pitch, and the card where it would sit. */}
       <PageTop id="h-sp" className="items-start"
-        label={promo && (
+        label={gift ? (
+          <a href="#offer"
+            className={cn("group mb-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-muted py-1.5 pr-4 pl-1.5 leading-snug text-foreground transition-colors hover:bg-accent", FOCUS)}>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-card"><GiftIcon className="size-4 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
+            <span>
+              {t(<><b className="font-bold">A gift for sponsors</b>: {gift.off}% off, {gift.days} days. Until {promoDate(gift.to, lang)}.</>,
+                <><b className="font-bold">Quà cho nhà tài trợ</b>: giảm {gift.off}%, thẻ hiện {gift.days} ngày. Đến hết {promoDate(gift.to, lang)}.</>)}
+            </span>
+          </a>
+        ) : promo && (
           <a href="#offer" style={{ "--i": 0 } as React.CSSProperties}
             className={cn("sp-up group mb-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-muted py-1.5 pr-4 pl-1.5 leading-snug text-foreground transition-colors hover:bg-accent", FOCUS)}>
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-card"><TicketPercentIcon className="size-4 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
@@ -242,13 +253,26 @@ function Sponsor() {
 
           <div className={cn(CARD, "flex flex-col p-6 sm:p-7")}>
             <div className="flex items-baseline gap-2">
-              <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(card.vnd)}</span>
-              <span className="text-sm text-muted-foreground">/ {card.days} {t("days", "ngày")}</span>
+              <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(gift?.vnd ?? card.vnd)}</span>
+              {gift && <s className="text-sm text-muted-foreground">{vnd(card.vnd)}</s>}
+              <span className="text-sm text-muted-foreground">/ {gift?.days ?? card.days} {t("days", "ngày")}</span>
             </div>
             <p className="mt-2 text-[13px] text-muted-foreground">
-              {t(`about US$${card.usd} · ${card.slots} cards at a time · VietQR`, `khoảng US$${card.usd} · ${card.slots} thẻ cùng lúc · VietQR`)}
+              {t(`about US$${dollars(gift?.usd ?? card.usd)} · ${card.slots} cards at a time · VietQR`, `khoảng US$${dollars(gift?.usd ?? card.usd)} · ${card.slots} thẻ cùng lúc · VietQR`)}
             </p>
-            {promo && (
+            {gift && (
+              <div id="offer" className="mt-5 scroll-mt-24 rounded-[19px] bg-well p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><GiftIcon className="size-4" aria-hidden="true" />{t("A gift for sponsors", "Quà cho nhà tài trợ")}</span>
+                  <code className="rounded-full bg-card px-3 py-1 font-mono text-[13px] font-bold tracking-wider select-all">{gift.code}</code>
+                </div>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+                  {t(<>Book by <b className="text-foreground">{promoDate(gift.to, lang)}</b> with the code (it is filled in for you): <b className="text-foreground">{gift.off}% off</b>, and the card stays up {gift.days} days.</>,
+                    <>Đặt chỗ trước hết ngày <b className="text-foreground">{promoDate(gift.to, lang)}</b> với mã này (đã điền sẵn): <b className="text-foreground">giảm {gift.off}%</b>, thẻ hiện {gift.days} ngày.</>)}
+                </p>
+              </div>
+            )}
+            {!gift && promo && (
               <div id="offer" className="mt-5 scroll-mt-24 rounded-[19px] bg-well p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><TicketPercentIcon className="size-4" aria-hidden="true" />{t("Launch offer", "Ưu đãi ra mắt")}</span>

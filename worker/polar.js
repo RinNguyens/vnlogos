@@ -18,9 +18,10 @@
 
 import heritagePay from "../web/src/content/heritage-pay.json";
 import offer from "../web/src/content/sponsor-offer.json";
+import { giftOf } from "./gifts.js";
 import { linesOf } from "./heritage.js";
 import { SITE, enc, fail, json, mail, same, sameSite, vnd } from "./orders.js";
-import { confirmPaid } from "./sponsor.js";
+import { confirmPaid, giftEnded } from "./sponsor.js";
 
 const API = "https://api.polar.sh";
 /** The version this file was written against; the webhook on Polar is set to the same one. */
@@ -62,7 +63,7 @@ const polar = (env, path, init = {}) =>
 async function priceOf(env, o) {
   const usd = (o.kind || "sponsor") === "heritage"
     ? (await linesOf(env, o)).reduce((n, l) => n + (heritagePay.usd[l.tier] ?? NaN), 0)
-    : offer.card.usd;
+    : (giftOf(o.promo) ?? offer.card).usd;
   return { vnd: o.amount, usd: Math.round(usd * 100) };
 }
 
@@ -79,6 +80,7 @@ async function checkout(req, env, url) {
   if (o.status !== "pending") return fail(409, "paid");
   const kind = o.kind || "sponsor";
   if (!polarOn(env, kind)) return fail(409, "unavailable");
+  if (kind === "sponsor" && giftEnded(o)) return fail(409, "ended");
 
   const product = productOf(env, kind);
   const price = await priceOf(env, o);

@@ -6,7 +6,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
 import { SPONSOR, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/sponsor"
 import { brandById, dishById, maskVar, site } from "@/lib/data"
-import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
+import { cardClicked, cardSeen, sponsorsNow, withUtm } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { siteFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
@@ -34,7 +34,7 @@ const LIVE_KEY = "vn-sponsors-live"
 const cachedLive = (): Sponsor[] | null => {
   try { const v = JSON.parse(sessionStorage.getItem(LIVE_KEY) || "null"); return Array.isArray(v) ? v : null } catch { return null }
 }
-const fetchLive = () => (live ??= runningSponsors().then((r) => {
+const fetchLive = () => (live ??= sponsorsNow().then((r) => {
   try { sessionStorage.setItem(LIVE_KEY, JSON.stringify(r.sponsors)) } catch { /* private mode */ }
   return r.sponsors
 }, () => cachedLive() ?? builtOn(today())))

@@ -252,3 +252,10 @@ CREATE TABLE IF NOT EXISTS view_country (
   n       INTEGER NOT NULL,
   PRIMARY KEY (day, country)
 );
+
+-- The day a gift for sponsors began that starts with something happening (500 stars, 1.0 on npm).
+-- The hourly cron makes this table itself (worker/gifts.js).
+CREATE TABLE IF NOT EXISTS gift_days (
+  id  TEXT PRIMARY KEY,
+  day TEXT NOT NULL
+);

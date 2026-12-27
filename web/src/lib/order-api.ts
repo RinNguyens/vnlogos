@@ -22,7 +22,7 @@ export type OrderView = {
   account?: "mine" | "none" | "other" | null
   qr: string; bank: { bin: string; name: string; account: string; holder: string }; content: string
   sponsor?: {
-    days: number; promo: string | null; lapsed: boolean; promoUntil: string | null; renews: string | null
+    days: number; promo: string | null; lapsed: boolean; /** A gift order left unpaid for 72 hours. */ ended: boolean; promoUntil: string | null; renews: string | null
     card: { name: string; status: "live" | "waiting" | "off"; from: string | null; to: string | null } | null
   }
   commission?: { package: string; days: number; brief: string; refs: string[] }

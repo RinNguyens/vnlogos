@@ -49,6 +49,7 @@
 // stats page is only handed out from here, after the check.
 
 import { sponsorRoutes, visitorMeta } from "./sponsor.js";
+import { giftsCron } from "./gifts.js";
 import { commissionRoutes } from "./commission.js";
 import { heritageRoutes } from "./heritage.js";
 import { polarRoutes } from "./polar.js";
@@ -111,6 +112,7 @@ export default {
   // Hourly (wrangler.jsonc triggers): who uses vnlogos, a little at a time (worker/usedby.js).
   async scheduled(event, env, ctx) {
     ctx.waitUntil(usedbyCron(env).then((log) => console.log("usedby", log.join("; "))));
+    ctx.waitUntil(giftsCron(env, () => githubStars(env)).then((ids) => ids.length && console.log("gifts", ids.join(", ")), (e) => console.error("gifts", e)));
     ctx.waitUntil(storeCountries(env).then((n) => console.log("countries", n), (e) => console.error("countries", e)));
   },
 };
