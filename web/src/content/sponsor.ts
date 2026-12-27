@@ -10,6 +10,16 @@ import { duo, longDate, type DictLang, type Lang } from "@/lib/i18n"
 
 export const OFFER = offer
 
+/**
+ * A price in the reader's money: đồng in Vietnamese, US dollars in every other language. Both are set in
+ * sponsor-offer.json and both are what is charged (VietQR takes đồng, Polar dollars), so no exchange rate.
+ */
+export function priceIn(lang: Lang, p: { vnd: number; usd: number }) {
+  if (lang === "vi") return `${String(p.vnd).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} ₫`
+  const n = Number.isInteger(p.usd) ? String(p.usd) : p.usd.toFixed(2)
+  return lang === "fr" ? `${n.replace(".", ",")}\u00a0$\u00a0US` : `US$${n}`
+}
+
 type Settings = {
   /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */
   contact: string

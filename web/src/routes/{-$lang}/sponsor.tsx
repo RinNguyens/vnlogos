@@ -3,7 +3,7 @@
 // Settings: web/src/content/sponsor.ts. Motion: "Sponsor page" (.sp-*) in styles.css. The hero comes
 // in once and the example card lands in its grid; numbers count up; the rest rises with the scroll
 // where the browser can tie an animation to it, and is simply there where it can't.
-import { dollars, useGifts } from "@/lib/gifts"
+import { useGifts } from "@/lib/gifts"
 import { createFileRoute } from "@tanstack/react-router"
 import { GiftIcon, ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, TicketPercentIcon } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
@@ -11,7 +11,7 @@ import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { CARD, FOCUS, NOTE, PAGE, PILL, PILL_INK, PageTop, SectionTop, TRAY, WELL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
 import { IconCoin, KindBadge, SponsorSlot, SponsorTile, usePromo, useSponsors } from "@/components/site/sponsor-card"
-import { PREVIEWS, SAMPLES, SPONSOR, promoDate, sponsorUrl } from "@/content/sponsor"
+import { PREVIEWS, SAMPLES, SPONSOR, priceIn, promoDate, sponsorUrl } from "@/content/sponsor"
 import { fromPrice, vnd } from "@/content/heritage"
 import { ALL, REPO, bankById, brandById, dishById, site } from "@/lib/data"
 import { lineById } from "@/lib/lines"
@@ -253,12 +253,12 @@ function Sponsor() {
 
           <div className={cn(CARD, "flex flex-col p-6 sm:p-7")}>
             <div className="flex items-baseline gap-2">
-              <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(gift?.vnd ?? card.vnd)}</span>
-              {gift && <s className="text-sm text-muted-foreground">{vnd(card.vnd)}</s>}
+              <span className="text-[40px] leading-none font-bold tracking-tight">{priceIn(lang, gift ?? card)}</span>
+              {gift && <s className="text-sm text-muted-foreground">{priceIn(lang, card)}</s>}
               <span className="text-sm text-muted-foreground">/ {gift?.days ?? card.days} {t("days", "ngày")}</span>
             </div>
             <p className="mt-2 text-[13px] text-muted-foreground">
-              {t(`about US$${dollars(gift?.usd ?? card.usd)} · ${card.slots} cards at a time · VietQR`, `khoảng US$${dollars(gift?.usd ?? card.usd)} · ${card.slots} thẻ cùng lúc · VietQR`)}
+              {t(`or ${vnd((gift ?? card).vnd)} by VietQR · ${card.slots} cards at a time`, `khoảng ${priceIn("en", gift ?? card)} · ${card.slots} thẻ cùng lúc · VietQR`)}
             </p>
             {gift && (
               <div id="offer" className="mt-5 scroll-mt-24 rounded-[19px] bg-well p-4">

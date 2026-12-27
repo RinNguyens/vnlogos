@@ -4,8 +4,7 @@
 import { PlusIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { useSponsorList } from "@/components/site/sponsor-card"
-import { vnd } from "@/content/heritage"
-import { SPONSOR } from "@/content/sponsor"
+import { SPONSOR, priceIn } from "@/content/sponsor"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { BTN, INK } from "./cta"
@@ -22,7 +21,7 @@ export function Sponsors() {
   const [ref, live] = useOnScreen<HTMLElement>()
   const { card } = SPONSOR
   const free = Math.max(0, card.slots - list.length)
-  const price = lang === "vi" ? vnd(card.vnd) : `${vnd(card.vnd)} (US$${card.usd})`
+  const price = priceIn(lang, card)
   return (
     <Part ref={ref} id="sponsors" aria-labelledby="sponsors-title" className="relative" data-live={live ? undefined : "off"}>
       {noel && <Snow />}

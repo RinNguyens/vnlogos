@@ -4,16 +4,15 @@
 import { Dialog as DialogPrimitive } from "radix-ui"
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react"
 import { SiteLink } from "@/components/site/site-link"
-import { SPONSOR } from "@/content/sponsor"
+import { SPONSOR, priceIn } from "@/content/sponsor"
 import { LOCALE, useLang, useT, type Lang, type T } from "@/lib/i18n"
-import { dollars, type Gift, type GiftId } from "@/lib/gifts"
+import type { Gift, GiftId } from "@/lib/gifts"
 import { cn } from "@/lib/utils"
 import { ART } from "./gift-art"
 import { GiftStage, layout, type Layout, type Mode } from "./gift-stage"
 import "./gift.css"
 
-const FULL = SPONSOR.card.vnd
-const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
+const FULL = SPONSOR.card
 /** What vnlogos did in its first three weeks, 29 November to 17 December 2026 (stats page). */
 const PROOF = { downloads: 39329, views: 14081 }
 
@@ -69,19 +68,22 @@ function span(from: string, to: string, lang: Lang) {
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 
 /** The price rolls down from the full one as the offer slides in. Read out once, as it ends. */
-function Price({ to }: { to: number }) {
-  const [now, setNow] = useState(() => (still() ? to : FULL))
+function Price({ to, lang }: { to: Gift; lang: Lang }) {
+  const [now, setNow] = useState<{ vnd: number; usd: number }>(() => (still() ? to : FULL))
   useEffect(() => {
     if (still()) return
     const start = performance.now() + 2500
     const id = setInterval(() => {
       const k = Math.max(0, Math.min(1, (performance.now() - start) / 900)), e = 1 - Math.pow(1 - k, 4)
-      setNow(k === 1 ? to : Math.round((FULL + (to - FULL) * e) / 1000) * 1000)
+      setNow(k === 1 ? to : {
+        vnd: Math.round((FULL.vnd + (to.vnd - FULL.vnd) * e) / 1000) * 1000,
+        usd: Math.round((FULL.usd + (to.usd - FULL.usd) * e) * 10) / 10,
+      })
       if (k === 1) clearInterval(id)
     }, 40)
     return () => clearInterval(id)
   }, [to])
-  return <><b aria-hidden="true">{vnd(now)}</b><span className="sr-only">{vnd(to)}</span></>
+  return <><b aria-hidden="true">{priceIn(lang, now)}</b><span className="sr-only">{priceIn(lang, to)}</span></>
 }
 
 function Stage({ gift, onClose }: { gift: Gift; onClose: () => void }) {
@@ -126,7 +128,7 @@ function Stage({ gift, onClose }: { gift: Gift; onClose: () => void }) {
   const level = (e: PointerEvent<HTMLDivElement>) => { e.currentTarget.style.setProperty("--rx", "0deg"); e.currentTarget.style.setProperty("--ry", "0deg") }
 
   const rows: [string, ReactNode][] = [
-    [t("Offer", "Ưu đãi"), lang === "vi" ? `Giảm ${gift.off}%` : t(`${gift.off}% off, about US$${dollars(gift.usd)}`, "")],
+    [t("Offer", "Ưu đãi"), t(`${gift.off}% off`, `Giảm ${gift.off}%`)],
     [t("Card stays up", "Thẻ hiện"), extra
       ? t(`${SPONSOR.card.days} days, plus ${extra} free`, `${SPONSOR.card.days} ngày, tặng thêm ${extra} ngày`)
       : t(`${SPONSOR.card.days} days`, `${SPONSOR.card.days} ngày`)],
@@ -167,7 +169,7 @@ function Stage({ gift, onClose }: { gift: Gift; onClose: () => void }) {
           </div>
           <div className="of">
             <h3 ref={head} tabIndex={-1} style={i(0)}>{w.head}</h3>
-            <div className="pr" style={i(1)}>{open && <Price to={gift.vnd} />}<s>{vnd(FULL)}</s></div>
+            <div className="pr" style={i(1)}>{open && <Price to={gift} lang={lang} />}<s>{priceIn(lang, FULL)}</s></div>
             <ul className="ls" style={i(2)}>{rows.map(([k, v]) => <li key={k}><span>{k}</span><b>{v}</b></li>)}</ul>
             <div className="act" style={i(3)}>
               <SiteLink to={`sponsor/pay/?promo=${gift.code}`} className="take" onClick={onClose}><span>{t("Take this gift", "Nhận quà này")}</span></SiteLink>

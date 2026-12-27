@@ -11,9 +11,6 @@ export type Gift = { id: GiftId; code: string; vnd: number; usd: number; days: n
 
 const KEY = "vn-gift"
 
-/** 7.3 → "7.30", 8 → "8". */
-export const dollars = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2))
-
 function gift(id: string, from: string, to: string): Gift | null {
   const g = OFFER.gifts.find((x) => x.id === id)
   return g ? { id: g.id as GiftId, code: g.code, vnd: g.vnd, usd: g.usd, days: g.days, from, to, off: Math.round((1 - g.vnd / OFFER.card.vnd) * 100) } : null

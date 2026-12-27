@@ -21,8 +21,7 @@ import { PayMethodPicker, type PayMethod } from "@/components/site/pay-method"
 import { VietQrBox } from "@/components/site/vietqr-box"
 import { COMMISSION } from "@/content/commission"
 import { TIERS, USD, coverSrc, editionById, tierName, tierUse, vnd } from "@/content/heritage"
-import { OFFER, SPONSOR } from "@/content/sponsor"
-import { dollars } from "@/lib/gifts"
+import { OFFER, SPONSOR, priceIn } from "@/content/sponsor"
 import { copyText } from "@/lib/actions"
 import { REPO } from "@/lib/data"
 import { href, useLang, useT, type Lang, type T, duo } from "@/lib/i18n"
@@ -134,9 +133,9 @@ type Item = {
   lines: [label: ReactNode, value: ReactNode][]
   usd?: number
   /** The price before a gift. */
-  full?: number
-  /** A price line under the item, such as an offer that adds days for nothing. */
-  extra?: [label: ReactNode, value: ReactNode]
+  full?: { vnd: number; usd: number }
+  /** A price line under the item, such as an offer that adds days for nothing; null is the difference from `full`. */
+  extra?: [label: ReactNode, value: ReactNode | null]
   /** Where the buyer goes once it is paid, and what the button says. Null when there is nothing to open. */
   next: { path: string; label: ReactNode; note: ReactNode } | null
   /** The last step on the progress line, and whether it is done. */
@@ -226,8 +225,8 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
           {s.card.from && s.card.to ? <span className="block text-[12.5px] font-normal text-muted-foreground">{day(s.card.from, lang)} – {day(s.card.to, lang)}</span> : null}</span>
       )] as [ReactNode, ReactNode]] : []),
     ],
-    full: gift && SPONSOR.card.vnd,
-    extra: gift ? [t(`Gift ${gift.code}${s.days > SPONSOR.card.days ? `, +${s.days - SPONSOR.card.days} days` : ""}`, `Quà ${gift.code}${s.days > SPONSOR.card.days ? `, +${s.days - SPONSOR.card.days} ngày` : ""}`), `−${vnd(SPONSOR.card.vnd - gift.vnd)}`]
+    full: gift && SPONSOR.card,
+    extra: gift ? [t(`Gift ${gift.code}${s.days > SPONSOR.card.days ? `, +${s.days - SPONSOR.card.days} days` : ""}`, `Quà ${gift.code}${s.days > SPONSOR.card.days ? `, +${s.days - SPONSOR.card.days} ngày` : ""}`), null]
       : s.promo ? [t(`Offer ${s.promo}: +${s.days - SPONSOR.card.days} days`, `Ưu đãi ${s.promo}: +${s.days - SPONSOR.card.days} ngày`), vnd(0)] : undefined,
     next: {
       path: manage,
@@ -340,7 +339,7 @@ function Order({ o, k, justPaid, method, setMethod, settling, failed }: {
                     `Ưu đãi của đơn này đã hết sau 72 giờ chưa thanh toán: đơn giờ là thẻ ${SPONSOR.card.days} ngày, cùng giá.`)}
                 </p>
               )}
-              <PayBox o={o} k={k} notes={it.notes} method={method} settling={settling} failed={failed}>
+              <PayBox o={o} k={k} usd={it.usd} notes={it.notes} method={method} settling={settling} failed={failed}>
                 <InAccount o={o} k={k} />
                 <KeepLink code={k.code} token={k.token} path="order/"
                   note={t("Save this link: it brings you back to this order, on this or any other device, if you close the page. No email is sent with it.",
@@ -361,9 +360,10 @@ function Order({ o, k, justPaid, method, setMethod, settling, failed }: {
 }
 
 /** The picked method itself: the QR and bank details, or the way to Polar's checkout. `children` go last in both. */
-function PayBox({ o, k, notes, method, settling, failed, children }: {
-  o: OrderView; k: Key; notes: ReactNode[]; method: PayMethod; settling: boolean; failed: boolean; children: ReactNode
+function PayBox({ o, k, usd, notes, method, settling, failed, children }: {
+  o: OrderView; k: Key; usd?: number; notes: ReactNode[]; method: PayMethod; settling: boolean; failed: boolean; children: ReactNode
 }) {
+  const lang = useLang()
   const t = useT()
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
@@ -391,7 +391,7 @@ function PayBox({ o, k, notes, method, settling, failed, children }: {
       ) : (
         <div className="grid gap-4 rounded-[19px] bg-well p-5">
           <p className="text-[14px] leading-relaxed text-muted-foreground">
-            {t(`Pay ${vnd(o.amount)}, or the same in your currency, on Polar's payment page. Tax may be added there, depending on your country. You come back here once it's done, and the order is confirmed right away.`,
+            {t(`Pay ${usd ? priceIn(lang, { vnd: o.amount, usd }) : vnd(o.amount)}, or the same in your currency, on Polar's payment page. Tax may be added there, depending on your country. You come back here once it's done, and the order is confirmed right away.`,
               `Trả ${vnd(o.amount)}, hoặc số tiền tương đương theo tiền của bạn, trên trang thanh toán của Polar. Tuỳ quốc gia, Polar có thể cộng thêm thuế. Trả xong bạn được đưa về trang này và đơn được xác nhận ngay.`)}
           </p>
           {(error || failed) && (
@@ -506,6 +506,12 @@ function Summary({ o, it, left, polar }: { o: OrderView; it: Item; left: number;
   const t = useT()
   const lang = useLang()
   const paid = o.status === "paid"
+  // Polar charges readers of another language in dollars, a bank app always sends đồng: the big numbers are
+  // the ones this way of paying takes, with the other money under the total.
+  const usd = lang !== "vi" ? it.usd : undefined
+  const inUsd = polar && usd !== undefined && (paid || o.paid === 0)
+  const money = (p: { vnd: number; usd: number }) => (inUsd ? priceIn(lang, p) : vnd(p.vnd))
+  const total = { vnd: o.amount, usd: usd ?? 0 }
   const row = (k: ReactNode, v: ReactNode, strong = false) => (
     <div className="flex items-baseline justify-between gap-4">
       <dt className={strong ? "font-semibold" : "text-muted-foreground"}>{k}</dt>
@@ -534,13 +540,13 @@ function Summary({ o, it, left, polar }: { o: OrderView; it: Item; left: number;
       </div>
 
       <dl className={cn(CARD, "grid gap-2 p-6 text-[13.5px]")}>
-        {row(t("Price", "Giá"), vnd(it.full ?? o.amount))}
-        {it.extra && row(it.extra[0], it.extra[1])}
+        {row(t("Price", "Giá"), money(it.full ?? total))}
+        {it.extra && row(it.extra[0], it.extra[1] ?? (it.full ? `−${money({ vnd: it.full.vnd - total.vnd, usd: it.full.usd - total.usd })}` : money({ vnd: 0, usd: 0 })))}
         <div className="h-1" />
-        {row(t("Total", "Tổng cộng"), vnd(o.amount), true)}
-        {lang === "en" && it.usd ? <p className="-mt-1 text-right text-[12.5px] text-muted-foreground">≈ US${dollars(it.usd)}</p> : null}
-        {row(paid ? t("Paid", "Đã thanh toán") : t("Paid so far", "Đã nhận"), vnd(o.paid))}
-        {!paid && row(t("To pay", "Cần trả"), <span className="font-bold">{vnd(left)}</span>)}
+        {row(t("Total", "Tổng cộng"), money(total), true)}
+        {usd ? <p className="-mt-1 text-right text-[12.5px] text-muted-foreground">≈ {inUsd ? vnd(o.amount) : priceIn(lang, total)}</p> : null}
+        {row(paid ? t("Paid", "Đã thanh toán") : t("Paid so far", "Đã nhận"), inUsd ? money(paid ? total : { vnd: 0, usd: 0 }) : vnd(o.paid))}
+        {!paid && row(t("To pay", "Cần trả"), <span className="font-bold">{inUsd ? money(total) : vnd(left)}</span>)}
       </dl>
 
       <dl className={cn(CARD, "grid gap-2.5 p-6 text-[13.5px]")}>

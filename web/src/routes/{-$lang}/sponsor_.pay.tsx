@@ -12,9 +12,9 @@ import { ALERT, BackPill, Steps } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
 import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { usePromo } from "@/components/site/sponsor-card"
-import { dollars, useGifts } from "@/lib/gifts"
+import { useGifts } from "@/lib/gifts"
 import { Input } from "@/components/ui/input"
-import { SPONSOR, promoDate } from "@/content/sponsor"
+import { SPONSOR, priceIn, promoDate } from "@/content/sponsor"
 import { vnd } from "@/content/heritage"
 import { REPO } from "@/lib/data"
 import { href, useLang, useT } from "@/lib/i18n"
@@ -115,10 +115,14 @@ function Pay() {
 
       <form onSubmit={start} className={cn(TRAY, "mt-[26px] grid gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]")}>
         <div className={cn(CARD, "grid content-start gap-6 p-6 sm:p-7")}>
-          <div className="flex flex-wrap items-baseline gap-2">
-            <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(gift?.vnd ?? card.vnd)}</span>
-            {gift && <s className="text-sm text-muted-foreground">{vnd(card.vnd)}</s>}
-            <span className="text-sm text-muted-foreground">/ {length}</span>
+          <div>
+            <div className="flex flex-wrap items-baseline gap-2">
+              <span className="text-[40px] leading-none font-bold tracking-tight">{priceIn(lang, gift ?? card)}</span>
+              {gift && <s className="text-sm text-muted-foreground">{priceIn(lang, card)}</s>}
+              <span className="text-sm text-muted-foreground">/ {length}</span>
+            </div>
+            {/* A Vietnamese bank app sends đồng, whatever the language. */}
+            {lang !== "vi" && method === "qr" && <p className="mt-2 text-[13px] text-muted-foreground">{t(`${vnd((gift ?? card).vnd)} by bank QR`, `${vnd((gift ?? card).vnd)} khi quét mã QR`)}</p>}
           </div>
           <label className="grid gap-1.5">
             <span className="text-[13.5px] font-semibold">{t("Offer code (optional)", "Mã ưu đãi (nếu có)")}</span>
@@ -132,7 +136,7 @@ function Pay() {
             {gift && (
               <span className="mt-1 inline-flex items-start gap-1.5 text-[13.5px] leading-5">
                 <GiftIcon className="mt-[3px] size-3.5 shrink-0" aria-hidden="true" />
-                {t(`Your gift: ${gift.off}% off (about US$${dollars(gift.usd)}), ${gift.days} days, until ${promoDate(gift.to, false)}.`, `Quà của bạn: giảm ${gift.off}%, thẻ hiện ${gift.days} ngày, đến hết ${promoDate(gift.to, true)}.`)}
+                {t(`Your gift: ${gift.off}% off, ${gift.days} days, until ${promoDate(gift.to, false)}.`, `Quà của bạn: giảm ${gift.off}%, thẻ hiện ${gift.days} ngày, đến hết ${promoDate(gift.to, true)}.`)}
               </span>
             )}
           </label>
