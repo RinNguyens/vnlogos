@@ -382,8 +382,17 @@ What the account holds (`worker/account.js`, the page `/account/`): every order 
 (`orders.user_id`: Di sản, sponsor cards and their renewals, hand-drawn sets), the Di sản packs those
 paid for, zips by session (`/api/heritage/zip?e=<id>` with no code), and orders brought in later by
 their link or, when the buyer asks, by the verified email. A cart that asks for what the account
-already owns is refused (`409 owned`). `DELETE /api/account` removes the user, its providers and
+already owns is refused (`409 owned`). `DELETE /api/account` removes the user, its photo, its providers and
 sessions; the orders stay in the books, in no account, and still open from their links.
+
+The account's picture is chosen under Settings there: one of [Winkfold](https://winkfold.dev/)'s avatars
+(npm `@winkfold/avatars`, MIT, drawn in the browser; D1 keeps only its name) or a photo. The page crops a
+photo to a 384 × 384 JPEG before it is sent, which also drops what the camera wrote in the file. It is
+kept in R2 at `avatars/<user id>.jpg` and `GET /api/account/avatar` gives it only to its owner. Needs, once:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-avatar.sql   # adds users.avatar
+```
 
 Setup, once:
 

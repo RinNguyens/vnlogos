@@ -102,11 +102,12 @@ function fresh(extra = {}) {
     DB: d1(),
     ORDER_SECRET: SECRET,
     NOTIFY_EMAIL: "owner@example.com",
-    mails: [], uploads: [], visits: [], revenue: [], points: [],
+    mails: [], uploads: [], files: new Map(), visits: [], revenue: [], points: [],
     EMAIL: { send: async (m) => void env.mails.push(m) },
     ART: {
-      put: async (key, bytes, opts) => void env.uploads.push({ key, size: bytes.byteLength, opts }),
-      get: async (key) => (key.startsWith("premium/heritage/release/") ? { body: `zip:${key}`, size: 7 } : null),
+      put: async (key, bytes, opts) => { env.uploads.push({ key, size: bytes.byteLength, opts }); env.files.set(key, bytes); },
+      get: async (key) => (key.startsWith("premium/heritage/release/") ? { body: `zip:${key}`, size: 7 } : env.files.has(key) ? { body: env.files.get(key) } : null),
+      delete: async (key) => void env.files.delete(key),
     },
     ASSETS: { fetch: async (req) => new Response(new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? "file" : "none", { status: new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? 200 : 404 }) },
     ORDER_LIMIT: { limit: async () => ({ success: true }) },
@@ -2618,7 +2619,7 @@ test("auth: Google sign-in checks state, PKCE and the id token, and keeps only a
   assert.match(rawCookie(cb, "vn_oauth"), /Max-Age=0/, "the one-time cookie goes");
 
   const me = await meOf(env, sid);
-  assert.deepEqual(me.user, { name: "Trần Linh", email: "linh@example.com", identities: [{ provider: "google", email: "linh@example.com", login: "" }] });
+  assert.deepEqual(me.user, { name: "Trần Linh", email: "linh@example.com", identities: [{ provider: "google", email: "linh@example.com", login: "" }], avatar: null });
   const rows = env.DB.raw.prepare("SELECT hash FROM sessions").all();
   assert.equal(rows.length, 1);
   assert.notEqual(rows[0].hash, sid, "only the hash is stored");
@@ -2817,6 +2818,58 @@ test("account: orders made signed in are kept in the account; owned provinces ca
   assert.equal(lib.packs.length, pro.editions.length);
   assert.ok(lib.packs.every((p) => p.tier === "commercial"));
   assert.equal((await hit(env, `/api/heritage/zip?e=${d}`, { headers: as(sid) })).status, 200);
+});
+
+test("account: the picture is a Winkfold avatar or a photo only its owner gets, and goes with the account", async () => {
+  const env = fresh({ ...AUTH });
+  const { sid } = await signIn(env, "google");
+  const other = await signIn(env, "github", { person: () => ({ user: { id: 7, login: "someone" }, emails: [{ email: "someone@example.com", primary: true, verified: true }] }) });
+  const put = (body, type = "application/json", headers = {}) => hit(env, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, cookie: `vn_sid=${sid}`, "content-type": type, ...headers }, body: type === "application/json" ? JSON.stringify(body) : body });
+  const get = (s) => hit(env, "/api/account/avatar", { headers: s ? { cookie: `vn_sid=${s}` } : {} });
+  const mine = async () => (await meOf(env, sid)).user.avatar;
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  assert.equal(await mine(), null, "initials until something is chosen");
+
+  assert.deepEqual(await (await put({ winkfold: "doodles/side-eye" })).json(), { avatar: { kind: "winkfold", id: "doodles/side-eye" } });
+  assert.deepEqual(await mine(), { kind: "winkfold", id: "doodles/side-eye" });
+  for (const bad of ["nope/side-eye", "doodles/", "doodles/../x", "doodles/<svg>", `doodles/${"a".repeat(80)}`, 7, null]) assert.equal((await put({ winkfold: bad })).status, 400, String(bad));
+
+  assert.equal((await put("<svg/>", "image/jpeg")).status, 415, "the bytes decide, not the type it claims");
+  assert.equal((await put(new Uint8Array(300_001).fill(0xff), "image/jpeg")).status, 413);
+  assert.equal((await put(jpeg, "image/jpeg", { origin: "https://evil.example" })).status, 403);
+  assert.equal((await put(jpeg, "image/jpeg", { cookie: "" })).status, 401);
+  assert.equal(env.files.size, 0);
+  assert.equal((await mine()).kind, "winkfold", "a refused photo changes nothing");
+
+  assert.equal((await put(jpeg, "image/jpeg")).status, 200);
+  const a = await mine();
+  assert.equal(a.kind, "photo");
+  assert.match(a.src, /^\/api\/account\/avatar\?v=[0-9a-z]+$/);
+  const got = await get(sid);
+  assert.equal(got.headers.get("content-type"), "image/jpeg");
+  assert.match(got.headers.get("cache-control"), /^private/);
+  assert.deepEqual(new Uint8Array(await got.arrayBuffer()), jpeg);
+  assert.equal((await get(other.sid)).status, 404, "nobody else's session opens it");
+  assert.equal((await get()).status, 401);
+
+  assert.deepEqual(await (await put({ winkfold: "" })).json(), { avatar: null });
+  assert.equal(env.files.size, 0, "a photo no longer shown is not kept");
+  await put(jpeg, "image/jpeg");
+  assert.equal(env.files.size, 1);
+  const limited = { ...env, AUTH_LIMIT: { limit: async () => ({ success: false }) } };
+  assert.equal((await hit(limited, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, cookie: `vn_sid=${sid}` }, body: "{}" })).status, 429);
+  assert.equal((await hit(env, "/api/account", { method: "DELETE", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${sid}` }, body: JSON.stringify({ confirm: true }) })).status, 200);
+  assert.equal(env.files.size, 0, "deleting the account deletes the photo");
+});
+
+test("account: before the avatar migration has run, signing in works and shows the initials; after it, a picture is kept", async () => {
+  const env = fresh({ ...AUTH });
+  env.DB.raw.exec("ALTER TABLE users DROP COLUMN avatar");
+  const { sid } = await signIn(env, "google");
+  assert.equal((await meOf(env, sid)).user.avatar, null);
+  env.DB.raw.exec(readFileSync(new URL("worker/migrations/2026-12-avatar.sql", root), "utf8"));
+  assert.equal((await hit(env, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${sid}` }, body: JSON.stringify({ winkfold: "pixels/beret" }) })).status, 200);
+  assert.deepEqual((await meOf(env, sid)).user.avatar, { kind: "winkfold", id: "pixels/beret" });
 });
 
 test("account: an order made before signing in is claimed by its link, or by the verified email when asked", async () => {

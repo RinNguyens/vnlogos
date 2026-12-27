@@ -34,7 +34,8 @@
   ],
   // Drawings kept off GitHub and npm (art/ and premium/, pushed by scripts/art-push.mjs).
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.
-  // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served).
+  // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served), and account photos, under
+  // avatars/ (served to their owner only, worker/account.js).
   "r2_buckets": [{ "binding": "ART", "bucket_name": "vnlogos-art" }],
   // Orders paid by VietQR with their buyers, and sponsor cards; /api/match keys, use per day and misses (and /api/address use
   // per day, in the same api_usage table). Tables: worker/schema.sql.

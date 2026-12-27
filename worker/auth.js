@@ -9,7 +9,8 @@
 //                                     verifier) for who the person is, finds or makes their user, starts a
 //                                     session and goes back to `back` with ?signin=ok (or =fail, =cancel)
 //   POST /auth/logout                 ends this browser's session
-//   GET  /api/me                      who is signed in ({ user: null } when nobody), and which providers
+//   GET  /api/me                      who is signed in ({ user: null } when nobody), with the picture they
+//                                     chose on /account/ (worker/account.js), and which providers
 //                                     are set up, so the site only offers those
 // A session is a random id in the vn_sid cookie (HttpOnly, Secure, SameSite=Lax, 30 days, renewed while it
 // is used); D1 keeps only its SHA-256 (worker/schema.sql: users, identities, sessions). Two providers that
@@ -228,6 +229,21 @@ export async function currentUser(req, env) {
   return u ? { ...u, sid } : null;
 }
 
+/**
+ * The account's picture, as the site reads it: { kind: "winkfold", id } or { kind: "photo", src }, or null
+ * for the initials. A read that fails (the avatar column is not there yet) is null too: a picture never
+ * keeps anyone from being signed in.
+ */
+async function avatarOf(env, userId) {
+  const v = await env.DB.prepare("SELECT avatar FROM users WHERE id = ?").bind(userId).first().then((r) => r?.avatar || "", (e) => { console.error("avatar", e?.message || e); return ""; });
+  return avatarJson(v);
+}
+export function avatarJson(v) {
+  if (v.startsWith("winkfold:")) return { kind: "winkfold", id: v.slice(9) };
+  if (v.startsWith("photo:")) return { kind: "photo", src: `/api/account/avatar?v=${v.slice(6)}` };
+  return null;
+}
+
 async function me(req, env) {
   const providers = providersOn(env);
   const u = await currentUser(req, env);
@@ -241,8 +257,11 @@ async function me(req, env) {
     await env.DB.prepare("UPDATE sessions SET expires = ? WHERE hash = ?").bind(new Date(Date.now() + SESSION_DAYS * DAY).toISOString(), u.hash).run();
     headers.append("set-cookie", sidCookie(u.sid));
   }
-  const { results } = await env.DB.prepare("SELECT provider, email, login FROM identities WHERE user_id = ? ORDER BY created").bind(u.id).all();
-  return new Response(JSON.stringify({ user: { name: u.name, email: u.email, identities: results }, providers }), { headers });
+  const [{ results }, avatar] = await Promise.all([
+    env.DB.prepare("SELECT provider, email, login FROM identities WHERE user_id = ? ORDER BY created").bind(u.id).all(),
+    avatarOf(env, u.id),
+  ]);
+  return new Response(JSON.stringify({ user: { name: u.name, email: u.email, identities: results, avatar }, providers }), { headers });
 }
 
 async function logout(req, env, url) {
