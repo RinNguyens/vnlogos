@@ -114,13 +114,16 @@ CREATE INDEX IF NOT EXISTS heritage_items_code ON heritage_items (code);
 -- Signing in with Google or GitHub, to keep what was bought in one place (/account/). A person is a
 -- user; each provider account they signed in with is an identity of that user. Two providers with the
 -- same verified email are the same user. `email` is only ever a verified one ('' when no provider gave
--- one). No password, no picture, no token from the provider is kept.
+-- one). No password, no picture, no token from the provider is kept. `avatar` is the picture the person
+-- chose for their account themself (worker/account.js): '' for their initials, 'winkfold:<pack>/<name>',
+-- or 'photo:<version>' for the file at avatars/<id>.jpg in R2.
 CREATE TABLE IF NOT EXISTS users (
   id       TEXT PRIMARY KEY,
   email    TEXT NOT NULL DEFAULT '',
   name     TEXT NOT NULL DEFAULT '',
   created  TEXT NOT NULL,
-  seen     TEXT NOT NULL
+  seen     TEXT NOT NULL,
+  avatar   TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS users_email ON users (email);
 -- provider 'google' (subject: the id token's sub) or 'github' (subject: the numeric user id).

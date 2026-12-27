@@ -21,6 +21,9 @@ importers:
       '@tanstack/react-start':
         specifier: latest
         version: 1.170.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.5.1)(vite@8.4.4(@types/node@22.20.8)(jiti@2.7.0))
+      '@winkfold/avatars':
+        specifier: 2.6.1
+        version: 2.6.1(react@19.3.1)
       chart.js:
         specifier: ^4.6.3
         version: 4.6.3
@@ -2043,6 +2046,15 @@ packages:
       babel-plugin-react-compiler:
         optional: true
       oxc-transform-react:
+        optional: true
+
+  '@winkfold/avatars@2.6.1':
+    resolution: {integrity: sha512-dwOu2EZ8ZsweY5DB8wtx3ETR1ZJqE0+SdVyprHzYaLPVFd9gfYk+zIsoTVKhwYQQisSfcrz7JpHuTTANLK2PEw==}
+    engines: {node: '>=18.0.0'}
+    peerDependencies:
+      react: '>=18.0.0'
+    peerDependenciesMeta:
+      react:
         optional: true
 
   acorn-jsx@5.3.2:
@@ -5589,6 +5601,10 @@ snapshots:
     dependencies:
       '@rolldown/pluginutils': 1.1.1
       vite: 8.4.4(@types/node@22.20.8)(jiti@2.7.0)
+
+  '@winkfold/avatars@2.6.1(react@19.3.1)':
+    optionalDependencies:
+      react: 19.3.1
 
   acorn-jsx@5.3.2(acorn@8.19.0):
     dependencies:

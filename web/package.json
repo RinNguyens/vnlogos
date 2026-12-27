@@ -15,6 +15,7 @@
     "@tailwindcss/vite": "^4",
     "@tanstack/react-router": "latest",
     "@tanstack/react-start": "latest",
+    "@winkfold/avatars": "2.6.1",
     "chart.js": "^4.6.3",
     "class-variance-authority": "^0.7.1",
     "cmdk": "^1.1.1",

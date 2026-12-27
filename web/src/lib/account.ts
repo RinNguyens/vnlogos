@@ -5,8 +5,10 @@
 import { useEffect, useSyncExternalStore } from "react"
 
 export type Provider = "google" | "github"
+/** What the person chose as their picture on /account/; null is their initials. */
+export type AccountAvatar = { kind: "winkfold"; id: string } | { kind: "photo"; src: string } | null
 export type Me = {
-  user: { name: string; email: string; identities: { provider: Provider; email: string; login: string }[] } | null
+  user: { name: string; email: string; identities: { provider: Provider; email: string; login: string }[]; avatar?: AccountAvatar } | null
   providers: Provider[]
 }
 
@@ -67,6 +69,36 @@ export function takeSigninResult(): { signin: "ok" | "fail" | "cancel" | "off" |
 export const initials = (name: string, email: string) => {
   const words = (name || email.split("@")[0] || "?").trim().split(/\s+/)
   return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : words[0].slice(0, 2)).toUpperCase()
+}
+
+// ---------- The account's picture (worker/account.js) ----------
+
+async function putAvatar(type: string, body: BodyInit) {
+  const res = await fetch("/api/account/avatar", { method: "PUT", credentials: "same-origin", headers: { "content-type": type }, body })
+  const data = (await res.json().catch(() => ({}))) as { avatar?: AccountAvatar; error?: string }
+  if (!res.ok) throw new Error(String(data.error || res.status))
+  if (current?.user) current = { ...current, user: { ...current.user, avatar: data.avatar ?? null } }
+  tell()
+}
+/** One of Winkfold's avatars by its id ("doodles/winking"), or "" for the initials. */
+export const pickAvatar = (id: string) => putAvatar("application/json", JSON.stringify({ winkfold: id }))
+/** A photo from the device. Throws "image" when the browser cannot read the file as a picture. */
+export const uploadPhoto = async (file: File) => putAvatar("image/jpeg", await squareJpeg(file))
+
+/** The middle square of a picture as a 384 × 384 JPEG, on white. Drawn afresh, so the place and camera a phone writes in the file stay behind. */
+async function squareJpeg(file: File) {
+  const img = await createImageBitmap(file).catch(() => { throw new Error("image") })
+  const side = Math.min(img.width, img.height)
+  const canvas = document.createElement("canvas")
+  canvas.width = canvas.height = 384
+  const c = canvas.getContext("2d")
+  if (!c) throw new Error("image")
+  c.fillStyle = "#fff"
+  c.fillRect(0, 0, 384, 384)
+  c.imageSmoothingQuality = "high"
+  c.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 384, 384)
+  img.close()
+  return new Promise<Blob>((ok, no) => canvas.toBlob((b) => (b ? ok(b) : no(new Error("image"))), "image/jpeg", 0.88))
 }
 
 // ---------- What the account owns (worker/account.js) ----------
