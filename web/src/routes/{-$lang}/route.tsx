@@ -1,11 +1,11 @@
 // Every public page: /<path> in English, /vi/<path> in Vietnamese (and /ko/, /ja/, /zh/, /fr/ for the
 // pages in src/i18n/wide.json), inside the header and footer,
-// with the sponsor rail in the right margin (or the launch offer floating on narrower screens).
+// with the sponsor rail in the right margin of wide screens.
 import { Outlet, createFileRoute, notFound, useRouterState } from "@tanstack/react-router"
 import { SiteFooter } from "@/components/site/footer"
 import { SiteHeader } from "@/components/site/header"
 import { AdConsent } from "@/components/site/ad-consent"
-import { OfferFloat, SponsorRail } from "@/components/site/sponsor-rail"
+import { SponsorRail } from "@/components/site/sponsor-rail"
 import { hasPage, stripLang, toLang } from "@/lib/i18n"
 import { loadLangContent } from "@/lib/lang-content"
 
@@ -31,7 +31,7 @@ function Layout() {
       <Outlet />
       <SiteFooter />
       <AdConsent />
-      {rail && <div className="contents print:hidden"><SponsorRail /><OfferFloat /></div>}
+      {rail && <div className="contents print:hidden"><SponsorRail /></div>}
     </>
   )
 }
