@@ -1,0 +1,42 @@
+[
+  {
+    "id": "vietnamese-bank-logo-colours",
+    "date": "2026-12-28",
+    "title": { "en": "Why are so many Vietnamese bank logos blue?", "vi": "Vì sao logo ngân hàng Việt Nam nhiều màu xanh dương đến vậy?" },
+    "description": {
+      "en": "We measured the colours inside 74 bank and wallet logos used in Vietnam. Blue leads in 34, red in 17. What the count shows, and what it cannot tell you.",
+      "vi": "Đo màu trong 74 logo ngân hàng và ví dùng ở Việt Nam: xanh dương dẫn đầu ở 34 logo, đỏ ở 17. Con số nói được gì và không nói được gì."
+    },
+    "art": ["bank:acb", "bank:mbb", "bank:ctg", "bank:uob", "bank:citi"]
+  },
+  {
+    "id": "bank-logos-dark-mode",
+    "date": "2026-12-28",
+    "title": { "en": "Bank logos in dark mode: which ones vanish, and what to do", "vi": "Logo ngân hàng trên nền tối: cái nào chìm, xử lý ra sao" },
+    "description": {
+      "en": "On a near-black background, 33 of 74 Vietnamese bank and wallet logos lose at least half their area. Three fixes, and the logos that break the easy one.",
+      "vi": "Trên nền gần đen, 33 trong 74 logo ngân hàng và ví mất ít nhất nửa diện tích. Ba cách xử lý, và những logo làm hỏng cách dễ nhất."
+    },
+    "art": ["bank:vcb", "bank:tpb", "bank:bidv", "bank:agribank", "bank:stb"]
+  },
+  {
+    "id": "duplicate-ward-names-vietnam",
+    "date": "2026-12-28",
+    "title": { "en": "Which Tân An? Why a ward name is not an address in Vietnam", "vi": "Tân An nào? Vì sao tên phường, xã chưa đủ để biết địa chỉ" },
+    "description": {
+      "en": "781 of Vietnam's 3,321 wards and communes share a name with another one. Where the names collide, what accents change, and what to store in a form.",
+      "vi": "781 trong 3.321 phường, xã, đặc khu trùng tên với nơi khác. Tên trùng ở đâu, bỏ dấu thì sao, và form địa chỉ nên lưu gì."
+    },
+    "art": ["line:cho-noi-cai-rang", "line:trang-an", "line:khue-van-cac", "line:chua-mot-cot"]
+  },
+  {
+    "id": "find-official-logo-vietnam",
+    "date": "2026-12-28",
+    "title": { "en": "Where to find a Vietnamese company's official logo file", "vi": "Tìm file logo chính thức của công ty Việt Nam ở đâu" },
+    "description": {
+      "en": "Seven places to look, in order, from the site header to the cover of the annual report, with what we learned from recording the source of 808 logos.",
+      "vi": "Bảy chỗ nên tìm, theo thứ tự, từ đầu trang web tới bìa báo cáo thường niên, rút ra từ 808 logo có ghi nguồn."
+    },
+    "art": ["brand:coteccons", "brand:hoa-phat", "brand:searefico", "brand:trung-nguyen-legend"]
+  }
+]

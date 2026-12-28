@@ -41,7 +41,7 @@ const n = (x) => x.toLocaleString("en-US");
 // Same as catSlug() in scripts/web-assets.mjs and web/src/lib/data.ts.
 const catSlug = (c) => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export function llmsTxt({ site, meta, heritage, thin }) {
+export function llmsTxt({ site, meta, heritage, thin, guides = [] }) {
   const { banks, brands, dishes, lines, tech, techCategories, groups: ecosystems, version, address } = meta;
   const web3 = tech.filter((l) => l.categories.includes("web3")).length;
   const tet = lines.filter((l) => l.province === "tet-dinh-mui").length;
@@ -78,6 +78,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [Python package](https://pypi.org/project/vnlogos/): \`pip install vnlogos\`, the catalogue and every file, offline
 - [Swift and Android](https://github.com/RinNguyens/vnlogos/blob/main/native/README.md): SwiftUI and Jetpack Compose components
 - [Building for Vietnam](${site}vietnam/): payment logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the ${address.provinces.length} provinces, matching statements to brands
+${guides.map((g) => `- [${g.title.en}](${site}guides/${g.id}/): ${g.description.en}`).join("\n")}
 - [Changes](${site}changes/): what each release added, redrew, renamed or removed ([Atom feed](${site}changes.xml)); \`npx vnlogos@latest check\` finds the outdated files in a project
 
 ## For AI agents
