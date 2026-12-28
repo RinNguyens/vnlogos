@@ -7,10 +7,15 @@
 //   - every brand tile and line icon, most of which load from jsDelivr, answers at its address on the
 //     site (_redirects, written by scripts/web-assets.mjs), within the rules Cloudflare takes.
 //
+// The pages in ko, ja, zh, fr and hi are read from their packs (scripts/page-packs.mjs), as the Worker does.
+//
 // Run: node web/scripts/site-check.mjs [dist]. Exits with 1 and the first few of each problem.
 // Paths the Worker answers (/api/, /stats/, /r/, /logos/tech/…) are not pages and are skipped.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
+import { gunzipSync } from "node:zlib"
+import { entryIn } from "../../worker/og-packs.js"
+import { PAGE_DIR } from "../../worker/page-packs.js"
 
 const dist = process.argv[2] ?? new URL("../dist/client", import.meta.url).pathname
 const SITE = "https://vnlogos.com/"
@@ -20,9 +25,18 @@ const files = []
 const walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (f === "index.html") files.push(p) } }
 walk(dist)
 
+/** Every page in a pack: its address without the first slash ("fr/logo/vcb/") → where its HTML is. */
+const packed = new Map()
+const packDir = join(dist, PAGE_DIR)
+for (const f of existsSync(packDir) ? readdirSync(packDir) : []) {
+  const buffer = Uint8Array.from(readFileSync(join(packDir, f))).buffer
+  const index = JSON.parse(Buffer.from(buffer, 4, new DataView(buffer).getUint32(0, true)).toString("utf8"))
+  for (const name of Object.keys(index)) packed.set(`${f.split("-")[0]}/${name}`, () => gunzipSync(entryIn(buffer, name).bytes).toString("utf8"))
+}
+
 const known = new Map()
 const built = (path) => {
-  if (!known.has(path)) known.set(path, existsSync(join(dist, path, "index.html")) || (path !== "" && existsSync(join(dist, path))))
+  if (!known.has(path)) known.set(path, packed.has(path) || packed.has(`${path}/`) || existsSync(join(dist, path, "index.html")) || (path !== "" && existsSync(join(dist, path))))
   return known.get(path)
 }
 
@@ -63,9 +77,10 @@ const attr = (tag, name) => own(tag.match(new RegExp(`\\b${name}="([^"]*)"`, "i"
 const unescape = (s) => s.replace(/&amp;/g, "&")
 
 const pages = new Map()
-for (const file of files) {
-  const url = SITE + file.slice(dist.length + 1).replace(/index\.html$/, "")
-  const html = readFileSync(file, "utf8")
+const sources = [...files.map((file) => [file.slice(dist.length + 1).replace(/index\.html$/, ""), () => readFileSync(file, "utf8")]), ...packed]
+for (const [path, read] of sources) {
+  const url = SITE + path
+  const html = read()
   const end = html.indexOf("</head>")
   const head = html.slice(0, end)
   const noindex = /<meta[^>]*name="robots"[^>]*content="[^"]*noindex/.test(head)
@@ -110,7 +125,7 @@ for (const { logo } of [...brands, ...lines]) {
 }
 
 if (!problems.size) {
-  console.log(`site-check: ${pages.size} pages, ${listed.size} in the sitemap, links and hreflang ok; ${rules.length} redirects`)
+  console.log(`site-check: ${pages.size} pages (${packed.size} in packs), ${listed.size} in the sitemap, links and hreflang ok; ${rules.length} redirects`)
 } else {
   for (const [kind, list] of problems) console.error(`${kind}: ${list.length}\n  ${list.slice(0, 5).join("\n  ")}`)
   process.exit(1)

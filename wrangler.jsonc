@@ -10,7 +10,8 @@
 // (worker/registry-shards.js), and /logos/tech/*.svg sent on to jsDelivr (worker/tech-files.js),
 // (/logos/{brands,lines}/* lead there too, by public/_redirects, which costs no Worker request)
 // and /og/<kind>/<id>.png and /svg/{banks,brands}/<id>.svg are read from their packs (worker/og-packs.js,
-// worker/svg-packs.js). Setup for the stats page: worker/README.md.
+// worker/svg-packs.js), and the pages in ko, ja, zh, fr and hi from theirs in /_pages/ (worker/page-packs.js,
+// written by scripts/page-packs.mjs). Setup for the stats page: worker/README.md.
 {
   "name": "vnlogos",
   "main": "worker/index.js",

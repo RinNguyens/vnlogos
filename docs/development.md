@@ -37,7 +37,7 @@ vscode/    the VS Code and Cursor extension
 | `npm run registry` | Writes `registry.json` and `registry/`, the shadcn GitHub registry. Commit it after changing a logo. |
 | `npm run web:assets` | Writes the website's files (logos, thumbnails, hosted copies of the shadcn registry, sitemap) and data into `web/`. |
 | `npm run web:dev` | Runs the website with hot reload at http://localhost:3000. Needs `pnpm --dir web install` once. |
-| `npm run site` | Builds every page in every language into `web/dist/client/` (about 15,600 pages). Tech logos are not copied: the site loads them from jsDelivr. |
+| `npm run site` | Builds every page in every language into `web/dist/client/` (about 16,000 pages), then packs the Korean, Japanese, Chinese, French and Hindi ones 64 packs a language (`scripts/page-packs.mjs`), which keeps the site under the 20,000 files Workers Free serves. Tech logos are not copied: the site loads them from jsDelivr. |
 | `npx wrangler@4 deploy` | Publishes `web/dist/client/` and the Worker to vnlogos.com (Cloudflare), after `npm run site`. |
 
 GitHub Actions test on Node 18, 20 and 22, run `swift test` on macOS and the Android tests, check `native/assets` and the shadcn registry are up to date, deploy the website from `main` to [vnlogos.com](https://vnlogos.com/) (the old rinnguyens.github.io/vnlogos address redirects there, and keeps the shadcn registry files), and publish to npm on a `v*` tag. The private stats page (name and password) and the counting are set up as described in [worker/README.md](../worker/README.md).
