@@ -45,7 +45,7 @@ function useStars() {
   return stars
 }
 
-export type Section = "logos" | "groups" | "icons" | "heritage" | "payments" | "skills" | "docs" | "license" | "request" | "sponsor" | ""
+export type Section = "logos" | "groups" | "icons" | "heritage" | "payments" | "skills" | "docs" | "guides" | "license" | "request" | "sponsor" | ""
 
 // The sections' icons, drawn for this bar: a grid, an orbit, a drop of ink, an open book, a page.
 const Glyph = ({ children, className }: { children: ReactNode; className?: string }) => (
@@ -69,7 +69,7 @@ export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const langLinks = useLangLinks()
   const rest = stripLang(pathname)
-  const active: Section = rest.startsWith("/groups/") || rest.startsWith("/group/") || rest.startsWith("/tech/group/") ? "groups" : rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/license/") ? "license" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
+  const active: Section = rest.startsWith("/groups/") || rest.startsWith("/group/") || rest.startsWith("/tech/group/") ? "groups" : rest.startsWith("/logos/") || rest.startsWith("/logo/") || rest.startsWith("/tech/") || rest.startsWith("/category/") ? "logos" : rest.startsWith("/icons/") ? "icons" : rest.startsWith("/heritage/") ? "heritage" : (rest.startsWith("/payments/") || rest.startsWith("/qr/") || rest.startsWith("/lucky-money/")) ? "payments" : rest.startsWith("/skills/") ? "skills" : rest.startsWith("/docs/") ? "docs" : rest.startsWith("/guides/") ? "guides" : rest.startsWith("/license/") ? "license" : rest.startsWith("/request/") ? "request" : rest.startsWith("/sponsor/") ? "sponsor" : ""
   // The bar's five. The line icons are part of the library, so their pages light the library's pill.
   const nav: [Section, string, string][] = [
     ["logos", "logos/", t("Library", "Thư viện")],
@@ -82,7 +82,7 @@ export function SiteHeader() {
   // The menu on a phone has every section.
   const all: [Section, string, ReactNode][] = [
     ...nav.slice(0, 2), ["icons", "icons/", t("Icons", "Icon")], nav[2],
-    ["payments", "payments/", t("Payments", "Thanh toán")], ["skills", "skills/", t("Skills", "Skills")], nav[3],
+    ["payments", "payments/", t("Payments", "Thanh toán")], ["skills", "skills/", t("Skills", "Skills")], nav[3], ["guides", "guides/", t("Guides", "Bài viết")],
     ["request", "request/", t("Request", "Yêu cầu")], nav[4], ["sponsor", "sponsor/", sponsorLabel],
   ]
   const on = (s: Section) => active === s || (s === "logos" && active === "icons")

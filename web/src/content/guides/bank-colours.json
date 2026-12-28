@@ -1,0 +1,375 @@
+{
+"measured": "2026-12-28",
+"logos": [
+{
+"id": "vcb",
+"lead": "green",
+"lost": 75.7
+},
+{
+"id": "tcb",
+"lead": "red",
+"lost": 26.3
+},
+{
+"id": "vpb",
+"lead": "green",
+"lost": 0
+},
+{
+"id": "vib",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "bidv",
+"lead": "blue",
+"lost": 75
+},
+{
+"id": "ctg",
+"lead": "blue",
+"lost": 89.7
+},
+{
+"id": "mbb",
+"lead": "blue",
+"lost": 65.7
+},
+{
+"id": "acb",
+"lead": "blue",
+"lost": 93.4
+},
+{
+"id": "tpb",
+"lead": "purple",
+"lost": 60
+},
+{
+"id": "stb",
+"lead": "orange",
+"lost": 0
+},
+{
+"id": "hsbc",
+"lead": "red",
+"lost": 18.1
+},
+{
+"id": "sc",
+"lead": "blue",
+"lost": 42
+},
+{
+"id": "agribank",
+"lead": "red",
+"lost": 85.8
+},
+{
+"id": "shb",
+"lead": "blue",
+"lost": 59.9
+},
+{
+"id": "hdb",
+"lead": "red",
+"lost": 78.6
+},
+{
+"id": "ocb",
+"lead": "green",
+"lost": 0
+},
+{
+"id": "seab",
+"lead": "red",
+"lost": 39.8
+},
+{
+"id": "msb",
+"lead": "red",
+"lost": 52.7
+},
+{
+"id": "eib",
+"lead": "blue",
+"lost": 85
+},
+{
+"id": "lpb",
+"lead": "orange",
+"lost": 100
+},
+{
+"id": "nab",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "scb",
+"lead": "blue",
+"lost": 58.9
+},
+{
+"id": "shinhan",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "uob",
+"lead": "blue",
+"lost": 67.4
+},
+{
+"id": "woori",
+"lead": "blue",
+"lost": 68.4
+},
+{
+"id": "pbvn",
+"lead": "red",
+"lost": 0
+},
+{
+"id": "cimb",
+"lead": "red",
+"lost": 10.6
+},
+{
+"id": "ivb",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "klb",
+"lead": "orange",
+"lost": 0
+},
+{
+"id": "abb",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "bab",
+"lead": "orange",
+"lost": 62.2
+},
+{
+"id": "pvcb",
+"lead": "yellow",
+"lost": 0
+},
+{
+"id": "vbb",
+"lead": "red",
+"lost": 23.3
+},
+{
+"id": "vab",
+"lead": "blue",
+"lost": 83.6
+},
+{
+"id": "ncb",
+"lead": "blue",
+"lost": 77.6
+},
+{
+"id": "bvb",
+"lead": "blue",
+"lost": 94.7
+},
+{
+"id": "bvbh",
+"lead": "blue",
+"lost": 67.3
+},
+{
+"id": "vikki",
+"lead": "purple",
+"lost": 55
+},
+{
+"id": "cake",
+"lead": "purple",
+"lost": 0
+},
+{
+"id": "coopbank",
+"lead": "red",
+"lost": 39.6
+},
+{
+"id": "gpb",
+"lead": "orange",
+"lost": 0
+},
+{
+"id": "mbv",
+"lead": "red",
+"lost": 90.4
+},
+{
+"id": "vrb",
+"lead": "red",
+"lost": 38.5
+},
+{
+"id": "pgb",
+"lead": "blue",
+"lost": 72
+},
+{
+"id": "sgb",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "vcbneo",
+"lead": "green",
+"lost": 44.3
+},
+{
+"id": "hlb",
+"lead": "blue",
+"lost": 82.9
+},
+{
+"id": "kbank",
+"lead": "orange",
+"lost": 0
+},
+{
+"id": "ubank",
+"lead": "orange",
+"lost": 0
+},
+{
+"id": "vtlmoney",
+"lead": "red",
+"lost": 18
+},
+{
+"id": "timo",
+"lead": "blue",
+"lost": 31.9
+},
+{
+"id": "vnptmoney",
+"lead": "blue",
+"lost": 35.9
+},
+{
+"id": "pvcbpay",
+"lead": "yellow",
+"lost": 0
+},
+{
+"id": "momo-wallet",
+"lead": "purple",
+"lost": 61.4
+},
+{
+"id": "kebhana-hn",
+"lead": "blue",
+"lost": 69.3
+},
+{
+"id": "cathay",
+"lead": "green",
+"lost": 38
+},
+{
+"id": "mafc",
+"lead": "blue",
+"lost": 93.8
+},
+{
+"id": "tnex",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "zalopay-wallet",
+"lead": "blue",
+"lost": 53.5
+},
+{
+"id": "baokim",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "vbsp",
+"lead": "purple",
+"lost": 0
+},
+{
+"id": "mvas",
+"lead": "blue",
+"lost": 42.1
+},
+{
+"id": "icbc",
+"lead": "red",
+"lost": 53.5
+},
+{
+"id": "esun",
+"lead": "green",
+"lost": 0
+},
+{
+"id": "sinopac",
+"lead": "red",
+"lost": 52.7
+},
+{
+"id": "bochk",
+"lead": "red",
+"lost": 100
+},
+{
+"id": "bnp-hn",
+"lead": "green",
+"lost": 33.7
+},
+{
+"id": "bidc",
+"lead": "blue",
+"lost": 84.4
+},
+{
+"id": "vicasso",
+"lead": "green",
+"lost": 0
+},
+{
+"id": "dbs",
+"lead": "red",
+"lost": 52.1
+},
+{
+"id": "ibk-hn",
+"lead": "blue",
+"lost": 40.3
+},
+{
+"id": "citi",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "nonghyup",
+"lead": "blue",
+"lost": 0
+},
+{
+"id": "kookmin-hn",
+"lead": "orange",
+"lost": 0
+}
+]
+}

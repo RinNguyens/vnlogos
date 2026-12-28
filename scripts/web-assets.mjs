@@ -188,7 +188,9 @@ for (const [p, n] of [...techCatPages, ...provincePages]) if (n < 3) thin.add(p)
 // French and Hindi too but for the paths in web/src/i18n/duo-only.json (Tech, private pages).
 const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"), "utf8"));
 const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
-const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "about/", "contact/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
+// The guides, /guides/<id>/ (web/src/content/guides.ts).
+const guides = JSON.parse(readFileSync(join(root, "web/src/content/guides/list.json"), "utf8"));
+const paths = ["", "docs/", "guides/", ...guides.map((g) => `guides/${g.id}/`), "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "about/", "contact/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
   "vietnam/", "logos/", "logos/global/", "logos/tech/", "groups/", ...rest.groups.map((g) => (g.tech ? `tech/group/${g.id}/` : `group/${g.id}/`)),
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
@@ -213,6 +215,7 @@ for (const r of JSON.parse(readFileSync(join(root, "data/changes.json"), "utf8")
     if (dirOf[k]) lastmod.set(`${dirOf[k]}/${id}/`, r.date);
   }
 }
+for (const g of guides) lastmod.set(`guides/${g.id}/`, g.date);
 const urlEntry = (p, u) => {
   const pic = pictures.get(p), day = lastmod.get(p);
   const pics = [pic ?? []].flat();
@@ -221,7 +224,7 @@ const urlEntry = (p, u) => {
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), ...["vi", ...(wide(p) ? ["ko", "ja", "zh", "fr", "hi"] : [])].map((l) => urlEntry(p, `${l}/${p}`))]).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), robotsTxt(SITE));
 // What vnlogos is, for language models, and the whole catalogue beside it (scripts/llms.mjs).
-const llms = llmsTxt({ site: SITE, meta, heritage, thin });
+const llms = llmsTxt({ site: SITE, meta, heritage, thin, guides });
 writeFileSync(join(pub, "llms.txt"), llms.short);
 writeFileSync(join(pub, "llms-full.txt"), llms.full);
 
