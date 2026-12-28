@@ -5,6 +5,10 @@ import list from "@/content/guides/list.json"
 import * as dark from "@/content/guides/bank-logos-dark-mode"
 import * as wards from "@/content/guides/duplicate-ward-names-vietnam"
 import * as official from "@/content/guides/find-official-logo-vietnam"
+import * as checkout from "@/content/guides/payment-logos-checkout-layout"
+import * as stand from "@/content/guides/print-qr-stand-small-shop"
+import * as formats from "@/content/guides/svg-or-png-app-logos"
+import * as industries from "@/content/guides/vietnam-brand-colours-by-industry"
 import * as colours from "@/content/guides/vietnamese-bank-logo-colours"
 import type { Duo } from "@/lib/i18n"
 
@@ -20,6 +24,10 @@ const TEXTS: Record<string, Record<Duo, GuideText>> = {
   "bank-logos-dark-mode": dark,
   "duplicate-ward-names-vietnam": wards,
   "find-official-logo-vietnam": official,
+  "vietnam-brand-colours-by-industry": industries,
+  "payment-logos-checkout-layout": checkout,
+  "print-qr-stand-small-shop": stand,
+  "svg-or-png-app-logos": formats,
 }
 export const guideText = (id: string, lang: Duo) => TEXTS[id][lang]
 

@@ -38,5 +38,45 @@
       "vi": "Bảy chỗ nên tìm, theo thứ tự, từ đầu trang web tới bìa báo cáo thường niên, rút ra từ 808 logo có ghi nguồn."
     },
     "art": ["brand:coteccons", "brand:hoa-phat", "brand:searefico", "brand:trung-nguyen-legend"]
+  },
+  {
+    "id": "vietnam-brand-colours-by-industry",
+    "date": "2026-12-28",
+    "title": { "en": "Brand colours in Vietnam, industry by industry", "vi": "Màu thương hiệu ở Việt Nam, xem theo từng ngành" },
+    "description": {
+      "en": "We measured 603 brand logos. Eating out is red and orange, milk is blue, fashion is black, and no health brand leads with red.",
+      "vi": "Đo màu 603 logo thương hiệu: hàng ăn đỏ và cam, sữa xanh dương, thời trang đen, và không thương hiệu sức khoẻ nào lấy đỏ làm màu chính."
+    },
+    "art": ["brand:manwah", "brand:kichi-kichi", "brand:vinamilk", "brand:hoan-my", "brand:long-chau"]
+  },
+  {
+    "id": "payment-logos-checkout-layout",
+    "date": "2026-12-28",
+    "title": { "en": "Payment logos at checkout: order, size and spacing", "vi": "Xếp logo thanh toán ở trang checkout: thứ tự, cỡ, khoảng cách" },
+    "description": {
+      "en": "Why logos of equal height look uneven, the sizes that fix it, what fits on a phone, and which payment method to put first.",
+      "vi": "Vì sao logo cao bằng nhau mà vẫn lệch, bộ kích thước để sửa, bao nhiêu logo vừa màn hình điện thoại, và nên xếp cách trả tiền nào trước."
+    },
+    "art": ["brand:momo", "brand:zalopay", "brand:vnpay", "bank:vcb"]
+  },
+  {
+    "id": "print-qr-stand-small-shop",
+    "date": "2026-12-28",
+    "title": { "en": "A payment QR stand for a small shop: size, place, test", "vi": "Bảng QR cho quán nhỏ: in cỡ nào, đặt đâu, quét thử ra sao" },
+    "description": {
+      "en": "How big to print it, why a note in capitals gives a clearer code, where to stand it, and how to notice a code pasted over yours.",
+      "vi": "In cỡ nào, vì sao nội dung viết hoa cho mã dễ quét hơn, đặt ở đâu, và cách phát hiện mã của quán bị dán đè."
+    },
+    "art": ["line:cho-noi-cai-rang", "bank:mbb", "bank:acb"]
+  },
+  {
+    "id": "svg-or-png-app-logos",
+    "date": "2026-12-28",
+    "title": { "en": "SVG or PNG for logos in your app? 888 logos compared", "vi": "Logo trong app nên dùng SVG hay PNG? So trên 888 logo" },
+    "description": {
+      "en": "Compressed SVG beats a 512 px PNG almost every time, and ties with a 120 px one. Real file sizes, memory, and when to pick each.",
+      "vi": "SVG đã nén gần như luôn nhẹ hơn PNG 512 px, nhưng hoà với PNG 120 px. Dung lượng thật, bộ nhớ, và khi nào chọn loại nào."
+    },
+    "art": ["brand:highlands", "brand:zalo", "brand:masan", "brand:shopee"]
   }
 ]
