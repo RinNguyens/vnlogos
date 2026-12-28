@@ -274,7 +274,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
   contact: {
     slug: "contact", title: "Liên hệ",
     description: "Cách liên hệ vnlogos: xin logo còn thiếu, báo logo sai, sửa hoặc gỡ logo bạn sở hữu, hoặc hỏi về đơn hàng.",
-    intro: "Tìm mục đúng với việc bạn cần. Phần lớn đi qua GitHub, để người khác cũng xem được câu trả lời. Bạn viết bằng tiếng Việt hay tiếng Anh đều được.",
+    intro: "Tìm mục đúng với việc bạn cần. Phần lớn đi qua GitHub, để người khác cũng xem được câu trả lời; bạn cũng có thể viết tới hello@vnlogos.com. Bạn viết bằng tiếng Việt hay tiếng Anh đều được.",
     body: `
     <h2 id="missing">Thiếu logo hoặc icon</h2>
     <p>Gửi ở <a href="../request/">trang yêu cầu</a>. Ghi tên ngân hàng, thương hiệu, món ăn hay địa danh, kèm link tới logo chính thức nếu có.</p>
@@ -286,10 +286,10 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <p>Muốn sửa hoặc gỡ logo, hãy <a href="${REPO}/issues/new?template=removal.yml">gửi yêu cầu gỡ logo</a>. Muốn nhận trang của thương hiệu mình để đưa file và màu chính thức lên, hãy <a href="../claim/">nhận trang chính chủ</a>: bạn chứng minh tên miền là của mình bằng một bản ghi DNS, không cần tài khoản GitHub.</p>
 
     <h2 id="order">Đơn hàng, tài trợ và đặt vẽ</h2>
-    <p><a href="../sponsor/">Trang tài trợ</a> và <a href="../commission/">trang đặt vẽ riêng</a> nhận đơn và hỏi email của bạn, nên câu trả lời sẽ tới thẳng bạn. Nếu đã đặt mà chưa thấy hồi âm, hãy <a href="${REPO}/issues/new">mở một issue</a> và chỉ ghi mã đơn.</p>
+    <p><a href="../sponsor/">Trang tài trợ</a> và <a href="../commission/">trang đặt vẽ riêng</a> nhận đơn và hỏi email của bạn, nên câu trả lời sẽ tới thẳng bạn. Nếu đã đặt mà chưa thấy hồi âm, hãy viết tới <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a> kèm mã đơn.</p>
 
     <h2 id="other">Việc khác</h2>
-    <p>Báo lỗi, hỏi hay góp ý, hãy <a href="${REPO}/issues/new">mở một issue trên GitHub</a>. Issue là công khai, nên đừng ghi số thẻ, địa chỉ hay thông tin riêng tư nào.</p>
+    <p>Báo lỗi, hỏi hay góp ý, hãy <a href="${REPO}/issues/new">mở một issue trên GitHub</a>. Issue là công khai, nên đừng ghi thông tin riêng tư. Nếu bạn không có tài khoản GitHub, hoặc việc cần giữ riêng, hãy viết tới <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a>. Đừng bao giờ gửi số thẻ hay mật khẩu.</p>
 
     <h2 id="maintainer">Ai trả lời</h2>
     <p>Nguyễn Văn Rin, người duy trì vnlogos, ở Việt Nam: <a href="https://github.com/RinNguyens">github.com/RinNguyens</a>. Xem thêm về dự án ở <a href="../about/">trang giới thiệu</a>.</p>`,
@@ -518,7 +518,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
   contact: {
     slug: "contact", title: "Contact",
     description: "How to reach vnlogos: ask for a missing logo, report a wrong one, change or remove a logo you own, or ask about an order.",
-    intro: "Find the line that fits what you need. Most of it goes through GitHub, where others can see the answer too. Please write in Vietnamese or English.",
+    intro: "Find the line that fits what you need. Most of it goes through GitHub, where others can see the answer too; you can also write to hello@vnlogos.com. Please write in Vietnamese or English.",
     body: `
     <h2 id="missing">A logo or icon is missing</h2>
     <p>Use the <a href="../request/">request page</a>. Name the bank, brand, dish or place, and add a link to the official logo if you have one.</p>
@@ -530,10 +530,10 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <p>To have a logo changed or removed, <a href="${REPO}/issues/new?template=removal.yml">send a removal request</a>. To take over the page of your brand with official files and colours, <a href="../claim/">claim it</a>: you prove the domain is yours with a DNS record, and no GitHub account is needed.</p>
 
     <h2 id="order">Orders, sponsoring and commissions</h2>
-    <p>The <a href="../sponsor/">sponsor page</a> and the <a href="../commission/">commission page</a> take orders and ask for your email, so the reply comes to you. If you have ordered and heard nothing, <a href="${REPO}/issues/new">open an issue</a> with the order code only.</p>
+    <p>The <a href="../sponsor/">sponsor page</a> and the <a href="../commission/">commission page</a> take orders and ask for your email, so the reply comes to you. If you have ordered and heard nothing, write to <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a> with your order code.</p>
 
     <h2 id="other">Anything else</h2>
-    <p>For a bug, a question or an idea, <a href="${REPO}/issues/new">open an issue on GitHub</a>. Issues are public, so leave out card numbers, addresses and anything else private.</p>
+    <p>For a bug, a question or an idea, <a href="${REPO}/issues/new">open an issue on GitHub</a>. Issues are public, so leave out anything private. If you have no GitHub account, or the matter is private, write to <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a>. Never send card numbers or passwords.</p>
 
     <h2 id="maintainer">Who answers</h2>
     <p>Nguyễn Văn Rin, the maintainer of vnlogos, in Vietnam: <a href="https://github.com/RinNguyens">github.com/RinNguyens</a>. There is more about the project on the <a href="../about/">about page</a>.</p>`,
