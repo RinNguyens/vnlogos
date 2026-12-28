@@ -4,7 +4,7 @@ import licenseRaw from "../../../LICENSE?raw"
 import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
 import { COMMISSION } from "@/content/commission"
 import { CLAIM } from "@/content/claim"
-import { REPO, banks, brands, dishes, lineCount } from "@/lib/data"
+import { REPO, banks, brands, dishes, flagCount, lineCount } from "@/lib/data"
 import { LOCALE, type Lang, type Duo } from "@/lib/i18n"
 
 export type Slug = "about" | "contact" | "legal" | "license" | "privacy" | "contributing"
@@ -66,6 +66,7 @@ const TEXT_VI: Record<Slug, Text> = {
       ["Dữ liệu: tên, màu, cách in trên sao kê", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
       [`Icon và con dấu món ăn (${dishes.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icon địa danh và văn hoá (${lineCount})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
+      [`Quốc kỳ (${flagCount})`, "thesvg.org, flag-icons, circle-flags, Wikimedia Commons", `Giấy phép mở (<a href="${REPO}/blob/main/THIRD_PARTY_NOTICES.md">ghi nguồn</a>)`],
       [`Logo ngân hàng (${banks.length})`, "Từng ngân hàng", "Nhãn hiệu. Chỉ dùng để nhận ra ngân hàng"],
       [`Logo thương hiệu (${brands.length})`, "Từng thương hiệu", "Nhãn hiệu. Chỉ dùng để nhận ra thương hiệu"],
     ])}
@@ -254,6 +255,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       <li>{{DISHES}} món ăn Việt Nam, mỗi món có một icon và một con dấu</li>
       <li>{{LINES}} line icon về địa danh, nghề và phong tục, xếp theo tỉnh</li>
       <li>{{TECH}} logo công nghệ và Web3</li>
+      <li>{{FLAGS}} quốc kỳ</li>
     </ul>
     <p>Bạn có thể copy file ngay ở trang của logo, hoặc dùng gói npm, công cụ dòng lệnh hay CDN; <a href="../docs/">tài liệu</a> có hướng dẫn. Site còn có vài công cụ nhỏ chạy ngay trên trang, như <a href="../qr/">bảng QR cho quán</a> và <a href="../payments/">dải logo thanh toán</a>, cùng một hướng dẫn <a href="../vietnam/">làm app cho người Việt</a>.</p>
 
@@ -308,6 +310,7 @@ export const TEXT_EN: Record<Slug, Text> = {
       ["Data: names, colours, statement spellings", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       [`Dish icons and seals (${dishes.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icons of places and culture (${lineCount})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
+      [`Country flags (${flagCount})`, "thesvg.org, flag-icons, circle-flags, Wikimedia Commons", `Open licences (<a href="${REPO}/blob/main/THIRD_PARTY_NOTICES.md">notices</a>)`],
       [`Bank logos (${banks.length})`, "Each bank", "Trademark. Use only to identify the bank"],
       [`Brand logos (${brands.length})`, "Each brand", "Trademark. Use only to identify the brand"],
     ])}
@@ -498,6 +501,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       <li>{{DISHES}} Vietnamese dishes, each as an icon and a seal</li>
       <li>{{LINES}} line icons of places, crafts and customs, by province</li>
       <li>{{TECH}} tech and Web3 logos</li>
+      <li>{{FLAGS}} country flags</li>
     </ul>
     <p>You can copy a file from its page, or use the npm package, the command line tool or the CDN; the <a href="../docs/">docs</a> show how. There are also small tools that run in the page, such as a <a href="../qr/">QR stand for shops</a> and a <a href="../payments/">payment logo strip</a>, and a guide to <a href="../vietnam/">building for Vietnam</a>.</p>
 
@@ -546,7 +550,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
 type Translated = Record<Slug, Omit<Text, "slug">>
 const files = import.meta.glob<Translated>(["./text/*.json", "!./text/en.json"], { import: "default" })
 const TEXTS: Partial<Record<Lang, Record<Slug, Text>>> = { en: TEXT_EN, vi: TEXT_VI }
-const COUNTS: Record<string, number> = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: lineCount }
+const COUNTS: Record<string, number> = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: lineCount, flags: flagCount }
 export async function loadText(lang: Lang) {
   const file = files[`./text/${lang}.json`] as (() => Promise<Translated>) | undefined
   if (TEXTS[lang] || !file) return

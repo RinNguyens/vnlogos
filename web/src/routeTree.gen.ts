@@ -41,6 +41,8 @@ import { Route as Char123LangChar125VietnamRouteImport } from './routes/{-$lang}
 import { Route as Char123LangChar125WrappedRouteImport } from './routes/{-$lang}/wrapped'
 import { Route as Char123LangChar125CategorySlugRouteImport } from './routes/{-$lang}/category/$slug'
 import { Route as Char123LangChar125CommissionPayRouteImport } from './routes/{-$lang}/commission_.pay'
+import { Route as Char123LangChar125FlagsIndexRouteImport } from './routes/{-$lang}/flags/index'
+import { Route as Char123LangChar125FlagsCodeRouteImport } from './routes/{-$lang}/flags/$code'
 import { Route as Char123LangChar125GroupIdRouteImport } from './routes/{-$lang}/group/$id'
 import { Route as Char123LangChar125GuidesIndexRouteImport } from './routes/{-$lang}/guides/index'
 import { Route as Char123LangChar125GuidesIdRouteImport } from './routes/{-$lang}/guides/$id'
@@ -237,6 +239,18 @@ const Char123LangChar125CommissionPayRoute =
     path: '/commission/pay',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125FlagsIndexRoute =
+  Char123LangChar125FlagsIndexRouteImport.update({
+    id: '/flags/',
+    path: '/flags/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125FlagsCodeRoute =
+  Char123LangChar125FlagsCodeRouteImport.update({
+    id: '/flags/$code',
+    path: '/flags/$code',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125GroupIdRoute =
   Char123LangChar125GroupIdRouteImport.update({
     id: '/group/$id',
@@ -379,6 +393,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/flags/$code': typeof Char123LangChar125FlagsCodeRoute
   '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
   '/{-$lang}/guides/$id': typeof Char123LangChar125GuidesIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
@@ -390,6 +405,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
+  '/{-$lang}/flags/': typeof Char123LangChar125FlagsIndexRoute
   '/{-$lang}/guides/': typeof Char123LangChar125GuidesIndexRoute
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
@@ -430,6 +446,7 @@ export interface FileRoutesByTo {
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/flags/$code': typeof Char123LangChar125FlagsCodeRoute
   '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
   '/{-$lang}/guides/$id': typeof Char123LangChar125GuidesIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
@@ -441,6 +458,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
+  '/{-$lang}/flags': typeof Char123LangChar125FlagsIndexRoute
   '/{-$lang}/guides': typeof Char123LangChar125GuidesIndexRoute
   '/{-$lang}/heritage': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons': typeof Char123LangChar125IconsIndexRoute
@@ -483,6 +501,7 @@ export interface FileRoutesById {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission_/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/flags/$code': typeof Char123LangChar125FlagsCodeRoute
   '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
   '/{-$lang}/guides/$id': typeof Char123LangChar125GuidesIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
@@ -494,6 +513,7 @@ export interface FileRoutesById {
   '/{-$lang}/sponsor_/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor_/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
+  '/{-$lang}/flags/': typeof Char123LangChar125FlagsIndexRoute
   '/{-$lang}/guides/': typeof Char123LangChar125GuidesIndexRoute
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
@@ -537,6 +557,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission/pay'
+    | '/{-$lang}/flags/$code'
     | '/{-$lang}/group/$id'
     | '/{-$lang}/guides/$id'
     | '/{-$lang}/heritage/$id'
@@ -548,6 +569,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/tech/$id'
+    | '/{-$lang}/flags/'
     | '/{-$lang}/guides/'
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
@@ -588,6 +610,7 @@ export interface FileRouteTypes {
     | '/{-$lang}'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission/pay'
+    | '/{-$lang}/flags/$code'
     | '/{-$lang}/group/$id'
     | '/{-$lang}/guides/$id'
     | '/{-$lang}/heritage/$id'
@@ -599,6 +622,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/tech/$id'
+    | '/{-$lang}/flags'
     | '/{-$lang}/guides'
     | '/{-$lang}/heritage'
     | '/{-$lang}/icons'
@@ -640,6 +664,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission_/pay'
+    | '/{-$lang}/flags/$code'
     | '/{-$lang}/group/$id'
     | '/{-$lang}/guides/$id'
     | '/{-$lang}/heritage/$id'
@@ -651,6 +676,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor_/done'
     | '/{-$lang}/sponsor_/pay'
     | '/{-$lang}/tech/$id'
+    | '/{-$lang}/flags/'
     | '/{-$lang}/guides/'
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
@@ -894,6 +920,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125CommissionPayRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/flags/': {
+      id: '/{-$lang}/flags/'
+      path: '/flags'
+      fullPath: '/{-$lang}/flags/'
+      preLoaderRoute: typeof Char123LangChar125FlagsIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/flags/$code': {
+      id: '/{-$lang}/flags/$code'
+      path: '/flags/$code'
+      fullPath: '/{-$lang}/flags/$code'
+      preLoaderRoute: typeof Char123LangChar125FlagsCodeRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/group/$id': {
       id: '/{-$lang}/group/$id'
       path: '/group/$id'
@@ -1051,6 +1091,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125CategorySlugRoute: typeof Char123LangChar125CategorySlugRoute
   Char123LangChar125CommissionPayRoute: typeof Char123LangChar125CommissionPayRoute
+  Char123LangChar125FlagsCodeRoute: typeof Char123LangChar125FlagsCodeRoute
   Char123LangChar125GroupIdRoute: typeof Char123LangChar125GroupIdRoute
   Char123LangChar125GuidesIdRoute: typeof Char123LangChar125GuidesIdRoute
   Char123LangChar125HeritageIdRoute: typeof Char123LangChar125HeritageIdRoute
@@ -1062,6 +1103,7 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125SponsorDoneRoute: typeof Char123LangChar125SponsorDoneRoute
   Char123LangChar125SponsorPayRoute: typeof Char123LangChar125SponsorPayRoute
   Char123LangChar125TechIdRoute: typeof Char123LangChar125TechIdRoute
+  Char123LangChar125FlagsIndexRoute: typeof Char123LangChar125FlagsIndexRoute
   Char123LangChar125GuidesIndexRoute: typeof Char123LangChar125GuidesIndexRoute
   Char123LangChar125HeritageIndexRoute: typeof Char123LangChar125HeritageIndexRoute
   Char123LangChar125IconsIndexRoute: typeof Char123LangChar125IconsIndexRoute
@@ -1100,6 +1142,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
     Char123LangChar125CategorySlugRoute: Char123LangChar125CategorySlugRoute,
     Char123LangChar125CommissionPayRoute: Char123LangChar125CommissionPayRoute,
+    Char123LangChar125FlagsCodeRoute: Char123LangChar125FlagsCodeRoute,
     Char123LangChar125GroupIdRoute: Char123LangChar125GroupIdRoute,
     Char123LangChar125GuidesIdRoute: Char123LangChar125GuidesIdRoute,
     Char123LangChar125HeritageIdRoute: Char123LangChar125HeritageIdRoute,
@@ -1111,6 +1154,7 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125SponsorDoneRoute: Char123LangChar125SponsorDoneRoute,
     Char123LangChar125SponsorPayRoute: Char123LangChar125SponsorPayRoute,
     Char123LangChar125TechIdRoute: Char123LangChar125TechIdRoute,
+    Char123LangChar125FlagsIndexRoute: Char123LangChar125FlagsIndexRoute,
     Char123LangChar125GuidesIndexRoute: Char123LangChar125GuidesIndexRoute,
     Char123LangChar125HeritageIndexRoute: Char123LangChar125HeritageIndexRoute,
     Char123LangChar125IconsIndexRoute: Char123LangChar125IconsIndexRoute,

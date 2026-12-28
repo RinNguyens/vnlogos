@@ -38,7 +38,7 @@ const OG_SIZE = 600
  * The share card of a logo that ships only as SVG: a PNG of it centred on a plain ground, which
  * scripts/og-cards.mjs draws into web/public/og/ when the site is built.
  */
-export const ogCard = (kind: "bank" | "dish" | "icon" | "tech", id: string) => `og/${kind}/${id}.png`
+export const ogCard = (kind: "bank" | "dish" | "icon" | "tech" | "flag", id: string) => `og/${kind}/${id}.png`
 
 /**
  * `path` is the page's path in the English tree, without a leading slash ("logo/vcb/", "" for home).

@@ -1,4 +1,4 @@
-// Flag of Morocco, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Morocco flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagMaProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Morocco. */
+/** Morocco flag. */
 export function FlagMa({ height = 24, variant = "icon", alt = "Morocco", style, ...props }: FlagMaProps) {
   return (
     <img

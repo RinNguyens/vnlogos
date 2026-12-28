@@ -1,4 +1,4 @@
-// Flag of South Africa, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// South Africa flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagZaProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of South Africa. */
+/** South Africa flag. */
 export function FlagZa({ height = 24, variant = "icon", alt = "South Africa", style, ...props }: FlagZaProps) {
   return (
     <img

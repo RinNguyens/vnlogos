@@ -54,7 +54,7 @@ function useTech(want: boolean) {
 }
 // "All" deals the kinds out in these shares per 60 cards, so every page mixes them.
 // (Tech is never shuffled into "All", nor line icons listed here; their shares only keep the type whole.)
-const SHARE = { brand: 42, line: 1, dish: 9, bank: 9, tech: 1 } as const
+const SHARE = { brand: 42, line: 1, dish: 9, bank: 9, tech: 1, flag: 1 } as const
 
 function entryOf(it: Item, tech: TechMod | null): Entry {
   if (it.kind === "bank") return { kind: "bank", e: bankById.get(it.id)! }

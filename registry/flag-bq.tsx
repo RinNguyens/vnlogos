@@ -1,4 +1,4 @@
-// Flag of Caribbean Netherlands, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Caribbean Netherlands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagBqProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Caribbean Netherlands. */
+/** Caribbean Netherlands flag. */
 export function FlagBq({ height = 24, variant = "icon", alt = "Caribbean Netherlands", style, ...props }: FlagBqProps) {
   return (
     <img

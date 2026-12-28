@@ -1,4 +1,4 @@
-// Flag of Turks and Caicos Islands, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Turks and Caicos Islands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagTcProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Turks and Caicos Islands. */
+/** Turks and Caicos Islands flag. */
 export function FlagTc({ height = 24, variant = "icon", alt = "Turks and Caicos Islands", style, ...props }: FlagTcProps) {
   return (
     <img

@@ -1,4 +1,4 @@
-// Flag of Myanmar (Burma), from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Myanmar (Burma) flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagMmProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Myanmar (Burma). */
+/** Myanmar (Burma) flag. */
 export function FlagMm({ height = 24, variant = "icon", alt = "Myanmar (Burma)", style, ...props }: FlagMmProps) {
   return (
     <img

@@ -21,7 +21,7 @@ import { Ways } from "@/components/home/ways"
 import { Welcome } from "@/components/home/welcome"
 import { Why } from "@/components/home/why"
 import { AdSlot } from "@/components/site/ad-slot"
-import { ALL, banks, brands, dishes, lineCount, techCount } from "@/lib/data"
+import { ALL, banks, brands, dishes, flagCount, lineCount, techCount } from "@/lib/data"
 import { toLang, tFor } from "@/lib/i18n"
 import { seo, siteLd } from "@/lib/seo"
 
@@ -44,7 +44,7 @@ export const Route = createFileRoute("/{-$lang}/")({
     const lang = toLang(params.lang)
     const t = tFor(lang)
     const global = brands.filter((b) => b.global).length
-    const description = t(`${ALL + techCount} logos and icons: ${brands.length - global} Vietnamese and ${global} international brands, ${banks.length} banks, ${techCount} tech and Web3 logos, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL + techCount} logo và icon: ${brands.length - global} thương hiệu Việt và ${global} thương hiệu quốc tế, ${banks.length} ngân hàng, ${techCount} logo công nghệ và Web3, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
+    const description = t(`${ALL + techCount + flagCount} logos and icons: ${brands.length - global} Vietnamese and ${global} international brands, ${banks.length} banks, ${techCount} tech and Web3 logos, ${flagCount} country flags, ${dishes.length} dishes and ${lineCount} line icons of places. Download them or add any logo with npx vnlogos add.`, `${ALL + techCount + flagCount} logo và icon: ${brands.length - global} thương hiệu Việt và ${global} thương hiệu quốc tế, ${banks.length} ngân hàng, ${techCount} logo công nghệ và Web3, ${flagCount} quốc kỳ, ${dishes.length} món ăn và ${lineCount} line icon địa danh. Tải về hoặc thêm logo bằng npx vnlogos add.`)
     return seo({
       lang, path: "", description, ld: siteLd(description),
       title: t("vnlogos · Vietnamese and global logos: brands, banks, tech, food", "vnlogos · Logo Việt Nam và thế giới: thương hiệu, ngân hàng, công nghệ, món ăn"),

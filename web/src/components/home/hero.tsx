@@ -4,7 +4,7 @@
 import { useState, type ReactNode } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { copyText } from "@/lib/actions"
-import { ALL, techCount } from "@/lib/data"
+import { ALL, flagCount, techCount } from "@/lib/data"
 import { LOCALE, useLang, useT } from "@/lib/i18n"
 import { InstallCopy, LibraryButton, num } from "./cta"
 import { LogoTable } from "./logo-table"
@@ -27,7 +27,7 @@ const PromptButton = ({ onClick, children }: { onClick: () => void; children?: R
 
 export function Hero({ picks }: { picks: Picks }) {
   const t = useT()
-  const total = num(ALL + techCount, LOCALE[useLang()])
+  const total = num(ALL + techCount + flagCount, LOCALE[useLang()])
   const [copied, setCopied] = useState(false)
   const copyPrompt = async () => {
     if (!(await copyText(t(PROMPT[0], PROMPT[1]), t("Copied", "Đã chép"), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", "home-prompt"]))) return

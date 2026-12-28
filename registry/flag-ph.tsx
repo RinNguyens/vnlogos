@@ -1,4 +1,4 @@
-// Flag of Philippines, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Philippines flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagPhProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Philippines. */
+/** Philippines flag. */
 export function FlagPh({ height = 24, variant = "icon", alt = "Philippines", style, ...props }: FlagPhProps) {
   return (
     <img

@@ -1,4 +1,4 @@
-// Flag of United Arab Emirates, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// United Arab Emirates flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagAeProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of United Arab Emirates. */
+/** United Arab Emirates flag. */
 export function FlagAe({ height = 24, variant = "icon", alt = "United Arab Emirates", style, ...props }: FlagAeProps) {
   return (
     <img

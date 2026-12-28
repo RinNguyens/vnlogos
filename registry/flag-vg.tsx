@@ -1,4 +1,4 @@
-// Flag of British Virgin Islands, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// British Virgin Islands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagVgProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of British Virgin Islands. */
+/** British Virgin Islands flag. */
 export function FlagVg({ height = 24, variant = "icon", alt = "British Virgin Islands", style, ...props }: FlagVgProps) {
   return (
     <img

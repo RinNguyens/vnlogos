@@ -1,4 +1,4 @@
-// Flag of Iraq, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Iraq flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagIqProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Iraq. */
+/** Iraq flag. */
 export function FlagIq({ height = 24, variant = "icon", alt = "Iraq", style, ...props }: FlagIqProps) {
   return (
     <img

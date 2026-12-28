@@ -1,4 +1,4 @@
-// Flag of British Indian Ocean Territory, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// British Indian Ocean Territory flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagIoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of British Indian Ocean Territory. */
+/** British Indian Ocean Territory flag. */
 export function FlagIo({ height = 24, variant = "icon", alt = "British Indian Ocean Territory", style, ...props }: FlagIoProps) {
   return (
     <img

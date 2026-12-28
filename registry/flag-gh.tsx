@@ -1,4 +1,4 @@
-// Flag of Ghana, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Ghana flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagGhProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Ghana. */
+/** Ghana flag. */
 export function FlagGh({ height = 24, variant = "icon", alt = "Ghana", style, ...props }: FlagGhProps) {
   return (
     <img

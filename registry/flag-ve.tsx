@@ -1,4 +1,4 @@
-// Flag of Venezuela, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Venezuela flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagVeProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Venezuela. */
+/** Venezuela flag. */
 export function FlagVe({ height = 24, variant = "icon", alt = "Venezuela", style, ...props }: FlagVeProps) {
   return (
     <img

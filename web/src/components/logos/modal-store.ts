@@ -7,7 +7,7 @@ import type { Entry } from "@/components/site/logo-card"
 /** The logo, a line saying what it is (its group), and the element focus goes back to on close. */
 export type Opened = { entry: Entry; note?: string; from?: HTMLElement | null }
 /** The kinds the dialog draws; a line icon opens its own page instead. */
-export type ModalEntry = Extract<Entry, { kind: "brand" | "bank" | "tech" | "dish" }>
+export type ModalEntry = Extract<Entry, { kind: "brand" | "bank" | "tech" | "dish" | "flag" }>
 
 let now: Opened | null = null
 const subs = new Set<() => void>()

@@ -1,4 +1,4 @@
-// Flag of Pitcairn Islands, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Pitcairn Islands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagPnProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Pitcairn Islands. */
+/** Pitcairn Islands flag. */
 export function FlagPn({ height = 24, variant = "icon", alt = "Pitcairn Islands", style, ...props }: FlagPnProps) {
   return (
     <img

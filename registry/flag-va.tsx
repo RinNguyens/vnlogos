@@ -1,4 +1,4 @@
-// Flag of Vatican City, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Vatican City flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagVaProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Vatican City. */
+/** Vatican City flag. */
 export function FlagVa({ height = 24, variant = "icon", alt = "Vatican City", style, ...props }: FlagVaProps) {
   return (
     <img

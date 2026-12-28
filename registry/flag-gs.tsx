@@ -1,4 +1,4 @@
-// Flag of South Georgia and South Sandwich Islands, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// South Georgia and South Sandwich Islands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagGsProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of South Georgia and South Sandwich Islands. */
+/** South Georgia and South Sandwich Islands flag. */
 export function FlagGs({ height = 24, variant = "icon", alt = "South Georgia and South Sandwich Islands", style, ...props }: FlagGsProps) {
   return (
     <img

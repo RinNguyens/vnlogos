@@ -1,4 +1,4 @@
-// Flag of Cayman Islands, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Cayman Islands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagKyProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Cayman Islands. */
+/** Cayman Islands flag. */
 export function FlagKy({ height = 24, variant = "icon", alt = "Cayman Islands", style, ...props }: FlagKyProps) {
   return (
     <img

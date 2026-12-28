@@ -1,4 +1,4 @@
-// Flag of Palestinian Territories, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Palestinian Territories flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagPsProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Palestinian Territories. */
+/** Palestinian Territories flag. */
 export function FlagPs({ height = 24, variant = "icon", alt = "Palestinian Territories", style, ...props }: FlagPsProps) {
   return (
     <img

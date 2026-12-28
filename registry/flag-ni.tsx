@@ -1,4 +1,4 @@
-// Flag of Nicaragua, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Nicaragua flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagNiProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Nicaragua. */
+/** Nicaragua flag. */
 export function FlagNi({ height = 24, variant = "icon", alt = "Nicaragua", style, ...props }: FlagNiProps) {
   return (
     <img

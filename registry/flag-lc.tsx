@@ -1,4 +1,4 @@
-// Flag of St. Lucia, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// St. Lucia flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagLcProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of St. Lucia. */
+/** St. Lucia flag. */
 export function FlagLc({ height = 24, variant = "icon", alt = "St. Lucia", style, ...props }: FlagLcProps) {
   return (
     <img

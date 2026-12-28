@@ -1,9 +1,9 @@
 // The page around the catalogue: head (title, description, structured data) and the words the
 // catalogue shows about itself: its title (a small label over the trays), a line about the
 // collection and its numbers (under the tiles). No breadcrumb: the groups tray says where you are.
-// /logos/, /logos/global/ and /logos/tech/ are this page with a different collection and its data.
+// /logos/, /logos/global/, /logos/tech/ and /flags/ are this page with a different collection and its data.
 import { FRAME } from "@/components/logo/parts"
-import { entryHref } from "@/components/site/logo-card"
+import { entryHref, entryName } from "@/components/site/logo-card"
 import { SITE, banks, brands, site } from "@/lib/data"
 import { tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo, pageUrl } from "@/lib/seo"
@@ -19,6 +19,15 @@ const withSvg = (tab: Tab, data: TabData) => (tab === "vn"
 export function words(lang: Lang, tab: Tab) {
   const t = tFor(lang)
   const n = tabCount(tab)
+  if (tab === "flags") {
+    return {
+      title: t(`Country flags: ${n} flags of the world (SVG, PNG) · vnlogos`, `Quốc kỳ: ${n} lá cờ các nước và vùng lãnh thổ (SVG, PNG) · vnlogos`),
+      h1: t("Flags of countries and territories", "Cờ các nước và vùng lãnh thổ"),
+      desc: t(
+        `${n} flags as SVG, each in three shapes: 4:3, square and round. Find one by its name in seven languages, its ISO code or its capital, then copy it, download it, or add it to a React, Vue or Svelte app.`,
+        `${n} lá cờ dạng SVG, mỗi lá có ba dạng: 4:3, vuông và tròn. Tìm theo tên bằng bảy thứ tiếng, mã ISO hoặc thủ đô, rồi chép, tải về, hoặc thêm vào app React, Vue, Svelte.`),
+    }
+  }
   if (tab === "tech") {
     return {
       title: t(`Tech logos: ${n} languages, frameworks, cloud and AI tools (SVG) · vnlogos`, `Logo công nghệ: ${n} ngôn ngữ, framework, cloud và công cụ AI (SVG) · vnlogos`),
@@ -49,7 +58,7 @@ export function logosHead(lang: Lang, tab: Tab, data: TabData) {
   const w = words(lang, tab)
   const path = TAB_PATH[tab]
   const page = pageUrl(lang, path)
-  const list = data.cards.map((c) => ({ name: c.entry.e.name, url: pageUrl(lang, entryHref(c.entry)) }))
+  const list = data.cards.map((c) => ({ name: entryName(lang, c.entry), url: pageUrl(lang, entryHref(c.entry)) }))
   return seo({
     lang, path, title: w.title, description: w.desc,
     ld: {
@@ -71,7 +80,7 @@ export function LogosPage({ tab, data }: { tab: Tab; data: TabData }) {
   const t = useT()
   const lang = useLang()
   const w = words(lang, tab)
-  const nums: [number, string][] = [[data.cards.length, t("Logos", "Logo")], [data.cats.length, t("Categories", "Danh mục")], [withSvg(tab, data), t("With SVG", "Có SVG")]]
+  const nums: [number, string][] = tab === "flags" ? [[data.cards.length, t("Flags", "Lá cờ")], [data.cats.length, t("Groups", "Nhóm")]] : [[data.cards.length, t("Logos", "Logo")], [data.cats.length, t("Categories", "Danh mục")], [withSvg(tab, data), t("With SVG", "Có SVG")]]
   return (
     <main id="main" className={cn(FRAME, "lib")}>
       <Catalog key={tab} tab={tab} data={data} title={w.h1} intro={w.desc} facts={

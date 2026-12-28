@@ -1,4 +1,4 @@
-// Flag of Bangladesh, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Bangladesh flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagBdProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Bangladesh. */
+/** Bangladesh flag. */
 export function FlagBd({ height = 24, variant = "icon", alt = "Bangladesh", style, ...props }: FlagBdProps) {
   return (
     <img

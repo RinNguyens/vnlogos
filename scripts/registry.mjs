@@ -61,7 +61,7 @@ export function registryItems(root, meta) {
       componentSource(l, "tech", logos, { ts: true }));
   }
   for (const f of flags) {
-    item(f.id, `Flag of ${f.name}`, `The flag of ${f.name}${f.alpha3 ? ` (${f.code.toUpperCase()}, ${f.alpha3})` : ""} as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.`,
+    item(f.id, `${f.name} flag`, `The ${f.name} flag${f.alpha3 ? ` (${f.code.toUpperCase()}, ${f.alpha3})` : ""} as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.`,
       componentSource(f, "flag", logos, { ts: true }));
   }
   for (const c of COMPONENTS) {

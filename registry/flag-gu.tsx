@@ -1,4 +1,4 @@
-// Flag of Guam, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Guam flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagGuProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Guam. */
+/** Guam flag. */
 export function FlagGu({ height = 24, variant = "icon", alt = "Guam", style, ...props }: FlagGuProps) {
   return (
     <img

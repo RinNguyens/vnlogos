@@ -1,4 +1,4 @@
-// Flag of Aruba, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Aruba flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagAwProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Aruba. */
+/** Aruba flag. */
 export function FlagAw({ height = 24, variant = "icon", alt = "Aruba", style, ...props }: FlagAwProps) {
   return (
     <img

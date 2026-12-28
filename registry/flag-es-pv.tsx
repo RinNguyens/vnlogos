@@ -1,4 +1,4 @@
-// Flag of Basque Country, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Basque Country flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagEsPvProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "w
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Basque Country. */
+/** Basque Country flag. */
 export function FlagEsPv({ height = 24, variant = "icon", alt = "Basque Country", style, ...props }: FlagEsPvProps) {
   return (
     <img

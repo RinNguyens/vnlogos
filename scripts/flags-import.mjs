@@ -67,7 +67,7 @@ for (const f of [...FLAGS].sort((a, b) => a.code.localeCompare(b.code))) {
     id: `flag-${f.code}`, code: f.code, name: f.name, names, group: group(f),
     alpha3: f.alpha3, numeric: f.numeric, emoji: f.emoji, capital: f.capital,
     ...(f.parent && { parent: f.parent.toLowerCase() }),
-    colors: f.colors.map((c) => `#${c.hex.toUpperCase()}`), aliases,
+    colors: f.colors.map((c) => `#${c.hex.toUpperCase()}`).map((c) => (c === "#000001" ? "#000000" : c)), aliases,
   });
   for (const [folder, suffix] of [["4x3", ""], ["1x1", "-square"], ["circle", "-round"]]) {
     const svg = readFileSync(join(from, "dist/svg", folder, `${f.code}.svg`), "utf8").trim();

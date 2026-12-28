@@ -1,4 +1,4 @@
-// Flag of Albania, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Albania flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagAlProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Albania. */
+/** Albania flag. */
 export function FlagAl({ height = 24, variant = "icon", alt = "Albania", style, ...props }: FlagAlProps) {
   return (
     <img

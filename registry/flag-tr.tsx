@@ -1,4 +1,4 @@
-// Flag of Türkiye, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Türkiye flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagTrProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Türkiye. */
+/** Türkiye flag. */
 export function FlagTr({ height = 24, variant = "icon", alt = "Türkiye", style, ...props }: FlagTrProps) {
   return (
     <img

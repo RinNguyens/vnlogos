@@ -1,4 +1,4 @@
-// Flag of Faroe Islands, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Faroe Islands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagFoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Faroe Islands. */
+/** Faroe Islands flag. */
 export function FlagFo({ height = 24, variant = "icon", alt = "Faroe Islands", style, ...props }: FlagFoProps) {
   return (
     <img

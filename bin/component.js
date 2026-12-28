@@ -149,7 +149,7 @@ export default ${name};
   }
 
   if (kind === "flag") {
-    return `// Flag of ${entry.name}, from vnlogos (https://github.com/RinNguyens/vnlogos).
+    return `// ${entry.name} flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 ${FLAG_CREDIT.map((l) => `// ${l}`).join("\n")}
 ` + (ts ? `import type { ImgHTMLAttributes } from "react";\n` : "") + `
 const icon = ${quote(dataUri(logosDir, entry.logos.icon.file))};
@@ -163,7 +163,7 @@ export type ${name}Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wi
   variant?: "icon" | "square" | "round";
 };
 `)}
-/** Flag of ${entry.name}. */
+/** ${entry.name} flag. */
 export function ${name}({ height = 24, variant = "icon", alt = ${quote(entry.name)}, style, ...props }${T(`: ${name}Props`)}) {
   return (
     <img
@@ -325,7 +325,7 @@ function credit(entry, kind) {
     return `${entry.name} line icon (${where}), from vnlogos (https://github.com/RinNguyens/vnlogos).\n  Drawn for vnlogos, MIT licensed like the code.`;
   }
   if (kind === "tech") return `${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.`;
-  if (kind === "flag") return `Flag of ${entry.name}, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  ${FLAG_CREDIT.join("\n  ")}`;
+  if (kind === "flag") return `${entry.name} flag, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  ${FLAG_CREDIT.join("\n  ")}`;
   if (kind === "dish") return `${entry.name} (${entry.english}) icon and seal, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  Original artwork made for vnlogos, MIT licensed like the code.`;
   return `${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  The logo is a trademark of its owner. Use it to identify ${kind === "bank" ? "the bank" : "the brand"}, not to suggest endorsement.`;
 }

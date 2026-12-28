@@ -1,4 +1,4 @@
-// Flag of Taiwan, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Taiwan flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagTwProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Taiwan. */
+/** Taiwan flag. */
 export function FlagTw({ height = 24, variant = "icon", alt = "Taiwan", style, ...props }: FlagTwProps) {
   return (
     <img

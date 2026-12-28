@@ -1,4 +1,4 @@
-// Flag of New Zealand, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// New Zealand flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagNzProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of New Zealand. */
+/** New Zealand flag. */
 export function FlagNz({ height = 24, variant = "icon", alt = "New Zealand", style, ...props }: FlagNzProps) {
   return (
     <img

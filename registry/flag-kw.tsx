@@ -1,4 +1,4 @@
-// Flag of Kuwait, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Kuwait flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagKwProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Kuwait. */
+/** Kuwait flag. */
 export function FlagKw({ height = 24, variant = "icon", alt = "Kuwait", style, ...props }: FlagKwProps) {
   return (
     <img

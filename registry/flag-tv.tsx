@@ -1,4 +1,4 @@
-// Flag of Tuvalu, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Tuvalu flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagTvProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Tuvalu. */
+/** Tuvalu flag. */
 export function FlagTv({ height = 24, variant = "icon", alt = "Tuvalu", style, ...props }: FlagTvProps) {
   return (
     <img

@@ -1,4 +1,4 @@
-// Flag of Côte d’Ivoire, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Côte d’Ivoire flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagCiProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Côte d’Ivoire. */
+/** Côte d’Ivoire flag. */
 export function FlagCi({ height = 24, variant = "icon", alt = "Côte d’Ivoire", style, ...props }: FlagCiProps) {
   return (
     <img

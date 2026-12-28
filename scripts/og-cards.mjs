@@ -7,6 +7,7 @@
 //   dish/  the round seal
 //   icon/  the line icon
 //   tech/  the colour logo
+//   flag/  the 4:3 flag
 // One file per card came to ~2,300 static files, too many for the Workers plan's file limit, so they are
 // written (git-ignored) as 64 packs, web/public/og/_/<key>.bin, and the Worker answers
 // /og/<kind>/<id>.png from its pack (worker/og-packs.js, which also describes the format).
@@ -33,6 +34,7 @@ const cards = [
   ...meta.dishes.map((d) => ["dish", d.id, d.logos.seal]),
   ...meta.lines.map((l) => ["icon", l.id, l.logo]),
   ...meta.tech.map((t) => ["tech", t.id, t.logos.icon]),
+  ...meta.flags.map((f) => ["flag", f.code, f.logos.icon]),
 ];
 
 /** Of the pixels the logo covers, the share that is near-white (RGBA, not premultiplied). */

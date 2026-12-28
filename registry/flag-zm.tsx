@@ -1,4 +1,4 @@
-// Flag of Zambia, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Zambia flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
 // Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
 // https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
 import type { ImgHTMLAttributes } from "react";
@@ -14,7 +14,7 @@ export type FlagZmProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "wid
   variant?: "icon" | "square" | "round";
 };
 
-/** Flag of Zambia. */
+/** Zambia flag. */
 export function FlagZm({ height = 24, variant = "icon", alt = "Zambia", style, ...props }: FlagZmProps) {
   return (
     <img
