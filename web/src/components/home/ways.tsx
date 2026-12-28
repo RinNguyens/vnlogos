@@ -12,7 +12,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { CDN, SHADCN, VERSION, brandById, componentName, maskVar } from "@/lib/data"
 import { copyText } from "@/lib/actions"
 import { useT } from "@/lib/i18n"
-import { techUrl } from "@/lib/tech-file"
+import { logoFile, techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { Head, Part } from "./head"
 
@@ -66,7 +66,7 @@ export function Ways() {
   const e = brandById.get(ID)
   if (!e) return null
   const name = componentName(ID)
-  const src = `/logos/${e.logo.file}`
+  const src = logoFile(e.logo.file)
   // Without their notes: those are on a logo's own page and in the docs.
   const panes = ([
     { tab: "React", code: `import { ${name} } from "@/components/logos/${ID}";\n\n<${name} size={40} />` },

@@ -3,13 +3,15 @@
 // The search also reads what is drawn: a province found by a drawing says which, and picking it opens
 // on that drawing. What is picked goes in the query once the page has loaded (?p=<province>&i=<drawing>
 // or i=seal-<seal>), so a link can point at one; the prerendered page always starts on the first.
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
+// Each row of the sidebar is a link to the province's own page, so search engines and a new tab reach
+// all of them from here; a plain click picks the province in place.
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from "react"
 import { SearchIcon, XIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { AREAS, areaName, batchName, iconSrc } from "@/content/heritage"
 import type { EditionDetail } from "@/content/heritage-detail"
 import { count, useCart } from "@/lib/heritage-cart"
-import { useLang, useT } from "@/lib/i18n"
+import { href, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { Province } from "./province"
 import { PROVINCES, findProvinces, type Found } from "./search"
@@ -76,7 +78,7 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
   // a phone. Only the list moves: scrollIntoView would move the page too.
   const keep = () => {
     const l = list.current
-    const row = l?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    const row = l?.querySelector<HTMLElement>('[aria-current="true"]')
     if (!l || !row) return
     const a = row.getBoundingClientRect(), b = l.getBoundingClientRect()
     if (l.scrollWidth > l.clientWidth) {
@@ -104,6 +106,13 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
       onPick(first.e.id, first.at)
     }
     if (ev.key === "Escape" && q) setQ("")
+  }
+
+  // A click with a modifier key keeps what the browser does with a link: a new tab, a new window, a download.
+  const onRow = (ev: MouseEvent<HTMLAnchorElement>, id: string, drawing: number) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return
+    ev.preventDefault()
+    onPick(id, drawing)
   }
 
   return (
@@ -137,7 +146,7 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
               {rows.map(({ e, at }) => {
                 const on = e.id === picked
                 return (
-                  <button key={e.id} type="button" aria-pressed={on} onClick={() => onPick(e.id, at)}
+                  <a key={e.id} href={href(lang, `heritage/${e.id}/`)} aria-current={on ? "true" : undefined} onClick={(ev) => onRow(ev, e.id, at)}
                     className={cn("flex min-h-11 max-w-[220px] flex-none items-center gap-2.5 rounded-[14px] py-1.5 pr-2.5 pl-[7px] text-left outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 min-[861px]:w-full min-[861px]:max-w-none",
                       on ? "bg-card text-foreground" : "text-muted-foreground hover:bg-well hover:text-foreground focus-visible:bg-well focus-visible:text-foreground")}>
                     {/* The drawing that was found, else the province's first. */}
@@ -148,7 +157,7 @@ function Sidebar({ q, setQ, found, picked, onPick }: { q: string; setQ: (q: stri
                         {at >= 0 ? `${t("Has", "Có")}: ${e.icons[at].name}` : `${batchName(lang, e)} · v${e.version}`}
                       </span>
                     </span>
-                  </button>
+                  </a>
                 )
               })}
             </div>

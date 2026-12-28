@@ -7,7 +7,7 @@ name: Website
 #   - Cloudflare: add a repository secret CLOUDFLARE_API_TOKEN (Cloudflare dashboard → My Profile →
 #     API Tokens → template "Edit Cloudflare Workers"). Without it vnlogos.com is not updated.
 #   - GitHub Pages: Settings → Pages → Source: GitHub Actions.
-# The pages load tech logos from jsDelivr at the version in package.json. Between merging a release
+# The pages load tech logos, brand tiles and line icons from jsDelivr at the version in package.json. Between merging a release
 # and npm serving it, that version is not there yet, so a push in that window builds nothing and
 # release.yml starts this workflow once the CDN has the new version.
 on:

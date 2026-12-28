@@ -41,6 +41,8 @@ const tech = ([id, name, d]: TechRow): Pick => ({ kind: "tech", id, name, src: t
 export const TECH_IDS = [...TECH, ...WEB3].map((r) => r[0])
 
 const HERO_BRANDS = ["cong-ca-phe", "momo", "highlands", "vietnam-airlines", "grab", "shopee", "gs25", "phuc-long", "tiki", "viettel"]
+/** The logos that fly out of "npm i vnlogos" when it is copied (burst.tsx), from the left to the right. */
+const BURST_BRANDS = ["highlands", "momo", "phuc-long", "vietnam-airlines", "shopee", "grab", "tiki", "viettel", "zalo", "vinamilk", "cong-ca-phe", "the-coffee-house"]
 const HERO_DISHES = ["bun-cha", "com-tam", "pho-bo", "bun-bo-hue", "mi-quang", "cao-lau", "ca-phe-sua-da", "banh-xeo", "banh-mi-hoi-an", "goi-cuon"]
 const PIT_BRANDS = [
   ...HERO_BRANDS, "the-coffee-house", "katinat", "circle-k", "winmart", "ministop", "bach-hoa-xanh", "aeon", "lotteria", "zalopay", "vnpay", "be", "zalo", "vnpt", "fpt",
@@ -77,6 +79,7 @@ export function homePicks(gone: string[] = []) {
   const techById = new Map([...techs, ...web3].map((p) => [p.id, p]))
   return {
     cols: Array.from({ length: n }, (_, i) => [heroBrands[i], techs[i], web3[i], heroDishes[i]]),
+    burst: named(BURST_BRANDS, brandById, brands, 12).map(brand),
     banks: round,
     techs: WHEEL_TECH.flatMap(([id, en, vi]): Pick[] => { const p = techById.get(id); return p ? [{ ...p, tag: [en, vi] }] : [] }),
     why: {

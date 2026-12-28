@@ -1,6 +1,7 @@
 // /groups/: every ecosystem in data/groups.json, a parent company with a few of the logos under it,
 // each opening its own page: the Vietnamese groups and banks (#vn, /group/<id>/), the tech companies,
-// Google, Microsoft… (#tech, /tech/group/<id>/), then the international groups (#global). The page is
+// Google, Microsoft… (#tech, /tech/group/<id>/), the blockchains with the apps on them (#network, the
+// same address), then the international groups (#global). The page is
 // set like an ecosystem's own (components/group/group-page): the same column, a head card with its
 // figures on a tray, then each set a tray and each ecosystem a white card on it.
 import { createFileRoute } from "@tanstack/react-router"
@@ -61,7 +62,7 @@ function GroupCard({ g }: { g: Group }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[15px] leading-[21px] font-bold">{shortName(g)}</span>
-          <span className="block truncate text-[12.5px] leading-[17px] font-medium text-muted-foreground">{g.tech ? t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`) : t(`${n} companies and brands`, `${n} công ty và thương hiệu`)}</span>
+          <span className="block truncate text-[12.5px] leading-[17px] font-medium text-muted-foreground">{g.network ? t(`${n} apps`, `${n} ứng dụng`) : g.tech ? t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`) : t(`${n} companies and brands`, `${n} công ty và thương hiệu`)}</span>
         </span>
         <ChevronRightIcon className="size-[18px] flex-none text-muted-foreground transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-foreground motion-reduce:transition-none motion-reduce:group-hover:translate-x-0" aria-hidden="true" />
       </span>
@@ -78,6 +79,7 @@ function GroupSet({ kind, list, at }: { kind: GroupKind; list: Group[]; at: numb
   const t = useT()
   const about = kind === "tech"
     ? t("Google, Microsoft, Amazon and the other tech companies whose logos are in the Tech set, with their products and the companies they bought.", "Google, Microsoft, Amazon và các hãng công nghệ khác có logo trong bộ Công nghệ, cùng sản phẩm và những công ty họ đã mua.")
+    : kind === "network" ? t("Blockchains with the apps that run on them. The apps are independent projects, not owned by the network.", "Các blockchain cùng những ứng dụng chạy trên đó. Các ứng dụng là dự án độc lập, không thuộc sở hữu của mạng lưới.")
     : kind === "global" ? t("International groups whose brands are sold in Vietnam, with the brands they own.", "Các tập đoàn quốc tế có thương hiệu bán ở Việt Nam, cùng những thương hiệu họ sở hữu.")
     : null
   return (

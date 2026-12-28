@@ -1,6 +1,6 @@
 // One ecosystem's page, a parent company and the companies and brands under it, in sections
 // (data/groups.json): /group/<id>/ for a Vietnamese group, /tech/group/<id>/ for a tech company
-// (Google, Microsoft…), both drawn here. Beside it, the sidebar of every ecosystem (side.tsx); in it,
+// (Google, Microsoft…) or a blockchain (Monad), all drawn here. Beside it, the sidebar of every ecosystem (side.tsx); in it,
 // the parent on a tray with its figures, then the ecosystem as a tree (tree.tsx) whose members open
 // their own logo pages, and the map on a canvas. The logo pages link back here ("Ecosystem").
 // The list of every group is /groups/.
@@ -27,6 +27,17 @@ const host = (url: string) => new URL(url).hostname.replace(/^www\./, "")
 function words(lang: Lang, g: Group) {
   const t = tFor(lang), n = memberCount(g)
   const some = g.sections.flatMap((s) => s.members).slice(0, 6).map((id) => memberEntry(id).e.name).join(", ")
+  // A blockchain's members are independent apps that run on it: "apps", never "its products".
+  if (g.network)
+    return {
+      title: firstFitTitle(
+        t(`${g.name} ecosystem: logos of ${n} apps on ${g.name} (SVG) · vnlogos`, `Hệ sinh thái ${g.name}: logo ${n} ứng dụng trên ${g.name} (SVG) · vnlogos`),
+        t(`${g.name} ecosystem: ${n} logos (SVG) · vnlogos`, `Hệ sinh thái ${g.name}: ${n} logo (SVG) · vnlogos`)),
+      h1: t(`${g.name} ecosystem`, `Hệ sinh thái ${g.name}`),
+      lead: t(g.english, g.description),
+      desc: t(`Logos of ${g.name} and ${n} apps in its ecosystem: ${some} and more. Each as SVG and PNG, free to download.`,
+        `Logo ${g.name} và ${n} ứng dụng trong hệ sinh thái: ${some} và nhiều tên khác. Mỗi logo có SVG và PNG, tải về miễn phí.`),
+    }
   // A tech company's members are its products and the companies it bought: logos as SVG, not tiles.
   if (g.tech)
     return {
@@ -77,7 +88,7 @@ export function groupHead(lang: Lang, g: Group) {
             itemListElement: groupIds(g).slice(1).map((id, i) => ({ "@type": "ListItem", position: i + 1, name: memberEntry(id).e.name, url: pageUrl(lang, memberHref(id)) })),
           },
         },
-        breadcrumbLd(lang, [[t("Ecosystems", "Hệ sinh thái"), g.tech ? "groups/#tech" : "groups/"], [g.name, path]]),
+        breadcrumbLd(lang, [[t("Ecosystems", "Hệ sinh thái"), g.tech ? kindHref(groupKind(g)) : "groups/"], [g.name, path]]),
       ],
     },
   })
@@ -181,8 +192,8 @@ export function GroupPage({ g }: { g: Group }) {
             </div>
           </div>
           <dl className="flex min-w-0 flex-[1_1_190px] flex-col gap-2">
-            <Figure value={String(n)} label={g.tech ? labelOf(t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`), String(n)) : labelOf(t(`${n} companies and brands`, `${n} công ty và thương hiệu`), String(n))} />
-            <Figure value={String(g.sections.length)} label={t("parts", "mảng kinh doanh")} />
+            <Figure value={String(n)} label={g.network ? labelOf(t(`${n} apps`, `${n} ứng dụng`), String(n)) : g.tech ? labelOf(t(`${n} products and brands`, `${n} sản phẩm và thương hiệu`), String(n)) : labelOf(t(`${n} companies and brands`, `${n} công ty và thương hiệu`), String(n))} />
+            <Figure value={String(g.sections.length)} label={g.network ? t("categories", "nhóm ứng dụng") : t("parts", "mảng kinh doanh")} />
             <Figure small value={day} label={labelOf(t(`Checked ${day}`, `Ngày đối chiếu ${day}`), day)} />
           </dl>
         </div>

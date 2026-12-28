@@ -217,6 +217,7 @@ ${bold("Examples")}
         line("Colours", `${e.background} tile, ${e.foreground} mark "${e.mark}"`);
         if (e.aliases.length) line("Statements", e.aliases.join(", "));
         line("File", e.logo ? `logos/${e.logo.file} (${e.logo.width}×${e.logo.height})` : "none yet");
+        if (e.wordmark) line("Wordmark", `logos/${e.wordmark.file} (${e.wordmark.width}×${e.wordmark.height})`);
       } else if (kind === "dish") {
         line("English", e.english);
         line("From", `${e.place} · ${regions[e.region]}`);

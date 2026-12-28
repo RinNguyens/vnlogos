@@ -4,7 +4,7 @@ import metaJson from "@/generated/meta.json"
 import siteJson from "@/generated/site.json"
 import { type Lang, tFor, tr } from "@/lib/i18n"
 import { brandMatcher } from "@/lib/match"
-import { techUrl, type Tech } from "@/lib/tech-file"
+import { siteFile, techUrl, type Tech } from "@/lib/tech-file"
 
 export type LogoFile = { file: string; format: string; width: number; height: number; bytes: number }
 /** An official brand page: the brand proved `domain` by DNS and Rin reviewed its claim on `date` (/claim/). */
@@ -12,6 +12,8 @@ export type Verified = { domain: string; date: string; guidelines?: string }
 export type Brand = {
   id: string; name: string; mark?: string; background: string; foreground: string
   aliases: string[]; notWith?: string[]; category: string; logo: LogoFile; website?: string; verified?: Verified
+  /** Width and height of the full logo with the name, when there is one: wordmarkOf(). */
+  wordmark?: [number, number]
   /** An international brand sold in Vietnam (Nike, BMW, OPPO…), listed on /logos/global/. */
   global?: true
 }
@@ -33,10 +35,11 @@ export type Line = {
  * A member is a brand or bank id, or tech:<id> for a tech logo. The parent is the brand or bank whose id
  * is the group's id, or `parent` (tech:google) for a tech company's group. A Vietnamese group lives at
  * /group/<id>/; a tech company's ("tech": true: Google, Microsoft…) at /tech/group/<id>/, English and
- * Vietnamese only like the rest of Tech.
+ * Vietnamese only like the rest of Tech. A blockchain's ("network": true as well: Monad) holds the
+ * independent apps that run on it, not companies it owns, so the pages word it apart.
  */
 export type Group = {
-  id: string; parent?: string; tech?: true; name: string; description: string; english: string; asOf: string; sources: string[]
+  id: string; parent?: string; tech?: true; network?: true; name: string; description: string; english: string; asOf: string; sources: string[]
   sections: { name: string; english: string; members: string[] }[]
 }
 export type Region = "bac" | "trung" | "nam"
@@ -46,7 +49,7 @@ export type Kind = "brand" | "bank" | "dish" | "line"
 
 const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; groups: Group[]; groupTech: Tech[] }
 export const { brands, banks, dishes, groups } = meta
-export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number; web3Count: number }
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number; web3Count: number; sponsors: unknown[] }
 /** Brands whose tile is their initials on their colour, until their logo is found (extra/traced.json, `monograms`). */
 export const monograms = new Set(site.monograms)
 /** Line icons are in lib/lines.ts and tech logos in lib/tech.ts, loaded where they are shown; their counts are here for every page. */
@@ -130,7 +133,7 @@ const CAT_VI: Record<string, string> = {
   Universities: "Đại học", Fashion: "Thời trang", Malls: "Trung tâm thương mại", Jewelry: "Vàng bạc & trang sức",
   Eyewear: "Mắt kính", "Mom & baby": "Mẹ & bé", Pets: "Thú cưng",
   Conglomerates: "Tập đoàn", "Real estate": "Bất động sản", "Energy & industry": "Năng lượng & công nghiệp",
-  "Food & drinks": "Thực phẩm & đồ uống", "Consumer goods": "Hàng tiêu dùng", Health: "Y tế & dược", Media: "Báo chí", Education: "Giáo dục",
+  "Food & drinks": "Thực phẩm & đồ uống", "Consumer goods": "Hàng tiêu dùng", Health: "Y tế & dược", Media: "Báo chí", Education: "Giáo dục", Government: "Cơ quan nhà nước",
 }
 /** Brand categories are English in the data and stay the filter keys; they show translated. */
 export const catName = (lang: Lang, c: string) => (lang === "vi" ? CAT_VI[c] || c : tr(lang, c))
@@ -153,14 +156,15 @@ export const byLabel = <T,>(lang: Lang, list: T[], label: (x: T) => string) => {
 export const fold = (s: string) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d")
 export const kb = (n: number) => (n < 1024 ? `${n} B` : `${Math.round(n / 1024)} KB`)
 export const starText = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, "")}k` : String(n))
-/** CSS for an element that draws a file in its text colour (class "mask-art"). */
-export const maskVar = (url: string) => ({ "--m": `url("${url}")` }) as React.CSSProperties
+/** CSS for an element that draws a file in its text colour (class "mask-art"), from its address or its path in the package. */
+export const maskVar = (url: string) => ({ "--m": `url("${siteFile(url)}")` }) as React.CSSProperties
 
 // ---- Same company
 /** Brands of one company whose names don't show it, as groups of ids. Add a group to list them first under "Related logos". */
 const SAME_COMPANY: string[][] = [
   ["facebook", "instagram", "threads"], // Meta
   ["zalo", "zalopay", "vng-games"], // VNG
+  ["bo-cong-thuong", "da-thong-bao-bo-cong-thuong", "da-dang-ky-bo-cong-thuong"], // Bộ Công Thương
 ]
 const nameWords = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)
 /**
@@ -173,6 +177,9 @@ export function sameCompany(a: Brand, b: Brand) {
   const [short, long] = [nameWords(a.name), nameWords(b.name)].sort((p, q) => p.length - q.length)
   return short.length < long.length && short.every((w, i) => long[i] === w)
 }
+
+/** Confirmation badges: a site may show one only after its own filing is confirmed, so their pages say so. */
+export const BADGES = new Set(["da-thong-bao-bo-cong-thuong", "da-dang-ky-bo-cong-thuong"])
 
 /** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; line "khue-van-cac" → "KhueVanCacIcon". Same as bin/component.js. */
 export function componentName(id: string, kind?: Kind) {
@@ -191,6 +198,14 @@ export function svgSrc(kind: "brand" | "bank", e: Brand | Bank, variant: "color"
   if (own?.format === "svg") return `logos/${own.file}`
   return site.svg[`banks/${variant === "mono" ? `${b.id}-mono` : b.id}`] ?? null
 }
+
+/**
+ * A brand's wordmark: its file in the package, and where the site reads it (site-relative, no leading
+ * slash; the Worker answers it from a pack, worker/svg-packs.js). Null when the brand has none.
+ */
+export const wordmarkOf = (e: Brand) => e.wordmark
+  ? { file: `brands/${e.id}-wordmark.svg`, src: `svg/brands/${e.id}-wordmark.svg`, width: e.wordmark[0], height: e.wordmark[1] }
+  : null
 
 // ---- Search (⌘K palette, home grid, request form). Line icons add theirs: lineItems in lib/lines.ts.
 export type Item = {

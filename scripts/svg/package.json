@@ -2,10 +2,11 @@
   "name": "vnlogos-svg-tools",
   "private": true,
   "type": "module",
-  "description": "Optimise and check the SVGs in logos/: SVGO with a pixel guard (resvg + pixelmatch); the Iconify set checked with @iconify/utils; resvg and pngjs also draw the Telegram stickers (scripts/stickers.mjs).",
+  "description": "Optimise and check the SVGs in logos/: SVGO with a pixel guard (resvg + pixelmatch); pack the PNGs without changing a pixel; the Iconify set checked with @iconify/utils; resvg and pngjs also draw the Telegram stickers (scripts/stickers.mjs).",
   "scripts": {
     "optimize": "node svg.mjs",
     "check": "node svg.mjs --check",
+    "png": "node png.mjs",
     "iconify": "node iconify.mjs",
     "tiles": "node ../brand-tile.mjs --check"
   },

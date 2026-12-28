@@ -302,6 +302,17 @@ const ICONS = {
     [ring(10, 4.6, 5.4, 6.5, 145, 180), C.blueL], [ring(10, 4.6, 5.4, 6.5, -180, -145), C.blueL],
     [ring(10, 4.6, 5.4, 6.5, -35, 35), C.blueL],
   ],
+  // Cơ quan nhà nước: a public building, columns under a pediment, the red flag with its star on top.
+  Government: [
+    [rect(9.6, 1.2, 0.9, 5), C.steelD],
+    [rect(10.4, 1.2, 5.2, 3.2), C.red],
+    [circ(13, 2.8, 0.75), C.gold],
+    [poly([10, 5.4], [18.4, 9.4], [1.6, 9.4]), C.gold],
+    [rect(3.4, 9.4, 13.2, 6.8), C.cream],
+    [rect(4, 9.6, 1.9, 6.4), C.crust], [rect(7.4, 9.6, 1.9, 6.4), C.crust],
+    [rect(10.7, 9.6, 1.9, 6.4), C.crust], [rect(14.1, 9.6, 1.9, 6.4), C.crust],
+    [rect(1.6, 16, 16.8, 2.2), C.crustD],
+  ],
   // Đại học: a graduation cap.
   Universities: [
     [poly([5.6, 9.6], [14.4, 9.6], [14.4, 13.4], [10, 15], [5.6, 13.4]), C.navyD],

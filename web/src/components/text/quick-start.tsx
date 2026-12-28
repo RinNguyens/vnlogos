@@ -10,7 +10,7 @@ import { CDN, REPO, VERSION, bankById, brandById, dishById, maskVar } from "@/li
 import { useT, type T } from "@/lib/i18n"
 import { lineById } from "@/lib/lines"
 import { addArgs, startExample, type Example } from "@/lib/sponsor-example"
-import { techUrl } from "@/lib/tech-file"
+import { logoFile, techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
 type Step = {
@@ -27,7 +27,7 @@ type Step = {
 type Shot = { src: string; w: number; h: number; round?: string; bg?: string; ink?: string }
 type Stack = { id: string; name: string; icon: string; steps: Step[]; shots: Shot[]; text?: string; caption: string }
 
-const brand = (id: string) => `/logos/${brandById.get(id)?.logo.file ?? `brands/${id}.png`}`
+const brand = (id: string) => logoFile(brandById.get(id)?.logo.file ?? `brands/${id}.png`)
 const tile = (id: string, size = 40): Shot => ({ src: brand(id), w: size, h: size })
 /** The file a sponsor's example draws: a tile for a brand or a dish, the logo itself otherwise. */
 function exampleShot(e: Example): Shot {

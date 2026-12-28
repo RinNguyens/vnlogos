@@ -22,7 +22,7 @@ import {
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
-  CDN, REGION, REGION_LONG, REPO, SITE, catHref, catSlug, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
+  BADGES, CDN, wordmarkOf, REGION, REGION_LONG, REPO, SITE, catHref, SHADCN, VERSION, bankById, banks, brandById, brands, catName, componentName, dishById, dishes, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, monograms, sameCompany, svgSrc,
   type Bank, type Brand, type Dish,
 } from "@/lib/data"
 import { fileText, saveFile } from "@/lib/actions"
@@ -30,6 +30,7 @@ import { TILES, cutFile, roundSvg, type CutMode, type CutOptions, type RoundFit 
 import brandRound from "@/content/brand-round.json"
 import { toLang, href, tFor, tr, useLang, useT, type Lang } from "@/lib/i18n"
 import { breadcrumbLd, firstFit, imageLd, ogCard, pageUrl, seo } from "@/lib/seo"
+import { logoFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { VerifiedMark } from "@/components/logo/verified"
 import { CLAIM, claimDomains } from "@/content/claim"
@@ -113,7 +114,9 @@ function descOf(lang: Lang, f: Found) {
     : vector ? tr(lang, `${tile}: a ${e.logo.width} px square tile on the brand colour, with an SVG vector, ready to copy, download, or add to a React app as a component.`)
     : tr(lang, `${tile}: a ${e.logo.width} px square tile on the brand colour, ready to copy, download, or add to a React app as a component.`)
   const cut = !cuts(f) ? "" : t(" Take the background out on this page for a PNG with a clear ground.", " Tách nền ngay trên trang để lấy PNG nền trong.")
-  return lede + cut
+  const word = e.wordmark ? t(" The full logo with the name is here too, as an SVG wordmark.", " Có cả logo chữ đầy đủ tên, dạng SVG.") : ""
+  const badge = !BADGES.has(e.id) ? "" : t(" Only a site or app whose filing online.gov.vn has confirmed may show this badge, linked to its own page there.", " Chỉ website hoặc ứng dụng đã được online.gov.vn xác nhận hồ sơ mới được gắn huy hiệu này, kèm liên kết tới trang xác nhận của chính mình.")
+  return lede + badge + word + cut
 }
 
 export const Route = createFileRoute("/{-$lang}/logo/$id")({
@@ -151,7 +154,7 @@ export const Route = createFileRoute("/{-$lang}/logo/$id")({
     // parent ("(ĐH Thái Nguyên)"), and only then left out (the heading and description still give it whole).
     const title = firstFit(`${base}${tail}${(base + tail).length > 50 ? "" : " · vnlogos"}`,
       ...(short ? [`${base} – ${shortName(f.e.name)}`, `${base} – ${shortName(f.e.name, true)}`, base] : []))
-    const image = color ? `logos/${color.file}` : undefined
+    const image = color ? logoFile(color.file).replace(/^\//, "") : undefined
     // A bank wordmark in SVG shares as its card; brand tiles and PNG wordmarks share as they are.
     const card = f.kind === "bank" && color?.format === "svg" ? ogCard("bank", f.e.id) : image
     const group = f.kind === "bank" ? "Banks" : f.e.category
@@ -182,8 +185,8 @@ function LogoPage() {
 
 
 // ---------- Banks and brands ----------
-/** What the page shows: the file as it comes, its round icon (banks), the cut-out, or one colour. */
-type V = "color" | "round" | "cut" | "mono"
+/** What the page shows: the file as it comes, the wordmark (brands), its round icon (banks), the cut-out, or one colour. */
+type V = "color" | "word" | "round" | "cut" | "mono"
 
 /** A brand tile in a circle, like the banks' round icons: the mark is scaled and centred on its own ground,
  *  or the emblem alone where the name beside it would be tiny (scripts/brand-round.mjs). */
@@ -211,6 +214,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const drop = dropArt(f)
   const bank = kind === "bank" ? f.e : null
   const brand = kind === "brand" ? f.e : null
+  const word = brand && wordmarkOf(brand)
   const name = componentName(e.id)
   const color = bank ? bank.logos.color : brand!.logo
   const mono = bank ? bank.logos.mono : undefined
@@ -227,7 +231,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
 
   // Tách nền: the ground is taken out when the variant is first picked, or a download asks for it.
   const canCut = cuts(f)
-  const tile = canCut ? `/logos/${color!.file}` : null
+  const tile = canCut ? logoFile(color!.file) : null
   const [inside, setInside] = useState<CutMode>("auto")
   const cutOptions: CutOptions = { ...(TILES[e.id] ?? PLAIN), ...(inside !== "auto" && { mode: inside }) }
   const cutNow = useCut(tile, cutOptions, variant === "cut")
@@ -245,11 +249,12 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
     if (!picked.current) setGround(variant !== "cut" ? "light" : cutNow && !cutNow.none && isLight(cutNow.ink) ? "dark" : "grid")
   }, [variant, cutNow])
   const svgMono = bank && color ? svgSrc("bank", bank, "mono") : null
-  const svgNow = variant === "round" && roundFile ? `logos/${roundFile.file}` : variant === "mono" ? svgMono || svg : svg
-  const fileNow = variant === "round" && roundFile ? roundFile : color
+  const onWord = variant === "word" ? word : null
+  const svgNow = onWord ? onWord.src : variant === "round" && roundFile ? `logos/${roundFile.file}` : variant === "mono" ? svgMono || svg : svg
+  const fileNow = onWord ?? (variant === "round" && roundFile ? roundFile : color)
   // An emblem much enlarged for its circle comes from the vector; the rest from the tile itself.
   const enlarged = brand ? (FITS[e.id]?.[1] ?? 1) > 1.5 : false
-  const roundFrom = `/${enlarged && svg ? svg : `logos/${color?.file}`}`
+  const roundFrom = enlarged && svg ? `/${svg}` : logoFile(color?.file ?? "")
   // A brand's round SVG is made here from its tile, so what is copied and saved is the circle on show.
   const circle = Boolean(brand && svg && variant === "round")
   const shape = (s: string) => (circle ? roundSvg(s, e.id, FITS[e.id]) : s)
@@ -266,13 +271,15 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   // SVG downloads for the files that only ship as PNG; a shipped SVG is already in `files`.
   const svgDownloads = ([
     svg && color && color.format !== "svg" && [brand ? t("Tile", "Tile") : t("Colour", "Màu"), svg],
+    word && [t("Wordmark", "Logo chữ"), word.src],
     svgMono && mono?.format !== "svg" && [t("Mask", "Mask"), svgMono],
   ].filter(Boolean)) as [string, string][]
 
   const cutTab: ["cut", string][] = canCut ? [["cut", t("Transparent", "Trong suốt")]] : []
   const roundTab: ["round", string][] = roundFile || brand ? [["round", t("Round", "Tròn")]] : []
+  const wordTab: ["word", string][] = word ? [["word", t("Wordmark", "Logo chữ")]] : []
   const variants: [V, string][] = brand
-    ? [["color", t("Default", "Mặc định")], ...roundTab, ...cutTab, ["mono", t("Mono", "Đen trắng")]]
+    ? [["color", t("Default", "Mặc định")], ...wordTab, ...roundTab, ...cutTab, ["mono", t("Mono", "Đen trắng")]]
     : color ? [["color", t("Default", "Mặc định")], ...roundTab, ...cutTab, ...(bank!.oneColour ? [["mono", t("Mono", "Một màu")] as ["mono", string]] : [])] : []
 
   // The switch on the stage picks the shape; the one under it, colour or one colour (always the default shape).
@@ -281,25 +288,32 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const hasMono = variants.some(([k]) => k === "mono")
   const variantName = showCut ? t("Transparent", "Trong suốt") : variant === "color" ? undefined : variants.find(([k]) => k === variant)?.[1]
   // What the file on show measures, for the pill in the stage's corner.
-  const shown = showCut ?? (variant === "round" && roundFile ? roundFile : color)
+  const shown = showCut ?? onWord ?? (variant === "round" && roundFile ? roundFile : color)
   const sizeNote = shown ? `${Math.round(shown.width)} × ${Math.round(shown.height)} px` : undefined
 
   const siteLink = (url: string) => <a href={url} rel="noopener" target="_blank" className={DOTTED}>{siteLabel(url)}</a>
-  const usage = brand
+  const usage = onWord
+    ? `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} variant="wordmark" size={24} />`
+    : brand
     ? `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} size={40} />\n<${name} size={24} radius={6} />`
     : `import { ${name} } from "@/components/logos/${e.id}";\n\n<${name} height={24} />${bank!.oneColour ? `\n<${name} variant="mono" tint="#ffffff" />` : ""}`
-  const pkgUse = brand
+  const pkgUse = onWord
+    ? `import { BrandLogo } from "vnlogos/react";\nimport logo from "vnlogos/${onWord.file}";\n\n<BrandLogo brand="${e.id}" height={24} />`
+    : brand
     ? `import { getBrand } from "vnlogos";\nimport { BrandTile } from "vnlogos/react";\nimport { brand${name.replace(/^Logo|Logo$/g, "")} } from "vnlogos/inline";\n\ngetBrand("${e.id}");\n<BrandTile brand="${e.id}" size={44} />`
     : `import { getBank } from "vnlogos";\nimport { BankLogo } from "vnlogos/react";\nimport logo from "vnlogos/${color ? color.file : `banks/${e.id}.png`}";\n\ngetBank("${e.id}");\n<BankLogo bank="${e.id}" height={24} />${roundFile ? `\n<BankLogo bank="${e.id}" variant="round" height={40} />` : ""}`
-  const html = color ? `<img\n  src="${CDN}/logos/${color.file}"\n  alt="${e.name}"\n  ${brand ? 'width="44" height="44"' : 'height="24"'}\n>` : ""
+  const html = onWord ? `<img\n  src="${CDN}/logos/${onWord.file}"\n  alt="${e.name}"\n  height="24"\n>` : color ? `<img\n  src="${CDN}/logos/${color.file}"\n  alt="${e.name}"\n  ${brand ? 'width="44" height="44"' : 'height="24"'}\n>` : ""
   const panes: UsePane[] = [
     { tab: "React", code: usage },
-    ...frameworkPanes(t, brand
+    ...frameworkPanes(t, onWord
+      ? { add: e.id, name, own: [[["variant", "wordmark"], ["size", 24]]], pkg: ["BrandLogo", [[["brand", e.id], ["height", 24]]]] }
+      : brand
       ? { add: e.id, name, own: [[["size", 40]], [["size", 24], ["radius", 6]]], pkg: ["BrandTile", [[["brand", e.id], ["size", 44]]]] }
       : { add: e.id, name, own: [[["height", 24]], ...(bank!.oneColour ? [[["variant", "mono"], ["tint", "#ffffff"]] as [string, string][]] : [])], pkg: ["BankLogo", [[["bank", e.id], ["height", 24]]]] }),
-    ...nativePanes(t, brand
+    // The Swift and Kotlin packages have the tile, not the wordmark.
+    ...(onWord ? [] : nativePanes(t, brand
       ? { view: "BrandTile", id: e.id, version: VERSION, uses: [[["size", "dp", 44]], [["size", "dp", 24], ["radius", "dp", 6]]] }
-      : { view: "BankLogo", id: e.id, version: VERSION, uses: [[["height", "dp", 24]], ...(bank!.oneColour ? [[["variant", "variant", "BankLogoVariant.Mono"], ["tint", "color", "#ffffff"]] as NativeArg[]] : [])] }),
+      : { view: "BankLogo", id: e.id, version: VERSION, uses: [[["height", "dp", 24]], ...(bank!.oneColour ? [[["variant", "variant", "BankLogoVariant.Mono"], ["tint", "color", "#ffffff"]] as NativeArg[]] : [])] })),
     { tab: "shadcn", code: `npx shadcn@latest add ${SHADCN}/${e.id}`, plain: true, note: <Note html={t(`Written to your components folder, so the import is <code>@/components/${e.id}</code>.`, `Được ghi vào thư mục components của bạn, nên đường import là <code>@/components/${e.id}</code>.`)} /> },
     { tab: t("Package", "Gói npm"), code: pkgUse, mark: "npm", install: true },
     { tab: "HTML", code: html },
@@ -317,21 +331,26 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
   const inGroup = brand ? brands.filter((b) => b.category === brand.category).length : 0
   const tab = brand?.global ? TAB_PATH.global : TAB_PATH.vn
   const tabLabel = brand?.global ? t("Global brands", "Thương hiệu quốc tế") : t("Vietnamese brands", "Thương hiệu Việt Nam")
-  const groupHref = `${tab}?cat=${catSlug(group)}`
+  // The category's own page, not the library filtered to it (?cat=), whose canonical is the whole library.
+  const groupHref = catHref(group)
 
   // A PNG at a fixed size: from the cut-out when that is shown, else the SVG, else the file.
-  const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? `/logos/${color.file}` : null
-  const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : ""}-${n}.png`, n, e.id, variant === "round" && !roundFile && (FITS[e.id] ?? true))
+  const pngFrom = showCut ? showCut.url : svgNow && variant !== "mono" ? `/${svgNow}` : color ? logoFile(color.file) : null
+  const savePngAt = (n: number) => pngFrom && savePng({ src: pngFrom }, `${e.id}${showCut ? "-transparent" : variant === "round" ? "-round" : onWord ? "-wordmark" : ""}-${n}.png`, n, e.id, variant === "round" && !roundFile && (FITS[e.id] ?? true))
 
   const art = !color
     ? <span className="lg-none">{e.name}</span>
     : variant === "round" && roundFile
       ? <img key="round" className="lg-sq lg-round lgx-in" src={`/logos/${roundFile.file}`} alt={t(`${e.name} round icon`, `Logo tròn ${e.name}`)} width={190} height={190} />
+    : onWord
+      ? <ClearSpace ratio={onWord.width / onWord.height}>
+          <img key="word" className="lg-wm lgx-in" src={`/${onWord.src}`} alt={t(`${e.name} wordmark`, `Logo chữ ${e.name}`)} width={onWord.width} height={onWord.height} />
+        </ClearSpace>
     : brand
       ? showCut
         ? <img key="cut" className="lg-cut lgx-in" src={showCut.url} alt={t(`${e.name} logo without its background`, `Logo ${e.name} đã tách nền`)} width={230} height={230} />
         // One tile for the default, the round and the black and white: it moves from one to the next.
-        : <Tile key="tile" id={e.id} round={variant === "round"} src={variant === "round" ? roundFrom : `/logos/${color.file}`}
+        : <Tile key="tile" id={e.id} round={variant === "round"} src={variant === "round" ? roundFrom : logoFile(color.file)}
             alt={variant === "round" ? t(`${e.name} round icon`, `Logo tròn ${e.name}`) : t(`${e.name} logo`, `Logo ${e.name}`)}
             className={cn("lgx-in", variant === "mono" && "is-mono", variant === "cut" && !cutNow && "is-busy")} />
       : <ClearSpace ratio={(showCut ?? color).width / (showCut ?? color).height}>
@@ -375,7 +394,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
       </>}
       stage={
         <Stage brand={brandBg} bg={bg} setBg={setBg} brandLabel={t("Brand colour background", "Nền màu thương hiệu")}
-          className={cn(bank && variant === "mono" && "is-mono")} note={sizeNote} low={forms.length > 2}
+          className={cn(bank && variant === "mono" && "is-mono", onWord && "is-word")} note={sizeNote} low={forms.length > 2}
           switcher={forms.length > 1 && <VariantPicker label={t("Variant", "Phiên bản")} value={form} onChange={setVariant} variants={forms.map(([key, label]) => ({ key, label }))} />}
           aside={hasMono && (
             <Seg bare size="lg" label={t("Colour", "Màu")} value={variant === "mono" ? "mono" : "color"} onChange={(k) => setVariant(k === "mono" ? "mono" : form)}

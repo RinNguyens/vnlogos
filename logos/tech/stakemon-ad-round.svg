@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><defs><clipPath id="stakemon-ad-round-c"><circle cx="256" cy="256" r="256"/></clipPath></defs><g clip-path="url(#stakemon-ad-round-c)"><path fill="#9333ea" d="M0 0h512v512H0z"/><g transform="translate(-240.0452 -239.6673) scale(31.008)"><g xmlns:xlink="http://www.w3.org/1999/xlink" fill="none"><rect x="0" y="0" width="32" height="32" rx="7" fill="#9333EA"/>
+  
+  <circle cx="16" cy="16" r="6" fill="white"/>
+  <circle cx="16" cy="16" r="3" fill="#9333EA"/>
+</g></g></g></svg>

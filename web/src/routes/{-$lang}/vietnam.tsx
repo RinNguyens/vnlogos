@@ -11,6 +11,7 @@ import { DataTable, Section } from "@/components/text/offer"
 import { REPO, bankById, banks, brandById, dishById, maskVar, provinceCount } from "@/lib/data"
 import { useT, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
+import { logoFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/{-$lang}/vietnam")({
@@ -63,7 +64,7 @@ function PayRow() {
     <ul className={cn(TRAY, "flex flex-wrap gap-2")} aria-label="MoMo, Zalopay, VNPAY, Vietcombank, BIDV, Techcombank, MB, ACB">
       {WALLETS.map((id) => {
         const b = brandById.get(id)
-        return b && <li key={id} className={cn(CARD, "grid h-24 flex-[1_1_96px] place-items-center")}><img src={`/logos/${b.logo.file}`} alt="" width={52} height={52} className="size-[52px] rounded-[14px]" /></li>
+        return b && <li key={id} className={cn(CARD, "grid h-24 flex-[1_1_96px] place-items-center")}><img src={logoFile(b.logo.file)} alt="" width={52} height={52} className="size-[52px] rounded-[14px]" /></li>
       })}
       {BANKS.map((id) => {
         const b = bankById.get(id)

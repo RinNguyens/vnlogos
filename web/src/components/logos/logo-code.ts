@@ -6,7 +6,7 @@ import { frameworkPanes } from "@/components/logo/frameworks"
 import { ADD, RUN, type Pm } from "@/components/site/code"
 import brandRound from "@/content/brand-round.json"
 import type { RoundFit } from "@/lib/cutout"
-import { CDN, componentName, svgSrc } from "@/lib/data"
+import { CDN, componentName, svgSrc, wordmarkOf } from "@/lib/data"
 import type { T } from "@/lib/i18n"
 import { techFile, techUrl } from "@/lib/tech-file"
 import type { ModalEntry } from "./modal-store"
@@ -15,7 +15,7 @@ import type { ModalEntry } from "./modal-store"
 export const FITS = brandRound as unknown as Record<string, RoundFit | undefined>
 
 /**
- * A version of a logo. Brands: the tile ("icon") or a circle. Banks: the round icon, the wordmark,
+ * A version of a logo. Brands: the tile ("icon"), the wordmark or a circle. Banks: the round icon, the wordmark,
  * the wordmark in one colour. Tech: in colour, one colour, for dark grounds. Dishes: the drawing,
  * the drawing on its colour ("tile"), the seal.
  */
@@ -26,7 +26,7 @@ export const SIZES = [24, 32, 40, 48, 64]
 export const START: Record<ModalEntry["kind"], number> = { brand: 40, bank: 40, tech: 32, dish: 48 }
 
 export function variantsOf(entry: ModalEntry, t: T): [V, string][] {
-  if (entry.kind === "brand") return [["icon", t("Default", "Mặc định")], ["round", t("Round", "Tròn")]]
+  if (entry.kind === "brand") return [["icon", t("Default", "Mặc định")], ...(entry.e.wordmark ? [["word", t("Wordmark", "Logo chữ")] as [V, string]] : []), ["round", t("Round", "Tròn")]]
   if (entry.kind === "dish") return [["icon", t("Icon", "Icon")], ["tile", t("Tile", "Tile")], ["seal", t("Seal", "Con dấu")]]
   if (entry.kind === "tech") {
     return [["icon", t("Default", "Mặc định")], ...(entry.e.mono ? [["mono", t("Mono", "Một màu")] as [V, string]] : []), ...(entry.e.dark ? [["dark", t("Dark", "Nền tối")] as [V, string]] : [])]
@@ -53,6 +53,7 @@ type Prop = Use[number]
 function uses(entry: ModalEntry, v: V, z: number): { own: Use | null; pkg: [string, Use] } {
   const id = entry.e.id
   if (entry.kind === "brand") {
+    if (v === "word") return { own: [["variant", "wordmark"], ["size", z]], pkg: ["BrandLogo", [["brand", id], ["height", z]]] }
     const own: Use = [["size", z], ...(v === "round" ? [["radius", z / 2] as Prop] : [])]
     return { own, pkg: ["BrandTile", [["brand", id], ...own]] }
   }
@@ -75,7 +76,7 @@ const tag = (name: string, use: Use, prop: (p: Prop) => string) => `<${[name, ..
 
 /** The package's file of a version, under logos/: what the CDN and `npx vnlogos copy` serve. */
 function packageFile(entry: ModalEntry, v: V): string | null {
-  if (entry.kind === "brand") return entry.e.logo.file
+  if (entry.kind === "brand") return (v === "word" ? wordmarkOf(entry.e) : null)?.file ?? entry.e.logo.file
   if (entry.kind === "tech") return techFile(entry.e, v === "mono" || v === "dark" ? v : "icon").replace(/^\/logos\//, "")
   if (entry.kind === "dish") return (v === "seal" ? entry.e.logos.seal : entry.e.logos.icon).file
   return (v === "round" ? entry.e.logos.round : entry.e.logos.color)?.file ?? null
@@ -92,7 +93,7 @@ export function codeFor(t: T, entry: ModalEntry, o: { tab: Exclude<CodeTab, "svg
   }
   if (o.tab === "html") {
     const file = packageFile(entry, v)
-    const wide = kind === "bank" && v !== "round"
+    const wide = v === "word" || (kind === "bank" && v !== "round")
     const css = kind === "brand" && v === "round" ? "border-radius: 50%"
       : kind === "dish" && v === "tile" ? `background: ${entry.e.background}; border-radius: ${Math.round(z * 0.24)}px`
       : kind === "bank" && v === "mono" ? `filter: brightness(0)${o.dark ? " invert(1)" : ""}` : ""
@@ -121,6 +122,8 @@ export const CAPTION: Record<Exclude<CodeTab, "svg" | "cli">, string> = { react:
 export function svgOf(entry: ModalEntry, v: V): { src: string; name: string; round?: true } | null {
   const id = entry.e.id
   if (entry.kind === "brand") {
+    const word = v === "word" && wordmarkOf(entry.e)
+    if (word) return { src: word.src, name: `${id}-wordmark.svg` }
     const src = svgSrc("brand", entry.e)
     return src ? (v === "round" ? { src, name: `${id}-round.svg`, round: true } : { src, name: `${id}.svg` }) : null
   }

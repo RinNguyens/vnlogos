@@ -3,7 +3,8 @@
 //   bankDraw   { id: [name, color, oneColour, colorLogo, monoLogo?, roundLogo?] }, a logo [format, width,
 //              height] or 0 for none                        files banks/<id>.<format>, banks/<id>-mono.<format>,
 //                                                           banks/<id>-round.<format>
-//   brandDraw  { id: [name, mark, background, foreground] }    file brands/<id>.png
+//   brandDraw  { id: [name, mark, background, foreground, wordmark?] }  files brands/<id>.png, and
+//                                                           brands/<id>-wordmark.svg when wordmark is 1
 //   dishDraw   { id: [name, background] }                      files dishes/<id>.svg, dishes/<id>-seal.svg
 //   lineDraw   { id: name }                                     file lines/<id>.svg
 //   techDraw   { id: [name, flags] }                            files tech/<id>.svg, and -mono.svg when
@@ -42,10 +43,13 @@ export function drawBanks() {
   return (allBanks ??= Object.freeze(Object.keys(bankDraw).map(drawBank)));
 }
 
-/** Like `getBrand(id)`, with only what <BrandTile> needs: { id, name, mark, background, foreground, logo }. */
+/** Like `getBrand(id)`, with only what <BrandTile> and <BrandLogo> need: { id, name, mark, background, foreground, logo, wordmark? }. */
 export function drawBrand(id) {
-  return lookup(brandDraw, id, ([name, mark, background, foreground]) =>
-    Object.freeze({ id, name, mark, background, foreground, logo: Object.freeze({ file: `brands/${id}.png` }) }),
+  return lookup(brandDraw, id, ([name, mark, background, foreground, wordmark]) =>
+    Object.freeze({
+      id, name, mark, background, foreground, logo: Object.freeze({ file: `brands/${id}.png` }),
+      ...(wordmark && { wordmark: Object.freeze({ file: `brands/${id}-wordmark.svg` }) }),
+    }),
   );
 }
 

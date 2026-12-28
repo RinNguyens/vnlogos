@@ -42,7 +42,7 @@ export const ogCard = (kind: "bank" | "dish" | "icon" | "tech", id: string) => `
 
 /**
  * `path` is the page's path in the English tree, without a leading slash ("logo/vcb/", "" for home).
- * `image` is site-relative ("logos/brands/grab.png"). Social apps (Facebook, Zalo, X) don't draw SVG:
+ * `image` is site-relative ("og/bank/vcb.png") or a full URL (logoFile). Social apps (Facebook, Zalo, X) don't draw SVG:
  * give a logo's page its card (ogCard), and anything else in SVG falls back to the site's card.
  */
 export function seo({ lang, path, title, description, image = "assets/drum-og.png", noindex = false, ld }: {
@@ -62,7 +62,7 @@ export function seo({ lang, path, title, description, image = "assets/drum-og.pn
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: pageUrl(lang, path) },
-    { property: "og:image", content: `${SITE}${card}` },
+    { property: "og:image", content: /^https?:\/\//.test(card) ? card : `${SITE}${card}` },
     ...(card.startsWith("og/") ? [{ property: "og:image:width", content: String(OG_SIZE) }, { property: "og:image:height", content: String(OG_SIZE) }] : []),
     { property: "og:image:alt", content: title },
     { property: "og:locale", content: OG_LOCALE[lang] },

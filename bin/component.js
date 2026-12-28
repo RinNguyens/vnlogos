@@ -78,6 +78,8 @@ export default ${name};
 `;
 }
 
+const WORDMARK_DOC = '"wordmark" is the full logo with the name, made for light backgrounds.';
+
 function dataUri(logosDir, file) {
   const bytes = readFileSync(join(logosDir, file));
   const mime = file.endsWith(".svg") ? "image/svg+xml" : "image/png";
@@ -182,18 +184,24 @@ export default ${name};
 
   if (kind === "brand") {
     if (!entry.logo) return null;
+    const word = entry.wordmark;
     return head + (ts ? `import type { ImgHTMLAttributes } from "react";\n` : "") + `
 const src = ${quote(dataUri(logosDir, entry.logo.file))};
-${T(`
+${word ? `const wordmark = ${quote(dataUri(logosDir, word.file))};\n` : ""}${T(`
 export type ${name}Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
-  /** Tile side in px. */
+  /** ${word ? "Tile side, or the wordmark's height, in px." : "Tile side in px."} */
   size?: number;
-  /** Corner radius in px. Default: 24% of size. */
-  radius?: number;
+  /** ${word ? "Corner radius of the tile in px." : "Corner radius in px."} Default: 24% of size. */
+  radius?: number;${word ? `
+  /** ${WORDMARK_DOC} */
+  variant?: "tile" | "wordmark";` : ""}
 };
 `)}
-/** ${entry.name}: square tile, brand colour ${entry.background}. */
-export function ${name}({ size = 40, radius, alt = ${quote(entry.name)}, style, ...props }${T(`: ${name}Props`)}) {
+/** ${entry.name}: square tile, brand colour ${entry.background}${word ? ", and the wordmark" : ""}. */
+export function ${name}({ size = 40, radius, ${word ? `variant = "tile", ` : ""}alt = ${quote(entry.name)}, style, ...props }${T(`: ${name}Props`)}) {${word ? `
+  if (variant === "wordmark") {
+    return <img src={wordmark} height={size} alt={alt} draggable={false} style={{ height: size, width: "auto", ...style }} {...props} />;
+  }` : ""}
   return (
     <img
       src={src}
@@ -341,13 +349,16 @@ function plan(entry, kind, logosDir) {
   }
   if (kind === "brand") {
     if (!entry.logo) return null;
+    const word = entry.wordmark;
     return {
       props: [
-        ["size", "number", "40", "Tile side in px."],
-        ["radius", "number", null, "Corner radius in px. Default: 24% of size."],
+        ["size", "number", "40", word ? "Tile side, or the wordmark's height, in px." : "Tile side in px."],
+        ["radius", "number", null, `${word ? "Corner radius of the tile in px." : "Corner radius in px."} Default: 24% of size.`],
+        ...(word ? [["variant", '"tile" | "wordmark"', '"tile"', WORDMARK_DOC]] : []),
         ["alt", "string", quote(entry.name), null],
       ],
-      consts: [["src", quote(dataUri(logosDir, entry.logo.file))]],
+      consts: [["src", quote(dataUri(logosDir, entry.logo.file))], ...(word ? [["wordmark", quote(dataUri(logosDir, word.file))]] : [])],
+      word: Boolean(word),
     };
   }
   const color = entry.logos.color;
@@ -417,7 +428,8 @@ export function vueSource(entry, kind, logosDir, { ts = true } = {}) {
     :style="tile && variant === 'icon' ? { background: '${entry.background}', borderRadius: \`\${Math.round(size * 0.24)}px\` } : undefined"
   />`;
   } else if (kind === "brand") {
-    template = `<img
+    template = `${p.word ? `<img v-if="variant === 'wordmark'" :src="wordmark" :height="size" :alt="alt" draggable="false" :style="{ height: \`\${size}px\`, width: 'auto' }" />
+  ` : ""}<img${p.word ? "\n    v-else" : ""}
     :src="src"
     :width="size"
     :height="size"
@@ -501,7 +513,7 @@ export function svelteSource(entry, kind, logosDir, { ts = true } = {}) {
 `;
   }
   if (kind === "brand") {
-    return head + `<img
+    const tile = `<img
   {src}
   width={size}
   height={size}
@@ -511,6 +523,12 @@ export function svelteSource(entry, kind, logosDir, { ts = true } = {}) {
   {...rest}
 />
 `;
+    return head + (p.word ? `{#if variant === "wordmark"}
+  <img src={wordmark} height={size} {alt} draggable="false" style="height:{size}px;width:auto;{style ?? ''}" {...rest} />
+{:else}
+${tile.trimEnd().replace(/^/gm, "  ")}
+{/if}
+` : tile);
   }
   return head + (p.mask ? `{#if variant === "mono"}
   <span

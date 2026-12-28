@@ -151,8 +151,10 @@ function ReleaseSection({ r, first }: { r: Release; first: boolean }) {
 
 function Changes() {
   const t = useT()
-  const latest = releases[0]
-  const touched = count(latest.redrawn) + latest.renamed.length + count(latest.removed)
+  // The newest release that changed a logo: one can be code only, or files repacked with the same picture.
+  const changed = (r: Release) => count(r.redrawn) + r.renamed.length + count(r.removed)
+  const latest = releases.find(changed) ?? releases[0]
+  const touched = changed(latest)
   return (
     <main id="main" className={PAGE}>
       <PageTop

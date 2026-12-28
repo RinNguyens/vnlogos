@@ -1,0 +1,14 @@
+{
+  "_note": "Which full logos in logos/<group>/<id>.svg do not ship as a brand's wordmark (logos/brands/<id>-wordmark.svg), and why. scripts/brand-wordmarks.mjs reads it. minRatio: a logo at least this many times wider than it is high is a wordmark; the others are close to the square tile already.",
+  "minRatio": 1.6,
+  "skip": {
+    "white": ["abc-bakery", "avakids", "baya", "bitel", "chin-su", "greennode", "itviec", "mediamart", "pharmacity", "topzone", "vnu-vju", "western-union"],
+    "symbol": ["adidas", "audi", "nike", "reebok", "thien-long"],
+    "cropped": ["vietnamworks"]
+  },
+  "reasons": {
+    "white": "White lettering made for a coloured ground: on a white page some or all of the name is lost.",
+    "symbol": "The symbol alone, with no name in it.",
+    "cropped": "The lettering touches the edge of its own box."
+  }
+}

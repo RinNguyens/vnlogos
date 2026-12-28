@@ -181,7 +181,9 @@ async function record(env, keyId, results, tokens) {
 // ---------- The owner's view ----------
 // /stats/match/: the 200 most common misses (with the brand each matches now, after new aliases are
 // deployed) and the lines per key per day. index.js hands it out only after the /stats/ sign-in.
-// ?format=json gives the same numbers. A POST from the page itself forgets misses.
+// ?format=json gives the same numbers. The page is live: it asks for itself with ?since=<stamp> every
+// five seconds, gets a 204 while no call has come in, and puts the new rows in place. A POST
+// from the page itself forgets misses.
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const fmt = (n) => Number(n || 0).toLocaleString("en-US");
@@ -207,9 +209,15 @@ export async function matchAdmin(req, env, url) {
   }
   if (req.method !== "GET" && req.method !== "HEAD") return new Response("Method not allowed", { status: 405, headers: PRIVATE });
 
+  // Every call adds to api_usage, so its totals tell whether anything here has changed. Read before the
+  // rest: a call in between moves the next stamp.
+  const u = await env.DB.prepare("SELECT COUNT(*) AS n, COALESCE(SUM(calls), 0) AS calls FROM api_usage").first();
+  const stamp = `${vnDay()}.${u.n}.${u.calls}`;
+  if (url.searchParams.get("since") === stamp) return new Response(null, { status: 204, headers: PRIVATE });
+
   const data = await adminData(env);
   if (url.searchParams.get("format") === "json") return new Response(JSON.stringify(data), { headers: { ...PRIVATE, "content-type": "application/json" } });
-  return new Response(adminPage(data), { headers: { ...PRIVATE, "content-type": "text/html; charset=utf-8" } });
+  return new Response(adminPage(data, stamp), { headers: { ...PRIVATE, "content-type": "text/html; charset=utf-8" } });
 }
 
 async function adminData(env) {
@@ -245,7 +253,67 @@ async function adminData(env) {
   };
 }
 
-function adminPage({ today, misses, keys, daily, address }) {
+// Keeps the open page current. Sections whose rows changed are swapped, and the changed rows flash. A
+// section the pointer or the keyboard is in keeps its rows where they are, so "Bỏ" never lands on
+// another line; only its numbers move. Asks nothing while the tab is hidden.
+const LIVE_JS = String.raw`
+(() => {
+  const pill = document.getElementById("live"), hover = matchMedia("(hover:hover)");
+  const wait = new Map(); // sections held back, put in order once the pointer has left
+  let stamp = document.body.dataset.stamp, got = Date.now(), full = got, bad = false, busy = false, due = got + 5000;
+  const say = () => {
+    const s = Math.round((Date.now() - got) / 1000), age = s < 3 ? "vừa xong" : s < 60 ? s + " giây trước" : Math.floor(s / 60) + " phút trước";
+    pill.textContent = bad ? "Mất kết nối, đang thử lại. Số " + age : "Trực tiếp, cập nhật " + age;
+    pill.classList.toggle("bad", bad);
+  };
+  const rows = (el) => new Map([...el.querySelectorAll("tr[data-k]")].map((r) => [r.dataset.k, r]));
+  const held = (el) => {
+    const sel = getSelection();
+    return (hover.matches && el.matches(":hover")) || el.contains(document.activeElement) || (!sel.isCollapsed && sel.containsNode(el, true));
+  };
+  const put = (now, next) => {
+    if (now.innerHTML === next.innerHTML) return true;
+    const was = rows(now), then = rows(next);
+    const moved = [...then].filter(([k, r]) => was.get(k)?.innerHTML !== r.innerHTML).map(([k]) => k);
+    const keep = held(now);
+    if (keep) for (const k of moved) {
+      const a = was.get(k), b = then.get(k);
+      if (a) [...a.cells].forEach((c, i) => { if (!c.querySelector("form") && c.innerHTML !== b.cells[i].innerHTML) c.innerHTML = b.cells[i].innerHTML; });
+    } else now.innerHTML = next.innerHTML;
+    const after = rows(now);
+    for (const k of moved) { const r = after.get(k); if (r) { r.classList.remove("new"); void r.offsetWidth; r.classList.add("new"); } }
+    return !keep;
+  };
+  const ask = async () => {
+    busy = true;
+    try {
+      const whole = Date.now() - full > 60000;
+      const r = await fetch(location.pathname + (whole ? "" : "?since=" + encodeURIComponent(stamp)), { credentials: "same-origin", signal: AbortSignal.timeout(20000) });
+      if (r.redirected) return location.reload();
+      if (!r.ok) throw new Error(r.status);
+      if (r.status !== 204) {
+        const doc = new DOMParser().parseFromString(await r.text(), "text/html");
+        for (const el of document.querySelectorAll("section[id]")) {
+          const next = doc.getElementById(el.id);
+          if (next && put(el, next)) wait.delete(el); else if (next) wait.set(el, next);
+        }
+        document.getElementById("today").textContent = doc.getElementById("today").textContent;
+        stamp = doc.body.dataset.stamp;
+        full = Date.now();
+      }
+      got = Date.now(); bad = false;
+    } catch { bad = true; }
+    busy = false;
+    due = Date.now() + (bad ? 10000 : 5000);
+    say();
+  };
+  const tick = () => { if (document.hidden) return; say(); for (const [el, next] of wait) if (!held(el)) { put(el, next); wait.delete(el); } if (!busy && Date.now() >= due) ask(); };
+  setInterval(tick, 1000);
+  document.addEventListener("visibilitychange", tick);
+})();
+`;
+
+function adminPage({ today, misses, keys, daily, address }, stamp) {
   const name = new Map(keys.map((k) => [k.id, k.id ? `${k.name} (${k.id})` : k.name]));
   const pct = (a, b) => (b ? `${Math.round((100 * a) / b)}%` : "–");
   const forget = (text) => `<form method="post"><input type="hidden" name="action" value="forget"><input type="hidden" name="text" value="${esc(text)}"><button title="Bỏ dòng này khỏi danh sách">Bỏ</button></form>`;
@@ -255,33 +323,48 @@ function adminPage({ today, misses, keys, daily, address }) {
 body{font:14px/1.5 system-ui,sans-serif;max-width:1000px;margin:40px auto;padding:0 16px;background:#000;color:#f2f2f2}
 a{color:inherit}h1{font-size:20px}h2{font-size:16px;margin-top:36px}
 table{border-collapse:collapse;width:100%}th,td{padding:5px 8px;border-bottom:1px solid #262626;text-align:left;vertical-align:top}
-th{font-weight:600;color:#a3a3a3}td.n{text-align:right;font-variant-numeric:tabular-nums}code{font:13px ui-monospace,monospace}
+th{font-weight:600;color:#a3a3a3}th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}code{font:13px ui-monospace,monospace}
 .dim{color:#8a8a8a}button{font:inherit;background:#171717;color:inherit;border:1px solid #333;border-radius:6px;padding:2px 10px;cursor:pointer}
 form{margin:0;display:inline}.off{opacity:.5}
+#live{color:#f2f2f2;font-variant-numeric:tabular-nums}#live::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:currentColor;animation:beat 1.8s ease-in-out infinite}
+#live.bad::before{background:none;box-shadow:inset 0 0 0 2px;animation:none}
+tr.new td{animation:new 1.6s ease-out}
+@keyframes beat{50%{opacity:.35}}@keyframes new{from{background:#333}}
+@media(prefers-reduced-motion:reduce){#live::before,tr.new td{animation:none}}
 </style>
-<p class="dim"><a href="/stats/">← Thống kê</a> · hôm nay ${esc(today)} (giờ Việt Nam) · <a href="?format=json">JSON</a></p>
+<body data-stamp="${esc(stamp)}">
+<p class="dim"><a href="/stats/">← Thống kê</a> · hôm nay <span id="today">${esc(today)}</span> (giờ Việt Nam) · <a href="?format=json">JSON</a> · <span id="live">Trực tiếp, cập nhật vừa xong</span></p>
 <h1>Khớp sao kê</h1>
 
+<section id="keys">
 <h2>Theo key, số dòng</h2>
 <table><tr><th>Key</th><th>Tạo</th><th class="n">Hôm nay</th><th class="n">7 ngày</th><th class="n">30 ngày</th><th class="n">Khớp (30 ngày)</th></tr>
-${keys.map((k) => `<tr${k.revoked ? ' class="off"' : ""}><td>${esc(k.name)}${k.id ? ` <code class="dim">${esc(k.id)}</code>` : ""}${k.revoked ? ` <span class="dim">· thu hồi ${esc(k.revoked.slice(0, 10))}</span>` : ""}${k.note ? `<br><span class="dim">${esc(k.note)}</span>` : ""}</td><td class="dim">${esc((k.created || "").slice(0, 10))}</td><td class="n">${fmt(k.today)}</td><td class="n">${fmt(k.week)}</td><td class="n">${fmt(k.month)}</td><td class="n">${pct(k.month_matched, k.month)}</td></tr>`).join("\n")}
+${keys.map((k) => `<tr data-k="${esc(k.id)}"${k.revoked ? ' class="off"' : ""}><td>${esc(k.name)}${k.id ? ` <code class="dim">${esc(k.id)}</code>` : ""}${k.revoked ? ` <span class="dim">· thu hồi ${esc(k.revoked.slice(0, 10))}</span>` : ""}${k.note ? `<br><span class="dim">${esc(k.note)}</span>` : ""}</td><td class="dim">${esc((k.created || "").slice(0, 10))}</td><td class="n">${fmt(k.today)}</td><td class="n">${fmt(k.week)}</td><td class="n">${fmt(k.month)}</td><td class="n">${pct(k.month_matched, k.month)}</td></tr>`).join("\n")}
 </table>
+</section>
 
+<section id="daily">
 <h2>14 ngày gần nhất</h2>
 ${daily.length ? `<table><tr><th>Ngày</th><th>Key</th><th class="n">Lượt gọi</th><th class="n">Dòng</th><th class="n">Khớp</th></tr>
-${daily.map((d) => `<tr><td>${esc(d.day)}</td><td>${esc(name.get(d.key_id) || d.key_id)}</td><td class="n">${fmt(d.calls)}</td><td class="n">${fmt(d.lines)}</td><td class="n">${pct(d.matched, d.lines)}</td></tr>`).join("\n")}
+${daily.map((d) => `<tr data-k="${esc(`${d.day} ${d.key_id}`)}"><td>${esc(d.day)}</td><td>${esc(name.get(d.key_id) || d.key_id)}</td><td class="n">${fmt(d.calls)}</td><td class="n">${fmt(d.lines)}</td><td class="n">${pct(d.matched, d.lines)}</td></tr>`).join("\n")}
 </table>` : `<p class="dim">Chưa có lượt gọi nào.</p>`}
+</section>
 
+<section id="address">
 <h2>Địa chỉ (/api/address), lượt gọi</h2>
 ${address.length ? `<table><tr><th>Key</th><th class="n">Hôm nay</th><th class="n">7 ngày</th><th class="n">30 ngày</th><th class="n">Có kết quả (30 ngày)</th></tr>
-${address.map((r) => `<tr><td>${esc(name.get(r.key_id) || r.key_id)}</td><td class="n">${fmt(r.today)}</td><td class="n">${fmt(r.week)}</td><td class="n">${fmt(r.month)}</td><td class="n">${pct(r.month_found, r.month)}</td></tr>`).join("\n")}
+${address.map((r) => `<tr data-k="${esc(r.key_id)}"><td>${esc(name.get(r.key_id) || r.key_id)}</td><td class="n">${fmt(r.today)}</td><td class="n">${fmt(r.week)}</td><td class="n">${fmt(r.month)}</td><td class="n">${pct(r.month_found, r.month)}</td></tr>`).join("\n")}
 </table>` : `<p class="dim">Chưa có lượt gọi nào.</p>`}
+</section>
 
+<section id="misses">
 <h2>Dòng không khớp</h2>
 <p class="dim">${fmt(misses.kinds)} dòng khác nhau, ${fmt(misses.lines)} lượt. Đã bỏ chữ số dài (thẻ, tài khoản, số điện thoại) thành #. Thêm alias vào <code>data/brands.json</code>, deploy, rồi
 <form method="post"><input type="hidden" name="action" value="clear-matched"><button>Xoá những dòng giờ đã khớp</button></form></p>
 ${misses.top.length ? `<table><tr><th>Dòng</th><th class="n">Lượt</th><th>Lần đầu</th><th>Lần cuối</th><th>Giờ khớp</th><th></th></tr>
-${misses.top.map((m) => `<tr><td><code>${esc(m.text)}</code></td><td class="n">${fmt(m.n)}</td><td class="dim">${esc(m.first_day)}</td><td class="dim">${esc(m.last_day)}</td><td>${m.now ? `<a href="/logo/${esc(m.now)}/">${esc(m.now)}</a>` : ""}</td><td>${forget(m.text)}</td></tr>`).join("\n")}
+${misses.top.map((m) => `<tr data-k="${esc(m.text)}"><td><code>${esc(m.text)}</code></td><td class="n">${fmt(m.n)}</td><td class="dim">${esc(m.first_day)}</td><td class="dim">${esc(m.last_day)}</td><td>${m.now ? `<a href="/logo/${esc(m.now)}/">${esc(m.now)}</a>` : ""}</td><td>${forget(m.text)}</td></tr>`).join("\n")}
 </table>` : `<p class="dim">Chưa có dòng nào.</p>`}
+</section>
+<script>${LIVE_JS}</script>
 `;
 }

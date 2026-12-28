@@ -1,4 +1,4 @@
-// SVGO settings for logos/banks, logos/dishes and logos/tech (scripts/svg/svg.mjs).
+// SVGO settings for logos/banks, logos/brands (the wordmarks), logos/dishes and logos/tech (scripts/svg/svg.mjs).
 // Kept on purpose:
 //   viewBox, width, height  the intrinsic size <img> and build.mjs read
 //   <title>, role, aria-*   the accessible name (SVGO 4 no longer strips <title> by default)

@@ -234,15 +234,16 @@ import hsbcMask from "vnlogos/banks/hsbc-mono.svg";</pre>
     <p>Pour un e-mail, un canvas ou un PDF, importez plutôt une URI <code>data:</code>. Chaque logo est son propre module : un bundler ne garde que ce que vous importez.</p>
     <pre class="x" data-title="inline.ts" data-lang="js">import { brandGs25, bankVcb, bankHsbcMono } from "vnlogos/inline";
 import tcb from "vnlogos/inline/banks/tcb";</pre>
-    <div class="note">N'utilisez pas <code>import *</code> depuis <code>vnlogos/inline</code> : cela charge tous les fichiers de logos, logos tech compris, environ 63 Mo.</div>
+    <div class="note">N'utilisez pas <code>import *</code> depuis <code>vnlogos/inline</code> : cela charge tous les fichiers de logos, logos tech compris, environ 49 Mo.</div>
 
     <h2 id="react">Utilitaires React</h2>
     <p>Si vous préférez ne pas copier de composants, le paquet en a deux qui chargent les fichiers depuis un dossier. Copiez les fichiers une fois, puis faites pointer le provider vers ce dossier.</p>
     <pre class="x" data-title="Terminal">npx vnlogos copy public/logos</pre>
-    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BankLogo, LogoProvider } from "vnlogos/react";
+    <pre class="x" data-title="app.tsx" data-lang="js">import { BrandTile, BrandLogo, BankLogo, LogoProvider } from "vnlogos/react";
 
 &lt;LogoProvider baseUrl="/logos"&gt;
   &lt;BrandTile brand="highlands" size={44} /&gt;
+  &lt;BrandLogo brand="honda" height={24} /&gt;
   &lt;BankLogo bank="vcb" height={24} /&gt;
   &lt;BankLogo bank="hsbc" variant="mono" /&gt;
 &lt;/LogoProvider&gt;</pre>
@@ -258,19 +259,21 @@ import tcb from "vnlogos/inline/banks/tcb";</pre>
     <p>Les mêmes composants sont livrés pour Vue 3 et Svelte 5, avec les mêmes props. Ils chargent les fichiers depuis un dossier, comme ceux de React.</p>
     <pre class="x" data-title="main.ts" data-lang="js">import { vnlogos } from "vnlogos/vue";
 app.use(vnlogos, { baseUrl: "/logos" });</pre>
-    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
+    <pre class="x" data-title="App.vue" data-lang="js">import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo } from "vnlogos/vue";
 
 &lt;BrandTile brand="highlands" :size="44" /&gt;
+&lt;BrandLogo brand="honda" :height="24" /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" :size="32" /&gt;
 &lt;TechLogo tech="python" :size="32" /&gt;</pre>
     <pre class="x" data-title="+page.svelte" data-lang="js">&lt;script&gt;
-  import { BrandTile, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
+  import { BrandTile, BrandLogo, BankLogo, DishLogo, LineIcon, TechLogo, setLogoBaseUrl } from "vnlogos/svelte";
   setLogoBaseUrl("/logos"); // once, e.g. in +layout.svelte
 &lt;/script&gt;
 
 &lt;BrandTile brand="highlands" size={44} /&gt;
+&lt;BrandLogo brand="honda" height={24} /&gt;
 &lt;BankLogo bank="hsbc" variant="mono" color="#fff" /&gt;
 &lt;DishLogo dish="pho-bo" tile /&gt;
 &lt;LineIcon icon="khue-van-cac" size={32} /&gt;
@@ -296,7 +299,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.13.0")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")

@@ -1,7 +1,14 @@
 {
-  "_note": "The sponsor card's price and the launch offer, read by both the website (web/src/content/sponsor.ts) and the Worker (worker/sponsor.js), so the page and the payment always agree. `card.packs` is how many Di sản packs a sponsor picks on the manage page. `bank` is where VietQR payments go (every kind of order); the owner checks it and marks orders paid on /stats/orders/. `prefix` + 6 digits is the transfer note of a sponsor card.",
+  "_note": "The sponsor card's price and the launch offer, read by both the website (web/src/content/sponsor.ts) and the Worker (worker/sponsor.js), so the page and the payment always agree. `card.packs` is how many Di sản packs a sponsor picks on the manage page. `bank` is where VietQR payments go (every kind of order); the owner checks it and marks orders paid on /stats/orders/. `prefix` + 6 digits is the transfer note of a sponsor card. `gifts` are the five events where the card is a gift that opens on the site (web/src/components/gift/): each has a real price (`vnd`, and `usd` on Polar) and `days` while it runs. One with `from`/`to` runs on those days (inclusive, Vietnam time); one with `since` runs `run` days from the day the Worker first saw it happen: the repo reaching that many stars, or that version on npm (worker/gifts.js).",
   "card": { "vnd": 259000, "usd": 10, "days": 30, "slots": 10, "packs": 3 },
   "promo": { "code": "LAUNCH6", "from": "2026-12-03", "to": "2026-12-30", "months": 3, "days": 90 },
+  "gifts": [
+    { "id": "new-year", "code": "NEW27", "vnd": 189000, "usd": 7.3, "days": 37, "from": "2027-01-01", "to": "2027-01-07" },
+    { "id": "stars", "code": "STAR500", "vnd": 207000, "usd": 8, "days": 35, "since": { "stars": 500 }, "run": 7 },
+    { "id": "v1", "code": "SHIP10", "vnd": 233000, "usd": 9, "days": 45, "since": { "npm": "1.0.0" }, "run": 7 },
+    { "id": "black-friday", "code": "BLACK50", "vnd": 129000, "usd": 5, "days": 30, "from": "2027-11-22", "to": "2027-11-26" },
+    { "id": "birthday", "code": "ONE30", "vnd": 181000, "usd": 7, "days": 42, "from": "2027-11-29", "to": "2027-12-05" }
+  ],
   "bank": { "bin": "970432", "name": "VPBank", "account": "0369045498", "holder": "NGUYEN VAN RIN" },
   "prefix": "VNL"
 }

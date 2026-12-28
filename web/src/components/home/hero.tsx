@@ -48,7 +48,7 @@ export function Hero({ picks }: { picks: Picks }) {
         </p>
         <div className="mt-2 flex flex-wrap gap-3">
           <LibraryButton />
-          <InstallCopy className="bg-muted hover:bg-accent" />
+          <InstallCopy className="bg-muted hover:bg-accent" logos={picks.burst} />
         </div>
       </div>
       <LogoTable cols={picks.cols} total={t(`${total} logos and icons`, `${total} logo và icon`)} />

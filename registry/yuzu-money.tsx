@@ -1,0 +1,27 @@
+// Yuzu Money logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Inl1enUtbW9uZXkteXV6dUxvZ28iIHgxPSIxNzUuMzIiIHgyPSI1LjY2IiB5MT0iMjcuOCIgeTI9IjI3LjgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjNmJjZjEzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmRkNDQ3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiLz48ZyBmaWxsPSJ1cmwoI3l1enUtbW9uZXkteXV6dUxvZ28pIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMS4wOSAtMS41OClzY2FsZSg5LjI2NCkiPjxwYXRoIGQ9Ik0zMy41MyAxMy43YTYuMzUgNi4zNSAwIDAgMC05LjE3LS4wOGMtLjAyLjAzLS4zOS41LS4xIDEuMTlsNC4zMSAxMC40cy4zOS45My43NyAwbDQuMy0xMC4zNWMuMjctLjY5LS4xLTEuMTYtLjEtMS4xNiIvPjxwYXRoIGQ9Ik0yMi4wNyAxNC40M2E2LjM1IDYuMzUgMCAwIDAtNi41NSA2LjQyYzAgLjAzLjA4LjYyLjc3LjlsMTAuNDIgNC4zMnMuOTMuMzkuNTUtLjU1bC00LjMtMTAuMzVjLS4zLS42Ny0uOS0uNzQtLjktLjc0Ii8+PHBhdGggZD0iTTE0Ljc5IDIzLjI1YTYuMzMgNi4zMyAwIDAgMC0uMDggOS4xNWMuMDMuMDIuNS4zOSAxLjE5LjFsMTAuNDItNC4zcy45My0uMzkgMC0uNzdsLTEwLjM3LTQuM2ExLjIgMS4yIDAgMCAwLTEuMTYuMTIiLz48cGF0aCBkPSJNMTUuNTMgMzQuNjVhNi4zIDYuMyAwIDAgMCA2LjQyIDYuNTNjLjA0IDAgLjYzLS4wOC45MS0uNzdsNC4zMi0xMC40cy40LS45My0uNTQtLjU1bC0xMC4zOCA0LjI5Yy0uNjcuMy0uNzMuOS0uNzMuOSIvPjxwYXRoIGQ9Ik0yNC4zNSA0MS45YTYuMzUgNi4zNSAwIDAgMCA5LjE3LjA5Yy4wMi0uMDMuMzktLjUuMS0xLjE5bC00LjMxLTEwLjRzLS4zOC0uOTMtLjc3IDBsLTQuMyAxMC4zNWMtLjI3LjY5LjExIDEuMTUuMTEgMS4xNSIvPjxwYXRoIGQ9Ik0zNS43OCA0MS4xN2E2LjM1IDYuMzUgMCAwIDAgNi41NC02LjQxYzAtLjA0LS4wOC0uNjMtLjc3LS45MWwtMTAuNDItNC4zMXMtLjkzLS4zOS0uNTUuNTRsNC4zIDEwLjM2Yy4zLjY3LjkuNzMuOS43MyIvPjxwYXRoIGQ9Ik00My4wNSAzMi40YTYuMzMgNi4zMyAwIDAgMCAuMDgtOS4xNSAxLjIgMS4yIDAgMCAwLTEuMTktLjFsLTEwLjQyIDQuM3MtLjkzLjM4IDAgLjc3bDEwLjM3IDQuMjljLjY5LjI3IDEuMTYtLjExIDEuMTYtLjExIi8+PHBhdGggZD0iTTQyLjMyIDIwLjk2YTYuMyA2LjMgMCAwIDAtNi40My02LjUzYy0uMDQgMC0uNjMuMDgtLjkxLjc3bC00LjMyIDEwLjRzLS4zOS45My41NC41NGwxMC4zOC00LjI4Yy42Ny0uMy43NC0uOS43NC0uOSIvPjxwYXRoIGQ9Ik0zNi4yOCA0Ny45OGMuMzMuOS0uMTQgMS45LTEuMDYgMi4xN2EyMy4zIDIzLjMgMCAwIDEtMjYuNjQtMTEuMSAyMy4xOCAyMy4xOCAwIDAgMSAxNS45LTM0LjAzIDIzIDIzIDAgMCAxIDkuMTYuMDVjLjk0LjIgMS40OCAxLjE3IDEuMjEgMi4xYTEuODcgMS44NyAwIDAgMS0yLjE4IDEuMjZBMTkuOCAxOS44IDAgMCAwIDExIDE5LjQ3YTE5LjcgMTkuNyAwIDAgMCA2Ljg3IDI0LjcgMTkuOCAxOS44IDAgMCAwIDE2LjE1IDIuN2MuOTMtLjI1IDEuOTMuMiAyLjI2IDEuMTEiLz48L2c+PC9zdmc+Cg==";
+
+export type YuzuMoneyLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Yuzu Money, brand colour #FDD447. */
+export function YuzuMoneyLogo({ size = 48, alt = "Yuzu Money", style, ...props }: YuzuMoneyLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default YuzuMoneyLogo;

@@ -35,8 +35,9 @@ registerHooks({
 const root = new URL("../", import.meta.url);
 const offer = JSON.parse(readFileSync(new URL("web/src/content/sponsor-offer.json", root), "utf8"));
 const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
-const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
-const { default: worker, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
+const { sponsorRoutes, sponsorTerms } = await import(new URL("worker/sponsor.js", root));
+const { giftsCron } = await import(new URL("worker/gifts.js", root));
+const { default: worker, liveShape, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
 const { packSvgs, SVG_DIR } = await import(new URL("worker/svg-packs.js", root));
@@ -101,11 +102,12 @@ function fresh(extra = {}) {
     DB: d1(),
     ORDER_SECRET: SECRET,
     NOTIFY_EMAIL: "owner@example.com",
-    mails: [], uploads: [], visits: [], revenue: [], points: [],
+    mails: [], uploads: [], files: new Map(), visits: [], revenue: [], points: [],
     EMAIL: { send: async (m) => void env.mails.push(m) },
     ART: {
-      put: async (key, bytes, opts) => void env.uploads.push({ key, size: bytes.byteLength, opts }),
-      get: async (key) => (key.startsWith("premium/heritage/release/") ? { body: `zip:${key}`, size: 7 } : null),
+      put: async (key, bytes, opts) => { env.uploads.push({ key, size: bytes.byteLength, opts }); env.files.set(key, bytes); },
+      get: async (key) => (key.startsWith("premium/heritage/release/") ? { body: `zip:${key}`, size: 7 } : env.files.has(key) ? { body: env.files.get(key) } : null),
+      delete: async (key) => void env.files.delete(key),
     },
     ASSETS: { fetch: async (req) => new Response(new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? "file" : "none", { status: new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? 200 : 404 }) },
     ORDER_LIMIT: { limit: async () => ({ success: true }) },
@@ -206,6 +208,86 @@ test("order: the launch code works on its days only", { skip: !offer.promo }, as
   assert.equal((await newOrder(env, { promo: "NOPE" })).res.status, 400);
   mock.timers.setTime(Date.parse(`${offer.promo.to}T05:00:00Z`) + DAY);
   assert.equal((await newOrder(env, { promo: offer.promo.code })).res.status, 400, "the day after it ends");
+});
+
+// ---------- Gifts: a lower price and more days while an event runs ----------
+
+const dated = offer.gifts.filter((g) => g.from), sprung = offer.gifts.filter((g) => g.since);
+const noon = (day) => Date.parse(`${day}T05:00:00Z`);
+
+test("gifts: every one is cheaper than a card, runs at least as long, and has its own code", () => {
+  assert.equal(new Set([...offer.gifts.map((g) => g.code), offer.promo?.code]).size, offer.gifts.length + (offer.promo ? 1 : 0));
+  for (const g of offer.gifts) {
+    assert.ok(g.vnd < offer.card.vnd && g.usd < offer.card.usd && g.days >= offer.card.days, g.id);
+    assert.ok(Math.abs(g.vnd / offer.card.vnd - g.usd / offer.card.usd) < 0.02, `${g.id}: the same cut in both currencies`);
+    assert.ok(g.from ? g.from <= g.to : g.run > 0, g.id);
+  }
+});
+
+test("gifts: a dated one is announced and sets the price on its days only", async () => {
+  for (const g of dated) {
+    const env = fresh();
+    assert.deepEqual((await running(env)).gifts, [], "a quiet day");
+    for (const day of [g.from, g.to]) {
+      edge.clear();
+      mock.timers.setTime(noon(day));
+      assert.deepEqual((await running(env)).gifts, [{ id: g.id, from: g.from, to: g.to }]);
+      const { order } = await newOrder(env, { promo: ` ${g.code.toLowerCase()} ` });
+      assert.deepEqual([order.amount, order.days, order.promo], [g.vnd, g.days, g.code]);
+      assert.match(order.qr, new RegExp(`amount=${g.vnd}\\b`), "the QR asks for the lower price");
+      assert.equal(row(env, "orders", order.code).amount, g.vnd);
+      assert.equal((await newOrder(env)).order.amount, offer.card.vnd, "no code, no gift");
+    }
+    edge.clear();
+    mock.timers.setTime(noon(g.to) + DAY);
+    assert.equal((await newOrder(env, { promo: g.code })).res.status, 400, "the day after");
+    assert.deepEqual((await running(env)).gifts, []);
+  }
+});
+
+test("gifts: the 500th star and 1.0 on npm start theirs, once, from the day they are seen", async () => {
+  const env = fresh();
+  env.DB.raw.exec("DROP TABLE gift_days");
+  assert.deepEqual((await running(env)).gifts, [], "no table before the first cron run");
+  const [stars, v1] = sprung;
+  const npm = { up: false };
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { assert.equal(String(u), "https://registry.npmjs.org/vnlogos/1.0.0"); return npm.up ? Response.json({ version: "1.0.0" }) : new Response("", { status: 404 }); };
+  try {
+    assert.deepEqual(await giftsCron(env, async () => 499), []);
+    assert.equal((await newOrder(env, { promo: stars.code })).res.status, 400, "not yet");
+    assert.deepEqual(await giftsCron(env, async () => 500), [stars.id]);
+    edge.clear();
+    assert.deepEqual((await running(env)).gifts, [{ id: stars.id, from: vnDay(), to: vnDay(Date.now() + 6 * DAY) }]);
+    const { order } = await newOrder(env, { promo: stars.code });
+    assert.deepEqual([order.amount, order.days], [stars.vnd, stars.days]);
+    const first = vnDay();
+    mock.timers.setTime(Date.now() + 2 * DAY);
+    npm.up = true;
+    assert.deepEqual(await giftsCron(env, async () => 480), [v1.id], "a star taken back changes nothing");
+    edge.clear();
+    assert.deepEqual((await running(env)).gifts.map((g) => [g.id, g.from]), [[stars.id, first], [v1.id, vnDay()]], "both, the lower price first");
+    assert.deepEqual(await giftsCron(env, async () => { throw new Error("asked again"); }), [], "nothing left to look for");
+    mock.timers.setTime(Date.now() + 5 * DAY);
+    assert.equal((await newOrder(env, { promo: stars.code })).res.status, 400, "seven days, then over");
+    assert.equal((await newOrder(env, { promo: v1.code })).order.amount, v1.vnd);
+  } finally { globalThis.fetch = real; }
+});
+
+test("gifts: unpaid for 72 hours the order ends, and a transfer already sent still gets what was ordered", async () => {
+  const env = fresh();
+  const g = dated[0];
+  mock.timers.setTime(noon(g.to));
+  const { order } = await newOrder(env, { promo: g.code });
+  const terms = () => sponsorTerms(row(env, "orders", order.code));
+  assert.equal(terms().ended, false);
+  assert.ok(terms().promoUntil);
+  mock.timers.setTime(Date.now() + 73 * 3600e3);
+  assert.deepEqual([terms().ended, terms().lapsed, terms().days, terms().promo], [true, false, g.days, g.code]);
+  assert.deepEqual(after(await pay(env, order)), ["ok"], "nothing lapsed");
+  const o = row(env, "orders", order.code);
+  assert.deepEqual([o.status, o.paid, o.days, o.promo], ["paid", g.vnd, g.days, g.code]);
+  assert.equal(env.revenue.at(-1).amount, g.vnd);
 });
 
 test("status: only for the holder of the token", async () => {
@@ -952,8 +1034,13 @@ test("/stats/orders/: behind the sign-in; every kind of order with its buyer as 
   assert.equal(by.get(h.code).link, `/order/?code=${h.code}&t=${h.token}`, "a link to the buyer's order page");
   assert.equal(by.get(card.code).token, undefined, "the token only inside the link");
 
+  const since = async (stamp) => (await w(env, `/stats/orders/api?since=${encodeURIComponent(stamp)}`)).json();
+  assert.deepEqual(await since(data.stamp), { same: true }, "nothing new: no list");
+  assert.equal((await since("0.0.")).orders.length, 3);
+
   const bulk = await (await w(env, "/stats/orders/api", json([h.code, drawing.code.toLowerCase(), h.code]))).json();
   assert.deepEqual(bulk.results.map((r) => [r.code, r.ok]), [[h.code, true], [drawing.code, true]], "codes deduplicated, case ignored");
+  assert.equal((await since(data.stamp)).orders.filter((o) => o.status === "paid").length, 2, "a payment moves the stamp");
   assert.equal((await (await w(env, `/api/heritage/status?code=${h.code}&t=${h.token}`)).json()).status, "paid", "the Di sản page shows its downloads");
   assert.deepEqual((await (await w(env, "/stats/orders/api", json([h.code]))).json()).results, [{ code: h.code, ok: false, notes: [] }]);
 
@@ -968,11 +1055,43 @@ test("/stats/orders/: behind the sign-in; every kind of order with its buyer as 
   assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "null", "sec-fetch-site": "cross-site", "content-type": "application/json" }))).status, 403);
   assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: SITE, "content-type": "application/x-www-form-urlencoded" }))).status, 415, "JSON only");
   assert.equal(row(env, "orders", card.code).status, "pending");
-  for (const body of [{ action: "delete", codes: [card.code] }, { action: "paid", codes: [] }, { action: "paid", codes: ["DROP TABLE"] }, { action: "paid", codes: Array.from({ length: 51 }, (_, i) => `VNL${String(i).padStart(6, "0")}`) }]) {
+  for (const body of [{ action: "refund", codes: [card.code] }, { action: "delete", codes: [] }, { action: "paid", codes: [] }, { action: "paid", codes: ["DROP TABLE"] }, { action: "paid", codes: Array.from({ length: 51 }, (_, i) => `VNL${String(i).padStart(6, "0")}`) }]) {
     assert.equal((await w(env, "/stats/orders/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(body) })).status, 400, JSON.stringify(body).slice(0, 60));
   }
   assert.equal((await w(env, "/stats/orders/api", json([card.code], { origin: "null", "sec-fetch-site": "same-origin", "content-type": "application/json" }))).status, 200, "the page's own call, under no-referrer");
   assert.equal(row(env, "orders", card.code).status, "paid");
+}));
+
+test("/stats/orders/: what each order holds; an unpaid order can be removed, a paid one never", () => opened(async () => {
+  const env = fresh({ STATS_DEV: "1" });
+  const send = async (action, codes, headers = {}) => {
+    const res = await worker.fetch(new Request(`${SITE}/stats/orders/api`, { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...headers }, body: JSON.stringify({ action, codes }) }), env, { waitUntil() {} });
+    return { status: res.status, results: (await res.json()).results };
+  };
+  const all = async () => new Map((await (await hit(env, "/stats/orders/api")).json()).orders.map((o) => [o.code, o]));
+  const left = (table, code) => env.DB.raw.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE code = ?`).get(code).n;
+
+  const { order: card } = await newOrder(env);
+  const { order: drawing } = await commissionOrder(env);
+  const packs = async () => (await hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ items: [{ tier: "personal", edition: "hue" }, { tier: "personal", edition: "ha-noi" }], lang: "vi", ...BUYER }) })).json();
+  const kept = await packs(), gone = await packs();
+
+  const seen = await all();
+  assert.deepEqual([seen.get(card.code).days, seen.get(card.code).promo, seen.get(card.code).account, seen.get(card.code).checkout], [offer.card.days, null, false, null]);
+  assert.equal(seen.get(gone.code).items.length, 2, "one line per province");
+  assert.equal(seen.get(gone.code).items.reduce((n, i) => n + i.price, 0), gone.amount);
+  assert.ok(seen.get(gone.code).items.every((i) => i.name && !/^[a-z-]+$/.test(i.name)), "names, not ids");
+
+  assert.equal((await send("delete", [gone.code], { origin: "https://evil.example" })).status, 403);
+  assert.equal(left("orders", gone.code), 1);
+
+  await send("paid", [kept.code]);
+  const r = await send("delete", [gone.code, drawing.code, kept.code, "VNL000000"]);
+  assert.deepEqual(r.results.map((x) => [x.code, x.ok]), [[gone.code, true], [drawing.code, true], [kept.code, false], ["VNL000000", false]]);
+  for (const t of ["orders", "heritage_orders", "heritage_items"]) assert.equal(left(t, gone.code), 0, t);
+  for (const t of ["orders", "commissions"]) assert.equal(left(t, drawing.code), 0, t);
+  assert.deepEqual([left("orders", kept.code), left("heritage_orders", kept.code), left("heritage_items", kept.code)], [1, 1, 2], "a paid order keeps every part");
+  assert.deepEqual([...(await all()).keys()].sort(), [card.code, kept.code].sort());
 }));
 
 // ---------- /api/order: the order page, for every kind (worker/receipt.js) ----------
@@ -997,7 +1116,7 @@ test("/api/order: one view of any order for its token holder, from checkout to r
   assert.deepEqual(c.body.buyer, { name: BUYER.name, email: "m••@example.com" }, "the email half hidden");
   assert.ok(!JSON.stringify(c.body).includes(BUYER.email));
   assert.equal(c.body.token, undefined);
-  assert.deepEqual(c.body.sponsor, { days: offer.card.days, promo: null, lapsed: false, promoUntil: null, renews: null, card: null });
+  assert.deepEqual(c.body.sponsor, { days: offer.card.days, promo: null, lapsed: false, ended: false, promoUntil: null, renews: null, card: null });
 
   const d = (await get(drawing)).body;
   assert.equal(d.kind, "commission");
@@ -1068,6 +1187,19 @@ function hook(env, data, { type = "order.paid", at = Math.floor(Date.now() / 100
 }
 const paidOnPolar = (order, over = {}) => ({ checkout_id: CHECKOUT, product_id: "prod-heritage", currency: "vnd", total_amount: order.amount, metadata: { code: order.code }, ...over });
 const viewOf = async (env, o, more = "") => (await full(env, `/api/order?code=${o.code}&t=${o.token}${more}`)).json();
+
+test("polar: a gift is charged at its own price in both currencies, and not at all once it has ended", () => withPolar(async ({ calls }) => {
+  const env = fresh({ ...POLAR, POLAR_PRODUCT_SPONSOR: "prod-sponsor" });
+  const g = dated[0];
+  mock.timers.setTime(noon(g.from));
+  const { order } = await newOrder(env, { promo: g.code });
+  const go = () => full(env, "/api/order/polar", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ code: order.code, t: order.token }) });
+  assert.equal((await go()).status, 200);
+  assert.deepEqual(calls.at(-1).body.prices["prod-sponsor"].map((p) => [p.price_currency, p.price_amount]), [["vnd", g.vnd], ["usd", Math.round(g.usd * 100)]]);
+  mock.timers.setTime(Date.now() + 73 * 3600e3);
+  const late = await go();
+  assert.deepEqual([late.status, (await late.json()).error], [409, "ended"]);
+}));
 
 test("polar: closed until its token and the kind's product are set", async () => {
   const off = fresh();
@@ -1426,6 +1558,16 @@ test("/stats/match/: the owner's view, behind the /stats/ sign-in", async () => 
   assert.equal(mine.month_matched, 1);
   assert.equal(data.keys.find((x) => x.id === "").today, 1, "calls without a key are shown too");
 
+  const stamp = /<body data-stamp="([^"]+)">/.exec(text)[1];
+  const again = () => api(env, `/stats/match/?since=${encodeURIComponent(stamp)}`);
+  assert.equal((await again()).status, 204, "no call since: nothing to send");
+  await api(env, "/api/match?q=quan%20moi%20mo");
+  const moved = await again();
+  assert.equal(moved.status, 200);
+  assert.match(await moved.text(), /<tr data-k="quan moi mo">/);
+  env.DB.raw.prepare("DELETE FROM match_misses WHERE text = 'quan moi mo'").run();
+  new Function(/<script>([\s\S]*?)<\/script>/.exec(text)[1]); // the page's own script parses
+
   const form = (body, origin = SITE) => api(env, "/stats/match/", { method: "POST", headers: { origin }, body: new URLSearchParams(body) });
   assert.equal((await form({ action: "forget", text: "lau de 404" }, "https://evil.example")).status, 403);
   const posted = (fetchSite) => api(env, "/stats/match/", { method: "POST", headers: { origin: "null", "sec-fetch-site": fetchSite }, body: new URLSearchParams({ action: "forget", text: "nothing" }) });
@@ -1445,6 +1587,7 @@ test("/stats: locked until signed in with the right name and password", async ()
   assert.equal(away.status, 303);
   assert.equal(away.headers.get("location"), `${SITE}/stats/login/`);
   assert.equal((await hit(env, "/stats/api")).status, 401);
+  assert.equal((await hit(env, "/stats/api/live")).status, 401);
   assert.equal((await hit(env, "/stats/login/")).status, 200);
 
   const wrong = await form("rin", "wrong");
@@ -1466,6 +1609,49 @@ test("/stats: locked until signed in with the right name and password", async ()
   env.STATS_PASSWORD = "new password";
   mock.timers.setTime(QUIET);
   assert.equal((await hit(env, "/stats/", { headers: { cookie: session } })).status, 303, "a new password signs everyone out");
+});
+
+test("/stats/api/live: the last hour by minute, its newest events and its tops", () => {
+  const now = Date.parse("2026-12-25T07:30:10Z");
+  const row = (t, a, x = {}) => ({ t: `2026-12-25 ${t}`, a, id: "", p: "/", r: "", c: "VN", n: 1, ...x });
+  const live = liveShape([
+    row("07:30:05", "view", { p: "/icons/", r: "github.com", n: "2" }),
+    row("07:30:01", "download", { id: "momo", p: "/logo/momo/" }),
+    row("07:29:59", "view", { c: "" }),
+    row("06:31:00", "view", { p: "/icons/", c: "JP" }),
+    row("06:30:59", "view", { p: "/docs/" }),
+  ], [
+    { d: "2026-12-23 00:00:00", a: "view", n: 9 }, { d: "2026-12-24 00:00:00", a: "view", n: "7" }, { d: "2026-12-25 00:00:00", a: "download", n: 1 },
+  ], now);
+  assert.equal(live.minutes.length, 60);
+  assert.deepEqual([live.minutes[59], live.minutes[58], live.minutes[0]], [{ view: 2, act: 1 }, { view: 1, act: 0 }, { view: 1, act: 0 }], "sampled rows count for all they stand for; the 61st minute is out");
+  assert.deepEqual(live.pages, [{ k: "/icons/", n: 3 }, { k: "/", n: 1 }], "views only");
+  assert.deepEqual(live.refs, [{ k: "github.com", n: 2 }]);
+  assert.deepEqual(live.countries.map((x) => x.k), ["VN", "?", "JP"]);
+  assert.deepEqual(live.feed[1], { t: "2026-12-25T07:30:01.000Z", a: "download", id: "momo", p: "/logo/momo/", r: "", c: "VN" });
+  assert.deepEqual(live.days, [{ d: "2026-12-24", a: "view", n: 7 }, { d: "2026-12-25", a: "download", n: 1 }], "48 hours back cuts the first day short, so it is dropped");
+
+  const many = Array.from({ length: 40 }, (_, i) => row("07:29:00", "view", { p: `/p${i}/` }));
+  assert.equal(liveShape(many, [], now).feed.length, 14);
+  assert.equal(liveShape(many, [], now).pages.length, 10);
+});
+
+test("/stats/api/live: a failing source is a 502 with its reason", async () => {
+  const env = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw", CF_ACCOUNT_ID: "acc", CF_API_TOKEN: "tok" });
+  const signIn = await hit(env, "/stats/login", { method: "POST", body: new URLSearchParams({ username: "rin", password: "pw" }) });
+  const headers = { cookie: signIn.headers.get("set-cookie").split(";")[0] };
+  const real = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => new Response("too many", { status: 429 });
+    const bad = await hit(env, "/stats/api/live", { headers });
+    assert.equal(bad.status, 502);
+    assert.match((await bad.json()).error, /Analytics Engine 429/);
+    globalThis.fetch = async () => Response.json({ data: [] });
+    const quiet = await hit(env, "/stats/api/live", { headers });
+    assert.equal(quiet.status, 200);
+    assert.match(quiet.headers.get("cache-control"), /no-store/);
+    assert.deepEqual((await quiet.json()).feed, []);
+  } finally { globalThis.fetch = real; }
 });
 
 test("/stats: the rate limit and a Worker with no password set", async () => {
@@ -2433,7 +2619,7 @@ test("auth: Google sign-in checks state, PKCE and the id token, and keeps only a
   assert.match(rawCookie(cb, "vn_oauth"), /Max-Age=0/, "the one-time cookie goes");
 
   const me = await meOf(env, sid);
-  assert.deepEqual(me.user, { name: "Trần Linh", email: "linh@example.com", identities: [{ provider: "google", email: "linh@example.com", login: "" }] });
+  assert.deepEqual(me.user, { name: "Trần Linh", email: "linh@example.com", identities: [{ provider: "google", email: "linh@example.com", login: "" }], avatar: null });
   const rows = env.DB.raw.prepare("SELECT hash FROM sessions").all();
   assert.equal(rows.length, 1);
   assert.notEqual(rows[0].hash, sid, "only the hash is stored");
@@ -2634,6 +2820,58 @@ test("account: orders made signed in are kept in the account; owned provinces ca
   assert.equal((await hit(env, `/api/heritage/zip?e=${d}`, { headers: as(sid) })).status, 200);
 });
 
+test("account: the picture is a Winkfold avatar or a photo only its owner gets, and goes with the account", async () => {
+  const env = fresh({ ...AUTH });
+  const { sid } = await signIn(env, "google");
+  const other = await signIn(env, "github", { person: () => ({ user: { id: 7, login: "someone" }, emails: [{ email: "someone@example.com", primary: true, verified: true }] }) });
+  const put = (body, type = "application/json", headers = {}) => hit(env, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, cookie: `vn_sid=${sid}`, "content-type": type, ...headers }, body: type === "application/json" ? JSON.stringify(body) : body });
+  const get = (s) => hit(env, "/api/account/avatar", { headers: s ? { cookie: `vn_sid=${s}` } : {} });
+  const mine = async () => (await meOf(env, sid)).user.avatar;
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  assert.equal(await mine(), null, "initials until something is chosen");
+
+  assert.deepEqual(await (await put({ winkfold: "doodles/side-eye" })).json(), { avatar: { kind: "winkfold", id: "doodles/side-eye" } });
+  assert.deepEqual(await mine(), { kind: "winkfold", id: "doodles/side-eye" });
+  for (const bad of ["nope/side-eye", "doodles/", "doodles/../x", "doodles/<svg>", `doodles/${"a".repeat(80)}`, 7, null]) assert.equal((await put({ winkfold: bad })).status, 400, String(bad));
+
+  assert.equal((await put("<svg/>", "image/jpeg")).status, 415, "the bytes decide, not the type it claims");
+  assert.equal((await put(new Uint8Array(300_001).fill(0xff), "image/jpeg")).status, 413);
+  assert.equal((await put(jpeg, "image/jpeg", { origin: "https://evil.example" })).status, 403);
+  assert.equal((await put(jpeg, "image/jpeg", { cookie: "" })).status, 401);
+  assert.equal(env.files.size, 0);
+  assert.equal((await mine()).kind, "winkfold", "a refused photo changes nothing");
+
+  assert.equal((await put(jpeg, "image/jpeg")).status, 200);
+  const a = await mine();
+  assert.equal(a.kind, "photo");
+  assert.match(a.src, /^\/api\/account\/avatar\?v=[0-9a-z]+$/);
+  const got = await get(sid);
+  assert.equal(got.headers.get("content-type"), "image/jpeg");
+  assert.match(got.headers.get("cache-control"), /^private/);
+  assert.deepEqual(new Uint8Array(await got.arrayBuffer()), jpeg);
+  assert.equal((await get(other.sid)).status, 404, "nobody else's session opens it");
+  assert.equal((await get()).status, 401);
+
+  assert.deepEqual(await (await put({ winkfold: "" })).json(), { avatar: null });
+  assert.equal(env.files.size, 0, "a photo no longer shown is not kept");
+  await put(jpeg, "image/jpeg");
+  assert.equal(env.files.size, 1);
+  const limited = { ...env, AUTH_LIMIT: { limit: async () => ({ success: false }) } };
+  assert.equal((await hit(limited, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, cookie: `vn_sid=${sid}` }, body: "{}" })).status, 429);
+  assert.equal((await hit(env, "/api/account", { method: "DELETE", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${sid}` }, body: JSON.stringify({ confirm: true }) })).status, 200);
+  assert.equal(env.files.size, 0, "deleting the account deletes the photo");
+});
+
+test("account: before the avatar migration has run, signing in works and shows the initials; after it, a picture is kept", async () => {
+  const env = fresh({ ...AUTH });
+  env.DB.raw.exec("ALTER TABLE users DROP COLUMN avatar");
+  const { sid } = await signIn(env, "google");
+  assert.equal((await meOf(env, sid)).user.avatar, null);
+  env.DB.raw.exec(readFileSync(new URL("worker/migrations/2026-12-avatar.sql", root), "utf8"));
+  assert.equal((await hit(env, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${sid}` }, body: JSON.stringify({ winkfold: "pixels/beret" }) })).status, 200);
+  assert.deepEqual((await meOf(env, sid)).user.avatar, { kind: "winkfold", id: "pixels/beret" });
+});
+
 test("account: an order made before signing in is claimed by its link, or by the verified email when asked", async () => {
   const env = fresh({ ...AUTH, STATS_DEV: "1" });
   const make = (email) => hit(env, "/api/heritage/order", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ items: [{ tier: "personal", edition: pro.editions[0].id }], lang: "vi", name: "Linh", email }) });
@@ -2804,6 +3042,7 @@ test("/stats/sites/: behind the sign-in; the cron reads the /_ref/ counts, GitHu
   const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
   assert.equal((await w(locked, "/stats/sites/")).status, 303);
   assert.equal((await w(locked, "/stats/sites/api")).status, 401);
+  assert.equal((await w(locked, "/stats/sites/api/live")).status, 401);
 
   const row = (host, page, file, cc, n) => ({ host, page, file, cc, n: String(n) });
   const pages = {
@@ -2817,6 +3056,7 @@ test("/stats/sites/: behind the sign-in; the cron reads the /_ref/ counts, GitHu
     seen.push({ u, headers: init.headers || {} });
     if (u.endsWith("/analytics_engine/sql")) {
       assert.match(String(init.body), /FROM vnlogos_refs/);
+      if (/index1 AS k/.test(init.body)) return Response.json({ data: [{ k: "example.com", file: "/logos/brands/momo.png", n: "12", t: 1899349200 }, { k: "example.com", file: "/logos/banks/vcb.png", n: "3", t: "1899349260" }, { k: "new.example", file: "/logos/brands/grab.png", n: 1, t: 1899349300 }] });
       return Response.json({ data: [row("example.com", "/pay/", "/logos/brands/momo.png", "VN", 6), row("www.example.com", "/", "/logos/brands/momo.png", "VN", 3),
         row("www.example.com", "/", "/logos/brands/momo.png", "SG", 1), row("localhost", "/", "/logos/brands/momo.png", "VN", 50), row("vnlogos.com", "/", "/logos/brands/momo.png", "VN", 80),
         row("10.0.0.1", "/", "/logos/brands/momo.png", "VN", 3), row("github.com", "/someone/readme-repo/blob/main/README.md", "/logos/banks/vcb.png", "VN", 2)] });
@@ -2861,6 +3101,13 @@ test("/stats/sites/: behind the sign-in; the cron reads the /_ref/ counts, GitHu
     assert.equal(app.stars, 4);
     assert.equal(by["app.example.org"].repo, "github:someone/app", "a repository's homepage becomes a site, linked back");
     assert.deepEqual(by["github:someone/readme-repo"].sources, ["embed"], "a README on github.com that shows a logo");
+
+    const live = await (await w(env, "/stats/sites/api/live")).json();
+    assert.deepEqual(live.sites, [
+      { key: "new.example", n: 1, t: 1899349300, files: ["/logos/brands/grab.png"] },
+      { key: "example.com", n: 15, t: 1899349260, files: ["/logos/brands/momo.png", "/logos/banks/vcb.png"] },
+    ], "a site's files added up, the newest fetch first");
+    assert.ok(r.stamp && live.stamp === r.stamp, "the same cron run");
 
     const act = (body) => w(env, "/stats/sites/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify(body) });
     assert.equal((await (await act({ action: "hide", key: "example.com" })).json()).site.hidden, true);
@@ -2941,14 +3188,16 @@ test("/r/<name>.json: a registry item from its shard, the same bytes as the file
 });
 
 test("/logos/tech/<file>.svg: older links go on to where the file is now", async () => {
-  const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));
+  const { TECH_CDN, TECH_GONE } = await import(new URL("worker/tech-files.js", root));
   const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
   assert.equal(TECH_CDN, `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}/logos/tech/`);
   const local = new Set(["/svg/tech/new-logo.svg"]);
+  let lists = 0;
   const env = fresh({
     ASSETS: {
       fetch: async (req) => {
         const p = new URL(req.url).pathname;
+        if (p === TECH_GONE) { lists++; return new Response('["old-logo.svg","old-logo-dark.svg"]'); }
         if (p === "/logos/tech/youtube.svg") return new Response(null, { status: 301, headers: { location: "/logos/brands/youtube.png" } });
         return local.has(p) ? new Response("<svg/>") : new Response("404 page", { status: 404 });
       },
@@ -2966,6 +3215,38 @@ test("/logos/tech/<file>.svg: older links go on to where the file is now", async
   assert.equal(moved.status, 301, "the assets' own redirects come first");
   assert.equal(moved.headers.get("location"), "/logos/brands/youtube.png");
   assert.equal((await get("/logos/tech/a/b.svg")).status, 404, "one file name only");
+
+  const gone = await get("/logos/tech/old-logo.svg");
+  assert.equal(gone.status, 404, "one removed since the release is not sent to jsDelivr, which still has it");
+  assert.equal(gone.headers.get("location"), null);
+  assert.equal(await gone.text(), "404 page", "the site's own 404 page");
+  assert.equal((await get("/logos/tech/old-logo-dark.svg", "HEAD")).status, 404);
+  assert.equal((await get("/_ref/logos/tech/old-logo.svg")).status, 404, "nor for a page on another site");
+  assert.equal(lists, 1, "the list is read once");
+  for (const [what, res] of Object.entries({ react, fresh_, moved, gone })) assert.equal(res.headers.get("access-control-allow-origin"), "*", `${what}: a fetch from another site may follow it`);
+
+  const bare = fresh({ ASSETS: { fetch: async () => new Response("404 page", { status: 404 }) } });
+  const without = await worker.fetch(new Request(`${SITE}/logos/tech/old-logo.svg`), bare, { waitUntil() {} });
+  assert.equal(without.headers.get("location"), `${TECH_CDN}old-logo.svg`, "a site built without the list still answers");
+});
+
+test("the list of removed tech logos is written where the Worker reads it", async () => {
+  const { TECH_GONE } = await import(new URL("worker/tech-files.js", root));
+  assert.ok(readFileSync(new URL("scripts/web-assets.mjs", root), "utf8").includes(`join(pub, "${TECH_GONE.slice(1)}")`));
+});
+
+test("techAsset: a tech logo removed since the release is a 404, not jsDelivr's copy", async () => {
+  const { techAsset, TECH_CDN, TECH_GONE } = await import(new URL("worker/tech-files.js", root));
+  const env = { ASSETS: { fetch: async (req) => (new URL(req.url).pathname === TECH_GONE ? new Response('["old-logo.svg"]') : new Response("none", { status: 404 })) } };
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { asked.push(String(u)); return new Response("<svg/>"); };
+  try {
+    assert.equal((await techAsset(env, SITE, "old-logo.svg")).status, 404);
+    assert.deepEqual(asked, []);
+    assert.equal((await techAsset(env, SITE, "react.svg")).status, 200);
+    assert.deepEqual(asked, [`${TECH_CDN}react.svg`]);
+  } finally { globalThis.fetch = real; }
 });
 
 test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", async () => {
@@ -2980,6 +3261,35 @@ test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", 
     const res = await strip(env, "?l=vcb,visa");
     assert.equal(res.status, 200);
     assert.deepEqual(asked, [`${TECH_CDN}visa.svg`]);
+  } finally { globalThis.fetch = real; }
+});
+
+test("/strip.svg and sponsor logos: a tile the assets send on to jsDelivr is read there, and no other host is", async () => {
+  const { siteAsset } = await import(new URL("worker/tech-files.js", root));
+  const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+  const cdn = `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}`;
+  const moved = { "/logos/brands/momo.png": `${cdn}/logos/brands/momo.png`, "/logos/banks/old.png": "/logos/banks/vcb.svg", "/logos/brands/evil.png": "https://evil.example/x.png", "/logos/banks/loop.png": "/logos/banks/loop.png" };
+  const env = logoFiles(fresh());
+  const files = env.ASSETS.fetch;
+  env.ASSETS = {
+    fetch: async (req) => {
+      const to = moved[new URL(req.url).pathname];
+      // Followed on the binding itself, the jsDelivr address would be looked up among the site's files.
+      if (to) return req.redirect === "manual" ? new Response(null, { status: 302, headers: { location: to } }) : new Response("none", { status: 404 });
+      return files(req);
+    },
+  };
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { asked.push(String(u)); return new Response(readFileSync(new URL("logos/brands/momo.png", root))); };
+  try {
+    const res = await strip(env, "?l=vcb,momo");
+    assert.equal(res.status, 200);
+    assert.deepEqual(asked, [`${cdn}/logos/brands/momo.png`]);
+    assert.ok((await siteAsset(env, `${SITE}/logos/banks/old.png`)).ok, "a redirect within the site is followed");
+    assert.equal((await siteAsset(env, `${SITE}/logos/brands/evil.png`)).status, 404);
+    assert.equal((await siteAsset(env, `${SITE}/logos/banks/loop.png`)).status, 404);
+    assert.equal(asked.length, 1);
   } finally { globalThis.fetch = real; }
 });
 
@@ -3021,7 +3331,7 @@ test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the fil
 
 test("/svg/{banks,brands}/<id>.svg: from its pack, for the site and for other sites", async () => {
   const svg = (id) => new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg"><title>${id} ở Việt Nam</title></svg>`);
-  const files = [...Array.from({ length: 200 }, (_, i) => `brands/logo-${i}`), "brands/7-eleven", "banks/vcb", "banks/vcb-mono"].map((n) => [n, svg(n)]);
+  const files = [...Array.from({ length: 200 }, (_, i) => `brands/logo-${i}`), "brands/7-eleven", "brands/honda-wordmark", "banks/vcb", "banks/vcb-mono"].map((n) => [n, svg(n)]);
   const packs = packSvgs(files);
   assert.ok(packs.size <= 32);
   const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));

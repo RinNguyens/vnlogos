@@ -29,6 +29,8 @@ class _BrandOptional(TypedDict, total=False):
     notWith: list[str]
     website: str
     verified: Verified
+    wordmark: LogoFile
+    """The full logo with the name in it, an SVG for light backgrounds. Missing when there is none."""
 
 
 # "global" is a Python keyword, so the key is declared the functional way: brand.get("global").

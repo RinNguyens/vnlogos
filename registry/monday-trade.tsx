@@ -1,0 +1,27 @@
+// Monday Trade logo, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwLjM1MyAwLjYxNSAxNS4xOTIgMTQuMTU0Ij48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTYuMzg5OSAxLjcyNzU0QzYuOTQ1NTMgMS43Mjc1NCA3LjM5NiAyLjE4MDE3IDcuMzk2IDIuNzM4NTNWMy43NDk1MkM3LjM5NiA0LjMwNzg3IDYuOTQ1NTMgNC43NjA1MSA2LjM4OTkgNC43NjA1MUM1LjgzNDI0IDQuNzYwNTEgNS4zODM3OSA0LjMwNzg3IDUuMzgzNzkgMy43NDk1MlYyLjczODUzQzUuMzgzNzkgMi4xODAxNyA1LjgzNDI0IDEuNzI3NTQgNi4zODk5IDEuNzI3NTRaIiBmaWxsPSIjQjY4QUZGIi8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik05LjQwNzQzIDQuMjU1MTNDOC44NTE3NyA0LjI1NTEzIDguNDAxMzcgMy44MDI1IDguNDAxMzcgMy4yNDQxNVYyLjIzMzE1QzguNDAxMzcgMS42NzQ4IDguODUxNzcgMS4yMjIxNyA5LjQwNzQzIDEuMjIyMTdDOS45NjMxIDEuMjIyMTcgMTAuNDEzNiAxLjY3NDggMTAuNDEzNiAyLjIzMzE1VjMuMjQ0MTVDMTAuNDEzNiAzLjgwMjUgOS45NjMxIDQuMjU1MTMgOS40MDc0MyA0LjI1NTEzWiIgZmlsbD0iI0I2OEFGRiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTIuNDI2MSAwLjYxNTIzNEMxMi45ODE3IDAuNjE1MjM0IDEzLjQzMjEgMS4wNjc4NyAxMy40MzIxIDEuNjI2MjJWMy44NTA0QzEzLjQzMjEgNC40MDg3NSAxMi45ODE3IDQuODYxMzkgMTIuNDI2MSA0Ljg2MTM5QzExLjg3MDQgNC44NjEzOSAxMS40MTk5IDQuNDA4NzUgMTEuNDE5OSAzLjg1MDRWMS42MjYyMkMxMS40MTk5IDEuMDY3ODcgMTEuODcwNCAwLjYxNTIzNCAxMi40MjYxIDAuNjE1MjM0WiIgZmlsbD0iI0I2OEFGRiIvPjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMy4zNzA4NSA1LjY3MDQxQzEuNzAzODggNS42NzA0MSAwLjM1MjUzOSA3LjAyODM0IDAuMzUyNTM5IDguNzAzMzRDMC4zNTI1MzkgMTAuMzc4NCAxLjcwMzg4IDExLjczNjMgMy4zNzA4NSAxMS43MzYzSDMuNjI4NDdDNC4yNDk5OSAxMy41MDMzIDUuOTI3MDMgMTQuNzY5MyA3Ljg5ODMzIDE0Ljc2OTNIMTEuMDE3M0MxMy41MTc3IDE0Ljc2OTMgMTUuNTQ0NyAxMi43MzI1IDE1LjU0NDcgMTAuMjE5OVY2LjY4MTQxQzE1LjU0NDcgNi4xMjMwNCAxNS4wOTQzIDUuNjcwNDEgMTQuNTM4NiA1LjY3MDQxSDMuMzcwODVaTTMuMzcwODUgNy42OTI0MUMyLjgxNTE5IDcuNjkyNDEgMi4zNjQ3NSA4LjE0NTAxIDIuMzY0NzUgOC43MDMzNEMyLjM2NDc1IDkuMjYxNzQgMi44MTUxOSA5LjcxNDM0IDMuMzcwODUgOS43MTQzNFY3LjY5MjQxWk01LjM4MzA1IDEwLjIxOTlWNy42OTI0MUgxMy41MzI1VjEwLjIxOTlDMTMuNTMyNSAxMS42MTU3IDEyLjQwNjQgMTIuNzQ3MyAxMS4wMTczIDEyLjc0NzNINy44OTgzM0M2LjUwOTE3IDEyLjc0NzMgNS4zODMwNSAxMS42MTU3IDUuMzgzMDUgMTAuMjE5OVoiIGZpbGw9IiNCNjhBRkYiLz48L3N2Zz4=";
+
+export type MondayTradeLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
+  /** Side in px. */
+  size?: number;
+};
+
+/** Monday Trade, brand colour #B68AFF. */
+export function MondayTradeLogo({ size = 48, alt = "Monday Trade", style, ...props }: MondayTradeLogoProps) {
+  return (
+    <img
+      src={icon}
+      width={size}
+      height={size}
+      alt={alt}
+      draggable={false}
+      style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default MondayTradeLogo;

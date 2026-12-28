@@ -63,7 +63,8 @@ Dictionary keys match the shared catalog, including `notWith` and `provinceName`
 typed: `Brand`, `Bank`, `Dish`, `Line`, `Tech`, `TechCategory` and `LogoFile` are `TypedDict`s, so editors and type checkers
 know the keys. Bank variants are `color`, `mono` and `round`, with `color` as the fallback. Dish variants are
 `icon` and `seal`, with `icon` as the fallback. Tech variants are `icon`, `mono`, `dark` and
-`round`, with `icon` as the fallback. Brands and line icons have one file each.
+`round`, with `icon` as the fallback. Brands have the tile, and `wordmark` (the full
+logo with the name) when there is one, with the tile as the fallback. Line icons have one file each.
 
 Merchant matching ignores case and Vietnamese accents. It checks whole words, picks the earliest match,
 and breaks ties with the longest alias. It also accepts compact spellings that span the full input.

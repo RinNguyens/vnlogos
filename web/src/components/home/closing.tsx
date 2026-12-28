@@ -44,7 +44,7 @@ export function Closing({ picks }: { picks: Picks }) {
           </p>
           <div className="mt-2 flex flex-wrap justify-center gap-3">
             <LibraryButton />
-            <InstallCopy className="bg-(--hp-tint) hover:bg-accent" />
+            <InstallCopy className="bg-(--hp-tint) hover:bg-accent" logos={picks.burst} />
           </div>
         </div>
         <div className="h-[92px] md:h-[118px]" />

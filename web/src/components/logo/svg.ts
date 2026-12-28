@@ -1,5 +1,5 @@
 // SVG text for line icons and the Customise panel's maths (stroke colour, drop shadow).
-// publicText reads a file in public/: from disk while prerendering, by fetch in the browser.
+// publicText reads a file of the package or of public/: from disk while prerendering, by fetch in the browser.
 import { createIsomorphicFn } from "@tanstack/react-start"
 import { fileText } from "@/lib/actions"
 
@@ -8,7 +8,7 @@ export const publicText = createIsomorphicFn()
   .server(async (path: string): Promise<string> => {
     const { readFile } = await import("node:fs/promises")
     const { join } = await import("node:path")
-    return (await readFile(join(process.cwd(), "public", path), "utf8")).trim()
+    return (await readFile(join(process.cwd(), path.startsWith("logos/") ? ".." : "public", path), "utf8")).trim()
   })
   .client((path: string): Promise<string> => fileText(`/${path}`))
 

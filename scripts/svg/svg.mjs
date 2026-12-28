@@ -1,7 +1,7 @@
 // Optimise and check the SVGs in logos/.
 //
 //   pnpm --dir scripts/svg install
-//   pnpm --dir scripts/svg optimize            SVGO over logos/banks, dishes and tech, in place
+//   pnpm --dir scripts/svg optimize            SVGO over logos/banks, brands (the wordmarks), dishes and tech, in place
 //   pnpm --dir scripts/svg check               fails if a file is left to optimise or a line icon is cut
 //   node scripts/svg/svg.mjs logos/banks/acb.svg …   only these files (optimise, or --check)
 //
@@ -38,7 +38,7 @@ import { PNG } from "pngjs";
 import config from "./svgo.config.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const OPTIMISED = ["banks", "dishes", "tech"];
+const OPTIMISED = ["banks", "brands", "dishes", "tech"];
 const MIN_GAIN = 64, MIN_RATIO = 0.02;
 const RENDER = 256, LARGE = 2048, MAX_DIFF = 0.0005;
 const DIGITS = [1, 2, config.floatPrecision];

@@ -47,6 +47,10 @@ class CatalogTests(unittest.TestCase):
         line = vnlogos.get_line("bun-bo-hue")
 
         self.assertEqual(vnlogos.logo_url(brand), "/logos/brands/gs25.png")
+        self.assertEqual(vnlogos.logo_url(brand, variant="wordmark"), "/logos/brands/gs25.png")
+        honda = vnlogos.get_brand("honda")
+        self.assertEqual(vnlogos.logo_url(honda), "/logos/brands/honda.png")
+        self.assertEqual(vnlogos.logo_url(honda, variant="wordmark"), "/logos/brands/honda-wordmark.svg")
         self.assertEqual(
             vnlogos.logo_url(bank, "https://example.test/logos///", "mono"),
             "https://example.test/logos/banks/hsbc-mono.svg",

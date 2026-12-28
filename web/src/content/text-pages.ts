@@ -11,10 +11,10 @@ import { LOCALE, type Lang, type Duo } from "@/lib/i18n"
 export type Slug = "legal" | "license" | "privacy" | "contributing"
 type Text = { slug: Slug; title: string; description: string; intro: string; body: string }
 
-export const UPDATED: Record<Duo, string> = { en: "24 December 2026", vi: "24/12/2026" }
+export const UPDATED: Record<Duo, string> = { en: "28 December 2026", vi: "28/12/2026" }
 /** The same day, for the dictionary languages. */
 export const updatedIn = (lang: Lang) =>
-  lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 11, 24)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
+  lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 11, 28)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
 // i18n
 export const PAGES: [Slug, Record<Duo, string>][] = [
   ["legal", { en: "Legal notice", vi: "Thông tin pháp lý" }],
@@ -160,8 +160,9 @@ const TEXT_VI: Record<Slug, Text> = {
 ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <h2 id="accounts">Tài khoản</h2>
     <p>Bạn có thể đăng nhập bằng Google hoặc GitHub để giữ các bộ Di sản đã mua ở một chỗ. Đăng nhập là tuỳ chọn: không đăng nhập vẫn mua được như cũ. Khi bạn đăng nhập, máy chủ lưu mã định danh tài khoản mà Google hay GitHub cấp cho vnlogos, email đã xác minh, tên hiển thị (với GitHub, cả tên đăng nhập), và ngày bạn đăng nhập lần đầu và lần gần nhất. Không lưu mật khẩu, ảnh đại diện hay mã truy cập của Google hoặc GitHub; mã đó chỉ được dùng một lần để hỏi ai đang đăng nhập rồi bỏ đi. Hai tài khoản có cùng email đã xác minh được xem là một người.</p>
+    <p>Ở phần Cài đặt của trang Tài khoản, bạn có thể chọn một avatar của Winkfold hoặc tải ảnh lên. Với avatar, máy chủ chỉ lưu tên của nó; hình được vẽ ngay trong trình duyệt, không gửi gì tới Winkfold. Ảnh tải lên được cắt vuông và thu nhỏ trên máy bạn trước khi gửi, nên vị trí chụp và thông tin máy ảnh không đi theo. Ảnh nằm trong kho Cloudflare R2 của người duy trì, trang chỉ hiện nó cho chính bạn, và bị xoá khi bạn đổi sang avatar, dùng lại chữ cái tên hoặc xoá tài khoản.</p>
     <p>Khi đăng nhập bằng GitHub, bạn có thể tick ô <b>Star vnlogos trên GitHub luôn</b> (mặc định để trống). Chỉ khi đó GitHub mới xin thêm quyền <code>public_repo</code>, và máy chủ dùng mã truy cập đúng một lần để star repo <code>RinNguyens/vnlogos</code>, rồi bỏ mã đi như thường. Không tick thì không xin thêm quyền nào và không star gì. Bạn bỏ star hay thu hồi quyền ở GitHub lúc nào cũng được.</p>
-    <p>Đăng nhập đặt cookie <code>vn_sid</code> (HttpOnly, chỉ gửi về vnlogos.com, 30 ngày, gia hạn khi bạn còn dùng). Máy chủ chỉ giữ mã băm SHA-256 của cookie này. Trong lúc đăng nhập, cookie <code>vn_oauth</code> giữ một mã kiểm tra trong 10 phút rồi bị xoá. Đăng xuất là xoá phiên ngay. Bạn có thể xoá tài khoản ở trang Tài khoản: tên, email và các cách đăng nhập bị xoá; đơn hàng vẫn ở lại trong sổ sách và vẫn mở được bằng link của đơn. Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 của người duy trì, cùng chỗ với đơn hàng.</p>
+    <p>Đăng nhập đặt cookie <code>vn_sid</code> (HttpOnly, chỉ gửi về vnlogos.com, 30 ngày, gia hạn khi bạn còn dùng). Máy chủ chỉ giữ mã băm SHA-256 của cookie này. Trong lúc đăng nhập, cookie <code>vn_oauth</code> giữ một mã kiểm tra trong 10 phút rồi bị xoá. Đăng xuất là xoá phiên ngay. Bạn có thể xoá tài khoản ở trang Tài khoản: tên, email, ảnh đại diện và các cách đăng nhập bị xoá; đơn hàng vẫn ở lại trong sổ sách và vẫn mở được bằng link của đơn. Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 của người duy trì, cùng chỗ với đơn hàng.</p>
 
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Vài cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
@@ -170,6 +171,8 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       ["<code>vnlogos:heritage-cart</code>", "Các bộ Di sản bạn bỏ vào giỏ, tới khi đặt đơn"],
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
       ["<code>vn-star-asked</code>", "Website đã mời bạn star trên GitHub một lần (sau lần Copy hay Tải đầu tiên), để không hỏi lại"],
+      ["<code>vn-welcome</code>", "Ngày bạn đóng lời chào mời star và tài trợ ở trang chủ, để nó nghỉ 30 ngày; hoặc việc bạn đã từ đó sang GitHub hay trang tài trợ, để nó không hiện lại"],
+      ["<code>vn-gift</code>", "Mã các món quà cho nhà tài trợ đã tự mở trên máy này, để mỗi món chỉ tự mở một lần"],
       ["<code>vnlogos:ads-consent</code>", "Bạn có cho phép banner Google AdSense hay không (có hoặc không), để không hỏi lại"],
     ])}
     <p>Số sao GitHub được giữ trong session storage dưới khoá <code>vn-stars</code> để không phải hỏi lại trên mỗi trang. Nó mất khi bạn đóng tab.</p>
@@ -181,7 +184,8 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi. Trang <a href="../request/">Yêu cầu</a> cũng hỏi API này để lấy các yêu cầu công khai đang mở, tối đa một lần mỗi 10 phút. Form trên trang đó không gửi gì: nó chỉ mở GitHub với nội dung bạn điền, và bạn tự quyết có đăng hay không.</li>
       <li><b>Google AdSense</b> phục vụ một số banner quảng cáo, và chỉ khi bạn cho phép. Khi bạn chưa bấm Cho phép, không có gì của AdSense được tải. Sau khi bạn cho phép, ở trang có banner này trình duyệt của bạn kết nối tới Google, nơi có thể đặt cookie hoặc mã định danh tương tự để chọn và đo quảng cáo, và nhận địa chỉ IP cùng thông tin trình duyệt của bạn. Bạn đổi lựa chọn lúc nào cũng được, <a href="#ad-choice">ngay dưới danh sách này</a>. Để hạn chế thêm, dùng <a href="https://myadcenter.google.com/">cài đặt quảng cáo của Google</a> hoặc chặn quảng cáo trong trình duyệt; phần còn lại của site chạy như cũ. Xem <a href="https://policies.google.com/technologies/ads">cách Google dùng dữ liệu từ các site dùng dịch vụ của họ</a>. Banner bán trực tiếp trên vnlogos nằm trên vnlogos.com và không đặt gì.</li>
       <li><b>Google Fonts</b> cung cấp phông Be Vietnam Pro và JetBrains Mono, nên trình duyệt của bạn kết nối tới máy chủ phông của Google; xem <a href="https://developers.google.com/fonts/faq/privacy">hỏi đáp quyền riêng tư của Google Fonts</a>.</li>
-      <li><b>GitHub, npm và jsDelivr</b> chỉ được kết nối khi bạn bấm link tới đó, hoặc khi app của bạn tải logo từ CDN jsDelivr.</li>
+      <li><b>jsDelivr</b> cung cấp phần lớn logo và icon trên các trang này, nên trình duyệt của bạn kết nối tới máy chủ của họ khi trang tải; xem <a href="https://www.jsdelivr.com/terms/privacy-policy">chính sách quyền riêng tư của jsDelivr</a>.</li>
+      <li><b>GitHub và npm</b> chỉ được kết nối khi bạn bấm link tới đó.</li>
     </ul>
     <div class="x-ads"></div>
 
@@ -343,8 +347,9 @@ export const TEXT_EN: Record<Slug, Text> = {
 ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <h2 id="accounts">Accounts</h2>
     <p>You can sign in with Google or GitHub to keep the Heritage packs you buy in one place. Signing in is optional: buying without it works as before. When you sign in, the server keeps the account id that Google or GitHub gives vnlogos, your verified email, your display name (and your login, for GitHub), and the days you first and last signed in. No password, picture or Google or GitHub access token is kept; the token is used once, to ask who is signing in, then dropped. Two accounts with the same verified email are taken to be the same person.</p>
+    <p>Under Settings on the Account page you can pick one of Winkfold's avatars or upload a photo. For an avatar the server keeps only its name; it is drawn in your browser and nothing is sent to Winkfold. A photo is cropped and shrunk on your device before it is sent, so where it was taken and the camera's details stay behind. It is kept in the maintainer's Cloudflare R2 storage, the site shows it only to you, and it is deleted when you switch to an avatar, go back to your initials or delete the account.</p>
     <p>When you sign in with GitHub you can tick <b>Also star vnlogos on GitHub</b> (it starts unticked). Only then does GitHub ask for the extra <code>public_repo</code> permission, and the server uses the token once to star <code>RinNguyens/vnlogos</code>, then drops it as usual. Without the tick no extra permission is asked for and nothing is starred. You can unstar the repo or revoke the permission on GitHub at any time.</p>
-    <p>Signing in sets the <code>vn_sid</code> cookie (HttpOnly, sent only to vnlogos.com, 30 days, renewed while you use the site). The server keeps only a SHA-256 hash of it. While you sign in, the <code>vn_oauth</code> cookie holds a check value for 10 minutes, then is removed. Signing out ends the session at once. You can delete the account on the Account page: your name, email and sign-ins go; the orders stay in the books and still open from their links. The data sits in the maintainer's Cloudflare D1 database, with the orders.</p>
+    <p>Signing in sets the <code>vn_sid</code> cookie (HttpOnly, sent only to vnlogos.com, 30 days, renewed while you use the site). The server keeps only a SHA-256 hash of it. While you sign in, the <code>vn_oauth</code> cookie holds a check value for 10 minutes, then is removed. Signing out ends the session at once. You can delete the account on the Account page: your name, email, picture and sign-ins go; the orders stay in the books and still open from their links. The data sits in the maintainer's Cloudflare D1 database, with the orders.</p>
 
     <h2 id="storage">Stored in your browser</h2>
     <p>A few small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
@@ -353,6 +358,8 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       ["<code>vnlogos:heritage-cart</code>", "The Heritage packs in your cart, until you order them"],
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
       ["<code>vn-star-asked</code>", "That the site has asked you once for a GitHub star (after your first copy or download), so it doesn't ask again"],
+      ["<code>vn-welcome</code>", "When you closed the home page's hello, which asks for a star or a sponsor, so it stays away for 30 days; or that you went to GitHub or the sponsor page from it, so it doesn't come back"],
+      ["<code>vn-gift</code>", "The codes of the gifts for sponsors that have opened by themselves in this browser, so each one does it only once"],
       ["<code>vnlogos:ads-consent</code>", "Whether you allowed Google AdSense banners (yes or no), so it doesn't ask again"],
     ])}
     <p>The GitHub star count is kept in session storage under <code>vn-stars</code>, so it is not asked for again on every page. It goes when you close the tab.</p>
@@ -364,7 +371,8 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries. The <a href="../request/">Request</a> page also asks it for the public open requests, at most once every 10 minutes. The form on that page sends nothing: it only opens GitHub with what you typed, and you decide there whether to post it.</li>
       <li><b>Google AdSense</b> serves some of the banner ads, and only if you allow it. Until you press Allow, nothing from AdSense loads. After that, when a page has one of these banners, your browser contacts Google, which may set cookies or similar identifiers and use them to choose and measure ads. It also receives your IP address and browser details. You can change your choice <a href="#ad-choice">below this list</a> at any time. To limit this further, use <a href="https://myadcenter.google.com/">Google's ad settings</a> or block ads in your browser; the rest of the site works the same. See <a href="https://policies.google.com/technologies/ads">how Google uses data from sites that use its services</a>. Banners sold directly on vnlogos come from vnlogos.com and set nothing.</li>
       <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
-      <li><b>GitHub, npm and jsDelivr</b> are only reached when you follow a link to them, or when your own app loads a logo from the jsDelivr CDN.</li>
+      <li><b>jsDelivr</b> serves most of the logos and icons on these pages, so your browser contacts its servers as a page loads; see <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr's privacy policy</a>.</li>
+      <li><b>GitHub and npm</b> are only reached when you follow a link to them.</li>
     </ul>
     <div class="x-ads"></div>
 

@@ -8,15 +8,17 @@
 | `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Orders (`identify`) and the payments confirmed on `/stats/orders/` (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
 | `/stats/login/` | The sign-in page (`web/src/routes/stats_.login.tsx`). Posting it checks the name and password and sets a session cookie. |
 | `POST /stats/logout` | Signs out. |
-| `/stats/` | The private stats page (`web/src/routes/stats.tsx`, Chart.js and shadcn/ui), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
-| `/stats/api?days=1\|7\|30\|90` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, GitHub traffic. 401 without a session. |
+| `/stats/` | The private stats page (`web/src/routes/stats.tsx`, parts in `web/src/components/stats/`), handed out only to a signed-in visitor; anyone else is sent to the sign-in page. |
+| `/stats/api?days=1\|7\|30\|90\|all` | The numbers it shows: site events, Cloudflare visitors, jsDelivr, npm, PyPI, GitHub traffic. The page asks for `all` (since launch) every minute while its tab is in view. 401 without a session. |
+| `/stats/api/live` | The top of that page, asked for every 5 seconds while its tab is in view: the last 60 minutes of site events by minute, the newest 14 events, the hour's pages, referrers and countries, and the totals of yesterday and today (UTC). Two Analytics Engine queries a call. 401 without a session. |
 | `/api/pulse` | Public, for the home page's "Open numbers" section: daily page views, visitors, copies, downloads, jsDelivr and npm since launch. Daily totals only (no pages, referrers, countries or logos); cached an hour at the edge, five minutes when a source failed. |
 | `/api/countries` | Public, for the home page's map: the countries page views have come from since launch, each with a shade from 1 to 10 (log scale). No counts, shares or ranks. The hourly cron keeps the daily totals in D1 (`view_country`, `migrations/2026-12-view-country.sql`), since Analytics Engine forgets after about three months. Cached an hour at the edge; 503 when it has nothing to read (the section then hides). |
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
 | `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
 | `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. Same keys as `/api/match`. See below. |
 | `/stats/sites/`, `/stats/sites/api` | Who uses vnlogos (`usedby.js`): sites that fetch files from vnlogos.com, repositories that name the package, what each home page says. Behind the same sign-in. See below. |
-| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. |
+| `/stats/sites/api/live` | Today's fetches per site, straight from Analytics Engine, and when the cron last finished. The page asks every 5 seconds while its tab is in view and takes the whole list again only after a cron run. |
+| `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. The open page asks for itself every 5 seconds with `?since=<stamp>` and gets a 204 while no call has come in. |
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
 | `/art/<path>` | One drawing from the private R2 bucket `vnlogos-art`. `?dl=1` sends it as a download. |
 | `/api/sponsor/*`, `/api/sponsors`, `/hooks/*` | Sponsor cards paid by VietQR (`sponsor.js`); see below. |
@@ -185,7 +187,7 @@ backlink is the wrapping link).
 
 ## Sponsor cards
 
-`sponsor.js` sells the sponsor card on `/sponsor/` by VietQR (Polar's policy forbids sponsorship; see "Polar").
+`sponsor.js` sells the sponsor card on `/sponsor/` by VietQR or on Polar (see "Polar").
 
 1. `/sponsor/pay/` asks the buyer's name and email and posts them to `POST /api/sponsor/order`: back
    come a payment code `VNL` + 6 digits, a secret token, and a VietQR image (VietQR's Quick Link,
@@ -202,7 +204,15 @@ backlink is the wrapping link).
 4. `GET /api/sponsors` lists the running cards (cached a minute); every sponsor slot on the site
    reads it. The owner's email has a link to `/hooks/sponsor-off` that takes a card down.
 
-Price, slots, launch code and bank account: `web/src/content/sponsor-offer.json`.
+Price, slots, launch code, gifts and bank account: `web/src/content/sponsor-offer.json`.
+
+**Gifts** (`gifts` in that file, `worker/gifts.js`): five events with a lower price and extra days, each with
+its own code. Three have dates; `STAR500` starts at the 500th star and `SHIP10` when `vnlogos@1.0.0` is on
+npm, for seven days. The hourly cron sees those two and keeps the day in D1 (`gift_days`, a table it makes
+itself, so there is nothing to run). `/api/sponsors` tells the site which one runs, and the site opens it
+once per browser. Look at any of them with `?gift=new-year`, `stars`, `v1`, `black-friday` or `birthday` on a
+page. A gift order is held for 72 hours, then ends: the buyer is asked to order again, and a transfer sent in
+time is still confirmed as ordered.
 
 Setup, once:
 
@@ -228,16 +238,21 @@ the buyer's name and email before it shows the QR, keeps them on the order (`ord
 is VietQR's free Quick Link (`img.vietqr.io`), straight to the account in `sponsor-offer.json`.
 
 `/stats/orders/`, behind the `/stats/` sign-in, is a prerendered page (`web/src/routes/stats_.orders.tsx`,
-SenUI's Smart Table in `web/src/components/sen/smart-table.tsx`) filled from `GET /stats/orders/api`
-(`orders-admin.js`): every order newest first with what was bought, the amount, the buyer, and a link
-to the buyer's own page. It sorts, searches without accents, filters waiting / paid / all, and exports
+`web/src/components/stats/orders.tsx`) filled from `GET /stats/orders/api`
+(`orders-admin.js`), asked every 5 seconds with `?since=<stamp>`, which answers `{"same":true}` while no
+order is new or paid. The orders waiting for money come first, then the paid ones by day, and the chosen
+order stands beside the list with what to look for in the bank app, its buyer, what was bought, its card
+on the site and what happened when. It searches without accents, filters by state and kind, and exports
 CSV (`?format=csv` for all, or the rows selected). When the bank app shows a transfer with an order's
-code and the full amount, press "Đã nhận tiền" on the row, or select several and confirm them at once
+code and the full amount, press "Đã nhận tiền" on the order, or select several and confirm them at once
 (`POST /stats/orders/api`, `{"action":"paid","codes":[…]}`, up to 50, JSON only, same origin).
 `confirmPaid()` in `sponsor.js` marks each one paid once (two presses at once pay it once) and does
 what that kind needs (a sponsor slot and the card form, a renewal's days, a commission receipt, the
 Di sản downloads). The page says when a payment needs a refund: past the last slot or the month's
 places, a renewal for a card that is off, or a launch code paid after its 72 hours.
+
+"Xoá đơn" (`{"action":"delete","codes":[…]}`, same limits) removes orders nobody has paid, with their
+`heritage_*` and `commissions` rows, for good. The Worker leaves a paid order whole whatever the page asks.
 
 Before deploying the Worker that has this, once:
 
@@ -367,8 +382,17 @@ What the account holds (`worker/account.js`, the page `/account/`): every order 
 (`orders.user_id`: Di sản, sponsor cards and their renewals, hand-drawn sets), the Di sản packs those
 paid for, zips by session (`/api/heritage/zip?e=<id>` with no code), and orders brought in later by
 their link or, when the buyer asks, by the verified email. A cart that asks for what the account
-already owns is refused (`409 owned`). `DELETE /api/account` removes the user, its providers and
+already owns is refused (`409 owned`). `DELETE /api/account` removes the user, its photo, its providers and
 sessions; the orders stay in the books, in no account, and still open from their links.
+
+The account's picture is chosen under Settings there: one of [Winkfold](https://winkfold.dev/)'s avatars
+(npm `@winkfold/avatars`, MIT, drawn in the browser; D1 keeps only its name) or a photo. The page crops a
+photo to a 384 × 384 JPEG before it is sent, which also drops what the camera wrote in the file. It is
+kept in R2 at `avatars/<user id>.jpg` and `GET /api/account/avatar` gives it only to its owner. Needs, once:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-avatar.sql   # adds users.avatar
+```
 
 Setup, once:
 
@@ -404,9 +428,11 @@ does not add up (wrong amount, unknown order, paid twice) is mailed to the owner
 Refunds are made on Polar by hand.
 
 Each kind opens on its own, once `POLAR_TOKEN` and its product id are set; until then its Polar option
-shows as "Chưa mở". **Leave `POLAR_PRODUCT_SPONSOR` unset**: Polar's
-[acceptable use policy](https://polar.sh/docs/merchant-of-record/acceptable-use) (read 22/12/2026) forbids
-donations, advertising and sponsorship, and human services such as the hand-drawn sets.
+shows as "Chưa mở". Both are open since 26/12/2026. To close one, delete its product secret; the other
+keeps working: `npx wrangler@4 secret delete POLAR_PRODUCT_SPONSOR`. Read Polar's
+[acceptable use policy](https://polar.sh/legal/acceptable-use-policy) before selling another kind there.
+
+The access token expires on 26/12/2027: put a new one in `POLAR_TOKEN` before then, or Polar stops for both.
 
 Setup, once:
 
@@ -414,6 +440,7 @@ Setup, once:
    `npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-polar.sql`
 2. On Polar, make one product "vnlogos Di sản", one-time, private, priced in USD and VND, with **no
    benefits** (the zips come from the order page) and no checkout link. Its own price is never charged.
+   For sponsor cards, one more made the same way: "vnlogos sponsorships".
 3. Make an access token with `checkouts:write` and `checkouts:read`, and a webhook to
    `https://vnlogos.com/hooks/polar`, format Raw, API version 2026-10, event `order.paid`.
 4. The secrets:
@@ -422,12 +449,13 @@ Setup, once:
 npx wrangler@4 secret put POLAR_TOKEN
 npx wrangler@4 secret put POLAR_WEBHOOK_SECRET     # whsec_…
 npx wrangler@4 secret put POLAR_PRODUCT_HERITAGE   # the product's id
+npx wrangler@4 secret put POLAR_PRODUCT_SPONSOR    # the sponsor product's id
 ```
 
 To try it on this machine with no Polar account, copy the values listed at the top of
 `scripts/polar-dev.mjs` into `.dev.vars` and run `npm run polar:dev` next to `wrangler dev` and `pnpm dev`:
 a stand-in for Polar with a page to pay, fail or walk away, and the signed webhook. Both kinds can be
-opened there; the rule about `POLAR_PRODUCT_SPONSOR` is for the real site.
+opened there.
 
 To try it on Polar's sandbox, put the sandbox's values in `.dev.vars` with
 `POLAR_API=https://sandbox-api.polar.sh`, and run `wrangler dev --var AUTH_ORIGIN:http://localhost:3000`, so

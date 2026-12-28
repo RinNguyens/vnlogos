@@ -136,7 +136,7 @@ The 100 largest coins by market value on CoinGecko on 22 December 2026, in the `
 | 141 | Tezos | XTZ | `tezos` | redrawn | https://www.coingecko.com/en/coins/tezos |
 | 142 | Sei | SEI | `sei` | official vector | https://www.sei.io/icon.svg?icon.16lngz368qtbi.svg?dpl=dpl_FpiC7Z12iFEUVXRR9aYQjYgoWCKr |
 | 143 | Terra Luna Classic | LUNC | `terra-luna-classic` | official vector | https://www.terra-classic.io/logos/tokens/uluna.svg |
-| 144 | Monad | MON | `monad` | redrawn | https://www.coingecko.com/en/coins/monad |
+| 144 | Monad | MON | `monad` | official vector | https://monad.xyz/brand-and-media-kit |
 | 145 | Sentient | SENT | `sentient` | official vector | https://www.sentient.xyz/ |
 | 146 | Virtuals Protocol | VIRTUAL | `virtuals-protocol` | redrawn | https://www.coingecko.com/en/coins/virtual-protocol |
 | 148 | Artificial Superintelligence Alliance | FET | `artificial-superintelligence-alliance` | redrawn | https://www.coingecko.com/en/coins/fetch-ai |

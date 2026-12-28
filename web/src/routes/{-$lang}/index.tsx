@@ -3,7 +3,8 @@
 // wide screen. Why vnlogos, in six cells with the library's real counts. Two phone-like cards where
 // logos roll past in a real app. The ways to use a logo, in code and through MCP. The sponsors'
 // foil cards and the banner slot. Pricing, the countries it is used in, what people said at launch,
-// the FAQ. And the closing call, with a pit of small logos to play with.
+// the FAQ. And the closing call, with a pit of small logos to play with. On a first visit, a dialog says
+// hello and asks for a star or a sponsor.
 import { useMemo } from "react"
 import { createFileRoute } from "@tanstack/react-router"
 import { Closing } from "@/components/home/closing"
@@ -17,6 +18,7 @@ import { RealApp } from "@/components/home/real-app"
 import { SideStrips } from "@/components/home/side-strips"
 import { Sponsors } from "@/components/home/sponsors"
 import { Ways } from "@/components/home/ways"
+import { Welcome } from "@/components/home/welcome"
 import { Why } from "@/components/home/why"
 import { AdSlot } from "@/components/site/ad-slot"
 import { ALL, banks, brands, dishes, lineCount, techCount } from "@/lib/data"
@@ -72,6 +74,7 @@ function Home() {
         <Faq />
         <Closing picks={picks} />
       </div>
+      <Welcome />
     </main>
   )
 }

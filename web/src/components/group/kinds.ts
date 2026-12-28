@@ -1,10 +1,11 @@
-// The ecosystems in the order the sidebar and /groups/ list them, in three sets: Vietnamese groups and
-// banks, tech companies, international groups. data/groups.json only marks the tech companies; an
+// The ecosystems in the order the sidebar and /groups/ list them, in four sets: Vietnamese groups and
+// banks, tech companies, blockchains, international groups. data/groups.json marks the tech companies
+// ("tech") and the blockchains ("network"); an
 // international group is told by its brands (brands.json "global"), so nothing is kept here by hand.
 import { brandById, groups, parentRef, type Brand, type Group } from "@/lib/data"
 import type { T } from "@/lib/i18n"
 
-export type GroupKind = "vn" | "tech" | "global"
+export type GroupKind = "vn" | "tech" | "network" | "global"
 
 /** Its parent is an international brand (Lotte, Disney…), or every brand under it is (Sony, Toyota). */
 function isGlobal(g: Group) {
@@ -13,16 +14,16 @@ function isGlobal(g: Group) {
   return own.length > 0 && own.every((b) => b.global)
 }
 
-const KIND = new Map<string, GroupKind>(groups.map((g) => [g.id, g.tech ? "tech" : isGlobal(g) ? "global" : "vn"]))
+const KIND = new Map<string, GroupKind>(groups.map((g) => [g.id, g.network ? "network" : g.tech ? "tech" : isGlobal(g) ? "global" : "vn"]))
 export const groupKind = (g: Group): GroupKind => KIND.get(g.id) ?? "vn"
 
 /** The sets that hold a group, in the order they are shown. */
-export const groupSets = (["vn", "tech", "global"] as const)
+export const groupSets = (["vn", "tech", "network", "global"] as const)
   .map((kind) => ({ kind, groups: groups.filter((g) => groupKind(g) === kind) }))
   .filter((s) => s.groups.length > 0)
 
 export const kindName = (t: T, kind: GroupKind) =>
-  kind === "tech" ? t("Tech companies", "Hãng công nghệ") : kind === "global" ? t("International groups", "Tập đoàn quốc tế") : t("Vietnamese groups", "Tập đoàn Việt Nam")
+  kind === "tech" ? t("Tech companies", "Hãng công nghệ") : kind === "network" ? t("Blockchains", "Mạng blockchain") : kind === "global" ? t("International groups", "Tập đoàn quốc tế") : t("Vietnamese groups", "Tập đoàn Việt Nam")
 
 /** Where /groups/ lists a set. */
 export const kindHref = (kind: GroupKind) => (kind === "vn" ? "groups/" : `groups/#${kind}`)

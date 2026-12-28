@@ -1,15 +1,24 @@
 // Settings for /sponsor/ (web/src/routes/{-$lang}/sponsor.tsx): the sponsor card, the ways to give,
 // and the audience numbers. Change them here; the page reads nothing else.
 //
-// Polar's acceptable use policy forbids donations, sponsorship and advertising, so the sponsor card
-// and gifts are paid by bank transfer (VietQR). /sponsor/pay/ has the Polar option too, closed until the
-// Worker has a product for it (POLAR_PRODUCT_SPONSOR, worker/polar.js).
+// The sponsor card is paid by bank transfer (VietQR) or on Polar, which /sponsor/pay/ offers while the
+// Worker has a product for it (POLAR_PRODUCT_SPONSOR, worker/polar.js). Gifts are by bank transfer only.
 
 import offer from "./sponsor-offer.json"
 import own from "./sponsors.json"
 import { duo, longDate, type DictLang, type Lang } from "@/lib/i18n"
 
 export const OFFER = offer
+
+/**
+ * A price in the reader's money: đồng in Vietnamese, US dollars in every other language. Both are set in
+ * sponsor-offer.json and both are what is charged (VietQR takes đồng, Polar dollars), so no exchange rate.
+ */
+export function priceIn(lang: Lang, p: { vnd: number; usd: number }) {
+  if (lang === "vi") return `${String(p.vnd).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} ₫`
+  const n = Number.isInteger(p.usd) ? String(p.usd) : p.usd.toFixed(2)
+  return lang === "fr" ? `${n.replace(".", ",")}\u00a0$\u00a0US` : `US$${n}`
+}
 
 type Settings = {
   /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */

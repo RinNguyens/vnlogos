@@ -2,15 +2,30 @@
 // The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.
 import type { ImgHTMLAttributes } from "react";
 
-const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTAgMjUwIj48ZGVmcz48Y2xpcFBhdGggaWQ9Im1vbmFkLWMiPjxjaXJjbGUgY3g9IjEyNSIgY3k9IjEyNSIgcj0iMTI1Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGNpcmNsZSBjeD0iMTI1IiBjeT0iMTI1IiByPSIxMjUiIGZpbGw9IiM2ZTU0ZmYiLz48ZyBjbGlwLXBhdGg9InVybCgjbW9uYWQtYykiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMjAuMyA0Ny42Yy01LjIgMS40LTEzIDUuNC0xOC4yIDkuMWwtMi43IDJBMTg4IDE4OCAwIDAgMCA1My42IDEwN2MtNy45IDEzLTguNSAxOS41LTIuOSAzMC43IDEwLjYgMjEuNCA0MS40IDUxLjkgNjIuNCA2MiA4LjYgNCAxMy41IDQuMyAyMS4yIDEuMiAyMC41LTguMyA1NC00MC44IDY1LjEtNjMuMSA0LjUtOS4yIDQuOS0xNCAxLjYtMjIuMi02LjgtMTYuOC0zMS40LTQ0LjItNTMuMi01OS0xMi4xLTguMi0yMC41LTExLTI3LjYtOW0xOCAzMy4yYzkuMiA0LjcgMzAuNCA0MC43IDMxLjYgNTMuOS4yIDEuNi4xIDEuOS0uNSAzLjItNC40IDkuNS00Mi43IDMxLjgtNTQuNyAzMS44LTIuNSAwLTMuNy0uNy03LTQtMTEuNC0xMS40LTI3LjQtNDEuMy0yNy40LTUxLjEgMC0yLjQuNy0zLjcgNC4yLTcuMWExMjggMTI4IDAgMCAxIDMwLjgtMjAuMnExOC05IDIzLTYuNSIvPjwvZz48L3N2Zz4K";
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0ODAgNDgwIj48Y2lyY2xlIGN4PSIyNDAiIGN5PSIyNDAiIHI9IjI0MCIgZmlsbD0iIzZlNTRmZiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0yNDAuMSA5MEMxOTYuOCA5MCA5MCAxOTYuNyA5MCAyNDBzMTA2LjggMTUwIDE1MC4xIDE1MGM0My40IDAgMTUwLjItMTA2LjcgMTUwLjItMTUwUzI4My41IDkwIDI0MCA5MG0tMjMuNCAyMzUuOGMtMTguMi01LTY3LjQtOTEtNjIuNC0xMDkuMnM5MS02Ny40IDEwOS4yLTYyLjQgNjcuNSA5MSA2Mi41IDEwOS4yLTkxIDY3LjQtMTA5LjMgNjIuNCIvPjwvc3ZnPgo=";
+const mono = "url(\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjkwIDkwIDMwMC4zIDMwMCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjQwLjEgOTBDMTk2LjggOTAgOTAgMTk2LjcgOTAgMjQwczEwNi44IDE1MCAxNTAuMSAxNTBjNDMuNCAwIDE1MC4yLTEwNi43IDE1MC4yLTE1MFMyODMuNSA5MCAyNDAgOTBtLTIzLjQgMjM1LjhjLTE4LjItNS02Ny40LTkxLTYyLjQtMTA5LjJzOTEtNjcuNCAxMDkuMi02Mi40IDY3LjUgOTEgNjIuNSAxMDkuMi05MSA2Ny40LTEwOS4zIDYyLjQiLz48L3N2Zz4K\") center / contain no-repeat";
 
 export type MonadLogoProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height" | "color"> & {
   /** Side in px. */
   size?: number;
+  /** "icon" in colour, "mono" in one colour. */
+  variant?: "icon" | "mono";
+  /** Colour for variant="mono". Default: the text colour. */
+  color?: string;
 };
 
 /** Monad, brand colour #6E54FF. */
-export function MonadLogo({ size = 48, alt = "Monad", style, ...props }: MonadLogoProps) {
+export function MonadLogo({ size = 48, variant = "icon", color = "currentColor", alt = "Monad", style, ...props }: MonadLogoProps) {
+  if (variant === "mono") {
+    return (
+      <span
+        role="img"
+        aria-label={alt}
+        style={{ display: "inline-block", width: size, height: size, flex: "none", backgroundColor: color, WebkitMask: mono, mask: mono, ...style }}
+        {...(props as object)}
+      />
+    );
+  }
   return (
     <img
       src={icon}
