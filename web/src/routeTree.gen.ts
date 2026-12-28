@@ -16,10 +16,12 @@ import { Route as StatsOrdersRouteImport } from './routes/stats_.orders'
 import { Route as StatsSitesRouteImport } from './routes/stats_.sites'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125404RouteImport } from './routes/{-$lang}/404'
+import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
 import { Route as Char123LangChar125AccountRouteImport } from './routes/{-$lang}/account'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
 import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/claim'
 import { Route as Char123LangChar125CommissionRouteImport } from './routes/{-$lang}/commission'
+import { Route as Char123LangChar125ContactRouteImport } from './routes/{-$lang}/contact'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
 import { Route as Char123LangChar125GroupsRouteImport } from './routes/{-$lang}/groups'
@@ -91,6 +93,11 @@ const Char123LangChar125404Route = Char123LangChar125404RouteImport.update({
   path: '/404',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
+const Char123LangChar125AboutRoute = Char123LangChar125AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
 const Char123LangChar125AccountRoute =
   Char123LangChar125AccountRouteImport.update({
     id: '/account',
@@ -112,6 +119,12 @@ const Char123LangChar125CommissionRoute =
   Char123LangChar125CommissionRouteImport.update({
     id: '/commission',
     path: '/commission',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ContactRoute =
+  Char123LangChar125ContactRouteImport.update({
+    id: '/contact',
+    path: '/contact',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125ContributingRoute =
@@ -326,10 +339,12 @@ export interface FileRoutesByFullPath {
   '/stats/orders': typeof StatsOrdersRoute
   '/stats/sites': typeof StatsSitesRoute
   '/{-$lang}/404': typeof Char123LangChar125404Route
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
@@ -373,10 +388,12 @@ export interface FileRoutesByTo {
   '/stats/orders': typeof StatsOrdersRoute
   '/stats/sites': typeof StatsSitesRoute
   '/{-$lang}/404': typeof Char123LangChar125404Route
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
@@ -422,10 +439,12 @@ export interface FileRoutesById {
   '/stats_/orders': typeof StatsOrdersRoute
   '/stats_/sites': typeof StatsSitesRoute
   '/{-$lang}/404': typeof Char123LangChar125404Route
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
@@ -472,10 +491,12 @@ export interface FileRouteTypes {
     | '/stats/orders'
     | '/stats/sites'
     | '/{-$lang}/404'
+    | '/{-$lang}/about'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
+    | '/{-$lang}/contact'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/groups'
@@ -519,10 +540,12 @@ export interface FileRouteTypes {
     | '/stats/orders'
     | '/stats/sites'
     | '/{-$lang}/404'
+    | '/{-$lang}/about'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
+    | '/{-$lang}/contact'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/groups'
@@ -567,10 +590,12 @@ export interface FileRouteTypes {
     | '/stats_/orders'
     | '/stats_/sites'
     | '/{-$lang}/404'
+    | '/{-$lang}/about'
     | '/{-$lang}/account'
     | '/{-$lang}/changes'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
+    | '/{-$lang}/contact'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/groups'
@@ -668,6 +693,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125404RouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/about': {
+      id: '/{-$lang}/about'
+      path: '/about'
+      fullPath: '/{-$lang}/about'
+      preLoaderRoute: typeof Char123LangChar125AboutRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/account': {
       id: '/{-$lang}/account'
       path: '/account'
@@ -694,6 +726,13 @@ declare module '@tanstack/react-router' {
       path: '/commission'
       fullPath: '/{-$lang}/commission'
       preLoaderRoute: typeof Char123LangChar125CommissionRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/contact': {
+      id: '/{-$lang}/contact'
+      path: '/contact'
+      fullPath: '/{-$lang}/contact'
+      preLoaderRoute: typeof Char123LangChar125ContactRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/contributing': {
@@ -946,10 +985,12 @@ declare module '@tanstack/react-router' {
 
 interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125404Route: typeof Char123LangChar125404Route
+  Char123LangChar125AboutRoute: typeof Char123LangChar125AboutRoute
   Char123LangChar125AccountRoute: typeof Char123LangChar125AccountRoute
   Char123LangChar125ChangesRoute: typeof Char123LangChar125ChangesRoute
   Char123LangChar125ClaimRoute: typeof Char123LangChar125ClaimRoute
   Char123LangChar125CommissionRoute: typeof Char123LangChar125CommissionRoute
+  Char123LangChar125ContactRoute: typeof Char123LangChar125ContactRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
   Char123LangChar125GroupsRoute: typeof Char123LangChar125GroupsRoute
@@ -991,10 +1032,12 @@ interface Char123LangChar125RouteRouteChildren {
 const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
   {
     Char123LangChar125404Route: Char123LangChar125404Route,
+    Char123LangChar125AboutRoute: Char123LangChar125AboutRoute,
     Char123LangChar125AccountRoute: Char123LangChar125AccountRoute,
     Char123LangChar125ChangesRoute: Char123LangChar125ChangesRoute,
     Char123LangChar125ClaimRoute: Char123LangChar125ClaimRoute,
     Char123LangChar125CommissionRoute: Char123LangChar125CommissionRoute,
+    Char123LangChar125ContactRoute: Char123LangChar125ContactRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
     Char123LangChar125GroupsRoute: Char123LangChar125GroupsRoute,
