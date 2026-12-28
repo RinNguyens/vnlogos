@@ -1501,7 +1501,6 @@
  "See details": "查看详情",
  "Logo size": "Logo 尺寸",
  "Ads and cookies": "广告和 cookie",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "部分横幅广告来自 Google AdSense，它可能会设置 cookie 并使用你的 IP 地址。是否允许？未经你同意，不会从 Google 加载任何内容。",
  "Details": "详情",
  "No, thanks": "不用了",
  "Allow": "允许",
@@ -1656,5 +1655,10 @@
  "{0} logo downloads and {1} page views in the first three weeks.": "前三周标志下载 {0} 次，页面浏览 {1} 次。",
  "<0>A gift for sponsors</0>: {0}% off, {1} days. Until {2}.": "<0>送给赞助商的礼物</0>：减 {0}%，展示 {1} 天。截至 {2}。",
  "A gift for sponsors": "送给赞助商的礼物",
- "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "在 <0>{0}</0> 之前使用此优惠码预订（已自动填写）：<1>减 {1}%</1>，卡片展示 {2} 天。"
+ "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "在 <0>{0}</0> 之前使用此优惠码预订（已自动填写）：<1>减 {1}%</1>，卡片展示 {2} 天。",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "部分横幅由 Google AdSense 提供，可能设置 cookie 并使用你的 IP 地址。是否允许？如果你不同意，就不会加载 Google 的广告。",
+ "You have allowed Google AdSense banners in this browser.": "你已在此浏览器中允许 Google AdSense 横幅。",
+ "You have turned off Google AdSense banners in this browser.": "你已在此浏览器中关闭 Google AdSense 横幅。",
+ "You have not chosen yet, so no Google AdSense banners load.": "你尚未选择，因此不会加载 Google AdSense 横幅。",
+ "Don't allow": "不允许"
 }

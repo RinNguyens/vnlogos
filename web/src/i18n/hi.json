@@ -1501,7 +1501,6 @@
  "See details": "विवरण देखें",
  "Logo size": "लोगो का साइज़",
  "Ads and cookies": "विज्ञापन और कुकी",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "कुछ बैनर Google AdSense से आते हैं, जो कुकी सेट कर सकता है और आपका IP पता इस्तेमाल कर सकता है। क्या इन्हें अनुमति दें? आपकी हाँ के बिना Google से कुछ भी लोड नहीं होता।",
  "Details": "विवरण",
  "No, thanks": "नहीं, धन्यवाद",
  "Allow": "अनुमति दें",
@@ -1656,5 +1655,10 @@
  "{0} logo downloads and {1} page views in the first three weeks.": "पहले तीन हफ़्तों में {0} लोगो डाउनलोड और {1} पेज व्यू।",
  "<0>A gift for sponsors</0>: {0}% off, {1} days. Until {2}.": "<0>प्रायोजकों के लिए तोहफ़ा</0>: {0}% छूट, {1} दिन। {2} तक।",
  "A gift for sponsors": "प्रायोजकों के लिए तोहफ़ा",
- "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "<0>{0}</0> तक इस कोड के साथ बुक करें (यह अपने-आप भर जाता है): <1>{1}% छूट</1>, और कार्ड {2} दिन रहता है।"
+ "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "<0>{0}</0> तक इस कोड के साथ बुक करें (यह अपने-आप भर जाता है): <1>{1}% छूट</1>, और कार्ड {2} दिन रहता है।",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "कुछ बैनर Google AdSense से आते हैं, जो कुकी लगा सकता है और आपका IP पता इस्तेमाल कर सकता है। अनुमति दें? आपकी हाँ के बिना Google का कोई विज्ञापन लोड नहीं होता।",
+ "You have allowed Google AdSense banners in this browser.": "आपने इस ब्राउज़र में Google AdSense बैनर की अनुमति दी है।",
+ "You have turned off Google AdSense banners in this browser.": "आपने इस ब्राउज़र में Google AdSense बैनर बंद किए हैं।",
+ "You have not chosen yet, so no Google AdSense banners load.": "आपने अभी तक नहीं चुना है, इसलिए Google AdSense का कोई बैनर लोड नहीं होता।",
+ "Don't allow": "अनुमति न दें"
 }

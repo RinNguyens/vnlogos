@@ -1501,7 +1501,6 @@
  "See details": "자세히 보기",
  "Logo size": "로고 크기",
  "Ads and cookies": "광고와 쿠키",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "일부 배너는 Google AdSense에서 제공하며, 쿠키를 설정하고 IP 주소를 사용할 수 있습니다. 허용하시겠어요? 동의하지 않으면 Google에서 아무것도 불러오지 않습니다.",
  "Details": "자세히",
  "No, thanks": "아니요, 괜찮습니다",
  "Allow": "허용",
@@ -1656,5 +1655,10 @@
  "{0} logo downloads and {1} page views in the first three weeks.": "첫 3주 동안 로고 다운로드 {0}회, 페이지 조회 {1}회.",
  "<0>A gift for sponsors</0>: {0}% off, {1} days. Until {2}.": "<0>후원사를 위한 선물</0>: {0}% 할인, {1}일. {2}까지.",
  "A gift for sponsors": "후원사를 위한 선물",
- "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "<0>{0}</0>까지 이 코드로 예약하세요(자동으로 입력됩니다). <1>{1}% 할인</1>되고, 카드는 {2}일 동안 게시됩니다."
+ "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "<0>{0}</0>까지 이 코드로 예약하세요(자동으로 입력됩니다). <1>{1}% 할인</1>되고, 카드는 {2}일 동안 게시됩니다.",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "일부 배너는 Google AdSense가 제공하며, 쿠키를 설정하고 IP 주소를 사용할 수 있습니다. 허용하시겠습니까? 허용하지 않으면 Google 광고는 불러오지 않습니다.",
+ "You have allowed Google AdSense banners in this browser.": "이 브라우저에서 Google AdSense 배너를 허용했습니다.",
+ "You have turned off Google AdSense banners in this browser.": "이 브라우저에서 Google AdSense 배너를 껐습니다.",
+ "You have not chosen yet, so no Google AdSense banners load.": "아직 선택하지 않아 Google AdSense 배너를 불러오지 않습니다.",
+ "Don't allow": "허용 안 함"
 }

@@ -1501,7 +1501,6 @@
  "See details": "詳細を見る",
  "Logo size": "ロゴのサイズ",
  "Ads and cookies": "広告と Cookie",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "一部のバナーは Google AdSense のもので、Cookie を設定し、IP アドレスを使用することがあります。許可しますか? 同意がなければ、Google からは何も読み込みません。",
  "Details": "詳細",
  "No, thanks": "いいえ、結構です",
  "Allow": "許可する",
@@ -1656,5 +1655,10 @@
  "{0} logo downloads and {1} page views in the first three weeks.": "最初の3週間でロゴのダウンロード {0} 回、ページビュー {1} 回。",
  "<0>A gift for sponsors</0>: {0}% off, {1} days. Until {2}.": "<0>スポンサーへの贈り物</0>: {0}% オフ、{1}日間。{2} まで。",
  "A gift for sponsors": "スポンサーへの贈り物",
- "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "<0>{0}</0> までにこのコードで予約すると(自動で入力されます)、<1>{1}% オフ</1>になり、カードは {2}日間掲載されます。"
+ "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "<0>{0}</0> までにこのコードで予約すると(自動で入力されます)、<1>{1}% オフ</1>になり、カードは {2}日間掲載されます。",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "一部のバナーは Google AdSense が配信し、Cookie を設定したり IP アドレスを使用したりすることがあります。許可しますか？許可しない場合、Google の広告は読み込みません。",
+ "You have allowed Google AdSense banners in this browser.": "このブラウザでは Google AdSense のバナーを許可しています。",
+ "You have turned off Google AdSense banners in this browser.": "このブラウザでは Google AdSense のバナーをオフにしています。",
+ "You have not chosen yet, so no Google AdSense banners load.": "まだ選択していないため、Google AdSense のバナーは読み込みません。",
+ "Don't allow": "許可しない"
 }

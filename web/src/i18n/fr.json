@@ -1501,7 +1501,6 @@
  "See details": "Voir les détails",
  "Logo size": "Taille des logos",
  "Ads and cookies": "Publicités et cookies",
- "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, nothing loads from Google.": "Certaines bannières viennent de Google AdSense, qui peut déposer des cookies et utiliser votre adresse IP. Les autoriser ? Sans votre accord, rien n'est chargé depuis Google.",
  "Details": "Détails",
  "No, thanks": "Non, merci",
  "Allow": "Autoriser",
@@ -1656,5 +1655,10 @@
  "{0} logo downloads and {1} page views in the first three weeks.": "{0} téléchargements de logos et {1} pages vues les trois premières semaines.",
  "<0>A gift for sponsors</0>: {0}% off, {1} days. Until {2}.": "<0>Un cadeau pour les sponsors</0> : {0} % de remise, {1} jours. Jusqu'au {2}.",
  "A gift for sponsors": "Un cadeau pour les sponsors",
- "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "Réservez avant le <0>{0}</0> inclus avec ce code (il est rempli pour vous) : <1>{1} % de remise</1>, et la carte reste {2} jours."
+ "Book by <0>{0}</0> with the code (it is filled in for you): <1>{1}% off</1>, and the card stays up {2} days.": "Réservez avant le <0>{0}</0> inclus avec ce code (il est rempli pour vous) : <1>{1} % de remise</1>, et la carte reste {2} jours.",
+ "Some banners come from Google AdSense, which may set cookies and use your IP address. Allow them? Without your yes, no Google ads load.": "Certaines bannières viennent de Google AdSense, qui peut poser des cookies et utiliser votre adresse IP. Les autoriser ? Sans votre accord, aucune publicité Google ne se charge.",
+ "You have allowed Google AdSense banners in this browser.": "Vous avez autorisé les bannières Google AdSense dans ce navigateur.",
+ "You have turned off Google AdSense banners in this browser.": "Vous avez désactivé les bannières Google AdSense dans ce navigateur.",
+ "You have not chosen yet, so no Google AdSense banners load.": "Vous n'avez pas encore choisi : aucune bannière Google AdSense ne se charge.",
+ "Don't allow": "Ne pas autoriser"
 }
