@@ -21,7 +21,7 @@ export const en: GuideText = {
 <p>So "food is red" is too broad. A new milk brand in red would stand out on the shelf, and a new hotpot place in red would not.</p>
 
 <h2 id="health">No health brand leads with red</h2>
-<p>We counted 21 hospitals, drug makers, pharmacies and beauty shops. Blue leads in 11 and green in 5. Not one leads with red, although four have a little of it. We have no statement from these companies saying why, so we will not guess. If you are drawing a logo for a clinic, red is at least a colour your neighbours are not using.</p>
+<p>We counted 21 hospitals, drug makers, pharmacies and beauty shops. Blue leads in 11 and green in 5. Not one leads with red, although four have a little of it. We have no statement from these companies saying why, so we will not guess. If you are drawing a logo for a clinic, red is a colour none of these 21 uses as its main one.</p>
 
 <h2 id="shops">Shops are red, clothes are black</h2>
 <p>Red leads in 18 of 36 supermarkets, convenience stores and electronics chains, with blue at 10. Fashion goes the other way: 26 of 41 logos have almost no colour at all. Architecture firms are similar, with 6 of 12.</p>
@@ -65,7 +65,7 @@ export const vi: GuideText = {
 <p>Vậy nên nói "đồ ăn thì màu đỏ" là quá rộng. Một hãng sữa mới dùng màu đỏ sẽ nổi trên kệ, còn một quán lẩu mới dùng màu đỏ thì không.</p>
 
 <h2 id="health">Không thương hiệu sức khoẻ nào lấy đỏ làm chính</h2>
-<p>Mình đếm 21 bệnh viện, hãng dược, nhà thuốc và cửa hàng làm đẹp. Xanh dương dẫn đầu ở 11, xanh lá ở 5. Không nơi nào có đỏ dẫn đầu, dù bốn logo có một chút màu này. Mình không có phát biểu nào của các đơn vị này giải thích lý do, nên không đoán. Nếu bạn đang vẽ logo cho phòng khám thì ít nhất cũng biết đỏ là màu các nơi khác không dùng.</p>
+<p>Mình đếm 21 bệnh viện, hãng dược, nhà thuốc và cửa hàng làm đẹp. Xanh dương dẫn đầu ở 11, xanh lá ở 5. Không nơi nào có đỏ dẫn đầu, dù bốn logo có một chút màu này. Mình không có phát biểu nào của các đơn vị này giải thích lý do, nên không đoán. Nếu bạn đang vẽ logo cho phòng khám thì đỏ là màu mà cả 21 nơi này đều không dùng làm chính.</p>
 
 <h2 id="shops">Cửa hàng màu đỏ, quần áo màu đen</h2>
 <p>Đỏ dẫn đầu ở 18 trong 36 siêu thị, cửa hàng tiện lợi và chuỗi điện máy, xanh dương có 10. Thời trang thì ngược lại: 26 trong 41 logo hầu như không có màu. Các văn phòng kiến trúc cũng vậy, 6 trong 12.</p>

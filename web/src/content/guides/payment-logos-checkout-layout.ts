@@ -24,7 +24,7 @@ export const en: GuideText = {
 <h2 id="same-height">Why the same height looks uneven</h2>
 <p>Payment logos come in very different shapes. A wallet such as MoMo is a square. A bank usually gives you its name in letters. At 24 pixels high, MoMo is 24 pixels wide, Vietcombank is 68 and Techcombank is 176. Techcombank then takes seven times the room MoMo does, and the eye goes there first.</p>
 <!--fig:strips-->
-<p>The second row uses the rules of our <a href="../payments/">payment strip maker</a>. Every item has the same outer height, and the drawing inside is scaled by its type:</p>
+<p>The second group uses the rules of our <a href="../payments/">payment strip maker</a>. Every item has the same outer height, and the drawing inside is scaled by its type:</p>
 ${tbl(["Type", "Drawing height", "At a row height of 36 px"], [
     ["Wallet or app tile (MoMo, Zalopay)", "100%", "36 × 36, no extra frame"],
     ["Bank name in letters (Vietcombank)", "46%", "47 × 17 inside a 69 px box"],
@@ -88,9 +88,9 @@ export const vi: GuideText = {
   intro: "Đặt MoMo, Techcombank và Visa thành một hàng, cao bằng nhau, mà nhìn vẫn thấy lệch. Bài này nói vì sao, kèm một bộ kích thước dùng được ngay.",
   body: `
 <h2 id="same-height">Vì sao cao bằng nhau mà vẫn lệch</h2>
-<p>Logo thanh toán có hình dáng rất khác nhau. Ví như MoMo là một ô vuông. Ngân hàng thường dùng tên viết bằng chữ. Cùng cao 24 pixel, MoMo rộng 24, Vietcombank rộng 68, còn Techcombank rộng 176. Techcombank chiếm chỗ gấp bảy lần MoMo, nên mắt nhìn vào đó trước.</p>
+<p>Logo thanh toán có hình dáng rất khác nhau. Logo ví điện tử, chẳng hạn MoMo, là một ô vuông. Ngân hàng thường dùng tên viết bằng chữ. Cùng cao 24 pixel, MoMo rộng 24, Vietcombank rộng 68, còn Techcombank rộng 176. Techcombank chiếm chỗ gấp bảy lần MoMo, nên mắt nhìn vào đó trước.</p>
 <!--fig:strips-->
-<p>Hàng thứ hai theo quy tắc của <a href="../payments/">trang tạo dải thanh toán</a>. Mọi ô cao bằng nhau ở viền ngoài, còn hình bên trong thu phóng theo loại:</p>
+<p>Nhóm thứ hai theo quy tắc của <a href="../payments/">trang tạo dải thanh toán</a>. Mọi ô cao bằng nhau ở viền ngoài, còn hình bên trong thu phóng theo loại:</p>
 ${tbl(["Loại", "Chiều cao hình", "Khi hàng cao 36 px"], [
     ["Ô ví, app (MoMo, Zalopay)", "100%", "36 × 36, không thêm khung"],
     ["Tên ngân hàng bằng chữ (Vietcombank)", "46%", "47 × 17 trong ô rộng 69 px"],

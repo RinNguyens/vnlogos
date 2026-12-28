@@ -226,9 +226,11 @@ function Density() {
         {codes.map(([version, label]) => {
           const { data, size } = encode("HTTPS://VNLOGOS.COM/QR/", { ecc: "M", border: 0, minVersion: version })
           const d = data.flatMap((row, y) => row.flatMap((on, x) => (on ? [`M${x} ${y}h1v1h-1z`] : []))).join("")
+          // The same share of white around both, so the two codes come out the same size.
+          const edge = (size * 4) / 37
           return (
             <li key={version} className={cn(CARD_SM, "bg-plate p-5 text-[#171717] max-sm:p-3.5")}>
-              <svg viewBox={`-4 -4 ${size + 8} ${size + 8}`} role="img" aria-label={label} shapeRendering="crispEdges" className="mx-auto block w-full max-w-[220px]"><path d={d} fill="#141414" /></svg>
+              <svg viewBox={`${-edge} ${-edge} ${size + edge * 2} ${size + edge * 2}`} role="img" aria-label={label} shapeRendering="crispEdges" className="mx-auto block w-full max-w-[220px]"><path d={d} fill="#141414" /></svg>
               <p className="mt-2 text-center text-[13.5px] leading-5">{label}</p>
             </li>
           )
