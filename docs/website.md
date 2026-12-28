@@ -17,7 +17,7 @@ What [vnlogos.com](https://vnlogos.com/) has, and the paid Heritage packs.
 - free tools that run in the page: a [payment logo strip](https://vnlogos.com/payments/) for a checkout, a printable [VietQR stand](https://vnlogos.com/qr/) for a shop and a [lì xì card](https://vnlogos.com/lucky-money/) with a transfer QR;
 - [Building for Vietnam](https://vnlogos.com/vietnam/), a short guide to payment logos, VietQR, the đồng, names and addresses;
 - the [changes](https://vnlogos.com/changes/) of each release and the [open numbers](https://vnlogos.com/open/): views, downloads and stars, updated daily;
-- the [docs](https://vnlogos.com/docs/), a [request page](https://vnlogos.com/request/) for the logo your app is missing, and a [sponsor page](https://vnlogos.com/sponsor/).
+- the [docs](https://vnlogos.com/docs/), a [request page](https://vnlogos.com/request/) for the logo your app is missing, a [sponsor page](https://vnlogos.com/sponsor/), and the [about](https://vnlogos.com/about/) and [contact](https://vnlogos.com/contact/) pages.
 
 Copy buttons still copy where the browser or an embedded view denies the Clipboard API.
 

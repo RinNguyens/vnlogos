@@ -120,6 +120,8 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [Sponsor](${site}sponsor/): sponsor cards and other ways to support vnlogos
 - [Open numbers](${site}open/): page views, downloads and GitHub stars, updated daily
 - [License](${site}license/) and [trademarks](https://github.com/RinNguyens/vnlogos/blob/main/TRADEMARKS.md): what the MIT license covers and what it does not
+- [About](${site}about/): what vnlogos is, who runs it and how it is paid for
+- [Contact](${site}contact/): where to report a logo, ask for a change or reach the maintainer
 - [Contributing](${site}contributing/): how to add a logo, official sources only
 - [Privacy](${site}privacy/): what is counted, without cookies, and what the banner ads load
 `;

@@ -188,7 +188,7 @@ for (const [p, n] of [...techCatPages, ...provincePages]) if (n < 3) thin.add(p)
 // French and Hindi too but for the paths in web/src/i18n/duo-only.json (Tech, private pages).
 const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"), "utf8"));
 const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
-const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
+const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "about/", "contact/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
   "vietnam/", "logos/", "logos/global/", "logos/tech/", "groups/", ...rest.groups.map((g) => (g.tech ? `tech/group/${g.id}/` : `group/${g.id}/`)),
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];

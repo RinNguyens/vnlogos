@@ -1,5 +1,4 @@
-// The four text pages (legal, license, privacy, contributing), in English and Vietnamese, word for
-// word from the old scripts/site.mjs. Bodies are HTML; blk() and tbl() mark code blocks and tables
+// The six text pages (about, contact, legal, license, privacy, contributing), in English and Vietnamese. Bodies are HTML; blk() and tbl() mark code blocks and tables
 // for parse(), and "../x/" links point into the page's language.
 import licenseRaw from "../../../LICENSE?raw"
 import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
@@ -8,7 +7,7 @@ import { CLAIM } from "@/content/claim"
 import { REPO, banks, brands, dishes, lineCount } from "@/lib/data"
 import { LOCALE, type Lang, type Duo } from "@/lib/i18n"
 
-export type Slug = "legal" | "license" | "privacy" | "contributing"
+export type Slug = "about" | "contact" | "legal" | "license" | "privacy" | "contributing"
 type Text = { slug: Slug; title: string; description: string; intro: string; body: string }
 
 export const UPDATED: Record<Duo, string> = { en: "28 December 2026", vi: "28/12/2026" }
@@ -17,6 +16,8 @@ export const updatedIn = (lang: Lang) =>
   lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 11, 28)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
 // i18n
 export const PAGES: [Slug, Record<Duo, string>][] = [
+  ["about", { en: "About vnlogos", vi: "Giới thiệu vnlogos" }],
+  ["contact", { en: "Contact", vi: "Liên hệ" }],
   ["legal", { en: "Legal notice", vi: "Thông tin pháp lý" }],
   ["license", { en: "MIT license", vi: "Giấy phép MIT" }],
   ["privacy", { en: "Privacy", vi: "Quyền riêng tư" }],
@@ -237,6 +238,62 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     ${blk("Terminal", "npm run site\npython3 -m http.server -d _site")}
     <p>Khi đóng góp, bạn đồng ý rằng mã nguồn và dữ liệu của bạn được phát hành theo <a href="../license/">giấy phép MIT</a>.</p>`,
   },
+
+  about: {
+    slug: "about", title: "Giới thiệu vnlogos",
+    description: "vnlogos là gì, vì sao có nó, logo và hình vẽ lấy từ đâu, ai duy trì và chi phí lấy từ đâu.",
+    intro: "vnlogos là thư viện logo và icon Việt Nam và quốc tế, miễn phí và mã nguồn mở, cho người làm app, làm cửa hàng hay làm slide. Dự án được làm tại Việt Nam.",
+    body: `
+    <h2 id="why">Vì sao có vnlogos</h2>
+    <p>App hiện một thẻ, một khoản thanh toán hay một đơn giao hàng thì cần đúng logo cạnh đúng tên. Với ngân hàng và cửa hàng Việt Nam, file đó thường khó tìm: logo chữ nằm trong báo cáo thường niên, logo vuông nằm trong press kit, và mỗi file một kích thước. vnlogos gom chúng về một chỗ, cùng một khuôn, kèm màu và cách viết tên trên sao kê thẻ.</p>
+
+    <h2 id="inside">Trong thư viện có gì</h2>
+    <ul>
+      <li>{{BANKS}} ngân hàng và ví điện tử, có logo chữ và icon tròn</li>
+      <li>{{BRANDS}} thương hiệu Việt Nam và quốc tế, xếp theo ngành hàng</li>
+      <li>{{DISHES}} món ăn Việt Nam, mỗi món có một icon và một con dấu</li>
+      <li>{{LINES}} line icon về địa danh, nghề và phong tục, xếp theo tỉnh</li>
+      <li>{{TECH}} logo công nghệ và Web3</li>
+    </ul>
+    <p>Bạn có thể copy file ngay ở trang của logo, hoặc dùng gói npm, công cụ dòng lệnh hay CDN; <a href="../docs/">tài liệu</a> có hướng dẫn. Site còn có vài công cụ nhỏ chạy ngay trên trang, như <a href="../qr/">bảng QR cho quán</a> và <a href="../payments/">dải logo thanh toán</a>, cùng một hướng dẫn <a href="../vietnam/">làm app cho người Việt</a>.</p>
+
+    <h2 id="sources">Logo và hình vẽ lấy từ đâu</h2>
+    <p>Logo ngân hàng và thương hiệu lấy từ chính chủ sở hữu: icon app, website hay press kit của họ, hoặc từ Wikimedia Commons. Trang <a href="../legal/#sources">thông tin pháp lý</a> giải thích từng loại được xử lý thế nào, và repository ghi nguồn của từng logo thương hiệu.</p>
+    <p>Món ăn, line icon và các gói <a href="../heritage/">Di sản</a> được vẽ riêng cho vnlogos bằng AI, bắt đầu từ ảnh thật của món hay của nơi đó. Nếu bạn rành nơi ấy và thấy hình chưa đúng, <a href="../contact/#wrong">hãy báo</a> để hình được vẽ lại.</p>
+
+    <h2 id="who">Ai duy trì</h2>
+    <p><a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> bắt đầu làm vnlogos vào tháng 11/2026 và duy trì dự án, cùng những người gửi logo và bản sửa trên <a href="${REPO}">GitHub</a>. Website mở ngày 29/11/2026. Mọi thay đổi về logo được ghi ở trang <a href="../changes/">Logo đã đổi</a>, còn số lượt xem và lượt tải thì <a href="../open/">công khai</a>.</p>
+
+    <h2 id="money">Chi phí lấy từ đâu</h2>
+    <p>Thư viện miễn phí, mã nguồn và dữ liệu theo <a href="../license/">giấy phép MIT</a>. Chi phí được bù bằng các gói Di sản trả phí, <a href="../commission/">tranh đặt vẽ riêng</a>, <a href="../sponsor/">thẻ tài trợ</a> và đôi khi một banner quảng cáo. Thẻ tài trợ và quảng cáo đều được ghi rõ.</p>
+
+    <h2 id="independent">Độc lập với các thương hiệu</h2>
+    <p>vnlogos không liên kết với các ngân hàng, thương hiệu có trong thư viện và không được họ bảo trợ. Tên và logo là nhãn hiệu của chủ sở hữu, có ở đây để nhận ra họ. Chủ sở hữu có thể <a href="../contact/#brand">yêu cầu sửa hoặc gỡ</a>.</p>`,
+  },
+
+  contact: {
+    slug: "contact", title: "Liên hệ",
+    description: "Cách liên hệ vnlogos: xin logo còn thiếu, báo logo sai, sửa hoặc gỡ logo bạn sở hữu, hoặc hỏi về đơn hàng.",
+    intro: "Tìm mục đúng với việc bạn cần. Phần lớn đi qua GitHub, để người khác cũng xem được câu trả lời. Bạn viết bằng tiếng Việt hay tiếng Anh đều được.",
+    body: `
+    <h2 id="missing">Thiếu logo hoặc icon</h2>
+    <p>Gửi ở <a href="../request/">trang yêu cầu</a>. Ghi tên ngân hàng, thương hiệu, món ăn hay địa danh, kèm link tới logo chính thức nếu có.</p>
+
+    <h2 id="wrong">Logo sai hoặc đã cũ</h2>
+    <p><a href="${REPO}/issues/new?template=outdated.yml">Báo logo đó</a> kèm id, tức phần cuối trong địa chỉ trang của logo, và link tới bản đúng.</p>
+
+    <h2 id="brand">Bạn là chủ thương hiệu</h2>
+    <p>Muốn sửa hoặc gỡ logo, hãy <a href="${REPO}/issues/new?template=removal.yml">gửi yêu cầu gỡ logo</a>. Muốn nhận trang của thương hiệu mình để đưa file và màu chính thức lên, hãy <a href="../claim/">nhận trang chính chủ</a>: bạn chứng minh tên miền là của mình bằng một bản ghi DNS, không cần tài khoản GitHub.</p>
+
+    <h2 id="order">Đơn hàng, tài trợ và đặt vẽ</h2>
+    <p><a href="../sponsor/">Trang tài trợ</a> và <a href="../commission/">trang đặt vẽ riêng</a> nhận đơn và hỏi email của bạn, nên câu trả lời sẽ tới thẳng bạn. Nếu đã đặt mà chưa thấy hồi âm, hãy <a href="${REPO}/issues/new">mở một issue</a> và chỉ ghi mã đơn.</p>
+
+    <h2 id="other">Việc khác</h2>
+    <p>Báo lỗi, hỏi hay góp ý, hãy <a href="${REPO}/issues/new">mở một issue trên GitHub</a>. Issue là công khai, nên đừng ghi số thẻ, địa chỉ hay thông tin riêng tư nào.</p>
+
+    <h2 id="maintainer">Ai trả lời</h2>
+    <p>Nguyễn Văn Rin, người duy trì vnlogos, ở Việt Nam: <a href="https://github.com/RinNguyens">github.com/RinNguyens</a>. Xem thêm về dự án ở <a href="../about/">trang giới thiệu</a>.</p>`,
+  },
 };
 
 export const TEXT_EN: Record<Slug, Text> = {
@@ -424,6 +481,62 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <p>The package has no runtime dependencies; keep it that way. <code>scripts/build.mjs</code> turns <code>data/</code> and <code>logos/</code> into <code>dist/</code>, and <code>src/</code> holds the hand-written parts. The website lives in <code>site/</code>.</p>
     ${blk("Terminal", "npm run site\npython3 -m http.server -d _site")}
     <p>By contributing you agree that your code and data are released under the <a href="../license/">MIT license</a>.</p>`,
+  },
+
+  about: {
+    slug: "about", title: "About vnlogos",
+    description: "What vnlogos is, why it was made, where its logos and drawings come from, who runs it and how it is paid for.",
+    intro: "vnlogos is a free, open-source library of Vietnamese and international logos and icons, for people who build apps, shops and slides. It is made in Vietnam.",
+    body: `
+    <h2 id="why">Why it exists</h2>
+    <p>An app that shows a card, a payment or a delivery needs the right logo beside the right name. For Vietnamese banks and shops that file is often hard to find: the wordmark sits in an annual report, the square one in a press kit, and each comes in a different size. vnlogos puts them in one place, in one shape, with the colours and the spellings that card statements use.</p>
+
+    <h2 id="inside">What is in it</h2>
+    <ul>
+      <li>{{BANKS}} banks and e-wallets, with their wordmarks and round icons</li>
+      <li>{{BRANDS}} Vietnamese and international brands, sorted by what they sell</li>
+      <li>{{DISHES}} Vietnamese dishes, each as an icon and a seal</li>
+      <li>{{LINES}} line icons of places, crafts and customs, by province</li>
+      <li>{{TECH}} tech and Web3 logos</li>
+    </ul>
+    <p>You can copy a file from its page, or use the npm package, the command line tool or the CDN; the <a href="../docs/">docs</a> show how. There are also small tools that run in the page, such as a <a href="../qr/">QR stand for shops</a> and a <a href="../payments/">payment logo strip</a>, and a guide to <a href="../vietnam/">building for Vietnam</a>.</p>
+
+    <h2 id="sources">Where the logos and drawings come from</h2>
+    <p>Bank and brand logos come from the owner: its app icon, its website or its press kit, or Wikimedia Commons. The <a href="../legal/#sources">legal notice</a> explains how each kind is prepared, and the repository lists the source of each brand logo.</p>
+    <p>The dishes, the line icons and the <a href="../heritage/">Heritage</a> packs are made for vnlogos with AI, starting from real photos of the dish or the place. If one looks wrong to someone who knows the place, <a href="../contact/#wrong">tell us</a> and it gets redrawn.</p>
+
+    <h2 id="who">Who runs it</h2>
+    <p><a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> started vnlogos in November 2026 and maintains it, with help from people who send logos and fixes on <a href="${REPO}">GitHub</a>. The site opened on 29 November 2026. Each change to the logos is listed on the <a href="../changes/">changes page</a>, and the visit and download numbers are <a href="../open/">public</a>.</p>
+
+    <h2 id="money">How it is paid for</h2>
+    <p>The library is free, and the code and data are under the <a href="../license/">MIT license</a>. The costs are covered by the paid Heritage packs, <a href="../commission/">commissioned drawings</a>, <a href="../sponsor/">sponsor cards</a> and, at times, a banner ad. Sponsor cards and ads are marked as such.</p>
+
+    <h2 id="independent">Independent of the brands</h2>
+    <p>vnlogos is not affiliated with or endorsed by the banks and brands it shows. Their names and logos are trademarks of their owners and are here to identify them. An owner can <a href="../contact/#brand">ask for a change or a removal</a>.</p>`,
+  },
+
+  contact: {
+    slug: "contact", title: "Contact",
+    description: "How to reach vnlogos: ask for a missing logo, report a wrong one, change or remove a logo you own, or ask about an order.",
+    intro: "Find the line that fits what you need. Most of it goes through GitHub, where others can see the answer too. Please write in Vietnamese or English.",
+    body: `
+    <h2 id="missing">A logo or icon is missing</h2>
+    <p>Use the <a href="../request/">request page</a>. Name the bank, brand, dish or place, and add a link to the official logo if you have one.</p>
+
+    <h2 id="wrong">A logo is wrong or out of date</h2>
+    <p><a href="${REPO}/issues/new?template=outdated.yml">Report the logo</a> with its id, which is the last part of its page address, and a link to the right version.</p>
+
+    <h2 id="brand">You own the brand</h2>
+    <p>To have a logo changed or removed, <a href="${REPO}/issues/new?template=removal.yml">send a removal request</a>. To take over the page of your brand with official files and colours, <a href="../claim/">claim it</a>: you prove the domain is yours with a DNS record, and no GitHub account is needed.</p>
+
+    <h2 id="order">Orders, sponsoring and commissions</h2>
+    <p>The <a href="../sponsor/">sponsor page</a> and the <a href="../commission/">commission page</a> take orders and ask for your email, so the reply comes to you. If you have ordered and heard nothing, <a href="${REPO}/issues/new">open an issue</a> with the order code only.</p>
+
+    <h2 id="other">Anything else</h2>
+    <p>For a bug, a question or an idea, <a href="${REPO}/issues/new">open an issue on GitHub</a>. Issues are public, so leave out card numbers, addresses and anything else private.</p>
+
+    <h2 id="maintainer">Who answers</h2>
+    <p>Nguyễn Văn Rin, the maintainer of vnlogos, in Vietnam: <a href="https://github.com/RinNguyens">github.com/RinNguyens</a>. There is more about the project on the <a href="../about/">about page</a>.</p>`,
   },
 }
 
