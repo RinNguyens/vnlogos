@@ -29,6 +29,14 @@ assert.ok(esm.lines.length >= 496, "line icons");
 assert.deepEqual(cjs.lines, esm.lines);
 assert.deepEqual(new Set(esm.lines.map((l) => l.region)), new Set(["bac", "trung", "nam", "ca-nuoc"]));
 assert.ok(new Set(esm.lines.map((l) => l.province)).size >= 31, "line icons cover the provinces");
+assert.ok(esm.flags.length >= 263, "flags");
+assert.deepEqual(cjs.flags, esm.flags);
+assert.ok(esm.flags.every((f) => f.logos.icon && f.logos.square && f.logos.round), "every flag has its three shapes");
+assert.equal(esm.getFlag("vn"), esm.getFlag("flag-vn"));
+assert.equal(esm.getFlag("vn").names.vi, "Việt Nam");
+assert.equal(esm.logoUrl(esm.getFlag("vn")), "/logos/flags/vn.svg");
+assert.equal(esm.logoUrl(esm.getFlag("gb-eng"), "/x", "square"), "/x/flags/gb-eng-square.svg");
+assert.equal(esm.getFlag("zz"), undefined);
 assert.ok(esm.tech.length >= 1000, "tech logos");
 assert.deepEqual(cjs.tech, esm.tech);
 assert.deepEqual(cjs.techCategories, esm.techCategories);
@@ -40,6 +48,7 @@ const files = [
   ...esm.dishes.flatMap((d) => Object.values(d.logos)),
   ...esm.lines.map((l) => l.logo),
   ...esm.tech.flatMap((l) => Object.values(l.logos)),
+  ...esm.flags.flatMap((f) => Object.values(f.logos)),
 ].filter(Boolean);
 for (const f of files) assert.ok(existsSync(join(pkgDir, "logos", f.file)), `missing ${f.file}`);
 assert.equal(files.length, Object.keys(inline).length, "one inline export per logo file");
@@ -112,6 +121,21 @@ for (const d of esm.dishes) for (const f of Object.values(d.logos)) {
   assert.equal(f.width, 200);
 }
 
+// Flags stand alone the same way, plain SVG with their code in front of every id, and their licences travel with them.
+for (const d of esm.flags) for (const [v, f] of Object.entries(d.logos)) {
+  const svg = readFileSync(join(pkgDir, "logos", f.file), "utf8");
+  assert.ok(svg.startsWith("<svg") && !/<(script|image|foreignObject)\b|\son\w+=|javascript:|(?:href|src)="(?:https?:)?\/\//i.test(svg), `${f.file}: plain SVG only`);
+  const ids = new Set([...svg.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, ref] of svg.matchAll(/(?:href="#|url\(#)([^")]+)/g)) assert.ok(ids.has(ref), `${f.file}: #${ref} is not defined`);
+  const own = `${d.code}${v === "icon" ? "" : `-${v}`}-`;
+  for (const id of ids) assert.ok(id.startsWith(own), `${f.file}: id ${id} lacks the ${own} prefix`);
+}
+{
+  const notices = readFileSync(join(pkgDir, "THIRD_PARTY_NOTICES.md"), "utf8");
+  for (const who of ["2025 thesvg.org", "2013 Panayiotis Lipiridis", "HatScripts"]) assert.ok(notices.includes(who), `THIRD_PARTY_NOTICES.md: no notice of ${who}`);
+  assert.ok(JSON.parse(readFileSync(join(pkgDir, "package.json"), "utf8")).files.includes("THIRD_PARTY_NOTICES.md"), "the npm package carries THIRD_PARTY_NOTICES.md");
+}
+
 for (const mod of [esm, cjs]) {
   assert.equal(mod.matchBrand("MINISTOP Q.3")?.id, "ministop");
   assert.equal(mod.matchBrand("POS GS25 HCM")?.id, "gs25");
@@ -145,7 +169,7 @@ for (const mod of [esm, cjs]) {
     const target = pkg.exports[sub];
     for (const file of Object.values(target)) assert.ok(existsSync(join(pkgDir, file)), `${sub} → ${file}`);
   }
-  const names = ["LogoProvider", "BrandTile", "BrandLogo", "BankLogo", "DishLogo", "LineIcon", "TechLogo"];
+  const names = ["LogoProvider", "BrandTile", "BrandLogo", "BankLogo", "DishLogo", "LineIcon", "TechLogo", "FlagIcon"];
   // React-only so far.
   assert.ok(readFileSync(join(pkgDir, "dist/react.js"), "utf8").includes("export function BankMarquee("), "react BankMarquee");
   assert.ok(readFileSync(join(pkgDir, "dist/react.d.ts"), "utf8").includes("export declare function BankMarquee("), "react BankMarquee types");
@@ -208,6 +232,7 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
     ["drawDish", esm.dishes, ["name", "background"]],
     ["drawLine", esm.lines, ["name"]],
     ["drawTech", esm.tech, ["name"]],
+    ["drawFlag", esm.flags, ["code", "name"]],
   ];
   for (const [fn, list, fields, sized] of kinds) {
     const get = draw[fn];
@@ -229,9 +254,9 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   assert.equal(draw.drawBanks(), draw.drawBanks(), "drawBanks: the same list each time");
   assert.ok(Object.isFrozen(draw.drawBanks()), "drawBanks: frozen");
   const size = (f) => readFileSync(join(pkgDir, f)).length;
-  const full = JSON.stringify([esm.banks, esm.brands, esm.dishes, esm.lines, esm.tech]).length;
+  const full = JSON.stringify([esm.banks, esm.brands, esm.dishes, esm.lines, esm.tech, esm.flags]).length;
   assert.ok(size("dist/draw.js") * 4 < full, "dist/draw.js stays a fraction of the entries it stands for");
-  console.log(`ok · dist/draw.js: ${esm.banks.length} banks, ${esm.brands.length} brands, ${esm.dishes.length} dishes, ${esm.lines.length} line icons, ${esm.tech.length} tech logos in ${Math.round(size("dist/draw.js") / 1024)} KB`);
+  console.log(`ok · dist/draw.js: ${esm.banks.length} banks, ${esm.brands.length} brands, ${esm.dishes.length} dishes, ${esm.lines.length} line icons, ${esm.tech.length} tech logos, ${esm.flags.length} flags in ${Math.round(size("dist/draw.js") / 1024)} KB`);
 }
 
 // Official brand pages: `verified` is added by hand after a claim (worker/claim.js). The rule shared by
@@ -442,11 +467,11 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   assert.equal(fileKey(Buffer.from("hello\n")), "ce013625030b", "fileKey is the git blob hash");
   assert.ok(versions.length >= 12 && versions.includes("0.1.0"), "every release since 0.1.0");
   assert.ok(versions.every((v, i) => i === 0 || v !== versions[i - 1]) && changes.releases.every((r) => /^\d{4}-\d{2}-\d{2}$/.test(r.date)), "releases are dated");
-  const ids = new Set(meta.banks.concat(meta.brands, meta.dishes, meta.lines, meta.tech).map((e) => e.id));
+  const ids = new Set(meta.banks.concat(meta.brands, meta.dishes, meta.lines, meta.tech, meta.flags).map((e) => e.id));
   for (const r of changes.releases.slice(0, 1)) {
     for (const list of [...Object.values(r.added), ...Object.values(r.redrawn)]) for (const id of list) assert.ok(ids.has(id), `changes ${r.version}: ${id} is a logo`);
   }
-  assert.ok(Object.entries(changes.past).every(([k, v]) => /^[0-9a-f]{12}$/.test(k) && /^(bank|brand|dish|line|tech):[a-z0-9-]+@\d+\.\d+\.\d+$/.test(v) && versions.includes(v.split("@")[1])), "past: hash → kind:id@version");
+  assert.ok(Object.entries(changes.past).every(([k, v]) => /^[0-9a-f]{12}$/.test(k) && /^(bank|brand|dish|line|tech|flag):[a-z0-9-]+@\d+\.\d+\.\d+$/.test(v) && versions.includes(v.split("@")[1])), "past: hash → kind:id@version");
   assert.deepEqual(JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8")).past, changes.past, "build ships the past files for check");
   assert.deepEqual(JSON.parse(readFileSync(join(pkgDir, "dist/changes.json"), "utf8")).same, changes.same ?? {}, "build ships the re-encoded files for check");
   // Up to date with the tags, when this clone has them (CI checks out one commit without tags).
@@ -756,7 +781,7 @@ console.log("ok · dist/index.js runs nothing at load (tree-shakable)");
   const generated = join(pkgDir, "web/src/generated/pages.json");
   const pages = new Set(["", "logos/", "logos/global/", "logos/tech/", ...(existsSync(generated) ? JSON.parse(readFileSync(generated, "utf8")).pages : [])]);
   for (const p of pages) assert.ok(!sandboxed.some((re) => re.test(`/${p}`)), `web/public/_headers: the sandbox policy would cover the page /${p}`);
-  const logoFiles = [...esm.banks.flatMap((b) => Object.values(b.logos)), ...esm.brands.flatMap((b) => [b.logo, b.wordmark]), ...esm.dishes.flatMap((d) => Object.values(d.logos)), ...esm.lines.map((l) => l.logo)].filter(Boolean);
+  const logoFiles = [...esm.banks.flatMap((b) => Object.values(b.logos)), ...esm.brands.flatMap((b) => [b.logo, b.wordmark]), ...esm.dishes.flatMap((d) => Object.values(d.logos)), ...esm.lines.map((l) => l.logo), ...esm.flags.flatMap((f) => Object.values(f.logos))].filter(Boolean);
   for (const f of logoFiles) assert.ok(sandboxed.some((re) => re.test(`/logos/${f.file}`)), `web/public/_headers: no sandbox policy for /logos/${f.file}`);
   console.log(`ok · _headers sandbox: ${logoFiles.length} logo files covered, ${pages.size} pages left alone`);
 }

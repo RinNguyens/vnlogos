@@ -1,0 +1,32 @@
+// Flag of Tokelau, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
+// https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIj48cGF0aCBmaWxsPSIjMDAyNDdkIiBkPSJNMCAwaDY0MHY0ODBIMHoiLz48cGF0aCBmaWxsPSIjZmVkMTAwIiBkPSJNMTA4LjEgMzU0LjZjLTYuNy0uMSA2Mi44LTM3IDEyMC45LTg0LjQgNzYuMi02Mi4xIDI0MC4zLTE2MS40IDI4OC42LTE3Ny42IDUtMS43LTEwLjMgOC42LTEyLjMgMTEuOS01MS41IDYxLTEwLjQgMTc2IDU0IDIzMy45IDE5LjQgMTQuOCAxOC40IDE1LjYgNTQuMyAxN3YzLjR6bS00LjIgNi43cy00LjkgMy41LTQuOSA2LjFjMCAyLjkgNS41IDYuNyA1LjUgNi43bDQ5OC41IDUuNSA5LjItNi4xLTEyLjgtNy45eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0xMDYuOCAxMDkuMS00IDEyLjIgMTAuNC03LjUgMTAuMyA3LjUtMy45LTEyLjIgMTAuMy03LjVoLTEyLjhsLTMuOS0xMi4yLTQgMTIuMkg5Ni40em03OC4xIDU3LjQgOC42LTYuM2gtMTAuN2wtMy4zLTEwLjEtMy4zIDEwLjFoLTEwLjZsOC42IDYuMy0zLjMgMTAuMSA4LjYtNi4zIDguNyA2LjN6bS0xNDUuMiAxMy00LTEyLjItMy45IDEyLjJIMTlsMTAuMyA3LjUtMy45IDEyLjIgMTAuMy03LjUgMTAuNCA3LjUtNC0xMi4yIDEwLjQtNy41em03OC4xIDEyMi4zLTQuNi0xNC4yLTQuNiAxNC4yaC0xNWwxMi4xIDguNy00LjYgMTQuMyAxMi4xLTguOCAxMi4xIDguOC00LjctMTQuMyAxMi4xLTguN3oiLz48L3N2Zz4K";
+const square = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjMDAyNDdkIiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBmaWxsPSIjZmVkMTAwIiBkPSJNOTAuNyAzODQuMmMtNS4zIDAgNTAtMjkuNSA5Ni40LTY3LjIgNjAuNy00OS41IDE5MS41LTEyOC43IDIzMC0xNDEuNSA0LTEuMy04LjIgNi44LTkuOCA5LjUtNDEuMSA0OC42LTguMyAxNDAuMyA0MyAxODYuNCAxNS40IDExLjggMTQuNiAxMi40IDQzLjIgMTMuNnYyLjd6bS0zLjMgNS40cy0zLjkgMi44LTMuOSA0LjljMCAyLjMgNC40IDUuNCA0LjQgNS40bDM5Ny4zIDQuNCA3LjMtNC45LTEwLjItNi4zeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0xMDUuNSAxMTYuNi00IDEyLjEgMTAuNC03LjUgMTAuMyA3LjUtNC0xMi4xIDEwLjQtNy41aC0xMi44bC0zLjktMTIuMi00IDEyLjJIOTUuMnptNzcuOCA1Ny4xIDguNi02LjJoLTEwLjZsLTMuMy0xMC4xLTMuMyAxMC4xaC0xMC42bDguNiA2LjItMy4zIDEwLjEgOC42LTYuMiA4LjYgNi4yem0tMTQ0LjcgMTMtMy45LTEyLjEtNCAxMi4xSDE4bDEwLjMgNy41LTQgMTIuMSAxMC40LTcuNSAxMC4zIDcuNS0zLjktMTIuMSAxMC4zLTcuNXptNzcuOSAxMjEuOS00LjYtMTQuMi00LjYgMTQuMkg5Mi40bDEyIDguNy00LjYgMTQuMiAxMi4xLTguOCAxMiA4LjgtNC42LTE0LjIgMTItOC43eiIvPjwvc3ZnPgo=";
+const round = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bWFzayBpZD0idGstcm91bmQtYSI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiNmZmYiLz48L21hc2s+PGcgbWFzaz0idXJsKCN0ay1yb3VuZC1hKSI+PHBhdGggZmlsbD0iIzAwNTJiNCIgZD0iTTAgMGg1MTJ2NTEySDB6Ii8+PHBhdGggZmlsbD0iI2VlZSIgZD0ibTE4OCAxMzMuNiA1LjYgMTdoMTcuOUwxOTcgMTYxbDUuNSAxNy0xNC40LTEwLjUtMTQuNSAxMC41IDUuNS0xNy0xNC40LTEwLjVoMTcuOHpNMTE1LjUgMjU2bDcgMjEuM2gyMi4zbC0xOCAxMyA2LjggMjEuNC0xOC0xMy4yLTE4LjEgMTMuMiA2LjktMjEuMy0xOC4xLTEzLjFoMjIuM3ptMC0xNzggNyAyMS4yaDIyLjNsLTE4IDEzLjEgNi44IDIxLjMtMTgtMTMuMi0xOC4xIDEzLjIgNi45LTIxLjMtMTguMS0xMy4xaDIyLjN6TTU5LjggMTc4bDYuOSAyMS4zSDg5bC0xOCAxMy4yIDYuOSAyMS4yLTE4LjEtMTMuMS0xOC4xIDEzLjEgNy0yMS4yLTE4LjItMTMuMkg1M3oiLz48cGF0aCBmaWxsPSIjZWVlIiBkPSJtMTg4IDEzMy42IDUuNiAxN2gxNy45TDE5NyAxNjFsNS41IDE3LTE0LjQtMTAuNS0xNC41IDEwLjUgNS41LTE3LTE0LjQtMTAuNWgxNy44ek0xMTUuNSAyNTZsNyAyMS4zaDIyLjNsLTE4IDEzIDYuOCAyMS40LTE4LTEzLjItMTguMSAxMy4yIDYuOS0yMS4zLTE4LjEtMTMuMWgyMi4zem0wLTE3OCA3IDIxLjJoMjIuM2wtMTggMTMuMSA2LjggMjEuMy0xOC0xMy4yLTE4LjEgMTMuMiA2LjktMjEuMy0xOC4xLTEzLjFoMjIuM3pNNTkuOCAxNzhsNi45IDIxLjNIODlsLTE4IDEzLjIgNi45IDIxLjItMTguMS0xMy4xLTE4LjEgMTMuMSA3LTIxLjItMTguMi0xMy4ySDUzeiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Ik00MTEuOCAxMjIuNCAxNDQuNyAzNDVoMzYxLjd2LTM1LjhhMTY3LjQgMTY3LjQgMCAwIDEtOTcuOS0xNTIuM2MwLTExLjcgMS0yMy41IDMuMy0zNC41bTk0LjYgMjQ0LjlIMTQ0Ljd2MzMuNGgzNjEuN3oiLz48L2c+PC9zdmc+Cg==";
+
+export type FlagTkProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** "icon" is 4:3, "square" is 1:1, "round" is a circle. */
+  variant?: "icon" | "square" | "round";
+};
+
+/** Flag of Tokelau. */
+export function FlagTk({ height = 24, variant = "icon", alt = "Tokelau", style, ...props }: FlagTkProps) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
+      {...props}
+    />
+  );
+}
+
+export default FlagTk;

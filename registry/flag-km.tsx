@@ -1,0 +1,32 @@
+// Flag of Comoros, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
+// https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImttLWEiPjxwYXRoIGZpbGwtb3BhY2l0eT0iLjciIGQ9Ik0wIDBoNjgyLjd2NTEySDB6Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXBhdGg9InVybCgja20tYSkiIHRyYW5zZm9ybT0ic2NhbGUoLjkzNzUpIj48cGF0aCBmaWxsPSIjZmYwIiBkPSJNMCAwaDc2OC44djEyOEgweiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDEyOGg3NjguOHYxMjhIMHoiLz48cGF0aCBmaWxsPSIjYmUwMDI3IiBkPSJNMCAyNTZoNzY4Ljh2MTI4SDB6Ii8+PHBhdGggZmlsbD0iIzNiNWFhMyIgZD0iTTAgMzg0aDc2OC44djEyOEgweiIvPjxwYXRoIGZpbGw9IiMyMzllNDYiIGQ9Ik0wIDB2NTEybDM4MS45LTI1NS4zeiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNTcuMiAxNDEuNGMtODUtNC4zLTEyMy45IDYzLjUtMTIzLjggMTE1LjktLjIgNjIgNTguNiAxMTMgMTEyLjggMTEwQzExNyAzNTMuNSA4MS4yIDMxNC42IDgxIDI1N2MtLjMtNTIuMSAyOS41LTk3LjUgNzYuMy0xMTUuNnoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJtMTU2IDE5Ny0xMi05LjMtMTQuNiA0LjYgNS4yLTE0LjQtOC44LTEyLjQgMTUuMi42IDktMTIuMyA0LjMgMTQuNyAxNC40IDQuOC0xMi42IDguNXptLS4zIDUyLjEtMTItOS40LTE0LjYgNC42IDUuMy0xNC4zLTguOS0xMi40IDE1LjMuNSA5LTEyLjIgNC4yIDE0LjYgMTQuNSA0LjktMTIuNyA4LjV6bS4yIDUyLjYtMTItOS40LTE0LjUgNC42IDUuMi0xNC4zLTguOC0xMi40IDE1LjIuNSA5LTEyLjIgNC4zIDE0LjYgMTQuNCA0LjgtMTIuNiA4LjZ6bS0uMiA1My0xMi05LjNMMTI5IDM1MGw1LjMtMTQuNC04LjktMTIuNCAxNS4zLjYgOS0xMi4zIDQuMiAxNC43IDE0LjUgNC44LTEyLjcgOC41eiIvPjwvZz48L3N2Zz4K";
+const square = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImttLXNxdWFyZS1hIj48cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNMCAwaDQxNi4zdjQxNi4zSDB6Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXBhdGg9InVybCgja20tc3F1YXJlLWEpIiB0cmFuc2Zvcm09InNjYWxlKDEuMjMpIj48cGF0aCBmaWxsPSIjZmYwIiBkPSJNMCAwaDYyNXYxMDRIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAxMDRoNjI1djEwNC4xSDB6Ii8+PHBhdGggZmlsbD0iI2JlMDAyNyIgZD0iTTAgMjA4LjFoNjI1djEwNEgweiIvPjxwYXRoIGZpbGw9IiMzYjVhYTMiIGQ9Ik0wIDMxMi4yaDYyNXYxMDRIMHoiLz48cGF0aCBmaWxsPSIjMjM5ZTQ2IiBkPSJNMCAwdjQxNi4ybDMxMC40LTIwNy41eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMjcuOCAxMTVjLTY5LjItMy41LTEwMC43IDUxLjYtMTAwLjYgOTQuMi0uMiA1MC40IDQ3LjYgOTIgOTEuNyA4OS40QTEwMCAxMDAgMCAwIDEgNjUuOCAyMDlhOTggOTggMCAwIDEgNjItOTQiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJtMTI2LjggMTYwLjItOS44LTcuNi0xMS44IDMuNyA0LjItMTEuNi03LjEtMTAuMSAxMi4zLjQgNy40LTEwIDMuNCAxMiAxMS44IDMuOS0xMC4zIDd6bS0uMiA0Mi4zLTkuOC03LjYtMTEuOCAzLjcgNC4yLTExLjYtNy4yLTEwLjEgMTIuNC40IDcuNC0xMCAzLjQgMTIgMTEuOCA0LTEwLjMgNi45em0uMiA0Mi44LTkuOC03LjYtMTEuOCAzLjcgNC4yLTExLjctNy4xLTEwIDEyLjMuNCA3LjQtMTAgMy40IDEyIDExLjggMy45LTEwLjMgNi45em0tLjIgNDMuMS05LjgtNy42LTExLjggMy43IDQuMi0xMS42LTcuMi0xMC4xIDEyLjQuNCA3LjQtMTAgMy40IDEyIDExLjggNC0xMC4zIDYuOXoiLz48L2c+PC9zdmc+Cg==";
+const round = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bWFzayBpZD0ia20tcm91bmQtYSI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiNmZmYiLz48L21hc2s+PGcgbWFzaz0idXJsKCNrbS1yb3VuZC1hKSI+PHBhdGggZmlsbD0iI2ZmZGE0NCIgZD0iTTk2IDEyOGg0MTZWMEgwWiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Ik05NiAxMjhoNDE2djEyOGwtMjg4IDMyWiIvPjxwYXRoIGZpbGw9IiNkODAwMjciIGQ9Ik01MTIgMjU2SDIyNEw2NCA0MTZsNDQ4LTMyeiIvPjxwYXRoIGZpbGw9IiMwMDUyYjQiIGQ9Ik05NiAzODQgMCA1MTFsNTEyIDFWMzg0WiIvPjxwYXRoIGZpbGw9IiM2ZGE1NDQiIGQ9Ik0wIDB2NTEybDI1Ni0yNTZaIi8+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTExMiAxNzdhNzggNzggMCAxIDAgMTcgMTU0IDc4IDc4IDAgMCAxLTYxLTc2IDc4IDc4IDAgMCAxIDYxLTc2em0xNiAxMi00IDEyaC0xNGwxMSA4LTQgMTMgMTEtOCAxMSA4LTQtMTMgMTAtOGgtMTN6bTAgMzMtNCAxM2gtMTRsMTEgOC00IDEyIDExLTggMTEgOC00LTEyIDEwLThoLTEzem0wIDMzLTQgMTNoLTE0bDExIDgtNCAxMyAxMS04IDExIDgtNC0xMyAxMC04aC0xM3ptMCAzNC00IDEyaC0xNGwxMSA4LTQgMTMgMTEtOCAxMSA4LTQtMTMgMTAtOGgtMTN6Ii8+PC9nPjwvc3ZnPgo=";
+
+export type FlagKmProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** "icon" is 4:3, "square" is 1:1, "round" is a circle. */
+  variant?: "icon" | "square" | "round";
+};
+
+/** Flag of Comoros. */
+export function FlagKm({ height = 24, variant = "icon", alt = "Comoros", style, ...props }: FlagKmProps) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
+      {...props}
+    />
+  );
+}
+
+export default FlagKm;

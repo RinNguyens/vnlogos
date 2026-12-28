@@ -1,0 +1,32 @@
+// Flag of Lesotho, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
+// https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDY0MHY0ODBIMHoiLz48cGF0aCBmaWxsPSIjMDA5NTQzIiBkPSJNMCAzMzZoNjQwdjE0NEgweiIvPjxwYXRoIGZpbGw9IiMwMDIwOWYiIGQ9Ik0wIDBoNjQwdjE0NEgweiIvPjxwYXRoIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjYiIGQ9Ik0zMTkuNiAxNTNjLTIuNyAwLTUuNCAzLTUuNCAzbC4zIDMyLjQtMTAuMyAxMC43aDguM3YxOC41bC00OSA2Ni03LjItMi42LTEyLjcgMjdzMzEuMyAxOS42IDc2LjcgMTljNDkuOC0uNSA3Ni45LTE5LjkgNzYuOS0xOS45bC0xMy0yNi42LTYuNSAyLjgtNDkuNi02NS42di0xOS4xaDguMkwzMjUuMSAxODh2LTMyLjJzLTIuNy0zLTUuNS0yLjl6Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjgiIGQ9Ik0zMzYuNyAyMzAuNGgtMzMuOXMtMTIuMi0yNS45LTEwLjMtNDRjMi0xOC40IDEyLjYtMjcuMSAyNi42LTI3LjMgMTYuNi0uMSAyNS4yIDguMSAyNy44IDI2LjYgMi42IDE4LjMtMTAuMiA0NC43LTEwLjIgNDQuN3oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMjYwLjUgMjkyLjFjLS42LjctNC43IDguOS00LjcgOC45bDctMS41em00IDEwLjUtNy40IDIuNCA4LjkgMy41em0zLjMtMTAuMyAzLjcgMTAuOSA5LTIuNi0yLjMtNS4yem01LjggMTQuOCAxLjIgNC40IDEyIDMtNC44LTEwLjJ6bTEzLjItOS4zIDQuMyAxMC4yIDktMy41LTMtNC41em02IDEzLjkgMS40IDMuOCAxNCAyLTUuOS05LjItOS42IDMuNHptMTMuNC0xMSA1LjIgOS4xIDEzLTQuOC0xLjQtMy41LTE2LjgtLjd6bTcuNiAxMi40IDIuNyA0LjggMTYuMi0uNS02LTktMTMgNC43em0xNy4xLTEyIDQuNCA3LjYgMTAuNC01LTIuOC00em0xNyA1LjgtMTAuMyA1LjEgMi43IDQuNSAxMy44LTIuMnptMy4zLTggNS4zIDYuNyA4LjctNi45LTMtM3ptMTUuOSAzLjUtOC4zIDYuMyAyLjIgMy45IDExLjQtM3ptMTEuNC0xMyAyIDIuOS01LjcgOC41LTUuOS03LjZ6bTMuOSA3LjMgMy41IDctNyAyLjQtLjYtMy4zIDQtNnoiLz48L3N2Zz4K";
+const square = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48cGF0aCBmaWxsPSIjMDA5NTQzIiBkPSJNMCAzNTguNGg1MTJWNTEySDB6Ii8+PHBhdGggZmlsbD0iIzAwMjA5ZiIgZD0iTTAgMGg1MTJ2MTUzLjZIMHoiLz48cGF0aCBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMS43IiBkPSJNMjU3LjYgMTYzLjFjLTMgMC01LjggMy4zLTUuOCAzLjNsLjMgMzQuNS0xMSAxMS41aDlsLS4yIDE5LjctNTIuMiA3MC40LTcuNy0yLjctMTMuNSAyOC44czMzLjQgMjAuOSA4MS44IDIwLjNjNTMuMi0uNyA4Mi0yMS4zIDgyLTIxLjNsLTEzLjktMjguNC02LjggMy01My03MHYtMjAuNGg4LjhsLTEyLTExLjMuMS0zNC40cy0zLTMtNS45LTN6Ii8+PHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjguNSIgZD0iTTI3NS44IDI0NS44aC0zNi4xcy0xMy4xLTI3LjYtMTEtNDdjMi4yLTE5LjYgMTMuNC0yOC45IDI4LjQtMjkgMTcuNi0uMyAyNi44IDguNiAyOS42IDI4LjMgMi44IDE5LjUtMTAuOSA0Ny43LTEwLjkgNDcuN3oiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMTk0LjUgMzExLjZjLS42LjgtNSA5LjQtNSA5LjRsNy41LTEuNnptNC4zIDExLjItNy45IDIuNiA5LjUgMy43em0zLjYtMTEgMy45IDExLjYgOS42LTIuOC0yLjUtNS41em02IDE1LjcgMS40IDQuNyAxMi44IDMuMi01LTEwLjgtOS4xIDN6bTE0LjItOS44IDQuNSAxMC44IDkuNy0zLjctMy4yLTQuOHptNi4zIDE0LjcgMS42IDQuMiAxNSAyLjEtNi40LTkuOHptMTQuNC0xMS42IDUuNSA5LjcgMTQtNS4xLTEuNi0zLjgtMTgtLjh6bTggMTMuMiAzIDUuMSAxNy4zLS42LTYuNS05LjZ6bTE4LjMtMTIuOCA0LjggOCAxMS01LjItMy00LjN6bTE4LjEgNi4xLTExIDUuNSAzIDQuOCAxNC43LTIuNHptMy42LTguNCA1LjcgNyA5LjItNy4yLTMuMS0zLjR6bTE2LjkgMy43LTguOSA2LjcgMi40IDQuMSAxMi4yLTMuMXptMTIuMi0xNCAyLjIgMy4yLTYuMSA5LTYuMy04em00LjEgNy45IDMuOCA3LjUtNy41IDIuNS0uNi0zLjV6Ii8+PC9zdmc+Cg==";
+const round = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bWFzayBpZD0ibHMtcm91bmQtYSI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiNmZmYiLz48L21hc2s+PGcgbWFzaz0idXJsKCNscy1yb3VuZC1hKSI+PHBhdGggZmlsbD0iI2VlZSIgZD0ibTAgMTQ0LjcgMjU1LjMtMzYuNUw1MTIgMTQ0Ljd2MjIyLjZMMjUwLjUgNDA3IDAgMzY3LjN6Ii8+PHBhdGggZmlsbD0iIzAwNTJiNCIgZD0iTTAgMGg1MTJ2MTQ0LjdIMHoiLz48cGF0aCBmaWxsPSIjNmRhNTQ0IiBkPSJNMCAzNjcuM2g1MTJWNTEySDB6Ii8+PHBhdGggZmlsbD0iIzMzMyIgZD0iTTI3Mi43IDI1MC40di02MS4yaC0zMy40djYxLjJMMTk5IDI5MC44YTY2LjcgNjYuNyAwIDAgMCAxMTQgMHoiLz48L2c+PC9zdmc+Cg==";
+
+export type FlagLsProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** "icon" is 4:3, "square" is 1:1, "round" is a circle. */
+  variant?: "icon" | "square" | "round";
+};
+
+/** Flag of Lesotho. */
+export function FlagLs({ height = 24, variant = "icon", alt = "Lesotho", style, ...props }: FlagLsProps) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
+      {...props}
+    />
+  );
+}
+
+export default FlagLs;

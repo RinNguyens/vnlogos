@@ -1,7 +1,7 @@
 import { createContext, createElement, useContext, useEffect, useRef, useState } from "react";
 import * as React from "react";
 import { logoUrl } from "./index.js";
-import { drawBank, drawBanks, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
+import { drawBank, drawBanks, drawBrand, drawDish, drawFlag, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -460,4 +460,25 @@ function darkColour(hex) {
   const n = parseInt(hex.slice(1), 16);
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.16;
+}
+
+/**
+ * Flag of a country, a territory or a region: 4:3, `variant="square"` or `variant="round"`. `flag`
+ * is the ISO code in lower case or the id.
+ * <FlagIcon flag="vn" height={20} />  ·  <FlagIcon flag="jp" variant="round" height={32} />
+ */
+export function FlagIcon({ flag, height = 24, variant = "icon", src, baseUrl, style, ...rest }) {
+  const contextBase = useContext(BaseUrl);
+  const entry = resolve(flag, drawFlag);
+  if (!entry) return null;
+  const width = variant === "icon" ? Math.round((height * 4) / 3) : height;
+  return createElement("img", {
+    src: src || logoUrl(entry, baseUrl || contextBase, variant),
+    alt: entry.name,
+    width,
+    height,
+    draggable: false,
+    ...rest,
+    style: { width, height, display: "inline-block", ...style },
+  });
 }

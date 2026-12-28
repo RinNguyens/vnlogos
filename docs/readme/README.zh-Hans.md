@@ -97,6 +97,7 @@
 | [菜品](https://vnlogos.com/zh/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 图标，以及写着菜名和家乡的圆形印章，每个地区 12 道以上 | MIT，为 vnlogos 绘制 |
 | [线性图标](https://vnlogos.com/zh/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG，使用 `currentColor`；31 个省份每省 16 个以上，另有一套 Tết 图标和 12 种乐器；也提供 Iconify 图标集 | MIT，为 vnlogos 绘制 |
 | [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 彩色 SVG，大多也有单色版，<!-- n:dark -->539<!-- /n --> 个有深色背景版，分为 <!-- n:techGroups -->29<!-- /n --> 组，其中 <!-- n:web3 -->693<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
+| [国旗](https://vnlogos.com/zh/flags/) | <!-- n:flags -->263<!-- /n --> | 三种 SVG：4:3、方形和圆形，附 ISO 代码和七种语言的名称 | 图形来自 [thesvg.org](https://thesvg.org/collection/flags)：[许可声明](../../THIRD_PARTY_NOTICES.md) |
 | [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->58<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
 | [遗产](https://vnlogos.com/zh/heritage/) | 31 个图包 | 各省份的全彩插画图标和印章，属于付费合集，不在本仓库中 | 商业许可 |
 
@@ -159,7 +160,7 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 包 | 说明 | 安装 |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | 数据、文件、`data:` URI、VietQR、地址、CLI 和 MCP 服务器 | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<AddressPicker>` | 包含在 `vnlogos` 中 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<FlagIcon>`、`<AddressPicker>` | 包含在 `vnlogos` 中 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | 同一套组件，适用于 Vue 3 | 包含在 `vnlogos` 中 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | 同一套组件，适用于 Svelte 5 | 包含在 `vnlogos` 中 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | 适用于 SwiftUI 的 `VNLogos`：iOS 15、macOS 12、tvOS、watchOS、visionOS | Xcode › Add Package › 本仓库 |

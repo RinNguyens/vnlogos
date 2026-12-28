@@ -4,12 +4,12 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } fr
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { homedir } from "node:os";
 import {
-  UsageError, addComponents, all, byId, detectFramework, files, find as lookup, fold, hasFile, lineById, lineEntries, logosDir, meta, near,
+  UsageError, addComponents, all, byId, detectFramework, files, find as lookup, flagGroups, fold, hasFile, lineById, lineEntries, logosDir, meta, near,
   pkgDir, posix, projectRoot, record, regions, search, techGroups,
 } from "./catalog.js";
 import { componentFile, drawingKey, fileKey, sfcFile } from "./component.js";
 
-const kindFlags = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech" };
+const kindFlags = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech", flags: "flag" };
 
 const colour = (stream) => Boolean(stream.isTTY) && !process.env.NO_COLOR;
 const paint = (on) => (code) => (s) => (on ? `\x1b[${code}m${s}\x1b[0m` : String(s));
@@ -27,10 +27,10 @@ function fail(message) {
 
 const known = {
   add: { dir: "value", js: true, ts: true, overwrite: true, lines: true, react: true, vue: true, svelte: true },
-  list: { banks: true, brands: true, dishes: true, lines: true, tech: true, json: true },
+  list: { banks: true, brands: true, dishes: true, lines: true, tech: true, flags: true, json: true },
   info: { lines: true, json: true },
   skill: { dir: "value", global: true, overwrite: true },
-  copy: { banks: true, brands: true, dishes: true, lines: true, tech: true, overwrite: true },
+  copy: { banks: true, brands: true, dishes: true, lines: true, tech: true, flags: true, overwrite: true },
   check: { json: true },
   mcp: {},
 };
@@ -82,13 +82,13 @@ function ensureDir(dir) {
 
 const commands = {
   help() {
-    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${lineEntries.length} line icons from Vietnam, and ${(meta.tech || []).length} tech logos
+    console.log(`${bold("vnlogos")} ${dim(meta.version)} · ${meta.banks.length} banks, ${meta.brands.length} brands, ${meta.dishes.length} dishes and ${lineEntries.length} line icons from Vietnam, ${(meta.tech || []).length} tech logos and ${(meta.flags || []).length} country flags
 
 ${bold("Usage")}
   npx vnlogos add <id...>       Write React, Vue or Svelte components (logos and line icons) into your project
-  npx vnlogos list [query]      List ids (--banks, --brands, --dishes, --lines or --tech to narrow)
+  npx vnlogos list [query]      List ids (--banks, --brands, --dishes, --lines, --tech or --flags to narrow)
   npx vnlogos info <id...>      Colours, provinces, groups, files and aliases
-  npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines, --tech)
+  npx vnlogos copy <dir>        Copy the logo files (PNG/SVG) into a folder (--banks, --brands, --dishes, --lines, --tech, --flags)
   npx vnlogos skill             Teach your coding agent vnlogos: writes .claude/skills/vnlogos/SKILL.md
   npx vnlogos check [dir]       Find logos added or copied with vnlogos that a newer release changed (exit 1 in CI)
   npx vnlogos mcp               Run the MCP server (stdio) so Claude Code, Cursor or Copilot can search and add logos
@@ -116,14 +116,17 @@ ${bold("Examples")}
   npx vnlogos add pho-bo bun-bo-hue com-tam
   npx vnlogos add khue-van-cac cho-noi-cai-rang
   npx vnlogos add python react golang
+  npx vnlogos add flag-vn flag-jp
   npx vnlogos add vcb pho-bo --vue
   npx vnlogos list coffee
   npx vnlogos list --dishes hue
   npx vnlogos list --lines "ha noi"
   npx vnlogos list --tech database
+  npx vnlogos list --flags asia
   npx vnlogos copy public/logos --banks
   npx vnlogos copy public/logos --lines
   npx vnlogos copy public/logos --tech
+  npx vnlogos copy public/logos --flags
   npx vnlogos info vcb --json
   npx vnlogos skill
   npx vnlogos@latest check
@@ -171,6 +174,7 @@ ${bold("Examples")}
       const { kind, e } = row;
       const note = kind === "bank" ? "bank" : kind === "dish" ? `dish · ${e.place}`
         : kind === "tech" ? `tech · ${e.categories.map((c) => techGroups.get(c) || c).join(", ")}`
+        : kind === "flag" ? `flag · ${[flagGroups[e.group], e.names.vi !== e.name && e.names.vi].filter(Boolean).join(", ")}`
         : kind === "line" ? `line icon · ${[e.place, e.provinceName].filter(Boolean).join(", ")}`
         : e.category;
       console.log(`${cyan(e.id.padEnd(width))}  ${e.name}  ${dim(note + (hasFile(row) ? "" : " · no file yet"))}`);
@@ -212,6 +216,13 @@ ${bold("Examples")}
         if (e.website) line("Website", e.website);
         if (e.guidelines) line("Guidelines", e.guidelines);
         line("React", `<TechLogo tech="${e.id}" />  ${dim('from "vnlogos/react"')}`);
+      } else if (kind === "flag") {
+        line("Vietnamese", e.names.vi);
+        line("Group", flagGroups[e.group]);
+        line("Codes", [e.code, e.alpha3, e.numeric].filter(Boolean).join(", "));
+        line("Colours", e.colors.join(", "));
+        for (const [v, f] of Object.entries(e.logos)) line(v === "icon" ? "4:3" : v === "square" ? "Square" : "Round", `logos/${f.file}`);
+        line("React", `<FlagIcon flag="${e.code}" />  ${dim('from "vnlogos/react"')}`);
       } else if (kind === "brand") {
         line("Category", e.category);
         line("Colours", `${e.background} tile, ${e.foreground} mark "${e.mark}"`);
@@ -242,8 +253,8 @@ ${bold("Examples")}
     const target = args[0];
     if (!target) fail("Name a folder: npx vnlogos copy public/logos");
     if (args.length > 1) fail(`copy takes one folder; got ${args.join(", ")}.`);
-    const counts = { brands: meta.brands.length, banks: meta.banks.length, dishes: meta.dishes.length, lines: lineEntries.length, tech: (meta.tech || []).length };
-    const nouns = { brands: "brand logos", banks: "bank logos", dishes: "dishes", lines: "line icons", tech: "tech logos" };
+    const counts = { brands: meta.brands.length, banks: meta.banks.length, dishes: meta.dishes.length, lines: lineEntries.length, tech: (meta.tech || []).length, flags: (meta.flags || []).length };
+    const nouns = { brands: "brand logos", banks: "bank logos", dishes: "dishes", lines: "line icons", tech: "tech logos", flags: "flags" };
     const kinds = Object.keys(kindFlags);
     const only = kinds.filter((k) => flags.has(k));
     ensureDir(resolve(target));
@@ -344,7 +355,7 @@ function shipped() {
 /** Every vnlogos component or file under `start`: its state, and what `add` or `copy` would need. */
 function scan(start) {
   const { now, past, same } = shipped();
-  const kinds = { bank: "banks", brand: "brands", dish: "dishes", line: "lines", tech: "tech" };
+  const kinds = { bank: "banks", brand: "brands", dish: "dishes", line: "lines", tech: "tech", flag: "flags" };
   const report = [];
   const look = (key) => {
     if (now.has(key)) return { state: "ok", ...now.get(key) };

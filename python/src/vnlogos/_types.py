@@ -141,3 +141,41 @@ class Tech(TypedDict):
     website: str | None
     guidelines: str | None
     logos: TechLogos
+
+
+class FlagLogos(TypedDict):
+    icon: LogoFile
+    square: LogoFile
+    round: LogoFile
+
+
+class FlagNames(TypedDict):
+    vi: str
+    ko: str
+    ja: str
+    zh: str
+    fr: str
+    hi: str
+
+
+class _FlagOptional(TypedDict, total=False):
+    parent: str
+    """The code of the country a region belongs to: ``gb`` for Scotland."""
+
+
+class Flag(_FlagOptional):
+    """A flag as SVG: ``icon`` is 4:3, ``square`` 1:1, ``round`` a circle. ``name`` is English."""
+
+    id: str
+    code: str
+    name: str
+    names: FlagNames
+    group: str
+    """The continent, ``regions`` or ``organizations``."""
+    alpha3: str | None
+    numeric: str | None
+    emoji: str | None
+    capital: str | None
+    colors: list[str]
+    aliases: list[str]
+    logos: FlagLogos

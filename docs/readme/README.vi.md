@@ -97,6 +97,7 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
 | [Món ăn](https://vnlogos.com/vi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icon SVG và con dấu tròn ghi tên món và quê của món, mỗi miền từ 12 món trở lên | MIT, vẽ riêng cho vnlogos |
 | [Line icon](https://vnlogos.com/vi/icons/) | <!-- n:lines -->525<!-- /n --> | SVG 24 px dùng `currentColor`, mỗi tỉnh, thành trong 31 tỉnh, thành có từ 16 icon trở lên, thêm bộ Tết và 12 nhạc cụ; có cả bản Iconify | MIT, vẽ riêng cho vnlogos |
 | [Logo công nghệ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1.898<!-- /n --> | SVG màu, phần lớn có bản một màu, <!-- n:dark -->539<!-- /n --> logo có bản cho nền tối, chia thành <!-- n:techGroups -->29<!-- /n --> nhóm, trong đó có <!-- n:web3 -->693<!-- /n --> logo [Web3](https://vnlogos.com/vi/tech/category/web3/) | Nhãn hiệu của từng công ty hoặc dự án |
+| [Quốc kỳ](https://vnlogos.com/vi/flags/) | <!-- n:flags -->263<!-- /n --> | SVG ba dạng: 4:3, vuông và tròn, kèm mã ISO và tên bằng bảy thứ tiếng | Hình từ [thesvg.org](https://thesvg.org/collection/flags): [giấy phép](../../THIRD_PARTY_NOTICES.md) |
 | [Hệ sinh thái](https://vnlogos.com/vi/groups/) | <!-- n:groups -->58<!-- /n --> | Một tập đoàn cùng các công ty, thương hiệu bên dưới: tập đoàn và ngân hàng Việt Nam, và các hãng công nghệ từ Google đến xAI | Theo từng logo ở trên |
 | [Di sản](https://vnlogos.com/vi/heritage/) | 31 bộ | Icon minh hoạ và con dấu đủ màu của từng tỉnh, là bộ trả phí, không nằm trong repo này | Giấy phép thương mại |
 
@@ -159,7 +160,7 @@ Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Gói | Là gì | Cài đặt |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | Dữ liệu, file, URI `data:`, VietQR, địa chỉ, CLI và MCP server | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | có sẵn trong `vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | có sẵn trong `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Các component trên cho Vue 3 | có sẵn trong `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Các component trên cho Svelte 5 | có sẵn trong `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | `VNLogos` cho SwiftUI: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › repo này |

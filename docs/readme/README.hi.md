@@ -97,6 +97,7 @@
 | [व्यंजन](https://vnlogos.com/hi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG आइकन और गोल मुहर, जिस पर व्यंजन का नाम और मूल स्थान लिखा है; हर क्षेत्र से 12 या ज़्यादा | MIT, vnlogos के लिए बनाए गए |
 | [लाइन आइकन](https://vnlogos.com/hi/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` में 24 px SVG: 31 प्रांतों में से हर एक के 16 या ज़्यादा, एक Tết सेट और 12 वाद्य यंत्र; Iconify सेट के रूप में भी | MIT, vnlogos के लिए बनाए गए |
 | [टेक लोगो](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | रंगीन SVG, ज़्यादातर एक रंग में भी, <!-- n:dark -->539<!-- /n --> डार्क पृष्ठभूमि के लिए भी; <!-- n:techGroups -->29<!-- /n --> समूहों में, जिनमें <!-- n:web3 -->693<!-- /n --> [Web3](https://vnlogos.com/tech/category/web3/) लोगो हैं | हर कंपनी या प्रोजेक्ट का ट्रेडमार्क |
+| [देशों के झंडे](https://vnlogos.com/hi/flags/) | <!-- n:flags -->263<!-- /n --> | तीन आकारों में SVG: 4:3, चौकोर और गोल, ISO कोड और सात भाषाओं में नाम के साथ | चित्र [thesvg.org](https://thesvg.org/collection/flags) से: [लाइसेंस सूचना](../../THIRD_PARTY_NOTICES.md) |
 | [इकोसिस्टम](https://vnlogos.com/hi/groups/) | <!-- n:groups -->58<!-- /n --> | एक समूह और उसके तहत आने वाली कंपनियाँ और ब्रांड: वियतनाम के समूह और बैंक, और Google से xAI तक की टेक कंपनियाँ | ऊपर के हर लोगो जैसा |
 | [विरासत](https://vnlogos.com/hi/heritage/) | 31 पैक | हर प्रांत के पूरे रंगों वाले चित्रित आइकन और मुहरें; यह पेड कलेक्शन है और इस रिपॉज़िटरी में नहीं है | व्यावसायिक लाइसेंस |
 
@@ -159,7 +160,7 @@ id छोटे अक्षरों में और बिना accents क�
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | पैकेज | यह क्या है | इंस्टॉल |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | डेटा, फ़ाइलें, `data:` URI, VietQR, पते, CLI और MCP सर्वर | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | `vnlogos` में |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | `vnlogos` में |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Vue 3 के लिए वही कंपोनेंट | `vnlogos` में |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5 के लिए वही कंपोनेंट | `vnlogos` में |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI के लिए `VNLogos`: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › यह रिपो |

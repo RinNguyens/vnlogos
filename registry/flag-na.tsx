@@ -1,0 +1,32 @@
+// Flag of Namibia, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
+// https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIj48ZGVmcz48Y2xpcFBhdGggaWQ9Im5hLWEiPjxwYXRoIGZpbGwtb3BhY2l0eT0iLjciIGQ9Ik0wIDBoNjQwdjQ4MEgweiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1wYXRoPSJ1cmwoI25hLWEpIj48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMCAwaDY0MHY0ODBIMHoiLz48cGF0aCBmaWxsPSIjMzY2MmEyIiBkPSJtLTI2LjQuMi44IDM0NS42TDUxMi41IDB6Ii8+PHBhdGggZmlsbD0iIzM4YTEwMCIgZD0iTTY2Ni40IDQ3OS42IDY2NSAxMjAuMyAxMjIuMyA0NzkuOGw1NDQtLjJ6Ii8+PHBhdGggZmlsbD0iI2M3MDAwMCIgZD0ibS0yNiAzNzEuOC40IDEwOC4yIDExNy41LS4xTDY2NS40IDk1LjRsLS43LTk0LjEtMTE2LTFMLTI2IDM3MS43eiIvPjxwYXRoIGZpbGw9IiNmZmU3MDAiIGQ9Im0yMTkuNiAxNzItMjEuOC0xMy4yLTEyLjYgMjIuMS0xMi4yLTIyLjItMjIgMTIuOS42LTI1LjQtMjUuNC4yIDEzLjItMjEuOC0yMi4xLTEyLjUgMjIuMi0xMi4zLTEyLjgtMjIgMjUuNC42LS4xLTI1LjUgMjEuNyAxMy4yTDE4Ni4zIDQ0bDEyLjIgMjIuMiAyMi0xMi45LS42IDI1LjQgMjUuNC0uMi0xMy4yIDIxLjggMjIuMSAxMi41LTIyLjIgMTIuMyAxMi44IDIyLTI1LjQtLjZ6Ii8+PHBhdGggZmlsbD0iIzM2NjJhMiIgZD0iTTIzMi40IDExMi40YzAgMjUuNi0yMC45IDQ2LjMtNDYuNiA0Ni4zcy00Ni42LTIwLjctNDYuNi00Ni4zIDIwLjgtNDYuMiA0Ni42LTQ2LjIgNDYuNiAyMC43IDQ2LjYgNDYuMiIvPjxwYXRoIGZpbGw9IiNmZmU3MDAiIGQ9Ik0yMjIuMyAxMTIuNGEzNi41IDM2LjUgMCAxIDEtNzMgMCAzNi41IDM2LjUgMCAwIDEgNzMgMCIvPjwvZz48L3N2Zz4K";
+const square = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48Y2xpcFBhdGggaWQ9Im5hLXNxdWFyZS1hIj48cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNMCAwaDUxMnY1MTJIMHoiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcGF0aD0idXJsKCNuYS1zcXVhcmUtYSkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoNTEydjUxMkgweiIvPjxwYXRoIGZpbGw9IiMzNjYyYTIiIGQ9Im0tMTA4LjIuMi44IDM2OC42TDQ2Ni42IDB6Ii8+PHBhdGggZmlsbD0iIzM4YTEwMCIgZD0ibTYzMC43IDUxMS41LTEuNC0zODMuMi01NzkgMzgzLjV6Ii8+PHBhdGggZmlsbD0iI2M3MDAwMCIgZD0ibS0xMDcuOSAzOTYuNi41IDExNS40IDEyNS4zLS4yIDYxMS43LTQxMC4xTDYyOSAxLjQgNTA1LjIuMnoiLz48cGF0aCBmaWxsPSIjZmZlNzAwIiBkPSJtMTU0IDE4My40LTIzLjEtMTQtMTMuNCAyMy42LTEzLTIzLjhMODEgMTgzbC42LTI3LjEtMjcgLjIgMTQtMjMuMkw0NSAxMTkuNWwyMy44LTEzTDU1IDgzbDI3IC42LS4xLTI3LjEgMjMuMiAxNCAxMy40LTIzLjYgMTMgMjMuN0wxNTUuMiA1N2wtLjYgMjcgMjctLjEtMTQgMjMuMiAyMy42IDEzLjMtMjMuOCAxMy4xIDEzLjcgMjMuNC0yNy0uNXoiLz48cGF0aCBmaWxsPSIjMzY2MmEyIiBkPSJNMTY3LjggMTIwYzAgMjcuMi0yMi4zIDQ5LjMtNDkuOCA0OS4zcy00OS43LTIyLjEtNDkuNy00OS40IDIyLjMtNDkuMyA0OS44LTQ5LjMgNDkuNyAyMiA0OS43IDQ5LjN6Ii8+PHBhdGggZmlsbD0iI2ZmZTcwMCIgZD0iTTE1NyAxMjBhMzkgMzkgMCAxIDEtNzcuOSAwIDM5IDM5IDAgMCAxIDc3LjkgMCIvPjwvZz48L3N2Zz4K";
+const round = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bWFzayBpZD0ibmEtcm91bmQtYSI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiNmZmYiLz48L21hc2s+PGcgbWFzaz0idXJsKCNuYS1yb3VuZC1hKSI+PHBhdGggZmlsbD0iI2VlZSIgZD0ibTAgNDAxLjkgMTYwLjYtMjM3LjFMNDAxLjkgMEg0NDlsNjMgNjN2NDcuM0wzNTAuMyAzMzkuMiAxMTAuMyA1MTJINjNMMCA0NDl6Ii8+PHBhdGggZmlsbD0iI2EyMDAxZCIgZD0iTTAgNTEyaDYzTDUxMiA2M1YwaC02M0wwIDQ0OXoiLz48cGF0aCBmaWxsPSIjMDA1MmI0IiBkPSJNMCAwdjQwMS45TDQwMS45IDB6Ii8+PHBhdGggZmlsbD0iIzQ5NmUyZCIgZD0iTTUxMiA1MTJWMTEwLjNMMTEwLjMgNTEyeiIvPjxwYXRoIGZpbGw9IiNmZmRhNDQiIGQ9Im0yMTEuNSAxNDQuNy0yOC43IDEzLjVMMTk4IDE4NmwtMzEuMi02LTQgMzEuNS0yMS42LTIzLjItMjEuNyAyMy4yLTQtMzEuNS0zMSA2IDE1LjItMjcuOEw3MSAxNDQuN2wyOC43LTEzLjUtMTUuMy0yNy44IDMxLjEgNiA0LTMxLjUgMjEuNyAyMy4yTDE2MyA3OGw0IDMxLjUgMzEtNi0xNS4yIDI3Ljh6Ii8+PC9nPjwvc3ZnPgo=";
+
+export type FlagNaProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** "icon" is 4:3, "square" is 1:1, "round" is a circle. */
+  variant?: "icon" | "square" | "round";
+};
+
+/** Flag of Namibia. */
+export function FlagNa({ height = 24, variant = "icon", alt = "Namibia", style, ...props }: FlagNaProps) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
+      {...props}
+    />
+  );
+}
+
+export default FlagNa;

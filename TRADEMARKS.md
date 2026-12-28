@@ -9,6 +9,7 @@
 | `extra/logos/` | Vector sources of company logos | Trademark and copyright of each company. No licence is granted. |
 | `logos/tech/` | Tech logos: programming languages, frameworks, cloud and dev tools, software companies | Trademark of each company or project. No licence is granted. |
 | `logos/dishes/` | Dish icons and seals | Original artwork drawn for vnlogos. MIT, with the code. |
+| `logos/flags/` | Flags of countries, territories, a few regions, the EU and the UN | Drawings from [thesvg.org](https://thesvg.org/collection/flags) (flag-icons and circle-flags), MIT; notices in `THIRD_PARTY_NOTICES.md`. A flag stands for its country: follow its rules of use. |
 | `logos/lines/` | 24 px line icons of places and culture | Original artwork drawn for vnlogos. MIT, with the code. |
 | `extra/pro/`, `vnlogos.com/art/pro/` | Catalogue and watermarked previews of the paid Pro collection (previews in `extra/pro/img/` in earlier commits) | © Nguyễn Văn Rin, all rights reserved. See `extra/pro/NOTICE.md`. |
 

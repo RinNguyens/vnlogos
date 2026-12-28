@@ -138,6 +138,7 @@
     "./dishes/*": "./logos/dishes/*",
     "./lines/*": "./logos/lines/*",
     "./tech/*": "./logos/tech/*",
+    "./flags/*": "./logos/flags/*",
     "./package.json": "./package.json"
   },
   "files": [
@@ -145,7 +146,8 @@
     "logos",
     "bin",
     "skills",
-    "TRADEMARKS.md"
+    "TRADEMARKS.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",

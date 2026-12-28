@@ -5,8 +5,8 @@ How the repository is laid out and the commands that build it.
 ## Development
 
 ```
-data/      brands.json, banks.json, dishes.json, lines.json, tech.json, groups.json (ecosystems)
-logos/     brands/, banks/, dishes/, lines/, tech/
+data/      brands.json, banks.json, dishes.json, lines.json, tech.json, flags.json, groups.json (ecosystems)
+logos/     brands/, banks/, dishes/, lines/, tech/, flags/
 src/       core.js (lookups, matchBrand), react.js (components)
 bin/       the CLI, the MCP server (mcp.js) and the component writer
 skills/    Agent Skills: vnlogos (find and add logos), vn-icon, vn-logo, vn-motion (draw); .claude-plugin/ makes them Claude Code plugins

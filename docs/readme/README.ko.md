@@ -97,6 +97,7 @@
 | [음식](https://vnlogos.com/ko/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 아이콘과 음식 이름·고향이 적힌 원형 인장. 지역마다 12개 이상 | MIT, vnlogos를 위해 그림 |
 | [라인 아이콘](https://vnlogos.com/ko/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor`를 쓰는 24 px SVG. 31개 성마다 16개 이상, Tết 세트, 악기 12종. Iconify 세트로도 제공 | MIT, vnlogos를 위해 그림 |
 | [기술 로고](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 컬러 SVG. 대부분은 단색 버전도, <!-- n:dark -->539<!-- /n -->개는 어두운 배경용 버전도 있음. <!-- n:techGroups -->29<!-- /n -->개 그룹, 그중 [Web3](https://vnlogos.com/tech/category/web3/) <!-- n:web3 -->693<!-- /n -->개 | 각 회사나 프로젝트의 상표 |
+| [국기](https://vnlogos.com/ko/flags/) | <!-- n:flags -->263<!-- /n --> | 4:3, 정사각형, 원형의 세 가지 SVG. ISO 코드와 7개 언어 이름 포함 | 그림 출처 [thesvg.org](https://thesvg.org/collection/flags): [고지](../../THIRD_PARTY_NOTICES.md) |
 | [생태계](https://vnlogos.com/ko/groups/) | <!-- n:groups -->58<!-- /n --> | 한 그룹과 그 아래의 회사 및 브랜드: 베트남 그룹과 은행, 그리고 Google부터 xAI까지의 기술 기업 | 위의 각 로고와 같음 |
 | [헤리티지](https://vnlogos.com/ko/heritage/) | 31개 팩 | 성별 풀컬러 일러스트 아이콘과 인장. 유료 컬렉션이며 이 저장소에는 없음 | 상업용 라이선스 |
 
@@ -159,7 +160,7 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 패키지 | 설명 | 설치 |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | 데이터, 파일, `data:` URI, VietQR, 주소, CLI, MCP 서버 | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | `vnlogos`에 포함 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | `vnlogos`에 포함 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Vue 3용 같은 컴포넌트 | `vnlogos`에 포함 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5용 같은 컴포넌트 | `vnlogos`에 포함 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI용 `VNLogos`: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › 이 저장소 |

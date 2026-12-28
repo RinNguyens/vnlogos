@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vnlogos"
 dynamic = ["version"]
-description = "Logos from Vietnam and the world: banks, brands, dishes, line icons, tech and Web3, with statement matching"
+description = "Logos from Vietnam and the world: banks, brands, dishes, line icons, tech, Web3 and country flags, with statement matching"
 readme = "python/README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE", "TRADEMARKS.md"]
+license-files = ["LICENSE", "TRADEMARKS.md", "THIRD_PARTY_NOTICES.md"]
 keywords = ["vietnam", "logos", "banks", "merchants", "statements", "icons", "svg"]
 classifiers = [
     "Development Status :: 4 - Beta",

@@ -13,6 +13,7 @@ export const entries = [
   ...meta.brands.map((e) => ({ kind: "brand", e })),
   ...meta.dishes.map((e) => ({ kind: "dish", e })),
   ...(meta.tech || []).map((e) => ({ kind: "tech", e })),
+  ...(meta.flags || []).map((e) => ({ kind: "flag", e })),
 ];
 export const techGroups = new Map((meta.techCategories || []).map((c) => [c.slug, c.name]));
 export const lineEntries = (meta.lines || []).map((e) => ({ kind: "line", e }));
@@ -20,7 +21,11 @@ export const byId = new Map(entries.map((x) => [x.e.id, x]));
 export const lineById = new Map(lineEntries.map((x) => [x.e.id, x]));
 export const all = [...entries, ...lineEntries];
 export const regions = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" };
-export const kinds = ["bank", "brand", "dish", "line", "tech"];
+export const kinds = ["bank", "brand", "dish", "line", "tech", "flag"];
+export const flagGroups = {
+  asia: "Asia", europe: "Europe", africa: "Africa", "north-america": "North America", "south-america": "South America",
+  oceania: "Oceania", antarctica: "Antarctica", regions: "Regions", organizations: "Organizations",
+};
 
 export const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
 /** " Phở-Bò " → "pho-bo": ids are written without accents, in lower case. */
@@ -53,7 +58,8 @@ export function search(query = "", only = []) {
   return all.filter(({ kind, e }) =>
     (!only.length || only.includes(kind)) &&
     (!q || fold([e.id, e.name, ...(e.aliases || []), e.category || "", ...(e.categories || []).flatMap((c) => [c, techGroups.get(c) || ""]), e.english || "", e.place || "",
-      e.province || "", e.provinceName || "", e.oldProvince || ""].join(" ")).includes(q)));
+      e.province || "", e.provinceName || "", e.oldProvince || "",
+      ...(kind === "flag" ? [...Object.values(e.names), e.code, e.alpha3 || "", e.capital || "", flagGroups[e.group]] : [])].join(" ")).includes(q)));
 }
 
 export function hasFile({ kind, e }) {
@@ -81,7 +87,7 @@ export function record(hit, full) {
   const clash = kind === "line" ? byId.has(e.id) : lineById.has(e.id);
   const base = full ? { kind, ...fields } : {
     kind, id: e.id, name: e.name,
-    ...Object.fromEntries(["category", "categories", "aliases", "english", "place", "province", "provinceName", "region", "hex", "website"]
+    ...Object.fromEntries(["code", "alpha3", "names", "group", "category", "categories", "aliases", "english", "place", "province", "provinceName", "region", "hex", "website"]
       .filter((k) => e[k] !== undefined).map((k) => [k, e[k]])),
   };
   return {

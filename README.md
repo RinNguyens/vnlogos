@@ -11,7 +11,7 @@
 
 <h3 align="center">Logos from Vietnam and the world, ready for your app</h3>
 
-<p align="center">Vietnamese and global brands, banks, dishes and line icons of every province, plus tech and Web3 logos. As React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI or MCP. Free and open source.</p>
+<p align="center">Vietnamese and global brands, banks, dishes and line icons of every province, plus tech and Web3 logos and country flags. As React, Vue, Svelte, Swift, Kotlin, Python, CDN, CLI or MCP. Free and open source.</p>
 
 <p align="center"><sub><a href="https://vnlogos.com/"><b>Browse logos</b></a> · <a href="https://vnlogos.com/icons/">Line icons</a> · <a href="https://vnlogos.com/heritage/">Heritage</a> · <a href="https://vnlogos.com/docs/">Docs</a> · <a href="#quick-start">Quick start</a> · <a href="#packages">Packages</a> · <a href="#extensions">Extensions</a> · <a href="#cdn-and-api">CDN and API</a> · <a href="#contributing">Contribute</a> · <a href="#support">Support</a></sub></p>
 
@@ -80,11 +80,12 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
 
 <table>
   <tr>
-    <td align="center" width="20%"><strong><!-- n:banks -->78<!-- /n --></strong><br>banks</td>
-    <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>brands</td>
-    <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>dishes</td>
-    <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>line icons</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>tech logos</td>
+    <td align="center" width="16%"><strong><!-- n:banks -->78<!-- /n --></strong><br>banks</td>
+    <td align="center" width="16%"><strong><!-- n:brands -->903<!-- /n --></strong><br>brands</td>
+    <td align="center" width="16%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>dishes</td>
+    <td align="center" width="16%"><strong><!-- n:lines -->525<!-- /n --></strong><br>line icons</td>
+    <td align="center" width="16%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>tech logos</td>
+    <td align="center" width="16%"><strong><!-- n:flags -->263<!-- /n --></strong><br>country flags</td>
   </tr>
 </table>
 
@@ -97,6 +98,7 @@ Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit i
 | [Dishes](https://vnlogos.com/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG icon and round seal with the dish's name and hometown, 12 or more per region | MIT, drawn for vnlogos |
 | [Line icons](https://vnlogos.com/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG in `currentColor`, 16 or more for each of 31 provinces, a Tết set and 12 instruments; also an Iconify set | MIT, drawn for vnlogos |
 | [Tech logos](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | SVG in colour, most also in one colour, <!-- n:dark -->539<!-- /n --> for dark backgrounds, in <!-- n:techGroups -->29<!-- /n --> groups, <!-- n:web3 -->693<!-- /n --> of them [Web3](https://vnlogos.com/tech/category/web3/) | Trademark of each company or project |
+| [Country flags](https://vnlogos.com/flags/) | <!-- n:flags -->263<!-- /n --> | SVG in three shapes, 4:3, square and round, with ISO codes and names in seven languages | Drawings from [thesvg.org](https://thesvg.org/collection/flags): [notices](THIRD_PARTY_NOTICES.md) |
 | [Ecosystems](https://vnlogos.com/groups/) | <!-- n:groups -->58<!-- /n --> | A group and the companies and brands under it: Vietnamese groups and banks, tech companies from Google to xAI, and the apps on Monad | As each logo above |
 | [Heritage](https://vnlogos.com/heritage/) | 31 packs | Full-colour illustrated icons and seals of each province, a paid collection, not in this repository | Commercial licence |
 
@@ -159,13 +161,13 @@ Ids are lower case without accents (`phuc-long`, `bun-bo-hue`); banks use their 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Package | What it is | Install |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | Data, files, `data:` URIs, VietQR, addresses, the CLI and the MCP server | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | in `vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | in `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | The same components for Vue 3 | in `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | The same components for Svelte 5 | in `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](docs/usage.md#swift-and-android) | `VNLogos` for SwiftUI: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › this repo |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/android.svg" width="28" height="28" alt=""> | [Android library](https://jitpack.io/#RinNguyens/vnlogos) | `com.vnlogos` for Jetpack Compose, minSdk 21 | `com.github.RinNguyens:vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/python.svg" width="28" height="28" alt=""> | [`vnlogos` on PyPI](https://pypi.org/project/vnlogos/) | The catalogue, every file, `match_brand()`, VietQR and addresses, offline | `pip install vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn registry](registry.json) | Every logo, line icon and tech logo, and `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/shadcn-ui.svg" width="28" height="28" alt=""> | [shadcn registry](registry.json) | Every logo, line icon, tech logo and flag, and `address-picker` | `npx shadcn@latest add RinNguyens/vnlogos/vcb` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/unocss.svg" width="28" height="28" alt=""> | [`vnlogos/iconify`](docs/collections.md#iconify) | The line icons as an Iconify set, prefix `vnlogos-lines`, for UnoCSS and Tailwind | in `vnlogos` |
 
 ## Extensions
@@ -221,7 +223,7 @@ Every bank, brand and tech logo is a trademark of its owner, shown only to ident
 
 ## License
 
-[MIT](LICENSE) © Nguyễn Văn Rin, for the code, the data, the dishes and the line icons. Bank, brand and tech logos belong to their owners. The Heritage packs are not covered by the MIT license ([NOTICE](extra/pro/NOTICE.md)).
+[MIT](LICENSE) © Nguyễn Văn Rin, for the code, the data, the dishes and the line icons. Bank, brand and tech logos belong to their owners. The country flags are drawings from thesvg.org, under their own licences ([notices](THIRD_PARTY_NOTICES.md)). The Heritage packs are not covered by the MIT license ([NOTICE](extra/pro/NOTICE.md)).
 
 ---
 
