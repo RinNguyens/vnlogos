@@ -7,6 +7,7 @@ import { TECH_TAB } from "@/components/logos/tech"
 import { toLang } from "@/lib/i18n"
 
 export const Route = createFileRoute("/{-$lang}/logos/tech")({
-  head: ({ params }) => logosHead(toLang(params.lang), "tech", TECH_TAB),
+  // The head stays in the bundle every page loads, so it imports the list when it runs.
+  head: async ({ params }) => logosHead(toLang(params.lang), "tech", (await import("@/components/logos/tech")).TECH_TAB),
   component: () => <LogosPage tab="tech" data={TECH_TAB} />,
 })
