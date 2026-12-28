@@ -49,9 +49,9 @@ df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"
 
 | API | Result |
 | --- | --- |
-| `brands()`, `banks()`, `dishes()`, `lines()`, `tech()` | List of catalog dictionaries in catalog order |
+| `brands()`, `banks()`, `dishes()`, `lines()`, `tech()`, `flags()` | List of catalog dictionaries in catalog order |
 | `tech_categories()` | The tech groups: `{"slug": "languages", "name": "Languages"}`, … |
-| `get_brand(id)`, `get_bank(id)`, `get_dish(id)`, `get_line(id)`, `get_tech(id)` | A catalog dictionary, or `None` for an unknown ID |
+| `get_brand(id)`, `get_bank(id)`, `get_dish(id)`, `get_line(id)`, `get_tech(id)`, `get_flag(code)` | A catalog dictionary, or `None` for an unknown ID |
 | `match_brand(merchant)` | The matched brand dictionary, or `None` |
 | `tokens(text)` | Lowercase words with Vietnamese accents removed |
 | `logo_url(entry, base_url="/logos", variant="color")` | A URL or path under `base_url`, or `None` if there is no logo |
@@ -60,10 +60,10 @@ df["brand"] = df["merchant"].map(lambda name: (match_brand(name) or {}).get("id"
 | `inline_svg(entry, variant="color")` | The SVG markup as a string, or `None` for a PNG or a missing logo |
 
 Dictionary keys match the shared catalog, including `notWith` and `provinceName`. The package is
-typed: `Brand`, `Bank`, `Dish`, `Line`, `Tech`, `TechCategory` and `LogoFile` are `TypedDict`s, so editors and type checkers
+typed: `Brand`, `Bank`, `Dish`, `Line`, `Tech`, `TechCategory`, `Flag` and `LogoFile` are `TypedDict`s, so editors and type checkers
 know the keys. Bank variants are `color`, `mono` and `round`, with `color` as the fallback. Dish variants are
 `icon` and `seal`, with `icon` as the fallback. Tech variants are `icon`, `mono`, `dark` and
-`round`, with `icon` as the fallback. Brands have the tile, and `wordmark` (the full
+`round`, with `icon` as the fallback. Flag variants are `icon` (4:3), `square` and `round`. Brands have the tile, and `wordmark` (the full
 logo with the name) when there is one, with the tile as the fallback. Line icons have one file each.
 
 Merchant matching ignores case and Vietnamese accents. It checks whole words, picks the earliest match,

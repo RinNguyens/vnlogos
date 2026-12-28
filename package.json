@@ -138,6 +138,7 @@
     "./dishes/*": "./logos/dishes/*",
     "./lines/*": "./logos/lines/*",
     "./tech/*": "./logos/tech/*",
+    "./flags/*": "./logos/flags/*",
     "./package.json": "./package.json"
   },
   "files": [
@@ -145,7 +146,8 @@
     "logos",
     "bin",
     "skills",
-    "TRADEMARKS.md"
+    "TRADEMARKS.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -162,7 +164,7 @@
     "registry": "node scripts/build.mjs && node scripts/registry.mjs",
     "stickers": "node scripts/stickers.mjs",
     "prepack": "node scripts/build.mjs && node scripts/test.mjs",
-    "site": "node scripts/build.mjs && node scripts/web-assets.mjs && node scripts/og-cards.mjs && pnpm --dir web build",
+    "site": "node scripts/build.mjs && node scripts/web-assets.mjs && node scripts/og-cards.mjs && pnpm --dir web build && node scripts/page-packs.mjs",
     "web:assets": "node scripts/build.mjs && node scripts/web-assets.mjs",
     "web:dev": "pnpm --dir web dev"
   },

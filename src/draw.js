@@ -1,5 +1,5 @@
 // What the components in vnlogos/react, vnlogos/vue and vnlogos/svelte draw a logo with, by id.
-// scripts/build.mjs injects five tables into dist/draw.js:
+// scripts/build.mjs injects six tables into dist/draw.js:
 //   bankDraw   { id: [name, color, oneColour, colorLogo, monoLogo?, roundLogo?] }, a logo [format, width,
 //              height] or 0 for none                        files banks/<id>.<format>, banks/<id>-mono.<format>,
 //                                                           banks/<id>-round.<format>
@@ -9,7 +9,8 @@
 //   lineDraw   { id: name }                                     file lines/<id>.svg
 //   techDraw   { id: [name, flags] }                            files tech/<id>.svg, and -mono.svg when
 //                                                                flags has "m", -dark.svg when it has "d", -round.svg when it has "r"
-// The entries `banks`, `brands`, `dishes`, `lines`, `tech` and `getBank`… give carry much more (BINs,
+//   flagDraw   { code: name }                                   files flags/<code>.svg, -square.svg, -round.svg
+// The entries `banks`, `brands`, `dishes`, `lines`, `tech`, `flags` and `getBank`… give carry much more (BINs,
 // byte sizes, aliases, places, descriptions, categories, links): five to ten times the bytes, which an app showing one logo should not ship. Each
 // table is a plain literal, so a bundler keeps only the ones the app's components use. build.mjs
 // checks that every file is named as the functions below rebuild it.
@@ -20,7 +21,7 @@ function lookup(table, id, make) {
   let cache = caches.get(table);
   if (!cache) caches.set(table, (cache = new Map()));
   if (cache.has(id)) return cache.get(id);
-  const entry = typeof id === "string" && Object.hasOwn(table, id) ? make(table[id]) : undefined;
+  const entry = typeof id === "string" && Object.hasOwn(table, id) ? make(table[id], id) : undefined;
   cache.set(id, entry);
   return entry;
 }
@@ -77,4 +78,14 @@ export function drawTech(id) {
     if (flags.includes("r")) logos.round = { file: `tech/${id}-round.svg` };
     return Object.freeze({ id, name, logos: Object.freeze(logos) });
   });
+}
+
+/** Like `getFlag(code)`, with only what <FlagIcon> needs: { id, code, name, logos: { icon, square, round } }. */
+export function drawFlag(code) {
+  return lookup(flagDraw, typeof code === "string" ? code.replace(/^flag-/, "") : code, (name, own) =>
+    Object.freeze({
+      id: `flag-${own}`, code: own, name,
+      logos: Object.freeze({ icon: { file: `flags/${own}.svg` }, square: { file: `flags/${own}-square.svg` }, round: { file: `flags/${own}-round.svg` } }),
+    }),
+  );
 }

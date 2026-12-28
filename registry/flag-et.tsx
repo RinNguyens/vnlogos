@@ -1,0 +1,32 @@
+// Ethiopia flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
+// https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImV0LWEiPjxwYXRoIGZpbGwtb3BhY2l0eT0iLjciIGQ9Ik0tNjEuMyAwaDY4Mi43djUxMkgtNjEuM3oiLz48L2NsaXBQYXRoPjwvZGVmcz48cGF0aCBmaWxsPSIjMjk4YzA4IiBkPSJNMCAwaDY0MHYxNjBIMHoiLz48cGF0aCBmaWxsPSIjZmZjNjIxIiBkPSJNMCAxNjBoNjQwdjE2MEgweiIvPjxwYXRoIGZpbGw9IiNlZjIxMTgiIGQ9Ik0wIDMyMGg2NDB2MTYwSDB6Ii8+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2Utd2lkdGg9IjFwdCIgY2xpcC1wYXRoPSJ1cmwoI2V0LWEpIiB0cmFuc2Zvcm09Im1hdHJpeCguOTQgMCAwIC45NCA3NCAtOC41KSI+PGNpcmNsZSBjeD0iNTM0LjIiIGN5PSIzNTMiIHI9IjE5OS43IiBmaWxsPSIjMDA2YmM2IiB0cmFuc2Zvcm09Im1hdHJpeCguNTQgMCAwIC41NCAtMjUuOCA3NCkiLz48cGF0aCBmaWxsPSIjZmZjNjIxIiBkPSJtMjE0LjMgMTg4LjItNi41IDQuNSAyMy41IDMzIDYuMy00em0yOS40IDc4LTkuNy02LjggNC0xMi43LTQ4LjEuNy0xNC0xMC43IDY1LjctLjcgMTIuMi0zNi45IDYuNiAxNXptNzYuNS03MC43LTYuMy00LjgtMjQuMyAzMi40IDUuNiA0Ljd6TTI1NC44IDI0N2wzLjUtMTEuMmgxMy4zTDI1Ni40IDE5MGw2LTE2LjUgMjAuNSA2Mi40IDM4LjguNS0xMi4yIDEwLjd6bTkwLjYgNTEuMiAyLjctNy40LTM4LjMtMTMuMy0yLjggN3ptLTY5LjEtNDYuNCAxMS43LS4xIDQuMSAxMi42IDM4LjgtMjguNSAxNy42LjYtNTMuMSAzOC43IDExLjUgMzcuMi0xNC04LjR6bS0xOS44IDEwMiA3LjkuMi4zLTQwLjUtNy40LS41em0yMi04MC4zIDMuOCAxMS4xLTEwLjcgOCAzOS40IDI3LjcgNSAxNi44LTUzLjYtMzgtMzEuNSAyMi43IDMuNS0xNiA0NC0zMi4zem0tMTAzLjMgMTMgMi4zIDcuNSAzOC43LTEyLjItMi03LjJ6bTgzLjItNC05LjQgNy4xLTEwLjgtNy43LTE0LjIgNDYtMTQuNCAxMCAxOS41LTYyLjctMzEuNC0yMyAxNi4zLTEuNnoiLz48L2c+PC9zdmc+Cg==";
+const square = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48Y2xpcFBhdGggaWQ9ImV0LXNxdWFyZS1hIj48cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNMjI5LjMgNi4zaDQ4OS4zdjQ4OS4zSDIyOS4zeiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxwYXRoIGZpbGw9IiMyOThjMDgiIGQ9Ik0wIDBoNTEydjE3MC43SDB6Ii8+PHBhdGggZmlsbD0iI2ZmYzYyMSIgZD0iTTAgMTcwLjdoNTEydjE3MC42SDB6Ii8+PHBhdGggZmlsbD0iI2VmMjExOCIgZD0iTTAgMzQxLjNoNTEyVjUxMkgweiIvPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlLXdpZHRoPSIxcHQiIGNsaXAtcGF0aD0idXJsKCNldC1zcXVhcmUtYSkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yNDUuNSAtMTQuMSlzY2FsZSgxLjA0NikiPjxjaXJjbGUgY3g9IjUzNC4yIiBjeT0iMzUzIiByPSIxOTkuNyIgZmlsbD0iIzAwNmJjNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA0LjcgNzcpc2NhbGUoLjUxNSkiLz48cGF0aCBmaWxsPSIjZmZjNjIxIiBkPSJtNDM0IDE4Ni4yLTYgNC4zIDIyLjQgMzEuNiA2LTMuOXptMjguMiA3NC41LTkuMi02LjUgMy44LTEyLTQ2IC42LTEzLjMtMTAuMiA2Mi43LS43IDExLjctMzUuM0w0NzggMjExbC0xNiA0OS44em03My4xLTY3LjYtNi00LjUtMjMuMyAzMSA1LjUgNC41em0tNjIuNSA0OS4zIDMuMy0xMC43aDEyLjdMNDc0LjMgMTg4bDUuNy0xNS44IDE5LjYgNTkuNyAzNy4yLjQtMTEuNyAxMC4zem04Ni42IDQ5IDIuNS03LjItMzYuNi0xMi42LTIuNiA2LjUgMzYuNyAxMy4yem0tNjYtNDQuNCAxMS4yLS4yIDQgMTIuMSAzNy0yNy4yIDE2LjcuNi01MC43IDM3IDExIDM1LjUtMTMuNC04LTE1LjktNDkuOHptLTE5IDk3LjUgNy42LjEuMy0zOC43LTctLjQtLjggMzl6bTIxLTc2LjggMy43IDEwLjZMNDg5IDI4NmwzNy42IDI2LjUgNC44IDE2LTUxLjItMzYuMi0zMC4xIDIxLjcgMy4zLTE1LjIgNDIuMS0zMXptLTk4LjcgMTIuNCAyLjMgNy4yIDM2LjktMTEuNy0xLjgtNi44em03OS42LTMuOC05IDYuOC0xMC40LTcuNC0xMy41IDQ0LTEzLjggOS41IDE4LjctNjAtMzAtMjEuOCAxNS41LTEuNnoiLz48L2c+PC9zdmc+Cg==";
+const round = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bWFzayBpZD0iZXQtcm91bmQtYSI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiNmZmYiLz48L21hc2s+PGcgbWFzaz0idXJsKCNldC1yb3VuZC1hKSI+PHBhdGggZmlsbD0iI2Q4MDAyNyIgZD0ibTAgMzQ1IDI1Ni0zMiAyNTYgMzJ2MTY3SDBaIi8+PHBhdGggZmlsbD0iI2ZmZGE0NCIgZD0ibTAgMTY3IDI1Ni0zMiAyNTYgMzJ2MTc4SDBaIi8+PHBhdGggZmlsbD0iIzZkYTU0NCIgZD0iTTAgMGg1MTJ2MTY3SDB6Ii8+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIxMjMiIGZpbGw9IiMwMDUyYjQiLz48cGF0aCBmaWxsPSIjZmZkYTQ0IiBkPSJtMjU2IDE2MS0xNyA1My0yNi0zNy0xOCAxMyAyOCAzOWgtNjFsNDMgMzItMzcgMTIgNyAyMSA0Mi0xNC0xOSA1OSA0Ny0zNHY0MGgyMnYtNDBsNDcgMzUtMTktNjAgNDIgMTQgNy0yMS0zOC0xMiA0NC0zMmgtNjFsMjgtMzgtMTgtMTMtMjYgMzZ6Ii8+PC9nPjwvc3ZnPgo=";
+
+export type FlagEtProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** "icon" is 4:3, "square" is 1:1, "round" is a circle. */
+  variant?: "icon" | "square" | "round";
+};
+
+/** Ethiopia flag. */
+export function FlagEt({ height = 24, variant = "icon", alt = "Ethiopia", style, ...props }: FlagEtProps) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
+      {...props}
+    />
+  );
+}
+
+export default FlagEt;

@@ -5,7 +5,7 @@ import type { ReactNode } from "react"
 import { CheckIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
 import { EDITIONS, TIERS, USD, personalTier, tierName, tierUse, vnd, type Tier } from "@/content/heritage"
-import { ALL, techCount } from "@/lib/data"
+import { ALL, flagCount, techCount } from "@/lib/data"
 import { LOCALE, useLang, useT, type T } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { BTN, INK, num } from "./cta"
@@ -70,7 +70,7 @@ const QUIET = "bg-card text-foreground hover:bg-accent"
 export function Pricing() {
   const t = useT()
   const lang = useLang()
-  const total = num(ALL + techCount, LOCALE[lang])
+  const total = num(ALL + techCount + flagCount, LOCALE[lang])
   return (
     <Part id="pricing" aria-labelledby="pricing-title">
       <Head id="pricing-title" title={t("Pricing", "Bảng giá")} lead={t("The library is free. Only the Heritage set is paid, and you buy it once.", "Thư viện miễn phí. Chỉ bộ tranh Di sản là trả phí, mua một lần.")} />

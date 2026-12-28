@@ -49,11 +49,11 @@ export type Kind = "brand" | "bank" | "dish" | "line"
 
 const meta = metaJson as unknown as { version: string; brands: Brand[]; banks: Bank[]; dishes: Dish[]; groups: Group[]; groupTech: Tech[] }
 export const { brands, banks, dishes, groups } = meta
-export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number; web3Count: number; sponsors: unknown[] }
+export const site = siteJson as { version: string; stars: number | null; svg: Record<string, string>; monograms: string[]; lineCount: number; provinceCount: number; techCount: number; flagCount: number; web3Count: number; sponsors: unknown[] }
 /** Brands whose tile is their initials on their colour, until their logo is found (extra/traced.json, `monograms`). */
 export const monograms = new Set(site.monograms)
 /** Line icons are in lib/lines.ts and tech logos in lib/tech.ts, loaded where they are shown; their counts are here for every page. */
-export const { lineCount, provinceCount, techCount, web3Count } = site
+export const { lineCount, provinceCount, techCount, flagCount, web3Count } = site
 
 export const SITE = "https://vnlogos.com/"
 export const REPO = "https://github.com/RinNguyens/vnlogos"
@@ -121,7 +121,7 @@ export const provinceHref = (province: string) => `icons/province/${province}/`
 // ---- Words
 // i18n keys
 const CAT_VI: Record<string, string> = {
-  Banks: "Ngân hàng", Dishes: "Món ăn", "Line icons": "Line icon",
+  Banks: "Ngân hàng", Dishes: "Món ăn", "Line icons": "Line icon", "Country flags": "Quốc kỳ",
   Convenience: "Cửa hàng tiện lợi", Supermarkets: "Siêu thị", "Coffee & fast food": "Cà phê & đồ ăn nhanh", "Coffee & tea": "Cà phê & trà",
   "Fast food": "Đồ ăn nhanh", Restaurants: "Nhà hàng", "Hotpot & BBQ": "Lẩu & nướng", Bakeries: "Tiệm bánh", "Bars & karaoke": "Bar & karaoke",
   "Ride-hailing": "Gọi xe", "E-commerce": "Thương mại điện tử", "Electronics & retail": "Điện máy & bán lẻ", "Pharmacy & beauty": "Nhà thuốc & làm đẹp",
@@ -181,9 +181,10 @@ export function sameCompany(a: Brand, b: Brand) {
 /** Confirmation badges: a site may show one only after its own filing is confirmed, so their pages say so. */
 export const BADGES = new Set(["da-thong-bao-bo-cong-thuong", "da-dang-ky-bo-cong-thuong"])
 
-/** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; line "khue-van-cac" → "KhueVanCacIcon". Same as bin/component.js. */
-export function componentName(id: string, kind?: Kind) {
+/** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; line "khue-van-cac" → "KhueVanCacIcon"; flag "flag-vn" → "FlagVn". Same as bin/component.js. */
+export function componentName(id: string, kind?: Kind | "flag") {
   const pascal = id.replace(/(^|-)([a-z0-9])/g, (_, __, c: string) => c.toUpperCase())
+  if (kind === "flag") return pascal
   const suffix = kind === "line" ? "Icon" : "Logo"
   return /^\d/.test(pascal) ? `${suffix}${pascal}` : `${pascal}${suffix}`
 }
@@ -209,7 +210,7 @@ export const wordmarkOf = (e: Brand) => e.wordmark
 
 // ---- Search (⌘K palette, home grid, request form). Line icons add theirs: lineItems in lib/lines.ts.
 export type Item = {
-  kind: Kind | "tech"; id: string; key: string; name: string; group: string
+  kind: Kind | "tech" | "flag"; id: string; key: string; name: string; group: string
   img?: string; line?: string; bg?: string; meta: string; hay: string; url: string
 }
 export const items: Item[] = [

@@ -4,7 +4,7 @@
 // box is full. They pass behind the words, which stand on a soft patch of the card (.hp-over).
 import { memo } from "react"
 import { DrumMark } from "@/components/site/drum"
-import { ALL, techCount } from "@/lib/data"
+import { ALL, flagCount, techCount } from "@/lib/data"
 import { LOCALE, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { InstallCopy, LibraryButton, num } from "./cta"
@@ -22,7 +22,7 @@ Logo.displayName = "Logo"
 
 export function Closing({ picks }: { picks: Picks }) {
   const t = useT()
-  const total = num(ALL + techCount, LOCALE[useLang()])
+  const total = num(ALL + techCount + flagCount, LOCALE[useLang()])
   const pool = picks.pit
   const { el, items, pop, seed, pour, hop, kick, at } = usePit(pool.length)
   const more = t("Drop more logos", "Thả thêm logo")

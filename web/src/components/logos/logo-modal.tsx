@@ -15,11 +15,12 @@ import { Terminal } from "@/components/logo/terminal"
 import { Dialog, DialogClose, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog"
 import { copySvg, savePng, useFileText } from "@/components/logo/parts"
 import { usePm } from "@/components/site/code"
-import { entryHref } from "@/components/site/logo-card"
+import { entryHref, entryName } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { copyText, count, downloadClick, fileHref, fileText, saveFile } from "@/lib/actions"
 import { roundSvg } from "@/lib/cutout"
 import { catName, maskVar, svgSrc, wordmarkOf } from "@/lib/data"
+import { FLAG_EDGE, flagFile, flagGroupName } from "@/lib/flag-file"
 import { useLang, useT } from "@/lib/i18n"
 import { logoFile, techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
@@ -135,6 +136,12 @@ function Pic({ entry, v, h, small, alt = "" }: { entry: ModalEntry; v: V; h: num
     art = v === "mono"
       ? <span className="mask-art block size-full" style={maskVar(techUrl(entry.e, "mono"))} role={alt ? "img" : undefined} aria-label={alt || undefined} />
       : <img src={techUrl(entry.e, v === "dark" ? "dark" : "icon")} alt={alt} className={img} />
+  } else if (entry.kind === "flag") {
+    // Its own box, so the hair round it follows the flag and not the square it sits in.
+    if (v === "icon") tall = h * 0.75
+    shape = v === "round" ? "rounded-full" : small ? "rounded-[2px]" : "rounded-[4px]"
+    shape = cn(shape, FLAG_EDGE)
+    art = <img src={flagFile(entry.e, v === "square" || v === "round" ? v : "icon")} alt={alt} className={img} />
   } else {
     const { icon, seal } = entry.e.logos
     if (v === "tile") { shape = "rounded-[24%]"; style = { background: entry.e.background } }
@@ -156,7 +163,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
   const lang = useLang()
   const pm = usePm()
   const { entry, note } = opened
-  const e = entry.e
+  const e = entry.e, name = entryName(lang, entry)
   const id = countId(entry)
   const variants = variantsOf(entry, t)
   // It opens on the ground the site is on; a tech logo made for dark grounds shows that version there.
@@ -175,6 +182,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
   const what = entry.kind === "bank" ? entry.e.fullName
     : entry.kind === "brand" ? `${t("Brand", "Thương hiệu")} · ${catName(lang, entry.e.category)}`
     : entry.kind === "dish" ? `${t("Dish", "Món ăn")} · ${entry.e.place}`
+    : entry.kind === "flag" ? `${t("Country flags", "Quốc kỳ")} · ${flagGroupName(lang, entry.e.group)}`
     : `${t("Tech", "Công nghệ")}${note ? ` · ${note}` : ""}`
 
   const wide = wideOf(entry, v) !== null
@@ -188,7 +196,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
 
   const copy = async () => {
     const ok = at === "svg" && svg
-      ? await copySvg(t, e.name, fileText(fileHref(svg.src)).then(shape), id, true)
+      ? await copySvg(t, name, fileText(fileHref(svg.src)).then(shape), id, true)
       : await copyText(code, "", t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", id])
     if (ok) mark()
   }
@@ -216,12 +224,12 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
           <Keylines wide={wide} />
           <div className="relative">
             {wide && <ClearSpace />}
-            <Pic entry={entry} v={v} h={Math.round(72 + size * 0.95)} alt={t(`${e.name} logo`, `Logo ${e.name}`)} />
+            <Pic entry={entry} v={v} h={Math.round(72 + size * 0.95)} alt={entry.kind === "flag" ? t(`${name} flag`, `Cờ ${name}`) : t(`${name} logo`, `Logo ${name}`)} />
           </div>
         </div>
         {/* One line each, up to the cross: a bank's full name can be three lines long. */}
         <div className="absolute top-4 right-14 left-[18px]">
-          <DialogTitle className="truncate text-[17px] leading-[23px] font-bold">{e.name}</DialogTitle>
+          <DialogTitle className="truncate text-[17px] leading-[23px] font-bold">{name}</DialogTitle>
           <DialogDescription title={what} className="mt-px truncate text-[13px] leading-[18px] font-medium text-(--sm)">{what}</DialogDescription>
         </div>
         <DialogClose className={cn("absolute top-2.5 right-2.5 inline-flex size-10 items-center justify-center rounded-full text-(--sm) transition-[background-color,scale] hover:bg-(--st) active:scale-95", STAGE_RING)} aria-label={t("Close", "Đóng")}>
@@ -265,7 +273,7 @@ function Body({ opened, tab, setTab }: { opened: Opened & { entry: ModalEntry };
           ))}
         </div>
         <Terminal title={caption} code={code || "…"} kind={at === "cli" ? "shell" : "markup"} wrap={at === "svg"} className="m-[7px] h-[162px] flex-none rounded-[20px] dark:ring-1 dark:ring-white/10"
-          drop={<CopyDrop on={copied} art={dropArt(entry)} below />} />
+          drop={<CopyDrop on={copied} art={{ ...dropArt(entry), name }} below />} />
         <div className="flex flex-wrap gap-1.5 px-[7px] pb-[7px]">
           <button type="button" onClick={() => void copy()} disabled={at === "svg" && !code} className={cn(act, TINT, "flex-[1_1_120px] text-foreground hover:bg-accent dark:hover:bg-input")}>
             {copied ? <CheckIcon className="size-4" aria-hidden="true" /> : <CopyIcon className="size-4" aria-hidden="true" />}

@@ -31,6 +31,8 @@
 //   /og/<kind>/<id>.png  a share card, read from its pack in /og/_/ (worker/og-packs.js)
 //   /svg/banks/*, /svg/brands/*  the SVG of a logo that ships as PNG, read from its pack in /svg/_/
 //                        (worker/svg-packs.js); /svg/tech/ stays static
+//   /ko/, /ja/, /zh/, /fr/, /hi/  the pages in these languages, read from their packs in /_pages/
+//                        (worker/page-packs.js); the English and Vietnamese ones are static files
 //   /art/<path>          one drawing from the private R2 bucket (not in the repository or npm)
 //   /api/sponsor*, /hooks/*  sponsor cards paid by VietQR and confirmed by hand on /stats/orders/ (worker/sponsor.js)
 //   /api/commission/*    hand-drawn sets ordered on /commission/ (worker/commission.js)
@@ -64,6 +66,7 @@ import { registryItem } from "./registry-shards.js";
 import { techRedirect } from "./tech-files.js";
 import { ogCard } from "./og-packs.js";
 import { svgFile } from "./svg-packs.js";
+import { packedPage } from "./page-packs.js";
 import { ordersAdmin } from "./orders-admin.js";
 import { countEmbed, usedbyAdmin, usedbyCron } from "./usedby.js";
 import { publicJson } from "./public-json.js";
@@ -105,7 +108,7 @@ export default {
     const moved = movedPage(url);
     if (moved) return Response.redirect(moved, 301);
     if (url.pathname.startsWith("/stats/")) return statsRoutes(req, env, ctx, url);
-    const res = slashRedirect(await env.ASSETS.fetch(req), url);
+    const res = (await packedPage(req, env, url)) ?? slashRedirect(await env.ASSETS.fetch(req), url);
     aiCrawler(req, env, ctx, url, res);
     return res;
   },

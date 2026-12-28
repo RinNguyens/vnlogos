@@ -23,6 +23,7 @@
       <a href="#dishes">Món ăn</a>
       <a href="#lines">Line icon</a>
       <a href="#tech">Logo công nghệ</a>
+      <a href="#flags">Quốc kỳ</a>
       <h5>Thêm</h5>
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN và JSON</a>
@@ -442,6 +443,20 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       </tbody>
     </table>
     <p>Id công nghệ dùng chung không gian id với ngân hàng và thương hiệu, nên ngôn ngữ Go là <code>golang</code> (<code>go</code> là siêu thị GO!). Trong import inline, tên bắt đầu bằng <code>tech</code>: <code>techPython</code>, <code>techGithubMono</code>. Swift có <code>TechLogo("swift")</code>, Kotlin có <code>TechLogo("kotlin")</code>; Python có <code>get_tech()</code> và <code>tech()</code>. Các logo là nhãn hiệu của chủ sở hữu và không kèm giấy phép nào; hãy theo hướng dẫn thương hiệu của từng bên.</p>
+
+    <h2 id="flags">Quốc kỳ</h2>
+    <p>{{FLAGS}} lá cờ của các nước, vùng lãnh thổ và vài vùng, mỗi lá có ba dạng: 4:3 (<code>flags/&lt;code&gt;.svg</code>), vuông (<code>-square</code>) và tròn (<code>-round</code>). Id là <code>flag-</code> cộng mã ISO, như <code>flag-vn</code>; <code>getFlag()</code> và <code>FlagIcon</code> chỉ cần mã.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add flag-vn flag-jp
+npx vnlogos list --flags asia</pre>
+    <pre class="x" data-title="country.tsx" data-lang="js">import { getFlag, logoUrl } from "vnlogos";
+import { FlagIcon } from "vnlogos/react";
+
+getFlag("vn").names.fr;                      // "Viêt Nam"
+logoUrl(getFlag("jp"), "/logos", "round");   // "/logos/flags/jp-round.svg"
+
+&lt;FlagIcon flag="vn" height={24} /&gt;
+&lt;FlagIcon flag="jp" variant="round" height={32} /&gt;</pre>
+    <p>Mỗi mục có tên tiếng Anh, <code>names</code> bằng tiếng Việt, Hàn, Nhật, Trung, Pháp và Hindi, <code>alpha3</code>, <code>numeric</code>, <code>emoji</code>, <code>capital</code>, <code>group</code> và <code>colors</code>. Python có <code>get_flag()</code> và <code>flags()</code>; Swift và Kotlin chưa có quốc kỳ. Hình cờ lấy từ <a href="https://thesvg.org/collection/flags">thesvg.org</a>, theo các giấy phép ghi trong <a href="https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. Xem tất cả ở <a href="../flags/">trang quốc kỳ</a>.</p>
 
     <h2 id="shadcn">shadcn registry</h2>
     <p>Mỗi logo, line icon và logo công nghệ cũng là một mục registry. Registry chính là repo GitHub, nên CLI shadcn thêm đúng component đó thẳng từ repo:</p>

@@ -4,10 +4,14 @@
 // page's bundle (the list is 300 KB, @/lib/tech), so they are named here by id and name, and the
 // route's loader checks the ids against the list while the page is prerendered (`gone`).
 import { banks, brandById, brands, dishById, dishes, type Bank, type Brand, type Dish } from "@/lib/data"
+import { flagFile, flagHref } from "@/lib/flag-file"
+import type { Lang } from "@/lib/i18n"
 import { techUrl } from "@/lib/tech-file"
 
 export type Pick = {
-  kind: "brand" | "bank" | "dish" | "tech"; id: string; name: string
+  kind: "brand" | "bank" | "dish" | "tech" | "flag"; id: string; name: string
+  /** A flag's name in the other languages. */
+  names?: Record<Exclude<Lang, "en">, string>
   /** A small file: the brand's 128px thumbnail, the bank's round mark, the dish's icon, the tech logo. */
   src: string
   /** The tech logo drawn for dark grounds, where the plain one is dark ink. */
@@ -19,6 +23,9 @@ export type Pick = {
   /** What it is, on the tech wheel: [English, Vietnamese]. */
   tag?: [string, string]
 }
+
+/** The name in the page's language: a flag has one in each, a logo has its own. */
+export const pickName = (lang: Lang, p: Pick) => (lang === "en" ? p.name : p.names?.[lang] ?? p.name)
 
 const brand = (b: Brand): Pick => ({ kind: "brand", id: b.id, name: b.name, src: `/thumbs/brands/${b.id}.png`, bg: b.background, to: `logo/${b.id}/` })
 const dish = (d: Dish): Pick => ({ kind: "dish", id: d.id, name: d.name, src: `/logos/${d.logos.icon.file}`, to: `logo/${d.id}/` })
@@ -36,6 +43,22 @@ const WEB3: TechRow[] = [
   ["coin98", "Coin98"], ["metamask", "MetaMask", 1], ["chainlink", "Chainlink"], ["avalanche", "Avalanche"],
 ]
 const tech = ([id, name, d]: TechRow): Pick => ({ kind: "tech", id, name, src: techUrl({ id }), dark: d ? techUrl({ id }, "dark") : undefined, to: `tech/${id}/` })
+
+// The hero's flags, as data/flags.json names them: that list stays out of the home page's bundle too (@/lib/flags).
+type FlagRow = [code: string, name: string, names: NonNullable<Pick["names"]>]
+const HERO_FLAGS: FlagRow[] = [
+  ["vn", "Vietnam", { vi: "Việt Nam", ko: "베트남", ja: "ベトナム", zh: "越南", fr: "Viêt Nam", hi: "वियतनाम" }],
+  ["jp", "Japan", { vi: "Nhật Bản", ko: "일본", ja: "日本", zh: "日本", fr: "Japon", hi: "जापान" }],
+  ["kr", "South Korea", { vi: "Hàn Quốc", ko: "대한민국", ja: "韓国", zh: "韩国", fr: "Corée du Sud", hi: "दक्षिण कोरिया" }],
+  ["us", "United States", { vi: "Hoa Kỳ", ko: "미국", ja: "アメリカ合衆国", zh: "美国", fr: "États-Unis", hi: "संयुक्त राज्य" }],
+  ["fr", "France", { vi: "Pháp", ko: "프랑스", ja: "フランス", zh: "法国", fr: "France", hi: "फ़्रांस" }],
+  ["gb", "United Kingdom", { vi: "Vương quốc Anh", ko: "영국", ja: "イギリス", zh: "英国", fr: "Royaume-Uni", hi: "यूनाइटेड किंगडम" }],
+  ["sg", "Singapore", { vi: "Singapore", ko: "싱가포르", ja: "シンガポール", zh: "新加坡", fr: "Singapour", hi: "सिंगापुर" }],
+  ["th", "Thailand", { vi: "Thái Lan", ko: "태국", ja: "タイ", zh: "泰国", fr: "Thaïlande", hi: "थाईलैंड" }],
+  ["in", "India", { vi: "Ấn Độ", ko: "인도", ja: "インド", zh: "印度", fr: "Inde", hi: "भारत" }],
+  ["au", "Australia", { vi: "Úc", ko: "오스트레일리아", ja: "オーストラリア", zh: "澳大利亚", fr: "Australie", hi: "ऑस्ट्रेलिया" }],
+]
+const flag = ([code, name, names]: FlagRow): Pick => ({ kind: "flag", id: `flag-${code}`, name, names, src: flagFile({ code }), to: flagHref({ code }) })
 
 /** Every tech id named here, for the loader's check. */
 export const TECH_IDS = [...TECH, ...WEB3].map((r) => r[0])
@@ -75,10 +98,10 @@ export function homePicks(gone: string[] = []) {
   const heroDishes = named(HERO_DISHES, dishById, dishes, 10).map(dish)
   const round = banks.filter((b) => b.logos.round).slice(0, 10).map(bank)
   // A column of the hero's table is one logo of each row; the shortest row sets how many there are.
-  const n = Math.min(heroBrands.length, techs.length, web3.length, heroDishes.length, 10)
+  const n = Math.min(heroBrands.length, techs.length, web3.length, HERO_FLAGS.length, 10)
   const techById = new Map([...techs, ...web3].map((p) => [p.id, p]))
   return {
-    cols: Array.from({ length: n }, (_, i) => [heroBrands[i], techs[i], web3[i], heroDishes[i]]),
+    cols: Array.from({ length: n }, (_, i) => [heroBrands[i], techs[i], web3[i], flag(HERO_FLAGS[i])]),
     burst: named(BURST_BRANDS, brandById, brands, 12).map(brand),
     banks: round,
     techs: WHEEL_TECH.flatMap(([id, en, vi]): Pick[] => { const p = techById.get(id); return p ? [{ ...p, tag: [en, vi] }] : [] }),

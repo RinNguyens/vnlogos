@@ -9,11 +9,12 @@
 import { useEffect, useRef, type ReactNode, type Ref } from "react"
 import { LayoutGridIcon, SearchIcon, XIcon } from "lucide-react"
 import { VerifiedTick } from "@/components/logo/verified"
-import { entryHref, type Entry } from "@/components/site/logo-card"
+import { entryHref, entryName, type Entry } from "@/components/site/logo-card"
 import { openPalette } from "@/components/site/palette"
 import { SiteLink } from "@/components/site/site-link"
 import { maskVar } from "@/lib/data"
-import { useT } from "@/lib/i18n"
+import { FLAG_EDGE, flagFile } from "@/lib/flag-file"
+import { useLang, useT } from "@/lib/i18n"
 import { techUrl } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 import { hasModal, loadModal, logoKey, openLogo, useOpenKey } from "./modal-store"
@@ -25,7 +26,7 @@ const RING = "outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
 /**
  * The logo alone, `size` pixels: a brand tile as its PNG is (the rounded corners are in the file),
  * a bank's round icon, a tech logo (its dark version on the dark theme, when it has one), a dish on
- * a clear ground, a line icon in the text colour.
+ * a clear ground, a line icon in the text colour, a flag 4:3 and as wide as the others.
  */
 export function TileArt({ entry, size }: { entry: Entry; size: number }) {
   const { kind, e } = entry
@@ -34,6 +35,10 @@ export function TileArt({ entry, size }: { entry: Entry; size: number }) {
   if (kind === "brand") return img(`/thumbs/brands/${e.id}.png`)
   if (kind === "dish") return img(`/logos/${e.logos.icon.file}`)
   if (kind === "tech") return e.dark ? <>{img(techUrl(e), "dark:hidden")}{img(techUrl(e, "dark"), "hidden dark:block")}</> : img(techUrl(e))
+  if (kind === "flag") {
+    const h = Math.round(size * 0.75)
+    return <img src={flagFile(e)} alt="" width={size} height={h} loading="lazy" decoding="async" draggable={false} style={{ width: size, height: h }} className={cn("flex-none rounded-[3px]", FLAG_EDGE)} />
+  }
   if (kind === "line") {
     const n = Math.round(size * 0.8)
     return <span className="mask-art flex-none text-foreground" style={{ ...maskVar(`/logos/${e.logo.file}`), width: n, height: n }} aria-hidden="true" />
@@ -51,13 +56,13 @@ const plain = (ev: React.MouseEvent) => !ev.defaultPrevented && ev.button === 0 
  */
 export function LogoTile({ entry, size = TILE_SIZE, mono, on, note }: { entry: Entry; size?: number; mono?: boolean; on?: boolean; note?: string }) {
   const t = useT()
-  const e = entry.e
+  const name = entryName(useLang(), entry)
   const modal = hasModal(entry)
   const verified = (entry.kind === "brand" || entry.kind === "bank") && Boolean(entry.e.verified)
   return (
     <SiteLink
-      to={entryHref(entry)} title={e.name} data-kind={entry.kind}
-      aria-label={verified ? `${e.name}. ${t("Official, verified by the brand", "Chính chủ, đã xác minh")}` : e.name}
+      to={entryHref(entry)} title={name} data-kind={entry.kind}
+      aria-label={verified ? `${name}. ${t("Official, verified by the brand", "Chính chủ, đã xác minh")}` : name}
       aria-haspopup={modal ? "dialog" : undefined}
       // The dialog's code is fetched as the pointer or the keyboard comes near, so the click finds it ready.
       onPointerEnter={modal ? () => void loadModal() : undefined} onFocus={modal ? () => void loadModal() : undefined}

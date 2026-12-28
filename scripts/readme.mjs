@@ -5,9 +5,10 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { flagGroups } from "../bin/catalog.js";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const { brands, banks, dishes, lines: icons, tech, techCategories, groups: ecosystems } = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
+const { brands, banks, dishes, lines: icons, tech, techCategories, flags, groups: ecosystems } = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const esc = (s) => s.replace(/[|<>]/g, (c) => ({ "|": "\\|", "<": "&lt;", ">": "&gt;" })[c]);
 const fold = (title, body) => [`<details>`, `<summary><b>${title}</b></summary>`, "", ...body, "</details>", ""];
 
@@ -85,6 +86,17 @@ const REGION = { bac: "Miền Bắc", trung: "Miền Trung", nam: "Miền Nam" }
   out.push(...fold(`Tech logos · Công nghệ (${tech.length})`, body));
 }
 
+// ---- Country flags, by continent
+{
+  const body = [`4:3 here; each also square (\`-square\`) and round (\`-round\`). Drawings from [thesvg.org](https://thesvg.org/collection/flags), under the licences in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).`, ""];
+  for (const [slug, name] of Object.entries(flagGroups)) {
+    const list = flags.filter((f) => f.group === slug);
+    body.push(`**${esc(name)}** (${list.length})`, "");
+    body.push(list.map((f) => `<img src="../logos/${f.logos.icon.file}" height="24" alt="${esc(f.name)}" title="${esc(f.name)} (${f.id})">`).join(" "), "");
+  }
+  out.push(...fold(`Country flags · Quốc kỳ (${flags.length})`, body));
+}
+
 const galleryFile = join(root, "docs/gallery.md");
 const gallery = readFileSync(galleryFile, "utf8");
 const start = "<!-- GALLERY:START -->", end = "<!-- GALLERY:END -->";
@@ -93,7 +105,7 @@ if (i < 0 || j < 0) throw new Error("docs/gallery.md has no GALLERY markers");
 writeFileSync(galleryFile, gallery.slice(0, i + start.length) + "\n" + out.join("\n") + "\n" + gallery.slice(j));
 
 // ---- Counts in the README and its translations, written the way each language writes numbers
-const counts = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: icons.length, tech: tech.length, categories: new Set(brands.map((b) => b.category)).size,
+const counts = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: icons.length, tech: tech.length, flags: flags.length, categories: new Set(brands.map((b) => b.category)).size,
   vn: brands.filter((b) => !b.global).length, global: brands.filter((b) => b.global).length, web3: tech.filter((l) => l.categories.includes("web3")).length, groups: ecosystems.length,
   dark: tech.filter((l) => l.logos.dark).length, techGroups: new Set(tech.flatMap((l) => l.categories)).size };
 const readmes = [["README.md", "en-US"], ["docs/collections.md", "en-US"], ["native/README.md", "en-US"], ...readdirSync(join(root, "docs/readme")).filter((f) => /^README\..+\.md$/.test(f))
@@ -106,4 +118,4 @@ for (const [file, locale] of readmes) {
   });
   if (next !== text) writeFileSync(join(root, file), next);
 }
-console.log(`docs/gallery.md and ${readmes.length - 2} READMEs: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos`);
+console.log(`docs/gallery.md and ${readmes.length - 2} READMEs: ${banks.length} banks, ${brands.length} brands, ${dishes.length} dishes, ${icons.length} line icons, ${tech.length} tech logos, ${flags.length} flags`);

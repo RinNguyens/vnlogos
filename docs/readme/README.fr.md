@@ -97,6 +97,7 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
 | [Plats](https://vnlogos.com/fr/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icône SVG et sceau rond avec le nom du plat et sa ville d'origine, au moins 12 par région | MIT, dessinés pour vnlogos |
 | [Icônes au trait](https://vnlogos.com/fr/icons/) | <!-- n:lines -->525<!-- /n --> | SVG de 24 px en `currentColor`, au moins 16 pour chacune des 31 provinces, une série Tết et 12 instruments ; aussi en jeu Iconify | MIT, dessinées pour vnlogos |
 | [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 898<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, <!-- n:dark -->539<!-- /n --> pour fond sombre, répartis en <!-- n:techGroups -->29<!-- /n --> groupes, dont <!-- n:web3 -->693<!-- /n --> logos [Web3](https://vnlogos.com/tech/category/web3/) | Marque déposée de chaque entreprise ou projet |
+| [Drapeaux](https://vnlogos.com/fr/flags/) | <!-- n:flags -->263<!-- /n --> | SVG en trois formats : 4:3, carré et rond, avec les codes ISO et les noms en sept langues | Dessins de [thesvg.org](https://thesvg.org/collection/flags) : [mentions](../../THIRD_PARTY_NOTICES.md) |
 | [Écosystèmes](https://vnlogos.com/fr/groups/) | <!-- n:groups -->58<!-- /n --> | Un groupe et les entreprises et marques qu'il détient : groupes et banques du Vietnam, et entreprises tech de Google à xAI | Comme chaque logo ci-dessus |
 | [Patrimoine](https://vnlogos.com/fr/heritage/) | 31 packs | Icônes illustrées et sceaux en couleur de chaque province, une collection payante, absente de ce dépôt | Licence commerciale |
 
@@ -159,7 +160,7 @@ Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les ban
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Paquet | Contenu | Installation |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | Données, fichiers, URI `data:`, VietQR, adresses, la CLI et le serveur MCP | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | dans `vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | dans `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Les mêmes composants pour Vue 3 | dans `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Les mêmes composants pour Svelte 5 | dans `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | `VNLogos` pour SwiftUI : iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › ce dépôt |

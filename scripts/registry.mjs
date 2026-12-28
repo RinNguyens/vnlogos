@@ -1,5 +1,5 @@
 // The shadcn registry, as a GitHub registry: registry.json at the repo root and one React
-// component per logo, line icon and tech logo in registry/, plus the components written by hand in
+// component per logo, line icon, tech logo and flag in registry/, plus the components written by hand in
 // src/shadcn/ (address-picker, on shadcn's Command and Popover). The shadcn CLI reads them straight from GitHub:
 //   npx shadcn@latest add RinNguyens/vnlogos/vcb
 //   node scripts/registry.mjs           (after `npm run build`) writes them
@@ -29,7 +29,7 @@ const COMPONENTS = [
  * components also dependencies and registryDependencies.
  */
 export function registryItems(root, meta) {
-  const { brands, banks, dishes, lines, tech = [], techCategories = [] } = meta;
+  const { brands, banks, dishes, lines, tech = [], techCategories = [], flags = [] } = meta;
   const group = new Map(techCategories.map((c) => [c.slug, c.name.toLowerCase()]));
   const logos = join(root, "logos");
   const items = [];
@@ -59,6 +59,10 @@ export function registryItems(root, meta) {
     const vers = ["in colour", l.logos.mono && "in one colour", l.logos.dark && "for dark backgrounds"].filter(Boolean);
     item(l.id, `${l.name} logo`, `${l.name} (${l.categories.map((c) => group.get(c) || c).join(", ")}) logo as SVG${vers.length > 1 ? `, ${vers.join(", ").replace(/, ([^,]+)$/, " and $1")}` : ""}, ready to copy, download, or add to a React app as a component.`,
       componentSource(l, "tech", logos, { ts: true }));
+  }
+  for (const f of flags) {
+    item(f.id, `${f.name} flag`, `The ${f.name} flag${f.alpha3 ? ` (${f.code.toUpperCase()}, ${f.alpha3})` : ""} as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.`,
+      componentSource(f, "flag", logos, { ts: true }));
   }
   for (const c of COMPONENTS) {
     if (items.some((i) => i.name === c.name)) throw new Error(`registry: ${c.name} is a logo id and a component`);

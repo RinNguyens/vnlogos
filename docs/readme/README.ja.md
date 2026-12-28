@@ -97,6 +97,7 @@
 | [料理](https://vnlogos.com/ja/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG アイコンと、料理名と発祥の地を入れた丸い印。各地方12品以上 | MIT、vnlogos のために描いたもの |
 | [ラインアイコン](https://vnlogos.com/ja/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` の 24 px SVG。31省それぞれに16点以上、Tết のセット、楽器12点。Iconify セットもあります | MIT、vnlogos のために描いたもの |
 | [テックロゴ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | カラーの SVG。多くは単色版、<!-- n:dark -->539<!-- /n -->件はダーク背景用もあります。<!-- n:techGroups -->29<!-- /n -->グループ、うち [Web3](https://vnlogos.com/tech/category/web3/) が<!-- n:web3 -->693<!-- /n -->件 | 各企業・プロジェクトの商標 |
+| [国旗](https://vnlogos.com/ja/flags/) | <!-- n:flags -->263<!-- /n --> | 4:3、正方形、円形の3種類の SVG。ISO コードと7言語の名称つき | 図案は [thesvg.org](https://thesvg.org/collection/flags) より：[ライセンス表示](../../THIRD_PARTY_NOTICES.md) |
 | [エコシステム](https://vnlogos.com/ja/groups/) | <!-- n:groups -->58<!-- /n --> | 1つのグループと、その傘下の企業やブランド。ベトナムの企業グループと銀行、Google から xAI までのテック企業 | 上の各ロゴに準じる |
 | [ヘリテージ](https://vnlogos.com/ja/heritage/) | 31パック | 各省のフルカラーのイラストアイコンと印。有料コレクションで、このリポジトリには含まれません | 商用ライセンス |
 
@@ -159,7 +160,7 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | パッケージ | 内容 | インストール |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | データ、ファイル、`data:` URI、VietQR、住所、CLI、MCP サーバー | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<AddressPicker>` | `vnlogos` に同梱 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<FlagIcon>`、`<AddressPicker>` | `vnlogos` に同梱 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Vue 3 向けの同じコンポーネント | `vnlogos` に同梱 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5 向けの同じコンポーネント | `vnlogos` に同梱 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI 向けの `VNLogos`。iOS 15、macOS 12、tvOS、watchOS、visionOS | Xcode › Add Package › このリポジトリ |

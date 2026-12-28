@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react"
 import type { Entry } from "@/components/site/logo-card"
 import { useT } from "@/lib/i18n"
+import { flagFile } from "@/lib/flag-file"
 import { logoFile, techUrl } from "@/lib/tech-file"
 
 /** The logo that falls: its file, the name on the tray, and the ground it stands on (white if none). */
@@ -10,6 +11,7 @@ export type DropArt = { src: string; name?: string; ground?: string }
 
 export function dropArt({ kind, e }: Entry): DropArt {
   if (kind === "tech") return { src: techUrl(e), name: e.name }
+  if (kind === "flag") return { src: flagFile(e, "square"), name: e.name }
   if (kind === "line") return { src: logoFile(e.logo.file), name: e.name }
   if (kind === "dish") return { src: `/logos/${e.logos.icon.file}`, name: e.name, ground: e.background }
   if (kind === "brand") return { src: `/thumbs/brands/${e.id}.png`, name: e.name, ground: e.background }

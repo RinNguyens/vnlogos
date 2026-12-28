@@ -8,7 +8,8 @@
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
 // every parameter, escaping and caching; and /r/<name>.json, shadcn registry items read from their shard
 // (worker/registry-shards.js); and /og/<kind>/<id>.png, share cards read from their pack (worker/og-packs.js),
-// and /svg/{banks,brands}/<id>.svg from theirs (worker/svg-packs.js).
+// and /svg/{banks,brands}/<id>.svg from theirs (worker/svg-packs.js); and the pages in ko, ja, zh, fr and hi
+// from theirs (worker/page-packs.js).
 // Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
 // web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
@@ -41,6 +42,7 @@ const { default: worker, liveShape, movedPage, slashRedirect } = await import(ne
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
 const { packSvgs, SVG_DIR } = await import(new URL("worker/svg-packs.js", root));
+const { packPages, PACKED_LANGS, PAGE_DIR } = await import(new URL("worker/page-packs.js", root));
 
 const SITE = "https://vnlogos.com";
 const SECRET = "test-order-secret";
@@ -3327,6 +3329,79 @@ test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the fil
   assert.equal(await head.text(), "");
   for (const path of ["/og/tech/nope.png", "/og/tech/constructor.png", "/og/tech/", "/og/x"]) assert.equal((await get(path)).status, 404, path);
   assert.equal(asked.at(-1), "/og/x", "a path that is no card goes to the assets as it is");
+});
+
+test("/fr/…: a page from its pack, as the static file it replaced was served", async () => {
+  const { gzipSync } = await import("node:zlib");
+  const html = (lang, name) => `<!DOCTYPE html><html lang="${lang}"><title>${name} · 로고 ロゴ</title>${"<p>é</p>".repeat(300)}</html>`;
+  const names = ["", "logo/vcb/", "logo/7-eleven/", "icons/", "icons/province/ha-noi/", ...Array.from({ length: 300 }, (_, i) => `logo/brand-${i}/`)];
+  const files = new Map();
+  for (const lang of PACKED_LANGS) for (const [file, bytes] of packPages(lang, names.map((n) => [n, gzipSync(html(lang, n)), `"tag-${lang}-${n}"`]))) files.set(PAGE_DIR + file, bytes);
+  assert.ok(files.size <= 64 * PACKED_LANGS.length);
+  const asked = [];
+  const env = fresh({
+    ASSETS: {
+      fetch: async (req) => {
+        const path = new URL(req.url).pathname;
+        asked.push(path);
+        if (files.has(path)) return new Response(files.get(path), { headers: { "content-type": "application/octet-stream", "content-length": String(files.get(path).length), etag: '"pack"', "cache-control": "public, max-age=0, must-revalidate", "x-content-type-options": "nosniff" } });
+        if (path === "/logo/vcb/") return new Response("English page");
+        return new Response(path.startsWith("/fr/") ? "French 404" : "404", { status: 404 });
+      },
+    },
+  });
+  env.MINKVIEW = { crawl: async (zone, hit) => void env.visits.push(hit) };
+  const waits = [];
+  const get = (path, init) => worker.fetch(new Request(SITE + path, init), env, { waitUntil: (p) => void waits.push(p) });
+
+  for (const lang of PACKED_LANGS) for (const name of names) {
+    asked.length = 0;
+    const res = await get(`/${lang}/${name}`);
+    assert.equal(res.status, 200, `/${lang}/${name}`);
+    assert.equal(await res.text(), html(lang, name));
+    assert.equal(asked.length, 1, "one fetch from the assets");
+  }
+  const page = await get("/fr/logo/vcb/?ref=x");
+  assert.equal(page.headers.get("content-type"), "text/html; charset=utf-8");
+  assert.equal(page.headers.get("cache-control"), "public, max-age=0, must-revalidate");
+  assert.equal(page.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(page.headers.get("content-length"), null, "the pack's length is not the page's");
+  assert.equal(page.headers.get("content-encoding"), null, "sent unzipped");
+  const tag = page.headers.get("etag");
+  assert.equal(tag, '"tag-fr-logo/vcb/"', "its own ETag, not the pack's");
+
+  for (const header of [tag, `W/${tag}`, `"other", W/${tag}`]) {
+    const res = await get("/fr/logo/vcb/", { headers: { "if-none-match": header } });
+    assert.equal(res.status, 304, header);
+    assert.equal(await res.text(), "");
+    assert.equal(res.headers.get("etag"), tag);
+  }
+  assert.equal((await get("/fr/logo/vcb/", { headers: { "if-none-match": '"old"' } })).status, 200);
+  const head = await get("/fr/logo/vcb/", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+
+  for (const [from, to] of [["/fr", "/fr/"], ["/fr/logo/vcb", "/fr/logo/vcb/"], ["/fr/logo/vcb?a=1", "/fr/logo/vcb/?a=1"], ["/fr/logo/vcb/index.html", "/fr/logo/vcb/"], ["/fr/index.html", "/fr/"]]) {
+    const res = await get(from);
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("location"), to, from);
+  }
+  for (const path of ["/fr/logo/nope/", "/fr/constructor", "/fr/logo/"]) {
+    const res = await get(path);
+    assert.equal(res.status, 404, path);
+    assert.equal(await res.text(), "French 404", "the language's own 404 page");
+    assert.equal(asked.at(-1), path);
+  }
+  asked.length = 0;
+  assert.equal(await (await get("/logo/vcb/")).text(), "English page");
+  assert.deepEqual(asked, ["/logo/vcb/"], "an English page never looks in a pack");
+  await get("/french/");
+  assert.equal(asked.at(-1), "/french/", "only the language's own folder");
+
+  await get("/ko/logo/vcb/", { headers: { "user-agent": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" } });
+  await Promise.all(waits);
+  assert.equal(env.visits.at(-1)?.path, "/ko/logo/vcb/", "an AI crawler is counted as on any page");
+  assert.equal(env.visits.at(-1)?.status, 200);
 });
 
 test("/svg/{banks,brands}/<id>.svg: from its pack, for the site and for other sites", async () => {

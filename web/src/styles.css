@@ -316,6 +316,7 @@
   .lc:hover .lc-sq, .lc:hover .lc-dish { transform: scale(1.06); }
   .lc-tech { display: grid; place-items: center; background: var(--plate); }
   .lc-tech img { width: 34px; height: 34px; object-fit: contain; }
+  .lc-flag { width: 64px; height: 48px; border-radius: 5px; }
   /* A booked sponsor card (components/site/sponsor-card.tsx): a gold-leaf edge, jade for a gift in
      kind, and a light that sweeps across once when the card comes into view (data-seen) and again
      on hover. The struck label sits on the top edge, so the logo stands a little lower. */

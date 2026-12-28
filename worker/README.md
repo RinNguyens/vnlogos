@@ -4,6 +4,7 @@
 
 | Path | What it does |
 |---|---|
+| `/ko/…`, `/ja/…`, `/zh/…`, `/fr/…`, `/hi/…` | Every page in these five languages, read from its pack in `/_pages/` (`page-packs.js`; `scripts/page-packs.mjs` writes the packs as the last step of `npm run site`). Same headers, redirects and 304s as a static page; a page no pack has goes to the static files, so `_redirects` and the language's 404 still answer. |
 | `POST /e` | Counts a page view, Copy or Download sent by the site (`web/src/lib/actions.ts`) into Workers Analytics Engine (dataset `vnlogos_events`). Only from vnlogos.com; no cookie, no IP. The privacy page lists every field. |
 | `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Orders (`identify`) and the payments confirmed on `/stats/orders/` (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
 | `/stats/login/` | The sign-in page (`web/src/routes/stats_.login.tsx`). Posting it checks the name and password and sets a session cookie. |

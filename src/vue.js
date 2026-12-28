@@ -1,6 +1,6 @@
 import { defineComponent, h, inject, nextTick, provide, ref } from "vue";
 import { logoUrl } from "./index.js";
-import { drawBank, drawBrand, drawDish, drawLine, drawTech } from "./draw.js";
+import { drawBank, drawBrand, drawDish, drawFlag, drawLine, drawTech } from "./draw.js";
 import * as builtInAddress from "./address.js";
 import { NO_WARDS, comboboxKey } from "./address.js";
 
@@ -460,3 +460,35 @@ function darkColour(hex) {
   const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
   return (0.299 * r + 0.587 * g + 0.114 * b) / 255 < 0.16;
 }
+
+/**
+ * Flag of a country, a territory or a region: 4:3, `variant="square"` or `variant="round"`. `flag`
+ * is the ISO code in lower case or the id.
+ * <FlagIcon flag="vn" :height="20" />  ·  <FlagIcon flag="jp" variant="round" :height="32" />
+ */
+export const FlagIcon = /* @__PURE__ */ defineComponent({
+  name: "FlagIcon",
+  props: {
+    flag: { type: [String, Object], required: true },
+    height: { type: Number, default: 24 },
+    variant: { type: String, default: "icon" },
+    alt: String,
+    ...common,
+  },
+  setup(props) {
+    const base = useBase(props);
+    return () => {
+      const entry = resolve(props.flag, drawFlag);
+      if (!entry) return null;
+      const height = props.height, width = props.variant === "icon" ? Math.round((height * 4) / 3) : height;
+      return h("img", {
+        src: props.src || logoUrl(entry, base(), props.variant),
+        alt: props.alt ?? entry.name,
+        width,
+        height,
+        draggable: "false",
+        style: { width: px(width), height: px(height), display: "inline-block" },
+      });
+    };
+  },
+});
