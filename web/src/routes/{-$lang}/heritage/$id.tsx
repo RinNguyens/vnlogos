@@ -24,8 +24,8 @@ import { cn } from "@/lib/utils"
 function descOf(lang: Lang, e: Edition) {
   const some = e.icons.slice(0, 4).map((i) => i.name).join(", ")
   return tFor(lang)(
-    `${e.icons.length} hand-drawn illustrated icons and ${e.seals.length} seals of ${e.short}, Vietnam: ${some} and more. SVG and transparent PNG, with React components. See every drawing, then buy the pack.`,
-    `${e.icons.length} icon minh hoạ vẽ tay và ${e.seals.length} con dấu của ${e.short}: ${some} và nhiều hình khác. SVG, PNG nền trong suốt, kèm component React. Xem đủ các hình rồi mua bộ.`,
+    `${e.icons.length} illustrated icons and ${e.seals.length} seals of ${e.short}, Vietnam, made with AI: ${some} and more. SVG and transparent PNG, with React components. See every drawing, then buy the pack.`,
+    `${e.icons.length} icon minh hoạ và ${e.seals.length} con dấu của ${e.short}, vẽ bằng AI: ${some} và nhiều hình khác. SVG, PNG nền trong suốt, kèm component React. Xem đủ các hình rồi mua bộ.`,
   )
 }
 

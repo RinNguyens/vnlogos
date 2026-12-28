@@ -76,7 +76,7 @@
 
 ## Vì sao có vnlogos
 
-Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, bộ khớp biến `POS GS25 HCM` thành GS25), cùng món ăn và line icon vẽ tay riêng cho thư viện. Bên cạnh đó là các thương hiệu quốc tế quen thuộc ở Việt Nam, và những logo dân lập trình hay dùng: ngôn ngữ, framework, cloud, AI và Web3.
+Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, bộ khớp biến `POS GS25 HCM` thành GS25), cùng món ăn và line icon vẽ bằng AI riêng cho thư viện. Bên cạnh đó là các thương hiệu quốc tế quen thuộc ở Việt Nam, và những logo dân lập trình hay dùng: ngôn ngữ, framework, cloud, AI và Web3.
 
 <table>
   <tr>
@@ -107,7 +107,7 @@ Mọi bộ sưu tập kèm đầy đủ logo: [docs/gallery.md](../gallery.md). 
 | Nguyên tắc | Cụ thể là |
 | --- | --- |
 | **Nguồn chính thức** | Logo ngân hàng và thương hiệu lấy từ website hoặc press kit của chủ sở hữu, icon app của họ trên App Store hay Google Play, hoặc Wikimedia Commons, và pull request nào cũng ghi nguồn. Không nhận bản do fan làm, bản AI tạo hay bản theo mùa. |
-| **Vẽ tay, đúng với từng nơi** | Món ăn và line icon được vẽ từ ảnh thật và một ghi chú về điểm giúp người ta nhận ra nó, rồi soát lại ở cỡ 16 đến 96 px. |
+| **Vẽ bằng AI, đúng với từng nơi** | Món ăn và line icon được vẽ từ ảnh thật và một ghi chú về điểm giúp người ta nhận ra nó, rồi soát lại ở cỡ 16 đến 96 px. |
 | **Một id dùng ở mọi nơi** | `vcb`, `phuc-long`, `pho-bo`, `khue-van-cac`: cùng một id trong CLI, package, Swift, Kotlin, Python, đường dẫn CDN và website. |
 | **Không cần đăng ký** | Package không có tài khoản, key hay theo dõi. CLI và MCP server chạy offline; HTTP API không cần key. |
 | **Máy cũng đọc được** | `meta.json`, `llms.txt`, một MCP server và một Agent Skill, để công cụ AI chọn đúng logo không kém gì người. |
@@ -204,7 +204,7 @@ Rất hoan nghênh bạn thêm ngân hàng, thương hiệu mới hoặc gửi f
 
 ## Ủng hộ
 
-vnlogos miễn phí. Gói cài đặt không có quảng cáo hay theo dõi; website có thẻ tài trợ và đôi khi có một banner quảng cáo. Mọi line icon và món ăn đều được vẽ tay; tiền ủng hộ dùng để vẽ thêm hình, thêm logo và có thời gian giữ dữ liệu luôn đúng. Các cách ủng hộ, và cả những cách giúp không tốn tiền (thả sao, chia sẻ, gửi yêu cầu logo), đều có ở [vnlogos.com/sponsor](https://vnlogos.com/vi/sponsor/).
+vnlogos miễn phí. Gói cài đặt không có quảng cáo hay theo dõi; website có thẻ tài trợ và đôi khi có một banner quảng cáo. Line icon và món ăn được vẽ bằng AI; tiền ủng hộ dùng để vẽ thêm hình, thêm logo và có thời gian giữ dữ liệu luôn đúng. Các cách ủng hộ, và cả những cách giúp không tốn tiền (thả sao, chia sẻ, gửi yêu cầu logo), đều có ở [vnlogos.com/sponsor](https://vnlogos.com/vi/sponsor/).
 
 <a href="https://vnlogos.com/vi/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Nhà tài trợ vnlogos"></a>
 

@@ -76,7 +76,7 @@
 
 ## Why vnlogos
 
-Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit in annual reports, brand tiles in press kits, and nobody draws phở or Khuê Văn Các as a 24 px icon. **vnlogos** puts them in one open library: the logos people see on Vietnamese card statements, with the data around them (brand colours, the spellings banks print, a matcher that turns `POS GS25 HCM` into GS25), and dishes and line icons drawn for it by hand. Beside them stand the global brands people meet in Vietnam, and the logos developers reach for: languages, frameworks, cloud, AI and Web3.
+Vietnamese logos are hard to find in a form an app can use. Bank wordmarks sit in annual reports, brand tiles in press kits, and nobody draws phở or Khuê Văn Các as a 24 px icon. **vnlogos** puts them in one open library: the logos people see on Vietnamese card statements, with the data around them (brand colours, the spellings banks print, a matcher that turns `POS GS25 HCM` into GS25), and dishes and line icons made for it with AI. Beside them stand the global brands people meet in Vietnam, and the logos developers reach for: languages, frameworks, cloud, AI and Web3.
 
 <table>
   <tr>
@@ -107,7 +107,7 @@ Every collection, with all its logos: [docs/gallery.md](docs/gallery.md). How ea
 | Rule | What it means in practice |
 | --- | --- |
 | **Official sources** | Bank and brand logos come from the owner's site or press kit, its App Store or Google Play icon, or Wikimedia Commons, and each pull request names its source. No fan-made, AI-generated or seasonal versions. |
-| **Drawn by hand, true to the place** | Dishes and line icons start from real photos and a note on what makes the subject recognisable, then are checked at 16 to 96 px. |
+| **Made with AI, true to the place** | Dishes and line icons start from real photos and a note on what makes the subject recognisable, then are checked at 16 to 96 px. |
 | **One id everywhere** | `vcb`, `phuc-long`, `pho-bo`, `khue-van-cac`: the same id in the CLI, the package, Swift, Kotlin, Python, the CDN path and the website. |
 | **Nothing to sign up for** | No accounts, keys or tracking in the package. The CLI and the MCP server work offline; the HTTP APIs need no key. |
 | **Readable by machines** | `meta.json`, `llms.txt`, an MCP server and an Agent Skill, so AI tools pick the right logo as reliably as people do. |
@@ -204,7 +204,7 @@ New banks, brands and better files are welcome. Add the file and its entry in `d
 
 ## Support
 
-vnlogos is free. The package has no ads and no tracking; the website carries sponsor cards and, at times, a banner ad. Every line icon and dish is drawn by hand; support pays for more of them, more logos and the time to keep the data right. The ways to give, and the free ways to help (a star, a share, a logo request), are on [vnlogos.com/sponsor](https://vnlogos.com/sponsor/).
+vnlogos is free. The package has no ads and no tracking; the website carries sponsor cards and, at times, a banner ad. The line icons and dishes are made with AI; support pays for more of them, more logos and the time to keep the data right. The ways to give, and the free ways to help (a star, a share, a logo request), are on [vnlogos.com/sponsor](https://vnlogos.com/sponsor/).
 
 <a href="https://vnlogos.com/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos sponsors"></a>
 

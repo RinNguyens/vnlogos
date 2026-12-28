@@ -14,11 +14,11 @@
 
 **English.** The MIT license in `LICENSE` covers the code, the data, the dishes and the line icons. It grants no rights at all to any bank or brand logo: those stay the property of their owners, and vnlogos only gathers them in one place. vnlogos is not affiliated with, endorsed by or sponsored by any bank or brand it includes, and no owner has reviewed or approved how its logo appears here.
 
-The paid Pro collection is separate artwork drawn by vnlogos. It contains no bank or brand logo, and buying it grants no rights to any of them. No bank or brand logo is ever sold, and the money from Pro pays for the hand-drawn artwork only.
+The paid Pro collection is separate artwork made by vnlogos with AI. It contains no bank or brand logo, and buying it grants no rights to any of them. No bank or brand logo is ever sold, and the money from Pro pays for that artwork only.
 
 **Tiếng Việt.** Giấy phép MIT trong `LICENSE` áp dụng cho code, dữ liệu, hình món ăn và line icon. Giấy phép này không cấp bất kỳ quyền nào đối với logo ngân hàng hay thương hiệu: logo vẫn thuộc chủ sở hữu, vnlogos chỉ tập hợp chúng vào một chỗ. vnlogos không liên kết với, không được bảo trợ hay tài trợ bởi bất kỳ ngân hàng hoặc thương hiệu nào trong thư viện, và chưa chủ sở hữu nào xem hay duyệt cách logo của họ xuất hiện ở đây.
 
-Bộ Pro trả phí là tranh vẽ riêng của vnlogos. Bộ này không chứa logo ngân hàng hay thương hiệu nào, và mua bộ này không cho bạn quyền gì với các logo đó. vnlogos không bán bất kỳ logo ngân hàng hay thương hiệu nào; tiền từ Pro chỉ trả cho tranh vẽ tay.
+Bộ Pro trả phí là tranh riêng của vnlogos, vẽ bằng AI. Bộ này không chứa logo ngân hàng hay thương hiệu nào, và mua bộ này không cho bạn quyền gì với các logo đó. vnlogos không bán bất kỳ logo ngân hàng hay thương hiệu nào; tiền từ Pro chỉ trả cho phần tranh đó.
 
 ## Allowed use · Được dùng để làm gì
 

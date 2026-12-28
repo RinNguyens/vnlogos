@@ -76,7 +76,7 @@
 
 ## 为什么做 vnlogos
 
-越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、一个能把 `POS GS25 HCM` 识别成 GS25 的匹配器），还有专门手绘的菜品和线性图标。此外还有在越南常见的国际品牌，以及开发者常用的 Logo：编程语言、框架、云服务、AI 和 Web3。
+越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、一个能把 `POS GS25 HCM` 识别成 GS25 的匹配器），还有专门用 AI 制作的菜品和线性图标。此外还有在越南常见的国际品牌，以及开发者常用的 Logo：编程语言、框架、云服务、AI 和 Web3。
 
 <table>
   <tr>
@@ -107,7 +107,7 @@
 | 原则 | 具体做法 |
 | --- | --- |
 | **官方来源** | 银行和品牌 Logo 来自所有者的官网或媒体资料包、App Store 或 Google Play 上的应用图标，或 Wikimedia Commons，每个 pull request 都写明来源。不收录粉丝自制、AI 生成或节日限定的版本。 |
-| **手工绘制，忠于当地** | 菜品和线性图标从真实照片出发，先写清楚这个对象靠什么让人一眼认出，画好后再在 16 到 96 px 下检查。 |
+| **用 AI 制作，忠于当地** | 菜品和线性图标从真实照片出发，先写清楚这个对象靠什么让人一眼认出，画好后再在 16 到 96 px 下检查。 |
 | **一个 id 通用** | `vcb`、`phuc-long`、`pho-bo`、`khue-van-cac`：在 CLI、包、Swift、Kotlin、Python、CDN 路径和网站上都是同一个 id。 |
 | **无需注册** | 包里没有账号、密钥，也没有追踪。CLI 和 MCP 服务器可离线使用；HTTP API 不需要密钥。 |
 | **机器可读** | 提供 `meta.json`、`llms.txt`、一个 MCP 服务器和一个 Agent 技能，让 AI 工具和人一样准确地选对 Logo。 |
@@ -204,7 +204,7 @@ curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # 按名称查
 
 ## 支持 vnlogos
 
-vnlogos 免费。软件包没有广告，也没有跟踪；网站上有赞助卡片，有时会显示横幅广告。每个线性图标和菜品都是手绘的；你的支持会用来画更多图标、收录更多 Logo，以及花时间保证数据准确。赞助方式，以及不花钱的帮忙方式（点星、分享、请求 Logo），都在 [vnlogos.com/sponsor](https://vnlogos.com/zh/sponsor/) 上。
+vnlogos 免费。软件包没有广告，也没有跟踪；网站上有赞助卡片，有时会显示横幅广告。线性图标和菜品都用 AI 制作；你的支持会用来画更多图标、收录更多 Logo，以及花时间保证数据准确。赞助方式，以及不花钱的帮忙方式（点星、分享、请求 Logo），都在 [vnlogos.com/sponsor](https://vnlogos.com/zh/sponsor/) 上。
 
 <a href="https://vnlogos.com/zh/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos 赞助者"></a>
 

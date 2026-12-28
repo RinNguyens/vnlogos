@@ -95,7 +95,7 @@ export function Why({ picks }: { picks: Picks }) {
       t("Wordmarks and round marks for VietQR and payment screens.", "Bản chữ và bản tròn, sẵn cho VietQR và màn hình thanh toán.")],
     [false, <Techs list={techs} />, t(`${n(techCount)} dev logos`, `${n(techCount)} logo công nghệ`),
       t("From frameworks to AI and Web3, in full colour and in one.", "Từ framework đến AI và Web3, đủ màu gốc lẫn một màu.")],
-    [false, <Dishes list={dishes} />, t(`${n(allDishes.length)} hand-drawn dishes`, `${n(allDishes.length)} món ăn vẽ tay`),
+    [false, <Dishes list={dishes} />, t(`${n(allDishes.length)} Vietnamese dishes`, `${n(allDishes.length)} món ăn Việt Nam`),
       t("A clear icon and a round seal with its name and hometown.", "Một icon nền trong và một con dấu ghi tên, ghi quê.")],
     [false, <Lines />, t(`${n(lineCount)} line icons`, `${n(lineCount)} line icon`),
       t(`Temples, bridges, markets and craft villages of ${provinceCount} provinces.`, `Đền chùa, cây cầu, khu chợ, làng nghề của ${provinceCount} tỉnh thành.`)],
