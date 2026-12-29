@@ -15,6 +15,7 @@ test("JSX and Svelte component props", () => {
   assert.equal(kindAt(`<DishLogo dish='pho-bo|' />`), "dish");
   assert.equal(kindAt(`<LineIcon icon="|" />`), "line");
   assert.equal(kindAt(`<TechLogo size={32} tech="py|thon" />`), "tech");
+  assert.equal(kindAt(`<FlagIcon flag="v|n" />`), "flag");
   assert.equal(kindAt(`<BankLogo bank={"vcb|"} />`), "bank");
   assert.equal(kindAt("<TechLogo tech={`go|`} />"), "tech");
   assert.equal(at(`<BankLogo bank="|`)?.id, "", "unclosed string at the end of the line");
@@ -44,6 +45,7 @@ test("lookup functions", () => {
   assert.equal(kindAt(`getDish("|")`), "dish");
   assert.equal(kindAt(`logoUrl(getLine("khue-van-cac|"))`), "line");
   assert.equal(kindAt("getTech(`rust|`)"), "tech");
+  assert.equal(kindAt(`getFlag("v|n")`), "flag");
 });
 
 test("not an id slot", () => {
@@ -72,6 +74,8 @@ test("findFileAt: CDN URLs and package file imports", () => {
   assert.equal(findFileAt(imp, imp.indexOf("gs25.png"))?.file, "brands/gs25.png");
   const unpkg = `url(https://unpkg.com/vnlogos/logos/tech/python-mono.svg)`;
   assert.equal(findFileAt(unpkg, 20)?.file, "tech/python-mono.svg");
+  const flag = `<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/flags/vn-round.svg">`;
+  assert.equal(findFileAt(flag, flag.indexOf("vn-round"))?.file, "flags/vn-round.svg");
   const two = `a\n<img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/lines/khue-van-cac.svg">`;
   assert.equal(findFileAt(two, two.indexOf("khue"))?.file, "lines/khue-van-cac.svg");
 });

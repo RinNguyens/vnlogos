@@ -24,8 +24,9 @@ const SIZE: Record<Kind, [string, number] | undefined> = {
   dish: ["size", 48],
   line: undefined,
   tech: ["size", 32],
+  flag: ["height", 24],
 };
-const IMG_HEIGHT: Record<Kind, number> = { bank: 24, brand: 44, dish: 48, line: 24, tech: 32 };
+const IMG_HEIGHT: Record<Kind, number> = { bank: 24, brand: 44, dish: 48, line: 24, tech: 32, flag: 24 };
 
 const attr = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
