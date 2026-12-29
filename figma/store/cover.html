@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- The Figma Community cover, 1920 x 1080. Logos come from ../../logos; docs in ../PUBLISHING.md. -->
+<html lang="en"><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #fff; color: #171717; font-family: "Be Vietnam Pro", sans-serif; }
+  .text { position: absolute; left: 120px; top: 0; width: 760px; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .text img { width: 112px; }
+  h1 { margin-top: 44px; font-size: 78px; line-height: 1.08; font-weight: 600; letter-spacing: -.03em; }
+  p { margin-top: 32px; font-size: 34px; line-height: 1.45; font-weight: 500; color: #626262; }
+  .grid { position: absolute; left: 960px; top: 60px; display: grid; grid-template-columns: repeat(4, 210px); gap: 20px; }
+  .grid div { width: 210px; height: 177px; border-radius: 36px; background: #e7e7e7; display: grid; place-items: center; }
+  .grid img { max-width: 140px; max-height: 92px; }
+  .grid img.t { width: 96px; height: 96px; max-height: none; border-radius: 22px; }
+</style>
+<div class="text"><img src="../../.github/readme/drum-512.png" alt=""><h1>Logos from Vietnam<br>and the world</h1><p>Banks, brands, dishes, line icons, tech logos and flags, on your canvas in one click.</p></div>
+<div class="grid" id="g"></div>
+<script>
+const L = "../../logos/";
+const files = ["banks/vcb.svg", "brands/highlands.png", "lines/khue-van-cac.svg", "tech/figma.svg",
+  "dishes/pho-bo.svg", "banks/tcb.svg", "flags/vn-round.svg", "brands/gs25.png",
+  "tech/react.svg", "lines/chua-mot-cot.svg", "brands/momo.png", "dishes/banh-mi-hoi-an.svg",
+  "brands/phuc-long.png", "tech/github.svg", "banks/bidv.svg", "lines/cho-noi-cai-rang.svg",
+  "flags/jp-round.svg", "dishes/bun-cha.svg", "tech/python.svg", "brands/vinamilk.png"];
+document.getElementById("g").innerHTML = files.map((f) => `<div><img class="${f.startsWith("brands") ? "t" : ""}" src="${L + f}" alt=""${f.startsWith("lines") ? ' style="width:96px;height:96px;max-height:none"' : ""}></div>`).join("");
+</script>
+</html>

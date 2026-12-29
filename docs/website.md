@@ -34,6 +34,8 @@ No build step? Link a file from jsDelivr, pinned to a version: `https://cdn.jsde
 
 Raycast (coming to the Raycast Store): the extension in [`raycast/`](../raycast/) searches every logo and icon from the launcher, accents optional, and copies or pastes the SVG, the CDN URL, a React snippet or the brand colour.
 
+Figma (not yet on the Figma Community): the plugin in [`figma/`](../figma/) searches the same list, flags included, and drops the logo you click in the middle of the canvas as editable vectors, in Figma Design, FigJam and Slides.
+
 Framer (not yet on the Framer Marketplace): the plugin in [`framer/`](../framer/) searches every logo and icon the same way and adds the one you click to the canvas, as an SVG layer when Framer takes it, with the brand colour beside each tile.
 
 VS Code and Cursor (not yet on the Marketplace or Open VSX): the extension in [`vscode/`](../vscode/) completes ids in `<BankLogo bank="…">`, `getBank("…")` and the other components and lookups with a logo preview, shows the logo on hover, and inserts any logo as a React, Vue or Svelte component, an HTML `<img>` or the id.
