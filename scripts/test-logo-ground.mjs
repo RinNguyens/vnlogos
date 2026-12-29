@@ -31,7 +31,7 @@ test("a tile brings its own ground", async () => {
 
 test("a fine drawing needs more pixels than a plain one", async () => {
   const least = async (file, tile) => { const px = await pixels(await draw(sharp, join(root, "logos", file), 768)); return smallestFile(marksOf(px), px.h, tile); };
-  assert.ok(await least("tech/visa.svg") < await least("tech/react.svg"));
+  assert.ok(await least("brands/vinamilk-wordmark.svg") < await least("brands/bo-cong-thuong-wordmark.svg"));
   assert.ok(await least("tech/react.svg") <= 48);
   assert.ok(await least("tech/visa-round.svg", true) <= 48);
 });
