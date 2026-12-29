@@ -76,10 +76,15 @@ export type ColourCheck = {
 /** Two colours this far apart in OKLab are told apart at a glance; a JPEG alone moves one by about 0.02. */
 const OFF = 0.055
 
-/** Every colour of the file against the library's own, its ground counted: a mark cut out of its tile is in the tile's colour. */
-export function checkColours(yours: Mark, library: Mark[]): ColourCheck {
+/**
+ * Every colour of the file against the library's own, its ground counted: a mark cut out of its tile is in
+ * the tile's colour. `library` holds every version, all of them right; a colour that is off is sent back to
+ * the nearest one in `main`, the version the file is compared with.
+ */
+export function checkColours(yours: Mark, library: Mark[], main = library): ColourCheck {
   const mine = coloursOf(yours)
-  const own: Rgb[] = library.flatMap((m) => [...coloursOf(m, 10).map((s) => s.rgb), ...(m.ground ? [m.ground] : [])])
+  const all = (marks: Mark[]): Rgb[] => marks.flatMap((m) => [...coloursOf(m, 10).map((s) => s.rgb), ...(m.ground ? [m.ground] : [])])
+  const own = all(library), first = main === library ? own : all(main)
   const coloured = own.some((c) => !isNeutral(c))
   if (coloured && mine.length && mine.every((s) => isNeutral(s.rgb))) {
     // White on the brand's own colour is the brand's own version, not a one-colour copy.
@@ -93,10 +98,8 @@ export function checkColours(yours: Mark, library: Mark[]): ColourCheck {
     const near = Math.min(...library.filter((m) => m.ground).map((m) => apart(m.ground!, yours.ground!)), 9)
     if (near < 0.16) tested.push(yours.ground)
   }
-  const off = tested.map((c) => {
-    const [d, lib] = allowed.map((a) => [apart(a, c), a] as const).sort((a, b) => a[0] - b[0])[0]
-    return { yours: c, library: lib, apart: d }
-  }).filter((x) => x.apart > OFF)
+  const nearest = (c: Rgb, from: Rgb[]) => from.map((a) => [apart(a, c), a] as const).sort((a, b) => a[0] - b[0])[0]
+  const off = tested.map((c) => ({ yours: c, library: nearest(c, first.length ? first : allowed)[1], apart: nearest(c, allowed)[0] })).filter((x) => x.apart > OFF)
   return { verdict: off.length ? "off" : "ok", yours: mine, off }
 }
 

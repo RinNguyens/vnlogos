@@ -174,7 +174,7 @@ function Findings({ state, r }: { state: Opened; r: Report }) {
   // The user named a logo the file does not look like: the measures would mean nothing.
   const other = score < MAYBE
   const off = Math.round(Math.abs(r.stretch - 1) * 100)
-  const stretched = r.stretch !== 1 && off >= 2
+  const stretched = r.stretch !== 1 && off >= 3
   const small = !pic.svg && r.detail < SMALL
   const drawn = !other && score < 0.86 && r.detail >= SMALL
   const issues = other ? 0 : [stretched, r.colours.verdict === "off", r.blown > 1 || small || traced, r.boxed !== null, typed, drawn].filter(Boolean).length

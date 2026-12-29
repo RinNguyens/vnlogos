@@ -74,10 +74,10 @@ function Backdrop() {
   const advice = useMemo(() => (list?.length ? choose(list, ground, wide) : null), [list, ground, wide])
   const drawn = list?.find((d) => d.version.key === key) ?? advice?.drawn ?? null
   const centre = useCallback((d: Drawn): Place => ({ x: 0.5 - wide / 2, y: 0.5 - wide / d.ratio / shape / 2 }), [wide, shape])
-  const best = useMemo(() => (drawn && photo ? spotOf(drawn, photo.field, wide) : null), [drawn, photo, wide])
-  const place = drawn ? (photo ? at ?? best ?? centre(drawn) : centre(drawn)) : null
-  const readings = useMemo(() => new Map((list ?? []).map((d) => [d.version.key, readingOf(d, ground, at ?? (photo ? spotOf(d, photo.field, wide) : null) ?? centre(d), wide)])), [list, ground, at, photo, wide, centre])
-  const reading = drawn && readings.get(drawn.version.key)
+  // Each version goes to its own best spot, until the person puts the logo somewhere: then all are read there.
+  const spots = useMemo(() => new Map((list ?? []).map((d) => [d, (photo && spotOf(d, photo.field, wide)) ?? centre(d)])), [list, photo, wide, centre])
+  const reads = useMemo(() => new Map([...spots].map(([d, spot]) => { const where = at ?? spot; return [d, { where, reading: readingOf(d, ground, where, wide) }] })), [spots, ground, at, wide])
+  const place = drawn && reads.get(drawn)!.where, reading = drawn && reads.get(drawn)!.reading
 
   useEffect(() => {
     if (!ready) return
@@ -197,11 +197,15 @@ function Backdrop() {
           <Panel title={t("Version", "Phiên bản")}>
             <ul className="grid grid-cols-2 gap-1.5">
               {(list ?? []).map((d) => {
-                const r = readings.get(d.version.key)!
+                const { where, reading: r } = reads.get(d)!, logoW = Math.min(116, 44 * d.ratio)
                 return (
                   <li key={d.version.key}>
                     <button type="button" aria-pressed={d === drawn} onClick={() => setKey(d.version.key)} className={cn(WELL, "block w-full p-1.5 text-left aria-pressed:shadow-[inset_0_0_0_2px_var(--foreground)]", FOCUS)}>
-                      <span className="grid h-[72px] place-items-center rounded-[14px] bg-cover bg-center p-3" style={photo ? { backgroundImage: `url("${photo.url}")` } : { background: hex }}><img src={d.url} alt="" className="max-h-11 max-w-full" /></span>
+                      <span className="relative grid h-[72px] place-items-center overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1px_var(--border)]" style={photo ? undefined : { background: hex }}>
+                        {/* The part of the photo this version would stand on. */}
+                        {photo && <img src={photo.url} alt="" className="absolute top-1/2 left-1/2 max-w-none" style={{ width: logoW / wide, transform: `translate(${-(where.x + wide / 2) * 100}%, ${-(where.y + wide / d.ratio / shape / 2) * 100}%)` }} />}
+                        <img src={d.url} alt="" className="relative" style={{ width: logoW }} />
+                      </span>
                       <span className="flex items-center justify-between gap-2 px-1.5 pt-2 pb-1 text-[13px] leading-4"><b className="font-semibold">{names[d.version.key]}</b><span className="text-muted-foreground">{words[r.verdict]}</span></span>
                     </button>
                   </li>

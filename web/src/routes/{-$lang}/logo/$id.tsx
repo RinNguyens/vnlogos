@@ -18,7 +18,7 @@ import { AboutPanel, ClearSpace, DetailShell, FilesTray, HowToUse, InfoPanel, Ne
 import { cliPrints } from "@/components/logo/terminal"
 import { TAB_PATH } from "@/components/logos/catalog"
 import {
-  Mini, Note, ReportLogo, Seg, SideCta, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg,
+  Mini, Note, LogoTools, ReportLogo, Seg, SideCta, copySvg, isLight, savePng, siteLabel, useCut, useFileText, type Bg,
 } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import {
@@ -424,6 +424,7 @@ function BrandBankPage({ f }: { f: Exclude<Found, { kind: "dish" }> }) {
             <Button asChild className="h-10 rounded-[14px] px-4 font-semibold"><a href={`${REPO}/issues/new?template=add-logo.yml`}>{t("Send an official file", "Gửi file chính thức")}</a></Button>
           </Panel>
         )}
+        {color && <LogoTools item={e.id} />}
         <SideCta title={t("Missing a variant?", "Thiếu một phiên bản?")} text={t("Ask for a file and it goes into the next batch.", "Gửi yêu cầu, mình xếp vào đợt gần nhất.")} link={t("Request it", "Gửi yêu cầu")} to="request/" />
         <ReportLogo id={e.id} name={e.name} />
         {CLAIM.open && !e.verified && claimDomains(e).length > 0 && (

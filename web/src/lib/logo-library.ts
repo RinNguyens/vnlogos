@@ -5,7 +5,7 @@ import { bankById, brandById, fold, items, svgSrc, wordmarkOf, type Item } from 
 import { siteFile } from "@/lib/tech-file"
 import { techById, techItems, techUrl } from "@/lib/tech"
 import { GRID, alike, marksOf, printOf, unpackPrint, type Mark, type Pixels } from "@/lib/logo-print"
-import { blownUp, checkColours, isSure, stretchOf, type ColourCheck } from "@/lib/logo-check"
+import { blownUp, checkColours, coloursOf, isSure, lum, stretchOf, type ColourCheck } from "@/lib/logo-check"
 
 export type Version = {
   /** "color", "wordmark", "mono", "white", "round", "icon", "dark". */
@@ -191,6 +191,8 @@ export type Report = {
   dark: boolean
 }
 type Share = { x: number; y: number; w: number; h: number }
+/** Mostly near white: it needs a dark ground to be seen. */
+const isPale = (m: Mark) => coloursOf(m).reduce((n, s) => n + (lum(...s.rgb) > 0.75 ? s.share : 0), 0) > 0.5
 const shareOf = (m: Mark): Share => ({ x: m.box.x / m.w, y: m.box.y / m.h, w: m.box.w / m.w, h: m.box.h / m.h })
 
 export async function reportOf(pic: Picture, read: Pixels, mine: Mark[], match: Match): Promise<Report> {
@@ -207,8 +209,8 @@ export async function reportOf(pic: Picture, read: Pixels, mine: Mark[], match: 
   return {
     match: { ...match, score: s }, yours: shareOf(m), theirs: shareOf(o),
     stretch: s >= MAYBE ? stretchOf(m, o, s) : 1,
-    colours: checkColours(m, [...own, ...others.flat()]),
+    colours: checkColours(m, [...own, ...others.flat()], own),
     blown, detail: Math.round(blown === 1 ? across : m.box.w / blown), across: Math.round(across),
-    boxed: m.ground && !match.version.tile ? m.ground : null, dark: !o.ground && o.under[0] === 0,
+    boxed: m.ground && !match.version.tile ? m.ground : null, dark: !o.ground && isPale(o),
   }
 }
