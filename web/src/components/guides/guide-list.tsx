@@ -1,7 +1,7 @@
 // /guides/: every guide, newest first, a card each with a few of the logos or icons it is about.
 import { CARD, FOCUS, PAGE, PageTop, TRAY } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
-import { GUIDES } from "@/content/guides"
+import { GUIDES } from "@/content/guides/list"
 import { bankById, brandById, maskVar } from "@/lib/data"
 import { duo, longDate, useLang, useT } from "@/lib/i18n"
 import { logoFile } from "@/lib/tech-file"
