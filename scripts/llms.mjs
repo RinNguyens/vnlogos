@@ -115,6 +115,8 @@ ${guides.map((g) => `- [${g.title.en}](${site}guides/${g.id}/): ${g.description.
 
 - [Shop QR stand](${site}qr/): a printable VietQR transfer stand for any of ${banks.length} banks
 - [Payment logo strip](${site}payments/): a "we accept" strip of banks, e-wallets and cards for a checkout, as SVG, PNG, HTML or React
+- [Logo check](${site}check/): drop a logo file and see which logo it is and whether it was stretched, recoloured, blown up or left on a box, with a clean file to replace it; the file stays in the browser
+- [Logo on a background](${site}backdrop/): which version of a logo can be seen on a colour or a photo, where on the photo it reads best, and how small it can go
 - [Lì xì QR card](${site}lucky-money/): a Tết lucky-money card with a bank-transfer QR
 
 ## Optional
