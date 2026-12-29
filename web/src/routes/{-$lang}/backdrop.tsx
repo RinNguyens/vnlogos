@@ -11,7 +11,7 @@ import { LogoPicker } from "@/components/tools/logo-picker"
 import { copyText, saveFile } from "@/lib/actions"
 import { SPACE, choose, drawnOf, mapOf, pngOf, readingOf, spotOf, type Drawn, type Ground, type Place } from "@/lib/backdrop"
 import { tFor, toLang, useT } from "@/lib/i18n"
-import type { Field, Verdict } from "@/lib/logo-ground"
+import { BUSY, type Field, type Verdict } from "@/lib/logo-ground"
 import { entryOf, openPicture, readRef, type Picture } from "@/lib/logo-library"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -119,11 +119,12 @@ function Backdrop() {
 
   const names: Record<string, string> = {
     color: t("Colour", "Bản màu"), icon: t("Colour", "Bản màu"), wordmark: t("With the name", "Có tên"), dark: t("For dark grounds", "Cho nền tối"),
-    white: t("White", "Trắng"), black: t("Black", "Đen"), round: t("Round icon", "Icon tròn"), tile: t("Tile", "Ô vuông"),
+    white: t("White", "Trắng"), black: t("Black", "Đen"), round: t("Round icon", "Icon tròn"), tile: t("Tile", "Ô vuông"), cut: t("Without its tile", "Đã bỏ nền"),
   }
   const words: Record<Verdict, string> = { good: t("Clear", "Rõ"), weak: t("Weak", "Hơi chìm"), lost: t("Lost", "Chìm") }
   const save = () => { if (drawn && place) pngOf(drawn, photo ? { photo: photo.pic } : { hex }, place, wide).then((b) => saveFile(b, `${drawn.version.file}-on-background.png`, ["download", "backdrop"]), () => {}) }
-  const better = advice && drawn && reading && reading.verdict !== "good" && advice.drawn !== drawn && advice.reading.verdict !== reading.verdict ? advice : null
+  const better = drawn && reading && reading.verdict !== "good" ? [...reads].find(([d, r]) => d !== drawn && r.reading.verdict === "good")?.[0] : undefined
+  const busy = reading && "busy" in reading && reading.busy > BUSY && reading.verdict === "weak" && reading.clear >= 0.85
   const H = drawn ? wide / drawn.ratio / shape : 0
   // A quarter of the logo's height, in shares of the stage's width and height.
   const padX = H * SPACE * shape, padY = H * SPACE
@@ -136,7 +137,7 @@ function Backdrop() {
 
       <section aria-label={t("Logo on a background", "Logo trên nền")} className="mt-10 grid gap-4 max-md:mt-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className={cn(TRAY, "flex min-w-0 flex-col gap-2 lg:sticky lg:top-20 lg:self-start")}>
-          <div ref={stage} className="relative w-full overflow-hidden rounded-[27px] shadow-[inset_0_0_0_1px_var(--border)]" style={{ aspectRatio: String(1 / shape), background: photo ? undefined : hex }}>
+          <div ref={stage} className="relative mx-auto w-full overflow-hidden rounded-[27px] shadow-[inset_0_0_0_1px_var(--border)]" style={{ aspectRatio: String(1 / shape), maxWidth: `calc(66svh / ${shape})`, background: photo ? undefined : hex }}>
             {photo && <img src={photo.url} alt={t("Your photo", "Ảnh của bạn")} className="absolute inset-0 size-full" draggable={false} />}
             {drawn && place && (
               <div role={photo ? "button" : undefined} tabIndex={photo ? 0 : undefined} aria-label={photo ? t(`${entry!.name} logo: drag it, or move it with the arrow keys`, `Logo ${entry!.name}: kéo, hoặc dùng phím mũi tên để di chuyển`) : undefined}
@@ -157,6 +158,7 @@ function Backdrop() {
                 <p className="text-xl leading-7 font-bold tracking-[-.4px]">
                   {drawn.version.tile ? t("Reads anywhere: it brings its own ground", "Đặt đâu cũng rõ: bản này có nền riêng")
                     : reading.verdict === "good" ? t("Clear on this background", "Nhìn rõ trên nền này")
+                    : busy ? t("The photo is too busy here", "Ảnh chỗ này quá rối")
                     : reading.verdict === "weak" ? t("Parts of it fade into this background", "Một phần logo bị chìm vào nền") : t("It gets lost on this background", "Logo bị chìm trên nền này")}
                 </p>
                 {!drawn.version.tile && <p className="mt-0.5 text-[14.5px] leading-6 text-muted-foreground">
@@ -166,7 +168,7 @@ function Backdrop() {
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
               <button type="button" className={PILL_INK} disabled={!drawn} onClick={save}><DownloadIcon aria-hidden="true" /> PNG</button>
-              {better && <button type="button" className={PILL} onClick={() => { setKey(better.drawn.version.key); setAt(null) }}>{t(`Use “${names[better.drawn.version.key]}” instead`, `Dùng “${names[better.drawn.version.key]}”`)}</button>}
+              {better && <button type="button" className={PILL} onClick={() => { setKey(better.version.key); setAt(null) }}>{t(`Use “${names[better.version.key]}” instead`, `Dùng “${names[better.version.key]}”`)}</button>}
               {photo && at && <button type="button" className={PILL} onClick={() => setAt(null)}><CrosshairIcon aria-hidden="true" /> {t("Best spot", "Chỗ đẹp nhất")}</button>}
               {!photo && <button type="button" className={PILL} onClick={() => copyText(location.href, t("Copied the link", "Đã chép link"), t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-url", "backdrop"])}><LinkIcon aria-hidden="true" /> {t("Copy link", "Chép link")}</button>}
               {entry && <SiteLink to={entry.to} className={PILL}>{t(`${entry.name} files`, `File ${entry.name}`)}</SiteLink>}

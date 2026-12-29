@@ -56,7 +56,7 @@ export function FileCheck({ file, onRemove }: { file: File; onRemove: () => void
     if (state.at !== "read") return null
     if (picked) {
       const known = state.matches.find((m) => m.entry.ref === picked), entry = known ? null : entryOf(picked)
-      return known ?? (entry && { entry, version: entry.versions[0], score: 0 })
+      return known ?? (entry && { entry, version: entry.versions.find((v) => !v.cut)!, score: 0 })
     }
     return sureMatch(state.matches)
   }, [state, picked])

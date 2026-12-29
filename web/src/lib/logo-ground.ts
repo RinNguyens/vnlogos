@@ -139,6 +139,18 @@ export function smallest(m: Mark): number {
   return least
 }
 
+/**
+ * The smallest height of a whole file, `height` pixels as it was read, from the marks found in it: the one
+ * that needs the most, leaving out readings that caught only a trace (a white logo read on white). A tile's
+ * mark is only the middle of it, so the tile has to be that much larger; readings of the bare tile say nothing.
+ */
+export function smallestFile(marks: Mark[], height: number, tile = false): number {
+  const inside = tile ? marks.filter((m) => m.box.w < m.w * 0.95 || m.box.h < m.h * 0.95) : marks
+  const sized = (inside.length ? inside : marks).map((m) => ({ m, ink: m.ink.reduce((a, b) => a + b, 0) })), most = Math.max(0, ...sized.map((x) => x.ink))
+  const need = sized.filter((x) => x.ink >= most * 0.5).map(({ m }) => smallest(m) * (height / m.box.h))
+  return need.length ? Math.ceil(Math.max(...need)) : HEIGHTS[HEIGHTS.length - 1]
+}
+
 // ---- On a photo
 /** A photo as a small map of luminance. */
 export type Field = { w: number; h: number; light: Float32Array }
@@ -216,13 +228,17 @@ function readAt(f: Field, s: Stamp, x: number, y: number): [clear: number, gone:
 /** A placement's worth: a clear outline on an even ground. */
 const scoreOf = (clear: number, gone: number, ratio: number, busy: number) => clear - gone * 0.6 - busy * 1.6 + Math.min(1, Math.log(ratio) / 3) * 0.25
 
+/** Over this much unevenness behind it, a logo with every edge clear is still hard to find: a crowd, leaves, a pattern. */
+export const BUSY = 0.11
+const onPhoto = (s: Stamp, clear: number, gone: number, busy: number): Verdict => { const v = verdictOf(clear, gone); return v === "good" && busy > BUSY && !s.tile ? "weak" : v }
+
 /** One placement, `x` and `y` in shares of the field. */
 export function readSpot(f: Field, s: Stamp, x: number, y: number): Spot {
   const X = Math.max(0, Math.min(f.w - s.w, Math.round(x * f.w))), Y = Math.max(0, Math.min(f.h - s.h, Math.round(y * f.h)))
   const [clear, gone, ratio] = readAt(f, s, X, Y)
   const pad = Math.round(s.h * SPACE)
   const busy = tables(f)(Math.max(0, X - pad), Math.max(0, Y - pad), Math.min(f.w, X + s.w + pad), Math.min(f.h, Y + s.h + pad))
-  return { x, y, clear, gone, ratio, busy, verdict: verdictOf(clear, gone), score: scoreOf(clear, gone, ratio, busy) }
+  return { x, y, clear, gone, ratio, busy, verdict: onPhoto(s, clear, gone, busy), score: scoreOf(clear, gone, ratio, busy) }
 }
 
 /**
@@ -248,7 +264,7 @@ export function bestSpot(f: Field, s: Stamp): { best: Spot | null; map: { x: num
       const px = spanX ? gx / spanX : 0.5, py = spanY ? gy / spanY : 0.5
       const off = Math.min(px, 1 - px, Math.abs(px - 0.5)) + Math.min(py, 1 - py)
       const worth = score - off * 0.12
-      if (worth > top) { top = worth; best = { x: X / f.w, y: Y / f.h, clear, gone, ratio, busy, verdict: verdictOf(clear, gone), score } }
+      if (worth > top) { top = worth; best = { x: X / f.w, y: Y / f.h, clear, gone, ratio, busy, verdict: onPhoto(s, clear, gone, busy), score } }
     }
   }
   return { best, map, step }

@@ -8,7 +8,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { draw, pixels } from "./logo-prints.mjs";
 import { marksOf } from "../web/src/lib/logo-print.ts";
-import { artOf, bestSpot, fieldOf, readOn, readSpot, smallest, stampOf } from "../web/src/lib/logo-ground.ts";
+import { artOf, bestSpot, fieldOf, readOn, readSpot, smallestFile, stampOf } from "../web/src/lib/logo-ground.ts";
 import { lum } from "../web/src/lib/logo-check.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,9 +30,10 @@ test("a tile brings its own ground", async () => {
 });
 
 test("a fine drawing needs more pixels than a plain one", async () => {
-  const least = async (file) => smallest(marksOf(await open(file))[0]);
+  const least = async (file, tile) => { const px = await pixels(await draw(sharp, join(root, "logos", file), 768)); return smallestFile(marksOf(px), px.h, tile); };
   assert.ok(await least("tech/visa.svg") < await least("tech/react.svg"));
   assert.ok(await least("tech/react.svg") <= 48);
+  assert.ok(await least("tech/visa-round.svg", true) <= 48);
 });
 
 test("on a photo the logo goes to the even part it contrasts with", async () => {
@@ -45,4 +46,11 @@ test("on a photo the logo goes to the even part it contrasts with", async () => 
   const white = bestSpot(field, stampOf(artOf(await open("tech/github-dark.svg")), 24)).best;
   assert.ok(white.x > 60 / w && white.y > 0.4, `the white logo is on the grey part: ${white.x}, ${white.y}`);
   assert.equal(readSpot(field, stampOf(artOf(await open("tech/github-dark.svg")), 24), 0.6, 0.05).verdict, "lost");
+});
+
+test("a clear outline on a busy photo is not called good", async () => {
+  const w = 128, h = 85, data = new Uint8Array(w * h * 4).fill(255);
+  for (let i = 0; i < w * h; i++) data.fill(120 + ((i * 7919) % 136), i * 4, i * 4 + 3);
+  const { best } = bestSpot(fieldOf({ data, w, h }), stampOf(artOf(await open("tech/github.svg")), 24));
+  assert.ok(best.clear > 0.8); assert.equal(best.verdict, "weak");
 });

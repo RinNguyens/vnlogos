@@ -8,7 +8,7 @@ import { GRID, alike, marksOf, printOf, unpackPrint, type Mark, type Pixels } fr
 import { blownUp, checkColours, coloursOf, isSure, lum, stretchOf, type ColourCheck } from "@/lib/logo-check"
 
 export type Version = {
-  /** "color", "wordmark", "mono", "white", "round", "icon", "dark". */
+  /** "color", "wordmark", "cut", "tile", "white", "black", "round", "icon", "dark". */
   key: string
   /** Where the site loads it from. */
   src: string
@@ -17,6 +17,8 @@ export type Version = {
   tile: boolean
   /** Drawn in one flat colour, from the file's shape. */
   paint?: string
+  /** The tile with its ground taken out in the browser (lib/cutout.ts). */
+  cut?: true
   /** What a saved copy is called, without its extension. */
   file: string
 }
@@ -49,6 +51,7 @@ export function entryOf(ref: string): Entry | null {
   if (item.kind === "brand") {
     const b = brandById.get(id)!, word = wordmarkOf(b)
     if (word) add("wordmark", word.src, false)
+    else { add("cut", siteFile(`/logos/${b.logo.file}`), false); versions[0].cut = true }
     add("tile", svgSrc("brand", b) ?? siteFile(`/logos/${b.logo.file}`), true)
     return { ref, id, name: b.name, to: `logo/${id}/`, hex: b.background, versions, item }
   }
@@ -139,7 +142,7 @@ export function loadPrints() {
 }
 
 /** The print's own version, among the ones entryOf() gives. */
-const versionFor = (e: Entry, variant: string) => e.versions.find((v) => !v.paint && (v.key === variant || (variant === "" && v.key === "tile"))) ?? e.versions.find((v) => v.paint && variant === "mono") ?? e.versions[0]
+const versionFor = (e: Entry, variant: string) => e.versions.find((v) => !v.paint && !v.cut && (v.key === variant || (variant === "" && v.key === "tile"))) ?? e.versions.find((v) => v.paint && variant === "mono") ?? e.versions[0]
 
 export type Match = { entry: Entry; version: Version; score: number }
 /** The best match, when it can be given as the answer. A twin of the same name (a bank's wallet listed twice) is no rival. */
@@ -203,7 +206,7 @@ export async function reportOf(pic: Picture, read: Pixels, mine: Mark[], match: 
   if (!best) throw new Error("nothing to read")
   const { m, o, s } = best
   // The library's other versions are its colours too: a white logo is not a wrong one.
-  const others = await Promise.all(match.entry.versions.filter((v) => v !== match.version && !v.paint).map((v) => libraryMarks(v.src, 256).catch(() => [])))
+  const others = await Promise.all(match.entry.versions.filter((v) => v !== match.version && !v.paint && !v.cut).map((v) => libraryMarks(v.src, 256).catch(() => [])))
   const blown = pic.svg ? 1 : blownUp(m, o)
   const across = m.box.w * (pic.w / read.w)
   return {
