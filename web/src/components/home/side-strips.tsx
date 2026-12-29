@@ -3,8 +3,12 @@
 // in full colour, each a link to the sponsor. Now and then a sponsor trades places with the icon
 // next to it. Where each thing stands is drawn by lot, so the strips are dealt in the browser, after
 // the sponsor list has settled: the prerendered page has two empty boxes, out of the layout. The
-// same sponsors are in the tray further down, so the keyboard skips these copies.
+// same sponsors are in the tray further down, so the keyboard skips these copies. Under the left strip,
+// where its icons have faded out, stands the way to send in a logo (/request/).
+import { UploadIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+import { PILL } from "@/components/site/page-kit"
+import { SiteLink } from "@/components/site/site-link"
 import { SponsorLink, SponsorLogo, useSponsorList } from "@/components/site/sponsor-card"
 import type { Sponsor } from "@/content/sponsor"
 import { maskVar } from "@/lib/data"
@@ -77,6 +81,7 @@ function Strip({ d, right, sponsors }: { d: Deal; right?: boolean; sponsors: Spo
 }
 
 export function SideStrips() {
+  const t = useT()
   const { list, ready } = useSponsorList()
   // Under 1401px the boxes are not displayed, so they are never "on screen" and nothing is dealt.
   const [ref, on] = useOnScreen<HTMLDivElement>("0px")
@@ -101,6 +106,9 @@ export function SideStrips() {
     <>
       <div ref={ref} {...hold} className={cn(box, "left-[max(4px,calc(50%_-_716px))]")}>
         {deals && <Strip d={deals[0]} sponsors={sponsors} />}
+        <div className="absolute inset-x-0 top-[426px] flex justify-center">
+          <SiteLink to="request/" className={cn(PILL, "px-4 text-[14px] whitespace-nowrap")}><UploadIcon aria-hidden="true" />{t("Submit logo", "Gửi logo")}</SiteLink>
+        </div>
       </div>
       <div {...hold} className={cn(box, "right-[max(4px,calc(50%_-_716px))]")}>
         {deals && <Strip d={deals[1]} right sponsors={sponsors} />}
