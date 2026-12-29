@@ -1,7 +1,7 @@
 // /guides/<id>/ and /vi/guides/<id>/: one guide (content/guides.ts), drawn by components/guides/guide-page.
 import { createFileRoute, notFound } from "@tanstack/react-router"
-import { GuidePage, guideHead } from "@/components/guides/guide-page"
-import { guideById } from "@/content/guides"
+import { GuidePage } from "@/components/guides/guide-page"
+import { guideById } from "@/content/guides/list"
 import { toLang } from "@/lib/i18n"
 
 export const Route = createFileRoute("/{-$lang}/guides/$id")({
@@ -9,9 +9,10 @@ export const Route = createFileRoute("/{-$lang}/guides/$id")({
     if (!guideById.has(params.id)) throw notFound()
     return null
   },
-  head: ({ params }) => {
+  // Loaded with the page: a head is in the script every page starts with, and this one needs the guides' whole text.
+  head: async ({ params }) => {
     const g = guideById.get(params.id)
-    return g ? guideHead(toLang(params.lang), g) : {}
+    return g ? (await import("@/components/guides/guide-page")).guideHead(toLang(params.lang), g) : {}
   },
   component: GuideRoute,
 })
