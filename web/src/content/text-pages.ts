@@ -128,11 +128,11 @@ const TEXT_VI: Record<Slug, Text> = {
   },
   privacy: {
     slug: "privacy", title: "Quyền riêng tư",
-    description: "Dùng vnlogos không cần tài khoản, đăng nhập là tuỳ chọn. Bộ đếm của nó không dùng cookie; quảng cáo Google AdSense có thể dùng. Website đếm gì (lượt xem, Copy, Tải, không gì về bạn), lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
-    intro: "Bạn dùng website này không cần tài khoản, và bộ đếm của nó không dùng cookie. Đăng nhập (xem mục Tài khoản) là tuỳ chọn, còn các trang đặt mua thì hỏi tên và email của bạn. Trang có vài banner quảng cáo, một số do Google AdSense phục vụ (xem Bên thứ ba). Nó đếm lượt xem trang và lượt Copy, Tải cho từng logo, mà không biết ai đã làm. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
+    description: "Dùng vnlogos không cần tài khoản, đăng nhập là tuỳ chọn. Bộ đếm của nó không dùng cookie; quảng cáo Google AdSense có thể dùng. Website đếm gì (lượt xem, Copy, Tải, lượt tìm không ra logo, không gì về bạn), lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
+    intro: "Bạn dùng website này không cần tài khoản, và bộ đếm của nó không dùng cookie. Đăng nhập (xem mục Tài khoản) là tuỳ chọn, còn các trang đặt mua thì hỏi tên và email của bạn. Trang có vài banner quảng cáo, một số do Google AdSense phục vụ (xem Bên thứ ba). Nó đếm lượt xem trang, lượt Copy, Tải cho từng logo và lượt tìm không ra logo, mà không biết ai đã làm. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
     body: `
     <h2 id="collect">Website thu thập gì</h2>
-    <p>Khi xem, copy và tải logo, bạn không phải đưa vnlogos thông tin gì về mình. Tìm kiếm và lọc chạy trong trình duyệt của bạn. vnlogos chỉ giữ thông tin bạn cung cấp khi bạn đăng nhập, đặt mua hay gửi yêu cầu, như mô tả bên dưới. Quảng cáo do Google AdSense phục vụ, nếu bạn cho phép, nằm ở mục Bên thứ ba.</p>
+    <p>Khi xem, copy và tải logo, bạn không phải đưa vnlogos thông tin gì về mình. Tìm kiếm và lọc chạy trong trình duyệt của bạn; chỉ chữ của lượt tìm không ra logo nào được gửi đi (xem bên dưới). vnlogos chỉ giữ thông tin bạn cung cấp khi bạn đăng nhập, đặt mua hay gửi yêu cầu, như mô tả bên dưới. Quảng cáo do Google AdSense phục vụ, nếu bạn cho phép, nằm ở mục Bên thứ ba.</p>
 
     <h2 id="counting">Website đếm gì</h2>
     <p>Từ ngày 29/11/2026, để biết logo và icon nào được dùng nhiều, vnlogos.com gửi một dòng ngắn về máy chủ của chính nó (<code>vnlogos.com/e</code>) khi bạn mở một trang, và khi bạn bấm Copy hay Tải. Mỗi dòng gồm:</p>
@@ -144,6 +144,8 @@ const TEXT_VI: Record<Slug, Text> = {
       ["Quốc gia, do Cloudflare suy ra", "<code>VN</code>"],
     ])}
     <p>Bộ đếm này không đặt cookie, không có mã định danh, không lưu gì trong trình duyệt, và địa chỉ IP cùng thông tin trình duyệt không được ghi lại, nên không thể ghép các dòng thành một người. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng, và chỉ người duy trì xem được từng dòng. Chỉ tổng theo ngày (lượt xem, lượt copy, lượt tải) được công bố ở <a href="../open/">Số liệu mở</a>. Địa chỉ cũ trên GitHub Pages và bản chạy trên máy bạn không đếm gì.</p>
+
+    <p>Khi một lượt tìm không ra logo nào, trang gửi chữ bạn đã tìm về <code>vnlogos.com/e/search</code>, để người duy trì biết cần thêm logo gì. Lượt tìm có địa chỉ email hoặc có từ sáu chữ số trở lên (như số điện thoại, số thẻ) thì không gửi, còn địa chỉ web thì chỉ gửi tên miền. Máy chủ giữ chữ đó ở dạng viết thường, bỏ dấu, cùng ngày và số lần gặp. Không ghi gì về người tìm: không có địa chỉ IP, thông tin trình duyệt, quốc gia, trang đang xem hay giờ tìm. Địa chỉ IP chỉ dùng cho giới hạn số lượt mỗi phút, do Cloudflare đếm trong phút đó; không được lưu. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, chỉ người duy trì xem được, và lượt tìm của mỗi ngày bị xoá sau 180 ngày.</p>
 
     <h2 id="visits">Lượt truy cập (minkview)</h2>
     <p>Từ tháng 12/2026, website chạy thêm minkview, công cụ thống kê do chính người duy trì viết, để biết nguồn nào mang tới lượt truy cập và đơn thẻ tài trợ. Script của nó (<code>vnlogos.com/mv/s.js</code>) gửi một dòng về <code>vnlogos.com/mv/e</code> khi bạn mở trang, khi bạn bấm Copy hay Tải, và khi bạn rời trang (trang đã hiện trước mắt bạn bao lâu). Dòng đó gồm địa chỉ trang kèm các thẻ <code>utm_</code>, trang đã dẫn bạn tới, và độ rộng cửa sổ. Máy chủ thêm vào:</p>
@@ -373,11 +375,11 @@ export const TEXT_EN: Record<Slug, Text> = {
 
   privacy: {
   slug: "privacy", title: "Privacy",
-  description: "vnlogos works without an account; signing in is optional. Its own counter sets no cookie; the ads from Google AdSense may. What the website counts (views, copies and downloads, nothing about you), what it stores in your browser, which third parties it loads, and what the npm package does on your machine.",
-  intro: "You can use this website without an account, and its own counter sets no cookie. Signing in (see Accounts) is optional, and the pages where you order ask for your name and email. The pages carry a few banner ads, some served by Google AdSense (see Third parties). It counts page views, and copies and downloads of each logo, without knowing who did them. The npm package and the CLI make no network requests of their own.",
+  description: "vnlogos works without an account; signing in is optional. Its own counter sets no cookie; the ads from Google AdSense may. What the website counts (views, copies, downloads and searches that found no logo, nothing about you), what it stores in your browser, which third parties it loads, and what the npm package does on your machine.",
+  intro: "You can use this website without an account, and its own counter sets no cookie. Signing in (see Accounts) is optional, and the pages where you order ask for your name and email. The pages carry a few banner ads, some served by Google AdSense (see Third parties). It counts page views, copies and downloads of each logo, and searches that found no logo, without knowing who did them. The npm package and the CLI make no network requests of their own.",
   body: `
     <h2 id="collect">What this site collects</h2>
-    <p>To browse, copy and download, you give vnlogos nothing about yourself. Searching and filtering happen in your browser. vnlogos keeps details you give it only when you sign in, order or send a request, as described below. Ads served by Google AdSense, if you allow them, are covered under Third parties.</p>
+    <p>To browse, copy and download, you give vnlogos nothing about yourself. Searching and filtering happen in your browser; only the text of a search that finds no logo is sent (see below). vnlogos keeps details you give it only when you sign in, order or send a request, as described below. Ads served by Google AdSense, if you allow them, are covered under Third parties.</p>
 
     <h2 id="counting">What this site counts</h2>
     <p>Since 29 November 2026, to learn which logos and icons are used most, vnlogos.com sends a short line to its own server (<code>vnlogos.com/e</code>) when you open a page, and when you press Copy or Download. Each line holds:</p>
@@ -389,6 +391,8 @@ export const TEXT_EN: Record<Slug, Text> = {
       ["Country, as Cloudflare infers it", "<code>VN</code>"],
     ])}
     <p>The counter sets no cookie and no identifier and stores nothing in your browser, and your IP address and browser details are not written down, so the lines cannot be joined up into a person. The counts live in Cloudflare Workers Analytics Engine for about three months, and only the maintainer can see the lines. Only the totals per day (views, copies, downloads) are published, on <a href="../open/">Open numbers</a>. The old GitHub Pages address and copies of the site running on your own machine count nothing.</p>
+
+    <p>When a search finds no logo, the page sends the text you searched for to <code>vnlogos.com/e/search</code>, so the maintainer knows which logos to add. A search holding an email address or six digits or more (such as a phone or card number) is not sent at all, and of a web address only the domain is. The server keeps the text in lower case without accents, the day, and how many times it came. It writes nothing about who searched: no IP address, browser details, country, page or time of day. The IP address serves only the per-minute limit, which Cloudflare counts for that minute; it is not stored. The data sits in a Cloudflare D1 database on the maintainer's account, only the maintainer can see it, and each day's searches are deleted after 180 days.</p>
 
     <h2 id="visits">Visits (minkview)</h2>
     <p>Since December 2026 the site also runs minkview, analytics written by the maintainer, to learn which sources bring visits and sponsor orders. Its script (<code>vnlogos.com/mv/s.js</code>) sends a line to <code>vnlogos.com/mv/e</code> when you open a page, when you press Copy or Download, and when you leave a page (how long it was in front of you). The line holds the page address with its <code>utm_</code> tags, the page that sent you, and the width of the window. The server adds:</p>

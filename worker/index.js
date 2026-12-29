@@ -1,5 +1,6 @@
 // vnlogos.com Worker. Everything is static (web/dist/client/, the prerendered site, served by the assets binding) except:
 //   POST /e              counts a page view, Copy or Download (no cookies, no IP kept)
+//   POST /e/search       a search that found no logo: its text, cleaned (worker/searches.js)
 //   /mv/s.js, POST /mv/e  minkview's script and collector, passed to the minkview Worker (binding MINKVIEW)
 //   POST /mv/import      copies this site's own counter history into minkview (needs minkview's API token)
 //   /stats/              the private stats page, after signing in
@@ -18,6 +19,7 @@
 //   /api/address/*       provinces and wards (vnlogos/address) for shops that can't npm install: search,
 //                        lists, a ward by code, and a province–ward check; the same API keys; worker/address.js
 //   /stats/match/        the owner's view of statement lines that matched nothing and of use per API key
+//   /stats/searches/     the owner's list of those searches, the most wanted first
 //   /stats/sites/        the websites and repositories that use vnlogos (worker/usedby.js, filled hourly)
 //   /stats/orders/       the owner's list of orders and buyers (a static page filled from /stats/orders/api),
 //                        and the "Đã nhận tiền" button that marks orders paid once their VietQR transfer is in
@@ -69,6 +71,7 @@ import { svgFile } from "./svg-packs.js";
 import { packedPage } from "./page-packs.js";
 import { ordersAdmin } from "./orders-admin.js";
 import { countEmbed, usedbyAdmin, usedbyCron } from "./usedby.js";
+import { missedSearch, searchesAdmin, searchesCron } from "./searches.js";
 import { publicJson } from "./public-json.js";
 
 const DATASET = "vnlogos_events";
@@ -85,6 +88,7 @@ export default {
   async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (url.pathname === "/e") return event(req, env);
+    if (url.pathname === "/e/search") return missedSearch(req, env, ORIGINS);
     if (url.pathname.startsWith("/_ref/")) return countEmbed(req, env, url, packedFile);
     if (url.pathname.startsWith("/mv/")) return minkview(req, env, ctx, url);
     if (url.pathname.startsWith("/art/")) return art(req, env, ctx, url);
@@ -117,6 +121,7 @@ export default {
     ctx.waitUntil(usedbyCron(env).then((log) => console.log("usedby", log.join("; "))));
     ctx.waitUntil(giftsCron(env, () => githubStars(env)).then((ids) => ids.length && console.log("gifts", ids.join(", ")), (e) => console.error("gifts", e)));
     ctx.waitUntil(storeCountries(env).then((n) => console.log("countries", n), (e) => console.error("countries", e)));
+    if (env.DB) ctx.waitUntil(searchesCron(env).catch((e) => console.error("searches", e)));
   },
 };
 
@@ -178,7 +183,7 @@ async function statsRoutes(req, env, ctx, url) {
   }
   if (p === "/stats/logout") return to(url, "/stats/login/?e=out", { "set-cookie": cookie("", 0) });
   if (!(await signedIn(req, env))) {
-    if (p === "/stats/api" || p === "/stats/api/live" || p === "/stats/orders/api" || p === "/stats/sites/api" || p === "/stats/sites/api/live") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
+    if (p === "/stats/api" || p === "/stats/api/live" || p === "/stats/orders/api" || p === "/stats/searches/api" || p === "/stats/sites/api" || p === "/stats/sites/api/live") return new Response(JSON.stringify({ error: "Sign in again" }), { status: 401, headers: { ...PRIVATE, "content-type": "application/json" } });
     return to(url, "/stats/login/");
   }
   if (p === "/stats/") return asset(req, env, url, "/stats/");
@@ -190,6 +195,9 @@ async function statsRoutes(req, env, ctx, url) {
   // The page is a static shell; its data, the payment button and the CSV come from orders-admin.js.
   if (p === "/stats/orders/" && url.searchParams.get("format") !== "csv") return asset(req, env, url, "/stats/orders/");
   if (p === "/stats/orders/" || p === "/stats/orders/api") return ordersAdmin(req, env, ctx, url);
+  if (p === "/stats/searches") return to(url, "/stats/searches/");
+  if (p === "/stats/searches/") return asset(req, env, url, "/stats/searches/");
+  if (p === "/stats/searches/api") return searchesAdmin(req, env, url);
   if (p === "/stats/sites") return to(url, "/stats/sites/");
   if (p === "/stats/sites/") return asset(req, env, url, "/stats/sites/");
   if (p === "/stats/sites/api" || p === "/stats/sites/api/live") return usedbyAdmin(req, env, ctx, url);

@@ -6,6 +6,7 @@
 |---|---|
 | `/ko/…`, `/ja/…`, `/zh/…`, `/fr/…`, `/hi/…` | Every page in these five languages, read from its pack in `/_pages/` (`page-packs.js`; `scripts/page-packs.mjs` writes the packs as the last step of `npm run site`). Same headers, redirects and 304s as a static page; a page no pack has goes to the static files, so `_redirects` and the language's 404 still answer. |
 | `POST /e` | Counts a page view, Copy or Download sent by the site (`web/src/lib/actions.ts`) into Workers Analytics Engine (dataset `vnlogos_events`). Only from vnlogos.com; no cookie, no IP. The privacy page lists every field. |
+| `POST /e/search` | The text of a search that found no logo (`searches.js`), sent by the site's search boxes (`web/src/lib/missed-search.ts`). Only from vnlogos.com; cleaned in the browser and again here, dropped whole when it holds an email address or six digits or more. Always answers 204. |
 | `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Orders (`identify`) and the payments confirmed on `/stats/orders/` (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
 | `/stats/login/` | The sign-in page (`web/src/routes/stats_.login.tsx`). Posting it checks the name and password and sets a session cookie. |
 | `POST /stats/logout` | Signs out. |
@@ -17,6 +18,7 @@
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
 | `/api/match` | The brand behind card-statement lines (`match.js`): `GET ?q=` up to 50, or `POST` a JSON array, up to 1,000 lines with an API key. See below. |
 | `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. Same keys as `/api/match`. See below. |
+| `/stats/searches/`, `/stats/searches/api` | The owner's list of those searches, most wanted first. Behind the same sign-in. See below. |
 | `/stats/sites/`, `/stats/sites/api` | Who uses vnlogos (`usedby.js`): sites that fetch files from vnlogos.com, repositories that name the package, what each home page says. Behind the same sign-in. See below. |
 | `/stats/sites/api/live` | Today's fetches per site, straight from Analytics Engine, and when the cron last finished. The page asks every 5 seconds while its tab is in view and takes the whole list again only after a cron run. |
 | `/stats/match/` | The owner's view of `/api/match`: the most common lines that matched nothing, and lines per key per day; then `/api/address` calls per key. Behind the same sign-in as `/stats/`; `?format=json` for the numbers. The open page asks for itself every 5 seconds with `?since=<stamp>` and gets a 204 while no call has come in. |
@@ -265,6 +267,18 @@ npx wrangler@4 secret delete SEPAY_API_KEY
 ```
 
 and turn the webhook off in SePay (`/hooks/sepay-payment` now answers 404).
+
+## Searches that found nothing: `/stats/searches/`
+
+`searches.js` keeps each text per Vietnam day in D1 (`search_misses`: text, day, count) and nothing about
+who searched. What is kept is decided by `cleanSearch()` in `web/src/lib/search-text.ts`, shared with the
+browser. The Worker makes the table itself on the first search or cron run, so there is **no migration**.
+The hourly cron deletes a day after 180 days. A flood is held by `SEARCH_LIMIT` (20 a minute per address)
+and by 2,000 different texts a day.
+
+The page searches every text again in today's library, so a logo added since moves to "Đã có" after the
+deploy; "Bỏ" takes texts off the list. The privacy page describes all of this in every language: change it
+there too.
 
 ## Who uses vnlogos: `/stats/sites/`
 

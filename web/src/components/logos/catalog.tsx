@@ -21,6 +21,7 @@ import { SiteLink } from "@/components/site/site-link"
 import { REPO, banks, brands, byLabel, catName, catSlug, flagCount, fold, techCount, web3Count } from "@/lib/data"
 import { techCatHref } from "@/lib/tech-file"
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { cn } from "@/lib/utils"
 import { openLogo } from "./modal-store"
 import { GROUP_COUNT, GROUP_ROW, GROUP_RULE, GroupsTray, LIB_NOTE, LibraryShell, Pills, SearchField, SizeTray, TILE_SIZE, TileGrid } from "./tiles"
@@ -184,6 +185,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
     const terms = fold(q).trim().split(/\s+/).filter(Boolean)
     return (tab === "vn" || tab === "global") && terms.length && hits.length === 0 ? BRAND_TABS[other].cards.filter((c) => terms.every((x) => c.hay.includes(x))).length : 0
   }, [q, hits.length, other, tab])
+  useMissedSearch(q, Boolean(ask) && hits.length === 0 && elsewhere === 0)
 
   const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
   const countText = isFlags && pages === 1 ? (hits.length === 1 ? t("1 flag", "1 lá cờ") : t(`${hits.length} flags`, `${hits.length} lá cờ`))

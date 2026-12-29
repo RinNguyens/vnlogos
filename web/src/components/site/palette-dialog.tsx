@@ -19,6 +19,7 @@ import { flagById, flagItems } from "@/lib/flags"
 import { lineById, lineItems } from "@/lib/lines"
 import { techById, techCatName, techItems } from "@/lib/tech"
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { cn } from "@/lib/utils"
 
 // Banks, brands, dishes, line icons and every tech logo (languages, tools, coins…); a tech item has no url of its own.
@@ -77,6 +78,7 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
     const pool = kind === "all" ? items : byKind.get(kind)!
     return q.trim() ? search(q, pool) : kind === "all" ? mixed : pool
   }, [q, kind, lang])
+  useMissedSearch(q, isOpen && Boolean(q.trim()) && found.length === 0, isOpen)
   const rows = useMemo(() => found.slice(0, SHOWN).map((it) => ({ it, entry: entryOf(it) })), [found])
   // The row picked. cmdk moves it to the first row when the words typed change, but not when a chip
   // changes the list, so it is set here for both.

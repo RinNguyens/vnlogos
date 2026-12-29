@@ -9,7 +9,7 @@ import { siteFile } from "@/lib/tech-file"
 
 export type Action = "view" | "copy-svg" | "copy-url" | "copy-hex" | "copy-code" | "download"
 
-const counting = () => typeof location !== "undefined" && /^(www\.)?vnlogos\.com$/.test(location.hostname)
+export const counting = () => typeof location !== "undefined" && /^(www\.)?vnlogos\.com$/.test(location.hostname)
 
 // The same Copy and Download, as minkview custom events (its script counts page views itself).
 const EVENT_NAMES: Partial<Record<Action, string>> = {
