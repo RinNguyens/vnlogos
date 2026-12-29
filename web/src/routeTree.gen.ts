@@ -18,7 +18,9 @@ import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/i
 import { Route as Char123LangChar125404RouteImport } from './routes/{-$lang}/404'
 import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
 import { Route as Char123LangChar125AccountRouteImport } from './routes/{-$lang}/account'
+import { Route as Char123LangChar125BackdropRouteImport } from './routes/{-$lang}/backdrop'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
+import { Route as Char123LangChar125CheckRouteImport } from './routes/{-$lang}/check'
 import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/claim'
 import { Route as Char123LangChar125CommissionRouteImport } from './routes/{-$lang}/commission'
 import { Route as Char123LangChar125ContactRouteImport } from './routes/{-$lang}/contact'
@@ -108,12 +110,23 @@ const Char123LangChar125AccountRoute =
     path: '/account',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125BackdropRoute =
+  Char123LangChar125BackdropRouteImport.update({
+    id: '/backdrop',
+    path: '/backdrop',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125ChangesRoute =
   Char123LangChar125ChangesRouteImport.update({
     id: '/changes',
     path: '/changes',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125CheckRoute = Char123LangChar125CheckRouteImport.update({
+  id: '/check',
+  path: '/check',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
 const Char123LangChar125ClaimRoute = Char123LangChar125ClaimRouteImport.update({
   id: '/claim',
   path: '/claim',
@@ -369,7 +382,9 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/404': typeof Char123LangChar125404Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
+  '/{-$lang}/backdrop': typeof Char123LangChar125BackdropRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/check': typeof Char123LangChar125CheckRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -422,7 +437,9 @@ export interface FileRoutesByTo {
   '/{-$lang}/404': typeof Char123LangChar125404Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
+  '/{-$lang}/backdrop': typeof Char123LangChar125BackdropRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/check': typeof Char123LangChar125CheckRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -477,7 +494,9 @@ export interface FileRoutesById {
   '/{-$lang}/404': typeof Char123LangChar125404Route
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
+  '/{-$lang}/backdrop': typeof Char123LangChar125BackdropRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/check': typeof Char123LangChar125CheckRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -533,7 +552,9 @@ export interface FileRouteTypes {
     | '/{-$lang}/404'
     | '/{-$lang}/about'
     | '/{-$lang}/account'
+    | '/{-$lang}/backdrop'
     | '/{-$lang}/changes'
+    | '/{-$lang}/check'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
     | '/{-$lang}/contact'
@@ -586,7 +607,9 @@ export interface FileRouteTypes {
     | '/{-$lang}/404'
     | '/{-$lang}/about'
     | '/{-$lang}/account'
+    | '/{-$lang}/backdrop'
     | '/{-$lang}/changes'
+    | '/{-$lang}/check'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
     | '/{-$lang}/contact'
@@ -640,7 +663,9 @@ export interface FileRouteTypes {
     | '/{-$lang}/404'
     | '/{-$lang}/about'
     | '/{-$lang}/account'
+    | '/{-$lang}/backdrop'
     | '/{-$lang}/changes'
+    | '/{-$lang}/check'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
     | '/{-$lang}/contact'
@@ -759,11 +784,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125AccountRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/backdrop': {
+      id: '/{-$lang}/backdrop'
+      path: '/backdrop'
+      fullPath: '/{-$lang}/backdrop'
+      preLoaderRoute: typeof Char123LangChar125BackdropRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/changes': {
       id: '/{-$lang}/changes'
       path: '/changes'
       fullPath: '/{-$lang}/changes'
       preLoaderRoute: typeof Char123LangChar125ChangesRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/check': {
+      id: '/{-$lang}/check'
+      path: '/check'
+      fullPath: '/{-$lang}/check'
+      preLoaderRoute: typeof Char123LangChar125CheckRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/claim': {
@@ -1067,7 +1106,9 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125404Route: typeof Char123LangChar125404Route
   Char123LangChar125AboutRoute: typeof Char123LangChar125AboutRoute
   Char123LangChar125AccountRoute: typeof Char123LangChar125AccountRoute
+  Char123LangChar125BackdropRoute: typeof Char123LangChar125BackdropRoute
   Char123LangChar125ChangesRoute: typeof Char123LangChar125ChangesRoute
+  Char123LangChar125CheckRoute: typeof Char123LangChar125CheckRoute
   Char123LangChar125ClaimRoute: typeof Char123LangChar125ClaimRoute
   Char123LangChar125CommissionRoute: typeof Char123LangChar125CommissionRoute
   Char123LangChar125ContactRoute: typeof Char123LangChar125ContactRoute
@@ -1118,7 +1159,9 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125404Route: Char123LangChar125404Route,
     Char123LangChar125AboutRoute: Char123LangChar125AboutRoute,
     Char123LangChar125AccountRoute: Char123LangChar125AccountRoute,
+    Char123LangChar125BackdropRoute: Char123LangChar125BackdropRoute,
     Char123LangChar125ChangesRoute: Char123LangChar125ChangesRoute,
+    Char123LangChar125CheckRoute: Char123LangChar125CheckRoute,
     Char123LangChar125ClaimRoute: Char123LangChar125ClaimRoute,
     Char123LangChar125CommissionRoute: Char123LangChar125CommissionRoute,
     Char123LangChar125ContactRoute: Char123LangChar125ContactRoute,

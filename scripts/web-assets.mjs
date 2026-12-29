@@ -25,6 +25,7 @@ import { registryItems } from "./registry.mjs";
 import { shardKey } from "../worker/registry-shards.js";
 import { packSvgs } from "../worker/svg-packs.js";
 import { llmsTxt, robotsTxt } from "./llms.mjs";
+import { libraryPrints, packLibrary } from "./logo-prints.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
@@ -190,7 +191,7 @@ const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"
 const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
 // The guides, /guides/<id>/ (web/src/content/guides.ts).
 const guides = JSON.parse(readFileSync(join(root, "web/src/content/guides/list.json"), "utf8"));
-const paths = ["", "docs/", "guides/", ...guides.map((g) => `guides/${g.id}/`), "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "about/", "contact/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", "flags/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
+const paths = ["", "docs/", "guides/", ...guides.map((g) => `guides/${g.id}/`), "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "check/", "backdrop/", "skills/", "request/", "about/", "contact/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", "flags/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
   "vietnam/", "logos/", "logos/global/", "logos/tech/", "groups/", ...rest.groups.map((g) => (g.tech ? `tech/group/${g.id}/` : `group/${g.id}/`)),
   ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`), ...flags.map((f) => `flags/${f.code}/`)];
@@ -332,6 +333,8 @@ const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) 
 // The letter tiles that stand in for a logo not found yet (extra/traced.json): their pages say so.
 const monograms = JSON.parse(readFileSync(join(root, "extra/traced.json"), "utf8")).monograms.map((m) => m.id);
 writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, cdn: CDN, techLocal, logoLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, flagCount: flags.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length, sponsors: boughtSponsors }));
+// What /check/ tells a logo by: a small print of every bank, brand and tech logo, loaded when a file is dropped there.
+writeFileSync(join(gen, "prints.json"), JSON.stringify(packLibrary(await libraryPrints(sharp, root, meta))));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, hidden: hiddenPages }, null, 2));
 
 console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos, ${flags.length} flags · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages`);

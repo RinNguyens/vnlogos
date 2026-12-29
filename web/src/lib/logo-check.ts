@@ -143,3 +143,10 @@ export function blownUp(yours: Mark, library: Mark) {
   const k = edgeWidth(yours) / Math.max(0.6, edgeWidth(library))
   return k < 2 ? 1 : k
 }
+
+/**
+ * Whether the best match may be given as the answer, not asked as a question: near perfect with no twin
+ * beside it (two branches of one bank share a logo), or fair and far ahead of everything else. Of files
+ * whose logo is not in the library, about one in twenty still passes (scripts/test-logo-print.mjs).
+ */
+export const isSure = (best: number, next: number) => (best >= 0.9 && best - next >= 0.03) || (best >= 0.6 && best - next >= 0.15)

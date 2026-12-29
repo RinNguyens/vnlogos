@@ -11,14 +11,14 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { draw, libraryPrints, packLibrary, pixels } from "./logo-prints.mjs";
 import { PRINT_BYTES, alike, marksOf, packPrint, printOf, unpackPrint } from "../web/src/lib/logo-print.ts";
-import { blownUp, checkColours, stretchOf } from "../web/src/lib/logo-check.ts";
+import { blownUp, checkColours, isSure, stretchOf } from "../web/src/lib/logo-check.ts";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sharp = createRequire(join(root, "web/package.json"))("sharp");
 const meta = JSON.parse(readFileSync(join(root, "dist/meta.json"), "utf8"));
 const FINE = 24;
 const lib = await libraryPrints(sharp, root, meta, { fine: FINE });
-const at = new Map(lib.files.map(([k, id, v], i) => [`${k[0]}:${id}:${v}`, i]));
+const at = new Map(lib.files.map(([k, id, v], i) => [`${k}:${id}:${v}`, i]));
 const packed = packLibrary(lib);
 const store = Buffer.from(packed.data, "base64");
 const prints = packed.refs.map((ref, i) => ({ ref, print: unpackPrint(store, i * PRINT_BYTES) }));
@@ -30,32 +30,39 @@ const bake = async (img, jpeg) => sharp(await (jpeg ? img.flatten({ background: 
 const PAGE = { background: "#ffffff" };
 
 /** What the page does: the nearest dozen by their coarse prints, then the best of them by a finer one. */
-async function read(img) {
+async function read(img, but = null) {
   const marks = marksOf(await pixels(img));
   const coarse = marks.map((m) => printOf(m, 8));
   const seen = new Map();
   for (const { ref, print } of prints) {
-    const k = ref.slice(0, 3).join(":"), s = Math.max(...coarse.map((c) => alike(c, print)));
+    const k = ref.join(":"), s = Math.max(...coarse.map((c) => alike(c, print)));
     if (s > (seen.get(k)?.s ?? 0)) seen.set(k, { s, ref });
   }
-  const close = [...seen.values()].sort((a, b) => b.s - a.s).slice(0, 12);
+  const nameOf = (ref) => `${ref[0]}:${ref[1]}`;
+  const close = [...seen.values()].filter(({ ref }) => nameOf(ref) !== but).sort((a, b) => b.s - a.s).slice(0, 12);
   const mine = marks.map((m) => [m, printOf(m, FINE)]);
   let best = null;
+  const scores = new Map();
   for (const { ref } of close) {
-    const i = at.get(ref.slice(0, 3).join(":"));
-    for (const [m, p] of mine) for (const q of lib.fine[i]) { const s = alike(p, q); if (!best || s > best.s) best = { s, i, mine: m }; }
+    const i = at.get(ref.join(":"));
+    for (const [m, p] of mine) for (const q of lib.fine[i]) {
+      const s = alike(p, q);
+      if (!best || s > best.s) best = { s, i, mine: m };
+      if (s > (scores.get(nameOf(ref)) ?? 0)) scores.set(nameOf(ref), s);
+    }
   }
   if (!best) return null;
+  const [first, next = 0] = [...scores.values()].sort((a, b) => b - a), sure = isSure(first, next);
   const [kind, id, , file] = lib.files[best.i];
   const own = marksOf(await pixels(await open(file, 512)));
   const theirs = own.map((m) => [m, alike(printOf(best.mine, FINE), printOf(m, FINE))]).sort((a, b) => b[1] - a[1])[0][0];
-  return { ...best, id: `${kind[0]}:${id}`, theirs, own };
+  return { ...best, sure, id: `${kind}:${id}`, theirs, own };
 }
-async function run(damage) {
+async function run(damage, without = false) {
   const out = [];
   let next = 0;
   await Promise.all(Array.from({ length: 6 }, async () => {
-    while (next < sample.length) { const f = sample[next++]; const got = await read(await damage(f[3])); out.push({ f, got, right: got?.id === `${f[0][0]}:${f[1]}` }); }
+    while (next < sample.length) { const f = sample[next++]; const got = await read(await damage(f[3]), without ? `${f[0]}:${f[1]}` : null); out.push({ f, got, right: got?.id === `${f[0]}:${f[1]}` }); }
   }));
   return out;
 }
@@ -76,6 +83,14 @@ test("a clean file raises no alarm", async (t) => {
     assert.ok(share(got, (x) => x.right) >= 0.93, `${name}: names the logo`);
     for (const [what, list] of Object.entries(bad)) assert.ok(list.length <= known.length * 0.04, `${name}: ${what} alarms on ${list.map((x) => x.f[3])}`);
   }
+});
+
+test("an answer is given only when it is safe to", async (t) => {
+  const poor = async (f) => { const small = await (await open(f, 120)).flatten(PAGE).jpeg({ quality: 60 }).toBuffer({ resolveWithObject: true }); return sharp(small.data).resize(small.info.width * 7, small.info.height * 5, { fit: "fill" }); };
+  const got = await run(poor), absent = await run(async (f) => bake(await open(f, 400)), true);
+  const given = share(got, (x) => x.got?.sure), wrong = share(got, (x) => x.got?.sure && !x.right), made = share(absent, (x) => x.got?.sure);
+  t.diagnostic(`120 px JPEG, stretched and blown up: answered ${pct(given)}, wrongly ${pct(wrong)}; logo not in the library: answered ${pct(made)}`);
+  assert.ok(given >= 0.7); assert.ok(wrong <= 0.03); assert.ok(made <= 0.12);
 });
 
 test("a stretched file is named, and its stretch measured", async (t) => {

@@ -3,12 +3,12 @@
 import { join } from "node:path";
 import { PRINT_BYTES, GRID, alike, marksOf, packPrint, printOf } from "../web/src/lib/logo-print.ts";
 
-/** The files that are printed: [kind, id, variant, file, name]. Drawings of vnlogos' own (dishes, line icons) and flags are not. */
+/** The files that are printed: [kind, id, variant, file]. Drawings of vnlogos' own (dishes, line icons) and flags are not. */
 export function printed(meta) {
   return [
-    ...meta.brands.flatMap((b) => [["brand", b.id, "", b.logo.file, b.name], ...(b.wordmark ? [["brand", b.id, "wordmark", b.wordmark.file, b.name]] : [])]),
-    ...meta.banks.flatMap((b) => Object.entries(b.logos).map(([v, f]) => ["bank", b.id, v, f.file, b.name])),
-    ...meta.tech.map((l) => ["tech", l.id, "icon", l.logos.icon.file, l.name]),
+    ...meta.brands.flatMap((b) => [["brand", b.id, "", b.logo.file], ...(b.wordmark ? [["brand", b.id, "wordmark", b.wordmark.file]] : [])]),
+    ...meta.banks.flatMap((b) => Object.entries(b.logos).map(([v, f]) => ["bank", b.id, v, f.file])),
+    ...meta.tech.map((l) => ["tech", l.id, "icon", l.logos.icon.file]),
   ];
 }
 
@@ -53,11 +53,11 @@ export async function libraryPrints(sharp, root, meta, { fine = 0, at = 8 } = {}
   return { files, prints: out, fine: finer };
 }
 
-/** The file the site loads: who each print is ([kind letter, id, variant, name], one per print) and the prints themselves. */
+/** The file the site loads: who each print is ([kind, id, variant], one per print) and the prints themselves. */
 export function packLibrary({ files, prints }) {
   const refs = [], bytes = [];
-  files.forEach(([kind, id, variant, , name], k) => {
-    for (const p of prints[k]) { refs.push([kind[0], id, variant, name]); bytes.push(packPrint(p)); }
+  files.forEach(([kind, id, variant], k) => {
+    for (const p of prints[k]) { refs.push([kind, id, variant]); bytes.push(packPrint(p)); }
   });
   return { bytes: PRINT_BYTES, refs, data: Buffer.concat(bytes).toString("base64") };
 }
