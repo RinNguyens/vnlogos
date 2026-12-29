@@ -8,7 +8,7 @@ export const DATA_URL = "https://cdn.jsdelivr.net/npm/vnlogos@0/dist/meta.json";
 export const RESOLVE_URL = "https://data.jsdelivr.com/v1/packages/npm/vnlogos/resolved?specifier=0";
 export const SITE = "https://vnlogos.com";
 
-export type Kind = "bank" | "brand" | "dish" | "line" | "tech";
+export type Kind = "bank" | "brand" | "dish" | "line" | "tech" | "flag";
 
 export const KINDS: { kind: Kind; title: string }[] = [
   { kind: "bank", title: "Banks" },
@@ -16,6 +16,7 @@ export const KINDS: { kind: Kind; title: string }[] = [
   { kind: "dish", title: "Dishes" },
   { kind: "line", title: "Line Icons" },
   { kind: "tech", title: "Tech" },
+  { kind: "flag", title: "Country Flags" },
 ];
 
 export const KIND_TITLE: Record<Kind, string> = {
@@ -24,6 +25,7 @@ export const KIND_TITLE: Record<Kind, string> = {
   dish: "Dish",
   line: "Line icon",
   tech: "Tech",
+  flag: "Country flag",
 };
 
 export type Variant = { name: string; file: string; url: string; format: string };
@@ -31,6 +33,7 @@ export type Variant = { name: string; file: string; url: string; format: string 
 export type Item = {
   key: string;
   kind: Kind;
+  /** What goes in the component: a flag's is its code ("vn"), as <FlagIcon flag="vn"> takes it. */
   id: string;
   name: string;
   subtitle: string;
@@ -56,6 +59,10 @@ type Entry = {
   color?: string;
   background?: string;
   hex?: string;
+  /** Flags: the ISO code ("vn"), and the name in the site's other languages. */
+  code?: string;
+  names?: Record<string, string>;
+  capital?: string;
   logo?: File;
   logos?: Record<string, File>;
 };
@@ -67,6 +74,7 @@ export type Meta = {
   lines?: Entry[];
   tech?: Entry[];
   techCategories?: { slug: string; name: string }[];
+  flags?: Entry[];
 };
 
 export type Catalog = {
@@ -91,7 +99,7 @@ const words = (s: string) =>
     .join(" ");
 
 /** The site's page for each kind: banks, brands and dishes share /logo/<id>/. */
-const PAGE: Record<Kind, string> = { bank: "logo", brand: "logo", dish: "logo", line: "icons", tech: "tech" };
+const PAGE: Record<Kind, string> = { bank: "logo", brand: "logo", dish: "logo", line: "icons", tech: "tech", flag: "flags" };
 
 /** The meta.json shape this extension needs, so a broken or foreign cache file is not used. */
 export function isMeta(x: unknown): x is Meta {
@@ -110,6 +118,7 @@ export function parseMeta(meta: Meta): Catalog {
     ["dish", meta.dishes],
     ["line", meta.lines || []],
     ["tech", meta.tech || []],
+    ["flag", meta.flags || []],
   ];
   const items: Item[] = [];
   const byKey = new Map<string, Item>();
@@ -129,21 +138,24 @@ export function parseMeta(meta: Meta): Catalog {
               ? techGroups[0] || ""
               : kind === "brand"
                 ? e.category || ""
-                : "";
+                : kind === "flag"
+                  ? e.capital || ""
+                  : "";
+      const id = e.code || e.id;
       const item: Item = {
-        key: `${kind}:${e.id}`,
+        key: `${kind}:${id}`,
         kind,
-        id: e.id,
+        id,
         name: e.name,
         subtitle,
         haystack: words(
-          [e.id, e.name, ...(e.aliases || []), e.category, ...techGroups, e.english, e.place, e.provinceName, e.oldProvince]
+          [id, e.id, e.name, ...(e.aliases || []), ...Object.values(e.names || {}), e.category, ...techGroups, e.english, e.place, e.provinceName, e.oldProvince, e.capital]
             .filter(Boolean)
             .join(" "),
         ),
         variants,
         color: kind === "bank" ? e.color : kind === "brand" ? e.background : kind === "dish" ? e.color : e.hex,
-        page: `${SITE}/${PAGE[kind]}/${e.id}/`,
+        page: `${SITE}/${PAGE[kind]}/${id}/`,
       };
       items.push(item);
       byKey.set(item.key, item);
@@ -170,6 +182,15 @@ export function searchItems(items: Item[], query: string, kind: Kind | "all" = "
     .map((i, n) => ({ i, n, r: rank(i) }))
     .sort((a, b) => a.r - b.r || a.n - b.n)
     .map(({ i }) => i);
+}
+
+/** Items in sections by kind, the kind of the best match first; without a query that is the order of KINDS. */
+export function byKind(items: Item[]): { kind: Kind; title: string; items: Item[] }[] {
+  return [...new Set(items.map((i) => i.kind))].map((kind) => ({
+    kind,
+    title: KINDS.find((k) => k.kind === kind)?.title || kind,
+    items: items.filter((i) => i.kind === kind),
+  }));
 }
 
 /** What VS Code's completion filter matches against: the id first, then the name and aliases without accents. */

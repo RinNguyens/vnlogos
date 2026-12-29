@@ -11,6 +11,7 @@ export const COMPONENTS: Record<string, { prop: string; kind: Kind }> = {
   DishLogo: { prop: "dish", kind: "dish" },
   LineIcon: { prop: "icon", kind: "line" },
   TechLogo: { prop: "tech", kind: "tech" },
+  FlagIcon: { prop: "flag", kind: "flag" },
 };
 
 /** Lookup functions in the package's main entry. */
@@ -20,6 +21,7 @@ export const FUNCTIONS: Record<string, Kind> = {
   getDish: "dish",
   getLine: "line",
   getTech: "tech",
+  getFlag: "flag",
 };
 
 /** An id slot at the cursor: the string's content runs from start to end (offsets in the text). */
@@ -59,7 +61,7 @@ function stringAt(text: string, offset: number): { q: number; end: number } | un
 export function kindBefore(text: string, q: number): Kind | undefined {
   const before = text.slice(Math.max(0, q - WINDOW), q);
 
-  const fn = /\b(get(?:Bank|Brand|Dish|Line|Tech))\s*\(\s*$/.exec(before);
+  const fn = /\b(get(?:Bank|Brand|Dish|Line|Tech|Flag))\s*\(\s*$/.exec(before);
   if (fn) return FUNCTIONS[fn[1]];
 
   // <BankMarquee banks={["vcb", "tcb"]} />, Vue :banks="['vcb']": a string in the banks array.
@@ -99,7 +101,7 @@ export function findIdAt(text: string, offset: number): IdRef | undefined {
 export type FileRef = { file: string; start: number; end: number };
 
 const FILE_RE =
-  /(?:https?:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/vnlogos(?:@[\w.^~-]+)?\/logos\/|\bvnlogos(?:@[\w.^~-]+)?\/(?:logos\/)?)((?:banks|brands|dishes|lines|tech)\/[\w.-]+\.(?:svg|png))/g;
+  /(?:https?:\/\/(?:cdn\.jsdelivr\.net\/npm|unpkg\.com)\/vnlogos(?:@[\w.^~-]+)?\/logos\/|\bvnlogos(?:@[\w.^~-]+)?\/(?:logos\/)?)((?:banks|brands|dishes|lines|tech|flags)\/[\w.-]+\.(?:svg|png))/g;
 
 export function findFileAt(text: string, offset: number): FileRef | undefined {
   const lineStart = text.lastIndexOf("\n", offset - 1) + 1;

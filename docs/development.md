@@ -18,7 +18,8 @@ extra/     SVG sources for brand tiles and bank wordmarks, Pro previews
 native/    the Swift package (swift/) and Android library (android/), and the files they share (assets/)
 python/    the Python SDK and its tests
 action/    the GitHub Action that runs `vnlogos check` on pull requests
-raycast/   the Raycast extension
+raycast/   the Raycast extension (how to publish it: docs/raycast-publishing.md)
+figma/     the Figma plugin
 framer/    the Framer plugin
 vscode/    the VS Code and Cursor extension
 ```

@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "vnlogos",
   "title": "Vietnamese Logos",
-  "description": "Search bank, brand and dish logos from Vietnam and the world, line icons of every province, and tech and Web3 logos, then copy or paste the SVG, the CDN link or a React snippet.",
+  "description": "Search logos from Vietnam and the world, line icons, tech logos, and country flags, then copy the SVG, CDN link, or React snippet.",
   "icon": "icon.png",
   "author": "rinnguyens",
   "categories": [

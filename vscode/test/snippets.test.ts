@@ -23,6 +23,7 @@ test("snippets per language", () => {
   assert.equal(snippetFor(get("brand:phuc-long"), "react"), `<BrandTile brand="phuc-long" size={44} />`);
   assert.equal(snippetFor(get("line:khue-van-cac"), "svelte"), `<LineIcon icon="khue-van-cac" />`);
   assert.equal(snippetFor(get("tech:python"), "svelte"), `<TechLogo tech="python" size={32} />`);
+  assert.equal(snippetFor(get("flag:vn"), "react"), `<FlagIcon flag="vn" height={24} />`);
   assert.equal(snippetFor(get("dish:pho-bo"), "vue"), `<DishLogo dish="pho-bo" :size="48" />`);
   assert.equal(snippetFor(get("bank:vcb"), "vue"), `<BankLogo bank="vcb" :height="24" />`);
   assert.equal(

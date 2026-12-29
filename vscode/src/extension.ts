@@ -2,7 +2,7 @@
 // lookup functions, and "vnlogos: Insert Logo…". The catalogue comes from jsDelivr (see store.ts).
 
 import * as vscode from "vscode";
-import { filterText, KIND_TITLE, KINDS, parseMeta, searchItems, type Catalog, type Item, type Kind } from "./catalog";
+import { byKind, filterText, KIND_TITLE, KINDS, parseMeta, searchItems, type Catalog, type Item, type Kind } from "./catalog";
 import { findFileAt, findIdAt } from "./context";
 import { componentFor, flavorOf, importEdit, LANGUAGES, snippetFor } from "./snippets";
 import { DAY, loadMeta } from "./store";
@@ -34,9 +34,11 @@ function load(context: vscode.ExtensionContext, force = false): Promise<Catalog 
   return catalog;
 }
 
-// Previews. SVGs drawn in currentColor (every line icon, mono tech logos) would be black on a
-// dark hover, so those are fetched once and inlined with the theme's text colour.
+// Previews. VS Code does not load SVG images from the web, so every SVG is fetched once and put in
+// the text as a data: URI, with currentColor (every line icon) as the theme's text colour. The
+// Markdown renderer cuts text at 100,000 characters, so a big SVG gives way to a smaller version.
 
+const MAX_SVG = 70_000;
 const inlined = new Map<string, Promise<string | undefined>>();
 
 function ink(): string {
@@ -44,23 +46,31 @@ function ink(): string {
   return k === vscode.ColorThemeKind.Light || k === vscode.ColorThemeKind.HighContrastLight ? "#1f1f1f" : "#e8e8e8";
 }
 
-function previewSrc(url: string, format: string): Promise<string> {
-  if (format !== "svg") return Promise.resolve(url);
+function inlineSvg(url: string): Promise<string | undefined> {
   const colour = ink();
   const key = `${colour} ${url}`;
   let p = inlined.get(key);
   if (!p) {
     p = fetch(url, { signal: AbortSignal.timeout(10_000) })
-      .then((r) => (r.ok ? r.text() : undefined))
-      .then((svg) =>
-        svg && svg.includes("currentColor")
-          ? `data:image/svg+xml;base64,${Buffer.from(svg.replace(/currentColor/g, colour)).toString("base64")}`
-          : undefined,
-      )
-      .catch(() => undefined);
+      .then((r) => (r.ok ? r.text() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((svg) => Buffer.from(svg.replace(/currentColor/g, colour)))
+      .then((svg) => (svg.length <= MAX_SVG ? `data:image/svg+xml;base64,${svg.toString("base64")}` : undefined))
+      .catch(() => {
+        inlined.delete(key); // offline now, maybe not at the next hover
+        return undefined;
+      });
     inlined.set(key, p);
   }
-  return p.then((d) => d || url);
+  return p;
+}
+
+/** The first version of the logo that can be shown, or undefined when none loads. */
+async function previewSrc(item: Item): Promise<string | undefined> {
+  for (const v of item.variants) {
+    const src = v.format === "svg" ? await inlineSvg(v.url) : v.url;
+    if (src) return src;
+  }
+  return undefined;
 }
 
 const swatch = (hex: string) =>
@@ -72,10 +82,9 @@ const md = (s: string) => s.replace(/[\\`*_{}[\]()#+!|<>]/g, "\\$&");
 
 async function describe(item: Item, size: number): Promise<vscode.MarkdownString> {
   const v = item.variants[0];
-  const src = await previewSrc(v.url, v.format);
+  const src = await previewSrc(item);
   const lines = [
-    `![${md(item.name)}](${src}|height=${size})`,
-    "",
+    ...(src ? [`![${md(item.name)}](${src}|height=${size})`, ""] : []),
     `**${md(item.name)}** · ${KIND_TITLE[item.kind]} · \`${item.id}\`${item.subtitle ? ` · ${md(item.subtitle)}` : ""}`,
   ];
   if (item.color && /^#[0-9a-f]{3,8}$/i.test(item.color)) lines.push("", `![](${swatch(item.color)}) \`${item.color}\``);
@@ -139,9 +148,7 @@ type Pick = vscode.QuickPickItem & { item?: Item };
 
 function picks(items: Item[]): Pick[] {
   const out: Pick[] = [];
-  for (const { kind, title } of KINDS) {
-    const group = items.filter((i) => i.kind === kind);
-    if (!group.length) continue;
+  for (const { title, items: group } of byKind(items)) {
     out.push({ label: title, kind: vscode.QuickPickItemKind.Separator });
     for (const item of group) {
       out.push({ label: item.name, description: item.id, detail: item.subtitle || undefined, alwaysShow: true, item });

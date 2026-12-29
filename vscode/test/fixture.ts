@@ -28,4 +28,14 @@ export const META: Meta = {
   tech: [
     { id: "python", name: "Python", categories: ["languages"], hex: "#3776AB", logos: { icon: { file: "tech/python.svg", format: "svg" }, mono: { file: "tech/python-mono.svg", format: "svg" } } },
   ],
+  flags: [
+    {
+      id: "flag-vn",
+      code: "vn",
+      name: "Vietnam",
+      names: { vi: "Việt Nam", fr: "Viêt Nam" },
+      capital: "Hanoi",
+      logos: { icon: { file: "flags/vn.svg", format: "svg" }, round: { file: "flags/vn-round.svg", format: "svg" } },
+    },
+  ],
 };

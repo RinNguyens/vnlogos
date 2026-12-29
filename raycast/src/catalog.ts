@@ -5,7 +5,7 @@
 export const DATA_URL = "https://cdn.jsdelivr.net/npm/vnlogos@0/dist/meta.json";
 export const SITE = "https://vnlogos.com";
 
-export type Kind = "bank" | "brand" | "dish" | "line" | "tech";
+export type Kind = "bank" | "brand" | "dish" | "line" | "tech" | "flag";
 
 export const KINDS: { kind: Kind; title: string }[] = [
   { kind: "bank", title: "Banks" },
@@ -13,6 +13,7 @@ export const KINDS: { kind: Kind; title: string }[] = [
   { kind: "dish", title: "Dishes" },
   { kind: "line", title: "Line Icons" },
   { kind: "tech", title: "Tech" },
+  { kind: "flag", title: "Country Flags" },
 ];
 
 export type Variant = { name: string; url: string; format: string };
@@ -46,6 +47,10 @@ type Entry = {
   color?: string;
   background?: string;
   hex?: string;
+  /** Flags: the ISO code ("vn"), and the name in the site's other languages. */
+  code?: string;
+  names?: Record<string, string>;
+  capital?: string;
   logo?: File;
   logos?: Record<string, File>;
 };
@@ -57,6 +62,7 @@ export type Meta = {
   lines?: Entry[];
   tech?: Entry[];
   techCategories?: { slug: string; name: string }[];
+  flags?: Entry[];
 };
 
 /** "Phở Bò" → "pho bo": what search compares, so typing without accents finds everything. */
@@ -77,10 +83,18 @@ const REACT: Record<Kind, (id: string) => [string, string]> = {
   dish: (id) => ["DishLogo", `<DishLogo dish="${id}" size={48} />`],
   line: (id) => ["LineIcon", `<LineIcon icon="${id}" />`],
   tech: (id) => ["TechLogo", `<TechLogo tech="${id}" size={32} />`],
+  flag: (code) => ["FlagIcon", `<FlagIcon flag="${code}" height={24} />`],
 };
 
 /** The site's page for each kind: banks, brands and dishes share /logo/<id>/. */
-const PAGE: Record<Kind, string> = { bank: "logo", brand: "logo", dish: "logo", line: "icons", tech: "tech" };
+const PAGE: Record<Kind, string> = {
+  bank: "logo",
+  brand: "logo",
+  dish: "logo",
+  line: "icons",
+  tech: "tech",
+  flag: "flags",
+};
 
 export function parseMeta(meta: Meta): Item[] {
   // Files are pinned to the release the data came from, so a copied URL never changes under you.
@@ -92,6 +106,7 @@ export function parseMeta(meta: Meta): Item[] {
     ["dish", meta.dishes],
     ["line", meta.lines || []],
     ["tech", meta.tech || []],
+    ["flag", meta.flags || []],
   ];
   const items: Item[] = [];
   for (const [kind, entries] of lists) {
@@ -109,8 +124,10 @@ export function parseMeta(meta: Meta): Item[] {
               ? techGroups[0] || ""
               : kind === "brand"
                 ? e.category || ""
-                : "";
-      const [component, jsx] = REACT[kind](e.id);
+                : kind === "flag"
+                  ? e.capital || ""
+                  : "";
+      const [component, jsx] = REACT[kind](e.code || e.id);
       items.push({
         key: `${kind}:${e.id}`,
         kind,
@@ -122,6 +139,9 @@ export function parseMeta(meta: Meta): Item[] {
             e.id,
             e.name,
             ...(e.aliases || []),
+            e.code,
+            ...Object.values(e.names || {}),
+            e.capital,
             e.category,
             ...techGroups,
             e.english,
@@ -134,7 +154,7 @@ export function parseMeta(meta: Meta): Item[] {
         ),
         variants,
         color: kind === "bank" ? e.color : kind === "brand" ? e.background : kind === "dish" ? e.color : e.hex,
-        page: `${SITE}/${PAGE[kind]}/${e.id}/`,
+        page: `${SITE}/${PAGE[kind]}/${e.code || e.id}/`,
         react: `import { ${component} } from "vnlogos/react";\n\n${jsx}`,
       });
     }
@@ -159,4 +179,13 @@ export function searchItems(items: Item[], query: string, kind: Kind | "all"): I
     .map((i, n) => ({ i, n, r: rank(i) }))
     .sort((a, b) => a.r - b.r || a.n - b.n)
     .map(({ i }) => i);
+}
+
+/** Items in sections by kind, the kind of the best match first; without a query that is the order of KINDS. */
+export function byKind(items: Item[]): { kind: Kind; title: string; items: Item[] }[] {
+  return [...new Set(items.map((i) => i.kind))].map((kind) => ({
+    kind,
+    title: KINDS.find((k) => k.kind === kind)?.title || kind,
+    items: items.filter((i) => i.kind === kind),
+  }));
 }

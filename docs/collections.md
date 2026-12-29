@@ -124,7 +124,7 @@ Each entry has its groups (`techCategories` names them), aliases, the brand colo
 <FlagIcon flag="jp" variant="round" height={32} />
 ```
 
-A flag's id is `flag-` and its code, so `npx vnlogos add flag-vn` writes `FlagVn`; the package takes the code alone. `getFlag("vn")` gives the English name, the names in Vietnamese, Korean, Japanese, Chinese, French and Hindi, the ISO alpha-3 and numeric codes, the emoji, the capital, the group and the main colours. The set, its names and its order follow the source and say nothing about the status of any territory. Swift, Android, Figma and Framer do not have the flags yet.
+A flag's id is `flag-` and its code, so `npx vnlogos add flag-vn` writes `FlagVn`; the package takes the code alone. `getFlag("vn")` gives the English name, the names in Vietnamese, Korean, Japanese, Chinese, French and Hindi, the ISO alpha-3 and numeric codes, the emoji, the capital, the group and the main colours. The set, its names and its order follow the source and say nothing about the status of any territory. Swift, Android and Framer do not have the flags yet.
 
 ## Ecosystems · Hệ sinh thái
 
