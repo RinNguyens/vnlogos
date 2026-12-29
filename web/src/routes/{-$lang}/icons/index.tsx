@@ -12,6 +12,7 @@ import { FRAME, Note, SvgSource, UseBlock, copySvg } from "@/components/logo/par
 import { publicText } from "@/components/logo/svg"
 import { CDN, REGION, camel, componentFile, fold, lineCount, provinceCount, provinceHref, setPage, type LineRegion } from "@/lib/data"
 import { lines, provinces } from "@/lib/lines"
+import { useMissedSearch } from "@/lib/missed-search"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -46,6 +47,7 @@ function IconsPage() {
   const shown = lines.filter((l) => (region === "all" || l.region === region) && words.every((w) => hay.get(l.id)!.includes(w)))
   const on = new Set(shown.map((l) => l.id))
   const n = shown.length
+  useMissedSearch(q, words.length > 0 && n === 0)
 
   // A link to /icons/#<province> lands on that province once the page is in.
   useEffect(() => {

@@ -6,6 +6,7 @@ import { ItemIcon } from "@/components/site/palette"
 import { SiteLink } from "@/components/site/site-link"
 import { search } from "@/lib/data"
 import { useT } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { POOL, refOf } from "@/lib/logo-library"
 
 /** `offer`: the references shown while nothing is typed. */
@@ -13,6 +14,7 @@ export function LogoPicker({ offer, onPick, label }: { offer: string[]; onPick: 
   const t = useT()
   const [q, setQ] = useState("")
   const results = useMemo(() => (q.trim() ? search(q, POOL).slice(0, 8) : POOL.filter((it) => offer.includes(refOf(it)))), [q, offer])
+  useMissedSearch(q, Boolean(q.trim()) && results.length === 0)
   const pick = (ref: string) => { onPick(ref); setQ("") }
   return (
     <div>

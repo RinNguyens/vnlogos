@@ -9,6 +9,7 @@ import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { byLabel, fold } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { CollectionRows, TAB_PATH, WEB3, type Top } from "./catalog"
 import { hasModal, openLogo } from "./modal-store"
 import { GROUP_COUNT, GROUP_ROW, GroupsTray, LIB_NOTE, LibraryShell, Pills, SearchField, SizeTray, TILE_SIZE } from "./tiles"
@@ -41,6 +42,7 @@ export function CategoryShell({ title, intro, here, groups, entries, note, child
   }, [q, size, mono])
   const found = view.keep(entries)
   const n = found.length
+  useMissedSearch(q, Boolean(q.trim()) && n === 0)
   /** Enter in the search opens the first logo found. */
   const openFirst = () => {
     const first = found.at(0)

@@ -184,6 +184,16 @@ CREATE TABLE IF NOT EXISTS match_misses (
 );
 CREATE INDEX IF NOT EXISTS match_misses_top ON match_misses (n DESC);
 
+-- Searches on the site that found no logo (worker/searches.js, /stats/searches/): the cleaned text, how
+-- often it came per Vietnam day, nothing about who searched. Texts with an email address or a long number
+-- are never written; the hourly cron deletes a day after 180 days. The Worker makes this table itself.
+CREATE TABLE IF NOT EXISTS search_misses (
+  text TEXT NOT NULL,
+  day  TEXT NOT NULL,
+  n    INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (text, day)
+);
+
 -- Who uses vnlogos (worker/usedby.js, /stats/sites/). A site is a host (example.com) or a GitHub
 -- repository (github:owner/name). Only what a site or repository says about itself in public, and
 -- counts: no visitor's IP, browser string or anything else that tells one person from another.

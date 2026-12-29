@@ -9,7 +9,7 @@
 // every parameter, escaping and caching; and /r/<name>.json, shadcn registry items read from their shard
 // (worker/registry-shards.js); and /og/<kind>/<id>.png, share cards read from their pack (worker/og-packs.js),
 // and /svg/{banks,brands}/<id>.svg from theirs (worker/svg-packs.js); and the pages in ko, ja, zh, fr and hi
-// from theirs (worker/page-packs.js).
+// from theirs (worker/page-packs.js); and searches that found no logo (worker/searches.js).
 // Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
 // web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
@@ -39,6 +39,8 @@ const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
 const { sponsorRoutes, sponsorTerms } = await import(new URL("worker/sponsor.js", root));
 const { giftsCron } = await import(new URL("worker/gifts.js", root));
 const { default: worker, liveShape, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
+const { searchesCron } = await import(new URL("worker/searches.js", root));
+const { cleanSearch } = await import(new URL("web/src/lib/search-text.ts", root));
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
 const { packSvgs, SVG_DIR } = await import(new URL("worker/svg-packs.js", root));
@@ -3440,4 +3442,102 @@ test("/svg/{banks,brands}/<id>.svg: from its pack, for the site and for other si
   for (const path of ["/svg/brands/nope.svg", "/svg/brands/constructor.svg", "/svg/x"]) assert.equal((await get(path)).status, 404, path);
   const tech = await get("/_ref/logos/tech/react.svg", away);
   assert.equal(tech.headers.get("location"), `${TECH_CDN}react.svg`, "an older tech link on another site goes on to jsDelivr too");
+});
+
+// ---------- worker/searches.js: searches that found no logo ----------
+
+const search = (env, text, headers = {}) => hit(env, "/e/search", { method: "POST", headers: { origin: SITE, "cf-connecting-ip": "203.0.113.9", ...headers }, body: text });
+const kept = (env) => env.DB.raw.prepare("SELECT text, day, n FROM search_misses ORDER BY text, day").all().map((r) => [r.text, r.day, r.n]);
+
+test("cleanSearch: one line for one name, and nothing personal", () => {
+  for (const [raw, want] of [
+    ["  Phở   Thìn ", "pho thin"], ["Đà Nẵng", "da nang"], ["ZIPLINE.", "zipline"], ["C++", "c++"], ["node.js", "node.js"], ["1688", "1688"], ["Phở 24", "pho 24"],
+    ["https://www.zipline.fast/favicon.svg?token=abc", "zipline.fast"], ["카카오", "카카오"], ["ガスト", "ガスト"], ["<b>acb</b>", "b acb /b"],
+    ["mua@example.com", null], ["0912345678", null], ["Nguyen Van A 0912 345 678", null], ["4111-1111-1111-1111", null], ["01/02/1990", null], ["０９１２３４５６７８", null],
+    ["a", null], ["  ", null], ["!!!", null], ["x".repeat(41), null], ["one two three four five six seven", null],
+  ]) {
+    assert.equal(cleanSearch(raw), want, String(raw));
+    if (want) assert.equal(cleanSearch(want), want, `cleaning ${want} again changes nothing`);
+  }
+});
+
+test("/e/search: counts a text per Vietnam day, only from the site, and writes nothing else", async () => {
+  const env = fresh({ SEARCH_LIMIT: limiter() });
+  assert.equal((await search(env, "Zipline")).status, 204);
+  await search(env, "zipline");
+  await search(env, "Phở Thìn");
+  await search(env, "mua@example.com");
+  await search(env, "0912 345 678");
+  await search(env, "zipline ".repeat(100));
+  assert.equal((await search(env, "evil", { origin: "https://evil.example" })).status, 204);
+  assert.equal((await hit(env, "/e/search")).status, 204);
+  assert.deepEqual(kept(env), [["pho thin", "2030-03-10", 1], ["zipline", "2030-03-10", 2]]);
+  assert.deepEqual(env.DB.raw.prepare("PRAGMA table_info(search_misses)").all().map((c) => c.name), ["text", "day", "n"]);
+  assert.equal(env.points.length, 0);
+  // 18:00 UTC is already the next day in Vietnam.
+  mock.timers.setTime(Date.parse("2030-03-10T18:00:00Z"));
+  await search(env, "zipline");
+  assert.deepEqual(kept(env).at(-1), ["zipline", "2030-03-11", 1]);
+});
+
+test("/e/search: a limit per address, a cap on new texts a day, and no database", async () => {
+  const env = fresh({ SEARCH_LIMIT: limiter(2) });
+  for (const q of ["aa", "bb", "cc"]) assert.equal((await search(env, q)).status, 204);
+  assert.deepEqual(kept(env).map((r) => r[0]), ["aa", "bb"]);
+  assert.deepEqual(env.SEARCH_LIMIT.seen, Array(3).fill("203.0.113.9"));
+
+  const full = fresh();
+  const add = full.DB.raw.prepare("INSERT INTO search_misses (text, day, n) VALUES (?, '2030-03-10', 1)");
+  for (let i = 0; i < 2000; i++) add.run(`t${i}`);
+  await search(full, "one more");
+  await search(full, "t7");
+  assert.equal(full.DB.raw.prepare("SELECT COUNT(*) AS n FROM search_misses").get().n, 2000, "no new text past the cap");
+  assert.equal(full.DB.raw.prepare("SELECT n FROM search_misses WHERE text = 't7'").get().n, 2, "a known one still counts");
+
+  assert.equal((await search(fresh({ DB: undefined }), "zipline")).status, 204);
+});
+
+test("search_misses: made by the Worker when missing; the cron deletes days past 180", async () => {
+  const env = fresh();
+  env.DB.raw.exec("DROP TABLE search_misses");
+  await search(env, "zipline");
+  assert.deepEqual(kept(env), [["zipline", "2030-03-10", 1]]);
+  const add = env.DB.raw.prepare("INSERT INTO search_misses (text, day, n) VALUES (?, ?, 1)");
+  add.run("old", "2029-09-10");
+  add.run("edge", "2029-09-11"); // 180 days before
+  await searchesCron(env);
+  assert.deepEqual(kept(env).map((r) => r[0]), ["edge", "zipline"]);
+  env.DB.raw.exec("DROP TABLE search_misses");
+  await searchesCron(env);
+  assert.deepEqual(kept(env), []);
+});
+
+test("/stats/searches/: behind the sign-in; most wanted first; nothing new is { same }; forget", async () => {
+  const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
+  assert.equal((await hit(locked, "/stats/searches/")).status, 303);
+  assert.equal((await hit(locked, "/stats/searches/api")).status, 401);
+  assert.equal((await hit(locked, "/stats/searches/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ action: "forget", texts: ["a"] }) })).status, 401);
+
+  const env = fresh({ STATS_DEV: "1" });
+  assert.equal((await hit(env, "/stats/searches/")).status, 200);
+  const add = env.DB.raw.prepare("INSERT INTO search_misses (text, day, n) VALUES (?, ?, ?)");
+  for (const r of [["zipline", "2030-03-10", 2], ["zipline", "2030-03-04", 3], ["pho thin", "2030-02-09", 4], ["old", "2030-02-08", 9]]) add.run(...r);
+  const res = await hit(env, "/stats/searches/api");
+  assert.match(res.headers.get("cache-control"), /no-store/);
+  const data = await res.json();
+  assert.equal(data.kinds, 3);
+  assert.deepEqual(data.rows.map((r) => [r.text, r.today, r.week, r.month, r.total]), [["zipline", 2, 5, 5, 5], ["pho thin", 0, 0, 4, 4], ["old", 0, 0, 0, 9]]);
+  assert.deepEqual([data.rows[0].first, data.rows[0].last], ["2030-03-04", "2030-03-10"]);
+  const since = `/stats/searches/api?since=${encodeURIComponent(data.stamp)}`;
+  assert.deepEqual(await (await hit(env, since)).json(), { same: true });
+  await search(env, "zipline");
+  assert.equal((await (await hit(env, since)).json()).rows[0].today, 3);
+
+  const forget = (body, headers = {}) => hit(env, "/stats/searches/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+  assert.equal((await forget({ action: "forget", texts: ["old"] }, { origin: "https://evil.example" })).status, 403);
+  assert.equal((await forget({ action: "forget", texts: ["old"] }, { origin: "null" })).status, 403);
+  assert.equal((await forget({ action: "forget", texts: ["old"] }, { "content-type": "text/plain" })).status, 415);
+  assert.equal((await forget({ action: "forget", texts: [] })).status, 400);
+  assert.equal((await forget({ action: "forget", texts: ["old", "zipline"] }, { origin: "null", "sec-fetch-site": "same-origin" })).status, 200);
+  assert.deepEqual(kept(env).map((r) => r[0]), ["pho thin"]);
 });

@@ -1,4 +1,4 @@
-// The bar over the private pages under /stats/: the brand, the four pages, the theme and the way out.
+// The bar over the private pages under /stats/: the brand, the pages, the theme and the way out.
 import { LogOutIcon, MoonIcon, SunIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { DrumMark } from "@/components/site/drum"
@@ -7,7 +7,7 @@ import { setTheme, useTheme } from "@/lib/theme"
 import { forgetStats } from "@/lib/stats"
 
 const ROUND = cn("inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-muted px-3.5 text-sm font-semibold transition-colors hover:bg-accent [&_svg]:size-[17px]", FOCUS)
-const PAGES = [["/stats/", "Thống kê"], ["/stats/sites/", "Website dùng"], ["/stats/orders/", "Đơn hàng"], ["/stats/match/", "Khớp sao kê"]] as const
+const PAGES = [["/stats/", "Thống kê"], ["/stats/sites/", "Website dùng"], ["/stats/orders/", "Đơn hàng"], ["/stats/searches/", "Tìm không thấy"], ["/stats/match/", "Khớp sao kê"]] as const
 
 export function StatsHeader({ at }: { at: (typeof PAGES)[number][0] }) {
   const theme = useTheme()
