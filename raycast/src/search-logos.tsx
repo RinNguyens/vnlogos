@@ -15,7 +15,17 @@ import {
 } from "@raycast/api";
 import { useFetch } from "@raycast/utils";
 import { useMemo, useState } from "react";
-import { DATA_URL, KINDS, parseMeta, searchItems, type Item, type Kind, type Meta, type Variant } from "./catalog";
+import {
+  DATA_URL,
+  KINDS,
+  byKind,
+  parseMeta,
+  searchItems,
+  type Item,
+  type Kind,
+  type Meta,
+  type Variant,
+} from "./catalog";
 
 const VARIANT_TITLE: Record<string, string> = {
   logo: "Logo",
@@ -24,6 +34,8 @@ const VARIANT_TITLE: Record<string, string> = {
   mono: "One Color",
   dark: "For Dark Backgrounds",
   seal: "Seal",
+  round: "Round",
+  square: "Square",
 };
 
 export default function Command() {
@@ -40,7 +52,7 @@ export default function Command() {
   });
 
   const found = useMemo(() => searchItems(data, query, kind), [data, query, kind]);
-  const sections = kind === "all" ? KINDS.map((k) => ({ ...k, items: found.filter((i) => i.kind === k.kind) })) : [];
+  const sections = useMemo(() => (kind === "all" ? byKind(found) : []), [found, kind]);
 
   return (
     <Grid
@@ -67,15 +79,13 @@ export default function Command() {
           description="Try the id or fewer words."
         />
       ) : kind === "all" ? (
-        sections.map((s) =>
-          s.items.length ? (
-            <Grid.Section key={s.kind} title={s.title} subtitle={String(s.items.length)}>
-              {s.items.map((item) => (
-                <LogoItem key={item.key} item={item} />
-              ))}
-            </Grid.Section>
-          ) : null,
-        )
+        sections.map((s) => (
+          <Grid.Section key={s.kind} title={s.title} subtitle={String(s.items.length)}>
+            {s.items.map((item) => (
+              <LogoItem key={item.key} item={item} />
+            ))}
+          </Grid.Section>
+        ))
       ) : (
         found.map((item) => <LogoItem key={item.key} item={item} />)
       )}
