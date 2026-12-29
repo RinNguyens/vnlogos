@@ -3,9 +3,8 @@
 // in full colour, each a link to the sponsor. Now and then a sponsor trades places with the icon
 // next to it. Where each thing stands is drawn by lot, so the strips are dealt in the browser, after
 // the sponsor list has settled: the prerendered page has two empty boxes, out of the layout. The
-// same sponsors are in the tray further down, so the keyboard skips these copies. Under the left strip,
-// where its icons have faded out, stands the way to send in a logo (/request/).
-import { UploadIcon } from "lucide-react"
+// same sponsors are in the tray further down, so the keyboard skips these copies. In the left strip the
+// way to send in a logo (/request/) is one of the pieces: two cells wide, it wanders among the rest.
 import { useEffect, useRef, useState } from "react"
 import { PILL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
@@ -30,8 +29,12 @@ const WIDE = 3, CELLS = 27, PITCH = 46
 /** Sponsors may not stand side by side, which leaves room for this many in a strip. */
 const MOST = 12
 
-/** Where everything stands: `sp[i]` is the cell of sponsor i, `li[k]` the cell of the line icon `ids[k]`. */
-type Deal = { sp: number[]; li: number[]; ids: number[] }
+/**
+ * Where everything stands: `sp[i]` is the cell of sponsor i, `li[k]` the cell of the line icon
+ * `ids[k]`. The button, where there is one, is on `bt` and the cell to its right, and came from `was`.
+ */
+type Deal = { sp: number[]; li: number[]; ids: number[]; bt?: number; was?: number }
+const under = (bt: number | undefined, a: number) => bt !== undefined && (a === bt || a === bt + 1)
 
 const near = (a: number) => [a % WIDE ? a - 1 : -1, a % WIDE < WIDE - 1 ? a + 1 : -1, a - WIDE, a + WIDE].filter((c) => c >= 0 && c < CELLS)
 function mix(n: number) {
@@ -39,25 +42,73 @@ function mix(n: number) {
   for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] }
   return l
 }
-function deal(ids: number[], sponsors: number): Deal {
+function deal(ids: number[], sponsors: number, bt?: number): Deal {
   let sp: number[] = []
   // A lot can paint itself into a corner; another draw gets everyone in.
   for (let tries = 0; tries < 60 && sp.length < sponsors; tries++) {
     sp = []
-    for (const a of mix(CELLS)) if (sp.length < sponsors && !near(a).some((c) => sp.includes(c))) sp.push(a)
+    for (const a of mix(CELLS)) if (sp.length < sponsors && !under(bt, a) && !near(a).some((c) => sp.includes(c))) sp.push(a)
   }
-  return { sp, ids, li: mix(CELLS).filter((a) => !sp.includes(a)) }
+  return { sp, ids, bt, li: mix(CELLS).filter((a) => !sp.includes(a) && !under(bt, a)) }
 }
 /** One sponsor steps to a free cell beside it, and the icon that stood there takes its place. */
 function slide(d: Deal): Deal {
   for (const k of mix(d.sp.length)) for (const j of mix(4)) {
     const from = d.sp[k], to = near(from)[j] as number | undefined
-    if (to === undefined || d.sp.includes(to) || near(to).some((c) => c !== from && d.sp.includes(c))) continue
+    if (to === undefined || d.sp.includes(to) || under(d.bt, to) || near(to).some((c) => c !== from && d.sp.includes(c))) continue
     return { ...d, sp: d.sp.map((a) => (a === from ? to : a)), li: d.li.map((a) => (a === to ? from : a)) }
   }
   return d
 }
+/**
+ * The button steps one cell to a side, or a row up or down, and what stood there takes the cells it
+ * left. It does not step straight back unless there is no other way, so it gets about.
+ */
+function wander(d: Deal): Deal {
+  const { bt } = d
+  if (bt === undefined) return d
+  const ways = [bt % WIDE ? bt - 1 : bt + 1, bt - WIDE, bt + WIDE].filter((b) => b >= 0 && b < CELLS)
+  for (const to of mix(ways.length).map((i) => ways[i]).sort((a, b) => Number(a === d.was) - Number(b === d.was))) {
+    // One step sideways moves one piece, over to the button's other end; a step up or down moves two.
+    const go = (a: number) => !under(to, a) ? a : Math.abs(to - bt) === 1 ? (to > bt ? bt : bt + 1) : a + bt - to
+    const sp = d.sp.map(go)
+    if (sp.some((a) => near(a).some((c) => sp.includes(c)))) continue
+    return { ...d, sp, li: d.li.map(go), bt: to, was: bt }
+  }
+  return d
+}
 const at = (a: number) => `translate(${(a % WIDE) * PITCH}px,${Math.floor(a / WIDE) * PITCH}px)`
+
+/**
+ * The button. On each step it is lifted a little, set down with a small bounce, and a light passes
+ * over it once it has arrived. Under reduced motion there are no steps, so none of this runs.
+ */
+function SubmitPiece({ cell }: { cell: number }) {
+  const t = useT()
+  const pill = useRef<HTMLSpanElement>(null), light = useRef<HTMLSpanElement>(null), was = useRef(cell)
+  useEffect(() => {
+    if (was.current === cell) return
+    was.current = cell
+    pill.current?.animate([
+      { scale: 1, boxShadow: "0 0 0 rgb(0 0 0 / 0)" },
+      { scale: 1.08, boxShadow: "0 8px 18px rgb(0 0 0 / .18)", offset: 0.35 },
+      { scale: 1.08, boxShadow: "0 8px 18px rgb(0 0 0 / .18)", offset: 0.6 },
+      { scale: 0.97, boxShadow: "0 0 0 rgb(0 0 0 / 0)", offset: 0.85 },
+      { scale: 1, boxShadow: "0 0 0 rgb(0 0 0 / 0)" },
+    ], { duration: 1000, easing: "ease-in-out" })
+    light.current?.animate([{ translate: "-100% 0" }, { translate: "100% 0" }], { duration: 750, delay: 800, easing: "ease-in-out" })
+  }, [cell])
+  return (
+    <span className="hp-side-b absolute top-0 left-0 z-1 grid h-[46px] w-[92px] grid-cols-[92px] place-items-center" style={{ transform: at(cell) }}>
+      <span ref={pill} className="flex rounded-full">
+        <SiteLink to="request/" className={cn(PILL, "relative isolate min-h-8 min-w-[92px] overflow-hidden px-2 text-[13px] whitespace-nowrap hover:bg-primary hover:text-primary-foreground")}>
+          <span ref={light} aria-hidden="true" className="hp-side-light absolute inset-0 -z-1 -translate-x-full" />
+          {t("Submit logo", "Gửi logo")}
+        </SiteLink>
+      </span>
+    </span>
+  )
+}
 
 function Strip({ d, right, sponsors }: { d: Deal; right?: boolean; sponsors: Sponsor[] }) {
   const t = useT()
@@ -76,12 +127,14 @@ function Strip({ d, right, sponsors }: { d: Deal; right?: boolean; sponsors: Spo
           <SponsorLogo src={s.logo} dark={s.logoDark} className="size-8 rounded-[10px] p-0" />
         </SponsorLink>
       ))}
+      {d.bt !== undefined && (
+        <SubmitPiece cell={d.bt} />
+      )}
     </>
   )
 }
 
 export function SideStrips() {
-  const t = useT()
   const { list, ready } = useSponsorList()
   // Under 1401px the boxes are not displayed, so they are never "on screen" and nothing is dealt.
   const [ref, on] = useOnScreen<HTMLDivElement>("0px")
@@ -94,21 +147,22 @@ export function SideStrips() {
     setDeals((now) => {
       if (now && now[0].sp.length === n) return now
       const lot = mix(ICONS.length), each = CELLS - n
-      return [deal(lot.slice(0, each), n), deal(lot.slice(each, 2 * each), n)]
+      // It starts in the middle rows, where it is seen at once.
+      const bt = (3 + Math.floor(Math.random() * 3)) * WIDE + Math.floor(Math.random() * 2)
+      return [deal(lot.slice(0, each - 2), n, bt), deal(lot.slice(each, 2 * each), n)]
     })
   }, [on, ready, n])
-  useBeat(() => { if (!held.current) setDeals((now) => now && [slide(now[0]), slide(now[1])]) }, 2400, on && !!deals && n > 0)
+  useBeat(() => { if (!held.current) setDeals((now) => now && [wander(slide(now[0])), slide(now[1])]) }, 2400, on && !!deals)
   // The strips start at the top of the window, beside the header (68px tall, and above <main>), and
   // are drawn over its ground: the header's own things all stand inside the page's column.
   const box = "hp-side absolute -top-[68px] z-50 hidden h-[414px] w-[138px] min-[1401px]:block print:hidden"
-  const hold = { onMouseEnter: () => { held.current = true }, onMouseLeave: () => { held.current = false } }
+  // Pointing at a strip, or reaching the button with the keyboard, holds everything still.
+  const still = () => { held.current = true }, go = () => { held.current = false }
+  const hold = { onMouseEnter: still, onMouseLeave: go, onFocus: still, onBlur: go }
   return (
     <>
       <div ref={ref} {...hold} className={cn(box, "left-[max(4px,calc(50%_-_716px))]")}>
         {deals && <Strip d={deals[0]} sponsors={sponsors} />}
-        <div className="absolute inset-x-0 top-[426px] flex justify-center">
-          <SiteLink to="request/" className={cn(PILL, "px-4 text-[14px] whitespace-nowrap")}><UploadIcon aria-hidden="true" />{t("Submit logo", "Gửi logo")}</SiteLink>
-        </div>
       </div>
       <div {...hold} className={cn(box, "right-[max(4px,calc(50%_-_716px))]")}>
         {deals && <Strip d={deals[1]} right sponsors={sponsors} />}

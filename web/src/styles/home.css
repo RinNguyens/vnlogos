@@ -57,9 +57,10 @@
 /* Side strips: everything is placed by a transform, so a trade of places is one transition. */
 .hp-side > * { animation: hp-fade .8s ease-out backwards; }
 .hp-side-i { transition: transform .8s cubic-bezier(.5, 0, .2, 1), opacity .8s; }
-.hp-side-s { transition: transform .8s cubic-bezier(.5, 0, .2, 1); }
+.hp-side-s, .hp-side-b { transition: transform .8s cubic-bezier(.5, 0, .2, 1); }
 .hp-side-s > * { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1); }
 .hp-side-s:hover { z-index: 2; } .hp-side-s:hover > * { transform: scale(1.25); }
+.hp-side-light { background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .85) 50%, transparent 70%); } .dark .hp-side-light { opacity: .25; }
 @keyframes hp-fade { from { opacity: 0; } }
 
 /* "Why vnlogos" (components/home/why.tsx): six trays, each with a small scene. Without motion each scene
