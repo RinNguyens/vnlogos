@@ -4553,7 +4553,7 @@
       "name": "bitwarden",
       "type": "registry:component",
       "title": "Bitwarden logo",
-      "description": "Bitwarden (auth & security) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Bitwarden (auth & security) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bitwarden.tsx",
@@ -10757,7 +10757,7 @@
       "name": "discord",
       "type": "registry:component",
       "title": "Discord logo",
-      "description": "Discord (communication, social) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Discord (communication, social) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/discord.tsx",
@@ -12941,7 +12941,7 @@
       "name": "firebase",
       "type": "registry:component",
       "title": "Firebase logo",
-      "description": "Firebase (databases, cloud & hosting) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Firebase (databases, cloud & hosting) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/firebase.tsx",
@@ -16673,7 +16673,7 @@
       "name": "framer",
       "type": "registry:component",
       "title": "Framer logo",
-      "description": "Framer (libraries, design, cms & e-commerce) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Framer (libraries, design, cms & e-commerce) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/framer.tsx",
@@ -17309,7 +17309,7 @@
       "name": "git",
       "type": "registry:component",
       "title": "Git logo",
-      "description": "Git (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Git (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/git.tsx",
@@ -17417,7 +17417,7 @@
       "name": "gitlab",
       "type": "registry:component",
       "title": "GitLab logo",
-      "description": "GitLab (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "GitLab (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/gitlab.tsx",
@@ -35417,7 +35417,7 @@
       "name": "shopify",
       "type": "registry:component",
       "title": "Shopify logo",
-      "description": "Shopify (cms & e-commerce) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Shopify (cms & e-commerce) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/shopify.tsx",
@@ -37373,7 +37373,7 @@
       "name": "swift",
       "type": "registry:component",
       "title": "Swift logo",
-      "description": "Swift (languages) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Swift (languages) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/swift.tsx",
