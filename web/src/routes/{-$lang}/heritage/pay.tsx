@@ -16,7 +16,7 @@ import { CARD, FOCUS, PAGE, PILL, PILL_INK, PageTop, TRAY } from "@/components/s
 import { SiteLink } from "@/components/site/site-link"
 import { ALERT, BackPill, NOTICE, StepRow } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
-import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
+import { PayMethodNote, PayMethodPicker, usePayMethod, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { openSignIn } from "@/components/site/account"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { EDITIONS, TIERS, USD, allTiers, coverSrc, editionById, personalTier, tierName, tierUse, vnd } from "@/content/heritage"
@@ -90,10 +90,10 @@ function Pay() {
   }, [lib, c.editions])
   const buyerMessage = useBuyerMessage()
   const polar = usePolar("heritage")
-  const [method, setMethod] = useState<PayMethod>("qr")
+  const [method, setMethod] = usePayMethod(polar)
   const navigate = useNavigate()
   // An unpaid order is paid on the order page: the QR, the bank details and the wait live there.
-  const toOrder = (k: Key, pay?: PayMethod) => navigate({ to: href(lang, "order/") as never, search: { code: k.code, t: k.token, ...(pay === "polar" ? { pay } : {}) } as never, replace: true })
+  const toOrder = (k: Key, pay?: PayMethod) => navigate({ to: href(lang, "order/") as never, search: { code: k.code, t: k.token, ...(pay ? { pay } : {}) } as never, replace: true })
 
   useEffect(() => {
     const q = new URLSearchParams(location.search)
@@ -142,7 +142,7 @@ function Pay() {
       cart.clear()
       // Without a checkout to go to, the order page has the button to try again, and the QR.
       if (method === "polar") await goToPolar(o.code, token).catch(() => toOrder({ code: o.code, token }, method))
-      else toOrder({ code: o.code, token })
+      else toOrder({ code: o.code, token }, method)
     } catch (err) {
       const code = err instanceof ApiError ? err.code : "server"
       if (code === "name" || code === "email") setBadField(code)

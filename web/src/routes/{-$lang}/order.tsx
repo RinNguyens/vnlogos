@@ -1,6 +1,6 @@
 // /order/?code=…&t=…: the order page of everything sold by VietQR (sponsor card VNL, hand-drawn set VNV,
 // Di sản pack VNH). While unpaid it is the checkout: what is bought and for how much, the buyer, the choice
-// of VietQR or Polar (?pay=polar opens on Polar; ?checkout_id=… is a buyer coming back from it), the QR code and the bank details, the steps and what to do if something goes wrong; it asks every
+// of VietQR or Polar (?pay=polar or ?pay=qr opens on that one; ?checkout_id=… is a buyer coming back from it), the QR code and the bank details, the steps and what to do if something goes wrong; it asks every
 // few seconds whether Rin has confirmed the transfer on /stats/orders/. Once paid it is the receipt
 // (printable) with the way on to what was bought. Each kind's pay page sends the buyer here as soon as
 // the order is made. The link is the only key; nothing is sent by email. Prerendered empty and noindex;
@@ -17,7 +17,7 @@ import { KeepLink } from "@/components/site/sponsor-keep-link"
 import { ALERT, BackPill, NOTICE } from "@/components/site/sponsor-steps"
 import { openSignIn } from "@/components/site/account"
 import { claimOrder, useMe } from "@/lib/account"
-import { PayMethodPicker, type PayMethod } from "@/components/site/pay-method"
+import { PayMethodPicker, usePayMethod, type PayMethod } from "@/components/site/pay-method"
 import { VietQrBox } from "@/components/site/vietqr-box"
 import { COMMISSION } from "@/content/commission"
 import { TIERS, USD, coverSrc, editionById, tierName, tierUse, vnd } from "@/content/heritage"
@@ -56,7 +56,7 @@ function OrderPage() {
   const [o, setO] = useState<OrderView | null>(null)
   const [state, setState] = useState<"loading" | "missing" | "error" | "ready">("loading")
   const [justPaid, setJustPaid] = useState(false)
-  const [method, setMethod] = useState<PayMethod>("qr")
+  const [method, setMethod] = usePayMethod(o ? o.polar : null)
   // Back from Polar: its checkout, asked about until Polar says how it went; `failed` when it didn't go through.
   const [checkout, setCheckout] = useState<string | null>(null)
   const [failed, setFailed] = useState(false)
@@ -75,6 +75,7 @@ function OrderPage() {
     const k = { code: code.toUpperCase(), token }
     const from = q.get("checkout_id")
     if (q.get("pay") === "polar" || from) setMethod("polar")
+    else if (q.get("pay") === "qr") setMethod("qr")
     setCheckout(from)
     orderView(k.code, k.token, from).then(
       (v) => { setKey(k); setO(v); heard(v); setState("ready") },
@@ -107,7 +108,7 @@ function OrderPage() {
           lead={t("The server didn't answer. Check your connection and reload the page; the link still works.", "Máy chủ chưa trả lời. Kiểm tra mạng rồi tải lại trang; link vẫn dùng được.")}
           actions={<button type="button" onClick={() => location.reload()} className={PILL_INK}>{t("Reload", "Tải lại")}</button>} />
       )}
-      {state === "ready" && o && key && <Order o={o} k={key} justPaid={justPaid} method={o.polar ? method : "qr"} setMethod={setMethod} settling={Boolean(checkout)} failed={failed} />}
+      {state === "ready" && o && key && <Order o={o} k={key} justPaid={justPaid} method={method} setMethod={setMethod} settling={Boolean(checkout)} failed={failed} />}
     </main>
   )
 }

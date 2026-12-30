@@ -4,7 +4,7 @@
 import { CreditCardIcon, QrCodeIcon } from "lucide-react"
 import { useEffect, useId, useState } from "react"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { useT } from "@/lib/i18n"
+import { useLang, useT } from "@/lib/i18n"
 import { payMethods } from "@/lib/order-api"
 import { cn } from "@/lib/utils"
 
@@ -15,6 +15,17 @@ export function usePolar(kind: "heritage" | "sponsor") {
   const [on, setOn] = useState<boolean | null>(null)
   useEffect(() => { payMethods().then((m) => setOn(m.polar[kind]), () => setOn(false)) }, [kind])
   return on
+}
+
+/**
+ * The way to pay, until the buyer picks one: the bank QR on the Vietnamese pages, Polar on the others,
+ * since only a Vietnamese bank app can read the QR. The QR as well where Polar is not open.
+ */
+export function usePayMethod(polar: boolean | null) {
+  const lang = useLang()
+  const [picked, pick] = useState<PayMethod | null>(null)
+  const method: PayMethod = polar === false ? "qr" : (picked ?? (lang === "vi" ? "qr" : "polar"))
+  return [method, pick] as const
 }
 
 export function PayMethodPicker({ value, onChange, polar, className }: {
