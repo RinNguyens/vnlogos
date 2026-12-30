@@ -31231,6 +31231,24 @@
       }
     },
     {
+      "id": "zipline",
+      "name": "Zipline",
+      "aliases": [
+        "Zipline CI"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#0A0A0C",
+      "website": "https://zipline.fast/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/zipline.svg",
+        "mono": "tech/zipline-mono.svg",
+        "round": "tech/zipline-round.svg"
+      }
+    },
+    {
       "id": "zkpass",
       "name": "zkPass",
       "aliases": [
