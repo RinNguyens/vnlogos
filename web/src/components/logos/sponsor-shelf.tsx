@@ -1,4 +1,5 @@
-// The sponsors at /logos/, in sight wherever the page is scrolled to. From 861px up they are a tray in
+// The sponsors at /logos/, /logos/global/ and /logos/tech/, in sight wherever the page is scrolled
+// to. From 861px up they are a tray in
 // the side column, which stays put beside the tiles: every slot of the sponsor card in two rows of
 // five, the taken ones with their logo and the free ones with a plus that opens the booking, and under
 // them the name and the line of one sponsor, which changes every few seconds and follows the pointer
