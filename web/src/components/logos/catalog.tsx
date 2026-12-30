@@ -8,9 +8,8 @@
 // four collections and Web3 first, then the groups of the open one from A to Z (searchable when there are many; one row
 // that scrolls sideways on a small screen). Beside them the grid, square tiles with just the logo
 // (./tiles.tsx): a click opens the logo dialog, which has the code, Copy, Download and the way to
-// the logo's page. On the three logo collections, not the flags, the sponsors' logos stay in sight as
-// well: a tray in the side column, or a row pinned under the header on a small screen
-// (./sponsor-shelf.tsx). The page's title is a small label in the corner over the trays, and its
+// the logo's page. The sponsors' logos stay in sight as well: a tray in the side column, or a row
+// pinned under the header on a small screen (./sponsor-shelf.tsx). The page's title is a small label in the corner over the trays, and its
 // description sits under the tiles, so the logos start at the top of the first screen.
 // The view (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page has
 // loaded, so a filtered view can be shared; the prerendered page always starts on everything.
@@ -117,8 +116,6 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
   const all = data.cards
   const label = data.label
   const isFlags = tab === "flags"
-  // The sponsors' logos stay in sight on the three logo collections, not on the flags (./sponsor-shelf.tsx).
-  const sponsors = !isFlags
   const cats = useMemo(() => byLabel(lang, data.cats, (c) => data.label(lang, c.slug)), [data, lang])
   const w = tabWords(t, tab)
   const [q, setQ] = useState("")
@@ -212,7 +209,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
   return (
     <LibraryShell
       title={title} sideLabel={t("Categories", "Nhóm")}
-      pinned={sponsors && <SponsorStrip />}
+      pinned={<SponsorStrip />}
       bar={<>
         <SearchField
           inputRef={input} value={q} onChange={(v) => { setQ(v); setPage(1) }} onEnter={openFirst}
@@ -232,7 +229,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
       </>}
       side={<>
         <SizeTray size={size} onSize={setSize} />
-        {sponsors && <SponsorShelf />}
+        <SponsorShelf />
         <GroupsTray
           title={t("Categories", "Nhóm")}
           // Many groups: a search of them, one click away so the tray opens as plain as the rest.
@@ -264,7 +261,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
         </GroupsTray>
       </>}
     >
-      <section ref={top} aria-label={w.label} className={cn("scroll-mt-24", sponsors && "max-[860px]:scroll-mt-36")}>
+      <section ref={top} aria-label={w.label} className="scroll-mt-24 max-[860px]:scroll-mt-36">
         <h2 className="sr-only">{catLabel}</h2>
         <TileGrid items={items} size={size} mono={mono} />
         {elsewhere > 0 && (

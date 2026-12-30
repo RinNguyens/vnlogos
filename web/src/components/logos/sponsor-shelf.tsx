@@ -1,10 +1,10 @@
-// The sponsors at /logos/, /logos/global/ and /logos/tech/, in sight wherever the page is scrolled
-// to. From 861px up they are a tray in
-// the side column, which stays put beside the tiles: every slot of the sponsor card in two rows of
-// five, the taken ones with their logo and the free ones with a plus that opens the booking, and under
-// them the name and the line of one sponsor, which changes every few seconds and follows the pointer
-// and the keyboard. Under 861px the side column scrolls away, so the logos are one row pinned below
-// the header instead. Only one of the two is displayed, so a card is counted as seen where it is seen.
+// The sponsors on the library's pages (/logos/, /logos/global/, /logos/tech/, /flags/ and every category
+// page, Web3 among them), in sight wherever the page is scrolled to. From 861px up they are a tray in the side
+// column, which stays put beside the tiles: every slot of the sponsor card in two rows of five, the
+// taken ones with their logo and the free ones with a plus that opens the booking, and under them the
+// name and the line of one sponsor, which changes every few seconds and follows the pointer and the
+// keyboard. Under 861px the side column scrolls away, so the logos are one row pinned below the header
+// instead. Only one of the two is displayed, so a card is counted as seen where it is seen.
 import { useRef, useState } from "react"
 import { PlusIcon } from "lucide-react"
 import { useBeat, useOnScreen } from "@/components/home/motion"
