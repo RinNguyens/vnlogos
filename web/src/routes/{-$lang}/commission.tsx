@@ -149,7 +149,7 @@ function Commission() {
                 <span className="text-base leading-6 font-bold">{packageName(p, t)}</span>
                 <span className="mt-2 text-[34px] leading-10 font-bold tracking-[-1px]">{vnd(p.vnd)}</span>
                 <span className={cn("mt-1 text-[13px] leading-[19px]", quiet)}>
-                  {!vi && `about US$${p.usd} · `}{t(`${p.days} working days`, `${p.days} ngày làm việc`)}{!open && t(" · planned", " · dự kiến")}
+                  {!vi && `about $${p.usd} · `}{t(`${p.days} working days`, `${p.days} ngày làm việc`)}{!open && t(" · planned", " · dự kiến")}
                 </span>
                 <p className={cn("mt-4 text-[15px] leading-[23px]", quiet)}>{what(p, t)}</p>
               </div>

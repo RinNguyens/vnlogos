@@ -8,8 +8,10 @@
 import { useState, type CSSProperties } from "react"
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
-import { USD, areaName, batchName, iconSrc, personalTier, sealSrc, vnd } from "@/content/heritage"
+import { areaName, batchName, iconSrc, personalTier, priceNow, sealSrc, vnd } from "@/content/heritage"
+import { priceIn } from "@/content/sponsor"
 import type { EditionDetail, HeritageIconDetail } from "@/content/heritage-detail"
+import { useSale } from "@/lib/heritage-sale"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { BuyButton } from "./buy"
@@ -99,6 +101,7 @@ export function Province({ e, at, setAt }: { e: EditionDetail; at: number; setAt
 function Head({ e }: { e: EditionDetail }) {
   const t = useT()
   const lang = useLang()
+  const sale = useSale()
   return (
     <div className="flex flex-wrap items-end gap-x-8 gap-y-[18px] rounded-[27px] bg-card px-5 py-6 sm:px-7">
       <div className="min-w-0 flex-[1_1_380px]">
@@ -109,8 +112,8 @@ function Head({ e }: { e: EditionDetail }) {
       <div className="flex max-w-full flex-col items-start gap-2.5">
         {personalTier && (
           <p className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-[30px] leading-[34px] font-bold tracking-[-.8px] tabular-nums">{vnd(personalTier.price)}</span>
-            {lang !== "vi" && USD[personalTier.id] && <span className="font-mono text-[12.5px] text-muted-foreground">US${USD[personalTier.id]}</span>}
+            <span className="text-[30px] leading-[34px] font-bold tracking-[-.8px] tabular-nums">{priceIn(lang, priceNow(personalTier, sale))}</span>
+            {lang !== "vi" && <span className="text-[12.5px] text-muted-foreground">{vnd(priceNow(personalTier, sale).vnd)}</span>}
             <span className="text-[13.5px] text-muted-foreground">{t("per province", "riêng tỉnh này")}</span>
           </p>
         )}

@@ -1205,6 +1205,49 @@ test("polar: a gift is charged at its own price in both currencies, and not at a
   assert.deepEqual([late.status, (await late.json()).error], [409, "ended"]);
 }));
 
+test("heritage: an event lowers its tiers on its days, and an order keeps its price in both currencies", () => withPolar(async ({ calls }) => {
+  const env = fresh(POLAR);
+  const { sales, usd } = JSON.parse(readFileSync(new URL("web/src/content/heritage-pay.json", root), "utf8"));
+  const full$ = (tier) => [pro.tiers.find((t) => t.id === tier).price, usd[tier] * 100];
+  const buy = async (tier) => {
+    const o = await packOrder(env, tier === "personal" ? { items: pro.editions.slice(0, 2).map((e) => ({ tier, edition: e.id })) } : { tier });
+    return { o, asked: () => asks(o) };
+  };
+  const asks = async (o) => {
+    assert.equal((await full(env, "/api/order/polar", jsonPost({ code: o.code, t: o.token }))).status, 200);
+    return calls.at(-1).body.prices["prod-heritage"].map((p) => p.price_amount);
+  };
+  for (const s of sales) {
+    // The first minute of the first day and the last of the last, in Vietnam.
+    const start = Date.parse(`${s.from}T00:00:00+07:00`), end = Date.parse(`${s.to}T23:59:00+07:00`);
+    for (const [tier, p] of Object.entries(s.prices)) {
+      assert.ok(p.vnd < full$(tier)[0] && p.usd * 100 < full$(tier)[1]);
+      for (const at of [start - 60e3, end + 60e3]) {
+        mock.timers.setTime(at);
+        assert.deepEqual(await (await buy(tier)).asked(), full$(tier), "the full price outside the event");
+      }
+      for (const at of [start, end]) {
+        mock.timers.setTime(at);
+        const { o, asked } = await buy(tier);
+        assert.equal(o.amount, p.vnd);
+        assert.deepEqual(await asked(), [p.vnd, p.usd * 100]);
+        mock.timers.setTime(end + 5 * DAY);
+        assert.deepEqual(await asked(), [p.vnd, p.usd * 100], "paid after the event, at the price it was made at");
+      }
+    }
+    mock.timers.setTime(start);
+    if (!s.prices.personal) assert.deepEqual(await (await buy("personal")).asked(), full$("personal").map((n) => n * 2), "a tier that is not in the event");
+  }
+  // Paid in dollars at the event's price: enough. At a cent less: not.
+  const [s] = sales, [tier, p] = Object.entries(s.prices)[0];
+  mock.timers.setTime(Date.parse(`${s.from}T12:00:00+07:00`));
+  const { o } = await buy(tier);
+  await hook(env, paidOnPolar(o, { currency: "usd", total_amount: p.usd * 100 - 1 }));
+  assert.equal(row(env, "orders", o.code).status, "pending");
+  await hook(env, paidOnPolar(o, { currency: "usd", total_amount: p.usd * 100 }));
+  assert.equal(row(env, "orders", o.code).status, "paid");
+}));
+
 test("polar: closed until its token and the kind's product are set", async () => {
   const off = fresh();
   assert.deepEqual((await (await full(off, "/api/order/methods")).json()).polar, { heritage: false, sponsor: false });

@@ -16,10 +16,9 @@
 // Both are set since 26/12/2026; deleting one closes Polar for that kind alone. Commissions are human
 // services, which Polar does not take, so they have no product.
 
-import heritagePay from "../web/src/content/heritage-pay.json";
 import offer from "../web/src/content/sponsor-offer.json";
 import { giftOf } from "./gifts.js";
-import { linesOf } from "./heritage.js";
+import { linesOf, usdOf } from "./heritage.js";
 import { SITE, enc, fail, json, mail, same, sameSite, vnd } from "./orders.js";
 import { confirmPaid, giftEnded } from "./sponsor.js";
 
@@ -62,7 +61,7 @@ const polar = (env, path, init = {}) =>
 /** The order's price in both currencies, in each one's smallest unit (the đồng has none smaller). */
 async function priceOf(env, o) {
   const usd = (o.kind || "sponsor") === "heritage"
-    ? (await linesOf(env, o)).reduce((n, l) => n + (heritagePay.usd[l.tier] ?? NaN), 0)
+    ? (await linesOf(env, o)).reduce((n, l) => n + usdOf(l), 0)
     : (giftOf(o.promo) ?? offer.card).usd;
   return { vnd: o.amount, usd: Math.round(usd * 100) };
 }

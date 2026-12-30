@@ -16,17 +16,19 @@ import { CARD, FOCUS, PAGE, PILL, PILL_INK, PageTop, TRAY } from "@/components/s
 import { SiteLink } from "@/components/site/site-link"
 import { ALERT, BackPill, NOTICE, StepRow } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
-import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
+import { PayMethodNote, PayMethodPicker, usePayMethod, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { openSignIn } from "@/components/site/account"
 import { KeepLink } from "@/components/site/sponsor-keep-link"
-import { EDITIONS, TIERS, USD, allTiers, coverSrc, editionById, personalTier, tierName, tierUse, vnd } from "@/content/heritage"
+import { EDITIONS, TIERS, allTiers, coverSrc, editionById, fullPrice, offOf, personalTier, priceNow, tierName, tierUse, vnd } from "@/content/heritage"
+import { priceIn, type Price } from "@/content/sponsor"
 import {
   ApiError, createHeritageOrder, forgetHeritage, heritageStatus, saveHeritage, savedHeritage, zipUrl, type HeritageStatus,
 } from "@/lib/heritage-api"
 import { owns, refreshLibrary, useLibrary, useMe } from "@/lib/account"
-import { cart, count, linesOf, total, useCart } from "@/lib/heritage-cart"
+import { cart, count, gapOf, linesOf, total, useCart } from "@/lib/heritage-cart"
+import { useSale } from "@/lib/heritage-sale"
 import { goToPolar } from "@/lib/order-api"
-import { href, useLang, useT } from "@/lib/i18n"
+import { href, longDate, useLang, useT } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
 
@@ -90,10 +92,10 @@ function Pay() {
   }, [lib, c.editions])
   const buyerMessage = useBuyerMessage()
   const polar = usePolar("heritage")
-  const [method, setMethod] = useState<PayMethod>("qr")
+  const [method, setMethod] = usePayMethod(polar)
   const navigate = useNavigate()
   // An unpaid order is paid on the order page: the QR, the bank details and the wait live there.
-  const toOrder = (k: Key, pay?: PayMethod) => navigate({ to: href(lang, "order/") as never, search: { code: k.code, t: k.token, ...(pay === "polar" ? { pay } : {}) } as never, replace: true })
+  const toOrder = (k: Key, pay?: PayMethod) => navigate({ to: href(lang, "order/") as never, search: { code: k.code, t: k.token, ...(pay ? { pay } : {}) } as never, replace: true })
 
   useEffect(() => {
     const q = new URLSearchParams(location.search)
@@ -113,7 +115,9 @@ function Pay() {
     )
   }, [])
 
-  const lines = linesOf(c)
+  const sale = useSale()
+  const lines = linesOf(c, sale)
+  const off = lines.length === 1 ? offOf(lines[0].tier, sale) : 0
   const sum = total(lines)
   const n = count(c)
 
@@ -142,7 +146,7 @@ function Pay() {
       cart.clear()
       // Without a checkout to go to, the order page has the button to try again, and the QR.
       if (method === "polar") await goToPolar(o.code, token).catch(() => toOrder({ code: o.code, token }, method))
-      else toOrder({ code: o.code, token })
+      else toOrder({ code: o.code, token }, method)
     } catch (err) {
       const code = err instanceof ApiError ? err.code : "server"
       if (code === "name" || code === "email") setBadField(code)
@@ -173,14 +177,14 @@ function Pay() {
           <section aria-label={t("In the cart", "Trong giỏ")} className={cn(TRAY, "grid gap-2")}>
             {personalTier && allTiers.length > 0 && (
               <div role="radiogroup" aria-label={t("What to buy", "Mua theo")} className="flex flex-wrap gap-0.5">
-                {[{ id: null as string | null, label: t("Province by province", "Từng tỉnh"), price: personalTier.price, each: true },
-                  ...allTiers.map((x) => ({ id: x.id, label: tierName(lang, x), price: x.price, each: false }))].map((o) => {
+                {[{ id: null as string | null, label: t("Province by province", "Từng tỉnh"), price: priceNow(personalTier, sale), each: true },
+                  ...allTiers.map((x) => ({ id: x.id, label: tierName(lang, x), price: priceNow(x, sale), each: false }))].map((o) => {
                   const on = (c.all ?? null) === o.id
                   return (
                     <button key={o.id ?? "one"} type="button" role="radio" aria-checked={on} onClick={() => pickAll(o.id)}
                       className={cn("ds-press flex min-h-[62px] flex-[1_1_150px] flex-col items-start justify-center rounded-[27px] px-5 py-2.5 text-left", FOCUS, on ? "bg-primary text-primary-foreground" : "hover:bg-accent")}>
                       <span className="text-[14.5px] font-semibold">{o.label}</span>
-                      <span className={cn("text-[12.5px] tabular-nums", on ? "opacity-80" : "text-muted-foreground")}>{o.each ? t(`${vnd(o.price)} a province`, `${vnd(o.price)} mỗi tỉnh`) : t(`${vnd(o.price)}, every province`, `${vnd(o.price)}, mọi tỉnh`)}</span>
+                      <span className={cn("text-[12.5px] tabular-nums", on ? "opacity-80" : "text-muted-foreground")}>{o.each ? t(`${priceIn(lang, o.price)} a province`, `${priceIn(lang, o.price)} mỗi tỉnh`) : t(`${priceIn(lang, o.price)}, every province`, `${priceIn(lang, o.price)}, mọi tỉnh`)}</span>
                     </button>
                   )
                 })}
@@ -216,7 +220,7 @@ function Pay() {
                           {tierName(lang, l.tier)} · {e ? t(`${e.icons.length} icons, ${e.seals.length} seals`, `${e.icons.length} icon, ${e.seals.length} con dấu`) : tierUse(lang, l.tier)}
                         </p>
                       </div>
-                      <span className="shrink-0 text-[15px] font-semibold tabular-nums">{vnd(l.price)}</span>
+                      <span className="shrink-0 text-[15px] font-semibold tabular-nums">{priceIn(lang, l.price)}</span>
                       {e && (
                         <button type="button" onClick={() => cart.remove(e.id)} aria-label={t(`Take ${e.short} out`, `Bỏ ${e.short} khỏi giỏ`)}
                           className="ds-press -mr-2 inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground">
@@ -239,9 +243,12 @@ function Pay() {
             <div>
               <span className="text-[13.5px] font-semibold text-muted-foreground">{c.all ? t("One pack", "Một gói") : t(`${n} ${n === 1 ? "province" : "provinces"}`, `${n} tỉnh`)}</span>
               <div className="mt-1 flex items-baseline gap-2">
-                <span key={sum} className={`ds-b${n % 2} inline-block text-[40px] leading-none font-bold tracking-tight tabular-nums`}>{vnd(sum)}</span>
-                {lang === "en" && lines.length > 0 && <span className="text-[13px] text-muted-foreground">≈ US${lines.reduce((x, l) => x + (USD[l.tier.id] ?? 0), 0)}</span>}
+                <span key={sum.vnd} className={`ds-b${n % 2} inline-block text-[40px] leading-none font-bold tracking-tight tabular-nums`}>{priceIn(lang, sum)}</span>
+                {off > 0 && <s className="text-sm text-muted-foreground">{priceIn(lang, fullPrice(lines[0].tier))}</s>}
               </div>
+              {off > 0 && sale && <p className="mt-2 text-[13.5px] font-semibold">{t(`New Year price: ${off}% off until ${longDate(sale.to, lang)}.`, `Giá Năm mới: giảm ${off}% đến hết ${longDate(sale.to, lang)}.`)}</p>}
+              {/* A Vietnamese bank app sends đồng, whatever the language. */}
+              {lang !== "vi" && method === "qr" && lines.length > 0 && <p className="mt-2 text-[13px] text-muted-foreground">{t(`${vnd(sum.vnd)} by bank QR`, `${vnd(sum.vnd)} khi quét mã QR`)}</p>}
               <Nudge sum={sum} n={n} all={Boolean(c.all)} onPick={pickAll} />
             </div>
             <ul className="grid gap-1.5 text-[13.5px]">
@@ -288,16 +295,18 @@ function Pay() {
 }
 
 /** From three provinces up, a word on the tier for every province; only words, the buyer switches. */
-function Nudge({ sum, n, all, onPick }: { sum: number; n: number; all: boolean; onPick: (tier: string) => void }) {
+function Nudge({ sum, n, all, onPick }: { sum: Price; n: number; all: boolean; onPick: (tier: string) => void }) {
   const t = useT()
   const lang = useLang()
+  const sale = useSale()
   const commercial = TIERS.find((x) => x.id === "commercial")
   if (all || !commercial || n < 3) return null
-  const gap = commercial.price - sum
+  const whole = priceNow(commercial, sale)
+  const gap = gapOf(whole, sum)
   return (
     <p className="ds-fade mt-3 rounded-[14px] bg-well px-3.5 py-2.5 text-[13.5px] leading-relaxed">
-      {gap > 0 ? t(`${vnd(gap)} more is ${tierName(lang, commercial)}: every province, for work too. `, `Thêm ${vnd(gap)} là có gói ${tierName(lang, commercial)}: mọi tỉnh, dùng cả cho việc thương mại. `)
-        : t(`That is more than ${tierName(lang, commercial)} (${vnd(commercial.price)}), which has every province and allows work use. `, `Đã quá giá gói ${tierName(lang, commercial)} (${vnd(commercial.price)}): có mọi tỉnh và dùng được cho việc thương mại. `)}
+      {(lang === "vi" ? gap.vnd : gap.usd) > 0 ? t(`${priceIn(lang, gap)} more is ${tierName(lang, commercial)}: every province, for work too. `, `Thêm ${priceIn(lang, gap)} là có gói ${tierName(lang, commercial)}: mọi tỉnh, dùng cả cho việc thương mại. `)
+        : t(`That is more than ${tierName(lang, commercial)} (${priceIn(lang, whole)}), which has every province and allows work use. `, `Đã quá giá gói ${tierName(lang, commercial)} (${priceIn(lang, whole)}): có mọi tỉnh và dùng được cho việc thương mại. `)}
       <button type="button" onClick={() => onPick(commercial.id)} className="font-medium underline underline-offset-3">{t("Switch", "Đổi sang gói này")}</button>
     </p>
   )

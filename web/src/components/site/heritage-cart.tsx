@@ -4,9 +4,11 @@
 import { ArrowRightIcon, CheckIcon, PlusIcon } from "lucide-react"
 import { FOCUS, PILL, PILL_INK } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
-import { coverSrc, editionById, personalTier, TIERS, tierName, vnd } from "@/content/heritage"
+import { coverSrc, editionById, personalTier, priceNow, TIERS, tierName } from "@/content/heritage"
+import { priceIn } from "@/content/sponsor"
 import { owns, useLibrary } from "@/lib/account"
-import { cart, count, linesOf, total, useCart } from "@/lib/heritage-cart"
+import { cart, count, gapOf, linesOf, total, useCart } from "@/lib/heritage-cart"
+import { useSale } from "@/lib/heritage-sale"
 import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
@@ -15,6 +17,8 @@ const commercial = TIERS.find((x) => x.id === "commercial")
 /** Add a province to the cart, or take it out; says so when the cart holds every province already. */
 export function AddButton({ id, className }: { id: string; className?: string }) {
   const t = useT()
+  const lang = useLang()
+  const sale = useSale()
   const c = useCart()
   const lib = useLibrary()
   const inCart = c.editions.includes(id)
@@ -38,7 +42,7 @@ export function AddButton({ id, className }: { id: string; className?: string })
     <button type="button" onClick={() => cart.toggle(id)} aria-pressed={inCart}
       aria-label={inCart ? t(`Take ${name} out of the cart`, `Bỏ ${name} khỏi giỏ`) : t(`Add ${name} to the cart`, `Thêm ${name} vào giỏ`)}
       className={cn("ds-press", inCart ? cn("ds-pop", PILL) : PILL_INK, className)}>
-      {inCart ? <><CheckIcon className="size-4" aria-hidden="true" />{t("In the cart", "Trong giỏ")}</> : <><PlusIcon className="size-4" aria-hidden="true" />{vnd(personalTier.price)}</>}
+      {inCart ? <><CheckIcon className="size-4" aria-hidden="true" />{t("In the cart", "Trong giỏ")}</> : <><PlusIcon className="size-4" aria-hidden="true" />{priceIn(lang, priceNow(personalTier, sale))}</>}
     </button>
   )
 }
@@ -48,12 +52,14 @@ export function CartBar() {
   const t = useT()
   const lang = useLang()
   const c = useCart()
+  const sale = useSale()
   const n = count(c)
   if (!n) return null
-  const lines = linesOf(c)
+  const lines = linesOf(c, sale)
   const sum = total(lines)
   const all = c.all ? TIERS.find((x) => x.id === c.all) : null
-  const gap = commercial && !all ? commercial.price - sum : 0
+  const whole = commercial ? priceNow(commercial, sale) : sum
+  const gap = gapOf(whole, sum)
   return (
     <div className="ds-up pointer-events-none sticky bottom-4 z-30 px-4 print:hidden">
       <div className="pointer-events-auto mx-auto flex max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 rounded-[28px] bg-muted/90 py-2 pr-2 pl-4 shadow-[0_24px_50px_-20px_rgb(0_0_0/.6)] backdrop-blur-xl backdrop-saturate-150">
@@ -69,12 +75,12 @@ export function CartBar() {
           </p>
           <p className="text-[12.5px] text-muted-foreground">
             {all ? t("Every province, those still to come too.", "Mọi tỉnh, kể cả tỉnh ra sau.")
-              : commercial && gap <= 0 ? t(`More than ${tierName(lang, commercial)} (${vnd(commercial.price)}, every province, for work too).`, `Đã quá giá gói ${tierName(lang, commercial)} (${vnd(commercial.price)} cho mọi tỉnh, dùng cả cho việc thương mại).`)
-              : commercial && n >= 3 ? t(`${vnd(gap)} more is ${tierName(lang, commercial)}: every province, for work too.`, `Thêm ${vnd(gap)} là có gói ${tierName(lang, commercial)}: mọi tỉnh, dùng cả cho việc thương mại.`)
+              : commercial && (lang === "vi" ? gap.vnd : gap.usd) <= 0 ? t(`More than ${tierName(lang, commercial)} (${priceIn(lang, whole)}, every province, for work too).`, `Đã quá giá gói ${tierName(lang, commercial)} (${priceIn(lang, whole)} cho mọi tỉnh, dùng cả cho việc thương mại).`)
+              : commercial && n >= 3 ? t(`${priceIn(lang, gap)} more is ${tierName(lang, commercial)}: every province, for work too.`, `Thêm ${priceIn(lang, gap)} là có gói ${tierName(lang, commercial)}: mọi tỉnh, dùng cả cho việc thương mại.`)
               : t("One payment for the whole cart.", "Trả một lần cho cả giỏ.")}
           </p>
         </div>
-        <span key={sum} className={`ds-b${n % 2} inline-block text-[20px] font-bold tracking-tight tabular-nums`}>{vnd(sum)}</span>
+        <span key={sum.vnd} className={`ds-b${n % 2} inline-block text-[20px] font-bold tracking-tight tabular-nums`}>{priceIn(lang, sum)}</span>
         <SiteLink to="heritage/pay/" className={cn(PILL_INK, "ds-press ds-shine")}>
           {t("Cart and pay", "Xem giỏ và trả tiền")} <ArrowRightIcon className="size-4" aria-hidden="true" />
         </SiteLink>

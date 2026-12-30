@@ -10,7 +10,7 @@ import { useEffect, useState } from "react"
 import { CARD, PAGE, PILL_INK, PageTop, TRAY } from "@/components/site/page-kit"
 import { ALERT, BackPill, Steps } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
-import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
+import { PayMethodNote, PayMethodPicker, usePayMethod, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { usePromo } from "@/components/site/sponsor-card"
 import { useGifts } from "@/lib/gifts"
 import { Input } from "@/components/ui/input"
@@ -49,13 +49,13 @@ function Pay() {
   const [error, setError] = useState("")
   const buyerMessage = useBuyerMessage()
   const polar = usePolar("sponsor")
-  const [method, setMethod] = useState<PayMethod>("qr")
+  const [method, setMethod] = usePayMethod(polar)
 
   const done = (o: { code: string; token: string }) =>
     navigate({ to: href(lang, "sponsor/done/") as never, search: { code: o.code, t: o.token } as never })
   // The QR, the bank details and the wait for Rin's confirmation live on the order page.
   const toOrder = (o: { code: string; token: string }, pay?: PayMethod) =>
-    navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token, ...(pay === "polar" ? { pay } : {}) } as never, replace: true })
+    navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token, ...(pay ? { pay } : {}) } as never, replace: true })
 
   // Pick up an order from an earlier visit, and the code from ?promo= or the running offer. A link with
   // another code than that order's (a gift just opened) starts a new one instead.
@@ -87,7 +87,7 @@ function Pay() {
       saveOrder(o.code, o.token)
       // Without a checkout to go to, the order page has the button to try again, and the QR.
       if (method === "polar") await goToPolar(o.code, o.token).catch(() => toOrder(o, method))
-      else toOrder(o)
+      else toOrder(o, method)
     } catch (err) {
       const c = err instanceof ApiError ? err.code : "server"
       if (c === "name" || c === "email") setBadField(c)

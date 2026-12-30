@@ -7,6 +7,7 @@
 // that show those take them from @/content/heritage-detail.
 import pro from "@/generated/heritage.json"
 import settings from "./heritage-pay.json"
+import type { Price } from "./sponsor"
 import { type Lang, msg, tr } from "@/lib/i18n"
 
 export type Tier = { id: string; name: string; price: number }
@@ -24,6 +25,20 @@ export const ICON_COUNT = EDITIONS.reduce((n, e) => n + e.icons.length, 0)
 export const SEAL_COUNT = EDITIONS.reduce((n, e) => n + e.seals.length, 0)
 
 export const USD: Partial<Record<string, number>> = settings.usd
+
+/** An event where some tiers cost less for a few days (`sales` in heritage-pay.json; worker/heritage.js charges the same). */
+export type Sale = { id: string; from: string; to: string; prices: Partial<Record<string, Price>> }
+export const SALES = settings.sales as Sale[]
+/** The event running on `day` (YYYY-MM-DD, Vietnam time), or null. */
+export const saleOn = (day: string) => SALES.find((s) => s.from <= day && day <= s.to) ?? null
+/** What a tier costs outside any event, in both currencies. */
+export const fullPrice = (tier: Tier): Price => ({ vnd: tier.price, usd: USD[tier.id] ?? 0 })
+export const priceNow = (tier: Tier, sale: Sale | null): Price => sale?.prices[tier.id] ?? fullPrice(tier)
+/** Percent off a tier in an event, 0 for one that is not in it. */
+export const offOf = (tier: Tier, sale: Sale | null) => Math.round((1 - priceNow(tier, sale).vnd / tier.price) * 100)
+/** The dollar price of an order's line from the đồng price it was made at, an event's included (usdOf in worker/heritage.js). */
+export const usdPaid = (tier: string, vnd: number) => SALES.find((s) => s.prices[tier]?.vnd === vnd)?.prices[tier]?.usd ?? USD[tier]
+
 export const TIER_EN: Partial<Record<string, [name: string, use: string]>> = {
   personal: [msg("Personal"), msg("One province. Blogs, portfolios, school work, projects that sell nothing.")],
   commercial: [msg("Commercial"), msg("Every province, and those still to come. Apps, websites, ads, hotels, travel. The whole team.")],

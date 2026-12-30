@@ -26,7 +26,7 @@
 import pro from "../extra/pro/pro.json";
 import settings from "../web/src/content/heritage-pay.json";
 import { currentUser } from "./auth.js";
-import { BANK, NO_STORE, buyer, fail, json, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, visitorMeta } from "./orders.js";
+import { BANK, NO_STORE, buyer, fail, json, newCode, newOrderMail, newToken, now, qrUrl, same, sameSite, today, visitorMeta } from "./orders.js";
 
 export const HERITAGE_CODE = { prefix: settings.prefix, re: new RegExp(`${settings.prefix}\\s?(\\d{6})`, "i") };
 
@@ -36,6 +36,15 @@ export const packKey = (id) => `premium/heritage/release/vnlogos-pro-${id}-${EDI
 const TIERS = new Map(pro.tiers.filter((t) => t.price > 0).map((t) => [t.id, t]));
 /** Personal is sold one province at a time; every other tier is every province. */
 const ONE = "personal";
+/** What a tier costs on `day`: the running event's price (`sales` in heritage-pay.json), or its own. */
+const priceOn = (tier, day) =>
+  settings.sales.find((s) => s.from <= day && day <= s.to && s.prices[tier.id])?.prices[tier.id].vnd ?? tier.price;
+/**
+ * The dollar price of an order's line, from the đồng price it was made at: an event's when it is that
+ * one. So an order made during an event and paid after it is charged what it said, in either currency.
+ */
+export const usdOf = (line) =>
+  settings.sales.find((s) => s.prices[line.tier]?.vnd === line.price)?.prices[line.tier].usd ?? settings.usd[line.tier] ?? NaN;
 /** Which tier allows more: an every-province tier above Personal, Extended above Commercial. */
 const RANK = { personal: 1, commercial: 2, extended: 3 };
 
@@ -96,17 +105,17 @@ export const packsOf = (lines) =>
   lines.some((l) => l.tier !== ONE) ? [...EDITIONS.keys()] : [...new Set(lines.map((l) => l.edition))].filter((e) => EDITIONS.has(e));
 
 /** The cart a buyer sent, checked against what is on sale: `{ lines, tier, edition, amount }` or `{ error }`. */
-export function cartOf(body) {
+export function cartOf(body, day = today()) {
   const raw = Array.isArray(body.items) ? body.items : [{ tier: body.tier, edition: body.edition }];
   if (!raw.length || raw.length > EDITIONS.size) return { error: "items" };
   const lines = [];
   for (const it of raw) {
     const tier = TIERS.get(String(it?.tier || ""));
     if (!tier) return { error: "tier" };
-    if (tier.id !== ONE) { lines.push({ tier: tier.id, edition: null, price: tier.price }); continue; }
+    if (tier.id !== ONE) { lines.push({ tier: tier.id, edition: null, price: priceOn(tier, day) }); continue; }
     const edition = String(it.edition || "");
     if (!EDITIONS.has(edition)) return { error: "edition" };
-    if (!lines.some((l) => l.edition === edition)) lines.push({ tier: ONE, edition, price: tier.price });
+    if (!lines.some((l) => l.edition === edition)) lines.push({ tier: ONE, edition, price: priceOn(tier, day) });
   }
   if (lines.some((l) => l.tier !== ONE) && lines.length > 1) return { error: "mix" };
   return { lines, tier: lines[0].tier, edition: lines.length === 1 ? lines[0].edition : null, amount: lines.reduce((n, l) => n + l.price, 0) };

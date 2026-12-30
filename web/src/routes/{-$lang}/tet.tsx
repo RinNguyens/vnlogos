@@ -7,6 +7,9 @@ import type { ReactNode } from "react"
 import tet from "../../../../extra/pro/tet.json"
 import { CARD, FOCUS, NOTE, PAGE, PILL, PILL_INK, PILL_ON_TRAY, PageTop, SectionTop, TRAY } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
+import { TIERS as PACKS, offOf, priceNow } from "@/content/heritage"
+import { priceIn } from "@/content/sponsor"
+import { useSale } from "@/lib/heritage-sale"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
 import { useLang, useT, tFor, toLang } from "@/lib/i18n"
@@ -41,6 +44,11 @@ function Section({ id, eyebrow, title, lead, children }: { id: string; eyebrow: 
 }
 
 function Tet() {
+  // The bundle is Di sản's Commercial, at its price of the day.
+  const sale = useSale()
+  const pack = PACKS.find((x) => x.id === "commercial")
+  const off = pack ? offOf(pack, sale) : 0
+  const bundle = pack ? priceNow(pack, sale) : { vnd: tet.bundle.price, usd: tet.bundle.usd }
   const t = useT()
   const vi = useLang() === "vi"
 
@@ -152,7 +160,7 @@ function Tet() {
             <div key={tier.id} className={cn(CARD, "flex flex-col p-6 sm:p-7", tier.id === "commercial" && "bg-primary text-primary-foreground")}>
               <span className="text-[15px] font-semibold">{t(`Tết · ${tier.id === "personal" ? "Personal" : "Commercial"}`, `Tết · ${tier.name}`)}</span>
               <span className="mt-3 text-[34px] leading-none font-bold tracking-[-1px]">{vnd(tier.price)}</span>
-              {!vi && <span className="mt-1.5 text-[13px] opacity-70">US${tier.usd}</span>}
+              {!vi && <span className="mt-1.5 text-[13px] opacity-70">${tier.usd}</span>}
               <p className={cn("mt-3 flex-1 text-[15px] leading-6", tier.id === "commercial" ? "opacity-75" : "text-muted-foreground")}>{use[tier.id]}</p>
               {tier.checkout ? (
                 <a href={tier.checkout} className={cn(tier.id === "commercial" ? PILL_ON_TRAY : PILL_INK, "mt-6")}>
@@ -165,8 +173,8 @@ function Tet() {
           ))}
           <div className={cn(CARD, "flex flex-col p-6 sm:p-7")}>
             <span className="text-[15px] font-semibold">{t("Commercial · every province", "Thương mại · mọi vùng")}</span>
-            <span className="mt-3 text-[34px] leading-none font-bold tracking-[-1px]">{vnd(tet.bundle.price)}</span>
-            {!vi && <span className="mt-1.5 text-[13px] opacity-70">US${tet.bundle.usd}</span>}
+            <span className="mt-3 text-[34px] leading-none font-bold tracking-[-1px]">{vnd(bundle.vnd)}{off > 0 && <s className="ml-2 text-[15px] font-medium tracking-normal text-muted-foreground">{vnd(tet.bundle.price)}</s>}</span>
+            {!vi && <span className="mt-1.5 text-[13px] opacity-70">{priceIn("en", bundle)}</span>}
             <p className="mt-3 flex-1 text-[15px] leading-6 text-muted-foreground">
               {t("The Tết pack and the illustrated icons of all 31 provinces, with every pack still to come. For printing on goods you sell, such as gift boxes, see Extended.",
                 "Bộ Tết và icon minh hoạ của cả 31 tỉnh, thành, cùng mọi bộ ra sau. Muốn in lên hàng hoá để bán như hộp quà Tết, xem gói Mở rộng.")}

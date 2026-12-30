@@ -204,7 +204,7 @@ function RenewPanel({ k, st, ended, reload }: { k: Key; st: Status; ended: boole
           </p>
           <button type="button" disabled={busy} onClick={start} className={PILL_INK}>
             {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : <RefreshCwIcon className="size-4" aria-hidden="true" />}
-            {t(`Renew ${card.days} days · US$${card.usd} (${vnd(card.vnd)})`, `Gia hạn ${card.days} ngày · ${vnd(card.vnd)}`)}
+            {t(`Renew ${card.days} days · $${card.usd} (${vnd(card.vnd)})`, `Gia hạn ${card.days} ngày · ${vnd(card.vnd)}`)}
           </button>
         </div>
       )}

@@ -3,7 +3,8 @@
 // localStorage, the same on every tab (the storage event), until an order is made from it on
 // /heritage/pay/. worker/heritage.js checks it again and prices it; nothing here is trusted.
 import { useSyncExternalStore } from "react"
-import { TIERS, editionById, personalTier, type Tier } from "@/content/heritage"
+import { TIERS, editionById, personalTier, priceNow, type Sale, type Tier } from "@/content/heritage"
+import type { Price } from "@/content/sponsor"
 
 export type Cart = { all: string | null; editions: string[] }
 
@@ -73,16 +74,18 @@ export const cart = {
   clear: () => write(EMPTY),
 }
 
-export type Line = { tier: Tier; edition: string | null; price: number }
+export type Line = { tier: Tier; edition: string | null; price: Price }
 
-/** The cart as the lines of an order: what the page shows, and the items sent to the Worker. */
-export function linesOf(c: Cart): Line[] {
+/** The cart as the lines of an order, at the prices of the running event: what the page shows, and the items sent to the Worker. */
+export function linesOf(c: Cart, sale: Sale | null): Line[] {
   const all = c.all ? TIERS.find((t) => t.id === c.all) : null
-  if (all) return [{ tier: all, edition: null, price: all.price }]
+  if (all) return [{ tier: all, edition: null, price: priceNow(all, sale) }]
   if (!personalTier) return []
   const tier = personalTier
-  return c.editions.filter((e) => editionById.has(e)).map((e) => ({ tier, edition: e, price: tier.price }))
+  return c.editions.filter((e) => editionById.has(e)).map((e) => ({ tier, edition: e, price: priceNow(tier, sale) }))
 }
 
-export const total = (lines: Line[]) => lines.reduce((n, l) => n + l.price, 0)
+export const total = (lines: Line[]): Price => lines.reduce((n, l) => ({ vnd: n.vnd + l.price.vnd, usd: n.usd + l.price.usd }), { vnd: 0, usd: 0 })
+/** How much more `to` costs than `from`. */
+export const gapOf = (to: Price, from: Price): Price => ({ vnd: to.vnd - from.vnd, usd: to.usd - from.usd })
 export const count = (c: Cart) => (c.all ? 1 : c.editions.length)
