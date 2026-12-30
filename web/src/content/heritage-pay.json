@@ -1,5 +1,8 @@
 {
-  "_note": "Di sản packs paid by VietQR (/heritage/pay/), read by both the website and the Worker (worker/heritage.js). Prices and tiers stay in extra/pro/pro.json; this says how the transfer is recognised, and what each tier costs in US dollars (shown on the English pages, and charged by Polar to buyers who pay in dollars). `prefix` + 6 digits is the transfer note, told apart from VNL and VNV on /stats/orders/.",
+  "_note": "Di sản packs paid by VietQR (/heritage/pay/), read by both the website and the Worker (worker/heritage.js). Prices and tiers stay in extra/pro/pro.json; this says how the transfer is recognised, and what each tier costs in US dollars (shown on the English pages, and charged by Polar to buyers who pay in dollars). `prefix` + 6 digits is the transfer note, told apart from VNL and VNV on /stats/orders/. `sales` are the dated events where a tier costs less, from `from` to `to` (inclusive, Vietnam time): `prices` gives the event's price in both currencies for each tier in it, the others keep theirs. An order keeps the price it was made at, and its dollar price is found again from the đồng one, so two prices of a tier must differ in đồng, and a sale stays in this list after it ends.",
   "usd": { "personal": 3, "commercial": 14, "extended": 35 },
+  "sales": [
+    { "id": "new-year", "from": "2027-01-01", "to": "2027-01-07", "prices": { "commercial": { "vnd": 249000, "usd": 10 }, "extended": { "vnd": 635000, "usd": 25 } } }
+  ],
   "prefix": "VNH"
 }

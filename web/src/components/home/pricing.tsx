@@ -4,9 +4,11 @@
 import type { ReactNode } from "react"
 import { CheckIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
-import { EDITIONS, TIERS, USD, personalTier, tierName, tierUse, vnd, type Tier } from "@/content/heritage"
+import { EDITIONS, TIERS, fullPrice, offOf, personalTier, priceNow, tierName, tierUse, vnd, type Tier } from "@/content/heritage"
+import { priceIn } from "@/content/sponsor"
 import { ALL, flagCount, techCount } from "@/lib/data"
-import { LOCALE, useLang, useT, type T } from "@/lib/i18n"
+import { useSale } from "@/lib/heritage-sale"
+import { LOCALE, longDate, useLang, useT, type T } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { BTN, INK, num } from "./cta"
 import { Head, Part } from "./head"
@@ -70,12 +72,13 @@ const QUIET = "bg-card text-foreground hover:bg-accent"
 export function Pricing() {
   const t = useT()
   const lang = useLang()
+  const sale = useSale()
   const total = num(ALL + techCount + flagCount, LOCALE[lang])
   return (
     <Part id="pricing" aria-labelledby="pricing-title">
       <Head id="pricing-title" title={t("Pricing", "Bảng giá")} lead={t("The library is free. Only the Heritage set is paid, and you buy it once.", "Thư viện miễn phí. Chỉ bộ tranh Di sản là trả phí, mua một lần.")} />
       <div className="mt-9 grid gap-4 sm:grid-cols-2 md:mt-3 lg:grid-cols-4">
-        <Plan band={t("Open source", "Mã nguồn mở")} name={t("Library", "Thư viện")} sub={t("Every logo and line icon", "Mọi logo và line icon")} price={vnd(0)}
+        <Plan band={t("Open source", "Mã nguồn mở")} name={t("Library", "Thư viện")} sub={t("Every logo and line icon", "Mọi logo và line icon")} price={priceIn(lang, { vnd: 0, usd: 0 })}
           note={t("MIT license for the code and the data", "Giấy phép MIT cho mã nguồn và dữ liệu")}
           items={[
             t(`${total} logos and icons`, `${total} logo và icon`), t("React, Vue and Svelte components", "Component React, Vue và Svelte"),
@@ -86,13 +89,15 @@ export function Pricing() {
           cta={<SiteLink to="logos/" className={cn(CTA, INK)}>{t("Browse the library", "Xem thư viện")}</SiteLink>} />
         {TIERS.map((tier) => {
           const one = tier === personalTier
+          const price = priceNow(tier, sale)
+          const off = offOf(tier, sale)
           return (
             <Plan key={tier.id} name={`${t("Heritage", "Di sản")}, ${tierName(lang, tier).toLowerCase()}`}
               sub={one ? t("Full-colour drawings, province by province", "Tranh màu theo từng vùng")
                 : tier.id === "commercial" ? t("The whole set, for business", "Cả bộ, dùng để kinh doanh")
                 : tier.id === "extended" ? t("The whole set, for goods you sell", "Cả bộ, in lên hàng hoá để bán") : t("The whole set", "Cả bộ")}
-              price={vnd(tier.price)}
-              note={<>{one ? t("One province of your choice", "Một vùng tự chọn") : t("Every province, and those still to come", "Mọi vùng, cả các vùng ra sau")}{lang !== "vi" && USD[tier.id] ? ` · US$${USD[tier.id]}` : ""}</>}
+              price={<>{priceIn(lang, price)}{off > 0 && <s className="ml-2 text-[15px] font-medium tracking-normal text-muted-foreground">{priceIn(lang, fullPrice(tier))}</s>}</>}
+              note={<>{one ? t("One province of your choice", "Một vùng tự chọn") : t("Every province, and those still to come", "Mọi vùng, cả các vùng ra sau")}{lang !== "vi" && ` · ${vnd(price.vnd)}`}{off > 0 && sale && <span className="block font-semibold text-foreground">−{off}% · {t(`until ${longDate(sale.to, lang)}`, `đến hết ${longDate(sale.to, lang)}`)}</span>}</>}
               items={inside(t, tier)} who={tierUse(lang, tier)}
               cta={<SiteLink to={one ? "heritage/#provinces" : "heritage/#packs"} className={cn(CTA, QUIET)}>{one ? t("Pick a province", "Chọn tỉnh") : t("Get the whole set", "Lấy cả bộ")}</SiteLink>} />
           )

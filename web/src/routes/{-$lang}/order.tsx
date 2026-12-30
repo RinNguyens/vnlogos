@@ -20,7 +20,7 @@ import { claimOrder, useMe } from "@/lib/account"
 import { PayMethodPicker, usePayMethod, type PayMethod } from "@/components/site/pay-method"
 import { VietQrBox } from "@/components/site/vietqr-box"
 import { COMMISSION } from "@/content/commission"
-import { TIERS, USD, coverSrc, editionById, tierName, tierUse, vnd } from "@/content/heritage"
+import { TIERS, coverSrc, editionById, fullPrice, tierName, tierUse, usdPaid, vnd } from "@/content/heritage"
 import { OFFER, SPONSOR, priceIn } from "@/content/sponsor"
 import { copyText } from "@/lib/actions"
 import { REPO } from "@/lib/data"
@@ -181,12 +181,15 @@ function describe(o: OrderView, k: Key, t: T, lang: Lang): Item {
     const edition = items.length === 1 ? provinces[0] : undefined
     const tn = tier ? tierName(lang, tier) : h.tier
     const many = provinces.length > 1
+    // Made during an event: the price before it, and what the event took off.
+    const full = items.length === 1 && tier && o.amount < tier.price ? fullPrice(tier) : undefined
     return {
       title: edition ? <span lang="vi">{edition.name}</span> : many ? t(`${provinces.length} provinces`, `${provinces.length} tỉnh, thành`) : t("Every province", "Mọi tỉnh, thành"),
       subtitle: t(`Heritage pack · ${tn}`, `Bộ Di sản · gói ${tn}`),
       image: provinces[0] ? coverSrc(provinces[0]) : undefined,
       back: [edition ? `heritage/${edition.id}/` : "heritage/#provinces", t("Heritage", "Di sản")],
-      usd: (USD[h.tier] ?? 0) * Math.max(1, provinces.length) || undefined,
+      usd: items.reduce((n, i) => n + (usdPaid(i.tier, i.price) ?? 0), 0) || undefined,
+      full, extra: full && [t("New Year price", "Giá Năm mới"), null],
       lines: [
         ...(many ? [[t("Provinces", "Các tỉnh"), (
           <ul key="p" lang="vi" className="grid gap-1">

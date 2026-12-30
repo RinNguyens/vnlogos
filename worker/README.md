@@ -442,6 +442,11 @@ webhook (`order.paid`) or by the order page the buyer comes back to, whichever i
 does not add up (wrong amount, unknown order, paid twice) is mailed to the owner and confirms nothing.
 Refunds are made on Polar by hand.
 
+A Di sản event (`sales` in `web/src/content/heritage-pay.json`) lowers some tiers for a few days, on
+Vietnam's clock, on the site and here alike. An order keeps the đồng price it was made at, and its
+dollar price is found again from that one (`usdOf` in `heritage.js`), so keep an ended event in the
+list and never give a tier two prices with the same đồng figure.
+
 Each kind opens on its own, once `POLAR_TOKEN` and its product id are set; until then its Polar option
 shows as "Chưa mở". Both are open since 26/12/2026. To close one, delete its product secret; the other
 keeps working: `npx wrangler@4 secret delete POLAR_PRODUCT_SPONSOR`. Read Polar's
