@@ -44390,6 +44390,18 @@
       ]
     },
     {
+      "name": "zipline",
+      "type": "registry:component",
+      "title": "Zipline logo",
+      "description": "Zipline (devops) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/zipline.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "zkpass",
       "type": "registry:component",
       "title": "zkPass logo",
