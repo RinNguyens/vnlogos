@@ -215,15 +215,19 @@ export function GroupsTray({ title, aside, tools, children, className }: { title
 
 /** The side padding of a library page: the header's own, so the brand stands over the trays and the last tile under the header's last button. */
 export const LIB_PAD = "px-4 max-[359px]:px-3 sm:px-6 2xl:px-12"
+/** For a row inside the page that runs to the window's edges: the padding taken back, then given to the row. */
+export const LIB_PAD_BLEED = cn(LIB_PAD, "-mx-4 max-[359px]:-mx-3 sm:-mx-6 2xl:-mx-12")
 
 /**
  * The page: the search row first (`title` is the page's h1, small, in the corner the side column
  * leaves; `bar` the search and its switches, in line with the tiles), then the two columns: the
  * trays on the left (above, on a narrow screen), the tiles on the right, and `foot` under the tiles.
+ * `pinned` is a row over all of it that can stay under the header while the page scrolls.
  */
-export function LibraryShell({ title, bar, side, children, className, sideLabel }: { title: ReactNode; bar: ReactNode; side: ReactNode; children: ReactNode; className?: string; sideLabel: string }) {
+export function LibraryShell({ title, pinned, bar, side, children, className, sideLabel }: { title: ReactNode; pinned?: ReactNode; bar: ReactNode; side: ReactNode; children: ReactNode; className?: string; sideLabel: string }) {
   return (
     <div className={cn(LIB_PAD, "pt-3.5 pb-12 md:pb-16", className)}>
+      {pinned}
       <div className="flex flex-wrap items-center gap-y-3">
         <h1 className="min-w-0 text-[13.5px] leading-[18px] font-semibold text-balance max-[860px]:basis-full min-[861px]:flex-[0_0_232px] min-[861px]:pr-8">{title}</h1>
         {bar}
