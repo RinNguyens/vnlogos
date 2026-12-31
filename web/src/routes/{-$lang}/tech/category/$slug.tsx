@@ -17,7 +17,8 @@ import { REPO, SITE } from "@/lib/data"
 import { toLang, duo, tFor, useLang, useT, type Lang, type Duo } from "@/lib/i18n"
 import { breadcrumbLd, seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
-import { techCatCount, techCatHref, techCatName, techCats, techs } from "@/lib/tech"
+import { techCatCount, techCatName, techCats, techs } from "@/lib/tech"
+import { techCatHref } from "@/lib/tech-file"
 
 /** Fewer logos than this: the page is noindex and out of the sitemap (scripts/web-assets.mjs). */
 const THIN = 3
@@ -62,7 +63,8 @@ function words(lang: Lang, slug: string, name: string, list: Item[]) {
 
 export const Route = createFileRoute("/{-$lang}/tech/category/$slug")({
   // The tech data is imported here, not at the top: the loader and head stay in the main bundle,
-  // which every page loads, and the group reaches the head through the loader's data.
+  // which every page loads, and the group reaches the head through the loader's data. For the same
+  // reason the head's techCatHref comes from @/lib/tech-file, which doesn't carry the list.
   loader: async ({ params }) => {
     const data = await import("@/lib/tech")
     if (!data.techCats.some((c) => c.slug === params.slug)) throw notFound()
