@@ -97,7 +97,7 @@ export function HowToUse({ add, cdn, panes = [], id = "", className, printed, co
           </button>
         ))}
       </div>
-      <Terminal title={cur.command ? "zsh" : cur.file ?? ""} bare={compact} ended={!compact} className={compact ? "h-[172px] flex-none" : "max-md:h-[222px] max-md:flex-none"}
+      <Terminal title={cur.command ? "zsh" : cur.file ?? ""} bare={compact} className={compact ? "h-[172px] flex-none" : "max-md:h-[222px] max-md:flex-none"}
         code={code} kind={cur.command ? "shell" : cur.link ? "url" : cur.kind ?? "markup"} out={cur.run ? printed : undefined} drop={<CopyDrop on={copied} art={art} below={!compact} />}
         side={(cur.run || cur.install || compact) && (
           <span className="flex items-center gap-1">
