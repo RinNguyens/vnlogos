@@ -52,7 +52,7 @@ function Mcp() {
         ))}
       </div>
       {/* The window keeps its height, so nothing below moves from tab to tab. */}
-      <Terminal title={cur.file} code={cur.code} kind={cur.kind} out={cur.out} drop={<CopyDrop on={copied} art={{ src: cur.tech ? techUrl({ id: cur.tech }) : "/assets/favicon.svg" }} below />} className="max-md:h-[222px] max-md:flex-none" />
+      <Terminal title={cur.file} code={cur.code} kind={cur.kind} out={cur.out} ended drop={<CopyDrop on={copied} art={{ src: cur.tech ? techUrl({ id: cur.tech }) : "/assets/favicon.svg" }} below />} className="max-md:h-[222px] max-md:flex-none" />
       <div className="px-2 pb-2">
         <CopyLabel key={open} label={cur.kind === "shell" ? t("Copy the command", "Chép lệnh") : t("Copy the code", "Chép mã")} className="h-11 w-full" onCopied={mark}
           onCopy={() => copyText(cur.code, "", t("Couldn't copy. Select the text instead.", "Không chép được. Hãy bôi đen để chép."), ["copy-code", "mcp"])} />
