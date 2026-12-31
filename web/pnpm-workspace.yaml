@@ -6,7 +6,8 @@ allowBuilds:
   unrs-resolver: true
   msw: false
 
-# Patched versions of two packages that only the shadcn CLI and ESLint pull in (pnpm audit).
+# Patched versions of packages that only the build tools, the shadcn CLI and ESLint pull in (pnpm audit).
 overrides:
   cross-spawn@<7.1.1: ^7.1.1
+  js-yaml@>=4.0.0 <4.3.3: ^4.3.3
   minimatch@>=11.0.6 <11.0.10: ^11.0.10
