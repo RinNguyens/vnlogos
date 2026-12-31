@@ -81,12 +81,16 @@
 .why-turn + .why-turn { opacity: 0; }
 .why-turn.is-line { flex-direction: column; gap: 12px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--muted-foreground); }
 .why-turn svg { display: block; width: 100px; height: 100px; color: var(--foreground); stroke-width: 1.2; }
-.why-type { display: inline-block; overflow: hidden; vertical-align: bottom; width: 25ch; }
-.why-code b { font-weight: inherit; }
+.why-flags { display: grid; height: 100%; grid-template-columns: repeat(7, minmax(0, 56px)); place-content: center; gap: 14px 16px; padding-inline: 14px; }
+.why-flag { position: relative; aspect-ratio: 4 / 3; }
+.why-flag img { position: absolute; inset: 0; width: auto; height: 100%; margin-inline: auto; border-radius: 4px; }
+.why-flag .is-round { border-radius: 50%; }
+.why-flag img + img { opacity: 0; }
 @media (width < 40rem) {
   .why-banks { padding-inline: 10px; } .why-bank { gap: 9px; } .why-bank > img:first-child { width: 28px; height: 28px; } .why-word { width: 96px; }
   .why-techs { grid-template-columns: repeat(4, 28px); gap: 10px; }
   .why-turn { gap: 10px; } .why-turn > img { width: 74px; height: 74px; } .why-turn > .why-seal { width: 62px; height: 62px; }
+  .why-flags { gap: 14px 9px; padding-inline: 12px; } .why-flag img { border-radius: 3px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .why[data-live] .why-row { animation: why-run 48s linear infinite; }
@@ -96,21 +100,18 @@
   .why[data-live] .why-turn { animation: why-turn 12s calc(var(--k) * 3s - .5s) infinite backwards; }
   .why[data-live] .why-seal { animation: lgd-spin 24s linear infinite reverse; }
   .why[data-live] .why-turn svg * { stroke-dasharray: 1; animation: why-draw 12s calc(var(--k) * 3s - .5s) infinite backwards; }
-  .why[data-live] .why-type { animation: why-type 11s steps(25) infinite; }
-  .why[data-live] .why-code > [style] { animation: why-line-1 11s infinite; }
-  .why[data-live] .why-code > [style*="--k:2"] { animation-name: why-line-2; }
-  .why[data-live] .why-code > [style*="--k:3"] { animation-name: why-line-3; }
+  .why[data-live] .why-flag img { animation: why-flag 12s calc(var(--k) * .09s + var(--i, 0s)) infinite backwards; }
+  .why[data-live] .why-flag img:nth-child(1) { animation-name: why-flag-1; }
+  .why[data-live] .why-flag img:nth-child(3) { --i: 4s; }
   .why[data-live="rest"], .why[data-live="rest"] * { animation-play-state: paused !important; }
 }
 @keyframes why-run { to { transform: translateX(-50%); } }
 @keyframes why-roll { to { transform: translateY(-50%); } }
 @keyframes why-tint { 0%, 38%, 100% { filter: grayscale(1) opacity(.55); } 52%, 88% { filter: none; } }
 @keyframes why-turn { 0% { opacity: 0; } 3%, 23% { opacity: 1; } 26%, 100% { opacity: 0; } }
+@keyframes why-flag { 0%, 30% { opacity: 0; scale: .8; } 33.3%, 63.3% { opacity: 1; scale: 1; } 66.6%, 100% { opacity: 0; scale: .8; } }
+@keyframes why-flag-1 { 0%, 30% { opacity: 1; scale: 1; } 33.3%, 96.7% { opacity: 0; scale: .8; } 100% { opacity: 1; scale: 1; } }
 @keyframes why-draw { 0%, 1% { stroke-dashoffset: 1; } 13%, 100% { stroke-dashoffset: 0; } }
-@keyframes why-type { 0%, 3% { width: 0; } 21%, 100% { width: 25ch; } }
-@keyframes why-line-1 { 0%, 26% { visibility: hidden; } 27%, 100% { visibility: visible; } }
-@keyframes why-line-2 { 0%, 34% { visibility: hidden; } 35%, 100% { visibility: visible; } }
-@keyframes why-line-3 { 0%, 50% { visibility: hidden; } 51%, 100% { visibility: visible; } }
 
 /* A white card that is a link lifts a little under the pointer. */
 .hp-card { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s; }

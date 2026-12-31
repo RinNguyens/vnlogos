@@ -1,5 +1,5 @@
 // "Why vnlogos": six trays, each acting out its own reason. Brands run past, banks roll by, tech logos
-// go from grey to colour, a dish comes with its seal, a line icon draws itself and a terminal types.
+// go from grey to colour, a dish comes with its seal, a line icon draws itself and flags change shape.
 // Everything moves by CSS (styles/home.css, .why) and only while the section is on screen; before
 // that, without scripts and under reduced motion the trays stand still, complete.
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react"
@@ -7,7 +7,8 @@ import bridge from "../../../../logos/lines/chua-cau-hoi-an.svg?raw"
 import dragon from "../../../../logos/lines/cau-rong-da-nang.svg?raw"
 import market from "../../../../logos/lines/cho-ben-thanh.svg?raw"
 import pavilion from "../../../../logos/lines/khue-van-cac.svg?raw"
-import { bankById, brands as allBrands, banks, dishes as allDishes, lineCount, provinceCount, techCount } from "@/lib/data"
+import { bankById, brands as allBrands, banks, dishes as allDishes, flagCount, lineCount, provinceCount, techCount } from "@/lib/data"
+import { FLAG_EDGE, flagFile, type FlagVariant } from "@/lib/flag-file"
 import { LOCALE, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 import { num } from "./cta"
@@ -23,6 +24,9 @@ const LINES = [pavilion, dragon, bridge, market].map((svg) => ({
   name: svg.match(/<title>(.*?)<\/title>/)?.[1] ?? "",
   art: svg.replace(/<title>.*?<\/title>/, "").replace(/ role="img" aria-label="[^"]*"/, "").replace(/<(path|circle|ellipse|rect|line|polyline|polygon) /g, '<$1 pathLength="1" '),
 }))
+/** The flags by code, three rows of seven; all of them small files in every shape. */
+const FLAGS = [["vn", "us", "jp", "fr", "in", "za", "kr"], ["gb", "de", "br", "th", "ca", "se", "ng"], ["it", "au", "ke", "ch", "gr", "jm", "sg"]]
+const SHAPES: FlagVariant[] = ["icon", "square", "round"]
 const at = (k: number) => ({ "--k": k }) as CSSProperties
 
 /** Three rows of brands running past, the middle one the other way; each is drawn twice, so it has no seam. */
@@ -62,21 +66,16 @@ const Lines = () => LINES.map((l, i) => (
   </div>
 ))
 
-const Term = () => (
-  <div className="term h-full font-mono text-[13px] leading-[22px]">
-    <div className="term-bar flex h-[34px] items-center gap-[7px] px-3.5 text-xs">
-      {["#ff5f57", "#febc2e", "#28c840"].map((c) => <i key={c} className="size-2.5 rounded-full" style={{ background: c }} />)}
-      <span className="ml-1.5">my-app · zsh</span>
+/** Three rows of flags, one in each shape (4:3, square, round). Row by row they pass to the next shape, from the left. */
+const Flags = () => (
+  <div className="why-flags">{FLAGS.map((row, r) => row.map((code, c) => (
+    <div key={code} className="why-flag" style={at(c)}>
+      {SHAPES.map((_, i) => {
+        const v = SHAPES[(r + i) % 3]
+        return <img key={v} src={flagFile({ code }, v)} alt="" width={v === "icon" ? 56 : 42} height={42} loading="lazy" decoding="async" className={cn(`is-${v}`, FLAG_EDGE)} />
+      })}
     </div>
-    <div className="why-code px-4 py-3 whitespace-nowrap">
-      <div><b className="term-g">➜ </b><b className="term-d">my-app </b><span className="why-type">npx vnlogos add highlands</span></div>
-      <div style={at(1)}><b className="term-g">✓ </b>components/logos/highlands.tsx</div>
-      <div style={at(2)} className="max-sm:hidden"><b className="term-k">import</b>{" { HighlandsLogo } "}<b className="term-k">from</b><b className="term-s">{' "@/components/logos/highlands"'}</b></div>
-      <div style={at(3)}><b className="term-g">➜ </b><b className="term-d">my-app </b>claude mcp add vnlogos<span className="max-sm:hidden"> -- npx -y vnlogos mcp</span></div>
-      <div style={at(3)}>Added stdio MCP server <b className="term-g">vnlogos</b></div>
-      <div style={at(3)}><b className="term-g">➜ </b><b className="term-d">my-app </b><span className="term-cur" /></div>
-    </div>
-  </div>
+  )))}</div>
 )
 
 export function Why({ picks }: { picks: Picks }) {
@@ -99,8 +98,8 @@ export function Why({ picks }: { picks: Picks }) {
       t("A clear icon and a round seal with its name and hometown.", "Một icon nền trong và một con dấu ghi tên, ghi quê.")],
     [false, <Lines />, t(`${n(lineCount)} line icons`, `${n(lineCount)} line icon`),
       t(`Temples, bridges, markets and craft villages of ${provinceCount} provinces.`, `Đền chùa, cây cầu, khu chợ, làng nghề của ${provinceCount} tỉnh thành.`)],
-    [true, <Term />, t("CLI and MCP", "CLI và MCP"),
-      t("Add a logo from the terminal, or let your coding agent do it for you.", "Thêm logo từ terminal, hoặc để coding agent của bạn làm hộ.")],
+    [true, <Flags />, t(`${n(flagCount)} country flags`, `${n(flagCount)} quốc kỳ`),
+      t("Each in 4:3, square and round, for country pickers and phone fields.", "Mỗi lá có bản 4:3, vuông và tròn, sẵn cho ô chọn nước và ô số điện thoại.")],
   ]
   return (
     <Part aria-labelledby="why-title" gap="pt-11 md:pt-[132px]">

@@ -40,14 +40,14 @@ function scan(code: string, kind: Kind): Line[] {
 }
 
 const PROMPT: Bit[] = [["g", "➜ "], ["d", "my-app "]]
-/** Each command after the prompt (a # line is a note), what they print, and the prompt again. */
+/** Each command after the prompt (a # line is a note), then what they print. */
 function shell(code: string, out: Line[]): Line[] {
   const lines = code.split("\n").map((line): Line => {
     if (!line || line.startsWith("#")) return line ? [["q", line]] : []
     const [first, ...rest] = line.split(" ")
     return [...PROMPT, ["f", first], ["o", ` ${rest.join(" ")}`]]
   })
-  return [...lines, ...out, ...(out.length ? [[] as Line] : []), [...PROMPT, ["cur", " "]]]
+  return [...lines, ...out]
 }
 
 /** What `npx vnlogos add <id>` prints: the file it wrote and the line that imports it. */
@@ -77,7 +77,7 @@ export function Terminal({ title, side, className, code, kind, wrap, out = [], b
           {lines.map((line, i) => (
             <span key={i} className={wrap ? "block min-h-5" : "flex min-h-5"}>
               {wrap ? null : sh ? <span className="w-4 flex-none" /> : <span className="term-no w-10 flex-none pr-3.5 text-right select-none" aria-hidden="true">{i + 1}</span>}
-              <span>{line.map(([c, text], k) => <span key={k} className={`term-${c}`} aria-hidden={c === "cur" || undefined}>{text}</span>)}</span>
+              <span>{line.map(([c, text], k) => <span key={k} className={`term-${c}`}>{text}</span>)}</span>
             </span>
           ))}
         </code>
