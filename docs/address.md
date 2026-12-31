@@ -41,7 +41,7 @@ npx shadcn@latest add RinNguyens/vnlogos/address-picker
 
 The list is Cục Thống kê's Danh mục đơn vị hành chính (`DanhMucPhuongXa`, as of 12/12/2026, so it has the 2026 changes such as Quảng Ninh, Bắc Ninh and Đồng Nai becoming cities). `node scripts/address-import.mjs <file> --as-of <date>` rebuilds `data/wards.json` from a new copy, and refuses a list that doesn't add up (the request is at the top of that script).
 
-No npm on a Haravan, Sapo or WordPress shop? The same lists answer over HTTP, CORS open, no key (60 calls a minute per address; the `/api/match` keys get 1,200), every answer dated with `asOf`:
+No npm on a Haravan, Sapo or WordPress shop? The same lists answer over HTTP, CORS open, no key (60 calls a minute per address; 1,200 with an API key), every answer dated with `asOf`:
 
 ```bash
 curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79&limit=10"   # wards by name, accents optional

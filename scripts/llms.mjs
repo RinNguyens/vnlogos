@@ -65,7 +65,6 @@ Worth knowing before answering about vnlogos or writing code with it:
 
 - Ids are lower case, without accents: \`phuc-long\`, \`bun-bo-hue\`, \`khue-van-cac\`. Banks go by their short code: \`vcb\` (Vietcombank), \`tcb\` (Techcombank), \`mbb\` (MB). Tech logos share the id space, so the Go language is \`golang\`: \`go\` is the GO! supermarket.
 - Quickest way into a project: \`npx vnlogos add vcb highlands pho-bo\` writes one React, Vue or Svelte component per logo, with the file inside it. \`npm install vnlogos\` gives the data, the files and the components (\`vnlogos/react\`, \`vnlogos/vue\`, \`vnlogos/svelte\`). \`npx vnlogos list <query>\` finds an id.
-- \`matchBrand("POS GS25 HCM")\` returns GS25: it turns a card-statement line into the brand behind it. Over HTTP too, CORS open, no key: ${site}api/match?q=POS%20GS25%20HCM
 - \`vnlogos/vietqr\` writes and reads VietQR bank-transfer codes; \`vnlogos/address\` has Vietnam's ${address.provinces.length} provinces and ${n(address.wards.length)} wards (two levels since 1 July 2025, dated ${address.asOf.wards}), and a province → ward picker.
 - Country flags have \`flag-\` and the ISO code as their id: \`flag-vn\`, \`flag-us\`, \`flag-gb-eng\`. In the package \`getFlag("vn")\` and \`<FlagIcon flag="vn" />\` take the code alone; each flag is 4:3, square and round.
 - License: MIT for the code, the data, the dishes and the line icons, which vnlogos makes with AI. The flag drawings come from thesvg.org (flag-icons, circle-flags and Wikimedia Commons), under the licences in THIRD_PARTY_NOTICES.md. Bank, brand and tech logos are trademarks of their owners, there to identify them; vnlogos is not affiliated with any of them.
@@ -80,13 +79,13 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [npm package](https://www.npmjs.com/package/vnlogos): \`npm install vnlogos\`, ESM, CommonJS and TypeScript types, Node 18+
 - [Python package](https://pypi.org/project/vnlogos/): \`pip install vnlogos\`, the catalogue and every file, offline
 - [Swift and Android](https://github.com/RinNguyens/vnlogos/blob/main/native/README.md): SwiftUI and Jetpack Compose components
-- [Building for Vietnam](${site}vietnam/): payment logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the ${address.provinces.length} provinces, matching statements to brands
+- [Building for Vietnam](${site}vietnam/): payment logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the ${address.provinces.length} provinces
 ${guides.map((g) => `- [${g.title.en}](${site}guides/${g.id}/): ${g.description.en}`).join("\n")}
 - [Changes](${site}changes/): what each release added, redrew, renamed or removed ([Atom feed](${site}changes.xml)); \`npx vnlogos@latest check\` finds the outdated files in a project
 
 ## For AI agents
 
-- [MCP server](https://github.com/RinNguyens/vnlogos/blob/main/docs/agents.md#mcp-server): \`claude mcp add vnlogos -- npx -y vnlogos mcp\`; tools \`search\`, \`info\`, \`add\` and \`match\`, local over stdio, offline
+- [MCP server](https://github.com/RinNguyens/vnlogos/blob/main/docs/agents.md#mcp-server): \`claude mcp add vnlogos -- npx -y vnlogos mcp\`; tools \`search\`, \`info\` and \`add\`, local over stdio, offline
 - [Agent Skill](https://github.com/RinNguyens/vnlogos/blob/main/skills/vnlogos/SKILL.md): \`npx skills add RinNguyens/vnlogos\`; tells a coding agent how to find an id and add a logo
 - [Drawing skills](${site}skills/): vn-icon, vn-logo and vn-motion, for agents that draw Vietnamese icons, logos and motion
 - [Full catalogue](${site}llms-full.txt): every logo and icon with its id and page
@@ -97,7 +96,6 @@ ${guides.map((g) => `- [${g.title.en}](${site}guides/${g.id}/): ${g.description.
 - Files: \`${site}logos/<kind>/<file>\`, or pinned on jsDelivr: \`https://cdn.jsdelivr.net/npm/vnlogos@${version}/logos/brands/gs25.png\`
 - shadcn/ui: \`npx shadcn@latest add RinNguyens/vnlogos/vcb\`, one registry item per logo, plus \`address-picker\`
 - Iconify: \`vnlogos/iconify\`, every line icon as one set, prefix \`vnlogos-lines\`
-- [Match API](${site}docs/#match-api): \`${site}api/match?q=…\`, up to 50 statement lines a call
 - [Address API](${site}docs/#address-api): \`${site}api/address?q=ben%20thanh\`, provinces and wards
 
 ## Browse

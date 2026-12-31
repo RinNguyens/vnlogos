@@ -1,7 +1,6 @@
 package com.vnlogos
 
 import java.io.File
-import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
@@ -13,7 +12,7 @@ import org.junit.Test
 class CatalogTest {
   private val native = File("../..").canonicalFile
   private val catalog = Catalog.parse(File(native, "assets/vnlogos.json").readText())
-  private val fixtures = JSONObject(File(native, "fixtures/match.json").readText())
+  private val fixtures = JSONObject(File(native, "fixtures/tokens.json").readText())
 
   @Test fun catalog() {
     assertEquals(fixtures.getString("version"), catalog.version)
@@ -41,19 +40,6 @@ class CatalogTest {
       val want = pair.getJSONArray(1).let { a -> List(a.length()) { a.getString(it) } }
       assertEquals(pair.getString(0), want, Catalog.tokens(pair.getString(0)))
     }
-  }
-
-  @Test fun matchBrandMatchesJavaScript() {
-    val cases: JSONArray = fixtures.getJSONArray("match")
-    assertTrue(cases.length() > 500)
-    val wrong = (0 until cases.length()).mapNotNull { i ->
-      val pair = cases.getJSONArray(i)
-      val text = pair.getString(0)
-      val want = if (pair.isNull(1)) null else pair.getString(1)
-      val got = catalog.matchBrand(text)?.id
-      if (got != want) "$text: $got ≠ $want" else null
-    }
-    assertEquals(emptyList<String>(), wrong)
   }
 
   @Test fun everyFileIsThere() {

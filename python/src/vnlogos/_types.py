@@ -26,7 +26,6 @@ class Verified(_VerifiedOptional):
 
 
 class _BrandOptional(TypedDict, total=False):
-    notWith: list[str]
     website: str
     verified: Verified
     wordmark: LogoFile

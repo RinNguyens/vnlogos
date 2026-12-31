@@ -1205,11 +1205,6 @@
       "thien long group",
       "tap doan thien long"
     ],
-    "notWith": [
-      "bat bo",
-      "mobile",
-      "vng"
-    ],
     "category": "Electronics & retail",
     "website": "https://thienlong.vn/"
   },
@@ -1254,10 +1249,6 @@
     "background": "#FF8300",
     "foreground": "#FFFFFF",
     "aliases": [],
-    "notWith": [
-      "news",
-      "media"
-    ],
     "category": "Pharmacy & beauty",
     "website": "https://guardian.com.vn/"
   },
@@ -1657,10 +1648,6 @@
     "foreground": "#FFFFFF",
     "aliases": [
       "prime group"
-    ],
-    "notWith": [
-      "amazon",
-      "video"
     ],
     "category": "Building materials",
     "website": "https://www.prime.vn/"
@@ -5647,12 +5634,7 @@
     "foreground": "#8B27EB",
     "aliases": [],
     "category": "Securities",
-    "website": "https://vps.com.vn/",
-    "notWith": [
-      "server",
-      "hosting",
-      "cloud"
-    ]
+    "website": "https://vps.com.vn/"
   },
   {
     "id": "vndirect",
@@ -6722,10 +6704,6 @@
     "aliases": [],
     "category": "Fashion",
     "global": true,
-    "notWith": [
-      "sinh to",
-      "nuoc ep"
-    ],
     "website": "https://shop.mango.com/"
   },
   {
@@ -6795,10 +6773,6 @@
     "aliases": [],
     "category": "Jewelry",
     "global": true,
-    "notWith": [
-      "radio",
-      "music"
-    ],
     "website": "https://pandora.net/"
   },
   {
@@ -7051,11 +7025,6 @@
     ],
     "category": "Cars & motorbikes",
     "global": true,
-    "notWith": [
-      "truck",
-      "trucks",
-      "bus"
-    ],
     "website": "https://www.volvocars.com/vn/"
   },
   {
@@ -7146,9 +7115,6 @@
     "aliases": [],
     "category": "Electronics & appliances",
     "global": true,
-    "notWith": [
-      "city"
-    ],
     "website": "https://www.vivo.com/vn"
   },
   {
@@ -7360,10 +7326,6 @@
     "aliases": [],
     "category": "Fuel & travel",
     "global": true,
-    "notWith": [
-      "nbd",
-      "bank"
-    ],
     "website": "https://www.emirates.com/"
   },
   {
@@ -7529,9 +7491,6 @@
     ],
     "category": "Fuel & travel",
     "global": true,
-    "notWith": [
-      "paris"
-    ],
     "website": "https://www.hilton.com/"
   },
   {
@@ -7574,11 +7533,6 @@
     ],
     "category": "Entertainment",
     "global": true,
-    "notWith": [
-      "store",
-      "resort",
-      "world"
-    ],
     "website": "https://www.disneyplus.com/"
   },
   {
@@ -7729,10 +7683,6 @@
     "aliases": [],
     "category": "E-commerce",
     "global": true,
-    "notWith": [
-      "cafe",
-      "coffee"
-    ],
     "website": "https://www.amazon.com/"
   },
   {
@@ -7853,13 +7803,6 @@
     "aliases": [],
     "category": "Social & ads",
     "global": true,
-    "notWith": [
-      "hot",
-      "sky",
-      "air",
-      "on",
-      "time"
-    ],
     "website": "https://line.me/"
   },
   {
@@ -8676,33 +8619,7 @@
     ],
     "category": "Cars & motorbikes",
     "global": true,
-    "website": "https://www.mini.com/",
-    "notWith": [
-      "mart",
-      "market",
-      "store",
-      "shop",
-      "sieu thi",
-      "tap hoa",
-      "cua hang",
-      "can ho",
-      "chung cu",
-      "khach san",
-      "nha nghi",
-      "hotel",
-      "homestay",
-      "game",
-      "gym",
-      "cafe",
-      "ca phe",
-      "spa",
-      "bar",
-      "bida",
-      "karaoke",
-      "quan",
-      "tiem",
-      "san bong"
-    ]
+    "website": "https://www.mini.com/"
   },
   {
     "id": "renault",
@@ -9443,11 +9360,7 @@
     "aliases": [],
     "category": "Jewelry",
     "global": true,
-    "website": "https://www.omegawatches.com/",
-    "notWith": [
-      "omega 3",
-      "dau ca"
-    ]
+    "website": "https://www.omegawatches.com/"
   },
   {
     "id": "bata",
@@ -9493,11 +9406,7 @@
     "aliases": [],
     "category": "Delivery & logistics",
     "global": true,
-    "website": "https://www.ups.com/",
-    "notWith": [
-      "bo luu dien",
-      "luu dien"
-    ]
+    "website": "https://www.ups.com/"
   },
   {
     "id": "dpd",

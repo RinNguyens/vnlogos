@@ -159,7 +159,6 @@
     "test:lixi": "node scripts/build.mjs && node --test scripts/test-lixi.mjs",
     "test:check": "node scripts/build.mjs && node --test scripts/test-logo-print.mjs scripts/test-logo-ground.mjs",
     "test:svg": "node --test scripts/test-svg-file.mjs",
-    "test:wrapped": "node --test scripts/test-wrapped.mjs",
     "readme": "node scripts/build.mjs && node scripts/readme.mjs",
     "changes": "node scripts/changes.mjs",
     "native": "node scripts/build.mjs && node scripts/native.mjs",

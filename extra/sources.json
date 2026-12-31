@@ -3,10 +3,6 @@
     "id": "coteccons",
     "name": "Coteccons",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://www.coteccons.vn/media/0tja4kod/202606_profile-coteccons_vie.pdf",
@@ -21,10 +17,6 @@
     "id": "hoa-binh",
     "name": "Hòa Bình",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hbcg.vn/",
@@ -39,10 +31,6 @@
     "id": "ricons",
     "name": "Ricons",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://www.ricons.vn/wp-content/uploads/2025/04/Ricons.svg",
@@ -57,10 +45,6 @@
     "id": "newtecons",
     "name": "Newtecons",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://newtecons.vn/wp-content/uploads/2026/11/newtecons-logo.svg",
@@ -75,10 +59,6 @@
     "id": "delta-group",
     "name": "Delta Group",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://deltagroup.vn/wp-content/uploads/2020/06/tr4-1.png",
@@ -93,10 +73,6 @@
     "id": "central-cons",
     "name": "Central Cons",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.centralcons.vn/wp-content/uploads/2026/03/logo-web.png",
@@ -111,10 +87,6 @@
     "id": "vinaconex",
     "name": "Vinaconex",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://vinaconex.com.vn/themes/vinaconex/images/logo.svg",
@@ -129,10 +101,6 @@
     "id": "fecon",
     "name": "FECON",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://commons.wikimedia.org/wiki/File:Logo_Fecon.png",
@@ -147,10 +115,6 @@
     "id": "licogi",
     "name": "Licogi",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://licogi.vn/img/logo2.png",
@@ -165,10 +129,6 @@
     "id": "hung-thinh-incons",
     "name": "Hưng Thịnh Incons",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hungthinhincons.com.vn/images/logo.png?v=2",
@@ -183,10 +143,6 @@
     "id": "unicons",
     "name": "Unicons",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://unicons.vn/wp-content/uploads/2024/01/logo-unicons-clr.svg",
@@ -201,10 +157,6 @@
     "id": "phuc-hung-holdings",
     "name": "Phục Hưng Holdings",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://phuchung.com.vn/upload/logo/logo.svg",
@@ -219,10 +171,6 @@
     "id": "cc1",
     "name": "CC1",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.cc1.vn/wp-content/uploads/2025/01/Rebranding_CC1-17-45-1.png",
@@ -237,10 +185,6 @@
     "id": "song-da",
     "name": "Sông Đà",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "not_found",
     "notes": "Only a tiny 267x28 header PNG, with an emblem about 28px tall. The annual reports (2024/2025) are B/W scans. The emblem is too detailed to redraw faithfully."
   },
@@ -248,10 +192,6 @@
     "id": "an-phong",
     "name": "An Phong",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.anphong.vn/assets/front/images/logo.png",
@@ -266,10 +206,6 @@
     "id": "searefico",
     "name": "Searefico",
     "group": "Nhà thầu xây dựng",
-    "mccs": [
-      "1520",
-      "1771"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://searefico.com/wp-content/uploads/2026/04/2025-ANNUAL-REPORT-SEAREFICO.pdf",
@@ -284,10 +220,6 @@
     "id": "hoa-phat",
     "name": "Hòa Phát",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/05/bao-cao-thuong-nien-nam-2025.pdf",
@@ -302,10 +234,6 @@
     "id": "hoa-sen",
     "name": "Hoa Sen",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://ongthephoasen.vn/wp-content/uploads/2024/04/Group-1.svg",
@@ -320,10 +248,6 @@
     "id": "vicem",
     "name": "Vicem",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://vicem.vn/modules/frontend/themes/vicem/images/favicon/favicon.svg",
@@ -338,10 +262,6 @@
     "id": "viglacera",
     "name": "Viglacera",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "not_found",
     "notes": "No vector found. The site shows only a white PNG (50-year anniversary version); Commons has only Viglacera.png; the logo in the 2025 annual report PDF is raster; the cdn returns 403 for .svg guesses."
   },
@@ -349,10 +269,6 @@
     "id": "dong-tam",
     "name": "Đồng Tâm",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://dongtam.com.vn/",
@@ -367,10 +283,6 @@
     "id": "prime",
     "name": "Prime",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "not_found",
     "notes": "prime.vn and www.prime.vn sit behind a Cloudflare challenge page (403), which was not bypassed. No Commons file."
   },
@@ -378,10 +290,6 @@
     "id": "insee",
     "name": "INSEE",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://investor.siamcitycement.com/themes/default/assets/static/images/default/logo/logo.svg",
@@ -396,10 +304,6 @@
     "id": "toto",
     "name": "TOTO",
     "group": "Vật liệu xây dựng",
-    "mccs": [
-      "5211",
-      "5039"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:TOTO_logo.svg",
@@ -414,9 +318,6 @@
     "id": "vtn-architects",
     "name": "VTN Architects",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vtnarchitects.net/images/config/logo_1626670038_1628752944.png",
@@ -431,9 +332,6 @@
     "id": "mia-design-studio",
     "name": "MIA Design Studio",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://images.squarespace-cdn.com/content/v1/66b08470e26ef907871b7944/1722844362559-J9POC3L6CLRQHMX6D7MJ/MIA+LOGO.png",
@@ -448,9 +346,6 @@
     "id": "a21studio",
     "name": "a21studio",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://a21studio.com.vn/wp-content/uploads/2019/10/logo-e1571086172355.png",
@@ -465,9 +360,6 @@
     "id": "kientruc-o",
     "name": "Kientruc O",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://kientruco.com/upload/hinhanh/logokientrucoduan.png",
@@ -482,9 +374,6 @@
     "id": "t3-architecture",
     "name": "T3 Architecture",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.t3architects.com/wp-content/uploads/2018/02/t3logo_architects.png",
@@ -499,9 +388,6 @@
     "id": "1-1-2-architects",
     "name": "1+1>2 Architects",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "not_found",
     "notes": "No 1plus1greaterthan2 domain. The firm's site hoangthuchao.vn shows a white PNG text logo 'HOANG THUC HAO ARCHITECTS' (not a '1+1>2' mark). No vector; not redrawable faithfully."
   },
@@ -509,9 +395,6 @@
     "id": "h-p-architects",
     "name": "H&P Architects",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hpa.vn/wp-content/themes/hpa/images/logo.jpg",
@@ -526,9 +409,6 @@
     "id": "tropical-space",
     "name": "Tropical Space",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tropicalspaceil.com/upload/hinhanh/logo-1702.jpg",
@@ -543,9 +423,6 @@
     "id": "g8a-architecture",
     "name": "G8A Architecture",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://g8a-architects.com/wp-content/themes/G8A/dist/images/1.svg",
@@ -560,9 +437,6 @@
     "id": "ho-khue-architects",
     "name": "Ho Khue Architects",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "not_found",
     "notes": "DOUBTFUL: hokhuearchitects.com header logo is a 90x126 PNG reading 'ALPES Green Design & Build', not a Ho Khue mark. No vector; left out."
   },
@@ -570,9 +444,6 @@
     "id": "sanuki-daisuke",
     "name": "Sanuki Daisuke",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "not_found",
     "notes": "s-d-a.jp is an unrelated firm (Suzuki Design Associates); sanukidaisuke.com does not resolve; ArchDaily lists sanukiar.com which is a 'Coming Soon' page. No logo found."
   },
@@ -580,9 +451,6 @@
     "id": "archetype-vietnam",
     "name": "Archetype Vietnam",
     "group": "Kiến trúc & thiết kế",
-    "mccs": [
-      "8911"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://www.archetype-group.com/wp-content/uploads/2022/08/Archetype-Group-Logo.svg",
@@ -597,10 +465,6 @@
     "id": "nha-xinh",
     "name": "Nhà Xinh",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://nhaxinh.com/wp-content/uploads/2025/07/logo-NX-web.png",
@@ -615,10 +479,6 @@
     "id": "jysk",
     "name": "JYSK",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://jysk.vn/static/version1788941208/frontend/JYSK/default/vi_VN/images/logo.svg",
@@ -633,10 +493,6 @@
     "id": "an-cuong",
     "name": "An Cường",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://ancuong.com/template/images/logo.svg",
@@ -651,10 +507,6 @@
     "id": "index-living-mall",
     "name": "Index Living Mall",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://investor.indexlivingmall.com/themes/default/assets/static/images/default/logo-ilm.svg",
@@ -669,10 +521,6 @@
     "id": "baya",
     "name": "BAYA",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://baya.vn/wp-content/uploads/2026/04/logo-2-1024x724.png",
@@ -687,10 +535,6 @@
     "id": "kohler",
     "name": "Kohler",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Kohler_logo.svg",
@@ -705,10 +549,6 @@
     "id": "hafele",
     "name": "Hafele",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://cdn.worldvectorlogo.com/logos/hafele.svg",
@@ -723,10 +563,6 @@
     "id": "malloca",
     "name": "Malloca",
     "group": "Nội thất",
-    "mccs": [
-      "5712",
-      "5719"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://bizweb.dktcdn.net/100/567/847/themes/1041000/assets/logo.svg",
@@ -741,10 +577,6 @@
     "id": "samsung",
     "name": "Samsung",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Samsung_wordmark.svg",
@@ -759,10 +591,6 @@
     "id": "lg",
     "name": "LG",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://www.lg.com/content/dam/lge/common/logo/logo-lg-100-44.svg",
@@ -777,10 +605,6 @@
     "id": "sony",
     "name": "Sony",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Sony_logo.svg",
@@ -795,10 +619,6 @@
     "id": "panasonic",
     "name": "Panasonic",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Panasonic_logo_(Blue).svg",
@@ -813,10 +633,6 @@
     "id": "toshiba",
     "name": "Toshiba",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Toshiba_logo.svg",
@@ -831,10 +647,6 @@
     "id": "sharp",
     "name": "Sharp",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Sharp_logo.svg",
@@ -849,10 +661,6 @@
     "id": "hitachi",
     "name": "Hitachi",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Hitachi_logo.svg",
@@ -867,10 +675,6 @@
     "id": "daikin",
     "name": "Daikin",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:DAIKIN_logo.svg",
@@ -885,10 +689,6 @@
     "id": "electrolux",
     "name": "Electrolux",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Electrolux_2015.svg",
@@ -903,10 +703,6 @@
     "id": "philips",
     "name": "Philips",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Philips_logo_new.svg",
@@ -921,10 +717,6 @@
     "id": "xiaomi",
     "name": "Xiaomi",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Xiaomi_logo_(2021-).svg",
@@ -939,10 +731,6 @@
     "id": "apple",
     "name": "Apple",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
@@ -957,10 +745,6 @@
     "id": "sunhouse",
     "name": "Sunhouse",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://sunhouse.com.vn/pic/banner/logo.png",
@@ -975,10 +759,6 @@
     "id": "kangaroo",
     "name": "Kangaroo",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://kangaroo.vn/",
@@ -993,10 +773,6 @@
     "id": "dien-quang",
     "name": "Điện Quang",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://theme.hstatic.net/1000253446/1001267922/14/logo.png",
@@ -1011,10 +787,6 @@
     "id": "rang-dong",
     "name": "Rạng Đông",
     "group": "Điện tử & gia dụng",
-    "mccs": [
-      "5722",
-      "5732"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://rangdong.com.vn/themes/rangdong/images/logonew.png",
@@ -1029,10 +801,6 @@
     "id": "dell",
     "name": "Dell",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Dell_logo_2021.svg",
@@ -1047,10 +815,6 @@
     "id": "hp",
     "name": "HP",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg",
@@ -1065,10 +829,6 @@
     "id": "lenovo",
     "name": "Lenovo",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Lenovo_logo_2015.svg",
@@ -1083,10 +843,6 @@
     "id": "asus",
     "name": "ASUS",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:ASUS_Logo-neu.svg",
@@ -1101,10 +857,6 @@
     "id": "acer",
     "name": "Acer",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Acer_2011.svg",
@@ -1119,10 +871,6 @@
     "id": "bkav",
     "name": "BKAV",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://www.bkav.com/Bkav2021Theme/imageTheme/logo.svg",
@@ -1137,10 +885,6 @@
     "id": "canon",
     "name": "Canon",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Canon_logo.svg",
@@ -1155,10 +899,6 @@
     "id": "logitech",
     "name": "Logitech",
     "group": "Máy tính & thiết bị",
-    "mccs": [
-      "5732",
-      "5045"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Logitech_logo.svg",
@@ -1173,9 +913,6 @@
     "id": "nguyen-kim",
     "name": "Nguyễn Kim",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://cdn.nguyenkimmall.com/images/logo_webnk1.svg",
@@ -1190,9 +927,6 @@
     "id": "mediamart",
     "name": "MediaMart",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://mediamart.vn/css/images/logo.png",
@@ -1207,9 +941,6 @@
     "id": "pico",
     "name": "Pico",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://cdn.pico.vn/2025/07/02/175142513475598173946.svg",
@@ -1224,9 +955,6 @@
     "id": "dien-may-hc",
     "name": "Điện Máy HC",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hc.com.vn/ords/r/website/888/files/static/v6368/logo_yellow_144.png",
@@ -1241,9 +969,6 @@
     "id": "hoang-ha-mobile",
     "name": "Hoàng Hà Mobile",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://hoanghamobile.com/Assets/img/logo.svg",
@@ -1258,9 +983,6 @@
     "id": "di-dong-viet",
     "name": "Di Động Việt",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://didongviet.vn/logo.svg",
@@ -1275,9 +997,6 @@
     "id": "phong-vu",
     "name": "Phong Vũ",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://shopfront-cdn.tekoapis.com/static/phongvu/logo-full.svg",
@@ -1292,9 +1011,6 @@
     "id": "gearvn",
     "name": "GearVN",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://gearvn.com/assets/images/logo-gearvn-color.svg",
@@ -1309,10 +1025,6 @@
     "id": "viettel",
     "name": "Viettel",
     "group": "Viễn thông",
-    "mccs": [
-      "4814",
-      "4899"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Viettel_Group_en_logo.svg",
@@ -1327,10 +1039,6 @@
     "id": "vnpt",
     "name": "VNPT",
     "group": "Viễn thông",
-    "mccs": [
-      "4814",
-      "4899"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://en.wikipedia.org/wiki/File:Logo_of_VNPT.svg",
@@ -1345,10 +1053,6 @@
     "id": "mobifone",
     "name": "MobiFone",
     "group": "Viễn thông",
-    "mccs": [
-      "4814",
-      "4899"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:MobiFone_logo.svg",
@@ -1363,10 +1067,6 @@
     "id": "fpt-telecom",
     "name": "FPT Telecom",
     "group": "Viễn thông",
-    "mccs": [
-      "4814",
-      "4899"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://fpt.vn/_next/static/media/logo-ftel.06605224.svg",
@@ -1381,10 +1081,6 @@
     "id": "vnpay",
     "name": "VNPAY",
     "group": "Ví điện tử",
-    "mccs": [
-      "6540",
-      "4829"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://1889324617.cloud.edgevnpay.vn/assets/images/logo-icon/logo-primary.svg",
@@ -1399,9 +1095,6 @@
     "id": "hust",
     "name": "Đại học Bách khoa Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hust.edu.vn/uploads/sys/logobk-pc-1.png",
@@ -1416,9 +1109,6 @@
     "id": "ftu",
     "name": "Đại học Ngoại thương",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://ftu.edu.vn/images/stories/joomlart/logo.png",
@@ -1433,9 +1123,6 @@
     "id": "vnu",
     "name": "Đại học Quốc gia Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cdnportal.vnu.edu.vn/data/0/images/2025/03/06/upload_1/logo-vnu.svg?w=auto&amp;dpi=150&amp;quality=100&amp;mode=crop&amp;anchor=topcenter",
@@ -1450,9 +1137,6 @@
     "id": "vnu-uet",
     "name": "Trường Đại học Công nghệ (ĐHQGHN)",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://2679558515.e.cdneverest.net/uet.edu.vn/2026/01/Logo1.png",
@@ -1467,9 +1151,6 @@
     "id": "vnu-ump",
     "name": "Trường Đại học Y Dược (ĐHQGHN)",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://ump.vnu.edu.vn/images/logo-wide.png",
@@ -1484,9 +1165,6 @@
     "id": "vnu-vju",
     "name": "Trường Đại học Việt Nhật (ĐHQGHN)",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vju.ac.vn/wp-content/uploads/2023/07/logo-footer.svg",
@@ -1501,9 +1179,6 @@
     "id": "vnu-sis",
     "name": "Trường Khoa học liên ngành và Nghệ thuật (ĐHQGHN)",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://sis.vnu.edu.vn/img/VNU-SIS-logo.png",
@@ -1518,9 +1193,6 @@
     "id": "utc",
     "name": "Đại học Giao thông Vận tải",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://utc.edu.vn/assets/flatsome/images/logo.svg",
@@ -1535,9 +1207,6 @@
     "id": "hou",
     "name": "Đại học Mở Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/9/95/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_M%E1%BB%9F_H%C3%A0_N%E1%BB%99i.png",
@@ -1552,9 +1221,6 @@
     "id": "uad",
     "name": "Đại học Mỹ thuật Công nghiệp",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/2/21/Dai-hoc-my-thuat-cong-nghiep.png",
@@ -1569,9 +1235,6 @@
     "id": "hnue",
     "name": "Đại học Sư phạm Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/1/1e/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_H%C3%A0_N%E1%BB%99i.png",
@@ -1586,9 +1249,6 @@
     "id": "hupes",
     "name": "Đại học Sư phạm Thể dục Thể thao Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hupes.edu.vn/upload/img/logo/logo_moi.jpg",
@@ -1603,9 +1263,6 @@
     "id": "tmu",
     "name": "Đại học Thương mại",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tmu.edu.vn/template_dhtm_v2/images/common/logo_image.svg",
@@ -1620,9 +1277,6 @@
     "id": "haui",
     "name": "Đại học Công nghiệp Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.haui.edu.vn/dnn/web/haui/assets/images/logo-ngang.svg?v=1.2",
@@ -1637,9 +1291,6 @@
     "id": "naem",
     "name": "Học viện Quản lý giáo dục",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://naem.edu.vn/uploads/files/2026/Logo/369.png",
@@ -1654,9 +1305,6 @@
     "id": "vnam",
     "name": "Học viện Âm nhạc Quốc gia Việt Nam",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vnam.edu.vn/assets/img/vnam-logo.png",
@@ -1671,9 +1319,6 @@
     "id": "huc",
     "name": "Đại học Văn hóa Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://huc.edu.vn/img/logo/logohuc.png",
@@ -1688,9 +1333,6 @@
     "id": "skda",
     "name": "Đại học Sân khấu – Điện ảnh Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://skda.edu.vn",
@@ -1705,9 +1347,6 @@
     "id": "viu",
     "name": "Đại học Công nghiệp Việt – Hung",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://viu.edu.vn/media/XrayXMjDbzu62ldU1rHdDH66infa-zGGZjFzt_UWdfMMbnsONPkZLC3vZg_YedLO.jpg",
@@ -1722,9 +1361,6 @@
     "id": "uneti",
     "name": "Đại học Kinh tế – Kỹ thuật Công nghiệp",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://uneti.edu.vn/wp-content/uploads/2025/06/Logo-nen-trang-1.webp",
@@ -1739,9 +1375,6 @@
     "id": "epu",
     "name": "Đại học Điện lực",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/f/f5/EPUlogo.png",
@@ -1756,9 +1389,6 @@
     "id": "vaa",
     "name": "Học viện Hàng không Việt Nam",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/61/VAA_Logo.png",
@@ -1773,9 +1403,6 @@
     "id": "apd",
     "name": "Học viện Chính sách và Phát triển",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://apd.edu.vn/img/logo1.png",
@@ -1790,9 +1417,6 @@
     "id": "tlu",
     "name": "Đại học Thủy lợi",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cms.tlu.edu.vn/wp-content/uploads/2026/10/Logo-Truong-1.webp",
@@ -1807,9 +1431,6 @@
     "id": "hunre",
     "name": "Đại học Tài nguyên và Môi trường Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hunre.edu.vn/media/data/logo-hunre.png",
@@ -1824,9 +1445,6 @@
     "id": "hvnh",
     "name": "Học viện Ngân hàng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/d/d1/Ph%C3%B9_hi%E1%BB%87u_H%E1%BB%8Dc_vi%E1%BB%87n_Ng%C3%A2n_h%C3%A0ng.png",
@@ -1841,9 +1459,6 @@
     "id": "usth",
     "name": "Trường Đại học Khoa học và Công nghệ Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://usth.edu.vn/wp-content/uploads/2021/11/logo-number.jpg",
@@ -1858,9 +1473,6 @@
     "id": "ajc",
     "name": "Học viện Báo chí và Tuyên truyền",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/c/cd/Logo_b%C3%A1o_ch%C3%AD.jpg",
@@ -1875,9 +1487,6 @@
     "id": "ptit",
     "name": "Học viện Công nghệ Bưu chính Viễn thông",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://ptit.edu.vn/wp-content/uploads/2024/05/logo-ptit-1.svg",
@@ -1892,9 +1501,6 @@
     "id": "dav",
     "name": "Học viện Ngoại giao",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://static.dav.edu.vn/App_themes/images/logo.png?v=0.0.2",
@@ -1909,9 +1515,6 @@
     "id": "hlu",
     "name": "Trường Đại học Luật Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hlu.edu.vn/Content/Site/images/logo.png",
@@ -1926,9 +1529,6 @@
     "id": "hnmu",
     "name": "Trường Đại học Thủ đô Hà Nội",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hnmu.edu.vn/sites/default/files/logo/logo_nen-trong_2.png",
@@ -1943,9 +1543,6 @@
     "id": "utt",
     "name": "Trường Đại học Công nghệ Giao thông Vận tải",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/d/d1/LogoUttSmall.jpg?utm_source=vi.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
@@ -1960,9 +1557,6 @@
     "id": "cmcu",
     "name": "Trường Đại học CMC",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cmcu.edu.vn/wp-content/uploads/2024/03/logo-CMC-Uni-xanh-ngang-400x71.png",
@@ -1977,9 +1571,6 @@
     "id": "ntu",
     "name": "Trường Đại học Nguyễn Trãi",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://daihocnguyentrai.edu.vn/wp-content/uploads/2024/03/logo.png",
@@ -1994,9 +1585,6 @@
     "id": "tdu",
     "name": "Trường Đại học Thành Đô",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://thanhdo.edu.vn/wp-content/uploads/2026/10/Logo-Thanh-Do-University-chu-xanh-768x256.png",
@@ -2011,9 +1599,6 @@
     "id": "thanglong",
     "name": "Trường Đại học Thăng Long",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/a/ad/LogoTLU.jpg",
@@ -2028,9 +1613,6 @@
     "id": "vinuni",
     "name": "Trường Đại học VinUni",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/4/4b/Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_VinUni_logo.png",
@@ -2045,9 +1627,6 @@
     "id": "hpu2",
     "name": "Trường Đại học Sư phạm Hà Nội 2",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/d/d1/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_H%C3%A0_N%E1%BB%99i_2.png",
@@ -2062,9 +1641,6 @@
     "id": "hvcnm",
     "name": "Học viện Kỹ thuật Mật mã",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/7/77/KMA_logo.png",
@@ -2079,9 +1655,6 @@
     "id": "naue",
     "name": "Trường Đại học Kinh tế Nghệ An",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://naue.edu.vn/Images/new_layout/logo_dhktna_2022.png",
@@ -2096,9 +1669,6 @@
     "id": "vui",
     "name": "Trường Đại học Công nghiệp Việt Trì",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vui.edu.vn/img/vui_logo.svg",
@@ -2113,9 +1683,6 @@
     "id": "tbump",
     "name": "Trường Đại học Y Dược Thái Bình",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tbump.edu.vn/uploads/logo_1.png",
@@ -2130,9 +1697,6 @@
     "id": "hyute",
     "name": "Trường Đại học Công nghệ Kỹ thuật Hưng Yên",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/2/23/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_K%E1%BB%B9_thu%E1%BA%ADt_H%C6%B0ng_Y%C3%AAn.svg",
@@ -2147,9 +1711,6 @@
     "id": "nute",
     "name": "Trường Đại học Sư phạm Kỹ thuật Nam Định",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://nute.edu.vn/uploads/logos/NUTE_LOGO.png",
@@ -2164,9 +1725,6 @@
     "id": "thanhdong",
     "name": "Trường Đại học Thành Đông",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://media.thanhdong.edu.vn/Media\\2_TH1087\\FolderFunc\\202607\\Images/logo-header-truong-tdu-20260706090159-e.png",
@@ -2181,9 +1739,6 @@
     "id": "uhl",
     "name": "Trường Đại học Hạ Long",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://uhl.edu.vn/Content/assets/images/header/logo_halong.jpg",
@@ -2198,9 +1753,6 @@
     "id": "ictu",
     "name": "Trường Đại học Công nghệ Thông tin và Truyền thông (ĐH Thái Nguyên)",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://ictu.edu.vn/wp-content/uploads/2025/05/logo.png",
@@ -2215,9 +1767,6 @@
     "id": "tnut",
     "name": "Trường Đại học Kỹ thuật Công nghiệp (ĐH Thái Nguyên)",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tnut.edu.vn/img/logo.png",
@@ -2232,9 +1781,6 @@
     "id": "tump",
     "name": "Trường Đại học Y Dược (ĐH Thái Nguyên)",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tump.edu.vn/public/img/logo_new.png",
@@ -2249,9 +1795,6 @@
     "id": "hdiu",
     "name": "Trường Đại học Đông Đô",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Logo_Dong_Do.png",
@@ -2266,9 +1809,6 @@
     "id": "hpuq",
     "name": "Trường Đại học Quản lý và Công nghệ Hải Phòng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/1/12/Logo-hpu-mau-xanh-nen-trang.webp",
@@ -2283,9 +1823,6 @@
     "id": "hue-university",
     "name": "Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/e/e8/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2300,9 +1837,6 @@
     "id": "husc",
     "name": "Trường Đại học Khoa học, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/3/33/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Khoa_h%E1%BB%8Dc%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2317,9 +1851,6 @@
     "id": "hce",
     "name": "Trường Đại học Kinh tế, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/a/af/Bi%E1%BB%83u_tr%C6%B0ng_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_H%E1%BB%8Dc_Kinh_T%E1%BA%BF_Hu%E1%BA%BF_n%C4%83m_2025_%C4%91%C6%B0%E1%BB%A3c_d%C3%B9ng_%C4%91%E1%BA%BFn_nay.jpg",
@@ -2334,9 +1865,6 @@
     "id": "hul",
     "name": "Trường Đại học Luật, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/0/04/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Lu%E1%BA%ADt%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2351,9 +1879,6 @@
     "id": "hua",
     "name": "Trường Đại học Nghệ thuật, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/1/18/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Ngh%E1%BB%87_thu%E1%BA%ADt%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2368,9 +1893,6 @@
     "id": "hucfl",
     "name": "Trường Đại học Ngoại ngữ, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/5/55/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Ngo%E1%BA%A1i_ng%E1%BB%AF%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2385,9 +1907,6 @@
     "id": "huaf",
     "name": "Trường Đại học Nông Lâm, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Hue_University_of_Agriculture_and_Forestry.png",
@@ -2402,9 +1921,6 @@
     "id": "huce",
     "name": "Trường Đại học Sư phạm, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/c/c9/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2419,9 +1935,6 @@
     "id": "hume",
     "name": "Trường Đại học Y Dược, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/4/42/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2436,9 +1949,6 @@
     "id": "huht",
     "name": "Trường Du lịch, Đại học Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/c/ca/Logo_Tr%C6%B0%E1%BB%9Dng_Du_l%E1%BB%8Bch%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Hu%E1%BA%BF.svg",
@@ -2453,9 +1963,6 @@
     "id": "udn",
     "name": "Đại học Đà Nẵng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/f/f4/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
@@ -2470,9 +1977,6 @@
     "id": "dut",
     "name": "Trường Đại học Bách khoa, Đại học Đà Nẵng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/7/72/Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_B%C3%A1ch_khoa%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
@@ -2487,9 +1991,6 @@
     "id": "dnufl",
     "name": "Trường Đại học Ngoại ngữ, Đại học Đà Nẵng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/3/3a/Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Ngo%E1%BA%A1i_ng%E1%BB%AF%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
@@ -2504,9 +2005,6 @@
     "id": "dnute",
     "name": "Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/5/5b/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_S%C6%B0_ph%E1%BA%A1m_K%E1%BB%B9_thu%E1%BA%ADt%2C_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_%C4%90%C3%A0_N%E1%BA%B5ng.svg",
@@ -2521,9 +2019,6 @@
     "id": "vku",
     "name": "Trường Đại học Công nghệ Thông tin và Truyền thông Việt – Hàn",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vku.udn.vn/wp-content/uploads/2023/08/Logo.svg",
@@ -2538,9 +2033,6 @@
     "id": "dumtp",
     "name": "Trường Đại học Kỹ thuật Y Dược Đà Nẵng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/8/89/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_K%E1%BB%B9_thu%E1%BA%ADt_Y_-_D%C6%B0%E1%BB%A3c_%C4%90%C3%A0_N%E1%BA%B5ng.jpg",
@@ -2555,9 +2047,6 @@
     "id": "dsu",
     "name": "Trường Đại học Thể dục Thể thao Đà Nẵng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Th%E1%BB%83_d%E1%BB%A5c_Th%E1%BB%83_thao_%C4%90%C3%A0_N%E1%BA%B5ng.png",
@@ -2572,9 +2061,6 @@
     "id": "dtu",
     "name": "Đại học Duy Tân",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/1/12/Logo_dtu_footer.png",
@@ -2589,9 +2075,6 @@
     "id": "adu",
     "name": "Trường Đại học Kiến trúc Đà Nẵng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/64/Logo_dhktdn.png",
@@ -2606,9 +2089,6 @@
     "id": "pxu",
     "name": "Trường Đại học Phú Xuân",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/8/80/Logo_PXU_%C4%91%E1%BB%8F_-_navy.png",
@@ -2623,9 +2103,6 @@
     "id": "pyu",
     "name": "Trường Đại học Phú Yên",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://pyu.edu.vn/Resources/Images/Subdomain/HomePage/logo/logo%20(1).png",
@@ -2640,9 +2117,6 @@
     "id": "muce",
     "name": "Trường Đại học Xây dựng Miền Trung",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://muce.edu.vn/Content/img/logo/logo.png",
@@ -2657,9 +2131,6 @@
     "id": "hue-academy-of-music",
     "name": "Học viện Âm nhạc Huế",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/6/6c/Logo_hoc_vien_am_nhac_Hue.png",
@@ -2674,9 +2145,6 @@
     "id": "vnuhcm",
     "name": "Đại học Quốc gia Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vnuhcm.edu.vn/res/logo.png",
@@ -2691,9 +2159,6 @@
     "id": "hcmut",
     "name": "Trường Đại học Bách khoa, ĐHQG-HCM",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hcmut.edu.vn",
@@ -2708,9 +2173,6 @@
     "id": "hcmus",
     "name": "Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hcmus.edu.vn/wp-content/uploads/2023/04/Logo-chinh-e1681638380305.png",
@@ -2725,9 +2187,6 @@
     "id": "uel",
     "name": "Trường Đại học Kinh tế - Luật, ĐHQG-HCM",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://uel.edu.vn/storage/home/uel.png",
@@ -2742,9 +2201,6 @@
     "id": "hcmue",
     "name": "Trường Đại học Sư phạm Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hcmue.edu.vn/images/Logo_Banner_SP/Logo-HCMUE---ENG-2.png",
@@ -2759,9 +2215,6 @@
     "id": "ump",
     "name": "Đại học Y Dược Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/6/64/Logo_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_Y_D%C6%B0%E1%BB%A3c_Th%C3%A0nh_ph%E1%BB%91_H%E1%BB%93_Ch%C3%AD_Minh.svg",
@@ -2776,9 +2229,6 @@
     "id": "iuh",
     "name": "Trường Đại học Công nghiệp Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://iuh.edu.vn/assets/images/icons/logo.svg",
@@ -2793,9 +2243,6 @@
     "id": "huit",
     "name": "Trường Đại học Công Thương Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://huit.edu.vn/Images/Documents/N00CT/logo-huit-web-chinh-moi-mau-xanh-02.svg?h=80",
@@ -2810,9 +2257,6 @@
     "id": "uth",
     "name": "Trường Đại học Giao thông vận tải Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Logo_UTH.png",
@@ -2827,9 +2271,6 @@
     "id": "uah",
     "name": "Trường Đại học Kiến trúc Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://uah.edu.vn/media/1/logo.png",
@@ -2844,9 +2285,6 @@
     "id": "ush",
     "name": "Trường Đại học Thể dục Thể thao Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://ush.edu.vn/uploads/logo-dh.png",
@@ -2861,9 +2299,6 @@
     "id": "vhs",
     "name": "Trường Đại học Văn hóa Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/a/a5/Logo-Dai-hoc-Van-hoa-TPHCM.png",
@@ -2878,9 +2313,6 @@
     "id": "hca",
     "name": "Học viện Cán bộ Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/c/c1/Logo_h%E1%BB%8Dc_vi%E1%BB%87n_C%C3%A1n_b%E1%BB%99.jpg",
@@ -2895,9 +2327,6 @@
     "id": "stu",
     "name": "Trường Đại học Công nghệ Sài Gòn",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://stu.edu.vn/upload/images/logo.svg",
@@ -2912,9 +2341,6 @@
     "id": "gdu",
     "name": "Trường Đại học Gia Định",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://giadinh.edu.vn/upload/photo/logo-tren-luoi-24-2296.png",
@@ -2929,9 +2355,6 @@
     "id": "hsu",
     "name": "Trường Đại học Hoa Sen",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.hoasen.edu.vn/wp-content/uploads/2025/01/HSU.png",
@@ -2946,9 +2369,6 @@
     "id": "dhv",
     "name": "Trường Đại học Hùng Vương Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/e/e7/DHV_Logo.png",
@@ -2963,9 +2383,6 @@
     "id": "huflit",
     "name": "Trường Đại học Ngoại ngữ - Tin học Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://huflit.edu.vn/wp-content/uploads/huflit-brand/logo-huflit-vi-400.png",
@@ -2980,9 +2397,6 @@
     "id": "umt",
     "name": "Trường Đại học Quản lý và Công nghệ Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://umt.edu.vn/_next/image?url=https%3A%2F%2Fsdn.umt.edu.vn%2FGUIDE_LOGO_2025_49444f13ff.png&w=2048&q=75",
@@ -2997,9 +2411,6 @@
     "id": "hiu",
     "name": "Trường Đại học Quốc tế Hồng Bàng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hiu.vn/wp-content/uploads/2022/02/cropped-cropped-Logo-HBU-Final.png",
@@ -3014,9 +2425,6 @@
     "id": "tdmu",
     "name": "Trường Đại học Thủ Dầu Một",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tdmu.edu.vn/img/brand/Logo_TDMU_2024_nguyen_ban.svg",
@@ -3031,9 +2439,6 @@
     "id": "vgu",
     "name": "Trường Đại học Việt Đức",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vgu.edu.vn/cms-vgu-theme-4/images/cms/vgu_logo.png",
@@ -3048,9 +2453,6 @@
     "id": "eiu",
     "name": "Trường Đại học Quốc tế Miền Đông",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://eiu.edu.vn/wp-content/uploads/2026/01/cropped-EIU-LOGO-1-1.png",
@@ -3065,9 +2467,6 @@
     "id": "lhu",
     "name": "Trường Đại học Lạc Hồng",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://lhu.edu.vn/ViewPage/LHUVNB4/_default/image/Logo_LHU_Vi_ASU.png",
@@ -3082,9 +2481,6 @@
     "id": "bvu",
     "name": "Trường Đại học Bà Rịa - Vũng Tàu",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://bvu.edu.vn/wp-content/uploads/2024/10/image/png/230727-BVU-Logo-Tagline-VIE-02.png",
@@ -3099,9 +2495,6 @@
     "id": "dthu",
     "name": "Trường Đại học Đồng Tháp",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://dthu.edu.vn/img/logo_icon.png",
@@ -3116,9 +2509,6 @@
     "id": "vlute",
     "name": "Trường Đại học Công nghệ Kỹ thuật Vĩnh Long",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vlute.edu.vn/themes/images/logo_en.png?v=1493845072",
@@ -3133,9 +2523,6 @@
     "id": "mku",
     "name": "Trường Đại học Cửu Long",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://mku.edu.vn/dist/2020/08/logo-DHCL.jpg",
@@ -3150,9 +2537,6 @@
     "id": "mtu",
     "name": "Trường Đại học Xây dựng Miền Tây",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/vi/f/f9/Logo_Tr%C6%B0%E1%BB%9Dng_%C4%90%E1%BA%A1i_h%E1%BB%8Dc_X%C3%A2y_d%E1%BB%B1ng_Mi%E1%BB%81n_T%C3%A2y.png",
@@ -3167,9 +2551,6 @@
     "id": "ctut",
     "name": "Trường Đại học Kỹ thuật - Công nghệ Cần Thơ",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Logo_ctuet.png",
@@ -3184,9 +2565,6 @@
     "id": "taydo",
     "name": "Trường Đại học Tây Đô",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tdu.edu.vn/storage/images/ic-logos/ic-logo-full.png",
@@ -3201,10 +2579,6 @@
     "id": "dirtycoins",
     "name": "DirtyCoins (DICO)",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cdn.hstatic.net/themes/200001142340/1001493770/14/logo.png?v=460",
@@ -3219,10 +2593,6 @@
     "id": "swe",
     "name": "SWE",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cdn.hstatic.net/themes/200001108416/1001438792/14/logo.png?v=94",
@@ -3237,10 +2607,6 @@
     "id": "degrey",
     "name": "Degrey",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://file.hstatic.net/1000281824/file/artboard_1_d0b1ee0551c34aa0b846e62d14a33666.png",
@@ -3255,10 +2621,6 @@
     "id": "levents",
     "name": "Levents",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://levents.asia/",
@@ -3273,10 +2635,6 @@
     "id": "hades",
     "name": "HADES",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cdn.hstatic.net/themes/1000306633/1001529525/14/logo.png?v=47",
@@ -3291,10 +2649,6 @@
     "id": "paradox",
     "name": "Paradox",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://paradox.vn/wp-content/uploads/2026/10/logo-paradox-m.webp",
@@ -3309,10 +2663,6 @@
     "id": "tsun",
     "name": "TSUN",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://tsun.vn",
@@ -3327,10 +2677,6 @@
     "id": "owen",
     "name": "Owen",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://owen.cdn.vccloud.vn/static/version1787908650/frontend/Owen/owen2021/vi_VN/images/logo.svg",
@@ -3345,10 +2691,6 @@
     "id": "lider",
     "name": "LIDER",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cdn.hstatic.net/themes/1000201524/1001512958/14/logo.png?v=118",
@@ -3363,10 +2705,6 @@
     "id": "teelab",
     "name": "Teelab",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://bizweb.dktcdn.net/100/575/016/themes/1111006/assets/logo.png?1795055440178",
@@ -3381,10 +2719,6 @@
     "id": "street-gang",
     "name": "Street Gang",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://streetgang.vn/wp-content/uploads/2026/03/street-gang-logo.png",
@@ -3399,10 +2733,6 @@
     "id": "cocosin",
     "name": "COCOSIN",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://theme.hstatic.net/200000036162/1001222027/14/logo.png?v=744",
@@ -3417,10 +2747,6 @@
     "id": "clownz",
     "name": "ClownZ",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://bizweb.dktcdn.net/100/414/728/themes/867455/assets/logo.png",
@@ -3435,10 +2761,6 @@
     "id": "dottie",
     "name": "Dottie",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://theme.hstatic.net/1000324561/1001250011/14/logo.png?v=1955",
@@ -3453,10 +2775,6 @@
     "id": "floralpunk",
     "name": "Floralpunk",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://theme.hstatic.net/1000160277/1000977163/14/logo.png?v=2590",
@@ -3471,10 +2789,6 @@
     "id": "bad-rabbit",
     "name": "Bad Rabbit",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://badrabbit.vn/",
@@ -3489,10 +2803,6 @@
     "id": "lee-and-tee",
     "name": "Lee & Tee",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://leeandtee.vn/",
@@ -3507,10 +2817,6 @@
     "id": "lamer",
     "name": "Lamer",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://lamerfashion.com/",
@@ -3525,10 +2831,6 @@
     "id": "canifa",
     "name": "Canifa",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://canifa.com/logo.png",
@@ -3543,10 +2845,6 @@
     "id": "elise",
     "name": "Elise",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://elise.vn/media/logo/default/logo_color.png",
@@ -3561,10 +2859,6 @@
     "id": "yody",
     "name": "Yody",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://yody.vn",
@@ -3579,10 +2873,6 @@
     "id": "coolmate",
     "name": "Coolmate",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.coolmate.me/images/logo.png",
@@ -3597,10 +2887,6 @@
     "id": "viet-tien",
     "name": "Việt Tiến",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://viettien.vn/UploadImages/logo-vt.png",
@@ -3615,10 +2901,6 @@
     "id": "aristino",
     "name": "Aristino",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://file.hstatic.net/200000887901/file/aris-logo_9ad845d98edc4ce3b88a704b4a72e2c2.png",
@@ -3633,9 +2915,6 @@
     "id": "vascara",
     "name": "Vascara",
     "group": "Thời trang",
-    "mccs": [
-      "5661"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.vascara.com/uploads/web/900/Logo/vascara.png",
@@ -3650,9 +2929,6 @@
     "id": "juno",
     "name": "Juno",
     "group": "Thời trang",
-    "mccs": [
-      "5661"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://juno.vn/images/logo/juno-new-logo.svg",
@@ -3667,9 +2943,6 @@
     "id": "ananas",
     "name": "Ananas",
     "group": "Thời trang",
-    "mccs": [
-      "5661"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://ananas.vn/wp-content/themes/ananas/fe-assets/images/svg/ananas_logo.svg",
@@ -3684,10 +2957,6 @@
     "id": "eva-de-eva",
     "name": "Eva de Eva",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://evadeeva.com.vn/",
@@ -3702,10 +2971,6 @@
     "id": "may-10",
     "name": "May 10",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://theme.hstatic.net/1000392339/1000843287/14/logo.png?v=3036",
@@ -3720,10 +2985,6 @@
     "id": "novelty",
     "name": "Novelty",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://novelty.com.vn/public/uploads/images/logo-novelty-2025-2.png",
@@ -3738,9 +2999,6 @@
     "id": "bitis",
     "name": "Biti's",
     "group": "Thời trang",
-    "mccs": [
-      "5661"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://bitis.com.vn/",
@@ -3755,10 +3013,6 @@
     "id": "sixdo",
     "name": "Sixdo",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://sixdo.vn/images/logo.svg",
@@ -3773,10 +3027,6 @@
     "id": "couple-tx",
     "name": "Couple TX",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://file.hstatic.net/1000364782/file/cptx_logo_322969f688f54576a5c7f777389ca844.svg",
@@ -3791,10 +3041,6 @@
     "id": "4men",
     "name": "4MEN",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://4men.com.vn/logo.png?v=3",
@@ -3809,10 +3055,6 @@
     "id": "marc-fashion",
     "name": "Marc Fashion",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cdn.hstatic.net/themes/1000197303/1001389401/14/logo.png?v=2074",
@@ -3827,10 +3069,6 @@
     "id": "highway-menswear",
     "name": "Highway Menswear",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://highwaymenswear.com/",
@@ -3845,10 +3083,6 @@
     "id": "torano",
     "name": "Torano",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://torano.vn/",
@@ -3863,10 +3097,6 @@
     "id": "ninomaxx",
     "name": "Ninomaxx",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://ninomaxxconcept.com/",
@@ -3881,9 +3111,6 @@
     "id": "vina-giay",
     "name": "Vina-Giầy",
     "group": "Thời trang",
-    "mccs": [
-      "5661"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://vinagiay.vn/wp-content/uploads/2024/07/logo-VINA-GIAY.png",
@@ -3898,10 +3125,6 @@
     "id": "libe-workshop",
     "name": "Libé Workshop",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://libeworkshop.com/",
@@ -3916,9 +3139,6 @@
     "id": "pnj",
     "name": "PNJ",
     "group": "Vàng bạc, trang sức",
-    "mccs": [
-      "5944"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.pnj.com.vn/images/logo/logo_pnj.png",
@@ -3933,9 +3153,6 @@
     "id": "doji",
     "name": "DOJI",
     "group": "Vàng bạc, trang sức",
-    "mccs": [
-      "5944"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://doji.vn/wp-content/themes/main/assets/images/home/logo.png",
@@ -3950,9 +3167,6 @@
     "id": "phu-quy",
     "name": "Phú Quý",
     "group": "Vàng bạc, trang sức",
-    "mccs": [
-      "5944"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://phuquygroup.vn/publics/images/logo-07.png",
@@ -3967,9 +3181,6 @@
     "id": "vincom-retail",
     "name": "Vincom Retail",
     "group": "Trung tâm thương mại",
-    "mccs": [
-      "5311"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://statics.vincom.com.vn/http/vincom-ho/anh_logo_vincom/logo.png/a1a7d00fa868bf6d0919727d6bf52998.webp",
@@ -3984,9 +3195,6 @@
     "id": "hacom",
     "name": "Hacom",
     "group": "Chuỗi điện máy",
-    "mccs": [
-      "5732"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hanoicomputercdn.com/media/lib/15-07-2024/logo-hacom-since-2001.png",
@@ -4001,9 +3209,6 @@
     "id": "satra",
     "name": "Satra",
     "group": "Siêu thị",
-    "mccs": [
-      "5411"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://satra.com.vn/wp-content/uploads/2024/03/cropped-logo-SATRA-3-192x192.png",
@@ -4018,9 +3223,6 @@
     "id": "bsmart",
     "name": "B's Mart",
     "group": "Cửa hàng tiện lợi",
-    "mccs": [
-      "5499"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.bsmart.vn/wp-content/uploads/2023/04/logo-vi-black.svg",
@@ -4035,9 +3237,6 @@
     "id": "hung-vuong-plaza",
     "name": "Hùng Vương Plaza",
     "group": "Trung tâm thương mại",
-    "mccs": [
-      "5311"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hungvuongplaza.com.vn/wp-content/uploads/2023/08/Hung-Vuong-Plaza-logo-web2-1400x265.png",
@@ -4052,10 +3251,6 @@
     "id": "medicare",
     "name": "Medicare",
     "group": "Nhà thuốc, làm đẹp",
-    "mccs": [
-      "5912",
-      "5977"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.medicare.vn/vendor/medicare/images/medicare-logo-01.svg",
@@ -4070,10 +3265,6 @@
     "id": "innisfree",
     "name": "Innisfree",
     "group": "Nhà thuốc, làm đẹp",
-    "mccs": [
-      "5912",
-      "5977"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://innisfree.com.vn/wp-content/uploads/2026/10/innisfree-vietnam-logo-chinh-hang.png",
@@ -4088,9 +3279,6 @@
     "id": "owndays",
     "name": "OWNDAYS",
     "group": "Mắt kính",
-    "mccs": [
-      "8043"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/5/58/Owndays_Logo.svg",
@@ -4105,10 +3293,6 @@
     "id": "watsons",
     "name": "Watsons",
     "group": "Nhà thuốc, làm đẹp",
-    "mccs": [
-      "5912",
-      "5977"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Watsons_logotype.svg",
@@ -4123,9 +3307,6 @@
     "id": "muji",
     "name": "MUJI",
     "group": "Nội thất",
-    "mccs": [
-      "5712"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/6/60/MUJI_logo.svg",
@@ -4140,9 +3321,6 @@
     "id": "takashimaya",
     "name": "Takashimaya",
     "group": "Trung tâm thương mại",
-    "mccs": [
-      "5311"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Takashimaya-Logo.svg",
@@ -4157,9 +3335,6 @@
     "id": "kingfoodmart",
     "name": "Kingfoodmart",
     "group": "Siêu thị",
-    "mccs": [
-      "5411"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://kingfoodmart.com/",
@@ -4174,9 +3349,6 @@
     "id": "hapro",
     "name": "Hapro",
     "group": "Siêu thị",
-    "mccs": [
-      "5411"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://haprogroup.vn/",
@@ -4191,9 +3363,6 @@
     "id": "meat-deli",
     "name": "Meat Deli",
     "group": "Siêu thị",
-    "mccs": [
-      "5411"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://meatdeli.com.vn/",
@@ -4208,10 +3377,6 @@
     "id": "the-gioi-skinfood",
     "name": "Thế Giới Skinfood",
     "group": "Nhà thuốc, làm đẹp",
-    "mccs": [
-      "5912",
-      "5977"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://thegioiskinfood.com/",
@@ -4226,9 +3391,6 @@
     "id": "con-cung",
     "name": "Con Cưng",
     "group": "Mẹ và bé",
-    "mccs": [
-      "5641"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://concung.com/",
@@ -4243,9 +3405,6 @@
     "id": "kids-plaza",
     "name": "Kids Plaza",
     "group": "Mẹ và bé",
-    "mccs": [
-      "5641"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.kidsplaza.vn/",
@@ -4260,9 +3419,6 @@
     "id": "crescent-mall",
     "name": "Crescent Mall",
     "group": "Trung tâm thương mại",
-    "mccs": [
-      "5311"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.crescentmall.com.vn/",
@@ -4277,9 +3433,6 @@
     "id": "pet-mart",
     "name": "Pet Mart",
     "group": "Thú cưng",
-    "mccs": [
-      "5995"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.petmart.vn/",
@@ -4294,9 +3447,6 @@
     "id": "dnu",
     "name": "Trường Đại học Đại Nam",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://dainam.edu.vn/img/logo/logo-ios-3.svg",
@@ -4311,9 +3461,6 @@
     "id": "hcmussh",
     "name": "Trường Đại học Khoa học Xã hội và Nhân văn, ĐHQG-HCM",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://cms.hcmussh.edu.vn/api/file/1beaa8d5-ebfc-41d8-a66b-c26256c997a8.webp",
@@ -4328,9 +3475,6 @@
     "id": "hub",
     "name": "Trường Đại học Ngân hàng Thành phố Hồ Chí Minh",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://hub.edu.vn/static/hub_v2/img/Logo-CEA-SAIGON.png",
@@ -4345,9 +3489,6 @@
     "id": "siu",
     "name": "Trường Đại học Quốc tế Sài Gòn",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://siu.edu.vn",
@@ -4362,9 +3503,6 @@
     "id": "kgu",
     "name": "Trường Đại học Kiên Giang",
     "group": "Trường đại học, học viện",
-    "mccs": [
-      "8220"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://kgu.edu.vn",
@@ -4379,10 +3517,6 @@
     "id": "nem",
     "name": "NEM",
     "group": "Thời trang",
-    "mccs": [
-      "5651",
-      "5699"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://bizweb.dktcdn.net/100/260/337/themes/594078/assets/logo.png?1795408487783",
@@ -4397,11 +3531,6 @@
     "id": "honda",
     "name": "Honda",
     "group": "Ô tô & xe máy",
-    "mccs": [
-      "5511",
-      "5571",
-      "7538"
-    ],
     "status": "ok",
     "method": "site-inline-svg",
     "source": "https://global.honda/en/",
@@ -4416,10 +3545,6 @@
     "id": "mercedes-benz",
     "name": "Mercedes-Benz",
     "group": "Ô tô & xe máy",
-    "mccs": [
-      "5511",
-      "7538"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://group.mercedes-benz.com/bilder/misc/markenlogos/mercedes-benz-star-logo-svg.svg",
@@ -4434,9 +3559,6 @@
     "id": "x",
     "name": "X",
     "group": "Mạng xã hội & quảng cáo",
-    "mccs": [
-      "7311"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://cdn.sanity.io/files/kjy2lb0k/production/8fb0ef0697f1fe34ca956ac86ec6ac25466d5dcc.svg",
@@ -4451,9 +3573,6 @@
     "id": "viettel-post",
     "name": "Viettel Post",
     "group": "Giao hàng & vận chuyển",
-    "mccs": [
-      "4215"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Viettel_Post_logo.svg",
@@ -4468,9 +3587,6 @@
     "id": "thien-long",
     "name": "Thiên Long",
     "group": "Electronics & retail",
-    "mccs": [
-      "5943"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://thienlonggroup.com/icon.png",
@@ -4485,9 +3601,6 @@
     "id": "horsemoon",
     "name": "Horsemoon",
     "group": "Tài chính & đầu tư",
-    "mccs": [
-      "6211"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://rinchan.xyz/",
@@ -4502,9 +3615,6 @@
     "id": "parrot-tts",
     "name": "Parrot-TTS",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "5817"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://github.com/RinNguyens/Parrot-TTS",
@@ -4519,9 +3629,6 @@
     "id": "zalo",
     "name": "Zalo",
     "group": "Mạng xã hội & quảng cáo",
-    "mccs": [
-      "7311"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Icon_of_Zalo.svg",
@@ -4536,9 +3643,6 @@
     "id": "vng-games",
     "name": "VNGGames",
     "group": "Giải trí",
-    "mccs": [
-      "5816"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://vnggames.com/",
@@ -4553,9 +3657,6 @@
     "id": "payos",
     "name": "payOS",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "7372"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://payos.vn/branding/logo.svg",
@@ -4570,9 +3671,6 @@
     "id": "nhanh-vn",
     "name": "Nhanh.vn",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "7372"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://pos.static.nvncdn.com/img/logo/nhanh_black2.svg",
@@ -4587,9 +3685,6 @@
     "id": "sepay",
     "name": "SePay",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "7372"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://sepay.vn/assets/img/logo/logo-sepay-blue.svg",
@@ -4604,9 +3699,6 @@
     "id": "bizfly-cloud",
     "name": "Bizfly Cloud",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "4816"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://bizflycloud.vn/logo/bizfly-cloud.svg",
@@ -4621,9 +3713,6 @@
     "id": "azdigi",
     "name": "AZDIGI",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "4816"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://azdigi.com/images/logo/azdigi-logo-horizontal.svg",
@@ -4638,9 +3727,6 @@
     "id": "viblo",
     "name": "Viblo",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "7372"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://viblo.asia/logo_full.svg",
@@ -4655,9 +3741,6 @@
     "id": "vietnamworks",
     "name": "VietnamWorks",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "7361"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://www.vietnamworks.com/",
@@ -4672,9 +3755,6 @@
     "id": "200lab",
     "name": "200Lab",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "8299"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://200lab.io/icon.svg",
@@ -4689,9 +3769,6 @@
     "id": "itviec",
     "name": "ITviec",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "7361"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://itviec.com/",
@@ -4706,9 +3783,6 @@
     "id": "topdev",
     "name": "TopDev",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "7361"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://c.saramin.vn/uploads/2025/07/15/logo_v2.png",
@@ -4723,9 +3797,6 @@
     "id": "codegym",
     "name": "CodeGym",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "8299"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://codegym.vn/wp-content/uploads/2026/03/CodeGym-Logo.webp",
@@ -4740,9 +3811,6 @@
     "id": "vietnix",
     "name": "Vietnix",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "4816"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://image.vietnix.vn/wp-content/uploads/2025/05/logo.png",
@@ -4757,9 +3825,6 @@
     "id": "mindx",
     "name": "MindX",
     "group": "Phần mềm & ứng dụng",
-    "mccs": [
-      "8299"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://mindx.edu.vn/logo.png",
@@ -8839,9 +7904,6 @@
     "id": "familymart",
     "name": "FamilyMart",
     "group": "Convenience",
-    "mccs": [
-      "5499"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:FamilyMart_Logo_(2016-).svg",
@@ -8856,10 +7918,6 @@
     "id": "mcdonalds",
     "name": "McDonald's",
     "group": "Coffee & fast food",
-    "mccs": [
-      "5812",
-      "5814"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:McDonald's_with_slogan_2020.svg",
@@ -8874,10 +7932,6 @@
     "id": "netflix",
     "name": "Netflix",
     "group": "Entertainment",
-    "mccs": [
-      "7832",
-      "5968"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Netflix_2015_N_logo.svg",
@@ -8892,10 +7946,6 @@
     "id": "spotify",
     "name": "Spotify",
     "group": "Entertainment",
-    "mccs": [
-      "7832",
-      "5968"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:Spotify_icon.svg",
@@ -8910,11 +7960,6 @@
     "id": "uniqlo",
     "name": "Uniqlo",
     "group": "Electronics & retail",
-    "mccs": [
-      "5732",
-      "5651",
-      "5942"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:UNIQLO_logo.svg",
@@ -8929,10 +7974,6 @@
     "id": "aeon",
     "name": "AEON",
     "group": "Supermarkets",
-    "mccs": [
-      "5411",
-      "5300"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://commons.wikimedia.org/wiki/File:AEON_logo.svg",
@@ -8947,10 +7988,6 @@
     "id": "pharmacity",
     "name": "Pharmacity",
     "group": "Pharmacy & beauty",
-    "mccs": [
-      "5912",
-      "5977"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://www.pharmacity.vn/",
@@ -8965,9 +8002,6 @@
     "id": "xanh-sm",
     "name": "Xanh SM",
     "group": "Ride-hailing",
-    "mccs": [
-      "4121"
-    ],
     "status": "ok",
     "method": "source-svg",
     "source": "https://www.xanhsm.com/",
@@ -8982,10 +8016,6 @@
     "id": "abc-bakery",
     "name": "ABC Bakery",
     "group": "Bakeries",
-    "mccs": [
-      "5462",
-      "5814"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://abcbakery.co/wp-content/uploads/2024/12/LOGO-ABC-BAKERY-TRANG-TACH-NEN.png",
@@ -9000,9 +8030,6 @@
     "id": "katinat",
     "name": "Katinat",
     "group": "Coffee & tea",
-    "mccs": [
-      "5814"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://katinat.vn/wp-content/uploads/2024/01/cropped-Kat-Logo-fa-rgb-05.png",
@@ -9017,9 +8044,6 @@
     "id": "phe-la",
     "name": "Phê La",
     "group": "Coffee & tea",
-    "mccs": [
-      "5814"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://phela.vn/",
@@ -9034,9 +8058,6 @@
     "id": "trung-nguyen-legend",
     "name": "Trung Nguyên Legend",
     "group": "Coffee & tea",
-    "mccs": [
-      "5814"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://apps.apple.com/vn/app/trung-nguy%C3%AAn-legend-cafe/id1467857005",
@@ -9051,11 +8072,6 @@
     "id": "cellphones",
     "name": "CellphoneS",
     "group": "Electronics & retail",
-    "mccs": [
-      "5732",
-      "5651",
-      "5942"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://apps.apple.com/vn/app/cellphones/id6502395577",
@@ -9070,10 +8086,6 @@
     "id": "mm-mega-market",
     "name": "MM Mega Market",
     "group": "Supermarkets",
-    "mccs": [
-      "5411",
-      "5300"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://apps.apple.com/vn/app/mcard-by-mm-mega-market/id1492800470",
@@ -9088,10 +8100,6 @@
     "id": "go",
     "name": "GO!",
     "group": "Supermarkets",
-    "mccs": [
-      "5411",
-      "5300"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://apps.apple.com/vn/app/go/id1444544611",
@@ -9106,11 +8114,6 @@
     "id": "traveloka",
     "name": "Traveloka",
     "group": "Fuel & travel",
-    "mccs": [
-      "5541",
-      "4511",
-      "4722"
-    ],
     "status": "ok",
     "method": "redrawn",
     "source": "https://www.traveloka.com/",
@@ -12086,7 +11089,6 @@
     "id": "bo-cong-thuong",
     "name": "Bộ Công Thương",
     "group": "Cơ quan nhà nước",
-    "mccs": [],
     "status": "ok",
     "method": "redrawn",
     "source": "https://moit.gov.vn/upload/2005517/20210618/logo-bocongthuong_c2c7ef2468.png",
@@ -12101,7 +11103,6 @@
     "id": "da-thong-bao-bo-cong-thuong",
     "name": "Đã thông báo Bộ Công Thương",
     "group": "Cơ quan nhà nước",
-    "mccs": [],
     "status": "ok",
     "method": "redrawn",
     "source": "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaThongBao.png",
@@ -12116,7 +11117,6 @@
     "id": "da-dang-ky-bo-cong-thuong",
     "name": "Đã đăng ký Bộ Công Thương",
     "group": "Cơ quan nhà nước",
-    "mccs": [],
     "status": "ok",
     "method": "redrawn",
     "source": "https://fileserver.online.gov.vn/uploads/Resources/iconxacnhan/DaDangKy.png",

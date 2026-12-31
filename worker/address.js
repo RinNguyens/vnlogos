@@ -13,7 +13,7 @@
 // digits for a province, five for a ward), strictly: anything else, an unknown parameter or a q
 // longer than MAX_Q gets 400 with a line saying why.
 //
-// Keys are the /api/match keys (match.js, scripts/match-keys.mjs). Without one: ADDRESS_LIMIT calls a
+// Keys: keys.js, made with scripts/api-keys.mjs. Without one: ADDRESS_LIMIT calls a
 // minute per address; with one, ADDRESS_KEY_LIMIT per key (wrangler.jsonc). Each answered call with a
 // key adds to api_usage under key_id "address:<key id>", so no new table: calls, lines
 // (wards or provinces in the answer) and matched (calls that found something). Nothing about the query
@@ -24,7 +24,7 @@
 // keep them an hour, the edge a day, under a key made of the route, the normalised query, the lists'
 // asOf and API below. A keyed call answered from the edge still counts.
 
-import { keyOf, vnDay } from "./match.js";
+import { keyOf, vnDay } from "./keys.js";
 
 /** Bump when the shape of an answer changes, so the edge stops handing out the old one. */
 const API = "1";
