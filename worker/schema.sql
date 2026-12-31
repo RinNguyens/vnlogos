@@ -114,13 +114,16 @@ CREATE INDEX IF NOT EXISTS heritage_items_code ON heritage_items (code);
 -- Signing in with Google or GitHub, to keep what was bought in one place (/account/). A person is a
 -- user; each provider account they signed in with is an identity of that user. Two providers with the
 -- same verified email are the same user. `email` is only ever a verified one ('' when no provider gave
--- one). No password, no picture, no token from the provider is kept.
+-- one). No password, no picture, no token from the provider is kept. `avatar` is the picture the person
+-- chose for their account themself (worker/account.js): '' for their initials, 'winkfold:<pack>/<name>',
+-- or 'photo:<version>' for the file at avatars/<id>.jpg in R2.
 CREATE TABLE IF NOT EXISTS users (
   id       TEXT PRIMARY KEY,
   email    TEXT NOT NULL DEFAULT '',
   name     TEXT NOT NULL DEFAULT '',
   created  TEXT NOT NULL,
-  seen     TEXT NOT NULL
+  seen     TEXT NOT NULL,
+  avatar   TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS users_email ON users (email);
 -- provider 'google' (subject: the id token's sub) or 'github' (subject: the numeric user id).
@@ -168,6 +171,16 @@ CREATE TABLE IF NOT EXISTS api_usage (
   lines    INTEGER NOT NULL DEFAULT 0,
   matched  INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (key_id, day)
+);
+
+-- Searches on the site that found no logo (worker/searches.js, /stats/searches/): the cleaned text, how
+-- often it came per Vietnam day, nothing about who searched. Texts with an email address or a long number
+-- are never written; the hourly cron deletes a day after 180 days. The Worker makes this table itself.
+CREATE TABLE IF NOT EXISTS search_misses (
+  text TEXT NOT NULL,
+  day  TEXT NOT NULL,
+  n    INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (text, day)
 );
 
 -- Who uses vnlogos (worker/usedby.js, /stats/sites/). A site is a host (example.com) or a GitHub
@@ -240,4 +253,11 @@ CREATE TABLE IF NOT EXISTS view_country (
   country TEXT NOT NULL,
   n       INTEGER NOT NULL,
   PRIMARY KEY (day, country)
+);
+
+-- The day a gift for sponsors began that starts with something happening (500 stars, 1.0 on npm).
+-- The hourly cron makes this table itself (worker/gifts.js).
+CREATE TABLE IF NOT EXISTS gift_days (
+  id  TEXT PRIMARY KEY,
+  day TEXT NOT NULL
 );

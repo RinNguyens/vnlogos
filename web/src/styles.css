@@ -316,6 +316,7 @@
   .lc:hover .lc-sq, .lc:hover .lc-dish { transform: scale(1.06); }
   .lc-tech { display: grid; place-items: center; background: var(--plate); }
   .lc-tech img { width: 34px; height: 34px; object-fit: contain; }
+  .lc-flag { width: 64px; height: 48px; border-radius: 5px; }
   /* A booked sponsor card (components/site/sponsor-card.tsx): a gold-leaf edge, jade for a gift in
      kind, and a light that sweeps across once when the card comes into view (data-seen) and again
      on hover. The struck label sits on the top edge, so the logo stands a little lower. */
@@ -456,11 +457,6 @@
   :root:has(.sr-rail) .mn[data-side="right"] { display: none; }
 }
 @keyframes sr-in { from { opacity: 0; transform: translateX(24px); } }
-/* Under 2280px the offer floats instead (OfferFloat): bottom-right, across the bottom on a phone. */
-.sr-float { position: fixed; z-index: 40; right: 16px; bottom: 16px; width: 340px; animation: sr-up .8s cubic-bezier(.16, 1, .3, 1) both; }
-@media (max-width: 560px) { .sr-float { left: 12px; right: 12px; bottom: 12px; width: auto; } }
-@media (min-width: 2280px) { .sr-float { display: none; } }
-@keyframes sr-up { from { opacity: 0; transform: translateY(28px) scale(.97); } }
 .sr-dots { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 4px 3px; }
 .sr-dots i { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, #e7b14c 26%, transparent); }
 .sr-dots i.is-paid { background: #e7b14c; box-shadow: 0 0 0 1px rgb(255 230 160 / .25) inset; }

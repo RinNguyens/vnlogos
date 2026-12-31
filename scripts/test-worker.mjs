@@ -8,7 +8,8 @@
 // and /strip.svg (worker/strip.js), the payment strip as one image: its logos inside it, the checks on
 // every parameter, escaping and caching; and /r/<name>.json, shadcn registry items read from their shard
 // (worker/registry-shards.js); and /og/<kind>/<id>.png, share cards read from their pack (worker/og-packs.js),
-// and /svg/{banks,brands}/<id>.svg from theirs (worker/svg-packs.js).
+// and /svg/{banks,brands}/<id>.svg from theirs (worker/svg-packs.js); and the pages in ko, ja, zh, fr and hi
+// from theirs (worker/page-packs.js); and searches that found no logo (worker/searches.js).
 // Run: npm run test:worker (Node 22.18 or later: it uses node:sqlite, module.registerHooks, and runs
 // web/src/lib/strip-core.ts as is, with Node's type stripping).
 //
@@ -35,11 +36,15 @@ registerHooks({
 const root = new URL("../", import.meta.url);
 const offer = JSON.parse(readFileSync(new URL("web/src/content/sponsor-offer.json", root), "utf8"));
 const schema = readFileSync(new URL("worker/schema.sql", root), "utf8");
-const { sponsorRoutes } = await import(new URL("worker/sponsor.js", root));
+const { sponsorRoutes, sponsorTerms } = await import(new URL("worker/sponsor.js", root));
+const { giftsCron } = await import(new URL("worker/gifts.js", root));
 const { default: worker, liveShape, movedPage, slashRedirect } = await import(new URL("worker/index.js", root));
+const { searchesCron } = await import(new URL("worker/searches.js", root));
+const { cleanSearch } = await import(new URL("web/src/lib/search-text.ts", root));
 const { shardKey, SHARD_DIR } = await import(new URL("worker/registry-shards.js", root));
 const { packCards, PACK_DIR } = await import(new URL("worker/og-packs.js", root));
 const { packSvgs, SVG_DIR } = await import(new URL("worker/svg-packs.js", root));
+const { packPages, PACKED_LANGS, PAGE_DIR } = await import(new URL("worker/page-packs.js", root));
 
 const SITE = "https://vnlogos.com";
 const SECRET = "test-order-secret";
@@ -101,11 +106,12 @@ function fresh(extra = {}) {
     DB: d1(),
     ORDER_SECRET: SECRET,
     NOTIFY_EMAIL: "owner@example.com",
-    mails: [], uploads: [], visits: [], revenue: [], points: [],
+    mails: [], uploads: [], files: new Map(), visits: [], revenue: [], points: [],
     EMAIL: { send: async (m) => void env.mails.push(m) },
     ART: {
-      put: async (key, bytes, opts) => void env.uploads.push({ key, size: bytes.byteLength, opts }),
-      get: async (key) => (key.startsWith("premium/heritage/release/") ? { body: `zip:${key}`, size: 7 } : null),
+      put: async (key, bytes, opts) => { env.uploads.push({ key, size: bytes.byteLength, opts }); env.files.set(key, bytes); },
+      get: async (key) => (key.startsWith("premium/heritage/release/") ? { body: `zip:${key}`, size: 7 } : env.files.has(key) ? { body: env.files.get(key) } : null),
+      delete: async (key) => void env.files.delete(key),
     },
     ASSETS: { fetch: async (req) => new Response(new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? "file" : "none", { status: new URL(req.url).pathname === LOGO || new URL(req.url).pathname.startsWith("/stats/") ? 200 : 404 }) },
     ORDER_LIMIT: { limit: async () => ({ success: true }) },
@@ -206,6 +212,86 @@ test("order: the launch code works on its days only", { skip: !offer.promo }, as
   assert.equal((await newOrder(env, { promo: "NOPE" })).res.status, 400);
   mock.timers.setTime(Date.parse(`${offer.promo.to}T05:00:00Z`) + DAY);
   assert.equal((await newOrder(env, { promo: offer.promo.code })).res.status, 400, "the day after it ends");
+});
+
+// ---------- Gifts: a lower price and more days while an event runs ----------
+
+const dated = offer.gifts.filter((g) => g.from), sprung = offer.gifts.filter((g) => g.since);
+const noon = (day) => Date.parse(`${day}T05:00:00Z`);
+
+test("gifts: every one is cheaper than a card, runs at least as long, and has its own code", () => {
+  assert.equal(new Set([...offer.gifts.map((g) => g.code), offer.promo?.code]).size, offer.gifts.length + (offer.promo ? 1 : 0));
+  for (const g of offer.gifts) {
+    assert.ok(g.vnd < offer.card.vnd && g.usd < offer.card.usd && g.days >= offer.card.days, g.id);
+    assert.ok(Math.abs(g.vnd / offer.card.vnd - g.usd / offer.card.usd) < 0.02, `${g.id}: the same cut in both currencies`);
+    assert.ok(g.from ? g.from <= g.to : g.run > 0, g.id);
+  }
+});
+
+test("gifts: a dated one is announced and sets the price on its days only", async () => {
+  for (const g of dated) {
+    const env = fresh();
+    assert.deepEqual((await running(env)).gifts, [], "a quiet day");
+    for (const day of [g.from, g.to]) {
+      edge.clear();
+      mock.timers.setTime(noon(day));
+      assert.deepEqual((await running(env)).gifts, [{ id: g.id, from: g.from, to: g.to }]);
+      const { order } = await newOrder(env, { promo: ` ${g.code.toLowerCase()} ` });
+      assert.deepEqual([order.amount, order.days, order.promo], [g.vnd, g.days, g.code]);
+      assert.match(order.qr, new RegExp(`amount=${g.vnd}\\b`), "the QR asks for the lower price");
+      assert.equal(row(env, "orders", order.code).amount, g.vnd);
+      assert.equal((await newOrder(env)).order.amount, offer.card.vnd, "no code, no gift");
+    }
+    edge.clear();
+    mock.timers.setTime(noon(g.to) + DAY);
+    assert.equal((await newOrder(env, { promo: g.code })).res.status, 400, "the day after");
+    assert.deepEqual((await running(env)).gifts, []);
+  }
+});
+
+test("gifts: the 500th star and 1.0 on npm start theirs, once, from the day they are seen", async () => {
+  const env = fresh();
+  env.DB.raw.exec("DROP TABLE gift_days");
+  assert.deepEqual((await running(env)).gifts, [], "no table before the first cron run");
+  const [stars, v1] = sprung;
+  const npm = { up: false };
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { assert.equal(String(u), "https://registry.npmjs.org/vnlogos/1.0.0"); return npm.up ? Response.json({ version: "1.0.0" }) : new Response("", { status: 404 }); };
+  try {
+    assert.deepEqual(await giftsCron(env, async () => 499), []);
+    assert.equal((await newOrder(env, { promo: stars.code })).res.status, 400, "not yet");
+    assert.deepEqual(await giftsCron(env, async () => 500), [stars.id]);
+    edge.clear();
+    assert.deepEqual((await running(env)).gifts, [{ id: stars.id, from: vnDay(), to: vnDay(Date.now() + 6 * DAY) }]);
+    const { order } = await newOrder(env, { promo: stars.code });
+    assert.deepEqual([order.amount, order.days], [stars.vnd, stars.days]);
+    const first = vnDay();
+    mock.timers.setTime(Date.now() + 2 * DAY);
+    npm.up = true;
+    assert.deepEqual(await giftsCron(env, async () => 480), [v1.id], "a star taken back changes nothing");
+    edge.clear();
+    assert.deepEqual((await running(env)).gifts.map((g) => [g.id, g.from]), [[stars.id, first], [v1.id, vnDay()]], "both, the lower price first");
+    assert.deepEqual(await giftsCron(env, async () => { throw new Error("asked again"); }), [], "nothing left to look for");
+    mock.timers.setTime(Date.now() + 5 * DAY);
+    assert.equal((await newOrder(env, { promo: stars.code })).res.status, 400, "seven days, then over");
+    assert.equal((await newOrder(env, { promo: v1.code })).order.amount, v1.vnd);
+  } finally { globalThis.fetch = real; }
+});
+
+test("gifts: unpaid for 72 hours the order ends, and a transfer already sent still gets what was ordered", async () => {
+  const env = fresh();
+  const g = dated[0];
+  mock.timers.setTime(noon(g.to));
+  const { order } = await newOrder(env, { promo: g.code });
+  const terms = () => sponsorTerms(row(env, "orders", order.code));
+  assert.equal(terms().ended, false);
+  assert.ok(terms().promoUntil);
+  mock.timers.setTime(Date.now() + 73 * 3600e3);
+  assert.deepEqual([terms().ended, terms().lapsed, terms().days, terms().promo], [true, false, g.days, g.code]);
+  assert.deepEqual(after(await pay(env, order)), ["ok"], "nothing lapsed");
+  const o = row(env, "orders", order.code);
+  assert.deepEqual([o.status, o.paid, o.days, o.promo], ["paid", g.vnd, g.days, g.code]);
+  assert.equal(env.revenue.at(-1).amount, g.vnd);
 });
 
 test("status: only for the holder of the token", async () => {
@@ -1034,7 +1120,7 @@ test("/api/order: one view of any order for its token holder, from checkout to r
   assert.deepEqual(c.body.buyer, { name: BUYER.name, email: "m••@example.com" }, "the email half hidden");
   assert.ok(!JSON.stringify(c.body).includes(BUYER.email));
   assert.equal(c.body.token, undefined);
-  assert.deepEqual(c.body.sponsor, { days: offer.card.days, promo: null, lapsed: false, promoUntil: null, renews: null, card: null });
+  assert.deepEqual(c.body.sponsor, { days: offer.card.days, promo: null, lapsed: false, ended: false, promoUntil: null, renews: null, card: null });
 
   const d = (await get(drawing)).body;
   assert.equal(d.kind, "commission");
@@ -1105,6 +1191,62 @@ function hook(env, data, { type = "order.paid", at = Math.floor(Date.now() / 100
 }
 const paidOnPolar = (order, over = {}) => ({ checkout_id: CHECKOUT, product_id: "prod-heritage", currency: "vnd", total_amount: order.amount, metadata: { code: order.code }, ...over });
 const viewOf = async (env, o, more = "") => (await full(env, `/api/order?code=${o.code}&t=${o.token}${more}`)).json();
+
+test("polar: a gift is charged at its own price in both currencies, and not at all once it has ended", () => withPolar(async ({ calls }) => {
+  const env = fresh({ ...POLAR, POLAR_PRODUCT_SPONSOR: "prod-sponsor" });
+  const g = dated[0];
+  mock.timers.setTime(noon(g.from));
+  const { order } = await newOrder(env, { promo: g.code });
+  const go = () => full(env, "/api/order/polar", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ code: order.code, t: order.token }) });
+  assert.equal((await go()).status, 200);
+  assert.deepEqual(calls.at(-1).body.prices["prod-sponsor"].map((p) => [p.price_currency, p.price_amount]), [["vnd", g.vnd], ["usd", Math.round(g.usd * 100)]]);
+  mock.timers.setTime(Date.now() + 73 * 3600e3);
+  const late = await go();
+  assert.deepEqual([late.status, (await late.json()).error], [409, "ended"]);
+}));
+
+test("heritage: an event lowers its tiers on its days, and an order keeps its price in both currencies", () => withPolar(async ({ calls }) => {
+  const env = fresh(POLAR);
+  const { sales, usd } = JSON.parse(readFileSync(new URL("web/src/content/heritage-pay.json", root), "utf8"));
+  const full$ = (tier) => [pro.tiers.find((t) => t.id === tier).price, usd[tier] * 100];
+  const buy = async (tier) => {
+    const o = await packOrder(env, tier === "personal" ? { items: pro.editions.slice(0, 2).map((e) => ({ tier, edition: e.id })) } : { tier });
+    return { o, asked: () => asks(o) };
+  };
+  const asks = async (o) => {
+    assert.equal((await full(env, "/api/order/polar", jsonPost({ code: o.code, t: o.token }))).status, 200);
+    return calls.at(-1).body.prices["prod-heritage"].map((p) => p.price_amount);
+  };
+  for (const s of sales) {
+    // The first minute of the first day and the last of the last, in Vietnam.
+    const start = Date.parse(`${s.from}T00:00:00+07:00`), end = Date.parse(`${s.to}T23:59:00+07:00`);
+    for (const [tier, p] of Object.entries(s.prices)) {
+      assert.ok(p.vnd < full$(tier)[0] && p.usd * 100 < full$(tier)[1]);
+      for (const at of [start - 60e3, end + 60e3]) {
+        mock.timers.setTime(at);
+        assert.deepEqual(await (await buy(tier)).asked(), full$(tier), "the full price outside the event");
+      }
+      for (const at of [start, end]) {
+        mock.timers.setTime(at);
+        const { o, asked } = await buy(tier);
+        assert.equal(o.amount, p.vnd);
+        assert.deepEqual(await asked(), [p.vnd, p.usd * 100]);
+        mock.timers.setTime(end + 5 * DAY);
+        assert.deepEqual(await asked(), [p.vnd, p.usd * 100], "paid after the event, at the price it was made at");
+      }
+    }
+    mock.timers.setTime(start);
+    if (!s.prices.personal) assert.deepEqual(await (await buy("personal")).asked(), full$("personal").map((n) => n * 2), "a tier that is not in the event");
+  }
+  // Paid in dollars at the event's price: enough. At a cent less: not.
+  const [s] = sales, [tier, p] = Object.entries(s.prices)[0];
+  mock.timers.setTime(Date.parse(`${s.from}T12:00:00+07:00`));
+  const { o } = await buy(tier);
+  await hook(env, paidOnPolar(o, { currency: "usd", total_amount: p.usd * 100 - 1 }));
+  assert.equal(row(env, "orders", o.code).status, "pending");
+  await hook(env, paidOnPolar(o, { currency: "usd", total_amount: p.usd * 100 }));
+  assert.equal(row(env, "orders", o.code).status, "paid");
+}));
 
 test("polar: closed until its token and the kind's product are set", async () => {
   const off = fresh();
@@ -2294,7 +2436,7 @@ test("auth: Google sign-in checks state, PKCE and the id token, and keeps only a
   assert.match(rawCookie(cb, "vn_oauth"), /Max-Age=0/, "the one-time cookie goes");
 
   const me = await meOf(env, sid);
-  assert.deepEqual(me.user, { name: "Trần Linh", email: "linh@example.com", identities: [{ provider: "google", email: "linh@example.com", login: "" }] });
+  assert.deepEqual(me.user, { name: "Trần Linh", email: "linh@example.com", identities: [{ provider: "google", email: "linh@example.com", login: "" }], avatar: null });
   const rows = env.DB.raw.prepare("SELECT hash FROM sessions").all();
   assert.equal(rows.length, 1);
   assert.notEqual(rows[0].hash, sid, "only the hash is stored");
@@ -2493,6 +2635,58 @@ test("account: orders made signed in are kept in the account; owned provinces ca
   assert.equal(lib.packs.length, pro.editions.length);
   assert.ok(lib.packs.every((p) => p.tier === "commercial"));
   assert.equal((await hit(env, `/api/heritage/zip?e=${d}`, { headers: as(sid) })).status, 200);
+});
+
+test("account: the picture is a Winkfold avatar or a photo only its owner gets, and goes with the account", async () => {
+  const env = fresh({ ...AUTH });
+  const { sid } = await signIn(env, "google");
+  const other = await signIn(env, "github", { person: () => ({ user: { id: 7, login: "someone" }, emails: [{ email: "someone@example.com", primary: true, verified: true }] }) });
+  const put = (body, type = "application/json", headers = {}) => hit(env, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, cookie: `vn_sid=${sid}`, "content-type": type, ...headers }, body: type === "application/json" ? JSON.stringify(body) : body });
+  const get = (s) => hit(env, "/api/account/avatar", { headers: s ? { cookie: `vn_sid=${s}` } : {} });
+  const mine = async () => (await meOf(env, sid)).user.avatar;
+  const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3]);
+  assert.equal(await mine(), null, "initials until something is chosen");
+
+  assert.deepEqual(await (await put({ winkfold: "doodles/side-eye" })).json(), { avatar: { kind: "winkfold", id: "doodles/side-eye" } });
+  assert.deepEqual(await mine(), { kind: "winkfold", id: "doodles/side-eye" });
+  for (const bad of ["nope/side-eye", "doodles/", "doodles/../x", "doodles/<svg>", `doodles/${"a".repeat(80)}`, 7, null]) assert.equal((await put({ winkfold: bad })).status, 400, String(bad));
+
+  assert.equal((await put("<svg/>", "image/jpeg")).status, 415, "the bytes decide, not the type it claims");
+  assert.equal((await put(new Uint8Array(300_001).fill(0xff), "image/jpeg")).status, 413);
+  assert.equal((await put(jpeg, "image/jpeg", { origin: "https://evil.example" })).status, 403);
+  assert.equal((await put(jpeg, "image/jpeg", { cookie: "" })).status, 401);
+  assert.equal(env.files.size, 0);
+  assert.equal((await mine()).kind, "winkfold", "a refused photo changes nothing");
+
+  assert.equal((await put(jpeg, "image/jpeg")).status, 200);
+  const a = await mine();
+  assert.equal(a.kind, "photo");
+  assert.match(a.src, /^\/api\/account\/avatar\?v=[0-9a-z]+$/);
+  const got = await get(sid);
+  assert.equal(got.headers.get("content-type"), "image/jpeg");
+  assert.match(got.headers.get("cache-control"), /^private/);
+  assert.deepEqual(new Uint8Array(await got.arrayBuffer()), jpeg);
+  assert.equal((await get(other.sid)).status, 404, "nobody else's session opens it");
+  assert.equal((await get()).status, 401);
+
+  assert.deepEqual(await (await put({ winkfold: "" })).json(), { avatar: null });
+  assert.equal(env.files.size, 0, "a photo no longer shown is not kept");
+  await put(jpeg, "image/jpeg");
+  assert.equal(env.files.size, 1);
+  const limited = { ...env, AUTH_LIMIT: { limit: async () => ({ success: false }) } };
+  assert.equal((await hit(limited, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, cookie: `vn_sid=${sid}` }, body: "{}" })).status, 429);
+  assert.equal((await hit(env, "/api/account", { method: "DELETE", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${sid}` }, body: JSON.stringify({ confirm: true }) })).status, 200);
+  assert.equal(env.files.size, 0, "deleting the account deletes the photo");
+});
+
+test("account: before the avatar migration has run, signing in works and shows the initials; after it, a picture is kept", async () => {
+  const env = fresh({ ...AUTH });
+  env.DB.raw.exec("ALTER TABLE users DROP COLUMN avatar");
+  const { sid } = await signIn(env, "google");
+  assert.equal((await meOf(env, sid)).user.avatar, null);
+  env.DB.raw.exec(readFileSync(new URL("worker/migrations/2026-12-avatar.sql", root), "utf8"));
+  assert.equal((await hit(env, "/api/account/avatar", { method: "PUT", headers: { origin: SITE, "content-type": "application/json", cookie: `vn_sid=${sid}` }, body: JSON.stringify({ winkfold: "pixels/beret" }) })).status, 200);
+  assert.deepEqual((await meOf(env, sid)).user.avatar, { kind: "winkfold", id: "pixels/beret" });
 });
 
 test("account: an order made before signing in is claimed by its link, or by the verified email when asked", async () => {
@@ -2811,14 +3005,16 @@ test("/r/<name>.json: a registry item from its shard, the same bytes as the file
 });
 
 test("/logos/tech/<file>.svg: older links go on to where the file is now", async () => {
-  const { TECH_CDN } = await import(new URL("worker/tech-files.js", root));
+  const { TECH_CDN, TECH_GONE } = await import(new URL("worker/tech-files.js", root));
   const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
   assert.equal(TECH_CDN, `https://cdn.jsdelivr.net/npm/vnlogos@${pkg.version}/logos/tech/`);
   const local = new Set(["/svg/tech/new-logo.svg"]);
+  let lists = 0;
   const env = fresh({
     ASSETS: {
       fetch: async (req) => {
         const p = new URL(req.url).pathname;
+        if (p === TECH_GONE) { lists++; return new Response('["old-logo.svg","old-logo-dark.svg"]'); }
         if (p === "/logos/tech/youtube.svg") return new Response(null, { status: 301, headers: { location: "/logos/brands/youtube.png" } });
         return local.has(p) ? new Response("<svg/>") : new Response("404 page", { status: 404 });
       },
@@ -2836,6 +3032,38 @@ test("/logos/tech/<file>.svg: older links go on to where the file is now", async
   assert.equal(moved.status, 301, "the assets' own redirects come first");
   assert.equal(moved.headers.get("location"), "/logos/brands/youtube.png");
   assert.equal((await get("/logos/tech/a/b.svg")).status, 404, "one file name only");
+
+  const gone = await get("/logos/tech/old-logo.svg");
+  assert.equal(gone.status, 404, "one removed since the release is not sent to jsDelivr, which still has it");
+  assert.equal(gone.headers.get("location"), null);
+  assert.equal(await gone.text(), "404 page", "the site's own 404 page");
+  assert.equal((await get("/logos/tech/old-logo-dark.svg", "HEAD")).status, 404);
+  assert.equal((await get("/_ref/logos/tech/old-logo.svg")).status, 404, "nor for a page on another site");
+  assert.equal(lists, 1, "the list is read once");
+  for (const [what, res] of Object.entries({ react, fresh_, moved, gone })) assert.equal(res.headers.get("access-control-allow-origin"), "*", `${what}: a fetch from another site may follow it`);
+
+  const bare = fresh({ ASSETS: { fetch: async () => new Response("404 page", { status: 404 }) } });
+  const without = await worker.fetch(new Request(`${SITE}/logos/tech/old-logo.svg`), bare, { waitUntil() {} });
+  assert.equal(without.headers.get("location"), `${TECH_CDN}old-logo.svg`, "a site built without the list still answers");
+});
+
+test("the list of removed tech logos is written where the Worker reads it", async () => {
+  const { TECH_GONE } = await import(new URL("worker/tech-files.js", root));
+  assert.ok(readFileSync(new URL("scripts/web-assets.mjs", root), "utf8").includes(`join(pub, "${TECH_GONE.slice(1)}")`));
+});
+
+test("techAsset: a tech logo removed since the release is a 404, not jsDelivr's copy", async () => {
+  const { techAsset, TECH_CDN, TECH_GONE } = await import(new URL("worker/tech-files.js", root));
+  const env = { ASSETS: { fetch: async (req) => (new URL(req.url).pathname === TECH_GONE ? new Response('["old-logo.svg"]') : new Response("none", { status: 404 })) } };
+  const asked = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (u) => { asked.push(String(u)); return new Response("<svg/>"); };
+  try {
+    assert.equal((await techAsset(env, SITE, "old-logo.svg")).status, 404);
+    assert.deepEqual(asked, []);
+    assert.equal((await techAsset(env, SITE, "react.svg")).status, 200);
+    assert.deepEqual(asked, [`${TECH_CDN}react.svg`]);
+  } finally { globalThis.fetch = real; }
 });
 
 test("/strip.svg: a tech logo that is not in /svg/tech/ is read from jsDelivr", async () => {
@@ -2918,6 +3146,79 @@ test("/og/<kind>/<id>.png: a share card from its pack, the same bytes as the fil
   assert.equal(asked.at(-1), "/og/x", "a path that is no card goes to the assets as it is");
 });
 
+test("/fr/…: a page from its pack, as the static file it replaced was served", async () => {
+  const { gzipSync } = await import("node:zlib");
+  const html = (lang, name) => `<!DOCTYPE html><html lang="${lang}"><title>${name} · 로고 ロゴ</title>${"<p>é</p>".repeat(300)}</html>`;
+  const names = ["", "logo/vcb/", "logo/7-eleven/", "icons/", "icons/province/ha-noi/", ...Array.from({ length: 300 }, (_, i) => `logo/brand-${i}/`)];
+  const files = new Map();
+  for (const lang of PACKED_LANGS) for (const [file, bytes] of packPages(lang, names.map((n) => [n, gzipSync(html(lang, n)), `"tag-${lang}-${n}"`]))) files.set(PAGE_DIR + file, bytes);
+  assert.ok(files.size <= 64 * PACKED_LANGS.length);
+  const asked = [];
+  const env = fresh({
+    ASSETS: {
+      fetch: async (req) => {
+        const path = new URL(req.url).pathname;
+        asked.push(path);
+        if (files.has(path)) return new Response(files.get(path), { headers: { "content-type": "application/octet-stream", "content-length": String(files.get(path).length), etag: '"pack"', "cache-control": "public, max-age=0, must-revalidate", "x-content-type-options": "nosniff" } });
+        if (path === "/logo/vcb/") return new Response("English page");
+        return new Response(path.startsWith("/fr/") ? "French 404" : "404", { status: 404 });
+      },
+    },
+  });
+  env.MINKVIEW = { crawl: async (zone, hit) => void env.visits.push(hit) };
+  const waits = [];
+  const get = (path, init) => worker.fetch(new Request(SITE + path, init), env, { waitUntil: (p) => void waits.push(p) });
+
+  for (const lang of PACKED_LANGS) for (const name of names) {
+    asked.length = 0;
+    const res = await get(`/${lang}/${name}`);
+    assert.equal(res.status, 200, `/${lang}/${name}`);
+    assert.equal(await res.text(), html(lang, name));
+    assert.equal(asked.length, 1, "one fetch from the assets");
+  }
+  const page = await get("/fr/logo/vcb/?ref=x");
+  assert.equal(page.headers.get("content-type"), "text/html; charset=utf-8");
+  assert.equal(page.headers.get("cache-control"), "public, max-age=0, must-revalidate");
+  assert.equal(page.headers.get("x-content-type-options"), "nosniff");
+  assert.equal(page.headers.get("content-length"), null, "the pack's length is not the page's");
+  assert.equal(page.headers.get("content-encoding"), null, "sent unzipped");
+  const tag = page.headers.get("etag");
+  assert.equal(tag, '"tag-fr-logo/vcb/"', "its own ETag, not the pack's");
+
+  for (const header of [tag, `W/${tag}`, `"other", W/${tag}`]) {
+    const res = await get("/fr/logo/vcb/", { headers: { "if-none-match": header } });
+    assert.equal(res.status, 304, header);
+    assert.equal(await res.text(), "");
+    assert.equal(res.headers.get("etag"), tag);
+  }
+  assert.equal((await get("/fr/logo/vcb/", { headers: { "if-none-match": '"old"' } })).status, 200);
+  const head = await get("/fr/logo/vcb/", { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(await head.text(), "");
+
+  for (const [from, to] of [["/fr", "/fr/"], ["/fr/logo/vcb", "/fr/logo/vcb/"], ["/fr/logo/vcb?a=1", "/fr/logo/vcb/?a=1"], ["/fr/logo/vcb/index.html", "/fr/logo/vcb/"], ["/fr/index.html", "/fr/"]]) {
+    const res = await get(from);
+    assert.equal(res.status, 301, from);
+    assert.equal(res.headers.get("location"), to, from);
+  }
+  for (const path of ["/fr/logo/nope/", "/fr/constructor", "/fr/logo/"]) {
+    const res = await get(path);
+    assert.equal(res.status, 404, path);
+    assert.equal(await res.text(), "French 404", "the language's own 404 page");
+    assert.equal(asked.at(-1), path);
+  }
+  asked.length = 0;
+  assert.equal(await (await get("/logo/vcb/")).text(), "English page");
+  assert.deepEqual(asked, ["/logo/vcb/"], "an English page never looks in a pack");
+  await get("/french/");
+  assert.equal(asked.at(-1), "/french/", "only the language's own folder");
+
+  await get("/ko/logo/vcb/", { headers: { "user-agent": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" } });
+  await Promise.all(waits);
+  assert.equal(env.visits.at(-1)?.path, "/ko/logo/vcb/", "an AI crawler is counted as on any page");
+  assert.equal(env.visits.at(-1)?.status, 200);
+});
+
 test("/svg/{banks,brands}/<id>.svg: from its pack, for the site and for other sites", async () => {
   const svg = (id) => new TextEncoder().encode(`<svg xmlns="http://www.w3.org/2000/svg"><title>${id} ở Việt Nam</title></svg>`);
   const files = [...Array.from({ length: 200 }, (_, i) => `brands/logo-${i}`), "brands/7-eleven", "brands/honda-wordmark", "banks/vcb", "banks/vcb-mono"].map((n) => [n, svg(n)]);
@@ -2954,4 +3255,102 @@ test("/svg/{banks,brands}/<id>.svg: from its pack, for the site and for other si
   for (const path of ["/svg/brands/nope.svg", "/svg/brands/constructor.svg", "/svg/x"]) assert.equal((await get(path)).status, 404, path);
   const tech = await get("/_ref/logos/tech/react.svg", away);
   assert.equal(tech.headers.get("location"), `${TECH_CDN}react.svg`, "an older tech link on another site goes on to jsDelivr too");
+});
+
+// ---------- worker/searches.js: searches that found no logo ----------
+
+const search = (env, text, headers = {}) => hit(env, "/e/search", { method: "POST", headers: { origin: SITE, "cf-connecting-ip": "203.0.113.9", ...headers }, body: text });
+const kept = (env) => env.DB.raw.prepare("SELECT text, day, n FROM search_misses ORDER BY text, day").all().map((r) => [r.text, r.day, r.n]);
+
+test("cleanSearch: one line for one name, and nothing personal", () => {
+  for (const [raw, want] of [
+    ["  Phở   Thìn ", "pho thin"], ["Đà Nẵng", "da nang"], ["ZIPLINE.", "zipline"], ["C++", "c++"], ["node.js", "node.js"], ["1688", "1688"], ["Phở 24", "pho 24"],
+    ["https://www.zipline.fast/favicon.svg?token=abc", "zipline.fast"], ["카카오", "카카오"], ["ガスト", "ガスト"], ["<b>acb</b>", "b acb /b"],
+    ["mua@example.com", null], ["0912345678", null], ["Nguyen Van A 0912 345 678", null], ["4111-1111-1111-1111", null], ["01/02/1990", null], ["０９１２３４５６７８", null],
+    ["a", null], ["  ", null], ["!!!", null], ["x".repeat(41), null], ["one two three four five six seven", null],
+  ]) {
+    assert.equal(cleanSearch(raw), want, String(raw));
+    if (want) assert.equal(cleanSearch(want), want, `cleaning ${want} again changes nothing`);
+  }
+});
+
+test("/e/search: counts a text per Vietnam day, only from the site, and writes nothing else", async () => {
+  const env = fresh({ SEARCH_LIMIT: limiter() });
+  assert.equal((await search(env, "Zipline")).status, 204);
+  await search(env, "zipline");
+  await search(env, "Phở Thìn");
+  await search(env, "mua@example.com");
+  await search(env, "0912 345 678");
+  await search(env, "zipline ".repeat(100));
+  assert.equal((await search(env, "evil", { origin: "https://evil.example" })).status, 204);
+  assert.equal((await hit(env, "/e/search")).status, 204);
+  assert.deepEqual(kept(env), [["pho thin", "2030-03-10", 1], ["zipline", "2030-03-10", 2]]);
+  assert.deepEqual(env.DB.raw.prepare("PRAGMA table_info(search_misses)").all().map((c) => c.name), ["text", "day", "n"]);
+  assert.equal(env.points.length, 0);
+  // 18:00 UTC is already the next day in Vietnam.
+  mock.timers.setTime(Date.parse("2030-03-10T18:00:00Z"));
+  await search(env, "zipline");
+  assert.deepEqual(kept(env).at(-1), ["zipline", "2030-03-11", 1]);
+});
+
+test("/e/search: a limit per address, a cap on new texts a day, and no database", async () => {
+  const env = fresh({ SEARCH_LIMIT: limiter(2) });
+  for (const q of ["aa", "bb", "cc"]) assert.equal((await search(env, q)).status, 204);
+  assert.deepEqual(kept(env).map((r) => r[0]), ["aa", "bb"]);
+  assert.deepEqual(env.SEARCH_LIMIT.seen, Array(3).fill("203.0.113.9"));
+
+  const full = fresh();
+  const add = full.DB.raw.prepare("INSERT INTO search_misses (text, day, n) VALUES (?, '2030-03-10', 1)");
+  for (let i = 0; i < 2000; i++) add.run(`t${i}`);
+  await search(full, "one more");
+  await search(full, "t7");
+  assert.equal(full.DB.raw.prepare("SELECT COUNT(*) AS n FROM search_misses").get().n, 2000, "no new text past the cap");
+  assert.equal(full.DB.raw.prepare("SELECT n FROM search_misses WHERE text = 't7'").get().n, 2, "a known one still counts");
+
+  assert.equal((await search(fresh({ DB: undefined }), "zipline")).status, 204);
+});
+
+test("search_misses: made by the Worker when missing; the cron deletes days past 180", async () => {
+  const env = fresh();
+  env.DB.raw.exec("DROP TABLE search_misses");
+  await search(env, "zipline");
+  assert.deepEqual(kept(env), [["zipline", "2030-03-10", 1]]);
+  const add = env.DB.raw.prepare("INSERT INTO search_misses (text, day, n) VALUES (?, ?, 1)");
+  add.run("old", "2029-09-10");
+  add.run("edge", "2029-09-11"); // 180 days before
+  await searchesCron(env);
+  assert.deepEqual(kept(env).map((r) => r[0]), ["edge", "zipline"]);
+  env.DB.raw.exec("DROP TABLE search_misses");
+  await searchesCron(env);
+  assert.deepEqual(kept(env), []);
+});
+
+test("/stats/searches/: behind the sign-in; most wanted first; nothing new is { same }; forget", async () => {
+  const locked = fresh({ STATS_USER: "rin", STATS_PASSWORD: "pw" });
+  assert.equal((await hit(locked, "/stats/searches/")).status, 303);
+  assert.equal((await hit(locked, "/stats/searches/api")).status, 401);
+  assert.equal((await hit(locked, "/stats/searches/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json" }, body: JSON.stringify({ action: "forget", texts: ["a"] }) })).status, 401);
+
+  const env = fresh({ STATS_DEV: "1" });
+  assert.equal((await hit(env, "/stats/searches/")).status, 200);
+  const add = env.DB.raw.prepare("INSERT INTO search_misses (text, day, n) VALUES (?, ?, ?)");
+  for (const r of [["zipline", "2030-03-10", 2], ["zipline", "2030-03-04", 3], ["pho thin", "2030-02-09", 4], ["old", "2030-02-08", 9]]) add.run(...r);
+  const res = await hit(env, "/stats/searches/api");
+  assert.match(res.headers.get("cache-control"), /no-store/);
+  const data = await res.json();
+  assert.equal(data.kinds, 3);
+  assert.deepEqual(data.rows.map((r) => [r.text, r.today, r.week, r.month, r.total]), [["zipline", 2, 5, 5, 5], ["pho thin", 0, 0, 4, 4], ["old", 0, 0, 0, 9]]);
+  assert.deepEqual([data.rows[0].first, data.rows[0].last], ["2030-03-04", "2030-03-10"]);
+  const since = `/stats/searches/api?since=${encodeURIComponent(data.stamp)}`;
+  assert.deepEqual(await (await hit(env, since)).json(), { same: true });
+  await search(env, "zipline");
+  assert.equal((await (await hit(env, since)).json()).rows[0].today, 3);
+
+  const forget = (body, headers = {}) => hit(env, "/stats/searches/api", { method: "POST", headers: { origin: SITE, "content-type": "application/json", ...headers }, body: JSON.stringify(body) });
+  assert.equal((await forget({ action: "forget", texts: ["old"] }, { origin: "https://evil.example" })).status, 403);
+  assert.equal((await forget({ action: "forget", texts: ["old"] }, { origin: "null" })).status, 403);
+  assert.equal((await forget({ action: "forget", texts: ["old"] }, { "content-type": "text/plain" })).status, 415);
+  assert.equal((await forget({ action: "forget", texts: [] })).status, 400);
+  assert.equal((await forget({ action: "forget", texts: ["old", "zipline"] }, { origin: "null", "sec-fetch-site": "same-origin" })).status, 200);
+  assert.deepEqual(kept(env).map((r) => r[0]), ["pho thin"]);
 });

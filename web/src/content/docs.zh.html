@@ -22,6 +22,7 @@
       <a href="#dishes">菜品</a>
       <a href="#lines">线性图标</a>
       <a href="#tech">技术 Logo</a>
+      <a href="#flags">国旗</a>
       <h5>更多</h5>
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN 和 JSON</a>
@@ -255,7 +256,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.15.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")
@@ -394,6 +395,20 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       </tbody>
     </table>
     <p>技术 Logo 的 id 与银行和品牌共用同一个 id 空间，所以 Go 语言是 <code>golang</code>（<code>go</code> 是 GO! 超市）。在内联导入中，它们以 <code>tech</code> 开头：<code>techPython</code>、<code>techGithubMono</code>。Swift 有 <code>TechLogo("swift")</code>，Kotlin 有 <code>TechLogo("kotlin")</code>；Python 有 <code>get_tech()</code> 和 <code>tech()</code>。这些 Logo 是其所有者的商标，不附带任何许可；请遵守各所有者的规范。</p>
+
+    <h2 id="flags">国旗</h2>
+    <p>{{FLAGS}} 面国家、地区和部分地方的旗帜，每面都有三种形状：4:3（<code>flags/&lt;code&gt;.svg</code>）、方形（<code>-square</code>）和圆形（<code>-round</code>）。id 由 <code>flag-</code> 加 ISO 代码组成，例如 <code>flag-vn</code>；<code>getFlag()</code> 和 <code>FlagIcon</code> 只需代码。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add flag-vn flag-jp
+npx vnlogos list --flags asia</pre>
+    <pre class="x" data-title="country.tsx" data-lang="js">import { getFlag, logoUrl } from "vnlogos";
+import { FlagIcon } from "vnlogos/react";
+
+getFlag("vn").names.fr;                      // "Viêt Nam"
+logoUrl(getFlag("jp"), "/logos", "round");   // "/logos/flags/jp-round.svg"
+
+&lt;FlagIcon flag="vn" height={24} /&gt;
+&lt;FlagIcon flag="jp" variant="round" height={32} /&gt;</pre>
+    <p>每个条目包含英文名称，越南语、韩语、日语、中文、法语和印地语的 <code>names</code>，以及 <code>alpha3</code>、<code>numeric</code>、<code>emoji</code>、<code>capital</code>、<code>group</code> 和 <code>colors</code>。Python 有 <code>get_flag()</code> 和 <code>flags()</code>；Swift 和 Kotlin 暂无国旗。图形来自 <a href="https://thesvg.org/collection/flags">thesvg.org</a>，遵循 <a href="https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a> 中的许可。全部旗帜见<a href="../flags/">国旗页面</a>。</p>
 
     <h2 id="shadcn">shadcn registry</h2>
     <p>每个 Logo、线性图标和技术 Logo 也都是一个 registry 项。registry 就是 GitHub 仓库本身，所以 shadcn CLI 会直接从那里添加同样的组件：</p>

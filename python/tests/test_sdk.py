@@ -13,7 +13,7 @@ class CatalogTests(unittest.TestCase):
     def test_catalog_matches_source_order_and_version(self):
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         self.assertEqual(vnlogos.__version__, package["version"])
-        for kind in ("brands", "banks", "dishes", "lines"):
+        for kind in ("brands", "banks", "dishes", "lines", "flags"):
             with self.subTest(kind=kind):
                 source = json.loads((ROOT / "data" / f"{kind}.json").read_text(encoding="utf-8"))
                 entries = getattr(vnlogos, kind)()
@@ -58,6 +58,10 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(vnlogos.logo_url(bank, variant="unknown"), vnlogos.logo_url(bank))
         self.assertEqual(vnlogos.logo_url(dish), "/logos/dishes/bun-bo-hue.svg")
         self.assertEqual(vnlogos.logo_url(dish, variant="seal"), "/logos/dishes/bun-bo-hue-seal.svg")
+        flag = vnlogos.get_flag("vn")
+        self.assertEqual(flag, vnlogos.get_flag("flag-vn"))
+        self.assertEqual(vnlogos.logo_url(flag, variant="round"), "/logos/flags/vn-round.svg")
+        self.assertIsNone(vnlogos.get_flag("nope"))
         self.assertEqual(vnlogos.logo_url(line), "/logos/lines/bun-bo-hue.svg")
         python = vnlogos.get_tech("python")
         self.assertEqual(vnlogos.logo_url(python), "/logos/tech/python.svg")
@@ -71,7 +75,7 @@ class CatalogTests(unittest.TestCase):
         self.assertIsNone(vnlogos.read_logo({"logo": {"file": "../meta.json"}}))
 
     def test_installed_assets_match_repository(self):
-        for list_entries in (vnlogos.brands, vnlogos.banks, vnlogos.dishes, vnlogos.lines, vnlogos.tech):
+        for list_entries in (vnlogos.brands, vnlogos.banks, vnlogos.dishes, vnlogos.lines, vnlogos.tech, vnlogos.flags):
             for entry in list_entries():
                 logos = entry.get("logos", {"color": entry.get("logo")})
                 for variant, logo in logos.items():
@@ -84,6 +88,7 @@ class CatalogTests(unittest.TestCase):
             vnlogos.brands: vnlogos.Brand,
             vnlogos.banks: vnlogos.Bank,
             vnlogos.dishes: vnlogos.Dish,
+            vnlogos.flags: vnlogos.Flag,
             vnlogos.lines: vnlogos.Line,
             vnlogos.tech: vnlogos.Tech,
         }

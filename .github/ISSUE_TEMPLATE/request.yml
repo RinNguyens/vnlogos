@@ -30,6 +30,11 @@ body:
     attributes:
       label: What is it for? · Dùng vào việc gì?
       description: Your app or screen, and the size or style you need. · App hay màn hình của bạn, kích thước hoặc kiểu bạn cần.
+  - type: textarea
+    id: svg
+    attributes:
+      label: SVG file · File SVG
+      description: The official file, as code or dropped in here. The request page fills this in. · File chính thức, dán mã hoặc thả file vào đây. Trang gửi logo điền sẵn ô này.
   - type: checkboxes
     id: owner
     attributes:

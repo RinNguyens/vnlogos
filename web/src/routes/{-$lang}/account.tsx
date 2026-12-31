@@ -1,19 +1,20 @@
 // /account/: the signed-in buyer's account. Library: every Di sản pack they own, at the tier it was
 // bought at, each zip a click away (the session is the key). Orders: every order in the account, with
-// its link. Settings: the providers they sign in with, signing out, and deleting the account. Orders made before signing in
+// its link. Settings: their picture, the providers they sign in with, signing out, and deleting the account. Orders made before signing in
 // with the same verified email can be brought in from here. Prerendered empty and noindex; it fills in
 // the browser from /api/me and /api/account/library (worker/auth.js, worker/account.js).
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, DownloadIcon, LoaderIcon, LogOutIcon, TrashIcon } from "lucide-react"
-import { useState, type ReactNode } from "react"
+import { ArrowRightIcon, DownloadIcon, LoaderIcon, LogOutIcon, TrashIcon, UploadIcon } from "lucide-react"
+import { useRef, useState, type ReactNode } from "react"
 import { toast } from "sonner"
 import { GoogleIcon, openSignIn } from "@/components/site/account"
+import { AccountPicture, PACKS, packOf, usePack, type PackName } from "@/components/site/avatar"
 import { GitHubIcon } from "@/components/site/header"
-import { CARD, FOCUS, PAGE, PILL, PILL_INK, PageTop, TRAY, WELL } from "@/components/site/page-kit"
+import { CARD, FOCUS, PAGE, NOTE, PILL, PILL_INK, PageTop, TRAY, WELL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
 import { TIERS, coverSrc, editionById, tierName, vnd } from "@/content/heritage"
-import { claimByEmail, deleteAccount, initials, libraryZip, signOut, useLibrary, useMe, type AccountOrder } from "@/lib/account"
+import { claimByEmail, deleteAccount, libraryZip, pickAvatar, signOut, uploadPhoto, useLibrary, useMe, type AccountOrder, type Me } from "@/lib/account"
 import { useLang, useT, type Lang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
 import { cn } from "@/lib/utils"
@@ -67,7 +68,7 @@ function Account() {
   return (
     <Shell>
       <header className="ds-rise flex items-center gap-4 pt-[42px]">
-        <span aria-hidden="true" className="inline-flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-[20px] font-bold text-primary-foreground">{initials(u.name, u.email)}</span>
+        <AccountPicture user={u} className="size-16 bg-primary text-[20px] font-bold text-primary-foreground" />
         <div className="min-w-0">
           <h1 className="text-[clamp(26px,3.6vw,46px)] leading-[1.08] font-bold tracking-[-1px] [overflow-wrap:anywhere]">{u.name || u.email}</h1>
           <p className="mt-1 text-[15px] text-muted-foreground [overflow-wrap:anywhere]">{u.email}</p>
@@ -165,7 +166,7 @@ function OrdersTab({ orders }: { orders: AccountOrder[] }) {
       const tier = TIERS.find((x) => x.id === items[0]?.tier)
       return items.length && items[0].edition ? items.map((i) => i.name ?? i.edition).join(", ") : t(`Every province · ${tier ? tierName(lang, tier) : ""}`, `Mọi tỉnh · gói ${tier ? tierName(lang, tier) : ""}`)
     }
-    return o.kind === "sponsor" ? t("Sponsor card", "Thẻ tài trợ") : t("Hand-drawn set", "Bộ vẽ riêng")
+    return o.kind === "sponsor" ? t("Sponsor card", "Thẻ tài trợ") : t("Custom set", "Bộ vẽ riêng")
   }
   return (
     <ul className={cn(TRAY, "grid gap-1")}>
@@ -192,6 +193,7 @@ function SettingsTab() {
   if (!u) return null
   return (
     <div className={cn(TRAY, "grid gap-2 lg:grid-cols-2")}>
+      <PictureSettings user={u} />
       <section className={cn(CARD, "p-6 sm:p-7 lg:row-span-2")}>
         <h2 className="text-[17px] font-bold tracking-[-.3px]">{t("Signs in with", "Đăng nhập bằng")}</h2>
         <ul className="mt-3 grid gap-2">
@@ -216,6 +218,72 @@ function SettingsTab() {
   )
 }
 
+const PACK_NAME: Record<PackName, string> = { doodles: "Doodles", blocks: "Blocks", profiles: "Profiles", bloom: "Bloom", stamps: "Stamps", pixels: "Pixels", blots: "Blots", bauhaus: "Bauhaus" }
+
+/** The account's picture: one of Winkfold's avatars, a photo from the device, or the initials. Each choice is saved at once. */
+function PictureSettings({ user }: { user: NonNullable<Me["user"]> }) {
+  const t = useT()
+  const a = user.avatar ?? null
+  const picked = a?.kind === "winkfold" ? a.id : ""
+  const [name, setName] = useState<PackName>(packOf(picked) ?? "doodles")
+  const pack = usePack(name)
+  const file = useRef<HTMLInputElement>(null)
+  const [busy, setBusy] = useState("")
+  const save = (what: string, go: () => Promise<void>) => {
+    setBusy(what)
+    go().catch((e: Error) => toast(e.message === "image"
+      ? t("This file can't be opened as a picture. Try a JPG or PNG.", "Không mở được file này. Thử ảnh JPG hoặc PNG nhé.")
+      : t("Couldn't save the picture. Try again.", "Chưa lưu được ảnh. Thử lại nhé."))).finally(() => setBusy(""))
+  }
+  return (
+    <section className={cn(CARD, "p-6 sm:p-7 lg:col-span-2")}>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
+        <AccountPicture user={user} className="size-20 bg-primary text-[25px] font-bold text-primary-foreground" />
+        <div className="min-w-0 flex-[1_1_260px]">
+          <h2 className="text-[17px] font-bold tracking-[-.3px]">{t("Your picture", "Ảnh đại diện")}</h2>
+          <p className="mt-1 text-[13.5px] leading-5 text-muted-foreground">{t("Only you see it, here and in the top bar. A photo is cropped to its middle square.", "Chỉ bạn thấy, ở đây và trên thanh đầu trang. Ảnh tải lên được cắt lấy phần vuông ở giữa.")}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <input ref={file} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true"
+            onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) save("photo", () => uploadPhoto(f)) }} />
+          <button type="button" disabled={Boolean(busy)} onClick={() => file.current?.click()} className={cn(PILL_INK, "ds-press")}>
+            {busy === "photo" ? <LoaderIcon className="animate-spin" aria-hidden="true" /> : <UploadIcon aria-hidden="true" />}{t("Upload a photo", "Tải ảnh lên")}
+          </button>
+          {a && <button type="button" disabled={Boolean(busy)} onClick={() => save("initials", () => pickAvatar(""))} className={cn(PILL, "ds-press")}>{t("Use my initials", "Dùng chữ cái tên")}</button>}
+        </div>
+      </div>
+
+      <div role="group" aria-label={t("Avatar sets", "Các bộ avatar")} className="mt-6 flex flex-wrap gap-1">
+        {PACKS.map((p) => (
+          <button key={p} type="button" aria-pressed={p === name} onClick={() => setName(p)}
+            className={cn("h-11 rounded-full px-4 text-[14px] font-semibold transition-colors", FOCUS, p === name ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground")}>
+            {PACK_NAME[p]}
+          </button>
+        ))}
+      </div>
+      <div className={cn(WELL, "mt-2 min-h-[88px] p-3")}>
+        {pack === "failed" ? <p className="p-4 text-[14px] text-muted-foreground">{t("Couldn't load this set. Reload the page to try again.", "Chưa tải được bộ này. Tải lại trang để thử lại.")}</p>
+          : !pack ? <p className="flex items-center gap-2 p-4 text-[14px] text-muted-foreground"><LoaderIcon className="size-4 animate-spin" aria-hidden="true" />{t("Loading…", "Đang tải…")}</p>
+          : (
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-1">
+              {pack.list.map((x) => (
+                <li key={x.id} className="flex justify-center">
+                  <button type="button" aria-label={x.name} title={x.name} aria-pressed={picked === x.id} disabled={Boolean(busy)}
+                    onClick={() => { if (picked !== x.id) save(x.id, () => pickAvatar(x.id)) }}
+                    className={cn("ds-press relative size-16 rounded-full p-1.5 ring-inset", FOCUS, picked === x.id ? "ring-3 ring-primary" : "hover:ring-3 hover:ring-foreground/15")}>
+                    <pack.Draw avatar={x.id} size="100%" shape="circle" motion="hover" aria-hidden />
+                    {busy === x.id && <span className="absolute inset-1.5 flex items-center justify-center rounded-full bg-background/60"><LoaderIcon className="size-5 animate-spin" aria-hidden="true" /></span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+      </div>
+      <p className={cn(NOTE, "mt-3")}>{t("Avatars by", "Avatar của")} <a href="https://winkfold.dev/" target="_blank" rel="noopener">Winkfold</a>.</p>
+    </section>
+  )
+}
+
 function DeleteAccount() {
   const t = useT()
   const [open, setOpen] = useState(false)
@@ -228,8 +296,8 @@ function DeleteAccount() {
     <section className={cn(CARD, "p-6 sm:p-7")}>
       <h2 className="text-[17px] font-bold tracking-[-.3px]">{t("Delete the account", "Xoá tài khoản")}</h2>
       <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
-        {t("Removes your name, email and sign-ins from vnlogos. Your orders stay with Rin's books and still open from their links; they just aren't in an account any more.",
-          "Xoá tên, email và các cách đăng nhập của bạn khỏi vnlogos. Đơn hàng vẫn được giữ trong sổ của Rin và vẫn mở được bằng link của đơn, chỉ không còn nằm trong tài khoản nào.")}
+        {t("Removes your name, email, picture and sign-ins from vnlogos. Your orders stay with Rin's books and still open from their links; they just aren't in an account any more.",
+          "Xoá tên, email, ảnh đại diện và các cách đăng nhập của bạn khỏi vnlogos. Đơn hàng vẫn được giữ trong sổ của Rin và vẫn mở được bằng link của đơn, chỉ không còn nằm trong tài khoản nào.")}
       </p>
       <button type="button" onClick={() => setOpen(true)} className={cn(PILL, "ds-press mt-4 bg-destructive/10 text-destructive hover:bg-destructive/15")}>
         <TrashIcon className="size-4" aria-hidden="true" />{t("Delete my account", "Xoá tài khoản của tôi")}

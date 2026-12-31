@@ -15,29 +15,40 @@ import type { Entry } from "@/components/site/logo-card"
 import { paletteBack } from "@/components/site/palette"
 import { SiteLink } from "@/components/site/site-link"
 import { bankById, brandById, catName, dishById, items as logoItems, search, type Item } from "@/lib/data"
+import { flagById, flagItems } from "@/lib/flags"
 import { lineById, lineItems } from "@/lib/lines"
 import { techById, techCatName, techItems } from "@/lib/tech"
-import { href, useLang, useT } from "@/lib/i18n"
+import { href, useLang, useT, type Lang } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { cn } from "@/lib/utils"
 
 // Banks, brands, dishes, line icons and every tech logo (languages, tools, coins…); a tech item has no url of its own.
-const items = [...logoItems, ...lineItems, ...techItems.map((it) => ({ ...it, url: `tech/${it.id}/` }))]
+// The flags join in the page's language (poolsOf), since each is named in it.
+const base = [...logoItems, ...lineItems, ...techItems.map((it) => ({ ...it, url: `tech/${it.id}/` }))]
 
 /** The chips: the kinds of the library, with coins and chains apart from the other tech logos. */
-type Kind = "all" | "brand" | "bank" | "tech" | "web3" | "dish" | "line"
-const KINDS: Kind[] = ["brand", "bank", "tech", "web3", "dish", "line"]
+type Kind = "all" | "brand" | "bank" | "tech" | "web3" | "flag" | "dish" | "line"
+const KINDS: Kind[] = ["brand", "bank", "tech", "web3", "flag", "dish", "line"]
 const kindOf = (it: Item): Kind => (it.kind === "tech" && techById.get(it.id)?.categories.includes("web3") ? "web3" : it.kind)
-const BY_KIND = new Map(KINDS.map((k) => [k, items.filter((it) => kindOf(it) === k)]))
-/** With nothing typed, the kinds take turns, so the first rows show what the library holds. */
-const MIXED = (() => {
-  const lists = KINDS.map((k) => BY_KIND.get(k)!), out: Item[] = []
-  for (let i = 0; out.length < items.length; i++) for (const l of lists) if (i < l.length) out.push(l[i])
-  return out
-})()
+type Pools = { items: Item[]; byKind: Map<Kind, Item[]>; mixed: Item[] }
+const pools = new Map<Lang, Pools>()
+function poolsOf(lang: Lang): Pools {
+  const had = pools.get(lang)
+  if (had) return had
+  const items = [...base, ...flagItems(lang)]
+  const byKind = new Map(KINDS.map((k) => [k, items.filter((it) => kindOf(it) === k)]))
+  // With nothing typed, the kinds take turns, so the first rows show what the library holds.
+  const lists = KINDS.map((k) => byKind.get(k)!), mixed: Item[] = []
+  for (let i = 0; mixed.length < items.length; i++) for (const l of lists) if (i < l.length) mixed.push(l[i])
+  const made = { items, byKind, mixed }
+  pools.set(lang, made)
+  return made
+}
 
 /** The logo an item stands for, to draw it and to open its dialog. */
 function entryOf(it: Item): Entry | null {
   if (it.kind === "tech") { const e = techById.get(it.id); return e ? { kind: "tech", e } : null }
+  if (it.kind === "flag") { const e = flagById.get(it.id); return e ? { kind: "flag", e } : null }
   if (it.kind === "line") { const e = lineById.get(it.id); return e ? { kind: "line", e } : null }
   if (it.kind === "bank") { const e = bankById.get(it.id); return e ? { kind: "bank", e } : null }
   if (it.kind === "dish") { const e = dishById.get(it.id); return e ? { kind: "dish", e } : null }
@@ -63,15 +74,17 @@ export default function PaletteDialog({ isOpen, initial, setOpen }: { isOpen: bo
   const toModal = useRef(false)
   useEffect(() => { if (isOpen) { setQ(initial); setKind("all") } }, [isOpen, initial])
   const found = useMemo(() => {
-    const pool = kind === "all" ? items : BY_KIND.get(kind)!
-    return q.trim() ? search(q, pool) : kind === "all" ? MIXED : pool
-  }, [q, kind])
+    const { items, byKind, mixed } = poolsOf(lang)
+    const pool = kind === "all" ? items : byKind.get(kind)!
+    return q.trim() ? search(q, pool) : kind === "all" ? mixed : pool
+  }, [q, kind, lang])
+  useMissedSearch(q, isOpen && Boolean(q.trim()) && found.length === 0, isOpen)
   const rows = useMemo(() => found.slice(0, SHOWN).map((it) => ({ it, entry: entryOf(it) })), [found])
   // The row picked. cmdk moves it to the first row when the words typed change, but not when a chip
   // changes the list, so it is set here for both.
   const [at, setAt] = useState("")
   useEffect(() => { setAt(found.at(0)?.key ?? "") }, [found])
-  const chips: [Kind, string][] = [["all", t("All", "Tất cả")], ["brand", t("Brands", "Thương hiệu")], ["bank", t("Banks", "Ngân hàng")], ["tech", t("Tech", "Công nghệ")], ["web3", "Web3"], ["dish", t("Dishes", "Món ăn")], ["line", t("Places", "Địa danh")]]
+  const chips: [Kind, string][] = [["all", t("All", "Tất cả")], ["brand", t("Brands", "Thương hiệu")], ["bank", t("Banks", "Ngân hàng")], ["tech", t("Tech", "Công nghệ")], ["web3", "Web3"], ["flag", t("Flags", "Lá cờ")], ["dish", t("Dishes", "Món ăn")], ["line", t("Places", "Địa danh")]]
 
   const pick = (it: Item, entry: Entry | null) => {
     if (entry && hasModal(entry)) {

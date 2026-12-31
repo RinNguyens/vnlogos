@@ -94,6 +94,17 @@ jobs:
       - run: npm run test:worker
       - run: npm run test:qr
 
+  # What the submit page reads out of an SVG. Runs the web/src/lib/*.ts files as they are (Node's type
+  # stripping).
+  svg-file:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm run test:svg
+
   # The website: types, lint and a full build (the deploy itself is pages.yml, on main only).
   web:
     runs-on: ubuntu-latest

@@ -7,6 +7,9 @@ import type { ReactNode } from "react"
 import tet from "../../../../extra/pro/tet.json"
 import { CARD, FOCUS, NOTE, PAGE, PILL, PILL_INK, PILL_ON_TRAY, PageTop, SectionTop, TRAY } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
+import { TIERS as PACKS, offOf, priceNow } from "@/content/heritage"
+import { priceIn } from "@/content/sponsor"
+import { useSale } from "@/lib/heritage-sale"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
 import { useLang, useT, tFor, toLang } from "@/lib/i18n"
@@ -18,8 +21,8 @@ export const Route = createFileRoute("/{-$lang}/tet")({
     const t = tFor(toLang(params.lang))
     return seo({
       lang: toLang(params.lang), path: "tet/",
-      title: t("Tết 2027 icons and patterns, drawn by hand · vnlogos", "Icon, hoạ tiết Tết Đinh Mùi 2027 vẽ tay · vnlogos"),
-      description: t("Hand-drawn Vietnamese Lunar New Year art for Tết 2027 campaigns: 16 illustrated icons, 4 seals in Vietnamese script, 2 seamless patterns. Peach blossom, apricot blossom, bánh chưng, five-fruit trays of the north and south, the goat of the year. With 16 free Tết line icons.", "Bộ tranh Tết Việt vẽ tay cho chiến dịch Tết Đinh Mùi 2027: 16 icon minh hoạ, 4 con dấu chữ Quốc ngữ, 2 hoạ tiết nền lặp liền. Đào Bắc, mai Nam, bánh chưng, bánh tét, mâm ngũ quả hai miền, con dê năm Mùi. Kèm 16 line icon Tết miễn phí."),
+      title: t("Tết 2027 icons and patterns · vnlogos", "Icon, hoạ tiết Tết Đinh Mùi 2027 · vnlogos"),
+      description: t("Vietnamese Lunar New Year art for Tết 2027 campaigns, made with AI: 16 illustrated icons, 4 seals in Vietnamese script, 2 seamless patterns. Peach blossom, apricot blossom, bánh chưng, five-fruit trays of the north and south, the goat of the year. With 16 free Tết line icons.", "Bộ tranh Tết Việt cho chiến dịch Tết Đinh Mùi 2027, vẽ bằng AI: 16 icon minh hoạ, 4 con dấu chữ Quốc ngữ, 2 hoạ tiết nền lặp liền. Đào Bắc, mai Nam, bánh chưng, bánh tét, mâm ngũ quả hai miền, con dê năm Mùi. Kèm 16 line icon Tết miễn phí."),
     })
   },
   component: Tet,
@@ -41,6 +44,11 @@ function Section({ id, eyebrow, title, lead, children }: { id: string; eyebrow: 
 }
 
 function Tet() {
+  // The bundle is Di sản's Commercial, at its price of the day.
+  const sale = useSale()
+  const pack = PACKS.find((x) => x.id === "commercial")
+  const off = pack ? offOf(pack, sale) : 0
+  const bundle = pack ? priceNow(pack, sale) : { vnd: tet.bundle.price, usd: tet.bundle.usd }
   const t = useT()
   const vi = useLang() === "vi"
 
@@ -74,10 +82,10 @@ function Tet() {
   return (
     <main id="main" className={PAGE}>
       <PageTop id="h-tet" label={t("Tết Đinh Mùi 2027 · a special Heritage pack", "Tết Đinh Mùi 2027 · bộ Di sản đặc biệt")}
-        title={t("Vietnamese Tết, drawn by hand for your campaign", "Tranh Tết Việt vẽ tay cho chiến dịch Tết của bạn")}
+        title={t("Vietnamese Tết for your campaign", "Tranh Tết Việt cho chiến dịch Tết của bạn")}
         lead={t(
-          "16 illustrated icons, 4 seals and 2 seamless patterns for Lunar New Year 2027, which falls on 6 February. Made for agencies, hotels, travel, restaurants and shops that want a Tết that looks Vietnamese.",
-          "16 icon minh hoạ, 4 con dấu và 2 hoạ tiết nền cho Tết Đinh Mùi, mùng 1 Tết là 6/2/2027. Dành cho agency, khách sạn, du lịch, quán ăn, cửa hàng muốn một cái Tết trông đúng là Tết Việt.",
+          "16 illustrated icons, 4 seals and 2 seamless patterns for Lunar New Year 2027, which falls on 6 February. Made for agencies, hotels, travel, restaurants and shops that want a Tết that looks Vietnamese. The drawings are made with AI.",
+          "16 icon minh hoạ, 4 con dấu và 2 hoạ tiết nền cho Tết Đinh Mùi, mùng 1 Tết là 6/2/2027. Dành cho agency, khách sạn, du lịch, quán ăn, cửa hàng muốn một cái Tết trông đúng là Tết Việt. Tranh được vẽ bằng AI.",
         )}
         actions={<>
           <a href="#buy" className={PILL_INK}>
@@ -152,7 +160,7 @@ function Tet() {
             <div key={tier.id} className={cn(CARD, "flex flex-col p-6 sm:p-7", tier.id === "commercial" && "bg-primary text-primary-foreground")}>
               <span className="text-[15px] font-semibold">{t(`Tết · ${tier.id === "personal" ? "Personal" : "Commercial"}`, `Tết · ${tier.name}`)}</span>
               <span className="mt-3 text-[34px] leading-none font-bold tracking-[-1px]">{vnd(tier.price)}</span>
-              {!vi && <span className="mt-1.5 text-[13px] opacity-70">US${tier.usd}</span>}
+              {!vi && <span className="mt-1.5 text-[13px] opacity-70">${tier.usd}</span>}
               <p className={cn("mt-3 flex-1 text-[15px] leading-6", tier.id === "commercial" ? "opacity-75" : "text-muted-foreground")}>{use[tier.id]}</p>
               {tier.checkout ? (
                 <a href={tier.checkout} className={cn(tier.id === "commercial" ? PILL_ON_TRAY : PILL_INK, "mt-6")}>
@@ -165,8 +173,8 @@ function Tet() {
           ))}
           <div className={cn(CARD, "flex flex-col p-6 sm:p-7")}>
             <span className="text-[15px] font-semibold">{t("Commercial · every province", "Thương mại · mọi vùng")}</span>
-            <span className="mt-3 text-[34px] leading-none font-bold tracking-[-1px]">{vnd(tet.bundle.price)}</span>
-            {!vi && <span className="mt-1.5 text-[13px] opacity-70">US${tet.bundle.usd}</span>}
+            <span className="mt-3 text-[34px] leading-none font-bold tracking-[-1px]">{vnd(bundle.vnd)}{off > 0 && <s className="ml-2 text-[15px] font-medium tracking-normal text-muted-foreground">{vnd(tet.bundle.price)}</s>}</span>
+            {!vi && <span className="mt-1.5 text-[13px] opacity-70">{priceIn("en", bundle)}</span>}
             <p className="mt-3 flex-1 text-[15px] leading-6 text-muted-foreground">
               {t("The Tết pack and the illustrated icons of all 31 provinces, with every pack still to come. For printing on goods you sell, such as gift boxes, see Extended.",
                 "Bộ Tết và icon minh hoạ của cả 31 tỉnh, thành, cùng mọi bộ ra sau. Muốn in lên hàng hoá để bán như hộp quà Tết, xem gói Mở rộng.")}

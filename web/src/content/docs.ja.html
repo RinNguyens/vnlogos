@@ -22,6 +22,7 @@
       <a href="#dishes">料理</a>
       <a href="#lines">ラインアイコン</a>
       <a href="#tech">テックロゴ</a>
+      <a href="#flags">国旗</a>
       <h5>その他</h5>
       <a href="#shadcn">shadcn レジストリ</a>
       <a href="#cdn">CDN と JSON</a>
@@ -255,7 +256,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.15.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")
@@ -394,6 +395,20 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       </tbody>
     </table>
     <p>テックの id は銀行やブランドと同じ id 空間を共有しているので、Go 言語は <code>golang</code> です(<code>go</code> は GO! スーパーマーケット)。インラインの import では <code>tech</code> で始まります: <code>techPython</code>、<code>techGithubMono</code>。Swift には <code>TechLogo("swift")</code>、Kotlin には <code>TechLogo("kotlin")</code>、Python には <code>get_tech()</code> と <code>tech()</code> があります。ロゴは各所有者の商標で、ライセンスは付きません。それぞれの所有者のガイドラインに従ってください。</p>
+
+    <h2 id="flags">国旗</h2>
+    <p>国、地域、一部の地方の旗{{FLAGS}}点。それぞれ4:3 (<code>flags/&lt;code&gt;.svg</code>)、正方形 (<code>-square</code>)、円形 (<code>-round</code>) の3種類があります。id は <code>flag-vn</code> のように <code>flag-</code> と ISO コードをつないだもので、<code>getFlag()</code> と <code>FlagIcon</code> にはコードだけを渡します。</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add flag-vn flag-jp
+npx vnlogos list --flags asia</pre>
+    <pre class="x" data-title="country.tsx" data-lang="js">import { getFlag, logoUrl } from "vnlogos";
+import { FlagIcon } from "vnlogos/react";
+
+getFlag("vn").names.fr;                      // "Viêt Nam"
+logoUrl(getFlag("jp"), "/logos", "round");   // "/logos/flags/jp-round.svg"
+
+&lt;FlagIcon flag="vn" height={24} /&gt;
+&lt;FlagIcon flag="jp" variant="round" height={32} /&gt;</pre>
+    <p>各項目には英語名、ベトナム語・韓国語・日本語・中国語・フランス語・ヒンディー語の <code>names</code>、<code>alpha3</code>、<code>numeric</code>、<code>emoji</code>、<code>capital</code>、<code>group</code>、<code>colors</code> があります。Python には <code>get_flag()</code> と <code>flags()</code> があり、Swift と Kotlin にはまだ国旗がありません。図案は <a href="https://thesvg.org/collection/flags">thesvg.org</a> のもので、<a href="https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a> のライセンスに従います。一覧は<a href="../flags/">国旗のページ</a>にあります。</p>
 
     <h2 id="shadcn">shadcn レジストリ</h2>
     <p>すべてのロゴ、ラインアイコン、テックロゴはレジストリのアイテムでもあります。レジストリは GitHub リポジトリなので、shadcn CLI はそこから同じコンポーネントを直接追加します:</p>

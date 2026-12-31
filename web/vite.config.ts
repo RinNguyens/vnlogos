@@ -79,7 +79,7 @@ export default defineConfig({
       "/auth": { target: WORKER },
       "/strip.svg": { target: WORKER },
       // The private stats pages' data (the pages themselves come from here, unlocked).
-      "^/stats/(sites/|orders/)?api": { target: WORKER },
+      "^/stats/(sites/|orders/|searches/)?api": { target: WORKER },
     },
   },
   // The prerender (`vite build`) starts this preview server and fetches every page from it. With
@@ -101,6 +101,7 @@ export default defineConfig({
         { path: "/stats/" },
         { path: "/stats/login/" },
         { path: "/stats/orders/" },
+        { path: "/stats/searches/" },
         { path: "/stats/sites/" },
         // The 404 page in each language: Cloudflare serves the nearest 404.html for a missing path.
         ...["", "vi/", "ko/", "ja/", "zh/", "fr/", "hi/"].map((l) => ({ path: `/${l}404`, prerender: { enabled: true, outputPath: `/${l}404.html` } })),

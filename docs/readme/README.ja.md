@@ -76,7 +76,7 @@
 
 ## なぜ vnlogos なのか
 
-ベトナムのロゴを、アプリでそのまま使える形で見つけるのは大変です。銀行のワードマークは年次報告書の中に、ブランドのタイルはプレスキットの中にあり、phở や Khuê Văn Các を 24 px のアイコンとして描く人もいません。**vnlogos** はそれらを1つのオープンなライブラリにまとめました。ベトナムのカード明細に出てくるロゴと、それにまつわるデータ(ブランドカラー、銀行が印字する表記、NAPAS BIN)、そしてこのライブラリのために手で描いた料理とラインアイコンです。ベトナムでよく見かける世界のブランドと、開発者がよく使うロゴ(言語、フレームワーク、クラウド、AI、Web3)も揃っています。
+ベトナムのロゴを、アプリでそのまま使える形で見つけるのは大変です。銀行のワードマークは年次報告書の中に、ブランドのタイルはプレスキットの中にあり、phở や Khuê Văn Các を 24 px のアイコンとして描く人もいません。**vnlogos** はそれらを1つのオープンなライブラリにまとめました。ベトナムのカード明細に出てくるロゴと、それにまつわるデータ(ブランドカラー、銀行が印字する表記、NAPAS BIN)、そしてこのライブラリのために AI で制作した料理とラインアイコンです。ベトナムでよく見かける世界のブランドと、開発者がよく使うロゴ(言語、フレームワーク、クラウド、AI、Web3)も揃っています。
 
 <table>
   <tr>
@@ -84,7 +84,7 @@
     <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>ブランド</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>料理</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>ラインアイコン</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>テックロゴ</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1,899<!-- /n --></strong><br>テックロゴ</td>
   </tr>
 </table>
 
@@ -96,7 +96,8 @@
 | [ブランド](https://vnlogos.com/ja/logos/) | <!-- n:brands -->903<!-- /n --> | ブランドカラーの 512 px 正方形タイル。<!-- n:categories -->47<!-- /n -->のカテゴリに分け、色と明細での表記付き。ベトナムのブランド<!-- n:vn -->603<!-- /n -->件と、[海外ブランド](https://vnlogos.com/ja/logos/global/)<!-- n:global -->300<!-- /n -->件 | 各ブランドの商標 |
 | [料理](https://vnlogos.com/ja/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG アイコンと、料理名と発祥の地を入れた丸い印。各地方12品以上 | MIT、vnlogos のために描いたもの |
 | [ラインアイコン](https://vnlogos.com/ja/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor` の 24 px SVG。31省それぞれに16点以上、Tết のセット、楽器12点。Iconify セットもあります | MIT、vnlogos のために描いたもの |
-| [テックロゴ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | カラーの SVG。多くは単色版、<!-- n:dark -->539<!-- /n -->件はダーク背景用もあります。<!-- n:techGroups -->29<!-- /n -->グループ、うち [Web3](https://vnlogos.com/tech/category/web3/) が<!-- n:web3 -->693<!-- /n -->件 | 各企業・プロジェクトの商標 |
+| [テックロゴ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,899<!-- /n --> | カラーの SVG。多くは単色版、<!-- n:dark -->547<!-- /n -->件はダーク背景用もあります。<!-- n:techGroups -->29<!-- /n -->グループ、うち [Web3](https://vnlogos.com/tech/category/web3/) が<!-- n:web3 -->693<!-- /n -->件 | 各企業・プロジェクトの商標 |
+| [国旗](https://vnlogos.com/ja/flags/) | <!-- n:flags -->263<!-- /n --> | 4:3、正方形、円形の3種類の SVG。ISO コードと7言語の名称つき | 図案は [thesvg.org](https://thesvg.org/collection/flags) より：[ライセンス表示](../../THIRD_PARTY_NOTICES.md) |
 | [エコシステム](https://vnlogos.com/ja/groups/) | <!-- n:groups -->58<!-- /n --> | 1つのグループと、その傘下の企業やブランド。ベトナムの企業グループと銀行、Google から xAI までのテック企業 | 上の各ロゴに準じる |
 | [ヘリテージ](https://vnlogos.com/ja/heritage/) | 31パック | 各省のフルカラーのイラストアイコンと印。有料コレクションで、このリポジトリには含まれません | 商用ライセンス |
 
@@ -107,7 +108,7 @@
 | ルール | 実際にどうしているか |
 | --- | --- |
 | **公式の出典** | 銀行とブランドのロゴは、所有者のサイトやプレスキット、App Store や Google Play のアイコン、または Wikimedia Commons から取り、pull request ごとに出典を明記します。ファンメイド、AI 生成、季節限定のバージョンは使いません。 |
-| **手描きで、その土地に忠実に** | 料理とラインアイコンは、実物の写真と「どこを見ればそれとわかるか」のメモから描き始め、16〜96 px の大きさで確認します。 |
+| **AI で制作、その土地に忠実に** | 料理とラインアイコンは、実物の写真と「どこを見ればそれとわかるか」のメモから描き始め、16〜96 px の大きさで確認します。 |
 | **どこでも同じ id** | `vcb`、`phuc-long`、`pho-bo`、`khue-van-cac`。CLI、パッケージ、Swift、Kotlin、Python、CDN のパス、ウェブサイトで同じ id を使います。 |
 | **登録不要** | パッケージにはアカウントもキーもトラッキングもありません。CLI と MCP サーバーはオフラインで動き、HTTP API はキーなしで使えます。 |
 | **機械が読める** | `meta.json`、`llms.txt`、MCP サーバー、エージェントスキルがあるので、AI ツールも人と同じように正しいロゴを選べます。 |
@@ -148,7 +149,7 @@ getBrand("gs25")?.background;       // "#FFFFFF"
 
 ```html
 <!-- または CDN のファイルを使う。インストール不要 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行は短いコードを使います(`vcb`、`tcb`、`mbb`)。id は [vnlogos.com](https://vnlogos.com/ja/) か `npx vnlogos list` で調べられます。CLI、すべての import、ほかのプラットフォームについては [docs/usage.md](../usage.md) を見てください。
@@ -158,7 +159,7 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | パッケージ | 内容 | インストール |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | データ、ファイル、`data:` URI、VietQR、住所、CLI、MCP サーバー | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<AddressPicker>` | `vnlogos` に同梱 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<FlagIcon>`、`<AddressPicker>` | `vnlogos` に同梱 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Vue 3 向けの同じコンポーネント | `vnlogos` に同梱 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5 向けの同じコンポーネント | `vnlogos` に同梱 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI 向けの `VNLogos`。iOS 15、macOS 12、tvOS、watchOS、visionOS | Xcode › Add Package › このリポジトリ |
@@ -181,7 +182,7 @@ id は声調記号なしの小文字です(`phuc-long`、`bun-bo-hue`)。銀行�
 ## CDN と API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/banks/vcb.svg" height="20" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/banks/vcb.svg" height="20" alt="Vietcombank">
 ```
 
 すべてのファイルはバージョンを固定して jsDelivr から使え、データは `…/dist/meta.json` にまとまっています。vnlogos.com の HTTP API はどのオリジンからでも呼べて、キーも要りません。
@@ -202,7 +203,7 @@ HTML を貼り付けて使うお店向けに、決済ロゴを並べたストリ
 
 ## 支援
 
-vnlogos は無料です。パッケージに広告やトラッキングはありません。ウェブサイトにはスポンサーカードがあり、ときどきバナー広告が表示されます。ラインアイコンと料理はすべて手描きです。支援は、さらに多くのイラストとロゴ、そしてデータを正しく保つための時間に使われます。寄付の方法と、お金をかけずに手伝う方法(スター、シェア、ロゴのリクエスト)は [vnlogos.com/sponsor](https://vnlogos.com/ja/sponsor/) にあります。
+vnlogos は無料です。パッケージに広告やトラッキングはありません。ウェブサイトにはスポンサーカードがあり、ときどきバナー広告が表示されます。ラインアイコンと料理は AI で制作しています。支援は、さらに多くのイラストとロゴ、そしてデータを正しく保つための時間に使われます。寄付の方法と、お金をかけずに手伝う方法(スター、シェア、ロゴのリクエスト)は [vnlogos.com/sponsor](https://vnlogos.com/ja/sponsor/) にあります。
 
 <a href="https://vnlogos.com/ja/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos のスポンサー"></a>
 

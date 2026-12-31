@@ -13,13 +13,18 @@ import { Route as StatsRouteImport } from './routes/stats'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
 import { Route as StatsLoginRouteImport } from './routes/stats_.login'
 import { Route as StatsOrdersRouteImport } from './routes/stats_.orders'
+import { Route as StatsSearchesRouteImport } from './routes/stats_.searches'
 import { Route as StatsSitesRouteImport } from './routes/stats_.sites'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125404RouteImport } from './routes/{-$lang}/404'
+import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
 import { Route as Char123LangChar125AccountRouteImport } from './routes/{-$lang}/account'
+import { Route as Char123LangChar125BackdropRouteImport } from './routes/{-$lang}/backdrop'
 import { Route as Char123LangChar125ChangesRouteImport } from './routes/{-$lang}/changes'
+import { Route as Char123LangChar125CheckRouteImport } from './routes/{-$lang}/check'
 import { Route as Char123LangChar125ClaimRouteImport } from './routes/{-$lang}/claim'
 import { Route as Char123LangChar125CommissionRouteImport } from './routes/{-$lang}/commission'
+import { Route as Char123LangChar125ContactRouteImport } from './routes/{-$lang}/contact'
 import { Route as Char123LangChar125ContributingRouteImport } from './routes/{-$lang}/contributing'
 import { Route as Char123LangChar125DocsRouteImport } from './routes/{-$lang}/docs'
 import { Route as Char123LangChar125GroupsRouteImport } from './routes/{-$lang}/groups'
@@ -38,7 +43,11 @@ import { Route as Char123LangChar125TetRouteImport } from './routes/{-$lang}/tet
 import { Route as Char123LangChar125VietnamRouteImport } from './routes/{-$lang}/vietnam'
 import { Route as Char123LangChar125CategorySlugRouteImport } from './routes/{-$lang}/category/$slug'
 import { Route as Char123LangChar125CommissionPayRouteImport } from './routes/{-$lang}/commission_.pay'
+import { Route as Char123LangChar125FlagsIndexRouteImport } from './routes/{-$lang}/flags/index'
+import { Route as Char123LangChar125FlagsCodeRouteImport } from './routes/{-$lang}/flags/$code'
 import { Route as Char123LangChar125GroupIdRouteImport } from './routes/{-$lang}/group/$id'
+import { Route as Char123LangChar125GuidesIndexRouteImport } from './routes/{-$lang}/guides/index'
+import { Route as Char123LangChar125GuidesIdRouteImport } from './routes/{-$lang}/guides/$id'
 import { Route as Char123LangChar125HeritageIndexRouteImport } from './routes/{-$lang}/heritage/index'
 import { Route as Char123LangChar125HeritageIdRouteImport } from './routes/{-$lang}/heritage/$id'
 import { Route as Char123LangChar125HeritagePayRouteImport } from './routes/{-$lang}/heritage/pay'
@@ -75,6 +84,11 @@ const StatsOrdersRoute = StatsOrdersRouteImport.update({
   path: '/stats/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StatsSearchesRoute = StatsSearchesRouteImport.update({
+  id: '/stats_/searches',
+  path: '/stats/searches',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const StatsSitesRoute = StatsSitesRouteImport.update({
   id: '/stats_/sites',
   path: '/stats/sites',
@@ -90,10 +104,21 @@ const Char123LangChar125404Route = Char123LangChar125404RouteImport.update({
   path: '/404',
   getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
+const Char123LangChar125AboutRoute = Char123LangChar125AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
 const Char123LangChar125AccountRoute =
   Char123LangChar125AccountRouteImport.update({
     id: '/account',
     path: '/account',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125BackdropRoute =
+  Char123LangChar125BackdropRouteImport.update({
+    id: '/backdrop',
+    path: '/backdrop',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125ChangesRoute =
@@ -102,6 +127,11 @@ const Char123LangChar125ChangesRoute =
     path: '/changes',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125CheckRoute = Char123LangChar125CheckRouteImport.update({
+  id: '/check',
+  path: '/check',
+  getParentRoute: () => Char123LangChar125RouteRoute,
+} as any)
 const Char123LangChar125ClaimRoute = Char123LangChar125ClaimRouteImport.update({
   id: '/claim',
   path: '/claim',
@@ -111,6 +141,12 @@ const Char123LangChar125CommissionRoute =
   Char123LangChar125CommissionRouteImport.update({
     id: '/commission',
     path: '/commission',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ContactRoute =
+  Char123LangChar125ContactRouteImport.update({
+    id: '/contact',
+    path: '/contact',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125ContributingRoute =
@@ -215,10 +251,34 @@ const Char123LangChar125CommissionPayRoute =
     path: '/commission/pay',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const Char123LangChar125FlagsIndexRoute =
+  Char123LangChar125FlagsIndexRouteImport.update({
+    id: '/flags/',
+    path: '/flags/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125FlagsCodeRoute =
+  Char123LangChar125FlagsCodeRouteImport.update({
+    id: '/flags/$code',
+    path: '/flags/$code',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 const Char123LangChar125GroupIdRoute =
   Char123LangChar125GroupIdRouteImport.update({
     id: '/group/$id',
     path: '/group/$id',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125GuidesIndexRoute =
+  Char123LangChar125GuidesIndexRouteImport.update({
+    id: '/guides/',
+    path: '/guides/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125GuidesIdRoute =
+  Char123LangChar125GuidesIdRouteImport.update({
+    id: '/guides/$id',
+    path: '/guides/$id',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
 const Char123LangChar125HeritageIndexRoute =
@@ -317,12 +377,17 @@ export interface FileRoutesByFullPath {
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
   '/stats/orders': typeof StatsOrdersRoute
+  '/stats/searches': typeof StatsSearchesRoute
   '/stats/sites': typeof StatsSitesRoute
   '/{-$lang}/404': typeof Char123LangChar125404Route
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
+  '/{-$lang}/backdrop': typeof Char123LangChar125BackdropRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/check': typeof Char123LangChar125CheckRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
@@ -342,7 +407,9 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/flags/$code': typeof Char123LangChar125FlagsCodeRoute
   '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
+  '/{-$lang}/guides/$id': typeof Char123LangChar125GuidesIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
@@ -352,6 +419,8 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
+  '/{-$lang}/flags/': typeof Char123LangChar125FlagsIndexRoute
+  '/{-$lang}/guides/': typeof Char123LangChar125GuidesIndexRoute
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
   '/{-$lang}/logos/': typeof Char123LangChar125LogosIndexRoute
@@ -363,12 +432,17 @@ export interface FileRoutesByTo {
   '/stats': typeof StatsRoute
   '/stats/login': typeof StatsLoginRoute
   '/stats/orders': typeof StatsOrdersRoute
+  '/stats/searches': typeof StatsSearchesRoute
   '/stats/sites': typeof StatsSitesRoute
   '/{-$lang}/404': typeof Char123LangChar125404Route
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
+  '/{-$lang}/backdrop': typeof Char123LangChar125BackdropRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/check': typeof Char123LangChar125CheckRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
@@ -388,7 +462,9 @@ export interface FileRoutesByTo {
   '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/flags/$code': typeof Char123LangChar125FlagsCodeRoute
   '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
+  '/{-$lang}/guides/$id': typeof Char123LangChar125GuidesIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
@@ -398,6 +474,8 @@ export interface FileRoutesByTo {
   '/{-$lang}/sponsor/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
+  '/{-$lang}/flags': typeof Char123LangChar125FlagsIndexRoute
+  '/{-$lang}/guides': typeof Char123LangChar125GuidesIndexRoute
   '/{-$lang}/heritage': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons': typeof Char123LangChar125IconsIndexRoute
   '/{-$lang}/logos': typeof Char123LangChar125LogosIndexRoute
@@ -411,12 +489,17 @@ export interface FileRoutesById {
   '/stats': typeof StatsRoute
   '/stats_/login': typeof StatsLoginRoute
   '/stats_/orders': typeof StatsOrdersRoute
+  '/stats_/searches': typeof StatsSearchesRoute
   '/stats_/sites': typeof StatsSitesRoute
   '/{-$lang}/404': typeof Char123LangChar125404Route
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/account': typeof Char123LangChar125AccountRoute
+  '/{-$lang}/backdrop': typeof Char123LangChar125BackdropRoute
   '/{-$lang}/changes': typeof Char123LangChar125ChangesRoute
+  '/{-$lang}/check': typeof Char123LangChar125CheckRoute
   '/{-$lang}/claim': typeof Char123LangChar125ClaimRoute
   '/{-$lang}/commission': typeof Char123LangChar125CommissionRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
   '/{-$lang}/contributing': typeof Char123LangChar125ContributingRoute
   '/{-$lang}/docs': typeof Char123LangChar125DocsRoute
   '/{-$lang}/groups': typeof Char123LangChar125GroupsRoute
@@ -436,7 +519,9 @@ export interface FileRoutesById {
   '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/{-$lang}/category/$slug': typeof Char123LangChar125CategorySlugRoute
   '/{-$lang}/commission_/pay': typeof Char123LangChar125CommissionPayRoute
+  '/{-$lang}/flags/$code': typeof Char123LangChar125FlagsCodeRoute
   '/{-$lang}/group/$id': typeof Char123LangChar125GroupIdRoute
+  '/{-$lang}/guides/$id': typeof Char123LangChar125GuidesIdRoute
   '/{-$lang}/heritage/$id': typeof Char123LangChar125HeritageIdRoute
   '/{-$lang}/heritage/pay': typeof Char123LangChar125HeritagePayRoute
   '/{-$lang}/icons/$id': typeof Char123LangChar125IconsIdRoute
@@ -446,6 +531,8 @@ export interface FileRoutesById {
   '/{-$lang}/sponsor_/done': typeof Char123LangChar125SponsorDoneRoute
   '/{-$lang}/sponsor_/pay': typeof Char123LangChar125SponsorPayRoute
   '/{-$lang}/tech/$id': typeof Char123LangChar125TechIdRoute
+  '/{-$lang}/flags/': typeof Char123LangChar125FlagsIndexRoute
+  '/{-$lang}/guides/': typeof Char123LangChar125GuidesIndexRoute
   '/{-$lang}/heritage/': typeof Char123LangChar125HeritageIndexRoute
   '/{-$lang}/icons/': typeof Char123LangChar125IconsIndexRoute
   '/{-$lang}/logos/': typeof Char123LangChar125LogosIndexRoute
@@ -460,12 +547,17 @@ export interface FileRouteTypes {
     | '/stats'
     | '/stats/login'
     | '/stats/orders'
+    | '/stats/searches'
     | '/stats/sites'
     | '/{-$lang}/404'
+    | '/{-$lang}/about'
     | '/{-$lang}/account'
+    | '/{-$lang}/backdrop'
     | '/{-$lang}/changes'
+    | '/{-$lang}/check'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
+    | '/{-$lang}/contact'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/groups'
@@ -485,7 +577,9 @@ export interface FileRouteTypes {
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission/pay'
+    | '/{-$lang}/flags/$code'
     | '/{-$lang}/group/$id'
+    | '/{-$lang}/guides/$id'
     | '/{-$lang}/heritage/$id'
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
@@ -495,6 +589,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/tech/$id'
+    | '/{-$lang}/flags/'
+    | '/{-$lang}/guides/'
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
     | '/{-$lang}/logos/'
@@ -506,12 +602,17 @@ export interface FileRouteTypes {
     | '/stats'
     | '/stats/login'
     | '/stats/orders'
+    | '/stats/searches'
     | '/stats/sites'
     | '/{-$lang}/404'
+    | '/{-$lang}/about'
     | '/{-$lang}/account'
+    | '/{-$lang}/backdrop'
     | '/{-$lang}/changes'
+    | '/{-$lang}/check'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
+    | '/{-$lang}/contact'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/groups'
@@ -531,7 +632,9 @@ export interface FileRouteTypes {
     | '/{-$lang}'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission/pay'
+    | '/{-$lang}/flags/$code'
     | '/{-$lang}/group/$id'
+    | '/{-$lang}/guides/$id'
     | '/{-$lang}/heritage/$id'
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
@@ -541,6 +644,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor/done'
     | '/{-$lang}/sponsor/pay'
     | '/{-$lang}/tech/$id'
+    | '/{-$lang}/flags'
+    | '/{-$lang}/guides'
     | '/{-$lang}/heritage'
     | '/{-$lang}/icons'
     | '/{-$lang}/logos'
@@ -553,12 +658,17 @@ export interface FileRouteTypes {
     | '/stats'
     | '/stats_/login'
     | '/stats_/orders'
+    | '/stats_/searches'
     | '/stats_/sites'
     | '/{-$lang}/404'
+    | '/{-$lang}/about'
     | '/{-$lang}/account'
+    | '/{-$lang}/backdrop'
     | '/{-$lang}/changes'
+    | '/{-$lang}/check'
     | '/{-$lang}/claim'
     | '/{-$lang}/commission'
+    | '/{-$lang}/contact'
     | '/{-$lang}/contributing'
     | '/{-$lang}/docs'
     | '/{-$lang}/groups'
@@ -578,7 +688,9 @@ export interface FileRouteTypes {
     | '/{-$lang}/'
     | '/{-$lang}/category/$slug'
     | '/{-$lang}/commission_/pay'
+    | '/{-$lang}/flags/$code'
     | '/{-$lang}/group/$id'
+    | '/{-$lang}/guides/$id'
     | '/{-$lang}/heritage/$id'
     | '/{-$lang}/heritage/pay'
     | '/{-$lang}/icons/$id'
@@ -588,6 +700,8 @@ export interface FileRouteTypes {
     | '/{-$lang}/sponsor_/done'
     | '/{-$lang}/sponsor_/pay'
     | '/{-$lang}/tech/$id'
+    | '/{-$lang}/flags/'
+    | '/{-$lang}/guides/'
     | '/{-$lang}/heritage/'
     | '/{-$lang}/icons/'
     | '/{-$lang}/logos/'
@@ -601,6 +715,7 @@ export interface RootRouteChildren {
   StatsRoute: typeof StatsRoute
   StatsLoginRoute: typeof StatsLoginRoute
   StatsOrdersRoute: typeof StatsOrdersRoute
+  StatsSearchesRoute: typeof StatsSearchesRoute
   StatsSitesRoute: typeof StatsSitesRoute
 }
 
@@ -634,6 +749,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatsOrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stats_/searches': {
+      id: '/stats_/searches'
+      path: '/stats/searches'
+      fullPath: '/stats/searches'
+      preLoaderRoute: typeof StatsSearchesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/stats_/sites': {
       id: '/stats_/sites'
       path: '/stats/sites'
@@ -655,6 +777,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125404RouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/about': {
+      id: '/{-$lang}/about'
+      path: '/about'
+      fullPath: '/{-$lang}/about'
+      preLoaderRoute: typeof Char123LangChar125AboutRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/account': {
       id: '/{-$lang}/account'
       path: '/account'
@@ -662,11 +791,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125AccountRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/backdrop': {
+      id: '/{-$lang}/backdrop'
+      path: '/backdrop'
+      fullPath: '/{-$lang}/backdrop'
+      preLoaderRoute: typeof Char123LangChar125BackdropRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/changes': {
       id: '/{-$lang}/changes'
       path: '/changes'
       fullPath: '/{-$lang}/changes'
       preLoaderRoute: typeof Char123LangChar125ChangesRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/check': {
+      id: '/{-$lang}/check'
+      path: '/check'
+      fullPath: '/{-$lang}/check'
+      preLoaderRoute: typeof Char123LangChar125CheckRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/claim': {
@@ -681,6 +824,13 @@ declare module '@tanstack/react-router' {
       path: '/commission'
       fullPath: '/{-$lang}/commission'
       preLoaderRoute: typeof Char123LangChar125CommissionRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/contact': {
+      id: '/{-$lang}/contact'
+      path: '/contact'
+      fullPath: '/{-$lang}/contact'
+      preLoaderRoute: typeof Char123LangChar125ContactRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/contributing': {
@@ -809,11 +959,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125CommissionPayRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/{-$lang}/flags/': {
+      id: '/{-$lang}/flags/'
+      path: '/flags'
+      fullPath: '/{-$lang}/flags/'
+      preLoaderRoute: typeof Char123LangChar125FlagsIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/flags/$code': {
+      id: '/{-$lang}/flags/$code'
+      path: '/flags/$code'
+      fullPath: '/{-$lang}/flags/$code'
+      preLoaderRoute: typeof Char123LangChar125FlagsCodeRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
     '/{-$lang}/group/$id': {
       id: '/{-$lang}/group/$id'
       path: '/group/$id'
       fullPath: '/{-$lang}/group/$id'
       preLoaderRoute: typeof Char123LangChar125GroupIdRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/guides/': {
+      id: '/{-$lang}/guides/'
+      path: '/guides'
+      fullPath: '/{-$lang}/guides/'
+      preLoaderRoute: typeof Char123LangChar125GuidesIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
+    }
+    '/{-$lang}/guides/$id': {
+      id: '/{-$lang}/guides/$id'
+      path: '/guides/$id'
+      fullPath: '/{-$lang}/guides/$id'
+      preLoaderRoute: typeof Char123LangChar125GuidesIdRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
     '/{-$lang}/heritage/': {
@@ -926,10 +1104,14 @@ declare module '@tanstack/react-router' {
 
 interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125404Route: typeof Char123LangChar125404Route
+  Char123LangChar125AboutRoute: typeof Char123LangChar125AboutRoute
   Char123LangChar125AccountRoute: typeof Char123LangChar125AccountRoute
+  Char123LangChar125BackdropRoute: typeof Char123LangChar125BackdropRoute
   Char123LangChar125ChangesRoute: typeof Char123LangChar125ChangesRoute
+  Char123LangChar125CheckRoute: typeof Char123LangChar125CheckRoute
   Char123LangChar125ClaimRoute: typeof Char123LangChar125ClaimRoute
   Char123LangChar125CommissionRoute: typeof Char123LangChar125CommissionRoute
+  Char123LangChar125ContactRoute: typeof Char123LangChar125ContactRoute
   Char123LangChar125ContributingRoute: typeof Char123LangChar125ContributingRoute
   Char123LangChar125DocsRoute: typeof Char123LangChar125DocsRoute
   Char123LangChar125GroupsRoute: typeof Char123LangChar125GroupsRoute
@@ -949,7 +1131,9 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   Char123LangChar125CategorySlugRoute: typeof Char123LangChar125CategorySlugRoute
   Char123LangChar125CommissionPayRoute: typeof Char123LangChar125CommissionPayRoute
+  Char123LangChar125FlagsCodeRoute: typeof Char123LangChar125FlagsCodeRoute
   Char123LangChar125GroupIdRoute: typeof Char123LangChar125GroupIdRoute
+  Char123LangChar125GuidesIdRoute: typeof Char123LangChar125GuidesIdRoute
   Char123LangChar125HeritageIdRoute: typeof Char123LangChar125HeritageIdRoute
   Char123LangChar125HeritagePayRoute: typeof Char123LangChar125HeritagePayRoute
   Char123LangChar125IconsIdRoute: typeof Char123LangChar125IconsIdRoute
@@ -959,6 +1143,8 @@ interface Char123LangChar125RouteRouteChildren {
   Char123LangChar125SponsorDoneRoute: typeof Char123LangChar125SponsorDoneRoute
   Char123LangChar125SponsorPayRoute: typeof Char123LangChar125SponsorPayRoute
   Char123LangChar125TechIdRoute: typeof Char123LangChar125TechIdRoute
+  Char123LangChar125FlagsIndexRoute: typeof Char123LangChar125FlagsIndexRoute
+  Char123LangChar125GuidesIndexRoute: typeof Char123LangChar125GuidesIndexRoute
   Char123LangChar125HeritageIndexRoute: typeof Char123LangChar125HeritageIndexRoute
   Char123LangChar125IconsIndexRoute: typeof Char123LangChar125IconsIndexRoute
   Char123LangChar125LogosIndexRoute: typeof Char123LangChar125LogosIndexRoute
@@ -970,10 +1156,14 @@ interface Char123LangChar125RouteRouteChildren {
 const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
   {
     Char123LangChar125404Route: Char123LangChar125404Route,
+    Char123LangChar125AboutRoute: Char123LangChar125AboutRoute,
     Char123LangChar125AccountRoute: Char123LangChar125AccountRoute,
+    Char123LangChar125BackdropRoute: Char123LangChar125BackdropRoute,
     Char123LangChar125ChangesRoute: Char123LangChar125ChangesRoute,
+    Char123LangChar125CheckRoute: Char123LangChar125CheckRoute,
     Char123LangChar125ClaimRoute: Char123LangChar125ClaimRoute,
     Char123LangChar125CommissionRoute: Char123LangChar125CommissionRoute,
+    Char123LangChar125ContactRoute: Char123LangChar125ContactRoute,
     Char123LangChar125ContributingRoute: Char123LangChar125ContributingRoute,
     Char123LangChar125DocsRoute: Char123LangChar125DocsRoute,
     Char123LangChar125GroupsRoute: Char123LangChar125GroupsRoute,
@@ -993,7 +1183,9 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
     Char123LangChar125CategorySlugRoute: Char123LangChar125CategorySlugRoute,
     Char123LangChar125CommissionPayRoute: Char123LangChar125CommissionPayRoute,
+    Char123LangChar125FlagsCodeRoute: Char123LangChar125FlagsCodeRoute,
     Char123LangChar125GroupIdRoute: Char123LangChar125GroupIdRoute,
+    Char123LangChar125GuidesIdRoute: Char123LangChar125GuidesIdRoute,
     Char123LangChar125HeritageIdRoute: Char123LangChar125HeritageIdRoute,
     Char123LangChar125HeritagePayRoute: Char123LangChar125HeritagePayRoute,
     Char123LangChar125IconsIdRoute: Char123LangChar125IconsIdRoute,
@@ -1003,6 +1195,8 @@ const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren
     Char123LangChar125SponsorDoneRoute: Char123LangChar125SponsorDoneRoute,
     Char123LangChar125SponsorPayRoute: Char123LangChar125SponsorPayRoute,
     Char123LangChar125TechIdRoute: Char123LangChar125TechIdRoute,
+    Char123LangChar125FlagsIndexRoute: Char123LangChar125FlagsIndexRoute,
+    Char123LangChar125GuidesIndexRoute: Char123LangChar125GuidesIndexRoute,
     Char123LangChar125HeritageIndexRoute: Char123LangChar125HeritageIndexRoute,
     Char123LangChar125IconsIndexRoute: Char123LangChar125IconsIndexRoute,
     Char123LangChar125LogosIndexRoute: Char123LangChar125LogosIndexRoute,
@@ -1023,6 +1217,7 @@ const rootRouteChildren: RootRouteChildren = {
   StatsRoute: StatsRoute,
   StatsLoginRoute: StatsLoginRoute,
   StatsOrdersRoute: StatsOrdersRoute,
+  StatsSearchesRoute: StatsSearchesRoute,
   StatsSitesRoute: StatsSitesRoute,
 }
 export const routeTree = rootRouteImport

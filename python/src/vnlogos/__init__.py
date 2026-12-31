@@ -1,4 +1,4 @@
-"""Vietnamese and international logos, dishes, line icons and tech logos."""
+"""Vietnamese and international logos, dishes, line icons, tech logos and country flags."""
 
 import base64
 import json
@@ -12,7 +12,7 @@ from importlib.resources import files
 from itertools import groupby
 from typing import Any
 
-from ._types import Bank, BankLogos, Brand, Dish, DishLogos, Line, LogoFile, Tech, TechCategory, TechLogos, Verified
+from ._types import Bank, BankLogos, Brand, Dish, DishLogos, Flag, FlagLogos, FlagNames, Line, LogoFile, Tech, TechCategory, TechLogos, Verified
 
 __all__ = [
     "__version__",
@@ -21,6 +21,9 @@ __all__ = [
     "Brand",
     "Dish",
     "DishLogos",
+    "Flag",
+    "FlagLogos",
+    "FlagNames",
     "Line",
     "LogoFile",
     "Tech",
@@ -31,9 +34,11 @@ __all__ = [
     "brands",
     "data_uri",
     "dishes",
+    "flags",
     "get_bank",
     "get_brand",
     "get_dish",
+    "get_flag",
     "get_line",
     "get_tech",
     "inline_svg",
@@ -48,7 +53,7 @@ __all__ = [
 __version__ = version("vnlogos")
 
 Entry = dict[str, Any]
-KINDS = ("brands", "banks", "dishes", "lines", "tech")
+KINDS = ("brands", "banks", "dishes", "lines", "tech", "flags")
 
 
 @cache
@@ -87,6 +92,11 @@ def tech() -> list[Tech]:
     return deepcopy(list(_catalog()["tech"].values()))
 
 
+def flags() -> list[Flag]:
+    """List the flags of countries, territories and a few regions, by code."""
+    return deepcopy(list(_catalog()["flags"].values()))
+
+
 def tech_categories() -> list[TechCategory]:
     """List the tech groups: ``{"slug": "languages", "name": "Languages"}``, …"""
     return deepcopy(_meta()["techCategories"])
@@ -115,6 +125,12 @@ def get_line(id: str) -> Line | None:
 def get_tech(id: str) -> Tech | None:
     """Look up a tech logo by its catalog ID: ``get_tech("python")``."""
     return deepcopy(_catalog()["tech"].get(id))
+
+
+def get_flag(code: str) -> Flag | None:
+    """Look up a flag by its code or ID: ``get_flag("vn")`` or ``get_flag("flag-vn")``."""
+    flags = _catalog()["flags"]
+    return deepcopy(flags.get(code) or flags.get(f"flag-{code}"))
 
 
 def _logo(entry: Mapping[str, Any] | None, variant: str) -> Mapping[str, Any] | None:

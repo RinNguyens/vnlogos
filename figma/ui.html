@@ -1,7 +1,8 @@
 <!doctype html>
 <!-- vnlogos for Figma: the panel. Loads the list from vnlogos.com/meta.json, searches it without
-     accents ("pho" finds Phở), and on a click fetches the file and hands it to code.js. -->
-<html lang="vi">
+     accents ("pho" finds Phở), and on a click fetches the file and hands it to code.js.
+     English, or Vietnamese when the browser is set to it. -->
+<html lang="en">
 <meta charset="utf-8">
 <style>
   :root { color-scheme: light dark; --bg: var(--figma-color-bg, #fff); --fg: var(--figma-color-text, #1e1e1e);
@@ -26,24 +27,29 @@
   .pic.full img { max-width: 100%; max-height: 100%; }
   .pic.line { background: var(--tile); }
   .pic.line img { width: 60%; filter: var(--line-filter, none); }
-  @media (prefers-color-scheme: dark) { :root { --line-filter: invert(1); } }
+  /* Figma's own theme (themeColors: true sets the class), which need not match the system's. */
+  html.figma-dark { --line-filter: invert(1); }
+  @media (prefers-color-scheme: dark) { html:not(.figma-light) { --line-filter: invert(1); } }
   .name { width: 100%; overflow: hidden; text-align: center; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; }
   .note { grid-column: 1 / -1; padding: 24px 8px; color: var(--muted); text-align: center; }
   footer { padding: 6px 10px 12px; color: var(--muted); font-size: 11px; }
   footer a { color: inherit; }
 </style>
 <header>
-  <input id="q" type="search" placeholder="Tìm logo, icon: vietcombank, phở, grab…" autocomplete="off" autofocus>
+  <input id="q" type="search" aria-label="Search" autocomplete="off" autofocus>
   <div class="chips" id="chips"></div>
-  <div class="row"><span id="count">Đang tải…</span>
-    <label>Cỡ <select id="size"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label></div>
+  <div class="row"><span id="count" aria-live="polite"></span>
+    <label><span id="size-label"></span> <select id="size"><option>64</option><option selected>128</option><option>256</option><option>512</option></select></label></div>
 </header>
-<main id="grid"><p class="note">Đang tải danh sách từ vnlogos.com…</p></main>
-<footer>Logo thương hiệu và ngân hàng thuộc chủ sở hữu của chúng: xem <a href="https://vnlogos.com/legal/" target="_blank">điều khoản</a>. Món ăn và line icon: MIT.</footer>
+<main id="grid"></main>
+<footer id="foot"></footer>
 <script>
 // ?base=http://127.0.0.1:4400/ to try the panel in a browser against a local copy of web/public.
 const BASE = new URLSearchParams(location.search).get("base") || "https://vnlogos.com/";
-const KINDS = [["all", "Tất cả"], ["bank", "Ngân hàng"], ["brand", "Thương hiệu"], ["dish", "Món ăn"], ["line", "Line icon"], ["tech", "Công nghệ"]];
+const VI = (navigator.language || "").toLowerCase().startsWith("vi");
+const t = (en, vi) => (VI ? vi : en);
+const KINDS = [["all", t("All", "Tất cả")], ["bank", t("Banks", "Ngân hàng")], ["brand", t("Brands", "Thương hiệu")], ["dish", t("Dishes", "Món ăn")],
+  ["line", t("Line icons", "Line icon")], ["tech", t("Tech", "Công nghệ")], ["flag", t("Flags", "Quốc kỳ")]];
 const fold = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d");
 const $ = (id) => document.getElementById(id);
 let items = [], kind = "all";
@@ -59,7 +65,9 @@ function list(meta) {
     files: [`../svg/brands/${b.id}.svg`, b.logo.file], hay: [b.id, b.name, ...b.aliases, b.category].join(" ") });
   for (const d of meta.dishes) out.push({ kind: "dish", id: d.id, name: d.name, thumb: d.logos.icon.file, files: [d.logos.icon.file], hay: `${d.id} ${d.name} ${d.english} ${d.place} mon an` });
   for (const l of meta.lines) out.push({ kind: "line", id: l.id, name: l.name, thumb: l.logo.file, files: [l.logo.file], hay: `${l.id} ${l.name} ${l.provinceName} ${l.place || ""} line icon` });
-  for (const t of meta.tech) out.push({ kind: "tech", id: `tech-${t.id}`, name: t.name, thumb: t.logos.icon.file, files: [t.logos.icon.file], hay: [t.id, t.name, ...t.aliases, ...t.categories].join(" ") });
+  for (const l of meta.tech) out.push({ kind: "tech", id: `tech-${l.id}`, name: l.name, thumb: l.logos.icon.file, files: [l.logos.icon.file], hay: [l.id, l.name, ...l.aliases, ...l.categories].join(" ") });
+  for (const f of meta.flags || []) out.push({ kind: "flag", id: f.id, name: t(f.name, f.names.vi || f.name), thumb: f.logos.icon.file, files: [f.logos.icon.file],
+    hay: [f.id, f.code, f.name, ...Object.values(f.names), ...f.aliases, f.capital, "flag quoc ky co"].join(" ") });
   for (const it of out) it.hay = fold(it.hay);
   return out;
 }
@@ -72,7 +80,7 @@ function render() {
   const score = (it) => { const n = fold(it.name); return n === q ? 3 : n.startsWith(q) ? 2 : n.split(/[^a-z0-9]+/).some((w) => w.startsWith(words[0])) ? 1 : 0; };
   const found = items.filter((it) => (kind === "all" || it.kind === kind) && words.every((w) => it.hay.includes(w)))
     .map((it, i) => [q ? score(it) : 0, i, it]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map((x) => x[2]);
-  $("count").textContent = `${found.length} kết quả`;
+  $("count").textContent = t(`${found.length} ${found.length === 1 ? "result" : "results"}`, `${found.length} kết quả`);
   const grid = $("grid");
   grid.replaceChildren(...found.slice(0, 300).map((it) => {
     const b = document.createElement("button");
@@ -83,8 +91,8 @@ function render() {
     b.onclick = () => insert(it, b);
     return b;
   }));
-  if (!found.length) grid.innerHTML = `<p class="note">Chưa có “${$("q").value.replace(/[<&]/g, "")}”. <a href="https://vnlogos.com/request/" target="_blank">Gửi yêu cầu</a></p>`;
-  else if (found.length > 300) grid.insertAdjacentHTML("beforeend", `<p class="note">Gõ thêm để thu hẹp: đang hiện 300 / ${found.length}.</p>`);
+  if (!found.length) grid.innerHTML = `<p class="note">${t("Nothing for", "Chưa có")} “${$("q").value.replace(/[<&]/g, "")}”. <a href="https://vnlogos.com/${t("", "vi/")}request/" target="_blank">${t("Request a logo", "Gửi yêu cầu")}</a></p>`;
+  else if (found.length > 300) grid.insertAdjacentHTML("beforeend", `<p class="note">${t("Type more to narrow it down: showing", "Gõ thêm để thu hẹp: đang hiện")} 300 / ${found.length}.</p>`);
 }
 
 async function insert(it, button) {
@@ -105,13 +113,21 @@ async function insert(it, button) {
       }
       return;
     }
-    throw new Error("không tải được file");
+    throw new Error(t("could not load the file", "không tải được file"));
   } catch (e) {
     $("count").textContent = `${it.name}: ${e.message}`;
   } finally {
     button.removeAttribute("aria-busy");
   }
 }
+
+document.documentElement.lang = t("en", "vi");
+$("q").placeholder = t("Search logos and icons: vietcombank, pho, github…", "Tìm logo, icon: vietcombank, phở, github…");
+$("size-label").textContent = t("Size", "Cỡ");
+$("grid").innerHTML = `<p class="note">${t("Loading the list from vnlogos.com…", "Đang tải danh sách từ vnlogos.com…")}</p>`;
+$("foot").innerHTML = t(
+  'Bank, brand and tech logos are trademarks of their owners: see the <a href="https://vnlogos.com/legal/" target="_blank">legal notice</a>. Dishes and line icons: MIT.',
+  'Logo ngân hàng, thương hiệu và công nghệ thuộc chủ sở hữu của chúng: xem <a href="https://vnlogos.com/vi/legal/" target="_blank">điều khoản</a>. Món ăn và line icon: MIT.');
 
 $("chips").append(...KINDS.map(([k, label]) => {
   const b = document.createElement("button");
@@ -124,6 +140,6 @@ $("q").oninput = render;
 fetch(new URL("meta.json", BASE))
   .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
   .then((meta) => { items = list(meta); render(); })
-  .catch((e) => { $("grid").innerHTML = `<p class="note">Không tải được danh sách từ vnlogos.com (${e.message}).</p>`; $("count").textContent = ""; });
+  .catch((e) => { $("grid").innerHTML = `<p class="note">${t("Could not load the list from vnlogos.com", "Không tải được danh sách từ vnlogos.com")} (${e.message}).</p>`; $("count").textContent = ""; });
 </script>
 </html>

@@ -1,4 +1,4 @@
-// Legal, privacy and contributing: one layout, the text in the shell Docs uses. The license has its
+// About, contact, legal, privacy and contributing: one layout, the text in the shell Docs uses. The license has its
 // own page (license-page.tsx) and takes its head() from here.
 import { DocShell } from "@/components/text/doc-shell"
 import { Prose } from "@/components/text/prose"
@@ -45,7 +45,7 @@ export function TextPage({ slug }: { slug: Slug }) {
       ]}
       title={p.title} intro={p.intro} updated={`${t("Last updated", "Cập nhật lần cuối")} ${updatedIn(lang)}`}
     >
-      {lang !== "en" && lang !== "vi" && slug !== "contributing" && (
+      {lang !== "en" && lang !== "vi" && (slug === "legal" || slug === "license" || slug === "privacy") && (
         <TranslationNote slug={slug} className="mb-8" />
       )}
       <Prose parts={p.parts} />

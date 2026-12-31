@@ -5,15 +5,16 @@
 // /sponsor/done/ to set the card up. An order this browser made before opens its order page, or its
 // card once paid. Prerendered empty; everything happens in the browser. Server: worker/sponsor.js.
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
-import { ArrowRightIcon, LoaderIcon, SparklesIcon } from "lucide-react"
+import { ArrowRightIcon, GiftIcon, LoaderIcon, SparklesIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { CARD, PAGE, PILL_INK, PageTop, TRAY } from "@/components/site/page-kit"
 import { ALERT, BackPill, Steps } from "@/components/site/sponsor-steps"
 import { BuyerFields, NO_BUYER, buyerProblem, useBuyerMessage, type Buyer } from "@/components/site/buyer-fields"
-import { PayMethodNote, PayMethodPicker, usePolar, type PayMethod } from "@/components/site/pay-method"
+import { PayMethodNote, PayMethodPicker, usePayMethod, usePolar, type PayMethod } from "@/components/site/pay-method"
 import { usePromo } from "@/components/site/sponsor-card"
+import { useGifts } from "@/lib/gifts"
 import { Input } from "@/components/ui/input"
-import { SPONSOR, promoDate } from "@/content/sponsor"
+import { SPONSOR, priceIn, promoDate } from "@/content/sponsor"
 import { vnd } from "@/content/heritage"
 import { REPO } from "@/lib/data"
 import { href, useLang, useT } from "@/lib/i18n"
@@ -39,6 +40,7 @@ function Pay() {
   const lang = useLang()
   const navigate = useNavigate()
   const promo = usePromo()
+  const gifts = useGifts()
   const { card } = SPONSOR
   const [code, setCode] = useState("")
   const [who, setWho] = useState<Buyer>(NO_BUYER)
@@ -47,15 +49,16 @@ function Pay() {
   const [error, setError] = useState("")
   const buyerMessage = useBuyerMessage()
   const polar = usePolar("sponsor")
-  const [method, setMethod] = useState<PayMethod>("qr")
+  const [method, setMethod] = usePayMethod(polar)
 
   const done = (o: { code: string; token: string }) =>
     navigate({ to: href(lang, "sponsor/done/") as never, search: { code: o.code, t: o.token } as never })
   // The QR, the bank details and the wait for Rin's confirmation live on the order page.
   const toOrder = (o: { code: string; token: string }, pay?: PayMethod) =>
-    navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token, ...(pay === "polar" ? { pay } : {}) } as never, replace: true })
+    navigate({ to: href(lang, "order/") as never, search: { code: o.code, t: o.token, ...(pay ? { pay } : {}) } as never, replace: true })
 
-  // Pick up an order from an earlier visit, and the code from ?promo= or the running offer.
+  // Pick up an order from an earlier visit, and the code from ?promo= or the running offer. A link with
+  // another code than that order's (a gift just opened) starts a new one instead.
   useEffect(() => {
     const q = new URLSearchParams(location.search).get("promo")
     if (q) setCode(q.toUpperCase())
@@ -63,11 +66,14 @@ function Pay() {
     const s = savedOrder()
     if (!s) return
     orderStatus(s.code, s.token).then(
-      (st) => (st.status === "paid" ? done(s) : toOrder(s)),
+      (st) => { if (!q || q.toUpperCase() === st.promo) (st.status === "paid" ? done : toOrder)(s) },
       () => forgetOrder(),
     )
     // Once, on arrival: later changes to the promo code must not restart it.
   }, [])
+
+  // The running gift's code goes in by itself, unless another one is there.
+  useEffect(() => { if (gifts.length) setCode((c) => c || gifts[0].code) }, [gifts])
 
   async function start(e: React.FormEvent) {
     e.preventDefault()
@@ -81,7 +87,7 @@ function Pay() {
       saveOrder(o.code, o.token)
       // Without a checkout to go to, the order page has the button to try again, and the QR.
       if (method === "polar") await goToPolar(o.code, o.token).catch(() => toOrder(o, method))
-      else toOrder(o)
+      else toOrder(o, method)
     } catch (err) {
       const c = err instanceof ApiError ? err.code : "server"
       if (c === "name" || c === "email") setBadField(c)
@@ -98,7 +104,8 @@ function Pay() {
   }
 
   const withCode = Boolean(promo && code.trim().toUpperCase() === promo.code)
-  const length = withCode && promo ? t(`${promo.months} months`, `${promo.months} tháng`) : t(`${card.days} days`, `${card.days} ngày`)
+  const gift = gifts.find((g) => g.code === code.trim().toUpperCase())
+  const length = withCode && promo ? t(`${promo.months} months`, `${promo.months} tháng`) : t(`${gift?.days ?? card.days} days`, `${gift?.days ?? card.days} ngày`)
 
   return (
     <main id="main" className={cn(PAGE, "min-h-[70vh]")}>
@@ -108,9 +115,14 @@ function Pay() {
 
       <form onSubmit={start} className={cn(TRAY, "mt-[26px] grid gap-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]")}>
         <div className={cn(CARD, "grid content-start gap-6 p-6 sm:p-7")}>
-          <div className="flex items-baseline gap-2">
-            <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(card.vnd)}</span>
-            <span className="text-sm text-muted-foreground">/ {length}</span>
+          <div>
+            <div className="flex flex-wrap items-baseline gap-2">
+              <span className="text-[40px] leading-none font-bold tracking-tight">{priceIn(lang, gift ?? card)}</span>
+              {gift && <s className="text-sm text-muted-foreground">{priceIn(lang, card)}</s>}
+              <span className="text-sm text-muted-foreground">/ {length}</span>
+            </div>
+            {/* A Vietnamese bank app sends đồng, whatever the language. */}
+            {lang !== "vi" && method === "qr" && <p className="mt-2 text-[13px] text-muted-foreground">{t(`${vnd((gift ?? card).vnd)} by bank QR`, `${vnd((gift ?? card).vnd)} khi quét mã QR`)}</p>}
           </div>
           <label className="grid gap-1.5">
             <span className="text-[13.5px] font-semibold">{t("Offer code (optional)", "Mã ưu đãi (nếu có)")}</span>
@@ -119,6 +131,12 @@ function Pay() {
               <span className="mt-1 inline-flex items-start gap-1.5 text-[13.5px] leading-5">
                 <SparklesIcon className="mt-[3px] size-3.5 shrink-0" aria-hidden="true" />
                 {t(`Launch offer: ${promo.months} months for one payment, until ${promoDate(promo.to, false)}.`, `Ưu đãi ra mắt: trả một lần, thẻ ở ${promo.months} tháng, đến hết ${promoDate(promo.to, true)}.`)}
+              </span>
+            )}
+            {gift && (
+              <span className="mt-1 inline-flex items-start gap-1.5 text-[13.5px] leading-5">
+                <GiftIcon className="mt-[3px] size-3.5 shrink-0" aria-hidden="true" />
+                {t(`Your gift: ${gift.off}% off, ${gift.days} days, until ${promoDate(gift.to, false)}.`, `Quà của bạn: giảm ${gift.off}%, thẻ hiện ${gift.days} ngày, đến hết ${promoDate(gift.to, true)}.`)}
               </span>
             )}
           </label>

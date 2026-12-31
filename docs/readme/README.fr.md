@@ -76,7 +76,7 @@
 
 ## Pourquoi vnlogos
 
-Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, BIN NAPAS), plus des plats et des icônes au trait dessinés à la main exprès pour elle. S'y ajoutent les marques internationales présentes au Vietnam et les logos dont les développeurs ont besoin : langages, frameworks, cloud, IA et Web3.
+Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut utiliser. Les logotypes des banques dorment dans les rapports annuels, les tuiles des marques dans les kits presse, et personne ne dessine le phở ou le Khuê Văn Các en icône de 24 px. **vnlogos** les réunit dans une bibliothèque ouverte : les logos qui apparaissent sur les relevés de carte au Vietnam, avec les données qui vont avec (couleurs de marque, graphies imprimées par les banques, BIN NAPAS), plus des plats et des icônes au trait créés avec l'IA exprès pour elle. S'y ajoutent les marques internationales présentes au Vietnam et les logos dont les développeurs ont besoin : langages, frameworks, cloud, IA et Web3.
 
 <table>
   <tr>
@@ -84,7 +84,7 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
     <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>marques</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>plats</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>icônes au trait</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1 898<!-- /n --></strong><br>logos tech</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1 899<!-- /n --></strong><br>logos tech</td>
   </tr>
 </table>
 
@@ -96,7 +96,8 @@ Les logos vietnamiens sont difficiles à trouver sous une forme qu'une app peut 
 | [Marques](https://vnlogos.com/fr/logos/) | <!-- n:brands -->903<!-- /n --> | Tuile carrée de 512 px sur la couleur de la marque, dans <!-- n:categories -->47<!-- /n --> catégories, avec les couleurs et les graphies des relevés ; <!-- n:vn -->603<!-- /n --> marques vietnamiennes et <!-- n:global -->300<!-- /n --> [marques internationales](https://vnlogos.com/fr/logos/global/) | Marque déposée de son propriétaire |
 | [Plats](https://vnlogos.com/fr/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icône SVG et sceau rond avec le nom du plat et sa ville d'origine, au moins 12 par région | MIT, dessinés pour vnlogos |
 | [Icônes au trait](https://vnlogos.com/fr/icons/) | <!-- n:lines -->525<!-- /n --> | SVG de 24 px en `currentColor`, au moins 16 pour chacune des 31 provinces, une série Tết et 12 instruments ; aussi en jeu Iconify | MIT, dessinées pour vnlogos |
-| [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 898<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, <!-- n:dark -->539<!-- /n --> pour fond sombre, répartis en <!-- n:techGroups -->29<!-- /n --> groupes, dont <!-- n:web3 -->693<!-- /n --> logos [Web3](https://vnlogos.com/tech/category/web3/) | Marque déposée de chaque entreprise ou projet |
+| [Logos tech](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1 899<!-- /n --> | SVG en couleur, la plupart aussi en monochrome, <!-- n:dark -->547<!-- /n --> pour fond sombre, répartis en <!-- n:techGroups -->29<!-- /n --> groupes, dont <!-- n:web3 -->693<!-- /n --> logos [Web3](https://vnlogos.com/tech/category/web3/) | Marque déposée de chaque entreprise ou projet |
+| [Drapeaux](https://vnlogos.com/fr/flags/) | <!-- n:flags -->263<!-- /n --> | SVG en trois formats : 4:3, carré et rond, avec les codes ISO et les noms en sept langues | Dessins de [thesvg.org](https://thesvg.org/collection/flags) : [mentions](../../THIRD_PARTY_NOTICES.md) |
 | [Écosystèmes](https://vnlogos.com/fr/groups/) | <!-- n:groups -->58<!-- /n --> | Un groupe et les entreprises et marques qu'il détient : groupes et banques du Vietnam, et entreprises tech de Google à xAI | Comme chaque logo ci-dessus |
 | [Patrimoine](https://vnlogos.com/fr/heritage/) | 31 packs | Icônes illustrées et sceaux en couleur de chaque province, une collection payante, absente de ce dépôt | Licence commerciale |
 
@@ -107,7 +108,7 @@ Chaque collection, avec tous ses logos : [docs/gallery.md](../gallery.md). Comm
 | Règle | Ce que ça veut dire en pratique |
 | --- | --- |
 | **Sources officielles** | Les logos de banques et de marques viennent du site ou du kit presse du propriétaire, de son icône sur l'App Store ou Google Play, ou de Wikimedia Commons, et chaque pull request cite sa source. Pas de versions faites par des fans, générées par IA ou saisonnières. |
-| **Dessiné à la main, fidèle au lieu** | Les plats et les icônes au trait partent de vraies photos et d'une note sur ce qui rend le sujet reconnaissable, puis sont vérifiés de 16 à 96 px. |
+| **Créé avec l'IA, fidèle au lieu** | Les plats et les icônes au trait partent de vraies photos et d'une note sur ce qui rend le sujet reconnaissable, puis sont vérifiés de 16 à 96 px. |
 | **Un seul id partout** | `vcb`, `phuc-long`, `pho-bo`, `khue-van-cac` : le même id dans la CLI, le paquet, Swift, Kotlin, Python, le chemin CDN et le site. |
 | **Aucune inscription** | Ni compte, ni clé, ni pistage dans le paquet. La CLI et le serveur MCP fonctionnent hors ligne ; les API HTTP ne demandent aucune clé. |
 | **Lisible par les machines** | `meta.json`, `llms.txt`, un serveur MCP et une Agent Skill, pour que les outils d'IA choisissent le bon logo aussi sûrement que les humains. |
@@ -148,7 +149,7 @@ getBrand("gs25")?.background;       // "#FFFFFF"
 
 ```html
 <!-- Ou un fichier depuis le CDN, sans installation -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les banques utilisent leur code court (`vcb`, `tcb`, `mbb`). Retrouvez n'importe quel id sur [vnlogos.com](https://vnlogos.com/fr/) ou avec `npx vnlogos list`. La CLI, tous les imports et les autres plateformes : [docs/usage.md](../usage.md).
@@ -158,7 +159,7 @@ Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les ban
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Paquet | Contenu | Installation |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | Données, fichiers, URI `data:`, VietQR, adresses, la CLI et le serveur MCP | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | dans `vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | dans `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Les mêmes composants pour Vue 3 | dans `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Les mêmes composants pour Svelte 5 | dans `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | `VNLogos` pour SwiftUI : iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › ce dépôt |
@@ -181,7 +182,7 @@ Les id sont en minuscules et sans accents (`phuc-long`, `bun-bo-hue`) ; les ban
 ## CDN et API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 Tous les fichiers sont sur jsDelivr, épinglés à une version, et toutes les données sont dans `…/dist/meta.json`. Les API HTTP de vnlogos.com acceptent toutes les origines et ne demandent aucune clé :
@@ -202,7 +203,7 @@ Nouvelles banques, nouvelles marques et meilleurs fichiers sont les bienvenus. A
 
 ## Soutenir vnlogos
 
-vnlogos est gratuit. Le paquet ne contient ni publicité ni pistage ; le site affiche des cartes de sponsors et, parfois, une bannière. Chaque icône au trait et chaque plat est dessiné à la main ; votre soutien finance de nouveaux dessins, de nouveaux logos et le temps de garder les données exactes. Les façons de donner, et les façons gratuites d'aider (une étoile, un partage, une demande de logo), sont sur [vnlogos.com/sponsor](https://vnlogos.com/fr/sponsor/).
+vnlogos est gratuit. Le paquet ne contient ni publicité ni pistage ; le site affiche des cartes de sponsors et, parfois, une bannière. Les icônes au trait et les plats sont créés avec l'IA ; votre soutien finance de nouveaux dessins, de nouveaux logos et le temps de garder les données exactes. Les façons de donner, et les façons gratuites d'aider (une étoile, un partage, une demande de logo), sont sur [vnlogos.com/sponsor](https://vnlogos.com/fr/sponsor/).
 
 <a href="https://vnlogos.com/fr/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Sponsors de vnlogos"></a>
 

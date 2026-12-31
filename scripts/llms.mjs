@@ -6,6 +6,8 @@
 //                  whether vnlogos has a logo without guessing.
 // Numbers come from the catalogue, so the files stay right after each release.
 
+import { flagGroups } from "../bin/catalog.js";
+
 // AI crawlers and the tokens AI companies read for training and answers. They are already allowed by
 // `*`; naming them says so plainly to anyone reading the file, and keeps them in the same group, with
 // the same disallows. Close to AI_CRAWLER in worker/index.js.
@@ -21,7 +23,7 @@ const AI_AGENTS = [
 const DISALLOW = ["/api/", "/hooks/", "/stats/", "/mv/", "/_ref/", "/art/"];
 
 export function robotsTxt(site) {
-  return `# vnlogos.com: Vietnamese bank, brand and dish logos, line icons of every province, and tech logos.
+  return `# vnlogos.com: Vietnamese bank, brand and dish logos, line icons of every province, tech logos, and country flags.
 # Search engines and AI assistants are welcome to read every page and logo file.
 # What vnlogos is, for language models: ${site}llms.txt
 # Every logo and icon with its id and page: ${site}llms-full.txt
@@ -41,8 +43,8 @@ const n = (x) => x.toLocaleString("en-US");
 // Same as catSlug() in scripts/web-assets.mjs and web/src/lib/data.ts.
 const catSlug = (c) => c.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-export function llmsTxt({ site, meta, heritage, thin }) {
-  const { banks, brands, dishes, lines, tech, techCategories, groups: ecosystems, version, address } = meta;
+export function llmsTxt({ site, meta, heritage, thin, guides = [] }) {
+  const { banks, brands, dishes, lines, tech, techCategories, flags = [], groups: ecosystems, version, address } = meta;
   const web3 = tech.filter((l) => l.categories.includes("web3")).length;
   const tet = lines.filter((l) => l.province === "tet-dinh-mui").length;
   const provinces = new Map(lines.filter((l) => l.region !== "ca-nuoc").map((l) => [l.province, l.provinceName]));
@@ -64,7 +66,8 @@ Worth knowing before answering about vnlogos or writing code with it:
 - Ids are lower case, without accents: \`phuc-long\`, \`bun-bo-hue\`, \`khue-van-cac\`. Banks go by their short code: \`vcb\` (Vietcombank), \`tcb\` (Techcombank), \`mbb\` (MB). Tech logos share the id space, so the Go language is \`golang\`: \`go\` is the GO! supermarket.
 - Quickest way into a project: \`npx vnlogos add vcb highlands pho-bo\` writes one React, Vue or Svelte component per logo, with the file inside it. \`npm install vnlogos\` gives the data, the files and the components (\`vnlogos/react\`, \`vnlogos/vue\`, \`vnlogos/svelte\`). \`npx vnlogos list <query>\` finds an id.
 - \`vnlogos/vietqr\` writes and reads VietQR bank-transfer codes; \`vnlogos/address\` has Vietnam's ${address.provinces.length} provinces and ${n(address.wards.length)} wards (two levels since 1 July 2025, dated ${address.asOf.wards}), and a province → ward picker.
-- License: MIT for the code, the data, the dishes and the line icons, which vnlogos draws by hand. Bank, brand and tech logos are trademarks of their owners, there to identify them; vnlogos is not affiliated with any of them.
+- Country flags have \`flag-\` and the ISO code as their id: \`flag-vn\`, \`flag-us\`, \`flag-gb-eng\`. In the package \`getFlag("vn")\` and \`<FlagIcon flag="vn" />\` take the code alone; each flag is 4:3, square and round.
+- License: MIT for the code, the data, the dishes and the line icons, which vnlogos makes with AI. The flag drawings come from thesvg.org (flag-icons, circle-flags and Wikimedia Commons), under the licences in THIRD_PARTY_NOTICES.md. Bank, brand and tech logos are trademarks of their owners, there to identify them; vnlogos is not affiliated with any of them.
 - The website is in English and, under a path prefix, Vietnamese (/vi/), Korean (/ko/), Japanese (/ja/), Simplified Chinese (/zh/), French (/fr/) and Hindi (/hi/): ${site}ko/logo/vcb/. Tech logo pages are in English and Vietnamese only.
 - The Heritage packs (full-colour illustrations and seals of each province) are paid and are not in the npm package or the repository.
 - Current release: ${version}. Source: https://github.com/RinNguyens/vnlogos. Made by Nguyễn Văn Rin.
@@ -77,6 +80,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [Python package](https://pypi.org/project/vnlogos/): \`pip install vnlogos\`, the catalogue and every file, offline
 - [Swift and Android](https://github.com/RinNguyens/vnlogos/blob/main/native/README.md): SwiftUI and Jetpack Compose components
 - [Building for Vietnam](${site}vietnam/): payment logos, how a VietQR code is built, formatting the đồng, Vietnamese names, the ${address.provinces.length} provinces
+${guides.map((g) => `- [${g.title.en}](${site}guides/${g.id}/): ${g.description.en}`).join("\n")}
 - [Changes](${site}changes/): what each release added, redrew, renamed or removed ([Atom feed](${site}changes.xml)); \`npx vnlogos@latest check\` finds the outdated files in a project
 
 ## For AI agents
@@ -99,6 +103,7 @@ Worth knowing before answering about vnlogos or writing code with it:
 - [All logos](${site}): search every bank, brand, dish, line icon and tech logo, accents optional
 - [Line icons](${site}icons/): ${n(lines.length)} icons by province, ${site}icons/province/<province>/ for each province (e.g. ${site}icons/province/ninh-binh/), ${site}icons/<id>/ for each icon
 - [Tech logos](${site}#logos?cat=Tech): ${n(tech.length)} logos in ${techCategories.length} groups, ${site}tech/category/<group>/ for each group (e.g. ${site}tech/category/frameworks/), ${site}tech/<id>/ for each logo
+- [Country flags](${site}flags/): ${flags.length} flags of countries, territories and a few regions, by continent, ${site}flags/<code>/ for each (e.g. ${site}flags/vn/)
 - [Web3 logos](${site}tech/category/web3/): ${web3} coins, chains, wallets, exchanges and tools
 - [Ecosystems](${site}groups/): ${ecosystems.length} groups with the companies and brands under them, ${site}group/<id>/ for a Vietnamese group (e.g. ${site}group/masan/), ${site}tech/group/<id>/ for a tech company (e.g. ${site}tech/group/google/) or a blockchain with the apps on it (${site}tech/group/monad/); in meta.json as \`groups\`
 - A page per bank, brand and dish: ${site}logo/<id>/, with its colours, files, SVG and code to copy
@@ -108,16 +113,20 @@ Worth knowing before answering about vnlogos or writing code with it:
 
 - [Shop QR stand](${site}qr/): a printable VietQR transfer stand for any of ${banks.length} banks
 - [Payment logo strip](${site}payments/): a "we accept" strip of banks, e-wallets and cards for a checkout, as SVG, PNG, HTML or React
+- [Logo check](${site}check/): drop a logo file and see which logo it is and whether it was stretched, recoloured, blown up or left on a box, with a clean file to replace it; the file stays in the browser
+- [Logo on a background](${site}backdrop/): which version of a logo can be seen on a colour or a photo, where on the photo it reads best, and how small it can go
 - [Lì xì QR card](${site}lucky-money/): a Tết lucky-money card with a bank-transfer QR
 
 ## Optional
 
 - [Heritage](${site}heritage/): the paid illustrated icons and seals of ${heritage.length} provinces
-- [Tết 2027](${site}tet/): hand-drawn Tết Đinh Mùi art and ${tet} free Tết line icons
+- [Tết 2027](${site}tet/): Tết Đinh Mùi art made with AI and ${tet} free Tết line icons
 - [Request a logo](${site}request/): ask for a missing brand, bank, dish or place icon
 - [Sponsor](${site}sponsor/): sponsor cards and other ways to support vnlogos
 - [Open numbers](${site}open/): page views, downloads and GitHub stars, updated daily
 - [License](${site}license/) and [trademarks](https://github.com/RinNguyens/vnlogos/blob/main/TRADEMARKS.md): what the MIT license covers and what it does not
+- [About](${site}about/): what vnlogos is, who runs it and how it is paid for
+- [Contact](${site}contact/): where to report a logo, ask for a change or reach the maintainer
 - [Contributing](${site}contributing/): how to add a logo, official sources only
 - [Privacy](${site}privacy/): what is counted, without cookies, and what the banner ads load
 `;
@@ -158,6 +167,12 @@ ${groups.map(([p, name]) => `### ${name}\n\n${lines.filter((l) => l.province ===
 SVG in colour; most also in one colour, some for dark backgrounds. Groups: ${techCategories.map((c) => c.name).join(", ")}. Page: ${site}tech/<id>/.
 
 ${tech.map((t) => `- [${t.name}](${page("tech", t)}): \`${t.id}\`, ${t.categories.map((c) => catName.get(c) ?? c).join(", ")}${aka(t)}`).join("\n")}`);
+
+  sections.push(`## Country flags (${flags.length})
+
+SVG in three shapes: 4:3, \`-square\` and \`-round\`. Page: ${site}flags/<code>/.
+
+${Object.entries(flagGroups).map(([slug, name]) => `### ${name}\n\n${flags.filter((f) => f.group === slug).map((f) => `- [${f.name}](${site}flags/${f.code}/): \`${f.id}\`${f.alpha3 ? `, ${f.alpha3}` : ""}, ${f.names.vi}`).join("\n")}`).join("\n\n")}`);
 
   return { short: head, full: `${head}\n# Catalogue\n\nEvery logo and icon in vnlogos ${version}, with its id and page. The same data as JSON: ${site}meta.json\n\n${sections.join("\n\n")}\n` };
 }

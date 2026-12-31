@@ -13,7 +13,7 @@ import { DOTTED, HexCopy } from "@/components/logo/controls"
 import { dropArt } from "@/components/logo/copy-drop"
 import { AboutPanel, DetailShell, FilesTray, HowToUse, InfoPanel, Near, Stage, VariantPicker, useLine, type UsePane } from "@/components/logo/detail"
 import { cliPrints } from "@/components/logo/terminal"
-import { Mini, Note, ReportLogo, Seg, SideCta, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
+import { LogoTools, Mini, Note, ReportLogo, Seg, SideCta, copySvg, savePng, siteLabel, useFileText, type Bg } from "@/components/logo/parts"
 import { frameworkPanes, nativePanes, type NativeArg } from "@/components/logo/frameworks"
 import { FamilyChip } from "@/components/logo/family"
 import { CDN, SHADCN, VERSION, banks, brands, componentName, groupHref as ecoHref, groupIds, groupsOf, maskVar, memberOf, parentRef } from "@/lib/data"
@@ -162,6 +162,7 @@ function TechPage({ l }: { l: Tech }) {
         <HowToUse id={id} art={drop} add={`add ${l.id}`} cdn={`${CDN}${techFile(l, v)}`} panes={panes} printed={cliPrints(l.id, name)} compact />
         <FilesTray id={id} art={drop} onSave={savePngAt} variant={v === "icon" ? undefined : variants.find(([k]) => k === v)?.[1]} svg={{ src, text, onCopy: copyNow }}
           files={variants.map(([k, label]) => ({ label: `${label} SVG`, src: techUrl(l, k).replace(/^\//, "") }))} />
+        <LogoTools item={`tech:${l.id}`} />
         <SideCta title={t("Missing a logo?", "Thiếu logo?")} text={t("Ask for a language, framework or tool and we will add it.", "Yêu cầu một ngôn ngữ, framework hay công cụ, chúng tôi sẽ thêm vào.")} link={t("Request a logo", "Gửi yêu cầu")} to="request/" />
         <ReportLogo id={`tech/${l.id}`} name={l.name} />
       </>}>

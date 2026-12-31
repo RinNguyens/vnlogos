@@ -22,6 +22,7 @@
       <a href="#dishes">음식</a>
       <a href="#lines">라인 아이콘</a>
       <a href="#tech">기술 로고</a>
+      <a href="#flags">국기</a>
       <h5>더 보기</h5>
       <a href="#shadcn">shadcn 레지스트리</a>
       <a href="#cdn">CDN과 JSON</a>
@@ -255,7 +256,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.15.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")
@@ -394,6 +395,20 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       </tbody>
     </table>
     <p>기술 로고 id는 은행, 브랜드와 같은 id 공간을 쓰므로 Go 언어는 <code>golang</code>입니다(<code>go</code>는 GO! 슈퍼마켓). 인라인 import에서는 <code>tech</code>로 시작합니다: <code>techPython</code>, <code>techGithubMono</code>. Swift에는 <code>TechLogo("swift")</code>, Kotlin에는 <code>TechLogo("kotlin")</code>, Python에는 <code>get_tech()</code>와 <code>tech()</code>가 있습니다. 로고는 각 소유자의 상표이며 라이선스가 따라오지 않습니다. 각 소유자의 가이드라인을 따르세요.</p>
+
+    <h2 id="flags">국기</h2>
+    <p>나라, 지역, 일부 지방의 깃발 {{FLAGS}}개. 각각 4:3 (<code>flags/&lt;code&gt;.svg</code>), 정사각형 (<code>-square</code>), 원형 (<code>-round</code>)의 세 가지 모양이 있습니다. id는 <code>flag-vn</code>처럼 <code>flag-</code>에 ISO 코드를 붙인 것이고, <code>getFlag()</code>와 <code>FlagIcon</code>에는 코드만 넣습니다.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add flag-vn flag-jp
+npx vnlogos list --flags asia</pre>
+    <pre class="x" data-title="country.tsx" data-lang="js">import { getFlag, logoUrl } from "vnlogos";
+import { FlagIcon } from "vnlogos/react";
+
+getFlag("vn").names.fr;                      // "Viêt Nam"
+logoUrl(getFlag("jp"), "/logos", "round");   // "/logos/flags/jp-round.svg"
+
+&lt;FlagIcon flag="vn" height={24} /&gt;
+&lt;FlagIcon flag="jp" variant="round" height={32} /&gt;</pre>
+    <p>각 항목에는 영어 이름, 베트남어, 한국어, 일본어, 중국어, 프랑스어, 힌디어 <code>names</code>, <code>alpha3</code>, <code>numeric</code>, <code>emoji</code>, <code>capital</code>, <code>group</code>, <code>colors</code>가 있습니다. Python에는 <code>get_flag()</code>와 <code>flags()</code>가 있고, Swift와 Kotlin에는 아직 국기가 없습니다. 그림은 <a href="https://thesvg.org/collection/flags">thesvg.org</a>에서 가져왔으며 <a href="https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>의 라이선스를 따릅니다. 전체 목록은 <a href="../flags/">국기 페이지</a>에 있습니다.</p>
 
     <h2 id="shadcn">shadcn 레지스트리</h2>
     <p>모든 로고, 라인 아이콘, 기술 로고는 레지스트리 항목이기도 합니다. 레지스트리가 GitHub 저장소이므로 shadcn CLI가 같은 컴포넌트를 저장소에서 바로 추가합니다:</p>

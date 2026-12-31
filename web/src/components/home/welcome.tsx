@@ -4,6 +4,7 @@
 // The vn-welcome key in local storage remembers the answer (see /privacy/#storage): closing it keeps
 // it away for REST days, going to GitHub or the sponsor page keeps it away for good.
 import { Suspense, lazy, useEffect, useState } from "react"
+import { giftUp } from "@/lib/gifts"
 
 const WelcomeDialog = lazy(() => import("./welcome-dialog"))
 const KEY = "vn-welcome"
@@ -34,8 +35,14 @@ export function Welcome() {
   useEffect(() => {
     // A link to a part of the page (/#pricing) goes there undisturbed.
     if (location.hash || !due()) return
-    const id = setTimeout(() => { setUsed(true); setOpen(true) }, 350)
-    return () => clearTimeout(id)
+    let on = true
+    const id = setTimeout(async () => {
+      // A gift for sponsors opens on its own that day (components/gift/): one at a time.
+      if (await giftUp() || !on) return
+      setUsed(true)
+      setOpen(true)
+    }, 350)
+    return () => { on = false; clearTimeout(id) }
   }, [])
   if (!used) return null
   return (

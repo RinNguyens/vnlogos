@@ -1,22 +1,23 @@
-// The four text pages (legal, license, privacy, contributing), in English and Vietnamese, word for
-// word from the old scripts/site.mjs. Bodies are HTML; blk() and tbl() mark code blocks and tables
+// The six text pages (about, contact, legal, license, privacy, contributing), in English and Vietnamese. Bodies are HTML; blk() and tbl() mark code blocks and tables
 // for parse(), and "../x/" links point into the page's language.
 import licenseRaw from "../../../LICENSE?raw"
 import { blk, heads, parse, tbl, type Head, type Part } from "@/components/text/parse"
 import { COMMISSION } from "@/content/commission"
 import { CLAIM } from "@/content/claim"
-import { REPO, banks, brands, dishes, lineCount } from "@/lib/data"
+import { REPO, banks, brands, dishes, flagCount, lineCount } from "@/lib/data"
 import { LOCALE, type Lang, type Duo } from "@/lib/i18n"
 
-export type Slug = "legal" | "license" | "privacy" | "contributing"
+export type Slug = "about" | "contact" | "legal" | "license" | "privacy" | "contributing"
 type Text = { slug: Slug; title: string; description: string; intro: string; body: string }
 
-export const UPDATED: Record<Duo, string> = { en: "23 December 2026", vi: "23/12/2026" }
+export const UPDATED: Record<Duo, string> = { en: "28 December 2026", vi: "28/12/2026" }
 /** The same day, for the dictionary languages. */
 export const updatedIn = (lang: Lang) =>
-  lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 10, 29)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
+  lang === "en" || lang === "vi" ? UPDATED[lang] : new Date(Date.UTC(2026, 11, 28)).toLocaleDateString(LOCALE[lang], { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" })
 // i18n
 export const PAGES: [Slug, Record<Duo, string>][] = [
+  ["about", { en: "About vnlogos", vi: "Giới thiệu vnlogos" }],
+  ["contact", { en: "Contact", vi: "Liên hệ" }],
   ["legal", { en: "Legal notice", vi: "Thông tin pháp lý" }],
   ["license", { en: "MIT license", vi: "Giấy phép MIT" }],
   ["privacy", { en: "Privacy", vi: "Quyền riêng tư" }],
@@ -65,6 +66,7 @@ const TEXT_VI: Record<Slug, Text> = {
       ["Dữ liệu: tên, màu, cách in trên sao kê", "Nguyễn Văn Rin và những người đóng góp", `<a href="../license/">MIT</a>`],
       [`Icon và con dấu món ăn (${dishes.length})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icon địa danh và văn hoá (${lineCount})`, "Tranh vẽ riêng cho vnlogos", `<a href="../license/">MIT</a>`],
+      [`Quốc kỳ (${flagCount})`, "thesvg.org, flag-icons, circle-flags, Wikimedia Commons", `Giấy phép mở (<a href="${REPO}/blob/main/THIRD_PARTY_NOTICES.md">ghi nguồn</a>)`],
       [`Logo ngân hàng (${banks.length})`, "Từng ngân hàng", "Nhãn hiệu. Chỉ dùng để nhận ra ngân hàng"],
       [`Logo thương hiệu (${brands.length})`, "Từng thương hiệu", "Nhãn hiệu. Chỉ dùng để nhận ra thương hiệu"],
     ])}
@@ -126,11 +128,11 @@ const TEXT_VI: Record<Slug, Text> = {
   },
   privacy: {
     slug: "privacy", title: "Quyền riêng tư",
-    description: "vnlogos không có tài khoản. Bộ đếm của nó không dùng cookie; quảng cáo Google AdSense có thể dùng. Website đếm gì (lượt xem, Copy, Tải, không gì về bạn), lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
-    intro: "Website này không có tài khoản, không có form, và bộ đếm của nó không dùng cookie. Trang có vài banner quảng cáo, một số do Google AdSense phục vụ (xem Bên thứ ba). Nó đếm lượt xem trang và lượt Copy, Tải cho từng logo, mà không biết ai đã làm. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
+    description: "Dùng vnlogos không cần tài khoản, đăng nhập là tuỳ chọn. Bộ đếm của nó không dùng cookie; quảng cáo Google AdSense có thể dùng. Website đếm gì (lượt xem, Copy, Tải, lượt tìm không ra logo, không gì về bạn), lưu gì trong trình duyệt, tải gì từ bên thứ ba, và gói npm làm gì trên máy bạn.",
+    intro: "Bạn dùng website này không cần tài khoản, và bộ đếm của nó không dùng cookie. Đăng nhập (xem mục Tài khoản) là tuỳ chọn, còn các trang đặt mua thì hỏi tên và email của bạn. Trang có vài banner quảng cáo, một số do Google AdSense phục vụ (xem Bên thứ ba). Nó đếm lượt xem trang, lượt Copy, Tải cho từng logo và lượt tìm không ra logo, mà không biết ai đã làm. Gói npm và CLI không tự gửi yêu cầu mạng nào.",
     body: `
     <h2 id="collect">Website thu thập gì</h2>
-    <p>Không gì về bạn từ chính vnlogos. Không đăng nhập và không có gì để bạn gửi đi. Tìm kiếm và lọc chạy trong trình duyệt của bạn. Ngoại lệ là quảng cáo do Google AdSense phục vụ, xem mục Bên thứ ba.</p>
+    <p>Khi xem, copy và tải logo, bạn không phải đưa vnlogos thông tin gì về mình. Tìm kiếm và lọc chạy trong trình duyệt của bạn; chỉ chữ của lượt tìm không ra logo nào được gửi đi (xem bên dưới). vnlogos chỉ giữ thông tin bạn cung cấp khi bạn đăng nhập, đặt mua hay gửi yêu cầu, như mô tả bên dưới. Quảng cáo do Google AdSense phục vụ, nếu bạn cho phép, nằm ở mục Bên thứ ba.</p>
 
     <h2 id="counting">Website đếm gì</h2>
     <p>Từ ngày 29/11/2026, để biết logo và icon nào được dùng nhiều, vnlogos.com gửi một dòng ngắn về máy chủ của chính nó (<code>vnlogos.com/e</code>) khi bạn mở một trang, và khi bạn bấm Copy hay Tải. Mỗi dòng gồm:</p>
@@ -142,6 +144,8 @@ const TEXT_VI: Record<Slug, Text> = {
       ["Quốc gia, do Cloudflare suy ra", "<code>VN</code>"],
     ])}
     <p>Bộ đếm này không đặt cookie, không có mã định danh, không lưu gì trong trình duyệt, và địa chỉ IP cùng thông tin trình duyệt không được ghi lại, nên không thể ghép các dòng thành một người. Số liệu nằm trong Cloudflare Workers Analytics Engine, giữ khoảng ba tháng, và chỉ người duy trì xem được từng dòng. Chỉ tổng theo ngày (lượt xem, lượt copy, lượt tải) được công bố ở <a href="../open/">Số liệu mở</a>. Địa chỉ cũ trên GitHub Pages và bản chạy trên máy bạn không đếm gì.</p>
+
+    <p>Khi một lượt tìm không ra logo nào, trang gửi chữ bạn đã tìm về <code>vnlogos.com/e/search</code>, để người duy trì biết cần thêm logo gì. Lượt tìm có địa chỉ email hoặc có từ sáu chữ số trở lên (như số điện thoại, số thẻ) thì không gửi, còn địa chỉ web thì chỉ gửi tên miền. Máy chủ giữ chữ đó ở dạng viết thường, bỏ dấu, cùng ngày và số lần gặp. Không ghi gì về người tìm: không có địa chỉ IP, thông tin trình duyệt, quốc gia, trang đang xem hay giờ tìm. Địa chỉ IP chỉ dùng cho giới hạn số lượt mỗi phút, do Cloudflare đếm trong phút đó; không được lưu. Dữ liệu nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, chỉ người duy trì xem được, và lượt tìm của mỗi ngày bị xoá sau 180 ngày.</p>
 
     <h2 id="visits">Lượt truy cập (minkview)</h2>
     <p>Từ tháng 12/2026, website chạy thêm minkview, công cụ thống kê do chính người duy trì viết, để biết nguồn nào mang tới lượt truy cập và đơn thẻ tài trợ. Script của nó (<code>vnlogos.com/mv/s.js</code>) gửi một dòng về <code>vnlogos.com/mv/e</code> khi bạn mở trang, khi bạn bấm Copy hay Tải, và khi bạn rời trang (trang đã hiện trước mắt bạn bao lâu). Dòng đó gồm địa chỉ trang kèm các thẻ <code>utm_</code>, trang đã dẫn bạn tới, và độ rộng cửa sổ. Máy chủ thêm vào:</p>
@@ -160,8 +164,9 @@ const TEXT_VI: Record<Slug, Text> = {
 ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <h2 id="accounts">Tài khoản</h2>
     <p>Bạn có thể đăng nhập bằng Google hoặc GitHub để giữ các bộ Di sản đã mua ở một chỗ. Đăng nhập là tuỳ chọn: không đăng nhập vẫn mua được như cũ. Khi bạn đăng nhập, máy chủ lưu mã định danh tài khoản mà Google hay GitHub cấp cho vnlogos, email đã xác minh, tên hiển thị (với GitHub, cả tên đăng nhập), và ngày bạn đăng nhập lần đầu và lần gần nhất. Không lưu mật khẩu, ảnh đại diện hay mã truy cập của Google hoặc GitHub; mã đó chỉ được dùng một lần để hỏi ai đang đăng nhập rồi bỏ đi. Hai tài khoản có cùng email đã xác minh được xem là một người.</p>
+    <p>Ở phần Cài đặt của trang Tài khoản, bạn có thể chọn một avatar của Winkfold hoặc tải ảnh lên. Với avatar, máy chủ chỉ lưu tên của nó; hình được vẽ ngay trong trình duyệt, không gửi gì tới Winkfold. Ảnh tải lên được cắt vuông và thu nhỏ trên máy bạn trước khi gửi, nên vị trí chụp và thông tin máy ảnh không đi theo. Ảnh nằm trong kho Cloudflare R2 của người duy trì, trang chỉ hiện nó cho chính bạn, và bị xoá khi bạn đổi sang avatar, dùng lại chữ cái tên hoặc xoá tài khoản.</p>
     <p>Khi đăng nhập bằng GitHub, bạn có thể tick ô <b>Star vnlogos trên GitHub luôn</b> (mặc định để trống). Chỉ khi đó GitHub mới xin thêm quyền <code>public_repo</code>, và máy chủ dùng mã truy cập đúng một lần để star repo <code>RinNguyens/vnlogos</code>, rồi bỏ mã đi như thường. Không tick thì không xin thêm quyền nào và không star gì. Bạn bỏ star hay thu hồi quyền ở GitHub lúc nào cũng được.</p>
-    <p>Đăng nhập đặt cookie <code>vn_sid</code> (HttpOnly, chỉ gửi về vnlogos.com, 30 ngày, gia hạn khi bạn còn dùng). Máy chủ chỉ giữ mã băm SHA-256 của cookie này. Trong lúc đăng nhập, cookie <code>vn_oauth</code> giữ một mã kiểm tra trong 10 phút rồi bị xoá. Đăng xuất là xoá phiên ngay. Bạn có thể xoá tài khoản ở trang Tài khoản: tên, email và các cách đăng nhập bị xoá; đơn hàng vẫn ở lại trong sổ sách và vẫn mở được bằng link của đơn. Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 của người duy trì, cùng chỗ với đơn hàng.</p>
+    <p>Đăng nhập đặt cookie <code>vn_sid</code> (HttpOnly, chỉ gửi về vnlogos.com, 30 ngày, gia hạn khi bạn còn dùng). Máy chủ chỉ giữ mã băm SHA-256 của cookie này. Trong lúc đăng nhập, cookie <code>vn_oauth</code> giữ một mã kiểm tra trong 10 phút rồi bị xoá. Đăng xuất là xoá phiên ngay. Bạn có thể xoá tài khoản ở trang Tài khoản: tên, email, ảnh đại diện và các cách đăng nhập bị xoá; đơn hàng vẫn ở lại trong sổ sách và vẫn mở được bằng link của đơn. Dữ liệu nằm trong cơ sở dữ liệu Cloudflare D1 của người duy trì, cùng chỗ với đơn hàng.</p>
 
     <h2 id="storage">Lưu trong trình duyệt</h2>
     <p>Vài cài đặt nhỏ được lưu trong local storage của trình duyệt để website nhớ. Chúng không bao giờ rời khỏi máy bạn.</p>
@@ -171,6 +176,7 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
       ["<code>vn-pm</code>", "Tab trình quản lý gói bạn chọn: npm, pnpm, yarn hay bun"],
       ["<code>vn-star-asked</code>", "Website đã mời bạn star trên GitHub một lần (sau lần Copy hay Tải đầu tiên), để không hỏi lại"],
       ["<code>vn-welcome</code>", "Ngày bạn đóng lời chào mời star và tài trợ ở trang chủ, để nó nghỉ 30 ngày; hoặc việc bạn đã từ đó sang GitHub hay trang tài trợ, để nó không hiện lại"],
+      ["<code>vn-gift</code>", "Mã các món quà cho nhà tài trợ đã tự mở trên máy này, để mỗi món chỉ tự mở một lần"],
       ["<code>vnlogos:ads-consent</code>", "Bạn có cho phép banner Google AdSense hay không (có hoặc không), để không hỏi lại"],
     ])}
     <p>Số sao GitHub được giữ trong session storage dưới khoá <code>vn-stars</code> để không phải hỏi lại trên mỗi trang. Nó mất khi bạn đóng tab.</p>
@@ -180,11 +186,12 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     <ul>
       <li><b>Cloudflare</b> lưu trữ website ở vnlogos.com. Như mọi máy chủ web, nó nhận địa chỉ IP và thông tin trình duyệt khi trang tải; xem <a href="https://www.cloudflare.com/privacypolicy/">chính sách quyền riêng tư của Cloudflare</a>. Địa chỉ cũ rinnguyens.github.io/vnlogos chỉ còn là trang chuyển hướng trên <b>GitHub Pages</b>, đưa bạn sang vnlogos.com; xem <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">chính sách quyền riêng tư của GitHub</a>.</li>
       <li><b>GitHub API</b> trả về số sao của repo cho nút GitHub ở đầu trang. Trình duyệt hỏi <code>api.github.com</code> tối đa một lần mỗi phiên và không gửi gì về bạn ngoài những gì mọi yêu cầu web đều gửi. Trang <a href="../request/">Yêu cầu</a> cũng hỏi API này để lấy các yêu cầu công khai đang mở, tối đa một lần mỗi 10 phút. Form trên trang đó không gửi gì: nó chỉ mở GitHub với nội dung bạn điền, và bạn tự quyết có đăng hay không.</li>
-      <li><b>Google AdSense</b> phục vụ một số banner quảng cáo. Khi trang tải, trình duyệt của bạn kết nối tới Google, nơi có thể đặt cookie hoặc mã định danh tương tự để chọn và đo quảng cáo, và nhận địa chỉ IP cùng thông tin trình duyệt của bạn. Để hạn chế, dùng <a href="https://myadcenter.google.com/">cài đặt quảng cáo của Google</a> hoặc chặn quảng cáo trong trình duyệt; phần còn lại của site chạy như cũ. Xem <a href="https://policies.google.com/technologies/ads">cách Google dùng dữ liệu từ các site dùng dịch vụ của họ</a>. Banner bán trực tiếp trên vnlogos nằm trên vnlogos.com và không đặt gì.</li>
+      <li><b>Google AdSense</b> phục vụ một số banner quảng cáo, và chỉ khi bạn cho phép. Khi bạn chưa bấm Cho phép, không có gì của AdSense được tải. Sau khi bạn cho phép, ở trang có banner này trình duyệt của bạn kết nối tới Google, nơi có thể đặt cookie hoặc mã định danh tương tự để chọn và đo quảng cáo, và nhận địa chỉ IP cùng thông tin trình duyệt của bạn. Bạn đổi lựa chọn lúc nào cũng được, <a href="#ad-choice">ngay dưới danh sách này</a>. Để hạn chế thêm, dùng <a href="https://myadcenter.google.com/">cài đặt quảng cáo của Google</a> hoặc chặn quảng cáo trong trình duyệt; phần còn lại của site chạy như cũ. Xem <a href="https://policies.google.com/technologies/ads">cách Google dùng dữ liệu từ các site dùng dịch vụ của họ</a>. Banner bán trực tiếp trên vnlogos nằm trên vnlogos.com và không đặt gì.</li>
       <li><b>Google Fonts</b> cung cấp phông Be Vietnam Pro và JetBrains Mono, nên trình duyệt của bạn kết nối tới máy chủ phông của Google; xem <a href="https://developers.google.com/fonts/faq/privacy">hỏi đáp quyền riêng tư của Google Fonts</a>.</li>
       <li><b>jsDelivr</b> cung cấp phần lớn logo và icon trên các trang này, nên trình duyệt của bạn kết nối tới máy chủ của họ khi trang tải; xem <a href="https://www.jsdelivr.com/terms/privacy-policy">chính sách quyền riêng tư của jsDelivr</a>.</li>
       <li><b>GitHub và npm</b> chỉ được kết nối khi bạn bấm link tới đó.</li>
     </ul>
+    <div class="x-ads"></div>
 
     <h2 id="address-api">API địa chỉ</h2>
     <p><code>vnlogos.com/api/address</code> (tỉnh thành, phường xã) chỉ đếm các lượt gọi có API key, theo từng key và từng ngày: số lượt gọi, số kết quả trả về và số lượt tìm thấy. Không ghi nội dung tìm, mã đã tra, địa chỉ IP hay giờ gọi. Địa chỉ IP chỉ dùng cho giới hạn số lượt mỗi phút, do Cloudflare đếm trong phút đó; không được lưu. Số đếm nằm trong một cơ sở dữ liệu Cloudflare D1 trên tài khoản của người duy trì, và chỉ người duy trì xem được.</p>
@@ -233,6 +240,63 @@ ${COMMISSION.open ? COMMISSION_VI : ""}${CLAIM.open ? CLAIM_VI : ""}
     ${blk("Terminal", "npm run site\npython3 -m http.server -d _site")}
     <p>Khi đóng góp, bạn đồng ý rằng mã nguồn và dữ liệu của bạn được phát hành theo <a href="../license/">giấy phép MIT</a>.</p>`,
   },
+
+  about: {
+    slug: "about", title: "Giới thiệu vnlogos",
+    description: "vnlogos là gì, vì sao có nó, logo và hình vẽ lấy từ đâu, ai duy trì và chi phí lấy từ đâu.",
+    intro: "vnlogos là thư viện logo và icon Việt Nam và quốc tế, miễn phí và mã nguồn mở, cho người làm app, làm cửa hàng hay làm slide. Dự án được làm tại Việt Nam.",
+    body: `
+    <h2 id="why">Vì sao có vnlogos</h2>
+    <p>App hiện một thẻ, một khoản thanh toán hay một đơn giao hàng thì cần đúng logo cạnh đúng tên. Với ngân hàng và cửa hàng Việt Nam, file đó thường khó tìm: logo chữ nằm trong báo cáo thường niên, logo vuông nằm trong press kit, và mỗi file một kích thước. vnlogos gom chúng về một chỗ, cùng một khuôn, kèm màu và cách viết tên trên sao kê thẻ.</p>
+
+    <h2 id="inside">Trong thư viện có gì</h2>
+    <ul>
+      <li>{{BANKS}} ngân hàng và ví điện tử, có logo chữ và icon tròn</li>
+      <li>{{BRANDS}} thương hiệu Việt Nam và quốc tế, xếp theo ngành hàng</li>
+      <li>{{DISHES}} món ăn Việt Nam, mỗi món có một icon và một con dấu</li>
+      <li>{{LINES}} line icon về địa danh, nghề và phong tục, xếp theo tỉnh</li>
+      <li>{{TECH}} logo công nghệ và Web3</li>
+      <li>{{FLAGS}} quốc kỳ</li>
+    </ul>
+    <p>Bạn có thể copy file ngay ở trang của logo, hoặc dùng gói npm, công cụ dòng lệnh hay CDN; <a href="../docs/">tài liệu</a> có hướng dẫn. Site còn có vài công cụ nhỏ chạy ngay trên trang, như <a href="../qr/">bảng QR cho quán</a> và <a href="../payments/">dải logo thanh toán</a>, cùng một hướng dẫn <a href="../vietnam/">làm app cho người Việt</a>.</p>
+
+    <h2 id="sources">Logo và hình vẽ lấy từ đâu</h2>
+    <p>Logo ngân hàng và thương hiệu lấy từ chính chủ sở hữu: icon app, website hay press kit của họ, hoặc từ Wikimedia Commons. Trang <a href="../legal/#sources">thông tin pháp lý</a> giải thích từng loại được xử lý thế nào, và repository ghi nguồn của từng logo thương hiệu.</p>
+    <p>Món ăn, line icon và các gói <a href="../heritage/">Di sản</a> được vẽ riêng cho vnlogos bằng AI, bắt đầu từ ảnh thật của món hay của nơi đó. Nếu bạn rành nơi ấy và thấy hình chưa đúng, <a href="../contact/#wrong">hãy báo</a> để hình được vẽ lại.</p>
+
+    <h2 id="who">Ai duy trì</h2>
+    <p><a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> bắt đầu làm vnlogos vào tháng 11/2026 và duy trì dự án, cùng những người gửi logo và bản sửa trên <a href="${REPO}">GitHub</a>. Website mở ngày 29/11/2026. Mọi thay đổi về logo được ghi ở trang <a href="../changes/">Logo đã đổi</a>, còn số lượt xem và lượt tải thì <a href="../open/">công khai</a>.</p>
+
+    <h2 id="money">Chi phí lấy từ đâu</h2>
+    <p>Thư viện miễn phí, mã nguồn và dữ liệu theo <a href="../license/">giấy phép MIT</a>. Chi phí được bù bằng các gói Di sản trả phí, <a href="../commission/">tranh đặt vẽ riêng</a>, <a href="../sponsor/">thẻ tài trợ</a> và đôi khi một banner quảng cáo. Thẻ tài trợ và quảng cáo đều được ghi rõ.</p>
+
+    <h2 id="independent">Độc lập với các thương hiệu</h2>
+    <p>vnlogos không liên kết với các ngân hàng, thương hiệu có trong thư viện và không được họ bảo trợ. Tên và logo là nhãn hiệu của chủ sở hữu, có ở đây để nhận ra họ. Chủ sở hữu có thể <a href="../contact/#brand">yêu cầu sửa hoặc gỡ</a>.</p>`,
+  },
+
+  contact: {
+    slug: "contact", title: "Liên hệ",
+    description: "Cách liên hệ vnlogos: xin logo còn thiếu, báo logo sai, sửa hoặc gỡ logo bạn sở hữu, hoặc hỏi về đơn hàng.",
+    intro: "Tìm mục đúng với việc bạn cần. Phần lớn đi qua GitHub, để người khác cũng xem được câu trả lời; bạn cũng có thể viết tới hello@vnlogos.com. Bạn viết bằng tiếng Việt hay tiếng Anh đều được.",
+    body: `
+    <h2 id="missing">Thiếu logo hoặc icon</h2>
+    <p>Gửi ở <a href="../request/">trang yêu cầu</a>. Ghi tên ngân hàng, thương hiệu, món ăn hay địa danh, kèm link tới logo chính thức nếu có.</p>
+
+    <h2 id="wrong">Logo sai hoặc đã cũ</h2>
+    <p><a href="${REPO}/issues/new?template=outdated.yml">Báo logo đó</a> kèm id, tức phần cuối trong địa chỉ trang của logo, và link tới bản đúng.</p>
+
+    <h2 id="brand">Bạn là chủ thương hiệu</h2>
+    <p>Muốn sửa hoặc gỡ logo, hãy <a href="${REPO}/issues/new?template=removal.yml">gửi yêu cầu gỡ logo</a>. Muốn nhận trang của thương hiệu mình để đưa file và màu chính thức lên, hãy <a href="../claim/">nhận trang chính chủ</a>: bạn chứng minh tên miền là của mình bằng một bản ghi DNS, không cần tài khoản GitHub.</p>
+
+    <h2 id="order">Đơn hàng, tài trợ và đặt vẽ</h2>
+    <p><a href="../sponsor/">Trang tài trợ</a> và <a href="../commission/">trang đặt vẽ riêng</a> nhận đơn và hỏi email của bạn, nên câu trả lời sẽ tới thẳng bạn. Nếu đã đặt mà chưa thấy hồi âm, hãy viết tới <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a> kèm mã đơn.</p>
+
+    <h2 id="other">Việc khác</h2>
+    <p>Báo lỗi, hỏi hay góp ý, hãy <a href="${REPO}/issues/new">mở một issue trên GitHub</a>. Issue là công khai, nên đừng ghi thông tin riêng tư. Nếu bạn không có tài khoản GitHub, hoặc việc cần giữ riêng, hãy viết tới <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a>. Đừng bao giờ gửi số thẻ hay mật khẩu.</p>
+
+    <h2 id="maintainer">Ai trả lời</h2>
+    <p>Nguyễn Văn Rin, người duy trì vnlogos, ở Việt Nam: <a href="https://github.com/RinNguyens">github.com/RinNguyens</a>. Xem thêm về dự án ở <a href="../about/">trang giới thiệu</a>.</p>`,
+  },
 };
 
 export const TEXT_EN: Record<Slug, Text> = {
@@ -247,6 +311,7 @@ export const TEXT_EN: Record<Slug, Text> = {
       ["Data: names, colours, statement spellings", "Nguyễn Văn Rin and contributors", `<a href="../license/">MIT</a>`],
       [`Dish icons and seals (${dishes.length})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
       [`Line icons of places and culture (${lineCount})`, "Original artwork made for vnlogos", `<a href="../license/">MIT</a>`],
+      [`Country flags (${flagCount})`, "thesvg.org, flag-icons, circle-flags, Wikimedia Commons", `Open licences (<a href="${REPO}/blob/main/THIRD_PARTY_NOTICES.md">notices</a>)`],
       [`Bank logos (${banks.length})`, "Each bank", "Trademark. Use only to identify the bank"],
       [`Brand logos (${brands.length})`, "Each brand", "Trademark. Use only to identify the brand"],
     ])}
@@ -309,11 +374,11 @@ export const TEXT_EN: Record<Slug, Text> = {
 
   privacy: {
   slug: "privacy", title: "Privacy",
-  description: "vnlogos has no accounts. Its own counter sets no cookie; the ads from Google AdSense may. What the website counts (views, copies and downloads, nothing about you), what it stores in your browser, which third parties it loads, and what the npm package does on your machine.",
-  intro: "This website has no accounts, no forms, and its own counter sets no cookie. The pages carry a few banner ads, some served by Google AdSense (see Third parties). It counts page views, and copies and downloads of each logo, without knowing who did them. The npm package and the CLI make no network requests of their own.",
+  description: "vnlogos works without an account; signing in is optional. Its own counter sets no cookie; the ads from Google AdSense may. What the website counts (views, copies, downloads and searches that found no logo, nothing about you), what it stores in your browser, which third parties it loads, and what the npm package does on your machine.",
+  intro: "You can use this website without an account, and its own counter sets no cookie. Signing in (see Accounts) is optional, and the pages where you order ask for your name and email. The pages carry a few banner ads, some served by Google AdSense (see Third parties). It counts page views, copies and downloads of each logo, and searches that found no logo, without knowing who did them. The npm package and the CLI make no network requests of their own.",
   body: `
     <h2 id="collect">What this site collects</h2>
-    <p>Nothing about you from vnlogos itself. There is no sign-in and nothing you can submit. Searching and filtering happen in your browser. The exception is the ads served by Google AdSense, see Third parties.</p>
+    <p>To browse, copy and download, you give vnlogos nothing about yourself. Searching and filtering happen in your browser; only the text of a search that finds no logo is sent (see below). vnlogos keeps details you give it only when you sign in, order or send a request, as described below. Ads served by Google AdSense, if you allow them, are covered under Third parties.</p>
 
     <h2 id="counting">What this site counts</h2>
     <p>Since 29 November 2026, to learn which logos and icons are used most, vnlogos.com sends a short line to its own server (<code>vnlogos.com/e</code>) when you open a page, and when you press Copy or Download. Each line holds:</p>
@@ -325,6 +390,8 @@ export const TEXT_EN: Record<Slug, Text> = {
       ["Country, as Cloudflare infers it", "<code>VN</code>"],
     ])}
     <p>The counter sets no cookie and no identifier and stores nothing in your browser, and your IP address and browser details are not written down, so the lines cannot be joined up into a person. The counts live in Cloudflare Workers Analytics Engine for about three months, and only the maintainer can see the lines. Only the totals per day (views, copies, downloads) are published, on <a href="../open/">Open numbers</a>. The old GitHub Pages address and copies of the site running on your own machine count nothing.</p>
+
+    <p>When a search finds no logo, the page sends the text you searched for to <code>vnlogos.com/e/search</code>, so the maintainer knows which logos to add. A search holding an email address or six digits or more (such as a phone or card number) is not sent at all, and of a web address only the domain is. The server keeps the text in lower case without accents, the day, and how many times it came. It writes nothing about who searched: no IP address, browser details, country, page or time of day. The IP address serves only the per-minute limit, which Cloudflare counts for that minute; it is not stored. The data sits in a Cloudflare D1 database on the maintainer's account, only the maintainer can see it, and each day's searches are deleted after 180 days.</p>
 
     <h2 id="visits">Visits (minkview)</h2>
     <p>Since December 2026 the site also runs minkview, analytics written by the maintainer, to learn which sources bring visits and sponsor orders. Its script (<code>vnlogos.com/mv/s.js</code>) sends a line to <code>vnlogos.com/mv/e</code> when you open a page, when you press Copy or Download, and when you leave a page (how long it was in front of you). The line holds the page address with its <code>utm_</code> tags, the page that sent you, and the width of the window. The server adds:</p>
@@ -343,8 +410,9 @@ export const TEXT_EN: Record<Slug, Text> = {
 ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <h2 id="accounts">Accounts</h2>
     <p>You can sign in with Google or GitHub to keep the Heritage packs you buy in one place. Signing in is optional: buying without it works as before. When you sign in, the server keeps the account id that Google or GitHub gives vnlogos, your verified email, your display name (and your login, for GitHub), and the days you first and last signed in. No password, picture or Google or GitHub access token is kept; the token is used once, to ask who is signing in, then dropped. Two accounts with the same verified email are taken to be the same person.</p>
+    <p>Under Settings on the Account page you can pick one of Winkfold's avatars or upload a photo. For an avatar the server keeps only its name; it is drawn in your browser and nothing is sent to Winkfold. A photo is cropped and shrunk on your device before it is sent, so where it was taken and the camera's details stay behind. It is kept in the maintainer's Cloudflare R2 storage, the site shows it only to you, and it is deleted when you switch to an avatar, go back to your initials or delete the account.</p>
     <p>When you sign in with GitHub you can tick <b>Also star vnlogos on GitHub</b> (it starts unticked). Only then does GitHub ask for the extra <code>public_repo</code> permission, and the server uses the token once to star <code>RinNguyens/vnlogos</code>, then drops it as usual. Without the tick no extra permission is asked for and nothing is starred. You can unstar the repo or revoke the permission on GitHub at any time.</p>
-    <p>Signing in sets the <code>vn_sid</code> cookie (HttpOnly, sent only to vnlogos.com, 30 days, renewed while you use the site). The server keeps only a SHA-256 hash of it. While you sign in, the <code>vn_oauth</code> cookie holds a check value for 10 minutes, then is removed. Signing out ends the session at once. You can delete the account on the Account page: your name, email and sign-ins go; the orders stay in the books and still open from their links. The data sits in the maintainer's Cloudflare D1 database, with the orders.</p>
+    <p>Signing in sets the <code>vn_sid</code> cookie (HttpOnly, sent only to vnlogos.com, 30 days, renewed while you use the site). The server keeps only a SHA-256 hash of it. While you sign in, the <code>vn_oauth</code> cookie holds a check value for 10 minutes, then is removed. Signing out ends the session at once. You can delete the account on the Account page: your name, email, picture and sign-ins go; the orders stay in the books and still open from their links. The data sits in the maintainer's Cloudflare D1 database, with the orders.</p>
 
     <h2 id="storage">Stored in your browser</h2>
     <p>A few small settings are saved in your browser's local storage so the site remembers them. They never leave your device.</p>
@@ -354,6 +422,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
       ["<code>vn-pm</code>", "The package manager tab you picked: npm, pnpm, yarn or bun"],
       ["<code>vn-star-asked</code>", "That the site has asked you once for a GitHub star (after your first copy or download), so it doesn't ask again"],
       ["<code>vn-welcome</code>", "When you closed the home page's hello, which asks for a star or a sponsor, so it stays away for 30 days; or that you went to GitHub or the sponsor page from it, so it doesn't come back"],
+      ["<code>vn-gift</code>", "The codes of the gifts for sponsors that have opened by themselves in this browser, so each one does it only once"],
       ["<code>vnlogos:ads-consent</code>", "Whether you allowed Google AdSense banners (yes or no), so it doesn't ask again"],
     ])}
     <p>The GitHub star count is kept in session storage under <code>vn-stars</code>, so it is not asked for again on every page. It goes when you close the tab.</p>
@@ -363,11 +432,12 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     <ul>
       <li><b>Cloudflare</b> hosts the site at vnlogos.com. Like any web server it receives your IP address and browser details when a page loads; see <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>. The old address, rinnguyens.github.io/vnlogos, is now only a redirect on <b>GitHub Pages</b> that sends you to vnlogos.com; see <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</li>
       <li><b>The GitHub API</b> gives the repository's star count for the GitHub button at the top. Your browser asks <code>api.github.com</code> at most once per session and sends nothing about you beyond what any web request carries. The <a href="../request/">Request</a> page also asks it for the public open requests, at most once every 10 minutes. The form on that page sends nothing: it only opens GitHub with what you typed, and you decide there whether to post it.</li>
-      <li><b>Google AdSense</b> serves some of the banner ads. When a page loads, your browser contacts Google, which may set cookies or similar identifiers and use them to choose and measure ads. It also receives your IP address and browser details. To limit this, use <a href="https://myadcenter.google.com/">Google's ad settings</a> or block ads in your browser; the rest of the site works the same. See <a href="https://policies.google.com/technologies/ads">how Google uses data from sites that use its services</a>. Banners sold directly on vnlogos come from vnlogos.com and set nothing.</li>
+      <li><b>Google AdSense</b> serves some of the banner ads, and only if you allow it. Until you press Allow, nothing from AdSense loads. After that, when a page has one of these banners, your browser contacts Google, which may set cookies or similar identifiers and use them to choose and measure ads. It also receives your IP address and browser details. You can change your choice <a href="#ad-choice">below this list</a> at any time. To limit this further, use <a href="https://myadcenter.google.com/">Google's ad settings</a> or block ads in your browser; the rest of the site works the same. See <a href="https://policies.google.com/technologies/ads">how Google uses data from sites that use its services</a>. Banners sold directly on vnlogos come from vnlogos.com and set nothing.</li>
       <li><b>Google Fonts</b> serves the Be Vietnam Pro and JetBrains Mono typefaces, so your browser contacts Google's font servers; see the <a href="https://developers.google.com/fonts/faq/privacy">Google Fonts privacy FAQ</a>.</li>
       <li><b>jsDelivr</b> serves most of the logos and icons on these pages, so your browser contacts its servers as a page loads; see <a href="https://www.jsdelivr.com/terms/privacy-policy">jsDelivr's privacy policy</a>.</li>
       <li><b>GitHub and npm</b> are only reached when you follow a link to them.</li>
     </ul>
+    <div class="x-ads"></div>
 
     <h2 id="address-api">The address API</h2>
     <p><code>vnlogos.com/api/address</code> (provinces and wards) only counts calls made with an API key, per key and per day: the calls, the results it answered and how many found something. It does not write what was searched, the codes looked up, the IP address or the time. The IP address serves only the per-minute limit, which Cloudflare counts for that minute; it is not stored. The counts sit in a Cloudflare D1 database on the maintainer's account, and only the maintainer can see them.</p>
@@ -417,6 +487,63 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
     ${blk("Terminal", "npm run site\npython3 -m http.server -d _site")}
     <p>By contributing you agree that your code and data are released under the <a href="../license/">MIT license</a>.</p>`,
   },
+
+  about: {
+    slug: "about", title: "About vnlogos",
+    description: "What vnlogos is, why it was made, where its logos and drawings come from, who runs it and how it is paid for.",
+    intro: "vnlogos is a free, open-source library of Vietnamese and international logos and icons, for people who build apps, shops and slides. It is made in Vietnam.",
+    body: `
+    <h2 id="why">Why it exists</h2>
+    <p>An app that shows a card, a payment or a delivery needs the right logo beside the right name. For Vietnamese banks and shops that file is often hard to find: the wordmark sits in an annual report, the square one in a press kit, and each comes in a different size. vnlogos puts them in one place, in one shape, with the colours and the spellings that card statements use.</p>
+
+    <h2 id="inside">What is in it</h2>
+    <ul>
+      <li>{{BANKS}} banks and e-wallets, with their wordmarks and round icons</li>
+      <li>{{BRANDS}} Vietnamese and international brands, sorted by what they sell</li>
+      <li>{{DISHES}} Vietnamese dishes, each as an icon and a seal</li>
+      <li>{{LINES}} line icons of places, crafts and customs, by province</li>
+      <li>{{TECH}} tech and Web3 logos</li>
+      <li>{{FLAGS}} country flags</li>
+    </ul>
+    <p>You can copy a file from its page, or use the npm package, the command line tool or the CDN; the <a href="../docs/">docs</a> show how. There are also small tools that run in the page, such as a <a href="../qr/">QR stand for shops</a> and a <a href="../payments/">payment logo strip</a>, and a guide to <a href="../vietnam/">building for Vietnam</a>.</p>
+
+    <h2 id="sources">Where the logos and drawings come from</h2>
+    <p>Bank and brand logos come from the owner: its app icon, its website or its press kit, or Wikimedia Commons. The <a href="../legal/#sources">legal notice</a> explains how each kind is prepared, and the repository lists the source of each brand logo.</p>
+    <p>The dishes, the line icons and the <a href="../heritage/">Heritage</a> packs are made for vnlogos with AI, starting from real photos of the dish or the place. If one looks wrong to someone who knows the place, <a href="../contact/#wrong">tell us</a> and it gets redrawn.</p>
+
+    <h2 id="who">Who runs it</h2>
+    <p><a href="https://github.com/RinNguyens">Nguyễn Văn Rin</a> started vnlogos in November 2026 and maintains it, with help from people who send logos and fixes on <a href="${REPO}">GitHub</a>. The site opened on 29 November 2026. Each change to the logos is listed on the <a href="../changes/">changes page</a>, and the visit and download numbers are <a href="../open/">public</a>.</p>
+
+    <h2 id="money">How it is paid for</h2>
+    <p>The library is free, and the code and data are under the <a href="../license/">MIT license</a>. The costs are covered by the paid Heritage packs, <a href="../commission/">commissioned drawings</a>, <a href="../sponsor/">sponsor cards</a> and, at times, a banner ad. Sponsor cards and ads are marked as such.</p>
+
+    <h2 id="independent">Independent of the brands</h2>
+    <p>vnlogos is not affiliated with or endorsed by the banks and brands it shows. Their names and logos are trademarks of their owners and are here to identify them. An owner can <a href="../contact/#brand">ask for a change or a removal</a>.</p>`,
+  },
+
+  contact: {
+    slug: "contact", title: "Contact",
+    description: "How to reach vnlogos: ask for a missing logo, report a wrong one, change or remove a logo you own, or ask about an order.",
+    intro: "Find the line that fits what you need. Most of it goes through GitHub, where others can see the answer too; you can also write to hello@vnlogos.com. Please write in Vietnamese or English.",
+    body: `
+    <h2 id="missing">A logo or icon is missing</h2>
+    <p>Use the <a href="../request/">request page</a>. Name the bank, brand, dish or place, and add a link to the official logo if you have one.</p>
+
+    <h2 id="wrong">A logo is wrong or out of date</h2>
+    <p><a href="${REPO}/issues/new?template=outdated.yml">Report the logo</a> with its id, which is the last part of its page address, and a link to the right version.</p>
+
+    <h2 id="brand">You own the brand</h2>
+    <p>To have a logo changed or removed, <a href="${REPO}/issues/new?template=removal.yml">send a removal request</a>. To take over the page of your brand with official files and colours, <a href="../claim/">claim it</a>: you prove the domain is yours with a DNS record, and no GitHub account is needed.</p>
+
+    <h2 id="order">Orders, sponsoring and commissions</h2>
+    <p>The <a href="../sponsor/">sponsor page</a> and the <a href="../commission/">commission page</a> take orders and ask for your email, so the reply comes to you. If you have ordered and heard nothing, write to <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a> with your order code.</p>
+
+    <h2 id="other">Anything else</h2>
+    <p>For a bug, a question or an idea, <a href="${REPO}/issues/new">open an issue on GitHub</a>. Issues are public, so leave out anything private. If you have no GitHub account, or the matter is private, write to <a href="mailto:hello@vnlogos.com">hello@vnlogos.com</a>. Never send card numbers or passwords.</p>
+
+    <h2 id="maintainer">Who answers</h2>
+    <p>Nguyễn Văn Rin, the maintainer of vnlogos, in Vietnam: <a href="https://github.com/RinNguyens">github.com/RinNguyens</a>. There is more about the project on the <a href="../about/">about page</a>.</p>`,
+  },
 }
 
 // The dictionary languages: src/content/text/<lang>.json, translated from text/en.json (written
@@ -425,7 +552,7 @@ ${COMMISSION.open ? COMMISSION_EN : ""}${CLAIM.open ? CLAIM_EN : ""}
 type Translated = Record<Slug, Omit<Text, "slug">>
 const files = import.meta.glob<Translated>(["./text/*.json", "!./text/en.json"], { import: "default" })
 const TEXTS: Partial<Record<Lang, Record<Slug, Text>>> = { en: TEXT_EN, vi: TEXT_VI }
-const COUNTS: Record<string, number> = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: lineCount }
+const COUNTS: Record<string, number> = { banks: banks.length, brands: brands.length, dishes: dishes.length, lines: lineCount, flags: flagCount }
 export async function loadText(lang: Lang) {
   const file = files[`./text/${lang}.json`] as (() => Promise<Translated>) | undefined
   if (TEXTS[lang] || !file) return

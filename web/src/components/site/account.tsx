@@ -1,14 +1,15 @@
 // The account in the site's top bar: a round sign-in icon, which opens a dialog with the providers the
-// Worker has set up, or the signed-in person's initials with a small menu. Nothing shows until /api/me
+// Worker has set up, or the signed-in person's picture (their initials until they choose one) with a small menu. Nothing shows until /api/me
 // answers, and nothing at all while no provider is set up. Any page can open the dialog with openSignIn().
 import { LibraryIcon, LogOutIcon, StarIcon, UserRoundIcon } from "lucide-react"
+import { AccountPicture } from "@/components/site/avatar"
 import { SiteLink } from "@/components/site/site-link"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import { GitHubIcon } from "@/components/site/header"
 import { Orbits } from "@/components/site/heritage-motion"
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog"
-import { initials, signInHref, signOut, takeSigninResult, useMe, type Provider } from "@/lib/account"
+import { signInHref, signOut, takeSigninResult, useMe, type Provider } from "@/lib/account"
 import { REPO } from "@/lib/data"
 import { useT } from "@/lib/i18n"
 import { markStarAsked } from "@/lib/star-nudge"
@@ -121,11 +122,11 @@ export function AccountButton() {
   }
   const u = me.user
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative flex">
       <button type="button" onClick={() => setMenu((v) => !v)} aria-expanded={menu} aria-haspopup="true"
         aria-label={t(`Account: ${u.name || u.email}`, `Tài khoản: ${u.name || u.email}`)}
-        className="ds-press inline-flex size-9 items-center justify-center rounded-full bg-gold font-mono text-[12px] font-bold text-background ring-2 ring-transparent hover:ring-gold/40">
-        {initials(u.name, u.email)}
+        className="ds-press inline-flex size-9 items-center justify-center rounded-full ring-2 ring-transparent hover:ring-gold/40">
+        <AccountPicture user={u} className="size-9 bg-gold font-mono text-[12px] font-bold text-background" />
       </button>
       {menu && (
         <div className="ds-pop absolute top-11 right-0 z-50 w-64 rounded-xl border bg-popover p-1.5 shadow-[0_20px_40px_-16px_rgb(0_0_0/.5)]">

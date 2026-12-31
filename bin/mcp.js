@@ -10,9 +10,9 @@ const PROTOCOLS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const MAX_IDS = 100;
 const lineCount = lineEntries.length;
 
-const instructions = `vnlogos: logos of ${meta.banks.length} Vietnamese banks and ${meta.brands.length} merchant brands, icons of ${meta.dishes.length} Vietnamese dishes, ${lineCount} line icons of places, landmarks and crafts in every province, and ${(meta.tech || []).length} tech logos (languages, frameworks, databases, cloud, dev tools).
+const instructions = `vnlogos: logos of ${meta.banks.length} Vietnamese banks and ${meta.brands.length} merchant brands, icons of ${meta.dishes.length} Vietnamese dishes, ${lineCount} line icons of places, landmarks and crafts in every province, ${(meta.tech || []).length} tech logos (languages, frameworks, databases, cloud, dev tools) and ${(meta.flags || []).length} country flags.
 Never guess an id: call search first (it ignores accents and case and matches substrings, so read the results before picking one). info gives colours, aliases and file URLs; add writes standalone React, Vue or Svelte components into the app.
-bun-bo-hue and mi-quang are both a dish and a line icon: the dish wins unless lines is true. The Go language is golang (go is GO! the supermarket).
+bun-bo-hue and mi-quang are both a dish and a line icon: the dish wins unless lines is true. The Go language is golang (go is GO! the supermarket). A flag is flag-<ISO code>: flag-vn, flag-gb-eng.
 hasFile false means the brand is in the data with no logo file yet: say so and point to https://vnlogos.com/request/ instead of drawing one. Bank, brand and tech logos stay the trademarks of their owners: use the files as shipped, at a modest size, to identify that company; never redraw, restyle or combine them.`;
 
 const idsSchema = (what) => ({
@@ -27,12 +27,12 @@ const tools = [
   {
     name: "search",
     title: "Search vnlogos",
-    description: "Find Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, and tech logos by name, alias, category, tech group or province. Same matching as `npx vnlogos list <query>`: accents and case are ignored and the query matches substrings, so \"hue\" also finds ho-khue-architects. Each result has kind, id, name, its category or province, hasFile and the command that adds it.",
+    description: "Find Vietnamese bank logos, merchant brand logos, dish icons, line icons of provinces and heritage, tech logos and country flags by name, alias, category, tech group or province. Same matching as `npx vnlogos list <query>`: accents and case are ignored and the query matches substrings, so \"hue\" also finds ho-khue-architects. Each result has kind, id, name, its category or province, hasFile and the command that adds it.",
     inputSchema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Words to look for: a name (Vietcombank, phở bò, Highlands), a province (Hà Nội, hue), a category (coffee) or a tech group (database). Empty lists everything of the chosen kinds." },
-        kinds: { type: "array", items: { type: "string", enum: kinds }, description: "Only these kinds: bank, brand (shops, cafés, chains, schools), dish, line (line icons of places and culture) or tech. Default: all." },
+        kinds: { type: "array", items: { type: "string", enum: kinds }, description: "Only these kinds: bank, brand (shops, cafés, chains, schools), dish, line (line icons of places and culture), tech or flag (countries and territories). Default: all." },
         limit: { type: "integer", minimum: 1, maximum: 200, default: 25, description: "Most results to return. total says how many matched." },
       },
       additionalProperties: false,
@@ -57,11 +57,11 @@ const tools = [
   {
     name: "add",
     title: "Add logo components",
-    description: "Write one standalone React, Vue or Svelte component per id into the user's project, like `npx vnlogos add <id...>`. The logo is embedded, so nothing needs installing or copying. It picks React, Vue or Svelte from package.json and TypeScript when there is a tsconfig.json, and writes to src/components/logos/ (src/lib/components/logos/ in SvelteKit). Components are named VcbLogo, PhoBoLogo, PythonLogo; line icons KhueVanCacIcon. Existing files are kept unless overwrite. Returns the files and the import line to use.",
+    description: "Write one standalone React, Vue or Svelte component per id into the user's project, like `npx vnlogos add <id...>`. The logo is embedded, so nothing needs installing or copying. It picks React, Vue or Svelte from package.json and TypeScript when there is a tsconfig.json, and writes to src/components/logos/ (src/lib/components/logos/ in SvelteKit). Components are named VcbLogo, PhoBoLogo, PythonLogo; line icons KhueVanCacIcon; flags FlagVn. Existing files are kept unless overwrite. Returns the files and the import line to use.",
     inputSchema: {
       type: "object",
       properties: {
-        ids: idsSchema("Logos, dishes, line icons or tech logos to add."),
+        ids: idsSchema("Logos, dishes, line icons, tech logos or flags to add."),
         project: { type: "string", description: "Absolute path of the app's folder (where its package.json is)." },
         framework: { type: "string", enum: ["react", "vue", "svelte"], description: "Default: what package.json depends on, else React." },
         language: { type: "string", enum: ["ts", "js"], description: "Default: ts when the project has a tsconfig.json, else js." },

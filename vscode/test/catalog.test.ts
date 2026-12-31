@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { filterText, fold, isMeta, parseMeta, searchItems } from "../src/catalog";
+import { byKind, filterText, fold, isMeta, parseMeta, searchItems } from "../src/catalog";
 import { META } from "./fixture";
 
 test("parseMeta: one item per entry with a file, pinned CDN URLs, pages and colours", () => {
@@ -9,7 +9,7 @@ test("parseMeta: one item per entry with a file, pinned CDN URLs, pages and colo
   assert.equal(c.version, "0.7.0");
   assert.deepEqual(
     c.items.map((i) => i.key),
-    ["bank:vcb", "bank:tcb", "brand:phuc-long", "dish:pho-bo", "line:khue-van-cac", "tech:python"],
+    ["bank:vcb", "bank:tcb", "brand:phuc-long", "dish:pho-bo", "line:khue-van-cac", "tech:python", "flag:vn"],
   );
   const vcb = c.byKey.get("bank:vcb")!;
   assert.equal(vcb.variants[0].url, "https://cdn.jsdelivr.net/npm/vnlogos@0.7.0/logos/banks/vcb.svg");
@@ -26,6 +26,10 @@ test("parseMeta: one item per entry with a file, pinned CDN URLs, pages and colo
   assert.deepEqual(py.variants.map((v) => v.name), ["icon", "mono"]);
   assert.equal(c.byFile.get("dishes/pho-bo-seal.svg")?.id, "pho-bo");
   assert.equal(c.byFile.get("tech/python-mono.svg")?.id, "python");
+  const vn = c.byKey.get("flag:vn")!;
+  assert.equal(vn.id, "vn", "a flag goes by its code");
+  assert.equal(vn.page, "https://vnlogos.com/flags/vn/");
+  assert.equal(c.byFile.get("flags/vn-round.svg")?.id, "vn");
 });
 
 test("fold and search ignore accents and đ", () => {
@@ -36,7 +40,18 @@ test("fold and search ignore accents and đ", () => {
   assert.deepEqual(searchItems(items, "khue van").map((i) => i.id), ["khue-van-cac"]);
   assert.deepEqual(searchItems(items, "ha noi", "line").map((i) => i.id), ["khue-van-cac"]);
   assert.deepEqual(searchItems(items, "vcb").map((i) => i.id), ["vcb"]);
+  assert.deepEqual(searchItems(items, "viet nam").map((i) => i.key), ["flag:vn"], "a flag's name in another language");
+  assert.deepEqual(searchItems(items, "flag-vn").map((i) => i.key), ["flag:vn"], "a flag's id in the CLI");
   assert.equal(searchItems(items, "", "bank").length, 2);
+});
+
+test("byKind: the best match's kind comes first, KINDS order without a query", () => {
+  const { items } = parseMeta({
+    ...META,
+    brands: [...META.brands, { id: "hca", name: "Học viện Cán bộ Thành phố Hồ Chí Minh", logo: { file: "brands/hca.png", format: "png" } }],
+  });
+  assert.deepEqual(byKind(searchItems(items, "pho bo")).map((s) => [s.title, s.items.map((i) => i.id)]), [["Dishes", ["pho-bo"]], ["Brands", ["hca"]]]);
+  assert.deepEqual(byKind(items).map((s) => s.kind), ["bank", "brand", "dish", "line", "tech", "flag"]);
 });
 
 test("filterText starts with the id and carries the folded name", () => {
@@ -58,10 +73,11 @@ const real = new URL("../../../dist/meta.json", import.meta.url);
 test("parseMeta reads the real dist/meta.json", { skip: !existsSync(real) && "run node scripts/build.mjs first" }, () => {
   const meta = JSON.parse(readFileSync(real, "utf8"));
   const c = parseMeta(meta);
-  for (const kind of ["bank", "brand", "dish", "line", "tech"]) {
+  for (const kind of ["bank", "brand", "dish", "line", "tech", "flag"]) {
     assert.ok(c.items.some((i) => i.kind === kind), `has ${kind} items`);
   }
   assert.equal(c.byKey.size, c.items.length, "keys are unique");
   assert.ok(c.byKey.get("bank:vcb"));
   assert.ok(c.byKey.get("tech:python"));
+  assert.ok(c.byKey.get("flag:vn"));
 });

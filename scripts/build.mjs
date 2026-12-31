@@ -5,6 +5,7 @@
 //   data/dishes.json  Vietnamese dishes: name, region, place, tile colours
 //   data/lines.json   line icons of places and culture, grouped by province (34 after 1/7/2025)
 //   data/tech.json    tech logos: programming languages, frameworks, cloud, AI and dev tools, in groups
+//   data/flags.json   flags of countries, territories and a few regions, named in seven languages (scripts/flags-import.mjs)
 //   data/provinces.json  the 34 provinces since 1/7/2025: code, name, type, merged provinces, line icon
 //   data/wards.json      their phường, xã and đặc khu (scripts/address-import.mjs); empty until imported
 //   logos/brands/<id>.png           square tile, 512 px, corners rounded by 30% (scripts/brand-tile.mjs)
@@ -16,6 +17,7 @@
 //   logos/dishes/<id>-seal.svg      round stamp logo with the icon inside
 //   logos/lines/<id>.svg            24 × 24 line icon drawn in currentColor
 //   logos/tech/<id>.svg             tech logo in colour; <id>-mono.svg one colour, <id>-dark.svg for dark grounds, <id>-round.svg on a white disc
+//   logos/flags/<code>.svg          flag, 4:3; <code>-square.svg 1:1, <code>-round.svg a circle
 //   data/changes.json  what each release changed (scripts/changes.mjs), copied for `vnlogos check`
 // Also writes the line icons as an Iconify icon set, dist/iconify/vnlogos-lines.json (scripts/iconify.mjs).
 // Fails on bad data, so CI catches a broken contribution before it ships.
@@ -34,7 +36,7 @@ const [mode, metadataPath] = process.argv.slice(2);
 if (mode === "--metadata" && !metadataPath) throw new Error("Usage: node scripts/build.mjs --metadata <file>");
 if (mode !== "--metadata") {
   rmSync(dist, { recursive: true, force: true });
-  for (const d of ["inline/brands", "inline/banks", "inline/dishes", "inline/lines", "inline/tech"]) mkdirSync(join(dist, d), { recursive: true });
+  for (const d of ["inline/brands", "inline/banks", "inline/dishes", "inline/flags", "inline/lines", "inline/tech"]) mkdirSync(join(dist, d), { recursive: true });
 }
 
 // ---------- Validate ----------
@@ -119,10 +121,25 @@ const TECH_VARIANTS = ["icon", "mono", "dark", "round"];
     }
   }
 }
+// Flags: the id is the code with "flag-" in front (flag-vn, flag-gb-eng), so it never meets a brand's (be, id, no…).
+const flagsData = read("data/flags.json");
+const FLAG_GROUPS = ["asia", "europe", "africa", "north-america", "south-america", "oceania", "antarctica", "regions", "organizations"];
+const FLAG_VARIANTS = ["icon", "square", "round"];
+check("flag", flagsData, []);
+for (const f of flagsData) {
+  const where = `flag ${f.id}`;
+  if (f.id !== `flag-${f.code}`) errors.push(`${where}: id must be flag-<code>`);
+  if (!FLAG_GROUPS.includes(f.group)) errors.push(`${where}: group must be one of ${FLAG_GROUPS.join(", ")}`);
+  for (const l of ["vi", "ko", "ja", "zh", "fr", "hi"]) if (typeof f.names?.[l] !== "string" || !f.names[l].trim()) errors.push(`${where}: no name in ${l}`);
+  if (!Array.isArray(f.aliases)) errors.push(`${where}: aliases must be an array`);
+  if (!Array.isArray(f.colors) || !f.colors.length || f.colors.some((c) => !HEX.test(c))) errors.push(`${where}: colors must be "#RRGGBB" upper-case`);
+  if (f.alpha3 !== null && !/^[A-Z]{3}$/.test(f.alpha3)) errors.push(`${where}: alpha3 must be three capitals or null`);
+  if (f.parent !== undefined && !flagsData.some((x) => x.code === f.parent)) errors.push(`${where}: parent ${f.parent} is not a flag's code`);
+}
 // Ids are shared by the CLI and the website's logo pages, so they must not repeat across kinds.
 {
   const owner = new Map();
-  for (const [kind, list] of [["bank", banksData], ["brand", brandsData], ["dish", dishesData], ["tech", techData.logos ?? []]]) for (const e of list) {
+  for (const [kind, list] of [["bank", banksData], ["brand", brandsData], ["dish", dishesData], ["tech", techData.logos ?? []], ["flag", flagsData]]) for (const e of list) {
     if (owner.has(e.id) && owner.get(e.id) !== kind) errors.push(`${kind} ${e.id}: id already used by a ${owner.get(e.id)}`);
     owner.set(e.id, kind);
   }
@@ -257,6 +274,7 @@ const bankFiles = files("banks");
 const dishFiles = files("dishes");
 const lineFiles = files("lines");
 const techFiles = files("tech");
+const flagFiles = files("flags");
 
 const brands = brandsData.map((b) => {
   const f = brandFiles.get(b.id);
@@ -328,6 +346,23 @@ const tech = techData.logos.map(({ files: own, ...l }) => {
   for (const f of techFiles.values()) if (!named.has(f.file)) errors.push(`logos/${f.file}: not in data/tech.json`);
 }
 
+const flags = flagsData.map((f) => {
+  const logos = {};
+  for (const v of FLAG_VARIANTS) {
+    const key = v === "icon" ? f.code : `${f.code}-${v}`, own = flagFiles.get(key);
+    if (!own) { errors.push(`flag ${f.id}: no logos/flags/${key}.svg`); continue; }
+    if (own.format !== "svg") errors.push(`flag ${f.id}: flags are SVG`);
+    logos[v] = describe(own);
+    const { width: w, height: h } = logos[v];
+    if (v === "icon" ? w * 3 !== h * 4 : w !== h) errors.push(`logos/flags/${key}.svg: must be ${v === "icon" ? "4:3" : "square"} (is ${w} × ${h})`);
+  }
+  return { ...f, logos };
+});
+{
+  const named = new Set(flagsData.flatMap((f) => FLAG_VARIANTS.map((v) => (v === "icon" ? f.code : `${f.code}-${v}`))));
+  for (const key of flagFiles.keys()) if (!named.has(key)) errors.push(`logos/flags/${key}: not in data/flags.json`);
+}
+
 // Addresses (vnlogos/address): provinces always; wards only once the official list is imported.
 // The hand-copied fixture in data/wards.json is for tests and never reaches dist/ or meta.json.
 const provincesData = read("data/provinces.json");
@@ -352,7 +387,7 @@ if (errors.length) {
 
 // ---------- Emit ----------
 
-const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, groups: groupsData, lines, techCategories, tech, address }, null, 2) + "\n";
+const metadata = JSON.stringify({ version: pkg.version, brands, banks, dishes, groups: groupsData, lines, techCategories, tech, flags, address }, null, 2) + "\n";
 if (mode === "--metadata") {
   writeFileSync(metadataPath, metadata);
   process.exit(0);
@@ -372,9 +407,9 @@ if (mode === "--metadata") {
 }
 
 const banner = `// vnlogos ${pkg.version} · generated by scripts/build.mjs. Do not edit.\n`;
-const data = `const brands = ${JSON.stringify(brands, null, 2)};\nconst banks = ${JSON.stringify(banks, null, 2)};\nconst dishes = ${JSON.stringify(dishes, null, 2)};\nconst lines = ${JSON.stringify(lines, null, 2)};\nconst techCategories = ${JSON.stringify(techCategories)};\nconst tech = ${JSON.stringify(tech)};\n`;
+const data = `const brands = ${JSON.stringify(brands, null, 2)};\nconst banks = ${JSON.stringify(banks, null, 2)};\nconst dishes = ${JSON.stringify(dishes, null, 2)};\nconst lines = ${JSON.stringify(lines, null, 2)};\nconst techCategories = ${JSON.stringify(techCategories)};\nconst tech = ${JSON.stringify(tech)};\nconst flags = ${JSON.stringify(flags)};\n`;
 const core = readFileSync(join(root, "src/core.js"), "utf8");
-const exportNames = ["getBrand", "getBank", "getDish", "getLine", "getTech", "logoUrl", "tokens"];
+const exportNames = ["getBrand", "getBank", "getDish", "getLine", "getTech", "getFlag", "logoUrl", "tokens"];
 
 writeFileSync(join(dist, "meta.json"), metadata);
 // For `npx vnlogos check`: the files earlier releases shipped, by content (data/changes.json, from scripts/changes.mjs).
@@ -383,7 +418,7 @@ writeFileSync(join(dist, "changes.json"), JSON.stringify({ releases: changes.rel
 // The line icons as an Iconify icon set: "vnlogos/iconify" (scripts/iconify.mjs).
 mkdirSync(join(dist, "iconify"), { recursive: true });
 writeFileSync(join(dist, "iconify/vnlogos-lines.json"), JSON.stringify(iconSet(root, lines, pkg.version)));
-writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech };\n");
+writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands, banks, dishes, lines, techCategories, tech, flags };\n");
 // What the components draw a logo with (src/draw.js): names, colours and which files there are, a fifth
 // to a tenth of the full entries. The paths are rebuilt from the id, so every file must be named that way.
 {
@@ -427,13 +462,18 @@ writeFileSync(join(dist, "index.js"), banner + data + core + "\nexport { brands,
     for (const [v, f] of Object.entries(l.logos)) expect("tech", l.id, f.file, `tech/${l.id}${v === "icon" ? "" : "-" + v}.svg`);
     techDraw[l.id] = [l.name, (l.logos.mono ? "m" : "") + (l.logos.dark ? "d" : "") + (l.logos.round ? "r" : "")];
   }
-  const tables = [["bankDraw", bankDraw], ["brandDraw", brandDraw], ["dishDraw", dishDraw], ["lineDraw", lineDraw], ["techDraw", techDraw]].map(([n, t]) => `const ${n} = ${JSON.stringify(t)};\n`).join("");
+  const flagDraw = {};
+  for (const f of flags) {
+    for (const v of FLAG_VARIANTS) expect("flag", f.id, f.logos[v].file, `flags/${f.code}${v === "icon" ? "" : "-" + v}.svg`);
+    flagDraw[f.code] = f.name;
+  }
+  const tables = [["bankDraw", bankDraw], ["brandDraw", brandDraw], ["dishDraw", dishDraw], ["lineDraw", lineDraw], ["techDraw", techDraw], ["flagDraw", flagDraw]].map(([n, t]) => `const ${n} = ${JSON.stringify(t)};\n`).join("");
   writeFileSync(join(dist, "draw.js"), banner + tables + readFileSync(join(root, "src/draw.js"), "utf8"));
 }
 writeFileSync(
   join(dist, "index.cjs"),
   banner + '"use strict";\n' + data + core.replace(/^export function /gm, "function ") +
-    `\nmodule.exports = { brands, banks, dishes, lines, techCategories, tech, ${exportNames.join(", ")} };\n`,
+    `\nmodule.exports = { brands, banks, dishes, lines, techCategories, tech, flags, ${exportNames.join(", ")} };\n`,
 );
 
 const brandIds = brands.map((b) => JSON.stringify(b.id)).join(" | ");
@@ -441,6 +481,8 @@ const bankIds = banks.map((b) => JSON.stringify(b.id)).join(" | ");
 const dishIds = dishes.map((d) => JSON.stringify(d.id)).join(" | ");
 const lineIds = lines.map((l) => JSON.stringify(l.id)).join(" | ");
 const techIds = tech.map((l) => JSON.stringify(l.id)).join(" | ");
+const flagIds = flags.map((f) => JSON.stringify(f.id)).join(" | ");
+const flagCodes = flags.map((f) => JSON.stringify(f.code)).join(" | ");
 const techSlugs = techCategories.map((c) => JSON.stringify(c.slug)).join(" | ");
 writeFileSync(
   join(dist, "index.d.ts"),
@@ -451,6 +493,9 @@ export type DishId = ${dishIds};
 export type LineId = ${lineIds};
 export type TechId = ${techIds};
 export type TechCategorySlug = ${techSlugs};
+export type FlagId = ${flagIds};
+/** ISO 3166 code in lower case ("vn", "gb-eng"), or "eu", "un", "xk", "occitania". */
+export type FlagCode = ${flagCodes};
 
 export interface LogoFile {
   /** Path under the package's logos folder (and a copied one): "brands/gs25.png". */
@@ -587,18 +632,46 @@ export interface Tech {
   logos: { icon: LogoFile; mono?: LogoFile; dark?: LogoFile; round?: LogoFile };
 }
 
+export interface Flag {
+  id: FlagId;
+  code: FlagCode;
+  /** English name: "Vietnam". */
+  name: string;
+  /** The name in Vietnamese, Korean, Japanese, Simplified Chinese, French and Hindi. */
+  names: { vi: string; ko: string; ja: string; zh: string; fr: string; hi: string };
+  /** The continent it is listed under, "regions" (Scotland, Catalonia…) or "organizations" (EU, UN). */
+  group: ${FLAG_GROUPS.map((g) => JSON.stringify(g)).join(" | ")};
+  /** ISO 3166-1 codes: "VNM", "704". Null for a region or an organization. */
+  alpha3: string | null;
+  numeric: string | null;
+  emoji: string | null;
+  /** English name of the capital. */
+  capital: string | null;
+  /** The code of the country a region belongs to: "gb" for Scotland. */
+  parent?: FlagCode;
+  /** Main colours, "#RRGGBB", the largest first. */
+  colors: string[];
+  /** Other names people search for. */
+  aliases: string[];
+  /** SVG files: \`icon\` is 4:3, \`square\` 1:1, \`round\` a circle. */
+  logos: { icon: LogoFile; square: LogoFile; round: LogoFile };
+}
+
 export declare const brands: Brand[];
 export declare const banks: Bank[];
 export declare const dishes: Dish[];
 export declare const lines: Line[];
 export declare const techCategories: TechCategory[];
 export declare const tech: Tech[];
+export declare const flags: Flag[];
 export declare function getBrand(id: BrandId | (string & {})): Brand | undefined;
 export declare function getBank(id: BankId | (string & {})): Bank | undefined;
 export declare function getDish(id: DishId | (string & {})): Dish | undefined;
 export declare function getLine(id: LineId | (string & {})): Line | undefined;
 export declare function getTech(id: TechId | (string & {})): Tech | undefined;
-export declare function logoUrl(entry: Brand | Bank | Dish | Line | Tech | undefined, baseUrl?: string, variant?: "color" | "mono" | "round" | "icon" | "seal" | "dark" | "wordmark"): string | undefined;
+/** A flag by its code or id: "vn" or "flag-vn". */
+export declare function getFlag(code: FlagCode | FlagId | (string & {})): Flag | undefined;
+export declare function logoUrl(entry: Brand | Bank | Dish | Line | Tech | Flag | undefined, baseUrl?: string, variant?: "color" | "mono" | "round" | "icon" | "seal" | "dark" | "square" | "wordmark"): string | undefined;
 export declare function tokens(text: string): string[];
 `,
 );
@@ -805,7 +878,7 @@ function emitInline(kind, key, logo) {
   const bytes = readFileSync(join(root, "logos", logo.file));
   const uri = logo.format === "svg" ? svgUri(bytes.toString("utf8")) : `data:image/png;base64,${bytes.toString("base64")}`;
   writeFileSync(join(dist, "inline", kind, `${key}.js`), `export default ${JSON.stringify(uri)};\n`);
-  inline.push({ name: { brands: "brand", banks: "bank", dishes: "dish", lines: "line", tech: "tech" }[kind] + camel(key), path: `./${kind}/${key}.js` });
+  inline.push({ name: { brands: "brand", banks: "bank", dishes: "dish", lines: "line", tech: "tech", flags: "flag" }[kind] + camel(key), path: `./${kind}/${key}.js` });
 }
 for (const b of brands) {
   if (b.logo) emitInline("brands", b.id, b.logo);
@@ -815,6 +888,7 @@ for (const b of banks) for (const [variant, logo] of Object.entries(b.logos)) em
 for (const d of dishes) for (const [variant, logo] of Object.entries(d.logos)) emitInline("dishes", variant === "seal" ? `${d.id}-seal` : d.id, logo);
 for (const l of lines) emitInline("lines", l.id, l.logo);
 for (const l of tech) for (const [variant, logo] of Object.entries(l.logos)) emitInline("tech", variant === "icon" ? l.id : `${l.id}-${variant}`, logo);
+for (const f of flags) for (const [variant, logo] of Object.entries(f.logos)) emitInline("flags", variant === "icon" ? f.code : `${f.code}-${variant}`, logo);
 
 writeFileSync(join(dist, "inline/index.js"), banner + inline.map((e) => `export { default as ${e.name} } from ${JSON.stringify(e.path)};`).join("\n") + "\n");
 writeFileSync(join(dist, "inline/index.d.ts"), banner + inline.map((e) => `/** data: URI */\nexport declare const ${e.name}: string;`).join("\n") + "\n");
@@ -843,7 +917,7 @@ writeFileSync(
   join(dist, "react.d.ts"),
   banner +
     `import type { ReactElement, ReactNode, HTMLAttributes, ImgHTMLAttributes } from "react";
-import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "./index.js";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Flag, FlagCode, FlagId, Line, LineId, Tech, TechId } from "./index.js";
 import type { Address, Province, Ward } from "./address.js";
 
 export declare function LogoProvider(props: { baseUrl: string; children?: ReactNode }): ReactElement;
@@ -949,6 +1023,19 @@ export interface TechLogoProps extends Omit<ImgHTMLAttributes<HTMLImageElement>,
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare function TechLogo(props: TechLogoProps): ReactElement | null;
 
+export interface FlagIconProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> {
+  /** The code or id: "vn", "flag-vn", "gb-eng". */
+  flag: FlagCode | FlagId | Flag | (string & {});
+  /** Height in px; the width follows the shape. Default 24. */
+  height?: number;
+  /** "icon" (default) is 4:3, "square" 1:1, "round" a circle. */
+  variant?: "icon" | "square" | "round";
+  src?: string;
+  baseUrl?: string;
+}
+/** Flag of a country, a territory or a region. */
+export declare function FlagIcon(props: FlagIconProps): ReactElement | null;
+
 ${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
   /** Codes of the chosen province and ward (controlled). */
   value?: AddressValue;
@@ -1051,12 +1138,24 @@ export interface TechLogoProps {
   src?: string;
   baseUrl?: string;
 }
+
+export interface FlagIconProps {
+  /** The code or id: "vn", "flag-vn", "gb-eng". */
+  flag: FlagCode | FlagId | Flag | (string & {});
+  /** Height in px; the width follows the shape. Default 24. */
+  height?: number;
+  /** "icon" (default) is 4:3, "square" 1:1, "round" a circle. */
+  variant?: "icon" | "square" | "round";
+  alt?: string;
+  src?: string;
+  baseUrl?: string;
+}
 `;
 writeFileSync(
   join(dist, "vue.d.ts"),
   banner +
     `import type { DefineComponent, DefineSetupFnComponent, Plugin, SlotsType, VNode } from "vue";
-import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "./index.js";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Flag, FlagCode, FlagId, Line, LineId, Tech, TechId } from "./index.js";
 import type { Address, Province, Ward } from "./address.js";
 ${sharedProps}
 /** Where the logo files are served from, for everything inside it (its default slot). Default "/logos". */
@@ -1072,6 +1171,8 @@ export declare const DishLogo: DefineComponent<DishLogoProps>;
 export declare const LineIcon: DefineComponent<LineIconProps>;
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare const TechLogo: DefineComponent<TechLogoProps>;
+/** Flag of a country, a territory or a region. */
+export declare const FlagIcon: DefineComponent<FlagIconProps>;
 
 ${addressValueTypes}export interface AddressPickerProps {
   /** v-model: codes of the chosen province and ward. */
@@ -1113,7 +1214,7 @@ writeFileSync(
   banner +
     `import type { Component, Snippet } from "svelte";
 import type { HTMLAttributes, HTMLImgAttributes } from "svelte/elements";
-import type { Bank, BankId, Brand, BrandId, Dish, DishId, Line, LineId, Tech, TechId } from "../index.js";
+import type { Bank, BankId, Brand, BrandId, Dish, DishId, Flag, FlagCode, FlagId, Line, LineId, Tech, TechId } from "../index.js";
 import type { Address, Province, Ward } from "../address.js";
 ${sharedProps.replace(/export interface (\w+) \{/g, (_, name) =>
   `export interface ${name} extends Omit<${name === "BrandTileProps" || name === "LineIconProps" ? "HTMLAttributes<HTMLSpanElement>" : "HTMLImgAttributes"}, "src" | "width" | "height" | "color" | "style"> {\n  style?: string;`)}
@@ -1130,6 +1231,8 @@ export declare const DishLogo: Component<DishLogoProps>;
 export declare const LineIcon: Component<LineIconProps>;
 /** Tech logo (language, framework, cloud, dev tool): an <img>, or a masked <span> for variant="mono" (the colour <img> when it has no mono file). */
 export declare const TechLogo: Component<TechLogoProps>;
+/** Flag of a country, a territory or a region. */
+export declare const FlagIcon: Component<FlagIconProps>;
 
 ${addressValueTypes}export interface AddressPickerProps extends Omit<HTMLAttributes<HTMLDivElement>, "id" | "style" | "onchange" | "value" | "disabled"> {
   /** Codes of the chosen province and ward; \`bind:value\` to follow them. */
@@ -1159,5 +1262,5 @@ export declare const AddressPicker: Component<AddressPickerProps, {}, "value">;
 
 const bankLogos = banks.reduce((n, b) => n + Object.keys(b.logos).length, 0);
 const missing = banks.filter((b) => !b.logos.color).map((b) => b.id);
-console.log(`vnlogos ${pkg.version}: ${brands.length} brands, ${banks.length} banks (${bankLogos} logo files), ${dishes.length} dishes, ${lines.length} line icons, ${tech.length} tech logos` +
+console.log(`vnlogos ${pkg.version}: ${brands.length} brands, ${banks.length} banks (${bankLogos} logo files), ${dishes.length} dishes, ${lines.length} line icons, ${tech.length} tech logos, ${flags.length} flags` +
   (missing.length ? ` · no logo yet: ${missing.join(", ")}` : ""));

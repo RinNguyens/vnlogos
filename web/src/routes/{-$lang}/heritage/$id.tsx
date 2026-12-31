@@ -11,10 +11,12 @@ import { BuyButton } from "@/components/heritage/buy"
 import { NOTE_LINK, placeLine } from "@/components/heritage/province"
 import { CartBar } from "@/components/site/heritage-cart"
 import {
-  EDITIONS, allTiers, batchName, USD, areaName, editionById, iconSrc, payPath, personalTier,
+  EDITIONS, allTiers, batchName, areaName, fullPrice, offOf, priceNow, editionById, iconSrc, payPath, personalTier,
   sealSrc, tierName, tierUse, vnd, type Edition,
 } from "@/content/heritage"
+import { priceIn } from "@/content/sponsor"
 import { detailById, type EditionDetail } from "@/content/heritage-detail"
+import { useSale } from "@/lib/heritage-sale"
 import { maskVar } from "@/lib/data"
 import { lines } from "@/lib/lines"
 import { toLang, tFor, useLang, useT, type Lang } from "@/lib/i18n"
@@ -24,8 +26,8 @@ import { cn } from "@/lib/utils"
 function descOf(lang: Lang, e: Edition) {
   const some = e.icons.slice(0, 4).map((i) => i.name).join(", ")
   return tFor(lang)(
-    `${e.icons.length} hand-drawn illustrated icons and ${e.seals.length} seals of ${e.short}, Vietnam: ${some} and more. SVG and transparent PNG, with React components. See every drawing, then buy the pack.`,
-    `${e.icons.length} icon minh hoạ vẽ tay và ${e.seals.length} con dấu của ${e.short}: ${some} và nhiều hình khác. SVG, PNG nền trong suốt, kèm component React. Xem đủ các hình rồi mua bộ.`,
+    `${e.icons.length} illustrated icons and ${e.seals.length} seals of ${e.short}, Vietnam, made with AI: ${some} and more. SVG and transparent PNG, with React components. See every drawing, then buy the pack.`,
+    `${e.icons.length} icon minh hoạ và ${e.seals.length} con dấu của ${e.short}, vẽ bằng AI: ${some} và nhiều hình khác. SVG, PNG nền trong suốt, kèm component React. Xem đủ các hình rồi mua bộ.`,
   )
 }
 
@@ -69,6 +71,7 @@ function Province({ e }: { e: EditionDetail }) {
   const t = useT()
   const lang = useLang()
   const vi = lang === "vi"
+  const sale = useSale()
   // By id: EDITIONS holds the short records, e is the detailed one of the same province.
   const at = EDITIONS.findIndex((x) => x.id === e.id)
   const prev = at > 0 ? EDITIONS[at - 1] : undefined
@@ -110,8 +113,8 @@ function Province({ e }: { e: EditionDetail }) {
           <div className={cn(CARD, "px-6 pt-6 pb-[22px]")}>
             <p className="text-base leading-6 font-bold">{personalTier ? tierName(lang, personalTier) : ""} · <span lang="vi">{e.short}</span></p>
             <p className="mt-3 flex items-baseline gap-2">
-              <span className="text-[36px] leading-10 font-bold tracking-[-1px] tabular-nums">{vnd(personalTier?.price ?? 0)}</span>
-              {!vi && personalTier && USD[personalTier.id] && <span className="font-mono text-[12.5px] text-muted-foreground">US${USD[personalTier.id]}</span>}
+              <span className="text-[36px] leading-10 font-bold tracking-[-1px] tabular-nums">{personalTier && priceIn(lang, priceNow(personalTier, sale))}</span>
+              {!vi && personalTier && <span className="text-[12.5px] text-muted-foreground">{vnd(priceNow(personalTier, sale).vnd)}</span>}
             </p>
             <p className="mt-3 text-[14.5px] leading-[23px] text-muted-foreground">{personalTier ? tierUse(lang, personalTier) : ""}</p>
             <ul className="mt-2.5 text-sm leading-[21px]">
@@ -122,7 +125,7 @@ function Province({ e }: { e: EditionDetail }) {
               ].map((x) => <li key={x} className="mt-2 flex gap-[9px]"><CheckIcon className="size-4 shrink-0" aria-hidden="true" />{x}</li>)}
             </ul>
             <BuyButton id={e.id} className="mt-5 flex h-[46px] w-full rounded-[17px]" />
-            <p className="mt-3 text-center text-[13px] leading-[19px] text-muted-foreground">{t("Bank transfer by VietQR. Download once Rin confirms it.", "Chuyển khoản VietQR, Rin xác nhận là tải được.")}</p>
+            <p className="mt-3 text-center text-[13px] leading-[19px] text-muted-foreground">{t("Pay by international card, or by VietQR from a Vietnamese bank.", "Trả bằng VietQR hoặc thẻ quốc tế.")}</p>
           </div>
 
           {bigger.length > 0 && (
@@ -133,7 +136,7 @@ function Province({ e }: { e: EditionDetail }) {
                   <li key={x.id}>
                     <SiteLink to={payPath(x)} className="flex min-h-11 items-center justify-between gap-2 rounded-[17px] bg-muted px-4 text-[14.5px] font-semibold outline-none transition-colors hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50">
                       <span>{tierName(lang, x)}</span>
-                      <b className="font-bold tabular-nums">{vnd(x.price)}</b>
+                      <b className="font-bold tabular-nums">{offOf(x, sale) > 0 && <s className="mr-2 text-[13px] font-medium text-muted-foreground">{priceIn(lang, fullPrice(x))}</s>}{priceIn(lang, priceNow(x, sale))}</b>
                     </SiteLink>
                   </li>
                 ))}

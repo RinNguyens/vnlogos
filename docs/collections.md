@@ -1,4 +1,4 @@
-# Dishes, line icons, tech logos and ecosystems
+# Dishes, line icons, tech logos, country flags and ecosystems
 
 What is in each collection and how to use it.
 
@@ -91,7 +91,7 @@ addCollection(lines);
 
 ## Tech logos · Công nghệ
 
-<!-- n:tech -->1,898<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in <!-- n:techGroups -->29<!-- /n --> groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark in a circle of the brand's colour, or white when it has several); most also come in one colour (to draw in any tint), and <!-- n:dark -->539<!-- /n --> have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
+<!-- n:tech -->1,899<!-- /n --> logos of programming languages, frameworks, libraries, databases, cloud, AI, dev tools and Web3, in <!-- n:techGroups -->29<!-- /n --> groups: Python, TypeScript, React, Next.js, PostgreSQL, Docker, AWS, OpenAI, Bitcoin… Every one is an SVG in colour and a round icon (512 × 512, the mark in a circle of the brand's colour, or white when it has several); most also come in one colour (to draw in any tint), and <!-- n:dark -->547<!-- /n --> have a version for dark backgrounds. Browse them under Tech on the [home page](https://vnlogos.com/#logos?cat=Tech); each has its own page at `vnlogos.com/tech/<id>/`.
 
 ```bash
 npx vnlogos list --tech database          # the database logos
@@ -114,6 +114,17 @@ Each entry has its groups (`techCategories` names them), aliases, the brand colo
 ### Web3
 
 <!-- n:web3 -->693<!-- /n --> of the tech logos are Web3: coins, chains, wallets, exchanges and developer tools, all at [vnlogos.com/tech/category/web3](https://vnlogos.com/tech/category/web3/). Where each coin's picture comes from, and which ones were redrawn, is in [coins.md](coins.md). The Monad ecosystem has its own list: [monad.md](monad.md).
+
+## Country flags · Quốc kỳ
+
+<!-- n:flags -->263<!-- /n --> flags of countries, territories, a few regions, the European Union and the United Nations, each as SVG in three shapes: 4:3, square (`-square`) and round (`-round`). The drawings come from [thesvg.org](https://thesvg.org/collection/flags), which gathers flag-icons, circle-flags and Wikimedia Commons; their licences travel with the package in [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md).
+
+```tsx
+<FlagIcon flag="vn" height={24} />
+<FlagIcon flag="jp" variant="round" height={32} />
+```
+
+A flag's id is `flag-` and its code, so `npx vnlogos add flag-vn` writes `FlagVn`; the package takes the code alone. `getFlag("vn")` gives the English name, the names in Vietnamese, Korean, Japanese, Chinese, French and Hindi, the ISO alpha-3 and numeric codes, the emoji, the capital, the group and the main colours. The set, its names and its order follow the source and say nothing about the status of any territory. Swift, Android and Framer do not have the flags yet.
 
 ## Ecosystems · Hệ sinh thái
 

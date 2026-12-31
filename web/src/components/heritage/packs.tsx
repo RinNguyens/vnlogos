@@ -4,9 +4,11 @@
 // (extra/pro/pro.json), so they show on the Vietnamese page, like each drawing's fact.
 import { ArrowRightIcon, CheckIcon } from "lucide-react"
 import { SiteLink } from "@/components/site/site-link"
-import { TIERS, USD, payPath, personalTier, tierName, tierUse, vnd } from "@/content/heritage"
+import { TIERS, fullPrice, offOf, payPath, personalTier, priceNow, tierName, tierUse, vnd } from "@/content/heritage"
+import { priceIn } from "@/content/sponsor"
 import pro from "@/generated/heritage.json"
-import { useLang, useT } from "@/lib/i18n"
+import { useSale } from "@/lib/heritage-sale"
+import { longDate, useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 const POINTS = new Map(pro.tiers.map((x) => [x.id, x.features]))
@@ -15,6 +17,7 @@ export function Packs() {
   const t = useT()
   const lang = useLang()
   const vi = lang === "vi"
+  const sale = useSale()
   return (
     <section id="packs" aria-labelledby="h-packs" className="scroll-mt-20 pt-22">
       <p className="text-[13.5px] leading-5 font-semibold text-muted-foreground">{t("Packs", "Các gói")}</p>
@@ -24,6 +27,8 @@ export function Packs() {
           const one = tier === personalTier
           const featured = tier.id === "commercial"
           const soft = featured ? "text-primary-foreground/66" : "text-muted-foreground"
+          const price = priceNow(tier, sale)
+          const off = offOf(tier, sale)
           const points = vi ? POINTS.get(tier.id) ?? [] : []
           const button = cn("mt-5 flex h-[46px] items-center justify-center gap-1.5 rounded-[17px] text-[14.5px] font-semibold outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50",
             one ? "bg-muted hover:bg-accent" : featured ? "bg-card text-foreground hover:bg-card/85" : "bg-primary text-primary-foreground hover:bg-primary/85")
@@ -34,8 +39,15 @@ export function Packs() {
                 {/* The dictionaries have this label in capitals; shown here in sentence case. */}
                 {featured && <span className="inline-block h-6 rounded-full bg-primary-foreground/16 px-2.5 text-xs leading-6 font-semibold lowercase first-letter:uppercase">{t("ALL PROVINCES", "MỌI TỈNH")}</span>}
               </h3>
-              <p className="mt-3 text-[36px] leading-10 font-bold tracking-[-1px] tabular-nums">{vnd(tier.price)}</p>
-              {!vi && USD[tier.id] && <p className={cn("mt-1 font-mono text-[12.5px]", soft)}>US${USD[tier.id]}</p>}
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-2 text-[36px] leading-10 font-bold tracking-[-1px] tabular-nums">
+                {priceIn(lang, price)}
+                {off > 0 && <s className={cn("text-[15px] font-medium tracking-normal", soft)}>{priceIn(lang, fullPrice(tier))}</s>}
+              </p>
+              {(!vi || off > 0) && (
+                <p className={cn("mt-1 text-[12.5px]", soft)}>
+                  {[off > 0 && `−${off}%`, off > 0 && sale && t(`until ${longDate(sale.to, lang)}`, `đến hết ${longDate(sale.to, lang)}`), !vi && vnd(price.vnd)].filter(Boolean).join(" · ")}
+                </p>
+              )}
               <p className={cn("mt-3 text-[14.5px] leading-[23px] text-pretty", soft, !points.length && "flex-1")}>{tierUse(lang, tier)}</p>
               {points.length > 0 && (
                 <ul className="mt-2.5 flex-1 text-sm leading-[21px]">
@@ -69,11 +81,13 @@ export function Packs() {
         </div>
         <dl className="min-w-0 flex-[1_1_380px]">
           {t<[string, string][]>([
-            ["How do I pay?", "By bank transfer: a VietQR code with the amount and the note filled in, for any Vietnamese bank app. Rin confirms the transfer by hand, usually within a few hours, and the download buttons show up on a link you keep."],
+            ["How do I pay?", "With an international card on Polar: the downloads open as soon as the payment goes through. Or by bank transfer from any Vietnamese bank app, with a VietQR code: Rin confirms it by hand, usually within a few hours. Either way you keep a link to download again."],
+            ["Are the drawings made with AI?", "Yes. Every icon and seal in the packs is made with AI, starting from dated, sourced photographs."],
             ["Can I use it in a client's project?", "Commercial covers apps, websites and ads, for your company or for a client. Printing on goods you sell needs Extended."],
             ["Are the line icons in the pack?", "No: they are free and MIT in the vnlogos npm package, for every province."],
           ], [
-            ["Trả tiền thế nào?", "Chuyển khoản bằng mã VietQR đã điền sẵn số tiền và nội dung, app ngân hàng nào cũng quét được. Rin xác nhận khoản chuyển bằng tay, thường trong vài giờ, rồi nút tải hiện trên một link bạn giữ lại để tải về sau."],
+            ["Trả tiền thế nào?", "Chuyển khoản bằng mã VietQR đã điền sẵn số tiền và nội dung, app ngân hàng nào cũng quét được. Rin xác nhận bằng tay, thường trong vài giờ. Hoặc trả bằng thẻ quốc tế qua Polar, trả xong là tải được ngay. Cách nào bạn cũng có một link giữ lại để tải về sau."],
+            ["Tranh có vẽ bằng AI không?", "Có. Mọi icon và con dấu trong gói đều được vẽ bằng AI, bắt đầu từ ảnh chụp có ngày và nguồn."],
             ["Làm cho khách hàng được không?", "Gói Thương mại dùng được cho app, website, quảng cáo, của công ty bạn hay của khách. In lên hàng hoá để bán thì cần gói Mở rộng."],
             ["Gói có kèm line icon không?", "Không: line icon của mọi tỉnh miễn phí, giấy phép MIT, nằm sẵn trong gói npm vnlogos."],
           ]).map(([k, v]) => (

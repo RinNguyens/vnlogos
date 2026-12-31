@@ -11,6 +11,7 @@ pnpm --dir web install   # once
 npm run web:assets       # logo files, thumbnails, shadcn registry, sitemap and src/generated/
 npm run web:dev          # http://localhost:3000 with hot reload
 npm run site             # everything above, then prerenders all pages into web/dist/client/
+                         # and packs the ko, ja, zh, fr and hi ones into _pages/ (scripts/page-packs.mjs)
 ```
 
 - `src/routes/{-$lang}/`: every public page; the optional `{-$lang}` segment is a language or nothing

@@ -1,0 +1,32 @@
+// South Korea flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
+// https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+PGRlZnM+PGNsaXBQYXRoIGlkPSJrci1hIj48cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNLTk1LjgtLjRoNjgyLjd2NTEySC05NS44eiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1wYXRoPSJ1cmwoI2tyLWEpIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4OS44IC40KXNjYWxlKC45Mzc1KSI+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTS05NS44LS40SDU4N3Y1MTJILTk1LjhaIi8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTU2LjMgMzYxLjYgLTEwMS4zKXNjYWxlKDEwLjY2NjY3KSI+PGcgaWQ9ImtyLWMiPjxwYXRoIGlkPSJrci1iIiBmaWxsPSIjMDAwMDAxIiBkPSJNLTYtMjZINnYySC02Wm0wIDNINnYySC02Wm0wIDNINnYySC02WiIvPjx1c2UgeGxpbms6aHJlZj0iI2tyLWIiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIHk9IjQ0Ii8+PC9nPjxwYXRoIHN0cm9rZT0iI2ZmZiIgZD0iTTAgMTd2MTAiLz48cGF0aCBmaWxsPSIjY2QyZTNhIiBkPSJNMC0xMmExMiAxMiAwIDAgMSAwIDI0WiIvPjxwYXRoIGZpbGw9IiMwMDQ3YTAiIGQ9Ik0wLTEyYTEyIDEyIDAgMCAwIDAgMjRBNiA2IDAgMCAwIDAgMFoiLz48Y2lyY2xlIGN5PSItNiIgcj0iNiIgZmlsbD0iI2NkMmUzYSIvPjwvZz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTIzLjcgMTkxLjIgNjIuMilzY2FsZSgxMC42NjY2NykiPjx1c2UgeGxpbms6aHJlZj0iI2tyLWMiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiLz48cGF0aCBzdHJva2U9IiNmZmYiIGQ9Ik0wLTIzLjV2M00wIDE3djMuNW0wIDN2MyIvPjwvZz48L2c+PC9zdmc+Cg==";
+const square = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTEyIDUxMiI+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMCAwaDUxMnY1MTJIMFoiLz48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHRyYW5zZm9ybT0icm90YXRlKC01Ni4zIDM2Ny4yIC0xMTEuMilzY2FsZSg5LjM3NSkiPjxnIGlkPSJrci1zcXVhcmUtYiI+PHBhdGggaWQ9ImtyLXNxdWFyZS1hIiBmaWxsPSIjMDAwMDAxIiBkPSJNLTYtMjZINnYySC02Wm0wIDNINnYySC02Wm0wIDNINnYySC02WiIvPjx1c2UgeGxpbms6aHJlZj0iI2tyLXNxdWFyZS1hIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB5PSI0NCIvPjwvZz48cGF0aCBzdHJva2U9IiNmZmYiIGQ9Ik0wIDE3djEwIi8+PHBhdGggZmlsbD0iI2NkMmUzYSIgZD0iTTAtMTJhMTIgMTIgMCAwIDEgMCAyNFoiLz48cGF0aCBmaWxsPSIjMDA0N2EwIiBkPSJNMC0xMmExMiAxMiAwIDAgMCAwIDI0QTYgNiAwIDAgMCAwIDBaIi8+PGNpcmNsZSBjeT0iLTYiIHI9IjYiIGZpbGw9IiNjZDJlM2EiLz48L2c+PGcgZmlsbC1ydWxlPSJldmVub2RkIiB0cmFuc2Zvcm09InJvdGF0ZSgtMTIzLjcgMTk2LjUgNTkuNSlzY2FsZSg5LjM3NSkiPjx1c2UgeGxpbms6aHJlZj0iI2tyLXNxdWFyZS1iIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIi8+PHBhdGggc3Ryb2tlPSIjZmZmIiBkPSJNMC0yMy41djNNMCAxN3YzLjVtMCAzdjMiLz48L2c+PC9zdmc+Cg==";
+const round = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bWFzayBpZD0ia3Itcm91bmQtYSI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiNmZmYiLz48L21hc2s+PGcgbWFzaz0idXJsKCNrci1yb3VuZC1hKSI+PHBhdGggZmlsbD0iI2VlZSIgZD0iTTAgMGg1MTJ2NTEySDBaIi8+PHBhdGggZmlsbD0iIzMzMyIgZD0ibTM1MCAzMzUgMjQtMjQgMTYgMTYtMjQgMjN6bS0zOSAzOSAyNC0yNCAxNSAxNi0yMyAyNHptODcgOCAyMy0yNCAxNiAxNi0yNCAyNHptLTQwIDM5IDI0LTIzIDE2IDE1LTI0IDI0Wm0xNi02MyAyNC0yMyAxNSAxNS0yMyAyNHptLTM5IDQwIDIzLTI0IDE2IDE2LTI0IDIzem02My0yMjEtNjMtNjMgMTUtMTUgNjQgNjN6bS02My0xNS0yNC0yNCAxNi0xNiAyMyAyNHptMzkgMzktMjQtMjQgMTYtMTUgMjQgMjN6bTgtODctMjQtMjMgMTYtMTYgMjQgMjRabTM5IDQwLTIzLTI0IDE1LTE2IDI0IDI0Wk05MSAzNThsNjMgNjMtMTYgMTYtNjMtNjN6bTYzIDE2IDIzIDI0LTE1IDE1LTI0LTIzem0tNDAtMzkgMjQgMjMtMTYgMTYtMjMtMjR6bTI0LTI0IDYzIDYzLTE2IDE2LTYzLTYzem0xNi0yMjAtNjMgNjMtMTYtMTYgNjMtNjN6bTIzIDIzLTYzIDYzLTE1LTE2IDYzLTYzem0yNCAyNC02MyA2My0xNi0xNiA2My02M3oiLz48cGF0aCBmaWxsPSIjZDgwMDI3IiBkPSJNMzE5IDMxOSAxOTMgMTkzYTg5IDg5IDAgMSAxIDEyNiAxMjYiLz48cGF0aCBmaWxsPSIjMDA1MmI0IiBkPSJNMzE5IDMxOWE4OSA4OSAwIDEgMS0xMjYtMTI2eiIvPjxjaXJjbGUgY3g9IjIyNC41IiBjeT0iMjI0LjUiIHI9IjQ0LjUiIGZpbGw9IiNkODAwMjciLz48Y2lyY2xlIGN4PSIyODcuNSIgY3k9IjI4Ny41IiByPSI0NC41IiBmaWxsPSIjMDA1MmI0Ii8+PC9nPjwvc3ZnPgo=";
+
+export type FlagKrProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** "icon" is 4:3, "square" is 1:1, "round" is a circle. */
+  variant?: "icon" | "square" | "round";
+};
+
+/** South Korea flag. */
+export function FlagKr({ height = 24, variant = "icon", alt = "South Korea", style, ...props }: FlagKrProps) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
+      {...props}
+    />
+  );
+}
+
+export default FlagKr;

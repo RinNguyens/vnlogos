@@ -51,10 +51,10 @@ Works with `npx`, `pnpm dlx`, `yarn dlx` and `bunx`.
 
 | Command | |
 | --- | --- |
-| `vnlogos add <id...>` | One React, Vue or Svelte component per logo, line icon or tech logo, picked from `package.json` or by `--react`, `--vue`, `--svelte`. `--dir <path>`, `--js` or `--ts`, `--overwrite`. |
-| `vnlogos list [query]` | Ids and names; the query also matches provinces. `--banks`, `--brands`, `--dishes`, `--lines` or `--tech` narrows it. `--json` prints one entry per line. |
+| `vnlogos add <id...>` | One React, Vue or Svelte component per logo, line icon, tech logo or flag, picked from `package.json` or by `--react`, `--vue`, `--svelte`. `--dir <path>`, `--js` or `--ts`, `--overwrite`. |
+| `vnlogos list [query]` | Ids and names; the query also matches provinces. `--banks`, `--brands`, `--dishes`, `--lines`, `--tech` or `--flags` narrows it. `--json` prints one entry per line. |
 | `vnlogos info <id...>` | Colours, statement spellings, provinces, tech groups and files. `--json` adds each file's jsDelivr URL. |
-| `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes`, `--lines` or `--tech` picks one kind. Existing files are kept unless `--overwrite`. |
+| `vnlogos copy <dir>` | Copies the files into a folder such as `public/logos`. `--banks`, `--brands`, `--dishes`, `--lines`, `--tech` or `--flags` picks one kind. Existing files are kept unless `--overwrite`. |
 | `vnlogos skill` | Writes the vnlogos skill for coding agents to `.claude/skills/vnlogos/`. `--global` for `~/.claude/skills`, `--dir <path>` for another agent's folder, `--overwrite` to update it. |
 | `vnlogos check [dir]` | Finds the components `add` wrote and the files `copy` wrote that a newer release changed, and prints the `add` or `copy` command to update them. Exits with 1 when something is out of date, so `npx vnlogos@latest check` works in CI. `--json` for scripts. What changed is on [vnlogos.com/changes](https://vnlogos.com/changes/) ([Atom feed](https://vnlogos.com/changes.xml)). |
 | `vnlogos mcp` | Runs the [MCP server](agents.md#mcp-server) over stdio for Claude Code, Cursor, Copilot and other AI tools. |
@@ -67,12 +67,12 @@ Brand components draw a square tile (`size`, `radius`), and with `variant="wordm
 
 | Import | Gives you |
 | --- | --- |
-| `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `tech`, `techCategories`, `getBrand`, `getBank`, `getDish`, `getLine`, `getTech`, `logoUrl`, `tokens` |
-| `vnlogos/react` | `<BrandTile>`, `<BrandLogo>` (the full logo with the name, or the tile when a brand has none), `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<LogoProvider>`, and `<BankMarquee>`, a strip of bank logos that slides sideways (React only for now) |
+| `vnlogos` | `brands`, `banks`, `dishes`, `lines`, `tech`, `techCategories`, `flags`, `getBrand`, `getBank`, `getDish`, `getLine`, `getTech`, `getFlag`, `logoUrl`, `tokens` |
+| `vnlogos/react` | `<BrandTile>`, `<BrandLogo>` (the full logo with the name, or the tile when a brand has none), `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<LogoProvider>`, and `<BankMarquee>`, a strip of bank logos that slides sideways (React only for now) |
 | `vnlogos/vue` | The same components for Vue 3, plus `app.use(vnlogos, { baseUrl })` |
 | `vnlogos/svelte` | The same components for Svelte 5, plus `setLogoBaseUrl()` |
-| `vnlogos/{brands,banks,dishes,lines,tech}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |
-| `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI (SVGs URL-encoded, PNGs in base64), one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac`, `techPython`, `techPythonMono` |
+| `vnlogos/{brands,banks,dishes,lines,tech,flags}/<file>` | The file itself, for Vite, Next.js or webpack to turn into a URL |
+| `vnlogos/inline` · `vnlogos/inline/<kind>/<id>` | Each file as a `data:` URI (SVGs URL-encoded, PNGs in base64), one module per file: `brandGs25`, `bankVcb`, `dishPhoBoSeal`, `lineKhueVanCac`, `techPython`, `techPythonMono`, `flagVn`, `flagVnRound` |
 | `vnlogos/vietqr` | VietQR transfer codes: `vietqr`, `parseVietqr`, `bankForVietqr`, `BIN`, `crc16`; see [VietQR](vietqr.md) |
 | `vnlogos/meta.json` | All the data as JSON, with the [ecosystems](collections.md#ecosystems--hệ-sinh-thái) in `groups` |
 | `vnlogos/iconify` | The line icons as an Iconify icon set, prefix `vnlogos-lines` (also at `vnlogos/iconify/vnlogos-lines.json`) |
@@ -100,7 +100,7 @@ TechLogo("github", variant: .mono, color: .white)
 
 ```kotlin
 // settings.gradle.kts: maven("https://jitpack.io")
-// implementation("com.github.RinNguyens:vnlogos:v0.14.1")
+// implementation("com.github.RinNguyens:vnlogos:v0.15.0")
 import com.vnlogos.*
 
 BrandTile("gs25")

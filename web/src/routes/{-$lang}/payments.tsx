@@ -17,6 +17,7 @@ import { svgPng } from "@/lib/cutout"
 import { SITE, bankById, banks, brandById, items, search, type Item } from "@/lib/data"
 import { techById, techItems } from "@/lib/tech"
 import { href, useLang, useT, tFor, toLang } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { seo } from "@/lib/seo"
 import {
   DEFAULT_OPTS, GAPS, MAX_LOGOS, MAX_TITLE, PER_ROW, PRESETS, SIZES, layout, partOf, readQuery, standaloneSvg, stripEmbed, stripHtml, stripReact, stripSvg, svgRatio, writeQuery,
@@ -276,6 +277,8 @@ function Adder({ picked, add }: { picked: string[]; add: (id: string) => void })
     const rank = (it: Item) => (it.kind === "tech" && !PAY_TECH.has(it.id) && q.trim() ? 1 : 0)
     return base.filter((it) => !picked.includes(it.id)).sort((a, b) => rank(a) - rank(b)).slice(0, 10)
   }, [q, picked])
+  // A logo already in the strip is left out of the results, and is no miss.
+  useMissedSearch(q, Boolean(q.trim()) && results.length === 0 && search(q, POOL).length === 0)
   const pick = (id: string) => { add(id); setQ(""); input.current?.focus() }
   return (
     <div>

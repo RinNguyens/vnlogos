@@ -76,7 +76,7 @@
 
 ## 为什么做 vnlogos
 
-越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、NAPAS BIN），还有专门手绘的菜品和线性图标。此外还有在越南常见的国际品牌，以及开发者常用的 Logo：编程语言、框架、云服务、AI 和 Web3。
+越南的 Logo 很难找到能直接放进应用的版本。银行的文字标在年报里，品牌图块在媒体资料包里，也没有人把 phở 或 Khuê Văn Các 画成 24 px 的图标。**vnlogos** 把这些都收进一个开放的库：越南银行卡流水上常见的 Logo，连同相关数据（品牌色、银行打印的写法、NAPAS BIN），还有专门用 AI 制作的菜品和线性图标。此外还有在越南常见的国际品牌，以及开发者常用的 Logo：编程语言、框架、云服务、AI 和 Web3。
 
 <table>
   <tr>
@@ -84,7 +84,7 @@
     <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>品牌</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>菜品</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>线性图标</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>技术 Logo</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1,899<!-- /n --></strong><br>技术 Logo</td>
   </tr>
 </table>
 
@@ -96,7 +96,8 @@
 | [品牌](https://vnlogos.com/zh/logos/) | <!-- n:brands -->903<!-- /n --> | 品牌色底的 512 px 方形图块，分为 <!-- n:categories -->47<!-- /n --> 个类别，附配色和流水写法；包括 <!-- n:vn -->603<!-- /n --> 个越南品牌和 <!-- n:global -->300<!-- /n --> 个[国际品牌](https://vnlogos.com/zh/logos/global/) | 各品牌的商标 |
 | [菜品](https://vnlogos.com/zh/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 图标，以及写着菜名和家乡的圆形印章，每个地区 12 道以上 | MIT，为 vnlogos 绘制 |
 | [线性图标](https://vnlogos.com/zh/icons/) | <!-- n:lines -->525<!-- /n --> | 24 px SVG，使用 `currentColor`；31 个省份每省 16 个以上，另有一套 Tết 图标和 12 种乐器；也提供 Iconify 图标集 | MIT，为 vnlogos 绘制 |
-| [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 彩色 SVG，大多也有单色版，<!-- n:dark -->539<!-- /n --> 个有深色背景版，分为 <!-- n:techGroups -->29<!-- /n --> 组，其中 <!-- n:web3 -->693<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
+| [技术 Logo](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,899<!-- /n --> | 彩色 SVG，大多也有单色版，<!-- n:dark -->547<!-- /n --> 个有深色背景版，分为 <!-- n:techGroups -->29<!-- /n --> 组，其中 <!-- n:web3 -->693<!-- /n --> 个属于 [Web3](https://vnlogos.com/tech/category/web3/) | 各公司或项目的商标 |
+| [国旗](https://vnlogos.com/zh/flags/) | <!-- n:flags -->263<!-- /n --> | 三种 SVG：4:3、方形和圆形，附 ISO 代码和七种语言的名称 | 图形来自 [thesvg.org](https://thesvg.org/collection/flags)：[许可声明](../../THIRD_PARTY_NOTICES.md) |
 | [生态系统](https://vnlogos.com/zh/groups/) | <!-- n:groups -->58<!-- /n --> | 一个集团及其旗下的公司和品牌：越南的集团和银行，以及从 Google 到 xAI 的科技公司 | 与上面各 Logo 相同 |
 | [遗产](https://vnlogos.com/zh/heritage/) | 31 个图包 | 各省份的全彩插画图标和印章，属于付费合集，不在本仓库中 | 商业许可 |
 
@@ -107,7 +108,7 @@
 | 原则 | 具体做法 |
 | --- | --- |
 | **官方来源** | 银行和品牌 Logo 来自所有者的官网或媒体资料包、App Store 或 Google Play 上的应用图标，或 Wikimedia Commons，每个 pull request 都写明来源。不收录粉丝自制、AI 生成或节日限定的版本。 |
-| **手工绘制，忠于当地** | 菜品和线性图标从真实照片出发，先写清楚这个对象靠什么让人一眼认出，画好后再在 16 到 96 px 下检查。 |
+| **用 AI 制作，忠于当地** | 菜品和线性图标从真实照片出发，先写清楚这个对象靠什么让人一眼认出，画好后再在 16 到 96 px 下检查。 |
 | **一个 id 通用** | `vcb`、`phuc-long`、`pho-bo`、`khue-van-cac`：在 CLI、包、Swift、Kotlin、Python、CDN 路径和网站上都是同一个 id。 |
 | **无需注册** | 包里没有账号、密钥，也没有追踪。CLI 和 MCP 服务器可离线使用；HTTP API 不需要密钥。 |
 | **机器可读** | 提供 `meta.json`、`llms.txt`、一个 MCP 服务器和一个 Agent 技能，让 AI 工具和人一样准确地选对 Logo。 |
@@ -148,7 +149,7 @@ getBrand("gs25")?.background;       // "#FFFFFF"
 
 ```html
 <!-- 或者直接用 CDN 上的文件，无需安装 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称（`vcb`、`tcb`、`mbb`）。任何 id 都可以在 [vnlogos.com](https://vnlogos.com/zh/) 上查到，或者运行 `npx vnlogos list`。CLI、所有导入方式和其他平台的用法见 [docs/usage.md](../usage.md)。
@@ -158,7 +159,7 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 包 | 说明 | 安装 |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | 数据、文件、`data:` URI、VietQR、地址、CLI 和 MCP 服务器 | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<AddressPicker>` | 包含在 `vnlogos` 中 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`、`<BankLogo>`、`<DishLogo>`、`<LineIcon>`、`<TechLogo>`、`<FlagIcon>`、`<AddressPicker>` | 包含在 `vnlogos` 中 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | 同一套组件，适用于 Vue 3 | 包含在 `vnlogos` 中 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | 同一套组件，适用于 Svelte 5 | 包含在 `vnlogos` 中 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | 适用于 SwiftUI 的 `VNLogos`：iOS 15、macOS 12、tvOS、watchOS、visionOS | Xcode › Add Package › 本仓库 |
@@ -181,7 +182,7 @@ id 一律小写、不带声调（`phuc-long`、`bun-bo-hue`）；银行用简称
 ## CDN 和 API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 每个文件都在 jsDelivr 上，可以锁定版本，全部数据在 `…/dist/meta.json`。vnlogos.com 上的 HTTP API 允许任何来源访问，不需要密钥：
@@ -202,7 +203,7 @@ curl "https://vnlogos.com/api/address?q=ben%20thanh&province=79"  # 按名称查
 
 ## 支持 vnlogos
 
-vnlogos 免费。软件包没有广告，也没有跟踪；网站上有赞助卡片，有时会显示横幅广告。每个线性图标和菜品都是手绘的；你的支持会用来画更多图标、收录更多 Logo，以及花时间保证数据准确。赞助方式，以及不花钱的帮忙方式（点星、分享、请求 Logo），都在 [vnlogos.com/sponsor](https://vnlogos.com/zh/sponsor/) 上。
+vnlogos 免费。软件包没有广告，也没有跟踪；网站上有赞助卡片，有时会显示横幅广告。线性图标和菜品都用 AI 制作；你的支持会用来画更多图标、收录更多 Logo，以及花时间保证数据准确。赞助方式，以及不花钱的帮忙方式（点星、分享、请求 Logo），都在 [vnlogos.com/sponsor](https://vnlogos.com/zh/sponsor/) 上。
 
 <a href="https://vnlogos.com/zh/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos 赞助者"></a>
 

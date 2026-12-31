@@ -204,7 +204,7 @@ function RenewPanel({ k, st, ended, reload }: { k: Key; st: Status; ended: boole
           </p>
           <button type="button" disabled={busy} onClick={start} className={PILL_INK}>
             {busy ? <LoaderIcon className="size-4 animate-spin" aria-hidden="true" /> : <RefreshCwIcon className="size-4" aria-hidden="true" />}
-            {t(`Renew ${card.days} days · ${vnd(card.vnd)}`, `Gia hạn ${card.days} ngày · ${vnd(card.vnd)}`)}
+            {t(`Renew ${card.days} days · $${card.usd} (${vnd(card.vnd)})`, `Gia hạn ${card.days} ngày · ${vnd(card.vnd)}`)}
           </button>
         </div>
       )}
@@ -245,8 +245,8 @@ function PacksPanel({ k, st, off, reload }: { k: Key; st: Status; off: boolean; 
     <Panel title={t("Di sản packs with your card", "Bộ Di sản đi kèm thẻ")} icon={DownloadIcon}
       aside={<span className="text-[12.5px] text-muted-foreground tabular-nums">{t(`${packs.picked.length} of ${packs.limit} picked`, `Đã chọn ${packs.picked.length}/${packs.limit} bộ`)}</span>}>
       <p className="max-w-[39em] text-[14px] leading-relaxed text-muted-foreground">
-        {t(<>Pick any {packs.limit} provinces of <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: illustrations and seals drawn by hand, SVG, PNG and React, under the Personal licence. A pick is final; the zip stays here to download again.</>,
-          <>Chọn {packs.limit} tỉnh bất kỳ của <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: minh hoạ và con dấu vẽ tay, có SVG, PNG và React, theo giấy phép Cá nhân. Đã chọn thì không đổi được; file zip luôn ở đây để tải lại.</>)}
+        {t(<>Pick any {packs.limit} provinces of <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: illustrations and seals made with AI, SVG, PNG and React, under the Personal licence. A pick is final; the zip stays here to download again.</>,
+          <>Chọn {packs.limit} tỉnh bất kỳ của <SiteLink to="heritage/" className="underline underline-offset-2">vnlogos Di sản</SiteLink>: minh hoạ và con dấu vẽ bằng AI, có SVG, PNG và React, theo giấy phép Cá nhân. Đã chọn thì không đổi được; file zip luôn ở đây để tải lại.</>)}
       </p>
       {error && <p role="alert" className={cn(ALERT, "mt-3")}>{error}</p>}
       <ul className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">

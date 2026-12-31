@@ -4,7 +4,9 @@
 
 | Path | What it does |
 |---|---|
+| `/ko/…`, `/ja/…`, `/zh/…`, `/fr/…`, `/hi/…` | Every page in these five languages, read from its pack in `/_pages/` (`page-packs.js`; `scripts/page-packs.mjs` writes the packs as the last step of `npm run site`). Same headers, redirects and 304s as a static page; a page no pack has goes to the static files, so `_redirects` and the language's 404 still answer. |
 | `POST /e` | Counts a page view, Copy or Download sent by the site (`web/src/lib/actions.ts`) into Workers Analytics Engine (dataset `vnlogos_events`). Only from vnlogos.com; no cookie, no IP. The privacy page lists every field. |
+| `POST /e/search` | The text of a search that found no logo (`searches.js`), sent by the site's search boxes (`web/src/lib/missed-search.ts`). Only from vnlogos.com; cleaned in the browser and again here, dropped whole when it holds an email address or six digits or more. Always answers 204. |
 | `/mv/s.js`, `POST /mv/e` | minkview's script and collector, first party. Both go to the `minkview` Worker on this account over the service binding `MINKVIEW` (entrypoint `Collector`), with the visitor's IP and browser string, which minkview hashes with a daily salt and does not store. Hits from `/stats/` are dropped. Orders (`identify`) and the payments confirmed on `/stats/orders/` (`payment`) are sent to it as well, so income shows per source. The minkview Worker must be deployed before this one. |
 | `/stats/login/` | The sign-in page (`web/src/routes/stats_.login.tsx`). Posting it checks the name and password and sets a session cookie. |
 | `POST /stats/logout` | Signs out. |
@@ -15,6 +17,7 @@
 | `/api/countries` | Public, for the home page's map: the countries page views have come from since launch, each with a shade from 1 to 10 (log scale). No counts, shares or ranks. The hourly cron keeps the daily totals in D1 (`view_country`, `migrations/2026-12-view-country.sql`), since Analytics Engine forgets after about three months. Cached an hour at the edge; 503 when it has nothing to read (the section then hides). |
 | `/api/open.json` | Public, for the `/open/` page ("Open numbers"): the last 30 full days (UTC) of page views, Cloudflare's unique IPs, copies, downloads, jsDelivr hits and npm downloads, plus npm and jsDelivr week and month, PyPI day, week and month (pypistats.org) and GitHub stars. Totals only (no pages, referrers, countries, logos or IPs) and no money figures yet. Cached an hour at the edge, five minutes when a source failed; a failed source is `null`. |
 | `/api/address`, `/api/address/*` | Provinces and wards (`address.js`) for shops that can't install the package: search, the province list, a province's wards, a ward by code, and a province–ward check. An API key raises the limit. See below. |
+| `/stats/searches/`, `/stats/searches/api` | The owner's list of those searches, most wanted first. Behind the same sign-in. See below. |
 | `/stats/sites/`, `/stats/sites/api` | Who uses vnlogos (`usedby.js`): sites that fetch files from vnlogos.com, repositories that name the package, what each home page says. Behind the same sign-in. See below. |
 | `/stats/sites/api/live` | Today's fetches per site, straight from Analytics Engine, and when the cron last finished. The page asks every 5 seconds while its tab is in view and takes the whole list again only after a cron run. |
 | `/strip.svg` | A payment strip ("Chấp nhận thanh toán") as one self-contained SVG, for shops that paste HTML (`strip.js`). Same query as the `/payments/` maker; see below. |
@@ -191,7 +194,15 @@ backlink is the wrapping link).
 4. `GET /api/sponsors` lists the running cards (cached a minute); every sponsor slot on the site
    reads it. The owner's email has a link to `/hooks/sponsor-off` that takes a card down.
 
-Price, slots, launch code and bank account: `web/src/content/sponsor-offer.json`.
+Price, slots, launch code, gifts and bank account: `web/src/content/sponsor-offer.json`.
+
+**Gifts** (`gifts` in that file, `worker/gifts.js`): five events with a lower price and extra days, each with
+its own code. Three have dates; `STAR500` starts at the 500th star and `SHIP10` when `vnlogos@1.0.0` is on
+npm, for seven days. The hourly cron sees those two and keeps the day in D1 (`gift_days`, a table it makes
+itself, so there is nothing to run). `/api/sponsors` tells the site which one runs, and the site opens it
+once per browser. Look at any of them with `?gift=new-year`, `stars`, `v1`, `black-friday` or `birthday` on a
+page. A gift order is held for 72 hours, then ends: the buyer is asked to order again, and a transfer sent in
+time is still confirmed as ordered.
 
 Setup, once:
 
@@ -243,6 +254,18 @@ npx wrangler@4 secret delete SEPAY_API_KEY
 ```
 
 and turn the webhook off in SePay (`/hooks/sepay-payment` now answers 404).
+
+## Searches that found nothing: `/stats/searches/`
+
+`searches.js` keeps each text per Vietnam day in D1 (`search_misses`: text, day, count) and nothing about
+who searched. What is kept is decided by `cleanSearch()` in `web/src/lib/search-text.ts`, shared with the
+browser. The Worker makes the table itself on the first search or cron run, so there is **no migration**.
+The hourly cron deletes a day after 180 days. A flood is held by `SEARCH_LIMIT` (20 a minute per address)
+and by 2,000 different texts a day.
+
+The page searches every text again in today's library, so a logo added since moves to "Đã có" after the
+deploy; "Bỏ" takes texts off the list. The privacy page describes all of this in every language: change it
+there too.
 
 ## Who uses vnlogos: `/stats/sites/`
 
@@ -361,8 +384,17 @@ What the account holds (`worker/account.js`, the page `/account/`): every order 
 (`orders.user_id`: Di sản, sponsor cards and their renewals, hand-drawn sets), the Di sản packs those
 paid for, zips by session (`/api/heritage/zip?e=<id>` with no code), and orders brought in later by
 their link or, when the buyer asks, by the verified email. A cart that asks for what the account
-already owns is refused (`409 owned`). `DELETE /api/account` removes the user, its providers and
+already owns is refused (`409 owned`). `DELETE /api/account` removes the user, its photo, its providers and
 sessions; the orders stay in the books, in no account, and still open from their links.
+
+The account's picture is chosen under Settings there: one of [Winkfold](https://winkfold.dev/)'s avatars
+(npm `@winkfold/avatars`, MIT, drawn in the browser; D1 keeps only its name) or a photo. The page crops a
+photo to a 384 × 384 JPEG before it is sent, which also drops what the camera wrote in the file. It is
+kept in R2 at `avatars/<user id>.jpg` and `GET /api/account/avatar` gives it only to its owner. Needs, once:
+
+```bash
+npx wrangler@4 d1 execute vnlogos-sponsors --remote --file worker/migrations/2026-12-avatar.sql   # adds users.avatar
+```
 
 Setup, once:
 
@@ -396,6 +428,11 @@ from the order in VND and USD, and the buyer goes to it. The order is marked pai
 webhook (`order.paid`) or by the order page the buyer comes back to, whichever is first. A payment that
 does not add up (wrong amount, unknown order, paid twice) is mailed to the owner and confirms nothing.
 Refunds are made on Polar by hand.
+
+A Di sản event (`sales` in `web/src/content/heritage-pay.json`) lowers some tiers for a few days, on
+Vietnam's clock, on the site and here alike. An order keeps the đồng price it was made at, and its
+dollar price is found again from that one (`usdOf` in `heritage.js`), so keep an ended event in the
+list and never give a tier two prices with the same đồng figure.
 
 Each kind opens on its own, once `POLAR_TOKEN` and its product id are set; until then its Polar option
 shows as "Chưa mở". Both are open since 26/12/2026. To close one, delete its product secret; the other

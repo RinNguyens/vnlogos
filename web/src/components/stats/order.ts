@@ -5,7 +5,7 @@ export type Order = {
   /** Bought while signed in. `checkout`: the Polar checkout that paid it. `renews`: the code of the card it adds days to. */
   account: boolean; checkout: string | null; renews: string | null
   /** Sponsor cards: days bought, the offer code, and until when an unpaid order keeps the offer. */
-  days?: number; promo?: string | null; promoUntil?: string | null; lapsed?: boolean
+  days?: number; promo?: string | null; promoUntil?: string | null; lapsed?: boolean; ended?: boolean
   /** Di sản: one line per province, or one for every province. */
   items: { name: string; price: number }[]
   card: { name: string; url: string; status: string; from: string | null; to: string | null; views: number; clicks: number } | null

@@ -1,0 +1,32 @@
+// Solomon Islands flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
+// Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:
+// https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md
+import type { ImgHTMLAttributes } from "react";
+
+const icon = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNDgwIj48ZGVmcz48Y2xpcFBhdGggaWQ9InNiLWEiPjxwYXRoIGZpbGwtb3BhY2l0eT0iLjciIGQ9Ik0wIDBoNjgyLjd2NTEySDB6Ii8+PC9jbGlwUGF0aD48L2RlZnM+PGcgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2Utd2lkdGg9IjFwdCIgY2xpcC1wYXRoPSJ1cmwoI3NiLWEpIiB0cmFuc2Zvcm09InNjYWxlKC45Mzc1KSI+PHBhdGggZmlsbD0iIzAwMDBkNiIgZD0iTTAgNTA3LjIgOTg3LjQgMEgweiIvPjxwYXRoIGZpbGw9IiMwMDYwMDAiIGQ9Ik0xMDI0IDAgMjcuMiA1MTJIMTAyNHoiLz48cGF0aCBmaWxsPSIjZmMwIiBkPSJNMTAyNCAwaC01NC45TDAgNDg1LjRWNTEyaDU0LjlMMTAyNCAyNy42eiIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im03MS40IDkuMSAxMS44IDM0LjVoMzguNUw5MC42IDY0LjdsMTEuOSAzNC40TDcxLjQgNzggNDAuMyA5OS4ybDExLjktMzQuNC0zMS4xLTIxLjNoMzguNHptMTkxLjEgMCAxMS45IDM0LjVoMzguNWwtMzEuMiAyMS4yIDEyIDM0LjRMMjYyLjQgNzhsLTMxIDIxLjMgMTEuOS0zNC40LTMxLjItMjEuM2gzOC41em0wIDE0NC41IDExLjkgMzQuNWgzOC41bC0zMS4yIDIxLjIgMTIgMzQuNC0zMS4yLTIxLjMtMzEgMjEuMyAxMS45LTM0LjQtMzEuMi0yMS4zaDM4LjV6bS05NS03MS40IDExLjkgMzQuNGgzOC40bC0zMSAyMS4zIDExLjggMzQuNC0zMS0yMS4zLTMxLjIgMjEuMyAxMi0zNC40LTMxLjItMjEuM2gzOC41em0tOTYuMSA3MS40IDExLjggMzQuNWgzOC41bC0zMS4xIDIxLjIgMTEuOSAzNC40LTMxLjEtMjEuMy0zMS4xIDIxLjMgMTItMzQuNEwyMSAxODhoMzguNHoiLz48L2c+PC9zdmc+Cg==";
+const square = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48Y2xpcFBhdGggaWQ9InNiLXNxdWFyZS1hIj48cGF0aCBmaWxsLW9wYWNpdHk9Ii43IiBkPSJNMCAwaDQ5NnY0OTZIMHoiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZS13aWR0aD0iMXB0IiBjbGlwLXBhdGg9InVybCgjc2Itc3F1YXJlLWEpIiB0cmFuc2Zvcm09InNjYWxlKDEuMDMyMSkiPjxwYXRoIGZpbGw9IiMwMDAwZDYiIGQ9Ik0wIDQ5MS40IDk1Ni43IDBIMHoiLz48cGF0aCBmaWxsPSIjMDA2MDAwIiBkPSJNOTkyLjEgMCAyNi4zIDQ5Nmg5NjUuOHoiLz48cGF0aCBmaWxsPSIjZmMwIiBkPSJNOTkyLjIgMEg5MzlMMCA0NzAuM1Y0OTZoNTMuMWw5MzktNDY5LjRWMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJtMzkgOTYuMSAxMS42LTMzLjMtMzAuMi0yMC42aDM3LjNMNjkuMiA4LjhsMTEuNSAzMy40aDM3LjJMODcuOCA2Mi44IDk5LjMgOTYgNjkuMiA3NS41em0xODUuMiAwIDExLjYtMzMuMy0zMC4yLTIwLjZoMzcuM2wxMS41LTMzLjQgMTEuNSAzMy40SDMwM2wtMzAgMjAuNkwyODQuNSA5NmwtMzAuMS0yMC42em0wIDE0MCAxMS42LTMzLjMtMzAuMi0yMC42aDM3LjNsMTEuNS0zMy40IDExLjUgMzMuNEgzMDNsLTMwIDIwLjYgMTEuNiAzMy4zLTMwLjEtMjAuNnptLTkyLTY5LjIgMTEuNS0zMy4zLTMwLjEtMjAuNmgzNy4ybDExLjUtMzMuMyAxMS41IDMzLjNoMzcuM2wtMzAuMiAyMC42IDExLjUgMzMuMy0zMC0yMC42ek0zOSAyMzYuMWwxMS42LTMzLjMtMzAuMi0yMC42aDM3LjNsMTEuNS0zMy40IDExLjUgMzMuNGgzNy4ybC0zMC4xIDIwLjZMOTkuMyAyMzZsLTMwLjEtMjAuNnoiLz48L2c+PC9zdmc+Cg==";
+const round = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48bWFzayBpZD0ic2Itcm91bmQtYSI+PGNpcmNsZSBjeD0iMjU2IiBjeT0iMjU2IiByPSIyNTYiIGZpbGw9IiNmZmYiLz48L21hc2s+PGcgbWFzaz0idXJsKCNzYi1yb3VuZC1hKSI+PHBhdGggZmlsbD0iIzQ5NmUyZCIgZD0iTTUxMiA1MTJWMjMuNkwyNTYgMjU1LjkgMjMuNiA1MTJ6Ii8+PHBhdGggZmlsbD0iIzAwNTJiNCIgZD0iTTAgMGg0ODguNEwyNTYgMjU2IDAgNDg4LjR6Ii8+PHBhdGggZmlsbD0iI2ZmZGE0NCIgZD0iTTQ4OC40IDAgMCA0ODguNFY1MTJoMjMuNkw1MTIgMjMuNlYweiIvPjxwYXRoIGZpbGw9IiNlZWUiIGQ9Im0xMDcuOCA4OSA1LjUgMTdoMThsLTE0LjYgMTAuNSA1LjUgMTdMMTA4IDEyM2wtMTQuNSAxMC42IDUuNS0xN0w4NC40IDEwNmgxNy44em05MS4zIDAgNS41IDE3aDE4TDIwOCAxMTYuNGw1LjYgMTdMMTk5IDEyM2wtMTQuNSAxMC42IDUuNi0xNy0xNC41LTEwLjZoMTh6bS05MS4zIDg5IDUuNSAxN2gxOGwtMTQuNiAxMC41IDUuNSAxNy0xNC40LTEwLjUtMTQuNSAxMC41IDUuNS0xN0w4NC40IDE5NWgxNy44em05MS4zIDAgNS41IDE3aDE4TDIwOCAyMDUuNWw1LjYgMTctMTQuNS0xMC41LTE0LjUgMTAuNSA1LjYtMTctMTQuNS0xMC41aDE4em0tNDUuNy00NC41IDUuNiAxN2gxNy44TDE2Mi40IDE2MWw1LjUgMTctMTQuNS0xMC41TDEzOSAxNzhsNS41LTE3LTE0LjUtMTAuNWgxOHoiLz48L2c+PC9zdmc+Cg==";
+
+export type FlagSbProps = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** "icon" is 4:3, "square" is 1:1, "round" is a circle. */
+  variant?: "icon" | "square" | "round";
+};
+
+/** Solomon Islands flag. */
+export function FlagSb({ height = 24, variant = "icon", alt = "Solomon Islands", style, ...props }: FlagSbProps) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
+      {...props}
+    />
+  );
+}
+
+export default FlagSb;

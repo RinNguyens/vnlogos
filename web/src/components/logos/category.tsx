@@ -4,13 +4,16 @@
 // tiles beside them, with the page's description as small print under the tiles. Here every group
 // is a page of its own, so the rows of the groups tray are links and the open one is this page; the
 // three collections and Web3 stand first and the groups follow from A to Z, as on the catalogue.
+// The sponsors' logos stay in sight here too (./sponsor-shelf.tsx).
 import { useMemo, useRef, useState, type ReactNode } from "react"
 import type { Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { byLabel, fold } from "@/lib/data"
 import { useLang, useT } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { CollectionRows, TAB_PATH, WEB3, type Top } from "./catalog"
 import { hasModal, openLogo } from "./modal-store"
+import { SponsorShelf, SponsorStrip } from "./sponsor-shelf"
 import { GROUP_COUNT, GROUP_ROW, GroupsTray, LIB_NOTE, LibraryShell, Pills, SearchField, SizeTray, TILE_SIZE } from "./tiles"
 
 export type GroupLink = { to: string; label: string; n: number; current?: boolean }
@@ -41,6 +44,7 @@ export function CategoryShell({ title, intro, here, groups, entries, note, child
   }, [q, size, mono])
   const found = view.keep(entries)
   const n = found.length
+  useMissedSearch(q, Boolean(q.trim()) && n === 0)
   /** Enter in the search opens the first logo found. */
   const openFirst = () => {
     const first = found.at(0)
@@ -49,6 +53,7 @@ export function CategoryShell({ title, intro, here, groups, entries, note, child
   return (
     <LibraryShell
       title={title} sideLabel={t("Categories", "Nhóm")}
+      pinned={<SponsorStrip />}
       bar={<>
         <SearchField inputRef={input} value={q} onChange={setQ} onEnter={openFirst} placeholder={t(`Search ${entries.length} logos…`, `Tìm trong ${entries.length} logo…`)} className="flex-[1_1_220px] min-[861px]:max-w-[460px]" />
         <Pills label={t("Logo colour", "Màu logo")} value={mono ? "mono" : "color"} onChange={(k) => setMono(k === "mono")} options={[["color", t("Color", "Màu gốc")], ["mono", t("Mono", "Đen trắng")]]} className="min-[861px]:ml-2" />
@@ -56,6 +61,7 @@ export function CategoryShell({ title, intro, here, groups, entries, note, child
       </>}
       side={<>
         <SizeTray size={size} onSize={setSize} />
+        <SponsorShelf />
         <GroupsTray title={t("Categories", "Nhóm")}>
           <CollectionRows here={here} />
           {byLabel(lang, groups, (g) => g.label).map((g) => (

@@ -76,7 +76,7 @@
 
 ## 왜 vnlogos인가
 
-베트남 로고는 앱에서 바로 쓸 수 있는 형태로 구하기 어렵습니다. 은행 워드마크는 연차 보고서에, 브랜드 타일은 보도 자료 키트에 흩어져 있고, phở나 Khuê Văn Các을 24 px 아이콘으로 그려 둔 사람은 없습니다. **vnlogos**는 이것들을 하나의 오픈 라이브러리에 모았습니다. 베트남 카드 명세서에 찍히는 로고와 그에 딸린 데이터(브랜드 색상, 은행이 찍는 표기, NAPAS BIN), 그리고 이 라이브러리를 위해 손으로 그린 음식과 라인 아이콘이 들어 있습니다. 베트남에서 흔히 보는 글로벌 브랜드와 개발자가 자주 찾는 로고(언어, 프레임워크, 클라우드, AI, Web3)도 함께 있습니다.
+베트남 로고는 앱에서 바로 쓸 수 있는 형태로 구하기 어렵습니다. 은행 워드마크는 연차 보고서에, 브랜드 타일은 보도 자료 키트에 흩어져 있고, phở나 Khuê Văn Các을 24 px 아이콘으로 그려 둔 사람은 없습니다. **vnlogos**는 이것들을 하나의 오픈 라이브러리에 모았습니다. 베트남 카드 명세서에 찍히는 로고와 그에 딸린 데이터(브랜드 색상, 은행이 찍는 표기, NAPAS BIN), 그리고 이 라이브러리를 위해 AI로 만든 음식과 라인 아이콘이 들어 있습니다. 베트남에서 흔히 보는 글로벌 브랜드와 개발자가 자주 찾는 로고(언어, 프레임워크, 클라우드, AI, Web3)도 함께 있습니다.
 
 <table>
   <tr>
@@ -84,7 +84,7 @@
     <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>브랜드</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>음식</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>라인 아이콘</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1,898<!-- /n --></strong><br>기술 로고</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1,899<!-- /n --></strong><br>기술 로고</td>
   </tr>
 </table>
 
@@ -96,7 +96,8 @@
 | [브랜드](https://vnlogos.com/ko/logos/) | <!-- n:brands -->903<!-- /n --> | 브랜드 색상 위의 512 px 정사각형 타일. <!-- n:categories -->47<!-- /n -->개 카테고리, 색상과 명세서 표기 포함. 베트남 브랜드 <!-- n:vn -->603<!-- /n -->개와 [해외 브랜드](https://vnlogos.com/ko/logos/global/) <!-- n:global -->300<!-- /n -->개 | 각 브랜드의 상표 |
 | [음식](https://vnlogos.com/ko/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | SVG 아이콘과 음식 이름·고향이 적힌 원형 인장. 지역마다 12개 이상 | MIT, vnlogos를 위해 그림 |
 | [라인 아이콘](https://vnlogos.com/ko/icons/) | <!-- n:lines -->525<!-- /n --> | `currentColor`를 쓰는 24 px SVG. 31개 성마다 16개 이상, Tết 세트, 악기 12종. Iconify 세트로도 제공 | MIT, vnlogos를 위해 그림 |
-| [기술 로고](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,898<!-- /n --> | 컬러 SVG. 대부분은 단색 버전도, <!-- n:dark -->539<!-- /n -->개는 어두운 배경용 버전도 있음. <!-- n:techGroups -->29<!-- /n -->개 그룹, 그중 [Web3](https://vnlogos.com/tech/category/web3/) <!-- n:web3 -->693<!-- /n -->개 | 각 회사나 프로젝트의 상표 |
+| [기술 로고](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1,899<!-- /n --> | 컬러 SVG. 대부분은 단색 버전도, <!-- n:dark -->547<!-- /n -->개는 어두운 배경용 버전도 있음. <!-- n:techGroups -->29<!-- /n -->개 그룹, 그중 [Web3](https://vnlogos.com/tech/category/web3/) <!-- n:web3 -->693<!-- /n -->개 | 각 회사나 프로젝트의 상표 |
+| [국기](https://vnlogos.com/ko/flags/) | <!-- n:flags -->263<!-- /n --> | 4:3, 정사각형, 원형의 세 가지 SVG. ISO 코드와 7개 언어 이름 포함 | 그림 출처 [thesvg.org](https://thesvg.org/collection/flags): [고지](../../THIRD_PARTY_NOTICES.md) |
 | [생태계](https://vnlogos.com/ko/groups/) | <!-- n:groups -->58<!-- /n --> | 한 그룹과 그 아래의 회사 및 브랜드: 베트남 그룹과 은행, 그리고 Google부터 xAI까지의 기술 기업 | 위의 각 로고와 같음 |
 | [헤리티지](https://vnlogos.com/ko/heritage/) | 31개 팩 | 성별 풀컬러 일러스트 아이콘과 인장. 유료 컬렉션이며 이 저장소에는 없음 | 상업용 라이선스 |
 
@@ -107,7 +108,7 @@
 | 원칙 | 실제로는 |
 | --- | --- |
 | **공식 출처** | 은행과 브랜드 로고는 소유자의 웹사이트나 보도 자료 키트, App Store나 Google Play 아이콘, Wikimedia Commons에서 가져오며, 풀 리퀘스트마다 출처를 밝힙니다. 팬이 만든 버전, AI로 생성한 버전, 시즌 한정 버전은 받지 않습니다. |
-| **손으로 그리고, 현지에 충실하게** | 음식과 라인 아이콘은 실제 사진, 그리고 그 대상을 알아보게 하는 특징을 적은 메모에서 출발합니다. 그린 뒤에는 16 px부터 96 px까지의 크기에서 확인합니다. |
+| **AI로 만들고, 현지에 충실하게** | 음식과 라인 아이콘은 실제 사진, 그리고 그 대상을 알아보게 하는 특징을 적은 메모에서 출발합니다. 그린 뒤에는 16 px부터 96 px까지의 크기에서 확인합니다. |
 | **어디서나 같은 id** | `vcb`, `phuc-long`, `pho-bo`, `khue-van-cac`: CLI, 패키지, Swift, Kotlin, Python, CDN 경로, 웹사이트에서 모두 같은 id를 씁니다. |
 | **가입할 것이 없음** | 패키지에는 계정도, 키도, 추적도 없습니다. CLI와 MCP 서버는 오프라인에서 작동하고, HTTP API는 키가 필요 없습니다. |
 | **기계도 읽을 수 있게** | `meta.json`, `llms.txt`, MCP 서버, Agent Skill을 제공합니다. 그래서 AI 도구도 사람만큼 정확하게 맞는 로고를 고릅니다. |
@@ -148,7 +149,7 @@ getBrand("gs25")?.background;       // "#FFFFFF"
 
 ```html
 <!-- 또는 설치 없이 CDN의 파일을 씁니다 -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행은 약칭 코드를 씁니다(`vcb`, `tcb`, `mbb`). id는 [vnlogos.com](https://vnlogos.com/ko/)이나 `npx vnlogos list`로 찾을 수 있습니다. CLI, 모든 import 경로, 다른 플랫폼은 [docs/usage.md](../usage.md)를 보세요.
@@ -158,7 +159,7 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 패키지 | 설명 | 설치 |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | 데이터, 파일, `data:` URI, VietQR, 주소, CLI, MCP 서버 | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | `vnlogos`에 포함 |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | `vnlogos`에 포함 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Vue 3용 같은 컴포넌트 | `vnlogos`에 포함 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Svelte 5용 같은 컴포넌트 | `vnlogos`에 포함 |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | SwiftUI용 `VNLogos`: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › 이 저장소 |
@@ -181,7 +182,7 @@ id는 성조 부호 없는 소문자입니다(`phuc-long`, `bun-bo-hue`). 은행
 ## CDN과 API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 모든 파일은 버전을 고정해 jsDelivr에서 받을 수 있고, 전체 데이터는 `…/dist/meta.json`에 있습니다. vnlogos.com의 HTTP API는 모든 origin에 열려 있으며 키가 필요 없습니다.
@@ -202,7 +203,7 @@ HTML을 붙여 넣는 쇼핑몰이라면 결제 스트립을 이미지 하나로
 
 ## 후원
 
-vnlogos는 무료입니다. 패키지에는 광고도 추적도 없으며, 웹사이트에는 후원 카드가 있고 가끔 배너 광고가 표시됩니다. 라인 아이콘과 음식은 모두 손으로 그립니다. 후원금은 더 많은 그림과 로고, 그리고 데이터를 정확하게 유지하는 시간에 쓰입니다. 후원 방법과 무료로 돕는 방법(스타, 공유, 로고 요청)은 [vnlogos.com/sponsor](https://vnlogos.com/ko/sponsor/)에 있습니다.
+vnlogos는 무료입니다. 패키지에는 광고도 추적도 없으며, 웹사이트에는 후원 카드가 있고 가끔 배너 광고가 표시됩니다. 라인 아이콘과 음식은 AI로 만듭니다. 후원금은 더 많은 그림과 로고, 그리고 데이터를 정확하게 유지하는 시간에 쓰입니다. 후원 방법과 무료로 돕는 방법(스타, 공유, 로고 요청)은 [vnlogos.com/sponsor](https://vnlogos.com/ko/sponsor/)에 있습니다.
 
 <a href="https://vnlogos.com/ko/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="vnlogos 후원사"></a>
 

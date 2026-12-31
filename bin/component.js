@@ -16,9 +16,10 @@ export function drawingKey(svg) {
   return createHash("sha1").update(`line\0${body}`).digest("hex").slice(0, 12);
 }
 
-/** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; a line icon "khue-van-cac" → "KhueVanCacIcon". */
+/** "7-eleven" → "Logo7Eleven"; "highlands" → "HighlandsLogo"; a line icon "khue-van-cac" → "KhueVanCacIcon"; a flag "flag-vn" → "FlagVn". */
 export function componentName(id, kind) {
   const pascal = id.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase());
+  if (kind === "flag") return pascal;
   const suffix = kind === "line" ? "Icon" : "Logo";
   return /^\d/.test(pascal) ? `${suffix}${pascal}` : `${pascal}${suffix}`;
 }
@@ -78,6 +79,12 @@ export default ${name};
 `;
 }
 
+const FLAG_DOC = '"icon" is 4:3, "square" is 1:1, "round" is a circle.';
+// The MIT notice of the drawings, short: a component is a copy of them.
+const FLAG_CREDIT = [
+  "Drawing from thesvg.org (flag-icons, (c) 2013 Panayiotis Lipiridis; circle-flags, (c) HatScripts), MIT licensed:",
+  "https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md",
+];
 const WORDMARK_DOC = '"wordmark" is the full logo with the name, made for light backgrounds.';
 
 function dataUri(logosDir, file) {
@@ -87,12 +94,12 @@ function dataUri(logosDir, file) {
 }
 
 /**
- * entry: a brand, bank, dish, line icon or tech logo from meta.json; kind: "brand" | "bank" | "dish" | "line" | "tech".
+ * entry: a brand, bank, dish, line icon, tech logo or flag from meta.json; kind: "brand" | "bank" | "dish" | "line" | "tech" | "flag".
  * Returns the file's text, or null when there is no logo file yet.
  */
 export function componentSource(entry, kind, logosDir, { ts = true } = {}) {
   if (kind === "line") return entry.logo ? lineSource(entry, logosDir, ts) : null;
-  const name = componentName(entry.id);
+  const name = componentName(entry.id, kind);
   const T = (s) => (ts ? s : "");
   const quote = JSON.stringify;
 
@@ -132,6 +139,40 @@ export function ${name}({ size = 48, ${t.variants.length > 1 ? `variant = "icon"
       alt={alt}
       draggable={false}
       style={{ objectFit: "contain", ...style }}
+      {...props}
+    />
+  );
+}
+
+export default ${name};
+`;
+  }
+
+  if (kind === "flag") {
+    return `// ${entry.name} flag, from vnlogos (https://github.com/RinNguyens/vnlogos).
+${FLAG_CREDIT.map((l) => `// ${l}`).join("\n")}
+` + (ts ? `import type { ImgHTMLAttributes } from "react";\n` : "") + `
+const icon = ${quote(dataUri(logosDir, entry.logos.icon.file))};
+const square = ${quote(dataUri(logosDir, entry.logos.square.file))};
+const round = ${quote(dataUri(logosDir, entry.logos.round.file))};
+${T(`
+export type ${name}Props = Omit<ImgHTMLAttributes<HTMLImageElement>, "src" | "width" | "height"> & {
+  /** Height in px; the width follows the shape. */
+  height?: number;
+  /** ${FLAG_DOC} */
+  variant?: "icon" | "square" | "round";
+};
+`)}
+/** ${entry.name} flag. */
+export function ${name}({ height = 24, variant = "icon", alt = ${quote(entry.name)}, style, ...props }${T(`: ${name}Props`)}) {
+  return (
+    <img
+      src={variant === "round" ? round : variant === "square" ? square : icon}
+      width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+      height={height}
+      alt={alt}
+      draggable={false}
+      style={style}
       {...props}
     />
   );
@@ -284,6 +325,7 @@ function credit(entry, kind) {
     return `${entry.name} line icon (${where}), from vnlogos (https://github.com/RinNguyens/vnlogos).\n  Drawn for vnlogos, MIT licensed like the code.`;
   }
   if (kind === "tech") return `${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  The logo is a trademark of its owner. Use it to identify the project or company, not to suggest endorsement.`;
+  if (kind === "flag") return `${entry.name} flag, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  ${FLAG_CREDIT.join("\n  ")}`;
   if (kind === "dish") return `${entry.name} (${entry.english}) icon and seal, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  Original artwork made for vnlogos, MIT licensed like the code.`;
   return `${entry.name} logo, from vnlogos (https://github.com/RinNguyens/vnlogos).\n  The logo is a trademark of its owner. Use it to identify ${kind === "bank" ? "the bank" : "the brand"}, not to suggest endorsement.`;
 }
@@ -334,6 +376,16 @@ function plan(entry, kind, logosDir) {
       ],
       consts: t.consts,
       tech: t,
+    };
+  }
+  if (kind === "flag") {
+    return {
+      props: [
+        ["height", "number", "24", "Height in px; the width follows the shape."],
+        ["variant", '"icon" | "square" | "round"', '"icon"', FLAG_DOC],
+        ["alt", "string", quote(entry.name), null],
+      ],
+      consts: ["icon", "square", "round"].map((v) => [v, quote(dataUri(logosDir, entry.logos[v].file))]),
     };
   }
   if (kind === "dish") {
@@ -418,6 +470,14 @@ export function vueSource(entry, kind, logosDir, { ts = true } = {}) {
     :style="{ display: 'inline-block', width: \`\${size}px\`, height: \`\${size}px\`, flex: 'none', backgroundColor: color, '-webkit-mask': mono, mask: mono }"
   />
   ` : ""}<img${t.mono ? " v-else" : ""} :src="${t.dark ? "variant === 'dark' ? dark : icon" : "icon"}" :width="size" :height="size" :alt="alt" draggable="false" style="object-fit: contain" />`;
+  } else if (kind === "flag") {
+    template = `<img
+    :src="variant === 'round' ? round : variant === 'square' ? square : icon"
+    :width="variant === 'icon' ? Math.round((height * 4) / 3) : height"
+    :height="height"
+    :alt="alt"
+    draggable="false"
+  />`;
   } else if (kind === "dish") {
     template = `<img
     :src="variant === 'seal' ? seal : icon"
@@ -499,6 +559,18 @@ export function svelteSource(entry, kind, logosDir, { ts = true } = {}) {
   ${img}
 {/if}
 ` : img + "\n");
+  }
+  if (kind === "flag") {
+    return head + `<img
+  src={variant === "round" ? round : variant === "square" ? square : icon}
+  width={variant === "icon" ? Math.round((height * 4) / 3) : height}
+  {height}
+  {alt}
+  draggable="false"
+  {style}
+  {...rest}
+/>
+`;
   }
   if (kind === "dish") {
     return head + `<img

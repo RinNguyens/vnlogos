@@ -4,16 +4,15 @@ import { ArrowUpRightIcon, GiftIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { SiteLink } from "@/components/site/site-link"
 import { TienDongIcon } from "@/components/site/tien-dong-icon"
-import { SPONSOR, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/sponsor"
+import { SPONSOR, priceIn, promoOn, runningOn, taglineOf, type Sponsor } from "@/content/sponsor"
 import { brandById, dishById, maskVar, site } from "@/lib/data"
-import { cardClicked, cardSeen, runningSponsors, withUtm } from "@/lib/sponsor-api"
+import { cardClicked, cardSeen, sponsorsNow, withUtm } from "@/lib/sponsor-api"
 import { useLang, useT } from "@/lib/i18n"
 import { siteFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
 declare const __BUILD_DAY__: string
 
-const vnd = (n: number) => `${n.toLocaleString("vi-VN")} ₫`
 const BOOK = "sponsor/#card"
 
 /**
@@ -34,7 +33,7 @@ const LIVE_KEY = "vn-sponsors-live"
 const cachedLive = (): Sponsor[] | null => {
   try { const v = JSON.parse(sessionStorage.getItem(LIVE_KEY) || "null"); return Array.isArray(v) ? v : null } catch { return null }
 }
-const fetchLive = () => (live ??= runningSponsors().then((r) => {
+const fetchLive = () => (live ??= sponsorsNow().then((r) => {
   try { sessionStorage.setItem(LIVE_KEY, JSON.stringify(r.sponsors)) } catch { /* private mode */ }
   return r.sponsors
 }, () => cachedLive() ?? builtOn(today())))
@@ -89,25 +88,26 @@ export function useCardLink(s: Sponsor) {
  * dish files from the library are drawn on their own background colour, and bank logos (wide, made
  * for a light page) on the light plate, as in the logo grid. `raised` is for a card in a grid: the
  * grid's soft shadow, and a bank on its wide plate instead of a square one.
+ * `loading` is "eager" where the logo is in the first screen.
  */
-export function SponsorLogo({ src, dark, className, raised = false }: { src: string; dark?: string; className?: string; raised?: boolean }) {
+export function SponsorLogo({ src, dark, className, raised = false, loading = "lazy" }: { src: string; dark?: string; className?: string; raised?: boolean; loading?: "lazy" | "eager" }) {
   // A sponsor's own pair of files: the plain one in the light theme, the other in the dark.
   if (dark) return (
     <>
-      <img src={src} alt="" width={56} height={56} loading="lazy" className={cn("size-14 object-contain dark:hidden", className)} />
-      <img src={dark} alt="" width={56} height={56} loading="lazy" className={cn("hidden size-14 object-contain dark:block", className)} />
+      <img src={src} alt="" width={56} height={56} loading={loading} className={cn("size-14 object-contain dark:hidden", className)} />
+      <img src={dark} alt="" width={56} height={56} loading={loading} className={cn("hidden size-14 object-contain dark:block", className)} />
     </>
   )
   if (src.startsWith("/logos/lines/"))
     return <span aria-hidden="true" className={cn("mask-art block size-12 text-foreground", className)} style={maskVar(src)} />
   // A light plate under bank logos (the wide one in a grid card) and under a file the buyer just
   // picked, whose colours could vanish on the dark card.
-  const plate = <span className={cn("grid size-14 place-items-center rounded-[22%] bg-plate p-1 ring-1 ring-border ring-inset", className)}><img src={src} alt="" loading="lazy" className="max-h-full w-full object-contain" /></span>
-  if (src.startsWith("/logos/banks/")) return raised ? <span className="lc-plate"><img src={src} alt="" loading="lazy" /></span> : plate
+  const plate = <span className={cn("grid size-14 place-items-center rounded-[22%] bg-plate p-1 ring-1 ring-border ring-inset", className)}><img src={src} alt="" loading={loading} className="max-h-full w-full object-contain" /></span>
+  if (src.startsWith("/logos/banks/")) return raised ? <span className="lc-plate"><img src={src} alt="" loading={loading} /></span> : plate
   if (src.startsWith("blob:")) return plate
   const m = src.match(/^\/logos\/(brands|dishes)\/([a-z0-9-]+)\.\w+$/)
   const background = m ? (m[1] === "brands" ? brandById.get(m[2])?.background : dishById.get(m[2])?.background) : undefined
-  return <img src={siteFile(src)} alt="" width={56} height={56} loading="lazy" style={background ? { background } : undefined}
+  return <img src={siteFile(src)} alt="" width={56} height={56} loading={loading} style={background ? { background } : undefined}
     className={cn("size-14 object-contain", background && "rounded-[22%] p-1.5", background && raised && "shadow-[0_8px_22px_-12px_rgb(0_0_0/.6)]", className)} />
 }
 
@@ -203,7 +203,7 @@ export function SponsorTile({ s, preview = false }: { s: Sponsor; preview?: bool
 export function SponsorSlot({ className }: { className?: string }) {
   const t = useT()
   const { card } = SPONSOR
-  const price = `${vnd(card.vnd)} / ${card.days} ${t("days", "ngày")}`
+  const price = `${priceIn(useLang(), card)} / ${card.days} ${t("days", "ngày")}`
   return (
     <SiteLink to={BOOK} title={price} className={cn("lc group border-dashed border-input bg-transparent hover:border-gold [&_.lc-stage]:bg-none", className)}>
       <span className="lc-stage content-center gap-2.5">

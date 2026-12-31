@@ -153,6 +153,23 @@ export function SideCta({ title, text, link, to }: { title: string; text: string
   )
 }
 
+/** The two logo tools, from a logo's page: this logo on the visitor's own background, and a check of a file they were sent. */
+export function LogoTools({ item }: { item: string }) {
+  const t = useT()
+  const row = (to: string, title: string, text: string) => (
+    <SiteLink to={to} className={cn("group/lt flex items-center gap-3 rounded-[20px] bg-card px-4 py-3", FOCUS)}>
+      <span className="min-w-0 flex-1 text-[13.5px] leading-5 text-muted-foreground"><b className="block text-[15px] leading-[22px] font-semibold text-foreground">{title}</b>{text}</span>
+      <ArrowRightIcon aria-hidden="true" className="size-4 flex-none text-muted-foreground transition-[translate,color] group-hover/lt:translate-x-0.5 group-hover/lt:text-foreground motion-reduce:transition-none" />
+    </SiteLink>
+  )
+  return (
+    <nav aria-label={t("Logo tools", "Công cụ logo")} className="grid gap-1.5 rounded-[26px] bg-muted p-1.5">
+      {row(`backdrop/?l=${item}`, t("Put it on your background", "Đặt lên nền của bạn"), t("See which version stays readable on your colour or photo.", "Xem bản nào nhìn rõ trên màu hoặc ảnh của bạn."))}
+      {row("check/", t("Check a file you were sent", "Kiểm tra file bạn được gửi"), t("Find out if it was stretched, recoloured or blown up.", "Xem file có bị kéo méo, sai màu hay phóng to không."))}
+    </nav>
+  )
+}
+
 /** "Wrong or outdated?": opens the GitHub issue form with the logo filled in. */
 export function ReportLogo({ id, name }: { id: string; name: string }) {
   const t = useT()

@@ -12,10 +12,11 @@ import { CARD, FOCUS, NOTE, PAGE, PILL, PageTop, TRAY } from "@/components/site/
 import { SITE, bankById, maskVar } from "@/lib/data"
 import { LOCALE, useLang, useT, type Lang, type T, tFor, toLang } from "@/lib/i18n"
 import { seo } from "@/lib/seo"
+import { flagFile, flagHref } from "@/lib/flag-file"
 import { siteFile } from "@/lib/tech-file"
 import { cn } from "@/lib/utils"
 
-type ChangeKind = "bank" | "brand" | "dish" | "line" | "tech"
+type ChangeKind = "bank" | "brand" | "dish" | "line" | "tech" | "flag"
 /** [id, name] or [id, name, 1] when the logo has no page any more. */
 type Ref = [string, string] | [string, string, 1]
 type Group = Partial<Record<ChangeKind, Ref[]>>
@@ -36,10 +37,12 @@ export const Route = createFileRoute("/{-$lang}/changes")({
 })
 
 const count = (g: Group) => Object.values(g).reduce((n, l) => n + l.length, 0)
-const pageOf = (k: ChangeKind, id: string) => `${k === "line" ? "icons" : k === "tech" ? "tech" : "logo"}/${id}/`
+/** A flag's page and files go by its code: flag-vn is /flags/vn/. */
+const codeOf = (id: string) => id.replace(/^flag-/, "")
+const pageOf = (k: ChangeKind, id: string) => k === "flag" ? flagHref({ code: codeOf(id) }) : `${k === "line" ? "icons" : k === "tech" ? "tech" : "logo"}/${id}/`
 const KIND_NAME = (t: T): Record<ChangeKind, string> => t(
-  { bank: "Banks", brand: "Brands", dish: "Dishes", line: "Line icons", tech: "Tech logos" },
-  { bank: "Ngân hàng", brand: "Thương hiệu", dish: "Món ăn", line: "Line icon", tech: "Logo công nghệ" },
+  { bank: "Banks", brand: "Brands", dish: "Dishes", line: "Line icons", tech: "Tech logos", flag: "Country flags" },
+  { bank: "Ngân hàng", brand: "Thương hiệu", dish: "Món ăn", line: "Line icon", tech: "Logo công nghệ", flag: "Quốc kỳ" },
 )
 /** A list longer than this shows its first part, and the rest behind "Show all". */
 const SHORT = 36
@@ -60,6 +63,7 @@ function Thumb({ k, id }: { k: ChangeKind; id: string }) {
     const file = bankById.get(id)?.logos.color?.file
     return <span className="grid h-6 w-10 shrink-0 place-items-center rounded-[7px] bg-plate px-1">{file && <img src={`/logos/${file}`} alt="" loading="lazy" className="max-h-3.5 w-auto max-w-full" />}</span>
   }
+  if (k === "flag") return <img src={flagFile({ code: codeOf(id) })} alt="" loading="lazy" width={24} height={18} className="h-[18px] w-6 shrink-0 rounded-[3px]" />
   const src = k === "brand" ? `/thumbs/brands/${id}.png` : k === "dish" ? `/logos/dishes/${id}.svg` : siteFile(`/logos/tech/${id}.svg`)
   return <img src={src} alt="" loading="lazy" width={24} height={24} className={k === "tech" ? "size-6 shrink-0 object-contain" : box} />
 }

@@ -1,16 +1,17 @@
 // vnlogos.com: the web/ app (TanStack Start, prerendered to web/dist/client by `npm run site`)
 // served as static assets by a Cloudflare Worker.
 // Deployed by .github/workflows/pages.yml on every push to main; by hand: npm run site && npx wrangler@4 deploy
-// worker/index.js runs for /e and /mv/* (counting), /stats (private, behind a name and password), /art
+// worker/index.js runs for /e, /e/search and /mv/* (counting), /stats (private, behind a name and password), /art
 // (drawings from R2), /api/address (worker/address.js), /api/sponsor*,
 // /hooks/* (sponsor cards paid by VietQR, worker/sponsor.js), and in front of every page, to count
 // fetches by AI crawlers (GPTBot, ClaudeBot...) in minkview before handing the page out from the assets.
-// Files under /assets, /logos/{banks,brands,dishes,lines,_}, /og/_ (the packs of share cards), /svg/{tech,_}, /thumbs, /r/_ (the registry shards), and
+// Files under /assets, /logos/{banks,brands,dishes,flags,lines,_}, /og/_ (the packs of share cards), /svg/{tech,_}, /thumbs, /r/_ (the registry shards), and
 // /r/registry.json, skip it and stay plain static files; /r/<name>.json is read from its shard by the Worker
 // (worker/registry-shards.js), and /logos/tech/*.svg sent on to jsDelivr (worker/tech-files.js),
 // (/logos/{brands,lines}/* lead there too, by public/_redirects, which costs no Worker request)
 // and /og/<kind>/<id>.png and /svg/{banks,brands}/<id>.svg are read from their packs (worker/og-packs.js,
-// worker/svg-packs.js). Setup for the stats page: worker/README.md.
+// worker/svg-packs.js), and the pages in ko, ja, zh, fr and hi from theirs in /_pages/ (worker/page-packs.js,
+// written by scripts/page-packs.mjs). Setup for the stats page: worker/README.md.
 {
   "name": "vnlogos",
   "main": "worker/index.js",
@@ -20,7 +21,7 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/*", "!/assets/*", "!/logos/banks/*", "!/logos/brands/*", "!/logos/dishes/*", "!/logos/lines/*", "!/logos/_/*", "!/og/_/*", "!/svg/tech/*", "!/svg/_/*", "!/thumbs/*", "!/r/_/*", "!/r/registry.json"]
+    "run_worker_first": ["/*", "!/assets/*", "!/logos/banks/*", "!/logos/brands/*", "!/logos/dishes/*", "!/logos/flags/*", "!/logos/lines/*", "!/logos/_/*", "!/og/_/*", "!/svg/tech/*", "!/svg/_/*", "!/thumbs/*", "!/r/_/*", "!/r/registry.json"]
   },
   // minkview (the analytics Worker "minkview" on this account): /mv/s.js is its script and /mv/e its
   // collector, both first party. Its Collector entrypoint gets the visitor's IP and browser string to
@@ -34,7 +35,8 @@
   ],
   // Drawings kept off GitHub and npm (art/ and premium/, pushed by scripts/art-push.mjs).
   // Private: no public domain. The Worker serves only art/ keys, at /art/*.
-  // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served).
+  // Also keeps logos uploaded by sponsors, under sponsor-uploads/ (never served), and account photos, under
+  // avatars/ (served to their owner only, worker/account.js).
   "r2_buckets": [{ "binding": "ART", "bucket_name": "vnlogos-art" }],
   // Orders paid by VietQR with their buyers, and sponsor cards; /api/address keys and their use
   // per day. Tables: worker/schema.sql.
@@ -49,7 +51,8 @@
   // per address (a picker in a shop's checkout asks as the buyer types); with an API key: 1,200
   // a minute per key (worker/address.js). Brand claims (/api/claim/*: token, DNS check, submit): 20 calls a
   // minute per address, enough to re-check while DNS spreads. Sponsor-card counts (/api/sponsor/seen): 120
-  // beacons a minute per address; past that they are dropped, not refused.
+  // beacons a minute per address; past that they are dropped, not refused. Searches that found nothing
+  // (/e/search, worker/searches.js): 20 a minute per address, then dropped the same way.
   "ratelimits": [
     { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
     { "name": "ART_LIMIT", "namespace_id": "1002", "simple": { "limit": 120, "period": 60 } },
@@ -58,7 +61,8 @@
     { "name": "ADDRESS_KEY_LIMIT", "namespace_id": "1007", "simple": { "limit": 1200, "period": 60 } },
     { "name": "CLAIM_LIMIT", "namespace_id": "1008", "simple": { "limit": 20, "period": 60 } },
     { "name": "SEEN_LIMIT", "namespace_id": "1009", "simple": { "limit": 120, "period": 60 } },
-    { "name": "AUTH_LIMIT", "namespace_id": "1010", "simple": { "limit": 20, "period": 60 } }
+    { "name": "AUTH_LIMIT", "namespace_id": "1010", "simple": { "limit": 20, "period": 60 } },
+    { "name": "SEARCH_LIMIT", "namespace_id": "1011", "simple": { "limit": 20, "period": 60 } }
   ],
   // Hourly: who uses vnlogos (worker/usedby.js): Cloudflare's logs of files fetched from other sites,
   // GitHub code search once a day, and a look at each site's home page once a week.

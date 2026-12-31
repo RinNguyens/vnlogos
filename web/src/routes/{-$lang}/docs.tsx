@@ -59,7 +59,7 @@ function topicText(parts: Part[]): Record<string, string> {
   for (const p of parts) {
     if (p.t === "code") add(p.code)
     else if (p.t === "tabs") add(p.tabs.map(([, code]) => code).join(" "))
-    else for (const bit of p.html.split(/(?=<h2 id=")/)) {
+    else if (p.t === "html") for (const bit of p.html.split(/(?=<h2 id=")/)) {
       const m = bit.match(/^<h2 id="([^"]+)"/)
       if (m) { id = m[1]; out[id] = "" }
       add(plain(bit))

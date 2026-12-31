@@ -22,6 +22,7 @@
       <a href="#dishes">व्यंजन</a>
       <a href="#lines">लाइन आइकन</a>
       <a href="#tech">टेक लोगो</a>
+      <a href="#flags">देशों के झंडे</a>
       <h5>और</h5>
       <a href="#shadcn">shadcn registry</a>
       <a href="#cdn">CDN और JSON</a>
@@ -255,7 +256,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.15.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")
@@ -394,6 +395,20 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       </tbody>
     </table>
     <p>टेक id बैंकों और ब्रांडों के साथ एक ही id space साझा करते हैं, इसलिए Go भाषा <code>golang</code> है (<code>go</code> GO! सुपरमार्केट है)। inline imports में ये <code>tech</code> से शुरू होते हैं: <code>techPython</code>, <code>techGithubMono</code>। Swift में <code>TechLogo("swift")</code> और Kotlin में <code>TechLogo("kotlin")</code> है; Python में <code>get_tech()</code> और <code>tech()</code>। लोगो अपने मालिकों के ट्रेडमार्क हैं और किसी लाइसेंस के साथ नहीं आते; हर मालिक की गाइडलाइन का पालन करें।</p>
+
+    <h2 id="flags">देशों के झंडे</h2>
+    <p>देशों, क्षेत्रों और कुछ प्रदेशों के {{FLAGS}} झंडे, हर एक तीन आकारों में: 4:3 (<code>flags/&lt;code&gt;.svg</code>), चौकोर (<code>-square</code>) और गोल (<code>-round</code>)। id में <code>flag-</code> के बाद ISO कोड आता है, जैसे <code>flag-vn</code>; <code>getFlag()</code> और <code>FlagIcon</code> को सिर्फ़ कोड चाहिए।</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add flag-vn flag-jp
+npx vnlogos list --flags asia</pre>
+    <pre class="x" data-title="country.tsx" data-lang="js">import { getFlag, logoUrl } from "vnlogos";
+import { FlagIcon } from "vnlogos/react";
+
+getFlag("vn").names.fr;                      // "Viêt Nam"
+logoUrl(getFlag("jp"), "/logos", "round");   // "/logos/flags/jp-round.svg"
+
+&lt;FlagIcon flag="vn" height={24} /&gt;
+&lt;FlagIcon flag="jp" variant="round" height={32} /&gt;</pre>
+    <p>हर प्रविष्टि में अंग्रेज़ी नाम, वियतनामी, कोरियाई, जापानी, चीनी, फ़्रेंच और हिन्दी में <code>names</code>, <code>alpha3</code>, <code>numeric</code>, <code>emoji</code>, <code>capital</code>, <code>group</code> और <code>colors</code> हैं। Python में <code>get_flag()</code> और <code>flags()</code> हैं; Swift और Kotlin में झंडे अभी नहीं हैं। चित्र <a href="https://thesvg.org/collection/flags">thesvg.org</a> से हैं, <a href="https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a> के लाइसेंसों के तहत। सभी झंडे <a href="../flags/">झंडों के पेज</a> पर हैं।</p>
 
     <h2 id="shadcn">shadcn registry</h2>
     <p>हर लोगो, लाइन आइकन और टेक लोगो एक registry item भी है। registry GitHub रिपॉज़िटरी ही है, इसलिए shadcn CLI वही कंपोनेंट सीधे उससे जोड़ता है:</p>

@@ -7,12 +7,13 @@
 //   public/thumbs/brands/ 128 px brand tiles for grids (drawn with sharp, from web/'s dev dependencies)
 //   public/svg/           SVGs for "Copy SVG" of logos that ship as PNG (from extra/logos/), in packs,
 //                         _/<key>.bin (worker/svg-packs.js), and in svg/tech/
-//                         the tech logos changed since the last release (the rest load from jsDelivr)
+//                         the tech logos changed since the last release (the rest load from jsDelivr);
+//                         _/tech-gone.json names the ones removed since (worker/tech-files.js)
 //   public/r/             hosted copies of the shadcn registry (scripts/registry.mjs), for old URLs: registry.json
 //                         and the logo items in shards, _/<key>.json (worker/registry-shards.js)
 //   public/meta.json, sitemap.xml, robots.txt, llms.txt, llms-full.txt, .nojekyll
 //   public/changes.xml    Atom feed of the logos each release added, redrawn, renamed or removed (data/changes.json)
-//   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, site.json (version, stars, svg map, counts),
+//   src/generated/        meta.json (banks, brands, dishes), lines.json, tech.json, flags.json, site.json (version, stars, svg map, counts),
 //                         heritage.json (the Di sản packs, without each drawing's place and fact), changes.json (the /changes/ page),
 //                         pages.json (the pages to prerender: read by vite.config.ts only, never by the browser)
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -24,6 +25,7 @@ import { registryItems } from "./registry.mjs";
 import { shardKey } from "../worker/registry-shards.js";
 import { packSvgs } from "../worker/svg-packs.js";
 import { llmsTxt, robotsTxt } from "./llms.mjs";
+import { libraryPrints, packLibrary } from "./logo-prints.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const web = join(root, "web");
@@ -36,7 +38,7 @@ const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 // Di sản provinces on sale (each has a page at /heritage/<id>/); written by premium/heritage/tools/publish_pro.py.
 const pro = JSON.parse(readFileSync(join(root, "extra/pro/pro.json"), "utf8"));
 const heritage = pro.editions;
-const { brands, banks, dishes, lines, tech: techLogos, techCategories, ...rest } = meta;
+const { brands, banks, dishes, lines, tech: techLogos, techCategories, flags, ...rest } = meta;
 
 for (const d of ["logos", "thumbs", "svg", "r"]) rmSync(join(pub, d), { recursive: true, force: true });
 mkdirSync(gen, { recursive: true });
@@ -73,7 +75,7 @@ const sinceRelease = (dir) => {
     return { local: names(readdirSync(join(root, path)).map((f) => `${path}/${f}`).join("\n")), gone: [] };
   }
 };
-const techLocal = sinceRelease("tech").local;
+const { local: techLocal, gone: techGone } = sinceRelease("tech");
 mkdirSync(join(pub, "svg/tech"), { recursive: true });
 for (const f of techLocal) cpSync(join(root, "logos/tech", f), join(pub, "svg/tech", f));
 
@@ -129,6 +131,8 @@ for (const g of readdirSync(join(root, "extra/logos"))) {
 }
 for (const b of brands) if (b.wordmark) svgFiles.push([`brands/${b.id}-wordmark`, readFileSync(join(root, "logos", b.wordmark.file))]);
 mkdirSync(join(pub, "svg/_"), { recursive: true });
+// The tech logos removed since the release, for the Worker not to send anyone to jsDelivr's copy (worker/tech-files.js).
+writeFileSync(join(pub, "svg/_/tech-gone.json"), JSON.stringify(techGone));
 for (const [key, pack] of packSvgs(svgFiles)) writeFileSync(join(pub, "svg/_", `${key}.bin`), pack);
 
 // ---- shadcn registry, hosted copies: the source is registry.json and registry/ in the repo
@@ -184,10 +188,12 @@ for (const [p, n] of [...techCatPages, ...provincePages]) if (n < 3) thin.add(p)
 // French and Hindi too but for the paths in web/src/i18n/duo-only.json (Tech, private pages).
 const DUO_ONLY = JSON.parse(readFileSync(join(root, "web/src/i18n/duo-only.json"), "utf8"));
 const wide = (p) => !DUO_ONLY.some((d) => p.startsWith(d));
-const paths = ["", "docs/", "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "skills/", "request/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
+// The guides, /guides/<id>/ (web/src/content/guides.ts).
+const guides = JSON.parse(readFileSync(join(root, "web/src/content/guides/list.json"), "utf8"));
+const paths = ["", "docs/", "guides/", ...guides.map((g) => `guides/${g.id}/`), "changes/", "open/", "icons/", "payments/", "qr/", "lucky-money/", "check/", "backdrop/", "skills/", "request/", "about/", "contact/", "legal/", "license/", "privacy/", "contributing/", "sponsor/", "tet/", "heritage/", "flags/", ...(commissionOpen ? ["commission/"] : []), ...(claimOpen ? ["claim/"] : []), ...heritage.map((e) => `heritage/${e.id}/`),
   ...categoryPages, ...techCatPages.map(([p]) => p), ...provincePages.map(([p]) => p),
   "vietnam/", "logos/", "logos/global/", "logos/tech/", "groups/", ...rest.groups.map((g) => (g.tech ? `tech/group/${g.id}/` : `group/${g.id}/`)),
-  ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`)];
+  ...[...banks, ...brands, ...dishes].map((e) => `logo/${e.id}/`), ...lines.map((l) => `icons/${l.id}/`), ...techLogos.map((l) => `tech/${l.id}/`), ...flags.map((f) => `flags/${f.code}/`)];
 // Each logo and icon page names its pictures (an image sitemap), so Google Images can tie the files to the page.
 // A bank's page has two: the wordmark and the round icon.
 const pictures = new Map([
@@ -196,19 +202,23 @@ const pictures = new Map([
   ...dishes.map((d) => [`logo/${d.id}/`, `logos/${d.logos.icon.file}`]),
   ...lines.map((l) => [`icons/${l.id}/`, fileUrl(l.logo.file)]),
   ...techLogos.map((l) => [`tech/${l.id}/`, fileUrl(`tech/${l.id}.svg`)]),
+  ...flags.map((f) => [`flags/${f.code}/`, `logos/${f.logos.icon.file}`]),
 ]);
 // <lastmod> for a logo or icon page: the day of the last release that added, redrew or renamed it
 // (data/changes.json), so a crawler comes back to the pages that changed and leaves the others.
 // A logo no release has shipped yet gets none: its date is not known until the release.
-const dirOf = { bank: "logo", brand: "logo", dish: "logo", line: "icons", tech: "tech" };
+const dirOf = { bank: "logo", brand: "logo", dish: "logo", line: "icons", tech: "tech", flag: "flags" };
+/** A flag's page goes by its code: flag-vn is /flags/vn/. */
+const pageId = (kind, id) => (kind === "flag" ? id.replace(/^flag-/, "") : id);
 const lastmod = new Map();
 for (const r of JSON.parse(readFileSync(join(root, "data/changes.json"), "utf8")).releases.slice().reverse()) {
   const touched = [...Object.entries(r.added), ...Object.entries(r.redrawn)].flatMap(([k, ids]) => ids.map((id) => `${k}:${id}`));
   for (const key of [...touched, ...r.renamed.map((x) => x.to)]) {
     const [k, id] = key.split(":");
-    if (dirOf[k]) lastmod.set(`${dirOf[k]}/${id}/`, r.date);
+    if (dirOf[k]) lastmod.set(`${dirOf[k]}/${pageId(k, id)}/`, r.date);
   }
 }
+for (const g of guides) lastmod.set(`guides/${g.id}/`, g.date);
 const urlEntry = (p, u) => {
   const pic = pictures.get(p), day = lastmod.get(p);
   const pics = [pic ?? []].flat();
@@ -217,7 +227,7 @@ const urlEntry = (p, u) => {
 writeFileSync(join(pub, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${paths.filter((p) => !thin.has(p)).flatMap((p) => [urlEntry(p, p), ...["vi", ...(wide(p) ? ["ko", "ja", "zh", "fr", "hi"] : [])].map((l) => urlEntry(p, `${l}/${p}`))]).join("\n")}\n</urlset>\n`);
 writeFileSync(join(pub, "robots.txt"), robotsTxt(SITE));
 // What vnlogos is, for language models, and the whole catalogue beside it (scripts/llms.mjs).
-const llms = llmsTxt({ site: SITE, meta, heritage, thin });
+const llms = llmsTxt({ site: SITE, meta, heritage, thin, guides });
 writeFileSync(join(pub, "llms.txt"), llms.short);
 writeFileSync(join(pub, "llms-full.txt"), llms.full);
 
@@ -252,6 +262,9 @@ writeFileSync(join(gen, "tech.json"), JSON.stringify({
   categories: techCategories,
   logos: techLogos.map(techEntry),
 }));
+// The flags load on their own pages, in the palette and nowhere else (web/src/lib/flags.ts). Their files
+// follow from the code (web/src/lib/flag-file.ts).
+writeFileSync(join(gen, "flags.json"), JSON.stringify(flags.map(({ logos, ...f }) => f)));
 // The Di sản packs go to every page too (the header's cart, the home page), so they go light: the
 // tiers (without their old Polar checkout links), and each province with only the id and name of its drawings and seals. The place and fact
 // of each drawing and the lines of each seal (three quarters of pro.json) are shown only on
@@ -264,8 +277,8 @@ writeFileSync(join(gen, "heritage.json"), JSON.stringify({
 // Each list is { kind: [[id, name], …] } in name order; a third element 1 marks a logo with no page
 // any more (removed, or renamed away).
 const changes = JSON.parse(readFileSync(join(root, "data/changes.json"), "utf8"));
-const KIND_ORDER = ["bank", "brand", "dish", "line", "tech"];
-const live = new Map([["bank", banks], ["brand", brands], ["dish", dishes], ["line", lines], ["tech", techLogos]].map(([k, list]) => [k, new Map(list.map((e) => [e.id, e]))]));
+const KIND_ORDER = ["bank", "brand", "dish", "line", "tech", "flag"];
+const live = new Map([["bank", banks], ["brand", brands], ["dish", dishes], ["line", lines], ["tech", techLogos], ["flag", flags]].map(([k, list]) => [k, new Map(list.map((e) => [e.id, e]))]));
 const removedNames = new Map(changes.releases.flatMap((r) => [...r.removed.map((e) => [`${e.kind}:${e.id}`, e.name]), ...r.renamed.map((x) => [x.from, x.name])]));
 const ref = (k, id) => {
   const e = live.get(k)?.get(id);
@@ -281,12 +294,12 @@ const releases = changes.releases.map((r) => ({
 }));
 writeFileSync(join(gen, "changes.json"), JSON.stringify(releases));
 
-const pageOf = (k, [id, , gone]) => (gone ? null : `${SITE}${k === "line" ? "icons" : k === "tech" ? "tech" : "logo"}/${id}/`);
+const pageOf = (k, [id, , gone]) => (gone ? null : `${SITE}${dirOf[k]}/${pageId(k, id)}/`);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const link = (k, item) => (pageOf(k, item) ? `<a href="${pageOf(k, item)}">${esc(item[1])}</a>` : esc(item[1]));
 const count = (g) => Object.values(g).reduce((n, l) => n + l.length, 0);
 const FEED_LIST = 60;
-const KIND_NAME = { bank: "Banks", brand: "Brands", dish: "Dishes", line: "Line icons", tech: "Tech logos" };
+const KIND_NAME = { bank: "Banks", brand: "Brands", dish: "Dishes", line: "Line icons", tech: "Tech logos", flag: "Country flags" };
 const section = (title, g, version) => !count(g) ? "" : `<h3>${title} (${count(g)})</h3>` + Object.entries(g).map(([k, items]) =>
   `<p>${KIND_NAME[k]}: ${items.slice(0, FEED_LIST).map((it) => link(k, it)).join(", ")}${items.length > FEED_LIST ? `, and ${items.length - FEED_LIST} more on <a href="${SITE}changes/#v${version}">the changes page</a>` : ""}.</p>`).join("");
 const entries = releases.filter((r) => count(r.redrawn) + count(r.added) + r.renamed.length + count(r.removed)).map((r) => {
@@ -318,7 +331,9 @@ ${entries.join("\n")}
 const provinceIds = new Set(lines.filter((l) => l.region !== "ca-nuoc").map((l) => l.province));
 // The letter tiles that stand in for a logo not found yet (extra/traced.json): their pages say so.
 const monograms = JSON.parse(readFileSync(join(root, "extra/traced.json"), "utf8")).monograms.map((m) => m.id);
-writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, cdn: CDN, techLocal, logoLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length, sponsors: boughtSponsors }));
+writeFileSync(join(gen, "site.json"), JSON.stringify({ version: pkg.version, stars: STARS, svg: svgMap, monograms, cdn: CDN, techLocal, logoLocal, lineCount: lines.length, provinceCount: provinceIds.size, techCount: techLogos.length, flagCount: flags.length, web3Count: techLogos.filter((l) => l.categories.includes("web3")).length, sponsors: boughtSponsors }));
+// What /check/ tells a logo by: a small print of every bank, brand and tech logo, loaded when a file is dropped there.
+writeFileSync(join(gen, "prints.json"), JSON.stringify(packLibrary(await libraryPrints(sharp, root, meta))));
 writeFileSync(join(gen, "pages.json"), JSON.stringify({ pages: paths, hidden: hiddenPages }, null, 2));
 
-console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages`);
+console.log(`web assets: ${brands.length} brands, ${banks.length} banks, ${dishes.length} dishes, ${lines.length} line icons, ${techLogos.length} tech logos, ${flags.length} flags · ${items.length} registry items · ${Object.keys(svgMap).length} extra SVGs · ${paths.length * 2} pages`);

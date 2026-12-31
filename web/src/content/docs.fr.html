@@ -22,6 +22,7 @@
       <a href="#dishes">Plats</a>
       <a href="#lines">Icônes au trait</a>
       <a href="#tech">Logos tech</a>
+      <a href="#flags">Drapeaux</a>
       <h5>Plus</h5>
       <a href="#shadcn">Registre shadcn</a>
       <a href="#cdn">CDN et JSON</a>
@@ -255,7 +256,7 @@ dependencyResolutionManagement {
 }
 
 // build.gradle.kts
-implementation("com.github.RinNguyens:vnlogos:v0.14.1")</pre>
+implementation("com.github.RinNguyens:vnlogos:v0.15.0")</pre>
     <pre class="x" data-title="Screen.kt" data-lang="js">import com.vnlogos.*
 
 BrandTile("gs25")
@@ -394,6 +395,20 @@ logoUrl(getTech("github"), "/logos", "dark"); // "/logos/tech/github-dark.svg"
       </tbody>
     </table>
     <p>Les id tech partagent l'espace des id avec les banques et les marques : le langage Go est donc <code>golang</code> (<code>go</code> est le supermarché GO!). Dans les imports inline, ils commencent par <code>tech</code> : <code>techPython</code>, <code>techGithubMono</code>. Swift a <code>TechLogo("swift")</code> et Kotlin <code>TechLogo("kotlin")</code> ; Python a <code>get_tech()</code> et <code>tech()</code>. Les logos sont des marques de leurs propriétaires et ne viennent avec aucune licence ; suivez la charte de chaque propriétaire.</p>
+
+    <h2 id="flags">Drapeaux</h2>
+    <p>{{FLAGS}} drapeaux de pays, de territoires et de quelques régions, chacun en trois formats : 4:3 (<code>flags/&lt;code&gt;.svg</code>), carré (<code>-square</code>) et rond (<code>-round</code>). L'identifiant est <code>flag-</code> suivi du code ISO, comme <code>flag-vn</code> ; <code>getFlag()</code> et <code>FlagIcon</code> prennent le code seul.</p>
+    <pre class="x" data-title="Terminal">npx vnlogos add flag-vn flag-jp
+npx vnlogos list --flags asia</pre>
+    <pre class="x" data-title="country.tsx" data-lang="js">import { getFlag, logoUrl } from "vnlogos";
+import { FlagIcon } from "vnlogos/react";
+
+getFlag("vn").names.fr;                      // "Viêt Nam"
+logoUrl(getFlag("jp"), "/logos", "round");   // "/logos/flags/jp-round.svg"
+
+&lt;FlagIcon flag="vn" height={24} /&gt;
+&lt;FlagIcon flag="jp" variant="round" height={32} /&gt;</pre>
+    <p>Chaque entrée a le nom anglais, <code>names</code> en vietnamien, coréen, japonais, chinois, français et hindi, <code>alpha3</code>, <code>numeric</code>, <code>emoji</code>, <code>capital</code>, <code>group</code> et <code>colors</code>. Python a <code>get_flag()</code> et <code>flags()</code> ; Swift et Kotlin n'ont pas encore les drapeaux. Les dessins viennent de <a href="https://thesvg.org/collection/flags">thesvg.org</a>, sous les licences de <a href="https://github.com/RinNguyens/vnlogos/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. Ils sont tous sur la <a href="../flags/">page des drapeaux</a>.</p>
 
     <h2 id="shadcn">Registre shadcn</h2>
     <p>Chaque logo, icône au trait et logo tech est aussi un élément de registre. Le registre est le dépôt GitHub : la CLI shadcn ajoute donc le même composant directement depuis celui-ci :</p>

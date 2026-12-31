@@ -76,7 +76,7 @@
 
 ## Vì sao có vnlogos
 
-Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, mã BIN NAPAS), cùng món ăn và line icon vẽ tay riêng cho thư viện. Bên cạnh đó là các thương hiệu quốc tế quen thuộc ở Việt Nam, và những logo dân lập trình hay dùng: ngôn ngữ, framework, cloud, AI và Web3.
+Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ngân hàng nằm trong báo cáo thường niên, logo vuông của thương hiệu nằm trong press kit, còn phở hay Khuê Văn Các thì chưa ai vẽ thành icon 24 px. **vnlogos** gom tất cả vào một thư viện mở: các logo bạn vẫn thấy trên sao kê thẻ ở Việt Nam, kèm dữ liệu đi cùng (màu thương hiệu, cách ngân hàng in tên trên sao kê, mã BIN NAPAS), cùng món ăn và line icon vẽ bằng AI riêng cho thư viện. Bên cạnh đó là các thương hiệu quốc tế quen thuộc ở Việt Nam, và những logo dân lập trình hay dùng: ngôn ngữ, framework, cloud, AI và Web3.
 
 <table>
   <tr>
@@ -84,7 +84,7 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
     <td align="center" width="20%"><strong><!-- n:brands -->903<!-- /n --></strong><br>thương hiệu</td>
     <td align="center" width="20%"><strong><!-- n:dishes -->38<!-- /n --></strong><br>món ăn</td>
     <td align="center" width="20%"><strong><!-- n:lines -->525<!-- /n --></strong><br>line icon</td>
-    <td align="center" width="20%"><strong><!-- n:tech -->1.898<!-- /n --></strong><br>logo công nghệ</td>
+    <td align="center" width="20%"><strong><!-- n:tech -->1.899<!-- /n --></strong><br>logo công nghệ</td>
   </tr>
 </table>
 
@@ -96,7 +96,8 @@ Logo Việt Nam khó tìm ở dạng mà app dùng được. Logo chữ của ng
 | [Thương hiệu](https://vnlogos.com/vi/logos/) | <!-- n:brands -->903<!-- /n --> | Logo vuông 512 px trên nền màu thương hiệu, chia thành <!-- n:categories -->47<!-- /n --> nhóm, kèm màu và cách in trên sao kê; gồm <!-- n:vn -->603<!-- /n --> thương hiệu Việt và <!-- n:global -->300<!-- /n --> [thương hiệu quốc tế](https://vnlogos.com/vi/logos/global/) | Nhãn hiệu của từng thương hiệu |
 | [Món ăn](https://vnlogos.com/vi/category/dishes/) | <!-- n:dishes -->38<!-- /n --> | Icon SVG và con dấu tròn ghi tên món và quê của món, mỗi miền từ 12 món trở lên | MIT, vẽ riêng cho vnlogos |
 | [Line icon](https://vnlogos.com/vi/icons/) | <!-- n:lines -->525<!-- /n --> | SVG 24 px dùng `currentColor`, mỗi tỉnh, thành trong 31 tỉnh, thành có từ 16 icon trở lên, thêm bộ Tết và 12 nhạc cụ; có cả bản Iconify | MIT, vẽ riêng cho vnlogos |
-| [Logo công nghệ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1.898<!-- /n --> | SVG màu, phần lớn có bản một màu, <!-- n:dark -->539<!-- /n --> logo có bản cho nền tối, chia thành <!-- n:techGroups -->29<!-- /n --> nhóm, trong đó có <!-- n:web3 -->693<!-- /n --> logo [Web3](https://vnlogos.com/vi/tech/category/web3/) | Nhãn hiệu của từng công ty hoặc dự án |
+| [Logo công nghệ](https://vnlogos.com/logos/tech/) | <!-- n:tech -->1.899<!-- /n --> | SVG màu, phần lớn có bản một màu, <!-- n:dark -->547<!-- /n --> logo có bản cho nền tối, chia thành <!-- n:techGroups -->29<!-- /n --> nhóm, trong đó có <!-- n:web3 -->693<!-- /n --> logo [Web3](https://vnlogos.com/vi/tech/category/web3/) | Nhãn hiệu của từng công ty hoặc dự án |
+| [Quốc kỳ](https://vnlogos.com/vi/flags/) | <!-- n:flags -->263<!-- /n --> | SVG ba dạng: 4:3, vuông và tròn, kèm mã ISO và tên bằng bảy thứ tiếng | Hình từ [thesvg.org](https://thesvg.org/collection/flags): [giấy phép](../../THIRD_PARTY_NOTICES.md) |
 | [Hệ sinh thái](https://vnlogos.com/vi/groups/) | <!-- n:groups -->58<!-- /n --> | Một tập đoàn cùng các công ty, thương hiệu bên dưới: tập đoàn và ngân hàng Việt Nam, và các hãng công nghệ từ Google đến xAI | Theo từng logo ở trên |
 | [Di sản](https://vnlogos.com/vi/heritage/) | 31 bộ | Icon minh hoạ và con dấu đủ màu của từng tỉnh, là bộ trả phí, không nằm trong repo này | Giấy phép thương mại |
 
@@ -107,7 +108,7 @@ Mọi bộ sưu tập kèm đầy đủ logo: [docs/gallery.md](../gallery.md). 
 | Nguyên tắc | Cụ thể là |
 | --- | --- |
 | **Nguồn chính thức** | Logo ngân hàng và thương hiệu lấy từ website hoặc press kit của chủ sở hữu, icon app của họ trên App Store hay Google Play, hoặc Wikimedia Commons, và pull request nào cũng ghi nguồn. Không nhận bản do fan làm, bản AI tạo hay bản theo mùa. |
-| **Vẽ tay, đúng với từng nơi** | Món ăn và line icon được vẽ từ ảnh thật và một ghi chú về điểm giúp người ta nhận ra nó, rồi soát lại ở cỡ 16 đến 96 px. |
+| **Vẽ bằng AI, đúng với từng nơi** | Món ăn và line icon được vẽ từ ảnh thật và một ghi chú về điểm giúp người ta nhận ra nó, rồi soát lại ở cỡ 16 đến 96 px. |
 | **Một id dùng ở mọi nơi** | `vcb`, `phuc-long`, `pho-bo`, `khue-van-cac`: cùng một id trong CLI, package, Swift, Kotlin, Python, đường dẫn CDN và website. |
 | **Không cần đăng ký** | Package không có tài khoản, key hay theo dõi. CLI và MCP server chạy offline; HTTP API không cần key. |
 | **Máy cũng đọc được** | `meta.json`, `llms.txt`, một MCP server và một Agent Skill, để công cụ AI chọn đúng logo không kém gì người. |
@@ -148,7 +149,7 @@ getBrand("gs25")?.background;       // "#FFFFFF"
 
 ```html
 <!-- Hoặc lấy file từ CDN, không cần cài -->
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/brands/gs25.png" width="44" height="44" alt="GS25">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/brands/gs25.png" width="44" height="44" alt="GS25">
 ```
 
 Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng mã viết tắt (`vcb`, `tcb`, `mbb`). Tìm id trên [vnlogos.com](https://vnlogos.com/vi/) hoặc bằng `npx vnlogos list`. CLI, mọi kiểu import và các nền tảng khác: [docs/usage.md](../usage.md).
@@ -158,7 +159,7 @@ Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Gói | Là gì | Cài đặt |
 | --- | --- | --- | --- |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/npm.svg" width="28" height="28" alt=""> | [`vnlogos`](https://www.npmjs.com/package/vnlogos) | Dữ liệu, file, URI `data:`, VietQR, địa chỉ, CLI và MCP server | `npm i vnlogos` |
-| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<AddressPicker>` | có sẵn trong `vnlogos` |
+| <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/react.svg" width="28" height="28" alt=""> | `vnlogos/react` | `<BrandTile>`, `<BankLogo>`, `<DishLogo>`, `<LineIcon>`, `<TechLogo>`, `<FlagIcon>`, `<AddressPicker>` | có sẵn trong `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/vue.svg" width="28" height="28" alt=""> | `vnlogos/vue` | Các component trên cho Vue 3 | có sẵn trong `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/svelte.svg" width="28" height="28" alt=""> | `vnlogos/svelte` | Các component trên cho Svelte 5 | có sẵn trong `vnlogos` |
 | <img src="https://cdn.jsdelivr.net/npm/vnlogos@0/logos/tech/swift.svg" width="28" height="28" alt=""> | [Swift Package](../usage.md#swift-and-android) | `VNLogos` cho SwiftUI: iOS 15, macOS 12, tvOS, watchOS, visionOS | Xcode › Add Package › repo này |
@@ -181,7 +182,7 @@ Id viết thường, không dấu (`phuc-long`, `bun-bo-hue`); ngân hàng dùng
 ## CDN và API
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.14.1/logos/banks/vcb.svg" height="24" alt="Vietcombank">
+<img src="https://cdn.jsdelivr.net/npm/vnlogos@0.15.0/logos/banks/vcb.svg" height="24" alt="Vietcombank">
 ```
 
 Mọi file đều có trên jsDelivr, ghim theo phiên bản, và toàn bộ dữ liệu nằm ở `…/dist/meta.json`. HTTP API trên vnlogos.com mở cho mọi origin và không cần key:
@@ -202,7 +203,7 @@ Rất hoan nghênh bạn thêm ngân hàng, thương hiệu mới hoặc gửi f
 
 ## Ủng hộ
 
-vnlogos miễn phí. Gói cài đặt không có quảng cáo hay theo dõi; website có thẻ tài trợ và đôi khi có một banner quảng cáo. Mọi line icon và món ăn đều được vẽ tay; tiền ủng hộ dùng để vẽ thêm hình, thêm logo và có thời gian giữ dữ liệu luôn đúng. Các cách ủng hộ, và cả những cách giúp không tốn tiền (thả sao, chia sẻ, gửi yêu cầu logo), đều có ở [vnlogos.com/sponsor](https://vnlogos.com/vi/sponsor/).
+vnlogos miễn phí. Gói cài đặt không có quảng cáo hay theo dõi; website có thẻ tài trợ và đôi khi có một banner quảng cáo. Line icon và món ăn được vẽ bằng AI; tiền ủng hộ dùng để vẽ thêm hình, thêm logo và có thời gian giữ dữ liệu luôn đúng. Các cách ủng hộ, và cả những cách giúp không tốn tiền (thả sao, chia sẻ, gửi yêu cầu logo), đều có ở [vnlogos.com/sponsor](https://vnlogos.com/vi/sponsor/).
 
 <a href="https://vnlogos.com/vi/sponsor/"><img src="https://vnlogos.com/api/sponsors.svg?v=2" alt="Nhà tài trợ vnlogos"></a>
 

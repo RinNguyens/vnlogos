@@ -1,4 +1,4 @@
-// Every logo and icon page (/logo/<id>/ for brands, banks and dishes, /tech/<id>/, /icons/<id>/)
+// Every logo and icon page (/logo/<id>/ for brands, banks and dishes, /tech/<id>/, /flags/<code>/, /icons/<id>/)
 // in one layout, set in the same 1104px column as the home page (`lgp` on <main>: styles.css brings
 // the header and footer in to it). DetailShell puts a breadcrumb, the name and a line about the file
 // on top, then two columns: on the left the preview (Stage: a white card on a tray, the art on a
@@ -16,10 +16,10 @@ import { CAP, DOTTED, DROP_MS, FOCUS, INK_BUTTON, TRAY_BUTTON, TRAY_CHIP, TRAY_S
 import { BgDots, Canvas, Seg, siteLabel, type Bg } from "@/components/logo/parts"
 import { TERM_ACTION, Terminal } from "@/components/logo/terminal"
 import { RUN } from "@/components/site/code"
-import { LogoArt, entryHref, type Entry } from "@/components/site/logo-card"
+import { LogoArt, entryHref, entryName, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
 import { count, downloadClick, fileHref } from "@/lib/actions"
-import { useT } from "@/lib/i18n"
+import { useLang, useT } from "@/lib/i18n"
 import { cn } from "@/lib/utils"
 
 export { HowToUse, type UsePane } from "@/components/logo/how-to-use"
@@ -345,11 +345,12 @@ function FileRow({ id, files, extra }: { id: string; files: { label: string; src
 
 /** A small tile for a logo nearby: its art and name on a tray, grey until the pointer is on it. */
 export function NearTile({ entry }: { entry: Entry; i?: number }) {
+  const name = entryName(useLang(), entry)
   return (
-    <SiteLink to={entryHref(entry)} title={entry.e.name}
+    <SiteLink to={entryHref(entry)} title={name}
       className={cn("lgn group flex flex-col items-center gap-3 rounded-[22px] bg-muted px-2 pt-[22px] pb-4 text-center transition-[scale] active:scale-[.97] motion-reduce:transition-none motion-reduce:active:scale-100", FOCUS)}>
       <span className="lgn-art"><LogoArt entry={entry} /></span>
-      <span className="line-clamp-2 text-[13px] leading-[18px] font-semibold">{entry.e.name}</span>
+      <span className="line-clamp-2 text-[13px] leading-[18px] font-semibold">{name}</span>
     </SiteLink>
   )
 }

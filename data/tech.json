@@ -3852,6 +3852,7 @@
       "files": {
         "icon": "tech/bitwarden.svg",
         "mono": "tech/bitwarden-mono.svg",
+        "dark": "tech/bitwarden-dark.svg",
         "round": "tech/bitwarden-round.svg"
       }
     },
@@ -7934,6 +7935,7 @@
       "files": {
         "icon": "tech/discord.svg",
         "mono": "tech/discord-mono.svg",
+        "dark": "tech/discord-dark.svg",
         "round": "tech/discord-round.svg"
       }
     },
@@ -9671,6 +9673,7 @@
       "files": {
         "icon": "tech/firebase.svg",
         "mono": "tech/firebase-mono.svg",
+        "dark": "tech/firebase-dark.svg",
         "round": "tech/firebase-round.svg"
       }
     },
@@ -10227,6 +10230,7 @@
       "files": {
         "icon": "tech/framer.svg",
         "mono": "tech/framer-mono.svg",
+        "dark": "tech/framer-dark.svg",
         "round": "tech/framer-round.svg"
       }
     },
@@ -10604,6 +10608,7 @@
       "files": {
         "icon": "tech/git.svg",
         "mono": "tech/git-mono.svg",
+        "dark": "tech/git-dark.svg",
         "round": "tech/git-round.svg"
       }
     },
@@ -10751,6 +10756,7 @@
       "files": {
         "icon": "tech/gitlab.svg",
         "mono": "tech/gitlab-mono.svg",
+        "dark": "tech/gitlab-dark.svg",
         "round": "tech/gitlab-round.svg"
       }
     },
@@ -24916,6 +24922,7 @@
       "files": {
         "icon": "tech/shopify.svg",
         "mono": "tech/shopify-mono.svg",
+        "dark": "tech/shopify-dark.svg",
         "round": "tech/shopify-round.svg"
       }
     },
@@ -26894,6 +26901,7 @@
       "files": {
         "icon": "tech/swift.svg",
         "mono": "tech/swift-mono.svg",
+        "dark": "tech/swift-dark.svg",
         "round": "tech/swift-round.svg"
       }
     },
@@ -31220,6 +31228,24 @@
       "files": {
         "icon": "tech/zilliqa.svg",
         "round": "tech/zilliqa-round.svg"
+      }
+    },
+    {
+      "id": "zipline",
+      "name": "Zipline",
+      "aliases": [
+        "Zipline CI"
+      ],
+      "categories": [
+        "devops"
+      ],
+      "hex": "#0A0A0C",
+      "website": "https://zipline.fast/",
+      "guidelines": null,
+      "files": {
+        "icon": "tech/zipline.svg",
+        "mono": "tech/zipline-mono.svg",
+        "round": "tech/zipline-round.svg"
       }
     },
     {

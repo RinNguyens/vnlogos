@@ -29,7 +29,7 @@ import { drawingKey } from "../bin/component.js";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "data/changes.json");
 const git = (...a) => execFileSync("git", a, { cwd: root, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] });
-const KINDS = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech" };
+const KINDS = { banks: "bank", brands: "brand", dishes: "dish", lines: "line", tech: "tech", flags: "flag" };
 const SUFFIX = { brand: ["-wordmark"], bank: ["-mono", "-round"], dish: ["-seal"], tech: ["-mono", "-dark", "-round"] };
 const { _note, ...REENCODED } = (() => { try { return JSON.parse(readFileSync(join(root, "data/reencoded.json"), "utf8")); } catch { return {}; } })();
 /** Where a file ends up after every re-encoding, by its 12-digit hash. */
@@ -81,6 +81,8 @@ export function readHistory() {
 }
 
 function idOf(kind, base, ids, file) {
+  // A flag's files are named by its code, its id has "flag-" in front.
+  if (kind === "flag") return `flag-${base.replace(/-(?:square|round)$/, "")}`;
   if (kind === "tech") for (const e of ids.values()) if (Object.values(e.files || {}).includes(file)) return e.id;
   if (ids.has(base)) return base;
   for (const s of SUFFIX[kind] || []) if (base.endsWith(s) && ids.has(base.slice(0, -s.length))) return base.slice(0, -s.length);

@@ -10,6 +10,18 @@ import { duo, longDate, type DictLang, type Lang } from "@/lib/i18n"
 
 export const OFFER = offer
 
+export type Price = { vnd: number; usd: number }
+
+/**
+ * A price in the reader's money: đồng in Vietnamese, US dollars in every other language. Both are set in
+ * sponsor-offer.json and both are what is charged (VietQR takes đồng, Polar dollars), so no exchange rate.
+ */
+export function priceIn(lang: Lang, p: Price) {
+  if (lang === "vi") return `${String(p.vnd).replace(/\B(?=(\d{3})+(?!\d))/g, ".")} ₫`
+  const n = Number.isInteger(p.usd) ? String(p.usd) : p.usd.toFixed(2)
+  return lang === "fr" ? `${n.replace(".", ",")}\u00a0$` : `$${n}`
+}
+
 type Settings = {
   /** Where sponsor-card bookings go: an email address. Empty opens a pre-filled GitHub issue. */
   contact: string
@@ -24,8 +36,11 @@ type Settings = {
   github: string
   /** VietQR from the bank app, under web/public/, with its size in pixels. Published as is. */
   qr: { src: string; width: number; height: number; bank: string; amounts: { vnd: number; en: string; vi: string }[] } | null
-  /** Numbers from the stats page and the dates they cover. Updated by hand. */
-  audience: { en: string; vi: string; days: number; views: number; vn: number; acted: number }
+  /**
+   * Numbers from /api/open.json (views, and copies and downloads against them, in percent) with the
+   * days they cover, and how many countries /api/countries lists since launch. Updated by hand.
+   */
+  audience: { from: string; to: string; days: number; views: number; countries: number; acted: number }
   /**
    * The cards set up by hand (web/src/content/sponsors.json), shown from `from` to `to` (inclusive,
    * YYYY-MM-DD) next to the ones bought on the site. Logo under web/public/.
@@ -75,12 +90,12 @@ export const SPONSOR: Settings = {
     ],
   },
   audience: {
-    en: "29 November – 4 December 2026, the first six days after launch",
-    vi: "29/11–4/12/2026, sáu ngày đầu sau khi ra mắt",
-    days: 6,
-    views: 7667,
-    vn: 94,
-    acted: 8,
+    from: "2026-11-30",
+    to: "2026-12-29",
+    days: 30,
+    views: 24849,
+    countries: 75,
+    acted: 7,
   },
   // The cards set up by hand live in sponsors.json, so the Worker's README picture (/api/sponsors.svg)
   // shows them too. One entry: { "id": "acme", "name": "Acme", "kind": "paid", "url": "https://acme.dev",

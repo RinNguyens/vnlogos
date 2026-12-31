@@ -4553,7 +4553,7 @@
       "name": "bitwarden",
       "type": "registry:component",
       "title": "Bitwarden logo",
-      "description": "Bitwarden (auth & security) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Bitwarden (auth & security) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/bitwarden.tsx",
@@ -10757,7 +10757,7 @@
       "name": "discord",
       "type": "registry:component",
       "title": "Discord logo",
-      "description": "Discord (communication, social) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Discord (communication, social) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/discord.tsx",
@@ -12941,7 +12941,7 @@
       "name": "firebase",
       "type": "registry:component",
       "title": "Firebase logo",
-      "description": "Firebase (databases, cloud & hosting) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Firebase (databases, cloud & hosting) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/firebase.tsx",
@@ -13029,6 +13029,3162 @@
       "files": [
         {
           "path": "registry/fivetran.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ad",
+      "type": "registry:component",
+      "title": "Andorra flag",
+      "description": "The Andorra flag (AD, AND) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ad.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ae",
+      "type": "registry:component",
+      "title": "United Arab Emirates flag",
+      "description": "The United Arab Emirates flag (AE, ARE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ae.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-af",
+      "type": "registry:component",
+      "title": "Afghanistan flag",
+      "description": "The Afghanistan flag (AF, AFG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-af.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ag",
+      "type": "registry:component",
+      "title": "Antigua and Barbuda flag",
+      "description": "The Antigua and Barbuda flag (AG, ATG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ag.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ai",
+      "type": "registry:component",
+      "title": "Anguilla flag",
+      "description": "The Anguilla flag (AI, AIA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ai.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-al",
+      "type": "registry:component",
+      "title": "Albania flag",
+      "description": "The Albania flag (AL, ALB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-al.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-am",
+      "type": "registry:component",
+      "title": "Armenia flag",
+      "description": "The Armenia flag (AM, ARM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-am.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ao",
+      "type": "registry:component",
+      "title": "Angola flag",
+      "description": "The Angola flag (AO, AGO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ao.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-aq",
+      "type": "registry:component",
+      "title": "Antarctica flag",
+      "description": "The Antarctica flag (AQ, ATA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-aq.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ar",
+      "type": "registry:component",
+      "title": "Argentina flag",
+      "description": "The Argentina flag (AR, ARG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-as",
+      "type": "registry:component",
+      "title": "American Samoa flag",
+      "description": "The American Samoa flag (AS, ASM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-as.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-at",
+      "type": "registry:component",
+      "title": "Austria flag",
+      "description": "The Austria flag (AT, AUT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-at.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-au",
+      "type": "registry:component",
+      "title": "Australia flag",
+      "description": "The Australia flag (AU, AUS) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-au.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-aw",
+      "type": "registry:component",
+      "title": "Aruba flag",
+      "description": "The Aruba flag (AW, ABW) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-aw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ax",
+      "type": "registry:component",
+      "title": "Åland Islands flag",
+      "description": "The Åland Islands flag (AX, ALA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ax.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-az",
+      "type": "registry:component",
+      "title": "Azerbaijan flag",
+      "description": "The Azerbaijan flag (AZ, AZE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-az.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ba",
+      "type": "registry:component",
+      "title": "Bosnia and Herzegovina flag",
+      "description": "The Bosnia and Herzegovina flag (BA, BIH) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ba.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bb",
+      "type": "registry:component",
+      "title": "Barbados flag",
+      "description": "The Barbados flag (BB, BRB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bd",
+      "type": "registry:component",
+      "title": "Bangladesh flag",
+      "description": "The Bangladesh flag (BD, BGD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bd.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-be",
+      "type": "registry:component",
+      "title": "Belgium flag",
+      "description": "The Belgium flag (BE, BEL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-be.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bf",
+      "type": "registry:component",
+      "title": "Burkina Faso flag",
+      "description": "The Burkina Faso flag (BF, BFA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bg",
+      "type": "registry:component",
+      "title": "Bulgaria flag",
+      "description": "The Bulgaria flag (BG, BGR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bh",
+      "type": "registry:component",
+      "title": "Bahrain flag",
+      "description": "The Bahrain flag (BH, BHR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bi",
+      "type": "registry:component",
+      "title": "Burundi flag",
+      "description": "The Burundi flag (BI, BDI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bj",
+      "type": "registry:component",
+      "title": "Benin flag",
+      "description": "The Benin flag (BJ, BEN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bj.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bl",
+      "type": "registry:component",
+      "title": "St. Barthélemy flag",
+      "description": "The St. Barthélemy flag (BL, BLM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bm",
+      "type": "registry:component",
+      "title": "Bermuda flag",
+      "description": "The Bermuda flag (BM, BMU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bn",
+      "type": "registry:component",
+      "title": "Brunei flag",
+      "description": "The Brunei flag (BN, BRN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bo",
+      "type": "registry:component",
+      "title": "Bolivia flag",
+      "description": "The Bolivia flag (BO, BOL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bq",
+      "type": "registry:component",
+      "title": "Caribbean Netherlands flag",
+      "description": "The Caribbean Netherlands flag (BQ, BES) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bq.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-br",
+      "type": "registry:component",
+      "title": "Brazil flag",
+      "description": "The Brazil flag (BR, BRA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-br.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bs",
+      "type": "registry:component",
+      "title": "Bahamas flag",
+      "description": "The Bahamas flag (BS, BHS) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bt",
+      "type": "registry:component",
+      "title": "Bhutan flag",
+      "description": "The Bhutan flag (BT, BTN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bv",
+      "type": "registry:component",
+      "title": "Bouvet Island flag",
+      "description": "The Bouvet Island flag (BV, BVT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bv.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bw",
+      "type": "registry:component",
+      "title": "Botswana flag",
+      "description": "The Botswana flag (BW, BWA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-by",
+      "type": "registry:component",
+      "title": "Belarus flag",
+      "description": "The Belarus flag (BY, BLR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-by.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-bz",
+      "type": "registry:component",
+      "title": "Belize flag",
+      "description": "The Belize flag (BZ, BLZ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-bz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ca",
+      "type": "registry:component",
+      "title": "Canada flag",
+      "description": "The Canada flag (CA, CAN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ca.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cc",
+      "type": "registry:component",
+      "title": "Cocos (Keeling) Islands flag",
+      "description": "The Cocos (Keeling) Islands flag (CC, CCK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cd",
+      "type": "registry:component",
+      "title": "Congo - Kinshasa flag",
+      "description": "The Congo - Kinshasa flag (CD, COD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cd.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cf",
+      "type": "registry:component",
+      "title": "Central African Republic flag",
+      "description": "The Central African Republic flag (CF, CAF) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cg",
+      "type": "registry:component",
+      "title": "Congo - Brazzaville flag",
+      "description": "The Congo - Brazzaville flag (CG, COG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ch",
+      "type": "registry:component",
+      "title": "Switzerland flag",
+      "description": "The Switzerland flag (CH, CHE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ch.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ci",
+      "type": "registry:component",
+      "title": "Côte d’Ivoire flag",
+      "description": "The Côte d’Ivoire flag (CI, CIV) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ci.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ck",
+      "type": "registry:component",
+      "title": "Cook Islands flag",
+      "description": "The Cook Islands flag (CK, COK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ck.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cl",
+      "type": "registry:component",
+      "title": "Chile flag",
+      "description": "The Chile flag (CL, CHL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cm",
+      "type": "registry:component",
+      "title": "Cameroon flag",
+      "description": "The Cameroon flag (CM, CMR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cn",
+      "type": "registry:component",
+      "title": "China flag",
+      "description": "The China flag (CN, CHN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-co",
+      "type": "registry:component",
+      "title": "Colombia flag",
+      "description": "The Colombia flag (CO, COL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-co.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cr",
+      "type": "registry:component",
+      "title": "Costa Rica flag",
+      "description": "The Costa Rica flag (CR, CRI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cu",
+      "type": "registry:component",
+      "title": "Cuba flag",
+      "description": "The Cuba flag (CU, CUB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cv",
+      "type": "registry:component",
+      "title": "Cape Verde flag",
+      "description": "The Cape Verde flag (CV, CPV) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cv.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cw",
+      "type": "registry:component",
+      "title": "Curaçao flag",
+      "description": "The Curaçao flag (CW, CUW) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cx",
+      "type": "registry:component",
+      "title": "Christmas Island flag",
+      "description": "The Christmas Island flag (CX, CXR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cx.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cy",
+      "type": "registry:component",
+      "title": "Cyprus flag",
+      "description": "The Cyprus flag (CY, CYP) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-cz",
+      "type": "registry:component",
+      "title": "Czechia flag",
+      "description": "The Czechia flag (CZ, CZE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-cz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-de",
+      "type": "registry:component",
+      "title": "Germany flag",
+      "description": "The Germany flag (DE, DEU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-de.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-dj",
+      "type": "registry:component",
+      "title": "Djibouti flag",
+      "description": "The Djibouti flag (DJ, DJI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-dj.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-dk",
+      "type": "registry:component",
+      "title": "Denmark flag",
+      "description": "The Denmark flag (DK, DNK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-dk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-dm",
+      "type": "registry:component",
+      "title": "Dominica flag",
+      "description": "The Dominica flag (DM, DMA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-dm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-do",
+      "type": "registry:component",
+      "title": "Dominican Republic flag",
+      "description": "The Dominican Republic flag (DO, DOM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-do.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-dz",
+      "type": "registry:component",
+      "title": "Algeria flag",
+      "description": "The Algeria flag (DZ, DZA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-dz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ec",
+      "type": "registry:component",
+      "title": "Ecuador flag",
+      "description": "The Ecuador flag (EC, ECU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ec.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ee",
+      "type": "registry:component",
+      "title": "Estonia flag",
+      "description": "The Estonia flag (EE, EST) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ee.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-eg",
+      "type": "registry:component",
+      "title": "Egypt flag",
+      "description": "The Egypt flag (EG, EGY) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-eg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-eh",
+      "type": "registry:component",
+      "title": "Western Sahara flag",
+      "description": "The Western Sahara flag (EH, ESH) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-eh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-er",
+      "type": "registry:component",
+      "title": "Eritrea flag",
+      "description": "The Eritrea flag (ER, ERI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-er.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-es",
+      "type": "registry:component",
+      "title": "Spain flag",
+      "description": "The Spain flag (ES, ESP) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-es.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-es-cn",
+      "type": "registry:component",
+      "title": "Canary Islands flag",
+      "description": "The Canary Islands flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-es-cn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-es-ct",
+      "type": "registry:component",
+      "title": "Catalonia flag",
+      "description": "The Catalonia flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-es-ct.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-es-ga",
+      "type": "registry:component",
+      "title": "Galicia flag",
+      "description": "The Galicia flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-es-ga.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-es-ib",
+      "type": "registry:component",
+      "title": "Balearic Islands flag",
+      "description": "The Balearic Islands flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-es-ib.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-es-pv",
+      "type": "registry:component",
+      "title": "Basque Country flag",
+      "description": "The Basque Country flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-es-pv.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-es-vc",
+      "type": "registry:component",
+      "title": "Valencian Community flag",
+      "description": "The Valencian Community flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-es-vc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-et",
+      "type": "registry:component",
+      "title": "Ethiopia flag",
+      "description": "The Ethiopia flag (ET, ETH) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-et.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-eu",
+      "type": "registry:component",
+      "title": "European Union flag",
+      "description": "The European Union flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-eu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-fi",
+      "type": "registry:component",
+      "title": "Finland flag",
+      "description": "The Finland flag (FI, FIN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-fi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-fj",
+      "type": "registry:component",
+      "title": "Fiji flag",
+      "description": "The Fiji flag (FJ, FJI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-fj.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-fk",
+      "type": "registry:component",
+      "title": "Falkland Islands flag",
+      "description": "The Falkland Islands flag (FK, FLK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-fk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-fm",
+      "type": "registry:component",
+      "title": "Micronesia flag",
+      "description": "The Micronesia flag (FM, FSM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-fm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-fo",
+      "type": "registry:component",
+      "title": "Faroe Islands flag",
+      "description": "The Faroe Islands flag (FO, FRO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-fo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-fr",
+      "type": "registry:component",
+      "title": "France flag",
+      "description": "The France flag (FR, FRA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-fr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-fr-cor",
+      "type": "registry:component",
+      "title": "Corsica flag",
+      "description": "The Corsica flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-fr-cor.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ga",
+      "type": "registry:component",
+      "title": "Gabon flag",
+      "description": "The Gabon flag (GA, GAB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ga.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gb",
+      "type": "registry:component",
+      "title": "United Kingdom flag",
+      "description": "The United Kingdom flag (GB, GBR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gb-eng",
+      "type": "registry:component",
+      "title": "England flag",
+      "description": "The England flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gb-eng.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gb-sct",
+      "type": "registry:component",
+      "title": "Scotland flag",
+      "description": "The Scotland flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gb-sct.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gb-wls",
+      "type": "registry:component",
+      "title": "Wales flag",
+      "description": "The Wales flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gb-wls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gd",
+      "type": "registry:component",
+      "title": "Grenada flag",
+      "description": "The Grenada flag (GD, GRD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gd.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ge",
+      "type": "registry:component",
+      "title": "Georgia flag",
+      "description": "The Georgia flag (GE, GEO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ge.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gf",
+      "type": "registry:component",
+      "title": "French Guiana flag",
+      "description": "The French Guiana flag (GF, GUF) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gg",
+      "type": "registry:component",
+      "title": "Guernsey flag",
+      "description": "The Guernsey flag (GG, GGY) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gh",
+      "type": "registry:component",
+      "title": "Ghana flag",
+      "description": "The Ghana flag (GH, GHA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gi",
+      "type": "registry:component",
+      "title": "Gibraltar flag",
+      "description": "The Gibraltar flag (GI, GIB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gl",
+      "type": "registry:component",
+      "title": "Greenland flag",
+      "description": "The Greenland flag (GL, GRL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gm",
+      "type": "registry:component",
+      "title": "Gambia flag",
+      "description": "The Gambia flag (GM, GMB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gn",
+      "type": "registry:component",
+      "title": "Guinea flag",
+      "description": "The Guinea flag (GN, GIN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gp",
+      "type": "registry:component",
+      "title": "Guadeloupe flag",
+      "description": "The Guadeloupe flag (GP, GLP) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gp.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gq",
+      "type": "registry:component",
+      "title": "Equatorial Guinea flag",
+      "description": "The Equatorial Guinea flag (GQ, GNQ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gq.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gr",
+      "type": "registry:component",
+      "title": "Greece flag",
+      "description": "The Greece flag (GR, GRC) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gs",
+      "type": "registry:component",
+      "title": "South Georgia and South Sandwich Islands flag",
+      "description": "The South Georgia and South Sandwich Islands flag (GS, SGS) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gt",
+      "type": "registry:component",
+      "title": "Guatemala flag",
+      "description": "The Guatemala flag (GT, GTM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gu",
+      "type": "registry:component",
+      "title": "Guam flag",
+      "description": "The Guam flag (GU, GUM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gw",
+      "type": "registry:component",
+      "title": "Guinea-Bissau flag",
+      "description": "The Guinea-Bissau flag (GW, GNB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-gy",
+      "type": "registry:component",
+      "title": "Guyana flag",
+      "description": "The Guyana flag (GY, GUY) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-gy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-hk",
+      "type": "registry:component",
+      "title": "Hong Kong flag",
+      "description": "The Hong Kong flag (HK, HKG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-hk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-hm",
+      "type": "registry:component",
+      "title": "Heard and McDonald Islands flag",
+      "description": "The Heard and McDonald Islands flag (HM, HMD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-hm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-hn",
+      "type": "registry:component",
+      "title": "Honduras flag",
+      "description": "The Honduras flag (HN, HND) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-hn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-hr",
+      "type": "registry:component",
+      "title": "Croatia flag",
+      "description": "The Croatia flag (HR, HRV) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-hr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ht",
+      "type": "registry:component",
+      "title": "Haiti flag",
+      "description": "The Haiti flag (HT, HTI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ht.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-hu",
+      "type": "registry:component",
+      "title": "Hungary flag",
+      "description": "The Hungary flag (HU, HUN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-hu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-id",
+      "type": "registry:component",
+      "title": "Indonesia flag",
+      "description": "The Indonesia flag (ID, IDN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-id.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ie",
+      "type": "registry:component",
+      "title": "Ireland flag",
+      "description": "The Ireland flag (IE, IRL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ie.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-il",
+      "type": "registry:component",
+      "title": "Israel flag",
+      "description": "The Israel flag (IL, ISR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-il.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-im",
+      "type": "registry:component",
+      "title": "Isle of Man flag",
+      "description": "The Isle of Man flag (IM, IMN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-im.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-in",
+      "type": "registry:component",
+      "title": "India flag",
+      "description": "The India flag (IN, IND) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-in.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-io",
+      "type": "registry:component",
+      "title": "British Indian Ocean Territory flag",
+      "description": "The British Indian Ocean Territory flag (IO, IOT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-io.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-iq",
+      "type": "registry:component",
+      "title": "Iraq flag",
+      "description": "The Iraq flag (IQ, IRQ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-iq.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ir",
+      "type": "registry:component",
+      "title": "Iran flag",
+      "description": "The Iran flag (IR, IRN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ir.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-is",
+      "type": "registry:component",
+      "title": "Iceland flag",
+      "description": "The Iceland flag (IS, ISL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-is.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-it",
+      "type": "registry:component",
+      "title": "Italy flag",
+      "description": "The Italy flag (IT, ITA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-it.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-je",
+      "type": "registry:component",
+      "title": "Jersey flag",
+      "description": "The Jersey flag (JE, JEY) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-je.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-jm",
+      "type": "registry:component",
+      "title": "Jamaica flag",
+      "description": "The Jamaica flag (JM, JAM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-jm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-jo",
+      "type": "registry:component",
+      "title": "Jordan flag",
+      "description": "The Jordan flag (JO, JOR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-jo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-jp",
+      "type": "registry:component",
+      "title": "Japan flag",
+      "description": "The Japan flag (JP, JPN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-jp.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ke",
+      "type": "registry:component",
+      "title": "Kenya flag",
+      "description": "The Kenya flag (KE, KEN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ke.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-kg",
+      "type": "registry:component",
+      "title": "Kyrgyzstan flag",
+      "description": "The Kyrgyzstan flag (KG, KGZ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-kg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-kh",
+      "type": "registry:component",
+      "title": "Cambodia flag",
+      "description": "The Cambodia flag (KH, KHM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-kh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ki",
+      "type": "registry:component",
+      "title": "Kiribati flag",
+      "description": "The Kiribati flag (KI, KIR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ki.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-km",
+      "type": "registry:component",
+      "title": "Comoros flag",
+      "description": "The Comoros flag (KM, COM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-km.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-kn",
+      "type": "registry:component",
+      "title": "St. Kitts and Nevis flag",
+      "description": "The St. Kitts and Nevis flag (KN, KNA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-kn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-kp",
+      "type": "registry:component",
+      "title": "North Korea flag",
+      "description": "The North Korea flag (KP, PRK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-kp.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-kr",
+      "type": "registry:component",
+      "title": "South Korea flag",
+      "description": "The South Korea flag (KR, KOR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-kr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-kw",
+      "type": "registry:component",
+      "title": "Kuwait flag",
+      "description": "The Kuwait flag (KW, KWT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-kw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ky",
+      "type": "registry:component",
+      "title": "Cayman Islands flag",
+      "description": "The Cayman Islands flag (KY, CYM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ky.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-kz",
+      "type": "registry:component",
+      "title": "Kazakhstan flag",
+      "description": "The Kazakhstan flag (KZ, KAZ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-kz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-la",
+      "type": "registry:component",
+      "title": "Laos flag",
+      "description": "The Laos flag (LA, LAO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-la.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-lb",
+      "type": "registry:component",
+      "title": "Lebanon flag",
+      "description": "The Lebanon flag (LB, LBN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-lb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-lc",
+      "type": "registry:component",
+      "title": "St. Lucia flag",
+      "description": "The St. Lucia flag (LC, LCA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-lc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-li",
+      "type": "registry:component",
+      "title": "Liechtenstein flag",
+      "description": "The Liechtenstein flag (LI, LIE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-li.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-lk",
+      "type": "registry:component",
+      "title": "Sri Lanka flag",
+      "description": "The Sri Lanka flag (LK, LKA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-lk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-lr",
+      "type": "registry:component",
+      "title": "Liberia flag",
+      "description": "The Liberia flag (LR, LBR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-lr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ls",
+      "type": "registry:component",
+      "title": "Lesotho flag",
+      "description": "The Lesotho flag (LS, LSO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ls.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-lt",
+      "type": "registry:component",
+      "title": "Lithuania flag",
+      "description": "The Lithuania flag (LT, LTU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-lt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-lu",
+      "type": "registry:component",
+      "title": "Luxembourg flag",
+      "description": "The Luxembourg flag (LU, LUX) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-lu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-lv",
+      "type": "registry:component",
+      "title": "Latvia flag",
+      "description": "The Latvia flag (LV, LVA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-lv.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ly",
+      "type": "registry:component",
+      "title": "Libya flag",
+      "description": "The Libya flag (LY, LBY) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ly.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ma",
+      "type": "registry:component",
+      "title": "Morocco flag",
+      "description": "The Morocco flag (MA, MAR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ma.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mc",
+      "type": "registry:component",
+      "title": "Monaco flag",
+      "description": "The Monaco flag (MC, MCO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-md",
+      "type": "registry:component",
+      "title": "Moldova flag",
+      "description": "The Moldova flag (MD, MDA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-md.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-me",
+      "type": "registry:component",
+      "title": "Montenegro flag",
+      "description": "The Montenegro flag (ME, MNE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-me.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mf",
+      "type": "registry:component",
+      "title": "St. Martin flag",
+      "description": "The St. Martin flag (MF, MAF) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mg",
+      "type": "registry:component",
+      "title": "Madagascar flag",
+      "description": "The Madagascar flag (MG, MDG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mh",
+      "type": "registry:component",
+      "title": "Marshall Islands flag",
+      "description": "The Marshall Islands flag (MH, MHL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mk",
+      "type": "registry:component",
+      "title": "North Macedonia flag",
+      "description": "The North Macedonia flag (MK, MKD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ml",
+      "type": "registry:component",
+      "title": "Mali flag",
+      "description": "The Mali flag (ML, MLI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ml.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mm",
+      "type": "registry:component",
+      "title": "Myanmar (Burma) flag",
+      "description": "The Myanmar (Burma) flag (MM, MMR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mn",
+      "type": "registry:component",
+      "title": "Mongolia flag",
+      "description": "The Mongolia flag (MN, MNG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mo",
+      "type": "registry:component",
+      "title": "Macao flag",
+      "description": "The Macao flag (MO, MAC) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mo.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mp",
+      "type": "registry:component",
+      "title": "Northern Mariana Islands flag",
+      "description": "The Northern Mariana Islands flag (MP, MNP) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mp.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mq",
+      "type": "registry:component",
+      "title": "Martinique flag",
+      "description": "The Martinique flag (MQ, MTQ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mq.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mr",
+      "type": "registry:component",
+      "title": "Mauritania flag",
+      "description": "The Mauritania flag (MR, MRT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ms",
+      "type": "registry:component",
+      "title": "Montserrat flag",
+      "description": "The Montserrat flag (MS, MSR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ms.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mt",
+      "type": "registry:component",
+      "title": "Malta flag",
+      "description": "The Malta flag (MT, MLT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mu",
+      "type": "registry:component",
+      "title": "Mauritius flag",
+      "description": "The Mauritius flag (MU, MUS) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mv",
+      "type": "registry:component",
+      "title": "Maldives flag",
+      "description": "The Maldives flag (MV, MDV) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mv.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mw",
+      "type": "registry:component",
+      "title": "Malawi flag",
+      "description": "The Malawi flag (MW, MWI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mx",
+      "type": "registry:component",
+      "title": "Mexico flag",
+      "description": "The Mexico flag (MX, MEX) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mx.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-my",
+      "type": "registry:component",
+      "title": "Malaysia flag",
+      "description": "The Malaysia flag (MY, MYS) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-my.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-mz",
+      "type": "registry:component",
+      "title": "Mozambique flag",
+      "description": "The Mozambique flag (MZ, MOZ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-mz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-na",
+      "type": "registry:component",
+      "title": "Namibia flag",
+      "description": "The Namibia flag (NA, NAM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-na.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-nc",
+      "type": "registry:component",
+      "title": "New Caledonia flag",
+      "description": "The New Caledonia flag (NC, NCL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-nc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ne",
+      "type": "registry:component",
+      "title": "Niger flag",
+      "description": "The Niger flag (NE, NER) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ne.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-nf",
+      "type": "registry:component",
+      "title": "Norfolk Island flag",
+      "description": "The Norfolk Island flag (NF, NFK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-nf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ng",
+      "type": "registry:component",
+      "title": "Nigeria flag",
+      "description": "The Nigeria flag (NG, NGA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ng.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ni",
+      "type": "registry:component",
+      "title": "Nicaragua flag",
+      "description": "The Nicaragua flag (NI, NIC) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ni.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-nl",
+      "type": "registry:component",
+      "title": "Netherlands flag",
+      "description": "The Netherlands flag (NL, NLD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-nl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-no",
+      "type": "registry:component",
+      "title": "Norway flag",
+      "description": "The Norway flag (NO, NOR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-no.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-np",
+      "type": "registry:component",
+      "title": "Nepal flag",
+      "description": "The Nepal flag (NP, NPL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-np.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-nr",
+      "type": "registry:component",
+      "title": "Nauru flag",
+      "description": "The Nauru flag (NR, NRU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-nr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-nu",
+      "type": "registry:component",
+      "title": "Niue flag",
+      "description": "The Niue flag (NU, NIU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-nu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-nz",
+      "type": "registry:component",
+      "title": "New Zealand flag",
+      "description": "The New Zealand flag (NZ, NZL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-nz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-occitania",
+      "type": "registry:component",
+      "title": "Occitania flag",
+      "description": "The Occitania flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-occitania.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-om",
+      "type": "registry:component",
+      "title": "Oman flag",
+      "description": "The Oman flag (OM, OMN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-om.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pa",
+      "type": "registry:component",
+      "title": "Panama flag",
+      "description": "The Panama flag (PA, PAN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pa.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pe",
+      "type": "registry:component",
+      "title": "Peru flag",
+      "description": "The Peru flag (PE, PER) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pe.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pf",
+      "type": "registry:component",
+      "title": "French Polynesia flag",
+      "description": "The French Polynesia flag (PF, PYF) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pg",
+      "type": "registry:component",
+      "title": "Papua New Guinea flag",
+      "description": "The Papua New Guinea flag (PG, PNG) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ph",
+      "type": "registry:component",
+      "title": "Philippines flag",
+      "description": "The Philippines flag (PH, PHL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ph.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pk",
+      "type": "registry:component",
+      "title": "Pakistan flag",
+      "description": "The Pakistan flag (PK, PAK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pl",
+      "type": "registry:component",
+      "title": "Poland flag",
+      "description": "The Poland flag (PL, POL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pm",
+      "type": "registry:component",
+      "title": "St. Pierre and Miquelon flag",
+      "description": "The St. Pierre and Miquelon flag (PM, SPM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pn",
+      "type": "registry:component",
+      "title": "Pitcairn Islands flag",
+      "description": "The Pitcairn Islands flag (PN, PCN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pr",
+      "type": "registry:component",
+      "title": "Puerto Rico flag",
+      "description": "The Puerto Rico flag (PR, PRI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ps",
+      "type": "registry:component",
+      "title": "Palestinian Territories flag",
+      "description": "The Palestinian Territories flag (PS, PSE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pt",
+      "type": "registry:component",
+      "title": "Portugal flag",
+      "description": "The Portugal flag (PT, PRT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-pw",
+      "type": "registry:component",
+      "title": "Palau flag",
+      "description": "The Palau flag (PW, PLW) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-pw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-py",
+      "type": "registry:component",
+      "title": "Paraguay flag",
+      "description": "The Paraguay flag (PY, PRY) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-py.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-qa",
+      "type": "registry:component",
+      "title": "Qatar flag",
+      "description": "The Qatar flag (QA, QAT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-qa.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-re",
+      "type": "registry:component",
+      "title": "Réunion flag",
+      "description": "The Réunion flag (RE, REU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-re.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ro",
+      "type": "registry:component",
+      "title": "Romania flag",
+      "description": "The Romania flag (RO, ROU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ro.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-rs",
+      "type": "registry:component",
+      "title": "Serbia flag",
+      "description": "The Serbia flag (RS, SRB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-rs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ru",
+      "type": "registry:component",
+      "title": "Russia flag",
+      "description": "The Russia flag (RU, RUS) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ru.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-rw",
+      "type": "registry:component",
+      "title": "Rwanda flag",
+      "description": "The Rwanda flag (RW, RWA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-rw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sa",
+      "type": "registry:component",
+      "title": "Saudi Arabia flag",
+      "description": "The Saudi Arabia flag (SA, SAU) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sa.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sb",
+      "type": "registry:component",
+      "title": "Solomon Islands flag",
+      "description": "The Solomon Islands flag (SB, SLB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sb.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sc",
+      "type": "registry:component",
+      "title": "Seychelles flag",
+      "description": "The Seychelles flag (SC, SYC) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sd",
+      "type": "registry:component",
+      "title": "Sudan flag",
+      "description": "The Sudan flag (SD, SDN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sd.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-se",
+      "type": "registry:component",
+      "title": "Sweden flag",
+      "description": "The Sweden flag (SE, SWE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-se.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sg",
+      "type": "registry:component",
+      "title": "Singapore flag",
+      "description": "The Singapore flag (SG, SGP) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sh",
+      "type": "registry:component",
+      "title": "St. Helena flag",
+      "description": "The St. Helena flag (SH, SHN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sh.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-si",
+      "type": "registry:component",
+      "title": "Slovenia flag",
+      "description": "The Slovenia flag (SI, SVN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-si.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sj",
+      "type": "registry:component",
+      "title": "Svalbard and Jan Mayen flag",
+      "description": "The Svalbard and Jan Mayen flag (SJ, SJM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sj.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sk",
+      "type": "registry:component",
+      "title": "Slovakia flag",
+      "description": "The Slovakia flag (SK, SVK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sl",
+      "type": "registry:component",
+      "title": "Sierra Leone flag",
+      "description": "The Sierra Leone flag (SL, SLE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sm",
+      "type": "registry:component",
+      "title": "San Marino flag",
+      "description": "The San Marino flag (SM, SMR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sn",
+      "type": "registry:component",
+      "title": "Senegal flag",
+      "description": "The Senegal flag (SN, SEN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-so",
+      "type": "registry:component",
+      "title": "Somalia flag",
+      "description": "The Somalia flag (SO, SOM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-so.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sr",
+      "type": "registry:component",
+      "title": "Suriname flag",
+      "description": "The Suriname flag (SR, SUR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ss",
+      "type": "registry:component",
+      "title": "South Sudan flag",
+      "description": "The South Sudan flag (SS, SSD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ss.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-st",
+      "type": "registry:component",
+      "title": "São Tomé and Príncipe flag",
+      "description": "The São Tomé and Príncipe flag (ST, STP) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-st.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sv",
+      "type": "registry:component",
+      "title": "El Salvador flag",
+      "description": "The El Salvador flag (SV, SLV) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sv.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sx",
+      "type": "registry:component",
+      "title": "Sint Maarten flag",
+      "description": "The Sint Maarten flag (SX, SXM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sx.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sy",
+      "type": "registry:component",
+      "title": "Syria flag",
+      "description": "The Syria flag (SY, SYR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-sz",
+      "type": "registry:component",
+      "title": "Eswatini flag",
+      "description": "The Eswatini flag (SZ, SWZ) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-sz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tc",
+      "type": "registry:component",
+      "title": "Turks and Caicos Islands flag",
+      "description": "The Turks and Caicos Islands flag (TC, TCA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-td",
+      "type": "registry:component",
+      "title": "Chad flag",
+      "description": "The Chad flag (TD, TCD) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-td.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tf",
+      "type": "registry:component",
+      "title": "French Southern Territories flag",
+      "description": "The French Southern Territories flag (TF, ATF) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tg",
+      "type": "registry:component",
+      "title": "Togo flag",
+      "description": "The Togo flag (TG, TGO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-th",
+      "type": "registry:component",
+      "title": "Thailand flag",
+      "description": "The Thailand flag (TH, THA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-th.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tj",
+      "type": "registry:component",
+      "title": "Tajikistan flag",
+      "description": "The Tajikistan flag (TJ, TJK) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tj.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tk",
+      "type": "registry:component",
+      "title": "Tokelau flag",
+      "description": "The Tokelau flag (TK, TKL) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tl",
+      "type": "registry:component",
+      "title": "Timor-Leste flag",
+      "description": "The Timor-Leste flag (TL, TLS) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tl.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tm",
+      "type": "registry:component",
+      "title": "Turkmenistan flag",
+      "description": "The Turkmenistan flag (TM, TKM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tn",
+      "type": "registry:component",
+      "title": "Tunisia flag",
+      "description": "The Tunisia flag (TN, TUN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-to",
+      "type": "registry:component",
+      "title": "Tonga flag",
+      "description": "The Tonga flag (TO, TON) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-to.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tr",
+      "type": "registry:component",
+      "title": "Türkiye flag",
+      "description": "The Türkiye flag (TR, TUR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tr.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tt",
+      "type": "registry:component",
+      "title": "Trinidad and Tobago flag",
+      "description": "The Trinidad and Tobago flag (TT, TTO) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tv",
+      "type": "registry:component",
+      "title": "Tuvalu flag",
+      "description": "The Tuvalu flag (TV, TUV) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tv.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tw",
+      "type": "registry:component",
+      "title": "Taiwan flag",
+      "description": "The Taiwan flag (TW, TWN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tw.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-tz",
+      "type": "registry:component",
+      "title": "Tanzania flag",
+      "description": "The Tanzania flag (TZ, TZA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-tz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ua",
+      "type": "registry:component",
+      "title": "Ukraine flag",
+      "description": "The Ukraine flag (UA, UKR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ua.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ug",
+      "type": "registry:component",
+      "title": "Uganda flag",
+      "description": "The Uganda flag (UG, UGA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ug.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-um",
+      "type": "registry:component",
+      "title": "U.S. Outlying Islands flag",
+      "description": "The U.S. Outlying Islands flag (UM, UMI) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-um.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-un",
+      "type": "registry:component",
+      "title": "United Nations flag",
+      "description": "The United Nations flag as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-un.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-us",
+      "type": "registry:component",
+      "title": "United States flag",
+      "description": "The United States flag (US, USA) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-us.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-uy",
+      "type": "registry:component",
+      "title": "Uruguay flag",
+      "description": "The Uruguay flag (UY, URY) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-uy.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-uz",
+      "type": "registry:component",
+      "title": "Uzbekistan flag",
+      "description": "The Uzbekistan flag (UZ, UZB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-uz.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-va",
+      "type": "registry:component",
+      "title": "Vatican City flag",
+      "description": "The Vatican City flag (VA, VAT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-va.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-vc",
+      "type": "registry:component",
+      "title": "St. Vincent and Grenadines flag",
+      "description": "The St. Vincent and Grenadines flag (VC, VCT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-vc.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ve",
+      "type": "registry:component",
+      "title": "Venezuela flag",
+      "description": "The Venezuela flag (VE, VEN) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ve.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-vg",
+      "type": "registry:component",
+      "title": "British Virgin Islands flag",
+      "description": "The British Virgin Islands flag (VG, VGB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-vg.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-vi",
+      "type": "registry:component",
+      "title": "U.S. Virgin Islands flag",
+      "description": "The U.S. Virgin Islands flag (VI, VIR) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-vi.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-vn",
+      "type": "registry:component",
+      "title": "Vietnam flag",
+      "description": "The Vietnam flag (VN, VNM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-vn.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-vu",
+      "type": "registry:component",
+      "title": "Vanuatu flag",
+      "description": "The Vanuatu flag (VU, VUT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-vu.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-wf",
+      "type": "registry:component",
+      "title": "Wallis and Futuna flag",
+      "description": "The Wallis and Futuna flag (WF, WLF) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-wf.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ws",
+      "type": "registry:component",
+      "title": "Samoa flag",
+      "description": "The Samoa flag (WS, WSM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ws.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-xk",
+      "type": "registry:component",
+      "title": "Kosovo flag",
+      "description": "The Kosovo flag (XK, XKX) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-xk.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-ye",
+      "type": "registry:component",
+      "title": "Yemen flag",
+      "description": "The Yemen flag (YE, YEM) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-ye.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-yt",
+      "type": "registry:component",
+      "title": "Mayotte flag",
+      "description": "The Mayotte flag (YT, MYT) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-yt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-za",
+      "type": "registry:component",
+      "title": "South Africa flag",
+      "description": "The South Africa flag (ZA, ZAF) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-za.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-zm",
+      "type": "registry:component",
+      "title": "Zambia flag",
+      "description": "The Zambia flag (ZM, ZMB) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-zm.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "flag-zw",
+      "type": "registry:component",
+      "title": "Zimbabwe flag",
+      "description": "The Zimbabwe flag (ZW, ZWE) as SVG in three shapes, 4:3, square and round, ready to copy, download, or add to a React app.",
+      "files": [
+        {
+          "path": "registry/flag-zw.tsx",
           "type": "registry:component"
         }
       ]
@@ -13517,7 +16673,7 @@
       "name": "framer",
       "type": "registry:component",
       "title": "Framer logo",
-      "description": "Framer (libraries, design, cms & e-commerce) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Framer (libraries, design, cms & e-commerce) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/framer.tsx",
@@ -14153,7 +17309,7 @@
       "name": "git",
       "type": "registry:component",
       "title": "Git logo",
-      "description": "Git (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Git (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/git.tsx",
@@ -14261,7 +17417,7 @@
       "name": "gitlab",
       "type": "registry:component",
       "title": "GitLab logo",
-      "description": "GitLab (developer tools) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "GitLab (developer tools) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/gitlab.tsx",
@@ -32261,7 +35417,7 @@
       "name": "shopify",
       "type": "registry:component",
       "title": "Shopify logo",
-      "description": "Shopify (cms & e-commerce) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Shopify (cms & e-commerce) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/shopify.tsx",
@@ -34217,7 +37373,7 @@
       "name": "swift",
       "type": "registry:component",
       "title": "Swift logo",
-      "description": "Swift (languages) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "description": "Swift (languages) logo as SVG, in colour, in one colour and for dark backgrounds, ready to copy, download, or add to a React app as a component.",
       "files": [
         {
           "path": "registry/swift.tsx",
@@ -41229,6 +44385,18 @@
       "files": [
         {
           "path": "registry/zing-mp3.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "zipline",
+      "type": "registry:component",
+      "title": "Zipline logo",
+      "description": "Zipline (devops) logo as SVG, in colour and in one colour, ready to copy, download, or add to a React app as a component.",
+      "files": [
+        {
+          "path": "registry/zipline.tsx",
           "type": "registry:component"
         }
       ]

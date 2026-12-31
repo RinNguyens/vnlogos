@@ -1,13 +1,15 @@
 // The logo catalogue at /logos/ (Vietnamese brands and banks), /logos/global/ (international brands
-// seen in Vietnam) and /logos/tech/ (Công nghệ: languages, frameworks, cloud, AI and dev tools):
-// three collections, each a page of its own so all are prerendered and indexed. The tech logos are
-// a big list, so only their route loads them (./tech.ts) and hands them in as the collection's data.
+// seen in Vietnam), /logos/tech/ (Công nghệ: languages, frameworks, cloud, AI and dev tools) and
+// /flags/ (country flags, by continent): four collections, each a page of its own so all are
+// prerendered and indexed. The tech logos and the flags are big lists, so only their routes load them
+// (./tech.ts, ./flags.ts) and hand them in as the collection's data.
 // The page opens on its search row: the search, colour or black and white, the count and the order.
 // Under it, down the side, a tray for the logo size and a tray of the groups with their counts: the
-// three collections and Web3 first, then the groups of the open one from A to Z (searchable when there are many; one row
+// four collections and Web3 first, then the groups of the open one from A to Z (searchable when there are many; one row
 // that scrolls sideways on a small screen). Beside them the grid, square tiles with just the logo
 // (./tiles.tsx): a click opens the logo dialog, which has the code, Copy, Download and the way to
-// the logo's page. The page's title is a small label in the corner over the trays, and its
+// the logo's page. The sponsors' logos stay in sight as well: a tray in the side column, or a row
+// pinned under the header on a small screen (./sponsor-shelf.tsx). The page's title is a small label in the corner over the trays, and its
 // description sits under the tiles, so the logos start at the top of the first screen.
 // The view (category, search, sort) goes in the query (?cat=<slug>&q=…&sort=az) once the page has
 // loaded, so a filtered view can be shared; the prerendered page always starts on everything.
@@ -15,22 +17,24 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { Link } from "@tanstack/react-router"
 import { ArrowDownAZIcon, SearchIcon } from "lucide-react"
 import { Pager } from "@/components/home/browse"
-import type { Entry } from "@/components/site/logo-card"
+import { entryName, type Entry } from "@/components/site/logo-card"
 import { SiteLink } from "@/components/site/site-link"
-import { REPO, banks, brands, byLabel, catName, catSlug, fold, techCount, web3Count } from "@/lib/data"
+import { REPO, banks, brands, byLabel, catName, catSlug, flagCount, fold, techCount, web3Count } from "@/lib/data"
 import { techCatHref } from "@/lib/tech-file"
 import { href, useLang, useT, type Lang } from "@/lib/i18n"
+import { useMissedSearch } from "@/lib/missed-search"
 import { cn } from "@/lib/utils"
 import { openLogo } from "./modal-store"
+import { SponsorShelf, SponsorStrip } from "./sponsor-shelf"
 import { GROUP_COUNT, GROUP_ROW, GROUP_RULE, GroupsTray, LIB_NOTE, LibraryShell, Pills, SearchField, SizeTray, TILE_SIZE, TileGrid } from "./tiles"
 
-export type Tab = "vn" | "global" | "tech"
-export const TAB_PATH: Record<Tab, string> = { vn: "logos/", global: "logos/global/", tech: "logos/tech/" }
+export type Tab = "vn" | "global" | "tech" | "flags"
+export const TAB_PATH: Record<Tab, string> = { vn: "logos/", global: "logos/global/", tech: "logos/tech/", flags: "flags/" }
 
 /** Tiles per page: twelve rows of ten on a wide screen. */
 const PAGE = 120
 
-export type CardEntry = Extract<Entry, { kind: "brand" | "bank" | "tech" }>
+export type CardEntry = Extract<Entry, { kind: "brand" | "bank" | "tech" | "flag" }>
 /** A tile: its logo, the slugs of its categories (the first is the one the dialog names), what search matches, and its place "by group". */
 export type Card = { entry: CardEntry; cats: string[]; hay: string; order: number }
 /** What a tab shows: its cards, its categories in order with their counts, and their names. */
@@ -58,7 +62,7 @@ function brandTab(tab: "vn" | "global"): TabData {
 /** The two brand tabs, built once: their route modules share this file. */
 export const BRAND_TABS = { vn: brandTab("vn"), global: brandTab("global") }
 /** How many logos a collection holds, for its row in the groups tray (the tech list itself is not loaded for that). */
-export const tabCount = (tab: Tab) => (tab === "tech" ? techCount : BRAND_TABS[tab].cards.length)
+export const tabCount = (tab: Tab) => (tab === "tech" ? techCount : tab === "flags" ? flagCount : BRAND_TABS[tab].cards.length)
 
 type Sort = "group" | "az"
 
@@ -68,6 +72,8 @@ function tabWords(t: ReturnType<typeof useT>, tab: Tab) {
     ? { label: t("Vietnam", "Việt Nam"), all: t("All Vietnamese brands", "Mọi thương hiệu Việt"), examples: ["highlands", "vinfast", "momo"] }
     : tab === "global"
       ? { label: t("Global", "Quốc tế"), all: t("All international brands", "Mọi thương hiệu quốc tế"), examples: ["nike", "bmw", "oppo"] }
+      : tab === "flags"
+        ? { label: t("Country flags", "Quốc kỳ"), all: t("All flags", "Mọi lá cờ"), examples: [t("vietnam", "việt nam"), t("japan", "nhật bản"), "eu"] }
       : { label: t("Tech", "Công nghệ"), all: t("All tech logos", "Mọi logo công nghệ"), examples: ["react", "python", "vercel"] }
 }
 
@@ -79,17 +85,18 @@ export type Top = Tab | typeof WEB3
 const TOPS: { key: Top; to: string; n: number }[] = [
   ...(["vn", "global", "tech"] as const).map((key) => ({ key, to: TAB_PATH[key], n: tabCount(key) })),
   { key: WEB3, to: techCatHref(WEB3), n: web3Count },
+  { key: "flags", to: TAB_PATH.flags, n: flagCount },
 ]
 
 /**
- * The three collections and Web3, as the first rows of the groups tray: each is a page of its own,
+ * The four collections and Web3, as the first rows of the groups tray: each is a page of its own,
  * so the others are links. The open one (`here`) is in ink; with `onAll` it is the "everything" row of the
  * page (a button, pressed while no group is picked), else a link back to the whole collection. On
  * Web3's own page its row is the open one.
  */
 export function CollectionRows({ here, all, onAll }: { here?: Top; all?: boolean; onAll?: () => void }) {
   const t = useT()
-  const name: Record<Top, string> = { vn: t("Vietnam", "Việt Nam"), global: t("Global", "Quốc tế"), tech: t("Tech", "Công nghệ"), web3: "Web3" }
+  const name: Record<Top, string> = { vn: t("Vietnam", "Việt Nam"), global: t("Global", "Quốc tế"), tech: t("Tech", "Công nghệ"), web3: "Web3", flags: t("Country flags", "Quốc kỳ") }
   return (
     <>
       {TOPS.map(({ key: k, to, n }) => {
@@ -108,6 +115,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
   const lang = useLang()
   const all = data.cards
   const label = data.label
+  const isFlags = tab === "flags"
   const cats = useMemo(() => byLabel(lang, data.cats, (c) => data.label(lang, c.slug)), [data, lang])
   const w = tabWords(t, tab)
   const [q, setQ] = useState("")
@@ -144,17 +152,21 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
     history.replaceState(history.state, "", `${location.pathname}${s ? `?${s}` : ""}`)
   }, [cat, q, sort, page])
   const hits = useMemo(() => {
+    const name = (c: Card) => entryName(lang, c.entry)
+    // Logos keep one order in every language; the flags are named, and so ordered, in the page's own.
+    const { compare } = new Intl.Collator(isFlags ? lang : "vi")
+    const byName = (a: Card, b: Card) => compare(name(a), name(b))
     const terms = fold(q).trim().split(/\s+/).filter(Boolean)
     const inCat = cat === "all" ? all : all.filter((c) => c.cats.includes(cat))
     const found = terms.length ? inCat.filter((c) => terms.every((x) => c.hay.includes(x))) : inCat
     if (terms.length) {
       // A name that starts with what was typed comes first, then the data's order.
       const head = fold(q).trim()
-      const score = (c: Card) => (fold(c.entry.e.name).startsWith(head) || c.entry.e.id.startsWith(head) ? 0 : 1)
-      return [...found].sort((a, b) => score(a) - score(b) || (sort === "az" ? a.entry.e.name.localeCompare(b.entry.e.name, "vi") : a.order - b.order))
+      const score = (c: Card) => (fold(name(c)).startsWith(head) || c.entry.e.id.startsWith(head) || (c.entry.kind === "flag" && c.entry.e.code === head) ? 0 : 1)
+      return [...found].sort((a, b) => score(a) - score(b) || (sort === "az" ? byName(a, b) : a.order - b.order))
     }
-    return sort === "az" ? [...found].sort((a, b) => a.entry.e.name.localeCompare(b.entry.e.name, "vi")) : found
-  }, [all, q, cat, sort])
+    return sort === "az" ? [...found].sort(byName) : found
+  }, [all, q, cat, sort, lang])
 
   const pages = Math.max(1, Math.ceil(hits.length / PAGE))
   const at = Math.min(page, pages)
@@ -173,11 +185,13 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
   const other: Tab = tab === "vn" ? "global" : "vn"
   const elsewhere = useMemo(() => {
     const terms = fold(q).trim().split(/\s+/).filter(Boolean)
-    return tab !== "tech" && terms.length && hits.length === 0 ? BRAND_TABS[other].cards.filter((c) => terms.every((x) => c.hay.includes(x))).length : 0
+    return (tab === "vn" || tab === "global") && terms.length && hits.length === 0 ? BRAND_TABS[other].cards.filter((c) => terms.every((x) => c.hay.includes(x))).length : 0
   }, [q, hits.length, other, tab])
+  useMissedSearch(q, Boolean(ask) && hits.length === 0 && elsewhere === 0)
 
   const from = (at - 1) * PAGE + 1, to = (at - 1) * PAGE + shown.length
-  const countText = hits.length === 0 ? t("0 logos", "0 logo")
+  const countText = isFlags && pages === 1 ? (hits.length === 1 ? t("1 flag", "1 lá cờ") : t(`${hits.length} flags`, `${hits.length} lá cờ`))
+    : hits.length === 0 ? t("0 logos", "0 logo")
     : pages > 1 ? t(`${from}–${to} of ${hits.length}`, `${from}–${to} / ${hits.length}`)
     : hits.length === 1 ? t("1 logo", "1 logo") : t(`${hits.length} logos`, `${hits.length} logo`)
 
@@ -195,10 +209,11 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
   return (
     <LibraryShell
       title={title} sideLabel={t("Categories", "Nhóm")}
+      pinned={<SponsorStrip />}
       bar={<>
         <SearchField
           inputRef={input} value={q} onChange={(v) => { setQ(v); setPage(1) }} onEnter={openFirst}
-          placeholder={t(`Search ${all.length} logos: ${w.examples.join(", ")}…`, `Tìm trong ${all.length} logo: ${w.examples.join(", ")}…`)}
+          placeholder={isFlags ? t(`Search ${all.length} flags: ${w.examples.join(", ")}…`, `Tìm trong ${all.length} lá cờ: ${w.examples.join(", ")}…`) : t(`Search ${all.length} logos: ${w.examples.join(", ")}…`, `Tìm trong ${all.length} logo: ${w.examples.join(", ")}…`)}
           className="flex-[1_1_220px] min-[861px]:max-w-[460px]"
         />
         <Pills label={t("Logo colour", "Màu logo")} value={mono ? "mono" : "color"} onChange={(k) => setMono(k === "mono")} options={[["color", t("Color", "Màu gốc")], ["mono", t("Mono", "Đen trắng")]]} className="min-[861px]:ml-2" />
@@ -214,6 +229,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
       </>}
       side={<>
         <SizeTray size={size} onSize={setSize} />
+        <SponsorShelf />
         <GroupsTray
           title={t("Categories", "Nhóm")}
           // Many groups: a search of them, one click away so the tray opens as plain as the rest.
@@ -245,7 +261,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
         </GroupsTray>
       </>}
     >
-      <section ref={top} aria-label={w.label} className="scroll-mt-24">
+      <section ref={top} aria-label={w.label} className="scroll-mt-24 max-[860px]:scroll-mt-36">
         <h2 className="sr-only">{catLabel}</h2>
         <TileGrid items={items} size={size} mono={mono} />
         {elsewhere > 0 && (
@@ -260,7 +276,7 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
         )}
         {hits.length === 0 && elsewhere === 0 && (
           <div className={empty}>
-            <p className="text-lg font-semibold">{t("No logo matches that yet.", "Chưa có logo nào khớp.")}</p>
+            <p className="text-lg font-semibold">{isFlags ? t("No flag matches that.", "Không có lá cờ nào khớp.") : t("No logo matches that yet.", "Chưa có logo nào khớp.")}</p>
             <p className="mt-1.5 text-[15px] text-muted-foreground first-letter:uppercase">
               {cat !== "all" && <><button type="button" className={link} onClick={() => pick("all")}>{t("Search every category", "Tìm ở mọi danh mục")}</button>{t(", or ", ", hoặc ")}</>}
               <Link to={href(lang, "request/") as never} search={(ask ? { name: ask } : {}) as never} className={link}>{t("request it", "gửi yêu cầu")}</Link>.
@@ -274,7 +290,9 @@ export function Catalog({ tab, data, title, intro, facts }: { tab: Tab; data: Ta
           <p className={LIB_NOTE}>{intro}</p>
           {facts}
           <p className={LIB_NOTE}>
-            {t(<>These names and logos are trademarks of their owners, shown to identify the brands; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
+            {isFlags ? t(<>The drawings come from <a href="https://thesvg.org/collection/flags">thesvg.org</a>, under <a href={`${REPO}/blob/main/THIRD_PARTY_NOTICES.md`}>open licences</a>. The set and its names follow that source and say nothing about the status of any territory.</>,
+              <>Hình cờ lấy từ <a href="https://thesvg.org/collection/flags">thesvg.org</a>, theo <a href={`${REPO}/blob/main/THIRD_PARTY_NOTICES.md`}>các giấy phép mở</a>. Danh sách và tên gọi theo nguồn đó, không nói lên quan điểm về quy chế của bất kỳ vùng lãnh thổ nào.</>)
+            : t(<>These names and logos are trademarks of their owners, shown to identify the brands; vnlogos is not affiliated with them. See the <SiteLink to="legal/">terms</SiteLink>, or <a href={`${REPO}/issues/new?template=removal.yml`}>ask for a change</a>.</>,
               <>Các tên và logo này là nhãn hiệu của chủ sở hữu, đăng ở đây để nhận diện thương hiệu; vnlogos không liên kết với họ. Xem <SiteLink to="legal/">điều khoản</SiteLink>, hoặc <a href={`${REPO}/issues/new?template=removal.yml`}>yêu cầu sửa, gỡ</a>.</>)}
           </p>
         </div>

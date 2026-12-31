@@ -3,15 +3,17 @@
 // Settings: web/src/content/sponsor.ts. Motion: "Sponsor page" (.sp-*) in styles.css. The hero comes
 // in once and the example card lands in its grid; numbers count up; the rest rises with the scroll
 // where the browser can tie an animation to it, and is simply there where it can't.
+import { useGifts } from "@/lib/gifts"
 import { createFileRoute } from "@tanstack/react-router"
-import { ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, TicketPercentIcon } from "lucide-react"
+import { GiftIcon, ArrowRightIcon, CheckIcon, ExternalLinkIcon, PlusIcon, SearchIcon, TicketPercentIcon } from "lucide-react"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { LogoCard, LogoGrid, type Entry } from "@/components/site/logo-card"
 import { CARD, FOCUS, NOTE, PAGE, PILL, PILL_INK, PageTop, SectionTop, TRAY, WELL } from "@/components/site/page-kit"
 import { SiteLink } from "@/components/site/site-link"
 import { IconCoin, KindBadge, SponsorSlot, SponsorTile, usePromo, useSponsors } from "@/components/site/sponsor-card"
-import { PREVIEWS, SAMPLES, SPONSOR, promoDate, sponsorUrl } from "@/content/sponsor"
-import { fromPrice, vnd } from "@/content/heritage"
+import { PREVIEWS, SAMPLES, SPONSOR, priceIn, promoDate, sponsorUrl } from "@/content/sponsor"
+import { fromPrice, personalTier, priceNow, vnd } from "@/content/heritage"
+import { useSale } from "@/lib/heritage-sale"
 import { ALL, REPO, bankById, brandById, dishById, site } from "@/lib/data"
 import { lineById } from "@/lib/lines"
 import { useLang, useT, duo, tFor, toLang, LOCALE } from "@/lib/i18n"
@@ -99,6 +101,8 @@ function Sponsor() {
   const { card, qr, audience } = SPONSOR
   const running = useSponsors()
   const promo = usePromo()
+  const sale = useSale()
+  const gift = useGifts().at(0)
   const until = promo ? promoDate(promo.to, lang) : ""
   const free = Math.max(0, card.slots - running.length)
 
@@ -114,15 +118,15 @@ function Sponsor() {
   const brief = t(
     "Product name:\nLink:\nLogo (SVG or a square PNG of at least 512 px):\nOne line about it:\nPreferred start date:\n",
     "Tên sản phẩm:\nLink:\nLogo (SVG hoặc PNG vuông từ 512 px):\nMột dòng giới thiệu:\nNgày muốn bắt đầu:\n",
-  ) + (promo ? t(`Offer code: ${promo.code}\n`, `Mã ưu đãi: ${promo.code}\n`) : "")
+  ) + (gift ?? promo ? t(`Offer code: ${(gift ?? promo)!.code}\n`, `Mã ưu đãi: ${(gift ?? promo)!.code}\n`) : "")
   const book = SPONSOR.contact
     ? `mailto:${SPONSOR.contact}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`
     : `${REPO}/issues/new?title=${encodeURIComponent(subject)}&body=${encodeURIComponent(brief)}`
-  const pay = promo ? `sponsor/pay/?promo=${promo.code}` : "sponsor/pay/"
+  const pay = gift ?? promo ? `sponsor/pay/?promo=${(gift ?? promo)!.code}` : "sponsor/pay/"
 
   const stats: [ReactNode, string][] = [
     [<CountUp key="v" to={audience.views} fmt={(n) => n.toLocaleString(locale)} />, t(`page views in ${audience.days} days`, `lượt xem trong ${audience.days} ngày`)],
-    [<CountUp key="n" to={audience.vn} fmt={(n) => `${n}%`} />, t("from Vietnam", "từ Việt Nam")],
+    [<CountUp key="n" to={audience.countries} fmt={(n) => `${n}`} />, t("countries and territories", "quốc gia và vùng lãnh thổ")],
     [<CountUp key="a" to={audience.acted} fmt={(n) => `${n}%`} />, t("of views end in a copy or download", "lượt xem có copy hoặc tải file")],
     site.stars
       ? [<CountUp key="s" to={site.stars} fmt={(n) => `${n.toLocaleString(locale)}★`} />, t("stars on GitHub", "sao trên GitHub")]
@@ -135,7 +139,16 @@ function Sponsor() {
     <main id="main" className={cn(PAGE, "sp")}>
       {/* Hero: the pitch, and the card where it would sit. */}
       <PageTop id="h-sp" className="items-start"
-        label={promo && (
+        label={gift ? (
+          <a href="#offer"
+            className={cn("group mb-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-muted py-1.5 pr-4 pl-1.5 leading-snug text-foreground transition-colors hover:bg-accent", FOCUS)}>
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-card"><GiftIcon className="size-4 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
+            <span>
+              {t(<><b className="font-bold">A gift for sponsors</b>: {gift.off}% off, {gift.days} days. Until {promoDate(gift.to, lang)}.</>,
+                <><b className="font-bold">Quà cho nhà tài trợ</b>: giảm {gift.off}%, thẻ hiện {gift.days} ngày. Đến hết {promoDate(gift.to, lang)}.</>)}
+            </span>
+          </a>
+        ) : promo && (
           <a href="#offer" style={{ "--i": 0 } as React.CSSProperties}
             className={cn("sp-up group mb-3 inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-muted py-1.5 pr-4 pl-1.5 leading-snug text-foreground transition-colors hover:bg-accent", FOCUS)}>
             <span className="grid size-8 shrink-0 place-items-center rounded-full bg-card"><TicketPercentIcon className="size-4 transition-transform duration-500 group-hover:-rotate-12" aria-hidden="true" /></span>
@@ -185,7 +198,7 @@ function Sponsor() {
 
       {/* Who sees it: real numbers, dated. */}
       <section id="audience" aria-labelledby="h-audience" className="scroll-mt-4">
-        <SectionTop id="h-audience" title={t("Developers in Vietnam, while they build", "Dev ở Việt Nam, đúng lúc họ đang làm sản phẩm")}
+        <SectionTop id="h-audience" title={t("Developers in Vietnam and abroad, while they build", "Dev ở Việt Nam và nước ngoài, đúng lúc họ đang làm sản phẩm")}
           lead={t(
             "People come for a bank logo for a payment screen, a brand tile for a delivery app, or a place icon for a travel site. Most arrive from Facebook groups, GitHub and search, and many copy or download something before they leave.",
             "Người ta đến để lấy logo ngân hàng cho màn hình thanh toán, tile thương hiệu cho app giao hàng, hay icon địa danh cho web du lịch. Phần lớn đến từ các nhóm Facebook, GitHub và Google, và nhiều người copy hoặc tải file trước khi đi.",
@@ -200,8 +213,8 @@ function Sponsor() {
           ))}
         </dl>
         <p className={cn(NOTE, "mt-3.5 px-3")}>
-          {t(<>Counted without cookies, {audience.en}. What is counted: <SiteLink to="privacy/">privacy</SiteLink>.</>,
-            <>Đếm không cookie, {audience.vi}. Đếm những gì: xem <SiteLink to="privacy/">quyền riêng tư</SiteLink>.</>)}
+          {t(<>Counted without cookies, {promoDate(audience.from, lang)} – {promoDate(audience.to, lang)}. What is counted: <SiteLink to="privacy/">privacy</SiteLink>.</>,
+            <>Đếm không cookie, {promoDate(audience.from, lang)} – {promoDate(audience.to, lang)}. Đếm những gì: xem <SiteLink to="privacy/">quyền riêng tư</SiteLink>.</>)}
         </p>
       </section>
 
@@ -226,8 +239,8 @@ function Sponsor() {
               <ol className="relative mt-4 grid gap-6">
                 <span aria-hidden="true" className="sp-line absolute top-4 bottom-4 left-[15px] w-px bg-input" />
                 {[
-                  [t("Scan and pay", "Quét mã, thanh toán"), t("A VietQR code with the amount and a payment code filled in. Any Vietnamese bank app works.", "Mã VietQR đã điền sẵn số tiền và mã thanh toán. App ngân hàng nào cũng quét được.")],
-                  [t("Fill in your card", "Điền thông tin thẻ"), t("Once Rin confirms the transfer, the page moves on by itself: name, link, one line, and your logo.", "Rin xác nhận khoản chuyển là trang tự chuyển tiếp: tên, link, một dòng giới thiệu và logo.")],
+                  [t("Pay", "Thanh toán"), t("By international card on Polar, or with a VietQR code from any Vietnamese bank app.", "Quét mã VietQR đã điền sẵn số tiền bằng app ngân hàng, hoặc trả bằng thẻ quốc tế qua Polar.")],
+                  [t("Fill in your card", "Điền thông tin thẻ"), t("Once the payment is confirmed, the page moves on by itself: name, link, one line, and your logo.", "Rin xác nhận khoản chuyển là trang tự chuyển tiếp: tên, link, một dòng giới thiệu và logo.")],
                   [t("Go live", "Lên sóng"), t(`Logo already in the library? Pick it and the card is up at once, for ${card.days} full days. If not, upload it: vnlogos redraws it, and your days start when it goes up.`, `Logo đã có trong thư viện? Chọn là thẻ lên ngay, đủ ${card.days} ngày. Chưa có thì tải lên: vnlogos vẽ lại, và ngày của bạn tính từ lúc thẻ lên.`)],
                 ].map(([b, s], i) => (
                   <li key={b} className="relative grid grid-cols-[32px_minmax(0,1fr)] gap-x-4 gap-y-1">
@@ -242,20 +255,33 @@ function Sponsor() {
 
           <div className={cn(CARD, "flex flex-col p-6 sm:p-7")}>
             <div className="flex items-baseline gap-2">
-              <span className="text-[40px] leading-none font-bold tracking-tight">{vnd(card.vnd)}</span>
-              <span className="text-sm text-muted-foreground">/ {card.days} {t("days", "ngày")}</span>
+              <span className="text-[40px] leading-none font-bold tracking-tight">{priceIn(lang, gift ?? card)}</span>
+              {gift && <s className="text-sm text-muted-foreground">{priceIn(lang, card)}</s>}
+              <span className="text-sm text-muted-foreground">/ {gift?.days ?? card.days} {t("days", "ngày")}</span>
             </div>
             <p className="mt-2 text-[13px] text-muted-foreground">
-              {t(`about US$${card.usd} · ${card.slots} cards at a time · VietQR`, `khoảng US$${card.usd} · ${card.slots} thẻ cùng lúc · VietQR`)}
+              {t(`or ${vnd((gift ?? card).vnd)} by VietQR · ${card.slots} cards at a time`, `khoảng ${priceIn("en", gift ?? card)} · ${card.slots} thẻ cùng lúc · VietQR`)}
             </p>
-            {promo && (
+            {gift && (
+              <div id="offer" className="mt-5 scroll-mt-24 rounded-[19px] bg-well p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><GiftIcon className="size-4" aria-hidden="true" />{t("A gift for sponsors", "Quà cho nhà tài trợ")}</span>
+                  <code className="rounded-full bg-card px-3 py-1 font-mono text-[13px] font-bold tracking-wider select-all">{gift.code}</code>
+                </div>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
+                  {t(<>Book by <b className="text-foreground">{promoDate(gift.to, lang)}</b> with the code (it is filled in for you): <b className="text-foreground">{gift.off}% off</b>, and the card stays up {gift.days} days.</>,
+                    <>Đặt chỗ trước hết ngày <b className="text-foreground">{promoDate(gift.to, lang)}</b> với mã này (đã điền sẵn): <b className="text-foreground">giảm {gift.off}%</b>, thẻ hiện {gift.days} ngày.</>)}
+                </p>
+              </div>
+            )}
+            {!gift && promo && (
               <div id="offer" className="mt-5 scroll-mt-24 rounded-[19px] bg-well p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold"><TicketPercentIcon className="size-4" aria-hidden="true" />{t("Launch offer", "Ưu đãi ra mắt")}</span>
                   <code className="rounded-full bg-card px-3 py-1 font-mono text-[13px] font-bold tracking-wider select-all">{promo.code}</code>
                 </div>
                 <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-                  {t(<>Book by <b className="text-foreground">{until}</b> with the code (it is filled in for you): pay US${card.usd} ({vnd(card.vnd)}) once, and the card stays up <b className="text-foreground">{promo.months} months</b> instead of {card.days} days.</>,
+                  {t(<>Book by <b className="text-foreground">{until}</b> with the code (it is filled in for you): pay ${card.usd} ({vnd(card.vnd)}) once, and the card stays up <b className="text-foreground">{promo.months} months</b> instead of {card.days} days.</>,
                     <>Đặt chỗ trước hết ngày <b className="text-foreground">{until}</b> với mã này (đã điền sẵn): chuyển {vnd(card.vnd)} một lần, thẻ ở <b className="text-foreground">{promo.months} tháng</b> thay vì {card.days} ngày.</>)}
                 </p>
                 <p className="mt-1.5 text-[13px] text-muted-foreground">{t(`Only for vnlogos's launch · while the ${card.slots} slots last`, `Chỉ trong dịp vnlogos ra mắt · đến khi hết ${card.slots} chỗ`)}</p>
@@ -266,7 +292,7 @@ function Sponsor() {
                 t(<>Your logo, one line and a direct link to your site<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px" aria-hidden="true" /></>, <>Logo, một dòng giới thiệu và link thẳng tới trang của bạn<ExternalLinkIcon className="ml-1 inline size-3.5 -translate-y-px" aria-hidden="true" /></>),
                 t("Labelled “Sponsor” or “In kind”, the same size as a logo card", "Ghi rõ “Tài trợ” hoặc “Hiện vật”, cùng cỡ với một thẻ logo"),
                 t(`${card.days} full days from the day it goes live`, `${card.days} ngày tính từ ngày thẻ lên`),
-                t(<><b className="font-semibold text-foreground">{card.packs} Di sản packs</b> of your choice to keep: hand-drawn illustrations and seals, Personal licence</>, <><b className="font-semibold text-foreground">{card.packs} bộ Di sản</b> tự chọn, giữ luôn: minh hoạ và con dấu vẽ tay, giấy phép Cá nhân</>),
+                t(<><b className="font-semibold text-foreground">{card.packs} Di sản packs</b> of your choice to keep: illustrations and seals made with AI, Personal licence</>, <><b className="font-semibold text-foreground">{card.packs} bộ Di sản</b> tự chọn, giữ luôn: minh hoạ và con dấu vẽ bằng AI, giấy phép Cá nhân</>),
                 t("A manage page: views and clicks per day, renew in one tap, edit or take the card down any time", "Trang quản lý: lượt xem và lượt bấm từng ngày, gia hạn một chạm, sửa hoặc gỡ thẻ bất cứ lúc nào"),
                 t("A “Sponsor of vnlogos” badge for your site or README, and your logo in the vnlogos README on GitHub", "Huy hiệu “Nhà tài trợ vnlogos” cho web hoặc README của bạn, và logo của bạn trong README vnlogos trên GitHub"),
                 t(<>Your logo in <SiteLink to="docs/#getting-started" className="underline decoration-border underline-offset-4 hover:decoration-foreground">Getting started</SiteLink> on the Docs, the first command developers copy: <code className="font-mono text-[12.5px] text-foreground">npx vnlogos add your-brand</code></>,
@@ -275,7 +301,7 @@ function Sponsor() {
             </div>
             <div className="mt-auto pt-7">
             <SiteLink to={pay} className={cn(PRIMARY, "w-full")}>
-              {t("Book and pay by VietQR", "Đặt và thanh toán bằng VietQR")} <ArrowRightIcon className={ARROW} aria-hidden="true" />
+              {t("Book a sponsor card", "Đặt thẻ tài trợ")} <ArrowRightIcon className={ARROW} aria-hidden="true" />
             </SiteLink>
             <p className="mt-3 text-center text-[13px] text-muted-foreground">
               {t(<>Questions first, or paying from abroad? <a href={book} target={SPONSOR.contact ? undefined : "_blank"} rel="noopener" className="underline underline-offset-2">{SPONSOR.contact ? "Email" : "GitHub"}</a></>,
@@ -310,10 +336,10 @@ function Sponsor() {
               {fan.map(([file]) => <img key={file} src={`/art/pro/${file}.png`} alt="" width={320} height={320} loading="lazy" />)}
             </div></div>
             <h3 className="mt-6 text-[22px] font-bold tracking-[-.5px]">{t("Heritage packs", "Bộ Di sản")}</h3>
-            <p className="mt-1 text-[15px] font-semibold">{t("from", "từ")} {vnd(fromPrice)}</p>
+            <p className="mt-1 text-[15px] font-semibold">{t("from", "từ")} {personalTier ? priceIn(lang, priceNow(personalTier, sale)) : vnd(fromPrice)}</p>
             <p className="mt-3 max-w-[40ch] flex-1 text-[14.5px] leading-relaxed text-muted-foreground">
-              {t("Full-colour icons and seals of 31 provinces, drawn by hand. You get files you can use, and the project gets paid. The free line icons are line versions of the same drawings.",
-                "Icon minh hoạ màu và con dấu của 31 tỉnh, thành, vẽ tay. Bạn có file để dùng, dự án có tiền để vẽ tiếp. Bộ line icon miễn phí là bản nét của chính các hình này.")}
+              {t("Full-colour icons and seals of 31 provinces, made with AI. You get files you can use, and the project gets paid. The free line icons are line versions of the same drawings.",
+                "Icon minh hoạ màu và con dấu của 31 tỉnh, thành, vẽ bằng AI. Bạn có file để dùng, dự án có tiền để vẽ tiếp. Bộ line icon miễn phí là bản nét của chính các hình này.")}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               <SiteLink to="heritage/" className={PRIMARY}>{t("See the packs", "Xem các gói")} <ArrowRightIcon className={ARROW} aria-hidden="true" /></SiteLink>
